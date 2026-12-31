@@ -117,7 +117,7 @@
     declaration: Arche.Developments.DoublingForEver.Claim7.certificate
     scope: All parts of the claim, for real z. For z > 1 the averages pass every bound. It is also proved that 1 - 2x +
       4x^2 - ... has the value 1/(1 + 2x) for 0 <= x < 1/2. Complex z, which only a margin note of the text mentions, is
-      not treated here.
+      not treated here, but in m13.
     status: certified
     axioms:
     - propext
@@ -195,21 +195,42 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m12
   place: '''To the other side'', the method of Borel is not the next ring'
-  claim: >
-    With B(s) the limit for t to infinity of e^(-t) sum_n s_n t^n/n!: there is a series with partial sums s_n for which
-    this limit exists while for the same series without its first term (partial sums s_(n+1) - a_0) it does not (for example
-    sum s_n t^n/n! = sin(e^t)); and there is a series whose averages (s_0 + ... + s_n)/(n+1) have a limit but for which
-    that limit for t to infinity does not exist (for example s_n = 1 for N <= n <= N + sqrt N with rare N, 0 otherwise).
+  claim: >-
+    With B(s) the limit for t to infinity of e^(-t) sum_n s_n t^n/n!: there is a series with partial sums s_n for which this limit exists while for the
+    same series without its first term (partial sums s_(n+1) - a_0) it does not (for example sum s_n t^n/n! = sin(e^t)); and there is a series whose averages
+    (s_0 + ... + s_n)/(n+1) have a limit but for which that limit for t to infinity does not exist (for example s_n = 1 for N <= n <= N + sqrt N with rare
+    N, 0 otherwise). In this example, with N = 4^j, the average for t = N is at least 1/e^2 for every j >= 0, and the average for t = 2N is at most 16/t
+    for every j >= 1.
   lean:
     path: lean/Arche/Developments/DoublingForEver/Claim12.lean
     declaration: Arche.Developments.DoublingForEver.Claim12.certificate
-    scope: 'Both parts of the claim, by examples with real terms. In the first the sum of s_n t^n/n! is sin(e^t) for every
-      t; the limit is 0, and without the first term there is none. In the second s_n = 1 for N <= n <= N + sqrt N with N
-      = 1, 4, 16, ... and 0 otherwise: the averages go to 0, but the average with the weights e^(-t) t^n/n! is at least
-      1/e^2 for t = N and at most 16/t for t = 2N, N >= 4. All sums converge for t >= 0.'
+    scope: 'All parts of the claim, by examples with real terms. In the first the sum of s_n t^n/n! is sin(e^t) for every t; the limit is 0, and without
+      the first term there is none. In the second s_n = 1 for N <= n <= N + sqrt N with N = 1, 4, 16, ... and 0 otherwise: the averages go to 0, but the
+      average with the weights e^(-t) t^n/n! is at least 1/e^2 for t = N and at most 16/t for t = 2N, N >= 4. These two bounds are part of the certificate.
+      All sums converge for t >= 0.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m13
+  place: '''To the other side'', the margin note on the method of Borel with an integral'
+  claim: >-
+    The method of Borel has two forms for a series a_0 + a_1 + ... with partial sums s_n: the limit for t to infinity of e^(-t) sum_n s_n t^n/n!, and the
+    limit for T to infinity of the integral from 0 to T of e^(-t) sum_n a_n t^n/n!. For 1 + z + z^2 + ... with a complex number z the two forms agree: each
+    has a limit if and only if the real part of z is less than 1, and then both limits are 1/(1 - z). For z != 1 the first expression is (1 - z e^((z-1)t))/(1
+    - z) and the second is (1 - e^((z-1)T))/(1 - z). The two forms do not agree for every series: take the series whose partial sums satisfy sum_n s_n t^n/n!
+    = sin(e^t), without its first term. The form with the integral gives it the number -sin 1, and the form with the weights has no limit.
+  lean:
+    path: lean/Arche/Developments/DoublingForEver/Claim13.lean
+    declaration: Arche.Developments.DoublingForEver.Claim13.certificate
+    scope: All parts of the claim, for every complex z, also for z = 1 and for z with the real part 1. All sums under the limits converge for every real
+      t. The series of the example has real terms and is the one of m12. That a circle becomes half a plane is a way of speaking about the condition on
+      the real part and is not stated separately. No general relation between the two forms for other series is part of it.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

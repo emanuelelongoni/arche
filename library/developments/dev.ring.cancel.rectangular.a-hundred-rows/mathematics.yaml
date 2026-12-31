@@ -1,0 +1,86 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "A series that does not converge"
+  claim: For n >= 1 let J be the n by n matrix over the rationals with all entries 1. Then J^2 = nJ, and 1 + J and 1 - J/(n+1) are inverse to each other
+    on both sides. For n = 100 the inverse has 100/101 on the diagonal and -1/101 elsewhere. For n >= 2 the partial sums of 1 - n + n^2 - ... are unbounded.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim1.lean
+    declaration: Arche.Developments.AHundredRows.Claim1.certificate
+    scope: 'Proved as claimed. Also proved: the two sums of the opening, the partial sums of the series of matrices, and that the partial sums of 1 - n
+      + n^2 - ... change their sign at each step for n >= 2.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"From one order to the other"'
+  claim: In every ring, if (1 - ab)u = 1, then (1 - ba)(1 + bua) = 1, and if u(1 - ab) = 1, then (1 + bua)(1 - ba) = 1.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim2.lean
+    declaration: Arche.Developments.AHundredRows.Claim2.certificate
+    scope: Proved as claimed, for every ring, each half from an inverse on its own side only.
+    status: certified
+    axioms:
+    - propext
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"Tall times wide, and wide times tall"'
+  claim: Let u be an m by n and v an n by m matrix over a ring, not necessarily commutative. If w is the inverse of 1 - vu, then 1 + uwv is the inverse
+    of 1 - uv. 1 - uv is invertible if and only if 1 - vu is.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim3.lean
+    declaration: Arche.Developments.AHundredRows.Claim3.certificate
+    scope: Proved as claimed, for every ring and all sizes, where an inverse is one on both sides.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"Without the one"'
+  claim: On the real polynomials let D be the derivative and J the integral from 0. DJ = 1 is a unit and JD is not. For the row v = (1, 0) and the column
+    u with the entries 1, 0, vu = 1 and uv is not invertible. If ax = 0, then (1 - ba)x = x.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim4.lean
+    declaration: Arche.Developments.AHundredRows.Claim4.certificate
+    scope: Proved as claimed, with D as the derivative and J as the integral from 0, and the row and the column over any field. The last sentence is proved
+      for elements of a ring and for linear maps between two modules, together with (ba)x = 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Without the one", the eigenvalues'
+  claim: Let a, b be elements of an algebra over a field and c a scalar, not 0. Then c - ab is a unit if and only if c - ba is. So ab and ba, for n by n
+    matrices over a field, have the same eigenvalues other than 0.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim5.lean
+    declaration: Arche.Developments.AHundredRows.Claim5.certificate
+    scope: 'Proved as claimed, for every algebra over a field, commutative or not, and for square matrices of every size. Also proved: a scalar is an eigenvalue
+      of a square matrix A exactly if the scalar minus A is not invertible.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: The problem "An equation with an integral"
+  claim: For every continuous g on [0,1] there is exactly one continuous f with f(x) - x int_0^1 y f(y) dy = g(x) for all x in [0,1], namely g(x) + (3/2)
+    x int_0^1 y g(y) dy. With 3x in place of the factor x a solution exists if and only if int_0^1 y g(y) dy = 0, and then there are infinitely many.
+  lean:
+    path: lean/Arche/Developments/AHundredRows/Claim6.lean
+    declaration: Arche.Developments.AHundredRows.Claim6.certificate
+    scope: 'Proved as claimed, for continuous real functions on the interval from 0 to 1. Also proved: with 3x, if the integral of y g(y) is 0, the solutions
+      are exactly the functions g(x) + cx.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

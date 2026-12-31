@@ -138,7 +138,7 @@ Let $f \colon G \to G$ be a homomorphism with $f \circ f = f$. Then the kernel $
 [^collapse]: ![collapse]
   The columns are the cosets of $N$. The dark dots are $H$. It is drawn once more below, and $f$ carries each column to its one element of $H$.
 
-Here is why. Write $g = \bigl(g\,f(g)^{-1}\bigr)\,f(g)$. Since $f(f(g)) = f(g)$, the first factor lies in the kernel, and the second in $H$. And if $f(x)$ lies in the kernel, then $f(x) = f(f(x)) = e$.
+Here is why. Write $g = \bigl(g\,f(g)^{-1}\bigr)\,f(g)$. Since $f(f(g)) = f(g)$, the first factor lies in the kernel, and the second in $H$. And if $f(x)$ lies in the kernel, then $f(x) = f(f(x)) = e$. Conversely, let $H$ be a complement of a normal subgroup $N$. The map $nh \mapsto h$ respects products, since $nh \cdot n'h'$ is an element of $N$ times $hh'$. Doing it twice is the same as doing it once, its kernel is $N$ and its image is $H$. There is no other such map: $f$ fixes every element of its image, so $f(nh) = f(h) = h$.
 
 :::pause
 The invertible upper triangular matrices of a given size over a field form a group. Replace in each of them all entries above the diagonal by $0$. Is this such a map? What are $N$ and $H$?
@@ -205,7 +205,7 @@ We had chosen the wrong complement. The twist belongs to the choice of $N$ and $
 Let $t \colon H \to N$ be a homomorphism, and let $h$ act on $N$ as conjugation by $t(h)$. Then $N \rtimes_\varphi H$ is isomorphic to $N \times H$. The elements $(t(h)^{-1},\ h)$ form a normal complement of $\widehat{N}$.
 :::
 
-For $(t(h)^{-1}, h)$ acts on $\widehat{N}$ as $t(h)^{-1}t(h) = e$ does, so it commutes with $\widehat{N}$. In particular $(t(h)^{-1}, h)(t(k)^{-1}, k) = (t(k)^{-1}t(h)^{-1},\ hk) = (t(hk)^{-1},\ hk)$, and so these elements form a subgroup.
+For $(t(h)^{-1}, h)$ acts on $\widehat{N}$ as $t(h)^{-1}t(h) = e$ does, so it commutes with $\widehat{N}$. In particular $(t(h)^{-1}, h)(t(k)^{-1}, k) = (t(k)^{-1}t(h)^{-1},\ hk) = (t(hk)^{-1},\ hk)$, and so these elements form a subgroup. It is a complement of $\widehat{N}$, because $(n, h) = (n\,t(h),\ e)\,(t(h)^{-1},\ h)$, and $(t(h)^{-1}, h)$ lies in $\widehat{N}$ only if $h = e$. Since it commutes with $\widehat{N}$, it is normal.
 
 Here it matters that $t$ is a homomorphism. It is not enough that each $\varphi_h$ is conjugation by some element of $N$.
 

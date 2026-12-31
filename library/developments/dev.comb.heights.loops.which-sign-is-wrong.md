@@ -25,7 +25,7 @@ Suppose that you may correct only one of the four signs. Which one do you choose
 
 You can choose any of them. Write *12 steps down* on it, and everything fits, since $4 + 4 + 4 - 12 = 0$. Or change all four signs to $0$. Or change two, or three. Only one thing is fixed: your corrections must add up to $-16$. So the mistake is real, and it has a size. But it has no place. It belongs to the whole way around.
 
-Is this always so? Here is a second walk. Four villages lie on a round road, $A$, $B$, $C$ and $D$. In the middle stands a hut $M$, with a path to each village. Again there is [a sign on each way][^villages], and again exactly one of the signs is wrong.
+Is this always so? Here is a second walk. Four villages lie on a round road, $A$, $B$, $C$ and $D$. In the middle stands a hut $M$, with a path to each village. Again there is [a sign on each way][^villages], but this time we know that exactly one of the signs is wrong.
 
 [^villages]: ![villages]
   Eight signs. Each number says how much one climbs in the direction of the arrow. Against the arrow one climbs the opposite.
@@ -137,7 +137,7 @@ And why can nobody be more clever, with fewer but longer walks? Look again at si
 [^other-groups]: Choose $a \ne 0$ in $A$. If $za \ne 0$ for every integer $z \ne 0$, solve the equations with integers $z_i$ that are not all $0$, and let $c_i = z_ia$. Otherwise some multiple $b$ of $a$ has a prime number $p$ as its order. Then find integers $z_i$, not all divisible by $p$, that solve the equations modulo $p$, and let $c_i = z_ib$. The [proof](/atom/comb.heights.tree) has the details.
 
 :::note
-*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here they have a shape: they are cycles.
+*The same thing as equations.* To look for heights is to solve one linear equation for each edge. That [only a contradiction](/read/dev.lin.systems.obstruction.no-solution) can prevent a solution holds for all linear equations with real numbers. A contradiction is a combination of the equations that says $0 = 1$. Here one need not look at all combinations. If there is a contradiction, the equations along some cycle already add up to $0 = s$ with $s \ne 0$. Divide by $s$, and this says $0 = 1$.
 :::
 
 ::drills tests

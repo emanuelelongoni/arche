@@ -14,7 +14,7 @@ Look at the number $c = \sqrt{2}^{\sqrt{2}}$. If $c$ is rational, we are done, s
 
 $$c^{\sqrt{2}} = \sqrt{2}^{\,\sqrt{2} \cdot \sqrt{2}} = \sqrt{2}^{\,2} = 2 .$$
 
-This is rational, and we are done as well.
+This is rational, and we are done as well. (The proof is usually credited to [a short note by Dov Jarden](https://oeis.org/A078333) from 1953.)
 
 Very well. *Now name the two numbers.*
 
@@ -109,7 +109,7 @@ One writes $\neg a$ for $a \to 0$.
 
 The last condition is the rule for "if" itself: *to get from $c$ to "if $a$, then $b$", take $a$ in addition, and get to $b$.* So $a \to b$ is the largest value that together with $a$ stays below $b$.
 
-The smallest new example has three values, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
+The smallest example with more than two values has three, $0 < \frac{1}{2} < 1$. There $a \land b$ is the smaller and $a \lor b$ the larger of the two. If $a \le b$, then every $c$ satisfies $c \land a \le b$, so $a \to b$ is $1$. If $a > b$, only the $c \le b$ do, so $a \to b$ is $b$.
 
 Give each variable of a formula a value, and calculate with $\land$, $\lor$, $\to$, and $0$ for $\bot$. Then the formula gets a value too.
 
@@ -164,7 +164,7 @@ So "$P$ or not $P$" cannot be proved here for a basic type $P$. Can it be *refut
 
 A merchant offers you a closed box. "In it," he says, "is either a piece of gold, or a voucher. And on the voucher it says: *whoever brings me a piece of gold gets the moon.*" You know that he cannot give anybody the moon. You also know that he has no idea whether there is any gold in this country. And still he offers you the box without hesitation. How can he be so sure of himself?
 
-You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold.
+You open the box: a voucher. You travel for years, and one day you have a piece of gold. You go to the merchant and ask for the moon. He looks at the gold, takes it, and says: "I see that I have made a mistake. In the box *was* a piece of gold. Here it is." And he hands you your own gold. (Philip Wadler [tells such a story](https://homepages.inf.ed.ac.uk/wadler/papers/dual/dual.pdf) of the devil and a billion dollars, and says that Peter Selinger tells a similar one.)
 
 Gold is $P$, and the moon is $\mathbf{0}$. The merchant's trick is a term:
 
@@ -214,9 +214,9 @@ In the second part move $g$ to the other side of $\le$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A proof can be an object: for "and" a pair, for "or" a side with its proof, for "if" a function.
-- The rules of proof are the rules for making and using such objects.
+- The rules of proof, except the rule of contradiction, are the rules for making and using such objects.
 - "$P$ or not $P$" has no proof of this kind that is the same for all $P$, but nobody can refute it either.
-- To show that something has no proof, look for more values than two, such that no rule loses anything.
+- To show that something has no proof of this kind, look for more values than two, such that no rule loses anything and the statement does not get the value $1$.
 - Of a proof one may ask not only whether it convinces, but what one has in one's hand after it.
 :::
 

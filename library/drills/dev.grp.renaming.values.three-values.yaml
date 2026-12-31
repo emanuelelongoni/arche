@@ -1,0 +1,219 @@
+owner: dev.grp.renaming.values.three-values
+piles:
+- name: count-values
+  title: How many values?
+  show: 2
+  place: after the bench with the drawn formulas
+  note: '*Count what leaves the formula alone.* Then divide. Unknowns that do not occur can also change places among themselves, and terms can change places if the signs allow it.'
+  items:
+  - id: dev.grp.renaming.values.three-values/four-formulas
+    marks: {purpose: count-values, capability: apply, about: [grp.renaming.values], needs: [], world: S5, load: 2,
+      belief: 'An unknown that does not occur in a formula has no influence on the number of its values.'}
+    form: numbers
+    question: 'How many values has each of these formulas with rational coefficients in the *five* unknowns $x_1, \dots, x_5$?'
+    rows:
+    - $x_1x_2x_3$
+    - $x_1 + 2x_2$
+    - $x_1x_2x_3 + x_4x_5$
+    - $x_1x_2x_3 + x_4$
+    answer:
+    - 10
+    - 20
+    - 10
+    - 20
+    explanation: 'Three unknowns can be chosen out of five in $10$ ways, and the third formula does not say more than which three are chosen. In the second one chooses first the unknown without a factor, then the one with the factor $2$, in $5 \cdot 4$ ways. In the fourth one chooses $x_4$ among five and then the three among the other four.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/signs-count
+    marks: {purpose: count-values, capability: apply, about: [grp.renaming.values], needs: [], world: S4, load: 2,
+      belief: 'A formula and its negative count as one value.'}
+    form: numbers
+    question: 'How many values has each of these formulas with rational coefficients in the *four* unknowns $x_1, \dots, x_4$?'
+    rows:
+    - $(x_1 - x_2)(x_3 - x_4)$
+    - $(x_1 - x_2)^2(x_3 - x_4)^2$
+    - $(x_1 + x_2)(x_3 + x_4)$
+    - $(x_1 + x_2)(x_3 - x_4)$
+    answer:
+    - 6
+    - 3
+    - 3
+    - 12
+    explanation: 'There are three ways to divide the unknowns into two pairs. The first formula occurs for each of them with both signs, and the signs vanish in the second. In the last formula one must also say which pair is added, and in which order the other is subtracted. This gives $3 \cdot 2 \cdot 2$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/no-exchange
+    marks: {purpose: more-than-exchanges, capability: apply, about: [grp.renaming.values], needs: [], world: S5, load: 3,
+      belief: 'If no exchange leaves a formula alone, nothing except the identity does.'}
+    form: yesno
+    question: 'Each of the ten exchanges of two unknowns changes a formula with rational coefficients in five unknowns. Must the formula have $120$ values?'
+    answer: false
+    explanation: 'The product of all differences is changed by every exchange, and it has only two values. The group that leaves a formula alone can contain products of exchanges without containing a single exchange.'
+    lean: {status: open, scope: To be written.}
+- name: excluded
+  title: Which numbers are excluded?
+  show: 2
+  place: after the note on the two values
+  note: '*Two questions.* Does the number divide $n!$? And is there room to shuffle so few things without forgetting something?'
+  items:
+  - id: dev.grp.renaming.values.three-values/seven-unknowns
+    marks: {purpose: small-index, capability: select, about: [grp.permutations.small-index-in-sn], needs: [], world: S7, load: 2,
+      belief: 'Every divisor of $n!$ is the index of a subgroup.'}
+    form: choice
+    many: true
+    question: 'Which of these numbers are numbers of values of a formula with rational coefficients in seven unknowns?'
+    options:
+    - $2$
+    - $3$
+    - $5$
+    - $6$
+    - $7$
+    answer:
+    - 0
+    - 4
+    notes:
+    - The product of all differences has two values.
+    - It divides $5040$, but it lies between $2$ and $7$.
+    - It divides $5040$, but it lies between $2$ and $7$.
+    - It divides $5040$, but it lies between $2$ and $7$.
+    - The formula $x_1$ has seven values.
+    explanation: 'For $n \ge 5$ there is nothing between $2$ and $n$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/one-even-change
+    marks: {purpose: small-index, capability: apply, about: [grp.permutations.small-index-in-sn], needs: [], world: S6, load: 2,
+      belief: 'From a single change one can only conclude that there are at least two values.'}
+    form: yesno
+    question: 'A formula $f$ in six unknowns is changed by the permutation $(1\,2\,3)$. Is it certain that $f$ has at least six values?'
+    answer: true
+    explanation: 'With one or two values the group that leaves $f$ alone is $S_6$ or $A_6$, and both contain $(1\,2\,3)$. So there are more than two values, and then at least six.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/where-five-enters
+    marks: {purpose: where-five-is-used, capability: recognise, about: [grp.permutations.small-index-in-sn], needs: [], world: S4, load: 3,
+      belief: 'The proof fails for four unknowns because four things can be shuffled in $24$ ways.'}
+    form: fault
+    question: 'Somebody claims that no formula in four unknowns has exactly three values. Which is the first line that does not follow?'
+    options:
+    - 'Suppose that $f$ has exactly three values. Every permutation of the unknowns shuffles them.'
+    - 'To $\sigma\tau$ belongs the product of the two shuffles. So this is a homomorphism from $S_4$ to the group of shuffles of three things.'
+    - 'As $24 > 6$, some $x \ne e$ leaves all three values alone.'
+    - 'So every even permutation leaves all three values alone.'
+    - 'So $f$ has at most two values, one for the even permutations and one for the odd ones.'
+    answer: 3
+    explanation: 'The kernel is a normal subgroup of $S_4$ with more than one element. It need not contain $A_4$: it can be the group $V$ with four elements, and for $x_1x_2 + x_3x_4$ it is.'
+    lean: {status: open, scope: To be written.}
+- name: make-formula
+  title: A formula for a group
+  show: 2
+  place: after the pause on permutations outside the group
+  note: '*From the group to the formula.* Check two things: does every element of the group leave the formula alone, and does nothing else?'
+  items:
+  - id: dev.grp.renaming.values.three-values/only-turns
+    marks: {purpose: formula-for-a-group, capability: select, about: [grp.renaming.values], needs: [], world: S3, load: 2,
+      belief: 'A formula that the elements of $H$ leave alone belongs to $H$.'}
+    form: choice
+    many: true
+    question: 'Which of these formulas with rational coefficients in three unknowns are left alone by exactly $e$, $(1\,2\,3)$ and $(1\,3\,2)$?'
+    options:
+    - $x_1x_2 + x_2x_3 + x_3x_1$
+    - $x_1x_2^2 + x_2x_3^2 + x_3x_1^2$
+    - $(x_1 - x_2)(x_2 - x_3)(x_3 - x_1)$
+    - $x_1 + 2x_2 + 3x_3$
+    answer:
+    - 1
+    - 2
+    notes:
+    - The exchanges leave this alone too.
+    - ''
+    - ''
+    - Nothing except $e$ leaves this alone. The turn $(1\,2\,3)$ makes $x_2 + 2x_3 + 3x_1$ of it.
+    explanation: 'An exchange makes $x_2x_1^2 + x_1x_3^2 + x_3x_2^2$ of the second formula, if it is $(1\,2)$, and this is different. The third is the product of all differences up to the sign, and an exchange changes its sign.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/sum-of-two
+    marks: {purpose: formula-for-a-group, capability: apply, about: [grp.renaming.values], needs: [], world: S4, load: 2,
+      belief: 'Adding the images of any formula under $H$ gives a formula that belongs to $H$.'}
+    form: numbers
+    question: 'Let $H = \lbrace e, (1\,2)(3\,4) \rbrace$ in $S_4$. Take a formula and add its image under $(1\,2)(3\,4)$. How many values has the sum, if one begins with'
+    rows:
+    - $x_1x_2^2x_3^3x_4^4$
+    - $x_1x_3$
+    - $x_1$
+    answer:
+    - 12
+    - 3
+    - 6
+    explanation: 'The first is a single product with four different exponents. Its $24$ images are different products, so the sum shows which two were added. It belongs to $H$ and has $24 : 2$ values. The second sum is $x_1x_3 + x_2x_4$, with three values. The third is $x_1 + x_2$, with six.'
+    lean: {status: open, scope: To be written.}
+- name: divisors
+  title: Which orders occur?
+  show: 2
+  place: after the note on subgroups for every divisor
+  note: '*A divisor is only a candidate.* Let $n \ge 5$. In $S_n$ no index lies strictly between $2$ and $n$, and in $A_n$ none strictly between $1$ and $n$. If the order is odd, look among the even permutations.'
+  items:
+  - id: dev.grp.renaming.values.three-values/orders-in-a5
+    marks: {purpose: orders-of-subgroups, capability: select, about: [grp.permutations.small-index-in-an], needs: [], world: A5, load: 3,
+      belief: 'A subgroup of $S_5$ whose order divides $60$ has a copy in $A_5$.'}
+    form: choice
+    many: true
+    question: 'Which of these numbers are orders of subgroups of $A_5$?'
+    options:
+    - $10$
+    - $12$
+    - $15$
+    - $20$
+    - $30$
+    answer:
+    - 0
+    - 1
+    notes:
+    - A regular pentagon can be turned and reflected in ten ways, and each of these permutes the corners evenly.
+    - The even permutations that leave the fifth point alone.
+    - The index would be $4$.
+    - The index would be $3$. In $S_5$ there are subgroups with $20$ elements, but they contain odd permutations.
+    - The index would be $2$.
+    explanation: 'Every proper subgroup of $A_5$ has at least the index $5$, so at most $12$ elements.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/odd-order
+    marks: {purpose: odd-order-lies-in-an, capability: apply, about: [grp.permutations.small-index-in-an], needs: [], world: S6, load: 3,
+      belief: 'An index in $S_n$ larger than $n$ is never excluded by the theorems on small indices.'}
+    form: choice
+    question: 'A subgroup of $S_6$ with $45$ elements would have the index $16$. What do the two theorems on small indices, for $S_n$ and for $A_n$, say alone about whether there is one?'
+    options:
+    - 'Nothing, because $16 > 6$.'
+    - 'There is none. It would lie in $A_6$, and its index there would be $8$, which the theorem on $A_6$ excludes.'
+    - 'It would lie in $A_6$ with the index $8$, and the theorems do not decide whether it exists.'
+    - 'There is one, because $45$ divides $720$.'
+    answer: 2
+    notes:
+    - One can say a little more.
+    - The theorem on $A_6$ excludes only the indices from $2$ to $5$.
+    - ''
+    - That it divides is necessary, not sufficient.
+    explanation: 'Since $45$ is odd, the subgroup would consist of even permutations. The index $360 : 45 = 8$ is not less than $6$. So the theorems are silent. In fact there is no such subgroup. Its orbits on the six points would have $1$, $3$ or $5$ elements, since these numbers divide $45$. If a point stays, the subgroup lies in a copy of $S_5$, but $45$ does not divide $120$. If none stays, there are two orbits of three points, and at most $6 \cdot 6 = 36$ permutations keep both.'
+    lean: {status: open, scope: To be written.}
+- name: lagrange
+  title: From four roots to three
+  show: 2
+  place: at the end of the part on equations
+  note: '*With numbers.* Put the roots into the three values, and go back from a value to the roots.'
+  items:
+  - id: dev.grp.renaming.values.three-values/three-numbers
+    marks: {purpose: values-at-the-roots, capability: apply, about: [grp.renaming.values], needs: [], world: polynomials, load: 1,
+      belief: 'The three numbers depend on the order in which the roots are written.'}
+    form: numbers
+    question: 'An equation of degree four has the roots $0, 1, 2, 5$. Which three numbers are the values of $\alpha_1\alpha_2 + \alpha_3\alpha_4$, if the roots are put in in all orders? Give them in increasing order.'
+    rows:
+    - the smallest
+    - the middle one
+    - the largest
+    answer:
+    - 2
+    - 5
+    - 10
+    explanation: 'The pairs of $0$ decide: $0 \cdot 5 + 1 \cdot 2 = 2$, $0 \cdot 2 + 1 \cdot 5 = 5$ and $0 \cdot 1 + 2 \cdot 5 = 10$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.values.three-values/can-coincide
+    marks: {purpose: values-at-the-roots, capability: explain, about: [grp.renaming.values], needs: [], world: polynomials, load: 3,
+      belief: 'Different formulas can always give the same number, also for different roots.'}
+    form: yesno
+    question: 'The three formulas are different. But numbers could still make two of them equal. Can $\alpha_1\alpha_2 + \alpha_3\alpha_4 = \alpha_1\alpha_3 + \alpha_2\alpha_4$ hold for four *different* numbers?'
+    answer: false
+    explanation: 'The difference of the two sides is $(\alpha_1 - \alpha_4)(\alpha_2 - \alpha_3)$. It is $0$ only if two of the roots are equal.'
+    lean: {status: open, scope: To be written.}

@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Catching two roots
+  ask: How does one find real factors of $X^4+X+1$ with roots that nobody has seen?
+  say: 'Suppose that there are four roots and put them into two pairs, with the sums $y$ and $-y$. This gives the equation $y^6-4y^2-1=0$ for $y$, which has a real solution. With it one writes down the two factors, and then the roots are no longer needed.'
+- part: Is it allowed?
+  ask: Why may one calculate with the roots of a polynomial before one knows where they lie?
+  say: 'For every nonconstant polynomial over a field there is an extension field, possibly the field itself, over which it falls into factors of degree $1$. Nothing is said about its elements, but they exist.'
+- part: The sum alone is not enough
+  ask: Two roots of a real polynomial may have a real sum and a product that is not real. How does one get the sum and the product all the same?
+  say: 'Ask for mixtures $x_j+x_k+t\,x_jx_k$ with infinitely many integers $t$. If for each $t$ some pair has a complex mixture, then one pair serves two values of $t$, since there are finitely many pairs. The difference gives the product, and then the sum.'
+- part: It gets better
+  ask: A real polynomial has degree $d\ge1$. From its list of $d$ roots, each as often as it occurs, one passes to the $\frac{d(d-1)}2$ pairs of places in the list. What becomes smaller, and why is this enough?
+  say: 'If $d$ is even, the new number contains the factor $2$ one time less. After finitely many steps the degree is odd, and a real polynomial of odd degree has a real root. The new polynomials are real: every automorphism over $\mathbb{R}$ of the splitting field of $(X^2+1)f$ permutes the pairs, so it fixes the coefficients. As the characteristic is $0$, only real numbers are fixed by all automorphisms of this splitting field.'
+- part: Complex coefficients
+  ask: Let $p$ be a nonconstant polynomial with complex coefficients. How does the theorem on real polynomials give it a root?
+  say: 'Multiply by the polynomial $\bar p$ with the conjugate coefficients. The product is real and has a complex root $z$. Then $z$ or $\bar z$ is a root of $p$.'
+- part: Why not for the rational numbers?
+  ask: Which two facts about the real numbers does the proof need? What is true for the rational numbers instead?
+  say: 'Real polynomials of odd degree have a real root, and positive real numbers have real square roots. Both are false for rational numbers. No extension of $\mathbb{Q}$ of finite degree contains a root of every nonconstant rational polynomial, since $X^n-2$ is irreducible for every $n\ge1$.'

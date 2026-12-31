@@ -63,7 +63,7 @@ The same cuts show the converse. Let a word have the numbers that the theorem de
 
 ::drills open
 
-A small consequence: *no term is the beginning of another one.* For at the end of the first no place is open, and in a longer term there would still be an open place before the next symbol. This is why the machine needs no key "$=$". Telephone numbers must obey the same rule, or one call would begin while you are still dialling another number. In $2 + 3$ it does not hold. Already $2$ is a formula, and one never knows whether more will come.
+A small consequence: *no term is the beginning of another one.* For at the end of the first no place is open, and in a longer term there would still be an open place before the next symbol. This is why the machine needs no key "$=$". Telephone numbers need the same rule if a call is to begin at the last digit. Where they do not obey it, the exchange has to wait a little, to see whether another digit comes. In $2 + 3$ it does not hold. Already $2$ is a formula, and one never knows whether more will come.
 
 ## One value
 

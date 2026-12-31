@@ -30,7 +30,7 @@ Does a field of degree $n$ over a smaller one always have $n$ such good choices?
 
 ## A tree of choices
 
-A good choice is an [embedding][^embedding]: a map $\tau$ from the field into $\mathbb{C}$ that respects sums and products and sends $1$ to $1$. For it keeps every such equation true. To count the embeddings of $\mathbb{Q}(\sqrt2,\sqrt3)$, let us make them in two steps.
+A good choice is an [embedding][^embedding]: a map $\tau$ from the field into $\mathbb{C}$ that respects sums and products and sends $1$ to $1$. For an embedding keeps every such equation true. And a choice that keeps them all true gives an embedding: each element of the field is made from the roots and rational numbers by adding and multiplying, and two ways to make the same element have the same image. To count the embeddings of $\mathbb{Q}(\sqrt2,\sqrt3)$, let us make them in two steps.
 
 [^embedding]: Since $\tau(1)=1$, the map fixes every rational number. If $a$ is algebraic over $K$ and $K$ has been placed, then to place $K(a)$ is to choose a root of the minimal polynomial of $a$, after its coefficients have been carried along. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
@@ -90,7 +90,7 @@ There is one root, $p$ times. So the extension $K(b)/K$ has degree $p$, and it h
 [^minimal]: A factor over $K$ of degree $k$ would be $(X-b)^k$, up to a constant, so $b^k$ would lie in $K$. For $0<k<p$ there are integers $u,v$ with $uk+vp=1$, and $b=(b^k)^u(b^p)^v$ would lie in $K$. [The whole argument](/atom/fld.embeddings.false-count.witness)
 
 [^line]: ![line]
-  For $p=5$. On the left the tree for five different fifth roots, as over the rational numbers. On the right the five branches are one, and the rings count how often the root is taken.
+  For $p=5$. On the left the tree for five different fifth roots, as over the rational numbers. On the right the five branches are one. The dot and its four rings count how often the root is taken.
 
 :::atom fld.embeddings.separable | Separable
 An element $a$ of an extension of $K$ is *separable* over $K$ if it is algebraic over $K$ and its minimal polynomial over $K$ has no multiple root in any extension of $K$, that is, no $b$ such that $(X-b)^2$ divides it. An extension is separable if all its elements are.
@@ -177,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To count maps out of something that is generated step by step, count the choices at each step.
 - When a count is smaller than its bound, ask whether the target is too small or whether choices have fallen together.
 - If the full number is reached, it is reached at every step. So one count says something about every element.
-- To understand an element, look at all its values together. How many there are is its degree.
+- To understand an element, look at all its values together. If the number of embeddings is full, the number of different values is the degree of the element.
 - What holds in $\mathbb{C}$ need not hold where $1+1+\dots+1=0$.
 :::
 

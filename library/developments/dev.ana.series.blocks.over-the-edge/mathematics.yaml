@@ -110,18 +110,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: The pause on n/(n+1)
-  claim: >
-    For a_n = 1/n every ratio a_(n+1)/a_n = n/(n+1) is less than 1, but for every q < 1 there is an N with a_(n+1)/a_n >
-    q for all n >= N.
+  claim: >-
+    For a_n = 1/n every ratio a_(n+1)/a_n = n/(n+1) is less than 1, but for every q < 1 there is an N with a_(n+1)/a_n > q for all n >= N. The same holds
+    for b_n = 1/n^2: every ratio b_(n+1)/b_n = (n/(n+1))^2 is less than 1, and for every q < 1 there is an N with b_(n+1)/b_n > q for all n >= N, although
+    the sum of all 1/n^2 has a value.
   lean:
     path: lean/Arche/Developments/OverTheEdge/Claim7.lean
     declaration: Arche.Developments.OverTheEdge.Claim7.certificate
-    scope: All parts of the claim, for every real q < 1. That the sum of all 1/n has no value is not part of it.
+    scope: All parts of the claim, for n >= 1 and every real q < 1. That the sum of all 1/n^2 has a value is taken from Mathlib, not from the blocks of
+      the text. That the sum of all 1/n has no value is not part of it.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Exercise 'Slower still'

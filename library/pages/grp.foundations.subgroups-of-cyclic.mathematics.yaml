@@ -1,0 +1,98 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: stars
+  place: the opening
+  claim: With 6 points, steps of 2 return after 3 steps and steps of 3 after 2. Steps of 2 with 5 points, 3 with 7 points
+    and 3 with 8 points reach all points.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.stars
+    scope: The whole claim. Also proved is that steps of 2 and of 3 with 6 points miss a point, and that in the other three
+      cases one is back for the first time after 5, 7 and 8 strokes. The points are numbered from 0, and turns of n are
+      dropped; that this describes the drawing is left to judgement.
+- id: table
+  place: the table
+  claim: 'In ℤ/12 the multiples of k are: everything for k = 1, 5, 7, 11; the even residues for 2 and 10; {0, 3, 6, 9} for
+    3 and 9; {0, 4, 8} for 4 and 8; {0, 6} for 6; {0} for 12.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.table
+    scope: The whole claim, with the number of points in each line. Also proved is that whole multiples and the points reached
+      after 0, 1, 2, … strokes are the same.
+- id: replace
+  place: How one uses it
+  claim: If g has order n ≥ 1 and d = gcd(n, k), then the powers of g^k are the powers of g^d, and there are n/d of them.
+    So g^k generates the same subgroup as g exactly when gcd(n, k) = 1. If c is a positive divisor of n, the powers of g^c
+    are n/c in number.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.replace
+    scope: The whole claim for every element of finite order in every group, and every integer k. In the last sentence d
+      is any positive divisor of n.
+- id: smallest-step
+  place: first proof
+  claim: Let G consist of the powers of g, H a subgroup and m the least positive integer with g^m in H. Then H consists
+    of the powers of g^m. If g has order n, m divides n and H has n/m elements. If H is not {e}, there is such an m also
+    when G is infinite.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.smallest_step
+    scope: The whole claim for every group, finite or infinite, that consists of the powers of one element. Also proved
+      is that there is such an m for every H, {e} included, if g has finite order.
+- id: exponents
+  place: second proof
+  claim: For a subgroup H of G the set E of all integers k with g^k in H is a subgroup of ℤ. If g has order n and G consists
+    of its powers, then H ↦ E is a bijection from the subgroups of G to the subgroups of ℤ that contain n, and these are
+    the mℤ with m a positive divisor of n.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.exponents
+    scope: The whole claim; the first sentence holds for every element of every group. Also proved is that different positive
+      divisors m of n give different subgroups mℤ.
+- id: solutions
+  place: third proof
+  claim: In a cyclic group with n elements, for each positive divisor d of n exactly d elements satisfy x^d = e, and the
+    only subgroup with d elements is the set of these.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.solutions
+    scope: The whole claim for every finite cyclic group, and that there is a subgroup with d elements for each positive
+      divisor d.
+- id: six-alone
+  place: first problem
+  claim: For n ≥ 5 there is a k with 2 ≤ k ≤ n − 2 and gcd(k, n) = 1 exactly when n ≠ 6. For odd n one may take 2, and for
+    n = 4m or n = 4m + 2 with m ≥ 2 one may take 2m − 1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.six_alone
+    scope: The whole claim. For odd n ≥ 5, and for n = 4m and n = 4m + 2 with m ≥ 2, the numbers named are shown to lie
+      between 2 and n − 2 and to be prime to n. That such a k gives a star in one stroke is left to judgement.
+- id: sort-the-elements
+  place: second problem
+  claim: In a cyclic group with n elements exactly φ(d) elements generate the subgroup with d elements, for each positive
+    divisor d of n, and n is the sum of φ(d) over the divisors d.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.sort_the_elements
+    scope: The whole claim for every finite cyclic group, and that there is exactly one subgroup with d elements. φ(d) is
+      the number of k with 1 ≤ k ≤ d that are prime to d.
+- id: neighbours
+  place: the neighbours
+  claim: A finite group is cyclic exactly when for each d ≥ 1 at most d elements satisfy x^d = e, and exactly when no two
+    different subgroups have the same number of elements. ℤ/2 × ℤ/2 has exactly three subgroups with two elements. The even
+    numbers and the multiples of 3 are different infinite subgroups of ℤ. Every subgroup of the permutations of three things
+    except the whole group is cyclic, and the whole group is not. In a cyclic group with n elements the subgroup with c
+    elements lies in the one with d elements exactly when c divides d.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/SubgroupsOfCyclic.lean
+    declaration: Arche.Drills.Claims.SubgroupsOfCyclic.neighbours
+    scope: The whole claim. The two criteria are proved for every finite group, and the last sentence for every finite cyclic
+      group.

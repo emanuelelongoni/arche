@@ -1,0 +1,185 @@
+owner: dev.geo.curves.knots.two-full-turns
+piles:
+- name: angles
+  title: Outer angles in space
+  show: 2
+  note: '*Take the angle between the directions* before and after the corner.'
+  items:
+  - id: dev.geo.curves.knots.two-full-turns/angles-cube
+    marks: {purpose: add-outer-angles, capability: apply, about: [geo.roads.summits], needs: [], world: a way on a cube, load: 1}
+    form: numbers
+    question: A closed way goes along the edges of a cube through the corners $(0,0,0)$, $(1,0,0)$, $(1,1,0)$, $(1,1,1)$, $(0,1,1)$, $(0,0,1)$ and back.
+      How large is the sum of the outer angles in degrees? How many full turns are this?
+    rows:
+    - the sum in degrees
+    - full turns
+    answer:
+    - 540
+    - 1.5
+    explanation: 'There are six corners, and at each one the way turns by a right angle. So $K = 540^\circ$. In the plane a hexagon without crossings that
+      bends to one side only has $360^\circ$. Here nothing can be taken back, because sizes are added. The way is not knotted: $540^\circ$ is less than
+      $720^\circ$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.knots.two-full-turns/angles-inner
+    marks: {purpose: avoid-the-inner-angle, capability: recognise, about: [geo.roads.summits], needs: [], world: a sharp corner, load: 1}
+    form: choice
+    question: At a corner of a way the two sides form an angle of $30^\circ$ with each other, like the hands of a clock at one o'clock. How large is the
+      outer angle?
+    options:
+    - $150^\circ$
+    - $30^\circ$
+    - $60^\circ$
+    - $330^\circ$
+    notes:
+    - ''
+    - This is the angle between the sides, and not between the directions of the walk.
+    - For this the sides would form $120^\circ$.
+    - The outer angle never exceeds $180^\circ$.
+    answer: 0
+    explanation: 'Who arrives and turns back almost completely turns by a lot. The outer angle is $180^\circ - 30^\circ$. For a straight way through the
+      corner it is $0^\circ$. The two angles are easily confused, because in drawings one sees the angle between the sides. For the sum $K$ one asks: by
+      how much do I turn?'
+    lean:
+      status: open
+      scope: To be written.
+- name: shadow
+  title: A corner and its shadow
+  show: 2
+  note: '*The share of the directions is the angle over $180^\circ$.*'
+  items:
+  - id: dev.geo.curves.knots.two-full-turns/shadow-share
+    marks: {purpose: use-the-share, capability: apply, about: [geo.roads.summits.proof], needs: [], world: one corner, load: 1}
+    form: numbers
+    question: A corner has the outer angle $72^\circ$. For which share of all directions is it a summit or a valley? For which share is it a summit?
+    rows:
+    - summit or valley
+    - summit
+    answer:
+    - 0.4
+    - 0.2
+    explanation: The share is $\frac{72}{180} = \frac25$. If one holds the way upside down, a summit becomes a valley. So both occur equally often, and
+      the share of the summits is $\frac15$. It is $\frac\alpha{360^\circ}$, and so the number of summits has the mean $\frac K{360^\circ}$. A sharp corner
+      is a summit more often than a gentle one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.knots.two-full-turns/shadow-plane
+    marks: {purpose: know-the-shadow, capability: explain, about: [geo.roads.summits], needs: [], world: a shadow in a plane, load: 2}
+    form: choice
+    question: Why does one use the shadow on a line and not the one in a plane?
+    options:
+    - On a line each corner turns by $0^\circ$ or $180^\circ$, so one only has to count.
+    - A shadow in a plane always has smaller angles
+    - A shadow in a plane can have crossings, and then the angles do not exist
+    - A line shows the true angles
+    notes:
+    - ''
+    - They can be larger, too. If one arrives in the direction $u$, leaves at a right angle in the direction $v$ and looks along $u + v$, the shadow turns by $180^\circ$.
+    - Outer angles exist with crossings, too.
+    - It shows only $0^\circ$ or $180^\circ$. What always gives the true angle is the mean over all directions.
+    answer: 0
+    explanation: 'The mean over all plane shadows would also give the right angle. For choose a plane by chance and in it a line by chance, all directions equally likely. Then the line has a chance direction in space. The shadow of the plane shadow on this line is the shadow on the line itself. In each plane the mean over its lines is the angle of the plane shadow, by the same count with two sectors, and the mean over all lines in space is the true angle. But one would have to add up complicated angles. On the line nothing
+      is left but a yes or no. This is a pattern worth remembering: replace a quantity by the mean of the simplest possible question, and answer the question
+      for all cases at once.'
+    lean:
+      status: open
+      scope: To be written.
+- name: summits
+  title: Counting
+  show: 2
+  note: '*Summits and valleys alternate.*'
+  items:
+  - id: dev.geo.curves.knots.two-full-turns/summits-mean
+    marks: {purpose: use-the-mean, capability: apply, about: [geo.roads.summits], needs: [], world: a polygon with the sum 900°, load: 1}
+    form: numbers
+    question: The outer angles of a closed polygon add up to $900^\circ$. How large is the mean number of summits? And the mean number of summits and valleys
+      together?
+    rows:
+    - summits
+    - together
+    answer:
+    - 2.5
+    - 5
+    explanation: $\frac{900}{360} = 2.5$ summits in the mean, and as many valleys. No single position has $2.5$ summits, of course. So there are positions
+      with at most $2$ and positions with at least $3$. The theorem speaks about all positions together, and a single one tells only a little about $K$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.knots.two-full-turns/summits-least
+    marks: {purpose: turn-the-mean-round, capability: recognise, about: [geo.roads.summits], needs: [], world: a polygon with one summit always, load: 2}
+    form: yesno
+    question: A closed polygon has exactly one summit in every position without a level side. Is the sum of its outer angles exactly $360^\circ$?
+    answer: true
+    explanation: The mean of the number of summits is then $1$, and $K$ is $360^\circ$ times this mean. Polygons in a plane without crossings that bend
+      to one side only are of this kind. So one can recognise the least possible sum without measuring any angle, by turning the polygon in the hand and
+      looking.
+    lean:
+      status: open
+      scope: To be written.
+- name: knots
+  title: Knotted or not?
+  show: 2
+  note: '*Little bending excludes a knot. Much bending does not prove one.*'
+  items:
+  - id: dev.geo.curves.knots.two-full-turns/knots-what
+    marks: {purpose: read-the-bound, capability: recognise, about: [geo.roads.knot], needs: [], world: four sums, load: 1, belief: A large total curvature
+        proves that a polygon is knotted}
+    form: choice
+    question: For a closed polygon without crossings one finds $K = 800^\circ$. What does the theorem of Fáry and Milnor alone tell about it?
+    options:
+    - Nothing about whether it is knotted
+    - It is knotted, because $800^\circ > 720^\circ$
+    - It is not knotted, because the bound is not reached
+    - It has two summits in every position
+    notes:
+    - ''
+    - The plus sign has even $1080^\circ$ and is not knotted.
+    - The bound is passed, so the theorem says nothing.
+    - The mean is $\frac{800}{360} \approx 2.2$, so in some positions there are at least three.
+    answer: 0
+    explanation: 'The theorem says: knotted implies $K \ge 720^\circ$. It excludes knots below the bound and is silent above it. The converse is tempting,
+      because a knot looks like much bending. But a ring that is crumpled in a plane bends as much as one likes. One needs other means to prove that something
+      is a knot, such as colours.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.knots.two-full-turns/knots-levels
+    marks: {purpose: untangle-by-levels, capability: reconstruct, about: [geo.roads.knot.proof], needs: [], world: two arms, load: 2}
+    form: choice
+    question: Two arms of a polygon without crossings rise strictly from the lowest corner to the highest one and wind around each other twenty times. Why can one untwist them, although
+      a real rope would be hard to untangle?
+    options:
+    - Each level strictly between the ends holds just two points, and each level may be shifted and turned by itself.
+    - Because twenty is an even number
+    - Because the arms may pass through each other
+    - Because one may pull the arms tight
+    notes:
+    - ''
+    - The number of windings does not matter.
+    - They may not. On each level the two points stay different all the time.
+    - One may pull, but this alone does not untwist them. And no piece may vanish in a point.
+    answer: 0
+    explanation: On a level between the ends there are two different points. A shift of the level brings their middle to a fixed upright line, and then a turn brings them into a fixed upright plane. At the ends the two arms meet. Neighbouring levels are turned by almost the
+      same angle, so nothing tears. Three or more points on a level need not lie on one line, and then no turn brings them all into one upright plane. This is why one summit is so much better than two.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.knots.two-full-turns/knots-corners
+    marks: {purpose: count-corners, capability: apply, about: [x.geo.roads.four-sides], needs: [], world: polygons with few corners, load: 2}
+    form: numbers
+    question: A closed polygon with $n$ corners has at most $\lfloor\frac n2\rfloor$ summits in any position. Which upper bound for $K$ does this give for $n = 7$,
+      in full turns? What is the least $n$ for which this bound allows more than two full turns?
+    rows:
+    - for $n = 7$
+    - the least $n$
+    answer:
+    - 3
+    - 6
+    explanation: Two neighbours cannot both be summits, so among $7$ corners there are at most $3$. The mean is at most $3$, too, and $K \le 3 \cdot 360^\circ$. (With crossings this is reached. Go to every third corner of a regular polygon with seven corners.)
+      For $n = 5$ the bound is $2$ and for $n = 6$ it is $3$. The knotted polygon on this page has six corners, and its sum is only a little above two full
+      turns.
+    lean:
+      status: open
+      scope: To be written.

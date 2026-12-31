@@ -169,7 +169,7 @@ $f'''$ is constant, so its two values cancel. The fourth derivative is $0$, so t
 
 For $x, x^2, x^3, \dots$ nothing is left over once one has made enough corrections. So the formula contains [the formulas for all sums of powers][^powers], with one list of numbers for all of them. For other functions it is a tool for calculating, but one with a trap. For functions like $\frac1x$ the corrections get smaller at first, but not for ever: the derivatives grow like factorials, and in the end they win. One stops where the corrections are small, and [bounds the rest][^gamma].
 
-[^powers]: [Bernoulli numbers and sums of powers](/atom/ana.gamma.bernoulli). Jacob Bernoulli wrote that with them he had added the tenth powers of the first thousand numbers in less than half of a quarter of an hour.
+[^powers]: [Bernoulli numbers and sums of powers](/atom/ana.gamma.bernoulli). Jacob Bernoulli [wrote](https://archive.org/details/jacobibernoulli00bern) that with them he had added the tenth powers of the first thousand numbers in less than half of a quarter of an hour.
 
 [^gamma]: With $f(x) = \frac1x$ the first ten terms of $1 + \frac12 + \frac13 + \cdots$ are enough for [five digits of Euler's constant](/atom/ana.gamma.eg-euler-constant), the limit of $1 + \frac12 + \cdots + \frac1n - \ln n$.
 
@@ -211,3 +211,5 @@ All terms with $k > 10$ together are
 $$\frac1{10} - \frac1{200} + \frac1{6000} + (\text{the correction with } f''' \text{ and the rest}).$$
 The correction with $f'''$ is $-\frac1{720} \cdot \frac{24}{10^5}$. In the rest $-\int b_4f''''$ the number $-\frac1{720}$ gives $+\frac1{720}\int_{10}^\infty f'''' = \frac1{720} \cdot \frac{24}{10^5}$. The two cancel. What remains is $-\int\frac{u^2(1 - u)^2}{24}f''''(x)\,dx$, where $u$ is the part of $x$ after the point. Since $f'''' > 0$ and $0 \le u(1 - u) \le \frac14$, this lies between $-\frac1{384} \cdot \frac{24}{10^5}$ and $0$, and this is less than one millionth. So the sum lies between $1.549767 + 0.095166 - 0.000001 = 1.644932$ and $1.549768 + 0.095167 = 1.644935$. The digits are $1.64493$. (The sum is $\frac{\pi^2}6$. That is another story.)
 :::
+
+The number under the root can also be seen at once, as the area under a bell. This needs another idea: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

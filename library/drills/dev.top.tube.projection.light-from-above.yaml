@@ -1,0 +1,307 @@
+owner: dev.top.tube.projection.light-from-above
+piles:
+- name: good-parameters
+  title: Which parameters are good?
+  show: 2
+  place: after the first attempt with sequences
+  note: '*Follow a solution to the limit.* Let the good parameters tend to a limit and watch what the solutions do. For a
+    closed condition in the plane nothing can go wrong if they stay in a bounded interval, because a subsequence then tends
+    to a solution at the limit. If they run away, look closer.'
+  items:
+  - id: dev.top.tube.projection.light-from-above/closed-shadows
+    marks:
+      purpose: find-good-parameters
+      capability: apply
+      about:
+      - top.tube.projection
+      needs: []
+      world: real line
+      load: 2
+      belief: Without a compact unknown the shadow is never closed.
+    form: choice
+    many: true
+    question: The unknown $x$ may be any real number. For which equations do the good parameters $a$ form a closed set of
+      real numbers?
+    options:
+    - $x^2 = a$
+    - $a x^2 = 1$
+    - $a x^2 + x + 1 = 0$
+    - $\sin x = a$
+    - $2^x = a$
+    notes:
+    - ''
+    - Which $a$ are good? Is $0$ a limit of them?
+    - ''
+    - ''
+    - How small can $2^x$ become?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The good parameters are $a \ge 0$, $a > 0$, $a \le \frac14$, $-1 \le a \le 1$, and $a > 0$. For the third
+      equation let first $a \ne 0$. Then it is quadratic and has a real solution exactly if $1 - 4a \ge 0$. For $a = 0$ it
+      says $x + 1 = 0$ and has the solution $-1$. In three cases the set is closed though the unknown is not bounded. So a
+      compact unknown is enough, but for a single condition it is not necessary.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/cut-off
+    marks:
+      purpose: find-good-parameters
+      capability: apply
+      about:
+      - top.tube.projection
+      needs: []
+      world: real line
+      load: 2
+      belief: Good parameters end where nothing is allowed any more.
+    form: numbers
+    question: Now only $x$ with $-2 \le x \le 2$ are allowed. Find the end of the set of good parameters.
+    rows:
+    - the smallest $a > 0$ that is good for $a x = 1$
+    - the smallest $a$ that is good for $a x^2 = 1$
+    - the largest $a$ that is good for $x^2 = a$
+    - the largest $a$ that is good for $a x^2 + x + 1 = 0$
+    answer:
+    - 1/2
+    - 1/4
+    - '4'
+    - 1/4
+    explanation: In the first three the end of the allowed interval gives the end of the shadow. In the last one $x = 0$ is
+      no solution, and $a = -\frac{1 + x}{x^2}$. With $y = \frac1x$ this is $-y - y^2 = \frac14 - (y + \frac12)^2$. So $a$
+      is never greater than $\frac14$, and it is $\frac14$ for $y = -\frac12$, that is, at $x = -2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/open-ends
+    marks:
+      purpose: find-good-parameters
+      capability: recognise
+      about:
+      - top.tube.projection
+      - top.finite.eg-runaway
+      needs: []
+      world: real line
+      load: 1
+      belief: A bounded unknown cannot run away.
+    form: yesno
+    question: Allow for $ax = 1$ only the numbers $x$ with $-10 < x < 10$. Do the good parameters form a closed set?
+    answer: false
+    explanation: They are the $a$ with $|a| > \frac1{10}$. While $a$ falls to $\frac1{10}$, the solution tends to $10$, and
+      this is missing. It is not enough that the unknown is bounded. It also must not have a hole into which solutions can
+      fall.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/runaway-always
+    marks:
+      purpose: find-good-parameters
+      capability: explain
+      about:
+      - top.tube.projection
+      needs: []
+      world: real line
+      load: 2
+      belief: Solutions that are lost may have stayed near by.
+    form: yesno
+    question: Good parameters $a_1, a_2, \dots$ of a closed condition in the plane tend to a number $a$ that is *not* good.
+      Let $x_n$ be a solution for the parameter $a_n$. Must $|x_n|$ tend to infinity?
+    answer: true
+    explanation: If infinitely many of them stayed in one interval $[-R, R]$, a subsequence would tend to some $x$, and $(a,
+      x)$ would belong to the closed condition. So for every $R$ only finitely many lie in $[-R, R]$.
+    lean:
+      status: open
+      scope: To be written.
+- name: tubes
+  title: For all of them at once
+  show: 2
+  place: after the pause on the polynomial
+  note: '*How much room is there above?* At each point of the line over the parameter there is some room to both sides. A
+    tube needs one positive width that is not greater than any of these rooms. If the unknown is compact, there always is
+    one.'
+  items:
+  - id: dev.top.tube.projection.light-from-above/widest-tube
+    marks:
+      purpose: find-a-tube
+      capability: apply
+      about:
+      - top.family.tube
+      needs: []
+      world: plane
+      load: 1
+      belief: A tube is as wide as the room in the middle.
+    form: numbers
+    question: Let $O$ be the set of all pairs $(a, x)$ with $|a| \, (1 + x^2) < 1$. The unknown ranges over an interval. Which
+      is the largest $w$ such that $O$ contains all $(a, x)$ with $|a| < w$ and $x$ in the interval?
+    rows:
+    - $[-3, 3]$
+    - $[-1, 2]$
+    - $[0, \frac12]$
+    answer:
+    - 1/10
+    - 1/5
+    - 4/5
+    explanation: At the height $x$ there is room for $\frac1{1 + x^2}$. The smallest room is at the point farthest from $0$.
+      There it is $\frac1{1 + 9}$, $\frac1{1 + 4}$ and $\frac1{1 + \frac14}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/some-and-all
+    marks:
+      purpose: some-or-all
+      capability: recognise
+      about:
+      - top.family.tube
+      - top.tube.projection
+      needs: []
+      world: real line
+      load: 3
+      belief: A strict inequality survives every small change.
+    form: choice
+    many: true
+    question: Let $f(a, x)$ be continuous for all real $a$ and $x$. Which sets of parameters are open for every such $f$?
+    options:
+    - all $a$ with $f(a, x) > 0$ for some real $x$
+    - all $a$ with $f(a, x) > 0$ for all real $x$
+    - all $a$ with $f(a, x) > 0$ for all $x$ in $[0, 1]$
+    - all $a$ with $f(a, x) > 0$ for all $x$ with $0 < x < 1$
+    - all $a$ with $f(a, x) \ne 0$ for all $x$ in $[0, 1]$
+    notes:
+    - ''
+    - Try $f(a, x) = 1 - a x$ near $a = 0$.
+    - ''
+    - Try $f(a, x) = a + x$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The first is a union of open sets. The third is the tube lemma, and so is the last, for $f \ne 0$ is an open
+      condition too. For $f(a, x) = 1 - ax$ only $a = 0$ is good in the second. For $f(a, x) = a + x$ on the numbers between
+      $0$ and $1$ the good $a$ are those with $a \ge 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/closed-for-all
+    marks:
+      purpose: some-or-all
+      capability: explain
+      about:
+      - top.tube.projection
+      needs: []
+      world: any space
+      load: 1
+      belief: Whenever infinitely many conditions occur, one needs compactness.
+    form: yesno
+    question: Let $C$ be a closed set of pairs $(a, x)$, where $x$ ranges over a space that is *not* compact. Do the $a$ for
+      which $(a, x) \in C$ holds for all $x$ form a closed set?
+    answer: true
+    explanation: For each single $x$ the good $a$ form a closed set. The parameters that are good for all $x$ form the intersection
+      of these sets. Intersections of closed sets are closed, however many there are. No compactness is needed.
+    lean:
+      status: open
+      scope: To be written.
+- name: common-points
+  title: A common point
+  show: 2
+  place: after the pause on the hyperbola
+  note: '*Finitely many first.* Check that any finitely many of the sets have a common point. Then ask two things: are all
+    sets closed, and is one of them, or the space, compact?'
+  items:
+  - id: dev.top.tube.projection.light-from-above/which-families
+    marks:
+      purpose: find-common-point
+      capability: recognise
+      about:
+      - top.tube.fip
+      needs: []
+      world: real line
+      load: 2
+      belief: Nested nonempty sets always have a common point.
+    form: choice
+    many: true
+    question: Which families have a common point of all their sets?
+    options:
+    - the sets of all real $x \ge n$, for $n = 1, 2, 3, \dots$
+    - the intervals $[0, \frac1n]$, for $n = 1, 2, 3, \dots$
+    - the intervals of all $x$ with $0 < x < \frac1n$, for $n = 1, 2, 3, \dots$
+    - the sets of all $x \in [0, 1]$ with $|\sin (n x)| \le \frac12$, for $n = 1, 2, 3, \dots$
+    - the sets of all fractions $x$ with $2 - \frac1n \le x^2 \le 2$ and $x > 0$, for $n = 1, 2, 3, \dots$
+    notes:
+    - Is there a number greater than all $n$?
+    - ''
+    - Are these sets closed?
+    - ''
+    - Is the space of fractions compact?
+    answer:
+    - 1
+    - 3
+    explanation: The second family has the common point $0$, and so has the fourth, since $\sin 0 = 0$. In the first no number
+      is greater than all $n$. In the third a number $x > 0$ is not in the set for $n > \frac1x$, and the other numbers are
+      in no set. In the last a common point would have $x^2 = 2$, and there is no such fraction.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/one-compact-set
+    marks:
+      purpose: find-common-point
+      capability: apply
+      about:
+      - top.tube.fip
+      needs: []
+      world: real line
+      load: 1
+      belief: All sets of the family have to be bounded.
+    form: yesno
+    question: Some closed subsets of the line are given, and any finitely many of them have a common point. One of them is
+      $[0, 5]$. Must all have a common point?
+    answer: true
+    explanation: Intersect each set with $[0, 5]$. These are closed subsets of a compact space, and any finitely many of them
+      have a common point, for one only has to add $[0, 5]$ to the finitely many sets. So all of them have a common point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/diagonal-shadow
+    marks:
+      purpose: build-parameters
+      capability: explain
+      about:
+      - top.compact.closed-projection
+      needs: []
+      world: any space
+      load: 3
+      belief: The construction gives only one of the common points.
+    form: yesno
+    question: Let $P$ be the space of the points $z$ of $X$ and of $\infty$, built from the family $\mathcal F$. Does *every*
+      common point $x$ of all sets of $\mathcal F$ appear above $\infty$ in the smallest closed set that contains all $(z,
+      z)$?
+    answer: true
+    explanation: Let $W \times V$ be an open rectangle around $(\infty, x)$. Then $W$ contains some $F_1 \cap \dots \cap F_k$,
+      and $x$ lies in it. So $(x, x)$ lies in the rectangle. Hence above $\infty$ stand exactly the common points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.tube.projection.light-from-above/two-lines
+    marks:
+      purpose: find-common-point
+      capability: reconstruct
+      about:
+      - top.tube.fip
+      needs: []
+      world: any space
+      load: 2
+      belief: A decreasing sequence of closed sets has a common point.
+    form: fault
+    question: Someone proves that in a compact space $X$ closed sets $F_1 \supseteq F_2 \supseteq F_3 \supseteq \dots$ have
+      a common point. Which is the first line that does not follow?
+    lines:
+    - Suppose that there is no common point. Then the complements of the sets $F_n$ cover $X$.
+    - The complements are open, so finitely many of them cover $X$.
+    - The complements increase with $n$. So one of them, the complement of some $F_m$, is all of $X$.
+    - So $F_m$ is empty, and this is a contradiction.
+    answer: 3
+    explanation: The proof is right up to the last line. That $F_m$ is empty contradicts nothing, for nobody has said that
+      the sets are not empty. With this assumption the theorem is true. Without it, take all $F_n$ empty.
+    lean:
+      status: open
+      scope: To be written.

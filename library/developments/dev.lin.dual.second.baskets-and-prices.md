@@ -210,7 +210,7 @@ Let $X$ be a finite set, not empty, and let $A$ be the space of all functions fr
 
 (a) Show that $e_x$ respects products and sends the constant function $1$ to $1$.
 
-(b) If $X$ has at least two points, not every functional on $A$ is an $e_x$. Show that the functionals that respect products and send the constant function $1$ to $1$ are exactly the $e_x$.
+(b) Not every functional on $A$ is an $e_x$: the functional $0$ is none, since $e_x$ has the value $1$ at the constant function $1$. Show that the functionals that respect products and send the constant function $1$ to $1$ are exactly the $e_x$.
 
 (c) What does this tell you: can the set $X$ be found again from $A$, with the sums, multiples and products of functions?
 +++ hint

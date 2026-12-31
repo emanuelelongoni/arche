@@ -1,0 +1,52 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: find-a-group
+  title: Find a group between two bounds
+  question: |-
+    Make up an irreducible polynomial of degree four or five with whole coefficients that is not in the readings, and find its group. Do not calculate the roots, except to check at the end.
+
+    1. Show that it is irreducible.
+    2. Bound the group from below with primes. Write down which prime shows which cycles.
+    3. Bound it from above with an expression that the group keeps, or say why no bound is needed.
+    4. Now change one coefficient so that the group becomes smaller. How did you look for it?
+  good:
+    - "The two bounds meet, and each of them has a proof."
+    - "The primes that must be left out are named, with the reason."
+    - "In the last part you say what you tried before it worked."
+  note: |-
+    For the last part it helps to begin with the condition. For degree four, ask for a rational root of the cubic resolvent, or for a square as the discriminant.
+  why: |-
+    *Almost every equation has the largest group.* One learns to value the others when one has to search for them.
+- id: your-own-question
+  title: A question of your own
+  question: |-
+    Choose a group $H$ of permutations of four or five letters that is not the group of the even permutations. Find an expression that $H$ keeps and no other permutation does.
+
+    1. How many values has it under all permutations? Can you find a simpler expression with the same property?
+    2. Calculate the polynomial of the values for one family of equations, for example $x^4+qx+s$.
+    3. For which equations of the family does the question fail, because two values are equal?
+    4. Use it for one equation, and say what the answer means.
+  good:
+    - "You can prove that no other permutation keeps the expression."
+    - "The polynomial of the values is checked with numbers for one equation."
+    - "You distinguish the expression from its value in every sentence."
+  note: |-
+    The powers of the cycle $1\to2\to3\to4\to1$ are a rewarding choice. The six values come in pairs, and the pairing with the opposite corners is always present in the background.
+  why: |-
+    *A good question has few answers and does not mislead.* The three pairings of four things are such a stroke of luck. You see it best when you try another question.
+- id: teach
+  title: Explain what a symmetry of an equation is
+  question: |-
+    Explain to somebody who knows complex numbers, but neither groups nor fields, what the group of $x^3-2$ and that of $x^3-7x+7$ are, and why they are different.
+
+    1. Begin with a true relation between the roots, and let the other person find more of them.
+    2. Say what it means to permute the roots, and let them test which permutations keep the relations.
+    3. Show the discriminant as the number that tells the two equations apart.
+    4. End with one sentence that says what is *not* known about the roots.
+  good:
+    - "The words \"group\" and \"field\" do not occur before the end."
+    - "The other person has found on their own a relation that an exchange of two roots destroys."
+    - "They can say why the relations must have rational coefficients."
+  note: |-
+    For $x^3-7x+7$ the relation $b=3a^2+4a-14$ can be checked with a pocket calculator. For $a=1.356896$ the right side is $-3.04892$, if one keeps five places, and this is the root $b$. Then exchange $a$ and $b$. A calculator shows only that the two sides are nearly equal. For a proof put $f=x^3-7x+7$. Then $f(3x^2+4x-14)=f(x)\cdot(27x^3+108x^2-45x-377)$. So with $a$ also $3a^2+4a-14$ is a root.
+  why: |-
+    *Symmetry here means: what one cannot tell apart.* Somebody who does not know the theory yet will ask what it is that cannot tell the roots apart.

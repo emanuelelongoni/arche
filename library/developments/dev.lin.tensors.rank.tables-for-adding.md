@@ -115,11 +115,11 @@ $$(x, y) \mapsto f_1(x)g_1(y)\,z_1 + \dots + f_r(x)g_r(y)\,z_r$$
 
 with linear functions $f_k$ and $g_k$ and vectors $z_k$. Each term is a product of *three* things, and one writes it as $f_k \otimes g_k \otimes z_k$. In bases a bilinear map is given by numbers with three indices, the $l$-th coordinate of the value at the $i$-th and the $j$-th basis vector. They do not form a table, but a box with rows, columns and layers. One term gives a box in which each number is a product of three. The least $r$ is again called the rank.
 
-In 1969 Volker Strassen did the same with the product of two matrices of size two. The usual rule needs eight multiplications. [He found seven products][^strassen] that are enough. His rule never exchanges the order of two factors. So the entries may be matrices themselves, one can use the rule again inside each product, and very large matrices can be multiplied with far fewer steps than by the usual rule.
+In 1969 [Volker Strassen](https://gdz.sub.uni-goettingen.de/download/pdf/PPN362160546_0013/LOG_0038.pdf) did the same with the product of two matrices of size two. The usual rule needs eight multiplications. [He found seven products][^strassen] that are enough. His rule never exchanges the order of two factors. So the entries may be matrices themselves, one can use the rule again inside each product, and very large matrices can be multiplied with far fewer steps than by the usual rule.
 
 [^strassen]: They are $(a_{11} + a_{22})(b_{11} + b_{22})$, $(a_{21} + a_{22})b_{11}$, $a_{11}(b_{12} - b_{22})$, $a_{22}(b_{21} - b_{11})$, $(a_{11} + a_{12})b_{22}$, $(a_{21} - a_{11})(b_{11} + b_{12})$ and $(a_{12} - a_{22})(b_{21} + b_{22})$. For example the entry $a_{11}b_{12} + a_{12}b_{22}$ is the third plus the fifth.
 
-[^three]: The usual rule needs $27$ products. Laderman found $23$ in 1976, and Bläser proved in 2003 that fewer than $19$ are never enough. If the entries lie in the field with two elements, the least number is $23$. So says [a preprint of 2026](https://arxiv.org/abs/2610.11823), whose proof was checked by a computer.
+[^three]: The usual rule needs $27$ products. [Laderman](https://doi.org/10.1090/S0002-9904-1976-13988-2) found $23$ in 1976, and [Bläser](https://doi.org/10.1016/S0885-064X%2802%2900007-9) proved in 2003 that fewer than $19$ are never enough. If the entries lie in the field with two elements, the least number is $23$. So says [a preprint of 2026](https://arxiv.org/abs/2610.11823), whose proof was checked by a computer.
 
 Six are not enough, but this is already hard to show. For real matrices of size three [nobody knows the least number][^three]. No method is known that quickly finds the rank of every tensor with three factors.
 

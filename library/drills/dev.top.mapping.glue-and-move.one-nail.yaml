@@ -1,0 +1,293 @@
+owner: dev.top.mapping.glue-and-move.one-nail
+piles:
+- name: glue-and-move
+  title: Gluing and moving
+  show: 2
+  place: after the theorem
+  note: '*Ask first what time is.* The glued space may be as wild as it likes.'
+  items:
+  - id: dev.top.mapping.glue-and-move.one-nail/which-times
+    marks:
+      purpose: which-times
+      capability: recognise
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: real line
+      load: 2
+      belief: Time has to be compact, or at least an interval.
+    form: choice
+    many: true
+    question: A film on a space $X$ is given, with the moments $T$. At each moment glued points have the same value. For which
+      $T$ is the function on the glued space a film, whatever $X$ and the gluing are?
+    options:
+    - the interval $[0, 1)$
+    - the whole numbers
+    - the numbers of $[0, 1]$ that are not fractions
+    - the plane
+    notes:
+    - ''
+    - ''
+    - Can a compact set of such numbers contain all of them that lie in some interval of positive length in $[0, 1]$?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the interval, in the plane and among the whole numbers each moment has a compact neighbourhood. For the
+      whole numbers the moment itself is one. Among the irrational numbers of $[0, 1]$ no compact set contains all that lie
+      in an interval of positive length. For inside such an interval there is a fraction, and irrational numbers of the interval
+      tend to it. A compact set is closed on the line, so it would contain this fraction too. For such times there are films
+      that do not pass. Take the string on the nail and the formula for the fractions, but with fractions $b_n$ that tend
+      to $\frac{\sqrt2}2$ in the place of $\frac{\sqrt2}n$. No $b_n$ is a moment now. In each neighbourhood of the nail and
+      the moment $\frac{\sqrt2}2$ there is an $n$, then a small $u > 0$, and then a moment so close to $b_n$ that the value
+      is greater than $\frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/same-history
+    marks:
+      purpose: history
+      capability: apply
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: string
+      load: 1
+      belief: Only places that are glued can have the same history.
+    form: choice
+    many: true
+    question: The string has the film $f(x, t) = t \cdot \sin^2(\pi x)$. Which places have the same history as $\frac13$?
+    options:
+    - $\frac23$
+    - $\frac43$
+    - $\frac16$
+    - $-\frac13$
+    notes:
+    - ''
+    - ''
+    - There $\sin^2(\pi x)$ is $\frac14$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The history of $x$ is the function $t \mapsto t \sin^2(\pi x)$. So two places have the same history exactly
+      if $\sin^2(\pi x)$ is the same. This holds for $\frac13$, and for $\frac23$, $\frac43$ and $-\frac13$, with the value
+      $\frac34$. The film could pass to a space in which more is glued than the whole numbers.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/one-span
+    marks:
+      purpose: one-span
+      capability: reconstruct
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: string
+      load: 2
+      belief: What holds for each loop holds for all loops during a common span of time.
+    form: fault
+    question: Somebody proves without histories that $F$ is continuous at the nail and the moment $t_0$. Let $\varepsilon
+      > 0$. Which is the first line that does not follow?
+    lines:
+    - For each whole number $n$ there are $\delta_n > 0$ and $r_n > 0$ such that $f(x, t)$ is within $\varepsilon$ of the
+      value at $(n, t_0)$ if $|x - n| < \delta_n$ and $|t - t_0| < r_n$.
+    - The classes of all $x$ with $|x - n| < \delta_n$ for some $n$ form a set $V$ that contains an open set around the nail.
+    - The moments $t$ with $|t - t_0| < r_n$ for all $n$ contain an open interval around $t_0$.
+    - On $V$, during this interval, $F$ is within $\varepsilon$ of $F(p, t_0)$.
+    answer: 2
+    explanation: The intersection of infinitely many intervals around $t_0$ can be $t_0$ alone. The set $V$ is all right,
+      for the points behind it form a union of open intervals. It is true that $F$ is continuous, but perhaps not with these
+      widths. One first chooses one compact span of time for all loops, and then for each $n$ a new width $\delta_n$ that
+      serves during the whole span. This uses that the span is compact.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/each-moment
+    marks:
+      purpose: separate
+      capability: recognise
+      about:
+      - top.mapping.glue-and-move
+      needs: []
+      world: plane
+      load: 1
+      belief: If all moments and all histories are continuous, the function is a film.
+    form: yesno
+    question: A function on $S \times [0, 1]$ is continuous on $S$ at each moment, and at each point of $S$ it is continuous
+      in time. Must it be a film?
+    answer: false
+    explanation: Already on a line it need not be. The function $\frac{2xt}{x^2 + t^2}$, with the value $0$ at $(0, 0)$, is
+      continuous along each horizontal and each vertical line, but on the diagonal it is $1$ up to the point $(0, 0)$. It
+      can be carried over to $S$. The function $a(q(x)) = \sin(2 \pi x)$ is well defined and continuous on $S$. Put it in
+      the place of $x$ in the formula. For $x$ just below $\frac12$ and $t = a(q(x)) > 0$ the value is $1$, but at the point
+      $q(\frac12)$ and the moment $0$ it is $0$. In the theorem the film is given on the old space, in place and time together.
+      That is a stronger assumption.
+    lean:
+      status: open
+      scope: To be written.
+- name: holes-in-time
+  title: Fractions as moments
+  show: 2
+  place: after the counterexample
+  note: '*Keep the order in mind.* The neighbourhood is named first, and then come the loop, the place and the moment.'
+  items:
+  - id: dev.top.mapping.glue-and-move.one-nail/beside-the-hole
+    marks:
+      purpose: ridge
+      capability: apply
+      about:
+      - top.mapping.false-glue-and-move
+      needs: []
+      world: string
+      load: 2
+      belief: The values are great as soon as the loop is late.
+    form: numbers
+    question: 'For the film $f$ with the fractions as moments:'
+    rows:
+    - The least $n \ge 1$ with $\frac{\sqrt2}n < 0.1$ is
+    - If $\bigl| t - \frac{\sqrt2}n \bigr|$ could be exactly $\frac14$, the value at $n + \frac14$ would be
+    answer:
+    - '15'
+    - 1/4
+    explanation: One needs $n > 10 \sqrt2 = 14.14\dots$, so $n = 15$. For $u = \frac14$ the first factor is $\frac12$, and
+      the second is $\frac{1/4}{1/4 + 1/4} = \frac12$. For fractions $t$ the value can only come as near to $\frac14$ as one
+      likes, since that distance is irrational.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/where-it-fails
+    marks:
+      purpose: where-it-fails
+      capability: explain
+      about:
+      - top.mapping.false-glue-and-move
+      needs: []
+      world: string
+      load: 2
+      belief: If time has holes everywhere, the function jumps at every moment.
+    form: choice
+    question: With the fractions as moments, at which points of $S \times \mathbb Q$ is $F$ not continuous?
+    options:
+    - only at the nail at the moment $0$
+    - at the nail at all moments
+    - at the nail at all moments $t \ge 0$
+    - at the nail and at the points opposite to it, at the moment $0$
+    notes:
+    - ''
+    - Which of the missing moments are near the moment $1$?
+    - Near a moment $t > 0$ there are at most finitely many missing moments.
+    - Halfway between whole numbers all the values are near $0$.
+    answer: 0
+    explanation: The missing moments $\frac{\sqrt2}n$ tend to $0$ and to nothing else. If $t_0 \ne 0$ is a fraction, there
+      is a $c > 0$ such that all of them are farther than $c$ from all moments near $t_0$. Then the temperature at $n + u$
+      is at most $\frac{|u|}c$ on all loops, so one width serves for all. Away from the nail $S$ looks like a piece of the
+      line, and there $F$ is continuous because $f$ is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/histories-pass
+    marks:
+      purpose: which-half
+      capability: explain
+      about:
+      - top.mapping.wishes
+      - top.mapping.false-glue-and-move
+      needs: []
+      world: string
+      load: 2
+      belief: If $F$ is not continuous, the histories do not depend continuously on the point.
+    form: yesno
+    question: With the fractions as moments let $k_s$ be the history of the point $s$ of $S$, an element of $C(\mathbb Q,
+      \mathbb R)$ with the compact-open topology. Does $k_s$ depend continuously on $s$?
+    answer: true
+    explanation: 'The film on the string passes, for the compact-open topology lets every film pass, whatever the space of
+      places is. Here the places are the fractions, and the parameter is the number $x$. As glued points have the same history,
+      the family passes to $S$. Only the last step of the proof fails: over the fractions a continuous family need not be
+      a film.'
+    lean:
+      status: open
+      scope: To be written.
+- name: two-ways
+  title: Freeze one variable
+  show: 2
+  place: after the last theorem
+  note: '*Count or draw.* Finite spaces and the square show what the law says.'
+  items:
+  - id: dev.top.mapping.glue-and-move.one-nail/count-maps
+    marks:
+      purpose: count
+      capability: apply
+      about:
+      - top.mapping.exponential-homeomorphism
+      needs: []
+      world: finite spaces
+      load: 1
+      belief: A map of two variables is a pair of maps of one variable.
+    form: numbers
+    question: Let $X$ have $2$ points, $Z$ have $3$ points and $Y$ have $2$ points, and let all sets be open. How many elements
+      have these spaces?
+    rows:
+    - $C(X \times Z, Y)$
+    - $C(Z, C(X, Y))$
+    - $C(X, Y) \times C(Z, Y)$
+    answer:
+    - '64'
+    - '64'
+    - '32'
+    explanation: There are $2^6 = 64$ maps on the six pairs. There are $2^2 = 4$ maps from $X$ to $Y$, and so $4^3 = 64$ families
+      of three of them. But $C(X, Y) \times C(Z, Y)$ has $4 \cdot 8 = 32$ elements. So here there are more maps of a pair
+      than pairs of maps.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/path-of-loops
+    marks:
+      purpose: path-of-loops
+      capability: recognise
+      about:
+      - top.mapping.exponential-homeomorphism
+      needs: []
+      world: circle
+      load: 1
+      belief: A path in a space of loops only needs to be continuous at each point of the loop.
+    form: yesno
+    question: Let $Y$ be any space and $S^1$ the circle. Is a continuous path in the space of maps $C(S^1, Y)$ the same thing
+      as a continuous map from $S^1 \times [0, 1]$ to $Y$?
+    answer: true
+    explanation: The circle is a compact Hausdorff space. So the compact-open topology on $C(S^1, Y)$ lets exactly the films
+      pass, and a path is a family with the parameter $t \in [0, 1]$. A deformation of a loop is a path in the space of loops.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.glue-and-move.one-nail/same-as-square
+    marks:
+      purpose: same-as-square
+      capability: select
+      about:
+      - top.mapping.exponential-homeomorphism
+      needs: []
+      world: square
+      load: 2
+      belief: A square is two intervals, so a map on it is two paths.
+    form: choice
+    many: true
+    question: Which spaces are homeomorphic to $C([0, 1] \times [0, 1], Y)$ for every space $Y$?
+    options:
+    - $C([0, 1], C([0, 1], Y))$
+    - $C([0, 1], Y) \times C([0, 1], Y)$
+    - $C([0, 1], Y \times Y)$
+    notes:
+    - ''
+    - This is a pair of paths. Try $Y$ with two points and all sets open.
+    - This is a pair of paths again.
+    answer:
+    - 0
+    explanation: A map on the square is a path of paths. A pair of paths is something else. If $Y$ has two points and all
+      sets are open, each map on the square is constant, since the square is in one piece, and there are $2$ of them. But
+      there are $4$ pairs of constant paths, and spaces with $2$ and with $4$ points are not homeomorphic.
+    lean:
+      status: open
+      scope: To be written.

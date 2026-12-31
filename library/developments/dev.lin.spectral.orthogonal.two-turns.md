@@ -42,7 +42,7 @@ Let $T$ be an operator on an inner product space $V$ of finite dimension over $\
 If they hold, every eigenvalue of $T$ has the absolute value $1$, and so has $\det T$.
 :::
 
-Over $\mathbb{C}$ the pause gives equal real parts, and $iw$ in the place of $w$ gives the imaginary parts. From (b) to (c) one moves $T$ [to the other side][^adjoint]: $\langle v, T^*Tw \rangle = \langle Tv, Tw \rangle = \langle v, w \rangle$ for all $v$, so $T^*Tw = w$. And if (e) holds, then for $v = \sum x_ie_i$ both $\|v\|^2$ and $\|Tv\|^2$ are $\sum |x_i|^2$, which gives (a). For the last sentence: $\|v\| = \|Tv\| = |\lambda|\,\|v\|$ for an eigenvector $v$, and $|\det T|^2 = \det(T^*T) = 1$.
+Over $\mathbb{C}$ the pause gives equal real parts, and $iw$ in the place of $w$ gives the imaginary parts. From (b) to (c) one moves $T$ [to the other side][^adjoint]: $\langle v, T^*Tw \rangle = \langle Tv, Tw \rangle = \langle v, w \rangle$ for all $v$, so $T^*Tw = w$. Read backwards, this gives (b) from (c). By (b), $T$ maps orthonormal vectors to orthonormal vectors, which gives (d), and (e) follows from (d). And if (e) holds, then for $v = \sum x_ie_i$ both $\|v\|^2$ and $\|Tv\|^2$ are $\sum |x_i|^2$, which gives (a). For the last sentence: $\|v\| = \|Tv\| = |\lambda|\,\|v\|$ for an eigenvector $v$, and $|\det T|^2 = \det(T^*T) = 1$.
 
 [^adjoint]: $T^*$ is the adjoint of $T$. In an orthonormal basis its matrix is the conjugate transpose. See [What is the adjoint of an operator?](/read/dev.lin.spectral.adjoint.tests-for-an-equation)
 
@@ -130,7 +130,7 @@ Let $A \in SO(3)$.
 
 Part (1) was the pause. $A$ keeps the plane perpendicular to $u$ and has the determinant $1$ there, so it is a turn of this plane. If it is not the identity, it fixes only $0$ in the plane. This gives the rest.
 
-Part (3) is a gift: [the trace][^trace] does not depend on the basis. So one reads the angle, from $0$ to $180$ degrees, from the matrix without knowing the axis. (The trace does not tell the direction of the turn.) Euler found in 1775 that there is an axis. Products of rotations are rotations. So however often one turns a ball about axes through its centre, a single turn would have done the same.
+Part (3) is a gift: [the trace][^trace] does not depend on the basis. So one reads the angle, from $0$ to $180$ degrees, from the matrix without knowing the axis. (The trace does not tell the direction of the turn.) [Euler found in 1775](https://scholarlycommons.pacific.edu/euler-works/478/) that there is an axis. Products of rotations are rotations. So however often one turns a ball about axes through its centre, a single turn would have done the same.
 
 [^trace]: The trace is the sum of the diagonal entries. Matrices of the same operator in two bases have the same trace. See [What does an eigenvalue depend on?](/read/dev.lin.invariant.field.quarter-turn)
 
@@ -226,7 +226,7 @@ In a crystal the atoms repeat in three directions. Let $b_1, b_2, b_3$ be a basi
 
 (c) The turns by $0$, $180$, $120$, $90$ and $60$ degrees give $I$ after $1$, $2$, $3$, $4$ and $6$ times. For $k = 4$ take the quarter turn about the third axis, and for $L$ all vectors with whole entries. For $k = 6$ take $b_1$ and $b_2$ of the same length with an angle of $60$ degrees between them, and $b_3$ perpendicular to both. The turn by $60$ degrees about $b_3$, in the direction from $b_1$ to $b_2$, sends $b_1$ to $b_2$ and $b_2$ to $b_2 - b_1$. The squares of these two examples turn by $180$ and $120$ degrees. So all five angles occur.
 
-(d) No. Let $L$ consist of all the shifts that bring the crystal back to itself. A turn that brings the crystal back maps such shifts to such shifts, so it maps $L$ into itself. But for $72$ degrees $2\cos t$ is about $0.62$, which is not a whole number. In 1982 Dan Shechtman sent electrons through an alloy of aluminium and manganese, and saw a pattern with this forbidden symmetry. The atoms were in order, but in an order that does not repeat. *One whole number, the trace, decides which turns are possible.*
+(d) No. Let $L$ consist of all the shifts that bring the crystal back to itself. The atoms do not come arbitrarily close to each other, and so $L$ is again the set of all combinations of three vectors with whole numbers. (We use this without proof.) A turn that brings the crystal back maps such shifts to such shifts, so it maps $L$ into itself. But for $72$ degrees $2\cos t$ is about $0.62$, which is not a whole number. In 1982 [Dan Shechtman](https://doi.org/10.1103/PhysRevLett.53.1951) sent electrons through an alloy of aluminium and manganese, and saw a pattern with this forbidden symmetry. The atoms were in order, but in an order that does not repeat. *One whole number, the trace, decides which turns are possible.*
 :::
 
 ::problem x.lin.spectral.cayley

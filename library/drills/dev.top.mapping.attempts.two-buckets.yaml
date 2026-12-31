@@ -1,0 +1,241 @@
+owner: dev.top.mapping.attempts.two-buckets
+piles:
+- name: what-attempts-tell
+  title: What do the attempts tell?
+  show: 2
+  place: after the theorem on attempts
+  note: '*Which limits are there, and how many solutions?* Let the law be continuous, the attempts in one closed ball of $\mathbb
+    R^n$, and their errors tend to $0$. Then they can fail to converge only where there is more than one solution.'
+  items:
+  - id: dev.top.mapping.attempts.two-buckets/conclusions
+    marks:
+      purpose: read-attempts
+      capability: recognise
+      about:
+      - top.mapping.attempts
+      needs: []
+      world: bucket
+      load: 2
+      belief: If the errors tend to 0, the attempts converge.
+    form: choice
+    many: true
+    question: Attempts for a continuous law, with values in a closed ball of $\mathbb R^n$, have errors that tend to $0$.
+      What can one conclude without knowing more?
+    options:
+    - There is a solution.
+    - The attempts converge.
+    - If the attempts do not converge, there are at least two solutions.
+    - Every solution is a limit of some of the attempts.
+    notes:
+    - ''
+    - Think of the two edges of the fan.
+    - ''
+    - All attempts may lie near one solution.
+    answer:
+    - 0
+    - 2
+    explanation: 'A subsequence converges, and its limit is a solution. If there were only one solution, all attempts would
+      converge to it. But attempts need not find every solution: for the law $x'' = 2\sqrt{|x|}$ from the start $0$ the constant
+      attempts $x_k = 0$ find the solution that stays empty, and no subsequence of them finds $x(t) = t^2$ or another solution
+      that starts to fill.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/read-off
+    marks:
+      purpose: errors-of-attempts
+      capability: apply
+      about:
+      - top.mapping.eg-two-limits
+      - top.mapping.attempts
+      needs: []
+      world: bucket
+      load: 1
+      belief: A small error in the equation means a small distance from a given solution.
+    form: numbers
+    question: The bucket fills with the speed $2 \sqrt x$. Attempts are made for the times from $0$ to $1$.
+    rows:
+    - An attempt follows the law exactly from the start $\frac1{25}$. Its height at the time $1$ is
+    - Its error for the start $0$, the greatest difference of the two sides of the integral equation, is
+    - The bucket stays empty until the time $\frac14$ and then fills. Its height at the time $1$ is
+    answer:
+    - 36/25
+    - 1/25
+    - 9/16
+    explanation: From the start $\frac1{25}$ the solution is $(t + \frac15)^2$, and $\left( \frac65 \right)^2 = \frac{36}{25}$.
+      The two sides of the equation differ by the wrong start. The error is small, and still the result is $\frac{36}{25}$
+      and not near the solution $0$. For the third use $(t - \frac14)^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/one-limit
+    marks:
+      purpose: one-cluster-point
+      capability: recognise
+      about:
+      - top.mapping.attempts
+      needs: []
+      world: bucket
+      load: 2
+      belief: One needs an estimate to prove that a whole sequence converges.
+    form: yesno
+    question: The attempts for a law have errors that tend to $0$ and values in a compact ball. Every uniformly convergent
+      subsequence has the same limit. Must the whole sequence converge to it?
+    answer: true
+    explanation: Suppose that infinitely many attempts keep a distance $\eta > 0$ from this limit. A part of them converges
+      uniformly, and to another limit. This cannot be. So for each $\eta > 0$ only finitely many attempts have at least the
+      distance $\eta$ from the limit, and this is convergence. One does not even need that there is only one solution. The
+      same holds in every compact space in which sequences suffice.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/which-margin
+    marks:
+      purpose: margin-up-to-finitely-many
+      capability: explain
+      about:
+      - top.mapping.attempts
+      - top.mapping.ascoli
+      needs: []
+      world: any law
+      load: 2
+      belief: A common margin must come from one formula for all members.
+    form: choice
+    question: The attempts satisfy $|x_k(t) - x_k(s)| \le M|t - s| + 2 \varepsilon_k$ with $\varepsilon_k \to 0$, and each
+      $x_k$ is continuous. What is true?
+    options:
+    - $M|t - s| < \varepsilon$ is a margin for the error $\varepsilon$ that serves for all $k$.
+    - There is a common margin at each time, because only finitely many $k$ need a margin of their own.
+    - There is no common margin, since the attempts may have corners.
+    - There is a common margin only if all $\varepsilon_k$ are $0$.
+    notes:
+    - For small $k$ the term $2 \varepsilon_k$ may be large.
+    - ''
+    - A corner is no jump.
+    - What about the late attempts?
+    answer: 1
+    explanation: Late attempts have a small $\varepsilon_k$, and for them a bound for $|t - s|$ suffices. The others are finitely
+      many continuous functions. To treat almost all with one argument and the rest one by one is a trick that is worth remembering.
+    lean:
+      status: open
+      scope: To be written.
+- name: old-news
+  title: Methods and their limits
+  show: 2
+  place: after Peano's theorem
+  note: '*Which hypotheses are there?* In $\mathbb R^n$ a continuous law gives a solution for a short time, and there is only
+    one if the speeds at two places always differ by at most $L$ times the distance. That the ball is compact is what this
+    proof uses for the subsequence.'
+  items:
+  - id: dev.top.mapping.attempts.two-buckets/polygon-by-hand
+    marks:
+      purpose: euler-polygon
+      capability: apply
+      about:
+      - top.mapping.attempts
+      needs: []
+      world: real line
+      load: 1
+      belief: The polygon has the right speed at each time.
+    form: numbers
+    question: Euler's polygon for the law $x' = -x$ from the start $1$ on $[0, 1]$, with $k$ equal steps. On each step the
+      speed is the one at its beginning.
+    rows:
+    - Its value at the time $1$ for $k = 2$ is
+    - Its value at the time $1$ for $k = 3$ is
+    - Its value at the time $1$ for $k = 4$ is
+    answer:
+    - 1/4
+    - 8/27
+    - 81/256
+    explanation: 'In each step the height is multiplied by $1 - \frac1k$. So the last value is $\left( 1 - \frac1k \right)^k$.
+      These numbers tend to $\frac1e \approx 0.368$, slowly. The theorem says more: the polygons converge uniformly to the
+      solution, the function $e^{-t}$. At the time $1$ this gives the limit $\frac1e$ of the numbers above. For the polygons
+      stay in $[0, 1]$, so the speed is at most $1$, and within a step the height and with it the speed change by at most
+      $\frac1k$. So the errors are at most $\frac1k$, and there is only one solution. How fast the polygons converge the theorem
+      does not say.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/which-law
+    marks:
+      purpose: unique-or-not
+      capability: recognise
+      about:
+      - top.mapping.attempts
+      needs: []
+      world: real line
+      load: 2
+      belief: If the slope of the law has no bound, there are several solutions.
+    form: choice
+    many: true
+    question: The start is $0$, for the times from $0$ to a small $h$. For which laws on the line does every sequence of attempts
+      whose errors tend to $0$, with values in $[-1, 1]$, converge?
+    options:
+    - $x' = \cos x$
+    - $x' = 3 x^{2/3}$
+    - $x' = -3 \sqrt[3]{x}$
+    - $x' = t$
+    notes:
+    - ''
+    - Try $t^3$ and $0$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: What counts is whether there is only one solution. The first law is tame. The third is not, but it does not
+      increase with $x$, so two solutions cannot part. The fourth does not depend on $x$. For the second law $0$ and $t^3$
+      are solutions, and attempts can jump between them.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/infinite-proof
+    marks:
+      purpose: where-compactness-enters
+      capability: reconstruct
+      about:
+      - top.mapping.false-everywhere
+      - ana.contract.peano
+      needs: []
+      world: infinite dimension
+      load: 2
+      belief: A bounded and uniformly continuous law is enough in every dimension.
+    form: fault
+    question: Someone copies the proof of Peano's theorem for a normed space of infinite dimension in which Cauchy sequences
+      converge. The law is uniformly continuous and bounded by $M$ on a closed ball. Which is the first line that does not
+      follow?
+    lines:
+    - The attempts with the delay $\frac1k$ exist and stay in the ball for a short time.
+    - They have a common margin, since $|x_k(t) - x_k(s)| \le M|t - s|$.
+    - The values lie in a closed bounded ball, so a subsequence converges uniformly.
+    - The limit satisfies the integral equation.
+    answer: 2
+    explanation: In infinite dimension a closed ball is not compact. So at a single time the values $x_k(t)$ need not have
+      a convergent subsequence. In the example with infinitely many buckets no part of them converges at any time $t > 0$,
+      for in a limit every bucket would be at least $\frac{t^2}4$ high. It cannot be repaired, since there is no solution.
+      If a subsequence did converge, the last line would be right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.attempts.two-buckets/limit-of-solutions
+    marks:
+      purpose: limit-of-solutions
+      capability: recognise
+      about:
+      - top.mapping.attempts
+      needs: []
+      world: any law
+      load: 1
+      belief: Derivatives need not converge, so the limit need not be a solution.
+    form: yesno
+    question: Let the law be continuous on a compact ball, and let $x_1, x_2, \dots$ be solutions from the same start that
+      converge uniformly. Is the limit a solution?
+    answer: true
+    explanation: A solution is an attempt with the error $0$. So part (b) applies. This is why the set of all solutions is
+      closed, and together with (a) it is compact. For functions that only converge at each time one gets the same, since
+      solutions with a bounded speed have common margins.
+    lean:
+      status: open
+      scope: To be written.

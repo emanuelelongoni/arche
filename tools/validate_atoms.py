@@ -23,6 +23,39 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def check_prerequisites(catalog, mapped):
+    prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
+                     for key, atom in catalog.items() if atom.get("requires")}
+    # The inherited catalogue has its own curation queue. A new reading
+    # must not turn even an inherited refuted claim into a prerequisite.
+    readings = {k for k, a in catalog.items()
+                if k in mapped or a["source"]["path"].startswith("library/evidence/")}
+    refuted = {k: k for k, a in catalog.items() if a["kind"] == "refuted-claim"}
+    try:
+        for key in TopologicalSorter(prerequisites).static_order():
+            for target in prerequisites.get(key, []):
+                if target not in refuted:
+                    continue
+                path = f"{key} -> {refuted[target]}"
+                if key in readings:
+                    raise ValueError(f"refuted-claim cannot be a prerequisite: {path}")
+                refuted[key] = path
+                break
+    except CycleError as error:
+        cycle = " -> ".join(error.args[1])
+        raise ValueError(f"Circular prerequisites: {cycle}") from error
+
+    # Optional hints have their own prerequisites. Never make these
+    # prerequisites of the question itself.
+    for key in sorted(readings):
+        for number, hint in enumerate(catalog[key].get("task", {}).get("hints", []), 1):
+            if isinstance(hint, dict):
+                for edge in hint.get("requires", []):
+                    target = edge.get("atom") if isinstance(edge, dict) else edge
+                    if target in refuted:
+                        raise ValueError(f"{key} hint {number}: refuted-claim cannot be a prerequisite: {refuted[target]}")
+
+
 def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
@@ -150,36 +183,7 @@ def check(emit_lean_checks=False, report=False):
             if row["atom"] == key or catalog.get(row["atom"], {}).get("kind") is None:
                 raise ValueError(f"{key}: exercises an unknown atom {row['atom']}")
 
-    prerequisites = {key: [edge["atom"] for edge in atom.get("requires", [])]
-                     for key, atom in catalog.items() if atom.get("requires")}
-    # The inherited catalogue has its own curation queue. A new reading
-    # must not turn even an inherited refuted claim into a prerequisite.
-    readings = {k for k, a in catalog.items()
-                if k in mapped or a["source"]["path"].startswith("library/evidence/")}
-    refuted = {k: k for k, a in catalog.items() if a["kind"] == "refuted-claim"}
-    try:
-        for key in TopologicalSorter(prerequisites).static_order():
-            for target in prerequisites.get(key, []):
-                if target not in refuted:
-                    continue
-                path = f"{key} -> {refuted[target]}"
-                if key in readings:
-                    raise ValueError(f"refuted-claim cannot be a prerequisite: {path}")
-                refuted[key] = path
-                break
-    except CycleError as error:
-        cycle = " -> ".join(error.args[1])
-        raise ValueError(f"Circular prerequisites: {cycle}") from error
-
-    # Optional hints have their own prerequisites. Never make these
-    # prerequisites of the question itself.
-    for key in sorted(readings):
-        for number, hint in enumerate(catalog[key].get("task", {}).get("hints", []), 1):
-            if isinstance(hint, dict):
-                for edge in hint.get("requires", []):
-                    target = edge.get("atom") if isinstance(edge, dict) else edge
-                    if target in refuted:
-                        raise ValueError(f"{key} hint {number}: refuted-claim cannot be a prerequisite: {refuted[target]}")
+    check_prerequisites(catalog, mapped)
 
     technique_edges = set()
     relations = (dict(edge, source=key) for key, atom in catalog.items() for edge in atom.get("relations", []))

@@ -1,0 +1,45 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"The best door"'
+  claim: For c > 0 let r(c) be the smaller of the numbers -Re l, l a root of X^2 + 2cX + 1. Then r(c) = c for c <= 1 and r(c) = 1/(c + sqrt(c^2 - 1)) for
+    c >= 1, so r(c) <= 1 with equality only for c = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1/Rate.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Rate.certificate
+    scope: "Minimum over all complex roots, both formulas including the shared endpoint, and the sharp upper bound with equality exactly at one."
+- id: m2
+  place: '"The best door"'
+  claim: For fixed real t and complex l the quotient (e^(mt) - e^(lt))/(m - l) tends to t e^(lt) as m tends to l. For m != l it is a solution of (D - l)(D
+    - m)y = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1/Merge.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Merge.certificate
+    scope: "Complex punctured limit by differentiating in the exponent. The quotient is smooth in real time and applying the two first-order factors gives zero."
+- id: m3
+  place: '"A push in its own time"'
+  claim: The solution of y'' + y = cos t with y(0) = y'(0) = 0 is (t/2) sin t. For real w > 0, w != 1, all solutions of y'' + y = cos(wt) are bounded.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1/Resonance.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Resonance.certificate
+    scope: "Real and complex solutions. Verification and uniqueness for zero initial data, with global boundedness off resonance via a particular solution and rotating coordinates."
+- id: m4
+  place: The problem "Two roots come together"
+  claim: For c > 1 and w = sqrt(c^2 - 1) the solution of y'' + 2cy' + y = 0 with y(0) = 0, y'(0) = 1 is e^(-ct)(e^(wt) - e^(-wt))/(2w). For each t it tends
+    to t e^(-t) as c tends to 1 from above, and t e^(-t) has its largest value 1/e at t = 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1/Door.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Door.certificate
+    scope: "Existence and uniqueness for the real initial value problem, the critical solution, pointwise right limit and unique global maximum."
+- id: m5
+  place: The problem "Sums of squares without a trick"
+  claim: 'For n >= 0: 0^2 + ... + n^2 = C(n,1) + 3C(n,2) + 2C(n,3) = n(n+1)(2n+1)/6. For a complex polynomial f of degree d >= 0 the sum f(0) + ... + f(n)
+    is a polynomial in n of degree d + 1.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaOdeConstantCoefficientsTheLostSolution1.Sums.certificate
+    scope: "Square sums in binomial and closed form with exact division. For every complex polynomial of nonnegative degree the partial sums have degree exactly one higher."

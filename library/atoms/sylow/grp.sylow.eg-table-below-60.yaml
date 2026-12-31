@@ -3,9 +3,9 @@ kind: example
 cluster: sylow
 status: draft
 body: |-
-  **Example (every order below $60$, with its argument).** The column *Proof A* gives the argument of Proof A of the main theorem: "prime" for a prime order; "$p$-group" for step (a); "forced at $p$" for step (b), naming the largest prime at which the order is forced; the value of $n_p$ excluded by a factorial for steps (c) and (d); and "counting" for steps (e) and (f). The column *Proof B* gives the first family of Proof B to which the order belongs, in the order $p$-group, $pq$, $p^2 q$, $pqr$, twice odd, $m < p$, and otherwise the argument used for it there.
+  **Example (every order below $60$, with its argument).** The column *Order by order* gives the argument of the order-by-order proof of the main theorem: "prime" for a prime order; "$p$-group" for step (a); "forced at $p$" for step (b), naming the largest prime at which the order is forced; the value of $n_p$ excluded by a factorial for steps (c) and (d); and "counting" for steps (e) and (f). The column *By families* gives the first family of the family-by-family proof to which the order belongs, in the order $p$-group, $pq$, $p^2 q$, $pqr$, twice odd, $m < p$, and otherwise the argument used for it there.
 
-  | $n$ | factorised | Proof A | Proof B |
+  | $n$ | factorised | Order by order | By families |
   |---|---|---|---|
   | $2$ | $2$ | prime: cyclic | prime |
   | $3$ | $3$ | prime: cyclic | prime |
@@ -66,7 +66,7 @@ body: |-
   | $58$ | $2 \cdot 29$ | forced at $29$ | $pq$ |
   | $59$ | $59$ | prime: cyclic | prime |
 
-  The stubborn orders are the six forced at no prime: $12, 24, 30, 36, 48, 56$. Four of them fall to a factorial; $30$ and $56$ need something beyond the factorial tests: a count of elements (or, at $30$, the parity of a translation). The check script computes this table and asserts that every row printed here is the row it computes. For each row it asserts the arithmetic on which the argument named rests: for "forced at $p$", that $1$ is the only allowed value of $n_p$; for a factorial, the allowed values and the failure of divisibility; for "intersection", the allowed values $\lbrace 1, k \rbrace$ and $k \not\equiv 1 \pmod{p^2}$; for "counting" at $30$ and $56$, the allowed values and the element counts; for a $p$-group or a family, the shape of the order. That each argument then excludes the order is not asserted; it rests on the theorems cited in Proofs A and B.
+  The stubborn orders are the six forced at no prime: $12, 24, 30, 36, 48, 56$. Four of them fall to a factorial; $30$ and $56$ need something beyond the factorial tests: a count of elements (or, at $30$, the parity of a translation). The check script computes this table and asserts that every row printed here is the row it computes. For each row it asserts the arithmetic on which the argument named rests: for "forced at $p$", that $1$ is the only allowed value of $n_p$; for a factorial, the allowed values and the failure of divisibility; for "intersection", the allowed values $\lbrace 1, k \rbrace$ and $k \not\equiv 1 \pmod{p^2}$; for "counting" at $30$ and $56$, the allowed values and the element counts; for a $p$-group or a family, the shape of the order. That each argument then excludes the order is not asserted; it rests on the theorems cited in the two proofs.
 source:
   path: lessons/groups/sylow/09-no-simple-below-60.md
   first: 370

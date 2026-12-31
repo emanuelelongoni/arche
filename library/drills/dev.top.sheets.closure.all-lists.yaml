@@ -1,0 +1,168 @@
+owner: dev.top.sheets.closure.all-lists
+piles:
+- name: how-many-lists
+  title: How many lists hang together?
+  show: 2
+  place: after the section on lists as points
+  note: '*Count the shuffles that the loops make.* You need not draw the lists. If the space above is path connected and $1
+    \le n < \infty$, the number is a multiple of $n$ and divides $n!$.'
+  items:
+  - id: dev.top.sheets.closure.all-lists/group-orders
+    marks:
+      purpose: normal-closure
+      capability: apply
+      about:
+      - top.sheets.closure
+      needs: []
+      world: two rings
+      load: 2
+      belief: The number of lists in one piece is always n!.
+    form: numbers
+    question: Two touching rings, $a$ and $b$ shuffle the sheets as given, and the space above is in one piece. How many sheets
+      has the normal covering made of lists?
+    rows:
+    - $a = (1\,2)$, $b = (2\,3)$
+    - $a = (1\,2\,3)$, $b = (1\,3\,2)$
+    - $a = (1\,2)(3\,4)$, $b = (1\,3)(2\,4)$
+    - $a = (1\,2)(3\,4)$, $b = (2\,3)$
+    answer:
+    - '6'
+    - '3'
+    - '4'
+    - '8'
+    explanation: In the third case $a$ and $b$ can be exchanged, and one gets four shuffles. In the last case write $1, 2,
+      4, 3$ around a square. Then $a$ and $b$ are symmetries of the square, and $a$ followed by $b$ has to be done four times
+      until nothing is moved. So one gets all eight.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.closure.all-lists/pieces-of-lists
+    marks:
+      purpose: normal-closure
+      capability: apply
+      about:
+      - top.sheets.closure
+      needs: []
+      world: coverings
+      load: 1
+      belief: The space of lists is in one piece.
+    form: numbers
+    question: The space below is path connected and locally path connected. The covering $p$ has $n$ sheets, and the loops
+      at one point make $|P|$ shuffles. Into how many path connected pieces does the space of all lists fall?
+    rows:
+    - $n = 3$ and $|P| = 3$
+    - $n = 4$ and $|P| = 4$
+    - $n = 5$ and $|P| = 120$
+    answer:
+    - '2'
+    - '6'
+    - '1'
+    explanation: There are $n!$ lists over each place, and in each piece $|P|$ of them. So there are $\frac{n!}{|P|}$ pieces.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.closure.all-lists/already-alike
+    marks:
+      purpose: normal-closure
+      capability: recognise
+      about:
+      - top.sheets.closure
+      - top.coverings.deck
+      needs: []
+      world: coverings
+      load: 1
+      belief: Taking lists always makes the covering larger.
+    form: yesno
+    question: $p$ is already normal, with three sheets and a space above in one piece. Does a piece of the space of lists
+      have more sheets than $p$?
+    answer: false
+    explanation: A loop that brings one point back moves no point. So a list is determined by its first entry, as long as
+      one stays in one piece. It has three sheets.
+    lean:
+      status: open
+      scope: To be written.
+- name: with-roots
+  title: With roots
+  show: 2
+  place: after the section on the same thing with roots
+  note: '*Six values of $u$ belong to one $w$, if $w$ is not $2$ or $-2$.* The maps $u \mapsto \omega^k u$ and $u \mapsto
+    \frac{\omega^k}u$ permute the three roots. Follow one root at a time.'
+  items:
+  - id: dev.top.sheets.closure.all-lists/what-swap
+    marks:
+      purpose: cubic-cover
+      capability: apply
+      about:
+      - top.sheets.cubic
+      needs: []
+      world: cubic
+      load: 2
+      belief: The rules with a fraction exchange u and its inverse only.
+    form: choice
+    many: true
+    question: Let $u \ne 0$ with $u^6 \ne 1$, let $\omega = e^{2\pi i/3}$, and let $z_0 = r(u)$, $z_1 = r(\omega u)$, $z_2
+      = r(\omega^2 u)$ with $r(u) = u + \frac1u$. What does $u \mapsto \frac\omega u$ do with the three roots?
+    options:
+    - It moves none.
+    - It exchanges $z_0$ and $z_2$ and leaves $z_1$.
+    - It exchanges $z_0$ and $z_1$ and leaves $z_2$.
+    - It leads from $z_0$ to $z_1$, to $z_2$ and back.
+    notes:
+    - Put it into $r(u)$.
+    - ''
+    - $r(\frac\omega u) = r(\frac u\omega)$.
+    - Do it twice.
+    answer:
+    - 1
+    explanation: $r(\frac\omega u) = r(\omega^{-1} u) = r(\omega^2 u) = z_2$. For $z_1$ one gets $r(\omega \cdot \frac\omega
+      u) = r(\frac{\omega^2}u) = r(\omega u) = z_1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.closure.all-lists/special-u
+    marks:
+      purpose: cubic-cover
+      capability: apply
+      about:
+      - top.sheets.cubic
+      needs: []
+      world: cubic
+      load: 1
+      belief: Each w has six values of u.
+    form: numbers
+    question: Let $z = u + \frac1u$ and $w = u^3 + \frac1{u^3}$. Here all complex $u \ne 0$ are allowed, also those that were
+      left out of the covering. How many different $u$ are there in each case?
+    rows:
+    - How many $u$ belong to $z = 5$?
+    - How many $u$ belong to $z = 2$?
+    - How many $u$ belong to $w = 5$?
+    - How many $u$ belong to $w = 2$?
+    answer:
+    - '2'
+    - '1'
+    - '6'
+    - '3'
+    explanation: $u^2 - zu + 1 = 0$ has a double root for $z = \pm 2$. For $w = 2$ one gets $u^3 = 1$. That is why these points
+      are left out.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.closure.all-lists/fewer-sheets
+    marks:
+      purpose: cubic-cover
+      capability: recognise
+      about:
+      - top.sheets.closure
+      - top.sheets.cubic
+      needs: []
+      world: cubic
+      load: 1
+      belief: The three sheets could be joined in a better way.
+    form: yesno
+    question: Is there a covering of the plane without $2$ and $-2$ in one piece, with exactly three sheets, all alike, that
+      lies over the covering by the roots of $z^3 - 3z = w$?
+    answer: false
+    explanation: A normal covering that lies over it has at least six sheets, one for each shuffle of the three roots.
+    lean:
+      status: open
+      scope: To be written.

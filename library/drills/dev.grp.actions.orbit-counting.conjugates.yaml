@@ -98,8 +98,7 @@ piles:
     - 4
     - 8
     explanation: There are $8$ three-cycles, all conjugate, so $24/8 = 3$ elements commute with $a$. They lie in $4$ subgroups,
-      one for each point that stays, and all four are conjugate. So $24/4 = 6$ elements carry $H$ to itself. There are $6$
-      four-cycles, and $24/6 = 4$ elements commute with $b$. Each of them lies in exactly one conjugate of $K$, together
+      one for each point that stays, and all four are conjugate. So $24/4 = 6$ elements carry $H$ to itself. There are $6$ four-cycles, all conjugate, and $24/6 = 4$ elements commute with $b$. Each four-cycle lies in exactly one conjugate of $K$, together
       with its inverse. So there are $3$ conjugates, and $24/3 = 8$ elements carry $K$ to itself. For instance, $g = (1\,2)$
       carries $a$ to $a^{-1}$, so it carries $H$ to itself but does not commute with $a$.
     lean:
@@ -137,7 +136,7 @@ piles:
     - 9
     - 10
     explanation: 'In the first case there are three conjugates with two elements, which have only $e$ in common: $3 \cdot
-      1 + 1 = 4$. In the second there are four subgroups with three elements: $4 \cdot 2 + 1 = 9$. Both times this is the
+      1 + 1 = 4$. In the second there are four subgroups with three elements, one for each point that stays. They are all conjugate in $A_4$, for $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ carry the point $4$ to the three others. This makes $4 \cdot 2 + 1 = 9$. Both times this is the
       largest number that is possible, $|G| - [G : H] + 1$. In the third case that number would be $24 - 6 + 1 = 19$. But
       $H$ has only three conjugates and not six. Two of them have only $e$ in common, so there are $3 \cdot 3 + 1 = 10$.'
     lean:

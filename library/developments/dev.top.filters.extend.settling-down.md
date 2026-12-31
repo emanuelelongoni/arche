@@ -32,7 +32,7 @@ On the line the numbers $1, 2, 3, \dots$ do not settle down. Now squeeze the lin
 
 [^squeeze]: A continuous map with a continuous inverse. [The line fits into an interval](/atom/top.nearness.squeeze)
 
-So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But we have none that fits. Which number should say how close two integers are if a common divisor is all that we ask for?
+So a topology does not know what settles down. It says which points are close to $x$, for each $x$ on its own. It does not say whether $y$ is as close to $x$ as $y'$ is to $x'$. A distance knows this. But nobody has given us one here. We have only said when two integers are $k$-close, and to see whether $k$ divides their difference one needs no distance.
 
 What we want is a list of degrees of closeness. For each degree we want to know [which pairs of points are close to that degree][^strips]. So a degree of closeness is nothing but **a set of pairs**.
 

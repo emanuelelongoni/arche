@@ -1,0 +1,199 @@
+owner: dev.ana.asymptotics.airy.inside-the-rainbow
+piles:
+- name: sides
+  title: Light or shadow?
+  show: 2
+  place: after Airy's function
+  note: '*Count the places where the phase stands still.* Two, one or none?'
+  items:
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/count-points
+    marks:
+      purpose: count-stationary-points
+      capability: recognise
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 1
+      belief: A cubic phase always stands still twice.
+    form: numbers
+    question: How many stationary points has $\frac{t^3}3 + xt$ on the real line?
+    rows:
+    - $x = -4$
+    - $x = 3$
+    - $x = 0$
+    - $x = -0.01$
+    answer:
+    - 2
+    - 0
+    - 1
+    - 2
+    explanation: $t^2 = -x$ has two real solutions for $x < 0$, one for $x = 0$ and none for $x > 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/no-factor-two
+    marks:
+      purpose: two-against-one
+      capability: explain
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 2
+      belief: The factor two is a matter of convention.
+    form: choice
+    question: The leading factor is $\frac1{\sqrt\pi X^{1/4}}$ in the light and $\frac1{2\sqrt\pi x^{1/4}}$ in the shadow. Where does the $2$ come from?
+    options:
+    - The light is reflected twice.
+    - In the light two points contribute, in the shadow one.
+    - It is a rounding.
+    notes:
+    - The mathematics knows nothing of mirrors.
+    - ''
+    - The formulas are exact in the limit.
+    answer: 1
+    explanation: Two waves of equal size add up to twice a cosine. In the shadow the path leads over one pass only.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/flaw-border
+    marks:
+      purpose: formula-fails-at-border
+      capability: explain
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 1
+      belief: An asymptotic formula may be used everywhere.
+    form: choice
+    question: '"By (c) we have $|\operatorname{Ai}(-x)| \approx \frac1{\sqrt\pi x^{1/4}}$ at the best places, and so the light becomes infinitely bright
+      for $x \to 0$." What is wrong?'
+    options:
+    - The cosine is $0$ at $x = 0$.
+    - The factor is $x^{1/4}$, not $x^{-1/4}$.
+    - (c) says something only for large $x$.
+    notes:
+    - At $0$ it is $\cos\frac\pi4$.
+    - Look again at the statement.
+    - ''
+    answer: 2
+    explanation: The formula (c) holds for $x \to \infty$. Near the border the two points are so close together that one cannot treat them one by one. The
+      true function is $\approx 0.355$ at $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/tiny
+    marks:
+      purpose: size-in-the-shadow
+      capability: apply
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 1
+      belief: The shadow falls off like a plain exponential.
+    form: numbers
+    question: Let $F(x) = e^{-\frac23x^{3/2}}$ be the exponential factor of $\operatorname{Ai}$ in the shadow. Find the positive $d$ with $F(4) = e^{-d}F(1)$, and the one with $F(9) = e^{-d}F(4)$.
+    rows:
+    - from $1$ to $4$
+    - from $4$ to $9$
+    answer:
+    - 14/3
+    - 38/3
+    explanation: $\frac23\bigl(4^{3/2} - 1\bigr) = \frac23 \cdot 7$ and $\frac23(27 - 8) = \frac23 \cdot 19$.
+    lean:
+      status: open
+      scope: To be written.
+- name: law
+  title: Read the equation
+  show: 2
+  place: after the equation for both sides
+  note: '*$y'''' = xy$.* To which side does the curve bend?'
+  items:
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/bend
+    marks:
+      purpose: read-the-equation
+      capability: apply
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 1
+      belief: For negative $x$ curves bend down.
+    form: choice
+    question: A solution of $y'' = xy$ has $y(-3) = -1$. To which side is its curve bent at $-3$?
+    options:
+    - upwards, towards the axis
+    - downwards, away from the axis
+    - not at all
+    notes:
+    - ''
+    - Compute the sign of $xy$.
+    - This happens only where $xy = 0$.
+    answer: 0
+    explanation: $y''(-3) = (-3)(-1) = 3 > 0$. The curve lies below the axis and bends up, towards the axis.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/mirror
+    marks:
+      purpose: mirror-image
+      capability: explain
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 2
+      belief: The mirror image of a solution is a solution.
+    form: yesno
+    question: Is $y(x) = \operatorname{Ai}(-x)$ also a solution of $y'' = xy$?
+    answer: false
+    explanation: It satisfies $y''(x) = \operatorname{Ai}''(-x) = -x\operatorname{Ai}(-x) = -xy(x)$. This is another equation, with light on the right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/scale-equation
+    marks:
+      purpose: rescale
+      capability: apply
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 1
+      belief: Two derivatives give a factor four, and that is all.
+    form: numbers
+    question: $y(x) = \operatorname{Ai}(2x)$ satisfies $y'' = c\,x\,y$. What is $c$?
+    answer: 8
+    explanation: $y''(x) = 4\operatorname{Ai}''(2x) = 4 \cdot 2x \cdot \operatorname{Ai}(2x)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.airy.inside-the-rainbow/growing
+    marks:
+      purpose: two-solutions
+      capability: explain
+      about:
+      - ana.asymptotics.airy
+      needs: []
+      world: real
+      load: 2
+      belief: A small error in the start stays small.
+    form: choice
+    question: Somebody solves $y'' = xy$ numerically from $x = 0$ to the right, with the starting values of $\operatorname{Ai}$ rounded to six digits. At
+      $x = 10$ the result is huge. Why?
+    options:
+    - $\operatorname{Ai}$ grows after all.
+    - A tiny part of a growing solution came in.
+    - The equation has no solution up to $10$.
+    notes:
+    - It falls to about $10^{-10}$.
+    - ''
+    - The factor $x$ is continuous on the whole line, and a linear equation $y'' = q(x)y$ with such a factor has solutions on the whole line.
+    answer: 1
+    explanation: Let $u$ be the solution with $u(0) = 0$ and $u'(0) = 1/\operatorname{Ai}(0)$. The solution with the rounded values is a multiple of $\operatorname{Ai}$, with a factor very near to $1$, plus a tiny multiple of $u$. For $x > 0$ we have $u'' = xu > 0$, so $u$ grows, and a calculation gives $u(10) \approx 1.4 \cdot 10^9$. With the starting values $0.355028$ and $-0.258819$ the factor before $u$ is about $1.3 \cdot 10^{-7}$, and even the exact solution is about $185$ at $10$. Only multiples of the exact pair $\operatorname{Ai}(0)$, $\operatorname{Ai}'(0)$ belong to solutions that tend to $0$.
+    lean:
+      status: open
+      scope: To be written.

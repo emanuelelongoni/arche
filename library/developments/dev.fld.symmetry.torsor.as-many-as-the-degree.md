@@ -82,7 +82,7 @@ Let $L/K$ be a finite extension, $G$ its group of automorphisms over $K$, and $S
 
 [^separable]: No minimal polynomial over $K$ of an element of $L$ has a multiple root in any extension. [When can two roots coincide?](/read/dev.fld.embeddings.perfect.roots-coincide)
 
-Look at the minimal polynomials over $K$ of the elements of $L$. We have $|G|=[L:K]$ exactly if none of their roots is *missing* in $L$ and no two *coincide*. In this case $S$ is a set on which $G$ acts so that any two elements differ by exactly one element of $G$. Such a set is called a [torsor](/read/dev.grp.actions.torsor.points-without-origin). If one embedding is chosen, all others get a name in $G$. But no embedding is the first by nature.
+Look at the minimal polynomials over $K$ of the elements of $L$. We have $|G|=[L:K]$ exactly if none of their roots is *missing* in $L$ and no two *coincide*. In this case $S$ is a non-empty set on which $G$ acts so that any two elements differ by exactly one element of $G$. Such a set is called a [torsor](/read/dev.grp.actions.torsor.points-without-origin). If one embedding is chosen, all others get a name in $G$. But no embedding is the first by nature.
 
 :::pause
 Let $L$ be a finite field with $p^n$ elements, $p$ a prime, and $K$ the field $\{0,1,\dots,p-1\}$ in it. If a basis of $L$ over $K$ has $d$ elements, then $L$ has $p^d$. So $[L:K]=n$. Find $n$ automorphisms. You need only one idea: $\varphi(x)=x^p$.
@@ -135,7 +135,7 @@ One of the $b_i$ is $a$ itself. So $h$ is a polynomial over $K$ with the root $a
 So one polynomial shows both at once, normal and separable.
 
 :::note
-*To get something invariant, take everything that the group makes of one element.* One element may be moved by the group. The set of all its images is not. So whatever is made from this set alone, in a way in which the order plays no part, is fixed: the sum, the product, or this polynomial.
+*To get something invariant, take everything that the group makes of one element.* One element may be moved by the group. The set of all its images is not. So whatever is computed from the elements of this set by adding and multiplying, in a way in which the order plays no part, is fixed: the sum, the product, or the coefficients of this polynomial.
 :::
 
 There is a fourth way: $L$ is a splitting field over $K$ of a polynomial without multiple roots. It is often the quickest to use. [The proof that it says the same](/atom/fld.galois.equivalent)

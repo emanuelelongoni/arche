@@ -1,0 +1,165 @@
+owner: dev.fld.reach.totally-real.the-other-picture
+piles:
+- name: pictures
+  title: Look into the other pictures
+  show: 2
+  place: after the proof of the statement on totally real numbers
+  note: '*Change the sign and calculate again.* A number that looks harmless may become the root of a negative number in another picture. Only what is real
+    in all pictures can be found with the stick.'
+  items:
+  - id: dev.fld.reach.totally-real.the-other-picture/other-value
+    marks:
+      purpose: apply-an-embedding
+      capability: apply
+      about:
+      - fld.reach.totally-real
+      needs: []
+      world: real numbers
+      load: 1
+      belief: A picture changes the sign of the whole number.
+    form: numbers
+    question: A picture sends $\sqrt5$ to $-\sqrt5$. Then it sends $(3+\sqrt5)^2$ to $u+v\sqrt5$ with rational numbers $u$ and $v$. Find them.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - 14
+    - -6
+    explanation: $(3-\sqrt5)^2=14-6\sqrt5$. One may also calculate first, $14+6\sqrt5$, and then change the sign. It is tempting to change the sign of the
+      whole number and to write $-14-6\sqrt5$. But a picture keeps every rational number, so only the part with $\sqrt5$ changes.
+    lean:
+      status: open
+  - id: dev.fld.reach.totally-real.the-other-picture/totally-real-or-not
+    marks:
+      purpose: decide-totally-real
+      capability: apply
+      about:
+      - fld.reach.totally-real
+      needs: []
+      world: real numbers
+      load: 2
+      belief: A real number has only real conjugates.
+    form: choice
+    many: true
+    question: Which of these numbers are totally real?
+    options:
+    - $\sqrt3+\sqrt7$
+    - $\sqrt[3]2$
+    - $\sqrt{3+\sqrt2}$
+    - $\sqrt{1+\sqrt3}$
+    - $2\cos40°$
+    notes:
+    - ''
+    - Its polynomial $X^3-2$ has only one real root.
+    - ''
+    - $1-\sqrt3$ is negative.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The conjugates of $\sqrt3+\sqrt7$ are among $\pm\sqrt3\pm\sqrt7$, for in every picture the squares $3$ and $7$ stay. For the third one, $3+\sqrt2$ and $3-\sqrt2$ are both positive. From
+      $\cos3\varphi=4\cos^3\varphi-3\cos\varphi$ one sees that $2\cos40°$, $2\cos80°$ and $2\cos160°$ are three different roots of $X^3-3X+1$. So this polynomial has no other roots, and all conjugates of $2\cos40°$ are real.
+    lean:
+      status: open
+  - id: dev.fld.reach.totally-real.the-other-picture/sum-by-polynomials
+    marks:
+      purpose: field-by-pictures
+      capability: explain
+      about:
+      - fld.reach.totally-real
+      needs: []
+      world: real numbers
+      load: 3
+      belief: The sum of two totally real numbers must be tested again in each case.
+    form: fault
+    question: Someone proves that with $a>0$ and $b>0$ also $\sqrt{a+b}$ is totally real, if $a$ and $b$ are. Which is the first line that does not follow?
+    lines:
+    - Let $K=\mathbb{Q}(a,b)$. Every picture of $K$ sends $a$ and $b$ to real numbers.
+    - So every picture sends $a+b$ to a real number.
+    - As $a+b>0$, every picture sends $a+b$ to a positive number.
+    - So its square root is real in every picture.
+    answer: 2
+    explanation: A picture need not keep the order. For $a=\sqrt2$ and $b=1$ the sum is positive, and the other picture shows $1-\sqrt2<0$. The sum that
+      one sees is positive, and it is tempting to carry this over. The claim becomes true if $\sqrt a$ and $\sqrt b$ are totally real. Then $a$ and $b$
+      are squares of real numbers in every picture, so their sum is not negative.
+    lean:
+      status: open
+- name: stick
+  title: Find it with the stick
+  show: 2
+  place: after the pentagon
+  note: '*Look for two legs.* The stick finds $\sqrt{a^2+b^2}$ if it has found $a$ and $b$. With this one step, used again and again, it gets further than
+    one expects.'
+  items:
+  - id: dev.fld.reach.totally-real.the-other-picture/legs
+    marks:
+      purpose: write-as-two-squares
+      capability: apply
+      about:
+      - fld.reach.totally-real
+      needs: []
+      world: real numbers
+      load: 2
+      belief: One needs a stick of another length.
+    form: numbers
+    question: To find $\sqrt{8-2\sqrt3}$ one looks for legs of the lengths $2$ and $|m-n\sqrt3|$ with whole numbers $m,n>0$. Find $m$ and $n$.
+    rows:
+    - $m$
+    - $n$
+    answer:
+    - 1
+    - 1
+    explanation: $2^2+(1-\sqrt3)^2=4+4-2\sqrt3=8-2\sqrt3$. The second leg has the length $\sqrt3-1$, and its square is $(1-\sqrt3)^2$. There is no other choice, because
+      the coefficient of $\sqrt3$ gives $mn=1$.
+    lean:
+      status: open
+  - id: dev.fld.reach.totally-real.the-other-picture/one-move
+    marks:
+      purpose: move-of-the-stick
+      capability: apply
+      about:
+      - fld.reach.stick
+      needs: []
+      world: the plane
+      load: 2
+      belief: The stick marks the point B again.
+    form: numbers
+    question: The stick is laid from $(0,0)$ along the line through $(6,8)$. It marks $\left(\frac pq,\frac rq\right)$ in the first quadrant, with integers $p,r,q$ without a common
+      divisor greater than $1$ and with $q>0$. Find $p$, $r$ and $q$.
+    rows:
+    - $p$
+    - $r$
+    - $q$
+    answer:
+    - 3
+    - 4
+    - 5
+    explanation: The vector $(6,8)$ has the length $10$. Divided by it one gets $\left(\frac35,\frac45\right)$. The point $(6,8)$ itself is tempting, since
+      the line leads through it. But it only gives the direction. The stick has length one, and so the mark has the distance $1$ from the origin.
+    lean:
+      status: open
+  - id: dev.fld.reach.totally-real.the-other-picture/tests-compared
+    marks:
+      purpose: compare-the-tests
+      capability: explain
+      about:
+      - fld.reach.totally-real
+      needs: []
+      world: real numbers
+      load: 2
+      belief: The degree decides what a stick can reach.
+    form: choice
+    question: The number $\sqrt{2\sqrt2-2}$ has degree $4$ and can be drawn with ruler and compass. What stops the stick?
+    options:
+    - The degree of the field of all conjugates.
+    - A conjugate that is not real.
+    - That $\sqrt2$ cannot be found with the stick.
+    notes:
+    - It is $8$, a power of $2$.
+    - ''
+    - $\sqrt2$ is the hypotenuse for the legs $1$ and $1$.
+    answer: 1
+    explanation: With $-\sqrt2$ in the place of $\sqrt2$ one gets the root of $-2\sqrt2-2$. The stick never leads to such a number.
+    lean:
+      status: open

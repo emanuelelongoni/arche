@@ -127,8 +127,7 @@ piles:
       of $f$ at exactly one element of $G$. Must $f$ be injective?
     answer: true
     explanation: Let $a$ be the one element with $f(a) = c$. For each $k$ in the kernel $f(ak) = c$ too. So $ak = a$, and
-      $k = e$. The kernel is trivial, and $f$ is injective. For a map that is no homomorphism one value says nothing about
-      the others.
+      $k = e$. The kernel is trivial, and $f$ is injective. For a map that is no homomorphism this can fail. Send $0$ to $0$, and $1$ and $2$ to $1$, in $\mathbb{Z}/3$. The value $0$ is taken once, and the map is not injective.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/WhichSubgroups.lean

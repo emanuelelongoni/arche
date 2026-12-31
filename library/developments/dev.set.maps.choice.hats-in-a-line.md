@@ -69,9 +69,9 @@ So for infinitely many sets there is a gap. If a rule is known, all is well. If 
 
 The other axioms about sets allow one to form certain sets out of given ones: the union of a family, the set of all subsets of a set, the set of the elements that have a given property. In each case one can say exactly what the new set consists of. If no rule is known, these axioms do not hand us a choice function, and it has turned out that there is no way round. *The axiom of choice cannot be proved from the other axioms, and it cannot be refuted.* We quote [this fact][^history] and do not prove it.
 
-[^history]: Kurt Gödel showed in 1938 that the axiom cannot be refuted, and Paul Cohen in 1963 that it cannot be proved. Both take for granted that the other axioms do not contradict each other.
+[^history]: Kurt Gödel [showed in 1938](https://doi.org/10.1073/pnas.24.12.556) that the axiom cannot be refuted, and Paul Cohen [in 1963](https://doi.org/10.1073/pnas.50.6.1143) that it cannot be proved. Both take for granted that the other axioms do not contradict each other.
 
-Most mathematicians accept the axiom. It says something that one would like to be true, and without it much of mathematics would be more troublesome. But it is a good habit to notice where it is used. It is used where *infinitely many choices are made at once, and no rule says how*.
+Most mathematicians accept the axiom. It says something that one would like to be true, and without it much of mathematics would be more troublesome. But it is a good habit to notice where it is used. It is used where *infinitely many choices are made, at once or one after the other, and no rule says how*.
 
 ## You have used it already
 
@@ -151,7 +151,7 @@ No. Let any plan be given, and let the enemy know it. The hats from number $11$ 
 
 How strange the plan is, one sees when one tries to *carry it out*. The people have to agree upon a transversal of this relation. Which one? [It is known][^noplan] that without the axiom of choice one cannot even prove that there is one. And with the axiom there is one, but there is no description of which one could prove that it describes one. The people have a plan, and they cannot tell each other what it is.
 
-[^noplan]: Both facts are quoted and not proved here. And what does chance say? If the colours are found by tossing coins, one would expect half of the people to be wrong. But not every set of sequences has a probability. For infinitely many $n$, the set of those sequences for which person $n$ is right has none.
+[^noplan]: Both facts are quoted and not proved here. And what does chance say? If the colours are found by tossing coins, one would expect half of the people to be wrong. But not every set of sequences has a probability. For infinitely many $n$, the set of those sequences for which person $n$ is right by this plan has none. This too is quoted and not proved here.
 
 ::drills hats
 

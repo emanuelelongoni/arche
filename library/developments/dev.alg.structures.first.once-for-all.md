@@ -201,7 +201,7 @@ Which linear map is $0$ exactly on $U$? Into which space does it go?
 +++
 Let $f(p) = (p(1), p(2))$. This is a linear map from $V$ to $\mathbb{R}^2$. Two polynomials have the same image exactly when their difference lies in $U$. It is onto, for $p = 2 - x$ goes to $(1, 0)$ and $p = x - 1$ to $(0, 1)$. So $V/U \cong \mathbb{R}^2$, and the classes of $2 - x$ and $x - 1$ form a basis. To know a class is to know two values.
 
-For the second question take $f(p) = (p(1), p'(1))$. Here $1$ goes to $(1, 0)$ and $x - 1$ to $(0, 1)$. So the quotient is $\mathbb{R}^2$ again, with the classes of $1$ and $x - 1$ as a basis. [How the two questions belong together](/read/dev.ring.interpolation.crt.three-theorems).
+For the second question take $f(p) = (p(1), p'(1))$. Here $1$ goes to $(1, 0)$ and $x - 1$ to $(0, 1)$. So the quotient is $\mathbb{R}^2$ again, with the classes of $1$ and $x - 1$ as a basis. The two questions belong together. In the first, $U$ consists of the multiples of $(x - 1)(x - 2)$, and in the second of the multiples of $(x - 1)^2$. So both times a class is known from a remainder. [More about values as remainders](/read/dev.ring.interpolation.crt.three-theorems).
 :::
 
 :::write absolute proof | Find the quotient

@@ -70,3 +70,20 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The opening, the zeros of t^5 - t - 1'
+  claim: >-
+    No complex zero of t^5 - t - 1 can be obtained from rational numbers by adding, subtracting,
+    multiplying, dividing and taking n-th roots, in any order and any number of steps.
+  lean:
+    path: lean/Arche/Developments/RootsThatAdd/Claim5.lean
+    declaration: Arche.Developments.RootsThatAdd.Claim5.certificate
+    scope: >-
+      The whole claim, for every complex zero of t^5 - t - 1. The numbers obtained are defined step
+      by step: every rational number, sums, differences, products, quotients by numbers other than
+      0, and every complex x for which x^n, with n at least 1, was obtained before. The proof shows
+      on the way that the Galois group consists of all permutations of the five zeros; the statement
+      itself does not say this.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -1,0 +1,107 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: same-value
+  place: the claim before the proofs
+  claim: For a homomorphism f with kernel K, f(a) = f(b) exactly when aK = bK.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.same_value
+    scope: The whole claim, for every homomorphism between any two groups, with aK and bK as subsets of G.
+- id: lead
+  place: the opening
+  claim: The map (a, b) ↦ a − b from ℤ² to ℤ is a homomorphism onto ℤ, its kernel is the set of all (k, k), pairs with the
+    same difference differ by some (k, k), and ℤ² modulo this kernel is isomorphic to ℤ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.lead
+    scope: The whole claim. That scores add up as in tennis, and that adding (k, k) means that both players win k points,
+      is left to judgement.
+- id: table
+  place: the table
+  claim: For n ≥ 1, ℤ/nℤ is isomorphic to the group of remainders modulo n. For g in a group, k ↦ g^k has as kernel the
+    multiples of the order of g, or {0} if the order is infinite. The absolute value on the nonzero complex numbers is a
+    homomorphism with the unit circle as kernel and the positive reals as values. The determinant on invertible n × n matrices
+    over a field (n ≥ 1) has all nonzero field elements as values, so the quotient by the matrices of determinant 1 is commutative,
+    while for n ≥ 2 the invertible matrices are not. Conjugation has the centre as kernel and the inner automorphisms as
+    values.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.table
+    scope: The whole claim. The group of remainders is `ZMod n`; it is proved that the coset of k goes to the remainder
+      of k, that the elements correspond one to one to 0, …, n − 1, and that they are added by taking the remainder of the
+      sum. The statements on powers and on conjugation are for every group, those on the determinant for every field. The
+      first line of the table is in `lead`; that every cyclic group is one of the copies named there is not proved here.
+- id: values-are-quotients
+  place: How one uses it
+  claim: 'Let f: G → H be a homomorphism with kernel K. A group Q is isomorphic to the group of values of some homomorphism
+    on G exactly when it is isomorphic to a quotient of G. If G is finite, |G| = |K|·|im f|. If H is finite, |im f| divides
+    |H|.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.values_are_quotients
+    scope: The whole claim, for all groups. In the equivalence the target of the homomorphism ranges over the groups in
+      the same universe as G; that the values are a copy of a quotient is proved for a target in any universe.
+- id: carry-back
+  place: second proof
+  claim: 'Let f: G → H be a homomorphism with kernel K. The cosets of K correspond one to one to the values of f, and if
+    one multiplies cosets by multiplying their values, the product of aK and bK is abK.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.carry_back
+    scope: 'The whole claim: a one to one correspondence between the cosets and the values, with aK going to f(a), and the
+      coset whose value is f(a)f(b) is abK.'
+- id: smaller
+  place: third proof, and the neighbour
+  claim: Let N be a normal subgroup of G contained in the kernel K of f. There is exactly one homomorphism on G/N with aN
+    ↦ f(a); it has the same values as f, and its kernel is the image of K in G/N. It is injective exactly when N = K.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.smaller
+    scope: The whole claim, for all groups, with the kernel stated as the image of K under the projection from G to G/N.
+- id: neighbours
+  place: the neighbours
+  claim: The homomorphism from ℤ to ℤ that sends everything to 0 has kernel ℤ, and ℤ/ℤ is not isomorphic to ℤ. Doubling
+    on ℤ/4 has two elements in the kernel and two values, and ℤ/4 is not isomorphic to a product of two groups with two
+    elements. In ℤ the subgroups except {0} are all isomorphic to each other, and for each n ≥ 1 there is a quotient with
+    n elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.neighbours
+    scope: The whole claim, and that ℤ/ℤ has one element. The quotients of ℤ with n elements are by subgroups other than
+      {0}, so the last two statements together refute “isomorphic subgroups have isomorphic quotients”; this conclusion
+      is not stated separately.
+- id: second-third
+  place: the neighbours
+  claim: For a normal subgroup N and a subgroup H of G, h ↦ hN on H has kernel H ∩ N and values HN/N. For normal subgroups
+    N ⊆ M of G, aN ↦ aM is well defined on G/N, with kernel M/N and values all of G/M.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.second_third
+    scope: The whole claim, for all groups. HN is proved to be a subgroup, and HN/N is its image in G/N. The two isomorphism
+      theorems themselves are not stated here.
+- id: two-swaps
+  place: first problem
+  claim: The homomorphism (a, b, c) ↦ 6a + 10b + 15c from ℤ³ to ℤ has all whole numbers as values, and its kernel is generated
+    by (5, −3, 0) and (5, 0, −2). So ℤ³ modulo the subgroup generated by these two is isomorphic to ℤ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.two_swaps
+    scope: The whole claim.
+- id: a-quotient-like-itself
+  place: second problem
+  claim: The nonzero complex numbers modulo {1, −1} are isomorphic to the nonzero complex numbers. For a finite group G
+    and a normal subgroup N with more than one element, G/N is not isomorphic to G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FirstIsomorphism.lean
+    declaration: Arche.Drills.Claims.FirstIsomorphism.a_quotient_like_itself
+    scope: The whole claim. The first quotient is by the kernel of squaring, which is proved to be {1, −1} and to have two
+      elements; the second sentence is for every finite group.

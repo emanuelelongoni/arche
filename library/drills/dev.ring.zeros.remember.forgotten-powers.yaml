@@ -1,0 +1,347 @@
+owner: dev.ring.zeros.remember.forgotten-powers
+piles:
+- name: powers
+  title: Which power?
+  show: 2
+  place: before "Two languages"
+  note: '*First the zeros, then the ideal.*'
+  items:
+  - id: dev.ring.zeros.remember.forgotten-powers/smallest-power
+    marks:
+      purpose: find-power
+      capability: apply
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: polynomials
+      load: 2
+      belief: The first or the second power is always enough.
+    form: numbers
+    question: What is the smallest $k\ge1$ with $f^k\in J$?
+    rows:
+    - $f=x$, $J=(x^4)$
+    - $f=x+y$, $J=(x^2,y^2)$ over $\mathbb Q$
+    - $f=xy$, $J=(x^3,y^2)$
+    - $f=x-1$, $J=(x^2-1,\,x^3-1)$
+    answer:
+    - 4
+    - 3
+    - 2
+    - 1
+    explanation: $(x+y)^2$ contains $2xy$, and $(x+y)^3=x^3+3x^2y+3xy^2+y^3$. In the last case $x^3-1-x(x^2-1)=x-1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/vanishes-or-not
+    marks:
+      purpose: power-in-ideal
+      capability: apply
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Every polynomial has a power in every ideal.
+    form: choice
+    many: true
+    question: For which $f$ does a power lie in the ideal $(x^2y,\,y^3)$ of $\mathbb C[x,y]$?
+    options:
+    - $y$
+    - $x$
+    - $xy+y^2$
+    - $x-y$
+    notes:
+    - ''
+    - It is not $0$ at $(1,0)$.
+    - ''
+    - It is not $0$ at $(1,0)$.
+    answer:
+    - 0
+    - 2
+    explanation: The zeros are the points with $y=0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/trick
+    marks:
+      purpose: insert-the-inverse
+      capability: explain
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: an algebraically closed field
+      load: 3
+      belief: One may insert $\frac1f$ only where $f$ is not $0$.
+    form: fault
+    question: $f\ne0$ is $0$ at all zeros of $f_1$ in $K^n$, and $K$ is algebraically closed. Which is the first line that does not follow in general?
+    lines:
+    - $f_1=0$, $Tf=1$ has no solution.
+    - So $g\,f_1+h\,(1-Tf)=1$ with polynomials $g,h$ in $X_1,\dots,X_n,T$.
+    - Inserting $T=\frac1f$ gives $g(X,\frac1f)\,f_1=1$.
+    - So $f_1$ divides $1$ in $K[X_1,\dots,X_n]$.
+    answer: 3
+    explanation: $g(X,\frac1f)$ is a fraction with a power of $f$ below. So $f_1$ divides this power of $f$. The third line
+      is a calculation with fractions of polynomials, and there one may divide by $f\ne0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: dictionary
+  title: Translate
+  show: 2
+  place: before "Fields with too few points"
+  note: '*Larger ideals, smaller sets.*'
+  items:
+  - id: dev.ring.zeros.remember.forgotten-powers/radical-ideals
+    marks:
+      purpose: recognise-radical
+      capability: recognise
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: Every ideal with one generator is radical.
+    form: choice
+    many: true
+    question: Which ideals of $\mathbb C[x,y]$ are radical?
+    options:
+    - $(xy)$
+    - $(x^2y)$
+    - $(x,y)$
+    - $(y-x^2,\,y)$
+    notes:
+    - ''
+    - $xy$ is not in it, but its square is.
+    - ''
+    - It contains $x^2$ and not $x$.
+    answer:
+    - 0
+    - 2
+    explanation: $xy$ has no square factor. $(x,y)$ belongs to a point.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/match-sets
+    marks:
+      purpose: ideal-of-a-set
+      capability: apply
+      about:
+      - geo.varieties.correspondence
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: The ideal of a union is the sum of the ideals.
+    form: choice
+    question: Which polynomials generate the ideal of all polynomials that are $0$ on the $x$-axis and at the point $(0,1)$?
+    options:
+    - $y$
+    - $xy$ and $y(y-1)$
+    - $x$ and $y-1$
+    - $xy$
+    notes:
+    - It is $1$ at $(0,1)$.
+    - ''
+    - They belong to the point alone.
+    - It is $0$ on the whole $y$-axis.
+    answer: 1
+    explanation: On the axis a polynomial that is $0$ is $y\,g$. At $(0,1)$ this is $g(0,1)=0$, so $g$ is a combination of
+      $x$ and $y-1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/count-with-multiplicity
+    marks:
+      purpose: what-ideals-remember
+      capability: apply
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: The dimension of the quotient is the number of points.
+    form: numbers
+    question: What is the dimension of $\mathbb C[x,y]/J$ over $\mathbb C$?
+    rows:
+    - $J=(y-x^2,\,y)$
+    - $J=(y-x^2,\,y-1)$
+    - $J=(x,y)$
+    - $J=(y-x^3,\,y)$
+    answer:
+    - 2
+    - 2
+    - 1
+    - 3
+    explanation: The quotients are $\mathbb C[x]$ modulo $x^2$, $x^2-1$, $x$ and $x^3$. The second set has two points, the
+      first and the last one only one.
+    lean:
+      scope: To be written.
+      status: open
+- name: finite
+  title: Few points
+  show: 2
+  place: before "Polynomials that respect products"
+  note: '*Add the equations that every point satisfies.*'
+  items:
+  - id: dev.ring.zeros.remember.forgotten-powers/reduce-over-f3
+    marks:
+      purpose: reduce-exponents
+      capability: apply
+      about:
+      - ring.zeros.all-points
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Different polynomials are different functions.
+    form: numbers
+    question: Over the field with three elements, each monomial is the same function as one with exponents at most $2$. What
+      is the exponent of $x$ there?
+    rows:
+    - $x^3$
+    - $x^4$
+    - $x^7$
+    - $x^{10}$
+    answer:
+    - 1
+    - 2
+    - 1
+    - 2
+    explanation: $x^3=x$ as a function. So the exponent goes down in steps of $2$ as long as it is at least $3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/real-failure
+    marks:
+      purpose: real-zeros
+      capability: explain
+      about:
+      - geo.vanish.strong
+      needs: []
+      world: real numbers
+      load: 2
+      belief: The theorem holds over every field.
+    form: choice
+    question: Over $\mathbb R$ the polynomial $x$ is $0$ at all zeros of $x^2+y^2$ in $\mathbb R^2$. Why is no power of $x$
+      a multiple of $x^2+y^2$?
+    options:
+    - $x^k$ is not $0$ at the complex zero $(1,i)$.
+    - $x^2+y^2$ has a larger degree than each power of $x$.
+    - Because $x^2+y^2$ is a product of real factors.
+    notes:
+    - ''
+    - $x^5$ has a larger degree.
+    - It is irreducible over $\mathbb R$.
+    answer: 0
+    explanation: A multiple of $x^2+y^2$ is $0$ at $(1,i)$ too.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/functions-on-points
+    marks:
+      purpose: count-functions
+      capability: apply
+      about:
+      - ring.zeros.all-points
+      needs: []
+      world: finite fields
+      load: 3
+      belief: There are infinitely many functions, because there are infinitely many polynomials.
+    form: numbers
+    question: $K$ has $q$ elements. How many functions $K^n\to K$ are given by polynomials?
+    rows:
+    - $q=2$, $n=2$
+    - $q=3$, $n=1$
+    - $q=2$, $n=3$
+    answer:
+    - 16
+    - 27
+    - 256
+    explanation: 'All functions are, so the number is $q^{(q^n)}$: $2^4$, $3^3$, $2^8$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: determinant
+  title: Respect products
+  show: 2
+  place: before "What to take with you"
+  note: '*Test with $1$ and with diagonal matrices.*'
+  items:
+  - id: dev.ring.zeros.remember.forgotten-powers/which-multiplicative
+    marks:
+      purpose: recognise-multiplicative
+      capability: recognise
+      about:
+      - ring.zeros.multiplicative
+      needs: []
+      world: complex matrices
+      load: 2
+      belief: Every power of an entry is multiplicative.
+    form: choice
+    many: true
+    question: Which functions $f$ of a complex $2$ by $2$ matrix satisfy $f(AB)=f(A)f(B)$ for all $A,B$?
+    options:
+    - $\det A^2$
+    - $-\det A$
+    - $a_{11}$
+    - the conjugate of $\det A$
+    notes:
+    - ''
+    - $f(1)=-1$, but $f(1)=f(1)^2$ is needed.
+    - $(AB)_{11}$ contains a second term.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The last one is multiplicative, but it is no polynomial in the entries. For the matrix with $z$ and $1$ on
+      the diagonal and $0$ elsewhere it would give a polynomial $p$ with $p(z)=\bar z$. For all real $z$ this is $z$, so $p(z)-z$ has infinitely
+      many zeros and is $0$. But $\bar i=-i\ne i$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/degree-tells
+    marks:
+      purpose: degree-of-multiplicative
+      capability: apply
+      about:
+      - ring.zeros.multiplicative
+      needs: []
+      world: complex matrices
+      load: 2
+      belief: The degree can be any number.
+    form: numbers
+    question: A polynomial $f\ne0$ in the entries of a matrix with $n$ rows respects products and has the given degree. For
+      which $k$ is $f=\det^k$?
+    rows:
+    - $n=2$, degree $6$
+    - $n=3$, degree $12$
+    - $n=5$, degree $0$
+    answer:
+    - 3
+    - 4
+    - 0
+    explanation: $\det$ has the degree $n$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.zeros.remember.forgotten-powers/irreducible-det
+    marks:
+      purpose: determinant-irreducible
+      capability: explain
+      about:
+      - ring.zeros.det-irreducible
+      needs: []
+      world: any field
+      load: 3
+      belief: The determinant has several factors.
+    form: fault
+    question: Suppose $\det=gh$ for matrices of variables. Which is the first line that does not follow?
+    lines:
+    - Each variable occurs in exactly one of $g$ and $h$.
+    - Variables of the same row occur in the same factor.
+    - Variables of the same column occur in the same factor.
+    - So each of $g$ and $h$ contains the variables of at least one row.
+    answer: 3
+    explanation: From any variable one reaches every other one by going along a row and then along a column. So one factor
+      contains them all.
+    lean:
+      scope: To be written.
+      status: open

@@ -90,39 +90,40 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: '''Under the integral'''
-  claim: >
-    Let the real function f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J
-    x [a, b]. For t in J and eps > 0 there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J,
-    the difference quotient in t differs from the slope by at most eps; so F'(t) is the integral of the slope.
+  claim: >-
+    Let the real function f(t, x) be continuous on J x [a, b], J an interval, with a slope in t that is continuous on J x [a, b]. For t in J and eps > 0
+    there is delta > 0 such that for all x and all h != 0 with |h| < delta, t + h in J, the difference quotient in t differs from the slope by at most eps;
+    so F'(t) is the integral of the slope. The quotient itself is the value of the slope at some s strictly between t and t + h (s depends on x), so s is
+    closer to t than |h|.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim6.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim6.certificate
-    scope: All parts of the claim, for every interval J with more than one point, open or not, bounded or not, and a < b;
-      slopes in t are taken within J. It is also proved that each quotient is a value of the slope at some t' in J that
-      is closer to t than |h|, as the page says.
+    scope: All parts of the claim, for every interval J with more than one point, open or not, bounded or not, and a < b; slopes in t are taken within J.
+      This includes that each quotient is a value of the slope at a point strictly between t and t + h, by the mean value theorem, for h of either sign.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The length of a limit', 1 and 2
-  claim: >
-    If f_n, f have continuous slopes on [0, 1] and f_n' goes to f' uniformly, the integrals of sqrt(1 + f_n'^2) go to that
-    of sqrt(1 + f'^2). For f_n(x) = x + sin(n^2 x)/n: uniform limit x, and the lengths are not bounded (they go to infinity).
+  claim: >-
+    If f_n, f have continuous slopes on [0, 1] and f_n' goes to f' uniformly, the integrals of sqrt(1 + f_n'^2) go to that of sqrt(1 + f'^2). For f_n(x)
+    = x + sin(n^2 x)/n: uniform limit x, and the lengths are not bounded (they go to infinity). The average of |cos| over any interval of length y > 0 differs
+    from 2/pi by at most 2/y, and the integral of |cos(n^2 x)| over [0, 1] goes to 2/pi.
   lean:
     path: lean/Arche/Developments/StairsAndDiagonal/Claim7.lean
     declaration: Arche.Developments.StairsAndDiagonal.Claim7.certificate
-    scope: Both parts of the claim; slopes are taken within [0, 1]. It is also proved that sqrt(1+u^2) has the slope u/sqrt(1+u^2),
-      which lies between -1 and 1, that the two estimates of the page for the length hold, and that the length for n is
-      at least n/4 - 1. The remark that the average of |cos| is close to 2/pi is not proved; a comparison with cos^2 takes
-      its place.
+    scope: Both parts of the claim; slopes are taken within [0, 1]. It is also proved that sqrt(1+u^2) has the slope u/sqrt(1+u^2), which lies between -1
+      and 1, that the two estimates of the page for the length hold, and that the length for n is at least n/4 - 1. That the average of |cos| over long
+      intervals is close to 2/pi is proved with the bound 2/y for an interval of length y, wherever it begins, and gives the limit 2/pi for the integral
+      of |cos(n^2 x)|. The bound n/4 - 1 comes from a comparison with cos^2, not from this limit.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
   place: Problem 'The length of a limit', 3

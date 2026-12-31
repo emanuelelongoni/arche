@@ -1,4 +1,6 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Convergence.lean.
+# Without certificate: the numbers in the note on salt, and that lengths of triangles in a cylinder can go wrong.
 - id: votes
   title: Can a vote be fair?
   question: |-
@@ -6,7 +8,7 @@
 
     1. Try the rule that $a$ comes before $b$ if more than half of the people say so. Find three people and three proposals for which this gives no order at all.
     2. Take any rule that keeps both conditions and always gives an order. Call a set $S$ of people decisive if the group puts $a$ before $b$ whenever all in $S$ do so and all others do the opposite. Does it matter which proposals $a$ and $b$ are? Show that the decisive sets form an ultrafilter on the set of all people.
-    3. What does this say about a finite group? Which rule is the only one that is left?
+    3. What does this say about a finite group? Which rules are left?
     4. And if there are infinitely many people? Is the rule that you get now a fair one? Which of the two conditions would you give up in a real vote, and what do you lose?
   good:
     - "Each rule of an ultrafilter is traced back to a certain list of orders that somebody could write down."
@@ -22,8 +24,8 @@
     Walk from one corner of a square with side $1$ to the opposite one, along a staircase with $n$ equal steps. However many steps you take, your way has the length $2$. But as $n$ grows, the staircase comes as near to the diagonal as you like, and the diagonal has the length $\sqrt 2$.
 
     1. Say in which sense the staircases converge to the diagonal. Give a uniformity on the set of all ways from corner to corner, or a filter, or a set of stages. Then say what the example shows about the length.
-    2. The polygons with corners on a circle do have lengths that tend to the length of the circle. What is the difference? Look for a condition on the ways under which the length of the limit is the limit of the lengths.
-    3. Can the limit be longer than the ways that converge to it? Try to find an example, and then try to prove that there is none.
+    2. Take polygons with corners on a circle that go round it once, always in the same direction, and let the longest side tend to $0$. Their lengths do tend to the length of the circle. What is the difference? Look for a condition on the ways under which the length of the limit is the limit of the lengths.
+    3. The length of a way is the least upper bound of the lengths of all polygons whose corners lie on it, in the order in which one walks. The circle is longer than each of its polygons, but not longer than the limit of their lengths. Suppose that at each time the places on the ways converge to the place on the limit, and that the lengths converge to a number $l$. Can the limit be longer than $l$? Try to find an example, and then try to prove that there is none.
     4. Do the same with a surface in space in the place of the way. Put points on a cylinder, join them by triangles, and look at the area. What can go wrong now, although all the points lie on the cylinder?
   good:
     - "It is said exactly what is near to what, before anything is said to converge."

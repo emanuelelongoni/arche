@@ -167,7 +167,7 @@ If the count does not give the whole group, it may still show that $HK$ is not a
 
 ::drills what-numbers-say
 
-The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
+The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, and $HK$ is larger than $H$ and $K$ but smaller than $G$, one still has to look.
 
 ## What to take with you
 

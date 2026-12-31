@@ -1,0 +1,53 @@
+id: geo.shapes.find-the-well.proof
+kind: proof
+cluster: geo-shapes
+status: draft
+title: Read the bound as an arrow
+gist: The number whose length is the smallest sum is the difference of a corner and a tip, and at the best point the road
+  to this corner points along it.
+body: |-
+  *The argument*
+
+  Let $\omega=e^{2\pi i/3}$, take the corners as complex numbers, and let $t=-\omega^2b-\omega c$.
+
+  *Step 1.* The point $t$ is $t_a$. We have $t-b=-(1+\omega^2)b-\omega c=\omega(b-c)$ and $c-b=-(b-c)$, so $t-b=-\omega(c-b)=e^{-i\pi/3}(c-b)$. So $t$ is the third corner of an equilateral triangle on $bc$, and one gets the arrow from $b$ to $t$ if one turns the arrow from $b$ to $c$ clockwise by $60^\circ$. As $a,b,c$ is the counterclockwise order, $a$ lies to the left of the arrow from $b$ to $c$, and $t$ lies to the right.
+
+  *Step 2.* The point $f$ is on the segment from $a$ to $t_a$, and this segment has the length $S$. With $Q=\frac13(a+\omega^2b+\omega c)$ we have $a-t=3Q$, and $|3Q|=S$ by [[geo.shapes.well]]. The numbers $a-f$, $\omega^2(b-f)$, $\omega(c-f)$ have the sum $3Q$, because $1+\omega+\omega^2=0$, and the sum of their absolute values is $S=|3Q|$. Equality in the triangle inequality means that each of them is a multiple of $3Q$ with a factor at least $0$. So $a-f=\lambda(a-t)$ with $\lambda\ge0$, and $\lambda\le1$, because $|a-f|\le S=|a-t|$. So $f=a+\lambda(t-a)$ is on the segment.
+
+  *Step 3.* The same holds for the two other segments. The triples $b,c,a$ and $c,a,b$ are also in counterclockwise order, and the point $f$ and the number $S$ do not depend on the names. So the second step applies to them.
+
+  *Step 4.* Two of the segments have only the point $f$ in common. By [[geo.plane.fermat]] $f$ is not a corner, and seen from $f$ the corners $a$ and $b$ appear under an angle of $120^\circ$. So the lines $af$ and $bf$ are different, and they meet only in $f$. The segments from $a$ and from $b$ lie on these lines, since they contain $f$ and the corner. The same holds for the other pairs. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: geo.shapes.find-the-well
+requires:
+- atom: geo.plane.fermat
+  capability: apply
+  reason: The best point is not a corner, and the roads make angles of 120 degrees there.
+- atom: geo.shapes.well
+  capability: apply
+  reason: The smallest sum is the absolute value of the number that is read as an arrow.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $t$ is $t_a$.
+  title: The tip in the formula
+- id: s2
+  output: The point $f$ is on the segment from $a$ to $t_a$, and this segment has the length $S$.
+  title: The road points along the arrow
+  after:
+  - s1
+- id: s3
+  output: The same holds for the two other segments.
+  title: No corner is special
+  after:
+  - s2
+- id: s4
+  output: Two of the segments have only the point $f$ in common.
+  title: One common point
+  after:
+  - s3

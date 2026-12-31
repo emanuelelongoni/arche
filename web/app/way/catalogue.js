@@ -7,7 +7,7 @@ import { courseFor, listed } from "../../lib/subjectKeys";
 import { familyTitle, subjectOf } from "../../lib/subjects";
 import { plainTitle, plainText, inline } from "../../lib/render";
 import fields from "./themes.json";
-import { plant } from "./grove.js";
+import { plant } from "./terrain.js";
 import { Land } from "./land.js";
 import { worksOf } from "./works.js";
 
@@ -154,8 +154,8 @@ export function catalogue() {
   }
   const data = { subjects, readings, inquiries: chapters, ideas, entries, families, themes, lands: {} };
   Object.assign(data, worksOf(data));
-  const grove = plant(data);
-  if (grove.where.size !== entries.filter((e) => families[e[7]][1] !== null && families[e[7]][1] >= 0).length + readings.length) throw Error("Missing leaves in the library");
-  for (const wide of [0.62, 1.2, 1.75]) data.lands[wide] = Land.make(data, grove.list, wide);
+  const planted = plant(data);
+  if (planted.where.size !== entries.filter((e) => families[e[7]][1] !== null && families[e[7]][1] >= 0).length + readings.length) throw Error("Missing leaves in the library");
+  for (const wide of [0.62, 1.2, 1.75]) data.lands[wide] = Land.make(data, planted.list, wide);
   return data;
 }

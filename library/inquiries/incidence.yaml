@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: plant-an-orchard
+  title: Plant an orchard
+  question: |-
+    Trees are to stand in as many straight rows of three as possible.
+
+    1. For $n = 3, 4, \dots, 9$ trees find as many rows of exactly three as you can. No straight line may contain four or more trees. For each number say what you have proved and what you only believe.
+    2. Prove a bound for all $n$ by counting pairs. Then improve it for trees that do not all stand on one line, with the theorem that at least three lines have exactly two trees. What remains to be said about trees on one line?
+    3. Take the curve $y = x^3$. Show that three different points of it with the first coordinates $a, b, c$ lie on a line exactly if $a + b + c = 0$. How many rows of three do you get from the points with whole $a$ between $-m$ and $m$?
+    4. What changes if rows of four are wanted? Try, and say where your methods stop.
+  good:
+    - "For each small number there is a drawing or a list of coordinates, and a proof that more rows are impossible, or it is said that this is open for the writer."
+    - "In 2. the bound and its proof are separate from the examples, and both are compared."
+    - "In 3. the equation is derived, and pairs are not counted twice. Equal numbers such as $a = b$ are taken into account."
+    - "In 4. it is said clearly what was tried."
+  note: "In 3. a line $y = sx + t$ meets the curve where $x^3 - sx - t = 0$. What is the sum of the zeros of such a polynomial?"
+  why: You know that trees that do not all stand on one line leave at least three lines with only two trees. Here you ask how near one can come, and a curve helps where trying does not.
+- id: a-proof-for-other-curves
+  title: The same proof for other curves
+  question: |-
+    The proof that points and lines meet rarely used only a few properties of lines. Take it to another family of curves of your own choice.
+
+    1. Make a list of all places in the proof in which lines occur, and say what is needed there.
+    2. Choose a family, for example all circles with the radius $1$, all circles through one fixed point, all circles, all parabolas $y = ax^2 + b$, or all graphs of polynomials of degree at most $2$. Which items of your list hold, which hold in a weaker form, and which fail?
+    3. Prove a bound for your family, as good as you can. If the proof fails, prove at least the bound from counting pairs or triples of points.
+    4. Look for points and curves of your family that meet often. How far is your example from your bound?
+  good:
+    - "The list in 1. is complete. In particular it says something about double edges and about edges with a common end."
+    - "The bound in 3. has a full proof for all numbers of points and curves, with a constant."
+    - "The example in 4. is counted, not only drawn."
+    - "If one family can be turned into another one by a map of the plane, this is used."
+  note: "Circles through one fixed point can be turned into lines by an inversion about this point. The point itself has no image, so take it out and count its meetings separately. For all circles, how many of them pass through three given points?"
+  why: You have seen the proof once for lines and once for circles of one size. Whoever can say what a proof needs can use it elsewhere.
+- id: count-in-space
+  title: Lattice points in space
+  question: |-
+    For a convex polygon in the plane with corners in lattice points two numbers, the lattice points inside and those on the boundary, give the area. In space, for solids with corners in lattice points, they do not give the volume.
+
+    1. Take the boxes with the opposite corners $(0,0,0)$ and $(a,b,c)$ and with sides along the axes, for positive whole numbers $a, b, c$. Express the volume, the number of lattice points inside and the number on the boundary by $a, b, c$. Are there two boxes with the same two numbers and different volumes?
+    2. Now multiply all coordinates by $2$, and count the lattice points in the enlarged box, too. Find a formula for the volume of a box from the three numbers. Does the same formula hold for the tetrahedra with the corners $(0,0,0)$, $(1,0,0)$, $(0,1,0)$, $(1,1,h)$ with a positive whole number $h$?
+    3. Test your formula on more solids, such as a pyramid or a prism over a lattice triangle. Then either prove it for a class of solids or give a counterexample.
+    4. What would you need in dimension four?
+  good:
+    - "All numbers in 1. and 2. are derived, not only computed for examples."
+    - "The formula is stated so that somebody else can test it, and the tests are shown with their numbers."
+    - "It is said clearly for which solids the formula is proved."
+    - "If a program was used for counting, it was compared with a case that was done by hand."
+  note: "Suppose that the number of the lattice points in the solid enlarged $t$ times is a polynomial in $t$ of degree three with the constant term $1$, and that its value at $-1$ is minus the number of inner points. How many values determine it?"
+  why: The formula for the plane fails in space, but it does not fail without a trace. Here you look for what takes its place.

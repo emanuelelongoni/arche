@@ -1,0 +1,178 @@
+owner: dev.geo.circles.globe.home-in-four
+piles:
+- name: shadow
+  title: Points and shadows
+  show: 2
+  note: '*$z = \frac{x + iy}{1 - t}$.* Near the pole the shadow is far away.'
+  items:
+  - id: dev.geo.circles.globe.home-in-four/shadow-two
+    marks: {purpose: find-the-shadow, capability: apply, about: [geo.inversion.stereographic], needs: [], world: two points of the sphere, load: 1}
+    form: numbers
+    question: Find the shadows of $(0.8, 0, 0.6)$ and $(0.8, 0, -0.6)$.
+    rows:
+    - the first
+    - the second
+    answer:
+    - 2
+    - 0.5
+    explanation: $\frac{0.8}{1 - 0.6} = 2$ and $\frac{0.8}{1 + 0.6} = \frac12$. The two points are mirror images in the plane of the equator, and their
+      shadows are $2$ and $\frac12$, mirror images in the unit circle. So the inversion was on the sphere all the time, as an ordinary mirror.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/shadow-height
+    marks: {purpose: go-back, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a shadow, load: 1}
+    form: numbers
+    question: A point has the shadow $3$. How high does it lie, and how high does the opposite point lie?
+    rows:
+    - the point
+    - the opposite point
+    answer:
+    - 0.8
+    - -0.8
+    explanation: '$t = \frac{|z|^2 - 1}{|z|^2 + 1} = \frac8{10}$. The opposite point has the height $-0.8$ and the shadow $-\frac13$. In the calculation
+      at the beginning of the reading $3$ and $-\frac13$ are two steps apart. This fits: $3$ lies on the great circle around the axis through $\pm i$, and
+      there two quarter turns carry each point to its opposite.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/shadow-opposite
+    marks: {purpose: find-the-opposite, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a point on the imaginary axis, load: 1}
+    form: choice
+    question: Which shadow has the point opposite to the one with the shadow $2i$?
+    options:
+    - $-\frac i2$
+    - $-2i$
+    - $\frac i2$
+    - $-2$
+    notes:
+    - ''
+    - This point has the same height as the first one.
+    - This is the mirror image in the plane of the equator.
+    - This is a quarter turn away and has the same height.
+    answer: 0
+    explanation: 'The formula is $-\frac1{\bar z}$ with $\bar z = -2i$, so $-\frac1{-2i} = \frac1{2i} = -\frac i2$. One easily forgets the bar and gets
+      $\frac i2$. A check helps: the opposite point lies on the other side of the axis and on the other half of the sphere, so the sign and the size must
+      both change.'
+    lean:
+      status: open
+      scope: To be written.
+- name: circles
+  title: Circles and shadows
+  show: 2
+  note: '*Round stays round.* Only a circle through the lamp becomes a line.'
+  items:
+  - id: dev.geo.circles.globe.home-in-four/circles-line
+    marks: {purpose: see-a-line, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a circle on the globe, load: 1}
+    form: choice
+    question: When is the shadow of a circle on the globe a straight line?
+    options:
+    - If it goes through the north pole
+    - If it is a great circle
+    - If it is very large
+    - Never
+    notes:
+    - ''
+    - The equator is one, and its shadow is the unit circle.
+    - What counts is one point and not the size.
+    - A circle through the lamp has a line as its shadow.
+    answer: 0
+    explanation: 'The rays from the lamp to such a circle all lie in the plane of the circle, and this plane meets the plane of the shadows in a line. In
+      the equation it is $k = 0$. It agrees with the rule for lines: they are the figures that contain $\infty$, and $\infty$ is the shadow of the north
+      pole.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/circles-parallel
+    marks: {purpose: find-the-shadow, capability: apply, about: [geo.inversion.stereographic], needs: [], world: a circle of latitude, load: 1}
+    form: choice
+    question: The plane $t = 0.6$ cuts a circle out of the globe. What is its shadow?
+    options:
+    - The circle around $0$ with the radius $2$
+    - The circle around $0$ with the radius $0.8$
+    - The circle around $0$ with the radius $0.6$
+    - The circle around $0$ with the radius $\frac12$
+    notes:
+    - ''
+    - This is the radius on the globe.
+    - This is the height.
+    - This belongs to $t = -0.6$.
+    answer: 0
+    explanation: The circle has the radius $\sqrt{1 - 0.36} = 0.8$, and the shadow is larger by the factor $\frac1{1 - 0.6}$. For two points at the heights
+      $t$ and $u$ the distance of the shadows is the straight distance of the points times $\frac1{\sqrt{(1 - t)(1 - u)}}$. If both lie on the northern half and not in the pole, this factor is greater than $1$. If both lie on the southern half, it is less than $1$. So a map of the world of this kind makes the north enormous.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/circles-middle
+    marks: {purpose: avoid-the-trap, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a circle and its middle, load: 2}
+    form: yesno
+    question: A small circle on the globe does not go through the north pole. It cuts a small cap out of the globe, and the cap has a middle point. Is the
+      shadow of this middle point always the centre of the shadow of the circle?
+    answer: false
+    explanation: 'The part of the circle that is closer to the lamp is enlarged more. Take the circle in the plane $x = \frac35$. The middle of its
+      cap is $(1, 0, 0)$ with the shadow $1$. The shadow of the circle has the equation $\frac{2\operatorname{Re}z}{1 + |z|^2} = \frac35$. This is the circle with the
+      radius $\frac43$ around $\frac53$, and not around $1$. It is the same trap as for inversions: a circle that misses the lamp goes to a circle, but the middle of its cap need not go to the centre.'
+    lean:
+      status: open
+      scope: To be written.
+- name: turns
+  title: Turns or not?
+  show: 2
+  note: '*If a turn is not the identity, it has just two fixed points. They are opposite, and nothing is pushed from one to the other.*'
+  items:
+  - id: dev.geo.circles.globe.home-in-four/turns-angle
+    marks: {purpose: read-the-angle, capability: apply, about: [geo.circles.turns], needs: [], world: a turn with a = 0.8, load: 2}
+    form: numbers
+    question: The map $\dfrac{0.8z + 0.6}{-0.6z + 0.8}$ is a turn. To which number does it carry $0$? And what is the cosine of the angle of the turn, if
+      $\operatorname{Re}a$ is the cosine of *half* the angle?
+    rows:
+    - image of $0$
+    - cosine of the angle
+    answer:
+    - 0.75
+    - 0.28
+    explanation: '$\frac{0.6}{0.8} = 0.75$. And $\cos\theta = 2 \cdot 0.64 - 1 = 0.28$. A check on the globe: $0$ belongs to the south pole and $0.75$ to
+      a point with the height $\frac{0.5625 - 1}{1.5625} = -0.28$. The axis is horizontal, so this height is minus the cosine of the angle.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/turns-double
+    marks: {purpose: test-a-map, capability: explain, about: [geo.circles.turns], needs: [], world: a stretching, load: 1}
+    form: choice
+    question: Why is $z \mapsto 2z$ not a turn of the globe, although its fixed points are opposite?
+    options:
+    - It pushes all other points towards the north pole.
+    - It does not keep circles.
+    - It has no axis.
+    - Its matrix has a determinant other than $1$.
+    notes:
+    - ''
+    - Every stretching does.
+    - The fixed points $0$ and $\infty$ belong to an axis.
+    - One can divide the matrix by $\sqrt2$.
+    answer: 0
+    explanation: In every step $|z|$ is doubled, so each point other than the two poles comes closer to the north pole. A turn that leaves the poles
+      in their places also leaves the distance from them as it is. So opposite fixed points are necessary, but they are not enough. The multiplier must have the absolute value $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.globe.home-in-four/turns-which
+    marks: {purpose: test-a-map, capability: apply, about: [geo.circles.turns], needs: [], world: four maps, load: 2}
+    form: choice
+    question: Which of these maps is a turn of the globe?
+    options:
+    - $\dfrac{z + 2}{1 - 2z}$
+    - $\dfrac{z + 2}{1 + 2z}$
+    - $\dfrac{2z + 1}{1 - z}$
+    - $z + 1$
+    notes:
+    - ''
+    - The fixed points $1$ and $-1$ are opposite, but the multiplier is $-3$ or $-\frac13$.
+    - Its fixed points are not opposite.
+    - It has only one fixed point.
+    answer: 0
+    explanation: The rows must have the form $(a, b)$ and $(-\bar b, \bar a)$, up to a common factor. With $a = 1$ and $b = 2$ this gives $(1, 2)$ and $(-2,
+      1)$. Dividing by $\sqrt5$ makes $|a|^2 + |b|^2 = 1$. In the second map only one sign is different, and it leaves $1$ and $-1$ in their places and pushes all other points towards $1$.
+    lean:
+      status: open
+      scope: To be written.

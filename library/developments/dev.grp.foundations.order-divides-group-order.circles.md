@@ -85,7 +85,7 @@ They are $\lbrace 0, 8, 4 \rbrace$, $\lbrace 1, 9, 5 \rbrace$, $\lbrace 2, 10, 6
 Let $1 \le k \le n$. Adding $k$ modulo $n$ cuts the residues into $\gcd(n, k)$ circles with $\frac{n}{\gcd(n, k)}$ members each.
 :::
 
-For the residue $k$ has the order $\frac{n}{\gcd(n, k)}$. This is the length of each circle, and there are $n$ residues.
+For let $d = \gcd(n, k)$. Then $n$ divides $mk$ exactly when $\frac nd$ divides $m\frac kd$, and so exactly when $\frac nd$ divides $m$, since $\frac nd$ and $\frac kd$ have no common divisor greater than $1$. So the residue $k$ has the order $\frac nd$. This is the length of each circle, and there are $n$ residues.
 
 ::drills cut-into-circles
 

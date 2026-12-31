@@ -1,0 +1,234 @@
+owner: top.compact.sequential
+piles:
+- name: enough
+  title: Are finitely many enough?
+  show: 4
+  note: '*Look for the place where things pile up.* To show that a space is not compact, one covering is enough. To show
+    that it is, one has to deal with every covering. If there is one difficult place, begin with the open set around it.'
+  items:
+  - id: top.compact.sequential/which-sets
+    marks: {purpose: compact-or-not, capability: recognise, about: [top.compact.sequential], needs: [real-numbers], world: R,
+      load: 2, belief: 'Compact means small, or finite, or in one piece.'}
+    form: choice
+    many: true
+    question: Which of these sets of real numbers are compact? (Whenever open sets of real numbers together contain the
+      set, finitely many of them do.)
+    options:
+    - $0$ and the numbers $\tfrac1n$ for $n = 1, 2, 3, \dots$
+    - the numbers $\tfrac1n$ for $n = 1, 2, 3, \dots$, without $0$
+    - the $x$ with $0 \le x \le 1$ or $2 \le x \le 3$
+    - the fractions $x$ with $0 \le x \le 1$
+    - the empty set
+    notes:
+    - ''
+    - Each of them lies in an open interval that contains no other. None of these intervals can be spared.
+    - ''
+    - Cover them by the sets of all $x$ whose distance from $\tfrac{\sqrt2}2$ is more than $\tfrac1n$, for $n = 1, 2, 3,
+      \dots$ No finitely many are enough.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'An open set around $0$ contains all but finitely many of the numbers $\tfrac1n$. Two compact sets together
+      are compact: put the two finite lists together. For the empty set no open set is needed at all. The fractions between
+      $0$ and $1$ come as near as one likes to $\tfrac{\sqrt2}2$, which is not one of them.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.which_sets
+      scope: 'The three keyed sets of real numbers are compact and the other two are not. Also proved: an open set around
+        0 contains all but finitely many of the numbers 1/n; in every space two compact sets together are compact; each
+        1/n lies in an open interval that contains no other, and of such intervals none can be spared; the sets of all x
+        whose distance from √2/2 is more than 1/n are open and contain all fractions, and no finitely many of them contain
+        the fractions from 0 to 1.'
+  - id: top.compact.sequential/how-many-needed
+    marks: {purpose: compact-or-not, capability: apply, about: [top.compact.sequential], needs: [real-numbers], world: R,
+      load: 2, belief: That finitely many suffice tells how many.}
+    form: numbers
+    question: For each number $x$ with $0 \le x \le 1$ take the open interval from $x - \tfrac1{10}$ to $x + \tfrac1{10}$.
+      Finitely many of these intervals are to cover all $x$ with $0 \le x \le 1$.
+    rows:
+    - The smallest number that is enough
+    answer:
+    - 6
+    explanation: 'Each interval has the length $\tfrac15$, without its ends. If five or fewer of them covered everything,
+      their lengths would add up to more than $1$: where one interval ends on the way, another must have begun before, so
+      the two overlap. But the lengths add up to at most $1$. Six are enough, for instance with the centres $0.05,\ 0.23,\
+      0.41,\ 0.59,\ 0.77,\ 0.95$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.how_many_needed
+      scope: Six is the smallest number of these intervals that is enough, and the six centres of the explanation are enough.
+        In every finite covering of this kind two different intervals overlap and the lengths add up to more than 1, while
+        the lengths of five add up to exactly 1. The lower bound itself is proved in another way, with the six points 0,
+        1/5, …, 1, no two of which lie in one interval.
+  - id: top.compact.sequential/all-but-finitely-many
+    marks: {purpose: compact-or-not, capability: apply, about: [top.compact.sequential], needs: [], world: any, load: 2,
+      belief: An infinite space needs infinitely many open sets.}
+    form: yesno
+    question: Let $X$ be an infinite set. Call a subset open if it is empty or leaves out only finitely many points of $X$.
+      Is $X$ compact?
+    answer: true
+    explanation: Take a covering, and one set of it that is not empty. It leaves out finitely many points. For each of these
+      one more set of the covering is enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.all_but_finitely_many
+      scope: For every infinite set X, the space whose open sets are the empty set and the sets that leave out only finitely
+        many points is compact. These sets do form a topology, on every set.
+  - id: top.compact.sequential/all-sets-open
+    marks: {purpose: compact-or-not, capability: apply, about: [top.compact.sequential], needs: [], world: any, load: 1,
+      belief: 'If all sets are open, one can always use the whole space, so the space is compact.'}
+    form: choice
+    question: In the space $X$ every subset is open. Which condition is necessary and sufficient for $X$ to be compact?
+    options:
+    - None, it is always compact
+    - $X$ is finite
+    - $X$ is countable
+    - None, it is never compact
+    notes:
+    - The set $X$ alone covers $X$. But one has to find finitely many sets in *every* covering, also in one that does not
+      contain $X$.
+    - ''
+    - The whole numbers are countable. Cover them by single points.
+    - A space with one point is compact.
+    answer: 1
+    explanation: The single points are open sets, and they cover $X$. None of them can be spared. So if finitely many suffice,
+      $X$ is finite. Conversely, in a finite space one set for each point is enough.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.all_sets_open
+      scope: 'For every space in which all subsets are open, compact is equivalent to finite. The other options are refuted:
+        the whole numbers with all subsets open are countable and not compact, and a space with one point is compact. The
+        single points cover X, and no single point can be left out of this covering.'
+- name: from-places
+  title: From places to the whole
+  show: 3
+  note: '*What do you get at each point, and what do you want in the end?* Say how finitely many of the first give the second.
+    If you cannot say it, compactness will not help.'
+  items:
+  - id: top.compact.sequential/one-over-x
+    marks: {purpose: places-to-whole, capability: explain, about: [top.compact.sequential], needs: [real-numbers], world: R,
+      load: 2, belief: From a covering one can always keep finitely many sets.}
+    form: fault
+    question: Let $X$ be the space of all real numbers $x > 0$, and $f(x) = \tfrac1x$. Somebody proves that $f$ is bounded.
+      Which is the first line that does not follow?
+    lines:
+    - For each $x$ in $X$ let $U_x$ be the set of all $z$ in $X$ for which $f(z)$ is nearer than $1$ to $f(x)$. It is open,
+      because $f$ is continuous.
+    - Each $x$ lies in $U_x$. So the sets $U_x$ cover $X$.
+    - So finitely many of them cover $X$, say $U_{x_1}, \dots, U_{x_n}$.
+    - Let $M$ be the largest of the numbers $f(x_1) + 1, \dots, f(x_n) + 1$.
+    - Each $z$ in $X$ lies in some $U_{x_i}$, so $f(z) < f(x_i) + 1 \le M$.
+    answer: 2
+    explanation: 'The space $X$ is not compact. Here one also sees it directly: in $U_x$ one has $f(z) < f(x) + 1$, so the
+      number $z$ is larger than $\tfrac{x}{1 + x}$. Finitely many of the sets $U_x$ leave out all numbers that are small
+      enough.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.one_over_x
+      scope: 'On the space of all x > 0 the first two lines are right: f is continuous, the sets U_x are open and cover
+        the space. The third line is false, since no finitely many of the sets U_x cover the space; the last two lines would
+        follow from it. Also proved: the space is not compact, f is not bounded, every z in U_x is larger than x/(1 + x),
+        and finitely many of the sets U_x leave out all numbers that are small enough.'
+  - id: top.compact.sequential/positive-everywhere
+    marks: {purpose: places-to-whole, capability: apply, about: [top.compact.sequential], needs: [], world: any, load: 2,
+      belief: A positive function may always come as near to zero as it likes.}
+    form: yesno
+    question: 'Let $X$ be a compact space that is not empty, and $f : X \to \mathbb R$ continuous with $f(x) > 0$ for all
+      $x$. Must there be a number $c > 0$ with $f(x) \ge c$ for all $x$?'
+    answer: true
+    explanation: The sets of all $x$ with $f(x) > \tfrac1n$, for $n = 1, 2, 3, \dots$, are open, and they cover $X$. Finitely
+      many suffice, and the largest of them contains the others. So $f(x) > \tfrac1n$ everywhere, for one $n$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.positive_everywhere
+      scope: 'For every non-empty compact space and every continuous real function with positive values there is a c > 0
+        with f(x) ≥ c for all x. Also proved: the sets of all x with f(x) > 1/n are open, cover the space and grow with
+        n, and one of them is the whole space.'
+  - id: top.compact.sequential/any-numbers
+    marks: {purpose: places-to-whole, capability: explain, about: [top.compact.sequential], needs: [], world: any, load: 2,
+      belief: 'On a compact space, infinitely many positive numbers have a positive lower bound.'}
+    form: yesno
+    question: Let $X$ be a compact space. Somebody gives each point $x$ of $X$ a number $\delta(x) > 0$, following no rule.
+      Must there be a number $\delta > 0$ that is smaller than all the numbers $\delta(x)$?
+    answer: false
+    explanation: Let $X$ be the interval from $0$ to $1$ with its ends, which is compact, and $\delta(x) = x$ for $x > 0$,
+      and $\delta(0) = 1$. Compactness lets you keep finitely many *open sets*. The numbers that belong to the other points
+      are not made larger by this. If each point $x$ has an open set around it as well, one can keep finitely many of these
+      sets that cover $X$, and use the smallest of the numbers that belong to them.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.any_numbers
+      scope: 'The claim is refuted by the interval from 0 to 1 with its ends, which is compact, with δ(x) = x for x > 0
+        and δ(0) = 1. Also proved, for every compact space: if each point also has an open set around it, finitely many
+        of these sets cover the space, and some positive number is smaller than all the numbers that belong to these finitely
+        many.'
+- name: words
+  title: Every, some, finitely many
+  show: 3
+  note: '*Three small words carry the definition.* Before you answer, say aloud what is given, what may be chosen, and who
+    chooses it.'
+  items:
+  - id: top.compact.sequential/to-refute
+    marks: {purpose: say-the-definition, capability: recognise, about: [top.compact.sequential], needs: [], world: any,
+      load: 1, belief: A covering with infinitely many sets shows that a space is not compact.}
+    form: choice
+    question: Which of these can be done for some spaces $X$, and always shows that $X$ is not compact?
+    options:
+    - Give a family of open sets that covers $X$, and show that no finitely many of its sets cover $X$
+    - Give a family of infinitely many different open sets that covers $X$
+    - Show that no finitely many open sets cover $X$
+    - Show that $X$ has infinitely many points
+    notes:
+    - ''
+    - The interval from $0$ to $1$ with its ends has such families, too. It is compact.
+    - This can never be done, since $X$ is open and covers itself.
+    - The interval from $0$ to $1$ with its ends has infinitely many points.
+    answer: 0
+    explanation: The definition speaks of every covering by open sets. To refute it, one such covering is enough, but it
+      must be one from which no finitely many sets cover $X$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.to_refute
+      scope: A space is not compact exactly when some family of open sets covers it and no finitely many of its sets do.
+        The interval from 0 to 1 with its ends is compact, although infinitely many different open sets cover it and it
+        has infinitely many points. In every space some finitely many open sets cover the space, so what the third option
+        asks for can never be shown.
+  - id: top.compact.sequential/closed-part
+    marks: {purpose: closed-and-compact, capability: explain, about: [top.compact.sequential], needs: [], world: any, load: 2}
+    form: yesno
+    question: Let $X$ be a compact space and $F$ a closed subset of $X$. Must $F$ be compact?
+    answer: true
+    explanation: Let open sets of $X$ together contain $F$. Add one more open set, the complement of $F$. Now all of $X$
+      is covered, and finitely many suffice. Leave the added set out again. The others still contain $F$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.closed_part
+      scope: 'Every closed subset F of a compact space is compact. The steps of the explanation are proved as well: with
+        the complement of F, which is open, sets that contain F cover the whole space, and when the complement is left out
+        of a covering of the space, the others still contain F.'
+  - id: top.compact.sequential/compact-part
+    marks: {purpose: closed-and-compact, capability: explain, about: [top.compact.sequential], needs: [], world: finite,
+      load: 2, belief: 'Compact sets are always closed, as on the real line.'}
+    form: yesno
+    question: Let $X$ be a space and $K$ a compact subset of $X$. Must $K$ be closed?
+    answer: false
+    explanation: Let $X$ have two points, and let only $\varnothing$ and $X$ be open. Then a single point is compact, but
+      its complement is not open. The answer is yes if any two different points of $X$ lie in disjoint open sets.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/CompactSpaces.lean
+      declaration: Arche.Drills.Items.CompactSpaces.compact_part
+      scope: In the space of two points in which only the empty set and the whole space are open, each single point is compact
+        and its complement is not open, so a compact subset need not be closed. In every space in which any two different
+        points lie in disjoint open sets, every compact subset is closed.

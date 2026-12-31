@@ -100,7 +100,7 @@ The proof is one line, and it does what seemed impossible. It speaks about all f
 Imagine [a street without end in both directions][^street], all houses alike. You are lost, and you telephone. What can you say to be found? The houses are the integers, and all that you see is which house comes after which: the order $<$. Now each shift $x \mapsto x + n$ is a symmetry. If a set $D$ of houses is definable and contains one house $m$, it contains all $m + n$, that is, all houses. *So only the empty set and the whole street are definable,* by $\neg \, x = x$ and by $x = x$. You will not be found. In a street with a beginning you would say "the fifth house".
 
 [^street]: ![street]
-  Above: a shift moves every house, and nobody would notice. Below: with a beginning no shift is a symmetry, since the first house would be missed. The filled house is "the fifth house".
+  Above: a shift by one moves every house, and nobody would notice. Below: with a beginning only the shift by $0$ is a symmetry. Any other would leave the first houses without a place to go, or miss them. The filled house is "the fifth house".
 
 :::pause
 Now somebody has painted one house of the endless street red, and there is a sign for it in the language. Which houses can you point at now?
@@ -155,13 +155,13 @@ Check the third line: why does $+$ allow only two symmetries, and why has $1$ no
 $h(0) = 0$, since $0$ is the only $x$ with $x + x = x$. Let $h(1) = c$. For $n > 0$ the number $n$ is a sum of ones, so $h(n) = c \cdot n$. And $h(-n) + h(n) = h(0) = 0$, so this holds for negative numbers too. This is surjective only for $c = 1$ and $c = -1$. The second one moves $1$ to $-1$, so $1$ has no name.
 :::
 
-This second way of asking has become one of the great ways to do mathematics. What do all motions of the plane, reflections included, leave alone? Lengths and angles, and this is what geometry speaks about. The roots of an equation with rational coefficients: [which permutations keep every equation between them?](/read/dev.fld.symmetry.relations.which-permutations) Galois saw that they decide which expressions in the roots have a rational value. And [why there is no preferred square root of minus one](/read/dev.fld.embeddings.splitting-unique.no-preferred-root) belongs here too.
+This second way of asking has become one of the great ways to do mathematics. What do all motions of the plane, reflections included, leave alone? Lengths and angles, and this is what geometry speaks about. The roots of an equation with rational coefficients: [which permutations keep every equation with rational coefficients between them?](/read/dev.fld.symmetry.relations.which-permutations) Galois saw that they decide which expressions in the roots have a rational value. And [why there is no preferred square root of minus one](/read/dev.fld.embeddings.splitting-unique.no-preferred-root) belongs here too.
 
 And the left hand? All that you have told each other about triangles and spheres can be said in terms of points and distances. A mirror changes no distance. So it is a symmetry of all this, and it exchanges left hands and right hands. *In terms of points and distances there is nothing that you could say*, and of this you can be certain. You can describe the pair, two gloves of which each is the mirror image of the other. You cannot say which is which.
 
 Two ways are left. You can send a glove. This is the red house: one thing at which you can both point. Or you talk about something that [is not symmetric under the mirror][^wu].
 
-[^wu]: For a long time physicists believed that no law of nature distinguishes left from right. In 1956 and 1957 it was found, by Chien-Shiung Wu and others, that certain radioactive decays do. So you could describe the experiment by telephone. (If your friend is made of antimatter, they may well get it the wrong way round.)
+[^wu]: For a long time physicists believed that no law of nature distinguishes left from right. In 1956 and 1957 it was found, [by Chien-Shiung Wu and others](https://www.nist.gov/pml/fall-parity/reversal-parity-law-nuclear-physics), that certain radioactive decays do. So you could describe the experiment by telephone. (If your friend is made of antimatter, they may well get it the wrong way round.)
 
 :::recall guess
 You can be certain, as long as you know of what the talk may be. What can be said in terms of distances is the same for a thing and for its mirror image, whatever you may still think of.

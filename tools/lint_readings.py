@@ -13,6 +13,11 @@ the exercises with their explanations) and reports:
   book        the text names a book, an author's chapter or a textbook
   repeated    a sentence of eight words or more stands on the page twice
   across      three or more numbered items run along one line instead of down the page
+  guess       the reader is asked for a guess, and the page never comes back to it, or comes back only
+              with "This was your guess", so that there is nothing to compare it with
+  yes-no      Yes and No stand under a question that they do not answer ("Where is the mistake?")
+  raw         a mark that the page does not understand (tools/form.py, which also stops a merge)
+  alone       the reading links to no other reading, or no other reading links to it
 
 A finding is a place to look at, not a verdict: some references are near enough to be harmless.
 Exit code 0 always, unless a development cannot be read.
@@ -23,6 +28,9 @@ import sys
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import form  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DEVS = ROOT / "library/developments"
@@ -37,6 +45,11 @@ PLACE = re.compile(
 SELF = re.compile(r"\b(?:the|this) library(?:['’]s)?\b|\bArchē\b|\b(?:this|the next|the previous|another|an? later|an? earlier) (?:development|reading)\b|\b(?:the|this|next) checks?\b|\batoms?\b", re.I)
 BOOK = re.compile(r"\btextbooks?\b|\bchapter \d+\b|\b(?:Roman|Aluffi|Rotman|Dummit|Lang|Isaacs|Hungerford|Herstein|Artin)(?:['’]s)? (?:book|text|chapter|theorem \d|exercise)\b", re.I)
 MATHS = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+\$")
+GUESS = re.compile(r"^:::write guess\b", re.M)
+RECALL = re.compile(r"^:::recall guess[ \t]*\n(.*?)^:::", re.M | re.S)
+PAUSE = re.compile(r"^:::pause (?:yes|no)[ \t]*\n(.*?)^\+\+\+", re.M | re.S)
+OPEN = re.compile(r"\W*(?:(?:and|but|so|then|now),? +)?(?:which|what|where|how|why|who|whose|when)\b", re.I)
+READ = re.compile(r"/read/(dev(?:\.[\w-]+)+)")
 ATOMS = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}
 
 
@@ -78,8 +91,50 @@ def sentences(text):
                 yield back(s.strip())
 
 
-def lint(dev):
+def guess(source):
+    """What is wrong with the way a page comes back to the reader's guess, or None."""
+    if not GUESS.search(source):
+        return None
+    back = RECALL.search(source)
+    if not back:
+        return "asked for, and never met again"
+    text = MATHS.sub("M", back[1]).strip()
+    if text.endswith(":") and not re.match(r"#|::|\Z", source[back.end():].lstrip()):
+        return None  # What comes next is the comparison.
+    # One sentence that only names the guess, with no question and nothing after it, answers nothing.
+    if not text or re.match(r"This (?:was|is) ", text) and "?" not in text and not re.search(r"[.!:,] \S", text):
+        return "shown again with nothing to compare it with"
+    return None
+
+
+def yes_no(source):
+    """The questions with the buttons Yes and No that cannot be answered with yes or no."""
     found = []
+    for m in PAUSE.finditer(source):
+        parts = re.split(r"(?<=[.?!:])[\"”*_]*\s+", MATHS.sub("M", m[1]).strip())
+        if all(OPEN.match(q) for q in parts if q.rstrip("*_\"”").endswith("?")):
+            found.append(" ".join(m[1].split()))
+    return found
+
+
+def links():
+    """For each reading, the other readings that it links to."""
+    return {p.stem: set(READ.findall(p.read_text())) - {p.stem} for p in DEVS.glob("dev.*.md")}
+
+
+def lint(dev, joined):
+    found = []
+    source = (DEVS / f"{dev}.md").read_text()
+    if wrong := guess(source):
+        found.append(("guess", "the page", wrong, ""))
+    for question in yes_no(source):
+        found.append(("yes-no", "a pause", "not a question of yes or no", question[-170:]))
+    for line, says in form.faults_of(DEVS / f"{dev}.md"):
+        found.append(("raw", f"line {line}", "a mark that the page does not understand", says))
+    if not joined[dev]:
+        found.append(("alone", "the page", "links to no other reading", ""))
+    if not any(dev in to for to in joined.values()):
+        found.append(("alone", "the page", "no other reading links to it", ""))
     words = 0
     defined = {}  # label -> word count where it last stood as a label
     said = {}
@@ -121,14 +176,15 @@ def main():
     ap.add_argument("--summary", action="store_true", help="one row for each development")
     a = ap.parse_args()
     ids = a.ids or sorted(p.stem for p in DEVS.glob("dev.*.md"))
-    kinds = ["far", "look-back", "self", "book", "repeated", "across"]
+    kinds = ["far", "look-back", "self", "book", "repeated", "across", "guess", "yes-no", "raw", "alone"]
     if a.summary:
         print("  ".join(f"{k:>9}" for k in ["words", *kinds]))
     total = dict.fromkeys(kinds, 0)
+    joined = links()
     for dev in ids:
         if not (DEVS / f"{dev}.md").exists():
             sys.exit(f"{dev}: no such development")
-        words, found = lint(dev)
+        words, found = lint(dev, joined)
         count = {k: sum(f[0] == k for f in found) for k in kinds}
         for k in kinds:
             total[k] += count[k]
@@ -137,7 +193,7 @@ def main():
             continue
         print(f"\n{dev}: {words} words, {len(found)} places to look at")
         for kind, where, what, s in found:
-            print(f"  {kind:9} {where}: {what}\n            {s[:170]}")
+            print(f"  {kind:9} {where}: {what}" + (f"\n            {s[:170]}" if s else ""))
     if a.summary:
         print("  ".join(f"{v:>9}" for v in ["", *total.values()]), "  all")
 

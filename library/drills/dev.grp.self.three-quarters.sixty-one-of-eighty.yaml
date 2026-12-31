@@ -1,0 +1,104 @@
+owner: dev.grp.self.three-quarters.sixty-one-of-eighty
+piles:
+- name: overlap
+  title: How large is the overlap?
+  show: 2
+  place: after the bench with the inverted elements
+  note: '*How many are missing from at least one of the two?* At most the sum of the two missing parts.'
+  items:
+  - id: dev.grp.self.three-quarters.sixty-one-of-eighty/least-overlap
+    marks:
+      purpose: overlap-of-large-sets
+      capability: apply
+      about:
+      - grp.self.three-quarters
+      needs: []
+      world: sets
+      load: 1
+      belief: Two sets with more than half of the elements have more than half in common.
+    form: numbers
+    question: Two clubs take their members from the same $80$ people. How many people at least belong to both clubs, if the clubs have
+    rows:
+    - $61$ members each?
+    - $50$ members each?
+    answer:
+    - 42
+    - 20
+    explanation: 'At most $19 + 19 = 38$ people are missing from at least one of the two clubs, so at least $42$ are in both. For $50$ it is $80 - 30 - 30 = 20$. Both numbers are reached if nobody is missing from both clubs, and there are enough people for this. If both clubs have the same size $k$, one can be *sure* of more than $40$ common members exactly if $2k - 80 > 40$, that is, if $k > 60$. This is why $61$ says more than $60$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.three-quarters.sixty-one-of-eighty/inverted-by-identity
+    marks:
+      purpose: count-involutions-inverted
+      capability: apply
+      about:
+      - grp.self.three-quarters
+      needs: []
+      world: small groups
+      load: 2
+      belief: A symmetry that does nothing inverts nothing.
+    form: numbers
+    question: How many elements does the identity turn into their inverses in
+    rows:
+    - the quaternion group?
+    - the group of the regular hexagon?
+    - $A_4$?
+    answer:
+    - 2
+    - 8
+    - 4
+    explanation: 'These are the elements with $x^2 = e$: in the quaternion group $\pm1$, for the hexagon $e$, the half turn and six reflections, in $A_4$ the identity and the three products of two disjoint exchanges, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: nobody-stays
+  title: Who stays?
+  show: 2
+  place: after the remark on infinite groups
+  note: '*Look for elements that are left alone.* If only $e$ is, use $a^{-1}f(a)$.'
+  items:
+  - id: dev.grp.self.three-quarters.sixty-one-of-eighty/even-order-fixed-point
+    marks:
+      purpose: involution-without-fixed-points
+      capability: apply
+      about:
+      - grp.homs.fixed-point-free-automorphism
+      needs: []
+      world: order 12
+      load: 2
+      belief: A symmetry of order two always moves everything.
+    form: yesno
+    question: A group with $12$ elements has a symmetry $f$ of order two. Must $f$ leave some element other than $e$ alone?
+    answer: true
+    explanation: 'If $f$ leaves only $e$ alone, the group has an odd number of elements by the theorem. Twelve is even, so something else must stay. One can also count: $f$ exchanges elements in pairs, and $e$ stays. So of the other eleven at least one must stay.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.three-quarters.sixty-one-of-eighty/elements-reached
+    marks:
+      purpose: reach-with-difference
+      capability: apply
+      about:
+      - grp.homs.fixed-point-free-automorphism
+      needs: []
+      world: cyclic groups
+      load: 2
+      belief: The elements $a^{-1}f(a)$ always fill the group.
+    form: choice
+    question: In $C_{15}$, written as the numbers modulo $15$, let $f(a) = 4a$. Which elements have the form $f(a) - a$?
+    options:
+    - all
+    - the multiples of $3$
+    - the multiples of $5$
+    - only $0$
+    answer: 1
+    notes:
+    - $f$ leaves $5$ alone, since $4 \cdot 5 = 20$ leaves the remainder $5$.
+    - ''
+    - These are the elements that $f$ leaves alone.
+    - ''
+    explanation: $f(a) - a = 3a$. The symmetry leaves the three multiples of $5$ alone, and so only five values are reached.
+    lean:
+      status: open
+      scope: To be written.

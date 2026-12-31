@@ -1,0 +1,106 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: tolerances
+  place: Room obeys three rules, and no others
+  claim: Let T be any family of subsets of X. Call U open if for each x in U there are finitely many members of T that contain
+    x and whose intersection lies in U (no members have the intersection X). These sets form a topology on X, and every
+    topology on X is obtained in this way from some family of subsets.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.tolerances
+    scope: The whole claim for every set X and every family of subsets. The three rules and the condition with finitely
+      many members of T are written out in the words of the page, and a further theorem shows that the rules are those of
+      a topology in Mathlib.
+- id: taps
+  place: How much room is there?
+  claim: The set of all numbers between 37 and 40 without the ends is open in R and {38} is not. For every f from R to R
+    that is constantly below 37 for x < p and has f(p) = 38, the set f⁻¹((37, 40)) contains p and is not open. For a continuous
+    f the set f⁻¹((37, 40)) is open.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.taps
+    scope: The whole claim. The jump is proved for every f that is below 37 at each x < p, constant there or not, and has
+      f(p) = 38; nothing is assumed about f to the right of p.
+- id: alarm
+  place: How much room is there?
+  claim: Let ∅, {1} and {0, 1} be the open sets of {0, 1}. The map from R that is 1 for x > 80 and 0 elsewhere is continuous,
+    and the map that is 1 for x ≥ 80 and 0 elsewhere is not. If every subset of {0, 1} is open, neither map is continuous.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.alarm
+    scope: The whole claim. The three open sets are shown to be all subsets of {0, 1} other than {0}, the open sets of the
+      last row of the first table. That neither alarm is continuous when every subset is open is proved for each of the
+      two maps.
+- id: table
+  place: the first table
+  claim: (1) A set of real numbers is open exactly when with each x it contains all y with |y − x| < r for some r > 0, and
+    f from R to R is continuous exactly when for every x and ε > 0 there is δ > 0 with |f(y) − f(x)| < ε whenever |y − x|
+    < δ. (2) The sets of strings N → {0, 1} for which each string in the set has a finite beginning such that all strings
+    with this beginning are in the set are the open sets of a topology (the product topology), and a map from the strings
+    to the whole numbers, with every subset open, is continuous exactly when for each string some finite beginning determines
+    its value. (3) For a set with a partial order the sets that contain with each x all y ≥ x form a topology, and a map
+    between two such sets is continuous exactly when x ≤ y implies f(x) ≤ f(y). (4) If every subset of X is open, every
+    map from X to every space is continuous. (5) The subsets of {0, 1} other than {0} form a topology, and sending f to
+    f⁻¹({1}) is a bijection from the continuous maps X → {0, 1} to the open subsets of X, for every space X.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.table
+    scope: The whole claim, all five rows. The strings are the maps from N to a set of two signs, and their open sets are
+      shown to be those of the product topology. Rows 3, 4 and 5 are proved for all partial orders and all spaces.
+- id: move
+  place: The move it allows
+  claim: (g ∘ f)⁻¹(W) = f⁻¹(g⁻¹(W)), and a composition of continuous maps is continuous. The (x, y) in the plane with xy
+    > 1 form an open set. For every n the real n × n matrices with determinant ≠ 0 form an open set. For every space X and
+    continuous f from X to R the set of all x with f(x) = 0 is closed. Inverse images respect intersections, unions and
+    complements; for images there are two disjoint sets with the same image. A constant map from R to R does not send open
+    sets to open sets.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.move
+    scope: The whole claim, for all spaces and for n x n matrices of every size n, 0 included. Intersections and unions
+      are treated for two sets and for arbitrary families, the two disjoint sets with the same image are non-empty, and
+      the failure is proved for every constant map from R to R.
+- id: rivals
+  place: the second table
+  claim: The intervals from −1/n to 1/n for n = 1, 2, 3, … have the intersection {0}. If a topology on R contains the usual
+    open sets and every intersection of its open sets is open, every subset of R is open. There is a family of subsets of
+    R that contains ∅ and R and is closed under finite unions and finite intersections, and a set that contains around each
+    of its points a member of the family but is not in the family. A constant map R → R is continuous and not open; the
+    map from R to {0, 1}, with every subset open, that is 0 for x < 0 and 1 for x ≥ 0 sends open sets to open sets and is
+    not continuous. For metric spaces a map is continuous exactly when it sends convergent sequences to convergent sequences
+    with the image of the limit as limit. There are a space in which every convergent sequence is constant from some place
+    on and not every set is open, and a map from it that respects limits of sequences and is not continuous.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.rivals
+    scope: The whole claim. The intervals are taken without their ends. For the family that is closed only under finite
+      unions, the members are the usual open sets that are bounded above, and R. The space where sequences do not suffice
+      is R with the sets that are empty or have a countable complement as its open sets.
+- id: neighbours
+  place: Its neighbours
+  claim: A map is continuous exactly when the inverse image of every closed set is closed. The set x² for −1 < x < 1 is
+    the set of all y with 0 ≤ y < 1, and it is not open. The identity from R with every subset open to R with the usual
+    open sets is continuous, and the identity in the other direction is not.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.neighbours
+    scope: The whole claim, the first part for every map between two spaces. A set is closed if its complement is open.
+- id: problems
+  place: Problems
+  claim: (1) If f is a continuous map from R to {on, off} with every subset open, f is constant. (2) For continuous f and
+    g from a space X to R the set of all x with f(x) < g(x) is open, and it is the union over all c of the sets of x with
+    f(x) < c < g(x). (3) Among the infinite strings of 0 and 1, those with some sign 1 form an open set that is not closed,
+    those with all signs 0 a closed set that is not open, and those with infinitely many 1 a set that is neither open nor
+    closed.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ContinuousMaps.lean
+    declaration: Arche.Drills.Claims.ContinuousMaps.problems
+    scope: The whole claim. Part 2 is proved for every space X, and the strings in part 3 have the open sets of the first
+      table, where a set is closed if its complement is open.

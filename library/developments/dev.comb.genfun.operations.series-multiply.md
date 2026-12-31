@@ -185,7 +185,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A product of sums runs through all pairs. The exponents are added, and so the size of a pair is the sum of the two sizes.
 - To find a series, say how the objects are built: either, both, any number.
 - Before you string objects together, check that none of them has the size $0$.
-- A denominator is a rule that computes the later coefficients from earlier ones. The numerator says how they begin.
+- A denominator is a rule that computes the later coefficients from earlier ones. The equations at the first pegs say how they begin.
 - If a question has become a question about products, try to factor.
 - If a finite family has the polynomial $A$, then $A(1)$ is the number of its objects.
 :::
@@ -209,13 +209,13 @@ Show that
 
 $$\begin{aligned} (1 + X)&(1 + X^2)(1 + X^4) \cdots (1 + X^{2^k}) \\ &= 1 + X + X^2 + \dots + X^{2^{k+1} - 1} \end{aligned}$$
 
-for every $k \ge 0$. In how many ways is a whole number a sum of *different* powers of two?
+for every $k \ge 0$. In how many ways is a whole number $n \ge 0$ a sum of *different* powers of two? The sum may be empty, and then it is $0$.
 +++ hint
 Multiply both sides by $1 - X$. What is $(1 - X)(1 + X)$?
 +++
 Multiply the left side by $1 - X$. Since $(1 - X)(1 + X) = 1 - X^2$, and $(1 - X^2)(1 + X^2) = 1 - X^4$, and so on, the factors disappear one after another, and $1 - X^{2^{k+1}}$ is left. The right side multiplied by $1 - X$ gives the same. Since $1 - X$ has an inverse among the power series, the two sides are equal.
 
-To multiply out the left side one takes from each bracket $1$ or a power $X^{2^i}$, with $i$ from $0$ to $k$. So the coefficient of $X^n$ says in how many ways $n$ is a sum of *different* numbers from $1, 2, 4, \dots, 2^k$. The right side says: every $n$ from $0$ to $2^{k+1} - 1$ in exactly one way. This is why every number can be written with the digits $0$ and $1$, and only in one way, apart from zeros in front.
+To multiply out the left side one takes from each bracket $1$ or a power $X^{2^i}$, with $i$ from $0$ to $k$. So the coefficient of $X^n$ says in how many ways $n$ is a sum of *different* numbers from $1, 2, 4, \dots, 2^k$. The right side says: every $n$ from $0$ to $2^{k+1} - 1$ in exactly one way. For a given $n \ge 0$ choose $k$ with $n < 2^{k+1}$. The powers after $2^k$ are larger than $n$ and cannot occur in a sum for $n$. So every $n \ge 0$ is such a sum in exactly one way. This is why it can be written with the digits $0$ and $1$, and only in one way, apart from zeros in front.
 :::
 
 :::write fair proof | All sums equally likely?

@@ -1,0 +1,164 @@
+owner: dev.grp.portrait.corners-inside.only-the-table
+piles:
+- name: read-it
+  title: Read it from the table
+  show: 2
+  place: after the bench with the table
+  note: '*Only the table.* For the triangle use the table at the beginning, and remember that in $pq$ the motion $q$ comes first. For any other figure count its own motions.'
+  items:
+  - id: dev.grp.portrait.corners-inside.only-the-table/where-does-it-go
+    marks:
+      purpose: corner-from-table
+      capability: apply
+      about:
+      - grp.portrait.corners-inside
+      needs: []
+      world: S3
+      load: 2
+      belief: The element $g$ carries the corner $s$ to the corner $gs$.
+    form: choice
+    question: In the table at the beginning, to which corner does the reflection $r$ carry the corner $v$?
+    options:
+    - to $r$
+    - to $v$
+    - to $w$
+    - to $q$
+    answer: 2
+    notes:
+    - Every motion carries different corners to different ones, and $r$ stays at $r$.
+    - Then $r$ and $v$ would commute. But $rv = q$ and $vr = p$.
+    - ''
+    - $rv = q$ is a turn and not a corner. The question is about $rvr^{-1}$.
+    explanation: $rvr^{-1} = (rv)r = qr = w$. A reflection leaves one corner alone and exchanges the other two.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.corners-inside.only-the-table/count-things
+    marks:
+      purpose: elements-of-order-two
+      capability: apply
+      about:
+      - grp.portrait.corners-inside
+      needs: []
+      world: D5 and D4
+      load: 2
+      belief: In every polygon each corner has its own reflection.
+    form: numbers
+    question: How many elements of order two has the group of all motions of
+    rows:
+    - a regular pentagon?
+    - a square?
+    - a rectangle that is not a square?
+    answer:
+    - 5
+    - 5
+    - 3
+    explanation: Only reflections and the half turn have the order two. The pentagon has five reflections, one through each corner, and no half turn. The square has four reflections and the half turn, and two opposite corners share a mirror. The rectangle has two reflections and the half turn, and its mirrors go through no corner.
+    lean:
+      status: open
+      scope: To be written.
+- name: renamings
+  title: Which renamings are allowed?
+  show: 2
+  place: after the theorem on the automorphisms
+  note: '*Keep the table true.* A renaming is allowed if every product remains a product.'
+  items:
+  - id: dev.grp.portrait.corners-inside.only-the-table/exchange-p-q
+    marks:
+      purpose: is-it-an-automorphism
+      capability: recognise
+      about:
+      - grp.zoo.s3-automorphisms
+      needs: []
+      world: S3
+      load: 2
+      belief: Exchanging two elements of the same order, and nothing else, never spoils the table.
+    form: choice
+    question: In the table at the beginning exchange two names and leave the other four as they are. For which exchanges is the table still true?
+    options:
+    - $p$ and $q$
+    - $v$ and $w$
+    - $p$ and $r$
+    - none of these
+    answer: 3
+    notes:
+    - $rv = q$ would have to become $rv = p$.
+    - $rv = q$ would become $rw = q$. But $rw = p$.
+    - They have different orders.
+    - ''
+    explanation: A conjugation by a reflection exchanges the two turns and at the same time two reflections. One exchange alone is never enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.corners-inside.only-the-table/how-many-fix
+    marks:
+      purpose: count-automorphisms
+      capability: apply
+      about:
+      - grp.zoo.s3-automorphisms
+      needs: []
+      world: S3
+      load: 2
+      belief: An automorphism that leaves one element different from $e$ alone is the identity.
+    form: numbers
+    question: How many of the six automorphisms of the group of the triangle leave this element alone?
+    rows:
+    - a given reflection
+    - a given turn by a third
+    - the identity $e$
+    answer:
+    - 2
+    - 3
+    - 6
+    explanation: The automorphisms are the conjugations, and $gxg^{-1} = x$ says that $g$ commutes with $x$. A reflection commutes only with $e$ and itself, a turn by a third only with $e$ and the two turns.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-triangle
+  title: Is there a triangle?
+  show: 2
+  place: at the end of the part on other triangles
+  note: '*Ask the group.* Does it move the three things, and how?'
+  items:
+  - id: dev.grp.portrait.corners-inside.only-the-table/box
+    marks:
+      purpose: three-involutions-not-enough
+      capability: recognise
+      about:
+      - grp.portrait.eg-rectangle-and-box
+      needs: []
+      world: V4
+      load: 2
+      belief: If a group has exactly three elements of order two, some conjugation must move one of them.
+    form: yesno
+    question: Suppose that a group with four elements has three elements of order two. Can $gsg^{-1} \ne s$ happen in it, with $s$ one of the three and $g$ any element?
+    answer: false
+    explanation: A group with four elements is commutative. So $gsg^{-1} = s$ for all $g$ and $s$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.corners-inside.only-the-table/which-stabiliser
+    marks:
+      purpose: point-as-stabiliser
+      capability: explain
+      about:
+      - grp.portrait.corners-inside
+      needs: []
+      world: S3
+      load: 3
+      belief: A turn stands for a corner as well as a reflection does.
+    form: choice
+    question: A corner was found again as the reflection that leaves it alone. Why does neither of the two turns by a third belong to a corner in this way?
+    options:
+    - Because a turn by a third leaves one corner alone, but not always the same one.
+    - Because a turn by a third moves all three corners.
+    - Because turns do not have an inverse of the same kind.
+    answer: 1
+    notes:
+    - A permutation of three points that has the order three leads them round. If it left one alone, it could at most exchange the other two.
+    - ''
+    - The inverse of a turn is a turn.
+    explanation: A corner was recognised by the motions that leave it alone. These are $e$ and one reflection.
+    lean:
+      status: open
+      scope: To be written.

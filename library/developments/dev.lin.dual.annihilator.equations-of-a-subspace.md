@@ -77,7 +77,7 @@ One direction is one line. Since $f \ne 0$, there is a $v_0$ with $f(v_0) = 1$. 
 
 $$v = \bigl(v - f(v)\,v_0\bigr) + f(v)\,v_0 ,$$
 
-and the first part is in the kernel. So the kernel and one more vector give everything. So $V/H$ has dimension $1$, and there is no room for a subspace strictly between $H$ and $V$.
+and the first part is in the kernel. So the kernel and one more vector give everything. So $V/H$ has dimension $1$. And whenever $V/H$ has dimension $1$, then $H \ne V$, and $H$ together with any one vector outside of $H$ gives everything. So there is no room for a subspace strictly between $H$ and $V$.
 
 Conversely let $H \ne V$, with no subspace strictly between. Take $v$ outside of $H$, and a functional $f$ that is $0$ on $H$ and $1$ at $v$. Its kernel contains $H$ and is not $V$. So it is $H$.
 

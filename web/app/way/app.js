@@ -1,10 +1,10 @@
 import { Way } from "./way.js";
-import { centreTree, nodeTitle, treeTools, watchTitles } from "./tree.js";
+import { nodeTitle, treeTools, watchTitles } from "./tree.js";
 import { Plan } from "./plan.js";
 import { Ref } from "./ref.js";
 import { KINDS } from "./reference.js";
 import { planningRoute, referenceRoute } from "../../lib/search/kinds";
-import { Grove, plant } from "./grove.js";
+import { clear, country, home, mountScene, placeOf } from "./scene.js";
 import { library } from "./resume.js";
 import { makeJourney } from "./journey.js";
 import { say } from "../../lib/study/next";
@@ -109,6 +109,7 @@ export function mountWay(root) {
     );
   let picked = [];
   // ── Frame ──────────────────────────────────────────────────────────────
+  const UP = '<button type="button" class="link" data-up>The way up <span aria-hidden="true">↓</span></button>';
   const GLASS = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   const readHref = (i) => R[i].href;
   const kindOf = (i) => R[i].kind[0].toUpperCase() + R[i].kind.slice(1);
@@ -149,55 +150,27 @@ export function mountWay(root) {
   }
 
   let mount = null,
-    wood = null,
     held = null;
-  /** The picture beside the question: the whole library, until something is chosen; then the way to that. */
-  function picture() {
-    const box = $("#demo");
-    held = null;
-    if (mount) return;
-    box.innerHTML = `<div class="wood"><canvas tabindex="0" role="application" aria-label="The whole library as a country of mountains. What stands higher rests on more. A tree is a chapter, a bough a reading, a leaf a definition or a theorem. Up and down choose a name, Enter goes there, minus goes back."></canvas><div class="wood-top"><span class="where" aria-live="polite"></span><button type="button" class="icon" data-wood="large" aria-pressed="false">Larger</button></div></div>`;
-    const where = $(".where", box);
-    let last;
-    const said = (p) => {
-      if (String(p) === last) return;
-      last = String(p);
-      if (!p.length)
-        return void (where.innerHTML =
-          innerWidth < 860
-            ? "Higher ground rests on more. Tap a name."
-            : `${(wood.where.size - D.readings.length).toLocaleString("en-GB")} entries, a leaf for each. The higher a chapter stands, the more it rests on.`);
-      const t = wood.trees[p[0]],
-        b = p.length > 1 && t.boughs[p[1]],
-        w = p.length > 2 && b.twigs[p[2]],
-        T = D.subjects[t.s];
-      const g = w
-        ? w.reading !== undefined && `reading-${w.reading}`
-        : b
-          ? b.q !== undefined && `question-${D.inquiries[b.q].id}`
-          : T && `subject-${T.id}`;
-      const crumbs = [["The whole library", ""], [t.text, p[0]], ...(b ? [[b.text, p.slice(0, 2)]] : []), ...(w ? [[w.text, p]] : [])];
-      where.innerHTML = `<span class="crumb">${crumbs.map(([x, q], i) => (i === crumbs.length - 1 ? `<b>${esc(x)}</b>` : `<button type="button" class="link" data-wood="to" data-path="${q}">${esc(x)}</button><span class="sl"> / </span>`)).join("")}</span>${g && goal(g) ? ` <button type="button" class="icon" data-show="${g}">Get here</button>` : b?.fern ? ' <span class="quiet">not told in a reading yet</span>' : ""}`;
-    };
-    mount = new Grove($("canvas", box), D, (wood ??= plant(D)), {
+  /** The country behind the page, with the ways that belong to it. */
+  function picture(ways) {
+    mount = mountScene($(".scene"), D, {
+      before: $$(".on, #held"),
       pick: (g) => choose(g),
-      moved: said,
+      way: (g) => goal(g) && `<button type="button" class="btn btn--go" data-show="${g}">Get here</button>`,
       hover: (title, e) => title ? titles.show(title, new DOMRect(e.clientX, e.clientY, 0, 0)) : titles.hide(),
-      keep: () => {
-        const b = $("canvas", box).getBoundingClientRect();
-        return $$(".where,.wood .icon", box)
-          .map((e) => e.getBoundingClientRect())
-          .map((e) => [e.left - b.left, e.top - b.top, e.right - b.left, e.bottom - b.top]);
-      },
-    });
-    light();
+    }, signal);
+    light(ways);
+    $(".scene").onclick = explore;
   }
-  /** The ways one has begun, on the grove. A leaf that serves two goals has the colours of both. */
-  const light = () => {
+  /** Lights ways in the country: those one has begun, or the one that is shown. A leaf that serves two goals has the colours of both. */
+  const light = (ways) => {
     if (!mount) return;
     const p = plan(),
-      l = p.lanes.filter((x) => x.state !== "rest"),
-      i = p.order[0];
+      l = ways ?? p.lanes.filter((x) => x.state !== "rest"),
+      i = ways ? next(ways[0]) : p.order[0],
+      own = new Set(l.flatMap((x) => [...x.want]));
+    const chapters = Map.groupBy([...own].filter((i) => D.readings[i]), (i) => R[i].q);
+    mount.walked = (q) => (chapters.get(q) ?? []).every(has);
     mount.show({
       goals: l.map((x) => ({ want: new Set([...x.want].filter((i) => D.readings[i])), ink: ink(x.id) })),
       had: has,
@@ -207,7 +180,7 @@ export function mountWay(root) {
   const close = () => {
     mount?.destroy();
     mount = null;
-    root.classList.remove("wide");
+    held = null;
   };
   /** What a goal would mean beside those one has. */
   function joins(g) {
@@ -228,19 +201,31 @@ export function mountWay(root) {
         : !S.goals.length
           ? `<button type="button" class="btn btn--go" data-go="${g}">Start this journey</button>`
           : `<button type="button" class="btn btn--go" data-go="${g}">Study it beside the rest</button> <button type="button" class="btn" data-only="${g}">Only this for now</button>`;
+  /** Shows a goal in the country, with what it would take to get there. */
   function choose(g) {
     const x = goal(g),
-      box = $("#demo");
+      box = $("#held");
     if (!x || held === g) return;
-    close();
+    // On the page of a journey another goal has a page of its own.
+    if (!box) return void (location.hash = `to-${g}`);
     held = g;
     $$("#tries [data-show]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.show === g));
     const l = left(x),
       e = x.entry !== undefined && D.entries[x.entry],
       j = joins(g);
     const open = x.own === undefined ? "" : `<a class="link" href="${readHref(x.own)}">Open this ${e ? "entry" : R[x.own].kind}</a>`;
-    box.innerHTML = `<div class="way"><button type="button" class="link" data-wood="back">Back to the whole library</button><figcaption><small>${x.what}</small><b>${x.h}</b><span>${x.order.length ? `${n(l.length, "step")} ${x.order.length === l.length ? "from the very beginning" : "left"}, ${hours(l)}` : "No step leads here yet"}</span>${warning(x)}${j ? `<p>${j}</p>` : ""}</figcaption><a class="mini-a" href="#to-${g}" aria-label="See the journey">${tree(x, { small: true })}</a><p>${begin(g, l)}</p><p><a class="link" href="#to-${g}">See the stages</a> ${open} ${l.length && !S.goals.includes(g) && !picked.includes(g) ? `<button type="button" class="link" data-pick="${g}" data-wood="back">Choose others beside it</button>` : ""}</p></div>`;
-    if (innerWidth < 860) box.scrollIntoView({ block: "nearest" });
+    box.innerHTML = `<button type="button" class="close" data-wood="back" aria-label="Back to the whole library">×</button><small>${x.what}</small><h2>${x.h}</h2><p>${x.order.length ? `${n(l.length, "step")} ${x.order.length === l.length ? "from the very beginning" : "left"}, ${hours(l)}` : "No step leads here yet"}</p>${warning(x)}${j ? `<p>${j}</p>` : ""}<p class="acts">${begin(g, l)}</p><p class="acts"><a class="link" href="#to-${g}">See the way up</a> ${open} ${l.length && !S.goals.includes(g) && !picked.includes(g) ? `<button type="button" class="link" data-pick="${g}" data-wood="back">Choose others beside it</button>` : ""}</p>`;
+    box.hidden = false;
+    mount.home();
+    light([x]);
+    if (innerWidth < 860) box.scrollIntoView({ block: "end" });
+  }
+  function release() {
+    held = null;
+    $("#held").replaceChildren();
+    $("#held").hidden = true;
+    $$("#tries [data-show]").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    light();
   }
   function start(explore = false) {
     const returning = S.goals.length > 0 && !explore;
@@ -248,15 +233,14 @@ export function mountWay(root) {
       if (S.goals.length > 1) journeys();
       else journey(cur().id);
     } else {
-      main.innerHTML = `<section class="hero hero--wood"><div>
+      main.innerHTML = `<section class="scene scene--find"><div class="on">
         <h1>What do you want to understand?</h1>
-        <p class="lead">Name a theorem, an idea or a whole subject, or pick a leaf. Archē shows what it rests on and takes you there one step at a time.</p>
+        <p class="lead">Name a theorem, an idea or a whole subject, or touch the land. What stands higher rests on more.</p>
         <a class="ask" href="#plan" aria-label="Find a journey" aria-haspopup="dialog">${GLASS} Sylow, compactness, Fourier…</a>
         <p class="tries" id="tries"><span>For example</span> ${D.tries.map(([g, t]) => `<button type="button" data-show="${g}" aria-pressed="false">${t}</button>`).join("")}</p>
         <a class="wander" href="#more">Look around <span aria-hidden="true">↓</span></a>
-      </div><figure id="demo"></figure></section>`;
+      </div><div id="held" class="card" hidden></div>${country()}</section>`;
       picture();
-      $(".hero").onclick = exploreWood;
     }
     main.insertAdjacentHTML("beforeend", `<section id="subjects" tabindex="-1">
       <h2>${returning ? "Start another subject" : "Or start a subject from the beginning"}</h2>
@@ -264,32 +248,15 @@ export function mountWay(root) {
       ${tiles()}
     </section>${more(returning)}`);
   }
-  function exploreWood(e) {
-    const b = e.target.closest("[data-show],[data-wood]");
+  function explore(e) {
+    const b = e.target.closest("[data-show],[data-wood=back]");
     if (!b) return;
-    if (b.dataset.show) {
-      if (b.getAttribute("aria-pressed") === "true") {
-        b.setAttribute("aria-pressed", "false");
-        picture();
-      } else choose(b.dataset.show);
-      return;
-    }
-    const w = b.dataset.wood;
-    if (w === "back") {
-      $$("#tries [data-show]").forEach((x) => x.setAttribute("aria-pressed", "false"));
-      picture();
+    if (b.dataset.show) return b.getAttribute("aria-pressed") === "true" ? release() : choose(b.dataset.show);
+    if (b.dataset.wood === "back") {
+      release();
       $("canvas").focus({ preventScroll: true });
     }
-    if (w === "to") mount.go(b.dataset.path ? b.dataset.path.split(",").map(Number) : []);
-    if (w === "large") {
-      const on = root.classList.toggle("wide");
-      b.textContent = on ? "Smaller" : "Larger";
-      b.setAttribute("aria-pressed", on);
-    }
   }
-  listen("keydown", (e) => {
-    if (e.key === "Escape" && root.classList.contains("wide")) $('[data-wood="large"]').click();
-  });
   // One invitation to read, whether this is one journey or a shared step.
   function invitation(i, { first, serves = "", needs, others }) {
     const leads = R.findIndex((r, k) => r.w[i] && r.n.includes(i) && needs(k));
@@ -412,7 +379,7 @@ export function mountWay(root) {
         return `<li class="${l.state}"><h3>${dot(l.id)}<a href="#to-${l.id}">${l.h}</a></h3><span class="meter"><i style="width:${(100 * done) / Math.max(1, l.order.length)}%;background:${css(ink(l.id))}"></i></span><p>${says[l.state](l)}</p><p>${l.state === "rest" ? `<button type="button" class="link" data-wake="${l.id}">Go on with it</button>` : l.state === "open" && p.lanes.length > 1 ? `<button type="button" class="link" data-rest="${l.id}">Let it rest</button>` : ""}${S.one && l.state === "open" && l !== p.run[0] ? `<button type="button" class="link" data-first="${l.id}">Put it first</button>` : ""}<button type="button" class="link" data-drop="${l.id}">${l.state === "reached" ? "Put it away" : "Leave it"}</button></p></li>`;
       })
       .join("");
-    main.innerHTML = `<section class="journey several"><div class="cols"><aside><header><h1>Your journeys</h1><div class="bar" role="img" aria-label="${d} of ${total.size} steps done"><span><i style="width:${(100 * d) / Math.max(1, total.size)}%"></i></span>${total.size ? `${d} of ${total.size} done` : "Nothing is under way"}${p.order.length ? `, ${hours(p.order)} left` : ""}</div></header>${turn(p)}${warning(p)}</aside><div class="view">${
+    main.innerHTML = `<section class="scene journey several"><div class="on"><aside class="card"><header><h1>Your journeys</h1><div class="bar" role="img" aria-label="${d} of ${total.size} steps done"><span><i style="width:${(100 * d) / Math.max(1, total.size)}%"></i></span>${total.size ? `${d} of ${total.size} done` : "Nothing is under way"}${p.order.length ? `, ${hours(p.order)} left` : ""}</div></header>${turn(p)}${warning(p)}${how === "tree" && p.order.length ? UP : ""}</aside></div>${country()}</section><section class="under"><ul class="lanes">${lanes}</ul><p class="relate">${relate(p)}</p><p><a class="btn" href="#subjects">Add a subject</a> <a class="wander" href="#more">Look around</a></p></section><section class="view">${
       p.order.length
         ? `<div class="shape">${
             p.run.length > 1
@@ -434,9 +401,11 @@ export function mountWay(root) {
               : ""
           }</div>`
         : ""
-    }<div class="pane" id="pane"></div><ul class="lanes">${lanes}</ul><p class="relate">${relate(p)}</p><p><a class="btn" href="#subjects">Add a subject</a> <a class="wander" href="#more">Look around</a></p></div></div></section>`;
+    }<div class="pane" id="pane"></div></section>`;
+    picture();
     const pane = $("#pane");
     if (!p.order.length) return;
+    pane.classList.toggle("tree-pane", how === "tree");
     if (how === "tree") {
       const u = united(p);
       if (!u.stages[chosen]) chosen = null;
@@ -455,11 +424,9 @@ export function mountWay(root) {
     if (shown !== g) ((chosen = null), (shape = null), (shown = g));
     const l = left(o),
       d = o.order.length - l.length,
-      nx = next(o),
-      narrow = innerWidth < 860;
+      nx = next(o);
     const how = shape === "list" ? "list" : "tree";
     if (chosen !== null && !o.stages[chosen]) chosen = null;
-    const at = chosen ?? o.stages.findIndex((s) => s.read.includes(nx));
     const side = draft
       ? `<div class="next preview-actions">
           ${l.length ? begin(g, l) : "<p>You have completed this path.</p>"}
@@ -467,39 +434,34 @@ export function mountWay(root) {
           ${joins(g) ? `<p>${joins(g)}</p>` : ""}
         </div>`
       : card(o);
-    main.innerHTML = `<section class="journey${draft ? " preview" : ""}"><div class="cols"><aside><header><div><small>${draft ? "Journey preview" : "Your journey"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} steps done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} steps${l.length ? ` · ${hours(l)} left` : ""}</div></header>${side}${warning(o)}${at >= 0 && (chosen !== null || draft) && !narrow && how !== "tree" ? stage(o, at) : ""}${!draft ? `<div class="others"><a href="#subjects">Add a subject</a><a href="#more">Look around</a><details><summary>Manage</summary><button type="button" class="link" data-drop="${g}">Leave this journey</button></details></div>` : ""}</aside><div class="view">${
+    main.innerHTML = `<div class="journey${draft ? " preview" : ""}"><section class="scene"><div class="on"><aside class="card"><header><div><small>${draft ? "Journey preview" : "Your journey"}</small><h1>${o.h}</h1></div><div class="bar" role="img" aria-label="${d} of ${o.order.length} steps done"><span><i style="width:${(100 * d) / Math.max(1, o.order.length)}%"></i></span>${d} of ${o.order.length} steps${l.length ? ` · ${hours(l)} left` : ""}</div></header>${side}${warning(o)}${how === "tree" ? UP : ""}${!draft ? `<div class="others"><a href="#subjects">Add a subject</a><a href="#more">Look around</a><details><summary>Manage</summary><button type="button" class="link" data-drop="${g}">Leave this journey</button></details></div>` : ""}</aside></div>${country()}</section><section class="view">${
       `<div class="shape" role="group" aria-label="Show as"><span class="hint">${how === "tree" ? "Choose a stage to see its texts" : "From the beginning"}</span>${[
             ["tree", "Tree"],
             ["list", "List"],
           ]
             .map(([k, t]) => `<button type="button" data-shape="${k}" aria-pressed="${k === how}">${t}</button>`)
             .join("")}</div>`
-    }<div class="pane" id="pane"></div></div></div></section>`;
+    }<div class="pane" id="pane"></div></section></div>`;
+    picture([o]);
     const pane = $("#pane");
-    pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : rails(o, narrow ? chosen : (chosen ?? -1));
+    pane.classList.toggle("tree-pane", how === "tree");
+    pane.innerHTML = how === "tree" ? tree(o, { chosen, room: pane.clientWidth }) : rails(o, chosen);
     if (how === "tree") {
       lit(o, chosen);
-      placeTree(pane, o, draft && !narrow ? at : null);
+      placeTree(pane, o);
     }
   }
-  function placeTree(pane, o, fallback = null) {
-    pane.classList.add("tree-pane");
-    const at = chosen ?? fallback;
-    if (o.stages[at]) {
-      const panel = stage(o, at);
-      if (innerWidth < 860) pane.insertAdjacentHTML("beforebegin", panel);
-      else {
-        const card = $("aside .next");
-        card.insertAdjacentHTML("afterend", panel);
-        if (chosen !== null && !$(".preview")) card.hidden = true;
-      }
-      if (chosen !== null) {
-        const about = $(".about");
-        about.tabIndex = -1;
-        about.insertAdjacentHTML("afterbegin", `<button type="button" class="link close-stage" data-close-stage>Close stage</button>`);
-      }
-    }
-    centreTree(pane);
+  /** The mountain, and beside or beneath it the texts of the stage that was chosen. */
+  function placeTree(pane, o) {
+    if (!o.stages[chosen]) return;
+    pane.insertAdjacentHTML("afterend", stage(o, chosen));
+    const about = $(".about"),
+      box = $(`button[data-k="${chosen}"]`).getBoundingClientRect();
+    about.classList.add("sheet-over");
+    about.classList.toggle("sheet-over--left", box.left + box.width / 2 > innerWidth / 2);
+    about.tabIndex = -1;
+    about.addEventListener("keydown", (e) => e.key === "Escape" && $("[data-close-stage]").click());
+    about.insertAdjacentHTML("afterbegin", `<button type="button" class="close close-stage" data-close-stage aria-label="Close stage">×</button>`);
   }
   /** What the chosen stage stands on, and what stands on it, in a stronger line. */
   function lit(o, k) {
@@ -511,6 +473,7 @@ export function mountWay(root) {
     on.forEach((e) => $(`[data-e="${e}"]`)?.classList.add("lit"));
     const keepS = new Set([k, ...[...on].flatMap((e) => e.split("-").map(Number))]);
     $$(".stage").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.k)));
+    $$(".grown").forEach((b) => b.classList.toggle("dim", !keepS.has(+b.dataset.i)));
   }
 
   /** The same journey from the first stage to the goal, with a rail for each line that is still open. */
@@ -577,7 +540,7 @@ export function mountWay(root) {
             <ul class="reads">${l.map((j) => `<li class="${has(j) ? "has" : ""}">${LEAF(has(j) ? "has" : j === i ? "now" : "")}${linkTo(j)}<span>${o.want.has(j) ? "" : "can wait, "}${duration(j)}</span></li>`).join("")}</ul></details><a class="get" href="#to-${g}">See its path</a></li>`;
         })
         .join("")}</ol></section>
-      <section><a class="ask" href="#themes-${id}">${GLASS} Look something up in ${esc(T.title)}</a></section>`;
+      ${Ref.contents(D, t).length ? `<section><a class="ask" href="#themes-${id}">${GLASS} Look something up in ${esc(T.title)}</a></section>` : ""}`;
   }
   const theme = (f) => `#theme-${D.families[f][2]}`;
   function entry(i) {
@@ -617,13 +580,13 @@ export function mountWay(root) {
   function land(i) {
     if (D.entries[i] && (D.families[D.entries[i][7]][1] ?? -1) < 0) return location.replace("/atom/" + D.entries[i][0]);
     start(true);
-    const w = wood.where.get(`e${i}`);
+    const w = placeOf(`e${i}`);
     if (!w) return;
     mount.show({ had: has, found: [`e${i}`] });
     mount.path = [];
     mount.deep = 0;
     mount.go(w.slice(0, 3), 2600);
-    if (innerWidth < 860) requestAnimationFrame(() => $("#demo").scrollIntoView({ block: "center" }));
+    if (innerWidth < 860) requestAnimationFrame(() => $("#demo").scrollIntoView({ block: "end" }));
   }
   function question(id) {
     const q = D.inquiries.findIndex((x) => x.id === id);
@@ -682,6 +645,8 @@ export function mountWay(root) {
       to: () => journey(id, true),
     };
     close();
+    // Another page begins with the whole country.
+    if (h !== from) home();
     if (!/^[a-zA-Z0-9._-]+$/.test(h) || !Object.hasOwn(routes, a)) return lost();
     tray();
     routes[a]();
@@ -748,9 +713,19 @@ export function mountWay(root) {
     if (d.k !== undefined) {
       chosen = chosen === +d.k ? null : +d.k;
       again();
-      const focus = chosen !== null && $(".tree-pane") && e.detail === 0 ? $(".about") : $(`button[data-k="${d.k}"]`);
-      focus?.focus({ preventScroll: true });
-      if (innerWidth < 860 && $(".tree-pane")) $(".view .shape")?.scrollIntoView({ block: "start" });
+      const node = $(`button[data-k="${d.k}"]`),
+        sheet = $(".sheet-over");
+      (sheet && e.detail === 0 ? sheet : node)?.focus({ preventScroll: true });
+      // On a narrow window the sheet lies over the foot of the picture. What was chosen stays in sight above it.
+      if (sheet && sheet.offsetWidth > innerWidth * 0.8) {
+        const under = node.getBoundingClientRect().bottom + 12 - sheet.getBoundingClientRect().top;
+        if (under > 0) scrollBy({ top: under });
+      }
+    }
+    if (d.up !== undefined) {
+      const here = $(".stage.now") ?? $$(".stage").at(-1);
+      here.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      here.focus({ preventScroll: true });
     }
     if (d.shape) {
       shape = d.shape;
@@ -847,7 +822,7 @@ export function mountWay(root) {
       ({ S, R, topics, has, keep, restore, goal, planOf, plan } = journey);
       ({ left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
       Ref.made = Ref.sizes = null;
-      Grove.last = null;
+      clear();
       const e = (w) => D.entries.findIndex((x) => x[4] && w.test(x[1]));
       D.tries = [
         ["question-sylow", "Sylow’s theorems"],
@@ -866,11 +841,14 @@ export function mountWay(root) {
         "<section><h1>The library could not be fetched</h1><p>Load the page again or <a href='/find'>search the library</a>.</p></section>";
     }
   })();
+  // The store also calls after what was just said here has been kept. That changes nothing, and drawing the page again
+  // would take away what the pointer or the keyboard is on.
   const off = onDone(() => {
-    if (R) {
-      restore();
-      again();
-    }
+    if (!R) return;
+    const known = () => JSON.stringify([S, R.length]);
+    const old = known();
+    restore();
+    if (known() !== old) again();
   });
   return () => {
     off();

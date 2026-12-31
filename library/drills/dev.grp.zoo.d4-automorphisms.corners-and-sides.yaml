@@ -1,0 +1,158 @@
+owner: dev.grp.zoo.d4-automorphisms.corners-and-sides
+piles:
+- name: sort-them
+  title: Two pairs
+  show: 2
+  place: after the first pause
+  note: '*Conjugate and compare.* What can be carried to what by a motion of the square?'
+  items:
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/commuting-with
+    marks:
+      purpose: centralisers-in-d4
+      capability: apply
+      about:
+      - grp.zoo.d4-elements-and-classes
+      needs: []
+      world: D4
+      load: 2
+      belief: A reflection commutes only with $e$ and itself.
+    form: numbers
+    question: With how many of the eight motions of the square does this one commute, itself included?
+    rows:
+    - a quarter turn
+    - the half turn
+    - the reflection in a diagonal
+    answer:
+    - 4
+    - 8
+    - 4
+    explanation: 'A reflection commutes with $e$, itself, the half turn, and the reflection in the line at a right angle. A quarter turn $r$ commutes with the four turns. A reflection $s$ gives $srs = r^{-1} \ne r$, so it does not commute with $r$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/two-mirrors-of-different-kinds
+    marks:
+      purpose: products-of-reflections
+      capability: apply
+      about:
+      - grp.zoo.d4-elements-and-classes
+      needs: []
+      world: D4
+      load: 1
+      belief: The product of any two reflections of the square is a half turn or a quarter turn, depending on the order.
+    form: yesno
+    question: Is the product of a reflection in a diagonal of the square and a reflection in a line through the middles of two opposite sides always a quarter turn, to the left or to the right?
+    answer: true
+    explanation: Mirrors of different kinds stand at an angle of $45°$ or $135°$. The product is a turn by twice this angle.
+    lean:
+      status: open
+      scope: To be written.
+- name: eighth
+  title: Motions from outside
+  show: 2
+  place: after the bench with the octagon
+  note: '*Turn back, move, turn forward.* A motion $h$ from outside is useful if $hgh^{-1}$ lies in the group for every $g$ of the group.'
+  items:
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/which-turn-normalises
+    marks:
+      purpose: normalise-from-outside
+      capability: select
+      about:
+      - grp.zoo.d4-automorphisms
+      needs: []
+      world: plane
+      load: 3
+      belief: Every turn of the plane about the centre carries the group of the square to itself.
+    form: choice
+    many: true
+    question: Let $t$ be a turn about the centre of the square, by the given angle. For which angles does $tgt^{-1}$ lie in the group of the square for every $g$ in it?
+    options:
+    - $45°$
+    - $30°$
+    - $135°$
+    - $90°$
+    answer:
+    - 0
+    - 2
+    - 3
+    notes:
+    - ''
+    - The reflection in a diagonal would become the reflection in a line that is no mirror of the square.
+    - This is $45°$ and a quarter turn.
+    - This turn belongs to the group.
+    explanation: The four mirrors must go to the four mirrors. From each to the next the angle is $45°$. So $t$ does this exactly if it is a turn by a multiple of $45°$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/what-remains
+    marks:
+      purpose: invariant-under-automorphisms
+      capability: recognise
+      about:
+      - grp.zoo.d4-automorphisms
+      needs: []
+      world: D4
+      load: 3
+      belief: An automorphism that is no conjugation can carry any element to any other of the same order.
+    form: choice
+    question: To which elements can an automorphism of the group of the square carry the half turn?
+    options:
+    - only to itself
+    - to itself and to the two reflections in the diagonals
+    - to all five elements of order two
+    answer: 0
+    notes:
+    - ''
+    - These do not commute with everything.
+    - They have the same order, but this is not the only thing that must be kept.
+    explanation: The half turn is the square of a quarter turn. No reflection is a square. This can be said with products, so every automorphism keeps it.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-them
+  title: Count the automorphisms
+  show: 2
+  place: after the theorem on the automorphisms
+  note: '*Bound, then produce.* Where can the generators go?'
+  items:
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/automorphisms-with
+    marks:
+      purpose: count-by-generator-images
+      capability: apply
+      about:
+      - grp.zoo.d4-automorphisms
+      needs: []
+      world: D4
+      load: 2
+      belief: An automorphism that leaves $r$ alone is the identity or a conjugation.
+    form: numbers
+    question: How many of the eight automorphisms of the group of the square
+    rows:
+    - leave the quarter turn $r$ alone?
+    - leave a given reflection $s$ alone?
+    - leave all four reflections alone?
+    answer:
+    - 4
+    - 2
+    - 1
+    explanation: The images of $r$ and $s$ can be chosen freely among two and four elements. The four reflections generate the group, so an automorphism that leaves them alone is the identity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.d4-automorphisms.corners-and-sides/hexagon-twelfth
+    marks:
+      purpose: same-idea-for-hexagon
+      capability: apply
+      about:
+      - grp.zoo.d4-automorphisms
+      needs: []
+      world: D6
+      load: 3
+      belief: An additional symmetry of this kind exists only for the square.
+    form: yesno
+    question: A regular hexagon has three mirrors through corners and three through the middles of sides. Is there an automorphism of its group that exchanges the two kinds?
+    answer: true
+    explanation: Turn the plane by a twelfth about the centre. This carries the six mirrors of the hexagon to one another and exchanges the two kinds.
+    lean:
+      status: open
+      scope: To be written.

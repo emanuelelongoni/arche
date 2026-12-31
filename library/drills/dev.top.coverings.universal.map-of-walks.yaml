@@ -1,0 +1,184 @@
+owner: dev.top.coverings.universal.map-of-walks
+piles:
+- name: map-of-walks
+  title: On the map
+  show: 2
+  place: after the section on why no loop is left
+  note: '*A place on the map is a walk, up to deformation.* All walks begin at the same fixed place. If two walks end at different
+    places, they are different places on the map. If they end at the same place, go out along the one and back along the other,
+    and ask if this loop can be pulled to a point.'
+  items:
+  - id: dev.top.coverings.universal.map-of-walks/same-place
+    marks:
+      purpose: walk-classes
+      capability: apply
+      about:
+      - top.coverings.universal
+      needs: []
+      world: two rings
+      load: 1
+      belief: Two walks with the same counts lead to the same place of the map.
+    form: choice
+    many: true
+    question: On two ring roads that touch, $a$ and $b$ are one round on each. A bar means backwards. Which walks lead to
+      the same place of the map as $ab$?
+    options:
+    - $a \, b \, b \, \overline b$
+    - $b \, a$
+    - $b \, \overline b \, a \, b$
+    - $a \, b \, a$
+    - a walk that stands still for a while and then does $ab$
+    notes:
+    - ''
+    - Counting is not enough.
+    - ''
+    - Where does the last round lead?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: 'A step followed at once by the same step back can be left out. The pause changes only the timetable. $ba$
+      has the same counts, but another class. And $aba$ has two rounds on the first road, but $ab$ has one: press the second
+      road to the crossing, and only the rounds on the first one are left.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/screens-count
+    marks:
+      purpose: walk-classes
+      capability: apply
+      about:
+      - top.coverings.universal
+      - top.coverings.examples
+      needs: []
+      world: torus
+      load: 1
+      belief: One must also know the order of the exits.
+    form: numbers
+    question: In the game, a walk begins and ends at the same place, inside the screen. It meets the border of the screen
+      only finitely often, crosses it each time and never passes a corner. It leaves the screen $5$ times on the right, $3$
+      times on the left, once at the top and never at the bottom. The map is laid out with unit squares.
+    rows:
+    - How far to the right of its beginning does it end on the map?
+    - How far above its beginning?
+    - The walk is repeated $4$ times in all. How far to the right does it end now?
+    answer:
+    - '2'
+    - '1'
+    - '8'
+    explanation: Follow the walk in the plane. Each step out on the right leads one screen to the right, each one on the left
+      leads back, and in the same way above and below. So the walk ends $5 - 3 = 2$ to the right and $1$ above its beginning,
+      and four times the walk leads $4 \cdot 2 = 8$ to the right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/simply-connected-base
+    marks:
+      purpose: walk-classes
+      capability: recognise
+      about:
+      - top.coverings.universal
+      needs: []
+      world: simply connected space
+      load: 1
+      belief: The unfolded space is always larger.
+    form: yesno
+    question: $X$ is already simply connected and locally path connected, and $x_0$ is a point of it. The map of the walks
+      from $x_0$ sends each class to the end of its walks. Can it fail to be a homeomorphism onto $X$?
+    answer: false
+    explanation: Any two walks from $x_0$ with the same end are homotopic. So over each place there is exactly one class.
+      The covering has one sheet, and it is a homeomorphism.
+    lean:
+      status: open
+      scope: To be written.
+- name: small-loops
+  title: Can small loops be pulled together?
+  show: 2
+  place: after the section on rings that shrink
+  note: '*Small loops, large space.* The loop has to be near the place, but the deformation may use the whole space. In a
+    path connected space one bad place is enough to spoil the map, for a nonempty covering has points over every place.'
+  items:
+  - id: dev.top.coverings.universal.map-of-walks/has-universal
+    marks:
+      purpose: small-loops
+      capability: recognise
+      about:
+      - top.coverings.universal
+      - top.sheets.false-universal
+      needs: []
+      world: plane
+      load: 2
+      belief: Every path connected part of the plane has a universal covering.
+    form: choice
+    many: true
+    question: Which spaces have a covering by a nonempty simply connected space?
+    options:
+    - the surface of a ball
+    - the plane without two points
+    - infinitely many rings that touch at $0$, with radii that tend to $0$, in the plane
+    - a net of finitely many wires in one piece, joined only at their ends
+    - the plane without the points $0$ and $\frac1n$, $n = 1, 2, 3, \dots$, together with the point $0$ again
+    notes:
+    - ''
+    - ''
+    - Which neighbourhoods has $0$?
+    - ''
+    - Look near $0$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'On the ball and in the plane without two points take small discs. In the net take a short piece of a wire,
+      or a small star around a joint. All their loops can be pulled to a point. The rings fail at $0$. The last space is path
+      connected: from a point off the real line go straight to $0$, and from a point on it first go straight up a little.
+      So a nonempty covering has points over $0$ too. Every disc around $0$ contains a missing point $\frac1n$. A circle around
+      it that is so small that no other missing point lies in it or on it turns once around this point, so it cannot be pulled
+      to a point in the space.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/tent-over-rings
+    marks:
+      purpose: small-loops
+      capability: recognise
+      about:
+      - top.coverings.universal
+      needs: []
+      world: cone
+      load: 1
+      belief: Small loops must be contractible near their place.
+    form: yesno
+    question: All points of the shrinking rings are joined with one new point above the plane by segments. Has this tent a
+      simply connected covering?
+    answer: true
+    explanation: The tent is itself simply connected, for everything can be moved up to the tip. So it covers itself. As near
+      to the common point on the ground as one likes there are whole rings, and a round on such a ring cannot be pulled together
+      in the lower half of the tent. This does not matter, for it can be pulled together over the tip.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.universal.map-of-walks/union-of-rings
+    marks:
+      purpose: small-loops
+      capability: reconstruct
+      about:
+      - top.sheets.false-universal
+      needs: []
+      world: shrinking rings
+      load: 1
+      belief: Small loops can always be pulled together.
+    form: fault
+    question: Someone shows that one round on the ring $C_3$ can be pulled to a point in the union $H$ of all shrinking rings.
+      Which is the first line that does not follow?
+    lines:
+    - The rings $C_n$ shrink to the point $0$.
+    - So for each neighbourhood of $0$ the loop around $C_n$ lies in it, if $n$ is large.
+    - So a round on $C_n$ with large $n$ is nearly standing still, and it is homotopic to standing still.
+    - A round on $C_3$ can be moved to one on $C_n$, so it can be pulled to a point too.
+    answer: 2
+    explanation: Near is not homotopic. Pressing the other rings to $0$ one sees that no single round on any ring can be pulled
+      to a point, however small the ring is. The last line does not follow either.
+    lean:
+      status: open
+      scope: To be written.

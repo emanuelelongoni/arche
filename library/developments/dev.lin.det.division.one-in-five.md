@@ -155,7 +155,9 @@ The first is true: such a map is in the first line of the table. It was used [to
 
 ## When vectors form a basis
 
-Now a question about vectors. Let $V$ be a module over $R$ with a basis $b_1, \dots, b_n$, and $1 \ne 0$ in $R$. When do $n$ other vectors form a basis?
+Now a question about vectors. Let $V$ be a module over $R$ with a basis $b_1, \dots, b_n$, and $1 \ne 0$ in $R$. When do $n$ other vectors form a basis? We ask [a volume][^volume].
+
+[^volume]: A function of $n$ vectors of $V$ with values in $R$ that is linear in each and $0$ if two of them are equal. [All volumes on $V$ are multiples of one](/read/dev.lin.det.unique.twenty-seven-terms), and exactly one of them is $1$ at a given basis.
 
 :::atom lin.volume.units | Volumes that measure bases
 Let $\omega$ be the volume on $V$ with $\omega(b_1, \dots, b_n) = 1$.

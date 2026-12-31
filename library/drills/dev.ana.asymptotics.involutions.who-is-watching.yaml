@@ -1,0 +1,154 @@
+owner: dev.ana.asymptotics.involutions.who-is-watching
+piles:
+- name: top
+  title: Go with the top
+  show: 2
+  place: after the hill that keeps its width
+  note: '*First the place, then the second derivative there.* Both may depend on $n$.'
+  items:
+  - id: dev.ana.asymptotics.involutions.who-is-watching/find-top
+    marks:
+      purpose: find-moving-top
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The width of the hill always shrinks.
+    form: numbers
+    question: For which $x > 0$ is $x^ne^{-x^2}$ largest if $n = 50$? What is the second derivative of $n\ln x - x^2$ there?
+    rows:
+    - the place
+    - the second derivative
+    answer:
+    - 5
+    - -4
+    explanation: $\frac nx = 2x$ gives $x^2 = \frac n2 = 25$. And $-\frac n{x^2} - 2 = -2 - 2 = -4$. At the place $x = \sqrt{\frac n2}$ this comes out for every $n > 0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/width-kind
+    marks:
+      purpose: narrower-or-wider
+      capability: recognise
+      about:
+      - ana.asymptotics.involutions
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: A larger exponent makes every hill narrower.
+    form: choice
+    question: At the top of the exponent $h_n$ the second derivative is $-\frac1n$. Replace the exponent by its quadratic approximation there. How does the width of this hill behave?
+    options:
+    - It shrinks like $\frac1{\sqrt n}$.
+    - It stays the same.
+    - It grows like $\sqrt n$.
+    notes:
+    - This is the case $-n$.
+    - This would need a fixed number. With the dancers the second derivative tends to one, to $-2$.
+    - ''
+    answer: 2
+    explanation: The quadratic approximation gives a multiple of $e^{-u^2/(2n)}$, and this is a bell with a width proportional to $\sqrt n$. Whether the true hill is like this must be checked, as it was for the dancers.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/four-guests
+    marks:
+      purpose: count-small-case
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: finite
+      load: 2
+      belief: Four people form pairs in six ways.
+    form: numbers
+    question: Six guests, and exactly two of them watch. How many pictures are there? How many are there with four watching?
+    rows:
+    - two watch
+    - four watch
+    answer:
+    - 45
+    - 15
+    explanation: 'Choose the watchers: $\binom62 = 15$, and pair the other four in $3$ ways, which gives $45$. With four watching there are $\binom62 =
+      15$ pairs. Together with $15$ (nobody watches) and $1$ (all watch) this is $76$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: exact
+  title: How exact is exact enough?
+  show: 2
+  place: after the table
+  note: '*An error in the exponent becomes a factor.* It must tend to $0$.'
+  items:
+  - id: dev.ana.asymptotics.involutions.who-is-watching/factor-left
+    marks:
+      purpose: error-in-the-exponent
+      capability: explain
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 2
+      belief: Equivalent exponents give equivalent values.
+    form: choice
+    question: Somebody replaces an exponent $E_n$ by $E_n'$, and $\frac{E_n'}{E_n} \to 1$. Does it follow that $\frac{e^{E_n'}}{e^{E_n}} \to 1$?
+    options:
+    - Yes, always.
+    - No. The difference must tend to $0$.
+    - Yes, if $E_n \to \infty$.
+    notes:
+    - Try $n$ and $n + 1$.
+    - ''
+    - Try $n$ and $n + 1$.
+    answer: 1
+    explanation: The quotient is $e^{E_n' - E_n}$. So the *difference* must tend to $0$. For $E_n = n$ and $E_n' = n + \sqrt n$ the quotient of the exponents
+      tends to $1$, and the quotient of the values tends to infinity.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/miss
+    marks:
+      purpose: cost-of-a-missed-place
+      capability: apply
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 1
+      belief: A small mistake in the place gives a mistake of the same size in the exponent.
+    form: numbers
+    question: Near its top $r$ replace an exponent by the quadratic approximation $h(r) - 2(x - r)^2$. You miss the place by $\frac1{10}$. By how much is your exponent too small, according to this approximation?
+    answer: 1/50
+    explanation: By $2 \cdot \frac1{100} = \frac1{50}$. The value is then wrong by about two per cent.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.involutions.who-is-watching/flaw-relative
+    marks:
+      purpose: which-error-counts
+      capability: explain
+      about:
+      - ana.asymptotics.involutions
+      needs: []
+      world: real
+      load: 3
+      belief: Small in proportion means harmless.
+    form: choice
+    question: 'An exponent $h_n$ has its highest point at $r_n$, and $r_n - \sqrt n \to -\frac12$. Somebody says "for large $n$ the $\frac12$ is nothing compared with $\sqrt n$" and takes $h_n(\sqrt n)$ in place of $h_n(r_n)$. Which condition makes sure that $e^{h_n(\sqrt n)}$ divided by $e^{h_n(r_n)}$ tends to $1$?'
+    options:
+    - None is needed. It is always so.
+    - None helps. It is never so.
+    - $h_n(r_n) - h_n(\sqrt n) \to 0$
+    notes:
+    - With the dancers it gives the wrong factor $e^{-1/4}$.
+    - Try $h_n(x) = -\frac{(x - r_n)^2}{2n}$.
+    - ''
+    answer: 2
+    explanation: The error of the exponent becomes a factor, so it must tend to $0$. With the dancers it tends to $\frac14$, so $\frac12$ matters. It is harmless, for example, if the second derivative tends to $0$ everywhere on the way between the two places, by one bound for the whole way. This follows from Taylor's formula.
+    lean:
+      status: open
+      scope: To be written.

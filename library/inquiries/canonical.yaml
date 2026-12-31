@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: neighbours
+  title: Who can come near whom?
+  question: |-
+    The matrices $\begin{pmatrix} 0 & \varepsilon \\ 0 & 0 \end{pmatrix}$ with $\varepsilon \ne 0$ are all similar, and they come as near to the zero matrix as you like. Let us say that a class of similar complex matrices *comes near* a matrix $M$ if some sequence of its members converges to $M$. Look only at nilpotent matrices. Their classes are given by the lengths of the chains.
+
+    1. Show that the class with the single chain $3$ comes near a matrix with the chains $2, 1$, and near $0$.
+    2. Let the class of $N$ come near $M$. Show that the rank of $M^j$ is at most the rank of $N^j$, for every $j \ge 1$. (A rank is seen from determinants.)
+    3. For the sizes $4$ and $5$ draw all classes, and an arrow from each class to those that it comes near. Which of your arrows have you proved?
+    4. Find two classes of size $6$ of which neither comes near the other.
+    5. Draw the chains as rows of dots. Which move of one dot leads from a class to one that it comes near? Show that your move is right. Then look for a statement that is the converse of part 2.
+  good:
+    - "The arrows in part 3 are given by sequences that are written down."
+    - "Where there is no arrow, a rank is named that forbids it."
+    - "Part 5 keeps what is proved apart from what the drawings suggest."
+  note: |-
+    Two checks. The class with the single chain $4$ comes near a matrix with the chains $2, 2$. For size $4$ any two different classes can be compared, and for size $6$ this fails for $3, 3$ and $4, 1, 1$.
+  why: |-
+    *Classes have a shape together.* A normal form names each class by itself. Here one asks how the classes lie in the space of all matrices. The answer is a partial order on the lists of lengths, and the same order appears in the study of the representations of permutation groups.
+- id: other-roots
+  title: Cubes, and roots with real entries
+  question: |-
+    You know which complex operators are squares. Now ask for more.
+
+    1. Into which chains does a chain of length $m$ fall, if one takes the third power of the operator?
+    2. Find a condition on the chains, and one on the falls of the ranks, for a nilpotent operator to be a third power. Prove it.
+    3. Give a nilpotent operator that is a square and not a third power, and one that is a third power and not a square.
+    4. Let $A$ be a real matrix. Is $-1$, as a matrix of size one, the square of a real matrix? And $-I$ of size two?
+    5. Let $A$ be an invertible real matrix. Find out when it is the square of a real matrix. (What does squaring do with the blocks for the eigenvalue $\lambda$ and for its complex conjugate?)
+  good:
+    - "Part 2 says what happens with chains that are too short to be cut into three."
+    - "Both examples of part 3 are checked with the condition."
+    - "In part 5 it is shown that the condition is enough, not only that it is necessary."
+  note: |-
+    Two checks. The chains $2, 1$ belong to a square and not to a third power, and the chains $2, 2, 2$ to a third power and not to a square. The real matrix with $-1$ and $-2$ on the diagonal and zeros elsewhere is not the square of a real matrix.
+  why: |-
+    *Change one word of a theorem and see what is left of its proof.* Roots of matrices are needed when a process is known after one year and one wants to know it after one month.

@@ -1,0 +1,65 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { open } from "./plates";
+
+const press = async (page: Page, at: Locator, key: string, n: number) => {
+  await at.focus();
+  for (let i = 0; i < n; i++) await page.keyboard.press(key);
+};
+
+test("a disc is kept off one thin set after the other", async ({ page }) => {
+  await open(page, "/read/dev.top.most.baire.keep-some-room");
+  const plate = page.locator(".plate").first();
+  await expect(plate).toContainText("still meets set number 1");
+  await expect(plate.getByRole("button", { name: "Keep this disc" })).toBeDisabled();
+  await press(page, plate.getByRole("slider", { name: /^The radius/ }), "ArrowLeft", 30);
+  await expect(plate).toContainText("This disc is off set number 1.");
+  await plate.getByRole("button", { name: "Keep this disc" }).click();
+  await expect(plate).toContainText("Whatever happens from now on, your point is off the first set.");
+});
+
+test("the share of heads never settles, and the umbrellas shrink", async ({ page }) => {
+  await open(page, "/read/dev.top.most.two-mosts.halving-the-umbrellas");
+  const [game, line] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1)];
+  await game.getByRole("button", { name: "Now I write" }).click();
+  await expect(game).toContainText("I have written 49,000 heads. Now the share of heads is 99 in a hundred.");
+  await game.getByRole("button", { name: "Bring it back to one half" }).click();
+  await expect(game).toContainText("Now the share of heads is 1 in a hundred.");
+  for (let i = 0; i < 4; i++) await game.getByRole("button", { name: /^Bring it back and add ten times as many/ }).click();
+  await expect(game).toContainText("No finite part that you write can bind me.");
+  await game.getByRole("button", { name: "Begin again" }).click();
+  await expect(game).toContainText("You have written 1000 results, heads and tails in turn.");
+  await expect(line).toContainText("under the umbrella of 1/3");
+  await expect(line).toContainText("umbrella of its own as well, further down the list");
+  await press(page, line.getByRole("slider", { name: "How often the umbrellas have been halved" }), "ArrowRight", 4);
+  await expect(line).toContainText("under the umbrella of 17/50, the 762nd on the list");
+  await line.getByRole("button", { name: "one third" }).click();
+  await expect(line).toContainText("It is this fraction itself");
+});
+
+test("a sequence that runs into a hole does not come together any more", async ({ page }) => {
+  await open(page, "/read/dev.top.metrisation.polish.walls-at-the-holes");
+  const [wall, holes] = [page.locator(".plate").nth(0), page.locator(".plate").nth(1)];
+  await expect(wall).toContainText("The new distance is 2.250.");
+  await wall.getByRole("button", { name: "Halve both numbers" }).click();
+  await expect(wall).toContainText("Along the line 0.125, up the wall 4.000.");
+  await press(page, wall.getByRole("slider", { name: "The first point" }), "Home", 1);
+  await expect(wall).not.toContainText("NaN");
+  await press(page, holes.getByRole("slider", { name: "The step of the sequence" }), "ArrowRight", 24);
+  await expect(holes).toContainText("adds its full share at every step, 1 part in 8");
+  await holes.getByRole("button", { name: "the root of one half" }).click();
+  await expect(holes).toContainText("Each single wall becomes quiet");
+});
+
+test("every tool of these readings bears its ends", async ({ page }) => {
+  test.slow();
+  for (const id of ["dev.top.most.one-bound.hair-wide-targets", "dev.top.most.pointwise-limit.with-more-patience", "dev.top.most.vanishing-derivative.name-a-point", "dev.ana.second-proofs.nowhere.one-more-wish"]) {
+    await open(page, `/read/${id}`);
+    for (const plate of await page.locator(".plate").all())
+      for (const slider of await plate.getByRole("slider").all())
+        for (const key of ["Home", "End"]) {
+          await press(page, slider, key, 1);
+          await expect(plate).not.toContainText(/NaN|Infinity|undefined/);
+          for (const d of await plate.locator("svg path").evaluateAll((all) => all.map((p) => p.getAttribute("d") ?? ""))) expect(d).not.toMatch(/NaN|Infinity/);
+        }
+  }
+});

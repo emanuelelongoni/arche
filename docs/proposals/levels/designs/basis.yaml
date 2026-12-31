@@ -104,7 +104,7 @@ readings:
     helps:
       uniqueness/product-by-its-arrows: A product is known by the maps into it, and a space with a basis by the maps out of it.
     leads:
-      free/which-maps-free-group-allow: A group with the same property, in which any choice of images extends to a homomorphism. The property is the same, and the groups are not vector spaces.
+      free/which-maps-free-group-allow: A free group has generators whose images in any other group may be chosen at will. Each choice extends to exactly one homomorphism, as values on a basis extend to exactly one linear map. With two or more such generators the group is not commutative.
       basis/matrix-two-bases: If the images are written in coordinates too, a map becomes a table of numbers.
     note: >-
       A universal property is met here again. A space with a basis is free on it: maps from the basis as a mere set are the same as linear maps from the space. The refuted claim breaks at the relation $v_1+v_2-v_3=0$, which the values must satisfy too. For an independent family complete it to a basis and choose the other values as $0$: this is the half of the answer that the statement on free choices leaves to the reader. The function of the opening is built from a basis of $\mathbb R$ over $\mathbb Q$. The page needs that $\sqrt2$ is irrational. That a continuous map with
@@ -136,6 +136,6 @@ readings:
     leads:
       rank/what-two-free-bases-leave: With two bases to choose the matrix becomes as simple as one can wish, and one number is left.
       invariant/what-eigenvalue-depend-on: With one basis for source and target much more is left, and one asks what it is.
-      ring-actions/what-ring-has-a-basis: Matrices describe maps between modules that have bases, over any commutative ring.
+      ring-actions/what-ring-has-a-basis: A change of basis has a matrix with an inverse. Over the rational numbers $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ has one exactly if $ad - bc$ is not $0$. Over the integers $ad - bc$ must be $1$ or $-1$.
     note: >-
       The ordered bases of a space with a basis of $n$ vectors are a torsor under the invertible matrices: for two ordered bases $b$ and $b'$ there is exactly one invertible $P$ with $b'_j=\sum_ip_{ij}b_i$, and no basis is singled out. This follows from the statement on changing the bases. The atom grp.linear.ordered-bases-are-a-torsor says it with invertible maps, in the language of group actions, and is linked, not shown. The refuted claim is tempting because for this map two bases do give ones and zeros on the diagonal, and the inquiry on rank shows it for all maps. It breaks because a diagonal matrix of zeros and ones equals its square, while $T\circ T=0$ and $T\ne0$. As an example of a property of the map and not of one matrix, show that $A^2=0$ implies $(P^{-1}AP)^2=0$. Say that lin.pivot.product describes the rows of a product and that the columns go in the same way. Whether two bases can differ in size is answered in the next inquiry. Say which way $P$ goes with the sentence: the columns of $P$ are the new vectors in old coordinates. Problem: x.lin.bases.mirror. Picture: the reflection with both pairs of vectors, and the two matrices beside them.

@@ -1,0 +1,127 @@
+owner: dev.grp.averaging.commute.two-numbers
+piles:
+- name: rules
+  title: Counting free numbers
+  show: 3
+  note: '*By hand or by pieces.* Count orbits on pairs, or add the squares $m_i^2$.'
+  items:
+  - id: dev.grp.averaging.commute.two-numbers/circle-with-flips
+    marks: {purpose: count-orbits-on-pairs, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: towns on a circle, load: 2}
+    form: numbers
+    question: Six towns stand at the corners of a regular hexagon. A linear rule stays the same under all turns and mirrorings of the hexagon.
+    rows:
+    - How many free numbers has it?
+    answer:
+    - 4
+    explanation: A pair of towns is known up to symmetry by its distance along the circle, which is $0$, $1$, $2$ or $3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.commute.two-numbers/two-factors
+    marks: {purpose: act-on-each-piece, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: four towns, load: 1}
+    form: numbers
+    question: Four towns, and a rule with $5$ on the diagonal and $2$ everywhere else. By which numbers does it multiply the lists?
+    rows:
+    - constant lists
+    - lists with the sum zero
+    answer:
+    - 11
+    - 3
+    explanation: $5 + 3 \cdot 2 = 11$ and $5 - 2 = 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.commute.two-numbers/free-by-pieces
+    marks: {purpose: add-the-squares, capability: apply, about: [grp.extensions.schur-lemma], needs: [], world: pieces of a space, load: 2}
+    form: numbers
+    question: A complex space is the direct sum of three pieces of one kind, two of another kind and one of a third kind. The dimensions of the kinds are $1$,
+      $2$ and $5$.
+    rows:
+    - How many free numbers has a linear map that commutes with the group?
+    answer:
+    - 14
+    explanation: $3^2 + 2^2 + 1^2 = 14$. The dimensions of the pieces do not matter.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.commute.two-numbers/map-between
+    marks: {purpose: use-zero-or-perfect, capability: recognise, about: [grp.extensions.schur-lemma], needs: [], world: two pieces, load: 1}
+    form: choice
+    question: $V$ and $V'$ are irreducible of the dimensions $3$ and $4$. What can you say about a linear map $V \to V'$ that commutes with the group?
+    options:
+    - It is zero.
+    - It is one-to-one.
+    - It is a number times the identity.
+    - Its image has the dimension $3$.
+    notes:
+    - ''
+    - Then its image would be a kept subspace of $V'$.
+    - Is there an identity from $V$ to $V'$?
+    - Would this image be kept?
+    answer: 0
+    explanation: Otherwise it would be an isomorphism, and the dimensions would be equal.
+    lean:
+      status: open
+      scope: To be written.
+- name: abelian
+  title: Commuting with each other
+  show: 2
+  note: '*Look for lines.* Over $\mathbb C$ a finite abelian group has no other pieces.'
+  items:
+  - id: dev.grp.averaging.commute.two-numbers/wave-numbers
+    marks: {purpose: use-the-waves, capability: apply, about: [grp.extensions.irreducibles-of-abelian-groups], needs: [], world: towns on a circle, load: 2}
+    form: numbers
+    question: Six towns on a circle. Each town takes the sum of the numbers of its two neighbours. By which number does this rule multiply $v_m$ with the
+      entries $\omega^{mj}$, $\omega = e^{2\pi i/6}$?
+    rows:
+    - $v_1$
+    - $v_2$
+    - $v_3$
+    answer:
+    - 1
+    - -1
+    - -2
+    explanation: The number is $\omega^m + \omega^{-m} = 2\cos(60^\circ m)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.commute.two-numbers/real-abelian
+    marks: {purpose: check-the-field, capability: explain, about: [grp.extensions.irreducibles-of-abelian-groups], needs: [], world: turns of the real plane,
+      load: 2, belief: Abelian groups have only lines over every field.}
+    form: choice
+    question: The turns of the real plane by multiples of $90^\circ$ form an abelian group, and no line is kept. Why does this not contradict the theorem?
+    options:
+    - The theorem speaks of complex spaces, and a real turn by $90^\circ$ has no real eigenvalue.
+    - The group is not abelian.
+    - The plane is not irreducible over the real numbers.
+    - The group is too small.
+    notes:
+    - ''
+    - Do two turns about the same point commute?
+    - Which line is kept?
+    - The size plays no part in the theorem.
+    answer: 0
+    explanation: In the complex plane the lines spanned by $(1, i)$ and $(1, -i)$ are kept.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.commute.two-numbers/finite-order-needed
+    marks: {purpose: check-the-hypothesis, capability: explain, about: [grp.extensions.irreducibles-of-abelian-groups], needs: [], world: commuting matrices,
+      load: 2, belief: Commuting matrices always have a common basis of eigenvectors.}
+    form: choice
+    question: Two complex matrices commute. Is there always a basis of common eigenvectors?
+    options:
+    - No, one of them alone may have too few independent eigenvectors.
+    - Yes, this follows from Schur's lemma.
+    - Only if both have the same eigenvalues.
+    - Only if one of them is a number times the identity.
+    notes:
+    - ''
+    - Which group acts here, and does it split into pieces?
+    - Take two diagonal matrices.
+    - Take two diagonal matrices.
+    answer: 0
+    explanation: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ commutes with itself and has only one line of eigenvectors. It has no finite order.
+    lean:
+      status: open
+      scope: To be written.

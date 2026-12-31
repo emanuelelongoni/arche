@@ -1,0 +1,69 @@
+id: top.simplicial.torus.proof-by-unrolling
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Unroll the net and measure how far one has moved
+gist: A round trip on the torus is a border exactly if it comes back to its place after the net is unrolled into
+  the plane.
+body: |
+  *The idea*
+
+  Unroll the net into the plane, so that the step from $i$ to $i+1$ goes one unit in a first direction and the step from $i$ to $i+2$ one unit in a second one. A closed path in $T$ becomes a path in the plane whose ends may be different. Its class is the displacement from the beginning to the end.
+
+  *The argument*
+
+  All numbers of vertices are read modulo $7$. The numbers $\pm1,\pm2,\pm3$ are the six different elements of $\mathbb Z/7$ other than $0$. So each of the $21$ edges can be written in exactly one way as $x_i=[i,i+1]$, $y_i=[i,i+2]$ or $z_i=[i,i+3]$, up to its sign. Let $P:C_1(T)\to\mathbb Z^2$ be the linear map with
+  $$P(x_i)=(1,0),\qquad P(y_i)=(0,1),\qquad P(z_i)=(1,1).$$
+  Let $\Lambda$ be the group of all $(a,b)\in\mathbb Z^2$ for which $a+2b$ is divisible by $7$.
+
+  *Step 1.* $P$ induces a homomorphism $H_1(T)\to\Lambda$. The boundaries of the two kinds of triangles are
+  $$\partial[i,i+1,i+3]=x_i+y_{i+1}-z_i,\qquad\partial[i,i+2,i+3]=y_i+x_{i+2}-z_i,$$
+  and $P$ sends both to $0$. Let $q:C_0(T)\to\mathbb Z/7$ be the linear map with $q[i]=i$. Then $q\partial x_i=1$, $q\partial y_i=2$ and $q\partial z_i=3$. So if $P(c)=(a,b)$, then $q\partial c$ is the class of $a+2b$. If $\partial c=0$, this is $0$, and $P(c)\in\Lambda$.
+
+  *Step 2.* Every cycle in $C_1(T)$ is the chain of a closed path that begins and ends at the vertex $0$. The chain of a path is the sum of its steps, with the sign $-1$ for an edge that is passed against its direction. A cycle $c\ne0$ contains an edge with a coefficient other than $0$. Walk along edges in the direction in which $c$ runs through them. One can always go on, since $\partial c=0$, and so one meets a vertex for the second time. The closed path between the two visits passes different edges, each in the direction of $c$. Subtract it. The sum of the absolute values of the coefficients becomes smaller. After finitely many steps $c$ is a sum of closed paths. Put before each of them a path from $0$ to its first vertex and behind it the same path backwards. This does not change its chain. Now all of them begin and end at $0$ and can be joined to one path. For $c=0$ take the path without steps.
+
+  *Step 3.* The homomorphism is injective. Let $c$ be the chain of a closed path from $0$ to $0$. Modulo boundaries $z_i$ is $x_i+y_{i+1}$. So we may replace each step by $\pm3$ by two steps by $\pm1$ and $\pm2$. Both triangles together give
+  $$x_i+y_{i+1}\equiv y_i+x_{i+2}\pmod{\partial C_2(T)}.$$
+  It says that two neighbouring steps, one by $\pm1$ and one by $\pm2$, may be exchanged, for each choice of the signs. So we may assume that first all steps by $\pm1$ come and then all steps by $\pm2$. A step and the same step backwards, one after the other, cancel. What remains are $|a|$ steps by $\pm1$ in one direction and then $|b|$ steps by $\pm2$ in one direction, and $P(c)=(a,b)$. If $P(c)=0$, no step remains, and $c$ is a boundary.
+
+  *Step 4.* The homomorphism is surjective, and $H_1(T)\cong\mathbb Z^2$. For $(a,b)\in\Lambda$ the path from $0$ with $a$ steps by $1$ and then $b$ steps by $2$, backwards for negative numbers, ends at $a+2b=0$. So it is closed, and $P$ of its chain is $(a,b)$. The elements $(2,-1)$ and $(1,3)$ form a basis of $\Lambda$: for $a+2b=7k$ we have $(a,b)=(3k-b)(2,-1)+k(1,3)$.
+
+  *Step 5.* The other two groups are as claimed. Any two vertices are joined by an edge, so $H_0(T)\cong\mathbb Z$ by [[top.simplicial.components]]. In the sum $s$ of all $[i,i+1,i+3]-[i,i+2,i+3]$ the edges cancel, so $\partial s=0$. Let $\partial c=0$ for $c\in C_2(T)$. Each edge lies in exactly two triangles, and $s$ passes it once in each direction. So if one writes $c$ with the oriented triangles of $s$, two triangles with a common edge have the same coefficient. The triangle $[i,i+2,i+3]$ has a common edge with $[i,i+1,i+3]$ and one with $[i+2,i+3,i+5]$, so one reaches all triangles over edges, and $c$ is a multiple of $s$. As there are no simplices of dimension $3$, $H_2(T)\cong\mathbb Z$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/homology.yaml
+  original: true
+references: []
+proves: top.simplicial.torus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+requires:
+- atom: top.simplicial.complex
+  capability: apply
+  reason: Compute boundaries and work modulo them.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Read off the homology in degree zero.
+steps:
+- id: s1
+  title: Displacement
+  output: $P$ induces a homomorphism $H_1(T)\to\Lambda$.
+- id: s2
+  title: Cycles are closed paths
+  output: Every cycle is the chain of a closed path from the vertex $0$.
+- id: s3
+  title: Sort the steps
+  output: A cycle without displacement is a boundary.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Every displacement in the lattice occurs
+  output: $H_1(T)\cong\Lambda\cong\mathbb Z^2$.
+  after:
+  - s3
+- id: s5
+  title: The other degrees
+  output: $H_0(T)\cong\mathbb Z$ and $H_2(T)\cong\mathbb Z$.

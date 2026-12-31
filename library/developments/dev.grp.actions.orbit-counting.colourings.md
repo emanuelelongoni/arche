@@ -215,7 +215,7 @@ $$\frac{k(k - 1) \cdots (k - n + 1)}{|G|}$$
 orbits.
 :::
 
-For the first point there are $k$ colours to choose from, for the next $k - 1$, and so on. This gives the numerator. If all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$.
+For the first point there are $k$ colours to choose from, for the next $k - 1$, and so on. This gives the numerator. If all colours are different, a symmetry that moves some point changes the colouring. So only the identity leaves such a colouring unchanged, each orbit has $|G|$ members, and one may simply divide. For the die this gives $720/24 = 30$. If some other symmetry leaves a thing unchanged, simple division gives too little: the identity alone already contributes the number of all things to the sum.
 
 ::drills plain-division
 

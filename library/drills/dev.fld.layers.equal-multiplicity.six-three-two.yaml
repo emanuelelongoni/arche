@@ -1,0 +1,185 @@
+owner: dev.fld.layers.equal-multiplicity.six-three-two
+piles:
+- name: count
+  title: How many, and how often
+  show: 2
+  place: after the tool
+  note: '*Look at all exponents, and at the characteristic.* The largest power of $p$ that divides every exponent is the multiplicity of each root. Whether
+    the polynomial is irreducible has to be known first.'
+  items:
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/count-eighteen
+    marks:
+      purpose: multiplicity-from-exponents
+      capability: apply
+      about:
+      - fld.layers.equal-multiplicity
+      needs: []
+      world: polynomials over function fields
+      load: 2
+      belief: The multiplicity is the characteristic.
+    form: numbers
+    question: The polynomial $X^{18}+tX^9+t$ over $\mathbb{F}_3(t)$ is irreducible. How many different roots does it have in a splitting field, and how often
+      is each repeated?
+    rows:
+    - different roots
+    - multiplicity
+    answer:
+    - 2
+    - 9
+    explanation: All exponents are divisible by $9$, and not all by $27$. So the multiplicity is $9$, and $18=2\cdot9$. Indeed $Y^2+tY+t$ has the derivative
+      $2Y+t\neq0$.
+    lean:
+      status: open
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/which-degrees
+    marks:
+      purpose: possible-root-counts
+      capability: apply
+      about:
+      - fld.layers.equal-multiplicity
+      needs: []
+      world: characteristic p
+      load: 2
+      belief: Every divisor of the degree can be the number of roots.
+    form: choice
+    many: true
+    question: An irreducible polynomial of degree $20$ over some field has exactly $m$ different roots in a splitting field. Which values of $m$ can occur, if the field may
+      be chosen?
+    options:
+    - $20$
+    - $10$
+    - $5$
+    - $4$
+    - $2$
+    - $1$
+    notes:
+    - ''
+    - ''
+    - ''
+    - ''
+    - Then each root would be repeated $10$ times.
+    - Then the root would be repeated $20$ times.
+    answer:
+    - 0
+    - 1
+    - 2
+    - 3
+    explanation: 'The multiplicity $20/m$ must be a power of a prime number: $1$, $2$, $4$ or $5$. Examples are $X^{20}-t$ in characteristic $0$, $X^{20}+tX^2+t$
+      and $X^{20}-t$ modulo $2$, and $X^{20}-t$ modulo $5$.'
+    lean:
+      status: open
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/not-irreducible
+    marks:
+      purpose: irreducible-needed
+      capability: explain
+      about:
+      - fld.layers.equal-multiplicity
+      needs: []
+      world: polynomials over function fields
+      load: 2
+      belief: The rule for the multiplicity holds for every polynomial.
+    form: fault
+    question: Somebody examines $f=X^6+X^4+t^2X^2+t^2$ over $\mathbb{F}_2(t)$. Which line contains the mistake?
+    lines:
+    - All exponents are even, so $f'=0$.
+    - $4$ does not divide the exponent $6$.
+    - $f=(X^2+1)(X^4+t^2)$.
+    - So every root of $f$ is repeated exactly twice.
+    answer: 3
+    explanation: By the third line $f$ is not irreducible, and the rule does not apply. In fact $f=(X+1)^2(X^2+t)^2$, and $X^2+t$ has one double root. So
+      the root $1$ is repeated twice and $\sqrt t$ four times.
+    lean:
+      status: open
+- name: matrix
+  title: Fields and diagonal matrices
+  show: 2
+  place: after the look at matrices
+  note: '*Different roots make a matrix diagonal, and repeated roots of a minimal polynomial prevent it.* So a question about roots becomes a question that
+    you know from linear algebra.'
+  items:
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/diagonal-where
+    marks:
+      purpose: diagonalise-multiplication
+      capability: apply
+      about:
+      - fld.layers.matrix
+      needs: []
+      world: matrices
+      load: 2
+      belief: An irreducible characteristic polynomial prevents a diagonal form in every larger field.
+    form: choice
+    many: true
+    question: Let $A$ be the matrix of the multiplication by a root of an irreducible polynomial $f$. For which $f$ does $A$ become diagonal over a larger
+      field?
+    options:
+    - $X^3-2$ over $\mathbb{Q}$
+    - $X^3-t$ over $\mathbb{F}_3(t)$
+    - $X^3-t$ over $\mathbb{F}_2(t)$
+    - $X^2+X+1$ over $\mathbb{F}_2$
+    - $X^4+tX^2+t$ over $\mathbb{F}_2(t)$
+    notes:
+    - ''
+    - The derivative is $0$.
+    - ''
+    - ''
+    - All exponents are even.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Exactly the separable polynomials give a diagonal form. The derivative of $X^3-t$ modulo $2$ is $X^2\neq0$.
+    lean:
+      status: open
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/one-block
+    marks:
+      purpose: shape-when-inseparable
+      capability: apply
+      about:
+      - fld.layers.matrix
+      needs: []
+      world: matrices
+      load: 3
+      belief: A matrix that cannot be made diagonal has only one eigenvector.
+    form: numbers
+    question: 'Let $a$ be a root of $X^6-t$ over $\mathbb{F}_3(t)$, and let $A$ be the matrix of the multiplication by $a$, of size $6$. Over a splitting field of $X^6-t$:
+      how many different eigenvalues does $A$ have, and what is the dimension of each eigenspace?'
+    rows:
+    - eigenvalues
+    - dimension of each
+    answer:
+    - 2
+    - 1
+    explanation: The minimal polynomial of $A$ is $X^6-t=(X^2-c)^3$ with $c^3=t$, so there are two eigenvalues. In the basis
+      $1,a,\dots,a^5$ the matrix sends $(v_0,\dots,v_5)$ to $(tv_5,v_0,\dots,v_4)$. So $Av=\lambda v$ says that $v=v_5\cdot(\lambda^5,\lambda^4,\lambda^3,\lambda^2,\lambda,1)$ and $\lambda^6=t$, if $v\ne0$. For each of the two eigenvalues this is one line.
+    lean:
+      status: open
+  - id: dev.fld.layers.equal-multiplicity.six-three-two/perfect-fields
+    marks:
+      purpose: perfect-or-not
+      capability: recognise
+      about:
+      - fld.embeddings.perfect
+      needs: []
+      world: kinds of fields
+      load: 1
+      belief: Only finite fields and fields of characteristic zero are perfect.
+    form: choice
+    many: true
+    question: Over which of these fields is every irreducible polynomial separable?
+    options:
+    - $\mathbb{Q}(t)$
+    - $\mathbb{F}_9$
+    - $\mathbb{F}_2(t)$
+    - an algebraic closure of $\mathbb{F}_2(t)$
+    notes:
+    - ''
+    - ''
+    - $X^2-t$ is irreducible here.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$\mathbb{Q}(t)$ has the characteristic $0$, and $\mathbb{F}_9$ is finite. In an algebraically closed field only polynomials of degree
+      $1$ are irreducible. The variable alone is not the problem: in characteristic $0$ it does no harm. In characteristic $p$ a field is perfect only if *every* element has a $p$th root in it.'
+    lean:
+      status: open

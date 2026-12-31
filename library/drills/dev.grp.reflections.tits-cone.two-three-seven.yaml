@@ -1,0 +1,105 @@
+owner: dev.grp.reflections.tits-cone.two-three-seven
+piles:
+- name: prescribe
+  title: What may be prescribed?
+  show: 2
+  place: after the guess is taken up again
+  note: '*Orders of pairs are free, other relations are not.*'
+  items:
+  - id: dev.grp.reflections.tits-cone.two-three-seven/free
+    marks:
+      purpose: which-relations-are-safe
+      capability: recognise
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: tables of orders
+      load: 2
+      belief: Any relations may be prescribed.
+    form: choice
+    question: Let $a,b,c$ have the square $e$. Which further relations force that some product has a smaller order than the exponent written there?
+    options:
+    - $(ab)^5 = (bc)^5 = (ac)^5 = e$
+    - $(ab)^2 = (bc)^2 = (ac)^2 = (abc)^3 = e$
+    - $(ab)^{100} = (bc)^{100} = e$, and nothing for $ac$
+    answer: 1
+    notes:
+    - This is a table of orders for pairs, and every such table is possible.
+    - From $(ab)^2 = e$ one gets $ab = ba$, and the same for the other pairs. So $(abc)^2 = a^2b^2c^2 = e$, and with $(abc)^3 = e$ this gives $abc = e$.
+    - This is also a table of orders, with $\infty$ at one place.
+    explanation: The theorem allows any table of orders for the products of two generators. It says nothing about further relations.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.tits-cone.two-three-seven/entry
+    marks:
+      purpose: matrix-of-a-letter
+      capability: apply
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: the formula of a reflection
+      load: 2
+      belief: The order itself is the entry of the matrix.
+    form: numbers
+    question: Let $m(s,t) = 3$ and $m(s,r) = 2$. Write $s(\alpha_t + \alpha_r)$ as $x\alpha_s + y\alpha_t + z\alpha_r$.
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - 1
+    - 1
+    - 1
+    explanation: $B(\alpha_t,\alpha_s) = -\frac12$ and $B(\alpha_r,\alpha_s) = 0$. So $s\alpha_t = \alpha_t + \alpha_s$ and $s\alpha_r = \alpha_r$.
+    lean:
+      status: open
+      scope: To be written.
+- name: form
+  title: The sign tells
+  show: 2
+  place: after the paragraph on the rooms
+  note: '*A form instead of a picture.*'
+  items:
+  - id: dev.grp.reflections.tits-cone.two-three-seven/sign
+    marks:
+      purpose: longer-or-shorter
+      capability: explain
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: coefficients of a root
+      load: 2
+      belief: The sign says nothing about words.
+    form: yesno
+    question: In some Coxeter group one calculates $w\alpha_s = 3\alpha_s + 2\alpha_t$. Can a shortest word for $w$ end with $s$?
+    answer: false
+    explanation: If it did, then $\ell(ws) < \ell(w)$, and all coefficients of $w\alpha_s$ would be at most $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.tits-cone.two-three-seven/finite
+    marks:
+      purpose: finite-or-not
+      capability: recognise
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: three orders
+      load: 2
+      belief: Small orders give finite groups.
+    form: choice
+    question: For which three orders is the group finite?
+    options:
+    - $3, 3, 3$
+    - $2, 3, 5$
+    - $2, 4, 5$
+    answer: 1
+    notes:
+    - The three angles add up to $180^\circ$. The sum $\delta$ of the three basis vectors has $B(\delta,\delta) = 0$, so the group is infinite.
+    - The angles add up to $186^\circ$. The determinant of $B$ is $\frac34 - \cos^2 36^\circ > 0$, so $B$ is a scalar product and the group is finite. By Girard's formula the area of a triangle on the unit sphere is the excess of its angles over $180^\circ$, in radians. Here this is $6^\circ$, so $\frac\pi{30}$. The whole sphere has the area $4\pi$, so there are $120$ rooms.
+    - The angles add up to $171^\circ$. The determinant of $B$ is $\frac12 - \cos^2 36^\circ < 0$, so $B$ is no scalar product and the group is infinite.
+    explanation: The group is finite exactly if $B$ is a scalar product, and for three letters this holds exactly if the angles $\frac{180^\circ}m$ add up to more than $180^\circ$.
+    lean:
+      status: open
+      scope: To be written.

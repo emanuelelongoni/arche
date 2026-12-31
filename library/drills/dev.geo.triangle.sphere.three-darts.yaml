@@ -1,0 +1,138 @@
+owner: dev.geo.triangle.sphere.three-darts
+piles:
+- name: places
+  title: Find the shape on the sphere
+  show: 2
+  note: '*Height is $4\sqrt3$ times the area with its sign, divided by the sum of the squares of the sides.* The direction around the axis says which side is long.'
+  items:
+  - id: dev.geo.triangle.sphere.three-darts/three-four-five
+    marks: {purpose: find-the-point, capability: apply, about: [geo.shapes.sphere], needs: [], world: a triangle with integer sides, load: 1}
+    form: numbers
+    question: A triangle has the sides $5, 4, 3$, and the side $5$ is opposite to $a$. Compute $\frac x{x + y + z}$ and $\operatorname{Re}\zeta$.
+    rows:
+    - $\frac x{x + y + z}$
+    - $\operatorname{Re}\zeta$
+    answer:
+    - 0.5
+    - -0.5
+    explanation: $\frac{25}{25 + 16 + 9} = \frac12$, and $\frac{1 - \operatorname{Re}\zeta}3 = \frac12$ gives $-\frac12$. The point is on the edge of the
+      cap for $a$, because the angle at $a$ is right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/two-corners-equal
+    marks: {purpose: read-a-place, capability: recognise, about: [geo.shapes.sphere], needs: [], world: a triangle that has collapsed, load: 1}
+    form: choice
+    question: Two of the three corners are the same point, and the third is another one. Where on the sphere is this shape?
+    options:
+    - on the equator
+    - at a pole
+    - It has no point on the sphere.
+    - It depends on how far the third corner is away.
+    notes:
+    - ''
+    - The poles are the equilateral triangles.
+    - Only three equal points have no shape.
+    - Does enlarging change the shape?
+    answer: 0
+    explanation: The three points are on one line, so the area is $0$ and the height is $0$. There are three such points on the equator, one for each pair
+      of corners. How far away the third corner is changes only the size, and the sphere does not see the size. The poles belong to the equilateral triangles.
+      Only if all three corners are equal there is no shape.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/mirror-and-same
+    marks: {purpose: read-a-place, capability: explain, about: [geo.shapes.sphere], needs: [], world: a triangle with two equal sides, load: 2, belief: A
+        mirror image is always another shape.}
+    form: choice
+    question: Corners have names here. Which triangles, other than three points on one line, have the same point on the sphere as their mirror image with
+      the same names?
+    options:
+    - none
+    - the equilateral ones
+    - those with two equal sides
+    - all
+    notes:
+    - ''
+    - The mirror image of the north pole is the south pole.
+    - To lay the triangle on its mirror image by a turn and a shift, one must exchange two names.
+    - What happens to the height?
+    answer: 0
+    explanation: The mirror image has the height $-h$. So the height would have to be $0$, and this means three points on one line. Usually the mirror image
+      of an isosceles triangle looks the same. But here the corners have names, and in the mirror image they run in the other direction. So even the equilateral
+      triangle goes to the other pole.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/real-and-positive
+    marks: {purpose: find-the-point, capability: recognise, about: [geo.shapes.sphere], needs: [], world: a triangle with two equal sides, load: 2}
+    form: choice
+    question: A shape has the point $(\zeta, h)$ with $\zeta$ real, $0 < \zeta < 1$ and $h > 0$. Which triangles are these?
+    options:
+    - The sides at $a$ are equal, the third side is shorter, and $a, b, c$ run against the clock.
+    - The sides at $a$ are equal, the third side is longer, and $a, b, c$ run against the clock.
+    - They have a right angle at $a$.
+    - They are equilateral.
+    notes:
+    - ''
+    - Compute $\frac x{x + y + z}$ and compare with $\frac13$.
+    - This is $\operatorname{Re}\zeta = -\frac12$.
+    - This is the pole $\zeta = 0$.
+    answer: 0
+    explanation: '$\zeta$ is real, so $y = z$. And $\frac x{x + y + z} = \frac{1 - \zeta}3 < \frac13$, so $x$ is smaller than $y$ and $z$. The area has the sign of $h$, so the corners run against the clock. Walk along this
+      circle: from the equator, where $b = c$, over thin triangles to the equilateral one at the pole, and on over flatter and flatter ones to the equator
+      again, where $a$ is the middle of $bc$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: caps
+  title: Chance and area
+  show: 2
+  note: '*First the law, then the number.*'
+  items:
+  - id: dev.geo.triangle.sphere.three-darts/thinner-cap
+    marks: {purpose: measure-a-cap, capability: apply, about: [geo.shapes.sphere], needs: [], world: a part of the sphere, load: 2}
+    form: numbers
+    question: Take the shapes for which the square of the side opposite to $a$ is at least $\frac35$ of the sum of the three squares. Which part of the
+      area of the sphere do they fill?
+    rows:
+    - the part
+    answer:
+    - 0.1
+    explanation: '$\frac{1 - \operatorname{Re}\zeta}3 \ge \frac35$ means $\operatorname{Re}\zeta \le -\frac45$. The cap has the thickness $\frac15$ and
+      the area $\frac{2\pi}5$, one tenth of $4\pi$. The part of the area is proportional to the *thickness* of the cap: $\frac15$ against the whole diameter
+      $2$. This is the theorem of Archimedes. Whoever compares the radii of the edges gets another number.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/median-decides
+    marks: {purpose: compare-median-and-side, capability: apply, about: [geo.shapes.obtuse], needs: [], world: a triangle, load: 1}
+    form: yesno
+    question: In a triangle, with its corners not on one line, the median from $a$ has the length $4$, and the side $bc$ has the length $10$. Is the angle at $a$ obtuse?
+    answer: true
+    explanation: $4 < 5$, so $a$ is inside the circle over the diameter $bc$. With the length $5$ the angle would be right (Thales), and with a longer median
+      it would be acute. No side at $a$ needs to be known.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.sphere.three-darts/always-three-quarters
+    marks: {purpose: ask-for-the-law, capability: explain, about: [geo.shapes.obtuse], needs: [], world: a claim on random triangles, load: 1, belief: Three
+        quarters of all triangles are obtuse.}
+    form: choice
+    question: 'Somebody says: ''Three quarters of all triangles have an obtuse angle.'' What is missing?'
+    options:
+    - The law by which the triangle is chosen.
+    - Nothing, this has been proved.
+    - The size of the triangles.
+    - The case of a right angle.
+    notes:
+    - ''
+    - It has been proved for one law.
+    - The size does not change the angles.
+    - With our law this case has the probability $0$.
+    answer: 0
+    explanation: Other laws give other numbers, for instance about $0.64$. On the sphere of shapes with its even area three quarters is right. For three independent uniform
+      points of a circle one gets three quarters again, by another calculation. "At random" is no law, it only sounds like one.
+    lean:
+      status: open
+      scope: To be written.

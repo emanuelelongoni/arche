@@ -1,0 +1,143 @@
+owner: dev.grp.portrait.visible-automorphisms.new-names
+piles:
+- name: rename-it
+  title: With other name tags
+  show: 2
+  place: after the bench with the table
+  note: '*Replace every entry.* In $\pi g\pi^{-1}$ each entry $x$ of the cycles of $g$ is replaced by $\pi(x)$.'
+  items:
+  - id: dev.grp.portrait.visible-automorphisms.new-names/which-give-same-list
+    marks:
+      purpose: is-it-a-relabelling
+      capability: apply
+      about:
+      - grp.portrait.relabelling
+      needs: []
+      world: S4
+      load: 2
+      belief: Every permutation of the points gives the same list, since only the names change.
+    form: choice
+    question: The list consists of $e$, $(0\,1)(2\,3)$, $(0\,2)(1\,3)$ and $(0\,3)(1\,2)$. Which renamings of the four points give the same list?
+    options:
+    - only the four on the list
+    - the eight motions of a square
+    - all $24$
+    - all even ones, and no others
+    answer: 2
+    notes:
+    - Try $(0\,1)$.
+    - These work, but not only these.
+    - ''
+    - Try $(0\,1)$.
+    explanation: The list contains $e$ and *all* products of two disjoint exchanges. A renaming carries such a product to such a product.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.visible-automorphisms.new-names/how-many-lists
+    marks:
+      purpose: count-lists
+      capability: apply
+      about:
+      - grp.portrait.relabelling
+      needs: []
+      world: S3 and S4
+      load: 3
+      belief: Each renaming gives a new list.
+    form: numbers
+    question: All $n!$ renamings of the corners of a regular polygon are tried. How many different lists of motions appear?
+    rows:
+    - for the triangle
+    - for the square
+    answer:
+    - 1
+    - 3
+    explanation: 'The renamings that give the same list as before form a group, and the number of lists is its index. For the triangle this is $6 : 6$, for the square $24 : 8$. The three lists for the square belong to the three ways to choose who sits opposite whom.'
+    lean:
+      status: open
+      scope: To be written.
+- name: one-stabiliser
+  title: Look at one stabiliser
+  show: 2
+  place: after the theorem on visible automorphisms
+  note: '*Only one point.* Find its stabiliser, and ask where the automorphism carries it.'
+  items:
+  - id: dev.grp.portrait.visible-automorphisms.new-names/commutative-transitive
+    marks:
+      purpose: regular-everything-visible
+      capability: apply
+      about:
+      - grp.portrait.visible-automorphisms
+      needs: []
+      world: commutative groups
+      load: 3
+      belief: For a commutative group most automorphisms are invisible, since conjugations do nothing.
+    form: yesno
+    question: Let $G$ be a transitive commutative group of permutations of a set $X$. Is every automorphism of $G$ visible on $X$?
+    answer: true
+    explanation: If $g$ leaves $x$ alone, then $g(h(x)) = h(g(x)) = h(x)$, so $g$ leaves every point alone and is $e$. So all stabilisers are $\lbrace e \rbrace$, and every automorphism carries $\lbrace e \rbrace$ to $\lbrace e \rbrace$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.portrait.visible-automorphisms.new-names/relabellings-of-shift
+    marks:
+      purpose: count-relabellings
+      capability: apply
+      about:
+      - grp.portrait.visible-automorphisms
+      needs: []
+      world: C5
+      load: 3
+      belief: The relabellings of a group are its own elements.
+    form: numbers
+    question: The group consists of the five turns $x \mapsto x + b$ of five points on a circle, numbered modulo $5$.
+    rows:
+    - How many automorphisms has it?
+    - How many relabellings give the same automorphism?
+    - How many relabellings are there in all?
+    answer:
+    - 4
+    - 5
+    - 20
+    explanation: An automorphism carries the turn by one step to a turn by $1$, $2$, $3$ or $4$ steps. All stabilisers are trivial, so $0$ may get any of the five names. The relabellings are the maps $x \mapsto ax + b$ with $a \ne 0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: elsewhere
+  title: Seen or not seen
+  show: 1
+  place: after the proof of the criterion
+  note: '*Points and products.* Which statements about a motion does every automorphism keep, and which can fail for an invisible one?'
+  items:
+  - id: dev.grp.portrait.visible-automorphisms.new-names/what-is-kept
+    marks:
+      purpose: kept-by-automorphisms
+      capability: select
+      about:
+      - grp.portrait.visible-automorphisms
+      needs: []
+      world: any
+      load: 2
+      belief: An isomorphism of groups keeps everything about the permutations.
+    form: choice
+    many: true
+    question: Let $G$ be a group of permutations of a finite set, and let $g$ be in $G$. Which statements are kept by *every* automorphism of $G$, whatever $G$ and $g$ are?
+    options:
+    - $g$ has the order $6$.
+    - $g$ leaves exactly two points alone.
+    - $g$ commutes with exactly four elements of $G$.
+    - $g$ is an even permutation.
+    - $g$ is the square of an element of $G$.
+    answer:
+    - 0
+    - 2
+    - 4
+    notes:
+    - ''
+    - This speaks of points.
+    - ''
+    - In the group of the square on four corners an invisible automorphism carries $(1\,3)$ to $(0\,1)(2\,3)$.
+    - ''
+    explanation: What can be said with products in $G$ is kept. Fixed points and the sign are read from the points.
+    lean:
+      status: open
+      scope: To be written.

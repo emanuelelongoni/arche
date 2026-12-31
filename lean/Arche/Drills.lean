@@ -1,3 +1,5 @@
+import Arche.Drills.Items.TwoWaysNotBald
+import Arche.Drills.Items.ThirtyThreePeople
 import Arche.Drills.Apart
 import Arche.Drills.Claims.Actions
 import Arche.Drills.Claims.AddingAndScaling
@@ -468,8 +470,6 @@ import Arche.Drills.Items.FogOnTheMountain
 import Arche.Drills.Items.FourCorners
 import Arche.Drills.Items.NaturalRules
 import Arche.Drills.Items.PercentsAdd
-import Arche.Drills.Items.TwoWaysNotBald
-import Arche.Drills.Items.ThirtyThreePeople
 import Arche.Drills.Items.SquareEveryPoint
 import Arche.Drills.Items.KeysOnAString
 import Arche.Drills.Items.FilmWithoutAClock

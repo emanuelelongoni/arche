@@ -3,7 +3,7 @@ piles:
 - name: carry
   title: Carry sets both ways
   show: 2
-  place: after "for the squares of integers"
+  place: after "$f^{-1}(\lbrace 2, 3 \rbrace) = \varnothing$"
   note: '*Two different questions.* For an image ask of each element of the subset: where does it go? For a preimage ask
     of each element of the source: do I like the place where it goes?'
   items:
@@ -170,7 +170,7 @@ piles:
     answer: 2
     explanation: "The first two lines are right, and $a$ and $a'$ are what two different searches have found. Nothing says\
       \ that they are the same. If $f$ takes no value twice, then $a = a'$ follows from $f(a) = f(a')$, and the third line\
-      \ is right. But let $f$ send $1$ and $2$ to $0$. Then $A = \\lbrace 1 \rbrace$ and $A' = \\lbrace 2 \rbrace$ refute\
+      \ is right. But let $f$ send $1$ and $2$ to $0$. Then $A = \\lbrace 1 \\rbrace$ and $A' = \\lbrace 2 \\rbrace$ refute\
       \ the claim."
     lean:
       status: certified
@@ -182,7 +182,7 @@ piles:
 - name: round-trips
   title: Round trips
   show: 2
-  place: after "with all inclusions reversed"
+  place: after "where all inclusions are reversed"
   note: '*Change sides.* Whenever an image stands on the left of an inclusion, you may put a preimage on the right instead.
     In a proof try this first, before you look at any points.'
   items:
@@ -233,8 +233,8 @@ piles:
     explanation: "The statement says $f(a) \\notin B$ for every $a \\in A$. So no $a \\in A$ lies in $f^{-1}(B)$, which\
       \ is the first option, and every $a \\in A$ lies in $f^{-1}(Y \\setminus B)$, which is the third. The second option\
       \ forbids values in $B$ also outside $A$, and this is more than was said. The last speaks of $A$ itself and not of\
-      \ its values. For the squares of integers, $\\lbrace 2 \rbrace$ and $\\lbrace 4 \rbrace$ have no element in common,\
-      \ but $f(\\lbrace 2 \rbrace) = \\lbrace 4 \rbrace$."
+      \ its values. For the squares of integers, $\\lbrace 2 \\rbrace$ and $\\lbrace 4 \\rbrace$ have no element in common,\
+      \ but $f(\\lbrace 2 \\rbrace) = \\lbrace 4 \\rbrace$."
     lean:
       status: certified
       path: lean/Arche/Drills/Items/QuestionsAtADistance.lean

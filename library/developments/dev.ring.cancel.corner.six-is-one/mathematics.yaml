@@ -1,0 +1,115 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "Six is not one"
+  claim: In Z/10 the class 6 satisfies 6s = s for every even class s, 6 is not 1, and 6 * 5 = 0. In Z/8 no even class e satisfies es = s for all even s.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim1.lean
+    declaration: Arche.Developments.SixIsOne.Claim1.certificate
+    scope: 'Proved as claimed. Also proved: the products in the opening, and that the even classes modulo ten are 0, 2, 4, 6, 8.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"How to recognise a subring"'
+  claim: A subset S of a ring is a subring with the same 1 if and only if 1 is in S and x - y and xy are in S for all x, y in S.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim2.lean
+    declaration: Arche.Developments.SixIsOne.Claim2.certificate
+    scope: Proved as claimed, for every ring, commutative or not.
+    status: certified
+    axioms:
+    - propext
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"The parts that have a one of their own"'
+  claim: 'Let e^2 = e in a ring R, not necessarily commutative. Then {ere} = {s : es = s = se}, this set is closed under sums, negatives and products and
+    contains e. If S is closed under sums, negatives and products and e in S satisfies es = s = se for all s in S, then e^2 = e and S lies in eRe. If R
+    is an integral domain, then S = {0} or e = 1.'
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim3.lean
+    declaration: Arche.Developments.SixIsOne.Claim3.certificate
+    scope: Proved as claimed, together with the statement of the box that eRe with the operations of R is a ring with the one e.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"The largest part", the corner and the functions'
+  claim: For e the 4 by 4 real matrix with the diagonal 1, 1, 0, 0, the matrices ere are exactly those with zero entries outside the first two rows and
+    columns, and they form a copy of the ring of 2 by 2 matrices. In the ring of functions from a set X to the reals, e^2 = e if and only if e has only
+    the values 0 and 1, and then eRe consists of the functions that are 0 wherever e is 0. If ab = 1, then e = 1 - ba is idempotent, and as = 0 and sb =
+    0 for all s in eRe.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim4.lean
+    declaration: Arche.Developments.SixIsOne.Claim4.certificate
+    scope: 'Proved as claimed, with an explicit map from the 2 by 2 matrices onto the matrices ere. Also proved: what er and re are for this matrix e, and
+      that 1 - ba is 0 exactly if ba = 1.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"When do the multiples of a number have a one?"'
+  claim: Let n >= 1 and d a divisor of n. The multiples of d in Z/n have a one if and only if gcd(d, n/d) = 1. It is then the only class whose members are
+    divisible by d and congruent to 1 modulo n/d.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim5.lean
+    declaration: Arche.Developments.SixIsOne.Claim5.certificate
+    scope: Proved as claimed. The one is meant on both sides.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"Null sequences have no one"'
+  claim: The real sequences with limit 0 have no e among them with ex = x for all x among them. The sequence with the first k terms 1 and then 0 is a one
+    for the sequences that are 0 after the place k. The sequences t1 + x with t real and x of limit 0 are exactly the convergent ones.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim6.lean
+    declaration: Arche.Developments.SixIsOne.Claim6.certificate
+    scope: 'Proved as claimed, with places counted from 0. Also proved: each part in the picture is larger than the one before, and none of the sequences
+      in it is a one for all sequences with limit 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: The problem "Ones on the right only"
+  claim: The real 2 by 2 matrices with equal columns are closed under sums, negatives and products. D(a,b) D(x,y) = D(a(x+y), b(x+y)). D(x,y) is a one on
+    the right if and only if x + y = 1, and there is no one on the left.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim7.lean
+    declaration: Arche.Developments.SixIsOne.Claim7.certificate
+    scope: 'Proved as claimed. Also proved: there are infinitely many ones on the right.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: The problem "What a one says about a space"
+  claim: If e is a continuous real function on [0,1] with e^2 = e, then e = 0 or e = 1. On the union of [0,1] and [2,3] the function that is 1 on the first
+    and 0 on the second is continuous and idempotent, and neither 0 nor 1.
+  lean:
+    path: lean/Arche/Developments/SixIsOne/Claim8.lean
+    declaration: Arche.Developments.SixIsOne.Claim8.certificate
+    scope: 'Proved as claimed. Also proved: on [0,1] a part has a one exactly if it is {0} or contains the constant 1, and on the two intervals the function
+      is the one of the part of all functions that are 0 on the second.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

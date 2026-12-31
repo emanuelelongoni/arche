@@ -126,7 +126,7 @@ So the trouble needs a field that is infinite, and in which $p=0$. The standard 
 
 ::drills perfect
 
-Among the integers modulo a prime $p$ nothing has to be looked for: each element is its own $p$th root, since $a^p\equiv a$. [When does a power return to 1?](/read/dev.grp.cosets.fermat-euler.what-powers-do) In a larger finite field the root is there too, but it is usually another element.
+Among the integers modulo a prime $p$ nothing has to be looked for: each element is its own $p$th root, since $a^p\equiv a$. [When does a power return to 1?](/read/dev.grp.cosets.fermat-euler.what-powers-do) In a larger finite field the root is there too, but for an element that is not an integer modulo $p$ it is another element.
 
 :::recall guess
 How much of the trick has survived?

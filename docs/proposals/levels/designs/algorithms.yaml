@@ -1,0 +1,247 @@
+title: Good methods
+question: Why is an algorithm right, and how fast is it?
+answer: >-
+  These are two questions. That a method is right needs a proof, and usually this proof names something that stays true in every round. How fast it is depends on what is counted, and one counts for the worst input or on average. Good methods come from a few ideas. One cuts a problem into halves, keeps the part of the answer that can no longer change, pays now so that later steps are cheap, or looks at the same thing in another form. For sorting by comparisons one can even prove that nothing much better is possible, since each answer yields too little information. And for numbers and matrices the method of multiplication that everybody learns is not the best one.
+belongs: >-
+  A reading belongs if it gives a method, proves that it is right and counts its steps, or shows that a certain number of steps cannot be avoided for a problem of this kind. Which problems seem to have no fast method belongs to the inquiry on hard problems, and lower bounds for circuits and conversations to the one on proving hardness. What a machine is, and which functions it computes at all, belongs to the little machine.
+readings:
+  - id: when-is-rule-right
+    question: When does taking the largest coin give the fewest coins?
+    role: spine
+    answer: >-
+      Always, if the smallest coin is $1$ and every coin divides the next one. Then smaller coins that could be exchanged for a larger one never occur in a best payment, and nothing is left to choose. For other coins the rule can fail, and a hundred successful trials do not prove it. A rule that looks right needs a proof.
+    opening: >-
+      Pay $87$ cents with as few coins as possible, with coins of $1,5,10,50$. Everybody takes the largest coin that fits, and goes on. Now somebody mints coins of $1,3,4$. Pay $5$, $6$, $7$ and $8$ in the same way. Would you let a machine use this rule without looking?
+    able:
+      - prove that a greedy rule is best by exchanging parts of a best solution
+      - look for the smallest amount for which a rule fails
+      - tell what is counted from what is asked for
+    needs:
+      numbers/least: The smallest number of coins exists.
+      numbers/counting-on: Induction along the coins of a payment.
+    atoms: [comb.algorithms.coins]
+    shows:
+      terms: [comb.algorithms.model]
+      proofs: [comb.algorithms.coins.proof]
+      refutes: [comb.algorithms.false-greedy]
+    leads:
+      algorithms/how-one-sort: That a method is right is one question. Now the second one, how much work it makes.
+      matroids/when-greed-succeed: For choices of which every part is again allowed, the greedy rule is right for all weights exactly in one kind of structure.
+      nearly-best/when-simple-rule-come-close: If a greedy rule is not best, one can ask how bad it can get.
+    note: >-
+      Let the reader pay $6$ with $1,3,4$ before anything is said about the rule. The greedy rule needs three coins, and two are enough. The wrong turn is to trust the rule because it has always worked. With the coins $1,10,25$ it is right for every amount up to $29$ and fails at $30$. The proof looks at a best payment and not at the greedy one. Which exchanges would make it better? If none is possible, the payment is forced, and it is the greedy one. Say that divisibility is sufficient and not necessary, since $1,2,5$ is also a good system. The picture is a row of small coins that is exchanged for one large coin. Close with x.comb.algorithms.coin-systems.
+
+  - id: how-one-sort
+    question: How does one put a thousand cards in order?
+    role: spine
+    answer: >-
+      Cut the pile into halves, sort each half in the same way, and merge the two. Merging is cheap, because the smallest card always lies on top of one of the two piles. And after ten halvings nothing is left to sort. So a thousand cards need at most ten thousand comparisons in place of half a million.
+    opening: >-
+      A thousand cards with names lie in a heap. If you compare every card with every other one, you make $499\,500$ comparisons. A friend offers to sort half of them for you, and you sort the other half. Now two sorted piles lie before you. How much work is left? And how should the friend sort the first half?
+    able:
+      - prove that a method that calls itself is right, by induction on the size
+      - count comparisons from a recursion
+      - compare the worst case with the average
+    needs:
+      algorithms/when-is-rule-right: Counting operations, and proving that a method is right.
+      independence/why-may-expectations-always-added: For quicksort one adds the expectations over all pairs.
+    atoms: [comb.algorithms.merge-sort, comb.algorithms.quicksort]
+    shows:
+      terms: [comb.algorithms.model]
+      proofs: [comb.algorithms.merge-sort.proof, comb.algorithms.quicksort.proof]
+    leads:
+      algorithms/can-one-sort-faster: Could a cleverer method do it with half as many comparisons?
+      algorithms/must-one-sort-to-find-middle: What if only the card in the middle is wanted?
+    note: >-
+      Sort eight cards by hand with merge sort. In the worst case this takes $7+2\cdot3+4\cdot1=17$ comparisons. Draw the levels of halving as rows. Each row costs less than one comparison for each card, and there are $\lceil\log_2n\rceil$ rows. The wrong turn is to count only the halvings and to forget the merging, or to believe that halving alone makes a method fast. The page on multiplying numbers shows a case in which halving alone gains nothing. Part (c) of the theorem on merge sort uses the next page and is left to it. Quicksort is the second half. It does its work before the cutting and not after it. A list that is already in order is its worst case, with all $\frac{n(n-1)}2$ comparisons. On a random list of $1000$ different numbers it needs about $10\,986$ on average. The proof is the finest moment of the page. One does not follow the lists. One asks for each pair of numbers whether they are ever compared, and this is decided by which comes first among the two and all numbers between them. Say what random means here, namely that all orders of the list are equally likely, and that the average is not over the coins of a machine. Part (c) speaks of different numbers. If some are equal, compare their places in the list too. Close with the task to describe all lists of eight different numbers for which merge sort needs $17$ comparisons. The key: a merging needs one comparison less than there are cards exactly if the two largest cards lie in different piles. So the two largest of all must lie in different halves, and the two largest of each half in different quarters. One of these lists is $1,5,3,7,2,6,4,8$.
+
+  - id: can-one-sort-faster
+    question: Can somebody sort faster than you?
+    role: spine
+    answer: >-
+      Not much, if everybody may only compare. A comparison of two different numbers has two possible outcomes, and there are $n!$ possible orders. An opponent who always gives the answer that leaves more orders open forces at least $\log_2n!$ comparisons, whatever the method is. So in the worst case merge sort needs less than $3n$ comparisons more than the best method of this kind that anybody will ever find.
+    opening: >-
+      Merge sort puts five numbers in order with at most eight comparisons. A friend, who may also only compare two numbers at a time, claims to do it always with six. The friend does not want to say how. Can you know that this is wrong, without having seen the method?
+    able:
+      - play the opponent and force many questions
+      - prove a lower bound for all methods at once
+      - say for which methods the bound holds, and how one could get around it
+    needs:
+      algorithms/how-one-sort: Merge sort, which is compared with the bound.
+      counting-means/when-same-number: Six answers give fewer lists of answers than there are orders. So two orders give the same answers, and no single result is right for both.
+    atoms: [logic.complexity.sorting]
+    shows:
+      proofs: [logic.complexity.sorting.proof]
+    leads:
+      lower/what-conversation-cost: There two people talk, and again one proves for all methods at once that few answers cannot tell enough cases apart.
+      little-machine/what-does-little-cost: Another lower bound for all programs at once. There a machine has not looked at the whole number.
+    note: >-
+      For five numbers there are $120$ orders, and six questions with two answers each can tell apart only $64$. So the friend is wrong. Seven questions are not excluded by this count, since $2^7=128$, but the count alone does not give a method. There is one. The writer may show it: sort two pairs, compare the larger ones, put the fifth number into the chain of three, and then the last one into the chain. The wrong turn is a lower bound that speaks only about the methods one can think of. The opponent has no numbers in mind at first. This feels like cheating, and one must say why it is allowed. At the end there is a list that fits all answers, and on this list the method would have got the same answers. Then prove part (c) of the theorem on merge sort, which the page before has left open (comb.algorithms.merge-sort.proof, its last step). Say what the bound does not cover. Whoever may look at the digits of the numbers is not bound to it. The picture is a tree of questions, with the orders that are still possible written at its nodes. Close with x.comb.algorithms.largest-and-smallest, where counting orders is not enough and the opponent has to be cleverer.
+
+  - id: must-one-sort-to-find-middle
+    question: Must one sort in order to find the middle?
+    role: tangent
+    answer: >-
+      No. A bounded number of comparisons for each number is enough. One needs a number that is certainly not too near to either end. The median of the medians of small groups is such a number, and it is found by the same method on a list that is five times shorter.
+    opening: >-
+      A million and one people stand in a field, all of different heights, and you want the one in the middle. Sorting a million numbers costs about twenty million comparisons, and it tells you far more than you have asked for. How could one save the rest?
+    able:
+      - use one number as a pivot and go on with one side only
+      - show that a recursion gives linear cost if its parts are together at most a fixed fraction, less than $1$, of the whole
+      - judge whether a better growth helps for lists of real size
+    needs:
+      algorithms/how-one-sort: Pivots from quicksort, and the cost of sorting.
+    atoms: [comb.algorithms.selection]
+    shows:
+      proofs: [comb.algorithms.selection.proof]
+    leads:
+      algorithms/how-numbers-multiplied-quickly: Again a recursion decides how fast a method is. There the parts are not shorter together.
+      coins-help/how-can-one-test-with: A pivot chosen by chance is simple, and good often enough to give linear cost on average. What does chance give in other cases?
+    note: >-
+      The wrong turn is to take the first number as the pivot. On a list that is already in order this cuts off one number each time, and the cost grows like $n^2$. The picture is the main thing here. Draw the groups of five as columns, sorted from bottom to top, and the columns sorted by their medians. The pivot stands in the middle. In half of the columns three of the five numbers are certainly not larger than the pivot, and in the other half three are certainly not smaller. This is about $\frac{3n}{10}$ numbers on each side. The two recursive calls get about $\frac n5$ and $\frac{7n}{10}$ numbers, together $\frac{9n}{10}$. That the fraction is the same on every level, and less than $1$, is the reason for the linear cost, and the sum of the rows is a geometric series. With the first number as the pivot the part that remains is also shorter than the whole, but by one number only. Be honest about the constant. The theorem gives $40n$ comparisons, and $n\log_2n$ is smaller than this as long as $n<2^{40}$, so also for the people of the opening. If several people have the same height, compare their places in the list too. The theorem is about growth, and better constants are known. Close with the question for which odd sizes $g$ of the groups this proof works. The key: the two parts have together about $n\bigl(1-\frac{g-3}{4g}\bigr)$ numbers. For $g=5$ this is $\frac9{10}n$, for $g=7$ it is $\frac67n$, and for every $g\ge5$ the proof works. For $g=3$ it is $n$, and the proof breaks. For $g=1$ it is $\frac32n$. The medians are then the whole list, and nothing is gained. That the proof breaks for $g=3$ does not show that the method is slow with groups of three, and the page says so.
+
+  - id: what-shortest-way
+    question: How does one know that a way is the shortest?
+    role: spine
+    answer: >-
+      One settles the towns in the order of their distance. The nearest town that is not yet settled has its final value, since every other way to it must first leave the settled towns, and from there on it cannot become shorter. The proof needs that no road has a negative length, and without this the method can fail.
+    opening: >-
+      From $s$ there are two roads, one of length $4$ to $a$ and one of length $1$ to $b$. You do not know the rest of the map, only that every road has a length of at least $0$. The roads may be one-way roads. Of one of the two towns you can already say how far it is from $s$. Of which one, and why not of the other?
+    able:
+      - carry out Dijkstra's algorithm with a table
+      - name what is true after every round, and prove it by induction
+      - say where the proof uses that lengths are not negative
+    needs:
+      graph-means/when-can-one-go: Walks in a graph, here with a direction and a length.
+      algorithms/when-is-rule-right: A greedy rule needs a proof.
+    helps:
+      nearness/what-distances-say: The distance obeys the triangle inequality, but here the way back may be longer.
+    atoms: [comb.algorithms.dijkstra]
+    shows:
+      terms: [comb.algorithms.lengths]
+      proofs: [comb.algorithms.dijkstra.proof]
+      examples: [comb.algorithms.eg-five-towns]
+      refutes: [comb.algorithms.false-negative-lengths]
+    leads:
+      algorithms/when-may-one-step-be-expensive: Here each round is counted for itself. What if a single step may be expensive, and only the sum of all steps matters?
+      network/why-largest-flow-smallest-cut: How much can be sent through a network of roads with a bounded width? To add more, one looks again for a shortest way, one with the fewest steps (comb.flows.edmonds-karp).
+    note: >-
+      The map of the opening is the beginning of the example with five towns. A way to $b$ that begins with the road to $a$ has at least the length $4$, so $b$ is settled with $1$. The town $a$ is not settled, and in fact the way over $b$ has only the length $3$. Write the table round by round and let the reader say for each value whether it is final. Then state what stays true. Every finite value is the length of some way, the values of settled towns are distances, and no value of an unsettled town is larger than what a road from a settled town gives. The third fact is easily forgotten, and without it the induction does not work. Draw the settled towns as an island, and a way as a line that leaves it for the first time at one place. The wrong turn is negative lengths. In the refuted claim a settled town turns out to be nearer over a detour. A second wrong turn is to repair this by adding the same number to all lengths. In the graph of the witness add $2$. Now the direct road to $a$ has the length $4$ and the detour has $3+2+(-2)+2=5$, although before the detour was the shorter one. Ways with more roads are punished more. Close with the map of the example, where the road from $s$ to $a$ now has the length $x\ge0$. What are the distances, and for which $x$ are the towns settled in another order? The key: the distance of $a$ is $\min(x,3)$, that of $c$ is larger by $1$ and that of $e$ by $4$, and that of $b$ stays $1$. For $x>1$ the order is $s,b,a,c,e$, for $0<x<1$ it is $s,a,b,c,e$, and for $x=0$ and $x=1$ there is a tie.
+
+  - id: when-may-one-step-be-expensive
+    question: When may a single step be expensive?
+    role: tangent
+    answer: >-
+      If it makes later steps cheap. In a forest that keeps classes, a search may be long, but it hangs everything it has passed directly under the root. A single search among $n$ elements may cost up to $\log_2n$ steps. But if there are at least as many searches as elements, they cost on average at most ten steps, for every number of elements that can occur in practice.
+    opening: >-
+      People tell you one after the other "these two are related", and in between they ask "are these two related?". There are a million people. If you give every family a number, the question is easy, but each new relation may force you to renumber half a million people. Is there a way in which both are cheap in the long run? (Whoever is related to a relative of yours counts as related to you.)
+    able:
+      - keep classes in a forest, unite them and search them
+      - charge the cost of a long run to searches and to elements
+      - tell a bound for each step from a bound for all steps together
+    needs:
+      maps/forget: Classes, and one element of each class that speaks for it.
+      little-machine/what-does-counting-cost: An account for a long run in which single steps are expensive.
+    atoms: [comb.algorithms.union-find]
+    shows:
+      terms: [comb.algorithms.forest]
+      proofs: [comb.algorithms.union-find.proof]
+    leads:
+      matroids/when-greed-succeed: There the lines of a heaviest tree are chosen one by one, and for each line one asks whether its ends are already connected. The forest answers this question.
+    note: >-
+      Each element points to a parent, and the root speaks for its class. The wrong turn is to link without looking at the ranks. Then the forest may become one long chain, and before it has been compressed a search costs nearly as many steps as there are elements. With ranks a search costs at most $\log_2n$ steps. With compression as well, all $m$ searches together cost at most $(m+n)\log^*n$. Show how slowly $\log^*$ grows with the numbers $1,2,4,16,65536$. The next one has almost twenty thousand digits. The proof is an account with two columns. Ranks are divided into blocks. Steps between blocks and the last step to the root are charged to the search. The other steps inside a block are charged to the element, which gets a parent of larger rank. Do not hide that the proof is longer than the method. The picture is a path before and after a search. Close with eight elements and the links $1$ under $2$, $3$ under $4$, $5$ under $6$, $7$ under $8$, $2$ under $4$, $6$ under $8$, $4$ under $8$. Draw the forest, and find all searches that make a later one cheaper. The key: the searches for $1,\ldots,8$ cost $3,2,2,1,2,1,1,0$ steps. Exactly those that begin at depth two or three, for $1$, $2$, $3$ and $5$, change the forest. The search for $1$ saves most, since afterwards both $1$ and $2$ hang under $8$.
+
+  - id: which-numbers-make-euclid-work
+    question: Which numbers make Euclid work the hardest?
+    role: tangent
+    answer: >-
+      Neighbours among Fibonacci's numbers. Every quotient is at least $1$, so each remainder is at least the sum of the two that follow it. Read backwards, the remainders grow at least as fast as the Fibonacci numbers. Hence the number of divisions is at most five times the number of digits of the smaller number.
+    opening: >-
+      Take two different numbers below $100$ and find their greatest common divisor. Divide the larger by the smaller, then the smaller by the remainder, and so on. For $90$ and $30$ one division is enough. For which pair do you need the most, and how many are there?
+    able:
+      - find the slowest input by running a method backwards
+      - turn a statement about the size of the input into one about its number of digits
+    needs:
+      division/reached-from-two: Euclid's algorithm and division with remainder.
+      count-first/what-fibonacci-s-numbers-count: Fibonacci's numbers and their recurrence.
+    atoms: [comb.algorithms.euclid]
+    shows:
+      proofs: [comb.algorithms.euclid.proof]
+    leads:
+      share-secret/how-divisor-found-by-wandering: There the greatest common divisor of numbers with many digits is taken again and again. This is possible, since it costs at most five divisions for each digit.
+      approximations/what-euclid-writes-down: The quotients that Euclid finds are the digits of a continued fraction. What else do they know about the fraction?
+    note: >-
+      The slowest pair below $100$ is $89$ and $55$, with nine divisions. The wrong turn is to expect that large numbers need many divisions. The pair $10^{50}$ and $1$ needs one. What makes the method slow are small quotients, and the smallest quotient is $1$, with a last quotient that is at least $2$. Let the reader build a slow pair from the end. The last remainder before $0$ is at least $1$, the one before it at least $2$, and each earlier one is at least the sum of the two that follow. The number of digits then enters by $F_{5c+2}\ge10^c$. Count digits and not size, as on the page about the cost of being simple. The picture is a rectangle with the sides $89$ and $55$ from which squares are cut. Each division cuts as many equal squares as its quotient says, here one each time and two at the end. Close with the task to find the smallest pair with the greatest common divisor $6$ that needs four divisions, and to show that five hundred divisions are always enough for numbers with a hundred digits. The key to the first is $48,30$. Dividing both numbers by $6$ keeps all quotients, and $8,5$ is the smallest pair with four divisions.
+
+  - id: how-numbers-multiplied-quickly
+    question: Is there a faster way to multiply than the one from school?
+    role: spine
+    answer: >-
+      Yes, for long numbers. Cut both numbers into halves. The product seems to need four products of halves, but three are enough, and this small gain is repeated on every level. With the carries counted, numbers with $n$ digits need fewer than $38\,n^{1.59}$ steps, where the method from school needs at least $n^2$. The first number grows more slowly, so it is smaller as soon as $n$ is large enough.
+    opening: >-
+      Multiply $1234$ by $5678$ as at school, and count the products of single digits. There are sixteen. Now cut the numbers into $12|34$ and $56|78$. You need $12\cdot56$, $34\cdot78$ and the sum $12\cdot78+34\cdot56$. The last one looks like two more products. Calculate $(34-12)\cdot(78-56)$ and compare it with the two products that you have already.
+    able:
+      - multiply two numbers or polynomials with three products of halves
+      - tell from a recursion how the number of steps grows
+      - count the steps of a calculation with digits, with its carries
+    needs:
+      algorithms/how-one-sort: A recursion with halves, and how its levels are added.
+    helps:
+      little-machine/what-does-counting-cost: There a step of a small machine is counted. Here a step works on two digits.
+    atoms: [comb.algorithms.long-multiplication, comb.algorithms.karatsuba]
+    shows:
+      proofs: [comb.algorithms.long-multiplication.proof, comb.algorithms.karatsuba.proof]
+    leads:
+      algorithms/which-form-polynomial-easiest-multiply: The three products come from three values of a polynomial. How far does one get with more values?
+      algorithms/how-fast-can-matrices-multiplied: The same trick for matrices, where factors may not change places.
+      share-secret/how-large-prime-found-certified: Tests for primes multiply numbers with hundreds of digits many thousand times.
+    note: >-
+      In the opening the products are $12\cdot56=672$ and $34\cdot78=2652$, and $22\cdot22=484$. So the middle is $672+2652-484=2840$, and the result is $6\,720\,000+284\,000+2652=7\,006\,652$. The wrong turn is to believe that cutting into halves is the gain. With four products of halves the recursion gives $4^k$ products for $2^k$ digits, and this is $n^2$ again. With three it gives $3^k$, and $3^k=n^{\log_23}$. Draw the square of all products of digits, cut into four quarters. Two of them, the first and the last, are calculated as they are. The other two are needed only as a sum, and one product replaces them. Repeat this in the two quarters and in the square of the new product. First do polynomials, where nothing is carried, and only state the count of (comb.algorithms.karatsuba). Its third product is one of sums. For numbers this has a catch. In $56+78=134$ a digit has been added, so the halves grow. A difference of two halves never grows, and this is why the page uses differences. Then count the steps with the carries as in (comb.algorithms.long-multiplication.proof). For powers of two the bound for the new way is smaller from $32$ digits on, with $2685$ against $3071$ steps. These are bounds in this way of counting and not times on a computer. Close with the task to calculate $1234\cdot5678$ with nine products of digits, in two levels. The key: on the lower level $12\cdot56$ needs $1\cdot5$, $2\cdot6$ and $1\cdot1$, which gives $500+(5+12-1)\cdot10+12=672$. In the same way $34\cdot78$ needs $3\cdot7$, $4\cdot8$ and $1\cdot1$, and $22\cdot22$ needs $2\cdot2$, $2\cdot2$ and $0\cdot0$.
+
+  - id: which-form-polynomial-easiest-multiply
+    question: In which form is a polynomial easiest to multiply?
+    role: tangent
+    answer: >-
+      As a list of values. If one knows two polynomials at enough points, one multiplication for each point gives the product. The difficulty is to get from the coefficients to the values and back. At the roots of unity the points help each other, and both ways together cost only about $m\log m$ operations with complex numbers, instead of $m^2$.
+    opening: >-
+      Two polynomials with a thousand coefficients each are to be multiplied. With the coefficients this takes a million products. A friend knows both polynomials at $1999$ points and multiplies the values, point by point. Is this enough to know the product? And what has the friend not told you?
+    able:
+      - explain why values are multiplied more easily than coefficients
+      - calculate the values at the $2m$th roots of unity from two problems of half the size
+      - multiply two polynomials by way of their values
+    needs:
+      algorithms/how-numbers-multiplied-quickly: The three products of halves, which turn out here to be values.
+      polynomial-choices/when-do-values-decide: A polynomial of degree less than $n$ is known from its values at $n$ different points.
+    helps:
+      algorithms/how-one-sort: The same recursion, two halves and one pass over all, and so the same growth.
+    atoms: [ana.finfourier.fast, logic.complexity.polynomials]
+    shows:
+      terms: [ana.finfourier.transform]
+      proofs: [ana.finfourier.fast.proof, logic.complexity.polynomials.proof]
+    leads:
+      grid/waves-instead-of-points: There the values at the roots of unity say how much of each wave a function on a grid contains.
+    note: >-
+      The product of the opening has degree at most $1998$, so $1999$ values decide it. The friend has not told how the values were found, and how the coefficients come back. To calculate all the values one by one costs more than before, about four million products. This is the wrong turn, and the answer is that the points must help each other. The three products of the page on numbers are values too. For $f=f_0+f_1X$ the products $f_0g_0$, $(f_1-f_0)(g_1-g_0)$ and $f_1g_1$ belong to the values at $0$ and $-1$ and to the leading coefficient, up to the sign that $f(-1)=f_0-f_1$ brings into both factors. Define the transform only for lists of $n$ numbers, as $\hat f(k)=\sum_xf(x)\zeta^{-kx}$. The general form in the atom is not used. For the roots of unity write $f(X)=e(X^2)+X\,o(X^2)$ with the even and the odd coefficients. The points $z$ and $-z$ have the same square, so one value of $e$ and one of $o$ serve both. Draw the $8$ roots of unity, their $4$ squares, and the $2$ and the $1$ that follow. For $2^{20}$ points this takes about $10^7$ multiplications in place of $10^{12}$. The way back is the same calculation with $\zeta$ in place of $\zeta^{-1}$, divided by the number of points. The page proves this with the geometric sum $1+w+\cdots+w^{n-1}=0$ for an $n$th root of unity $w\ne1$. The operations are on complex numbers that are taken as exact, and this must be said. A computer rounds, and a theorem on numbers with digits needs one more argument, which the page does not give. Close with the task to multiply $4+3X+2X^2+X^3$ by $8+7X+6X^2+5X^3$ and to put $X=10$. How many roots of unity are needed, and why is the result known already? The key: the product has degree $6$, so $7$ values are enough, and for the recursion one takes $8$. The coefficients are $32,52,61,60,34,16,5$, and the value at $10$ is $1234\cdot5678=7\,006\,652$.
+
+  - id: how-fast-can-matrices-multiplied
+    question: How fast can matrices be multiplied?
+    role: tangent
+    answer: >-
+      Faster than by the definition. Two matrices with two rows and two columns need only seven products in place of eight. The seven products never use that factors may change places. So the entries may themselves be matrices, and the gain is repeated on every level. This is not the end. How far one can go was a famous open question for more than fifty years, and in 2026 an answer was announced.
+    opening: >-
+      To multiply two matrices with two rows and two columns one calculates eight products of numbers. Here is a list of seven products of sums from which all four entries can be put together by adding and subtracting. Check one entry. One product saved, for many more additions, does this pay? And what if the entries are not numbers but matrices with a thousand rows?
+    able:
+      - check formulas for a product of matrices without exchanging factors
+      - use a formula for small matrices as a recursion for large ones
+      - find out from which size on a faster method really wins
+    needs:
+      algorithms/how-numbers-multiplied-quickly: One product less on every level changes the exponent.
+      basis/matrix-two-bases: Matrices stand for maps, and their product for one map after the other, where the order matters.
+    atoms: [logic.complexity.strassen]
+    shows:
+      proofs: [logic.complexity.strassen.proof]
+    leads:
+      elimination/factorisation: There a matrix is written as a product of two simple ones. The factors may not change places there either.
+      hard/what-mean-reduce-one-problem: One problem is used for another, and a fast method is carried over.
+    note: >-
+      The seven products were found by V. Strassen and look like magic. Do not pretend that there is a simple way to find them. Let the reader check one entry, $c_{12}=m_3+m_5$, and see that two terms cancel. The wrong turn is a formula that uses $ab=ba$. It may save products for numbers, but it cannot be repeated, because blocks do not commute. Part (a) of the theorem is stated for a ring that need not be commutative for exactly this reason. Then count. With eight products of blocks the recursion gives $8^k$, the cube of $2^k$ again. With seven it gives $7^k$. The price are eighteen additions in place of four. If one goes down to single numbers, the method makes $7\cdot7^k-6\cdot4^k$ operations and the usual one $2\cdot8^k-4^k$. Among powers of two the usual one still wins for $k=9$, and the new one from $k=10$ on, that is from $1024$ rows on. For $1025$ rows, filled up with zeros to $2048$, it loses again. In practice one stops the recursion early. That better exponents are known is said without proof. What the best one is was open for decades. In autumn 2026 OpenAI published preprints with the exponent $\frac94$ (October) and with a proof that nothing smaller is possible for arithmetic circuits (November). R. Pass gave a constructive proof of the upper bound (arXiv 2610.28627), and MathWorld reports a third proof and checks in Lean by others (Matrix Multiplication Exponent, seen in December 2026). We have read none of these proofs. The writer opens the sources and says who has checked which part. The picture shows two trees beside each other, one with eight branches at each node and one with seven. The seven products are new ones. None of the eight has simply been left out. Close with a task. Use the seven products only once, and the usual way for the blocks. From which even number of rows on does this pay? The key: for $n$ rows it costs $\frac74n^3+\frac{11}4n^2$ operations against $2n^3-n^2$, so it pays exactly for $n>15$, that is from $16$ rows on.

@@ -196,7 +196,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - An element of a commutative ring can be read like a function. A place is a homomorphism to a field, and the value is the image. The values need not determine the element.
 - A point is a prime ideal. It consists of the elements that are zero at some place, and every prime ideal arises in this way.
 - To test an ideal, look at the quotient: a domain means prime, a field means maximal.
-- Two maps to different fields cannot be compared value by value. Compare what they send to zero.
+- Values in different fields need not be comparable. But one can always compare what two maps send to zero.
 - If $R$ maps to $S$, then points of $S$ go to points of $R$. A good notion of point must allow this.
 :::
 
@@ -211,7 +211,7 @@ If integers satisfy an equation made with sums and products, their values satisf
 
 (c) The equation in (b) has more solutions in real numbers. Does it have others in rational numbers?
 +++ hint
-In (a), try the primes at which a term disappears. One of them does not help.
+In (a), try the primes at which a term disappears. Only one of them gives a contradiction at once.
 +++ hint
 In (b), what are the squares in $\mathbb{Z}/3$? If there is a solution other than $0$, divide by common factors first.
 +++

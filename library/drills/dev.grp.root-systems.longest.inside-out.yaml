@@ -1,0 +1,114 @@
+owner: dev.grp.root-systems.longest.inside-out
+piles:
+- name: turn-over
+  title: Turned over
+  show: 2
+  place: after the two mirrors
+  note: '*Both $w_0$ and $x\mapsto-x$ carry the room to the opposite one.* They can be the same map.'
+  items:
+  - id: dev.grp.root-systems.longest.inside-out/all
+    marks:
+      purpose: every-mirror-crossed
+      capability: explain
+      about:
+      - grp.reflections.longest
+      needs: []
+      world: a walk to the opposite room
+      load: 1
+      belief: The longest element is the one with the longest word.
+    form: yesno
+    question: A walk from $C$ to $-C$ is chosen without any plan, but in each step a mirror is crossed that has not been crossed before. Can it have more steps than another such walk?
+    answer: false
+    explanation: Each such walk crosses every mirror exactly once.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.root-systems.longest.inside-out/seven
+    marks:
+      purpose: length-of-the-rest
+      capability: apply
+      about:
+      - grp.reflections.longest
+      needs: []
+      world: lengths in the group of the cube
+      load: 2
+      belief: The rest has the same length as the beginning.
+    form: numbers
+    question: The cube has $9$ mirrors. An element $w$ has the length $2$. What is the length of $w_0w$, and what is the length of $w_0$?
+    rows:
+    - $\ell(w_0w)$
+    - $\ell(w_0)$
+    answer:
+    - 7
+    - 9
+    explanation: $\ell(w_0w) = 9 - 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.root-systems.longest.inside-out/same
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.root-systems.longest
+      needs: []
+      world: an element for the opposite room
+      load: 2
+      belief: The longest element is always $x\mapsto-x$.
+    form: fault
+    question: Somebody shows that $w_0x = -x$ for all $x$ in every finite group of mirrors. Which line is the first that is wrong?
+    options:
+    - The element $w_0$ carries $C$ to $-C$.
+    - The map $x\mapsto-x$ carries $C$ to $-C$ too.
+    - For two rooms only one element of the group carries the first to the second.
+    - So the two maps are equal.
+    answer: 3
+    explanation: The third line speaks of elements of the group. It is not known that $x\mapsto-x$ is one, and for the tetrahedron it is not.
+    lean:
+      status: open
+      scope: To be written.
+- name: count-mirrors
+  title: How many mirrors?
+  show: 2
+  place: after the cycle of the volumes
+  note: '*Walls times order, divided by two.* This holds if the walls do not fall into two parts at right angles to each other.'
+  items:
+  - id: dev.grp.root-systems.longest.inside-out/dodeca
+    marks:
+      purpose: mirrors-from-order
+      capability: apply
+      about:
+      - grp.root-systems.coxeter-number
+      needs: []
+      world: the product of the walls
+      load: 2
+      belief: The order of the product is the number of mirrors.
+    form: numbers
+    question: A root system in a space with $4$ dimensions does not fall into orthogonal parts, and the product of its $4$ walls has the order $12$. How many mirrors and how many roots are there?
+    rows:
+    - mirrors
+    - roots
+    answer:
+    - 24
+    - 48
+    explanation: $\frac{4\cdot12}2 = 24$, and each mirror belongs to two roots.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.root-systems.longest.inside-out/parts
+    marks:
+      purpose: two-orthogonal-parts
+      capability: explain
+      about:
+      - grp.root-systems.coxeter-number
+      needs: []
+      world: walls in two parts
+      load: 3
+      belief: The formula holds for all groups of mirrors.
+    form: yesno
+    question: Three upright mirrors stand at angles of $60^\circ$, and a fourth mirror lies on the floor. The three walls of a room give a product of order $6$. Are there $\frac{3\cdot6}2$ mirrors?
+    answer: false
+    explanation: There are four. The floor is orthogonal to all upright mirrors, so the walls fall into two orthogonal parts, and the theorem does not apply.
+    lean:
+      status: open
+      scope: To be written.

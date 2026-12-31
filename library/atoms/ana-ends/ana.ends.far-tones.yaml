@@ -1,0 +1,19 @@
+id: ana.ends.far-tones
+kind: statement
+cluster: ana-ends
+status: draft
+title: High tones know only the travelling time
+gist: Far up, the tones of an uneven rope come close to those of an even one with the same time of travel.
+body: |-
+  Let $\lambda_1<\lambda_2<\cdots$ be the eigenvalues of [[ana.ends.tones]], for $Lu=\lambda wu$ with a condition at each end. Then
+  $$\frac{\sqrt{\lambda_n}}n\to\frac\pi\tau,\qquad\tau=\int_a^b\sqrt{\frac{w(x)}{p(x)}}\,dx.$$
+
+  For a rope with the pull $p$ and the mass per length $w$ the number $\sqrt{p/w}$ is the speed at which a short wave travels at $x$. So $\tau$ is the time from one end to the other. The function $q$ and the conditions at the ends do not matter for the limit.
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+requires:
+- atom: ana.ends.tones
+  capability: read
+  reason: Know the eigenvalues.

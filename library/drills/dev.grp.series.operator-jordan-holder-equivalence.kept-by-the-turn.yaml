@@ -1,0 +1,109 @@
+owner: dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn
+piles:
+- name: kept-lines
+  title: Kept lines
+  show: 2
+  place: after the statement on the quarter turn
+  note: '*Look for $\lambda$.* On a kept line a matrix is multiplication by a number.'
+  items:
+  - id: dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn/turn-mod-p
+    marks:
+      purpose: kept-lines-of-turn
+      capability: apply
+      about:
+      - grp.pieces.quarter-turn
+      needs: []
+      world: planes modulo p
+      load: 2
+      belief: For large primes the turn keeps many lines.
+    form: numbers
+    question: How many lines through $0$ does the quarter turn keep modulo
+    rows:
+    - $7$?
+    - $13$?
+    - $17$?
+    answer:
+    - 0
+    - 2
+    - 2
+    explanation: $13$ and $17$ leave the remainder $1$ on division by $4$, and $7$ leaves the remainder $3$. Modulo $13$ one has $5^2 = 25 = -1$, and modulo $17$ one has $4^2 = -1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn/other-matrices
+    marks:
+      purpose: kept-lines-of-matrix
+      capability: apply
+      about:
+      - grp.series.operator-composition-series
+      needs: []
+      world: plane modulo 5
+      load: 3
+      belief: Every matrix with two rows keeps at most two lines.
+    form: numbers
+    question: How many lines through $0$ in the plane modulo $5$ does the map keep?
+    rows:
+    - $(x, y) \mapsto (x + y, y)$
+    - $(x, y) \mapsto (x, 2y)$
+    - $(x, y) \mapsto (3x, 3y)$
+    answer:
+    - 1
+    - 2
+    - 6
+    explanation: The first keeps only the line of $(1, 0)$. The second keeps the two axes. The third multiplies everything by $3$ and keeps all six lines.
+    lean:
+      status: open
+      scope: To be written.
+- name: read-again
+  title: What was used?
+  show: 2
+  place: after the pause on the map that is no homomorphism
+  note: '*With a pencil.* Which subgroups does the argument make from others?'
+  items:
+  - id: dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn/which-maps-allowed
+    marks:
+      purpose: which-operators
+      capability: recognise
+      about:
+      - grp.series.operator-group
+      needs: []
+      world: operators
+      load: 2
+      belief: Any map of a group to itself can serve as an operator.
+    form: choice
+    many: true
+    question: Which formulas give an operator on every group $G$, whether it is commutative or not, and for every $g$ that is allowed?
+    options:
+    - $x \mapsto gxg^{-1}$ for a fixed $g$
+    - $x \mapsto x^2$
+    - $x \mapsto gx$ for a fixed $g \ne e$
+    - $x \mapsto e$
+    answer:
+    - 0
+    - 3
+    notes:
+    - ''
+    - $(xy)^2$ need not be $x^2y^2$.
+    - It does not carry $e$ to $e$.
+    - This is a homomorphism. It forbids no subgroup.
+    explanation: Operators must be homomorphisms from $G$ to $G$. They need not be injective.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.operator-jordan-holder-equivalence.kept-by-the-turn/more-maps
+    marks:
+      purpose: more-operators-fewer-pieces
+      capability: explain
+      about:
+      - grp.series.operator-jordan-holder-equivalence
+      needs: []
+      world: operators
+      load: 3
+      belief: With more maps there are more pieces.
+    form: yesno
+    question: A finite group has $l$ pieces without operators and $k$ pieces with some operators. Is always $k \le l$?
+    answer: true
+    explanation: 'A complete route with operators is a route without repetitions in the ordinary sense. It can be refined to an ordinary complete route, and that has at least as many steps. Operators can rule out groups on the way. Each step of the route with operators gives one or more steps when one refines it without them, so equality is possible. The plane modulo $7$ has two pieces, and with the quarter turn only one.'
+    lean:
+      status: open
+      scope: To be written.

@@ -110,7 +110,7 @@ Let $U$ be an open and connected part of a normed space $V$, not empty, and let 
 
 We have met this form before. [The points of a plane][^torsor] have differences, but none of them is zero by nature. The antiderivatives of $g$ have differences, too, namely vectors of $W$, and none of them is the first. The letter $c$ in $f + c$ is not a carelessness. It says that an origin is still to be chosen.
 
-[^torsor]: Points without an origin: [What is a set of points that knows only differences?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. In the mountains their difference is $40$ metres, the same at every place.
+[^torsor]: Points without an origin: [What can one do with points when none of them is zero?](/read/dev.grp.actions.torsor.points-without-origin) The two altimeters are such points. In the mountains their difference is $40$ metres, the same at every place.
 
 And what everybody agrees on, whichever origin they have chosen, are the climbs $f(y) - f(x)$. Let $g$ be continuous on an open interval, with numbers as values. Then for $x \le y$ the climb [is the integral][^number]:
 

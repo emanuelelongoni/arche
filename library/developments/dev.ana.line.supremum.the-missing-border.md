@@ -123,7 +123,7 @@ Hence $s^2 = 2$. Is this not strange? The step that showed the hole now proves t
 For every real number $a \ge 0$ there is exactly one real number $s \ge 0$ with $s^2 = a$. We write $s = \sqrt a$.
 :::
 
-(For $a = 0$ and $a = 1$ take $s = a$. For $a > 1$ [another step][^other] does it, with the upper bound $a$ in the place of $2$. If $0 < a < 1$, take the root of $\frac1a$ and turn it upside down. And of two different positive numbers the larger one has the larger square, so there is only one.)
+(For $a = 0$ and $a = 1$ take $s = a$. For $a > 1$ [another step][^other] does it, with the upper bound $a$ in the place of $2$. If $0 < a < 1$, take the root of $\frac1a$ and turn it upside down. And of two different numbers that are not negative the larger one has the larger square, so there is only one.)
 
 [^other]: Take $s' = \dfrac{a(s + 1)}{s + a}$. Then
   $$s' - s = \frac{a - s^2}{s + a}$$
@@ -183,7 +183,7 @@ Show that the numbers of the calculator rise and stay below $2$.
 The first number, $\sqrt2$, lies between $0$ and $2$. If $0 \le x < 2$, then $\sqrt{2 + x} < \sqrt4 = 2$. And $\sqrt{2 + x} > x$, because $2 + x - x^2 = (2 - x)(1 + x) > 0$. So [there is a limit](/atom/ana.line.eg-nested-root), and now the equation may be used. It gives $2$ or $-1$, and $-1$ is impossible.
 :::
 
-**Intervals inside each other hold on to something.** Between a sheet and its half lies the border. Take the interval from $1$ to $2$, the interval from $\frac43$ to $\frac32$, the interval from $\frac75$ to $\frac{10}7$ and so on, [always with the next $r'$][^nest]. No fraction is in all of them, since the squares of the ends come as close to $2$ as we like, and no fraction has the square $2$. A fraction, then, can slip out of every trap. Can a real number?
+**Intervals inside each other hold on to something.** Between a sheet and its half lies the border. Take the interval from $1$ to $2$, the interval from $\frac43$ to $\frac32$, the interval from $\frac75$ to $\frac{10}7$ and so on, [always with the next $r'$][^nest]. No fraction is in all of them, since the squares of the ends come as close to $2$ as we like, and no fraction has the square $2$. So a trap with fractions as its ends can close without catching a single fraction. Can it close without catching a real number?
 
 [^nest]: ![nest]
   Each interval goes from a sheet $r$ of the lower crowd to its half $\tfrac2r$, and the next one lies inside. They close in on the grey line.
@@ -273,5 +273,5 @@ Each number of the upper crowd is an upper bound of the lower one, so $s$ exists
 
 Not both: if $l$ is the last below and $u$ the first above, then $\frac{l + u}2$ lies strictly between them and is in neither crowd.
 
-Among the fractions there are three cases: a last one below, a first one above, or neither, as with the two crowds, if $0$ and the negative fractions are put into the lower one. By the same argument there are never both. Richard Dedekind used these cuts in 1872 to *make* the real numbers: each cut of the third kind becomes a new number.
+Among the fractions there are three cases: a last one below, a first one above, or neither, as with the two crowds, if $0$ and the negative fractions are put into the lower one. By the same argument there are never both. Richard Dedekind [used these cuts](https://www.gutenberg.org/ebooks/21016) in 1872 to *make* the real numbers: each cut of the third kind becomes a new number.
 :::

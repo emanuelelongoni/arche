@@ -92,23 +92,24 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: Problem 'Once round the hole'
-  claim: >
-    p = -y/(x^2+y^2), q = x/(x^2+y^2) on the plane without (0,0): dp/dy = dq/dx = (y^2 - x^2)/(x^2 + y^2)^2. If f had the
-    derivative p h + q k there, u(t) = f(cos t, sin t) would have the velocity 1 and u(2 pi) - u(0) = 2 pi, although the
-    two points are equal. So there is no such f. On the plane without the points (x, 0), x <= 0, the angle in (-pi, pi)
-    has this derivative.
+  claim: >-
+    p = -y/(x^2+y^2), q = x/(x^2+y^2) on the plane without (0,0): dp/dy = dq/dx = (y^2 - x^2)/(x^2 + y^2)^2. If f had the derivative p h + q k there, u(t)
+    = f(cos t, sin t) would have the velocity 1 and u(2 pi) - u(0) = 2 pi, although the two points are equal. So there is no such f. On the plane without
+    the points (x, 0), x <= 0, the angle in (-pi, pi) has this derivative. For x > 0 this angle is arctan(y/x), for y > 0 it is pi/2 - arctan(x/y), and
+    for y < 0 it is -pi/2 - arctan(x/y).
   lean:
     path: lean/Arche/Developments/FourCorners/Claim6.lean
     declaration: Arche.Developments.FourCorners.Claim6.certificate
-    scope: All parts of the claim. Where a function has the derivative g at a point of the circle, its velocity along the
-      circle there is 1; a function with the velocity 1 grows by 2 pi; the two end points are equal, so there is no such
-      f. On the plane without the points (x, 0), x <= 0, each point has exactly one angle in (-pi, pi), and this angle has
-      the derivative g.
+    scope: 'All parts of the claim. Where a function has the derivative g at a point of the circle, its velocity along the circle there is 1; a function
+      with the velocity 1 grows by 2 pi; the two end points are equal, so there is no such f. On the plane without the points (x, 0), x <= 0, each point
+      has exactly one angle in (-pi, pi), and this angle has the derivative g. The three formulas for this angle are proved on the whole half planes x >
+      0, y > 0 and y < 0. The derivative of the angle is not calculated from the formulas: it is proved from the derivative of the argument of a complex
+      number.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: Problem 'The diagonal knows everything'
@@ -130,20 +131,40 @@
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m8
-  place: Problem 'The diagonal knows everything', 4
-  claim: >
-    For real numbers a, h, k: the sum over the four corners is 2hk for x^2 and 6ahk + 3hk(h + k) for x^3, and f''(a) hk
-    is 2hk and 6ahk.
+  place: Problem 'The diagonal knows everything', 4, and the margin note on functions of one variable
+  claim: >-
+    For real numbers a, h, k: the sum over the four corners is 2hk for x^2 and 6ahk + 3hk(h + k) for x^3, and f''(a) hk is 2hk and 6ahk. For every real
+    function f of one variable that is differentiable near a, and whose derivative is differentiable at a, D^2 f(a)(h, k) = f''(a) hk.
   lean:
     path: lean/Arche/Developments/FourCorners/Claim8.lean
     declaration: Arche.Developments.FourCorners.Claim8.certificate
-    scope: 'All parts of the claim, for all real numbers a, h and k: the sum over the four corners is 2hk for x^2 and 6ahk
-      + 3hk(h + k) for x^3, and f''''(a) hk is 2hk and 6ahk. Also proved: Df is differentiable at a for both functions,
-      and D^2 f(a)(h, k), as the derivative of the derivative, has these values. That the error 3hk(h + k) is small in comparison
-      with hk is not part of the statement.'
+    scope: 'All parts of the claim, for all real numbers a, h and k: the sum over the four corners is 2hk for x^2 and 6ahk + 3hk(h + k) for x^3, and f''''(a)
+      hk is 2hk and 6ahk. Also proved: Df is differentiable at a for both functions, and D^2 f(a)(h, k), as the derivative of the derivative, has these
+      values. That the error 3hk(h + k) is small in comparison with hk is not part of the statement. The formula D^2 f(a)(h, k) = f''''(a) hk is proved
+      for every function from the real numbers to the real numbers that is differentiable near a and whose derivative is differentiable at a; that Df is
+      then differentiable at a is proved too. Functions of one variable with values in another space are not covered.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: Note 'Two directions at right angles'
+  claim: >-
+    Let f be a real function on R^n with the Euclidean length, differentiable near a, and let Df be differentiable at a. Then the numbers d_i d_j f(a) are
+    the numbers D^2 f(a)(e_i, e_j) and form a symmetric matrix. This matrix has an orthonormal basis of eigenvectors, and D^2 f(a)(u, v) = 0 for any two
+    different vectors u, v of this basis. So for n = 2 there are two vectors u, v of length 1 at right angles with D^2 f(a)(u, v) = 0: when one sets out
+    from a along the one, the slope along the other has the rate of change 0.
+  lean:
+    path: lean/Arche/Developments/FourCorners/Claim9.lean
+    declaration: Arche.Developments.FourCorners.Claim9.certificate
+    scope: All parts of the claim, for every n, with d_i d_j f(a) as the partial derivative in the direction i of the partial derivative in the direction
+      j. The rate of change is the derivative at t = 0 of Df(a + tu)v, and of Df(a + tv)u. The symmetry of the second derivative and the orthonormal basis
+      of eigenvectors of a real symmetric matrix are taken from Mathlib; the symmetry is proved along the lines of the text in the certificate of m3.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

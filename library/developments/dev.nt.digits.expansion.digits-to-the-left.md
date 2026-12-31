@@ -143,7 +143,7 @@ By (a) every fraction $\frac ab$ whose denominator is not divisible by $p$ is a 
 
 ## What is small here?
 
-Two real numbers are close if many digits after the point agree, *beginning at the left*. (They can be close without this, as $0.999$ and $1.000$ are.) For our numbers the digits at the right come first. Two of them are close if many of the *last* digits agree. In the tree their paths part late.
+Two positive real numbers are close if they agree before the point and in many digits after it, *beginning at the left*. (They can be close without this, as $0.999$ and $1.000$ are.) For our numbers the digits at the right come first. Two of them are close if many of the *last* digits agree. In the tree their paths part late.
 
 Let $p$ be a prime number. For a $p$-adic integer $x \ne 0$ with exactly $v$ zeros at the right end we call
 

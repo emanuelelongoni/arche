@@ -1,0 +1,89 @@
+owner: dev.nt.quadratic.hasse-minkowski.one-new-prime
+piles:
+- name: meeting-point
+  title: Another meeting point
+  show: 1
+  place: after the example with the number 10
+  note: '*Go through the primes.* Check the remainders modulo $4$, $3$ and $7$ for the primes after $5$ in turn. Then find
+    the two sums by trying, for each square that is not too large.'
+  items:
+  - id: dev.nt.quadratic.hasse-minkowski.one-new-prime/next-prime
+    marks: {purpose: find-the-new-prime, capability: apply, about: [nt.quadratic.hasse-minkowski], needs: [], world: equations
+        of degree two, load: 2, belief: Only one new prime is possible.}
+    form: numbers
+    question: Find the smallest prime $\ell > 5$ that leaves the remainder $1$ modulo $4$, the remainder $2$ modulo $3$
+      and one of the remainders $3$, $5$, $6$ modulo $7$. Then find integers $x > y > 0$ and $z, w > 0$ with $x^2 + y^2
+      = 2\ell = 3z^2 + 7w^2$.
+    rows:
+    - $\ell$
+    - $x$
+    - $y$
+    - $z$
+    - $w$
+    answer:
+    - 17
+    - 5
+    - 3
+    - 3
+    - 1
+    explanation: The primes $7$, $11$ and $13$ leave the remainders $3$, $3$ and $1$ modulo $4$, and $13$ leaves the remainder
+      $1$ modulo $3$. The prime $17$ leaves the remainders $1$, $2$ and $3$. And $34 = 5^2 + 3^2 = 3 \cdot 3^2 + 7 \cdot
+      1^2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/NextPrime.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.NextPrime.certificate
+      scope: "17 is the smallest qualifying prime. The ordered positive tuple (5,3,3,1) gives both representations of 34 and is unique."
+- name: how-many
+  title: Does it fail?
+  show: 2
+  place: after the box on five unknowns
+  note: '*Count, then look.* With five unknowns only the signs matter. With four, ask where the product of the coefficients
+    is a square, after everything has been brought to one side.'
+  items:
+  - id: dev.nt.quadratic.hasse-minkowski.one-new-prime/only-one-candidate
+    marks: {purpose: find-the-place, capability: apply, about: [nt.quadratic.local], needs: [], world: equations of degree
+        two, load: 2, belief: Every prime that divides a coefficient is a place of failure.}
+    form: choice
+    question: The equation $x^2 + y^2 = 3z^2 + 11w^2$ has only the solution zero at exactly one of these places. At which
+      one?
+    options:
+    - in the real numbers
+    - in $\mathbb{Q}_2$
+    - in $\mathbb{Q}_3$
+    - in $\mathbb{Q}_{11}$
+    answer: 1
+    explanation: On one side the coefficients are $1$, $1$, $-3$ and $-11$, with the product $33$. In the real numbers there
+      are both signs. At $3$ and at $11$ the number $33$ contains the prime once, so it is not a square there. At $2$ it
+      is a square, since it leaves the remainder $1$ modulo $8$. There a solution in $2$-adic integers, not all even, would
+      have $x^2 + y^2 + z^2 + w^2$ divisible by $4$. So all four are odd. But then $x^2 + y^2$ leaves the remainder $2$
+      modulo $8$, and $3z^2 + 11w^2$ leaves the remainder $6$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/Candidate.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Candidate.certificate
+      scope: "Of the four listed fields only the 2-adic field has no nonzero solution. Uses primitive reduction modulo eight and direct existence at the other three places."
+  - id: dev.nt.quadratic.hasse-minkowski.one-new-prime/which-are-solvable
+    marks: {purpose: decide-solvability, capability: apply, about: [nt.quadratic.hasse-minkowski, nt.quadratic.local], needs: [],
+      world: equations of degree two, load: 2, belief: With many unknowns there is always a solution.}
+    form: choice
+    many: true
+    question: Which of these equations have a solution in integers that are not all $0$?
+    options:
+    - $x^2 + y^2 + z^2 + u^2 = 7w^2$
+    - $x^2 + y^2 + z^2 = 7w^2$
+    - $x^2 + 3y^2 + 5z^2 + 7u^2 + 11w^2 = 0$
+    - $2x^2 + 3y^2 + 5z^2 = 7u^2 + 11w^2$
+    - $x^2 + y^2 = 3z^2 + 6w^2$
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first and the fourth have five unknowns and both signs. For example $7 = 4 + 1 + 1 + 1$ and $2 + 5
+      = 7$. In the fifth, $3^2 = 3 + 6$. The second has only the solution zero in $\mathbb{Q}_2$, since modulo $8$ it says
+      $x^2 + y^2 + z^2 + w^2 = 0$, and this forces all four to be even. In the third all coefficients have the same sign.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2/Solvable.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtQuadraticHasseMinkowskiOneNewPrime2.Solvable.certificate
+      scope: "All five integer options. Nonzero witnesses for choices 1, 4 and 5, and impossibility for 2 by the 2-adic obstruction and 3 by positivity."

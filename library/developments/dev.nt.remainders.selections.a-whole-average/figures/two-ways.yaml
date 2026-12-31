@@ -1,0 +1,44 @@
+# How the two proofs that p of 2p - 1 integers have a sum divisible by p hang together (web/lib/proofmap.ts). A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Two proofs that among 2p - 1 integers there are p with a sum divisible by the prime p, drawn as two stems. The left one writes two equations in 2p - 1
+  unknowns and uses that zero solves them, so that there is a second solution if there are more unknowns than the degrees add up to. The right one sorts the remainders.
+  It takes p equal ones if there are any, and otherwise one from each of p - 1 pairs and the last, and it uses that a
+  set of classes, neither empty nor everything, grows when a copy shifted by a class other than 0 is added. Both stand on the fact that modulo a prime every class except 0 has an inverse.
+caption: 'The left proof says that there is a choice. The right one finds it.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: '$p$ of $2p - 1$ integers<br>have a sum divisible by $p$'
+    wide: [50, 56, 46, 88]
+    narrow: [50, 56, 78, 88]
+    tone: goal
+  equations:
+    text: '**The equations**<br>one counts the chosen terms,<br>one adds them'
+    wide: [22, 216, 38, 112]
+    narrow: [23, 216, 43, 150]
+  sorting:
+    text: '**The sorting**<br>$p$ equal ones, or one from<br>each pair, and the last'
+    wide: [78, 216, 36, 112]
+    narrow: [78, 216, 41, 150]
+  another:
+    text: '$0$ is a solution, and with so<br>many unknowns not the only one'
+    wide: [22, 390, 38, 92]
+    narrow: [23, 420, 43, 110]
+  growing:
+    text: 'a set, not empty and not all,<br>grows by a copy shifted by $d \ne 0$'
+    wide: [78, 390, 36, 92]
+    narrow: [78, 420, 41, 110]
+  ground:
+    text: 'modulo a prime every class<br>except $0$ has an inverse'
+    wide: [50, 584, 48, 90]
+    narrow: [50, 664, 80, 92]
+    tone: ground
+struts:
+  - [equations, goal, 14, -20]
+  - [sorting, goal, 14, 20]
+  - [another, equations, 14, 0]
+  - [growing, sorting, 14, 0]
+  - [ground, another, 14, -60]
+  - [ground, growing, 14, 60]

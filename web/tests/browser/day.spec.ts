@@ -154,7 +154,7 @@ test("the first day tells its story, and what can be tried in it works", async (
 test("the story opens on a press, at its own address too, and closes again", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
-  await expect(page.locator(".day-ways")).toBeVisible();
+  await expect(page.locator(".face")).toBeVisible();
   await expect(page.locator(".story")).toHaveCount(0);
   await page.getByRole("link", { name: "Read the story" }).click();
   await expect(page.locator(".story h2")).toBeInViewport();
@@ -238,6 +238,8 @@ test("every day has its story, with its sources, and it fits on a phone", async 
     ["2027-01-02", "The thirtieth of February"], // stories/Names
     ["2027-01-03", "The stolen answer"], // stories/Chomp
     ["2027-01-04", "A quarter of a semitone"], // stories/Fifths
+    ["2027-01-05", "The longest loop"], // stories/Boxes
+    ["2027-01-06", "There and back"], // stories/Nails
   ]) {
     await page.clock.setFixedTime(new Date(`${date}T12:00:00+01:00`));
     await page.goto("/");

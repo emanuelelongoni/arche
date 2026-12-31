@@ -155,7 +155,7 @@ No. Take $v = (1, 0)$ and $w = (0, 1)$. Then $N(v + w) = N(1, 1) = 1$ and $N(v -
 [^square]: ![square]
   Measured by the larger coordinate, the sides and the diagonals of this square all have the length $1$.
 
-So the claim is false. *One parallelogram is enough to refute a product.* And if all parallelograms obey the rule? Then there is a product. Jordan and von Neumann proved this in 1935. It is harder, and we do not need it here.
+So the claim is false. *One parallelogram is enough to refute a product.* And if all parallelograms obey the rule? Then there is a product. Jordan and von Neumann [proved this in 1935](https://doi.org/10.2307/1968653). It is harder, and we do not need it here.
 
 ::drills other-lengths
 

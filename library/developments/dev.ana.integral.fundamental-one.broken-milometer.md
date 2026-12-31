@@ -166,7 +166,7 @@ Two kilometres: the whole rise, for one minute.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The integral is the one number between all lower and all upper sums, if there is only one.
-- A function that never falls has an integral, because the differences of the boxes fit into one narrow column. A continuous function on a closed interval has one, too.
+- On a closed interval from $a$ to $b$ a function that never falls has an integral, because the differences of the boxes fit into one narrow column. A continuous function on such an interval has one, too.
 - If the right end moves, the area grows by a strip, and the strip is nearly a box. So the slope of the area is the height, wherever the height is continuous.
 - The change of a function is the sum of its changes on pieces, and everything inside cancels. So the change is the area under the slope, if the slope is integrable.
 - Every continuous function on a closed interval is the slope of another function, and two functions with the same slope on an interval differ by a constant.
@@ -183,7 +183,7 @@ Let $f$ be continuous from $a$ to $b$, where $a < b$. The number $\frac1{b - a}\
 +++ hint
 What is the slope of $\int_a^x f$?
 +++
-1. Let $F(x) = \int_a^x f$. Its slope is $f$. By the mean value theorem there is a $t$ between $a$ and $b$ with $f(t) = F'(t) = \frac{F(b) - F(a)}{b - a}$, and this is the average. So the mean value theorem for $F$ says that $f$ reaches its average. ([With continuous weights](/atom/ana.integral.mean-value) that are nowhere negative it is true as well, with a point from $a$ to $b$.)
+1. Let $F(x) = \int_a^x f$. Its slope is $f$. By the mean value theorem there is a $t$ between $a$ and $b$ with $f(t) = F'(t) = \frac{F(b) - F(a)}{b - a}$, and this is the average. So the mean value theorem for $F$ says that $f$ reaches its average. ([With continuous weights](/atom/ana.integral.mean-value) that are nowhere negative, and not all $0$, it is true as well, with a point from $a$ to $b$.)
 2. Let $f$ be $0$ from $0$ to $1$ and $1$ after it, up to $2$. The average is $\frac12$.
 3. The average is a value $\frac1t$ with $t > 1$, so it is less than $1$. Multiply by $b - 1$: this gives $\ln b < b - 1$.
 :::

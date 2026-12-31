@@ -140,7 +140,7 @@ Let $D_n$ be the number of ways to hand out $n$ hats to their $n$ owners so that
 $$\frac{D_n}{n!} = 1 - 1 + \frac12 - \frac16 + \cdots + \frac{(-1)^n}{n!} .$$
 :::
 
-So this is what the number of people decides: *[where the sum stops][^settle]*, and nothing else. For ten people the chance is $0.36787946\ldots$ For ten thousand the sum goes on. But we know what happens if one stops early. Stop the long sum at $\frac1{10!}$, and one is not too low. Go one term further, and one is not too high. The first of these sums is the chance for ten people. So the two chances differ by less than $\frac1{11!}$, and this is less than $\frac1{39\,000\,000}$.
+So this is what the number of people decides: *[where the sum stops][^settle]*, and nothing else. For ten people the chance is $0.36787946\ldots$ For ten thousand the sum goes on. But we know what happens if one stops early. Stop the long sum at $\frac1{10!}$, and one is not too low. Go one term further, and one is not too high. The first of these sums is the chance for ten people. So the two chances differ by at most $\frac1{11!}$, and this is less than $\frac1{39\,000\,000}$.
 
 [^settle]: ![settle]
   The chance that nobody gets their own hat, for $1$ to $8$ people, above a line at $0$. The red line lies at $\frac1e$, of which more in a moment.

@@ -1,0 +1,156 @@
+owner: dev.geo.triangle.parts.two-that-run-round
+piles:
+- name: find
+  title: Undo the turns
+  show: 2
+  note: '*Average what has been turned back.* Two of the three pieces then vanish.'
+  items:
+  - id: dev.geo.triangle.parts.two-that-run-round/omega-sum
+    marks: {purpose: calculate-with-omega, capability: apply, about: [geo.shapes.parts], needs: [], world: the turn by 120 degrees, load: 1}
+    form: numbers
+    question: Let $\omega$ be the number of the turn by $120^\circ$. Compute $(1 + \omega)^3$ and $1 + \omega^{10} + \omega^{20}$.
+    rows:
+    - $(1 + \omega)^3$
+    - $1 + \omega^{10} + \omega^{20}$
+    answer:
+    - -1
+    - 0
+    explanation: $1 + \omega = -\omega^2$, and its third power is $-\omega^6 = -1$. And $\omega^{10} = \omega$, $\omega^{20} = \omega^2$. One need not write
+      $\omega$ with a root of $3$. The two rules $\omega^3 = 1$ and $1 + \omega + \omega^2 = 0$ are enough for each such sum.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.parts.two-that-run-round/parts-of-flat
+    marks: {purpose: find-the-parts, capability: apply, about: [geo.shapes.parts], needs: [], world: a triangle that is made up, load: 2}
+    form: numbers
+    question: A triangle has the corners $a = 5$, $b = 2 + 2\omega + \omega^2$, $c = 2 + 2\omega^2 + \omega$. Find $g$, $Q$ and $P$.
+    rows:
+    - $g$
+    - $Q$
+    - $P$
+    answer:
+    - 2
+    - 2
+    - 1
+    explanation: 'One can read it off: $b = g + \omega Q + \omega^2P$ with $g = 2$, $Q = 2$, $P = 1$. Then $a = 2 + 2 + 1 = 5$ and $c = 2 + \omega^2 \cdot
+      2 + \omega \cdot 1$. There is only one choice.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.parts.two-that-run-round/which-combination
+    marks: {purpose: undo-the-turns, capability: explain, about: [geo.shapes.parts], needs: [], world: a sum with three terms, load: 2}
+    form: choice
+    question: Why does $a + \omega^2b + \omega c$ contain nothing of the part $(P, \omega^2P, \omega P)$?
+    options:
+    - One gets $P + \omega^4P + \omega^2P$, and $1 + \omega^4 + \omega^2 = 1 + \omega + \omega^2 = 0$.
+    - The part $P$ is always smaller than the part $Q$.
+    - $P$ is the mirror image of $Q$.
+    - $\omega^2 P$ and $\omega P$ cancel each other.
+    notes:
+    - ''
+    - In a triangle that runs with the clock it is larger.
+    - The two parts have nothing to do with each other.
+    - Their sum is $-P$.
+    answer: 0
+    explanation: 'To find a part one undoes its own turns. The turns of the other part then become other turns, and these cancel in the average. The sizes
+      of the parts do not matter for this. That $\omega^2P$ and $\omega P$ cancel is not true: their sum is $-P$, and one needs the first corner, too.'
+    lean:
+      status: open
+      scope: To be written.
+- name: sizes
+  title: Two sizes
+  show: 2
+  note: '*Sum and difference.* Which of the two belongs to the lengths, and which to the area?'
+  items:
+  - id: dev.geo.triangle.parts.two-that-run-round/area-zero
+    marks: {purpose: read-the-sizes, capability: recognise, about: [geo.shapes.parts], needs: [], world: three points, load: 1}
+    form: choice
+    question: The two parts of a triple of points have the same size, not $0$. What can one say?
+    options:
+    - The three points are on one line and not all equal.
+    - The triangle is equilateral.
+    - The triangle has two equal sides.
+    - The three points are equal.
+    notes:
+    - ''
+    - Then one part would be $0$.
+    - Not always. Try $0$, $1$, $3$.
+    - Then both parts would be $0$.
+    answer: 0
+    explanation: 'The area is a multiple of $|Q|^2 - |P|^2 = 0$, and the sum of the squares of the sides is $9(|Q|^2 + |P|^2) > 0$. Two equal sides are
+      something else: they give a condition on the directions of $Q$ and $P$, not on their sizes. And if the three points were equal, both parts would be
+      $0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.parts.two-that-run-round/from-sides-to-sizes
+    marks: {purpose: compute-the-sizes, capability: apply, about: [geo.shapes.parts], needs: [], world: a triangle, load: 2}
+    form: numbers
+    question: The parts of a triangle have the sizes $|Q| = 3$ and $|P| = 1$. What is the sum of the squares of its sides?
+    rows:
+    - the sum
+    answer:
+    - 90
+    explanation: $9(9 + 1) = 90$. The area is $\frac{3\sqrt3}4 \cdot 8 = 6\sqrt3$. If one forgets that the mixed terms cancel, one is tempted by $9(3 +
+      1)^2 = 144$. That they cancel is the reason why one takes the sum over all three sides and not one side alone.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.parts.two-that-run-round/weitzenbock-test
+    marks: {purpose: use-the-inequality, capability: apply, about: [geo.shapes.parts], needs: [], world: a triangle, load: 2}
+    form: yesno
+    question: Is there a triangle with the area $10$ whose sides have squares with the sum $60$?
+    answer: false
+    explanation: The sum of the squares is at least $4\sqrt3$ times the area, and $40\sqrt3 \approx 69.3$. With the sum exactly $40\sqrt3$ there is only one shape,
+      the equilateral triangle. The number $60$ looks harmless, since one side after another could be chosen. But a small sum of squares leaves no room
+      for the area.
+    lean:
+      status: open
+      scope: To be written.
+- name: effects
+  title: What survives?
+  show: 2
+  note: '*Try it on the two pure triangles.* A construction $ub + vc$, with the same $u$, $v$ at each side, multiplies each of them by a number.'
+  items:
+  - id: dev.geo.triangle.parts.two-that-run-round/midpoints-effect
+    marks: {purpose: test-on-pure-parts, capability: apply, about: [geo.shapes.parts], needs: [], world: middles of the sides, load: 2}
+    form: choice
+    question: From a triangle $a, b, c$ make $a' = \frac{b + c}2$, $b' = \frac{c + a}2$, $c' = \frac{a + b}2$. What happens to the two parts?
+    options:
+    - Both are multiplied by $-\frac12$.
+    - One disappears, the other is multiplied by $-\frac12$.
+    - They change places.
+    - Both stay as they are.
+    notes:
+    - ''
+    - Then the middles would always form an equilateral triangle or a single point.
+    - A construction of this kind cannot mix them.
+    - The new triangle is smaller.
+    answer: 0
+    explanation: $\frac{\omega + \omega^2}2 = -\frac12$ is the factor for both. The triangle of the middles is similar to the first one. The minus sign
+      says that the small triangle stands on its head. If one part always disappeared, the middles would always form an equilateral triangle or a single point. But the middles
+      of a triangle with three different sides form a triangle with three different sides again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.parts.two-that-run-round/inner-napoleon
+    marks: {purpose: name-what-is-left, capability: explain, about: [geo.plane.napoleon], needs: [], world: equilateral triangles on the sides, load: 2}
+    form: choice
+    question: The corners of a triangle run against the clock. One puts the equilateral triangles on its sides *inwards*, each on the side of the line on which the third corner lies, and joins their centres. What comes
+      out?
+    options:
+    - The smaller of the two parts, turned by half a turn, or one point if the triangle is equilateral.
+    - The larger of the two parts.
+    - Always one point.
+    - A triangle similar to the given one.
+    notes:
+    - ''
+    - This one belongs to the outer triangles.
+    - Only for equilateral triangles.
+    - Then neither part would disappear.
+    answer: 0
+    explanation: 'Inwards the part $Q$ is multiplied by $0$ and $P$ by $-1$. As the corners run against the clock, $|Q| > |P|$. Outwards it is the other
+      way round: $P$ disappears, and the larger part remains. One can keep in mind that inwards the smaller triangle comes out.'
+    lean:
+      status: open
+      scope: To be written.

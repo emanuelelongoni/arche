@@ -135,7 +135,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - The operations that can be composed from given ones are the term operations.
 - To show that something cannot be composed, find a property that the given operations and the projections have, that composing does not destroy, and that this one does not have.
-- Every map from $\{0, 1\}^n$ to $\{0, 1\}$ with $n \ge 1$ can be composed from "not both". Take one machine for each position at which the lamp shall burn, and connect them with "or".
+- Every map from $\{0, 1\}^n$ to $\{0, 1\}$ with $n \ge 1$ can be composed from "not both". Take one machine for each position at which the lamp shall burn, and connect them with "or". If it shall never burn, take $x_1 \wedge (\text{not } x_1)$.
 - "And" and "or" give exactly the maps that respect the order and are not constant.
 - The term operations with $n$ places are the free algebra on $n$ generators for the laws of $A$. For a finite $A$ it is finite.
 :::
@@ -171,5 +171,5 @@ What happens to the number of variables in a sum if you put sums with an odd num
 +++
 1. Exactly the sums of an odd number of different variables. A single variable is such a sum. If three sums with an odd number of variables are added, the number of all summands is odd, and if two equal ones are left out, it stays odd. Conversely $x_1 + x_2 + x_3 + x_4 + x_5 = g(g(x_1, x_2, x_3), x_4, x_5)$, and so on.
 2. No. $x \wedge y$ is none of the maps $x$ and $y$, and with two variables there are no others. And "not $x$" is $1$ at $0$, while each of these sums is $0$ if all variables are $0$.
-3. Let $a, b, c$ be three different points of $U$. Then $a + b + c$ belongs to $U$, and it is different from all three, for $a + b + c = a$ would give $b = c$. So a closed set with four elements is $\{a, b, c, a + b + c\}$, and each such set is closed: the sum of any three of these points is the fourth, and $g(a, a, b) = b$. These are the *planes* over the field with two elements: $a + b + c = a + (b - a) + (c - a)$, since $3a = a$ and $-1 = 1$. A closed set that is not empty contains [all affine combinations](/read/dev.geo.affine.lines.where-did-it-go) of its points. Over this field they are the sums of an odd number of points, and these the gate can build.
+3. Let $a, b, c$ be three different points of $U$. Then $a + b + c$ belongs to $U$, and it is different from all three, for $a + b + c = a$ would give $b = c$. So a closed set with four elements is $\{a, b, c, a + b + c\}$, and each such set is closed: the sum of any three of these points is the fourth, and $g(a, a, b) = b$. These are the *planes* over the field with two elements: $a + b + c = a + (b - a) + (c - a)$, since $3a = a$ and $-1 = 1$. A closed set that is not empty contains all [affine combinations](/atom/geo.affine.average) of its points, that is, all sums $\lambda_1 P_1 + \dots + \lambda_k P_k$ with $\lambda_1 + \dots + \lambda_k = 1$. Over this field each $\lambda_i$ is $0$ or $1$, so they are the sums of an odd number of points, and these the gate can build.
 :::

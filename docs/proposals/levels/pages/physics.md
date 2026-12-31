@@ -74,7 +74,7 @@ A law of force says how velocities change, and nothing about places or velocitie
 
 *What belongs here.* A reading belongs if a law of force is given and one asks what the bodies then do, with one or two bodies. What needs no force at all stands in *What is settled about a motion before any force is named?* Planets, symmetries and many swings stand in *What stays constant while everything moves?*
 
-1. **What does one picture of a motion not tell?** **Exists:** `dev.phys.force.two-pictures.ball-in-the-air`. 1 atoms.
+1. **What does one picture of a motion not tell?** 1 atoms.
    - *Answer:* Where the body goes next. A law of force gives the rate of the velocity, so a state is a place together with a velocity. Two pictures at two times need not be enough either: if one body hangs on a spring that pulls in proportion to the distance, and nothing brakes it, then all its swings that begin at the same place, with whatever velocity, are at the opposite place after half a period.
    - *Opening:* A photograph shows a ball in the air, two metres above the ground. Is it going up or coming down? No care with the photograph will tell you. How many pictures does one need to know the future, and is the law of force the reason?
    - *Afterwards the reader can* turn a law of force into a rule for the state, a point in a plane of places and velocities
@@ -85,7 +85,7 @@ A law of force says how velocities change, and nothing about places or velocitie
    - *Leads to* [What is phase space?](#action): The plane of states has a geometry of its own.
    - *Leads to* [What does a push at one place do everywhere?](analysis.md#two-ends): Conditions at two ends instead of one beginning.
    - *For the writer:* That rates of velocities, and not of accelerations, answer to forces is found by measurement. The paths in the plane may cross if the law changes with the time, as for x″ = t, and then the time belongs to the state. Without the condition on the steepness there may be several futures, as for x″ = 12√|x| from rest at 0. Give the photograph a real scale.
-2. **How does a body know that it must turn back?** **Exists:** `dev.phys.force.turning.just-enough`. 3 atoms.
+2. **How does a body know that it must turn back?** 3 atoms.
    - *Answer:* It does not know. But one number stays the same, half the mass times the square of the speed plus the height of the hill, and so it can climb no higher than that number. If it comes to a place of that height where the hill is not level, it gets there in a finite time and turns. To a smooth summit of that height it would come only after an infinite time.
    - *Opening:* A smooth hill rises all the way and is level only at its summit. Roll a marble towards the top, with just the speed that is needed to reach the summit and no more. When does it arrive? A little faster, and it gets over the top, though it may linger there for long. A little slower, and it comes back. And exactly right?
    - *Afterwards the reader can* find the hill that belongs to a force on a line
@@ -109,7 +109,7 @@ A law of force says how velocities change, and nothing about places or velocitie
    - *Needs* [What happens if the rate depends on the state alone?](analysis.md#first-equations): The rate of the speed depends on the speed alone.
    - *Leads to* [What do two bodies do that only have each other?](#law-of-force): What the air gains when the body loses.
    - *For the writer:* That the resistance goes nearly with the square is measured and holds for a certain range only. The races can decide between the two laws that are compared, and only for the speeds that occur in them. The air makes a body forget its first speed, not its head start. Tiny drops feel a resistance in proportion to the speed. The time of the start is not negligible for low heights, so give the calculated difference at arrival.
-4. **What do two bodies do that only have each other?** **Exists:** `dev.phys.force.two-bodies.throw-the-road-away`. 2 atoms.
+4. **What do two bodies do that only have each other?** 2 atoms.
    - *Answer:* If nothing acts from outside and their forces are opposite, their centre of mass goes on uniformly, whatever the forces are. If the force depends only on the shift from one to the other, this shift moves as a single body would. So the Sun moves too, and Kepler's third law needs a correction, which is small for a light planet. A rocket carries with it what it pushes away. If it moves on a line, nothing acts from outside, and the gas leaves backwards with a constant speed as seen from the rocket, then its velocity forwards grows by that speed times the logarithm of the mass at the beginning divided by the mass at the end.
    - *Opening:* In space there is nothing to push against. How does a rocket change its velocity? It takes its road along and throws it away behind it. And why must a rocket be made of fuel for the greatest part, if its velocity is to change by much more than the speed at which its gas leaves it?
    - *Afterwards the reader can* split a problem of two bodies into two problems of one
@@ -157,14 +157,14 @@ Paths that make something stationary, and what they keep.
    - *Needs, traced:* [What equation must a best function satisfy?](analysis.md#best-function) · [When does a law of change fix the future?](analysis.md#contraction)
 2. **Why do planets move on ellipses?** 4 atoms.
 3. **How do coupled things oscillate?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [Can polynomials imitate every function?](analysis.md#function-limits) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 
 <a id="slow-change"></a>
 
 ### What stays when a law changes slowly?
 
 1. **Which changes of coordinates keep the laws of motion?** 3 atoms.
-   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [What do symplectic matrices preserve?](linear.md#symplectic)
+   - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [When does an equation make one unknown a function of the others?](analysis.md#implicit) · [Can a ball be pressed into a thin tube?](linear.md#symplectic)
    - *Missing, statement:* A change of coordinates keeps the form of Hamilton's equations for every energy if its derivative keeps the symplectic form. The library does not state it.
    - *Missing, statement:* A function of the old places and the new momenta whose mixed derivatives form an invertible matrix generates such a change. The library does not state it.
 2. **What does a swing keep while its thread is slowly shortened?** 2 atoms.
@@ -457,6 +457,7 @@ Hilbert space as a place where things happen.
 ### What can a wave do in a box?
 
 1. **Why does being shut in make steps?** 2 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* Every well on the line, however shallow, holds at least one bound state. The library does not state it.
 2. **How can something get through a wall it cannot climb?** 0 atoms.
    - *Missing, statement:* The part that passes a rectangular barrier falls exponentially with its width, up to a bounded factor. The library does not state it.
@@ -587,7 +588,7 @@ What can be said when nobody can follow each part.
 ### How does heat arise from motion that can be reversed?
 
 1. **Why does everything come back and yet look as if it did not?** 3 atoms.
-   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
 2. **What is a temperature?** 3 atoms.
    - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [How is uncertainty measured?](probability.md#entropy) · [How long does it take to leave a valley by chance?](#jitter)
 
@@ -651,7 +652,7 @@ What can be said when nobody can follow each part.
 ### How does a gas forget?
 
 1. **Where does the direction of time come in?** 2 atoms.
-   - *Needs, traced:* [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Where does the walker arrive first?](probability.md#chains) · [How is uncertainty measured?](probability.md#entropy)
    - *Missing, statement:* For Boltzmann's equation the entropy does not go down, and it stands still only for Maxwell's distributions. The library does not state it.
 2. **Why is thin air as sticky as thick air?** 1 atoms.
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
@@ -722,6 +723,7 @@ Why the things around us behave so differently, although they are made of the sa
    - *Needs, traced:* [Why is the row rank the column rank?](linear.md#rank) · [Which numbers are true by agreement?](#who-decides-second)
    - *Missing, statement:* A loaded beam obeys an equation of fourth order, and the end sags with a power of the length. The library does not state it.
 3. **When does a column buckle?** 1 atoms.
+   - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
    - *Missing, statement:* The least load at which a column buckles is an eigenvalue and goes with the inverse square of the length. The library does not state it.
 4. **What do two waves of one earthquake tell?** 1 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
@@ -732,7 +734,7 @@ Why the things around us behave so differently, although they are made of the sa
 ### How does one see an order that is too small for light?
 
 1. **Which grids are there?** 3 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [How many patterns can fill the plane?](groups.md#rotations) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations) · [Which rotations can a lattice have?](groups.md#rotations)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](linear.md#determinant) · [Must a pattern with two centres repeat?](groups.md#rotations) · [Which finite groups turn a sphere?](groups.md#rotations)
 2. **What do the spots of X-rays know?** 2 atoms.
    - *Missing, statement:* The waves that a grid sends out strongly are the points of its dual grid. The library does not state it.
 3. **How does a crystal tremble?** 2 atoms.
@@ -1051,7 +1053,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
 ### How is a weak signal found in noise?
 
 1. **What does it help to know the pitch?** 1 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](linear.md#nearest) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
    - *Missing, statement:* In noise that is equally strong at all pitches, among all linear filters the one that is matched to the signal has the greatest ratio of signal to noise. The library does not state it.
 2. **How often must one look?** 2 atoms.
    - *Needs, traced:* [Can a function hide from all waves?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [May one integrate in either order?](analysis.md#limit-integral)
@@ -1066,7 +1068,7 @@ Errors, noise, simulations and units: what stands between a measurement and a se
    - *Missing, statement:* A step that keeps the symplectic form keeps a nearby energy for a long time. The library does not state it.
    - *Missing, statement:* Euler's step multiplies the energy of a swing by a factor greater than one. The library does not state it.
 2. **How can chance calculate a balance?** 2 atoms.
-   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [When does a chain settle?](linear.md#positive-matrices)
+   - *Needs, traced:* [Where is the walker in the long run?](probability.md#chains) · [Can one see whether the film runs backwards?](probability.md#chains)
 3. **What does one check before one believes?** 0 atoms.
    - *Missing, statement:* If the error goes with a power of the step, three step sizes show the power and the limit. The library does not state it.
 

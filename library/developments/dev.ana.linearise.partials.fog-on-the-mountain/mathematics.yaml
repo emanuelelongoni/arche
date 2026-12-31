@@ -53,20 +53,20 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '''Along the edges'', the tent again'
-  claim: >
-    For the function of the tent the partial derivative in x at (0, y), y != 0, is 1/y; so it is not bounded near (0,0)
-    and not continuous there.
+  claim: >-
+    For the function of the tent the partial derivative in x at (0, y), y != 0, is 1/y; so it is not bounded near (0,0) and not continuous there. By symmetry
+    the partial derivative in y at (x, 0), x != 0, is 1/x, and it is not bounded near (0,0) and not continuous there, either. At (0,0) both are 0.
   lean:
     path: lean/Arche/Developments/FogOnTheMountain/Claim4.lean
     declaration: Arche.Developments.FogOnTheMountain.Claim4.certificate
-    scope: All parts of the claim, with the difference quotient y/(t^2 + y^2) of the text. The partial derivative in x is
-      taken as a function on the whole plane; it passes every bound in every disc around (0,0), and it is not continuous
-      there. The partial derivative in y is not part of the claim.
+    scope: All parts of the claim, with the difference quotient y/(t^2 + y^2) of the text. The partial derivative in x is taken as a function on the whole
+      plane; it passes every bound in every disc around (0,0), and it is not continuous there. The same is proved for the partial derivative in y, with
+      the difference quotient x/(x^2 + t^2).
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m5
   place: Margin note on the sine

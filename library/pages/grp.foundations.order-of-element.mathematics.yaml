@@ -1,0 +1,109 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: chain
+  place: the opening
+  claim: The least k ≥ 1 for which 110 divides 44k is 5, and the k with this property are the multiples of 5. For 43 in
+    place of 44 it is 110.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.chain
+    scope: The whole claim, for every whole number k. That k turns of the pedals move the chain by 44k links is left to
+      judgement.
+- id: table
+  place: first table
+  claim: 44 has order 5 in ℤ/110; the rotation of the plane by 80 degrees has order 9; the rotation by an angle of 1 radian
+    has infinite order; the permutation (1 2 3)(4 5) of five things has order 6; 10 has order 6 under multiplication modulo
+    7; 2 has infinite order among the nonzero real numbers under multiplication.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.table
+    scope: All six orders. The turns are the rotations of the complex plane about 0 (written with cosine and sine), with
+      80 degrees as 80π/180; the five permuted things are numbered from 0 to 4; the last two lines are about the units of
+      ℤ/7 and of ℝ.
+- id: powers
+  place: what one can do with it
+  claim: If g has order n ≥ 1 then g^k = g^l exactly when n divides k − l. 10^100 leaves the remainder 4 on division by
+    7. If g^6 = e and g^15 = e then the order of g is 1 or 3. If g has infinite order, g^k = g^l only for k = l.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.powers
+    scope: The whole claim, for every element of every group and all integers k and l. That both orders 1 and 3 occur is
+      not part of it.
+- id: prime-test
+  place: the first claim
+  claim: Let n ≥ 1 and g^n = e. If g^(n/p) ≠ e for every prime p that divides n, then g has order n. Modulo 7 the powers
+    10^6, 10^3 and 10^2 leave the remainders 1, 6 and 2.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.prime_test
+    scope: The whole claim for every group, with the order also stated as the least k ≥ 1 for which g^k = e, and the three
+      remainders modulo 7.
+- id: exponents
+  place: the second claim
+  claim: For every element g of a group there is exactly one n ≥ 0 such that for all integers k, g^k = e exactly when n
+    divides k. It is the order of g if that is finite and 0 if not.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.exponents
+    scope: The whole claim for every element of every group. The number n is shown to be the least k ≥ 1 with g^k = e if
+      there is such a k, and 0 if there is none.
+- id: rivals
+  place: second table
+  claim: The number of different powers of g is the order of g, or infinite if the order is infinite. If g has finite order
+    n, then n is the least k ≥ 1 for which g^k is one of g^0, …, g^(k−1), and if g has infinite order there is no such k.
+    For the map f of {1, 2, 3} to itself with f(3) = 2, f(2) = 1, f(1) = 1 one has f³ = f², and no f^k with k ≥ 1 is the
+    identity.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.rivals
+    scope: The whole claim for every group, the powers being taken for all integer exponents. The map f is written on 0,
+      1, 2 in place of 1, 2, 3.
+- id: together
+  place: two elements
+  claim: If a and b commute and have finite orders m and n, the order of ab divides the least common multiple of m and n;
+    for b = a⁻¹ it is 1. If m and n are coprime it is mn. The half turns of the plane about two different points have order
+    2, and their product is a translation by twice the difference of the points and has infinite order.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.together
+    scope: The whole claim. The first part holds for every group; the plane is the complex plane, and the half turn about
+      p is shown to be the turn by the angle π about p. The product of the half turns about p and then q moves every point
+      by 2(q − p).
+- id: both-ways
+  place: first problem
+  claim: In every group ab and ba have the same order, finite or infinite.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.both_ways
+    scope: 'The whole claim for every group: ab and ba give e for the same integer exponents, one has finite order exactly
+      when the other has, and the orders are equal.'
+- id: digits
+  place: second problem
+  claim: Let n > 1 be prime to 10, and let d_1, d_2, … be the decimal digits of 1/n. For k ≥ 1 one has d_(i+k) = d_i for
+    all i ≥ 1 exactly when the order of 10 modulo n divides k.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.digits
+    scope: The whole claim, for the decimal digits of the real number 1/n, which are shown to sum up to 1/n. It is also
+      proved that the order of 10 modulo n is finite and is the length of the shortest block that repeats from the first
+      digit on.
+- id: neighbours
+  place: the neighbours
+  claim: If g has finite order and moves the points of a set, the length of the orbit of a point under the powers of g divides
+    the order of g. The characteristic of a ring is the additive order of 1, or 0 if that is infinite. The polynomials p
+    over a field with p(A) = 0 for a square matrix A are the multiples of one polynomial.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrderOfElement.lean
+    declaration: Arche.Drills.Claims.OrderOfElement.neighbours
+    scope: The whole claim. The length of the orbit is also shown to be the least number of steps, at least 1, that lead
+      back to the point; and the polynomial for a square matrix is shown to be not 0 and of least degree among those that
+      are not 0.

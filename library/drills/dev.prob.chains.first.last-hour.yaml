@@ -1,0 +1,167 @@
+owner: dev.prob.chains.first.last-hour
+piles:
+- name: beside
+  title: Beside the goal
+  show: 2
+  note: '*Wait for the first visit beside the chosen place.* One can recognise it from the walk so far. With a fair coin the game that begins there is the same from both sides.'
+  items:
+  - id: dev.prob.chains.first.last-hour/five
+    marks: {purpose: use-the-clock, capability: apply, about: [prob.chains.last-on-circle], needs: [], world: a ring with five places, load: 1}
+    form: numbers
+    question: Five friends sit in a circle and pass a ball. Whoever has it gives it to the left or to the right neighbour, by a fair coin. Anna begins.
+      What is the chance that the person directly on her left is the last one to get the ball for the first time?
+    rows:
+    - chance
+    answer:
+    - 1/4
+    explanation: All four others are equally likely to be the last. It seems that a direct neighbour gets the ball soon, and with the chance $\frac12$ this
+      happens at once. But look at the other half. After a first pass to the right count the places from the person on the left, who is $0$, over Anna, who is $1$. The
+      ball is at $2$, and the other neighbour of the person on the left is at $4$. The ball must come to $4$ before it comes to $0$, and by the gambler this
+      has the chance $\frac24$. In all this is $\frac12\cdot\frac12 = \frac14$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/two-starts
+    marks: {purpose: find-what-is-used, capability: explain, about: [prob.chains.last-on-circle.proof], needs: [], world: a ring of places, load: 2}
+    form: choice
+    question: In the argument one waits until the walker stands beside the hour $v$ for the first time. What does one need about this moment?
+    options:
+    - That from then on the walk goes on as if it began there.
+    - That it comes soon.
+    - That it is equally likely on both sides of $v$.
+    - That all other hours have been visited by then.
+    notes:
+    - ''
+    - It may take long. The argument does not ask when.
+    - For the hour one it is certain that the walker stands beside it at once, on the side of the twelve. The chance is the same all the same.
+    - Then there would be nothing left to do. In general many hours are still missing.
+    answer: 0
+    explanation: The chain has no memory, so at the moment of the first visit beside $v$ a new walk begins. By symmetry the rest of the game is the same
+      on both sides, whichever comes first. This is why nothing about the way before this moment enters. If the coin were not fair, the two sides would
+      be different, and the argument would fail here.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/unfair
+    marks: {purpose: change-one-thing, capability: recognise, about: [prob.chains.last-on-circle.proof], needs: [], world: a ring with an unfair coin, load: 2}
+    form: yesno
+    question: 'On the clock let the coin be unfair: the walker goes forward with the chance $0.9$ and backward with the chance $0.1$. Are the eleven hours
+      after the twelve still equally often the last one?'
+    answer: false
+    explanation: 'Now the walker mostly goes forward: one, two, three, and so on. So the hour eleven, just behind the start, is usually the last one, and
+      one o''clock is hardly ever the last. One still waits for the first moment beside the hour, but now it matters on which side this is. The walk begins
+      beside the eleven and beside the one. For the eleven to be the last, the walker must get round to the ten first, going forward. For the one to be the
+      last, they must get round to the two first, going backward. Both are a gambler with one coin who wants $11$. If each round is won with the chance $p \ne \frac12$, let $r = \frac{1 - p}p$. The function $\frac{1 - r^k}{1 - r^{11}}$ is $0$ for $k = 0$ and $1$ for $k = 11$, and between them it is $p$ times its value at $k + 1$ plus $1 - p$ times its value at $k - 1$. So it is the chance with $k$ coins. For $k = 1$ and $p = 0.9$ this is about $0.889$, and for $p = 0.1$ it is less than one in a thousand million.'
+    lean:
+      status: open
+      scope: To be written.
+- name: harmonic
+  title: Averages of neighbours
+  show: 2
+  note: '*If such a function takes its largest value outside of the goals, all values one step later are equally large.* If a goal can be reached from everywhere, this, used for the
+    difference of two solutions, gives uniqueness, and with it the right to guess.'
+  items:
+  - id: dev.prob.chains.first.last-hour/line
+    marks: {purpose: guess-a-function, capability: apply, about: [prob.chains.harmonic], needs: [], world: a gambler, load: 1}
+    form: numbers
+    question: A gambler has $30$ coins and plays for one coin in each round, with a fair coin. They stop at $100$ coins or when nothing is left. What is
+      the chance to end with $100$? What is the average number of coins at the end?
+    rows:
+    - chance
+    - coins
+    answer:
+    - 0.3
+    - 30
+    explanation: The chance is a function of the number of coins that is the average of its two neighbours, with the values $0$ and $1$ at the ends. The
+      straight line $\frac k{100}$ does this, and there is no other. So the chance is $0.3$. At the end there are $100$ coins with the chance $0.3$ and
+      none otherwise, so $30$ on average. In a fair game no way of stopping of this kind changes the average.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/star
+    marks: {purpose: solve-one-step-ahead, capability: apply, about: [prob.chains.harmonic], needs: [], world: a small town, load: 2}
+    form: numbers
+    question: A town has the squares $s$, $a$, $b$ and $l$, with the streets $sa$, $ab$, $bl$ and $sb$. A walker takes each street at a square with the
+      same chance and stops at the station $s$ or at the lake $l$. What is the chance to come to the station first, from $a$ and from $b$?
+    rows:
+    - from a
+    - from b
+    answer:
+    - 4/5
+    - 3/5
+    explanation: 'From $a$ the streets lead to $s$ and $b$: $f(a) = \frac12(1 + f(b))$. From $b$ they lead to $a$, $l$ and $s$: $f(b) = \frac13(f(a) + 0
+      + 1)$. Put the first into the second: $3f(b) = \frac12 + \frac12f(b) + 1$, so $f(b) = \frac35$ and $f(a) = \frac45$. Both numbers lie between the
+      values at the goals, as they must.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/peak
+    marks: {purpose: use-the-maximum, capability: explain, about: [prob.chains.harmonic.proof], needs: [], world: a map with goals, load: 2}
+    form: choice
+    question: Somebody has calculated the chances to come to the station before the lake on a large map, by computer. At one square, which is not a goal,
+      the value is larger than at all its neighbours. What do you conclude?
+    options:
+    - There is a mistake, because the value must be the average of the neighbours.
+    - This square is nearest to the station.
+    - This can happen if the square has many streets.
+    - The walker is often caught at this square.
+    notes:
+    - ''
+    - Even if the station is next door, it has the value $1$, and no value is larger. So the value here would not be larger than at all neighbours.
+    - The number of streets does not matter. An average is never larger than all its parts.
+    - This changes the time and not the condition for the chance.
+    answer: 0
+    explanation: An average of numbers cannot be larger than all of them. So a function of this kind has no peak outside of the goals. This simple test
+      finds many mistakes in calculations. The same thought, for the largest value of the difference of two solutions and followed along a way
+      to a goal, shows that there is only one solution.
+    lean:
+      status: open
+      scope: To be written.
+- name: times
+  title: Times
+  show: 2
+  note: '*At the goal the time is $0$. Everywhere else it is one more than the average one step later.* And a new street may lead astray.'
+  items:
+  - id: dev.prob.chains.first.last-hour/row
+    marks: {purpose: calculate-a-time, capability: apply, about: [prob.chains.hitting], needs: [], world: a row of squares, load: 1}
+    form: numbers
+    question: Four squares $1, 2, 3, 4$ lie in a row, with a street between neighbours. At $1$ and $4$ there is only one street. A walker begins at $1$
+      and takes each street at a square with the same chance. How many steps does it take on average to come to $4$ for the first time?
+    rows:
+    - steps
+    answer:
+    - 9
+    explanation: Let $h_1, h_2, h_3$ be the times. Then $h_1 = 1 + h_2$, $h_2 = 1 + \frac12(h_1 + h_3)$ and $h_3 = 1 + \frac12h_2$. The first two give $h_2
+      = 3 + h_3$, and then $h_3 = 5$, $h_2 = 8$, $h_1 = 9$. One needs three streets, and the time is $3^2$. For a row with $n$ streets it is $n^2$. For
+      if the square number $i$, counted from $0$, gets the value $n^2 - i^2$, all equations are satisfied, and there is only one solution.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/sum
+    marks: {purpose: read-the-law, capability: recognise, about: [prob.chains.commute], needs: [], world: wires, load: 2}
+    form: yesno
+    question: In a town with $10$ streets one can get from every square to every other one, and all streets are open in both directions. Each street joins two different squares, and no two streets join the same two. A walker takes each
+      street at a square with the same chance. Now one new street is built, and all this still holds. Can the average time for the way from $a$ to $b \ne a$ and back become longer by
+      more than one tenth of the old time?
+    answer: false
+    explanation: 'The time for the way there and back is twice the number of streets times the electric resistance between $a$ and $b$. A new wire does
+      not make the resistance larger. The number of streets grows from $10$ to $11$. So the time grows by at most the factor $\frac{11}{10}$. For the way
+      in one direction this bound does not hold: from $a$ to $b$ it was doubled in the small town of three squares.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.first.last-hour/coin
+    marks: {purpose: compare-patterns, capability: apply, about: [x.prob.chains.patterns], needs: [], world: throws of a coin, load: 2}
+    form: numbers
+    question: A fair coin is thrown again and again. One player waits for "heads, heads", the other one for "tails, heads", each time directly one after
+      the other. Whoever sees their pattern first wins. What is the chance that "heads, heads" wins?
+    rows:
+    - chance
+    answer:
+    - 1/4
+    explanation: 'If a tails comes at any time before the end, then "heads, heads" has lost: before two heads can come, the first heads after this tails
+      has already finished "tails, heads". So "heads, heads" wins only if the first two throws are heads, and this has the chance $\frac14$. At any two
+      given throws both patterns have the same chance. But which of them comes first is another question.'
+    lean:
+      status: open
+      scope: To be written.

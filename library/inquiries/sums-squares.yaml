@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: portrait
+  title: A portrait of one number
+  question: |-
+    Choose a number $n$ between $1000$ and $100000$ that is divisible by $2$, by at least two different primes that are $1$ modulo $4$, and by exactly one prime that is $3$ modulo $4$. This last prime may occur several times. Tell everything that you know about $n$ as a sum of squares. We count ways as in the readings: the numbers may be negative or $0$, and order and signs count. So $5$ is a sum of two squares in eight ways.
+
+    1. In how many ways is $n$ a sum of two squares? Find all of them, by building them from the factors and not by trying. If there is none, do this for the smallest positive multiple of $n$ that has some.
+    2. Now take $n$ itself again. Is it a sum of three squares? If so, find one way.
+    3. In how many ways is $n$ a sum of four squares? Find one in which no two of the four numbers have the same square, or show that there is none.
+    4. How far is it from $n$ to the next *larger* sum of two squares, and how far could it be at most by [the theorem on the next sum of two squares](/atom/nt.counting-squares.next)?
+  good:
+    - "The number of ways is found from the factors and then checked against your list."
+    - "You say at each place which theorem saved you a search."
+  note: |-
+    Choose the prime that is $3$ modulo $4$ first, and decide how often it shall occur. This decides whether $n$ is a sum of two squares at all. In how many ways it is one, the primes that are $1$ modulo $4$ decide.
+
+    The theorem speaks of the first sum of two squares that is at least as large as a given number, and this may be the number itself. For the next larger one use it for $n + 1$. So the distance from $n$ is less than $2 + 2\sqrt2\,\sqrt[4]{n + 1}$.
+  why: |-
+    *One number can carry the whole subject.* Who has met it from four sides will remember the four theorems.
+- id: another-form
+  title: The same questions for another form
+  question: |-
+    Take the form $x^2+2y^2$ instead of $x^2+y^2$.
+
+    1. Make a list of the numbers up to $60$ that have this form. Which primes occur? Guess a rule for the odd ones with remainders modulo $8$, and look at $2$ separately.
+    2. Which part of the proof for two squares can be carried over word for word? What has to be shown anew?
+    3. Which numbers $n \ge 1$ have the form, and in how many ways? Test your guess on at least twenty numbers.
+    4. Add up the number of ways for $n = 1, \dots, N$, as with the circle. Which figure takes the place of the disc, and which series do you get?
+  good:
+    - "You separate what you have proved from what you have only tested."
+    - "In the last part the series comes with its value."
+  note: |-
+    You may use this: for an *odd* prime $p$ the number $-2$ is a square modulo $p$ exactly if $p$ is $1$ or $3$ modulo $8$. It follows from the rules [for $-1$](/atom/nt.reciprocity.minus-one) and [for $2$](/atom/nt.reciprocity.two), because [for two numbers that $p$ does not divide, the product is a square modulo $p$ exactly if both are squares or both are not](/atom/nt.reciprocity.half). The prime $2$ has the form too, $2 = 0^2 + 2 \cdot 1^2$.
+
+    For $R > 0$ the points with $x^2+2y^2\le R^2$ fill an ellipse. It is the disc with the radius $R$ in which all $y$ have been divided by $\sqrt2$, so its area is $\frac{\pi R^2}{\sqrt2}$.
+
+    In the series the signs of the odd numbers are $+, +, -, -$ in turn. For the rest behind the cut take two neighbouring terms with the same sign together. Then the rule for signs that change in turn helps again. One term may be left over at the beginning.
+  why: |-
+    *A proof is understood when it can be moved.* Here nearly everything moves, and what does not move shows what was special about two squares.
+- id: teach
+  title: Explain one theorem with a pencil
+  question: |-
+    Somebody knows how to divide with remainder, and nothing about congruences. Explain to them in fifteen minutes why each of the numbers $0, 1, 2, 3, \dots$ is a sum of four squares, or only why $1000009$ is not a prime number.
+
+    Begin with a number that they choose. Decide what you leave out, and say it to them. Afterwards write down the question that surprised you most.
+  good:
+    - "The other person does at least one step alone."
+    - "Nothing that you say is false, also where you leave something out."
+  note: |-
+    For four squares show one step of the descent with a prime below $40$. This shows how a step works, but it does not prove the theorem for all numbers. Say what is still missing.
+
+    For $1000009$ begin with two ways to write it: $1000009 = 1000^2 + 3^2 = 972^2 + 235^2$. Then $1000 \cdot 235 - 3 \cdot 972 = 232084$, and Euclid's algorithm finds the largest common divisor of $1000009$ and $232084$. It is $3413$, and $1000009 = 293 \cdot 3413$. [Why two ways give a factor](/read/dev.nt.squares.ways.twenty-four-points) is explained in the reading on the number of ways.
+  why: |-
+    *Whoever explains has to decide what the heart is.* In the descent it is one line: the remainders are small.

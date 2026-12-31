@@ -1,0 +1,248 @@
+owner: dev.top.finite.new-point.over-the-top
+piles:
+- name: new-spaces
+  title: One point more
+  show: 2
+  place: after the remark on spaces that are compact already
+  note: '*Think of the picture without the point.* Which compact Hausdorff space becomes the given space if one takes one
+    point away? All ends of the space have to come together in this point.'
+  items:
+  - id: dev.top.finite.new-point.over-the-top/which-hausdorff
+    marks:
+      purpose: locally-compact
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: any space
+      load: 2
+      belief: Every Hausdorff space becomes compact and Hausdorff by one point.
+    form: choice
+    many: true
+    question: To which spaces can one add one point such that a compact Hausdorff space results?
+    options:
+    - the plane without one line
+    - the fractions
+    - an infinite set in which every subset is open
+    - the interval $[0, 1)$
+    - the space of sequences with a finite sum of squares, with its usual distance
+    notes:
+    - ''
+    - Has any fraction a compact neighbourhood?
+    - ''
+    - ''
+    - Is a closed ball compact there?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Every point must have a compact set around it. In the plane without a line, and in $[0, 1)$, take small closed
+      discs or intervals. In the third space each point is a compact neighbourhood of itself. Among the fractions no point
+      has a compact neighbourhood. In the last space a neighbourhood of $x$ contains, for some $r > 0$, all the points that
+      one gets from $x$ by adding $r$ to one coordinate. They have the distance $r \sqrt2$ from each other. So a ball of radius
+      $\frac r2$ contains at most one of them, and finitely many such balls do not cover the neighbourhood.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/what-becomes
+    marks:
+      purpose: find-one-point-space
+      capability: apply
+      about:
+      - top.finite.new-point
+      needs: []
+      world: plane
+      load: 1
+      belief: Adding a point puts back the boundary that was missing.
+    form: choice
+    question: One adds one point to the open interval $(0, 1)$, and to the space of all $(x, y)$ with $x^2 + y^2 < 1$. What
+      does one get?
+    options:
+    - a closed interval and a closed disc
+    - a circle and a sphere
+    - a circle and a closed disc
+    - a closed interval and a sphere
+    notes:
+    - Take one point away from a closed interval. Does an open interval remain?
+    - ''
+    - The boundary of a disc has many points.
+    - The interval has two ends.
+    answer: 1
+    explanation: The interval is homeomorphic to the line and the disc to the plane. All ends come together in one point.
+      For the disc one draws its whole edge together to a point, as one closes a bag.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/already-compact
+    marks:
+      purpose: find-one-point-space
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 1
+      belief: The new point is always near to some old ones.
+    form: yesno
+    question: One adds a point to the closed interval $[0, 1]$ in the same way. Is the new space connected?
+    answer: false
+    explanation: The interval itself is one of the compact sets, so the new point alone is an open set. It stands aside. The
+      new space falls into the interval and the point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/three-lines
+    marks:
+      purpose: find-one-point-space
+      capability: apply
+      about:
+      - top.finite.new-point
+      needs: []
+      world: lines
+      load: 2
+      belief: A figure of lines falls apart if a point is removed.
+    form: numbers
+    question: Let $X$ consist of $k$ separate lines, and let $X^*$ be the space with one new point. If one takes the new point
+      away, there are $k$ pieces.
+    rows:
+    - 'For $k = 3$: how many pieces has $X^*$?'
+    - 'For $k = 3$: into how many pieces does $X^*$ fall if one takes away one *old* point?'
+    - 'For $k = 3$: into how many pieces does it fall if one takes away one old point from each of the three lines?'
+    answer:
+    - '1'
+    - '1'
+    - '1'
+    explanation: $X^*$ consists of three circles with a common point. A circle without a point is still in one piece, and
+      it still contains the common point. So the whole remains in one piece, even if each circle loses a point.
+    lean:
+      status: open
+      scope: To be written.
+- name: to-infinity
+  title: To the new point
+  show: 2
+  place: after the remark on convergent sequences
+  note: '*Outside of every compact set.* To tend to the new point means to leave each compact set for good. To leave them
+    again and again is not enough.'
+  items:
+  - id: dev.top.finite.new-point.over-the-top/which-sequences
+    marks:
+      purpose: tend-to-infinity
+      capability: recognise
+      about:
+      - top.finite.new-point
+      - top.infinity.restless
+      needs: []
+      world: real line
+      load: 1
+      belief: Only sequences that grow tend to the new point.
+    form: choice
+    many: true
+    question: Which sequences tend to $\infty$ in the space that is made from the given one?
+    options:
+    - $(-1)^n n$, on the line
+    - $n \sin \frac{\pi n}2$, on the line
+    - $\frac1n$ for $n \ge 2$, in the interval of all $x$ with $0 < x < 1$
+    - $\frac12 + \frac1n$ for $n \ge 3$, in the interval of all $x$ with $0 < x < 1$
+    - $(n, 0)$, in the plane
+    notes:
+    - ''
+    - What are the terms with even $n$?
+    - ''
+    - Has it a limit in the old space?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: On the line both directions lead to the same new point. In the open interval the new point is reached by
+      going to an end. The second sequence returns to $0$, and the fourth tends to $\frac12$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/which-functions
+    marks:
+      purpose: extend-to-infinity
+      capability: recognise
+      about:
+      - top.finite.new-point
+      needs: []
+      world: real line
+      load: 2
+      belief: Every bounded function can be continued.
+    form: choice
+    many: true
+    question: Which continuous functions on the line can be continued to a continuous function on the circle?
+    options:
+    - $\frac{x^2}{1 + x^2}$
+    - $\arctan x$
+    - $\sin x$
+    - $\frac{\sin x}{x}$, with the value $1$ at $0$
+    - $x$
+    notes:
+    - ''
+    - Compare the two ends.
+    - Has it a limit?
+    - ''
+    - Which real number should be its value at the new point?
+    answer:
+    - 0
+    - 3
+    explanation: There must be one number to which the function tends on both sides. For the first it is $1$, for the fourth
+      $0$. The function $\arctan x$ has two different limits, $\sin x$ has none, and $x$ is not bounded. (If one also adds
+      a point to the *values*, then $x$ can be continued, by $\infty$.)
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/bijection-proof
+    marks:
+      purpose: bijection-theorem
+      capability: reconstruct
+      about:
+      - top.infinity.bijection
+      - top.compact.eg-circle
+      needs: []
+      world: any space
+      load: 2
+      belief: It does not matter which of the two spaces is compact.
+    form: fault
+    question: 'Someone proves that a continuous bijection $f : X \to Y$ is a homeomorphism if $Y$ is compact and $X$ is a
+      Hausdorff space. Which is the first line that does not follow?'
+    lines:
+    - We have to show that $f$ sends closed sets to closed sets.
+    - Let $C$ be closed in $X$. Then $C$ is compact.
+    - So $f(C)$ is compact.
+    - So $f(C)$ is closed.
+    answer: 1
+    explanation: '$X$ need not be compact. The assumptions have been exchanged, and the statement is false: wind the half-open
+      interval $[0, 1)$ around the circle. (The last line would also need that $Y$ is a Hausdorff space.)'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.new-point.over-the-top/on-the-sphere
+    marks:
+      purpose: stereographic
+      capability: apply
+      about:
+      - geo.inversion.stereographic
+      needs: []
+      world: sphere
+      load: 1
+      belief: Twice as far away means twice as high.
+    form: numbers
+    question: The point $z$ of the plane belongs to the point of the unit sphere on the line from $z$ to the north pole $N$.
+      Its height above the equator is $\frac{|z|^2 - 1}{|z|^2 + 1}$.
+    rows:
+    - the height for $|z| = 2$
+    - the height for $|z| = \frac12$
+    - the value of $|z|$ for the height $\frac{12}{13}$
+    answer:
+    - 3/5
+    - -3/5
+    - '5'
+    explanation: One gets $\frac{4 - 1}{4 + 1}$ and $\frac{\frac14 - 1}{\frac14 + 1}$. For the third, $13 (|z|^2 - 1) = 12
+      (|z|^2 + 1)$ gives $|z|^2 = 25$. For $z \ne 0$ the point $\frac z{|z|^2}$, the mirror image of $z$ in the unit circle,
+      has the distance $\frac1{|z|}$ from the middle. So the points of the sphere that belong to these two lie at opposite
+      heights.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,182 @@
+owner: dev.geo.curves.centres.star-in-the-park
+piles:
+- name: stop
+  title: Where does a lane stop?
+  show: 2
+  note: '*Compare the distance of the lane with the radius of the bend.*'
+  items:
+  - id: dev.geo.curves.centres.star-in-the-park/stop-ellipse
+    marks: {purpose: find-the-stop, capability: apply, about: [geo.roads.centres], needs: [], world: an ellipse with half axes 5 and 1, load: 1}
+    form: numbers
+    question: An ellipse with the half axes $a > b$ has the smallest radius of curvature $\frac{b^2}a$ and the largest one $\frac{a^2}b$. Take $a = 5$ and
+      $b = 1$. A lane goes a distance $d$ inwards along the normals. What is the smallest $d$ for which it stops somewhere, and what is the largest?
+    rows:
+    - the smallest distance
+    - the largest distance
+    answer:
+    - 0.2
+    - 25
+    explanation: A lane stops where its distance is the radius of the bend. So it stops somewhere exactly for $\frac15 \le d \le 25$.
+      (The radius is $\frac{v^3}{ab}$, and the speed $v$ goes from $b$ to $a$.) The last lanes stop far outside of the ellipse on the other side. One might think that the narrow half axis $1$
+      is the limit, but the pointed ends stop the lanes much earlier.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.centres.star-in-the-park/stop-back
+    marks: {purpose: read-the-factor, capability: recognise, about: [geo.roads.lanes], needs: [], world: a lane that is far inside, load: 1}
+    form: choice
+    question: A lane at the distance $d$ inside an oval leads backwards at some places. Which ones?
+    options:
+    - Those where the oval bends with a radius smaller than $d$
+    - Those where the oval bends with a radius larger than $d$
+    - Those behind the middle of the oval
+    - Those where the lane crosses itself
+    notes:
+    - ''
+    - There the factor $1 - \frac d\varrho$ is positive.
+    - The middle plays no part. Only the bend at the place counts.
+    - Crossings are something else. At a crossing the lane may lead forwards.
+    answer: 0
+    explanation: The velocity is $1 - d\kappa = 1 - \frac d\varrho$ times that of the oval. So the sharp bends are the ones that turn the lane round. Where
+      the radius is larger than $d$, the lane still leads forwards. If $\varrho - d$ is $0$ at a single place and changes its sign there, the lane arrives in one direction and leaves in the opposite one. There it has a sharp point.
+    lean:
+      status: open
+      scope: To be written.
+- name: string
+  title: A road from a string
+  show: 2
+  note: '*The free part of the string is as long as the radius,* and it lies on the normal.'
+  items:
+  - id: dev.geo.curves.centres.star-in-the-park/string-length
+    marks: {purpose: use-the-difference, capability: apply, about: [geo.roads.centres], needs: [], world: a piece of a road, load: 1}
+    form: numbers
+    question: On a piece of a road the radius of curvature grows all the time, from $3$ to $11$. How long is the way of the centres for this piece? At the end, how long
+      is the free part of the string that draws this piece?
+    rows:
+    - the way
+    - the free part
+    answer:
+    - 8
+    - 11
+    explanation: The way of the centres is as long as the difference of the radii, $8$. The free part of the string is the radius itself, $11$, because
+      the string was already $3$ long before any of it was unwound on this piece. The length of the road itself does not occur. If the radius
+      only grows, and only a little, the centre moves only this little, however long the road is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.centres.star-in-the-park/string-tangent
+    marks: {purpose: read-the-derivative, capability: reconstruct, about: [geo.roads.centres.proof], needs: [], world: the derivative of the centre, load: 1}
+    form: choice
+    question: Let $\varrho' > 0$. From $c' = \varrho'N$ one reads that the string touches the way of the centres. How?
+    options:
+    - The way of the centres has the direction $N$, and the string goes from $c$ in the direction $-N$ to the road.
+    - The string is perpendicular to the way of the centres
+    - The centre moves across the line on which the free string lies
+    - Every string that is pulled tight does so
+    notes:
+    - ''
+    - It is perpendicular to the road. To the way of the centres it is a tangent.
+    - It moves along this line, away from the road, because here the radius grows.
+    - A thread that is pulled tight between two points of a circle cuts it and does not touch it.
+    answer: 0
+    explanation: The centre lies on the normal of the road and moves along this same normal. So the normal of the road is the tangent of the way of the
+      centres. Two terms had to cancel for this, the velocity of the road and the turning of the normal. That is why the radius must be exactly the radius
+      of curvature.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.centres.star-in-the-park/string-vertex
+    marks: {purpose: find-the-tips, capability: recognise, about: [geo.roads.centres], needs: [], world: a vertex of an oval, load: 2}
+    form: yesno
+    question: At a vertex of an oval the radius is smallest. Before it $\varrho' < 0$, and after it $\varrho' > 0$. Does the way of the centres have a sharp point there?
+    answer: true
+    explanation: The centre moves first in the direction $-N$ and then in the direction
+      $N$, that is, it stops and goes back in the opposite direction, while the normal has turned on a little. This is a tip. On an oval that is no circle $\varrho'$ changes its sign at least four times, if it is continuous. So if it is $0$ only at single places, the centre turns back at least four times in one round of the oval. (Two of these places can belong to the same tip. For the radius $2 + \cos3\theta$ there are six such places, but the star has three tips and is run through twice.)
+    lean:
+      status: open
+      scope: To be written.
+- name: nested
+  title: Circles that do not meet
+  show: 2
+  note: '*A bent way is longer than the straight one.*'
+  items:
+  - id: dev.geo.curves.centres.star-in-the-park/nested-cross
+    marks: {purpose: see-the-crossing, capability: recognise, about: [geo.curves.nested], needs: [], world: a spiral, load: 1}
+    form: choice
+    question: A road bends to the left, and more and more so. How does it lie to its circle of curvature at one place?
+    options:
+    - It crosses the circle there, from outside to inside.
+    - It stays outside on both sides, as a tangent line does
+    - It stays inside on both sides
+    - It follows the circle for a while
+    notes:
+    - ''
+    - This is so for a circle that bends more than the road.
+    - Before the place the road bends less than the circle, and there it is outside.
+    - Then the curvature would be constant on this piece.
+    answer: 0
+    explanation: 'Afterwards the road bends more sharply than the circle and falls inside. Before, it bends less and is outside. So this circle, which fits
+      best of all, crosses the road although it touches it. At a vertex it can be different. If the curvature rises strictly up to a place and falls strictly after it, the same argument, used on both sides, shows that nearby the road is outside its circle before and after. If it falls strictly up to a place and rises strictly after it, the road is inside its circle on both sides.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.centres.star-in-the-park/nested-distance
+    marks: {purpose: bound-the-centres, capability: apply, about: [geo.curves.nested], needs: [], world: two circles of curvature, load: 1}
+    form: numbers
+    question: On a road with positive curvature and $\kappa' > 0$ the circle at $s$ has the radius $7$, and the one at $t > s$ has the radius $4$. What is the smallest number of which
+      one knows for certain that the distance of their centres is less? And the same for the distance of any point of the second circle from the first centre?
+    rows:
+    - the distance of the centres
+    - a point of the second circle
+    answer:
+    - 3
+    - 7
+    explanation: The centres have a distance of less than $7 - 4 = 3$. A point of the second circle is $4$ away from its centre, so it is less than $3 +
+      4 = 7$ away from the first one, and lies inside the first circle. Smaller numbers will not do, because if the radius falls from $7$ to $4$ on a very short piece, the normal hardly turns, so the distance of the centres comes as near to $3$ as one likes, and the point of the second circle that is farthest from the first centre has a distance as near to $7$ as one likes. The strict sign is the whole theorem. With "at most" the circles could touch from
+      inside.
+    lean:
+      status: open
+      scope: To be written.
+- name: clock
+  title: The clock
+  show: 2
+  note: '*If the height is a positive multiple of the square of the way,* all starts from rest above the lowest point take the same time.'
+  items:
+  - id: dev.geo.curves.centres.star-in-the-park/clock-time
+    marks: {purpose: use-equal-times, capability: apply, about: [geo.curves.cycloid], needs: [], world: a thread of one metre, load: 2}
+    form: numbers
+    question: 'The bob of Huygens'' clock hangs on a thread of the length $4r$. The time from rest at any point above the lowest one, below full height, to the lowest point is $\pi\sqrt{\frac rg}$. Compare
+      a start at a quarter of the full height with a start at half of it. What is the quotient of the two times? And how many times as long does it take if the
+      thread and the cheeks are made four times as large?'
+    rows:
+    - the quotient
+    - for four times the thread
+    answer:
+    - 1
+    - 2
+    explanation: The start does not matter, so the quotient is $1$. The time grows with the square root of the length, so it doubles. It is strange that
+      a longer way takes the same time. But whoever starts higher begins on a steeper piece and is faster at each moment after the start and before the arrival, and on the cycloid both effects balance
+      exactly.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.centres.star-in-the-park/clock-why
+    marks: {purpose: find-the-reason, capability: explain, about: [geo.roads.cheeks], needs: [], world: cheeks of metal, load: 1}
+    form: choice
+    question: Why does the clock need the two cheeks beside the thread?
+    options:
+    - They shorten the free part of the thread when it swings out, so that the bob moves on a cycloid.
+    - They slow the bob down by friction
+    - They keep the bob from swinging too far
+    - They make the thread longer
+    notes:
+    - ''
+    - Friction is not wanted. It is left out here.
+    - Wide swings are allowed, too, and they take the same time. This is the point.
+    - The thread has always the same length, and a part of it lies on the cheek.
+    answer: 0
+    explanation: Without cheeks the bob moves on a circle, and wide swings take longer. At the same height above the lowest point the cycloid is steeper than this circle of radius $4r$. For where the cycloid has the slope angle $\alpha$, it has the height $2r\sin^2\alpha$, and the circle has reached the height $4r(1 - \cos\alpha)$, which is more by $2r(1 - \cos\alpha)^2$. To draw it, the free part of the thread must become shorter on the way up, as short as the radius of curvature. The curve from which it is unwound is the
+      way of the centres.
+    lean:
+      status: open
+      scope: To be written.

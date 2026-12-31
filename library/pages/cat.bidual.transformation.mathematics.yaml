@@ -1,0 +1,86 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: shopping
+  place: A shopping list, translated
+  claim: 'For every map f and every finite list, turning round and applying f to each item can be exchanged. For milk, bread,
+    apples and mele, pane, latte: the sorted list translated is mele, pane, latte, the translated list sorted is latte,
+    mele, pane. Striking out repetitions does not commute with a map that sends two different items to one, but commutes
+    with every one-to-one map.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.shopping
+    scope: For all sets, maps and finite lists, turning round can be exchanged with applying the map to each item; the English
+      and Italian lists are checked word by word, with the sorted list as the only one that is a rearrangement in the order
+      of the alphabet. Striking out repetitions (the first of equal items stays) fails for the list (x, y) whenever a map
+      sends the different items x and y to one, and can be exchanged with every one-to-one map.
+- id: table
+  place: the table of natural rules
+  claim: 'Each row is a natural transformation between functors on the category named: the length of a list; x ↦ x² for
+    groups; the n × n determinant for commutative rings and ring maps; evaluation V → V** for vector spaces over K and linear
+    maps, with f** (evaluate at v) = evaluate at f(v); the larger of two comparable elements for ordered sets and maps with
+    f(x) ≤ f(y) whenever x ≤ y.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.table
+    scope: 'Each row, turning round included, is a natural transformation between Mathlib functors on the category named:
+      all sets, all groups, all commutative rings (every n), all vector spaces over any field K, all partially ordered sets
+      with the maps that respect the order. The reading of the squares in the last column is proved too; the larger of two
+      comparable elements is the one of the two that is above both.'
+- id: places
+  place: A natural rule for lists is a rule for places
+  claim: For n, m ≥ 0, the rules that make from each list of n elements of a set X a list of m elements of X, for all sets
+    X, natural for all maps, are exactly (x_1,…,x_n) ↦ (x_σ(1),…,x_σ(m)), one for each map σ from {1,…,m} to {1,…,n}. There
+    are n^m of them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.places
+    scope: For all n and m, a family of maps from lists of n elements of X to lists of m elements of X, for all sets X,
+      is natural if and only if it is the rule of a map σ of the places, and σ is unique; there are n^m such families. Lists
+      of length n are maps from n places to X, and all sets are all types of one universe.
+- id: composite
+  place: the pause on composing rules
+  claim: 'For functors F, G, H and natural α : F → G, β : G → H the composites β_X ∘ α_X are natural.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.composite
+    scope: For functors between any two categories, the composites of the arrows of two natural transformations form a natural
+      transformation. The remark that for lists the maps of the places are composed is proved as well.
+- id: no-choice
+  place: Why this is the right definition
+  claim: 'The rule that turns a list round if X has an even number of elements and leaves it otherwise is not natural: it
+    fails for the list (1, 2) and the inclusion of {1, 2} in {1, 2, 3}. For a finite-dimensional V with any basis B, sending
+    B to its dual basis and that to its dual basis gives the evaluation map V → V**.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.no_choice
+    scope: The rule that turns lists round exactly for the finite sets with an even number of elements is not natural, and
+      fails for the list (1, 2) and the inclusion of a set of two elements in one of three. For every basis of a finite-dimensional
+      space over any field, the map that sends the basis to the dual basis of its dual basis is evaluation; two bases of
+      the rationals give different maps to the dual space.
+- id: orders
+  place: As many, but not alike
+  claim: For a finite set X with n elements there are n! orders and n! permutations. Any two orders are renamings of each
+    other, and a permutation other than the identity is not a renaming of the identity. There is no natural transformation
+    from the permutations to the orders on the category of finite sets and bijections.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.orders
+    scope: For every finite set of n elements there are n! orders (lists of all elements without repetition) and n! permutations;
+      any two orders are renamings of each other, and a permutation other than the identity is not a renaming of the identity.
+      No family of maps from the permutations to the orders, one for each finite set, agrees with all bijections; this condition
+      is written out and not stated with a Mathlib functor.
+- id: choose-one
+  place: the problem
+  claim: There is no family of elements c_X, one for each non-empty set X, with f(c_X) = c_Y for all maps f between non-empty
+    sets.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/NaturalRules.lean
+    declaration: Arche.Drills.Claims.NaturalRules.choose_one
+    scope: No family that names an element of each non-empty set agrees with all maps between non-empty sets. The sets are
+      the types of one universe, and the condition is written out in elements.

@@ -1,0 +1,163 @@
+owner: dev.geo.triangle.feet.three-sticks
+piles:
+- name: feet
+  title: The triangle of the feet
+  show: 2
+  note: '*A side of the triangle times the distance from the opposite corner, divided by the diameter.*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/feet-of-centre
+    marks: {purpose: compute-the-feet, capability: apply, about: [geo.shapes.feet], needs: [], world: a triangle with a right angle, load: 1}
+    form: numbers
+    question: A triangle has the sides $|BC| = 6$, $|CA| = 8$, $|AB| = 10$, and $P$ is its circumcentre. Compute $|EF|$, $|FD|$ and $|DE|$ for the triangle
+      of its feet.
+    rows:
+    - $|EF|$
+    - $|FD|$
+    - $|DE|$
+    answer:
+    - 3
+    - 4
+    - 5
+    explanation: '$R = 5$, and $|PA| = |PB| = |PC| = 5$. So each side is multiplied by $\frac5{10}$. The feet are the middles of the sides. This is due
+      to the point and not to the triangle: the circumcentre has the distance $R$ from all three corners, so in every triangle all sides are halved. For
+      any other point the three factors are not all equal.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/impossible-distances
+    marks: {purpose: test-the-sticks, capability: recognise, about: [geo.shapes.feet], needs: [], world: distances from three corners, load: 1}
+    form: choice
+    question: A point has three distances from the corners of an equilateral triangle, whose size is not known. Which list is impossible?
+    options:
+    - $3, 4, 8$
+    - $3, 5, 8$
+    - $5, 5, 5$
+    - $0, 7, 7$
+    notes:
+    - ''
+    - This happens on the circumcircle, if the side is $7$.
+    - This is the centre.
+    - The point is a corner.
+    answer: 0
+    explanation: '$8 > 3 + 4$, so there is no such triangle of the feet, not even a flat one. The list $3, 5, 8$ looks impossible, too, since three sticks
+      of these lengths lie flat. But flat is allowed: then the three feet are on one line, and the point is on the circumcircle.'
+    lean:
+      status: open
+      scope: To be written.
+- name: flat
+  title: Flat or turned over?
+  show: 2
+  note: '*How far is the point from the circumcentre?*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/area-of-feet
+    marks: {purpose: compute-the-area, capability: apply, about: [geo.triangles.pedal], needs: [], world: a triangle and a point, load: 1}
+    form: numbers
+    question: A triangle has the area $40$ and the circumradius $10$. A point has the distance $6$ from the circumcentre. How large is the area of the triangle
+      of its feet?
+    rows:
+    - the area
+    answer:
+    - 6.4
+    explanation: $\frac{100 - 36}{400} \cdot 40 = 6.4$. The factor is $\frac{R^2 - |OP|^2}{4R^2}$ for a point inside the circumcircle. (Outside one takes the absolute
+      value.) For the circumcentre it is $\frac14$, as for the triangle
+      of the middles. Whoever forgets the $4$ gets $25.6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/as-large-as-centre
+    marks: {purpose: read-the-area, capability: recognise, about: [geo.triangles.pedal], needs: [], world: points outside, load: 2, belief: The triangle
+        of the feet is largest for the circumcentre.}
+    form: choice
+    question: For which points $P \ne O$ is the triangle of the feet as large as for the circumcentre $O$?
+    options:
+    - for those with $|OP| = \sqrt2\,R$
+    - for none, the circumcentre gives the largest one
+    - for those of the circumcircle
+    - for the three corners
+    notes:
+    - ''
+    - This is true only inside the circle.
+    - There the area is $0$.
+    - The corners are on the circumcircle.
+    answer: 0
+    explanation: $\bigl|R^2 - |OP|^2\bigr| = R^2$ holds for $|OP|^2 = 2R^2$ (and for $0$). There the triangle is turned over. Inside the circumcircle the
+      centre does give the largest one. But outside the area grows again without bound. In a formula with a bar for the absolute value one has to look at
+      both sides.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/fourth-corner
+    marks: {purpose: read-the-area, capability: apply, about: [geo.triangles.simson, geo.triangles.pedal], needs: [], world: four points, load: 1}
+    form: yesno
+    question: $ABCP$ is a rectangle. Are the three feet of $P$ on the side lines of the triangle $ABC$ on one line?
+    answer: true
+    explanation: The four corners of a rectangle lie on one circle, so $P$ is on the circumcircle of $ABC$. The feet on $AB$ and $BC$ are $A$ and $C$, and
+      the third one is on $AC$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/line-turns
+    marks: {purpose: follow-the-line-of-the-feet, capability: apply, about: [geo.triangles.simson], needs: [], world: a point on the circumcircle, load: 2,
+      belief: The line of the feet turns as fast as the point.}
+    form: choice
+    question: A point $p$ of the circumcircle walks on by $60^\circ$ against the clock. What does the line of its three feet do? (Remember that its direction
+      is given by any difference of two feet that is not $0$, since its quotient with its mirror image is $\frac{abc}p$.)
+    options:
+    - It turns by $30^\circ$ with the clock.
+    - It turns by $30^\circ$ against the clock.
+    - It turns by $60^\circ$ against the clock.
+    - It keeps its direction.
+    notes:
+    - ''
+    - The number $p$ stands in the denominator.
+    - The quotient of a number and its mirror image has twice the angle of the number.
+    - Only $abc$ stays as it is.
+    answer: 0
+    explanation: An arrow with the angle $\varphi$, divided by its mirror image, gives $e^{2i\varphi}$. So twice the angle of the line is the angle of $abc$
+      minus that of $p$. If the angle of $p$ grows by $60^\circ$, that of the line shrinks by $30^\circ$. When the point has gone around once, the line
+      has made half a turn, and so it is back.
+    lean:
+      status: open
+      scope: To be written.
+- name: shadow
+  title: Twice the sum
+  show: 2
+  note: '*Compare with the shadow.*'
+  items:
+  - id: dev.geo.triangle.feet.three-sticks/least-sum
+    marks: {purpose: use-the-inequality, capability: apply, about: [geo.triangles.erdos-mordell], needs: [], world: an equilateral triangle, load: 1}
+    form: numbers
+    question: In an equilateral triangle with the altitude $6$ the distances of an inner point from the three sides always have the sum $6$. What is the
+      least value of the sum of its distances from the corners?
+    rows:
+    - the least value
+    answer:
+    - 12
+    explanation: It is at least $2 \cdot 6$, and the centre has the distance $4$ from each corner. Each corner has the distance $4$ from the centre, two
+      thirds of the altitude, and so the bound $12$ is reached. A bound alone would not be a least value.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.feet.three-sticks/useless-truth
+    marks: {purpose: choose-the-inequality, capability: explain, about: [geo.triangles.erdos-mordell], needs: [], world: two inequalities, load: 2}
+    form: choice
+    question: Let $x, y, z$ be the distances of an inner point $P$ from the sides $a, b, c$. Both $a|PA| \ge by + cz$ and $a|PA| \ge cy + bz$ are true.
+      Divide by $a$, and add the two inequalities like it for $B$ and $C$. For which of the two does each of $x, y, z$ get a factor of at least $2$ in every
+      triangle?
+    options:
+    - Only for the second one. There the factor of $x$ is $\frac cb + \frac bc$, a number and its inverse.
+    - Only for the second one, because it is always sharper.
+    - For both. In the first one the factor of $x$ is $\frac ab + \frac ac$, and this is at least $2$, too.
+    - For none of them.
+    notes:
+    - ''
+    - Which one is sharper depends on $y$ and $z$.
+    - Try $a = 1$ and $b = c = 2$.
+    - What is the least value of $t + \frac1t$ for $t > 0$?
+    answer: 0
+    explanation: 'The first one gives $\frac ab + \frac ac$ as the factor of $x$, and for $a = 1$, $b = c = 2$ this is $1$. The second one is not sharper in general.
+      It only fits better: a number and its inverse have at least the sum $2$. To see which of two true inequalities helps, one has to look at the end of
+      the proof first.'
+    lean:
+      status: open
+      scope: To be written.

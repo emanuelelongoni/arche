@@ -24,7 +24,7 @@ explanation: |-
 
   In $C_4$: $1 + 1 = 2 \in N$ and $1 \notin N$, so the coset has order $2$; $1$ and $3$ have order $4$. In $Q_8$: $i^2 = -1 \in N$ and $i \notin N$, so the coset has order $2$; $i$ and $-i$ have order $4$. In $C_6$: the first three positive multiples of $1$ are $1, 2, 3$, and $3$ is the first in $N$, so the coset has order $3$; $1$ has order $6$ and $4$ has order $3$. In $D_4$: $r^2 \in N$ and $r \notin N$, so $\lbrace r, r^3 \rbrace$ has order $2$, while $r$ and $r^3$ have order $4$; and $s^2 = e$ with $s \notin N$, so $\lbrace s, r^2 s \rbrace$ has order $2$, and $s$ has order $2$.
 
-  In rows 1, 2 and 4 the coset contains no element of its own order, so by the statement $N$ has no complement in $G$. In rows 3 and 5 the coset passes the test, and that alone decides nothing. In row 3 there is a complement, $\lbrace 0, 2, 4 \rbrace$, which contains one element of each of the three cosets of $N$. In row 5 there is none, by row 4: the two rows have the same $G$ and $N$.
+  In rows 1, 2 and 4 the coset contains no element of its own order. A complement of $N$ would contain, in every coset, an element whose order is that of the coset. So $N$ has no complement in $G$. In rows 3 and 5 the coset passes the test, and that alone decides nothing. In row 3 there is a complement, $\lbrace 0, 2, 4 \rbrace$, which contains one element of each of the three cosets of $N$. In row 5 there is none, by row 4: the two rows have the same $G$ and $N$.
 lean:
   path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check02.lean
   declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check02.certificate

@@ -201,6 +201,7 @@ outer-six/when-automorphism-conjugation-by-permutation:
   cycles/when-two-permutations-conjugate: grp.permutations.automorphisms-preserving-point-stabilisers uses grp.permutations.conjugation-relabels, and 4 more
 outer-six/how-six-points-give-six:
   alternating/which-normal-subgroups-has-symmetric: grp.linear.s5-isomorphism-via-six-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 4 more
+  aut/where-other-symmetries-come-from: grp.permutations.aut-of-a6 uses grp.homs.automorphisms-permute-classes, and 1 more
   coset-actions/every-transitive-action: grp.linear.s6-outer-automorphism-moves-stabiliser uses grp.actions.coset-action, and 1 more
   cycles/how-permutation-cut-into-cycles: grp.permutations.outer-automorphism-of-s6 uses grp.permutations.order-from-cycle-type, and 1 more
   cycles/what-sign: grp.permutations.aut-of-a6 uses grp.permutations.alternating-group, and 2 more
@@ -288,6 +289,7 @@ trees/what-if-group-glued-itself:
   trees/what-product-over-common-subgroup: grp.trees.higman uses grp.trees.amalgam-normal-form
 trees/why-modular-group-free-product:
   homs/kernels: grp.free.psl2z-cyclic-factor-map-injective uses grp.homs.injective-iff-trivial-kernel, and 2 more
+  presentations/when-three-orders-leave-finite: grp.free.infinite-dihedral-as-free-product uses grp.free.infinite-dihedral-presentation, and 1 more
   quotient-group/cosets-form-a-group: grp.free.psl2z-cyclic-factor-map-injective uses grp.cosets.quotient-group, and 1 more
   trees/what-product-over-common-subgroup: grp.free.infinite-dihedral-as-free-product uses grp.free.free-product-normal-form, and 3 more
 shape/generators-matter:
@@ -298,6 +300,7 @@ shape/how-fast-can-group-grow:
 negative/why-all-triangles-thin:
   shape/generators-matter: grp.hyperbolic.invariant uses grp.geometric.finite-index
 negative/how-word-problem-solved-at:
+  finite-memory/what-numbers-of-words-know: grp.hyperbolic.rational-growth uses logic.automata.counting
 negative/what-single-elements:
   free/when-two-free-generators-appear: grp.hyperbolic.free-subgroups uses grp.free.ping-pong
   negative/how-word-problem-solved-at: grp.hyperbolic.free-subgroups uses grp.hyperbolic.cone-types
@@ -307,6 +310,7 @@ negative/what-at-infinity:
   hyperbolic/what-hyperbolic-plane-look-like: grp.hyperbolic.plane uses geo.hyperbolic.geodesics
 amenable/which-groups-allow-mean:
   amenable/how-can-ball-cut-into: grp.amenable.means uses grp.amenable.equidecomposable
+  compact/can-all-wishes-be-granted: grp.amenable.means uses comb.order.hall-infinite
   compact/why-products-compact-spaces-compact: grp.amenable.means uses top.compact.tychonoff
 amenable/can-group-amenable-without-being:
   amenable/which-groups-allow-mean: grp.amenable.intermediate uses grp.geometric.amenable-closure
@@ -391,6 +395,7 @@ compact-groups/waves-on-a-group:
   function-spaces/when-must-sequence-functions-have: top.haar.peter-weyl uses ana.contract.arzela-ascoli
   semisimple/what-schur-s-lemma-say: top.haar.circle uses ring.noncomm.schur, and 1 more
 compact-groups/ladder-of-su-two:
+  averages/how-does-a-bent-map-move-volume: top.haar.su-two uses ana.lebesgue.polar
   compact-groups/average-over-all: top.haar.su-two uses top.haar.mean
   compact-groups/waves-on-a-group: top.haar.su-two uses top.haar.orthogonality
   fourier-series/why-coefficients-determine-function: top.haar.su-two uses ana.fourier.unique
@@ -406,6 +411,7 @@ several/what-commuting-operators-share:
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.commuting uses lin.spectral.real-spectral
 several/how-large-can-commuting-family:
   adjoin/there-field-where-nothing-missing: lin.further.commuting-bound uses fld.galois.closure
+  canonical/can-larger-field-make-similar: lin.further.commuting-bound uses lin.rank.extension-field
   dual/what-subspace-become-among-measurements: lin.further.commuting-bound uses lin.further.annihilators
   several/what-commuting-operators-share: lin.further.commuting-bound uses lin.second.flag
 perturb/how-extremal-principle-find-eigenvalue:
@@ -413,24 +419,15 @@ perturb/how-extremal-principle-find-eigenvalue:
   spectral/which-complex-operators-have-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.spectral.real-spectral
 perturb/where-must-eigenvalues-lie:
+  cheapest-heap/what-prices-prove: lin.inequalities.hoffman-wielandt uses geo.convex.birkhoff
   determinant/what-without-division: lin.positive.dominant uses lin.pivot.unit
-  positive-matrices/when-chain-settle: lin.inequalities.hoffman-wielandt uses geo.convex.birkhoff
 witt/when-may-part-cancelled:
   quadratic/how-form-made-diagonal: lin.forms.cancellation uses lin.forms.diagonal, and 5 more
-symplectic/why-there-only-even-dimensions:
-  quadratic/how-form-made-diagonal: lin.forms.alternating uses lin.forms.orthogonal-split
-symplectic/what-symplectic-matrices-preserve:
-  canonical/which-numbers-name-operator: geo.mechanics.eigenvalues uses lin.operator.jordan
-  symplectic/why-there-only-even-dimensions: geo.mechanics.eigenvalues uses lin.forms.alternating
 form-symmetries/how-many-mirrors-symmetry-need:
   determinant/what-without-division: grp.linear.reflections-generate-orthogonal-groups uses grp.linear.determinant-laws
   dimension/what-equal-dimension-buy: grp.linear.reflections-generate-orthogonal-groups uses grp.linear.rank-nullity
   quadratic/how-form-made-diagonal: lin.forms.reflections-generate uses lin.forms.orthogonal-split
   witt/when-may-part-cancelled: lin.forms.reflections-generate uses lin.forms.reflections-move
-grassmann/what-product-vectors-remember:
-  determinant/why-there-only-one-alternating: lin.exterior.power uses lin.exterior.characterised
-grassmann/how-many-lines-meet-four:
-  grassmann/what-product-vectors-remember: geo.classical-varieties.four-lines uses geo.varieties.grassmannian
 tensor-symmetry/what-permutations-factors-see:
   characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
   complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
@@ -446,25 +443,22 @@ inequalities/what-best-value-linear-function:
   measure/what-determinant-volume: ana.optimisation.ellipsoid uses ana.lebesgue.linear
 inequalities/how-often-best-value-certified:
   inequalities/what-certifies-there-none: comb.cooperation.core uses geo.convex.infeasible, and 2 more
-positive-matrices/why-there-one-dominant-direction:
-  canonical/how-factors-polynomial-split-space: lin.positive.perron-dominant uses lin.operator.primary
-  loops-first/what-can-turning-number-prove: top.loops.perron uses top.loops.brouwer
-positive-matrices/what-becomes-this-when-plus:
-  matching-c/what-prevents-matching: geo.tropical.determinant uses comb.order.hall
 integral/what-integral-element:
+  local/how-far-does-a-point-see: ring.comm.integral uses ring.comm.determinant-trick
 integral/which-primes-lie-over-given:
   choice/how-many-forms-choice-appear: ring.dimension.going-down uses grp.order.zorn-for-set-families
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
   integral/what-integral-element: ring.dimension.going-down uses ring.comm.integral-closure
+  local/how-far-does-a-point-see: ring.dimension.going-down uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.going-up uses ring.comm.fraction-ideals
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
 nullstellensatz/why-maximal-ideals-points:
   integral/what-integral-element: ring.comm.normalisation uses ring.comm.integral-closure, and 1 more
-nullstellensatz/how-equations-points-mirror-each:
-  nullstellensatz/what-points-say-about-polynomials: geo.varieties.correspondence uses geo.vanish.strong, and 1 more
+nullstellensatz/what-points-say-about-polynomials:
   nullstellensatz/why-maximal-ideals-points: geo.varieties.correspondence uses ring.comm.weak-nullstellensatz
 dimension-ring/what-one-equation:
   integral/which-primes-lie-over-given: ring.comm.dimension uses ring.comm.going-up, and 1 more
@@ -475,11 +469,13 @@ dimension-ring/what-growth-graded-ring-measure:
   dimension-ring/what-one-equation: ring.dimension.hilbert uses ring.comm.dimension
   groebner/what-division-by-several-polynomials: ring.groebner.hilbert-function uses ring.groebner.dickson
   noetherian/how-chain-conditions-pass-between: ring.dimension.hilbert uses ring.comm.noetherian-modules
+  noetherian/one-partner-for-all: ring.dimension.hilbert uses ring.comm.avoidance
   noetherian/why-one-more-variable-no: ring.dimension.hilbert uses ring.chains.hilbert
 dimension-ring/how-can-algebra-tell-point:
   dimension-ring/what-kahler-s-differential-measure: ring.differentials.jacobian uses ring.differentials.etale, and 1 more
   dimension-ring/what-one-equation: ring.differentials.regular uses ring.dimension.height, and 2 more
   local/when-generators-at-one-point: ring.differentials.regular uses ring.comm.nakayama, and 1 more
+  noetherian/one-partner-for-all: ring.dimension.regular uses ring.comm.avoidance
   nullstellensatz/why-maximal-ideals-points: ring.differentials.jacobian uses ring.comm.zariski, and 1 more
   separable/when-one-element-enough-generate: ring.differentials.jacobian uses fld.galois.primitive
 dimension-ring/what-kahler-s-differential-measure:
@@ -501,14 +497,18 @@ completion/fractional-exponents-enough:
   completion/when-factorisation-lift: ring.completion.puiseux uses ring.completion.hensel
 completion/what-complete-ring-contain:
   completion/when-factorisation-lift: ring.completion.coefficient-field uses ring.completion.hensel
+  separable/how-often-repeated: ring.completion.coefficient-field uses ring.multiple.characteristic-zero
 depth/what-regular-sequence:
   dimension-ring/what-one-equation: ring.depth.cohen-macaulay uses ring.dimension.height
+  extensions-modules/when-does-tower-stop-growing: ring.depth.depth uses mod.homological.lifting
   homology/how-holes-computed-from-two: ring.depth.koszul uses mod.exact.long
   local/when-generators-at-one-point: ring.depth.cohen-macaulay uses ring.comm.nakayama, and 2 more
   noetherian/how-chain-conditions-pass-between: ring.depth.permute uses ring.comm.noetherian-modules
+  noetherian/one-partner-for-all: ring.depth.cohen-macaulay uses ring.depth.associated, and 1 more
 depth/what-resolution-say-about-ring:
   depth/what-regular-sequence: ring.depth.auslander-buchsbaum uses ring.depth.depth, and 2 more
   dimension-ring/how-can-algebra-tell-point: ring.depth.serre uses ring.dimension.regular, and 1 more
+  extensions-modules/when-does-tower-stop-growing: ring.depth.auslander-buchsbaum uses mod.homological.long, and 1 more
   local/when-generators-at-one-point: ring.depth.minimal uses ring.comm.nakayama, and 1 more
   syzygies/how-long-must-resolution: ring.depth.minimal uses mod.homological.dimension, and 2 more
 depth/when-ring-have-duality-with:
@@ -516,12 +516,15 @@ depth/when-ring-have-duality-with:
   completion/what-completion: ring.primary.matlis uses ring.comm.artin-rees
   exact/what-chasing-diagram-really-prove: ring.primary.matlis uses mod.exact.five
   exact/what-exact-sequence-say: ring.depth.gorenstein uses mod.exact.hom
+  exact/when-can-every-map-be-extended: ring.depth.gorenstein uses mod.exact.baer, and 1 more
   local/when-generators-at-one-point: ring.primary.matlis uses ring.comm.nakayama
   noetherian/how-chain-conditions-pass-between: ring.primary.matlis uses ring.comm.noetherian-modules
+  noetherian/one-partner-for-all: ring.depth.gorenstein uses ring.depth.associated
 dedekind/which-rings-have-this-property:
   completion/what-completion: ring.comm.valuation uses ring.comm.krull-intersection
   ideal-points/what-is-seen-near-a-point: ring.comm.dedekind uses ring.comm.local-zero
   integral/what-integral-element: ring.comm.valuation uses ring.comm.ufd-closed
+  local/how-far-does-a-point-see: ring.comm.valuation uses ring.comm.determinant-trick
   local/which-properties-can-checked-at: ring.comm.dedekind uses ring.comm.fraction-ideals
 dedekind/what-modules-over-such-ring:
   dedekind/which-rings-have-this-property: ring.valuations.steinitz uses ring.valuations.dedekind, and 1 more
@@ -529,6 +532,7 @@ dedekind/how-primes-split-larger-ring:
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.extension uses ring.valuations.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   separable/when-one-element-enough-generate: ring.valuations.galois uses fld.galois.primitive
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product, and 1 more
   symmetric-extension/seen-from-itself: ring.valuations.extension uses fld.galois.independence
@@ -549,6 +553,7 @@ k0/when-vector-bundle-module:
 k0/what-measures-failure-to-be-free:
   dedekind/which-rings-have-this-property: ring.projective.dedekind uses ring.valuations.dedekind
   k0/which-projective-modules-not-free: ring.projective.dedekind uses mod.exact.projective, and 1 more
+  pid-modules/which-rings-keep-bases: ring.projective.polynomial-rings uses mod.pid.torsion-free
 groebner/when-set-generators-good-enough:
   groebner/what-division-by-several-polynomials: ring.groebner.algorithm uses ring.groebner.basis, and 2 more
 groebner/how-unknowns-eliminated:
@@ -556,6 +561,7 @@ groebner/how-unknowns-eliminated:
 invariants/why-there-finitely-many-generators:
   noetherian/why-one-more-variable-no: ring.invariants.hilbert uses ring.chains.hilbert
 invariants/how-invariants-counted:
+  characters/what-one-trace-knows: ring.invariants.molien uses grp.extensions.fixed-space-dimension
   dimension-ring/what-one-equation: ring.invariants.chevalley uses ring.comm.dimension
   invariant/when-there-basis-eigenvectors: ring.invariants.chevalley uses lin.operator.finite-order, and 1 more
   invariants/why-there-finitely-many-generators: ring.invariants.chevalley uses ring.invariants.hilbert
@@ -564,8 +570,11 @@ invariants/what-invariants-solids-matrices:
   invariants/which-polynomials-survive-every-permutation: ring.invariants.matrices uses fld.symm.cancel-one-term
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
+  adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
 semisimple/what-schur-s-lemma-say:
   choice/how-many-forms-choice-appear: ring.noncomm.semisimple uses grp.order.zorn
+semisimple/which-matrices-generate-everything:
+  semisimple/what-schur-s-lemma-say: ring.noncomm.density uses ring.noncomm.schur, and 1 more
 semisimple/when-group-algebra-fall-apart:
   hopf-algebras/what-antipode: ring.hopf.maschke uses ring.hopf.antipode
   hopf-algebras/what-integrals-average: ring.hopf.maschke uses ring.hopf.integral
@@ -613,6 +622,7 @@ transcendence/what-all-algebraically-closed-fields:
   choice/how-many-forms-choice-appear: fld.transcendental.closed-extension uses grp.order.zorn, and 1 more
   compactness/how-large-can-models: logic.models.closed-fields uses logic.models.vaught
   compactness/how-ultraproduct-prove-again: logic.models.closed-fields uses logic.models.compactness
+  sizes/are-two-copies-more-than-one: fld.transcendental.complex-automorphisms uses set.size.square, and 2 more
   sizes/how-two-injections-turned-into: fld.transcendental.complex-automorphisms uses set.size.schroeder-bernstein, and 1 more
   sizes/what-always-larger: fld.transcendental.steinitz uses set.size.algebraic
   transcendence/what-algebraic-independence: fld.transcendental.steinitz uses fld.transcendental.basis
@@ -620,6 +630,7 @@ transcendence/every-field-between-k-kt:
   polynomials/what-content-polynomial-carry: fld.transcendental.function-degree uses ring.content.descend, and 1 more
   seen-from-below/a-space-with-a-product: fld.transcendental.lueroth uses fld.tower.degree
 transcendence/what-derivations-see:
+  adjoin/what-all-roots-cost: fld.transcendental.derivations uses fld.choices.count
   places-for-a-field/how-many-places: fld.transcendental.derivations uses fld.choices.split
   seen-from-below/a-space-with-a-product: fld.transcendental.derivations uses fld.tower.degree
   transcendence/what-algebraic-independence: fld.transcendental.derivations uses fld.transcendental.basis
@@ -636,6 +647,7 @@ ordered/what-special-about-real-numbers:
   real-algebra/which-statements-about-real-numbers: logic.real.closure uses logic.real.sturm
   separable/when-one-element-enough-generate: logic.real.closure uses fld.galois.primitive
 ordered/when-function-never-negative-sum:
+  adjoin/one-square-root-for-all: ring.roots.sum-squares uses ana.complex.fundamental-algebra
   choice/how-many-forms-choice-appear: logic.real.positivstellensatz uses grp.order.zorn
   definable/what-can-defined-with-addition: logic.real.positivstellensatz uses logic.real.transfer, and 1 more
   ordered/what-prevents-order: logic.real.seventeen uses logic.real.orders
@@ -654,8 +666,10 @@ descent/what-form-object-look-like:
 descent/which-rings-are-finite-sets:
   tensors/how-many-products-tensor-need: fld.symmetry.base-change uses lin.multilinear.tensor-basis, and 1 more
 resolutions/why-may-one-choose-any:
+  local/free-near-every-point: mod.exact.schanuel uses mod.exact.projective, and 1 more
   ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
 resolutions/what-length-measure:
+  extensions-modules/when-does-tower-stop-growing: mod.homological.dimension uses mod.homological.long
   syzygies/how-long-must-resolution: mod.homological.polynomial uses mod.homological.koszul
 complexes/what-cone-compare:
   quotient-group/cosets-form-a-group: mod.cone.detect uses grp.cosets.quotient-group, and 4 more
@@ -664,6 +678,8 @@ complexes/how-total-complex-read-by:
   homs/kernels: mod.columns.match uses grp.homs.kernel-image-subgroups, and 2 more
   quotient-group/cosets-form-a-group: mod.columns.match uses grp.cosets.quotient-group, and 3 more
 complexes/what-remains-when-only-homology-counts:
+  extensions-modules/when-does-tower-stop-growing: mod.homological.acyclic uses mod.homological.lifting
+  factorise/how-chase-without-choosing: cat.derived.triangles uses cat.abelian.elements, and 1 more
   factorise/there-enough-objects-catch-every: mod.homological.acyclic uses cat.abelian.injectives
   homology/how-holes-computed-from-two: mod.homological.acyclic uses mod.exact.long
   local/which-properties-can-checked-at: mod.homological.acyclic uses mod.exact.flat
@@ -677,6 +693,7 @@ gabriel/what-cloud-points-look-like:
   gabriel/what-representations-line: ring.quivers.barcode uses ring.quivers.interval, and 1 more
   homology/why-has-boundary-no-boundary: ring.quivers.barcode uses top.simplicial.boundary
 krull-schmidt/why-local-endomorphism-rings-enough:
+  factorise/how-chase-without-choosing: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.exactness, and 1 more
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
@@ -686,6 +703,7 @@ lie-solvable/how-semisimplicity-tested:
   lie-solvable/what-nilpotent-operators-share: ring.lie.cartan uses ring.lie.engel
 sl2/where-appear-without-being-invited:
   annihilate/what-powers-nilpotent-matrix-show: ring.lie-structure.jacobson-morozov uses lin.charpoly.nilpotent-traces
+  averages/how-does-a-bent-map-move-volume: top.haar.su-two uses ana.lebesgue.polar
   compact-groups/average-over-all: top.haar.su-two uses top.haar.mean
   compact-groups/waves-on-a-group: top.haar.su-two uses top.haar.orthogonality
   fourier-series/why-coefficients-determine-function: top.haar.su-two uses ana.fourier.unique
@@ -711,6 +729,7 @@ weights/what-happens-for-three-by:
   lie-solvable/how-semisimplicity-tested: ring.lie-representations.highest uses ring.lie-representations.weyl
   lie-solvable/what-nilpotent-operators-share: ring.lie-representations.highest uses ring.lie.engel
   polynomial-groups/fixed-flag: ring.lie-representations.highest uses ring.lie.lie
+  reflections/one-room: ring.lie-structure.highest-weight uses grp.root-systems.weyl-group, and 1 more
   reflections/which-mirrors-can-meet: ring.lie-structure.weyl-character uses grp.root-systems.simple
   sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 2 more
   sl2/where-appear-without-being-invited: ring.lie-structure.weyl-character uses ring.lie-representations.casimir
@@ -744,6 +763,7 @@ deform-product/first-step:
 loops-of-symmetry/central-term:
   lie-solvable/how-semisimplicity-tested: ring.lie.semisimple uses ring.lie.cartan
 monads/what-algebra-for-monad:
+  free-forget/choices-fit: cat.adjunction.monad uses cat.adjunction.four-forms, and 1 more
 monads/how-one-recognise-category-algebras:
   opens/what-replaces-sequences-when-sequences: cat.monads.compact uses top.compact.ultrafilter
 monads/what-algebra-monad-have-with:
@@ -752,8 +772,10 @@ monads/what-algebra-monad-have-with:
 yoneda-density/what-presheaves-for:
   arrows-first/why-knowing-all-maps-out: cat.adjunction.density uses cat.yoneda.core, and 1 more
   best-solution/one-object-answers: cat.yoneda.restricted uses cat.yoneda.hom
+  free-forget/choices-fit: cat.adjunction.cocompletion uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.cocompletion uses cat.adjunction.limits
 yoneda-density/what-best-way-extend-functor:
+  free-forget/choices-fit: cat.adjunction.kan-adjoint uses cat.adjunction.four-forms
   free-forget/what-right-adjoint-preserve: cat.adjunction.kan-adjoint uses cat.adjunction.limits
   induction/what-adjoint-restriction: grp.chars.frobenius uses grp.chars.induced-formula
 functions-objects/what-take-name-function:
@@ -773,6 +795,7 @@ toposes/what-classifies-parts:
   through-maps/what-can-cancelled: cat.classifiers.groups uses cat.cancel.monic-groups, and 1 more
   uniqueness/what-end-category: cat.classifiers.graphs uses cat.ends-examples.graph, and 3 more
 toposes/what-power-object:
+  matching/what-survives-pulling-back: cat.power-objects.from-classifier uses cat.pullback-laws.monic, and 2 more
   uniqueness/why-products-unique-what-sense: cat.power-objects.give-exponentials uses cat.families.regroup, and 3 more
 numbers-cat/what-natural-numbers-object:
   through-maps/what-can-cancelled: cat.numbers.induction uses cat.cancel.iso-criteria, and 1 more
@@ -806,6 +829,7 @@ definable/which-properties-finite-graphs-have:
   compactness/how-large-can-models: logic.models.zero-one uses logic.models.vaught
   compactness/how-ultraproduct-prove-again: logic.models.zero-one uses logic.models.compactness
   limit-integral/how-close-almost-everywhere-everywhere: logic.models.random-graph uses ana.measure.borel-cantelli
+  truth/when-axioms-decide-everything: logic.models.random-graph uses logic.models.dense-orders
 definable/what-can-theory-define-without:
   compactness/how-ultraproduct-prove-again: logic.proof-theory.beth uses logic.models.compactness
   cut/can-every-detour-removed: logic.proof-theory.interpolation uses logic.proof-theory.calculus
@@ -831,26 +855,35 @@ modal/what-box-say-space:
 nonstandard/how-one-calculate-with-them:
   compactness/how-ultraproduct-prove-again: logic.nonstandard.hyperreals uses logic.models.los
 nonstandard/how-counting-give-measure:
+  measure/how-few-sets-decide-a-measure: logic.nonstandard.loeb uses ana.measure.generator
   measure/what-length-for-complicated-set: logic.nonstandard.loeb uses ana.lebesgue.caratheodory
   nonstandard/how-one-calculate-with-them: logic.nonstandard.loeb uses logic.nonstandard.internal, and 1 more
 cut/can-every-detour-removed:
   compactness/how-ultraproduct-prove-again: logic.proof-theory.herbrand uses logic.models.compactness
 proofs-programs/when-must-computation-end:
+  one-argument/how-fast-can-function-grow: logic.lambda.system-t uses logic.diagonal.ackermann
   proofs-programs/what-term-compute: logic.lambda.normalisation uses logic.lambda.church-rosser, and 1 more
 degrees/there-problems-not-help-each:
   degrees/what-oracle-add: logic.degrees.incomparable uses logic.degrees.jump, and 1 more
+  no-procedure/can-gaps-be-filled: logic.degrees.trees uses logic.diagonal.inseparable
+  no-procedure/what-waiting-confirms: logic.diagonal.simple-set uses logic.diagonal.listable
   ramsey/what-happens-infinite-sets: logic.degrees.trees uses comb.ramsey.konig
 degrees/what-makes-single-sequence-random:
   degrees/there-problems-not-help-each: logic.degrees.randomness uses logic.degrees.trees
   no-procedure/what-universal-machine: logic.diagonal.complexity-facts uses logic.diagonal.universal
 undecidable-math/which-sets-equations-describe:
+  continued/what-end-of-period-solves: logic.diagonal.exponential-diophantine uses nt.approx.pell-all
+  no-procedure/what-waiting-confirms: logic.diagonal.mrdp uses logic.diagonal.halting-listable, and 1 more
   one-argument/what-program-not-know-about: logic.diagonal.mrdp uses logic.diagonal.halting
   primes-first/what-binomial-coefficient-know-about: logic.diagonal.mrdp uses nt.modular.lucas
 undecidable-math/what-words-hide:
+  no-procedure/what-waiting-confirms: logic.diagonal.rewriting uses logic.diagonal.halting-listable
   undecidable-math/which-sets-equations-describe: logic.diagonal.rewriting uses logic.diagonal.register-machine
 real-sets/how-borel-sets-made:
+  ordinals/how-long-can-lines-get: logic.games.hierarchy uses logic.sets.omega-one
 real-sets/they-have-size-one-hopes:
   sizes/how-two-injections-turned-into: logic.games.analytic-size uses set.size.schroeder-bernstein
+  sizes/which-sets-are-as-large-as-line: logic.games.analytic-size uses set.size.continuum
 real-sets/what-infinite-games-decide:
   choice/how-many-forms-choice-appear: logic.games.banach-mazur uses grp.order.zorn-for-set-families
 forcing/what-dense-sets-ask-filter:
@@ -864,10 +897,13 @@ forcing/how-condition-decide-formula:
   forcing/what-dense-sets-ask-filter: logic.forcing.cohen uses logic.forcing.dense, and 2 more
 forcing/which-universe-is-smallest:
   compactness/how-large-can-models: logic.sets.constructible-gch uses logic.models.lowenheim-skolem
+  sizes/are-two-copies-more-than-one: logic.sets.constructible-gch uses set.size.square
 recognise/what-cantor-space:
   compact/what-compactness-mean-for-distance: top.characterisations.cantor uses top.compact.countable-product, and 2 more
 recognise/what-interval-line-rationals:
   recognise/what-cantor-space: top.characterisations.rationals uses top.characterisations.cantor
+  sizes/which-sets-are-as-large-as-line: top.characterisations.rationals uses set.size.continuum
+  truth/when-axioms-decide-everything: top.characterisations.line uses logic.models.dense-orders
 recognise/how-strange-can-continuum:
   connected/what-pieces-space: top.metrisation.hahn-mazurkiewicz uses top.windows.criterion, and 1 more
 dimension-top/why-cube-not-square:
@@ -904,23 +940,27 @@ euler/why-count-not-depend-on:
   orders-first/what-mobius-function-order: top.simplicial.hall uses comb.order.mobius
   polytopes/what-face: geo.polytopes.euler uses geo.polytopes.faces
 euler/when-must-map-have-fixed:
-  banach/there-enough-continuous-linear-measurements: top.simplicial.brouwer uses ana.measure.projection
   euler/why-count-not-depend-on: top.simplicial.lefschetz uses top.simplicial.euler
   helly/what-few-points-decide: top.degree.kakutani uses geo.convex.caratheodory
   homology/what-follows-from-bare-fact: top.simplicial.brouwer uses top.simplicial.sperner
+  spectral/what-remains-when-dimension-infinite: top.simplicial.brouwer uses ana.measure.projection
 cohomology/what-can-multiplied:
   coverings/what-can-lifted: top.cohomology.circle uses top.coverings.homotopy-lifting
+  homology/does-finer-net-find-more: top.cohomology.cup uses top.cohomology.carriers
   homology/how-holes-computed-from-two: top.cohomology.torus uses top.simplicial.mayer-vietoris
+  homology/which-loops-go-round-a-hole: top.cohomology.torus uses top.simplicial.torus
   homology/why-has-boundary-no-boundary: top.cohomology.torus uses top.simplicial.cone
   pid-modules/which-matrices-equivalent-over-integers: top.cohomology.universal uses mod.pid.smith
 cohomology/why-closed-manifold-look-same:
   cohomology/what-can-multiplied: top.cohomology.duality uses top.cohomology.cup, and 1 more
   exact/what-chasing-diagram-really-prove: top.cohomology.duality-all-dimensions uses mod.exact.five
+  homology/does-finer-net-find-more: top.cohomology.duality uses top.cohomology.subdivision, and 1 more
   homology/why-count-ignores-triangles: top.cohomology.duality-all-dimensions uses top.singular.excision
   homology/why-has-boundary-no-boundary: top.cohomology.alexander uses top.simplicial.cone, and 2 more
   jordan-holder/how-same-argument-used-for: top.cohomology.duality-all-dimensions uses mod.exact.euler
   symplectic/why-there-only-even-dimensions: top.cohomology.duality uses lin.forms.alternating
 degree/how-often-map-cover-sphere:
+  averages/how-does-a-bent-map-move-volume: top.degree.degree uses ana.lebesgue.change-of-variables, and 1 more
   implicit/what-invertible-derivative-give: top.degree.degree uses ana.contract.inverse-function, and 1 more
   manifolds/what-charts-for: geo.manifolds.degree-two uses geo.manifolds.one-manifolds, and 1 more
   morse/what-pass-look-like: top.degree.degree uses top.morse.sard, and 1 more
@@ -929,12 +969,15 @@ degree/what-zeros-vector-field-add:
   implicit/what-invertible-derivative-give: top.intersections.index uses ana.contract.inverse-function
   inside-surface/how-bending-measured: top.intersections.gauss-map uses geo.surfaces.curvature
 degree/when-two-curves-linked:
+  averages/how-does-a-bent-map-move-volume: top.intersections.mod-two uses ana.lebesgue.change-of-variables
   degree/how-often-map-cover-sphere: top.intersections.linking uses top.intersections.sphere-count
   implicit/what-invertible-derivative-give: top.intersections.linking uses ana.contract.inverse-function, and 1 more
 fixed-hex/what-can-shared-without-envy:
   homology/what-follows-from-bare-fact: top.simplicial.fair-division uses top.simplicial.sperner, and 1 more
 surfaces/how-one-tell-two-surfaces:
   coverings/how-coverings-match-subgroups: top.surfaces.coverings uses top.coverings.classification
+  coverings/what-graph-unfolds-to: top.surfaces.classification uses top.coverings.graph-free
+  coverings/what-loop-does-to-sheets: top.surfaces.coverings uses top.coverings.fibre-action
   euler/why-count-not-depend-on: top.surfaces.few-vertices uses comb.graphs.genus, and 1 more
   surfaces/how-surface-cut-open-sewn: top.surfaces.coverings uses top.surfaces.normal-form
   van-kampen/what-group-union: top.surfaces.classification uses top.surfaces.van-kampen
@@ -945,6 +988,7 @@ morse/what-pass-look-like:
   spectral/why-has-symmetric-matrix-orthonormal: top.morse.lemma uses lin.spectral.real-spectral
 morse/how-many-critical-points-must:
   euler/why-count-not-depend-on: top.morse.inequalities uses top.simplicial.euler
+  homology/which-loops-go-round-a-hole: top.morse.inequalities uses top.simplicial.collapse, and 1 more
 morse/what-happens-when-height-passed:
   fibrations/what-homotopy-groups-know: top.morse.handle uses top.cells.homology
   functions-enough/how-local-functions-added-up: top.morse.handle uses geo.manifolds.partition
@@ -956,9 +1000,11 @@ manifolds/how-vector-field-move-points:
 manifolds/what-true-almost-every-value:
   manifolds/what-charts-for: geo.manifolds.ehresmann uses geo.manifolds.local-form, and 3 more
 manifolds/what-can-be-integrated:
+  averages/how-does-a-bent-map-move-volume: geo.manifolds.stokes uses ana.lebesgue.change-of-variables
   manifolds/what-charts-for: geo.manifolds.forms uses geo.manifolds.partition, and 1 more
 bundles/what-clutching-map-glue:
   bundles/where-all-bundles-come-from: top.bundles.homotopy uses top.bundles.complement, and 1 more
+  compact/when-limit-solvable: top.bundles.homotopy uses top.compact.closed-projection
   continuity/why-no-value-skipped: top.bundles.homotopy uses ana.cont.intermediate
   degree/how-often-map-cover-sphere: top.bundles.tangent uses top.degree.hairy-ball
 bundles/how-twist-measured:
@@ -1001,6 +1047,7 @@ suspend-for-ever/stable-groups:
   fibrations/what-homotopy-groups-know: top.cells.hurewicz uses top.cells.whitehead
   homology/why-count-ignores-triangles: top.cells.hurewicz uses top.singular.homotopy
 suspend-for-ever/operations:
+  homology/does-finer-net-find-more: top.cohomology.cup uses top.cohomology.carriers
 inside-surface/how-bending-measured:
   spectral/why-has-symmetric-matrix-orthonormal: geo.surfaces.curvature uses lin.spectral.real-spectral
 inside-surface/what-not-change-when-surface:
@@ -1011,6 +1058,7 @@ inside-surface/what-straight-path-when-shortest:
   riemannian/what-carrying-direction-round-loop: geo.riemannian.exponential uses geo.riemannian.parallel, and 1 more
 inside-surface/what-total-curvature-know:
   degree/how-often-map-cover-sphere: top.intersections.gauss-map uses top.intersections.sphere-count
+  flux/what-loop-surrounds: geo.surfaces.gauss-bonnet uses ana.forms.green
   inside-surface/how-bending-measured: geo.surfaces.gauss-bonnet uses geo.surfaces.curvature, and 1 more
 riemannian/what-carrying-direction-round-loop:
   contraction/when-law-change-fix-future: geo.riemannian.parallel uses ana.contract.gronwall
@@ -1024,6 +1072,7 @@ riemannian/what-neighbouring-geodesics:
   riemannian/when-can-every-two-points: geo.riemannian.second-variation uses geo.riemannian.exponential
 riemannian/what-curvature-say-about-whole:
   coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.unique-lift, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemannian.bonnet-myers uses top.coverings.fibre-action, and 1 more
   riemannian/what-carrying-direction-round-loop: geo.riemannian.bonnet-myers uses geo.riemannian.parallel, and 1 more
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
@@ -1033,7 +1082,9 @@ riemannian/what-can-heard-shape:
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
   fourier-transform/how-function-recovered-from-transform: geo.drums.weyl uses ana.transform.plancherel
 hyperbolic/what-hyperbolic-plane-look-like:
+  circles/four-points: geo.hyperbolic.geodesics uses geo.projective.mobius-circles
 hyperbolic/what-angles-determine:
+  averages/how-does-a-bent-map-move-volume: geo.hyperbolic.area uses ana.lebesgue.change-of-variables
   hyperbolic/what-hyperbolic-plane-look-like: geo.hyperbolic.angles uses geo.hyperbolic.geodesics, and 2 more
   hyperbolic/what-motions: geo.hyperbolic.modular uses geo.lattice.half-plane
 hyperbolic/what-motions:
@@ -1056,6 +1107,7 @@ lattice-points/why-convex-body-bound-class:
   lattice-points/what-volume-force: geo.lattice.linear-forms uses geo.lattice.minkowski-compact, and 4 more
   whole-numbers/when-factors-are-ideals: nt.ideals.class-finite uses nt.ideals.factorisation, and 1 more
 cut-and-paste/equal-area-enough:
+  polytopes/corners-or-walls: geo.rigidity.bolyai-gerwien uses geo.polytopes.two-descriptions
 cut-and-paste/when-frame-stand-still:
   polynomials/which-values-determine-polynomial: geo.rigidity.laman uses ring.poly.grid
   rank/how-rank-seen-without-choosing: geo.rigidity.laman uses lin.rank.minors
@@ -1063,15 +1115,19 @@ cut-and-paste/when-frame-stand-still:
 cut-and-paste/can-closed-surface-move:
   cut-and-paste/when-frame-stand-still: geo.rigidity.convex uses geo.rigidity.maxwell
   euler/why-count-not-depend-on: geo.cauchy.rigidity uses geo.polytopes.euler, and 1 more
+  implicit/when-equation-solvable: geo.rigidity.convex uses ana.contract.implicit-function
   polytopes/what-face: geo.cauchy.rigidity uses geo.polytopes.balinski, and 1 more
 isoperimetric/why-circle:
+  averages/how-does-a-bent-map-move-volume: geo.integral.isoperimetric uses ana.lebesgue.polar
   fourier-series/what-smoothness-coefficients: ana.fourier.isoperimetric uses ana.fourier.smooth, and 1 more
   fourier-series/why-coefficients-determine-function: ana.fourier.isoperimetric uses ana.fourier.parseval, and 1 more
   isoperimetric/what-needles-know-about-length: geo.integral.isoperimetric uses geo.integral.perimeter
 isoperimetric/why-ball:
   limit-integral/may-one-integrate-either-order: geo.discrete.prekopa uses ana.measure.fubini, and 1 more
 isoperimetric/what-needles-know-about-length:
+  averages/how-does-a-bent-map-move-volume: geo.integral.cauchy-surface uses ana.lebesgue.polar, and 1 more
   limit-integral/may-one-integrate-either-order: geo.integral.crofton uses ana.measure.fubini, and 3 more
+  limit-integral/what-if-one-cuts-the-values: geo.integral.crofton uses ana.measure.monotone, and 1 more
 high-dim/what-slices-sections-look-like:
   continuation/what-gamma-function: geo.convex-bodies.difference uses ana.gamma.beta
   helly/when-can-wall-put-between: geo.convex-bodies.polar uses geo.convex.separation
@@ -1079,7 +1135,9 @@ high-dim/what-slices-sections-look-like:
   isoperimetric/why-ball: geo.convex-bodies.difference uses geo.discrete.prekopa, and 1 more
   limit-integral/may-one-integrate-either-order: geo.convex-bodies.difference uses ana.measure.fubini
 packing/how-packing-bounded-from-above:
+  averages/how-does-a-bent-map-move-volume: geo.packing.positive-polynomials uses ana.lebesgue.polar
   compact-groups/average-over-all: geo.packing.positive-polynomials uses top.haar.mean
+  flux/what-closed-surface-counts: geo.packing.positive-polynomials uses ana.forms.divergence
   orthogonal-polys/how-orthogonality-make-recursion: geo.packing.positive-polynomials uses ana.approx.orthogonal
   packing/which-lattices-best: geo.packing.delsarte uses nt.modforms.e8
 varieties-dict/what-variety:
@@ -1110,10 +1168,12 @@ cubic-group/which-curves-can-drawn-by:
   transcendence/every-field-between-k-kt: fld.transcendental.lueroth uses fld.transcendental.function-degree
 riemann-surfaces/what-one-complex-coordinate-force:
   holomorphic/how-rigid-such-function: geo.riemann-surfaces.degree uses ana.complex.identity
+  implicit/when-equation-solvable: geo.riemann-surfaces.algebraic uses ana.contract.implicit-function
   polynomials/why-unique-factorisation-pass-polynomials: geo.riemann-surfaces.algebraic uses ring.content.criterion
   residues/what-happens-near-hole: geo.riemann-surfaces.algebraic uses ana.complex.removable, and 1 more
 riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action, and 3 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
 riemann-surfaces/what-corrects-count:
   harmonic-forms/complex-splits: geo.riemann-roch.principal-parts uses geo.riemann-roch.dbar
@@ -1140,9 +1200,11 @@ schemes/what-replaces-hausdorff-compact:
   schemes/what-scheme-known-by: geo.schemes.separated uses geo.schemes.fibre-product
   split-ring/many-ideals: geo.schemes.finite uses ring.crt.family
 schemes/what-operatornamespecmathbbz-know-about-primes:
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion
   dedekind/what-modules-over-such-ring: ring.valuations.extension uses ring.valuations.two-generators
   dedekind/which-rings-have-this-property: ring.valuations.dedekind uses ring.comm.dedekind
   integral/which-primes-lie-over-given: ring.valuations.extension uses ring.comm.going-up
+  pid-modules/which-rings-keep-bases: ring.valuations.extension uses mod.pid.torsion-free
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.riemann-hurwitz uses geo.riemann-surfaces.canonical
   split-ring/many-ideals: ring.valuations.extension uses ring.crt.family-product
   surfaces/how-one-tell-two-surfaces: geo.riemann-surfaces.riemann-hurwitz uses top.surfaces.classification
@@ -1154,21 +1216,26 @@ tropical/what-tropical-curve:
 tropical/what-survives-classical-theorems:
   tropical/what-tropical-curve: geo.tropical.bezout uses geo.tropical.newton, and 1 more
 phase-space/no-local-shape:
+  implicit/when-equation-solvable: geo.mechanics.hamilton uses ana.contract.implicit-function
   symplectic/what-symplectic-matrices-preserve: geo.mechanics.symplectic-determinant uses geo.mechanics.eigenvalues
 phase-space/divide-by-symmetry:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
 harmonic-forms/one-harmonic-form:
+  averages/how-does-a-bent-map-move-volume: geo.manifolds.de-rham uses ana.lebesgue.change-of-variables
   currents/what-goes-round-wire: geo.manifolds.de-rham uses ana.forms.stokes
   exact/what-chasing-diagram-really-prove: geo.manifolds.de-rham uses mod.exact.five
+  flux/when-does-way-matter: geo.manifolds.de-rham uses ana.forms.poincare
   functions-enough/how-local-functions-added-up: geo.manifolds.de-rham uses geo.manifolds.partition
   homology/why-count-ignores-triangles: geo.manifolds.de-rham uses top.singular.excision
 harmonic-forms/complex-splits:
   conformal/when-families-functions-have-limits: geo.riemann-roch.dbar uses ana.conformal.montel
   holomorphic/what-circle-know-about-inside: geo.riemann-roch.dbar uses ana.complex.cauchy-formula
 coherent/count-on-projective-space:
+  spectrum/what-can-be-glued: geo.schemes.structure-sheaf uses top.sheaves.spec
 coherent/why-finite:
   dimension-ring/what-one-equation: ring.dimension.hilbert uses ring.comm.dimension
   noetherian/how-chain-conditions-pass-between: ring.dimension.hilbert uses ring.comm.noetherian-modules
+  noetherian/one-partner-for-all: ring.dimension.hilbert uses ring.comm.avoidance
   noetherian/why-one-more-variable-no: ring.dimension.hilbert uses ring.chains.hilbert
 curves-on-surface/move-or-count:
   bezout/what-curve-look-like-at: geo.blow-ups.crossings uses geo.blow-ups.orders
@@ -1178,12 +1245,13 @@ curves-on-surface/fans:
   lattice-points/can-set-without-lattice-points: geo.lattice-polytopes.ehrhart uses geo.lattice-polytopes.half-open
 points-and-holes/count-as-trace:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification
+  coverings/what-loop-does-to-sheets: geo.riemann-surfaces.monodromy uses top.coverings.fibre-action
   elliptic-curves/how-many-points-modulo-prime: nt.elliptic.hasse uses nt.elliptic.frobenius-degrees
   riemann-surfaces/what-counting-branch-points-give: geo.riemann-surfaces.monodromy uses geo.riemann-surfaces.punctures
 function-limits/why-uniform-convergence-right-notion:
   riemann-integral/why-area-slope-inverse-each: ana.integral.uniform-limit uses ana.integral.rules
 inequalities-ana/what-convexity-give-for-nothing:
-  derivative-first/what-sign-say: ana.inequalities-two.jensen-gap uses ana.deriv.convex, and 1 more
+  derivative-first/what-sign-say: ana.ineq.power-convex uses ana.deriv.sign, and 2 more
   series/what-e: ana.ineq.young uses ana.ineq.exponential-tangent, and 1 more
 inequalities-ana/how-product-sums-bounded:
   inequalities-ana/what-convexity-give-for-nothing: ana.ineq.holder uses ana.ineq.young, and 1 more
@@ -1191,30 +1259,11 @@ inequalities-ana/what-derivative-control:
   inequalities-ana/how-product-sums-bounded: ana.inequalities-two.hardy uses ana.inequalities-two.hoelder, and 3 more
   inequalities-ana/what-convexity-give-for-nothing: ana.ineq.nesbitt uses ana.ineq.amgm-two, and 2 more
   limit-integral/may-one-integrate-either-order: ana.inequalities-two.hardy uses ana.measure.fubini, and 1 more
-residues/what-happens-near-hole:
-  holomorphic/how-rigid-such-function: ana.complex.removable uses ana.complex.local-form
-  holomorphic/what-circle-know-about-inside: ana.complex.removable uses ana.complex.analytic, and 1 more
-residues/how-integral-count-zeros:
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
-residues/which-definite-integrals-fall-residues:
-  continuation/what-functions-with-given-zeros: ana.gamma.reflection uses ana.gamma.sine
-  continuation/what-gamma-function: ana.gamma.reflection uses ana.gamma.beta
-  holomorphic/what-circle-know-about-inside: ana.complex.residue uses ana.complex.cauchy-formula
-  residues/what-happens-near-hole: ana.complex.residue uses ana.complex.removable
-residues/why-integral-only-whole-numbers:
-  cohomology/what-can-integrals-differential-forms: ana.forms.winding uses ana.forms.homotopy
-  compact-operators/what-can-known-about-operator: ana.fredholm.toeplitz uses ana.fredholm.atkinson
-  compact-operators/what-index-count: ana.fredholm.toeplitz uses ana.fredholm.toeplitz-products
-  continuity/why-no-value-skipped: ana.complex.rouche uses ana.cont.intermediate
-  holomorphic/how-rigid-such-function: ana.complex.argument uses ana.complex.identity
-  loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting, and 1 more
-  residues/what-happens-near-hole: ana.complex.argument uses ana.complex.residue
 continuation/what-functions-with-given-zeros:
   holomorphic/what-circle-know-about-inside: ana.conformal.mittag-leffler uses ana.complex.analytic, and 1 more
 continuation/why-has-zeta-function-symmetry:
   fourier-series/what-smoothness-coefficients: ana.gamma.theta uses ana.fourier.smooth, and 1 more
+  limit-integral/what-if-one-cuts-the-values: ana.gamma.zeta-functional uses ana.measure.monotone
   riemann-integral/how-sum-compared-with-integral: ana.gamma.zeta-even uses ana.gamma.bernoulli
   riemann-integral/what-can-calculated: ana.gamma.theta uses ana.integral.gaussian
 continuation/can-holomorphic-function-imitated-by:
@@ -1255,15 +1304,16 @@ zeros/how-many-zeros-can-bounded:
   limit-integral/what-three-theorems: ana.hardy.outer uses ana.measure.fatou
 zeros/how-function-disc-factor:
   averages/what-small-averages-say: ana.hardy.poisson uses ana.lebesgue.differentiation
-  banach/there-enough-continuous-linear-measurements: ana.hardy.beurling uses ana.measure.projection
+  averages/when-has-one-measure-a-density: ana.hardy.factorisation uses ana.measure.radon-nikodym
   bell/what-convergence-laws-mean: ana.hardy.factorisation uses prob.limits.helly
   continuation/what-functions-with-given-zeros: ana.hardy.boundary uses ana.conformal.star, and 1 more
   fourier-series/what-can-built-from-waves: ana.hardy.poisson uses ana.fourier.disc
   limit-integral/may-one-integrate-either-order: ana.hardy.poisson uses ana.measure.fubini
+  limit-integral/what-fills-gaps-between-functions: ana.hardy.poisson uses ana.measure.continuous-dense
   limit-integral/what-three-theorems: ana.hardy.boundary uses ana.measure.fatou
+  spectral/what-remains-when-dimension-infinite: ana.hardy.beurling uses ana.measure.projection
   zeros/how-many-zeros-can-bounded: ana.hardy.beurling uses ana.hardy.outer, and 2 more
 zeros/what-boundary-values-allow:
-  banach/there-enough-continuous-linear-measurements: ana.hardy.nehari uses ana.duality.extension, and 1 more
   continuation/what-functions-with-given-zeros: ana.hardy.carleson uses ana.conformal.star, and 1 more
   holomorphic/where-can-it-be-largest: ana.conformal.three-lines uses ana.complex.open-mapping, and 1 more
   zeros/how-function-disc-factor: ana.hardy.carleson uses ana.hardy.boundary, and 2 more
@@ -1289,6 +1339,7 @@ uncertainty/what-cost-narrow:
   compact-operators/which-operators-almost-finite: ana.wavelets.balian-low uses ana.hilbert.orthonormal
   fourier-series/why-coefficients-determine-function: ana.wavelets.balian-low uses ana.fourier.parseval
   fourier-transform/how-function-recovered-from-transform: ana.wavelets.concentration uses ana.transform.plancherel, and 1 more
+  limit-integral/what-fills-gaps-between-functions: ana.wavelets.balian-low uses ana.measure.continuous-dense
   wavelets/where-scaling-function-come-from: ana.wavelets.balian-low uses ana.wavelets.derivative, and 1 more
 uncertainty/what-happens-on-finite-group:
   determinant/how-determinant-computed-cleverly: ana.finfourier.prime-minors uses lin.exterior.vandermonde
@@ -1300,13 +1351,16 @@ wavelets/where-scaling-function-come-from:
   compact-operators/which-operators-almost-finite: ana.wavelets.compact uses ana.hilbert.orthonormal, and 1 more
 multipliers/how-one-operator-bound-follow:
   averages/what-small-averages-say: ana.interpolation.weighted-maximal uses ana.lebesgue.maximal, and 1 more
+  limit-integral/what-if-one-cuts-the-values: ana.interpolation.vector-maximal uses ana.measure.monotone, and 1 more
   zeros/what-boundary-values-allow: ana.interpolation.stein uses ana.conformal.three-lines, and 1 more
 multipliers/what-simplest-singular-integral:
   averages/what-small-averages-say: ana.sobolev.calderon-zygmund uses ana.lebesgue.differentiation
   fourier-transform/how-function-recovered-from-transform: ana.sobolev.hilbert-transform uses ana.transform.plancherel
   inequalities-ana/how-product-sums-bounded: ana.hardy.conjugate uses ana.ineq.holder
+  limit-integral/what-fills-gaps-between-functions: ana.hardy.conjugate uses ana.measure.continuous-dense
   multipliers/how-one-operator-bound-follow: ana.hardy.conjugate uses ana.sobolev.riesz-thorin, and 1 more
 multipliers/how-bilinear-forms-bounded:
+  averages/how-does-a-bent-map-move-volume: ana.interpolation.gaussian-signs uses ana.lebesgue.polar, and 1 more
   inequalities-ana/how-product-sums-bounded: ana.interpolation.schur-test uses ana.ineq.holder, and 1 more
   inequalities-ana/what-convexity-give-for-nothing: ana.interpolation.schur-test uses ana.ineq.young, and 1 more
   limit-integral/may-one-integrate-either-order: ana.interpolation.gaussian-signs uses ana.measure.fubini, and 3 more
@@ -1317,33 +1371,20 @@ multipliers/how-rough-may-multiplier-be:
 oscillation/what-remains-when-everything-else:
   limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 3 more
-oscillation/how-large-coefficients-large-power:
-  irrational/what-about-e-pi: comb.partitions.growth uses ana.series.basel
-  limit-integral/what-three-theorems: ana.asymptotics.involutions uses ana.measure.dominated, and 1 more
-  riemann-integral/what-can-calculated: ana.asymptotics.involutions uses ana.integral.gaussian
 oscillation/can-transform-be-restricted:
   fourier-transform/how-function-recovered-from-transform: ana.restriction.stein-tomas uses ana.transform.plancherel
   multipliers/how-one-operator-bound-follow: ana.restriction.stein-tomas uses ana.sobolev.marcinkiewicz
   oscillation/what-remains-when-everything-else: ana.restriction.stein-tomas uses ana.asymptotics.van-der-corput
-banach/what-no-longer-compact:
-  banach/there-enough-continuous-linear-measurements: ana.duality.schur uses ana.duality.sequence-spaces, and 1 more
-  compact/what-compactness-mean-for-distance: top.compact.riesz-ball uses top.compact.three-forms
-  compact/why-products-compact-spaces-compact: ana.duality.alaoglu uses top.compact.tychonoff
-  line-gaps/how-many-ways-can-one: top.compact.riesz-ball uses ana.line.bolzano-weierstrass
-banach/what-completeness-force-on-family:
-  baire/why-can-small-sets-not: ana.measure.open-mapping uses ana.fourier.baire
-banach/what-convex-compact-sets-look:
-  banach/there-enough-continuous-linear-measurements: ana.duality.krein-milman uses ana.duality.separation, and 1 more
-  banach/what-no-longer-compact: ana.duality.krein-milman uses ana.duality.alaoglu
-  homology/what-follows-from-bare-fact: ana.duality.schauder uses top.simplicial.brouwer
 compact-operators/which-operators-almost-finite:
-  banach/there-enough-continuous-linear-measurements: ana.hilbert.orthonormal uses ana.measure.projection
   limit-integral/may-one-integrate-either-order: ana.hilbert.integral-operators uses ana.measure.fubini
+  limit-integral/what-fills-gaps-between-functions: ana.hilbert.integral-operators uses ana.measure.continuous-dense
+  line-gaps/how-many-ways-can-one: ana.hilbert.compact uses ana.line.bolzano-weierstrass
   nearest/what-gram-schmidt-s-procedure: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
+  spectral/what-remains-when-dimension-infinite: ana.hilbert.compact uses ana.measure.projection, and 1 more
 compact-operators/what-can-known-about-operator:
-  banach/there-enough-continuous-linear-measurements: ana.fredholm.alternative uses ana.measure.projection, and 2 more
   compact-operators/which-operators-almost-finite: ana.fredholm.atkinson uses ana.hilbert.compact, and 1 more
   implicit/what-invertible-derivative-give: ana.fredholm.atkinson uses ana.contract.perturbation, and 2 more
+  spectral/what-remains-when-dimension-infinite: ana.fredholm.alternative uses ana.measure.projection, and 2 more
 compact-operators/what-index-count:
   compact-operators/what-can-known-about-operator: ana.fredholm.commutator uses ana.fredholm.atkinson, and 2 more
   compact-operators/which-operators-almost-finite: ana.fredholm.essential uses ana.hilbert.orthonormal, and 2 more
@@ -1352,16 +1393,18 @@ spectral-ana/why-spectrum-never-empty:
   holomorphic/how-rigid-such-function: ana.hilbert.spectrum uses ana.complex.liouville
   holomorphic/what-circle-know-about-inside: ana.hilbert.spectrum uses ana.complex.analytic
   implicit/what-invertible-derivative-give: ana.hilbert.spectrum uses ana.contract.perturbation
+  nearness/what-is-complete: ana.banach-algebras.algebra uses ana.near.absolute-series
 spectral-ana/what-function-operator:
   compact/why-products-compact-spaces-compact: ana.banach-algebras.characters uses top.compact.tychonoff
   function-limits/can-polynomials-imitate-every-function: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
   spectral-ana/why-spectrum-never-empty: ana.banach-algebras.characters uses ana.banach-algebras.gelfand-mazur
 spectral-ana/what-spectral-theorem-say-for:
-  banach/there-enough-continuous-linear-measurements: ana.unbounded.unitary-model uses ana.measure.projection
   compact-operators/which-operators-almost-finite: ana.unbounded.resolvent uses ana.hilbert.compact
   evolution/why-unitary-motions-come-from: ana.unbounded.spectral uses ana.semigroups.stone
   fourier-series/why-coefficients-determine-function: ana.unbounded.unitary-model uses ana.fourier.fejer
+  limit-integral/what-fills-gaps-between-functions: ana.unbounded.unitary-model uses ana.measure.continuous-dense
   spectral-ana/what-self-adjoint-operator-when: ana.unbounded.resolvent uses ana.unbounded.closed, and 1 more
+  spectral/what-remains-when-dimension-infinite: ana.unbounded.unitary-model uses ana.measure.projection
 operator-algebras/when-algebra-come-from-functions:
   function-limits/can-polynomials-imitate-every-function: ana.banach-algebras.c-star uses top.compact.stone-weierstrass, and 1 more
   spectral-ana/why-spectrum-never-empty: ana.banach-algebras.characters uses ana.banach-algebras.gelfand-mazur, and 1 more
@@ -1369,15 +1412,15 @@ operator-algebras/what-positivity:
   operator-algebras/when-algebra-come-from-functions: ana.cstar.order uses ana.banach-algebras.c-star, and 2 more
   spectral-ana/what-function-operator: ana.banach-algebras.states uses ana.banach-algebras.calculus, and 3 more
 operator-algebras/what-one-isometry-generate:
-  banach/there-enough-continuous-linear-measurements: ana.cstar.coburn uses ana.measure.projection, and 1 more
   compact-operators/which-operators-almost-finite: ana.cstar.toeplitz uses ana.hilbert.compact
   fourier-series/why-coefficients-determine-function: ana.cstar.toeplitz uses ana.fourier.fejer
   operator-algebras/when-algebra-come-from-functions: ana.cstar.toeplitz uses ana.cstar.identity
   spectral-ana/what-function-operator: ana.cstar.coburn uses ana.banach-algebras.calculus
+  spectral/what-remains-when-dimension-infinite: ana.cstar.coburn uses ana.measure.projection, and 1 more
 operator-algebras/what-commutants-see:
-  banach/there-enough-continuous-linear-measurements: ana.cstar.bicommutant uses ana.measure.projection
   operator-algebras/what-positivity: ana.cstar.finite uses ana.cstar.representation, and 1 more
   operator-algebras/when-algebra-come-from-functions: ana.cstar.finite uses ana.cstar.identity, and 1 more
+  spectral/what-remains-when-dimension-infinite: ana.cstar.bicommutant uses ana.measure.projection
 heat-wave/how-heat-spread:
   brownian/such-motion-exist: ana.semigroups.heat uses prob.brownian.gaussian
   fourier-series/why-coefficients-determine-function: ana.fourier.heat uses ana.fourier.fejer
@@ -1386,13 +1429,15 @@ heat-wave/how-heat-spread:
   riemann-integral/what-can-calculated: ana.pde.heat-kernel uses ana.integral.gaussian
 heat-wave/how-string-sound:
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
-  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one, and 1 more
 heat-wave/when-smooth-solution-stop-being:
   limit-integral/may-one-integrate-either-order: ana.conservation.jump uses ana.measure.fubini, and 1 more
 heat-wave/what-charge-want:
   heat-wave/what-boundary-know-about-inside: ana.potential.reflection uses ana.pde.maximum, and 2 more
 distributions/what-one-point-source-solve:
+  averages/how-does-a-bent-map-move-volume: ana.distributions.fundamental uses ana.lebesgue.polar, and 1 more
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing
+  flux/what-closed-surface-counts: ana.distributions.fundamental uses ana.forms.divergence
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value
   limit-integral/what-three-theorems: ana.distributions.principal-value uses ana.measure.dominated
 distributions/what-weak-derivative-worth:
@@ -1400,21 +1445,27 @@ distributions/what-weak-derivative-worth:
   inequalities-ana/how-product-sums-bounded: ana.sobolev.poincare uses ana.ineq.holder, and 2 more
   isoperimetric/why-ball: ana.sobolev.sobolev uses ana.sobolev.loomis-whitney
 distributions/when-weak-solution-exist:
+  averages/when-has-one-measure-a-density: ana.hilbert.lax-milgram uses ana.measure.riesz
   compact-operators/which-operators-almost-finite: ana.sobolev.dirichlet uses ana.hilbert.spectral
   contraction/why-has-contraction-fixed-point: ana.hilbert.lax-milgram uses ana.contract.banach
   distributions/what-distribution: ana.sobolev.rellich uses ana.distributions.smoothing
   distributions/what-weak-derivative-worth: ana.sobolev.dirichlet uses ana.sobolev.poincare, and 1 more
   function-spaces/when-must-sequence-functions-have: ana.sobolev.rellich uses ana.contract.arzela-ascoli
 distributions/why-some-solutions-smoother-than:
+  averages/how-does-a-bent-map-move-volume: ana.distributions.weyl uses ana.lebesgue.polar
   averages/what-small-averages-say: ana.pde.weyl-lemma uses ana.lebesgue.differentiation
   distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing, and 1 more
   function-limits/why-uniform-convergence-right-notion: ana.sobolev.many-derivatives uses ana.contract.sup-norm
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value, and 1 more
+evolution/what-exponential-unbounded-operator:
+  riemann-integral/why-area-slope-inverse-each: ana.semigroups.semigroup uses ana.integral.fundamental-one
 evolution/what-these-motions-long-run:
   brownian/such-motion-exist: ana.semigroups.heat uses prob.brownian.gaussian
   evolution/what-exponential-unbounded-operator: ana.semigroups.chernoff uses ana.semigroups.semigroup, and 1 more
 evolution/why-unitary-motions-come-from:
   evolution/what-exponential-unbounded-operator: ana.semigroups.stone uses ana.semigroups.dissipative
+best-function/what-equation-must-best-function:
+  riemann-integral/what-can-calculated: ana.variations.chain uses ana.integral.parts, and 1 more
 best-function/there-best-one-at-all:
   averages/when-function-integral-derivative: ana.variations.direct uses ana.lebesgue.absolutely-continuous
   banach/what-no-longer-compact: ana.variations.direct uses ana.hilbert.weak
@@ -1435,9 +1486,14 @@ control/what-cheapest-way:
   exponential/what-powers-matrix-long-run: ana.control.riccati uses ana.ode.stability
 control/what-fastest-way:
   annihilate/why-operator-satisfy-own-polynomial: ana.control.bang-bang uses lin.charpoly.cayley-hamilton
-  banach/there-enough-continuous-linear-measurements: ana.control.bang-bang uses ana.duality.separation
+  banach/where-does-wall-stand: ana.control.bang-bang uses ana.duality.separation
   control/what-can-reached-what-can: ana.control.bang-bang uses ana.control.kalman, and 1 more
+  exponential/what-equation-many-derivatives-ask: ana.control.bang-bang uses ana.ode.constant-coefficients, and 1 more
   limit-integral/what-three-theorems: ana.control.maximum uses ana.measure.dominated
+optimise/what-slope-promise:
+  continuity/what-closed-interval-give: ana.optimisation.bounds uses ana.cont.extreme
+  inequalities-ana/how-product-sums-bounded: ana.optimisation.bounds uses ana.ineq.cauchy-schwarz
+  riemann-integral/why-area-slope-inverse-each: ana.optimisation.bounds uses ana.integral.fundamental-two
 optimise/what-can-done-with-noise:
   optimise/what-slope-promise: ana.optimisation.stochastic uses ana.optimisation.bounds
 orthogonal-polys/how-orthogonality-make-recursion:
@@ -1449,21 +1505,8 @@ orthogonal-polys/what-moments-determine:
   riemann-integral/why-area-slope-inverse-each: ana.integral.moments uses ana.integral.rules
 orthogonal-polys/where-should-one-sample-function:
   polynomial-choices/when-do-values-decide: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
-large-parameter/which-place-wins:
-  continuation/what-gamma-function: ana.asymptotics.watson uses ana.gamma.integral
-  limit-integral/what-three-theorems: ana.asymptotics.laplace uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.laplace uses ana.integral.gaussian
-large-parameter/what-cancels:
-  holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
-  holomorphic/when-does-a-round-trip-cost-nothing: ana.asymptotics.airy uses ana.complex.goursat
-  limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 2 more
-large-parameter/through-the-pass:
-  limit-integral/what-three-theorems: ana.asymptotics.large-powers uses ana.measure.dominated
-large-parameter/fast-wave-slow-medium:
-  holomorphic/when-does-a-round-trip-cost-nothing: ana.asymptotics.airy uses ana.complex.goursat
-  limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated
-  riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian
+to-algebra/how-sudden-push:
+  exponential/how-linear-law-change-solved: ana.ode.variation uses ana.ode.exponential
 thin-layers/two-clocks:
   contraction/when-law-change-fix-future: ana.plane-flows.averaging uses ana.contract.gronwall
   derivative-first/what-sign-say: ana.plane-flows.averaging uses ana.deriv.mean-inequality
@@ -1476,9 +1519,11 @@ cheapest-heap/how-heat-falls:
 gauss-sums/what-gauss-jacobi-sums:
   cyclic/units-prime: nt.finite-equations.diagonal uses grp.abelian.finite-subgroup-of-field-cyclic
   finite-fields/which-contains-which: nt.finite-equations.hasse-davenport uses fld.finite.fixed-field
+  separable/how-often-repeated: nt.finite-equations.hasse-davenport uses ring.multiple.finite
 gauss-sums/how-many-points-has-curve:
   gauss-sums/what-gauss-jacobi-sums: nt.finite-equations.cubic uses nt.finite-equations.diagonal, and 1 more
 binary-forms/what-first-cases:
+  gaussian/what-does-the-p-th-power-know: nt.squares.form-two uses nt.reciprocity.two
   gaussian/which-primes-stay-prime: nt.squares.form-two uses nt.reciprocity.minus-one, and 1 more
   reciprocity/which-numbers-squares: nt.squares.form-two uses nt.reciprocity.half
   sums-squares/when-prime-sum-two-squares: nt.squares.form-three uses nt.squares.thue, and 2 more
@@ -1519,6 +1564,7 @@ progressions/what-character-for:
   pnt/what-zeta-function-know: nt.analytic.characters uses nt.analytic.zeta
 progressions/why-there-no-zero-at:
   loops-first/how-one-measure-angle-along: nt.analytic.dirichlet uses top.loops.lifting
+  primes-first/which-limit-is-possible: nt.analytic.mertens uses nt.functions.mertens-first
   progressions/what-character-for: nt.analytic.dirichlet uses grp.abelian.orthogonality-relations, and 1 more
 sieves/what-simplest-sieve-give:
   arithmetic-functions/what-mobius-undo: nt.sieves.legendre uses nt.functions.mobius-sum
@@ -1554,6 +1600,7 @@ cyclotomic/what-integers-cyclotomic-field:
 cyclotomic/how-did-kummer-attack-fermat:
   cyclotomic/what-integers-cyclotomic-field: nt.units.kummer uses nt.units.cyclotomic-integers
   dedekind/which-rings-have-this-property: nt.units.kummer uses ring.valuations.dedekind
+  diophantine/why-two-cubes-never-cube: nt.diophantine.three uses nt.diophantine.cube-form
 frobenius/what-frobenius-element-prime:
   frobenius/what-galois-group-know-modulo-p: nt.frobenius.cyclotomic uses ring.valuations.galois, and 2 more
   gaussian/which-primes-stay-prime: nt.frobenius.density uses nt.reciprocity.euler-criterion
@@ -1570,6 +1617,7 @@ frobenius/how-field-known-from-primes:
 frobenius/what-galois-group-know-modulo-p:
   gaussian/which-primes-stay-prime: nt.frobenius.density uses nt.reciprocity.euler-criterion, and 1 more
 zeta-fields/how-many-ideals-have-given:
+  averages/how-does-a-bent-map-move-volume: nt.dedekind-zeta.count uses ana.lebesgue.change-of-variables
   dedekind/which-rings-have-this-property: nt.dedekind-zeta.euler uses ring.valuations.dedekind
   holomorphic/what-circle-know-about-inside: nt.dedekind-zeta.euler uses ana.complex.morera
   ideals/how-many-units: nt.dedekind-zeta.count uses nt.units.dirichlet
@@ -1598,6 +1646,7 @@ padic-analysis/where-zeros:
   approximations/digits-to-the-left: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
   baire/why-can-small-sets-not: nt.padic-analysis.not-complete uses ana.fourier.baire
   integral/which-primes-lie-over-given: nt.padic-analysis.extension uses ring.valuations.extension
+  pid-modules/which-rings-keep-bases: nt.padic-analysis.extension uses mod.pid.torsion-free
   split-ring/many-ideals: nt.padic-analysis.extension uses ring.crt.family-product
 padic-analysis/what-bernoulli-numbers-know:
   approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit, and 1 more
@@ -1607,6 +1656,7 @@ local-global/what-all-local-fields:
   first-rings/wrong-formula: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
 local-global/which-extensions-tame:
   local-global/what-all-local-fields: nt.local-fields.finitely-many uses nt.local-fields.expansion, and 5 more
+  separable/how-often-repeated: nt.local-fields.different uses ring.multiple.finite, and 1 more
   symmetric-extension/when-many-enough: nt.local-fields.krasner uses fld.galois.equivalent, and 1 more
 local-global/what-formal-group-generate:
   local-global/what-all-local-fields: nt.lcf.existence uses nt.local-fields.expansion, and 3 more
@@ -1629,6 +1679,7 @@ modular-forms/what-all-modular-forms:
 modular-forms/which-identities-follow-from-small:
   continuation/what-functions-with-given-zeros: nt.modforms.eisenstein-two uses ana.gamma.cotangent
   modular-forms/what-all-modular-forms: nt.modforms.hecke uses nt.modforms.structure, and 1 more
+  sums-squares/how-many-ways-four: nt.modforms.four-squares uses nt.counting-squares.four-odd
 modular-forms/what-lattices-have-with:
   elliptic-functions/what-double-periodicity-force: nt.modforms.j uses ana.elliptic.equation
   fourier-series/why-coefficients-determine-function: nt.modforms.theta-lattices uses ana.fourier.unique
@@ -1695,6 +1746,7 @@ designs/what-orthogonal-squares:
 designs/which-designs-exceptions:
   designs/when-may-design-exist: comb.designs.golay-steiner uses comb.designs.parameters
 games/why-every-impartial-game-heap:
+  adjoint-order/which-numbers-are-left: comb.games.wythoff uses nt.approx.beatty
 games/what-invariant-forbid:
   cycles/what-sign: comb.games.fifteen uses grp.permutations.sign
 together-c/what-makes-honesty-pay:
@@ -1713,6 +1765,7 @@ rare/how-fast-chances-coin-decay:
   limit-integral/what-three-theorems: prob.deviations.cramer uses ana.measure.dominated, and 1 more
 rare/what-rare-event-look-like:
   entropy/how-uncertainty-measured: prob.deviations.projection uses prob.codes.divergence
+  entropy/what-does-wrong-belief-cost: prob.entropy.sanov uses prob.entropy.types
 rare/how-rate-move-through-map:
   derivative-first/what-sign-say: prob.deviations.gaertner uses ana.deriv.convex
   jitter/how-leave-valley: prob.deviations.contraction uses prob.deviations.principle, and 1 more
@@ -1730,8 +1783,11 @@ brownian/what-know-about-harmonic-functions:
   limit-integral/what-three-theorems: prob.brownian.dirichlet uses ana.measure.dominated
 brownian/what-integral-along:
   brownian/such-motion-exist: prob.processes.girsanov uses prob.brownian.scaling
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
+  limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated, and 1 more
 jumps/what-independent-increments:
+  averages-settle/when-averages-never-settle: prob.processes.renewal uses prob.martingales.strong-law
   exponential/how-linear-law-change-solved: prob.processes.markov uses ana.ode.exponential
   limit-integral/what-three-theorems: prob.processes.renewal uses ana.measure.fatou
   nucleus/how-chance-keep-time: prob.processes.increments uses prob.processes.poisson
@@ -1754,6 +1810,7 @@ gaussian-vectors/what-moments-count:
   series-memory/what-last-step-tells: prob.gaussian.isserlis-graph uses comb.count.catalan
 concentration/how-single-changes-bounded:
   averages-settle/what-variance-promise: prob.finite.azuma uses prob.finite.markov-chebyshev, and 1 more
+  fair-games/is-every-game-a-guess: prob.concentration.variance uses prob.martingales.conditional
   independence/why-may-expectations-always-added: prob.finite.hoeffding uses prob.finite.expectation
   limit-integral/may-one-integrate-either-order: prob.concentration.differences uses ana.measure.fubini, and 1 more
 concentration/what-special-about-gaussian-case:
@@ -1768,12 +1825,14 @@ thresholds/when-random-graph-hold-together:
   averages-settle/what-variance-promise: prob.graphs.giant uses prob.finite.markov-chebyshev, and 1 more
 thresholds/how-critical-point-found:
   fair-games/when-must-converge: prob.percolation.harris uses prob.limits.martingale
+  measure/how-few-sets-decide-a-measure: prob.percolation.harris uses ana.measure.generator
 thresholds/how-regular-random-graph:
   averages-settle/what-variance-promise: prob.graphs.clique uses prob.finite.second-moment
   fair-games/what-martingale: prob.graphs.chromatic uses prob.finite.azuma
 spins/what-spin-model-describe:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
   invariant/which-triangles-can-reached: prob.ising.one-dimension uses lin.charpoly.trace-sum
+  measure/how-few-sets-decide-a-measure: prob.ising.consistent uses ana.measure.generator
   measure/what-length-for-complicated-set: prob.ising.consistent uses ana.lebesgue.existence
   spins/which-inequalities-order-spins: prob.ising.gibbs-existence uses prob.ising.griffiths
   spins/why-there-transition-plane: prob.ising.gibbs-existence uses prob.ising.phase-transition, and 1 more
@@ -1805,9 +1864,13 @@ fair-price/no-free-lunch:
 fair-price/price-of-option:
   brownian/such-motion-exist: prob.processes.girsanov uses prob.brownian.scaling
 driven-by-noise/how-to-add-up-noise:
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
   limit-integral/how-close-almost-everywhere-everywhere: prob.brownian.quadratic uses ana.measure.borel-cantelli
+  limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated, and 1 more
 driven-by-noise/one-future-despite-noise:
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
+  limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated
 driven-by-noise/heat-as-average:
   brownian/what-happens-when-starts-again: prob.brownian.dirichlet uses prob.brownian.markov
@@ -1819,15 +1882,17 @@ interval/what-period-three-imply:
 plane-flow/where-bounded-solution-end-up:
   currents/what-goes-round-wire: ana.plane-flows.inside uses ana.forms.winding, and 1 more
 entropy-dyn/how-fast-orbits-separate:
-  banach/there-enough-continuous-linear-measurements: ana.ergodic.entropy uses ana.measure.projection
   compact/how-local-facts-become-finite: top.dynamics.entropy uses top.compact.heine-cantor
   entropy/how-uncertainty-measured: ana.ergodic.entropy uses prob.finite.entropy
   positive-matrices/why-there-one-dominant-direction: top.symbolic.perron uses lin.positive.perron
+  spectral/what-remains-when-dimension-infinite: ana.ergodic.entropy uses ana.measure.projection
 hyperbolic-dyn/what-horseshoe-contain:
   contraction/why-has-contraction-fixed-point: top.hyperbolic-dynamics.homoclinic uses ana.contract.banach, and 2 more
   fixed/when-map-same-as-linear: top.hyperbolic-dynamics.homoclinic uses top.hyperbolic-dynamics.splitting
+  fixed/which-points-come-in: top.hyperbolic-dynamics.homoclinic uses top.hyperbolic-dynamics.stable
   implicit/what-invertible-derivative-give: top.hyperbolic-dynamics.homoclinic uses ana.contract.perturbation
 complex-dyn/what-julia-set:
+  adjoin/one-square-root-for-all: ana.complex-dynamics.fatou-julia uses ana.complex.fundamental-algebra
   conformal/what-can-function-omit: ana.complex-dynamics.blow-up uses ana.complex-dynamics.montel-two, and 1 more
   conformal/when-families-functions-have-limits: ana.complex-dynamics.fatou-julia uses ana.conformal.montel, and 1 more
   holomorphic/where-can-it-be-largest: ana.complex-dynamics.fatou-julia uses ana.complex.open-mapping
@@ -1835,6 +1900,7 @@ complex-dyn/what-julia-set:
 complex-dyn/what-critical-point-decide:
   complex-dyn/what-julia-set: ana.complex-dynamics.critical uses ana.complex-dynamics.fatou-julia, and 1 more
   conformal/when-families-functions-have-limits: ana.complex-dynamics.critical uses ana.conformal.injective
+  fixed/perfect-coordinates: ana.complex-dynamics.critical uses ana.complex-dynamics.koenigs
   fractals/what-self-similarity-give: ana.complex-dynamics.dichotomy uses top.dynamics.hutchinson
   holomorphic/how-rigid-such-function: ana.complex-dynamics.boettcher uses ana.complex.local-form, and 1 more
   holomorphic/what-circle-know-about-inside: ana.complex-dynamics.boettcher uses ana.complex.morera
@@ -1842,8 +1908,16 @@ complex-dyn/what-critical-point-decide:
 fractals/what-self-similarity-give:
   compact/what-compactness-mean-for-distance: top.dynamics.hutchinson uses top.compact.countable-product
   fractals/how-boxes-counted: ana.fractals.projections uses ana.fractals.mass, and 1 more
+  measure/how-few-sets-decide-a-measure: ana.fractals.frostman uses ana.measure.generator
 lattices-flow/what-space-lattices:
   hyperbolic/what-angles-determine: geo.hyperbolic.modular uses geo.hyperbolic.area
+grid/how-fast-may-grid-hear:
+  riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
+finite-pieces/best-up-to-factor:
+  averages/when-has-one-measure-a-density: ana.hilbert.lax-milgram uses ana.measure.riesz
+  contraction/why-has-contraction-fixed-point: ana.hilbert.lax-milgram uses ana.contract.banach
+finite-pieces/how-error-falls-with-mesh:
+  distributions/what-distribution: ana.sobolev.interior-regularity uses ana.distributions.smoothing
 turning/why-wheel-not-fall:
   contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
 turning/why-book-tumble:
@@ -1855,7 +1929,9 @@ action/what-equation-euler-lagrange-say:
   inequalities-ana/how-product-sums-bounded: ana.variations.chain uses ana.ineq.cauchy-schwarz
   riemann-integral/what-can-calculated: ana.variations.chain uses ana.integral.parts
 action/what-phase-space:
+  averages/how-does-a-bent-map-move-volume: geo.mechanics.flow uses ana.lebesgue.change-of-variables
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
+  implicit/when-equation-solvable: geo.mechanics.hamilton uses ana.contract.implicit-function
   phase-space/no-local-shape: geo.mechanics.flow uses geo.mechanics.symplectic-determinant
 conserved/why-symmetry-conserve-something:
   best-function/what-equation-must-best-function: ana.variations.energy uses ana.variations.lemma
@@ -1863,8 +1939,10 @@ conserved/why-symmetry-conserve-something:
 conserved/how-coupled-things-oscillate:
   contraction/when-law-change-fix-future: geo.mechanics.rigid uses ana.contract.picard
   function-limits/can-polynomials-imitate-every-function: geo.mechanics.oscillators uses top.compact.stone-weierstrass
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 slow-change/which-coordinates:
   contraction/when-law-change-fix-future: geo.mechanics.poisson uses ana.contract.picard
+  implicit/when-equation-solvable: geo.mechanics.hamilton uses ana.contract.implicit-function
   symplectic/what-symplectic-matrices-preserve: geo.mechanics.symplectic-determinant uses geo.mechanics.eigenvalues
 slow-change/what-shortened-thread-keep:
   derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
@@ -1884,11 +1962,14 @@ rays/why-shortest-time:
 interference/what-sunglasses-know:
   rotations/why-must-full-turn-sometimes: geo.quaternions.hopf uses geo.quaternions.rotation
 still-charges/what-pull-look-like:
+  averages/how-does-a-bent-map-move-volume: ana.distributions.fundamental uses ana.lebesgue.polar
+  flux/what-closed-surface-counts: ana.distributions.fundamental uses ana.forms.divergence, and 1 more
   riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
 still-charges/why-safe-in-car:
   heat-wave/what-boundary-know-about-inside: ana.pde.maximum uses ana.pde.mean-value
 currents/what-goes-round-wire:
   cohomology/what-can-integrals-differential-forms: ana.forms.winding uses ana.forms.homotopy
+  flux/when-does-way-matter: ana.forms.winding uses ana.forms.poincare
   loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting
   riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
 currents/why-circles:
@@ -1896,13 +1977,16 @@ currents/why-circles:
 currents/how-magnet-make-current:
   riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
 what-maxwell-added/what-one-term-saves:
+  flux/when-does-way-matter: ana.forms.maxwell uses ana.forms.poincare
   moving-fields/why-potentials: ana.forms.maxwell uses ana.forms.connection
 what-maxwell-added/why-light:
+  flux/when-does-way-matter: ana.forms.maxwell uses ana.forms.poincare
   moving-fields/why-potentials: ana.forms.maxwell uses ana.forms.connection
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 what-maxwell-added/where-energy-goes:
   riemann-integral/why-area-slope-inverse-each: ana.flux.work uses ana.integral.fundamental-one
 matter-answers/what-atom-do-with-wave:
+  exponential/what-equation-many-derivatives-ask: ana.rates.push-damped uses ana.ode.constant-coefficients
 matter-answers/how-far-into-metal:
   limit-integral/what-three-theorems: ana.pde.heat-kernel uses ana.measure.dominated
   riemann-integral/what-can-calculated: ana.pde.heat-kernel uses ana.integral.gaussian
@@ -1924,7 +2008,9 @@ circuits/why-lamp-fade:
   derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
   riemann-integral/why-area-slope-inverse-each: ana.rates.memory uses ana.integral.fundamental-one
 circuits/how-radio-choose:
+  exponential/what-equation-many-derivatives-ask: ana.rates.push-damped uses ana.ode.constant-coefficients
 circuits/how-current-divide:
+  graphs-first/how-many-skeletons: comb.spectra.resistance uses comb.graphs.matrix-tree
   spectra/how-well-graph-connected: comb.spectra.rayleigh uses comb.spectra.laplace, and 1 more
 relativity/why-velocities-not-add:
   gl/what-transvections-generate: geo.spacetime.lorentz uses grp.linear.transvections-generate
@@ -1963,6 +2049,7 @@ measurement/what-states-observables:
 measurement/why-matter-not-collapse:
   contraction/why-has-contraction-fixed-point: ana.unbounded.kato-rellich uses ana.contract.banach
   fourier-transform/how-function-recovered-from-transform: ana.unbounded.hydrogen uses ana.transform.inversion
+  limit-integral/what-if-one-cuts-the-values: ana.unbounded.hardy uses ana.measure.monotone
   riemann-integral/what-can-calculated: ana.unbounded.hardy uses ana.integral.parts
   spectral-ana/what-self-adjoint-operator-when: ana.unbounded.hydrogen uses ana.unbounded.self-adjoint, and 1 more
 entangled/what-entanglement:
@@ -1973,6 +2060,8 @@ entangled/what-can-done-with-shared:
   interference/what-sunglasses-know: ana.quantum.no-cloning uses ana.quantum.eg-qubit
 spin/what-quaternions-know-about-rotation:
   clifford/how-sign-rule-make-rotations: ring.clifford.exceptional uses ring.clifford.graded, and 1 more
+wave-in-box/why-steps:
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 wave-in-box/how-wave-spread:
   holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
   riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
@@ -2020,9 +2109,10 @@ all-paths/where-one-path-return:
   holomorphic/how-rigid-such-function: ana.asymptotics.stationary-phase uses ana.complex.identity
   riemann-integral/what-can-calculated: ana.asymptotics.stationary-phase uses ana.integral.gaussian
 heat/why-everything-come-back-yet:
+  chains/how-often-is-it-there: prob.chains.kac uses lin.positive.stationary
+  chains/which-goal-comes-first: prob.chains.kac uses prob.chains.harmonic
   entropy/how-uncertainty-measured: prob.entropy.second-law uses prob.codes.divergence
   limit-integral/how-close-almost-everywhere-everywhere: ana.measure.recurrence uses ana.measure.borel-cantelli
-  positive-matrices/when-chain-settle: prob.chains.kac uses lin.positive.stationary
 heat/what-temperature:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
   entropy/how-uncertainty-measured: prob.entropy.gibbs uses prob.codes.divergence
@@ -2035,10 +2125,13 @@ counting-states/why-exponential:
 counting-states/what-one-sum-know:
   jitter/how-leave-valley: prob.deviations.varadhan uses prob.deviations.principle
 jitter/why-same-kicks-slow:
+  fair-games/what-if-read-backwards: prob.processes.ito uses prob.martingales.doob
+  limit-integral/what-fills-gaps-between-functions: prob.processes.ito uses ana.measure.lp
   limit-integral/what-three-theorems: prob.processes.ito uses ana.measure.dominated
 gas-forget/where-arrow-enter:
+  chains/how-often-is-it-there: prob.chains.kac uses lin.positive.stationary
+  chains/which-goal-comes-first: prob.chains.kac uses prob.chains.harmonic
   entropy/how-uncertainty-measured: prob.entropy.second-law uses prob.codes.divergence
-  positive-matrices/when-chain-settle: prob.chains.kac uses lin.positive.stationary
 gas-forget/why-air-sticky:
   rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
   who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
@@ -2054,6 +2147,7 @@ about-to-change/what-stepping-back-do:
 about-to-change/why-dimension-count:
   thresholds/when-water-get-through: prob.ising.peierls uses prob.percolation.contours
 flowing/where-push-come-from:
+  averages/how-does-a-bent-map-move-volume: ana.forms.divergence uses ana.lebesgue.polar
 flowing/what-smoke-ring-keep:
   riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
 flowing/what-hold-wing:
@@ -2074,10 +2168,13 @@ unsteady/how-whirls-hand-down:
 yielding/why-long-ruler-sag:
   rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
   who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
+yielding/when-column-buckle:
+  riemann-integral/why-area-slope-inverse-each: ana.ode.boundary uses ana.integral.fundamental-one
 yielding/what-earthquake-tell:
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 seeing-crystals/which-grids:
   determinant/what-without-division: grp.linear.crystallographic-restriction uses grp.linear.determinant-laws
+  rotations/must-pattern-repeat: grp.linear.crystallographic-restriction uses grp.linear.o2-rotations-and-reflections
   rotations/which-finite-groups-turn-sphere: grp.linear.crystallographic-restriction uses grp.linear.euler-rotation-theorem
 seeing-crystals/how-crystal-tremble:
   duality-ab/what-orthogonality-relations-for: ana.finfourier.circulant uses ana.finfourier.characters-basis
@@ -2101,6 +2198,7 @@ hall-numbers/what-edge-must-do:
 among-many/how-count-without-names:
   determinant/why-there-only-one-alternating: lin.exterior.power uses lin.exterior.characterised
 soft/why-disorder-pull:
+  limit-integral/what-if-one-cuts-the-values: prob.deviations.cramer uses ana.measure.monotone
   limit-integral/what-three-theorems: prob.deviations.cramer uses ana.measure.dominated
   rare/how-fast-chances-coin-decay: prob.deviations.cramer uses prob.deviations.rate
 living/how-far-diffuse:
@@ -2134,11 +2232,13 @@ infinite-answers/why-strength-run:
 heavy-carriers/what-if-frames-everywhere:
   contraction/when-law-change-fix-future: ana.forms.curvature uses ana.contract.dependence
 stars/why-star-not-fall:
+  flux/what-closed-surface-counts: ana.flux.shell uses ana.forms.divergence
   riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
 stars/why-big-stars-die-young:
   rank/why-row-rank-column-rank: phys.observers.pi uses lin.rank.row-is-column
   who-decides-second/what-fixed-by-agreement: phys.observers.pi uses phys.observers.units
 galaxies/what-weigh-by-turning:
+  flux/what-closed-surface-counts: ana.flux.shell uses ana.forms.divergence
   riemann-integral/why-area-slope-inverse-each: ana.flux.shell uses ana.integral.fundamental-one
 expanding/what-filling-decide:
   derivative-first/what-rules: ana.rates.travel-time uses ana.deriv.chain
@@ -2147,6 +2247,7 @@ expanding/what-filling-decide:
 gas-of-charges/how-gas-ring:
   derivative-first/what-sign-say: ana.rates.swing uses ana.deriv.sign
 gas-of-charges/why-lines-frozen:
+  flux/when-does-way-matter: ana.forms.vector-fields uses ana.forms.poincare
 warm-earth/what-blanket-do:
   derivative-first/what-rules: ana.rates.memory uses ana.deriv.leibniz
   derivative-first/what-sign-say: ana.rates.memory uses ana.deriv.sign
@@ -2167,13 +2268,14 @@ how-sure/how-errors-travel:
 how-sure/when-surprise:
   measure/what-length-for-complicated-set: prob.statistics.neyman-pearson uses ana.measure.continuity
 weak-signal/what-knowing-pitch-give:
-  banach/there-enough-continuous-linear-measurements: ana.hilbert.orthonormal uses ana.measure.projection
   nearest/what-gram-schmidt-s-procedure: ana.hilbert.orthonormal uses lin.spectral.orthonormal-basis
+  spectral/what-remains-when-dimension-infinite: ana.hilbert.orthonormal uses ana.measure.projection
 weak-signal/how-often-look:
   fourier-series/why-coefficients-determine-function: ana.transform.sampling uses ana.fourier.parseval
   fourier-transform/how-function-recovered-from-transform: ana.transform.sampling uses ana.transform.plancherel
   limit-integral/may-one-integrate-either-order: ana.wavelets.aliasing uses ana.measure.fubini
 believing-computers/how-chance-calculate:
-  positive-matrices/when-chain-settle: prob.chains.metropolis uses lin.positive.detailed-balance, and 1 more
+  chains/how-often-is-it-there: prob.chains.metropolis uses prob.chains.kac
+  chains/what-look-like-backwards: prob.chains.metropolis uses lin.positive.detailed-balance, and 1 more
 who-decides-second/what-fixed-by-agreement:
   rank/why-row-rank-column-rank: phys.observers.one-constant uses lin.rank.row-is-column

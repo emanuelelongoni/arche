@@ -1,0 +1,28 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Almost every'
+  ask: 'What does it mean that something holds at almost every point? May it fail at infinitely many?'
+  say: 'The exceptions can be covered by intervals whose lengths have a sum as small as one likes. They may be infinitely
+    many and lie close to every point, like the fractions, but they cannot fill an interval. Since an integral does
+    not notice such a set, one cannot ask for more from the shares.'
+- part: 'The averages come back'
+  ask: 'Why do the averages $\sigma_Nf$ of an integrable function come back at almost every point? Why does this proof fail
+    for $S_Nf$?'
+  say: 'At almost every point most values nearby are close to $f(x)$. One cuts the neighbourhood into rings that double, and
+    the bound for the weight $F_N$, which is nowhere negative, falls faster than the rings grow. The weight $D_N$ has both signs, and the
+    integral of $|D_N|$ grows without end.'
+- part: 'Good in the mean'
+  ask: '$\|S_Nf - f\|$ tends to $0$. Why does this not show that $S_Nf(x)$ tends to $f(x)$ at almost every point?'
+  say: 'An error can become small as a whole and still visit every point again and again, like an interval that runs round
+    the circle while its length tends to $0$, but the sum of all lengths is infinite.'
+- part: 'The largest partial sum'
+  ask: 'For $f$ with an integrable square, which bound decides that $S_Nf(x)$ converges to $f(x)$ at almost every $x$? How
+    does one use it?'
+  say: 'A bound for the largest size $S^*f(x)$ of all partial sums: for every $t > 0$ the points of one round where it exceeds $t$ have
+    at most the length $(C\|f\|/t)^2$, with one $C$ for all $f$. Finite sums of waves are harmless, and the failure of convergence does not notice them. So take
+    away one that is close to $f$, and the bound shows that the rest does little harm. To find such a bound is the
+    hard part. The theorem on the convergence is Carleson''s, and we have only quoted it.'
+- part: 'Why is it so hard?'
+  ask: 'For a single $N$ a bound for $S_N$ is easy. What is hard about all $N$ together?'
+  say: 'Every cut is the difference of two copies of one and the same operation, which keeps the frequencies $n \ge 0$. The
+    copies differ only by multiplying with waves, and this does not change the size. But the worst
+    $N$ may be another one at every point. Then the wave is another one at every point, too, and no longer drops out.'

@@ -33,9 +33,11 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m3
   place: The answer to "The even numbers"
-  claim: 'The inclusion of the even integers in the integers is monic in the category of groups. No homomorphism r from
-    the integers to the even integers satisfies r o i = 1. It is not epic: the homomorphism to {1,-1} that sends all integers
-    to 1 and the one that sends n to (-1)^n agree on the even integers and differ.'
+  claim: >-
+    The inclusion i of the even integers in the integers is monic in the category of groups. No homomorphism r
+    from the integers to the even integers satisfies r o i = 1, and no homomorphism s from the integers to the
+    even integers satisfies i o s = 1. It is not epic: the homomorphism to {1,-1} that sends all integers to 1 and
+    the one that sends n to (-1)^n agree on the even integers and differ.
   lean:
     path: lean/Arche/Developments/WhatDecides/Claim3.lean
     declaration: Arche.Developments.WhatDecides.Claim3.certificate

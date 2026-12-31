@@ -187,13 +187,13 @@ If $f$ has a continuous slope from $0$ to $1$, the length of its graph is $L(f) 
 
 1. Let $f_n$ and $f$ have continuous slopes, and let $f_n' \to f'$ uniformly. Show that $L(f_n) \to L(f)$.
 2. Find functions with continuous slopes that converge uniformly to $f(x) = x$, and whose lengths grow without a bound.
-3. Let $f_n$ and $f$ have continuous slopes, and let $f_n \to f$ at every point. Suppose that $L(f_n) \le K$ for all $n$. Show that $L(f) \le K$. So what cannot happen to a length in the limit? You may use that a chord is never longer than the curve between the same two points, and that $L(f)$ is the least upper bound of the lengths of all ways that go in chords from point to point of the graph of $f$.
+3. Let $f_n$ and $f$ have continuous slopes, and let $f_n \to f$ at every point. Suppose that $L(f_n) \le K$ for all $n$. Show that $L(f) \le K$. So what cannot happen to a length in the limit? You may use that a chord is never longer than the curve between the same two points, and that $L(f)$ is the least upper bound of the lengths of all ways that go in finitely many chords from point to point of the graph of $f$, always from left to right.
 +++ hint
 For the first part: how much does $\sqrt{1 + u^2}$ change if $u$ changes by $r$? What is the slope of this function of $u$?
 +++
 1. The function $\sqrt{1 + u^2}$ has the slope $\frac u{\sqrt{1 + u^2}}$, which lies between $-1$ and $1$. So $\bigl|\sqrt{1 + f_n'^2} - \sqrt{1 + f'^2}\bigr| \le |f_n' - f'|$. So these functions converge uniformly, and areas pass to the limit.
 2. $f_n(x) = x + \frac1n\sin(n^2x)$ has the slope $1 + n\cos(n^2x)$. Since $\sqrt{1 + u^2} \ge |u|$, the length is at least $\int_0^1|f_n'| \ge n\int_0^1|\cos(n^2x)|\,dx - 1$. The average of $|\cos|$ over long intervals is close to $\frac2\pi$, so this grows without a bound.
-3. Take a way in chords along the graph of $f$, with finitely many corners. The way in chords of $f_n$ with corners at the same places $x$ is at most as long as the graph of $f_n$, so at most $K$. Its finitely many corners converge to those of $f$, and so does its length. So every way in chords of $f$ is at most $K$ long, and so is $L(f)$. In the limit a way can suddenly become shorter, as the stairs do, but not longer.
+3. Take a way in chords along the graph of $f$, from left to right, with finitely many corners. The way in chords of $f_n$ with corners at the same places $x$ is at most as long as the graph of $f_n$, so at most $K$. Its finitely many corners converge to those of $f$, and so does its length. So every way in chords of $f$ is at most $K$ long, and so is $L(f)$. In the limit a way can suddenly become shorter, as the stairs do, but not longer.
 :::
 
 :::write logarithm proof | An integral that gives way

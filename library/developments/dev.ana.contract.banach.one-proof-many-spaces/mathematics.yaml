@@ -135,20 +135,19 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m9
   place: The note 'What is needed?'
-  claim: >
-    x -> x^3 is a bijection of R whose inverse is not differentiable at 0. The function h(x) = x + 2x^2 sin(1/x), h(0) =
-    0, is differentiable on R with h'(0) = 1, and it is injective on no neighbourhood of 0 (in every neighbourhood its derivative
-    takes positive and negative values).
+  claim: >-
+    x -> x^3 is a bijection of R whose inverse is not differentiable at 0. The function h(x) = x + 2x^2 sin(1/x), h(0) = 0, is differentiable on R with
+    h'(0) = 1. In every neighbourhood of 0 there are a point where its derivative is -1 and a point where it is 3, and h is injective on no neighbourhood
+    of 0.
   lean:
     path: lean/Arche/Developments/OneProof/Claim9.lean
     declaration: Arche.Developments.OneProof.Claim9.certificate
-    scope: All parts of the claim. In every neighbourhood of 0 there are points with the slope -1 and with the slope 3,
-      and hence h is not injective there.
+    scope: All parts of the claim. That the derivative takes positive and negative values in every neighbourhood of 0 is stated as well.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m10
   place: '''Near can mean something else'''
@@ -275,4 +274,21 @@
     - propext
     - Classical.choice
     - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m17
+  place: '''Without an edge'': the smallest factor of a matrix'
+  claim: >-
+    Let C be a square matrix over R or C with n >= 1 rows, and |p| the usual length. Among the numbers q with |Cp| <= q|p| for all p there is a smallest
+    one, ||C||. This is a norm on the n by n matrices, and ||AB|| <= ||A|| ||B||.
+  lean:
+    path: lean/Arche/Developments/OneProof/Claim17.lean
+    declaration: Arche.Developments.OneProof.Claim17.certificate
+    scope: All parts of the claim, for every n >= 1, over the real and over the complex numbers, with p from the space over the same numbers. For n = 0
+      every real number q would do, and there is no smallest one. That the number for a real matrix is the same with real and with complex p is not stated,
+      and neither is the last sentence of the brackets, on the factor of the step X -> 1 + CX.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

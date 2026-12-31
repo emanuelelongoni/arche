@@ -1,0 +1,42 @@
+id: x.ana.ends.free-ends.solution
+kind: solution
+cluster: ana-ends
+status: draft
+title: The constant stands by itself
+gist: A shape that needs no load is the constant one, so the total force must be zero.
+body: |-
+  *The answer*
+
+  There is a solution exactly if $\int_0^1f\,dx=0$, and then one may add any constant. In (b) the integral is $-\frac12$.
+
+  *The argument*
+
+  *Step 1.* The admissible solutions of $-u''=0$ are the constants, because $u=\alpha+\beta x$ has $u'=\beta$. So $y=1$ in [[ana.ends.alternative]]. There is a solution exactly if $\int_0^1f\cdot1\,dx=0$, and the solutions differ by constants. This gives (a), and (b) follows, since the first half contributes $\frac12$.
+
+  *Step 2.* For (c): the slope $u'$ is the sideways part of the pull, up to a constant factor. A ring without friction cannot pull sideways, so $u'=0$ there. So the rope can only be at rest if all sideways forces on it add up to $0$, and then it can rest at any place along the rails. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/two-ends.yaml
+  original: true
+references: []
+solves: x.ana.ends.free-ends
+requires:
+- atom: x.ana.ends.free-ends
+  capability: read
+  reason: Know the question.
+- atom: ana.ends.alternative
+  capability: apply
+  reason: Use the shape that stands by itself.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The admissible solutions of $-u''=0$ are the constants, because $u=\alpha+\beta x$ has $u'=\beta$.
+  title: The free shapes
+- id: s2
+  output: 'For (c): the slope $u''$ is the sideways part of the pull, up to a constant factor.'
+  title: In words
+  after:
+  - s1

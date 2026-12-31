@@ -105,7 +105,7 @@ Keep from each class of isomorphic objects exactly one object, and between the o
 [^islands]: ![islands]
   Two islands of isomorphic objects, and what is left if one object is kept from each. The red arrow stands for all arrows from the upper island to the lower one. The sign $\simeq$ means "equivalent".
 
-For the inclusion is full and faithful, and every object is isomorphic to one that was kept. If one keeps the spaces $\mathbb{R}^n$, one gets $\mathcal M$ under another name. For the finite sets keep $\emptyset$, $\{1\}$, $\{1, 2\}$ and so on, [with all maps between them](/read/dev.cat.product-examples.slice.twelve-places).
+For the inclusion is full and faithful, and every object is isomorphic to one that was kept. To keep one from each class is again a choice, unless, as with the spaces $\mathbb{R}^n$, there is a rule for it. If one keeps the spaces $\mathbb{R}^n$, one gets $\mathcal M$ under another name. For the finite sets keep $\emptyset$, $\{1\}$, $\{1, 2\}$ and so on, [with all maps between them](/read/dev.cat.product-examples.slice.twelve-places).
 
 The most drastic case is a groupoid, a category in which every arrow is an isomorphism, if there is an arrow between any two objects. Then *all* objects are copies of each other.
 
@@ -113,7 +113,7 @@ The most drastic case is a groupoid, a category in which every arrow is an isomo
 In a groupoid in which there is an arrow between any two objects let $a$ be an object. The group of the arrows from $a$ to $a$, as a category with one object, is equivalent to the whole groupoid.
 :::
 
-[We have seen this before](/read/dev.cat.maps.isomorphisms-torsor.which-does-nothing), without the word. To go back one has to choose an arrow from $a$ to every object $x$. So such a groupoid is a group, and many names for its one object.
+[We have seen this before](/read/dev.cat.maps.isomorphisms-torsor.which-does-nothing), without the word. To go back one has to choose an arrow from $a$ to every object $x$. So such a groupoid, if it has an object at all, is a group, and many names for its one object.
 
 ::drills skeleton
 
@@ -125,9 +125,13 @@ Now to the question from the beginning. What is the same on both sides of an equ
 Let $F : \mathcal C \to \mathcal D$ be an equivalence, let $A$ and $B$ be objects of $\mathcal C$, and let $f$ be an arrow of $\mathcal C$.
 
 - $A$ and $B$ are isomorphic exactly if $F(A)$ and $F(B)$ are.
-- $f$ can be cancelled on the left exactly if $F(f)$ can. The same holds on the right.
-- $A$ is initial exactly if $F(A)$ is, and the same holds for terminal.
+- $f$ can be [cancelled on the left][^cancelled] exactly if $F(f)$ can. The same holds on the right.
+- $A$ is [initial][^initial] exactly if $F(A)$ is, and the same holds for terminal.
 :::
+
+[^cancelled]: From $f \circ g = f \circ h$ always follows $g = h$. On the right: from $g \circ f = h \circ f$ always follows $g = h$. [More about it](/read/dev.cat.cancel.iso-criteria.what-decides)
+
+[^initial]: An object is *initial* if exactly one arrow leads from it to each object. It is *terminal* if exactly one arrow leads from each object to it. [More about them](/read/dev.cat.quotients.initial-iso.counting-through-everything)
 
 Let us look at the last line. Let $A$ be initial, and let $Y$ be any object on the other side. It is isomorphic to some $F(X)$. From $F(A)$ to $F(X)$ there are as many arrows as from $A$ to $X$, so exactly one. So there is also exactly one from $F(A)$ to $Y$. Conversely, if $F(A)$ is initial, there is exactly one arrow from $F(A)$ to $F(X)$ for each $X$, and so exactly one from $A$ to $X$.
 
@@ -135,7 +139,7 @@ The same method works for each sentence of the following kind. It speaks of obje
 
 ::drills carried
 
-So what does the computer miss? "There are two different spaces that are isomorphic" is true in the sea and false in the list. But this sentence asks if objects are different. What one can say about arrows, the computer knows.
+So what does the computer miss? "There are two different spaces that are isomorphic" is true in the sea and false in the list. But this sentence asks if objects are different. Whether a sentence about arrows, in this sense, is true, the computer knows.
 
 ## In the mirror
 
@@ -175,7 +179,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two categories are equivalent if one can go there and back, and arrives, in a natural way, at something isomorphic.
 - One functor is enough for the test: full, faithful, and everything is reached up to isomorphism. To go back one has to choose, in general.
 - Copies do not matter. One object of each kind is enough.
-- What one can say about arrows, without asking whether objects are equal, is the same on both sides. One such sentence that is true here and false there shows that two categories are not equivalent.
+- A sentence about arrows, which never asks whether two objects are equal and compares two arrows only if both go from the same object to the same object, is the same on both sides. We have proved this for some sentences, not for all. One such sentence that is true here and false there shows that two categories are not equivalent.
 :::
 
 ## Problems

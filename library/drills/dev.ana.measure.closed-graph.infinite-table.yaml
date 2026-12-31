@@ -1,0 +1,185 @@
+owner: dev.ana.measure.closed-graph.infinite-table
+piles:
+- name: three
+  title: What must be shown?
+  show: 2
+  place: after the proof with the graph
+  note: '*Assume (A) and (B). Show (C).*'
+  items:
+  - id: dev.ana.measure.closed-graph.infinite-table/task
+    marks:
+      purpose: what-remains
+      capability: recognise
+      about:
+      - ana.measure.closed-graph
+      needs: []
+      world: any
+      load: 1
+      belief: One must prove that the images converge.
+    form: choice
+    question: You want to show with the closed graph theorem that a linear $T$ between complete spaces is continuous. You take $x_n \to 0$. What else may
+      you assume, and what must you show?
+    options:
+    - Assume nothing. Show that $Tx_n \to 0$.
+    - Assume that $Tx_n \to y$. Show that $y = 0$.
+    - Assume that $T$ is bounded. Show that $Tx_n \to 0$.
+    notes:
+    - This would be the definition of continuity, without any help.
+    - ''
+    - This is what we want to prove.
+    answer: 1
+    explanation: 'For a linear map it is enough to look at $x = 0$: if $x_n \to x$, consider $x_n - x$. You may assume that $Tx_n$ converges to some $y$,
+      and you have to show that $y = 0$. That $Tx_n$ converges you never have to prove.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.closed-graph.infinite-table/function
+    marks:
+      purpose: not-linear
+      capability: explain
+      about:
+      - ana.measure.closed-graph
+      needs: []
+      world: real
+      load: 2
+      belief: A closed graph always means continuity.
+    form: yesno
+    question: 'Is every function $f : \mathbb R \to \mathbb R$ with a closed graph continuous?'
+    answer: false
+    explanation: Let $f(t) = \frac1t$ for $t \ne 0$ and $f(0) = 0$. The graph is closed, for near $0$ the values run away and have no limit at all. For a linear map with a closed graph between complete spaces this escape to infinity is excluded, and this is what the theorem says. All three assumptions are needed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.closed-graph.infinite-table/norm-pairs
+    marks:
+      purpose: the-bound
+      capability: apply
+      about:
+      - ana.measure.closed-graph
+      needs: []
+      world: any
+      load: 1
+      belief: The constant of the inverse map is the norm of T.
+    form: numbers
+    question: In the proof one finds $\|x\| + \|Tx\| \le 8\|x\|$ for all $x$. What is the smallest bound for $\|T\|$ that follows from this alone?
+    answer: 7
+    explanation: Subtract $\|x\|$ on both sides. A smaller bound does not follow, since for $T(x) = 7x$ on the line the inequality holds and $\|T\| = 7$. The proof gives a bound, but its size comes from Baire's theorem and is hardly ever known in practice.
+    lean:
+      status: open
+      scope: To be written.
+- name: table
+  title: Endless tables
+  show: 2
+  place: after the proof on symmetric maps
+  note: '*Is it defined for every list?* Then it is bounded.'
+  items:
+  - id: dev.ana.measure.closed-graph.infinite-table/diagonals
+    marks:
+      purpose: which-diagonals
+      capability: recognise
+      about:
+      - ana.measure.everywhere-defined
+      needs: []
+      world: real
+      load: 2
+      belief: Slow growth is harmless.
+    form: choice
+    question: A table has the numbers $d_1, d_2, \dots$ on the diagonal and zeros elsewhere. For which $d_n$ is it defined on all of $\ell^2$ with values
+      in $\ell^2$?
+    many: true
+    options:
+    - $d_n = (-1)^n$
+    - $d_n = \sqrt n$
+    - $d_n = \frac1n$
+    - $d_n = \ln n$
+    notes:
+    - ''
+    - Try $x_n = \frac1n$.
+    - ''
+    - Put the entries of $x$ very far out.
+    answer:
+    - 0
+    - 2
+    explanation: 'It must be bounded, and here this means that the $d_n$ are bounded. For $d_n = \sqrt n$ take $x_n = \frac1n$: then $\sum d_n^2x_n^2 =
+      \sum\frac1n$ is infinite. For $d_n = \ln n$ let $x$ have the entry $\frac1k$ at the place $2^{k^2}$ for each $k$ and $0$ elsewhere. The image has
+      the entries $k\ln 2$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.closed-graph.infinite-table/entries
+    marks:
+      purpose: entries-are-bounded
+      capability: apply
+      about:
+      - ana.measure.everywhere-defined
+      needs: []
+      world: real
+      load: 1
+      belief: Only the rows matter for convergence.
+    form: yesno
+    question: A table is defined on all of $\ell^2$ with values in $\ell^2$. Must each of its columns have a finite sum of squares?
+    answer: true
+    explanation: The $j$th column is the image of $e_j$, and this image lies in $\ell^2$. Together with the theorem the lengths of all columns have a common
+      bound, namely $\|Te_j\| \le C$. For the rows the same holds. For the $i$th row, $\bigl|\sum_ja_{ij}x_j\bigr| \le \|Tx\| \le C\|x\|$ for all $x$, with the same $C$ for all $i$. As in the last problem on this page, $\sum_j|a_{ij}|^2 \le C^2$ follows.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.closed-graph.infinite-table/converse
+    marks:
+      purpose: columns-not-enough
+      capability: explain
+      about:
+      - ana.measure.everywhere-defined
+      needs: []
+      world: real
+      load: 2
+      belief: Bounded columns make a bounded operator.
+    form: choice
+    question: All columns of a table have the length $1$. Is it then defined on all of $\ell^2$?
+    options:
+    - Always
+    - Never
+    - Sometimes
+    notes:
+    - Let all columns be equal.
+    - Take the columns $e_1, e_2, e_3, \dots$
+    - ''
+    answer: 2
+    explanation: If all columns are $e_1$, then $y_1 = x_1 + x_2 + \cdots$, and for $x_n = \frac1n$ this does not converge. If the columns are $e_1, e_2,
+      \dots$, all is well. So the lengths of the columns alone do not decide.
+    lean:
+      status: open
+      scope: To be written.
+- name: formula
+  title: What is missing?
+  show: 1
+  place: after the discontinuous maps
+  note: '*If a linear map is not continuous, look for a space that is not complete, or for a limit that is wrong.*'
+  items:
+  - id: dev.ana.measure.closed-graph.infinite-table/which-missing
+    marks:
+      purpose: diagnose
+      capability: recognise
+      about:
+      - ana.measure.closed-graph
+      needs: []
+      world: real
+      load: 1
+      belief: The limits must be wrong.
+    form: choice
+    question: Let $X$ be the lists that end with zeros, with the length of $\ell^2$, and $T x = (x_1, 2x_2, 3x_3, \dots)$. The map is linear and not bounded.
+      Why does this not contradict the theorem?
+    options:
+    - $X$ is not complete.
+    - The limit of the images may be different from $Tx$.
+    - $T$ is not defined everywhere on $X$.
+    notes:
+    - ''
+    - Compare place by place.
+    - Each list in $X$ has an image in $X$.
+    answer: 0
+    explanation: The lists that end with zeros come near to every list of $\ell^2$ but are not all of it. Place by place one sees that the assumption on
+      limits holds. If one tries to define $T$ on all of $\ell^2$, it fails for $x_n = \frac1n$.
+    lean:
+      status: open
+      scope: To be written.

@@ -37,5 +37,4 @@ import Arche.Lessons.Sol.L5.C6
 import Arche.Lessons.Sol.L5.C7
 import Arche.Lessons.Sol.L5.C8
 import Arche.Lessons.Sol.L5.C9
-
 /-! Certificates of solutions and witnesses, lane 5. `tools/lean_accept.py --attach Sol5` adds the imports. -/

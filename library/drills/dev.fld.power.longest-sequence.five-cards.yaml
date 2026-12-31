@@ -1,0 +1,171 @@
+owner: dev.fld.power.longest-sequence.five-cards
+piles:
+- name: machine
+  title: Run the machine
+  show: 1
+  place: after the first small rules
+  note: '*Watch the window, not the term.* The sequence repeats as soon as a whole window comes again. A single colour can come again before the whole window does, so in general its return alone does not show a period.'
+  items:
+  - id: dev.fld.power.longest-sequence.five-cards/run-a-rule
+    marks:
+      purpose: find-a-period
+      capability: apply
+      about: &id001
+      - fld.power.longest-sequence
+      needs: []
+      world: finite fields
+      load: 1
+      belief: The period is found by watching single terms.
+    form: numbers
+    question: Over $\mathbb{F}_3$ let $u_{k+2}=u_{k+1}+u_k$, and begin with $0,1$. Find the least period, and compare with the largest least period of a rule $u_{k+2}=cu_{k+1}+du_k$
+      over $\mathbb{F}_3$.
+    rows:
+    - least period
+    - largest possible period
+    answer:
+    - 8
+    - 8
+    explanation: $0,1,1,2,0,2,2,1$ and then $0,1$ again. So the period is $8=3^2-1$. These are the numbers of Fibonacci modulo $3$. The term $0$ returns
+      after $4$ steps, and it is tempting to stop there. But then the next term is $2$ and not $1$. One term that comes back is not enough. A pair of neighbours that comes back is, because
+      the rule calculates all later terms from it. No rule has a longer period, whatever $c$ and $d$ are, also for $d=0$. In one least period of a periodic sequence all pairs of neighbours are different.
+      If the pair $0,0$ occurs, the sequence is zero everywhere and has the period $1$. Otherwise there are only $3^2-1=8$ pairs.
+    lean:
+      status: open
+  - id: dev.fld.power.longest-sequence.five-cards/oldest-term-missing
+    marks:
+      purpose: why-the-oldest-term-counts
+      capability: explain
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: Every rule repeats from its beginning.
+    form: choice
+    question: The rule $u_{k+3}=u_{k+2}+u_{k+1}$ modulo $2$ does not use the oldest term. It begins with $1,0,0$. What happens?
+    options:
+    - It repeats from the beginning with the period $7$.
+    - It repeats from the beginning with a smaller period.
+    - From the second term on it is zero, and the beginning never comes again.
+    - It never repeats at all.
+    notes:
+    - Calculate the next three terms.
+    - Calculate the next three terms.
+    - ''
+    - There are only eight windows.
+    answer: 2
+    explanation: The next terms are $0,0,0,\dots$. The windows $100$ and $000$ both lead to $000$, so one cannot go back. That is why one demands $c_0\ne0$.
+    lean:
+      status: open
+- name: period
+  title: The period is an order
+  show: 2
+  place: after the statement on the period
+  note: '*Do not write the sequence.* If the polynomial is irreducible with $c_0\ne0$ and the sequence is not zero everywhere, find the order of the root. It divides $q^n-1$, and usually only a few powers must
+    be tested.'
+  items:
+  - id: dev.fld.power.longest-sequence.five-cards/order-degree-six
+    marks:
+      purpose: period-from-order
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: An irreducible polynomial gives the longest period.
+    form: numbers
+    question: The polynomial $X^6+X^3+1$ is irreducible modulo $2$. The rule is $u_{k+6}=u_{k+3}+u_k$. What is the least period of a sequence with this rule that is
+      not zero everywhere?
+    rows:
+    - least period
+    answer:
+    - 9
+    explanation: $(X^3-1)(X^6+X^3+1)=X^9-1$. So the root satisfies $a^9=1$. It does not satisfy $a^3=1$, because then $a^6+a^3+1=3=1\ne0$. So its order
+      is $9$, and not $63$. This also shows why the polynomial is irreducible. A proper factor would give an irreducible factor of degree at most $3$, and the order of its root would divide $1$, $3$ or $7$.
+    lean:
+      status: open
+  - id: dev.fld.power.longest-sequence.five-cards/which-lengths-safe
+    marks:
+      purpose: when-irreducible-is-enough
+      capability: explain
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 2
+      belief: It depends on the polynomial and not on the degree.
+    form: choice
+    many: true
+    question: For which degrees $n$ does *every* irreducible polynomial of degree $n$ modulo $2$ give a rule with the largest period $2^n-1$?
+    options:
+    - $3$
+    - $4$
+    - $5$
+    - $6$
+    - $7$
+    notes:
+    - ''
+    - $X^4+X^3+X^2+X+1$ has a root of order $5$.
+    - ''
+    - $X^6+X^3+1$ has a root of order $9$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: $7$, $31$ and $127$ are primes. The order of a root $a\ne1$ divides this prime, so it is the prime itself. The two polynomials for $4$ and $6$ are irreducible, because their roots have the orders $5$ and $9$. If one of them were a product of two polynomials of smaller degree, it would have an irreducible factor of degree at most $2$ for the quartic and at most $3$ for the other. The order of a root of this factor would divide $1$, $3$ or $7$.
+    lean:
+      status: open
+  - id: dev.fld.power.longest-sequence.five-cards/shadow-shorter
+    marks:
+      purpose: role-of-irreducibility
+      capability: explain
+      about: *id001
+      needs: []
+      world: finite rings
+      load: 3
+      belief: The period of a sequence is always the order of the class of X.
+    form: choice
+    question: The rule $u_{k+2}=u_k$ modulo $2$ has the polynomial $X^2+1=(X+1)^2$. The class of $X$ in the ring of remainders has the order $2$. Is there
+      a sequence with this rule that is not zero everywhere and has a smaller period?
+    options:
+    - No, a sequence always shows the whole order.
+    - Yes, $1,1,1,\dots$
+    - Yes, $0,1,0,1,\dots$
+    notes:
+    - Where did the proof use that the remainders form a field?
+    - ''
+    - Which period has it?
+    answer: 1
+    explanation: $1,1,1,\dots$ has the period $1$. The linear map $\lambda$ with $\lambda(1)=\lambda(X)=1$ vanishes on all multiples of $X-1$, and it is
+      not zero. Here the class of $X-1$ is not $0$. In a field a linear map that is not zero cannot vanish on all multiples of an element other than $0$.
+    lean:
+      status: open
+- name: cards
+  title: At the table
+  show: 1
+  place: after the trick has been explained
+  note: '*A window decides everything after it.* So the next windows are found by the rule and not by memory.'
+  items:
+  - id: dev.fld.power.longest-sequence.five-cards/next-cards
+    marks:
+      purpose: use-the-rule
+      capability: apply
+      about: *id001
+      needs: []
+      world: finite fields
+      load: 1
+      belief: One must learn the whole ring by heart.
+    form: numbers
+    question: In the pack with the rule $u_{k+5}=u_{k+2}+u_k$ modulo $2$ the five people have the colours $1,1,0,0,1$. Which colours have the next three
+      cards?
+    rows:
+    - sixth card
+    - seventh card
+    - eighth card
+    answer:
+    - 1
+    - 1
+    - 1
+    explanation: 'The sixth is $u_2+u_0=0+1=1$, the seventh $u_3+u_1=0+1=1$, the eighth $u_4+u_2=1+0=1$. It is tempting to use only the five given colours
+      each time. But the window moves on: for the ninth card one also needs the sixth.'
+    lean:
+      status: open

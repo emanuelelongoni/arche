@@ -7,8 +7,9 @@ checks: dev.grp.actions.cauchy.rotating-tuples/checks/
 purpose: >-
   In a group of even order one finds an element of order 2 by pairing each element with its inverse. The
   same idea, said with products equal to the identity, works for every prime p: rotate the p-tuples whose
-  product is e, and count those that do not change. This proves Cauchy's theorem, and it also counts the
-  elements of order p.
+  product is e, and count those that do not change. This proves Cauchy's theorem, and it also gives the number of elements of order p modulo p.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.fixed-point-exists, capability: apply}
   - {atom: grp.foundations.order-of-element, capability: apply}
@@ -41,7 +42,7 @@ $$abc = e ,$$
 and [turn them][^ring]: send $(a, b, c)$ to $(b, c, a)$. A triple that does not change has $a = b = c$, and then $a^3 = e$. That is what we want to find, with an $a$ other than $e$.
 
 :::recall guess
-Families of three had to come from somewhere. Here a family is one ring, read from each of its three entries. What is left over are the rings with three equal entries.
+Families of three had to come from somewhere. Here a family is one triple together with the triples that one gets by turning it. What is left over are the triples with three equal entries.
 :::
 
 But are we allowed to turn? The group need not be commutative, and we may not reorder a product as we please.
@@ -60,6 +61,8 @@ From $abc = e$ we see that $bc = a^{-1}$, and so $bca = a^{-1}a = e$. Or conjuga
 In a turn the order of the letters round the ring stays the same. To exchange two neighbours is something else, and in general it changes the product.
 
 In $S_3$ there are $36$ triples with $abc = e$, because $a$ and $b$ can be anything and then $c$ has to be $(ab)^{-1}$. Three turns change nothing, and $3$ is a prime. So a family has one member or three. Turning puts the triples into families of three, except for the triples that do not change. So the number of the latter is a multiple of $3$. It is not zero, because of $(e, e, e)$. So there are at least two more, and each gives an element of order $3$.
+
+::live grp-actions/triples
 
 ## Cauchy's theorem
 

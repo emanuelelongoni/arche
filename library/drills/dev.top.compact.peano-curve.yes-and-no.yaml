@@ -1,0 +1,235 @@
+owner: dev.top.compact.peano-curve.yes-and-no
+piles:
+- name: times-and-places
+  title: From the time to the place
+  show: 2
+  place: after the section on the time of a place
+  note: '*Halve the digits, deal them out, read in base two.* First write the time without the digit $1$ if this is possible,
+    as in $\frac13 = 0.0222\dots$ If it is not possible, the time lies in a gap. Then find the two ends of the gap, and walk.'
+  items:
+  - id: dev.top.compact.peano-curve.yes-and-no/place-at
+    marks:
+      purpose: place-from-time
+      capability: apply
+      about:
+      - top.compact.peano-curve
+      needs: []
+      world: base three
+      load: 1
+      belief: The list is cut in the middle instead of being dealt out.
+    form: numbers
+    question: Where is the walk at the time $\frac1{13}$, which is $0.002002002\dots$ in base three?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 2/7
+    - 1/7
+    explanation: The answers are $0, 0, 1, 0, 0, 1, \dots$ Dealt out they give $x = 0.010010\dots$ and $y = 0.001001\dots$
+      in base two. These are $\frac14 \cdot \frac87 = \frac27$ and $\frac18 \cdot \frac87 = \frac17$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/time-of
+    marks:
+      purpose: time-from-place
+      capability: apply
+      about:
+      - top.compact.peano-curve
+      needs: []
+      world: base three
+      load: 2
+      belief: Each place has only one time.
+    form: numbers
+    question: Find a time in base three with digits $0$ and $2$ only at which the walk is at the given place.
+    rows:
+    - the corner $(1, 1)$
+    - the corner $(0, 0)$
+    - the place $(\frac23, \frac13)$
+    answer:
+    - '1'
+    - '0'
+    - 7/10
+    explanation: For $(1, 1)$ all answers are yes, and $0.222\dots = 1$. For $\frac23 = 0.1010\dots$ and $\frac13 = 0.0101\dots$
+      in base two the shuffled list is $1, 0, 0, 1, 1, 0, 0, 1, \dots$ The time is $0.20022002\dots$, and this is $\frac{2
+      \cdot 27 + 2}{80} = \frac7{10}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/in-the-gap
+    marks:
+      purpose: place-from-time
+      capability: apply
+      about:
+      - top.compact.peano-curve
+      needs: []
+      world: base three
+      load: 1
+      belief: Every time has a list of answers.
+    form: numbers
+    question: Between $\frac13$ and $\frac23$ one walks straight and at constant speed from $(\frac12, 1)$ to $(\frac12, 0)$.
+      Between $\frac19$ and $\frac29$ one walks in the same way from $(\frac12, \frac12)$ to $(0, \frac12)$. Where is one?
+    rows:
+    - 'at the time $\frac59$: $x$'
+    - 'at the time $\frac59$: $y$'
+    - 'at the time $\frac16$: $x$'
+    - 'at the time $\frac16$: $y$'
+    answer:
+    - 1/2
+    - 1/3
+    - 1/4
+    - 1/2
+    explanation: The time $\frac59$ is two thirds of the way from $\frac13$ to $\frac23$, so $y = 1 - \frac23$. The time $\frac16$
+      is the middle between $\frac19$ and $\frac29$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/twice
+    marks:
+      purpose: two-names
+      capability: recognise
+      about:
+      - top.compact.peano-curve
+      needs: []
+      world: base two
+      load: 2
+      belief: Every point of the square has only one name.
+    form: choice
+    many: true
+    question: Which places of the square have more than one list of answers?
+    options:
+    - $(\frac12, \frac13)$
+    - $(\frac13, \frac23)$
+    - $(\frac34, \frac58)$
+    - $(0, 1)$
+    notes:
+    - ''
+    - Has $\frac13$ two lists in base two?
+    - ''
+    - How else can one write $0$ or $1$ in base two, with $0$ before the point?
+    answer:
+    - 0
+    - 2
+    explanation: A number has two lists exactly if it lies strictly between $0$ and $1$ and is a fraction whose denominator
+      is a power of two. For let two lists of the same number differ for the first time in the place $n$. This place makes
+      a difference of $2^{-n}$, and the later places can make up for it only if they are all $1$ in the list with the $0$
+      and all $0$ in the other. Conversely, such a fraction has a list that ends with zeros. Change its last $1$ to $0$ and
+      all zeros after it to $1$. The sum stays the same, since the new ones together give just what was lost. So there are
+      exactly two lists. One such coordinate is enough. For $(\frac34, \frac58)$ there are even four lists.
+    lean:
+      status: open
+      scope: To be written.
+- name: lists-and-pieces
+  title: Lists and pieces
+  show: 2
+  place: after the proof that every nonempty compact space with a distance is a continuous image of the space of lists
+  note: '*Cut into finitely many small closed pieces, none of them empty. Fix a number of answers, let each list of so many
+    answers name one piece, and use every piece. Cut each piece again in this way, with diameters that tend to $0$.* In a
+    nonempty compact space with a distance each endless list then names exactly one point. A point on a common edge has several
+    names.'
+  items:
+  - id: dev.top.compact.peano-curve.yes-and-no/images-of-lists
+    marks:
+      purpose: image-of-lists
+      capability: recognise
+      about:
+      - top.compact.cantor
+      needs: []
+      world: metric spaces
+      load: 1
+      belief: The image must fall into many pieces, as the space of lists does.
+    form: choice
+    many: true
+    question: Which spaces are continuous images of the space of all lists of zeros and ones?
+    options:
+    - a circle
+    - the line
+    - three points, each open by itself
+    - the open disc
+    - the solid ball together with its surface
+    notes:
+    - ''
+    - Is it compact?
+    - ''
+    - Is it compact?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: All nonempty compact spaces with a distance are such images, and the image of a compact space is always compact.
+      For the three points let the first two answers decide, with one point named twice.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/how-many-answers
+    marks:
+      purpose: pieces-by-answers
+      capability: apply
+      about:
+      - top.compact.cantor
+      - top.compact.peano-curve
+      needs: []
+      world: square
+      load: 1
+      belief: Each answer halves both sides of the square.
+    form: numbers
+    question: The unit square is cut into four squares, each of these into four again, and so on. Two answers name a quarter
+      of the last square.
+    rows:
+    - How many squares can be named by $6$ answers?
+    - How long is the side of such a square?
+    - How many answers name a square with the side $\frac1{1024}$?
+    answer:
+    - '64'
+    - 1/8
+    - '20'
+    explanation: With $2n$ answers there are $4^n$ squares with the side $2^{-n}$. And $1024 = 2^{10}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/diagonal-wrong
+    marks:
+      purpose: diagonal-sequence
+      capability: reconstruct
+      about:
+      - top.compact.countable-product
+      needs: []
+      world: lists
+      load: 2
+      belief: One simply takes what is left after all selections.
+    form: fault
+    question: The spaces $X_1, X_2, \dots$ are compact and have distances. Someone looks for a convergent subsequence of a
+      sequence of lists. Which is the first line that does not follow?
+    lines:
+    - There is a subsequence whose first places converge.
+    - It has a subsequence whose second places converge, and so on for all places.
+    - The terms that belong to all these subsequences form a subsequence.
+    - It converges in every place, so it converges.
+    answer: 2
+    explanation: There may be no such term. Each new selection may lose the first term of the one before. This is why one
+      takes the $n$-th term of the $n$-th selection. The result belongs to each selection only from some place on, and this
+      is enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.peano-curve.yes-and-no/one-name-only
+    marks:
+      purpose: two-names
+      capability: recognise
+      about:
+      - top.compact.cantor
+      needs: []
+      world: base two
+      load: 2
+      belief: A clever system of digits would give each number one name.
+    form: yesno
+    question: Is there a continuous map from the space of lists of zeros and ones to the interval $[0, 1]$ that reaches every
+      number exactly once?
+    answer: false
+    explanation: A continuous bijection from a compact space to a Hausdorff space is a homeomorphism. But the space of lists
+      falls into two open pieces, the lists that begin with $0$ and those that begin with $1$, and the interval does not fall
+      into two open pieces. So in every continuous map from the lists onto the interval some number has at least two names.
+    lean:
+      status: open
+      scope: To be written.

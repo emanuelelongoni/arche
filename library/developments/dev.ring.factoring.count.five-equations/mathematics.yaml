@@ -1,0 +1,52 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening and "The equation is linear"
+  claim: Over F_2, X^5 + X^2 + 1 is irreducible, and X^5 + X + 1 = (X^3+X^2+1)(X^2+X+1) with both factors irreducible.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Quintics.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Quintics.m1
+    scope: "Both binary quintics, including the irreducibility of the cubic and quadratic in the second factorization."
+- id: m2
+  place: '"A ring made of boxes"'
+  claim: Let f in F_p[X] have exactly r irreducible factors, none repeated, r at least 1. In A = F_p[X]/(f) exactly p^r elements satisfy a^p = a, and they
+    form a subspace of dimension r.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Boxes.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Boxes.boxes
+    scope: "Under the given squarefree and monic irreducible factor count hypotheses, exhibits the fixed subspace of dimension r and counts all its elements as p to the r."
+- id: m3
+  place: '"The equation is linear", the two calculations'
+  claim: In F_2[X]/(X^5+X^2+1) only 0 and 1 satisfy a^2 = a. In F_2[X]/(X^5+X+1) the solutions are the span of 1 and x^4+x^3+x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Fixed.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Fixed.m3
+    scope: "Both idempotent solution sets, with explicit coefficients and linear independence for the two generators in the split case."
+- id: m4
+  place: '"An element that splits"'
+  claim: For f = X^5+X+1 and h = X^4+X^3+X over F_2, gcd(f,h) = X^3+X^2+1 and gcd(f,h+1) = X^2+X+1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Gcd.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Gcd.m4
+    scope: "Monic Euclidean gcds of the stated f with h and with h + 1 over the binary field."
+- id: m5
+  place: '"Follow the exponents with a finger"'
+  claim: Let n at least 1 be not divisible by p. The irreducible factors of X^n - 1 over F_p correspond to the cycles of i -> pi on Z/n, with degrees equal
+    to the sizes. X^7 - 1 = (X+1)(X^3+X+1)(X^3+X^2+1) and X^9 - 1 = (X+1)(X^2+X+1)(X^6+X^3+1) over F_2.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Cycles.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Cycles.cycles
+    scope: "Degree-preserving bijection with cycles for any finite field of cardinality coprime to n, including the prime field case. Both displayed binary factorizations with every factor irreducible."
+- id: m6
+  place: The problem "A pack of cards that factors a polynomial"
+  claim: The permutation i -> 2i of Z/51 has order 8 and one cycle of length 1, one of length 2 and six of length 8. X^51 - 1 has eight irreducible factors
+    over F_2, of degrees 1, 2 and six times 8.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFactoringCountFiveEquations1/Cards.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFactoringCountFiveEquations1.Cards.cards
+    scope: "Doubling modulo 51 has order eight. Counts all cycles and all monic irreducible factors of the squarefree polynomial by degree, one of size one, one of size two and six of size eight."

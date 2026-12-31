@@ -1,0 +1,203 @@
+title: As well as possible
+question: What does an adjunction look like when there is at most one arrow each way?
+answer: >-
+  Like a table of yes and no that can be read by rows and by columns. The entry says whether $f(x)\le y$, or, which is the same, whether $x\le g(y)$. So one question about $f$ becomes one about $g$. In an ordered set, where $x\le y$ and $y\le x$ hold together only for $x=y$, each of the two maps is known from the other. Left and right are different sides. A map can have a partner on
+  one side, on both or on none.
+belongs: >-
+  A reading belongs if two monotone maps between ordered sets answer each other, or if it asks when such a partner exists. Pairs that turn the order round, and
+  the closures they give, belong to two-orders. Categories with more than one arrow between two objects belong to free-forget.
+readings:
+  - id: which-numbers-are-left
+    question: Strike out the squares. Which number is the hundredth that is left?
+    role: spine
+    answer: >-
+      It is $110$. The $m$-th number that is no square is $m$ plus the integer nearest to $\sqrt m$. Two endless lists that share out the positive integers are
+      always one staircase, read once by its steps to the right and once by its steps up. To read it from the other side is to pass from a map to its adjoint.
+    opening: >-
+      $2,3,5,6,7,8,10,11,\dots$ are the numbers that are not squares. The hundredth is $110$, and the thousandth is $1032$. Nobody has to write the list. One
+      adds to $1000$ the integer nearest to $\sqrt{1000}=31.6\dots$ Why should a list that is only what is left over obey a formula?
+    able:
+      - find the list that is left when a list of numbers is struck out
+      - calculate the other map of an adjoint pair from a formula or from a staircase
+      - say why each of the two maps is known from the other
+    needs:
+      two-orders/best-answer: The greatest $x$ with $f(x)\le y$ as the best answer to a question.
+      through-maps/what-maps-must-do: Categories. An ordered set is one, with an arrow from $x$ to $y$ exactly if $x\le y$.
+    helps:
+      forgetting/points-and-cuts: There finite staircases are read from two sides.
+    atoms: [cat.adjunction.posets, cat.sides.two-lists, cat.sides.non-squares, nt.approx.beatty]
+    shows:
+      proofs: [cat.sides.two-lists.proof, cat.sides.non-squares.proof]
+      examples: [cat.sides.false-count.witness]
+      refutes: [cat.sides.false-count]
+    leads:
+      forgetting/points-and-cuts: The same staircase with finitely many steps. There both ways to read it are the arrows of two categories, each the mirror image of the other.
+      games/why-every-impartial-game-heap: Two heaps of stones, and a move takes stones from one heap or equally many from both. Apart from two empty heaps, the lost positions for the player to move are the pairs of numbers at the same place in two lists that share out all numbers. The staircase follows a line whose slope comes from the golden ratio.
+      adjoint-order/undo-the-undoing: The second map is the best undoing of the first. Is the first also the best undoing of the second?
+    note: >-
+      The picture for the whole inquiry is a table with a column for each $x$ and a row for each $y$, the rows counted upwards, marked where $f(x)\le y$. On this page its border is a staircase that one walks. Here the columns begin with $x=1$, since $f(0)=0$ says nothing, and the rows with $y=0$. Number the steps along the way, the steps to the right in one colour ($2,3,5,6,7,8$) and the steps up in another ($1,4,9$). The
+      page begins with numbers, and the picture comes with the first attempt at a proof. The wrong turn: up to $m$ there are $\lfloor\sqrt m\rfloor$ squares, so
+      the $m$-th number is $m+\lfloor\sqrt m\rfloor$. For $m=3$ this gives $4$. One must count the squares below the answer, so the answer stands on both sides
+      of its own equation. The comparison of the two maps solves this. The proof that teaches most is that of [[cat.sides.two-lists]]. "Which of these two steps
+      comes first?" is asked once from each side. Of [[cat.adjunction.posets]] take only part (a), as a reading of the word adjoint, after the proof. A left
+      adjoint is there the map $f$, a right adjoint the map $g$, and among ordered sets one also says lower and upper. For [[nt.approx.beatty]] only say that the
+      staircase then follows a straight line, and leave the calculation to part (c) of x.cat.sides.struck-out, which closes the page.
+
+  - id: undo-the-undoing
+    question: If I undo as well as possible, and then undo this as well as possible, am I back?
+    role: spine
+    answer: >-
+      In general not. For a monotone map of the integers without bounds on either side, two steps of best undoing turn $f(x)$ into $f(x+1)-1$. So one is back
+      after two steps exactly if $f$ adds a constant. Doubling never comes back.
+    opening: >-
+      Double an integer. The best undoing is to halve and round down, for this gives the greatest $x$ with $2x\le y$. What is the best undoing of that, the
+      greatest $y$ whose rounded half is at most $x$? One expects $2x$. But $2x+1$ is larger, and its rounded half is still $x$. Go on, and you get
+      $\lfloor\frac{y-1}2\rfloor$, then $2x+2$, and it never ends.
+    able:
+      - tell in a calculation the upper adjoint from the lower one
+      - continue a string of adjoints until it breaks off
+      - name the missing greatest or least element at which it breaks off
+    needs:
+      adjoint-order/which-numbers-are-left: The comparison of two maps and its staircase.
+      two-orders/best-answer: Best answers, and that there need not be one. The criterion there asks for a supremum of every set, which the integers do not have.
+    helps:
+      free-forget/what-mean-free-on-something: Functors, too, can have partners on both sides, and these are in general different.
+    atoms: [cat.sides.double-adjoint]
+    shows:
+      proofs: [cat.sides.double-adjoint.proof]
+      examples: [cat.sides.false-return.witness]
+      refutes: [cat.sides.false-return]
+    leads:
+      free-forget/what-mean-free-on-something: In place of the answer yes or no to $x\le g(y)$ stands there a set of arrows. An order is a special case, so theorems about adjoint functors hold here. What is found for orders is only a hint for functors.
+      bell/what-convergence-laws-mean: For a distribution function $F$ and a chance $u$ between $0$ and $1$ let $q(u)$ be the least $x$ with $u\le F(x)$. Then $q(u)\le x$ exactly if $u\le F(x)$. So $q$, applied to a random number that is spread evenly between $0$ and $1$, has the distribution function $F$. This is x.cat.sides.quantile, and in this way the page there gets random numbers from a limit of distribution functions.
+    note: >-
+      The wrong turn is to say that each of two maps that answer each other is the best undoing of the other. For the tables of the inquiry on two orders this is
+      true, because one order is turned round there. Here it breaks at the sign. The comparison $f(x)\le y\iff x\le g(y)$ says when $g(y)$ is large, and the
+      next question asks when $g(y)$ is small. Only the negation helps. It uses that any two integers can be compared and that after $x$ there is a next one. The proof that teaches most is step 2
+      of [[cat.sides.double-adjoint.proof]], three equivalences and one negation. The table of the first page comes back with its border moved by one place along
+      each axis. Draw it for $2x$ and $2x+1$. The page opens with a calculation and not with the table, because each reader can do it at once. In the
+      middle ask for the integers among the real numbers, where the string has only three maps. The page ends with x.cat.sides.strings, part (c). The quantile
+      problem is for readers who know distribution functions.
+
+  - id: what-any-relation-between-two
+    question: What does any relation between two sets give?
+    role: spine
+    answer: >-
+      Two maps between sets of subsets that answer each other. If the relation says what can come out of each state, then one map tells where one can get from $A$,
+      and the other from which states one surely ends in $B$. From which states one possibly ends in $B$ is another question. The two questions have the same answer
+      for every $B$ exactly if the relation is a function.
+    opening: >-
+      A chess problem says that in this position every legal move wins. Would you like to have the move? Look at a stalemate, where one is not in check and has no legal move. There it is true that every legal move wins, and the game is drawn. So a table that says which position can come out of which answers two different questions. From where does one surely get into a given set, and from where possibly?
+    able:
+      - find the sure and the possible starts for a set of outcomes from a table
+      - pass by a complement from the pair that turns inclusions round to the pair that keeps them
+      - test with unions and with the empty set whether every state has exactly one outcome
+    needs:
+      adjoint-order/undo-the-undoing: Upper and lower adjoints, and that a map may have one of them only.
+      two-orders/fits-all-of-these: Each pair of maps that turn inclusion round comes from one table of what fits what.
+      two-orders/best-answer: An upper adjoint keeps infima, and the inverse image stands between two images.
+      maps/there-and-back: The inverse image of a set under a function.
+    atoms: [cat.sides.surely, cat.polarity.dual]
+    shows:
+      proofs: [cat.sides.surely.proof]
+      examples: [cat.sides.false-possible.witness]
+      refutes: [cat.sides.false-possible]
+    leaves:
+      cat.polarity.adjunction: The pair of a table is an adjunction once one of the two orders is turned round. Contained in the atom that is shown.
+      cat.polarity.bounds: Known from *What happens if one asks for everything that fits, and then asks back?*
+      cat.polarity.closures: Known from the same page.
+      cat.polarity.halfway: Known from the same page.
+      cat.polarity.images: Known from the same page.
+      cat.polarity.interior: Known from the same page, read in the turned order.
+      cat.polarity.reflect: Known from the same page.
+      cat.polarity.reversing: Known from the same page.
+      cat.polarity.rectangle: Known from the same page. Its picture returns in *Does an order know what is missing in it?*
+      cat.polarity.complement: The table "is different from", a good small exercise.
+      cat.polarity.chart: A table with three keys and two doors, with the answers for all four sets of doors.
+      cat.polarity.lists: The closed sets of that table.
+      cat.polarity.monad: For the inquiry on monads.
+      cat.polarity.triangles: For orders the two triangle equations say only that going there, back and there again is going there.
+      grp.order.galois-closed-elements-correspond: The general statement about closed elements, known from the inquiry on two orders.
+      fld.fixing.checklist: Fixed fields and groups, for the inquiries on fields.
+      fld.fixing.reverse: The same.
+      fld.return.triple: Three times is as good as once, known.
+      grp.abelian.annihilator-correspondence: Belongs with characters of abelian groups.
+      geo.vanish.reversal: Points and polynomials belong to geometry.
+    leads:
+      modal/what-true-all-frames: There a formula is called necessary at a state if it is true at all states that this state sees. This is the first of our two questions, for a relation on one set. So a state that sees nothing finds everything necessary.
+      forgetting/what-mirror-of-sets: A function backwards keeps "and", "or" and "not". A relation backwards, with the word surely, always keeps "and", for any number of questions. It keeps "or" for two questions exactly if no state has two outcomes. It keeps also the answer "never" exactly if each state has an outcome.
+    note: >-
+      Now the marks in the table are an arbitrary relation, and there is no border to walk along. The page opens with the chess problem and not with the table,
+      because the empty case decides everything here. The wrong turn: what surely happens possibly happens. It breaks at a state from which nothing comes out. Draw
+      three states and three outcomes with arrows, one state with one outcome, one with two and one with none, and mark for one set $B$ the states that surely and
+      those that possibly lead to it. This is part (a) of x.cat.sides.outcomes. The signs $\Box$ and $\Diamond$ come after the drawing. Part (a) of [[cat.sides.surely]] is short here. For a function it is the known sentence on image and inverse image. That every pair comes from one relation is known from the page on what fits what. The elements that fit all of $A$ are those that cannot be reached from $A$ by the relation "does not fit", so a complement carries the old pair to the new one, and by [[cat.polarity.dual]] this is only one order turned round. For part (b) ask the question of the last page, whether $\Box$ can be undone in its turn. For a function the reader knows the third map, the one with "all $y$ whose preimages all lie in $A$". It is $\Box$ for the arrows turned round. The proof that teaches most is step 5 of [[cat.sides.surely.proof]], where a law about sets leaves room for only one outcome. Say what each half of condition 4 does. $\Box\varnothing=\varnothing$ holds exactly if each state has an outcome, and the law for two sets exactly if none has two. Two sets are enough here because $\Box$ comes from a relation. For other maps of subsets they are not, as an exercise of the earlier page shows. Parts (b) and (c) of x.cat.sides.outcomes are pauses. The page ends with x.cat.sides.string-of-sets, where the theorem is applied to the arrows turned round.
+
+  - id: from-above-and-below
+    question: Inside every set of real numbers lies a largest open set. Is there a smallest one around it?
+    role: spine
+    answer: >-
+      In general not. In a complete lattice, a class has a best approximation of everything from below exactly if it is closed under suprema, and from above exactly if it is closed under infima. Both are formed in the large order, and the empty ones count. Open sets are closed under unions and not under intersections. A family of subsets that has both consists of all the sets that cannot be left along the arrows of
+      some relation.
+    opening: >-
+      Inside the interval of all $t$ with $0\le t\le1$ there is a largest open set, the interval without its ends. Now look for the smallest open set around the
+      interval. Take any open set around it. It contains a point outside the interval. Strike out this point. The set is still open, and it still
+      contains the interval. So there is no smallest one.
+    able:
+      - decide for a class of sets whether it has best approximations from above and from below
+      - give a set without a best approximation where there is one
+      - describe a family that has both by arrows between points
+    needs:
+      adjoint-order/undo-the-undoing: Upper and lower adjoints of one map.
+      adjoint-order/what-any-relation-between-two: The states that surely lead into a set. They will be the largest member inside it.
+      two-orders/smallest-closed-set: Closed under intersections means that there is a smallest member around each set.
+      opens/what-open-sets-keep: Open sets of the line, for the opening.
+      forgetting/which-subjects-have-a-mirror: The statement about suprema is the mirror image of that about infima.
+    atoms: [cat.sides.both, grp.order.galois-adjoints-preserve-bounds]
+    shows:
+      proofs: [cat.sides.both.proof]
+      examples: [cat.sides.false-least-around.witness, grp.order.eg-adjoint-pairs-of-subgroups, grp.order.eg-core-as-interior]
+      refutes: [cat.sides.false-least-around]
+    leads:
+      without-distance/what-is-a-finite-space: On a finite set every intersection of open sets is open. So the open sets have best approximations on both sides, and a topology there is the same as a relation that is reflexive and transitive.
+      gluing-spaces/what-topology-construction-deserve: The topologies on one set are ordered by inclusion. Any family of them has a finest topology below it and a coarsest one above it, which is [[top.built.lattice]]. A construction takes one of these two.
+    note: >-
+      In the table a column now belongs to a set and a row to a member of the class, with a mark where the member contains the set. The page opens with the interval, because its column has marks but no lowest one. The wrong turn: the open sets are closed under unions, so they form a complete lattice, in which every
+      family has an infimum. Take the infimum of all open sets around the interval. It exists, but it is the infimum among open sets, and it no longer contains the
+      interval. The proof that teaches most is steps 3 and 4 of [[cat.sides.both.proof]]. Arrows appear that nobody had put in. Picture: four points with
+      arrows, a set, the smallest member around it and the greatest member inside it. For groups say that among all subgroups the normal ones have both
+      approximations, the normal closure and the core. For the eight symmetries of a square, as permutations of its corners, these are the group of all $24$
+      permutations and a group with four elements. The page ends with x.cat.sides.which-side.
+
+  - id: gaps-of-an-order
+    question: Does an order know what is missing in it?
+    role: spine
+    answer: >-
+      Yes. Ask for all upper bounds of a set and then for all lower bounds of these. The sets that come back unchanged form a complete lattice around the order. In it all best bounds that existed before are still best bounds, and as an order it lies in every other complete lattice around the given one.
+    opening: >-
+      Take only the numbers $2$, $3$, $12$ and $18$, ordered by "divides". Both $2$ and $3$ divide both $12$ and $18$, and none of the four stands between. Ask for the upper bounds of each set, and then for the lower bounds of these. Three new elements appear, one at the bottom, one at the top and one in the middle. The one in the middle stands where $6$ is missing. Nobody had mentioned
+      $6$. Among the fractions the same two questions have found $\sqrt2$ on an earlier page. Is this the smallest way to fill the gaps?
+    able:
+      - complete a finite order by hand
+      - say why the lower sets are too many
+      - recognise a complete lattice as the completion of a part of it
+    needs:
+      two-orders/best-bounds: Complete lattices.
+      two-orders/fits-all-of-these: Asking for bounds and asking back is the closure that belongs to the table of the order.
+    helps:
+      line-gaps/what-missing-between-fractions: Why bounds of bounds find the real numbers.
+    atoms: [cat.sides.completion]
+    shows:
+      proofs: [cat.sides.completion.proof]
+      examples: [cat.sides.false-lower-sets.witness]
+      refutes: [cat.sides.false-lower-sets]
+    leaves:
+      grp.order.down-set-embedding: Every ordered set is a family of sets. It is step 2 of the proof.
+    leads:
+      line-gaps/what-missing-between-fractions: The completion of the fractions is the line of real numbers with two ends added. That is part (d) of x.cat.sides.new-points. Only the order comes with it, and addition has to be built separately.
+      yoneda-density/what-presheaves-for: For a category take in place of lower sets the functors to sets that turn arrows round. A lower set is such a functor with at most one element at each place. They add colimits, the suprema of a category, in the freest way.
+    note: >-
+      The order itself is now the table, with a column for each $x$, a row for each $y$ and a mark where $x\le y$. A closed pair is a full rectangle that cannot be enlarged. Draw the table for $2,3,12,18$. The rectangle with columns $2,3$ and rows $12,18$ is the new element in the middle. The other two new elements are rectangles without columns or without rows, and one cannot see them. Beside it draw the order with hollow points for the new elements. The page
+      opens with the four numbers, and the table comes with the first question. The wrong turn: take all lower sets, since they are closed under everything. For the
+      four numbers this even gives the right seven sets. Then put $6$ in. Nothing is missing in the middle any more, but there are two lower sets, $\{2,3\}$ and
+      $\{2,3,6\}$. It breaks at the word least, for $6$ was the least upper bound of $2$ and $3$, and now something stands below it. The proof that teaches most is
+      step 4 of [[cat.sides.completion.proof]], in which "smallest" is proved without comparing sizes. That the fractions give the real numbers with two ends is known from the page on what fits what, and one line recalls it. Ask in a pause for the numbers $2,3,24,36$. Again one new element stands in the middle. Is it $6$ or $12$? It is neither, for the order knows a place and not a number. Among the divisors of $72$ step 4 sends it to $6$, while the greatest common divisor of $24$ and $36$ is $12$. So the completion lies in a larger lattice as an order, and bounds need not be kept there. The page ends with x.cat.sides.new-points, first part (c) and then part (a), in which $2^n$ lower sets stand against $n+2$ elements.

@@ -1,0 +1,29 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"How far away is the wood?" and "When three pieces fit"'
+  claim: Let d12, d23, d31 be positive real numbers. There are positive l1, l2, l3 with d12 = l1/l2, d23 = l2/l3, d31 = l3/l1 if and only if d12 d23 d31
+    = 1. For any positive l1, l2, l3 the product of d12 l2/l1, d23 l3/l2, d31 l1/l3 is d12 d23 d31.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesNerveImpossibleTriangle1/Ratios.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios.certificate
+    scope: "Proves both directions of the positive ratio condition and invariance under arbitrary positive rescaling."
+- id: m2
+  place: '"Only the pattern counts": the pause on three sets'
+  claim: Let D be the group of the triples (d12, d23, d31) of integers. The triples of the form (h2-h1, h3-h2, h1-h3) are exactly those with sum 0, and
+    D modulo them is isomorphic to Z.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesNerveImpossibleTriangle1/Triples.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Triples.certificate
+    scope: "Cyclic height differences are exactly the integer triples with zero sum. Summation gives the additive quotient isomorphism to the integers."
+- id: m3
+  place: '"Filling a way around"'
+  claim: Let G be a connected finite graph with n vertices and e edges, and T a set of t triangles of G. The real antisymmetric functions d on directed
+    edges with d(i,j)+d(j,k) = d(i,k) for the triangles in T, modulo the functions h(j)-h(i), form a vector space of dimension at least e-n+1-t. For the
+    complete graph on 4 vertices with all 4 triangles the dimension is 0, and e-n+1-t = -1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevTopSheavesNerveImpossibleTriangle1/Filling.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling.certificate
+    scope: "Rank-nullity bound for connected finite simple graphs with any set of filled triangles. A vertex ordering stores one coordinate per edge, with the opposite value in reverse. For the complete four-vertex graph with all faces the dimension is zero and the bound is minus one."

@@ -1,0 +1,28 @@
+id: ana.duality.false-wall.witness
+kind: witness
+cluster: ana-duality
+status: draft
+title: The last entry decides
+gist: The finite sequences whose last entry is positive form a convex set that lies on no side of any wall through 0.
+body: |-
+  Let $X$ be the space of the real sequences with only finitely many entries different from $0$. Let $A$ be the set of the $x\in X$ with $x\ne0$ whose last entry different from $0$ is positive, and let $B=\{0\}$.
+
+  The set $A$ is convex. Let $x,y\in A$ have their last entries at the places $j\le k$, and let $0<t<1$. Then $tx+(1-t)y$ has a positive entry at the place $k$ and only zeros after it. And $0\notin A$.
+
+  Suppose that $f$ is linear with $f(a)\le f(0)=0$ for all $a\in A$. Let $e_n$ have $1$ at the place $n$ and $0$ elsewhere. For every real $t$ the sequence $te_n+e_{n+1}$ belongs to $A$, so $tf(e_n)+f(e_{n+1})\le0$. This holds for all $t$ only if $f(e_n)=0$. As this is so for every $n$, $f=0$.
+
+  *What is true*
+
+  In $\mathbb R^n$ the claim holds. In a locally convex space it holds if one of the two sets is open, and then $f$ can be chosen continuous, by [[ana.duality.separation]]. For $x\in A$ there is in every direction $-e_n$ with $n$ large a way out of $A$ that begins at once: the last entry of $x-te_n$ is negative for every $t>0$. So $A$ has no inner point, whatever the norm.
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+refutes: ana.duality.false-wall
+requires:
+- atom: ana.duality.false-wall
+  capability: read
+  reason: Know the claim that is to be refuted.
+parts:
+- id: what-is-true
+  title: What is true

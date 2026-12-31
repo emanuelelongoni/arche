@@ -71,7 +71,7 @@ Since $\{x, y, z\} = \{x\} \cup \{y\} \cup \{z\}$, it must go to $a(x) a(y) a(z)
 
 So a free semilattice on $n$ letters has $2^n - 1$ elements. From infinitely many words only finitely many things are left.
 
-Each of the three descriptions gives a *normal form* to every expression. Two expressions are equal by the laws exactly when their normal forms are the same. For commutative rings the normal forms are well known: the [polynomials with integer coefficients](/read/dev.ring.free.universal.what-goes-for-x) are the free commutative ring with $1$ on their variables, whether there is one or many. One may put in any elements of any commutative ring for the variables, and this determines the homomorphism.
+Each of the three descriptions gives a *normal form* to every expression. Two expressions are equal by the laws exactly when their normal forms are the same. For commutative rings the normal forms are well known: the [polynomials with integer coefficients](/read/dev.ring.free.universal.what-goes-for-x) are the free commutative ring with $1$ on their variables, whether there is one or many. (Several variables one adds one after the other.) One may put in any elements of any commutative ring for the variables, and this determines the homomorphism.
 
 ::drills normal
 

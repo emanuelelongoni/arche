@@ -5,6 +5,8 @@ status: draft
 commission: the reading "undo" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.composite.the-way-back/checks/
 mathematics: dev.set.maps.composite.the-way-back/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -74,6 +76,8 @@ A map $f : X \to Y$ is
 - *bijective*, or a *bijection*, if for every $y \in Y$ it has **exactly one** solution.
 :::
 
+::live set-maps/own-map
+
 A bijection matches the elements of $X$ with those of $Y$, and nothing is left over on either side. This is what one does [when one counts](/read/dev.comb.tally.rules.same-number).
 
 Doubling is injective. As a map from $\mathbb{N}$ to $\mathbb{N}$ it is not surjective. But take the set of the *even* numbers as the target, and the same rule is a bijection. So one cannot ask whether a rule is surjective. One has to say what there is to be reached.
@@ -90,6 +94,8 @@ Is this enough? Let $f$ be injective. We need $g(f(x)) = x$, and this tells us w
   Two arrows are forced. The two points that are not values may go to either element, so this map has four left inverses.
 
 This is the freedom that we had with the odd numbers.
+
+::live set-maps/own-map show=after
 
 :::pause
 "Send them anywhere": there is one case in which this cannot be done. Which one?
@@ -114,6 +120,8 @@ Now we look for $h$ with $f(h(y)) = y$. So $h$ has to answer a question for each
 
 Doubling is one way to undo halving beforehand. Always taking the odd number, $n \mapsto 2n + 1$, is another. One may also take the even one for some $n$ and the odd one for the others.
 
+::live set-maps/own-map show=before
+
 The two directions have changed roles. Afterwards, a value leaves no choice, and where nothing arrives any element of $X$ will do. Beforehand, one may choose where much arrives, and is lost where nothing does.
 
 ## Both
@@ -127,7 +135,7 @@ $$g = g \circ (f \circ h) = (g \circ f) \circ h = h .$$
 They have found the same map. And we may take any left inverse for $g$ and any right inverse for $h$. So as soon as there is one of each kind, there is only one of each kind, and all the freedom is gone.
 
 :::note
-*Nothing about maps.* The line uses only that brackets may be moved, and that the identity changes nothing. So it holds for everything that can be combined in this way, such as [shuffles, turns and hours](/read/dev.grp.foundations.units-of-a-monoid.undo). Such things will be studied later, under the name *group*.
+*Nothing about maps.* The line uses only that brackets may be moved, and that the identity changes nothing. So it holds for everything that can be combined in this way, such as [shuffles, turns and hours](/read/dev.grp.foundations.units-of-a-monoid.undo). Where, as with these three, every step can also be undone, one speaks of a *group*. Groups will be studied later.
 :::
 
 :::atom grp.order.one-sided-inverses | When a map can be undone
@@ -218,7 +226,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To find a map, write down where its values are forced. If two different values are forced at one place, there is no such map. If nothing is forced there, there may be many.
 - Say what the target is before you ask whether everything is reached.
 - When one map undoes $f$ on the left and another on the right, put all three in a row and move the brackets.
-- An argument that counts ends where the finite ends.
+- If an argument has counted, ask whether the sets were finite. For infinite ones its conclusion may be false.
 :::
 
 ## Problems

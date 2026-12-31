@@ -185,7 +185,7 @@ They are not equal. In one order the socks end up over the shoes. The argument i
 
 Now go back to the numbers. All we know is what comes next, so take for $g$ the one step $s$. To get to $m + n$, go $m$ steps from $0$ and then $n$ steps more. To get to $n + m$, go $n$ steps first. So $m + n = n + m$ says that $m$ steps and $n$ steps can be exchanged, and they can, because **all steps are the same step**. The small claim $s(n) + m = s(n + m)$ was just this: one step can pass $m$ others. It is no law about apples. It is what is left when one thing is repeated and nothing else is done.
 
-In the product $m \cdot n$ both numbers still count repetitions of this step. "One more apple" is done $m$ times, and all this is done $n$ times. In a power only the exponent counts. The step is "multiply by $m$", and this is not some fixed step done $m$ times: "multiply by $4$" is "multiply by $2$" done twice, and not four times. So the two numbers have different parts to play, in the power itself and not only in its definition.
+In the product $m \cdot n$ both numbers still count repetitions of this step. "One more apple" is done $m$ times, and all this is done $n$ times. In a power only the exponent counts. The step is "multiply by $m$", and this is not some fixed step done $m$ times. For "multiply by $1$" would be that fixed step done once. But it changes nothing, and nothing, done twice, is not "multiply by $2$". So the two numbers have different parts to play, in the power itself and not only in its definition.
 
 :::recall guess
 In sums and products both numbers count repetitions of one and the same step. In a power only the exponent counts.

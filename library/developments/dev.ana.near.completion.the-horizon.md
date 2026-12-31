@@ -184,7 +184,7 @@ So the completion [is known by the maps out of it][^others]. And look again at t
 
 The dimmers of [the page before](/read/dev.ana.near.nested.nowhere-to-meet) were continuous curves, and the area was their distance. The switch was missing. Now we can add it, and everything else that is missing. But curves can also be added and multiplied by numbers. Can the new points?
 
-Let $V$ be [a vector space with a length][^norm], and $Y$ its completion. If $v_n \to y$ and $w_n \to z$, then $y + z$ can only be the limit of $v_n + w_n$. This limit exists, for if two sequences settle, so do their sums. Other sequences with the limits $y$ and $z$ give the same, for the sums differ by as little as we like. With multiples it is the same. The length of $y$ is its distance from $0$. And the laws? Take $y + z = z + y$. It holds for the $v_n$ and $w_n$. Both sides converge, and so it holds for $y$ and $z$. The laws of the length pass in the same way.
+Let $V$ be [a vector space with a length][^norm], and $Y$ its completion. If $v_n \to y$ and $w_n \to z$, then $y + z$ can only be the limit of $v_n + w_n$. This limit exists, for if two sequences settle, so do their sums. Other sequences with the limits $y$ and $z$ give the same, for the sums differ by as little as we like. With multiples it is the same. The length of $y$ is its distance from $0$. And the laws? Take $y + z = z + y$. It holds for the $v_n$ and $w_n$. Both sides converge, and so it holds for $y$ and $z$. The laws $\|ty\| = |t|\,\|y\|$ and $\|y + z\| \le \|y\| + \|z\|$ pass in the same way. That only $0$ has the length $0$ does not pass by itself. It holds because the length of $y$ is its distance from $0$, and in $Y$ different points have a positive distance.
 
 [^norm]: A [norm](/read/dev.ana.near.unit-ball.no-dents) $\|v\|$, with the distance $\|v - w\|$.
 
@@ -194,7 +194,7 @@ Let $V$ be a normed space over the real numbers and $i : V \to Y$ its completion
 
 A complete normed space is called a *Banach space*. So every normed space lies densely in a Banach space.
 
-The laws have passed for a general reason. If two expressions are continuous *on the whole space* and equal on a dense part, they are equal everywhere. The same holds for $\le$ between numbers. Other statements need not pass.
+The other laws have passed for a general reason. If two expressions are continuous *on the whole space* and equal on a dense part, they are equal everywhere. The same holds for $\le$ between numbers. Other statements need not pass.
 
 ::drills laws
 
@@ -273,7 +273,7 @@ So $c$ keeps the distance $d''$. The circle is closed in the plane, so it is com
 :::
 
 [^ends]: ![ends]
-  The line on a strip, with two ends, and on a circle, with one. The marks are whole numbers. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
+  The line on a strip, with two ends, and on a circle, with one. The marks are whole numbers, on the strip all from $-12$ to $12$, on the circle only $0, \pm1, \pm2, \pm3, \pm5, \pm8$. The point $x$ of the line goes to the point of the circle on the straight line from $N$ to $x$.
 
 :::write nothing proof | Nothing to add
 Let $X$ be complete, and let $i : X \to Y$ be a completion of $X$. Show that $i(X) = Y$. What happens if one completes a completion?

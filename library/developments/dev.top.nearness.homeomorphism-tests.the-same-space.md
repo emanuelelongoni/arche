@@ -132,7 +132,7 @@ In $[0, 1]$ this is not so. No homeomorphism carries an end to a point that is n
   A homeomorphism of $[0, 1]$ that carries $p$ to $q$. Its graph consists of two straight pieces.
 
 :::note
-*Which points look alike?* A group answers such a question better than our eyes. Where we see "the ends", the group has an orbit with two elements. Felix Klein proposed in 1872 to understand every geometry in this way, by the group of the maps that it allows.
+*Which points look alike?* A group answers such a question better than our eyes. Where we see "the ends", the group has an orbit with two elements. Felix Klein [proposed in 1872](https://arxiv.org/abs/0807.3161) to understand every geometry in this way, by the group of the maps that it allows.
 :::
 
 :::write whole-proof proof | The plane does not fit into the line

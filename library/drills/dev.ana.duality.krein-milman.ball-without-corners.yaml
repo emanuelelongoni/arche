@@ -1,0 +1,194 @@
+owner: dev.ana.duality.krein-milman.ball-without-corners
+piles:
+- name: find
+  title: Corner or not?
+  show: 2
+  place: after the list of corners
+  note: '*Look for a vector $w \ne 0$ such that $x + w$ and $x - w$ both stay inside.*'
+  items:
+  - id: dev.ana.duality.krein-milman.ball-without-corners/linfty
+    marks:
+      purpose: corners-in-linfty
+      capability: recognise
+      about:
+      - ana.duality.corners-of-balls
+      needs: []
+      world: real
+      load: 1
+      belief: It is enough that the length is one.
+    form: choice
+    question: Which of these sequences are corners of the unit ball of $\ell^\infty$?
+    many: true
+    options:
+    - $(1, -1, 1, -1, \dots)$
+    - $(1, 0, 1, 0, \dots)$
+    - $(0, \frac12, \frac23, \frac34, \dots)$
+    - $(1, 1, 1, 1, \dots)$
+    notes:
+    - ''
+    - There is room at the second place.
+    - Is any entry $1$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'At a place with $|x_n| < 1$ there is room. The second has room at every even place, the third at every place, since no entry reaches $1$.
+      That the entries come near to $1$ does not help: the room at the place $n$ is $\frac1n$ and not $0$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.krein-milman.ball-without-corners/room
+    marks:
+      purpose: how-much-room
+      capability: apply
+      about:
+      - ana.duality.corners-of-balls
+      needs: []
+      world: real
+      load: 1
+      belief: One may change an entry only by its own size.
+    form: numbers
+    question: In the unit ball of $c_0$ let $x = (1, \frac12, \frac13, \frac14, \dots)$. What is the largest $d \ge 0$ for which the third entry can be replaced by $\frac13 + d$ and also by $\frac13 - d$, so that both lists are in the ball?
+    answer:
+    - 2/3
+    explanation: The room at the third place is $1 - \frac13$, since $\frac13 + d \le 1$ is needed, and $\frac13 - d \ge -1$ is then true too. In $c_0$ there is room at all places from some place on, so no list is a corner. At the first
+      place there is none.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.krein-milman.ball-without-corners/segment
+    marks:
+      purpose: midpoint-or-segment
+      capability: explain
+      about:
+      - ana.duality.krein-milman
+      needs: []
+      world: real
+      load: 1
+      belief: Only the exact middle counts.
+    form: yesno
+    question: Let $x = 0.9\,u + 0.1\,v$ with different points $u$ and $v$ of a convex set. Can $x$ be a corner?
+    answer: false
+    explanation: $x$ is the middle of $u$ and $0.8u + 0.2v$, and both belong to the set. In the same way every point inside a segment is the middle of a
+      shorter piece. So it does not matter whether one speaks of the middle or of any point between.
+    lean:
+      status: open
+      scope: To be written.
+- name: faces
+  title: Faces
+  show: 2
+  place: after the theorem of Krein and Milman
+  note: '*If the middle belongs to a face, both ends do.*'
+  items:
+  - id: dev.ana.duality.krein-milman.ball-without-corners/which-faces
+    marks:
+      purpose: recognise-faces
+      capability: recognise
+      about:
+      - ana.duality.krein-milman
+      needs: []
+      world: real
+      load: 2
+      belief: Every convex part of the boundary is a face.
+    form: choice
+    question: Which of these are faces of the square $0 \le a, b \le 1$?
+    many: true
+    options:
+    - The side $a = 0$
+    - The diagonal $a = b$
+    - The points $(0, b)$ with $b \le \frac12$
+    - The whole square
+    notes:
+    - ''
+    - Of which points is the centre the middle?
+    - Of which points is $(0, \frac12)$ the middle?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The diagonal contains the centre, and this is also the middle of the other diagonal, whose ends do not belong to it. The lower half of the side contains $(0, \frac12)$, the middle of $(0, 0)$ and $(0, 1)$, but it does not contain $(0, 1)$. The square itself is a face.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.krein-milman.ball-without-corners/need-closure
+    marks:
+      purpose: why-closure
+      capability: explain
+      about:
+      - ana.duality.krein-milman
+      needs: []
+      world: real
+      load: 2
+      belief: The averages are always closed.
+    form: choice
+    question: Why must one take the *closure* of the averages of corners?
+    options:
+    - Because the corners need not lie in $K$.
+    - Because a point of $K$ can be a limit of averages of corners and not such an average itself.
+    - Because $K$ is not convex otherwise.
+    notes:
+    - They are points of $K$.
+    - ''
+    - The averages form a convex set without the closure.
+    answer: 1
+    explanation: An average uses finitely many corners. On the continuous functions on $[0, 1]$ the integral is a limit of averages of evaluations, but no fixed choice of finitely many points $t_i$ and weights gives $\int_0^1f$ for every $f$. For $f(t) = \prod_i(t - t_i)^2$ all the values $f(t_i)$ are $0$, and the integral is positive. In $\mathbb R^n$ at most $n + 1$ corners are enough for each point, and the closure adds nothing.
+    lean:
+      status: open
+      scope: To be written.
+- name: dual
+  title: Too few corners
+  show: 2
+  place: after the three spaces
+  note: '*A dual ball is compact in the weak-star sense. So it is the closure of the averages of its corners.*'
+  items:
+  - id: dev.ana.duality.krein-milman.ball-without-corners/conclude
+    marks:
+      purpose: which-conclusion
+      capability: recognise
+      about:
+      - ana.duality.corners-of-balls
+      needs: []
+      world: real
+      load: 2
+      belief: Corners make a dual space.
+    form: choice
+    question: The unit ball of a space $X$ has infinitely many corners. What can one conclude from this alone?
+    options:
+    - $X$ is a dual space.
+    - $X$ is reflexive.
+    - Neither that $X$ is a dual space nor that it is not.
+    notes:
+    - The theorem says what the ball of a dual space is like. It does not say that every such ball belongs to a dual space.
+    - $\ell^1$ has infinitely many corners.
+    - ''
+    answer: 2
+    explanation: Both can happen. The space $\ell^1$ is the dual space of $c_0$, and its ball has the corners $\pm e_n$. The space $c$ of all convergent real sequences, with $\sup|x_n|$ as length, has a ball $B$ with infinitely many corners, for example all $(\pm1, \dots, \pm1, 1, 1, \dots)$, and it is no dual space. For suppose that it is one. Then $B$ is compact in the weak-star sense. Let $F_n$ be the part of $B$ that also lies in $B$ moved by $2(-1)^ne_n$. It is closed in this sense, and it consists of the $x$ in $B$ with $x_n = (-1)^n$. Finitely many $F_n$ always have a common point, so all of them have one. But this would be $-1, 1, -1, 1, \dots$, which does not converge.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.krein-milman.ball-without-corners/reflexive
+    marks:
+      purpose: reflexive-corners
+      capability: explain
+      about:
+      - ana.duality.krein-milman
+      needs: []
+      world: any
+      load: 1
+      belief: Corners exist only in finite dimension.
+    form: choice
+    question: Must the unit ball of a reflexive space have corners?
+    options:
+    - Yes, always
+    - Only if the dimension is finite
+    - Only in Hilbert spaces
+    notes:
+    - ''
+    - Is its ball compact in some sense?
+    - Which property of the ball does the proof use?
+    answer: 0
+    explanation: 'The ball of a reflexive space is compact in the weak topology, and this topology is locally convex. A second reason: a reflexive space
+      is the dual space of its dual space.'
+    lean:
+      status: open
+      scope: To be written.

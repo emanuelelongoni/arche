@@ -1,3 +1,14 @@
+import Arche.Lessons.Next.WhoPays.Field
+import Arche.Developments.TwoWaysNotBald.Claim1
+import Arche.Developments.TwoWaysNotBald.Claim2
+import Arche.Developments.TwoWaysNotBald.Claim3
+import Arche.Developments.TwoWaysNotBald.Claim4
+import Arche.Developments.TwoWaysNotBald.Claim5
+import Arche.Developments.ThirtyThreePeople.Claim1
+import Arche.Developments.ThirtyThreePeople.Claim2
+import Arche.Developments.ThirtyThreePeople.Claim3
+import Arche.Developments.ThirtyThreePeople.Claim4
+import Arche.Developments.TheFourteenthDay.Calendar
 import Arche.Developments.AHundredRows.Claim1
 import Arche.Developments.AHundredRows.Claim2
 import Arche.Developments.AHundredRows.Claim3
@@ -1125,7 +1136,6 @@ import Arche.Developments.WhoPays.Claim4
 import Arche.Developments.WhoPays.Claim5
 import Arche.Developments.WhoPays.Claim6
 import Arche.Developments.WhoPays.Claim7
-import Arche.Lessons.Next.WhoPays.Field
 import Arche.Developments.WithoutARuler.Claim1
 import Arche.Developments.WithoutARuler.Claim2
 import Arche.Developments.WithoutARuler.Claim3
@@ -2229,15 +2239,6 @@ import Arche.Developments.PercentsAdd.Claim5
 import Arche.Developments.PercentsAdd.Claim6
 import Arche.Developments.PercentsAdd.Claim7
 import Arche.Developments.PercentsAdd.Claim8
-import Arche.Developments.TwoWaysNotBald.Claim1
-import Arche.Developments.TwoWaysNotBald.Claim2
-import Arche.Developments.TwoWaysNotBald.Claim3
-import Arche.Developments.TwoWaysNotBald.Claim4
-import Arche.Developments.TwoWaysNotBald.Claim5
-import Arche.Developments.ThirtyThreePeople.Claim1
-import Arche.Developments.ThirtyThreePeople.Claim2
-import Arche.Developments.ThirtyThreePeople.Claim3
-import Arche.Developments.ThirtyThreePeople.Claim4
 import Arche.Developments.SquareEveryPoint.Claim1
 import Arche.Developments.SquareEveryPoint.Claim2
 import Arche.Developments.SquareEveryPoint.Claim3
@@ -2286,7 +2287,6 @@ import Arche.Developments.FastestKilometre.Claim4
 import Arche.Developments.FastestKilometre.Claim5
 import Arche.Developments.FastestKilometre.Claim6
 import Arche.Developments.FastestKilometre.Claim7
-import Arche.Developments.TheFourteenthDay.Calendar
 import Arche.Developments.Treatises.ComingBack
 import Arche.Developments.Treatises.ComingBack2
 import Arche.Developments.Treatises.Loops

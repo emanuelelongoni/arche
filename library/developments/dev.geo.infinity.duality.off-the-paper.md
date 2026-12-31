@@ -77,7 +77,7 @@ In space, that is for $n = 3$, a point goes to a plane, and a line goes to a lin
 
 To solve one of our tasks we need a theorem.
 
-Let $O$ be a point, and take three different lines through $O$. On the first lie $A$ and $A'$, on the second $B$ and $B'$, on the third $C$ and $C'$. So the triangles $ABC$ and $A'B'C'$ [are seen from $O$ one behind the other][^desargues]. Let $R$ be the common point of $AB$ and $A'B'$, let $P$ be that of $BC$ and $B'C'$, and $Q$ that of $CA$ and $C'A'$.
+Let $O$ be a point, and take three different lines through $O$. On the first lie two points $A$ and $A'$, on the second $B$ and $B'$, on the third $C$ and $C'$, all different from $O$. If $A, B, C$ are not on one line, and $A', B', C'$ are not either, these are two triangles, and they [are seen from $O$ one behind the other][^desargues]. Let $R$ be the common point of $AB$ and $A'B'$, let $P$ be that of $BC$ and $B'C'$, and $Q$ that of $CA$ and $C'A'$.
 
 [^desargues]: ![desargues]
   Two triangles seen from $O$, and the common points $P$, $Q$ and $R$ of their sides.
@@ -179,7 +179,7 @@ If the points move by a matrix $g$, the coordinates of the lines move [by the tr
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A linear equation, up to a factor, is a point of another space.
-- A theorem on points, lines and "lies on" that holds in every projective plane over $K$ gives a second one for nothing.
+- If a theorem on points, lines and "lies on" holds in every projective plane over $K$, its partner holds, too, and needs no proof of its own. Sometimes the partner is the theorem itself.
 - In the plane the partner of the theorem of Desargues is its converse.
 - Vectors that are known up to a factor leave you a choice. Choose the factors so that sums become simple.
 - A space of finite dimension and its dual are alike, but a map need not move them in the same way.

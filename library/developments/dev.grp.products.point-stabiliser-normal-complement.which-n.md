@@ -78,7 +78,7 @@ Now remember that conjugation by $\sigma$ is an automorphism of $K$. So *every* 
 
 ## Too many automorphisms
 
-An automorphism that fixes $a$ and $b$ also fixes $ab$. So it cannot move $ab$ while $a$ and $b$ stay. But if $K$ has a further element $d$, some $\sigma$ in $P$ exchanges the names of $ab$ and $d$ and leaves those of $a$ and $b$ alone. That is a contradiction.
+Take two different elements $a$ and $b$ of $K$, neither of them $e$, with $ab \neq e$. An automorphism that fixes $a$ and $b$ also fixes $ab$. So it cannot move $ab$ while $a$ and $b$ stay. But if $K$ has a further element $d$, different from $e$, $a$, $b$ and $ab$, some $\sigma$ in $P$ exchanges the names of $ab$ and $d$ and leaves those of $a$ and $b$ alone. That is a contradiction.
 
 :::atom grp.products.point-stabiliser-normal-complement | Only up to four
 The stabiliser of a point in $S_n$ has a normal complement exactly when $n \le 4$. In these cases there is only one: $\lbrace e \rbrace$ for $n = 1$, then $S_2$, $A_3$ and $V$.
@@ -121,7 +121,7 @@ We have found more than we asked for. Let $K$ be a finite group in which every p
 
 ## Other ways to split $S_n$
 
-The subgroup $P$ has no normal complement from $n = 5$ on. But for $n \ge 2$ one can split $S_n$ in another way, with $A_n$ as the normal factor: $S_n = A_n \rtimes \lbrace e, t \rbrace$ for every odd permutation $t$ with $t^2 = e$. For $n \ge 3$ this product is never direct.
+The subgroup $P$ has no normal complement from $n = 5$ on. But for every $n \ge 2$ one can split $S_n$ with $A_n$ as the normal factor: $S_n = A_n \rtimes \lbrace e, t \rbrace$ for every odd permutation $t$ with $t^2 = e$. For $n \ge 3$ this product is never direct.
 
 :::atom grp.products.sn-as-semidirect.proof-sign-and-centre | Split off a sign
 Let $n \ge 2$ and let $t$ be an odd permutation with $t^2 = e$, for instance a transposition. The subgroup $\lbrace e, t \rbrace$ meets $A_n$ only in $e$, because $t$ is odd. And $A_n$ contains half of all permutations. So $\lbrace e, t \rbrace$ is a complement of $A_n$.
@@ -141,7 +141,7 @@ For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $
 
 - To show that a subgroup does not exist, suppose that you have it, and ask what the rest of the group would do to it.
 - Conjugation gives automorphisms. If there would be too many of them, or one of an impossible kind, you have a contradiction.
-- Choose a point. If a normal subgroup has, for each place, exactly one element that sends the chosen point there, name the elements by these places. Then conjugation by a permutation that leaves the chosen point alone moves the elements as the permutation moves the names.
+- Choose a point. If a normal subgroup has, for each place, exactly one element that sends the chosen point there, name the elements by these places. Then conjugation by any element of the whole group that leaves the chosen point alone moves the elements as this element moves the names.
 - When an argument begins at a certain number, look at the case just before it, and see what is missing there.
 
 :::write whole-proof proof | One proof from memory

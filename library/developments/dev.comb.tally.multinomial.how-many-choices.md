@@ -220,7 +220,7 @@ The number $3$ is a sum of positive whole numbers in four ways, if the order cou
 +++ hint
 Write $n$ stars in a row, and put bars into some of the gaps.
 +++ hint
-For the second question match each sum with another one: put bars exactly where there were none.
+For the second question give each sum a partner: put bars exactly where there were none.
 +++
 Between $n$ stars there are $n - 1$ gaps. Put a bar into some of them, and read off the lengths of the pieces. So each subset of the gaps gives one sum, and each sum comes from one subset. There are $2^{n-1}$ sums.
 

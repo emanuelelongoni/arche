@@ -4,7 +4,7 @@ import { hasAtom, incoming, loadAtom, type Atom } from "./repo";
 import { lineToHtml } from "./study/words";
 
 /** Some reasons name an atom by its id. A reader is given its title. */
-const named = (s: string) => s.replace(/\b(?:x\.)?(?:grp|tech|ring|lin|found)\.[\w.\-]*\w/g, (id) => (hasAtom(id) && !isUntitled(id) ? `“${atomTitle(id)}”` : id));
+const named = (s: string) => s.replace(/(?<![\w./[|:`-])[a-z]+(?:\.[\w-]*\w)+/g, (id) => (hasAtom(id) && !isUntitled(id) ? `“${atomTitle(id)}”` : id));
 /** Reasons are written with TeX or in plain text. */
 const said = (s: string) => (s.includes("$") || s.includes("[[") ? noLinks(inline(named(s))) : lineToHtml(named(s).replace(/\$([^$]*)\$/g, "$1")));
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");

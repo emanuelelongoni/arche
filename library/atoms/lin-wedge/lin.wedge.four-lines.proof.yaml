@@ -1,0 +1,59 @@
+id: lin.wedge.four-lines.proof
+kind: proof
+cluster: lin-wedge
+status: draft
+title: Read the lines as graphs
+gist: Two of the lines are the axes, and every line that misses both is the graph of a matrix.
+body: '*The argument*
+
+
+  *Step 1.* Part (a) holds. Since $L_1\cap L_2=0$, the space is $L_1\oplus L_2$. As $L_3$ meets neither of them,
+  the projections of $L_3$ to $L_1$ and to $L_2$ are bijective. Take a basis of $L_3$, and its two projections as
+  bases of $L_1$ and of $L_2$.
+
+
+  *Step 2.* Part (b) holds. Let $P$ have dimension $2$ and contain $(a,0)$, $(0,b)$ and $(c,c)$ with $a,b,c\ne0$.
+  The first two vectors are independent, so they span $P$. So $(c,c)=s(a,0)+t(0,b)$, and $c=sa=tb$. So $a$ and $b$
+  lie on the line $\ell$ of $c$, and $P=P_\ell$. Conversely $P_\ell$ contains $(c,0)$, $(0,c)$ and $(c,c)$ for $c\in\ell$.
+  Different $\ell$ give different $P_\ell$.
+
+
+  *Step 3.* Part (c) holds. As in the first step $L_4$ is the graph of a bijective linear map $M$. A vector $(v,Mv)$
+  with $v\ne0$ lies in $P_\ell$ exactly if $v\in\ell$ and $Mv\in\ell$. This means $M\ell=\ell$.
+
+
+  *Step 4.* The count is correct. If $M$ keeps three lines $\ell$, let $a$, $b$ and $c=sa+tb$ be vectors on them,
+  with $s,t\ne0$. If $Ma=\alpha a$, $Mb=\beta b$ and $Mc=\gamma c$, then $s\alpha a+t\beta b=\gamma sa+\gamma tb$,
+  so $\alpha=\gamma=\beta$. So $M$ is a multiple of the identity. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+proves: lin.wedge.four-lines
+requires:
+- atom: lin.wedge.four-lines
+  capability: read
+  reason: Know the claim.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A good basis
+- id: s2
+  output: Part (b) holds.
+  title: The lines that meet three
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The fourth line
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The count is correct.
+  title: How many
+  after:
+  - s3

@@ -262,7 +262,7 @@ The coefficients are also rational, by the definition of $m$. So they are intege
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A fraction bar in the way a number is written says little. Ask what happens when one multiplies.
-- To see that a number is whole, look for a finite list that it sends into the integer combinations of this list.
+- To see that a number is whole, look for a finite list of numbers, not all $0$, that it sends into the integer combinations of this list.
 - To show that a number is an integer, show that it is whole and that it is rational.
 - To exclude all polynomials at once, look at the minimal one.
 - Before you say that you have found all whole numbers of a field, try fractions of those you know.

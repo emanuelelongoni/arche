@@ -56,8 +56,7 @@ piles:
     - 16
     - 8
     - 24
-    explanation: Each product $gh$ can be written in as many ways as there are common elements, because $gh = (ga)(a^{-1}h)$
-      for each $a$ in both. So the number is $\frac{|G| \cdot |H|}{|G \cap H|}$. A common element commutes with all of $G$
+    explanation: Each product $gh$ can be written in as many ways as there are common elements. For each $a$ in both we have $gh = (ga)(a^{-1}h)$. And if $gh = g'h'$, then $a = g^{-1}g' = hh'^{-1}$ lies in both, and $g' = ga$, $h' = a^{-1}h$. So the number is $\frac{|G| \cdot |H|}{|G \cap H|}$. A common element commutes with all of $G$
       and all of $H$. In the quaternion group only $1$ and $-1$ commute with everything. As the number $-1$ is shared, there
       are $\frac{8 \cdot 6}{2} = 24$ products.
     lean:

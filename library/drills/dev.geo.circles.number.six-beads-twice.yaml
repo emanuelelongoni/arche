@@ -1,0 +1,170 @@
+owner: dev.geo.circles.number.six-beads-twice
+piles:
+- name: compute
+  title: Compute the number
+  show: 2
+  note: '*Two squares minus a square, divided by twice the product.*'
+  items:
+  - id: dev.geo.circles.number.six-beads-twice/compute-two
+    marks: {purpose: compute-the-number, capability: apply, about: [geo.circles.invariant], needs: [], world: two pairs of circles, load: 1}
+    form: numbers
+    question: Compute $g = \frac{s^2 + s'^2 - \delta^2}{2ss'}$ for the radii $5$ and $3$ with the centres $4$ apart, and for two circles of radius $2$ with
+      the centres $4$ apart.
+    rows:
+    - $5, 3, 4$
+    - $2, 2, 4$
+    answer:
+    - 0.6
+    - -1
+    explanation: $\frac{25 + 9 - 16}{30} = \frac35$ and $\frac{4 + 4 - 16}8 = -1$. In the second case the distance is the sum of the radii. So the circles
+      touch from outside, and $-1$ is the value for all such pairs. In the first case they cross.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/compute-one-centre
+    marks: {purpose: compute-the-number, capability: apply, about: [geo.circles.invariant], needs: [], world: circles with one centre, load: 1}
+    form: numbers
+    question: Compute $g$ for two circles with one centre and the radii $4$ and $2$. Then for the radii $4$ and $1$ with the centres $2$ apart.
+    rows:
+    - $4, 2, 0$
+    - $4, 1, 2$
+    answer:
+    - 1.25
+    - 1.625
+    explanation: $\frac{16 + 4}{16} = \frac54$, which is also $\frac12\bigl(2 + \frac12\bigr)$. And $\frac{16 + 1 - 4}8 = \frac{13}8$. Both are larger than
+      $1$, because in both cases one circle lies in the other without touching. As the numbers differ, no inversion carries one pair to the other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/compute-stretch
+    marks: {purpose: test-an-invariant, capability: explain, about: [geo.circles.invariant], needs: [], world: a figure three times as large, load: 1}
+    form: choice
+    question: Why does $g$ stay the same if one draws the whole figure three times as large?
+    options:
+    - Above and below there are products of two lengths, so both get the factor $9$.
+    - The radii stay the same.
+    - The distance of the centres cancels.
+    - The number $g$ becomes three times as large, but one divides by $3$.
+    notes:
+    - ''
+    - They become three times as large.
+    - It stands only in the numerator.
+    - Nothing in the formula divides by $3$.
+    answer: 0
+    explanation: Each term of the numerator is a square of a length, and the denominator is a product of two lengths. So all get the factor $9$. An expression
+      like $s + s' - \delta$ would not survive even a stretching. This test is quick, and it excludes most candidates before one tries an inversion.
+    lean:
+      status: open
+      scope: To be written.
+- name: read
+  title: What does it say?
+  show: 2
+  note: '*Compare with $1$ and $-1$.* Two different circles touch from inside for $1$ and from outside for $-1$.'
+  items:
+  - id: dev.geo.circles.number.six-beads-twice/read-half
+    marks: {purpose: read-the-number, capability: recognise, about: [geo.circles.invariant], needs: [], world: two circles, load: 1}
+    form: choice
+    question: Two circles have $g = \frac12$. How do they lie?
+    options:
+    - They cross at an angle of $60^\circ$.
+    - One lies inside the other.
+    - They touch.
+    - They cross at a right angle.
+    notes:
+    - ''
+    - For this $g > 1$.
+    - For this $g = 1$ or $g = -1$.
+    - For this $g = 0$.
+    answer: 0
+    explanation: For $-1 < g < 1$ the circles cross, and $g$ is the cosine of the angle between the two radii that go to a common point. $\cos60^\circ =
+      \frac12$. The radii are perpendicular to the circles, so the circles themselves also make this angle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/read-minus
+    marks: {purpose: read-the-number, capability: recognise, about: [geo.circles.invariant], needs: [], world: two circles, load: 1}
+    form: choice
+    question: Two circles have $g = -3$. How do they lie?
+    options:
+    - Each lies outside the other, and they do not touch.
+    - One lies inside the other.
+    - They cross.
+    - Two circles cannot have a negative $g$.
+    notes:
+    - ''
+    - Then $g$ would be positive.
+    - Then $g$ would lie between $-1$ and $1$.
+    - If the centres are far apart, the numerator is negative.
+    answer: 0
+    explanation: $g < -1$ means $\delta^2 > (s + s')^2$. So the distance of the centres is larger than both radii together. An inversion whose centre lies
+      in one of them would turn it inside out. It gives a pair with $g = 3$, where one circle lies inside the other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/read-cross
+    marks: {purpose: use-the-invariant, capability: apply, about: [geo.circles.invariant], needs: [], world: a pair that does not cross, load: 1}
+    form: yesno
+    question: Two circles have $g = 2$. Is there an inversion that carries them to two circles which cross?
+    answer: false
+    explanation: 'An inversion changes at most the sign of $g$. So the image has $g = 2$ or $g = -2$, and for circles that cross $g$ lies between $-1$ and
+      $1$. One can also say it without the number: if the images had a common point, the circles would have one, because an inversion moves the points one
+      by one.'
+    lean:
+      status: open
+      scope: To be written.
+- name: beads
+  title: How many beads?
+  show: 2
+  note: '*Read $g$ from the figure as it is.* No inversion is needed.'
+  items:
+  - id: dev.geo.circles.number.six-beads-twice/beads-three
+    marks: {purpose: count-the-beads, capability: apply, about: [geo.circles.closing-number], needs: [], world: a ring and a coin, load: 1}
+    form: numbers
+    question: A coin of radius $1$ lies in a ring of radius $14$, with the centres $1$ apart. Compute $g$. How many beads close the ring after one round?
+    rows:
+    - $g$
+    - the number of beads
+    answer:
+    - 7
+    - 3
+    explanation: $g = \frac{196 + 1 - 1}{28} = 7$, and $1 + 2\tan^2\frac\pi n = 7$ gives $\tan\frac\pi n = \sqrt3$, so $\frac\pi n = 60^\circ$ and $n =
+      3$. The three beads are not all equally large. If all had the radius $t$, their centres would be $14 - t$ from the
+      one centre and $1 + t$ from the other, and two circles with different centres have at most two common points. But that there are three beads one knows before one has drawn
+      any.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/beads-distance
+    marks: {purpose: place-the-coin, capability: apply, about: [geo.circles.closing-number], needs: [], world: a ring for four beads, load: 2}
+    form: numbers
+    question: A coin of radius $2$ lies in a ring of radius $15$. Four beads close the ring after one round. How far apart are the centres?
+    rows:
+    - the distance
+    answer:
+    - 7
+    explanation: Four beads need $g = 3$, so $225 + 4 - \delta^2 = 3 \cdot 60$ and $\delta^2 = 49$. The coin lies inside, because $7 + 2 < 15$. If the coin
+      were in the middle, $g$ would be $\frac{229}{60} \approx 3.8$, too much for four beads. Pushing the coin to the side makes $g$ smaller.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.number.six-beads-twice/beads-more
+    marks: {purpose: compare-rings, capability: explain, about: [geo.circles.closing-number], needs: [], world: a coin that is pushed, load: 2}
+    form: choice
+    question: A coin is pushed from the middle of a ring towards the edge. What happens to $g$, and to the angle $2\alpha$ from
+      bead to bead that one sees after an inversion to one centre?
+    options:
+    - Both become smaller.
+    - $g$ becomes larger, and the angle becomes smaller.
+    - $g$ becomes smaller, and the angle becomes larger.
+    - Nothing changes, because the sizes stay the same.
+    notes:
+    - ''
+    - $\delta^2$ is subtracted in the numerator.
+    - By $\tan^2\alpha = \frac{g - 1}2$ both go in the same direction.
+    - The number depends on the distance of the centres, too.
+    answer: 0
+    explanation: In $g$ the square of the distance is subtracted. And $\tan^2\alpha = \frac{g - 1}2$, so $\alpha$ becomes smaller, too. The chain closes after one round
+      only at those moments when $\frac\pi\alpha$ is a whole number, and this is then the number of beads. When the coin comes close to the edge, $g$ approaches $1$, and $\frac\pi\alpha$ grows without a bound. When it touches, no chain closes.
+    lean:
+      status: open
+      scope: To be written.

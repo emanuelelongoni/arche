@@ -1,0 +1,216 @@
+owner: dev.lin.positive.zeros.three-year-beetles
+piles:
+- name: arrows
+  title: Paths of arrows
+  show: 2
+  note: '*Nothing can cancel.* So a power has a positive entry exactly if there is a path of this length.'
+  items:
+  - id: dev.lin.positive.zeros.three-year-beetles/arrows-count
+    marks:
+      purpose: count-paths
+      capability: apply
+      about:
+      - lin.positive.irreducible
+      needs: []
+      world: three places
+      load: 1
+    form: numbers
+    question: The arrows are $1 \to 2$, $2 \to 3$, $3 \to 1$ and $3 \to 3$. How many paths with exactly $4$ arrows lead from $1$ to $3$? How many from $1$
+      to $1$?
+    rows:
+    - from 1 to 3
+    - from 1 to 1
+    answer:
+    - 1
+    - 1
+    explanation: 'From $1$ the way is forced to $2$ and to $3$. That is two arrows. From $3$ one may stay, or go on to $1$. For $1$ to $3$ with four arrows:
+      $1, 2, 3, 3, 3$, and $1, 2, 3, 1, 2$ ends at $2$. So there is one. For $1$ to $1$: $1, 2, 3, 3, 1$, also one. Let the matrix have the entry $1$ for each
+      of these arrows and $0$ everywhere else. Then these numbers are entries of its fourth power.'
+    lean: &id001
+      status: open
+      scope: To be written.
+  - id: dev.lin.positive.zeros.three-year-beetles/arrows-irreducible
+    marks:
+      purpose: recognise-irreducible
+      capability: recognise
+      about:
+      - lin.positive.irreducible
+      needs: []
+      world: matrices with zeros
+      load: 1
+    form: choice
+    question: Which matrix is irreducible? (The arrow leads from the column to the row.)
+    options:
+    - $\begin{pmatrix}0 & 1 & 0\\ 0 & 0 & 1\\ 1 & 1 & 0\end{pmatrix}$
+    - $\begin{pmatrix}1 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1\end{pmatrix}$
+    - $\begin{pmatrix}1 & 1 & 0\\ 1 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}$
+    - $\begin{pmatrix}0 & 1 & 1\\ 0 & 0 & 1\\ 0 & 1 & 0\end{pmatrix}$
+    notes:
+    - ''
+    - All arrows lead to a smaller number or stay. From $1$ one never gets away.
+    - The place $3$ has no connection with the other two.
+    - No arrow starts at $1$, because the first column is $0$.
+    answer: 0
+    explanation: In the first matrix the arrows are $2 \to 1$, $3 \to 2$, $1 \to 3$ and $2 \to 3$. The round $1 \to 3 \to 2 \to 1$ visits all places. The
+      second matrix has the most positive entries of all, but it is not irreducible. It is not the number of zeros that counts, but where they stand.
+    lean: *id001
+  - id: dev.lin.positive.zeros.three-year-beetles/arrows-product
+    marks:
+      purpose: test-a-claim
+      capability: recognise
+      about:
+      - lin.positive.irreducible
+      needs: []
+      world: two irreducible matrices
+      load: 2
+    form: yesno
+    question: Is the product of two irreducible matrices with the same number of rows always irreducible?
+    answer: false
+    explanation: Take $A = \begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix}$ twice. From each place one gets to the other one, so $A$ is irreducible. But $A \cdot
+      A$ is the unit matrix, and there everybody stays at home. Two steps at once can lose places that one reaches only in an odd number of steps.
+    lean: *id001
+- name: one-direction
+  title: One kept direction
+  show: 2
+  note: '*Allow a rest in each of $n - 1$ steps: for an irreducible $A$ all entries of $(I + A)^{n-1}$ are positive.*'
+  items:
+  - id: dev.lin.positive.zeros.three-year-beetles/one-direction-leslie
+    marks:
+      purpose: find-the-direction
+      capability: apply
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: animals with two ages
+      load: 1
+    form: numbers
+    question: Animals live for at most two years. In the first year each one has one young one, and half of the animals survive. In the second year each one has
+      four young ones and dies. So $A = \begin{pmatrix}1 & 4\\ \frac12 & 0\end{pmatrix}$. What is the growth $\rho$? In the even mixture, how many young
+      animals are there for each old one?
+    rows:
+    - growth
+    - young for each old one
+    answer:
+    - 2
+    - 4
+    explanation: The equation is $\lambda^2 - \lambda - 2 = 0$ with the solutions $2$ and $-1$. For $\rho = 2$ the second row says $\frac12x_1 = 2x_2$,
+      so $x_1 = 4x_2$. There is a zero in the matrix, but one single positive direction all the same. The solution $-1$ has the direction $(-2, 1)$, and
+      there is no population with a negative number of young ones.
+    lean: *id001
+  - id: dev.lin.positive.zeros.three-year-beetles/one-direction-rest
+    marks:
+      purpose: find-the-reason
+      capability: explain
+      about:
+      - lin.positive.frobenius.proof
+      needs: []
+      world: the trick of the proof
+      load: 2
+    form: choice
+    question: Why does the proof use $(I + A)^{n-1}$ and not $A^{n-1}$?
+    options:
+    - 'Because $A^{n-1}$ may have zeros: a place that can be reached need not be reached in exactly $n - 1$ steps.'
+    - Because $A$ does not commute with $A^{n-1}$.
+    - Because $I + A$ has the same eigenvalues as $A$.
+    - Because $A^{n-1}$ may be $0$.
+    notes:
+    - ''
+    - Every matrix commutes with its powers.
+    - To each eigenvalue $\lambda$ of $A$ belongs $\lambda + 1$. Only the eigenvectors are the same.
+    - For an irreducible matrix no power is $0$, since every place has an arrow going out.
+    answer: 0
+    explanation: For the beetles $A^2$ has only three positive entries, and so has every power. With a rest one can waste time, and so all places that are
+      reached at any time are reached at the same time. $I + A$ keeps the same directions as $A$, because $(I + A)v = v + Av$.
+    lean: *id001
+  - id: dev.lin.positive.zeros.three-year-beetles/one-direction-no-minus
+    marks:
+      purpose: use-the-theorem
+      capability: recognise
+      about:
+      - lin.positive.frobenius
+      needs: []
+      world: an irreducible matrix
+      load: 2
+    form: yesno
+    question: An irreducible matrix without negative entries has the eigenvector $(1, 0, 2)$ for some eigenvalue. Is this possible?
+    answer: false
+    explanation: 'An eigenvector without negative entries belongs to $\rho$ and is a multiple of the positive $v$. So it has no $0$. One can also see it
+      directly: if $x_2 = 0$ and $Ax = \mu x$, then no arrow leads from $1$ or $3$ to $2$. Then $2$ cannot be reached from the others.'
+    lean: *id001
+- name: clock
+  title: The clock
+  show: 2
+  note: '*The period is the greatest common divisor of all round trips.*'
+  items:
+  - id: dev.lin.positive.zeros.three-year-beetles/clock-period
+    marks:
+      purpose: find-the-period
+      capability: apply
+      about:
+      - lin.positive.primitive
+      needs: []
+      world: places with round trips
+      load: 1
+    form: numbers
+    question: The only round trips without repetition in a net have the lengths $6$ and $10$, and every place can be reached from every other. What is the
+      period? How many eigenvalues have the greatest absolute value?
+    rows:
+    - period
+    - eigenvalues
+    answer:
+    - 2
+    - 2
+    explanation: All round trips are put together from these two, so the period is the greatest common divisor of $6$ and $10$, which is $2$. The eigenvalues
+      on the circle are $\rho$ and $-\rho$. The period divides $6$, and so it also divides the least common multiple $30$, but neither number alone tells
+      which divisor it is.
+    lean: *id001
+  - id: dev.lin.positive.zeros.three-year-beetles/clock-forget
+    marks:
+      purpose: decide-primitive
+      capability: recognise
+      about:
+      - lin.positive.primitive
+      needs: []
+      world: a knight on a chessboard
+      load: 2
+    form: choice
+    question: A knight stands on a chessboard and jumps on in each step, with equal chances for all allowed jumps. Every square can be reached from every
+      other one. Are the chances after very many steps nearly independent of the first square?
+    options:
+    - No, because the knight changes the colour in each jump.
+    - Yes, because every square can be reached from every square.
+    - Yes, because there are long round trips of all kinds.
+    - No, because some squares have only two jumps.
+    notes:
+    - ''
+    - This gives one kept direction. For forgetting one needs in addition that the period is $1$.
+    - All of them have an even length.
+    - In the distribution that a jump leaves as it is, these squares have smaller chances. This does not keep the start alive.
+    answer: 0
+    explanation: After an even number of jumps the knight is on the colour of its first square. So all round trips have even lengths. A jump and
+      the same jump back make a round trip of the length $2$, so the period is $2$. The board is a clock with two hours, white and black. The eigenvalue $-1$
+      belongs to it. For let $d_i$ be the number of jumps from the square $i$. The numbers $d_i$ are kept by a jump, because each neighbour $j$ of $i$ sends $\frac{d_j}{d_j} = 1$ to $i$, and there are $d_i$ neighbours. Now give the square $i$ the sign $s_i = 1$ on one colour and $s_i = -1$ on the other, and begin with the numbers $s_id_i$. Each neighbour $j$ of $i$ sends $\frac{s_jd_j}{d_j} = s_j = -s_i$ to $i$. So the number at $i$ becomes $-s_id_i$, and the eigenvalue is $-1$. If the knight also
+      rests in each step with a fixed chance between $0$ and $1$, the start is forgotten.
+    lean: *id001
+  - id: dev.lin.positive.zeros.three-year-beetles/clock-wait
+    marks:
+      purpose: use-the-bound
+      capability: apply
+      about:
+      - lin.positive.wielandt
+      needs: []
+      world: a matrix with five rows
+      load: 2
+    form: numbers
+    question: What is the least whole number $k \ge 1$ with the following property? Every matrix $A$ with five rows and columns and without negative entries is primitive
+      exactly if $A^k$ has no zero. And if this power $A^k$ of some $A$ has a zero, how many of the powers $A, A^2, A^3, \ldots$ have only positive entries?
+    rows:
+    - power
+    - powers without zeros
+    answer:
+    - 17
+    - 0
+    explanation: 'By the theorem of Wielandt all powers from $(5 - 1)^2 + 1 = 17$ on are positive if the matrix is primitive. So if $A^{17}$ has a zero,
+      the matrix is not primitive, and no power is positive. A smaller $k$ is not enough: the ring with one short cut is primitive, but its sixteenth
+      power has a zero, and so have all before it. One need not calculate seventeen products: $A^2, A^4, A^8, A^{16}, A^{17}$ are five.'
+    lean: *id001

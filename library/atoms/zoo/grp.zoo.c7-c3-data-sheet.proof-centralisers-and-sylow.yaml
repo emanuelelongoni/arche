@@ -3,7 +3,7 @@ kind: proof
 cluster: zoo
 status: draft
 body: |-
-  **Proof B of the numbers on the data sheet: only the order and non-commutativity.**
+  **Proof of the numbers on the data sheet: only the order and non-commutativity.**
 
   *Idea.* Use no model at all. In any non-abelian group of order $21$, the Sylow count forces one subgroup of order $7$, the centre must be trivial, and the size of each class is the index of a centraliser, which is pinned down by the element's order.
 
@@ -15,7 +15,7 @@ body: |-
 
   *Classes.* The class of $x$ has $[G : C_G(x)]$ elements, by [[grp.actions.orbit-stabiliser-index]] applied to conjugation. If $x$ has order $7$, then $C_G(x)$ contains the cyclic group $P$, so its order is divisible by $7$; it is not all of $G$, since $x$ is not central; so $|C_G(x)| = 7$ and the class of $x$ has $3$ elements. If $x$ has order $3$, then $C_G(x)$ contains $\langle x \rangle$, so its order is divisible by $3$, and again it is not $G$; so it is $3$ and the class of $x$ has $7$ elements. The six elements of order $7$ therefore make two classes of size $3$, and the fourteen elements of order $3$ two classes of size $7$: $21 = 1 + 3 + 3 + 7 + 7$.
 
-  *Subgroups and normal subgroups.* As in Proof A, the fourteen elements of order $3$ give seven subgroups of order $3$, and $P$ is the only subgroup of order $7$: ten subgroups in all. A normal subgroup is a union of classes including $\lbrace e \rbrace$ ([[grp.cosets.normal-union-of-classes]]), and its order divides $21$. The sums of $1$ with some of $3, 3, 7, 7$ are $1, 4, 7, 8, 11, 14, 15, 18, 21$; of these only $1$, $7 = 1 + 3 + 3$ and $21$ divide $21$. So the normal subgroups are $\lbrace e \rbrace$, $P$ and $G$.
+  *Subgroups and normal subgroups.* As in the direct proof, the fourteen elements of order $3$ give seven subgroups of order $3$, and $P$ is the only subgroup of order $7$: ten subgroups in all. A normal subgroup is a union of classes including $\lbrace e \rbrace$ ([[grp.cosets.normal-union-of-classes]]), and its order divides $21$. The sums of $1$ with some of $3, 3, 7, 7$ are $1, 4, 7, 8, 11, 14, 15, 18, 21$; of these only $1$, $7 = 1 + 3 + 3$ and $21$ divide $21$. So the normal subgroups are $\lbrace e \rbrace$, $P$ and $G$.
 
   *Derived subgroup.* $G/P$ has order $3$, so it is abelian and $G' \le P$ ([[grp.solvable.derived-subgroup]]). $G' \ne \lbrace e \rbrace$ because $G$ is not abelian, and $P$ has prime order, so $G' = P$. $\blacksquare$
 source:

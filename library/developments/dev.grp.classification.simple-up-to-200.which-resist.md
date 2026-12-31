@@ -182,7 +182,7 @@ There is no fixed rule. If a prime divides the order just once, count the elemen
 
 - A simple group that is not abelian and has at most $200$ elements has $60$ or $168$ elements.
 - To exclude many cases, use cheap tests first. Keep the hard arguments for what is left.
-- To show that there is no room, count elements whose orders are different, so that nothing is counted twice.
+- To show that there is no room, count the elements of order $p$ for the primes $p$ that divide the order only once. Then two different Sylow $p$-subgroups share only $e$, and elements for different primes have different orders, so nothing is counted twice.
 - If a small group lies in a larger one that you know well, ask what the larger one says about a subgroup of this index.
 - If two abelian Sylow subgroups must overlap, look at everything that normalises the overlap. It contains both of them.
 

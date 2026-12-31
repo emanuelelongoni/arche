@@ -160,9 +160,9 @@ All of them, for $0 \cdot d = c \cdot 0$ is always true. So $(1, 1) \sim (0, 0)$
 
 [^upright]: If the pair in the middle is $(a', 0)$ with $a' \ne 0$, then both others have $0$ below too, and so they are related. The new class is the upright line. In geometry, where nobody wants to add, it is welcome: it is [a point at infinity](/read/dev.geo.infinity.height.two-rails).
 
-For fractions, too, one has to check each rule. The sum and the product above [pass the test][^test]. "Add the numerators and add the denominators" is a rule for pairs as well, and a tempting one. It fails, as the first problem at the end shows.
+For fractions, too, one has to check each rule. The sum and the product above [pass the test][^test]. "Add the numerators and add the denominators" is a tempting rule too. For denominators greater than $0$ it is a rule for pairs. It fails, as the first problem at the end shows.
 
-[^test]: For the product: if $a b' = a' b$, then $(a c)(b' d) = (a' c)(b d)$. For the sum: $(a d + c b) \, b' d$ and $(a' d + c b') \, b d$ are equal, since $a b' \, d d = a' b \, d d$. The second pair is exchanged in the same way.
+[^test]: The new denominator $b d$ is not $0$, since $b$ and $d$ are not. For the product: if $a b' = a' b$, then $(a c)(b' d) = (a' c)(b d)$. For the sum: $(a d + c b) \, b' d$ and $(a' d + c b') \, b d$ are equal, since $a b' \, d d = a' b \, d d$. The second pair is exchanged in the same way.
 
 ::drills fractions
 
@@ -176,7 +176,7 @@ Is $-1$ *really* a diagonal in a grid? You will say that it is not, and that you
 The set $\mathbb{Q}$ of the rational numbers is an *ordered field*: it is a field, and [one can compare its elements][^order], with the usual laws. And if $K$ is any ordered field, there is exactly one map $j: \mathbb{Q} \to K$ with $j(1) = 1$ that respects sums and products. It is injective and respects the order.
 :::
 
-[^order]: For $b, d > 0$ let $\frac{a}{b} \le \frac{c}{d}$ mean $a d \le c b$. In an ordered field exactly one of $x < y$, $x = y$, $y < x$ is true; $x < y$ and $y < z$ give $x < z$; and one may add the same element on both sides of $x < y$, or multiply both by the same $z > 0$.
+[^order]: Since $\frac{a}{b} = \frac{-a}{-b}$, every fraction can be written with a denominator greater than $0$. For $b, d > 0$ let $\frac{a}{b} \le \frac{c}{d}$ mean $a d \le c b$. In an ordered field exactly one of $x < y$, $x = y$, $y < x$ is true; $x < y$ and $y < z$ give $x < z$; and one may add the same element on both sides of $x < y$, or multiply both by the same $z > 0$.
 
 Why is there exactly one? Write $a$ for $\frac{a}{1}$, and let us see what $j$ has to do. It sends $1$ to $1$, so it sends $2 = 1 + 1$ to $1 + 1$, and so on: *there is no choice* for the numbers with which one counts. Since $j(0) = j(0) + j(0)$, we have $j(0) = 0$, and so there is none for their negatives. If $b \ne 0$, then $j(b) \cdot j\bigl(\frac{1}{b}\bigr) = 1$, so $j(b) \ne 0$, and $j(b) \cdot j\bigl(\frac{a}{b}\bigr) = j(a)$ leaves none for the fractions. This also tells how to find the map. One has to see that it never gets stuck, and for this one needs that in an ordered field $1 + 1 + \dots + 1$ is never $0$. It is not, for $1 > 0$ there, and sums of positive elements are positive.
 
@@ -246,7 +246,7 @@ For the last part look at $1 \vee 1$.
 
 2. With $z = 1$ both sides are always $1$. So any two pairs are related. This is an equivalence relation, with one single class. (The same more generous rule is used when [some elements of a ring are allowed as denominators](/read/dev.ring.points.fractions.in-a-denominator).)
 
-3. With $\frac{0}{0}$. There $0$ swallows everything, since $0 \cdot d = 0$. If one admits it as a denominator, all fractions become equal.
+3. With $\frac{0}{0}$. There $0$ swallows everything, since $0 \cdot d = 0$. If one admits this pair, and is as generous as in the second part, all fractions become equal.
 
 4. $f(1) = f(1 \vee 1) = f(1) + f(1)$. Add the negative of $f(1)$: $0 = f(1)$. In the same way $f(0) = 0$, since $0 \vee 0 = 0$. So it was not bad luck. In every world with negatives an element with $x + x = x$ is $0$. Whoever wants to be able to undo everything must give up what cannot be undone.
 :::

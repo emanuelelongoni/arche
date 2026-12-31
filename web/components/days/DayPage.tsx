@@ -3,10 +3,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import { dateAt, FAMILIES, FIRST, inWords, plus, short, shownOn, type PostId } from "../../lib/days/days";
+import { FIRST_FACE } from "../../lib/faces/faces";
 import { DOORS, useDoor, type Door } from "../../lib/study/door";
 import { trail } from "../../lib/study/trail";
+import { Face } from "../faces/Face";
 import { dayHref, Days } from "./Days";
 import { Mine, WhereYouWere } from "./Mine";
 import type { PostProps } from "./Stage";
@@ -46,14 +48,16 @@ const STORIES: Partial<Record<PostId, ComponentType>> = {
   midnight: dynamic(() => import("./stories/Midnight")),
   names: dynamic(() => import("./stories/Names")),
   chomp: dynamic(() => import("./stories/Chomp")),
+  boxes: dynamic(() => import("./stories/Boxes")),
   fifths: dynamic(() => import("./stories/Fifths")),
+  nails: dynamic(() => import("./stories/Nails")),
 };
 
 /**
  * What stands at the front, or the page of an earlier day. `date` is what the server took for the reader's date; the browser knows better.
- * `hello` and `welcome` are for visitors. Somebody who studies here has their own day in its place.
+ * Under it stands Reference with the face of that day. At the front that is for visitors: somebody who studies here has their own day in its place.
  */
-export function DayPage({ date, home = false, hello, welcome }: { date: string; home?: boolean; hello?: ReactNode; welcome?: ReactNode }) {
+export function DayPage({ date, home = false }: { date: string; home?: boolean }) {
   // Both the guest home and /day follow local midnight. A dated bookmark stays on its date.
   const live = usePathname() === "/day" || home;
   const begun = useBegun();
@@ -129,6 +133,9 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
   const Show = SHOWS[shown.post.id];
   const Tells = STORIES[shown.post.id];
   const post = Tells || shown.post.read.href !== STORY ? shown.post : { ...shown.post, read: { href: shown.post.ways[0].href, text: "Go one step further" } };
+  // A visitor finds the page of the day and Reference, and nothing that speaks about them. A day before the first face stays as it was.
+  const visits = home && !begun;
+  const faced = visits || (!home && at >= FIRST_FACE);
   const [before, after] = [plus(at, -1), plus(at, 1)];
   return (
     <main className="front">
@@ -217,10 +224,7 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
             (begun ? (
               <Yours />
             ) : (
-              <>
-                <WhereYouWere />
-                {hello}
-              </>
+              <WhereYouWere />
             ))}
           {Tells && told && (
             <div className="told" ref={goTo} tabIndex={-1}>
@@ -232,43 +236,48 @@ export function DayPage({ date, home = false, hello, welcome }: { date: string; 
               </p>
             </div>
           )}
-          <section className="day-ways">
-            <h2>From here into the library</h2>
-            <ul>
-              {shown.post.ways.map((w, n) => (
-                <li key={w.href}>
-                  <Link href={w.href} prefetch={false} data-style={shown.post.id}>
-                    <img src={`/days/cards/${shown.post.id}-${n}.svg`} alt="" width={600} height={400} loading="lazy" />
-                    <small>{w.step}</small>
-                    <h3>{w.title}</h3>
-                    <p>{w.why}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {!visits && (
+            <section className="day-ways">
+              <h2>From here into the library</h2>
+              <ul>
+                {shown.post.ways.map((w, n) => (
+                  <li key={w.href}>
+                    <Link href={w.href} prefetch={false} data-style={shown.post.id}>
+                      <img src={`/days/cards/${shown.post.id}-${n}.svg`} alt="" width={600} height={400} loading="lazy" />
+                      <small>{w.step}</small>
+                      <h3>{w.title}</h3>
+                      <p>{w.why}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       )}
-      {home && !begun && welcome}
-      <section className="library">
-        <Link href="/map" prefetch={false} aria-label="Open the map of the library">
-          <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
-        </Link>
-        <div>
-          <h2>The whole library</h2>
-          <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
-          <p>
-            <Link href="/map" prefetch={false}>
-              Open the map
-            </Link>
-            {begun && (
-              <Link href="/about" prefetch={false}>
-                What Archē is
+      {faced ? (
+        <Face date={at} touch={() => void (touched.current ||= !mine)} />
+      ) : (
+        <section className="library">
+          <Link href="/map" prefetch={false} aria-label="Open the map of the library">
+            <img src="/map/small" alt="" loading="lazy" width={1040} height={600} />
+          </Link>
+          <div>
+            <h2>The whole library</h2>
+            <p>All of it as one plant, seen from above. Open it when you want to see how things lie. The texts are drafts written by AI.</p>
+            <p>
+              <Link href="/map" prefetch={false}>
+                Open the map
               </Link>
-            )}
-          </p>
-        </div>
-      </section>
+              {begun && (
+                <Link href="/about" prefetch={false}>
+                  What Archē is
+                </Link>
+              )}
+            </p>
+          </div>
+        </section>
+      )}
       {home && door && (begun || been) && (
         <form className="door">
           <fieldset>

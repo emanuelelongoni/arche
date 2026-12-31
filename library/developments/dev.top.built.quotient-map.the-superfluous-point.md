@@ -75,7 +75,7 @@ If you have divided a group by a normal subgroup, or a ring by an ideal, you kno
 [^groups]: For groups and rings one has to see that the classes can be multiplied. For spaces that is not needed: every equivalence relation gives a quotient. [Which maps leave a quotient, and which ideals does it have?](/read/dev.ring.quotient.kill.maps-out)
 
 :::note
-*In and out.* For a part $A$ of a space it was easy to say what a map *into* $A$ is, and for a product too. For a quotient it is easy to say what a map *out of* it is. Maps into a quotient are harder. To give a walk on the clock is not the same as to give a map to $[0, 1]$: when the walk passes midnight, the number jumps from $1$ to $0$.
+*In and out.* For a part $A$ of a space it was easy to say what a map *into* $A$ is, and for a product too. For a quotient it is easy to say what a map *out of* it is. Maps into a quotient are harder. To give a walk on the clock is not the same as to give a map to $[0, 1]$: when the walk passes midnight, the number jumps from $1$ to $0$. And if a map out of a glued space also changes with time, is it continuous in place and time together? [May one glue first and move afterwards?](/read/dev.top.mapping.glue-and-move.one-nail)
 :::
 
 ::drills maps-out
@@ -156,7 +156,7 @@ The label $j$ keeps the pieces apart, even if they have common points or are cop
 
 So two strings, glued at one end each, are a quotient of a disjoint union. A continuous map out of the result is a continuous map on each string, with the same value at the two glued ends. That is the theorem on [closed pieces that agree where they overlap][^pieces], seen from the other side.
 
-[^pieces]: If finitely many closed sets cover a space, then a map that is continuous on each of them is continuous. [What does a part inherit?](/read/dev.top.built.patching.cut-and-join)
+[^pieces]: If finitely many closed sets cover a space, then a map that is continuous on each of them is continuous. [What does a part of a space inherit?](/read/dev.top.built.patching.cut-and-join)
 
 :::write whole-proof proof | Out of a quotient
 Let $\sim$ be an equivalence relation on a space $X$, and $q : X \to X / {\sim}$ the map to the classes. Show: a map $g$ from $X / {\sim}$ to a space $Z$ is continuous if and only if $x \mapsto g(q(x))$ is continuous. Then show that the quotient topology is the only topology on the set $X / {\sim}$ for which this holds for all spaces $Z$ and all maps $g$.

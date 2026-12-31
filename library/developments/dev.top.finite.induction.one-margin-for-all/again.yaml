@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two attempts
+  ask: Why can one not choose a margin for each point and take the least of them, and why is it not enough to keep finitely
+    many of the sets?
+  say: If there are infinitely many points, the chosen numbers may come as near to $0$ as one likes. And if finitely many
+    sets cover, a point near the end of a set is covered but has little room in it. In the example $\frac1{10}$ serves for
+    the points $0$ and $1$ and fails at $\frac1{20}$.
+- part: Half the room
+  ask: A ball of radius $2r$ around $x$ lies in a set of the covering. For which points is $r$ a margin, and how does the
+    proof go on?
+  say: For all points at a distance of at most $r$ from $x$. Those closer than $r$ form an open set. So each point has an
+    open set around it with one common margin. If the space is compact, finitely many of these sets cover it. Take one margin
+    for each of these sets. The smallest of these numbers serves for all. (In the empty space no set is needed, and every
+    positive number serves.)
+- part: An induction
+  ask: What does one have to check in a proof by induction on a compact space?
+  say: That the property holds for the empty set, passes to subsets and to unions of two sets, and that every point has an
+    *open* set around it with the property. Then the whole space has it. Only compact spaces allow this conclusion.
+- part: One $\delta$ for all points
+  ask: How does uniform continuity follow from the theorem on margins?
+  say: 'Let $f$ be continuous on a compact metric space. The open sets on which any two values have a distance less than $\varepsilon$
+    cover the space. A common margin $\delta$ of this covering is what we need: two points closer than $\delta$ lie in one
+    of these sets.'

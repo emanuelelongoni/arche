@@ -1,0 +1,23 @@
+id: ring.zeros.steep
+kind: statement
+cluster: ring-zeros
+status: draft
+title: Two small equations with a long reason
+gist: The combination that gives 1 can need a degree that is much larger than the degrees of the equations.
+body: 'Let $K$ be a field, $d\ge1$, $f_1=x^d$ and $f_2=1-xy^{d-1}$ in $K[x,y]$. These polynomials have no common
+  zero in any field that contains $K$.
+
+
+  (a) If $g_1f_1+g_2f_2=1$, then some monomial of $g_1$ contains $y$ with an exponent of at least $d(d-1)$, where
+  a monomial without $y$ has the exponent $0$.
+
+
+  (b) There is such an equation with $g_1=y^{d(d-1)}$.'
+source:
+  path: docs/proposals/levels/designs/nullstellensatz.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.weak-nullstellensatz
+  capability: read
+  reason: Know combinations that give 1.

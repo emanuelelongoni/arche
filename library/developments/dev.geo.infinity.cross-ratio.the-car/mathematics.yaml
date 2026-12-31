@@ -2,21 +2,27 @@
 - id: m1
   place: The opening and "The eye is zero again", with the pause
   claim: >-
-    Let L be a real vector space of dimension 2, P0 + s v and Q0 + x w two lines (affine, v, w not 0) that do not contain 0, with P0 a multiple of Q0. Then there
-    are alpha, gamma, delta with P0 = alpha Q0, v = gamma Q0 + delta w, alpha and delta not 0, and for alpha + gamma s not 0 the line through 0 and P0 + s v meets
-    the picture line exactly in x = delta s/(alpha + gamma s). If x = 15 for s = 1 and x = 24 for s = 2, then x = 60 s/(3 + s) for all s with s not -3; x = 40 iff
-    s = 6; x tends to 60 for s to infinity. (alpha, gamma, delta) are determined up to a common factor by these two values.
+    Let L be a real vector space of dimension 2, P0 + s v and Q0 + x w two lines (affine, v, w not 0) that do not contain 0, with P0 a multiple of Q0. Then
+    there are alpha, gamma, delta with P0 = alpha Q0, v = gamma Q0 + delta w, alpha and delta not 0, and for alpha + gamma s not 0 the line through 0 and
+    P0 + s v meets the picture line exactly in x = delta s/(alpha + gamma s). If x = 15 for s = 1 and x = 24 for s = 2, then x = 60 s/(3 + s) for all s
+    with s not -3; x = 40 iff s = 6; x tends to 60 for s to infinity. (alpha, gamma, delta) are determined up to a common factor by these two values. With
+    these two values, and if the first post is in front of the camera (alpha > 0, that is, P0 is a positive multiple of its picture Q0), exactly the posts
+    with 3 + s > 0 are in front of it, that is, positive multiples of a point of the picture line, and exactly those with 3 + s < 0 are behind it, that
+    is, negative multiples of such a point. The post s = -3 has no picture: it is a multiple of w and no multiple of a point of the picture line, so it
+    is neither in front of the lens nor behind it.
   lean:
     path: lean/Arche/Developments/TheCar/Claim1.lean
     declaration: Arche.Developments.TheCar.Claim1.certificate
-    scope: All parts of the claim, for every real vector space of dimension 2. That a post is seen at x means that the picture point Q0 + x w is a multiple of P0
-      + s v. The certificate also shows that a post with alpha + gamma s = 0 has no picture, and that exactly the multiples of (3, 1, 60) by a factor different from
-      0 give the values 15 and 24.
+    scope: All parts of the claim, for every real vector space of dimension 2. That a post is seen at x means that the picture point Q0 + x w is a multiple
+      of P0 + s v. The certificate also shows that a post with alpha + gamma s = 0 has no picture, and that exactly the multiples of (3, 1, 60) by a factor
+      different from 0 give the values 15 and 24. In front of the camera means a positive multiple of a point of the picture line, behind it a negative
+      one. For this the picture is taken to be drawn in front of the lens, as in the figure, and the first post to be in front of the camera; the page does
+      not say this in words. That the post s = -3 has no picture needs no such assumption.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"What the photograph does not keep" and "When are ratios kept?"'
@@ -115,18 +121,40 @@
 - id: m7
   place: Problem "A lens is a projective map"
   claim: >-
-    For f not 0, a not 0, a not f: 1/a + 1/b = 1/f with b not 0 iff b = f a/(a - f). M_f = ((-f, 1), (0, f)) sends (1, a) to (a - f, f a), (0, 1) to (1, f), (1, f)
-    to (0, f^2). M_g diag(1,-1) M_f = ((f g, -(f+g)), (0, -f g)) = -(f + g) M_k with k = f g/(f + g) if f + g is not 0, and 1/k = 1/f + 1/g. If 1/a + 1/b = 1/f and
-    1/(-b) + 1/c = 1/g (a, b, c not 0), then 1/a + 1/c = 1/f + 1/g. M_f fixes the point a = 0. In u = 1/a, w = 1/b the lens is w = 1/f - u.
+    For f not 0, a not 0, a not f: 1/a + 1/b = 1/f with b not 0 iff b = f a/(a - f). M_f = ((-f, 1), (0, f)) sends (1, a) to (a - f, f a), (0, 1) to (1,
+    f), (1, f) to (0, f^2). M_g diag(1,-1) M_f = ((f g, -(f+g)), (0, -f g)) = -(f + g) M_k with k = f g/(f + g) if f + g is not 0, and 1/k = 1/f + 1/g.
+    If 1/a + 1/b = 1/f and 1/(-b) + 1/c = 1/g (a, b, c not 0), then 1/a + 1/c = 1/f + 1/g. M_f fixes the point a = 0. In u = 1/a, w = 1/b the lens is w
+    = 1/f - u. If f + g = 0, then M_g diag(1,-1) M_f = f g diag(1,-1), and the two lenses, one directly behind the other, send the place a to -a for every
+    a, and infinity to infinity; with the two equations (a, b, c not 0) c = -a.
   lean:
     path: lean/Arche/Developments/TheCar/Claim7.lean
     declaration: Arche.Developments.TheCar.Claim7.certificate
-    scope: 'All parts of the claim, for all focal lengths f and g different from 0 in any field, so also for negative ones. The matrix identities are proved for vectors,
-      and in addition for the projective maps of the line: infinity goes to f, f goes to infinity, 0 is kept, and two lenses with f + g not 0 act on every point,
-      infinity included, like the lens with the focal length k. The words about light and photographers are not part of the theorem.'
+    scope: 'All parts of the claim, for all focal lengths f and g different from 0 in any field, so also for negative ones. The matrix identities are proved
+      for vectors, and in addition for the projective maps of the line: infinity goes to f, f goes to infinity, 0 is kept, and two lenses with f + g not
+      0 act on every point, infinity included, like the lens with the focal length k. The words about light and photographers are not part of the theorem.
+      For f + g = 0 the two lenses together are shown to act on every point, infinity included, like the change of sign, also for a = 0 and for a = f, where
+      the first image is at infinity. As on the page there is no distance between the lenses.'
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: '"With a ruler and nothing else", the construction of the fourth point'
+  claim: >-
+    Let P, Q, R be three different points of a line of a projective plane over a field K. One can choose A outside the line, and C on AR, different from
+    A and R. For every such choice PA and QC meet in exactly one point B, and PC and QA in exactly one point D; no three of A, B, C, D are on one line;
+    and the line BD meets the line PQ in exactly one point S. This point is the same for all choices of A and C, and it is the only point of the line with
+    cr(P, Q, R, S) = -1. It is different from P and Q, and it is different from R exactly if 1 + 1 is not 0 in K.
+  lean:
+    path: lean/Arche/Developments/TheCar/Claim8.lean
+    declaration: Arche.Developments.TheCar.Claim8.certificate
+    scope: All parts of the claim, for every projective plane P(W) over every field, also if 1 + 1 = 0; in that case S is the point R itself. It is also
+      shown that the points joined by a line are different. That a drawing on paper has the common points on the sheet is not part of the theorem.
+    status: certified
+    axioms:
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

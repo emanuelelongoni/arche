@@ -5,18 +5,16 @@ status: draft
 commission: the reading "product-by-its-arrows" of the inquiry "uniqueness" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.cat.products.comparison.known-by-arrows/checks/
 mathematics: dev.cat.products.comparison.known-by-arrows/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
-Think of a number from $0$ to $5$, and tell me only its remainders on division by $2$ and by $3$. Then I know your number. If they are $1$ and $2$, it was $5$. [Every pair of remainders belongs to exactly one number][^six].
+Think of a number from $0$ to $5$, and tell me only its remainders on division by $2$ and by $3$. Then I know your number. If they are $1$ and $2$, it was $5$. Every pair of remainders belongs to exactly one number.
 
-[^six]: ![six]
-  The numbers $0$ to $5$, placed by their remainders.
+Now a number from $0$ to $11$, and its remainders on division by $2$ and by $6$. There are $2 \cdot 6 = 12$ pairs of remainders for $12$ numbers. But if you say "$0$ and $0$", I cannot tell $0$ from $6$. And nobody will ever say "$0$ and $1$".
 
-Now a number from $0$ to $11$, and its remainders on division by $2$ and by $6$. There are $2 \cdot 6 = 12$ pairs of remainders for $12$ numbers. But if you say "$0$ and $0$", I cannot tell $0$ from $6$. And [nobody will ever say "$0$ and $1$"][^twelve].
-
-[^twelve]: ![twelve]
-  Half of the places stay empty, and the others are taken twice.
+::live cat-products/remainders
 
 So a number from $0$ to $5$ is as good as a pair, though it is not a pair of anything. And counting does not show whether twelve things are as good as twelve pairs. What does it depend on?
 
@@ -74,12 +72,16 @@ For sets nothing has changed. If $P$ answers every pair of elements exactly once
 
 ## The same sentence in other places
 
-Let us carry the definition into the category of divisibility. There is at most one arrow from $S$ to $P$, so "exactly one" says only that there is one. A product of $12$ and $18$ is then a number $P$ that divides $12$ and $18$, and such that every number $S$ that divides both divides $P$ too. [We have met this number before][^gcd]. It is $6$, the greatest common divisor.
+Let us carry the definition into [the category of divisibility][^gcd]. There is at most one arrow from $S$ to $P$, so "exactly one" says only that there is one. A product of $12$ and $18$ is then a number $P$ that divides $12$ and $18$, and such that every number $S$ that divides both divides $P$ too. We have met this number before. It is $6$, the greatest common divisor.
+
+::live cat-products/refute
 
 [^gcd]: ![gcd]
   The numbers that divide $12$ or $18$. An upward line means "divides". Everything below both goes through $6$.
 
 Among the real numbers, with an arrow from $a$ to $b$ when $a \le b$, the product of two numbers is the smaller one. Among the subsets of a set, with an arrow from $A$ to $B$ when $A \subseteq B$, it is the intersection. The set of pairs, the greatest common divisor, the smaller number and the intersection are one idea, met in four places.
+
+::worlds statement
 
 ::drills elsewhere
 
@@ -89,7 +91,7 @@ $$(x, y)(x', y') = (xx', yy') .$$
 
 That one multiplies entry by entry is not a convention. The projections leave no other choice. And [this group is a product](/atom/grp.products.product-universal-property): if $a$ and $b$ are homomorphisms, so is $s \mapsto (a(s), b(s))$.
 
-A [space](/read/dev.top.limits.continuity.open-sets-only) is a set in which some subsets are called open. A map is continuous if, for every open set, the points that it sends there form an open set. For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
+A [space](/read/dev.top.limits.continuity.open-sets-only) is a set in which some subsets are called open. The empty set and the whole set are open, and so are all unions of open sets and the intersection of any two. The choice of the open sets is called a *topology*. A map is continuous if, for every open set, the points that it sends there form an open set. For spaces there are again two demands on the pairs, and they pull in opposite directions. For the projections to be continuous there must be enough open sets. For all the maps $s \mapsto (a(s), b(s))$ to be continuous there must not be too many.
 
 :::pause
 Take the plane as the set of pairs of real numbers, and declare *every* subset open. The projections are continuous. Which motion with continuous shadows is no longer continuous?
@@ -105,11 +107,11 @@ Has it? There were several products of a set with two elements and a set with th
 
 Let $P$ with $p, q$ and $Q$ with $p', q'$ both be products of $X$ and $Y$. We know nothing about $P$ and $Q$ except what they do. So let them do it to each other.
 
-$P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$. In the same way there is $g : Q \to P$ with $p \circ g = p'$ and $q \circ g = q'$. Now [go there and back][^round]:
+$P$ has arrows to $X$ and to $Y$. Since $Q$ is a product, there is an arrow $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$. In the same way there is $g : Q \to P$ with $p \circ g = p'$ and $q \circ g = q'$. Now go there and back:
 
 $$\begin{aligned} p \circ (g \circ f) &= p' \circ f = p , \\ q \circ (g \circ f) &= q' \circ f = q . \end{aligned}$$
 
-[^round]: ![round]
+::live cat-products/there-and-back
 
 So $g \circ f$ is an arrow from $P$ to $P$ that keeps both projections. But $1_P$ is another. Since $P$ is a product, there is only one such arrow, and $g \circ f = 1_P$. With the roles exchanged, $f \circ g = 1_Q$. So $f$ is an isomorphism, with $g$ as the way back.
 
@@ -125,6 +127,10 @@ Existence gave $f$ and $g$. That there is no more than one gave $g \circ f = 1_P
 
 The words "with $p' \circ f = p$ and $q' \circ f = q$" matter. Two sets with six elements each can be matched in many ways. Only one of them respects the readings, and it is this one that lets us speak of *the* product, written $X \times Y$.
 
+No line of the proof says what an arrow is. So it can be told again wherever there are arrows, and each time it becomes a proof that one may have known by another name.
+
+::worlds proof
+
 ::drills agree
 
 ## The proof behind the proof
@@ -135,13 +141,15 @@ Fix $X$ and $Y$. Consider as a new kind of object everything that competes with 
 
 And two terminal objects $P$ and $Q$ are always isomorphic, by one isomorphism only. There is one arrow $P \to Q$ and one arrow $Q \to P$. There and back is an arrow $P \to P$, and there is only one of those, which must be $1_P$.
 
+::proofs two-proofs
+
 The second proof is the first one with everything irrelevant removed. The first shows what happens to the projections. The second can be used again, sometimes with all arrows turned round, for every construction that is described as the best competitor of some kind. There are many: quotients, free groups, limits. None of them needs a new proof that it leaves nothing to choose.
 
 ## What does it know of its factors?
 
-A set with six elements, taken alone, knows nothing. It is a product of $2$ and $3$ elements, and of $1$ and $6$. The product is not $P$. It is $P$ *with its two arrows*. Do these know the factors?
+A set with six elements, taken alone, does not know its factors. It is a product of $2$ and $3$ elements, and of $1$ and $6$. The product is not $P$. It is $P$ *with its two arrows*. Suppose we see only the elements of $P$, and which of them $p$ and $q$ tell apart. Do we then know the factors?
 
-Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered: its elements are the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
+Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered, up to the names of its elements: they correspond to the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
 
 What the product knows completely is how things map *into* it. That is all we asked for. Maps *out* of it are another matter. In general they are not given by pairs of maps out of the factors.
 
@@ -196,5 +204,5 @@ In a sum of sets, an element of $X$ and an element of $Y$ must be able to go whe
 +++
 For numbers it is the larger one: $x \le P$ and $y \le P$, and $P \le S$ whenever $x \le S$ and $y \le S$.
 
-For sets it is a copy of $X$ and a copy of $Y$ side by side, with no element in common, for example the pairs $(x, 0)$ and $(y, 1)$, with $i(x) = (x, 0)$ and $j(y) = (y, 1)$. Given $a$ and $b$, the conditions say $u(x, 0) = a(x)$ and $u(y, 1) = b(y)$. This defines $u$ on every element, exactly once. If $X$ and $Y$ have an element $z$ in common, their union would not do. There $u(z)$ would have to be both $a(z)$ and $b(z)$.
+For sets it is a copy of $X$ and a copy of $Y$ side by side, with no element in common, for example the pairs $(x, 0)$ and $(y, 1)$, with $i(x) = (x, 0)$ and $j(y) = (y, 1)$. Given $a$ and $b$, the conditions say $u(x, 0) = a(x)$ and $u(y, 1) = b(y)$. This defines $u$ on every element, exactly once. If $X$ and $Y$ have an element $z$ in common, their union, with $i(x) = x$ and $j(y) = y$, would not do. There $u(z)$ would have to be both $a(z)$ and $b(z)$, and these may differ.
 :::

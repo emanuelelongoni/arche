@@ -3,7 +3,7 @@ kind: solution
 cluster: abelian
 status: draft
 body: |-
-  We build a homomorphism $r : G \to D$ that is the identity on $D$; then $G = D \oplus \ker r$ exactly as in Proof B of [[grp.abelian.divisible-subgroup-is-summand]], whose last paragraph uses no choice.
+  We build a homomorphism $r : G \to D$ that is the identity on $D$; then $G = D \oplus \ker r$ exactly as in the identity-extension proof of [[grp.abelian.divisible-subgroup-is-summand]], whose last paragraph uses no choice.
 
   *The construction.* Define subgroups $K_0 \le K_1 \le \cdots$ and homomorphisms $r_j : K_j \to D$ by recursion. Put $K_0 = D$ and $r_0$ the identity map. Given $K_j$ and $r_j$, put $K_{j+1} = K_j + \langle g_j \rangle$, and let $n_j \ge 0$ be the integer with $\lbrace m : m g_j \in K_j \rbrace = n_j \mathbb{Z}$. If $n_j = 0$ let $d_j = 0$. If $n_j \ge 1$, the set of $d \in D$ with $n_j d = r_j(n_j g_j)$ is not empty, because $D$ is divisible; let $d_j$ be its element that occurs first in the list $g_0, g_1, \dots$. In both cases $n_j d_j = r_j(n_j g_j)$, so by [[grp.abelian.extend-by-one-element]] there is exactly one homomorphism $r_{j+1} : K_{j+1} \to D$ with $r_{j+1}|_{K_j} = r_j$ and $r_{j+1}(g_j) = d_j$. Each step is determined by the previous one by a rule, so this is an ordinary definition by recursion on $j$.
 

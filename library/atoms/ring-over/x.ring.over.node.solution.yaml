@@ -1,0 +1,53 @@
+id: x.ring.over.node.solution
+kind: solution
+cluster: ring-over
+status: draft
+title: Two values at one point
+gist: The ring of the curve is the ring of the line with two points glued together.
+body: '*The answer*
+
+
+  (c) The point $(0,0)$, for $t=1$ and $t=-1$. There $t$ is the slope of the branch.
+
+
+  *The argument*
+
+
+  *Step 1.* The element $t$ is integral over $A$. It is a root of $X^2-(x+1)$. And $\frac yx=\frac{t(t^2-1)}{t^2-1}=t$.
+
+
+  *Step 2.* Part (b) holds. Both generators are $0$ at $1$ and at $-1$. So every element of $A$ has the same value
+  at $1$ and $-1$. Conversely let $p(1)=p(-1)$. Subtract the constant $p(1)$. Then $p$ is divisible by $t^2-1$,
+  and $p$ is a combination of the products $(t^2-1)t^n$. For even $n=2m$ this is $x(x+1)^m$, and for odd $n=2m+1$
+  it is $y(x+1)^m$. So $p\in A$.
+
+
+  *Step 3.* The element $t$ is not in $A$, and part (c) holds. The values of $t$ at $1$ and $-1$ are different because
+  $1+1\ne0$. If $(t^2-1,t^3-t)=(s^2-1,s^3-s)$ with $s\ne t$, then $s=-t$, and $t^3-t=-(t^3-t)$. So $t(t^2-1)=0$,
+  and $t\ne0$ because $s\ne t$. So $t=\pm1$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+solves: x.ring.over.node
+requires:
+- atom: ring.comm.integral
+  capability: apply
+  reason: Read off the equation of t.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $t$ is integral over $A$.
+  title: An equation for t
+- id: s2
+  output: Part (b) holds.
+  title: The ring as a condition on values
+- id: s3
+  output: The element $t$ is not in $A$, and part (c) holds.
+  title: The double point
+  after:
+  - s2

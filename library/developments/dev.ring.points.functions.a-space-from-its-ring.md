@@ -94,7 +94,7 @@ Written out, this is the equation $1 = \tfrac{f_1}{h} f_1 + \tfrac{f_2}{h} f_2 +
 [^squares]: ![squares]
   The function $h$, the sum of the three squares. At each point one of the three functions keeps it away from $0$.
 
-Now let $J$ be any ideal whose functions have no common zero. For each point $x$ there is a function $f_x$ in $J$ with $f_x(x) \ne 0$. But these are infinitely many functions, and an infinite sum has no meaning in a ring. We need finitely many, and here [the interval helps][^compact].
+Now let $J$ be any ideal whose functions have no common zero. For each point $x$ there is a function $f_x$ in $J$ with $f_x(x) \ne 0$. But these may be infinitely many functions, and an infinite sum has no meaning in a ring. We need finitely many, and here [the interval helps][^compact].
 
 [^compact]: The interval is [*compact*](/read/dev.top.separation.compact.enough-opens): if open sets cover it, then finitely many of them do. An open set of numbers contains with each point all numbers near it. That intervals with both ends are compact is the [theorem of Heine and Borel](/atom/ana.line.heine-borel), which we quote.
 

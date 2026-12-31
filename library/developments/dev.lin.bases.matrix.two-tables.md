@@ -67,7 +67,7 @@ The *identity matrix* has $1$ on the diagonal, from the upper left to the lower 
 Some laws are now free of charge. Is $(AB)C = A(BC)$? Yes, because for maps both sides mean: first $C$, then $B$, then $A$. Is $AB = BA$? Not in general, because for maps the order can matter.
 
 :::pause
-The turn by the angle $\alpha$ about $(0, 0)$ is linear, since it carries a parallelogram to a parallelogram. It sends $(1, 0)$ to $(\cos\alpha, \sin\alpha)$ and $(0, 1)$ to $(-\sin\alpha, \cos\alpha)$. First turn by $\beta$, then by $\alpha$. Write this in two ways, as matrices. What do you find?
+The turn by the angle $\alpha$ about $(0, 0)$ is linear, since it carries a parallelogram to a parallelogram, and a multiple of a vector to the same multiple of its image. It sends $(1, 0)$ to $(\cos\alpha, \sin\alpha)$ and $(0, 1)$ to $(-\sin\alpha, \cos\alpha)$. First turn by $\beta$, then by $\alpha$. Write this in two ways, as matrices. What do you find?
 +++
 The two turns together are the turn by $\alpha + \beta$. Compare the first columns. For the turn by $\alpha + \beta$ it is $(\cos(\alpha + \beta), \sin(\alpha + \beta))$. For the product it is
 

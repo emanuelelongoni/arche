@@ -85,7 +85,7 @@ Let $(a_i)$ be a family of real numbers.
 
 *Countably many.* Now the opening applies to the absolute values that are not $0$: if their sums are at most $M$, at most $nM$ of them are at least $\frac 1n$. So the terms that are not $0$ form a union of countably many finite sets.
 
-*Sequences.* Let $s$ be the unordered sum of $a_1, a_2, \dots$ We have just seen that the absolute values have bounded sums. For $\varepsilon > 0$ take $E$ as in the definition. All sets $\lbrace 1, \dots, n \rbrace$ with $n$ large enough contain $E$. So the partial sums converge to $s$. Conversely let the series converge absolutely with the sum $s$. By the first statement there is an unordered sum, and as we have just seen it is the sum of the series.
+*Sequences.* Let $s$ be the unordered sum of $a_1, a_2, \dots$ We have just seen that the absolute values have bounded sums. For $\varepsilon > 0$ take $E$ as in the definition. All sets $\lbrace 1, \dots, n \rbrace$ with $n$ large enough contain $E$. So the partial sums converge to $s$. Conversely let the series converge absolutely with the sum $s$. Every finite set of indices lies in some $\lbrace 1, \dots, n \rbrace$. So the finite sums of the absolute values are bounded, like the partial sums. By the first statement there is an unordered sum, and as we have just seen it is the sum of the series.
 
 :::pause
 Why may an absolutely convergent series be rearranged?
@@ -127,7 +127,7 @@ Let $f(t) = 1$ if $t$ is rational, and $f(t) = 0$ if not. Cut the interval from 
 +++
 All the tags are rational, so each sum is $1$, and the sums tend to $1$. But there is no integral. With the same cutting points and irrational tags the sum is $0$. So after each stage there are stages with the sum $1$ and stages with the sum $0$, and the net does not converge.
 
-It is a mistake like the one with the alternating series. We have looked at some of the stages only. Here it is even worse, for none of our stages is later than one with an irrational cutting point. That their sums have a limit says nothing about the net.
+It is a mistake like the one with the alternating series. We have looked at some of the stages only. Here it is even worse, for none of our stages is later than one with an irrational cutting point. That their sums have a limit does not show that the net has one.
 :::
 
 ::drills cuts

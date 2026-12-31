@@ -1,0 +1,31 @@
+# Two proofs that countably many open dense sets have a common point in every nonempty open set (web/lib/proofmap.ts).
+alt: >-
+  Two proofs of the same sentence, drawn as two stems on one ground. The sentence says that countably many open dense sets have a common point in every nonempty open set. Both begin with sets inside sets.
+  In a complete space one chooses radii that go to 0, and the centres converge. In a Hausdorff space with compact neighbourhoods one chooses sets with compact closures, and closed sets that lie in a compact one, none empty and each inside the one before, have a common point.
+caption: 'The ground is the same. The two proofs differ only in how the last point is found.'
+height: {wide: 560, narrow: 620}
+ground: {wide: 440, narrow: 480}
+rooms:
+  goal:
+    text: 'open dense sets $D_1, D_2, \dots$<br>have a common point in every<br>nonempty open set'
+    wide: [50, 56, 48, 100]
+    narrow: [50, 58, 82, 104]
+    tone: goal
+  complete:
+    text: '**A complete distance**<br>choose radii<br>that go to $0$:<br>the centres converge'
+    wide: [25, 260, 38, 136]
+    narrow: [24, 270, 45, 150]
+  compact:
+    text: '**Compact pieces**<br>choose compact closures,<br>nested, not empty:<br>they have a common point'
+    wide: [75, 260, 40, 136]
+    narrow: [76, 270, 45, 160]
+  ground:
+    text: 'every nonempty open set contains one<br>whose closure lies in it and in $D_n$'
+    wide: [50, 506, 60, 84]
+    narrow: [50, 556, 84, 104]
+    tone: ground
+struts:
+  - [complete, goal, 14, -40]
+  - [compact, goal, 14, 40]
+  - [ground, complete, 14, -40]
+  - [ground, compact, 14, 40]

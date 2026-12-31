@@ -41,7 +41,7 @@ readings:
     leads:
       whole-numbers/what-norm-and-trace-tell: The coefficients of the equation are ordinary integers that know a good deal about the number.
       whole-numbers/have-we-found-all: A generator can miss whole numbers. How many?
-      integral/what-integral-element: The same condition for any commutative ring in place of the integers. Finitely generated modules replace the common denominator.
+      integral/what-integral-element: An element $x$ of a commutative ring is integral over a subring $A$ if a polynomial over $A$ with leading coefficient $1$ vanishes at it. The test is again a finite list containing $1$ that $x$ sends into its own combinations over $A$.
       irrational/why-root-integer-or-irrational: A whole number that is rational is an integer. For the root of an integer this is a proof of irrationality, and there it stands beside others.
     note: >-
       The page begins with the powers in nt.whole.eg-halves and gives the definition afterwards; the part of that example that rests on the two theorems comes after them. Whole number, algebraic integer and integral element are one notion, and the page says so once. An eigenvalue is recalled as a root of the characteristic polynomial. What the witness says about the index is a look ahead. The picture has two rows of points: in the plane with coordinates $x,y$ for $x+y\alpha$ the powers of $\varphi$ lie on the grid of integer points, and those of $\frac{1+\sqrt3}2$ leave every refinement of it. The quadratic fields are the
@@ -66,7 +66,7 @@ readings:
       whole-numbers/which-numbers-are-whole: The definition, and that the minimal polynomial of a whole number has integer coefficients.
       seen-from-below/a-space-with-a-product: Multiplication by an element is a linear map, and degrees multiply.
     helps:
-      determinant/why-there-only-one-alternating: The determinant and why it turns products into products.
+      determinant/why-there-only-one-alternating: The norm is a determinant. There every alternating multilinear function of $n$ columns is shown to be a multiple of the determinant. Applied to $\det(Ma_1,\dots,Ma_n)$ this gives $\det(MA)=\det M\cdot\det A$, and so norms multiply.
     atoms: [fld.extensions.multiplication, nt.whole.embeddings, nt.whole.conjugates, nt.whole.norm-integral]
     shows:
       terms: [nt.whole.norm]
@@ -80,7 +80,7 @@ readings:
     leads:
       whole-numbers/have-we-found-all: The traces of all products form a matrix, and its determinant measures a basis.
       ideals/how-many-units: Which whole numbers have the norm 1 or $-1$? For real quadratic fields this leads to Pell's equation, or to the same equation with 4 in place of 1.
-      invariant/what-eigenvalue-depend-on: The images of a number are the eigenvalues of its matrix. There trace and determinant are read from eigenvalues for any operator.
+      invariant/what-eigenvalue-depend-on: Multiplication by $\sqrt2$ on $\mathbb Q(\sqrt2)$ keeps no line over $\mathbb Q$, because the images $\sqrt2$ and $-\sqrt2$ are not rational. Over $\mathbb C$ its matrix has both as eigenvalues. There a quarter turn behaves in this way, over $\mathbb R$ and $\mathbb C$.
       diophantine/which-triples-pythagorean: The numbers of norm 1 in the field of $i$ are the points with rational coordinates on the circle.
     note: >-
       The picture is the multiplication by $1+\sqrt2$ on the grid of the points $x+y\sqrt2$: the unit square becomes a parallelogram of the same area, turned over. For $2+\sqrt2$ the area is 2. The opening is $\mathbb Q(\sqrt[3]2)$; write the matrix out once. Put the matrix of nt.whole.eg-cubic-norm directly after the definition, the three images of $\sqrt[3]2$ before the theorem on homomorphisms, and the units last. The words determinant and trace are recalled in the margin: the
@@ -103,7 +103,7 @@ readings:
     needs:
       whole-numbers/what-norm-and-trace-tell: The trace, the images in the complex numbers, and that the trace and the norm of a whole number are integers.
     helps:
-      pid-modules/which-matrices-equivalent-over-integers: The index of a subgroup of a grid is the absolute value of a determinant.
+      pid-modules/which-matrices-equivalent-over-integers: A square integer matrix becomes diagonal if one changes the bases on both sides. If its determinant is not $0$, the columns generate a group of finite index in $\mathbb Z^n$, and this index is the product of the diagonal entries, up to the sign.
     atoms: [ring.roots.discriminant, nt.whole.trace-form, nt.whole.integral-basis, nt.whole.index]
     shows:
       terms: [nt.whole.discriminant]
@@ -116,7 +116,7 @@ readings:
       whole-numbers/what-becomes-of-a-prime: The primes that divide the discriminant are the exceptional ones.
       ideals/what-integers-field: The whole numbers as a lattice in a real space, whose volume is given by the discriminant.
       frobenius/what-frobenius-element-prime: One must know that a prime does not divide the index before one may read its splitting off a polynomial.
-      quadratic/how-form-made-diagonal: The trace of a product is a symmetric bilinear form, and the discriminant is its determinant. There such forms are studied over a field, where only its class modulo squares matters.
+      quadratic/how-form-made-diagonal: The trace of a product is a symmetric bilinear form, and the discriminant is its determinant. There each such form, over a field with $1+1\ne0$, gets a basis with $\operatorname{Tr}(b_ib_j)=0$ for $i\ne j$, as $1,\sqrt5$ is one for $\mathbb Q(\sqrt5)$.
     note: >-
       Order: the discriminant with the two bases for $\sqrt5$, parts (a) to (c) of nt.whole.trace-form, the integral basis, the index, and only then the discriminant of a polynomial with part (d). For the formula it is enough to say that $\prod f'(\alpha_i)$ can be calculated from the coefficients, and to do this for $X^3+pX+q$. The picture is the field of $\sqrt5$ drawn in the plane by its two images: the points $a+b\sqrt5$ form a grid, and the points $a+b\frac{1+\sqrt5}2$ a grid with half the area. The discriminants 20 and 5 are the squares of the two areas. For the proof of the
       basis draw how one coordinate with the fractional part $r$ makes a cell smaller by the factor $r$. Recall in the margin: the determinant of the powers of $n$ numbers (Vandermonde), the quotient of a group by a subgroup, and the theorems of Lagrange and Cauchy for finite abelian groups. Problems: x.nt.whole.cube-root-two, and x.nt.whole.cube-root-ten, which finishes the second example.
@@ -150,7 +150,7 @@ readings:
       ring.quadratic.gaussian-principal: That every ideal has one generator. Here division with remainder leads directly to unique factorisation, as for the integers.
     leads:
       whole-numbers/when-factors-are-ideals: In other fields a prime can split although no number is a factor.
-      gaussian/which-primes-stay-prime: The proof with residue rings, and the other quadratic rings that allow division.
+      gaussian/which-primes-stay-prime: There the same primes are found by calculating with $a+bi$ modulo $p$. If $-1$ is not a square modulo $p$, one can divide by everything except $0$, and $p$ stays prime. For $\sqrt{-5}$ in place of $i$ one half of the argument fails.
       sums-squares/how-many-ways: The count that is made here for 1105, for every number.
       sums-squares/when-prime-sum-two-squares: Six proofs that a prime of the form $4k+1$ is a sum of two squares.
     note: >-
@@ -175,9 +175,9 @@ readings:
     needs:
       whole-numbers/what-becomes-of-a-prime: The three things that can happen, for numbers.
       whole-numbers/have-we-found-all: Integral bases, and the primes that can divide the index.
-      kill/adjoin-root: The residue ring of the whole numbers modulo $p$ is a quotient of a ring of polynomials.
+      kill/adjoin-root: To calculate with the numbers $a+b\sqrt{-5}$ modulo $p$ is to calculate with polynomials over $\mathbb Z/p$ in which $X^2+5$ is put equal to zero. There one learns that this gives a field if the polynomial is irreducible.
     helps:
-      split-ring/which-remainders-occur: Different factors modulo $p$ give a product of rings.
+      split-ring/which-remainders-occur: If $(p)=P\bar P$ with two different prime ideals, a number modulo $p$ is known by its remainders modulo $P$ and modulo $\bar P$, and every pair of remainders occurs. There this is proved for any two ideals whose sums give the whole ring.
     atoms: [nt.ideals.norm, nt.ideals.split, nt.frobenius.factorisation]
     shows:
       terms: [nt.whole.splitting]

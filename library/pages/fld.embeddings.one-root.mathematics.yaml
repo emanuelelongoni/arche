@@ -1,0 +1,85 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: calculator
+  place: A calculator with a wrong sign
+  claim: The rule for pairs is the multiplication of the numbers p + q√2, and for each real number c with c² = 2 the map
+    (p, q) ↦ p + qc respects sums, products and 1. There are exactly two such c. There is one real number with the cube
+    2 and there are three complex ones.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.calculator
+    scope: 'Proved for every real c with c² = 2: p + qc respects sums, products and 1, and different pairs give different
+      numbers. Such c are exactly √2 and −√2, and only they make products correct. There is one real number with the cube
+      2 and there are three complex ones.'
+- id: table
+  place: the table of homomorphisms
+  claim: The numbers of ring homomorphisms in the six rows, over the stated lower field, are 2, 1, 3, 0, 2, 2.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.table
+    scope: All six numbers are proved, for homomorphisms of rings (in the row of ℂ, for those that leave each real number
+      in its place), and for every field with 4 elements. The roots to choose from are proved as listed, with ℝ(i) = ℂ;
+      for the field with 4 elements it is proved that X² + X + 1 has two roots there.
+- id: one-root
+  place: The value at the generator decides everything
+  claim: 'For a algebraic over K with minimal polynomial m and any field Ω over K, τ ↦ τ(a) is a bijection from the homomorphisms
+    K(a) → Ω over K to the roots of m in Ω, and there are at most [K(a) : K] of them. No homomorphism ℚ(ω) → ℂ sends ω to
+    1.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.one_root
+    scope: 'Proved for all fields K ⊆ L and every field Ω over K, and every a in L that is algebraic over K, with the steps
+      of the argument: τ(f(a)) = f(τ(a)), every element is some f(a), and f(a) = g(a) implies f(b) = g(b) for each root
+      b. No homomorphism ℚ(ω) → ℂ sends ω = e^(2πi/3) to 1, although 1 and ω are both roots of X³ − 1.'
+- id: itself
+  place: the pause
+  claim: The only ring homomorphism from ℚ(∛2) to itself is the identity.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.itself
+    scope: Proved for the real cube root of 2 and all homomorphisms of rings, with the degree 3.
+- id: nearly-whole
+  place: Powers that are nearly whole numbers
+  claim: (1 + √2)ⁿ + (1 − √2)ⁿ is an integer for n ≥ 0, and for n ≥ 1 it differs from (1 + √2)ⁿ by less than 1/2. For n
+    = 10 it is 6726, and 6725.9998 < (1 + √2)¹⁰ < 6725.9999.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.nearly_whole
+    scope: Proved for all n, with integers p and q such that the powers are p + q√2 and p − q√2, and for n ≥ 1 every other
+      integer is farther from (1 + √2)ⁿ. For n = 10 the sum is 6726 and 6725.99985 < (1 + √2)¹⁰ < 6725.99986.
+- id: carried
+  place: When the lower field moves too
+  claim: 'For σ : K → Ω the homomorphisms K(a) → Ω that agree with σ on K correspond by τ ↦ τ(a) to the roots of m^σ in
+    Ω.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.carried
+    scope: 'Proved for all fields K ⊆ L and Ω, every homomorphism σ : K → Ω and every a in L that is algebraic over K, as
+      a bijection given by τ ↦ τ(a).'
+- id: changes
+  place: the table of changes and the example before it
+  claim: If a is not algebraic over K, then for b in Ω there is a homomorphism K(a) → Ω over K with a ↦ b exactly when b
+    is not algebraic over K. For K = 𝔽_p(t) and b with b^p = t the polynomial X^p − t is the minimal polynomial and has
+    at most one root in every field over K, so there is at most one homomorphism though the degree is p. X² − √2 has two
+    real roots and X² + √2 none.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.changes
+    scope: The statement on elements that are not algebraic is proved for all fields. For K = 𝔽_p(t) it is proved that X^p
+      − t is the minimal polynomial of b, that the degree is p, and that every field over K contains at most one root of
+      it and receives at most one homomorphism. For the positive fourth root r of 2 the minimal polynomial over ℚ(√2) is
+      X² − √2, with the real roots r and −r; X² + √2 has no real root and two complex ones.
+- id: not-isomorphic
+  place: the problem
+  claim: ℚ(√2) and ℚ(√3) are not isomorphic as rings, and both have dimension 2 over ℚ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ChooseARoot.lean
+    declaration: Arche.Drills.Claims.ChooseARoot.not_isomorphic
+    scope: Proved as stated, with an isomorphism of vector spaces over ℚ between the two fields.

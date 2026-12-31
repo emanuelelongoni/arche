@@ -2,6 +2,7 @@
 id: dev.lin.systems.obstruction.no-solution
 title: What prevents a system from being solvable?
 status: draft
+mathematics: dev.lin.systems.obstruction.no-solution/mathematics.yaml
 commission: no-solution in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why a system over a field has a solution unless some
@@ -137,7 +138,7 @@ The system has a solution exactly when $b$ is in $U$. If $b$ is in $U$, the new 
 
 In elimination this is easy to see. Reduce $(A \mid b)$. If there is a solution, all pivots stand in the columns of $A$. If there is none, one pivot stands in the last column. Its row is $(0 \; \cdots \; 0 \mid 1)$, and this is the equation $0 = 1$.
 
-One might think that *if the rank of $A$ is the number of unknowns, there is a solution*. This is false. In the small system there are two unknowns and the rank is $2$, and still there is no solution for $b = (4, 0, 4)$. The rank of $A$ alone does not decide it, because it knows nothing of $b$. It decides something else: if there is a solution, it is the only one exactly when no unknown is free, that is, when the rank of $A$ is the number of unknowns.
+One might think that *if the rank of $A$ is the number of unknowns, there is a solution*. This is false. In the small system there are two unknowns and the rank is $2$, and still there is no solution for $b = (4, 0, 4)$. The rank of $A$ alone does not decide it, unless this rank is the number of equations: for a smaller rank some right sides have a solution and others have none. It decides something else: if there is a solution, it is the only one exactly when no unknown is free, that is, when the rank of $A$ is the number of unknowns.
 
 :::pause
 Which rank must $A$ have so that every right side has a solution?

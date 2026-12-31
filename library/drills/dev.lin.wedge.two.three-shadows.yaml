@@ -1,0 +1,337 @@
+owner: dev.lin.wedge.two.three-shadows
+piles:
+- name: shadows
+  title: Read the shadows
+  show: 2
+  place: before "Multiply vectors"
+  note: '*Three determinants with two rows, and then Pythagoras.*'
+  items:
+  - id: dev.lin.wedge.two.three-shadows/area-from-shadows
+    marks:
+      purpose: area-from-coordinates
+      capability: apply
+      about:
+      - lin.wedge.areas
+      needs: []
+      world: space
+      load: 2
+      belief: The area is the sum of the shadows.
+    form: numbers
+    question: The three shadows of a sheet have the areas in the row. How large is the sheet?
+    rows:
+    - $1$, $2$ and $2$
+    - $4$, $4$ and $7$
+    - $2$, $6$ and $9$
+    - $0$, $3$ and $4$
+    answer:
+    - 3
+    - 9
+    - 11
+    - 5
+    explanation: 'Add the squares and take the root: $1+4+4=9$, $16+16+49=81$, $4+36+81=121$, $0+9+16=25$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/largest-shadow
+    marks:
+      purpose: which-shadows-occur
+      capability: apply
+      about:
+      - lin.wedge.areas
+      needs: []
+      world: space
+      load: 2
+      belief: Any three numbers can be the shadows of a sheet of a given size.
+    form: choice
+    many: true
+    question: A sheet has the area $7$. Which triples of shadows are possible?
+    options:
+    - $2,3,6$
+    - $0,0,7$
+    - $3,4,5$
+    - $5,2,2$
+    notes:
+    - ''
+    - A sheet of area $7$ that is parallel to the wall on the right.
+    - The sum of the squares is $50$.
+    - The sum of the squares is $33$.
+    answer:
+    - 0
+    - 1
+    explanation: 'The squares must add up to $49$. The first two triples do it, and they occur: the sheet of the beginning, and a sheet parallel to one wall. But $9+16+25=50$ is too much. $25+4+4=33$ is too little.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/four-directions
+    marks:
+      purpose: areas-in-any-dimension
+      capability: apply
+      about:
+      - lin.wedge.areas
+      needs: []
+      world: four dimensions
+      load: 3
+      belief: The theorem holds only in space.
+    form: numbers
+    question: In $\mathbb R^4$ take the parallelogram with the sides $v$ and $w$. What is the square of its area?
+    rows:
+    - $v=(1,1,1,1)$, $w=(1,1,0,0)$
+    - $v=(1,0,1,0)$, $w=(0,1,0,1)$
+    - $v=(1,2,0,0)$, $w=(1,2,2,1)$
+    answer:
+    - 4
+    - 4
+    - 25
+    explanation: 'Use $|v|^2|w|^2-(v\cdot w)^2$, or add six squares. First row: $4\cdot2-2^2=4$. Second row: $2\cdot2-0=4$.
+      Third row: $5\cdot10-5^2=25$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: multiply
+  title: Calculate with products
+  show: 2
+  place: before "What is forgotten"
+  note: '*Multiply out, throw away squares, and sort with signs.*'
+  items:
+  - id: dev.lin.wedge.two.three-shadows/multiply-out
+    marks:
+      purpose: expand-a-product
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: space
+      load: 2
+      belief: Products of vectors commute.
+    form: numbers
+    question: What is the coefficient of $e_1\wedge e_2$ in each of these products of vectors in $\mathbb R^3$?
+    rows:
+    - $(e_1+3e_2)\wedge(2e_1+e_2)$
+    - $(e_1+e_3)\wedge(e_2-e_3)$
+    - $(e_1+e_2)\wedge(e_1+e_2)$
+    - $e_2\wedge(4e_1+e_3)$
+    answer:
+    - -5
+    - 1
+    - 0
+    - -4
+    explanation: '$(e_1+3e_2)\wedge(2e_1+e_2)$: $1-3\cdot2=-5$. $(e_1+e_3)\wedge(e_2-e_3)$: only $e_1\wedge e_2$ counts. $(e_1+e_2)\wedge(e_1+e_2)=0$.
+      $e_2\wedge(4e_1+e_3)$: $-4$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/how-many-coordinates
+    marks:
+      purpose: dimension-of-powers
+      capability: apply
+      about:
+      - lin.exterior.power
+      needs: []
+      world: any field
+      load: 1
+      belief: The dimension grows with the number of factors.
+    form: numbers
+    question: What is the dimension of the space?
+    rows:
+    - $\Lambda^2K^5$
+    - $\Lambda^3K^5$
+    - $\Lambda^4K^4$
+    - $\Lambda^5K^4$
+    answer:
+    - 10
+    - 10
+    - 1
+    - 0
+    explanation: 'It is the number of sets of $k$ indices out of $n$: $\binom52=10$, $\binom53=10$, $\binom44=1$, $\binom45=0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/is-it-alternating
+    marks:
+      purpose: universal-property
+      capability: recognise
+      about:
+      - lin.exterior.power
+      needs: []
+      world: the plane
+      load: 3
+      belief: Every bilinear map comes from the exterior power.
+    form: choice
+    many: true
+    question: Which maps $f(v,w)$ on $\mathbb R^2\times\mathbb R^2$ are a linear map applied to $v\wedge w$?
+    options:
+    - $v_1w_2-v_2w_1$
+    - $v\cdot w$
+    - $5v_2w_1-5v_1w_2$
+    - $v_1w_2$
+    notes:
+    - ''
+    - $f(v,v)$ is not always $0$.
+    - ''
+    - $f(v,v)=v_1v_2$.
+    answer:
+    - 0
+    - 2
+    explanation: One needs linear in each argument and $f(v,v)=0$. The inner product has $f(v,v)=|v|^2$. The third one is
+      a multiple of the determinant. For the last one $f(v,v)=v_1v_2$, which is not always $0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: remember
+  title: Same product?
+  show: 2
+  place: before "An arrow for a plane"
+  note: '*First the plane, then the determinant of the change.*'
+  items:
+  - id: dev.lin.wedge.two.three-shadows/which-pairs-agree
+    marks:
+      purpose: same-product
+      capability: apply
+      about:
+      - lin.wedge.same-product
+      needs: []
+      world: any real space
+      load: 2
+      belief: Equal products need equal vectors.
+    form: choice
+    many: true
+    question: Let $v$ and $w$ be independent vectors in a real space. Which pairs have the same product as $v,w$?
+    options:
+    - $v+w,\;w$
+    - $w,\;v$
+    - $2v+w,\;v+w$
+    - $v+w,\;v-w$
+    notes:
+    - ''
+    - The order counts.
+    - ''
+    - The determinant is $-2$.
+    answer:
+    - 0
+    - 2
+    explanation: Look at the determinant of the coefficients. For $(v+w,\,w)$ it is $1$, for $(w,v)$ it is $-1$, for $(2v+w,\,v+w)$
+      it is $2-1=1$, for $(v+w,\,v-w)$ it is $-2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/in-the-plane
+    marks:
+      purpose: find-the-plane
+      capability: apply
+      about:
+      - lin.exterior.decomposable
+      needs: []
+      world: space
+      load: 3
+      belief: A product does not show which vectors lie in its plane.
+    form: numbers
+    question: For which real number $t$ does the vector $x\in\mathbb R^3$ lie in the plane of $\omega=2\,e_1\wedge e_2+3\,e_1\wedge e_3+6\,e_2\wedge
+      e_3$?
+    rows:
+    - $x=(t,2,0)$
+    - $x=(0,t,3)$
+    - $x=(1,4,t)$
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: $x\wedge\omega=(6x_1-3x_2+2x_3)\,e_1\wedge e_2\wedge e_3$. So $6t-6=0$, then $-3t+6=0$, then $6-12+2t=0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/shape-lost
+    marks:
+      purpose: what-is-forgotten
+      capability: explain
+      about:
+      - lin.wedge.same-product
+      needs: []
+      world: any real space
+      load: 1
+      belief: A product knows the angle between its factors.
+    form: yesno
+    question: Can one find the angle between $v$ and $w$ from $v\wedge w$, for independent real vectors?
+    answer: false
+    explanation: The pairs $e_1,e_2$ and $e_1,e_2+e_1$ have the same product. The angles are $90^\circ$ and $45^\circ$.
+    lean:
+      scope: To be written.
+      status: open
+- name: arrow
+  title: Plane or arrow?
+  show: 2
+  place: before "What to take with you"
+  note: '*An invertible linear map takes the plane of two vectors to the plane of their images. The arrow need not go along.*'
+  items:
+  - id: dev.lin.wedge.two.three-shadows/cross-numbers
+    marks:
+      purpose: calculate-cross
+      capability: apply
+      about:
+      - lin.wedge.eg-cross
+      needs: []
+      world: space
+      load: 2
+      belief: All three coordinates have the sign plus.
+    form: numbers
+    question: Let $v=(1,0,2)$ and $w=(3,1,0)$. Which number stands in this place of $v\times w$?
+    rows:
+    - first
+    - second
+    - third
+    answer:
+    - -2
+    - 6
+    - 1
+    explanation: '$p_{12}=1$, $p_{13}=0-6=-6$, $p_{23}=0-2=-2$. So $v\times w=(-2,6,1)$. Check: $v\cdot(-2,6,1)=0$ and $w\cdot(-2,6,1)=0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/which-maps-carry-the-arrow
+    marks:
+      purpose: arrow-under-maps
+      capability: apply
+      about:
+      - lin.wedge.eg-cross
+      needs: []
+      world: space
+      load: 3
+      belief: The arrow goes along with every map that keeps the volume.
+    form: choice
+    question: For which maps $A$ of $\mathbb R^3$ is $Av\times Aw=A(v\times w)$ for all $v,w$?
+    options:
+    - every rotation about an axis through $0$
+    - $v\mapsto-v$
+    - the stretching by $2$, $1$ and $\frac12$ along the axes
+    notes:
+    - ''
+    - The left side does not change its sign.
+    - It keeps the volume, and that is not enough.
+    answer: 0
+    explanation: 'For an invertible $A$ the rule is $Av\times Aw=\det A\cdot(A^{\mathsf T})^{-1}(v\times w)$. For a rotation $(A^{\mathsf T})^{-1}=A$
+      and the determinant is $1$. For the reflection at the origin $Av\times Aw=v\times w$, but $A$ changes the sign. The
+      third one has the determinant $1$, but it changes some angles, for example the one between $e_1$ and $e_1+e_2$. For $e_1,e_2$ the left side is $2e_3$, and $Ae_3=\frac12e_3$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.wedge.two.three-shadows/fault-with-arrow
+    marks:
+      purpose: plane-as-arrow
+      capability: explain
+      about:
+      - lin.wedge.eg-cross
+      needs: []
+      world: four dimensions
+      load: 3
+      belief: Every plane has one arrow perpendicular to it.
+    form: fault
+    question: Somebody wants to define a product of two vectors in $\mathbb R^4$. Which is the first line that is wrong?
+    lines:
+    - Two independent vectors span a plane.
+    - The parallelogram in it has an area.
+    - The vectors perpendicular to the plane form a line.
+    - So take the vector on this line whose length is the area.
+    answer: 2
+    explanation: The vectors perpendicular to a plane in $\mathbb R^4$ form a plane.
+    lean:
+      scope: To be written.
+      status: open

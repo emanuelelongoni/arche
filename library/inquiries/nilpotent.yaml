@@ -1,0 +1,51 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: portrait
+  title: A portrait of one group
+  question: |-
+    Choose a group with $16$ or $32$ elements that is not commutative and not the group of the symmetries of a polygon, for example a group of triangular matrices, a product, or triples with a product of your own. Measure its distance from commuting in every way that you know.
+
+    1. Find the lower and the upper central series. Do they have the same terms?
+    2. Find $\Phi(G)$ and the chance that two random elements generate $G$. If two are never enough, take three, or as many as are needed.
+    3. Find the chance that two random elements commute.
+    4. Find a chain of normal subgroups on whose layers conjugating does nothing, and compare its length with the class.
+  good:
+    - "Each number has a reason and is not only counted."
+    - "You say which of the numbers agree with those of another group with as many elements, and which do not."
+    - "At least once a theorem saved you a calculation, and you say where."
+  note: |-
+    With triples $(a,b,c)$ one can choose which products are added in the last entry.
+  why: |-
+    *One group that one knows well* is worth more than ten names. Every later question can be tried on it first.
+- id: near-miss
+  title: Groups that just miss it
+  question: |-
+    Find several finite groups that are not nilpotent, while all their smaller subgroups are.
+
+    1. Begin with a prime $q$ and a cyclic group with $q$ elements. For which primes $p$ is there an element of order $p$ or a power of $p$ that moves it?
+    2. Find one in which the normal subgroup is not cyclic.
+    3. Find one in which the cyclic subgroup that moves has more than a prime number of elements. What does its largest proper subgroup do?
+    4. For each of them name two elements for which the machine $y\mapsto[y,x]$ never stops, and say how long its circle is.
+  good:
+    - "For each group you prove that the smaller subgroups are nilpotent."
+    - "You found at least one group that is not in the readings."
+  note: |-
+    The product in a group that consists of pairs $(v,k)$, where $k$ moves $v$, can be written down directly: $(v,k)(w,l)=(v+A^kw,\,k+l)$ with a matrix or a number $A$ that satisfies $A^m=1$.
+  why: |-
+    *A theorem about a smallest counterexample becomes clear when one meets several of them.*
+- id: teach
+  title: Explain the walk round an area
+  question: |-
+    Take the matrices with $3$ rows and columns and with integers as entries. Let $x$ have $1$ on the diagonal, one more $1$ in the first row and second column, and $0$ elsewhere. Let $y$ have its additional $1$ in the second row and third column. Only $x$, $y$ and their inverses are allowed as factors. The product is to have $1$ on the diagonal, $10\,000$ in the upper right corner and $0$ elsewhere. Explain to somebody who can multiply matrices, but knows no groups, why this needs $400$ factors and not fewer.
+
+    1. Let them multiply by hand until they see what one factor does to the three entries.
+    2. Draw the walk, and let them find what the corner entry means.
+    3. Let them look for the best walk for $10\,000$, and then for $7$ in the corner. The other two entries above the diagonal are to be $0$ again.
+    4. Prove that nobody does better, without the drawing.
+  good:
+    - "The other person discovered the area on their own."
+    - "They can say why going round twice does not help."
+    - "At the end they can name a number for which one more in the corner costs two more factors."
+  note: |-
+    Begin with squared paper. One person walks and the other keeps the account of the corner entry.
+  why: |-
+    *Here a calculation, a drawing and a proof tell the same story.* Whoever can tell it in all three ways has understood what a commutator measures.

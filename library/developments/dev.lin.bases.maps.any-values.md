@@ -62,7 +62,7 @@ There is a map $f : \mathbb{R} \to \mathbb{R}$ with $f(x + y) = f(x) + f(y)$ for
 
 What is $f(\pi)$? [The two demands do not decide it][^pi]. We could choose this value too, and many more. But whatever we fix in this way, we know only that there is a function, and we have none in our hands.
 
-[^pi]: It depends on how the basis is completed, and on the values chosen at its other members. If one demands that the function be continuous, the strange functions disappear. A function that respects sums and is *continuous* has the form $cx$: it is $f(1) \cdot r$ at every rational $r$, and the rational numbers come near to every real number.
+[^pi]: The number $\pi$ is not of the form $r + s\sqrt2$ with rational $r$ and $s$. This is known, but not easy to prove. So its value depends on how the basis is completed, and on the values chosen at its other members. If one demands that the function be continuous, the strange functions disappear. A function that respects sums and is *continuous* has the form $cx$: it is $f(1) \cdot r$ at every rational $r$, and the rational numbers come near to every real number.
 
 ::drills values
 
@@ -179,5 +179,5 @@ Now let the rectangle be cut into squares in any way. Prolong all sides of the s
 
 *The contradiction.* A square with side $s$ has $F = f(s)^2 \ge 0$. So the sum over the squares is at least $0$. But the whole rectangle has $F = f(1)\,f(\sqrt2) = -1$.
 
-Nothing in the question speaks of a function that respects sums, and yet it answers the question. The theorem is due to Max Dehn, who proved in 1903 which rectangles can be cut into squares: exactly those whose sides have a rational ratio. His own proof was another one. This one is younger.
+Nothing in the question speaks of a function that respects sums, and yet it answers the question. The theorem is due to Max Dehn, who [proved in 1903](https://doi.org/10.1007/BF01444289) which rectangles can be cut into squares: exactly those whose sides have a rational ratio. His own proof was another one. This one is younger.
 :::

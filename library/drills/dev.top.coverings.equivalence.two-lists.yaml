@@ -1,0 +1,199 @@
+owner: dev.top.coverings.equivalence.two-lists
+piles:
+- name: read-the-table
+  title: Read the table
+  show: 2
+  place: after the note on three rows that look alike
+  note: '*Small subgroups belong to large fields and to spaces with many sheets.* The degree over the lowest field is the
+    index of the subgroup.'
+  items:
+  - id: dev.top.coverings.equivalence.two-lists/fixed-by
+    marks:
+      purpose: six-rows
+      capability: apply
+      about:
+      - top.sheets.six-fields
+      - fld.galois.correspondence
+      needs: []
+      world: cubic
+      load: 1
+      belief: Every symmetric looking function is fixed.
+    form: choice
+    many: true
+    question: $\omega = e^{2\pi i/3}$. Which functions are left as they are by $u \mapsto \frac1u$?
+    options:
+    - $u + \frac1u$
+    - $u^3$
+    - $u^2 + \frac1{u^2}$
+    - $u^3 + \frac1{u^3}$
+    - $u - \frac1u$
+    notes:
+    - ''
+    - It becomes $\frac1{u^3}$.
+    - ''
+    - ''
+    - Look at the sign.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The field of this subgroup is $\mathbb C(z)$ with $z = u + \frac1u$, and $u^2 + \frac1{u^2} = z^2 - 2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.equivalence.two-lists/degrees
+    marks:
+      purpose: six-rows
+      capability: apply
+      about:
+      - top.sheets.six-fields
+      - fld.galois.correspondence
+      needs: []
+      world: cubic
+      load: 1
+      belief: The degree over the lower field and that under the upper field are the same.
+    form: numbers
+    question: In the table, what is the degree of the field $\mathbb C(u)$ over each of these fields?
+    rows:
+    - $\mathbb C(u^3)$
+    - $\mathbb C(u + \frac1u)$
+    - $\mathbb C(w)$
+    answer:
+    - '3'
+    - '2'
+    - '6'
+    explanation: The degree of $L$ over $L^H$ is $|H|$. The last column of the table gives the degree of $L^H$ over $K$, and
+      the two multiply to $6$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.equivalence.two-lists/normal-row
+    marks:
+      purpose: six-rows
+      capability: recognise
+      about:
+      - top.sheets.six-fields
+      - fld.galois.correspondence
+      needs: []
+      world: cubic
+      load: 2
+      belief: An extension of degree three always has three automorphisms.
+    form: yesno
+    question: The equation $T^3 - 3T = w$ has three roots in $\mathbb C(u)$, and one of them is $z = u + \frac1u$. Is there
+      an automorphism of the field $\mathbb C(z)$ that leaves each element of $\mathbb C(w)$ fixed and sends $z$ to another
+      of the three roots?
+    answer: false
+    explanation: The other two roots do not lie in $\mathbb C(z)$, because $u \mapsto \frac1u$ fixes $\mathbb C(z)$ and exchanges
+      them. The subgroup of this field is not normal in $G$. On the other side the covering by the plane of $z$ has only the
+      identity as a symmetry.
+    lean:
+      status: open
+      scope: To be written.
+- name: translate
+  title: Translate
+  show: 2
+  place: after the section on fields as sets
+  note: '*Go through the set with the action.* One orbit means in one piece, or a field. The number of elements is the number
+    of sheets, or the dimension.'
+  items:
+  - id: dev.top.coverings.equivalence.two-lists/circle-sets
+    marks:
+      purpose: translate
+      capability: apply
+      about:
+      - top.coverings.eg-circle-sets
+      - top.coverings.equivalence
+      needs: []
+      world: circle
+      load: 1
+      belief: There is one covering for each number of sheets.
+    form: numbers
+    question: The space above may have several pieces. How many coverings of a circle are there with so many sheets, up to
+      isomorphism?
+    rows:
+    - $3$ sheets
+    - $4$ sheets
+    - $5$ sheets
+    answer:
+    - '3'
+    - '5'
+    - '7'
+    explanation: 'A covering is a bijection of a finite set, up to numbering. It is known by the lengths of its circles. So
+      one counts the ways to write $3$, $4$ or $5$ as a sum: $4 = 3 + 1 = 2 + 2 = 2 + 1 + 1 = 1 + 1 + 1 + 1$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.equivalence.two-lists/real-algebras
+    marks:
+      purpose: translate
+      capability: apply
+      about:
+      - fld.descent.split-algebras
+      needs: []
+      world: real numbers
+      load: 1
+      belief: Every algebra over the real numbers is split by the complex numbers.
+    form: numbers
+    question: How many algebras over $\mathbb R$ that are split by $\mathbb C$ have the given dimension, up to isomorphism?
+      And how many of these are fields?
+    rows:
+    - dimension $4$
+    - fields among those with dimension $4$
+    - dimension $5$
+    - fields among those with dimension $5$
+    answer:
+    - '3'
+    - '0'
+    - '3'
+    - '0'
+    explanation: 'The group has two elements, and a finite set with its action consists of single points and exchanged pairs.
+      In dimension $4$ there are $0$, $1$ or $2$ pairs: $\mathbb R^4$, $\mathbb R^2 \times \mathbb C$, $\mathbb C^2$. In dimension
+      $5$ one gets $\mathbb R^5$, $\mathbb R^3 \times \mathbb C$ and $\mathbb R \times \mathbb C^2$. An orbit has at most
+      two points, so a field has the dimension $1$ or $2$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.equivalence.two-lists/arrow-direction
+    marks:
+      purpose: translate
+      capability: recognise
+      about:
+      - top.coverings.equivalence
+      - fld.descent.split-algebras
+      needs: []
+      world: coverings
+      load: 1
+      belief: Both translations reverse arrows.
+    form: yesno
+    question: $E$ lies over $E'$, that is, a map from $E$ to $E'$ respects the coverings of $X$. Does it give a map of the
+      points over $x$ from those of $E'$ to those of $E$?
+    answer: false
+    explanation: It gives one in the same direction, from the points of $E$ to those of $E'$. For algebras it is different.
+      There a homomorphism from $A$ to $B$ gives a map from $X(B)$ to $X(A)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.equivalence.two-lists/all-extensions
+    marks:
+      purpose: translate
+      capability: reconstruct
+      about:
+      - top.coverings.equivalence
+      - top.sheets.six-fields
+      needs: []
+      world: plane without a point
+      load: 2
+      belief: What holds for each finite step holds for all together.
+    form: fault
+    question: Someone compares the plane without $0$ with the field $\mathbb C(z)$. Which is the first line that does not
+      follow?
+    lines:
+    - The covering with $n$ sheets by $u \mapsto u^n$ belongs to the field $\mathbb C(z^{1/n})$.
+    - Its symmetries and the automorphisms of the field over $\mathbb C(z)$ are both a cyclic group with $n$ elements.
+    - So the automorphisms of the field with all roots $z^{1/n}$ form the group of loops, $\mathbb Z$.
+    answer: 2
+    explanation: An automorphism chooses a root of $1$ for each $n$, and the choices only have to fit together. There are
+      uncountably many ways. Each integer gives one, but most ways come from no integer.
+    lean:
+      status: open
+      scope: To be written.

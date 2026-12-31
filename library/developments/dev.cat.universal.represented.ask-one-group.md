@@ -78,7 +78,7 @@ Suppose that $x$ in $X$ is a universal answer. Which group do you ask, to refute
 For example this one. The order of $x$ is some number $n$. Then every copy $h(x)$ satisfies $h(x)^n = e$ with the same $n$. But in $\mathbb{Z}/(n + 1)$ the element $1$ has the order $n + 1$. So it is no copy of $x$.
 :::
 
-For each fixed $n$ the question for the $b$ with $b^n = e$ has a universal answer. But no single group is enough for all $n$ together. The $n$ may differ from element to element, while the order of $x$ would fix one $n$ for all copies.
+For each fixed $n$ the question for the $b$ with $b^n = e$ has a universal answer. But no single element of a single group is enough for all $n$ together. The $n$ may differ from element to element, while the order of $x$ would fix one $n$ for all copies.
 
 ## The question becomes an object
 

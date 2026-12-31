@@ -227,12 +227,14 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If there are more things than places, two share a place, and their difference is worth looking at.
 :::
 
+[How does one find the two squares for a large prime?](/read/dev.nt.squares.descent.times-one-hundred-and-thirty)
+
 ## Problems
 
 ::problem x.nt.whole.two-squares
 
 :::write machin proof | A formula for $\pi$ from two sums of squares
-In 1706 John Machin calculated $100$ digits of $\pi = 3.14\dots$ with the formula
+John Machin calculated $100$ digits of $\pi = 3.14\dots$, as [a book of 1706 reports](https://mathshistory.st-andrews.ac.uk/Biographies/Machin/), with the formula
 
 $$\frac\pi4 = 4\arctan\frac15 - \arctan\frac1{239} .$$
 

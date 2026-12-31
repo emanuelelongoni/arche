@@ -1,0 +1,196 @@
+owner: fld.extensions.product-basis
+piles:
+- name: read
+  title: Which degrees fit?
+  show: 3
+  place: after the table of degrees
+  note: '*Over which field?* A degree is always measured over a smaller field, and the same number can have different degrees
+    over different ones. Name that field each time before you multiply.'
+  items:
+  - id: fld.extensions.product-basis/which-degrees
+    marks: {purpose: degrees-divide, capability: recognise, about: [fld.extensions.product-basis, fld.tower.obstruction],
+      needs: [], world: number fields, load: 2, belief: A larger field may have any larger degree.}
+    form: choice
+    many: true
+    question: A field $L$ contains the rational numbers and also $\sqrt2$. Which of these numbers can be its degree over
+      $\mathbb{Q}$?
+    options:
+    - $3$
+    - $4$
+    - $6$
+    - $9$
+    notes:
+    - Does $2$ divide it?
+    - ''
+    - ''
+    - Does $2$ divide it?
+    answer:
+    - 1
+    - 2
+    explanation: $\mathbb{Q}(\sqrt2)$ has degree $2$, and this divides the degree of $L$. The fields $\mathbb{Q}(\sqrt2,
+      \sqrt3)$ and $\mathbb{Q}(\sqrt2, \sqrt[3]2)$ show that $4$ and $6$ do occur.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.which_degrees
+      scope: For every field over ℚ with a square root of 2, the number 2 divides its degree, so 3 and 9 are excluded. The
+        fields ℚ(√2, √3) and ℚ(√2, ∛2) contain √2 and have the degrees 4 and 6.
+  - id: fld.extensions.product-basis/degrees
+    marks: {purpose: find-the-degree, capability: apply, about: [fld.extensions.product-basis], needs: [], world: number
+        fields, load: 2, belief: One multiplies the degrees of the single numbers.}
+    form: numbers
+    question: What is the degree over $\mathbb{Q}$ of the smallest field that contains the given numbers?
+    rows:
+    - $\sqrt2$ and $\sqrt3$
+    - $\sqrt2$ and $\sqrt[3]2$
+    - $\sqrt2$ and $\sqrt8$
+    - $\sqrt[3]2$ and $\sqrt[3]4$
+    answer:
+    - 4
+    - 6
+    - 2
+    - 3
+    explanation: $\sqrt3$ is not in $\mathbb{Q}(\sqrt2)$, so there are two steps of degree $2$. In the second row the degrees
+      $2$ and $3$ both divide the answer, and it is at most $6$. In the third $\sqrt8 = 2\sqrt2$ brings nothing new. In
+      the last $\sqrt[3]4$ is the square of $\sqrt[3]2$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.degrees
+      scope: 'The four degrees 4, 6, 2 and 3 for the real roots, and the reasons in the explanation: √3 is not in ℚ(√2),
+        2 and 3 divide the second degree and it is at most 6, √8 = 2√2, and ∛4 is the square of ∛2.'
+  - id: fld.extensions.product-basis/sixteen-in-sixty-four
+    marks: {purpose: degrees-divide, capability: apply, about: [fld.extensions.product-basis, fld.finite.divisors], needs: [],
+      world: finite fields, load: 2, belief: It is enough that one number of elements divides the other.}
+    form: yesno
+    question: Does a field with $64$ elements contain a field with $16$ elements?
+    answer: false
+    explanation: 'If it did, it would be a vector space over that field, of some finite dimension $d$. Then it would have
+      $16^d$ elements. But $64$ is no power of $16$, although $16$ divides $64$. In degrees over the field with two elements:
+      $4$ does not divide $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.sixteen_in_sixty_four
+      scope: No field with 64 elements has a subfield with 16 elements, and no field with 16 elements maps into it. A space
+        of dimension d over a field with 16 elements has 16^d elements, 64 is no power of 16, and the degrees over the field
+        with two elements are 4 and 6.
+- name: proofs
+  title: Work with the list
+  show: 2
+  place: after the comparison of the proofs
+  note: '*Which scalars?* A coefficient over the field in the middle is itself a sum with coefficients in the smallest one.
+    Write it out once, and the pairs appear by themselves.'
+  items:
+  - id: fld.extensions.product-basis/coordinates
+    marks: {purpose: use-the-product-basis, capability: apply, about: [fld.extensions.product-basis], needs: [], world: number
+        fields, load: 2, belief: A product of two basis elements is again one.}
+    form: numbers
+    question: Let $r = \sqrt2$ and $s = \sqrt[3]2$. Write $(1 + rs)^2$ as a sum of the six products $1, s, s^2, r, rs, rs^2$
+      with rational coefficients. What is the coefficient of each of these?
+    rows:
+    - $1$
+    - $rs$
+    - $s^2$
+    - $rs^2$
+    answer:
+    - 1
+    - 2
+    - 2
+    - 0
+    explanation: $(1 + rs)^2 = 1 + 2rs + r^2s^2$, and $r^2 = 2$. So it is $1 + 2rs + 2s^2$. The six products are a basis
+      of $\mathbb{Q}(r, s)$ over $\mathbb{Q}$, so there is no other way to write it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.coordinates
+      scope: For rational coefficients, (1 + rs)² equals the sum of the six products with these coefficients exactly when
+        those of 1, s, s² are 1, 0, 2 and those of r, rs, rs² are 0, 2, 0.
+  - id: fld.extensions.product-basis/sum-in-place-of-product
+    marks: {purpose: use-the-product-basis, capability: explain, about: [fld.extensions.product-basis], needs: [], world: any,
+      load: 2, belief: 'In a tower the bases are put together, and not multiplied.'}
+    form: fault
+    question: 'Someone claims: *if $1, x$ is a basis of $M$ over $K$ and $1, y$ is a basis of $L$ over $M$, for fields $K
+      \subseteq M \subseteq L$, then $1, x, y$ is a basis of $L$ over $K$.* Which is the first line that does not follow?'
+    lines:
+    - Every element of $L$ is $a + by$ with $a$ and $b$ in $M$.
+    - Here $a = c + dx$ with $c, d$ in $K$, and $b$ is in $K$. So every element of $L$ is $c + dx + by$ with $c, d, b$ in
+      $K$.
+    - So $1, x, y$ span $L$ over $K$.
+    - And if $c + dx + by = 0$ with coefficients in $K$, then $b = 0$ and $c + dx = 0$, so all three are $0$.
+    answer: 1
+    explanation: The coefficient $b$ lies in $M$, and need not lie in $K$. With $b = e + fx$ one gets $by = ey + f\,xy$,
+      and the product $xy$ is missing in the list. The degree is $4$ and not $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.sum_in_place_of_product
+      scope: For all such towers the first line is true, the second is false (x is not in K, and xy is not of the form c
+        + dx + by), 1, x, y do not span, the last line is true, and the degree is 4. The fields ℚ, ℚ(√2), ℚ(√2)(√3) are
+        an example. That the third line follows from the second is left to the reader.
+- name: use
+  title: Change the scalars
+  show: 3
+  place: after the pause on prime degree
+  note: '*What was used?* The proof speaks of a space at the top and of scalars that become fewer. Try it where the top
+    is no field, and where the degree in the middle is not known at first.'
+  items:
+  - id: fld.extensions.product-basis/fewer-scalars
+    marks: {purpose: the-top-need-not-be-a-field, capability: apply, about: [fld.extensions.product-basis], needs: [], world: vector
+        spaces, load: 2, belief: The law holds only for three fields.}
+    form: numbers
+    question: What is the dimension?
+    rows:
+    - of $\mathbb{C}^3$ over $\mathbb{R}$
+    - 'over $K$, of a space of dimension $4$ over $M$, if $[M : K] = 3$'
+    - over $\mathbb{Q}$, of the $3 \times 3$ matrices with entries $a + b\sqrt2$, where $a$ and $b$ are rational
+    answer:
+    - 6
+    - 12
+    - 18
+    explanation: 'Each coordinate over the larger field is worth as many coordinates over the smaller one as the degree
+      says: $3 \cdot 2$, $4 \cdot 3$ and $9 \cdot 2$. It does not matter that one cannot divide in these spaces.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.fewer_scalars
+      scope: The dimensions 6, 12 and 18, the second for every field M of degree 3 over K and every space of dimension 4
+        over M. The numbers a + b√2 with rational a, b are shown to be the field ℚ(√2).
+  - id: fld.extensions.product-basis/prime-degree
+    marks: {purpose: degrees-divide, capability: apply, about: [fld.extensions.product-basis, fld.extensions.finite], needs: [],
+      world: any, load: 2, belief: An element chosen at random generates only a part.}
+    form: yesno
+    question: 'Let $K \subseteq L$ be fields with $[L : K] = 7$, and let $a$ be an element of $L$ that is not in $K$. Is
+      every element of $L$ of the form $c_0 + c_1a + c_2a^2 + \dots + c_6a^6$ with $c_i$ in $K$?'
+    answer: true
+    explanation: The degree of $K(a)$ over $K$ divides $7$, and it is not $1$, since $a$ is not in $K$. So it is $7$, and
+      $K(a) = L$. If $a$ has degree $7$, the powers $1, a, \dots, a^6$ are a basis.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.prime_degree
+      scope: 'For all fields with [L : K] = 7 and every a in L outside K: the degree of K(a) is 7, K(a) = L, and every element
+        of L is a sum of c_i a^i for i from 0 to 6 with coefficients in K in exactly one way.'
+  - id: fld.extensions.product-basis/two-generators
+    marks: {purpose: over-which-field, capability: explain, about: [fld.extensions.product-basis, fld.extensions.larger-base],
+      needs: [], world: any, load: 2, belief: The degree of an element does not depend on the field below.}
+    form: fault
+    question: 'Someone claims: *if $a$ and $b$ are algebraic over a field $K$, then $[K(a, b) : K] = [K(a) : K] \cdot [K(b)
+      : K]$.* Which is the first line that does not follow?'
+    lines:
+    - '$[K(a, b) : K] = [K(a, b) : K(a)] \cdot [K(a) : K]$, by the law for $K \subseteq K(a) \subseteq K(a, b)$.'
+    - '$K(a, b)$ arises from $K(a)$ by adjoining $b$. So $[K(a, b) : K(a)]$ is the degree of the minimal polynomial of $b$
+      over $K(a)$.'
+    - 'This degree is $[K(b) : K]$.'
+    - 'So $[K(a, b) : K] = [K(b) : K] \cdot [K(a) : K]$.'
+    answer: 2
+    explanation: Over $K(a)$ the minimal polynomial of $b$ over $K$ may be reducible, and then the degree becomes smaller.
+      For $a = b = \sqrt2$ and $K = \mathbb{Q}$ it drops from $2$ to $1$. What remains true is that the left side is at
+      most the right side.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/DegreesMultiply.lean
+      declaration: Arche.Drills.Items.DegreesMultiply.two_generators
+      scope: For all algebraic a and b the first two lines hold, the last follows from the ones before it, and the left
+        side of the claim is at most the right side. For K = ℚ and a = b = √2 the third line fails, with the degrees 1 and
+        2, and the claim fails, with 2 and 4.

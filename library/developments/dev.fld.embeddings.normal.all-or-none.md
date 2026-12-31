@@ -121,7 +121,7 @@ Let $L/K$ be finite and normal, and let $M$ be a field in between, $K\subseteq M
 Look at $L=\mathbb{Q}(c,\omega)$ over $\mathbb{Q}$, and at [four fields][^between] inside it. The field $\mathbb{Q}(\omega)$ has degree $2$ over $\mathbb{Q}$. With one root of a polynomial of degree $2$ it also contains the other, and so it is normal. The three fields of the cube roots are not.
 
 [^between]: ![between]
-  Fields between $\mathbb{Q}$ and $L=\mathbb{Q}(c,\omega)$, with the degrees of the steps; for the two fields without numbers they are as for $\mathbb{Q}(c)$. The light point is the one that is normal over $\mathbb{Q}$.
+  Fields between $\mathbb{Q}$ and $L=\mathbb{Q}(c,\omega)$, with the degrees of the steps; for the two fields without numbers they are as for $\mathbb{Q}(c)$. Of the four points in the middle, only the light one is normal over $\mathbb{Q}$.
 
 :::atom fld.embeddings.normal-between | Fields in between
 Let $L/K$ be finite and normal, and $K\subseteq M\subseteq L$.
@@ -175,7 +175,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Distinguish a map from its image. Many embeddings may have one place.
 - To show that all have the same image, describe the image without mentioning the map.
 - A condition on infinitely many polynomials may follow from one polynomial.
-- To make something that a family of maps preserves, take everything to which they carry it.
+- To make something that a group of symmetries preserves, take everything to which they carry it, and what this generates.
 - In a normal extension $L/K$, every embedding over $K$ of a middle field *into $L$* comes from an automorphism of $L$.
 :::
 

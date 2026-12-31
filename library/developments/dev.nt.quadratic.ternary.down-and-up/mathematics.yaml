@@ -1,0 +1,89 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: the opening
+  claim: 39^2 = 46*1^2 + 59*5^2. For integers x, y with 0 <= x, y <= 4, not both 0, neither 46x^2+59y^2 nor 46x^2+61y^2 is a square. The equation z^2 =
+    46x^2 + 61y^2 has only the solution zero in Q_2 and in Q_23, and so only the solution zero in Q. The equation z^2 = 46x^2 + 59y^2 has a solution other
+    than zero in R and in every Q_p.
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim1.lean
+    declaration: Arche.Developments.DownAndUp.Claim1.certificate
+    scope: 'The whole claim: the solution 39, 1, 5, no solution with x and y from 0 to 4 for either equation, only the solution zero for the second one
+      in Q_2, in Q_23 and in Q, and a solution other than zero for the first one in R and in Q_p for every prime p.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: '"One step down": the square root'
+  claim: Let p be a prime and a, b integers with p | b and p^2 not dividing b. If z^2 = a x^2 + b y^2 has a solution other than zero in Q_p, then a is a
+    square modulo p. So if b is square-free, |b| >= 1, and the equation has a solution other than zero in Q_p for every prime p dividing b, there are integers
+    t, b' with t^2 - a = b b' and 2|t| <= |b|.
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim2.lean
+    declaration: Arche.Developments.DownAndUp.Claim2.certificate
+    scope: The whole claim, for all integers a and b and every prime p, 2 included. If p divides a, then a counts as a square modulo p, namely 0.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: '"One step down": the size of the new number'
+  claim: Let a, b, t, b' be integers with |a| <= |b|, |b| >= 2, 2|t| <= |b| and t^2 - a = b b'. Then |b'| < |b|.
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim3.lean
+    declaration: Arche.Developments.DownAndUp.Claim3.certificate
+    scope: The whole claim, for all integers a, b, t and b'.
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: '"One step down" and "One step": b may be replaced by b'''
+  claim: Let K be a field of characteristic other than 2, a, b, b', t in K with a, b, b' other than 0 and t^2 - a = b b'. Then z^2 = a x^2 + b y^2 has a
+    solution other than (0,0,0) in K if and only if z^2 = a x^2 + b' y^2 has one.
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim4.lean
+    declaration: Arche.Developments.DownAndUp.Claim4.certificate
+    scope: 'More than the claim: it is proved for every field, also of characteristic 2, and for every a, also 0.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: '"Down to the ground": the stairs, and "Up again"'
+  claim: 20^2 - 46 = 59*6, 12^2 - 6 = 46*3, 3^2 - 6 = 3*1. For all elements a, b, b', t, X, Y, Z of a commutative ring with t^2 - a = b b' and Z^2 = a X^2
+    + b' Y^2 the numbers z = tZ + aX, x = Z + tX, y = b'Y satisfy z^2 = a x^2 + b y^2. From X = 0, Y = Z = 1 for z^2 = 6x^2 + y^2 this gives x = 1, y =
+    1, z = 3 for z^2 = 6x^2 + 3y^2.
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim5.lean
+    declaration: Arche.Developments.DownAndUp.Claim5.certificate
+    scope: 'The whole claim: the three steps, the formula for the way up in every commutative ring, and its first use. That the new solution is not zero
+      is not part of the claim.'
+    status: certified
+    axioms:
+    - propext
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: '"From one solution to infinitely many"'
+  claim: Let a, b be integers other than 0, a not a square. If there are rational numbers x, z with z^2 = a x^2 + b, then there are infinitely many such
+    pairs (x, z).
+  lean:
+    path: lean/Arche/Developments/DownAndUp/Claim6.lean
+    declaration: Arche.Developments.DownAndUp.Claim6.certificate
+    scope: 'The whole claim: the set of all pairs (x, z) of rational numbers that solve the equation is infinite if it has an element. The proof is the
+      one of the reading.'
+    status: certified
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

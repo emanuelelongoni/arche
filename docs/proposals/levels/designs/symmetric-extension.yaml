@@ -21,8 +21,6 @@ readings:
     needs:
       places-for-a-field/every-or-none: A splitting field contains all roots, and embeddings of a middle field extend to automorphisms.
       places-for-a-field/how-many-places: The number of automorphisms of the examples.
-    helps:
-      orbit-counting/average: Groups that act on finite sets, with their orbits.
     atoms: [fld.symmetry.roots, fld.symmetry.relations]
     shows:
       terms: [ring.splitting.field, grp.actions.orbit]
@@ -30,6 +28,7 @@ readings:
       examples: [fld.symmetry.eg-square]
       refutes: [fld.symmetry.false-symmetric]
     leads:
+      orbit-counting/average: The automorphisms of a splitting field permute the roots of the polynomial, and the orbits belong to its different irreducible factors. So the mean number of roots that an automorphism leaves in place is the number of these factors.
       group-of-equation/what-cubic-show: The same question for three roots, with a test for the group.
       symmetric-extension/when-many-enough: The square has as many symmetries as the degree of its field. When does this happen?
     note: >-
@@ -51,8 +50,6 @@ readings:
       places-for-a-field/every-or-none: Normal means that all embeddings have the same image.
       places-for-a-field/how-many-places: Separable means that the full number of embeddings occurs.
       places-for-a-field/what-do-we-choose: A torsor, met there with two isomorphisms.
-    helps:
-      fibres/origin: Torsors in general.
     atoms: [fld.symmetry.torsor]
     shows:
       terms: [fld.galois.group, grp.actions.torsor]
@@ -62,8 +59,8 @@ readings:
       fld.galois.equivalent: Four ways to say Galois. The statement here has three of them and adds the action on the embeddings. The fourth, a splitting field of a polynomial without multiple roots, follows from the inquiry before, and the page says so in a line.
     leads:
       galois/what-group-automorphisms-fix: Start from a group of automorphisms instead of from a small field.
-      fibres/origin: An origin in the torsor is an embedding, and choosing one identifies the group with the set of embeddings.
-      coverings/what-coverings-field-extensions-actions: A covering space has a group that acts freely on the points over a base point, and it is called normal if this action is transitive. That reading asks what the two theories share.
+      fibres/origin: Let $L/K$ be a finite normal extension. From each embedding of $L$ over $K$ into a large enough field to each there leads exactly one automorphism of $L$ over $K$. Choose one embedding as origin, and each embedding has a name in the group.
+      coverings/what-coverings-field-extensions-actions: The symmetries of a connected covering act freely on the points over a base point, and the covering is called normal if they act transitively. The automorphisms of a finite extension $L/K$ act freely on its embeddings, and transitively exactly if $L/K$ is normal.
     note: >-
       The picture is a row of dots for the embeddings, with an arrow for each automorphism: for $\mathbb Q(\sqrt[3]2)$ three dots and no arrow between different ones, for $\mathbb Q(\sqrt2,\sqrt3)$ four dots that are all joined. The number $2\cos40^\circ$ is a root of $X^3-3X+1$ (fld.galois.eg-cubics); with a root $a$ also
       $a^2-2$ is one. For the page only this is needed, not the discriminant used in that atom. Define Galois by the fixed field, as the definition does, and give the rest as the theorem. Number the parts of the statement as separate results. From the torsor atom only "exactly one group element" is used.
@@ -83,8 +80,8 @@ readings:
     needs:
       symmetric-extension/when-many-enough: Galois means as many automorphisms as the degree.
       seen-from-below/one-equation-or-none: A field with one generator is a quotient of the polynomial ring.
-      split-ring/many-ideals: Coprime factors split a quotient into a product.
-      tensors/what-tensor: Bilinear maps, and the basis of a tensor product.
+      split-ring/many-ideals: Over a larger field $E$ the minimal polynomial $m$ of $a$ may split into factors, any two of them coprime. Then $E[X]/(m)$ is the product of the rings that belong to the factors, and so $E\otimes_K K(a)$ falls apart in the same way.
+      tensors/what-tensor: For two extensions $E$ and $L$ of a field $K$, tensors in $E\otimes_K L$ can also be multiplied, by $(x\otimes y)(x'\otimes y')=xx'\otimes yy'$. That this is well defined follows from the property of bilinear maps, and products of basis elements are a basis.
     atoms: [fld.symmetry.base-change, fld.symmetry.tensor]
     shows:
       terms: [lin.tensor.universal]
@@ -97,7 +94,7 @@ readings:
     leads:
       descent/what-form-object-look-like: Going back from the larger base to the smaller one.
       descent/which-rings-are-finite-sets: All rings that fall apart in this way over a Galois extension are described by finite sets on which the group acts.
-      split-ring/idempotent: The element that is one in one factor and zero in the others can be written down in the tensor product.
+      split-ring/idempotent: In $\mathbb{Q}(\sqrt2)\otimes_{\mathbb{Q}}\mathbb{Q}(\sqrt2)$ the element $e=\tfrac12+\tfrac14\,\sqrt2\otimes\sqrt2$ satisfies $e^2=e$ and is neither $0$ nor $1$. So this ring is a product of two rings, and each of them is a copy of $\mathbb{Q}(\sqrt2)$.
     note: >-
       This is the reading in which an extension is a torsor in the sense of geometry: $L\otimes_KL\cong\prod_GL$ is the statement that pairs of points are the same as pairs of a point and a group element, written for rings of functions. Say it at the end, beside the bijection $G\times X\to X\times X$. The picture is this pair of squares: a square array of points with the
       graphs of the group elements as its diagonals. The three examples are the Galois, the not normal and the inseparable case, in this order. The refuted claim is the opening. The tensor product is met here over a field only: a space with a basis of the pairs of basis elements. Say how pairs multiply. Begin with the refuted claim, then $\mathbb C\otimes\mathbb C$, then the two statements. A family $(c_g)$ is a function on the group, which is what "rings of functions" means here. A reader may stop after the examples; the last part is for those who know torsors.
@@ -124,7 +121,7 @@ readings:
       proofs: [fld.symmetry.larger-base.proof, fld.symmetry.product.proof]
       refutes: [fld.symmetry.false-larger-base]
     leads:
-      homs/diamond: The two theorems have the shape of the second isomorphism theorem. The correspondence turns one into the other.
+      homs/diamond: Let $G$ be the group of a finite Galois extension of $K$ that contains $L$ and $E$, with $L/K$ Galois. If $N$ fixes $L$ and $U$ fixes $E$, then $U/(U\cap N)\cong UN/N$ says $\operatorname{Aut}(LE/E)\cong\operatorname{Aut}(L/(L\cap E))$.
       radicals/what-radical-step-look-like: Before one takes roots one adjoins roots of unity. This theorem says what that does to the group.
     note: >-
       The picture is the parallelogram of the fields $L$, $E$, $LE$ and $L\cap E$, with equal marks on the two opposite sides that have the same group. The theorem of Artin is quoted, with its proof in the inquiry on the correspondence. The group of two extensions together is a second section with its own question: which pairs of symmetries fit together? Say that $LE$ consists of the quotients of sums of products of elements of $L$ and $E$. The problem x.fld.symmetry.how-many belongs here, because its first part uses the theorem of Artin, and x.fld.symmetry.equal-degrees continues the last remark of the refuted claim.

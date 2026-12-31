@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Every place has a time
+  ask: How does one find a time at which the walk is at a given place?
+  say: Write both coordinates in base two, shuffle the two lists, double each digit, and read the result in base three.
+- part: When are two lists near?
+  ask: Why is the space of endless lists compact?
+  say: Select terms with the same first answer, from these terms with the same second answer, and so on. The $n$-th term of
+    the $n$-th selection, for $n = 1, 2, 3, \dots$, gives a sequence in which every place finally stands still.
+- part: Short gaps, short walks
+  ask: Let $t < 1$ be a time with digits $0$ and $2$ at which no gap begins. Why does the path not jump just after $t$?
+  say: Near times with digits $0$ and $2$ have near places. Choose such a time $t'$ after $t$, so near to $t$ that all these
+    times from $t$ to $t'$, both included, have their places in a small disc around the place of $t$. A gap that meets the
+    times between $t$ and $t'$ ends at $t'$ or before, and it begins after $t$. So the places of both ends lie in the disc,
+    and the disc contains the whole segment between them.
+- part: Any shape will do
+  ask: How does one name the points of a nonempty compact space with a distance by yes and no?
+  say: It consists of finitely many nonempty closed pieces of small diameter. Fix a number of answers that is large enough,
+    and let each list of so many answers name one piece, so that every piece is used at least once. Cut each piece again in
+    this way, with diameters that tend to $0$ from step to step. The pieces that an endless list names have a common point,
+    because the space is compact, and only one, because their diameters tend to $0$.

@@ -77,7 +77,7 @@ The polynomial $m$ gives $1\otimes m(a)=0$, and so do its multiples. A polynomia
 
 So over the new base nothing happens to the generator. It obeys the same equation as before. But the equation has come into a larger world, in which it may have factors. If no two of these have a common factor of positive degree, [the ring falls apart as the equation does][^crt].
 
-[^crt]: If $m=m_1\cdots m_r$ and any two of the factors are coprime, then $E[X]/(m)$ is the product of the rings $E[X]/(m_i)$: a polynomial is known modulo $m$ from its remainders modulo the $m_i$, and all lists of remainders occur. [When are many remainders independent?](/read/dev.ring.crt.family.many-ideals)
+[^crt]: If $m=m_1\cdots m_r$ and any two of the factors are coprime, then $E[X]/(m)$ is the product of the rings $E[X]/(m_i)$: a polynomial is known modulo $m$ from its remainders modulo the $m_i$, and all lists of remainders occur. [What do many coprime ideals give?](/read/dev.ring.crt.family.many-ideals)
 
 :::atom fld.symmetry.base-change | What becomes of a field when the base grows
 Let $m$ be the minimal polynomial of $a$ over $K$, and let $E$ be an extension of $K$. Then
@@ -96,11 +96,11 @@ Back to the cube roots of $2$. Put your root $s$ into the base: $E=\mathbb{Q}(s)
 
 $$X^3-2=(X-s)(X^2+sX+s^2),$$
 
-and the second factor has no root in $E$, because $E$ contains [only one cube root][^only] of $2$. So there are *two* cases, and not three. Either $t=s$, or $t$ is a root of $X^2+sX+s^2$. Which of the two others it is, no equation in $s$ and $t$ with rational coefficients can tell: the quadratic factor is irreducible over $E$, and so a polynomial over $E$ that is $0$ at one of its roots is $0$ at the other too.
+and the second factor has no root in $E$, because $E$ contains [only one cube root][^only] of $2$. And it does not matter which root is yours. If $s'$ is another root of $X^3-2$, there is an isomorphism from $\mathbb{Q}(s)$ to $\mathbb{Q}(s')$ over $\mathbb{Q}$ with $s\mapsto s'$, and it carries the one factorisation to the other. So there are *two* cases, and not three. Either $t=s$, or $t$ is a root of $X^2+sX+s^2$. Which of the two others it is, no equation in $s$ and $t$ with rational coefficients can tell: the quadratic factor is irreducible over $E$, and so a polynomial over $E$ that is $0$ at one of its roots is $0$ at the other too.
 
 [^only]: This is clear for the real root, since $\mathbb{Q}(\sqrt[3]2)$ consists of real numbers. For the two others $\mathbb{Q}(s)$ is another copy of the same field.
 
-With $X^3-3X+1$ it is different. If $s$ is a root, then $s^2-2$ [is another][^cyclic], and the third is $-s-(s^2-2)$. All three lie in $\mathbb{Q}(s)$. So there are [three cases][^arrays].
+With $X^3-3X+1$ it is different. If $s$ is a root, then $s^2-2$ [is another][^cyclic], and the third is $-s-(s^2-2)$. All three lie in $\mathbb{Q}(s)$, and again it does not matter which root $s$ is. So there are [three cases][^arrays].
 
 [^cyclic]: The roots are $2\cos40^\circ$, $2\cos80^\circ$ and $2\cos160^\circ$. To square and subtract $2$ doubles the angle.
 
@@ -139,7 +139,7 @@ Here the product is the ring of all families $(c_g)$ of elements of $L$, one for
 
 [^galois]: For a finite extension this means that $L$ has as many automorphisms over $K$ as the degree $[L:K]$. [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
 
-So a finite Galois extension, seen from inside itself, is no longer a field, but something simpler. It is a list of copies of the new base, and one adds and multiplies [in each place separately][^complex].
+So a finite Galois extension of degree greater than $1$, seen from inside itself, is no longer a field, but something simpler. It is a list of copies of the new base, and one adds and multiplies [in each place separately][^complex].
 
 [^complex]: The smallest example: $\mathbb{C}\otimes_{\mathbb{R}}\mathbb{C}\cong\mathbb{C}\times\mathbb{C}$ by $a\otimes b\mapsto(ab,a\overline b)$. The element $\frac12(1\otimes1-i\otimes i)$ has the coordinates $(1,0)$.
 

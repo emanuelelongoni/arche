@@ -27,7 +27,7 @@ Let us call the sets of some family *closed*. It may be the convex sets, the sub
 
 There is only one candidate. A set that lies in all closed sets around $A$ lies in their intersection. And if it is itself one of them, then it contains their intersection. So it *is* the intersection. This one contains $A$, and it is contained in each closed set around $A$. There is just one question left: *is it closed?*
 
-For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it is not. Two discs that overlap, neither inside the other, have a lens in common, and a lens is no disc.
+For convex sets it is. If two points lie in each of the sets, so does the segment between them. For discs it need not be. Two discs that overlap, neither inside the other, have a lens in common, and a lens is no disc. Take this lens for $A$. The two discs are among the discs around it, so the intersection of all of them is the lens again.
 
 :::atom grp.order.intersection-structure | Families closed under intersection
 Let $\mathcal F$ be a family of subsets of $X$ such that $X$ belongs to $\mathcal F$, and the intersection of any members of $\mathcal F$, finitely or infinitely many, belongs to $\mathcal F$. Its members are called *closed*.
@@ -176,5 +176,5 @@ For the first part, let $j = k n k n$, which is $k i$. Show $j j = j$ for all se
    Now look at $k i k i B$. Since $i(k i B) \subseteq k i B$, closing gives $k i k i B \subseteq k k i B = k i B$. In the other direction $iB \subseteq k i B$, so $iB = i i B \subseteq i k i B$, and closing gives $k i B \subseteq k i k i B$. So $k i k i B = k i B$, that is $k n k n\, k n k n B = k n k n B$. Put $B = n k A$, so $nB = kA$ and $k n B = k k A = kA$. On the left one gets $k n k n k n k A$, and on the right $k n k A$.
 2. Two complements after each other cancel, and closing twice is the same as closing once. So one has only to consider words in which $k$ and $n$ alternate. By the first part a word that contains $knknknk$ can be made shorter. What is left are the words without it:
    $$\begin{aligned} & A,\ kA,\ nkA,\ knkA, \\ & nknkA,\ knknkA,\ nknknkA, \\ & nA,\ knA,\ nknA,\ knknA, \\ & nknknA,\ knknknA,\ nknknknA . \end{aligned}$$
-   These are at most $14$ different sets. On the real line, with the limits of sequences added, all fourteen can be different. One such $A$ consists of the numbers between $0$ and $1$, those between $1$ and $2$, the number $3$, and the fractions between $4$ and $5$. Kuratowski found this in 1922. But the proof has used nothing about the line.
+   These are at most $14$ different sets. On the real line, with the limits of sequences added, all fourteen can be different. One such $A$ consists of the numbers between $0$ and $1$, those between $1$ and $2$, the number $3$, and the fractions between $4$ and $5$. Kuratowski [published the theorem on the fourteen sets](https://eudml.org/doc/213290) in 1922. But the proof has used nothing about the line.
 :::

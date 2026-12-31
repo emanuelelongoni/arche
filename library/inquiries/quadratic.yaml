@@ -1,0 +1,37 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: only-distances
+  title: A map from a table of distances
+  question: |-
+    Somebody gives you a table with the distances between $n$ towns, and nothing else. Do the towns lie in a plane, or on one line, and can you draw them?
+
+    1. Let $p_1, \dots, p_n$ be points in some $\mathbb{R}^k$ and $d_{ij}$ the distance of $p_i$ and $p_j$. Let $q(x) = \sum_{i, j}d_{ij}^2x_ix_j$. Show that for all $x$ with $x_1 + \cdots + x_n = 0$ this is $-2\,\|x_1p_1 + \cdots + x_np_n\|^2$.
+    2. Restrict $q$ to the subspace of these $x$. How many plus, minus and zero coefficients has it there? What do they say about the points?
+    3. Now begin with a table. When does it come from points in a plane? Find a condition, and prove it in both directions.
+    4. How do you find the points? Try it with a table that you have made yourself, first exactly and then with small errors.
+    5. Take the travelling times by train between five towns that you know. Is the table symmetric? What do the signs say now?
+  good:
+    - "Part 3 proves both directions, and says what the table must satisfy before one begins."
+    - "Points on one line, and points that coincide, are considered."
+    - "Part 5 says whether the times are the same in both directions. For a symmetric table it explains every plus sign and every minus sign beyond the second, or why the signs fit to points in a plane."
+  note: |-
+    Two checks. For the four corners of a square with side $1$ the restricted form has two minus coefficients and one zero. If all distances between different points are $1$, there are $n - 1$ minus coefficients, so four such points do not lie in a plane.
+  why: |-
+    *The signs of a form can know a dimension.* The coordinates of the points can be chosen in many ways, and so can those of the form. The number of signs is what remains.
+- id: count-a-cubic
+  title: A curve that does not count evenly
+  question: |-
+    The circle on a clock with $s$ hours has $s - 1$ or $s + 1$ points, for an odd prime $s$. Look at other curves.
+
+    1. Count the solutions of $y^2 = x^2 + ax + b$ modulo $s$, for all $a, b$. Explain what you find.
+    2. Count the solutions of $y^2 = x^3 - x$ for all primes up to $200$. Write the number as $s - e_s$ and make a picture of the numbers $e_s$. What do you see for the primes that leave the remainder $3$ after division by $4$? Can you prove it?
+    3. How large can $e_s$ become in comparison with $s$? Make a guess from your numbers.
+    4. Why does the way with the lines through one point fail here?
+    5. The primes that leave the remainder $1$ are sums of two squares, for example $13 = 9 + 4$. Compare with $e_s$.
+  good:
+    - "Part 1 is proved for all odd primes, with the case in which the right side is a square treated by itself."
+    - "In part 2 what was counted is kept apart from what is proved."
+    - "The guess in part 3 is tested with another cubic."
+  note: |-
+    Two checks. For $s = 5$ the equation $y^2 = x^3 - x$ has $7$ solutions, and for $s = 7$ it has $7$. In the proof for the remainder $3$ it helps to compare $x$ and $-x$.
+  why: |-
+    *The even count of the conics is an exception.* For the cubic $y^2 = x^3 - x$ the difference changes from prime to prime, also among the primes that leave the remainder $1$ after division by $4$. This is much harder to understand, and a large part of number theory has grown out of this question.

@@ -236,7 +236,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Two factorisations that do not agree may be two ways to join smaller pieces.
 - To find prime ideals, look for values: what can stand for $\theta$ modulo $p$?
 - Before you use a theorem, check every condition, also the one that is easily overlooked. Here it was the index.
-- That a prime splits does not mean that there is a number which divides it.
+- That a prime splits does not mean that some number other than $1$, $-1$, the prime and its negative divides it.
 :::
 
 ## Problems

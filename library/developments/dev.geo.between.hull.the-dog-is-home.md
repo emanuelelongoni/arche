@@ -88,15 +88,15 @@ Let $H$ be a hyperplane of an affine space over an ordered field. Let $P_1, \dot
 
 In the picture the dog swam eight times. The path may be as tangled as you like, and may cross itself. In space the river is a plane: a fly flies in straight pieces, never turns or rests in the plane of the window, and comes back to its place. Then it has gone through this plane an even number of times.
 
-With $n = 3$ this is a famous sentence about triangles. *A line in the plane of a triangle that misses the corners meets none of the sides or exactly two.* Euclid used it without saying so. [Moritz Pasch][^pasch] noticed the gap, more than two thousand years later.
+With $n = 3$ this is a famous sentence about triangles. *A line in the plane of a triangle that misses the corners meets none of the sides or exactly two.* Euclid does not list it among his assumptions. [Moritz Pasch][^pasch] made it an axiom, more than two thousand years later.
 
-[^pasch]: In 1882. In a plane that is given only by axioms and not by numbers one has to demand this sentence, or another one that does the same work. It is called the axiom of Pasch. Here it is a theorem, because we have an order of the numbers.
+[^pasch]: In his [lectures of 1882](https://archive.org/details/vorlesungenuber00pascgoog). In a plane that is given only by axioms and not by numbers one has to demand this sentence, or another one that does the same work. It is called the axiom of Pasch. Here it is a theorem, because we have an order of the numbers.
 
 ::drills crossing
 
 ## Between many
 
-Three trees $A$, $B$ and $C$, not on one line, stand on the land. The dog has already been at all three. Now it runs only from a place where it has been before straight to another such place, and it can stop on the way as often as it likes.
+Three trees $A$, $B$ and $C$, not on one line, stand on the land. Forget the night. The dog begins a new day, and at first it knows only these three trees. It runs only from a place that it knows straight to another such place. It can stop on the way as often as it likes, and then it knows the place where it stopped, too.
 
 :::pause
 Which places can it reach?

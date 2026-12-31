@@ -1,0 +1,23 @@
+id: x.lin.wedge.compound
+kind: problem
+cluster: lin-wedge
+status: draft
+title: The determinant of the matrix of all minors
+gist: A large table of minors has a determinant that is a power of the first one.
+body: Let $A$ be an $n$ by $n$ matrix over a field, and let $1\le k\le n$. Write all determinants of $k$ rows and
+  $k$ columns of $A$ into a square table with $\binom nk$ rows. Take the sets of $k$ indices in the same order for the rows and for the columns of the table, and put the determinant with the rows in $S$ and the columns in $T$ into the row $S$ and the column $T$. In each set the indices stand in increasing order. Show that the determinant of this table is $(\det
+  A)^{\binom{n-1}{k-1}}$.
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+requires:
+- atom: lin.wedge.maps
+  capability: read
+  reason: Know that the table is a linear map on products.
+exercises:
+- atom: lin.wedge.characteristic
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

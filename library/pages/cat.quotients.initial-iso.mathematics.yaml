@@ -1,0 +1,78 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: table
+  place: the table of initial objects
+  claim: 'Each row: the stated object is initial in the stated category. Systems (a set, a first element, a step); sets;
+    groups; groups with a chosen element; rings with 1; the numbers from 1 on under divisibility. There is no initial field.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.table
+    scope: 'Each row with the arrow of the last column, for test objects in every universe. Initial is written out as: exactly
+      one map of the kind in question to every object; no Mathlib category is used, except for sets. For divisibility 1
+      is shown to be the only initial number, and for fields that none is initial.'
+- id: there-and-back
+  place: There and back
+  claim: 'In any category, for initial P and Q the only arrow u : P → Q and the only arrow v : Q → P satisfy v ∘ u = 1 and
+    u ∘ v = 1. An object isomorphic to an initial one is initial.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.there_and_back
+    scope: 'In any category: for initial P and Q there is exactly one arrow each way, both composites are the identities,
+      and an object isomorphic to an initial one is initial.'
+- id: retract
+  place: the pause on arrows into an initial object
+  claim: 'If P is initial, f : X → P any arrow and i : P → X the only one, then f ∘ i = 1. If a ring X has a homomorphism
+    to ℤ with 1 ↦ 1, the multiples n · 1 in X are all different.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.retract
+    scope: 'In any category, for initial P, every f : X → P and every i : P → X satisfy f ∘ i = 1. For any ring X with 1,
+      commutative or not, and any homomorphism f from X to ℤ, f(n · 1) = n, and the multiples n · 1 for whole numbers n
+      are all different.'
+- id: chosen-element
+  place: As many copies as chosen elements that fit
+  claim: (G, g) is initial among groups with a chosen element exactly when G is infinite and g generates it. In ℤ these
+    g are 1 and −1. The only arrow from (ℤ, 1) to (ℤ, −1) is n ↦ −n, and the group ℤ has exactly the two automorphisms n
+    ↦ n and n ↦ −n.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.chosen_element
+    scope: For every group G and g in G, (G, g) is initial, that is, has exactly one homomorphism to every group with a
+      chosen element that respects it, exactly when G is infinite and g generates it. In ℤ these are 1 and −1; a homomorphism
+      ℤ → ℤ sends 1 to −1 exactly when it is n ↦ −n, which is an isomorphism; ℤ has exactly the two automorphisms. The groups
+      G and the test groups lie in the same universe.
+- id: changes
+  place: the table of changes
+  claim: Between non-empty sets there is always a map, and not all are in bijection. From 𝔽₂, and from 𝔽₃, there is at most
+    one ring homomorphism to any field. ℚ has only the identity as ring endomorphism and has no ring homomorphism to ℤ.
+    In any category two terminal objects are joined by exactly one arrow, and it is an isomorphism; the terminal sets are
+    those with one element.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.changes
+    scope: 'All four rows as claimed. Also: 𝔽₂ and 𝔽₃ are not isomorphic, ℚ is not initial among rings with 1, and a set
+      with one element and one with two are not in bijection. Terminal objects are treated in any category, and a set is
+      terminal exactly when it has one element.'
+- id: apples
+  place: the opening
+  claim: Between two sets with three elements there are six bijections.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.apples
+    scope: Between any two sets with three elements there are exactly six bijections.
+- id: product
+  place: the problem
+  claim: Among the sets with two maps, to A and to B, the set of pairs with its projections is terminal, and for each terminal
+    (T, c, d) the map t ↦ (c(t), d(t)) is the only arrow and a bijection.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OneIsomorphism.lean
+    declaration: Arche.Drills.Claims.OneIsomorphism.product
+    scope: 'For all sets A and B: the pairs with the two projections are terminal among the sets with a map to A and a map
+      to B, and for each terminal (T, c, d) the map t ↦ (c(t), d(t)) is the only arrow to the pairs and a bijection. Terminal
+      is written out with maps; that A × B can have more bijections to T is not covered.'

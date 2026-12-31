@@ -66,7 +66,7 @@ The idea is simple, and a little shameless. We take all pairs as basis vectors, 
 
 Let $\mathcal F$ be the vector space that has the set of *all* pairs $(u, v)$ as a basis. Its vectors are finite formal sums such as $3\,(u, v) - 5\,(u', v')$. Here a pair is only a label. In $\mathcal F$ the vectors $(2u, v)$ and $2\,(u, v)$ have nothing to do with each other: the first is a basis vector, and the second is twice the basis vector $(u, v)$. Even $(0, 0)$ is a basis vector, and not the vector $0$.
 
-But if every bilinear map $f$ is to pass through, $(2u, v)$ and $2\,(u, v)$ must become equal. So let $S$ be the subspace of $\mathcal F$ that is spanned by all differences which bilinearity makes $0$:
+But the place of a pair has to be bilinear in $u$ and $v$. So $(2u, v)$ and $2\,(u, v)$ must become equal. So let $S$ be the subspace of $\mathcal F$ that is spanned by all differences which bilinearity makes $0$:
 
 $$\begin{aligned} & (au + bu',\, v) - a\,(u, v) - b\,(u', v) , \\ & (u,\, av + bv') - a\,(u, v) - b\,(u, v') . \end{aligned}$$
 

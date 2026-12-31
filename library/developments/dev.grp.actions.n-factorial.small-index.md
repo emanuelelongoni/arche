@@ -101,7 +101,7 @@ Let $H$ be a subgroup of finite index $n > 1$ in $G$. In each of these two cases
 If $|G|$ divides $n!$, this test does not decide whether the core is $\lbrace e \rbrace$.
 
 :::recall guess
-For order $24$ and four cosets nothing is forced, since $24$ divides $4!$. In $S_4$ the six permutations that leave $4$ in its place have the core $\lbrace e \rbrace$. In the infinite group the same argument does work.
+For order $24$ and four cosets the count forces nothing, since $24$ divides $4!$. In $S_4$ the six permutations that leave $4$ in its place have the core $\lbrace e \rbrace$. In the infinite group the same argument does work.
 :::
 
 A group is called *simple* if it has more than one element and no normal subgroups except $\lbrace e \rbrace$ and itself. In such a group the core of a subgroup other than $G$ can only be $\lbrace e \rbrace$. So the group must fit.
@@ -142,7 +142,7 @@ In the group $D_4$ of the eight symmetries of a square let $r$ be a quarter turn
 And not every number that the two conditions allow needs to occur. For $n = 5$ [they allow][^allowed] $40$, which is a multiple of $5$ and divides $120$. But the permutations of the five cosets that occur form a group that is isomorphic to a subgroup of $S_5$.
 
 [^allowed]: ![allowed]
-  The sixteen divisors of $120$. The multiples of $5$ among them are dark. The two conditions allow these, but the number $40$, with a ring, never occurs.
+  The sixteen divisors of $120$. The multiples of $5$ among them are dark. The two conditions allow these, but the number $40$, with a ring, never occurs. Nor do $15$ and $30$.
 
 :::atom grp.permutations.false-sn-has-subgroups-of-every-order.witness | An order that is missing
 The group $S_5$ has $120$ elements, and $40$ divides $120$. But $S_5$ has no subgroup of order $40$.

@@ -2,19 +2,20 @@
 - id: m1
   place: '"Between two points", prose after the box'
   claim: >-
-    In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine space
-    over an ordered field every flat, the empty set and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the real plane is
-    not convex.
+    In an ordered field every square is at least 0, 1 > 0 and -1 < 0; the field of complex numbers has no order that makes it an ordered field. In an affine
+    space over an ordered field every flat, the empty set and every intersection of any collection of convex sets is convex. A ring {1 <= |x| <= 2} in the
+    real plane is not convex. For every point Z of the real plane and all radii 0 < r < R the region between the two circles around Z is not convex.
   lean:
     path: lean/Arche/Developments/TheDogIsHome/Claim1.lean
     declaration: Arche.Developments.TheDogIsHome.Claim1.certificate
-    scope: All parts of the claim. An ordered field is a field with a total order and the two laws of the box; it is also shown that this is the same as Mathlib's
-      notion of a strictly ordered ring on a field. The ring is the set of the points x with 1 <= |x| <= 2 in the Euclidean plane.
+    scope: All parts of the claim. An ordered field is a field with a total order and the two laws of the box; it is also shown that this is the same as
+      Mathlib's notion of a strictly ordered ring on a field. The ring is the set of the points x with 1 <= |x| <= 2 in the Euclidean plane. The region
+      between two circles is proved not to be convex for every centre and all radii 0 < r < R, both with the two circles and without them.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"A river has two sides", the example'

@@ -1,0 +1,194 @@
+owner: dev.top.turns.zero-inside.five-rounds
+piles:
+- name: on-the-rim
+  title: Look at the rim
+  show: 2
+  place: after the fundamental theorem
+  note: '*Is one term longer than all the others together, everywhere on the circle?* Then it decides about the turns. If the turns are not zero, there is a zero inside. If they are zero, this alone does not decide, for maps that are only continuous, whether there is a zero inside.'
+  items:
+  - id: dev.top.turns.zero-inside.five-rounds/dominant-term
+    marks:
+      purpose: dominant-term
+      capability: apply
+      about:
+      - top.turns.zero-inside
+      needs: []
+      world: equations
+      load: 1
+      belief: The highest power decides on every circle.
+    form: numbers
+    question: How often does the value turn around $0$ while $z$ goes round once on the given circle, counterclockwise?
+    rows:
+    - $z^5 + z + 1$ on $|z| = 3$
+    - $z^4 + 10 z + 1$ on $|z| = 1$
+    - $z^2 + 7$ on $|z| = 2$
+    - $\overline z^{\,3} + z$ on $|z| = 2$
+    answer:
+    - '5'
+    - '1'
+    - '0'
+    - '-3'
+    explanation: 'On each circle one term is longer than all the others together: $z^5$, then $10z$, then $7$, then $\overline
+      z^{\,3}$. The conjugate turns clockwise.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.zero-inside.five-rounds/zero-inside
+    marks:
+      purpose: zero-from-turns
+      capability: recognise
+      about:
+      - top.turns.zero-inside
+      needs: []
+      world: disc
+      load: 2
+      belief: A zero must lie between two values with different signs.
+    form: choice
+    many: true
+    question: $F$ is continuous from the closed disc $|z| \le 1$ to the plane. In which cases must $F$ have a zero in the
+      disc?
+    options:
+    - $F(z) = z$ for all $z$ on the rim
+    - $|F(z) - z^2| < 1$ for all $z$ on the rim
+    - $F(z) = |z|^2 + 1$ on the rim
+    - $F(1) = 1$ and $F(-1) = -1$
+    - $F(-z) = -F(z)$ for all $z$ on the rim
+    notes:
+    - ''
+    - ''
+    - How often does it turn?
+    - A map can go around $0$ in a half circle.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: 'In the second case the disturbance is smaller than $|z^2| = 1$, so there are two turns. In the last case, if there
+      is no zero on the rim, the number of turns is odd: after half of the way the direction is opposite, so the angle has
+      grown by a half and some whole number, and in the second half by the same amount. For the fourth take a map without
+      zeros such as $F(z) = e^{i \pi (1 - x) / 2}$ with $x$ the real part of $z$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.zero-inside.five-rounds/no-turns-no-zero
+    marks:
+      purpose: zero-from-turns
+      capability: recognise
+      about:
+      - top.turns.zero-inside
+      needs: []
+      world: disc
+      load: 1
+      belief: The number of turns counts the zeros.
+    form: yesno
+    question: $F$ is continuous on the closed disc, not $0$ on the rim, and makes no turns there. Is it certain that $F$ has
+      no zero in the disc?
+    answer: false
+    explanation: Take $F(z) = |z|^2 - \frac14$, or $F(z) = z \, \overline{z}$, which is $0$ at $0$ and $1$ on the rim. No turns means only that there is *another* map without zeros that agrees with $F$ on the rim. For then the angle $\theta(z)$ of $F(z)$ in full turns is a continuous function on the rim. Choose $a > 0$ different from $F(0)$, and for $|z| = 1$ and $0 \le r \le 1$ let $G(rz) = \bigl( (1 - r) a + r |F(z)| \bigr) e^{2 \pi i r \theta(z)}$. This is never $0$, it is $F(z)$ for $r = 1$, and it tends to $a$ at the centre.
+    lean:
+      status: open
+      scope: To be written.
+- name: something-exists
+  title: Must there be one?
+  show: 2
+  place: after Brouwer's theorem
+  note: '*Closed, bounded, without a hole.* If one of these is missing, look for a map that moves everything: push towards
+    a missing point, or turn around the hole.'
+  items:
+  - id: dev.top.turns.zero-inside.five-rounds/fixed-point-spaces
+    marks:
+      purpose: fixed-points
+      capability: recognise
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: plane figures
+      load: 1
+      belief: Every compact set has the property.
+    form: choice
+    many: true
+    question: For which sets does every continuous map of the set to itself have a fixed point?
+    options:
+    - a closed square with its interior
+    - the surface of a ball
+    - the interval $[0, 1]$
+    - the whole plane
+    - a closed half disc
+    notes:
+    - ''
+    - Send each point to the opposite one.
+    - ''
+    - Move everything by the same amount.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Take a closed disc that contains the square $Q$ and has the same centre, and choose the axes of the coordinates parallel to the sides of $Q$. Let $P$ move each coordinate that is too large or too small to the nearest number that the square allows. This is a continuous map from the disc to $Q$ that leaves $Q$ fixed. If $f$ maps $Q$ to itself, then $f \circ P$ has a fixed point by Brouwer's theorem. It lies in $Q$, so it is a fixed point of $f$. For the upper half disc let $P$ replace $y$ by $0$ where $y$ is negative.
+      For the interval compare $f(x)$ with $x$ at both ends.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.zero-inside.five-rounds/left-right
+    marks:
+      purpose: fixed-points
+      capability: reconstruct
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: disc
+      load: 1
+      belief: Two conditions that can each be fulfilled can be fulfilled together.
+    form: fault
+    question: Someone proves Brouwer's theorem. Which is the first line that does not follow?
+    lines:
+    - Let $f(x) = (f_1(x), f_2(x))$. The function $f_1(x) - x_1$ is $\ge 0$ at the leftmost point of the disc and $\le 0$
+      at the rightmost.
+    - So there is a point $x$ with $f_1(x) = x_1$.
+    - In the same way there is a point $x$ with $f_2(x) = x_2$.
+    - So there is a point $x$ with $f(x) = x$.
+    answer: 3
+    explanation: The points of the second and the third line may be different. All one knows is that each of the two equations
+      has solutions. That they have a common one is the theorem.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.zero-inside.five-rounds/crumpled-map
+    marks:
+      purpose: fixed-points
+      capability: apply
+      about:
+      - top.loops.brouwer
+      needs: []
+      world: maps
+      load: 1
+      belief: This holds only if the map lies flat.
+    form: yesno
+    question: A map of a park lies on the ground in this park, crumpled but not torn, so that all of it is above the park.
+      The park is a closed disc. Is there a point of the map that is exactly above the place that it shows?
+    answer: true
+    explanation: Send each place of the park to the place below its image on the map. This is a continuous map of the closed
+      disc to itself, and it has a fixed point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.zero-inside.five-rounds/pull-to-half-rim
+    marks:
+      purpose: no-retraction
+      capability: recognise
+      about:
+      - top.loops.no-retraction
+      needs: []
+      world: disc
+      load: 2
+      belief: A disc cannot be mapped continuously to its rim at all.
+    form: yesno
+    question: Is there a continuous map from the closed disc to its rim that leaves all points of the upper half of the rim
+      where they are?
+    answer: true
+    explanation: First push the disc down or up to the diameter by $(x, y) \mapsto x$, and then send $x$ to the point of the
+      upper half circle above it. For the points of the upper half circle nothing changes. The whole rim cannot be kept, but
+      half of it can.
+    lean:
+      status: open
+      scope: To be written.

@@ -105,7 +105,7 @@ $$[G : H \cap K] = [G : H] \cdot [H : H \cap K] \le [G : H] \cdot [G : K] .$$
 
 If $H$ and $K$ have finite index, [so has their intersection][^poincare]. In an infinite group two subgroups of finite index can never meet in $e$ alone, for then $[G : H \cap K]$ would be infinite.
 
-[^poincare]: This is [Poincaré's theorem](/atom/grp.cosets.poincare). The inequality is called Poincaré's inequality. For a finite group it says no more than $|HK| \le |G|$.
+[^poincare]: This is [Poincaré's theorem](/atom/grp.cosets.poincare). We call the inequality Poincaré's inequality. For a finite group it says no more than $|HK| \le |G|$. In analysis the name stands for a different inequality.
 
 One may also go down through $K$. So $[G : H \cap K]$ is a multiple of both indices.
 

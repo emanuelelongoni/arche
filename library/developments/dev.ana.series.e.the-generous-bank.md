@@ -141,7 +141,7 @@ In the first part the rest lies between $0$ and its first term, in one direction
 4. Suppose that the number is $\frac pq$. Take a $k \ge 2$ with $10^{k!} > q$, and multiply by $q \cdot 10^{k!}$. The number itself and the digits up to the place $k!$ give whole numbers. The rest begins at the place $(k + 1)!$ and is smaller than $\frac2{10^{(k + 1)!}}$. After the multiplication it is more than $0$ and less than $\frac{2q}{10^{(k + 1)! - k!}} = \frac{2q}{10^{k \cdot k!}}$. This is less than $1$, because $10^{k \cdot k!} \ge 10^{2 \cdot k!} > q \cdot 10^{k!} > 2q$. No whole number lies there.
 :::
 
-[^liouville]: Joseph Liouville wrote it down in the nineteenth century. It is not even a root of a polynomial with whole coefficients that are not all $0$, and was one of the first numbers of which this was known.
+[^liouville]: Joseph Liouville [wrote down numbers of this kind](https://www.numdam.org/item/JMPA_1851_1_16__133_0/) in the nineteenth century. The number here is not even a root of a polynomial with whole coefficients that are not all $0$, and was one of the first numbers of which this was known.
 
 ## Other rates of interest
 
@@ -174,7 +174,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Among positive factors with the same number and the same sum, equal ones give the largest product. So paying more often is better.
 - Sorted into the coin, its interest, the interest on the interest and so on, $e$ is the sum of all $\frac1{k!}$.
 - Whoever takes a limit in every term must see to it that nothing gets lost in the many terms.
-- After the term $\frac1{q!}$ so little is missing that it stays below $1$ even if one multiplies it by $q!$. So $e$ is not a fraction.
+- After the term $\frac1{q!}$ something is missing, but so little that it stays below $1$ even if one multiplies it by $q!$. So $e$ is not a fraction.
 - $1 + x \le e^x$.
 :::
 

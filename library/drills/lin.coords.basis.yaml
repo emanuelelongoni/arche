@@ -1,0 +1,297 @@
+owner: lin.coords.basis
+piles:
+- name: read
+  title: Name them
+  show: 3
+  place: ::drills read
+  note: '*Two questions in one.* Is every vector reached? Is none reached twice? When you count, remember that a list can
+    fail in both ways at once.'
+  items:
+  - id: lin.coords.basis/white-with-red
+    marks: {purpose: find-coordinates, capability: apply, about: [lin.coords.basis], needs: [], world: colours, load: 2}
+    form: numbers
+    question: A colour is written as a triple, its amounts of red, green and blue light. Red $R = (1, 0, 0)$, yellow $Y
+      = (1, 1, 0)$ and white $W = (1, 1, 1)$ are a basis of the space of all triples of real numbers. What are the coordinates
+      of $(0, 1, 1)$ in it? They may be negative.
+    rows:
+    - At $R$
+    - At $Y$
+    - At $W$
+    answer:
+    - -1
+    - 0
+    - 1
+    explanation: '$W - R = (0, 1, 1)$. So the coordinates are $-1, 0, 1$: white from which red is taken away. Yellow is
+      not needed.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.white_with_red
+      scope: The three triples are a basis of the space of all real triples, and (0,1,1) is a combination of them with exactly
+        the coefficients -1, 0, 1. Also W - R = (0,1,1).
+  - id: lin.coords.basis/which-are-bases
+    marks: {purpose: two-halves, capability: recognise, about: [lin.coords.basis], needs: [], world: triples, load: 2, belief: Reaching
+        everything is enough.}
+    form: choice
+    many: true
+    question: Which of these lists are bases of the space of all triples of real numbers?
+    options:
+    - $(1,0,0),\ (0,1,0),\ (1,1,0)$
+    - $(1,1,0),\ (0,1,1),\ (1,0,1)$
+    - $(1,0,0),\ (1,1,0),\ (1,1,1)$
+    - $(1,0,0),\ (0,1,0),\ (0,0,1),\ (1,1,1)$
+    notes:
+    - The third is the sum of the first two, and all three have $0$ at the end.
+    - ''
+    - ''
+    - The fourth is the sum of the first three.
+    answer:
+    - 1
+    - 2
+    explanation: In a basis both things must hold. The first list cannot reach $(0, 0, 1)$. The last reaches everything,
+      but $(1, 1, 1)$ in more than one way.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.which_are_bases
+      scope: Lists 1 and 2 are bases of the real triples, lists 0 and 3 are not. The dependences in the notes, that list
+        0 does not reach (0,0,1), and that list 3 reaches everything but (1,1,1) in two ways, are proved too.
+  - id: lin.coords.basis/two-elements
+    marks: {purpose: two-halves, capability: explain, about: [lin.coords.basis], needs: [], world: F2, load: 2, belief: Whether
+        a list is a basis can be seen without asking for the scalars.}
+    form: yesno
+    question: The scalars are now the field $\mathbb{F}_2 = \lbrace 0, 1 \rbrace$ with $1 + 1 = 0$. Is $(1,1,0),\ (0,1,1),\
+      (1,0,1)$ a basis of the space of all triples over $\mathbb{F}_2$?
+    answer: false
+    explanation: The sum of the three is $(1 + 1, 1 + 1, 1 + 1) = (0, 0, 0)$, a relation. Over the real numbers the sum
+      is $(2, 2, 2)$, and there the three are a basis. The same signs on the paper, but other scalars.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.two_elements
+      scope: Over the field with two elements the three triples are not a basis, since their sum is 0. Over the real numbers
+        their sum is (2,2,2) and they are a basis.
+- name: whole
+  title: What stays, what changes
+  show: 3
+  place: ::drills whole
+  note: '*Hold everything else.* A coordinate looks as if it belonged to one basis vector. Before you answer, ask what the
+    *other* vectors span.'
+  items:
+  - id: lin.coords.basis/turn-the-second
+    marks: {purpose: coordinate-needs-the-others, capability: apply, about: [lin.coords.basis], needs: [], world: any, load: 1,
+      belief: A coordinate belongs to its own basis vector alone.}
+    form: numbers
+    question: $b_1, b_2$ is a basis of a real vector space, and $v = 5b_1 + 3b_2$. Keep $b_1$, and replace $b_2$ by $b_1
+      + b_2$. What are the coordinates of $v$ in the new basis?
+    rows:
+    - At $b_1$
+    - At $b_1 + b_2$
+    answer:
+    - 2
+    - 3
+    explanation: $v = 2b_1 + 3(b_1 + b_2)$. We changed the second vector, and the coordinate at the first one is different
+      now.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.turn_the_second
+      scope: 'Over any field: b1, b1+b2 is again a basis, and the coordinates of 5b1+3b2 in it are exactly 2 and 3. The
+        coordinate at b1 differs from the old one (5 is not 2) exactly when 3 is not 0 in the field.'
+  - id: lin.coords.basis/same-in-every-basis
+    marks: {purpose: coordinate-needs-the-others, capability: explain, about: [lin.coords.basis], needs: [], world: any,
+      load: 2, belief: A coordinate belongs to its own basis vector alone.}
+    form: choice
+    question: $V$ is a vector space that contains two independent vectors, and $b_1 \ne 0$ is a vector in it. Which vectors
+      have the same coordinate at $b_1$ in *every* basis that contains $b_1$?
+    options:
+    - Only $0$
+    - The multiples of $b_1$, and no others
+    - All vectors that are not multiples of $b_1$
+    - All vectors
+    notes:
+    - $b_1$ itself has the coordinate $1$ in each of them.
+    - ''
+    - ''
+    - ''
+    answer: 1
+    explanation: If $v = c\,b_1$, the coordinate is $c$ in every such basis. If $v$ is not a multiple of $b_1$, then for
+      any scalar $a$ the vectors $b_1$ and $v - a\,b_1$ are independent, and in a basis that contains both, $v$ has the
+      coordinate $a$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.same_in_every_basis
+      scope: 'Over any field and in any dimension from 2 on, infinite ones included: the vectors with the same coordinate
+        at b1 in every basis that contains b1 are exactly the multiples of b1, and each other option is a different set.
+        Both sentences of the explanation are proved. For the condition itself a basis is taken as the set of its members.'
+  - id: lin.coords.basis/scale-the-second
+    marks: {purpose: coordinate-needs-the-others, capability: explain, about: [lin.coords.basis], needs: [], world: any,
+      load: 1, belief: Any change of the others changes the coordinate.}
+    form: yesno
+    question: $b_1, b_2$ is a basis over the real numbers. Replace $b_2$ by $7b_2$. Does some vector get another coordinate
+      at $b_1$?
+    answer: false
+    explanation: If $v = c_1 b_1 + c_2 b_2$, then $v = c_1 b_1 + \tfrac{c_2}7 (7b_2)$. The coordinate at $b_1$ depends on
+      the line of $b_2$, and that is still the same line.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.scale_the_second
+      scope: b1, 7b2 is again a basis and no vector gets another coordinate at b1. The formula with c2/7 is proved, that
+        c1 is the only c for which v - c b1 lies on the line of b2, and that 7b2 spans the same line.
+- name: move
+  title: Prescribe the values
+  show: 3
+  place: ::drills move
+  note: '*Count your freedom.* On a basis every choice is allowed, and it settles the map. On any other family at least
+    one of these two things goes wrong.'
+  items:
+  - id: lin.coords.basis/how-many-maps
+    marks: {purpose: values-on-a-basis, capability: apply, about: [lin.coords.basis, lin.maps.extension], needs: [], world: F2,
+      load: 2}
+    form: numbers
+    question: $V$ is a space over $\mathbb{F}_2$ with a basis of $3$ vectors, and $Y$ is a space over $\mathbb{F}_2$ with
+      $4$ elements.
+    rows:
+    - Linear maps $V \to Y$
+    - Elements of $V$
+    answer:
+    - 64
+    - 8
+    explanation: 'A linear map is a free choice of $3$ images among $4$ elements: $4^3 = 64$. A vector of $V$ is a free
+      choice of $3$ coordinates among $2$ scalars: $2^3 = 8$. *All* maps from $V$ to $Y$, linear or not, are $4^8 = 65536$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.how_many_maps
+      scope: For all such V and Y there are 64 linear maps, 8 elements of V and 65536 maps in all, and every choice of three
+        images belongs to exactly one linear map. Spaces with these properties exist.
+  - id: lin.coords.basis/exactly-one-map
+    marks: {purpose: values-on-a-basis, capability: apply, about: [lin.coords.basis, lin.maps.extension], needs: [], world: plane,
+      load: 2, belief: The two standard vectors play a special role.}
+    form: choice
+    question: 'Which demands are met by exactly one linear map $T : \mathbb{R}^2 \to \mathbb{R}^2$?'
+    options:
+    - $T(1,0) = (1,2)$ and $T(2,0) = (2,4)$
+    - $T(1,0) = (0,0)$ and $T(1,1) = (3,1)$
+    - $T(1,0) = (1,0)$, $T(0,1) = (0,1)$ and $T(1,1) = (1,0)$
+    notes:
+    - Many maps do this. The second demand follows from the first, and nothing is said about $(0, 1)$.
+    - ''
+    - No map does this. The first two demands force $T(1,1) = (1,1)$.
+    answer: 1
+    explanation: The vectors $(1,0)$, $(1,1)$ are a basis, so any two values may be chosen there, and they decide $T$. Here
+      $T(x, y) = (3y, y)$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.exactly_one_map
+      scope: Infinitely many linear maps meet the demands of option 0, exactly one those of option 1, none those of option
+        2. The reasons in the notes, that (1,0), (1,1) is a basis on which any two values decide T, and the formula T(x,y)
+        = (3y,y) are proved.
+  - id: lin.coords.basis/zero-on-a-line
+    marks: {purpose: values-on-a-basis, capability: explain, about: [lin.coords.basis, lin.maps.extension], needs: [], world: any,
+      load: 2}
+    form: choice
+    question: The vectors $u$ and $v$ of a real vector space are independent. What can be said about a linear map $T$ from
+      this space to $\mathbb{R}$ with $T(u) = 0$ and $T(v) = 1$?
+    options:
+    - There is always one, and exactly one if $u, v$ span the space
+    - There is always exactly one
+    - There is one only if the space has finite dimension
+    - There is one only if $u$ and $v$ are perpendicular
+    notes:
+    - ''
+    - If the space has a third basis vector, its image can still be chosen.
+    - Every independent family can be completed to a basis, also in infinite dimension.
+    - Nothing perpendicular occurs in the question. Independence is enough.
+    answer: 0
+    explanation: 'Complete $u, v$ to a basis and prescribe the values: $0$ at $u$, $1$ at $v$, anything at the others. If
+      there are no others, that is, if $u, v$ is already a basis, there is just one such map.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.zero_on_a_line
+      scope: In every real vector space, of finite or infinite dimension, such a map exists for independent u, v, and it
+        is the only one exactly when u, v span the space. Each other option is refuted by an example, and it is proved that
+        every independent family can be completed to a basis and that values on a basis decide exactly one map.
+- name: words
+  title: Which word is missing?
+  show: 3
+  place: ::drills words
+  note: '*Try each half alone.* When something looks like a basis and is not, one can always name a half that fails.'
+  items:
+  - id: lin.coords.basis/no-multiples
+    marks: {purpose: relation-of-many, capability: explain, about: [lin.coords.basis], needs: [], world: any, load: 2, belief: Independence
+        can be tested on pairs.}
+    form: fault
+    question: 'Someone claims: *if no vector of a finite family is a multiple of another one, the family is independent.*
+      Which is the first line that does not follow?'
+    lines:
+    - Suppose the family $b_1, \dots, b_n$ is dependent. Then $c_1 b_1 + \dots + c_n b_n = 0$, and some $c_k$ is not $0$.
+    - Divide by $c_k$. So $b_k$ is a combination of the other vectors.
+    - So $b_k$ is a multiple of one of the other vectors.
+    - This contradicts the assumption.
+    answer: 2
+    explanation: 'A combination of several vectors need not be a multiple of a single one: $(1,1) = (1,0) + (0,1)$. In $(1,0),
+      (0,1), (1,1)$ no vector is a multiple of another, and the family is dependent.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.no_multiples
+      scope: 'Over any field, lines 0 and 1 follow for every finite family. Line 2 does not follow, and the claim is false:
+        (1,0), (0,1), (1,1) is dependent, its third vector is the sum of the others, and none is a multiple of another.
+        Line 3 would follow from line 2.'
+  - id: lin.coords.basis/sequences
+    marks: {purpose: two-halves, capability: recognise, about: [lin.coords.basis], needs: [], world: sequences, load: 2,
+      belief: Infinite sums are allowed.}
+    form: choice
+    question: In the space of all sequences of real numbers let $e_i$ be the sequence that is $1$ at the place $i$ and $0$
+      at all others, for $i = 0, 1, 2, \dots$ What is true of the family of all $e_i$?
+    options:
+    - It is a basis
+    - It is independent and does not span
+    - It spans and is not independent
+    - It is not independent and does not span
+    notes:
+    - Then $1, 1, 1, \dots$ would be a combination of finitely many $e_i$.
+    - ''
+    - ''
+    - ''
+    answer: 1
+    explanation: A combination is a finite sum, so it is $0$ from some place on. The sequence $1, 1, 1, \dots$ is not reached.
+      But $\sum c_i e_i$ has $c_i$ at the place $i$, so it is $0$ only if all $c_i$ are.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.sequences
+      scope: The family of all e_i is independent and does not span the space of all real sequences, and the three other
+        options are false. Every combination is 0 from some place on and has c_i at the place i, and 1, 1, 1, ... is not
+        reached.
+  - id: lin.coords.basis/whole-number-pairs
+    marks: {purpose: two-halves, capability: explain, about: [lin.coords.basis, mod.free.basis], needs: [], world: integers,
+      load: 2, belief: As many independent vectors as the size of a basis always reach everything.}
+    form: choice
+    question: Take whole numbers as scalars, and as vectors the pairs of whole numbers. What is true of the family $(1,
+      1),\ (1, -1)$?
+    options:
+    - It is a basis
+    - It is independent and does not span
+    - It spans and is not independent
+    - It is not independent and does not span
+    notes:
+    - Then $(1,0)$ would be a combination with whole coefficients.
+    - ''
+    - ''
+    - ''
+    answer: 1
+    explanation: '$a(1,1) + b(1,-1) = (a + b, a - b)$. It is $(0,0)$ only for $a = b = 0$. The two entries are both even
+      or both odd, so $(1, 0)$ is not reached. Over the rational numbers it is: $\tfrac12(1,1) + \tfrac12(1,-1)$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/BasisPage.lean
+      declaration: Arche.Drills.Items.BasisPage.whole_number_pairs
+      scope: With whole numbers as scalars the family is independent and does not span, and the three other options are
+        false. The formula, the parity of the two entries, that (1,0) is not reached, and that it is reached with rational
+        scalars are proved.

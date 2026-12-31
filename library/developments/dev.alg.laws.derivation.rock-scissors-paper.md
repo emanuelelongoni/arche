@@ -114,7 +114,7 @@ Remember the three laws $l(m(x, y)) \approx x$, $r(m(x, y)) \approx y$ and $m(l(
 Neither does. In a finite algebra with $c$ elements the laws make $m$ a bijection from pairs to elements, so $c^2 = c$, and there is at most one element. There $x \approx y$ holds. So no finite algebra is a counterexample. And $x \approx y$ cannot be derived, since it fails in the infinite algebra on the numbers $0, 1, 2, \dots$.
 :::
 
-And no cleverer program helps in all cases. There are finite lists of laws for which no program at all can decide which equations follow. Markov and Post showed this in 1947 for the associative law together with a few equations between products of given elements. We only tell this. So no single program can take over the search for all lists of laws.
+And no cleverer program helps in all cases. There are finite lists of laws for which no program at all can decide which equations follow. Markov and [Post](https://doi.org/10.2307/2267170) showed this in 1947 for the associative law together with a few equations between products of given elements. We only tell this. So no single program can take over the search for all lists of laws.
 
 ## What to take with you
 

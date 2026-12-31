@@ -17,13 +17,16 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m2
   place: '"All the others divide it"'
-  claim: For positive integers x and y the greatest common divisor is a common divisor, and every common divisor of x and
-    y divides it.
+  claim: >-
+    For positive integers x and y the greatest common divisor d is a common divisor, every common divisor of x and
+    y divides it, and d = m x + n y for some integers m and n.
   lean:
     path: lean/Arche/Developments/WriteItOnce/Claim2.lean
     declaration: Arche.Developments.WriteItOnce.Claim2.certificate
-    scope: 'The whole claim, for all positive integers. Greatest means the greatest by size: such a common divisor exists,
-      and every common divisor divides it.'
+    scope: >-
+      The whole claim, for all positive integers. Greatest means the greatest by size: such a common divisor
+      exists, and every common divisor divides it. The equation d = m x + n y is proved too; the divisibility is
+      not derived from it as on the page.
     status: certified
     axioms:
     - propext

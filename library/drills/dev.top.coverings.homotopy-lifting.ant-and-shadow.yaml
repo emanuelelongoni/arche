@@ -1,0 +1,199 @@
+owner: dev.top.coverings.homotopy-lifting.ant-and-shadow
+piles:
+- name: evenly-covered
+  title: Evenly covered?
+  show: 2
+  place: after the false claim about looking near each point above
+  note: '*Look at a place below, and at everything that lies over a small neighbourhood of it.* Count first: if the numbers
+    of points differ, and the space below is connected, it is no covering.'
+  items:
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/which-are-coverings
+    marks:
+      purpose: recognise-covering
+      capability: recognise
+      about:
+      - top.coverings.covering
+      - top.coverings.false-local-homeomorphism
+      needs: []
+      world: circle
+      load: 1
+      belief: A covering must have a connected space above.
+    form: choice
+    many: true
+    question: Let $e(t) = \cos 2 \pi t + i \sin 2 \pi t$. Which maps to the circle are coverings?
+    options:
+    - $t \mapsto e(t)$ on the real line
+    - $t \mapsto e(t)$ on the interval $0 < t < 3$
+    - $z \mapsto z^3$ on the circle
+    - $t \mapsto e(t)$ on all $t > 0$
+    - $(z, k) \mapsto z$, from three separate circles, $k = 1, 2, 3$
+    notes:
+    - ''
+    - Count the points over $1$ and over $-1$.
+    - ''
+    - What lies over a small arc around $1$?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Over the arc of all $e(t)$ with $a < t < b$, where $b - a < 1$, the map $z \mapsto z^3$ has three separate
+      arcs, from $e(\frac{a + k}{3})$ to $e(\frac{b + k}{3})$ for $k = 0, 1, 2$, and it maps each homeomorphically onto the
+      arc. Three separate copies are a covering too, for nothing was said about being in one piece. On $0 < t < 3$ there are
+      two points over $1$ and three over $-1$. For $t > 0$ every fibre is infinite, but over an arc around $1$ lies a piece
+      that ends at $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/both-numbers
+    marks:
+      purpose: recognise-covering
+      capability: recognise
+      about:
+      - top.coverings.sheets
+      needs: []
+      world: connected space
+      load: 1
+      belief: The number of sheets may change from place to place.
+    form: yesno
+    question: $p$ is a covering of a connected space $X$. Can there be exactly two points over one point of $X$ and exactly
+      three over another?
+    answer: false
+    explanation: The number of points in the fibre is the same near each point of $X$. On a connected space it is constant.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/squaring-the-plane
+    marks:
+      purpose: recognise-covering
+      capability: recognise
+      about:
+      - top.sheets.polynomials
+      - top.coverings.sheets
+      needs: []
+      world: plane
+      load: 1
+      belief: Every polynomial is a covering of the plane.
+    form: yesno
+    question: Is $z \mapsto z^2$, from the whole complex plane to itself, a covering?
+    answer: false
+    explanation: Over $0$ there is one point, over every other number there are two. Without the point $0$, above and below,
+      it is a covering with two sheets.
+    lean:
+      status: open
+      scope: To be written.
+- name: follow-the-path
+  title: Follow the path
+  show: 2
+  place: after the theorem on polynomials
+  note: '*For a covering, begin at the chosen point above. Cut the path into pieces that lie in evenly covered sets, and stay
+    in one sheet during each piece.* If the beginning above is fixed, the end above does not change when the path below is
+    deformed with both ends fixed. A map that is not a covering may lose the path.'
+  items:
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/end-of-lift
+    marks:
+      purpose: follow-lift
+      capability: apply
+      about:
+      - top.coverings.homotopy-lifting
+      needs: []
+      world: circle
+      load: 1
+      belief: The lift of a loop is a loop.
+    form: numbers
+    question: Let $p(t) = e(t)$ for all real $t$. A path on the circle begins at $1$ and is lifted with the beginning $5$.
+      Where does the lift end?
+    rows:
+    - the path goes three times around, counterclockwise
+    - the path is $s \mapsto e(-2s)$
+    - the path goes once around counterclockwise, and then back the same way
+    answer:
+    - '8'
+    - '3'
+    - '5'
+    explanation: The lift adds the number of turns to its beginning. Going back the same way undoes the climb.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/square-lift
+    marks:
+      purpose: follow-lift
+      capability: apply
+      about:
+      - top.coverings.homotopy-lifting
+      - top.sheets.polynomials
+      needs: []
+      world: plane without 0
+      load: 1
+      belief: A closed path has a closed lift.
+    form: numbers
+    question: Let $p(z) = z^2$, from the plane without $0$ to itself. Let $\gamma(s) = 4 e(s)$ for $0 \le s \le 1$, with $e(s)
+      = \cos 2 \pi s + i \sin 2 \pi s$.
+    rows:
+    - How many points lie over $4$?
+    - Where does the lift end that begins at $2$?
+    - The path $\gamma$ is run through twice. Where does the lift from $2$ end now?
+    answer:
+    - '2'
+    - '-2'
+    - '2'
+    explanation: The lift from $2$ is $2 e(\frac s2)$. After one round below it has made half a round above.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/bad-values
+    marks:
+      purpose: critical-values
+      capability: apply
+      about:
+      - top.sheets.polynomials
+      needs: []
+      world: polynomials
+      load: 1
+      belief: The exceptional values are the zeros of the derivative.
+    form: choice
+    many: true
+    question: Let $f(z) = z^4 - 2 z^2$. For which numbers $w$ has the equation $f(z) = w$ fewer than four different complex
+      solutions?
+    options:
+    - $w = 0$
+    - $w = -1$
+    - $w = 1$
+    - $w = -2$
+    notes:
+    - ''
+    - ''
+    - Is $1 = f(c)$ for a $c$ with $f'(c) = 0$?
+    - Is $-2 = f(c)$ for a $c$ with $f'(c) = 0$?
+    answer:
+    - 0
+    - 1
+    explanation: The derivative $4z^3 - 4z$ is zero for $z = 0, 1, -1$. The values there are $0$, $-1$ and $-1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.coverings.homotopy-lifting.ant-and-shadow/local-suffices
+    marks:
+      purpose: follow-lift
+      capability: reconstruct
+      about:
+      - top.coverings.false-local-homeomorphism
+      - top.coverings.homotopy-lifting
+      needs: []
+      world: paths
+      load: 2
+      belief: A lift that exists for every shorter time exists at the end too.
+    form: fault
+    question: A continuous map $p$ from $E$ onto $X$ looks near each point of $E$ like a homeomorphism onto an open set. Someone
+      wants to lift a path $\gamma$ from a point $e$ over $\gamma(0)$. Which is the first line that does not follow?
+    lines:
+    - Near $e$ the map $p$ can be inverted. So the lift exists for a short time.
+    - Let $\tau$ be the least upper bound of all times $s$ such that the lift exists on $[0, s]$.
+    - The lift has a value at the time $\tau$, by continuity.
+    - Near this value $p$ can be inverted. So the lift goes on beyond $\tau$, unless $\tau = 1$.
+    answer: 2
+    explanation: For each $s < \tau$ there is a lift on $[0, s]$. Even if all these lifts agree where they are both defined,
+      the points above may run off without a limit in $E$, like the ant that comes to the end of the wire.
+    lean:
+      status: open
+      scope: To be written.

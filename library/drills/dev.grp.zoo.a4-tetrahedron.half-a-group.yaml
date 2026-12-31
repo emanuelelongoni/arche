@@ -1,0 +1,226 @@
+owner: dev.grp.zoo.a4-tetrahedron.half-a-group
+piles:
+- name: corners
+  title: Corners
+  show: 2
+  place: after the theorem on the permutations
+  note: '*Which corners stay?* A turn by a third keeps one, a half turn none.'
+  items:
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/product
+    marks:
+      purpose: multiply-two-turns
+      capability: apply
+      about:
+      - grp.zoo.a4-tetrahedron
+      needs: []
+      world: corners of a tetrahedron
+      load: 2
+      belief: A half turn after a half turn about another axis is a turn by a third.
+    form: numbers
+    question: First do $(1\,2\,3)$, then $(1\,2)(3\,4)$. To which corner does each corner go?
+    rows:
+    - Corner $1$
+    - Corner $2$
+    - Corner $3$
+    - Corner $4$
+    answer:
+    - 1
+    - 4
+    - 2
+    - 3
+    explanation: $1 \to 2 \to 1$, $2 \to 3 \to 4$, $3 \to 1 \to 2$, $4 \to 4 \to 3$. The result is $(2\,4\,3)$, a turn about the axis through the corner $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/possible
+    marks:
+      purpose: recognise-turns
+      capability: recognise
+      about:
+      - grp.zoo.a4-tetrahedron
+      needs: []
+      world: permutations of four corners
+      load: 2
+      belief: Every permutation of the corners comes from a turn.
+    form: choice
+    many: true
+    question: Which permutations of the corners are made by a turn of the tetrahedron?
+    options:
+    - $(1\,4\,2)$
+    - $(1\,2\,3\,4)$
+    - $(1\,4)(2\,3)$
+    - $(3\,4)$
+    answer:
+    - 0
+    - 2
+    notes:
+    - ''
+    - A cycle of four is odd. A turn followed by a reflection makes it.
+    - ''
+    - This is a reflection.
+    explanation: The turns make exactly the even permutations.
+    lean:
+      status: open
+      scope: To be written.
+- name: squares
+  title: Squares
+  show: 2
+  place: after the hexagon
+  note: '*A half swallows every square.* Count the squares first.'
+  items:
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/decagon
+    marks:
+      purpose: squares-in-a-dihedral-group
+      capability: apply
+      about:
+      - grp.zoo.a4-has-no-subgroup-of-order-six
+      needs: []
+      world: symmetries of a regular decagon
+      load: 2
+      belief: Every reflection is a square.
+    form: numbers
+    question: A regular polygon with ten corners has $20$ symmetries.
+    rows:
+    - How many of them are squares of symmetries?
+    - How many elements has a half?
+    - How many halves are there?
+    answer:
+    - 5
+    - 10
+    - 3
+    explanation: The square of a reflection is $e$, and the squares of the ten turns are the five turns by multiples of $72°$. A half contains these five. Call them $K$. This is a normal subgroup with four cosets, namely $K$, the five other turns, and the two sorts of reflections. With one element $g$ outside $K$ a half contains all of $gK$, so it is $K$ together with one other coset. Each of the three choices is a subgroup, since $g^2$ is in $K$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/fault-squares
+    marks:
+      purpose: squares-need-a-half
+      capability: reconstruct
+      about:
+      - grp.zoo.a4-has-no-subgroup-of-order-six
+      needs: []
+      world: subgroups of index three
+      load: 3
+      belief: Every subgroup contains all squares.
+    form: fault
+    question: Somebody shows that $A_4$ has no subgroup with four elements. Where is the mistake?
+    options:
+    - Let $H$ be a subgroup with four elements and $g$ an element that is not in $H$.
+    - Then $gH$ consists of four elements outside $H$.
+    - So $g^2$ lies in $H$, since otherwise $g^2 \in gH$ and $g \in H$.
+    - Every turn by a third is a square, so $H$ has at least eight elements.
+    answer: 2
+    explanation: Outside $H$ there are now two cosets, $gH$ and another one. So $g^2$ can lie in neither $H$ nor $gH$, and for a turn by a third it does.
+    lean:
+      status: open
+      scope: To be written.
+- name: inside
+  title: Subgroups
+  show: 2
+  place: after the false claim
+  note: '*Draw the axes.* A subgroup moves the axes of its elements among themselves.'
+  items:
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/count-containing
+    marks:
+      purpose: subgroups-containing-an-element
+      capability: apply
+      about:
+      - grp.zoo.a4-subgroup-lattice
+      needs: []
+      world: subgroups of the tetrahedral group
+      load: 1
+      belief: Every element lies in as many subgroups as every other.
+    form: numbers
+    question: How many of the ten subgroups contain the given element?
+    rows:
+    - A half turn
+    - A turn by a third
+    - The identity
+    answer:
+    - 3
+    - 2
+    - 10
+    explanation: A half turn lies in its group of two, in $V$ and in the whole group. A turn by a third lies in its group of three and in the whole group.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/normal-chain
+    marks:
+      purpose: where-normality-fails
+      capability: explain
+      about:
+      - grp.zoo.false-a4-normality-is-transitive
+      needs: []
+      world: subgroups of A4
+      load: 3
+      belief: Conjugation by any element of the group acts on $V$ like an element of $V$.
+    form: choice
+    question: $H$ consists of $e$ and $(1\,2)(3\,4)$. Which elements $g$ of $A_4$ satisfy $gHg^{-1} = H$?
+    options:
+    - only the elements of $H$
+    - exactly the elements of $V$
+    - all elements of $A_4$
+    - the elements of $V$ and one turn by a third with its inverse
+    answer: 1
+    notes:
+    - $V$ is commutative. So all its elements do it.
+    - ''
+    - The turn $(1\,2\,3)$ carries $H$ to $\lbrace e, (2\,3)(1\,4) \rbrace$.
+    - These six would form a subgroup with six elements. There is none.
+    explanation: The elements with $gHg^{-1} = H$ form a subgroup that contains $V$. It is not everything, so it is $V$.
+    lean:
+      status: open
+      scope: To be written.
+- name: thirds
+  title: Left and right
+  show: 2
+  place: after the theorem on the automorphisms
+  note: '*Stand at the corner.* From there it goes one way round.'
+  items:
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/product-of-left
+    marks:
+      purpose: product-of-two-left-turns
+      capability: apply
+      about:
+      - grp.zoo.a4-elements-and-classes
+      needs: []
+      world: classes of cycles of three
+      load: 3
+      belief: A product of two left turns is a left turn or the identity.
+    form: yesno
+    question: $(1\,2\,3)$ and $(1\,4\,2)$ are of the same kind. Is their product $(1\,2\,3)(1\,4\,2)$ of the same kind, too?
+    answer: false
+    explanation: It sends $1 \to 4 \to 4$, $4 \to 2 \to 3$, $3 \to 3 \to 1$ and $2 \to 1 \to 2$. So it is $(1\,4\,3)$, the inverse of $(1\,3\,4)$. The four of the first kind are $(1\,2\,3), (1\,4\,2), (1\,3\,4), (2\,4\,3)$. In $A_4/V$ both factors go to the same element of order three, and the product goes to its square.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.zoo.a4-tetrahedron.half-a-group/which-exchange
+    marks:
+      purpose: which-maps-exchange-the-kinds
+      capability: select
+      about:
+      - grp.zoo.a4-automorphisms
+      needs: []
+      world: relabelling corners
+      load: 2
+      belief: Every new numbering of the corners exchanges left and right.
+    form: choice
+    many: true
+    question: Number the corners anew with $s$. For which $s$ does $g \mapsto sgs^{-1}$ exchange the left and the right turns?
+    options:
+    - $s = (1\,2)$
+    - $s = (1\,2\,3\,4)$
+    - $s = (1\,3)(2\,4)$
+    - $s = (2\,3\,4)$
+    answer:
+    - 0
+    - 1
+    notes:
+    - ''
+    - It is odd.
+    - This is a half turn of the solid.
+    - This is a turn of the solid.
+    explanation: The odd ones exchange the two kinds. They are the reflections and the motions that turn and reflect at once.
+    lean:
+      status: open
+      scope: To be written.

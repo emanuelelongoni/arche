@@ -47,15 +47,19 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m4
   place: '"Every good thing is an end"'
-  claim: Among the rings R (not necessarily commutative) with a marked element r, with the homomorphisms that send the mark
-    to the mark, Z[x] with the mark x is initial. For sets X and Y the set of pairs with its two projections is terminal
-    among the sets with a map to X and a map to Y, with the maps that respect these. For n >= 1 the ring Z/n is initial
-    among the rings in which n.1 = 0.
+  claim: >-
+    Among the rings R (not necessarily commutative) with a marked element r, with the homomorphisms that send the
+    mark to the mark, Z[x] with the mark x is initial. For sets X and Y the set of pairs with its two projections
+    is terminal among the sets with a map to X and a map to Y, with the maps that respect these. For n >= 1 the
+    ring Z/n satisfies n.1 = 0 and is initial among the rings in which n.1 = 0. Conversely, if there is a
+    homomorphism from Z/n to a ring R, then n.1 = 0 in R.
   lean:
     path: lean/Arche/Developments/CountingThrough/Claim4.lean
     declaration: Arche.Developments.CountingThrough.Claim4.certificate
-    scope: The whole claim. The arrow from Z[x] is the evaluation at the marked element, also for rings that are not commutative,
-      and the arrow to the set of pairs sends s to the pair of its two images.
+    scope: >-
+      The whole claim. The arrow from Z[x] is the evaluation at the marked element, also for rings that are not
+      commutative, and the arrow to the set of pairs sends s to the pair of its two images. That no weaker
+      condition will do is stated as: a homomorphism from Z/n to R forces n.1 = 0 in R.
     status: certified
     axioms:
     - propext

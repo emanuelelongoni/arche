@@ -19,7 +19,7 @@ body: |-
 
   *Proof of (c).* Unwinding the rule $a$ times gives $c(D_n) = \sum_{i=0}^{a} 2^{a-i} c(C_{2^i m})$, where the last step uses $c(D_m) = c(C_m)$ for $m$ odd. By [[grp.series.composition-series-of-cyclic-groups]], if $m$ has prime exponents $e_1, \dots, e_r$ with $e_1 + \cdots + e_r = k$, then $c(C_{2^i m}) = \frac{(i + k)!}{i!\, e_1! \cdots e_r!} = \binom{i + k}{k} c(C_m)$. For $m = 1$, $k = 0$ and the sum is $2^a + 2^{a-1} + \cdots + 1 = 2^{a+1} - 1$. For example $c(D_{12}) = c(C_3)(4 \cdot 1 + 2 \cdot 2 + 1 \cdot 3) = 11$, and $c(D_{16}) = 31$.
 
-  *What else a reader might find.* $D_n$ has exactly one composition series exactly when $n$ is odd and $C_n$ has one, that is, $n = p^a$ with $p$ odd (or $n = 1$); so $D_p$ for every odd prime $p$, and $D_9$, $D_{25}$, $D_{27}$ and every $D_{p^a}$ with $p$ odd, join $S_3 = D_3$ as non-abelian groups with a unique composition series; $D_5$ and $D_7$ are the next after $S_3$. For $n = 2^a$ every reflection subgroup is subnormal ([[x.grp.series.composition-series.17]]), and in $2^{a+1} - 1 = \sum_{i=0}^{a} 2^{a-i}$ the term $2^{a-i}$ counts the series that pass through $a - i$ dihedral subgroups, with two choices at each step, before they enter a cyclic group of order $2^i$, which has one composition series.
+  *What else a reader might find.* $D_n$ has exactly one composition series exactly when $n$ is odd and $C_n$ has one, that is, $n = p^a$ with $p$ odd (or $n = 1$); so $D_p$ for every odd prime $p$, and $D_9$, $D_{25}$, $D_{27}$ and every $D_{p^a}$ with $p$ odd, join $S_3 = D_3$ as non-abelian groups with a unique composition series; $D_5$ and $D_7$ are the next after $S_3$. For $n = 2^a$ every reflection subgroup is subnormal ([[x.grp.series.composition-series.17]]), and in $2^{a+1} - 1 = \sum_{i=0}^{a} 2^{a-i}$ the term $2^{a-i}$ counts the series whose first term inside the rotation subgroup $\langle r \rangle$ has order $2^i$. There are two ways to keep a reflection at each of the $a - i$ steps before, and then the step into the rotations and the rest of the series are determined.
 source:
   path: lessons/groups/series/06-composition-factors-in-practice.md
   first: 750
@@ -43,4 +43,4 @@ annotations:
   - '[[tech.tabulate-and-guess]]; [[tech.take-a-maximal-normal-subgroup]].'
   related_uses:
   - '[[x.grp.series.composition-series.17]] asks which reflection subgroups lie on a composition series;
-    the same recursion over maximal normal subgroups for cyclic groups is Proof B of [[grp.series.composition-series-of-cyclic-groups]].'
+    the same recursion over maximal normal subgroups for cyclic groups is the recursive proof of [[grp.series.composition-series-of-cyclic-groups]].'

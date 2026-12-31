@@ -60,7 +60,7 @@ Let $X$ be a set. A map from $X$ to $X$ can be undone exactly when it is a *bije
 The bijections of $\lbrace 1, \ldots, n \rbrace$ are called *permutations*. There are $n! = n(n-1) \cdots 1$ of them.
 :::
 
-If two elements have [the same image][^three], nobody can tell from the image where it came from. And if an element is not an image, the way back does not know where to send it. Otherwise send every element to the one it came from.
+If two elements have [the same image][^three], nobody can tell from the image where it came from. And if an element $y$ is not an image, then wherever the way back $g$ sends it, $f(g(y))$ is an image, and so it is not $y$. Otherwise send every element to the one it came from.
 
 [^three]: ![three]
   Two maps from $\lbrace 1, 2, 3 \rbrace$ to itself. The first can be undone by turning the arrows round. The second cannot.
@@ -188,7 +188,7 @@ For larger $n$ put them into the upper left corner of the identity matrix.
 
 ## The clock again
 
-On a clock $9 + 5 = 2$. In general let $n \ge 1$, and say that two integers have the same *residue* modulo $n$ if their difference is a multiple of $n$. There are $n$ residues, those of $0, 1, \ldots, n - 1$: every integer has the residue of its remainder on division by $n$. We often write $a$ also for the residue of $a$. So $25 = 1$ modulo $12$.
+On a clock $9 + 5 = 2$. In general let $n \ge 1$, and say that two integers have the same *residue* modulo $n$ if their difference is a multiple of $n$. There are $n$ residues, those of $0, 1, \ldots, n - 1$. For every integer has the residue of its remainder on division by $n$, and two different numbers from $0$ to $n - 1$ differ by less than $n$, so their residues are different. We often write $a$ also for the residue of $a$. So $25 = 1$ modulo $12$.
 
 :::atom grp.foundations.eg-residues-under-addition | Computing with residues
 Residues are added and multiplied by adding and multiplying numbers that have them. The result does not depend on the numbers chosen. With addition, the residues modulo $n$ form an abelian group with $n$ elements.

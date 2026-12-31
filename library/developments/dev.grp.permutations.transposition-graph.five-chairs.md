@@ -262,5 +262,5 @@ Look for the person who belongs on the last place. One round of three places can
 
 Now the places $3, \dots, n$ are right, and the persons on the first two places are right or have to exchange. The whole rearrangement is even, and so are the rounds. So what is still missing is even. An exchange is odd. So nothing is missing.
 
-The same fact is the last step in the proof that in [the sliding puzzle with fifteen tiles](/atom/comb.games.fifteen.proof) every even arrangement can be reached.
+The same fact is the last step in the proof that in [the sliding puzzle with fifteen tiles](/atom/comb.games.fifteen.proof) every even arrangement with the empty place in its old corner can be reached.
 :::

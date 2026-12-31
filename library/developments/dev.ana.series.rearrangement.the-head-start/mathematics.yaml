@@ -98,22 +98,21 @@
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
   place: The margin note on the plane
-  claim: >
-    Let vectors of the plane be (x_n, 0) for the terms x_n of 1 - 1/2 + 1/3 - ... and (0, 1/2^n) for n >= 1, all in one
-    sequence that takes them alternately. Its sum has a value, and the set of the values of all its orders that have one
-    is the line of all (t, 1).
+  claim: >-
+    Let vectors of the plane be (x_n, 0) for the terms x_n of 1 - 1/2 + 1/3 - ... and (0, 1/2^n) for n >= 1, all in one sequence that takes them alternately.
+    Its sum has a value, and the set of the values of all its orders that have one is the line of all (t, 1). In every order of the sequence, also in one
+    in which the sum has no value, the second coordinate of the partial sums (the height) goes to 1.
   lean:
     path: lean/Arche/Developments/TheHeadStart/Claim6.lean
     declaration: Arche.Developments.TheHeadStart.Claim6.certificate
-    scope: All parts of the claim, for the sequence that begins with (1, 0), (0, 1/2), (-1/2, 0), (0, 1/4). That the values
-      of all orders fill the point, line or plane orthogonal to the directions of absolute convergence is taken from the
-      certificate of ana.second-proofs.levy-steinitz. The general sentence of the note (one point, one line or the whole
-      plane) is not part of it.
+    scope: All parts of the claim, the height for every permutation of the steps, for the sequence that begins with (1, 0), (0, 1/2), (-1/2, 0), (0, 1/4).
+      That the values of all orders fill the point, line or plane orthogonal to the directions of absolute convergence is taken from the certificate of
+      ana.second-proofs.levy-steinitz. The general sentence of the note (one point, one line or the whole plane) is not part of it.
     status: certified
     axioms:
-    - propext
-    - Classical.choice
-    - Quot.sound
+      - propext
+      - Classical.choice
+      - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m7
   place: '''Two sums multiplied'''

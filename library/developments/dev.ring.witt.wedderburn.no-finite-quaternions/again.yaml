@@ -1,0 +1,20 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Every prime fails
+  ask: Why is there for each odd prime $p$ a quaternion $1+yi+zj$ modulo $p$ without an inverse?
+  say: The squares $y^2$ and the numbers $-1-z^2$ take $\frac{p+1}2$ values each, together more than $p$. So some value occurs in both lists. Then $1+y^2+z^2=0$,
+    and $(1+yi+zj)(1-yi-zj)=0$.
+- part: A field in the middle
+  ask: Let $D$ be a finite division ring whose centre has $q$ elements. How many elements has $D$, and how many commute with an element $x$ outside the
+    centre?
+  say: $D$ has $q^n$ elements, as a space over the centre. With $x$ commute $q^d$ elements, where $d$ divides $n$ and $1<d<n$.
+- part: Counting by classes
+  ask: Which equation of whole numbers arises from the conjugacy classes, and how is $n=4$ excluded?
+  say: $q^n-1=(q-1)+\sum\frac{q^n-1}{q^d-1}$. For $n=4$ all terms of the sum are $q^2+1$, which also divides $q^4-1$. So it would divide $q-1$, but it is
+    larger.
+- part: The factor that nobody else has
+  ask: What is $\Phi_n$, and why does the whole number $\Phi_n(q)$ divide $\frac{q^n-1}{q^d-1}$ for each divisor $d<n$ of $n$?
+  say: The product of $X-\zeta$ over the complex numbers $\zeta$ of order $n$. It has whole coefficients. $X^n-1$ is the product of all $\Phi_e$ with $e$
+    dividing $n$, and $X^d-1$ contains only those with $e$ dividing $d$.
+- part: Too large to divide
+  ask: Why can $\Phi_n(q)$ not divide $q-1$ if $n,q\ge2$?
+  say: $|\Phi_n(q)|$ is a product of distances from $q$ to points of the unit circle other than $1$. There is at least one factor, for $e^{2\pi i/n}$ has the order $n$, and each factor is larger than $q-1\ge1$.

@@ -1,0 +1,131 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: town
+  place: A map on the ground
+  claim: Let X be a complete non-empty bounded metric space and T a contraction of X with fixed point p. Then the sets T^n(X),
+    n = 0, 1, 2, …, are nested, and p is the only point in all of them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.town
+    scope: The whole claim. It is also proved that a fixed point exists. A contraction is a map with d(Tx, Ty) ≤ q d(x,
+      y) for some fixed q < 1, and T^n(X) is the set of the places after n steps, from n = 0.
+- id: table
+  place: the table
+  claim: (1) x ↦ (x + 2/x)/2 maps [1, 2] to itself, is a contraction there with factor 1/2 and leaves exactly √2 in place.
+    (2) f ↦ 1 + ∫₀ᵗ f on the continuous functions on [0, 1/2] with the largest gap as distance is a contraction with factor
+    1/2, and e^t is its only fixed point. (3) If the absolute values in each row of a real n × n matrix B add up to at most
+    q < 1, then x ↦ Bx + b is a contraction with factor q for the largest coordinate difference, and exactly one x has x
+    = Bx + b. (4) Let P be a non-negative n × n matrix, n ≥ 1, whose columns add up to 1. Then T(v) = 0.85 P v + 0.15 (1/n,
+    …, 1/n) maps the non-negative vectors with sum 1 to themselves, is a contraction with factor 0.85 for the sum of the
+    absolute differences, and has exactly one fixed point among them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.table
+    scope: 'The whole claim, for the numbers, the functions, the lists and the web pages. The distance of functions is proved
+      to be the largest gap, and that of lists the largest coordinate difference; the line about lists holds for n = 0 too.
+      That the line about web pages fits a real network of pages is not part of it: P is any non-negative matrix whose columns
+      add up to 1.'
+- id: cosine
+  place: The move it allows
+  claim: cos maps [0, 1] to itself, sin 1 < 0.85, |cos x − cos y| ≤ 0.85 |x − y| on [0, 1], and exactly one x in [0, 1]
+    has cos x = x. |cos 0.7391 − 0.7391| < 0.00003, and this x is within 0.0002 of 0.7391.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.cosine
+    scope: The whole claim, with the angle in radians. The bounds for sin 1 and cos 0.7391 are proved from the first terms
+      of the series.
+- id: hardly-move
+  place: Two proofs
+  claim: Let T satisfy d(Tx, Ty) ≤ q d(x, y) with 0 ≤ q < 1 on a metric space. If d(x, Tx) ≤ ε and d(y, Ty) ≤ ε, then d(x,
+    y) ≤ 2ε/(1 − q). T^n x moves by at most q^n d(x, Tx). If p is a fixed point, then d(y, p) ≤ d(y, Ty)/(1 − q) for every
+    y.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.hardly_move
+    scope: The whole claim, for every metric space, complete or not.
+- id: least
+  place: The one that moves least
+  claim: 'Let X be a non-empty compact metric space and T : X → X with d(Tx, Ty) < d(x, y) for x ≠ y. Then d(x, Tx) has
+    a smallest value at some p, and every such p has Tp = p. There is exactly one fixed point.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.least
+    scope: The whole claim, for every non-empty compact metric space.
+- id: smallest
+  place: Two proofs, those who hardly move
+  claim: Let T satisfy d(Tx, Ty) ≤ q d(x, y) with 0 ≤ q < 1 on a non-empty metric space. Then d(Tx, TTx) ≤ q d(x, Tx), the
+    greatest lower bound of all d(x, Tx) is 0, d(x, y) ≤ (d(x, Tx) + d(y, Ty))/(1 − q) for all x and y, and d(p, Tp) ≤ 2
+    d(p, x) + d(x, Tx) for all p and x. If the space is complete and d(x_k, T x_k) ≤ 1/k for k ≥ 1, the points x_k converge
+    to a point p with Tp = p.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.smallest
+    scope: The whole claim. Everything but the last part holds in every non-empty metric space, complete or not. That the
+      points x_k converge is proved by comparing them with the fixed point that the walk finds, not by showing first that
+      they crowd together.
+- id: compact-walk
+  place: the table of changed problems
+  claim: 'Let X be a non-empty compact metric space and T : X → X with d(Tx, Ty) < d(x, y) for x ≠ y. Then there is a point
+    p with Tp = p such that T^n x converges to p for every x. On R the map x ↦ √(1 + x²) brings any two different points
+    closer, the walk from 0 is unbounded, and |x − Tx| has no smallest value.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.compact_walk
+    scope: The whole claim, for every non-empty compact metric space. The walk from 0 under x ↦ √(1 + x²) is unbounded because
+      its n-th place is √n.
+- id: seen
+  place: the table of changed problems
+  claim: Let T satisfy d(Tx, Ty) ≤ q d(x, y) with 0 ≤ q < 1 on a metric space and Tp = p. If d(z, Ty) ≤ η and d(y, z) ≤
+    ε, then d(y, p) ≤ (ε + η)/(1 − q).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.seen
+    scope: The whole claim, for every metric space, complete or not.
+- id: changes
+  place: the table of changed problems
+  claim: There are a contraction T of R with q < 1, a number η > 0 and a sequence with |y_{n+1} − T y_n| ≤ η for all n that
+    does not converge. The map x ↦ √(1 + x²) of R satisfies |Tx − Ty| < |x − y| for x ≠ y and Tx > x for all x, so it has
+    no fixed point.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.changes
+    scope: The whole claim. The first part is proved with T x = x/2, η = 3/2 and the sequence 1, −1, 1, −1, …
+- id: words
+  place: No word can be spared
+  claim: x ↦ x/2 maps the numbers with 0 < x ≤ 1 to themselves, halves distances and has no fixed point there. x ↦ x/2 has
+    no fixed point among the numbers with 1 ≤ x ≤ 2, and for each of these x/2 or x/4 lies outside.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.words
+    scope: The whole claim. Of x/2 and x/4 it is always x/4 that lies outside the numbers from 1 to 2.
+- id: neighbours
+  place: Its neighbours
+  claim: There are a complete non-empty metric space and a map T that is not continuous for which T∘T is a contraction.
+    There is a continuous map of [0, 1] to itself with more than one fixed point, and one with exactly one fixed point p
+    for which the sequence T^n x converges for no x ≠ p.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.neighbours
+    scope: The whole claim. The map that is not continuous sends 1 to 2 and every other real number to 0. The two maps of
+      [0, 1] are the identity and x ↦ 1 − x.
+- id: problems
+  place: Problems
+  claim: (1) If T is a contraction of a complete non-empty metric space with fixed point p and S any map of X to itself
+    with S∘T = T∘S, then S(p) = p. (2) If d(Tx, Ty) ≤ q d(x, y) with 0 ≤ q < 1, Tp = p and d(y_{n+1}, T y_n) ≤ η for all
+    n, then d(y_n, p) ≤ q^n d(y_0, p) + η/(1 − q).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
+    declaration: Arche.Drills.Claims.FixedPointOfAContraction.problems
+    scope: The whole claim. In part (1) nothing is assumed of S but that it may be exchanged with T. Part (2) holds in every
+      metric space, complete or not.

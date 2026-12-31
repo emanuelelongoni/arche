@@ -1,3 +1,9 @@
+import Arche.Lessons.Descriptions
+import Arche.Lessons.Index.Sol5Sylow
+import Arche.Lessons.Index.Claims3082
+import Arche.Lessons.Index.ClaimsAnalysis
+import Arche.Lessons.Index.ClaimsPid
+import Arche.Lessons.Index.RingInq
 import Arche.Lessons.Abelian.ProductOfAllElements
 import Arche.Lessons.Actions.DoubleCosetCount
 import Arche.Lessons.Actions.FixedPoints
@@ -1852,6 +1858,7 @@ import Arche.Lessons.Index.C21
 import Arche.Lessons.Index.C22
 import Arche.Lessons.Index.C23
 import Arche.Lessons.Index.C24
+import Arche.Lessons.Index.DigitPairs
 import Arche.Lessons.Index.F01
 import Arche.Lessons.Index.F02
 import Arche.Lessons.Index.F03
@@ -2323,7 +2330,6 @@ import Arche.Lessons.Index.Next_n14
 import Arche.Lessons.Index.Next_c4
 import Arche.Lessons.Index.Next_cx
 import Arche.Lessons.Index.Illuminating
-import Arche.Lessons.Descriptions
 import Arche.Lessons.Index.Cert_3
 import Arche.Lessons.Index.CatalogueSmallGroups
 import Arche.Lessons.Index.SecondLane
@@ -2336,11 +2342,6 @@ import Arche.Lessons.Index.Sol2
 import Arche.Lessons.Index.Sol3
 import Arche.Lessons.Index.Sol4
 import Arche.Lessons.Index.Sol5
-import Arche.Lessons.Index.Sol5Sylow
 import Arche.Lessons.Index.Sol6
 import Arche.Lessons.Index.Sol7
 import Arche.Lessons.Index.Sol8
-import Arche.Lessons.Index.Claims3082
-import Arche.Lessons.Index.ClaimsAnalysis
-import Arche.Lessons.Index.ClaimsPid
-import Arche.Lessons.Index.RingInq

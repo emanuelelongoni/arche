@@ -1,0 +1,171 @@
+owner: dev.fld.between.one-square-root.three-corners
+piles:
+- name: degree
+  title: Which multiplications keep the set?
+  show: 2
+  place: after the tool
+  note: '*Multiply the set of the exponents by all units and count the different sets.* For a prime number of corners this is the degree of the sum.'
+  items:
+  - id: dev.fld.between.one-square-root.three-corners/degree-of-sums
+    marks:
+      purpose: degree-of-corner-sum
+      capability: apply
+      about:
+      - fld.galois.cyclotomic
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: A sum of k corners has the degree (p-1)/k.
+    form: numbers
+    question: Let $\zeta=e^{2\pi i/13}$. Find the degree over $\mathbb{Q}$ of each sum.
+    rows:
+    - $\zeta+\zeta^{12}$
+    - $\zeta+\zeta^3+\zeta^9$
+    - $\zeta+\zeta^2+\zeta^3$
+    - $\zeta+\zeta^5+\zeta^8+\zeta^{12}$
+    answer:
+    - 6
+    - 4
+    - 12
+    - 3
+    explanation: $\{1,12\}$, $\{1,3,9\}$ and $\{1,5,8,12\}$ are subgroups of the units, so the numbers of images are $12$ divided by $2$, $3$ and $4$. The set $\{1,2,3\}$
+      is kept only by $1$.
+    lean:
+      status: open
+  - id: dev.fld.between.one-square-root.three-corners/turning-is-not
+    marks:
+      purpose: which-maps-are-automorphisms
+      capability: recognise
+      about:
+      - fld.galois.cyclotomic
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: Rotations of a polygon are automorphisms of its field.
+    form: choice
+    question: Which map of the corners of the pentagon comes from an automorphism of $\mathbb{Q}(\zeta)$?
+    options:
+    - corner $k$ goes to corner $k+1$
+    - corner $k$ goes to corner $2k$
+    - corners $1$ and $2$ change places, and the others stay
+    - corner $k$ goes to corner $1-k$
+    notes:
+    - The corner $0$ is the number $1$ and has to stay.
+    - ''
+    - The product of corners $1$ and $1$ is corner $2$.
+    - The corner $0$ would go to $1$.
+    answer: 1
+    explanation: An automorphism respects products, and the product of corners $a$ and $b$ is the corner $a+b$. So corner $k$ goes to corner $ak$ for a fixed unit
+      $a$.
+    lean:
+      status: open
+  - id: dev.fld.between.one-square-root.three-corners/composite-care
+    marks:
+      purpose: independence-needs-prime
+      capability: explain
+      about:
+      - fld.galois.cyclotomic
+      needs: []
+      world: regular polygons
+      load: 3
+      belief: Different sets of corners always have different sums.
+    form: fault
+    question: Let $\zeta=e^{2\pi i/8}$ and $S=\{1,5\}$. Which line contains the mistake?
+    lines:
+    - Multiplying $S$ by $1,3,5,7$ modulo $8$ gives the sets $\{1,5\}$ and $\{3,7\}$.
+    - These are two different sets.
+    - So $\zeta+\zeta^5$ has two different images.
+    answer: 2
+    explanation: Both sums are $0$, since $\zeta^5=-\zeta$ and $\zeta^7=-\zeta^3$. For the octagon the numbers $\zeta,\zeta^3,\zeta^5,\zeta^7$ are not linearly independent.
+      For a prime number of corners different sets with fewer than all corners do have different sums, and this is where the habit comes from.
+    lean:
+      status: open
+- name: hidden
+  title: Hidden square roots
+  show: 2
+  place: after the octagon
+  note: '*Fields of degree $2$ over $\mathbb{Q}$ belong to subgroups of index $2$.* For an odd prime number of corners there is one. For others, count.'
+  items:
+  - id: dev.fld.between.one-square-root.three-corners/which-root
+    marks:
+      purpose: sign-by-remainder
+      capability: apply
+      about:
+      - fld.between.one-square-root
+      needs: []
+      world: regular polygons
+      load: 1
+      belief: The polygon with p corners hides the square root of p.
+    form: choice
+    many: true
+    question: Which of these numbers lie in the field $\mathbb{Q}(e^{2\pi i/p})$ for the prime number $p$ given?
+    options:
+    - $\sqrt{11}$ for $p=11$
+    - $\sqrt{13}$ for $p=13$
+    - $\sqrt{-3}$ for $p=3$
+    - $\sqrt{-17}$ for $p=17$
+    - $3+\sqrt{-19}$ for $p=19$
+    notes:
+    - $11$ leaves the remainder $3$ modulo $4$.
+    - ''
+    - ''
+    - $17$ leaves the remainder $1$.
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: One has $\sqrt p$ for the remainder $1$ and $\sqrt{-p}$ for the remainder $3$. If both were there, $i$ would be there as well, and there would be
+      more than one field of degree $2$.
+    lean:
+      status: open
+  - id: dev.fld.between.one-square-root.three-corners/count-quadratic
+    marks:
+      purpose: count-quadratic-fields
+      capability: apply
+      about:
+      - fld.galois.correspondence
+      needs: []
+      world: units modulo n
+      load: 3
+      belief: There is always exactly one quadratic field.
+    form: numbers
+    question: How many fields of degree $2$ over $\mathbb{Q}$ does the field of the regular polygon with $n$ corners contain?
+    rows:
+    - $n=9$
+    - $n=15$
+    - $n=24$
+    answer:
+    - 1
+    - 3
+    - 7
+    explanation: 'Each subgroup $H$ of index $2$ is the kernel of exactly one homomorphism to $\{1,-1\}$: the one with the value $1$ on $H$ and $-1$ outside $H$. Conversely, the kernel of each homomorphism to $\{1,-1\}$ that is not constant has the index $2$. So one counts these homomorphisms. In the three groups below each generator has an even order, so one can choose its sign freely, but not $+$ for all. Modulo $9$ the units are the powers of $2$, of order $6$: $2-1=1$. Modulo $15$ each unit is $\pm2^k$ in exactly one way with $0\le k<4$, and $2$ has the order $4$: $4-1=3$.
+      Modulo $24$ the eight units are the products of some of the numbers $5$, $7$ and $13$, and each has the square $1$: $8-1=7$.'
+    lean:
+      status: open
+  - id: dev.fld.between.one-square-root.three-corners/smallest-polygon
+    marks:
+      purpose: find-polygon
+      capability: apply
+      about:
+      - fld.between.one-square-root
+      needs: []
+      world: square roots of integers
+      load: 2
+      belief: The square root of n lies in the polygon with n corners.
+    form: choice
+    question: In the field of which of these polygons does $\sqrt3$ lie?
+    options:
+    - $3$ corners
+    - $6$ corners
+    - $8$ corners
+    - $12$ corners
+    notes:
+    - There lies $\sqrt{-3}$.
+    - The field is the same as for $3$ corners.
+    - There lie $\sqrt2$, $\sqrt{-2}$ and $i$.
+    - ''
+    answer: 3
+    explanation: $\sqrt{-3}$ lies in the field for $3$ corners and $i$ in that for $4$. Their quotient is $\pm\sqrt3$. Indeed $2\cos30°=\sqrt3$.
+    lean:
+      status: open

@@ -1,0 +1,128 @@
+owner: alg.universal.birkhoff
+piles:
+- name: ways
+  title: Which way leads out?
+  show: 2
+  note: '*Try all three.* Parts lose what should exist, images lose rules with "if", products lose "or" and "finite".'
+  items:
+  - id: alg.universal.birkhoff/way-out
+    marks:
+      purpose: find-a-closure-that-fails
+      capability: apply
+      about:
+      - alg.universal.birkhoff
+      needs: []
+      world: groups
+      load: 2
+      belief: Whoever leaves the class in one way leaves it in all three.
+    form: choice
+    many: true
+    question: A commutative group is called *cyclic* if one element generates it. Which constructions lead out of the class
+      of the cyclic groups?
+    options:
+    - parts
+    - images
+    - products
+    notes:
+    - Parts of cyclic groups are cyclic.
+    - The image of the generator generates.
+    - ''
+    answer:
+    - 2
+    explanation: Parts and images of cyclic groups are cyclic. $\mathbb{Z}/2 \times \mathbb{Z}/2$ is not.
+    lean:
+      scope: To be written.
+      status: open
+  - id: alg.universal.birkhoff/no-zero-divisors
+    marks:
+      purpose: find-a-closure-that-fails
+      capability: apply
+      about:
+      - alg.universal.birkhoff
+      needs: []
+      world: commutative rings
+      load: 2
+      belief: A rule with "if" survives in every construction.
+    form: choice
+    many: true
+    question: The commutative rings in which $ab = 0$ only if $a = 0$ or $b = 0$. Which constructions lead out of this class?
+    options:
+    - parts
+    - images
+    - products
+    notes:
+    - The rule speaks only of elements that are there.
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: A part of such a ring is one. $\mathbb{Z}$ has the image $\mathbb{Z}/6$, where $2 \cdot 3 = 0$, and in $\mathbb{Z}
+      \times \mathbb{Z}$ we have $(1, 0)(0, 1) = 0$.
+    lean:
+      scope: To be written.
+      status: open
+- name: use
+  title: What does the theorem give?
+  show: 2
+  note: '*Closed under all three* means: there are laws.'
+  items:
+  - id: alg.universal.birkhoff/are-there-laws
+    marks:
+      purpose: use-birkhoff-to-get-laws
+      capability: select
+      about:
+      - alg.universal.birkhoff
+      needs: []
+      world: groups
+      load: 2
+      belief: One must find the laws to know that they exist.
+    form: choice
+    many: true
+    question: Which classes of groups are described by laws?
+    options:
+    - the commutative ones
+    - those whose derived subgroup is commutative
+    - the simple ones and those with one element
+    - those in which each element has finite order
+    notes:
+    - ''
+    - ''
+    - A finite group lies in some $A_n$.
+    - Take the product of all $\mathbb{Z}/n$.
+    answer:
+    - 0
+    - 1
+    explanation: 'The first two are given by $xy = yx$ and by the law that says that all commutators commute with each other.
+      The last is closed under parts and images, but not under infinite products of groups whose exponents grow. The third
+      loses its members by parts: every finite group is a part of a finite simple one.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: alg.universal.birkhoff/image-of-part
+    marks:
+      purpose: why-three-steps
+      capability: explain
+      about:
+      - alg.universal.birkhoff
+      needs: []
+      world: any algebras
+      load: 3
+      belief: Every algebra with the laws of $A$ is a part of a product of copies of $A$.
+    form: choice
+    question: $B$ satisfies all laws of $A$. How can $B$ be built from $A$?
+    options:
+    - As an image of a part of a product of copies of $A$.
+    - As a part of a product of copies of $A$.
+    - As a product of parts of $A$.
+    notes:
+    - ''
+    - Take $A = \mathbb{Z}$ and $B = \mathbb{Z}/2$.
+    - Take $A = \mathbb{Z}$ and $B = \mathbb{Z}/2$.
+    answer: 0
+    explanation: The free algebra lies in a product, and $B$ is an image of it. For $A = \mathbb{Z}$ with addition the group
+      $\mathbb{Z}/2$ satisfies all laws, but it lies in no product of copies of $\mathbb{Z}$, since there only $0$ has finite
+      order.
+    lean:
+      scope: To be written.
+      status: open

@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A fourth line
+  ask: An invertible matrix keeps the three axes of space. Which fourth line, kept as well, shows that it is a multiple of the identity? And why not every
+    fourth line?
+  say: 'A line through a vector with no coordinate equal to zero. It compares all three factors, and they must be equal. A line in the plane of two axes
+    compares only two of them: $\operatorname{diag}(1, 1, 2)$ keeps the axes and the line through $e_1 + e_2$. In $n \ge 2$ dimensions $n + 1$ lines
+    are enough if every $n$ of them span the space.'
+- part: Every line, and hardly any
+  ask: How can one single out one line through $0$ with the help of a matrix?
+  say: 'There is an invertible matrix that leaves exactly the vectors of this line where they are: complete a vector $v_1 \ne 0$ of the line to a basis, keep
+    $v_1$, and send $v_i$ to $v_i + v_{i-1}$ for $i \ge 2$.'
+- part: Who commutes with everybody?
+  ask: Why must an invertible matrix that commutes with all invertible matrices keep every line?
+  say: What commutes with a matrix $s$ maps the vectors fixed by $s$ to vectors fixed by $s$. For every line there is an invertible $s$ that fixes exactly
+    the vectors of this line. So the line goes into itself, and as the matrix is invertible, onto itself. A matrix that keeps every line is a multiple of the identity.
+- part: What the window does not show
+  ask: What is lost if an invertible matrix is known only from how it moves the lines through $0$?
+  say: Exactly a common factor. $g$ and $cg$ move the lines alike for every $c \ne 0$, and if two invertible matrices move all lines alike, one is a multiple
+    of the other. In particular the determinant is known only up to a factor $c^n$.

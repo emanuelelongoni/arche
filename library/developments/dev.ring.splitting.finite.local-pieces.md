@@ -5,7 +5,7 @@ status: draft
 commission: finite-rings in docs/proposals/levels/designs/split-ring.yaml
 purpose: >-
   For a reader who knows how a central idempotent splits a ring: how to find the last pieces of a finite commutative
-  ring, why every element of such a piece is a unit or nilpotent, why there is only one way to come to the end, and
+  ring, why every element of such a piece is a unit or nilpotent, why every way of splitting comes to the same end, and
   what can happen in an infinite ring.
 assumes:
   - {atom: ring.split.product, capability: apply}
@@ -117,7 +117,7 @@ In the step from (b) to (c). We used that the powers of an element repeat. In th
 Let $R$ be a finite commutative ring. Then $R$ is a direct sum of finitely many ideals, each of which is a local ring. So it is isomorphic to a product of finitely many finite local rings. If $R$ is the zero ring, there are no pieces, and only then.
 :::
 
-We split until no piece has an idempotent besides its zero and its identity. By the step from (b) to (a), each piece is then local.
+The zero ring is the sum of no pieces. If $R$ is not the zero ring, we split until no piece has an idempotent besides its zero and its identity. No piece is the zero ring, so by the step from (b) to (a) each piece is then local.
 
 How many pieces are there? In a product of local rings a list is idempotent exactly when each of its entries is, and in a local ring only $0$ and $1$ are. So the idempotents are the lists of zeros and ones.
 

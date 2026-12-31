@@ -2,7 +2,7 @@
 - id: leaf
   title: A leaf of your own
   question: |-
-    A machine with a few maps, each of which brings all points closer by one factor, draws exactly one picture. Turn this round. Choose a picture, and find a machine *with few maps* that draws it, or nearly.
+    A machine with one or more maps of the plane, each of which brings all points closer by one factor, draws exactly one picture. (A picture is a bounded closed set of points, not empty.) Turn this round. Choose a picture, and find a machine *with few maps* that draws it, or nearly.
 
     1. Begin with pictures that you can describe: a full square, a line segment, what is left of a segment if one takes out the middle third, and then the middle third of each piece, and so on for ever. Find two machines for the same picture that are really different. (What should that mean? It is not enough to let a machine do two rounds at once.) How would you decide whether two machines draw the same picture?
     2. Take a real leaf, or its photograph. Cover it with smaller copies of itself, which may be turned, slanted and squeezed. Write down the numbers. Let a program draw the picture of your machine.
@@ -21,7 +21,7 @@
   question: |-
     A definition may not use the word that it defines. Yet every programmer writes $f(n) = n \cdot f(n - 1)$, and nobody complains. When does an equation in which $f$ stands on both sides define a function?
 
-    Let the points be all functions $f$ from $\lbrace 1, 2, 3, \dots \rbrace$ to the whole numbers. If two of them differ, let their distance be $2^{-k}$, where $k$ is the first place at which they differ.
+    Let the points be all functions $f$ from $\lbrace 1, 2, 3, \dots \rbrace$ to the whole numbers $0, 1, 2, \dots$ If two of them differ, let their distance be $2^{-k}$, where $k$ is the first place at which they differ. If they are equal, let it be $0$.
 
     1. Show that this is a distance, and that the space is complete.
     2. Here are five equations. For each, look at the right side as a step. Is it a contraction? How many solutions has the equation?
@@ -35,7 +35,7 @@
     5. Look for definitions of this kind that are not about numbers: a grammar, a law that says how it may be changed, a dictionary. Choose one, and say what the points are, what near means, and whether it defines anything.
   good:
     - "For an equation that is no contraction there are two functions whose distance does not shrink."
-    - "No solution, one and several are kept apart, and each is proved."
+    - "No solution, one and several are kept apart, and each is proved. For the fifth equation the answer names its condition."
     - "The rule in the third part is tested on all five equations."
     - "The last part finds a place where the comparison breaks down."
   note: |-
@@ -48,8 +48,8 @@
     A computer rounds. Instead of $T(x)$ it takes a point whose distance from $T(x)$ is at most $\varepsilon$, and in the next step it goes on from there.
 
     1. Let $T$ be a contraction with the factor $q$ and the fixed point $p$. How far from $p$ is the walk in the long run? Give a bound, and an example that shows that no smaller bound serves for all contractions with this $q$.
-    2. Do the same for whole numbers and a distance in which a number is small if a prime $\ell$ divides it many times. Suppose that $T$ leaves a number $p$ alone, and let every mistake be divisible by $\ell^k$. What is different, and why?
-    3. Close to a zero at which the slope is not $0$, Newton's walk squares its error, up to a factor. What does one mistake do to it, and what do mistakes in each step do?
+    2. Do the same for whole numbers and a distance in which a number is small if a prime $\ell$ divides it many times. Let $T$ be a contraction for this distance that leaves a number $p$ alone, and let every mistake be divisible by $\ell^k$. What is different, and why?
+    3. Let $f$ have a continuous second derivative. Close to a zero at which its slope is not $0$, the error of Newton's walk after a step is at most a constant times the square of the error before. What does one mistake do to it, and what do mistakes in each step do?
     4. Let the film of a law of change be calculated in small steps of time. Each step makes a small mistake. Compare what you get with the first part. When do old mistakes die out, and when do they grow? Try $x' = -x$ and $x' = x$.
     5. Make one of the walks of this inquiry by hand, and put a mistake into it on purpose. Does it repair itself? Write one page for somebody who must decide how many digits a computer should carry.
   good:

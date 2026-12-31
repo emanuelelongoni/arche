@@ -55,13 +55,17 @@
   claim: >-
     In every monoid (and in particular for maps of a set to itself under composition) g^(m+n) = g^m g^n and so g^m g^n = g^n g^m, by brackets and the neutral element
     only; g g^n = g^n g is proved directly by induction, without commutativity of the sum. There are maps a, b of a set to itself with a b != b a. The natural number
-    m + n is the value at 0 of s^m after s^n, where s is the successor map and s^m its m-fold repetition; and the map x -> x + n is the n-fold repetition of s.
+    m + n is the value at 0 of s^n after s^m, and so also of s^m after s^n, where s is the successor map and s^m its m-fold repetition; and the map x -> x + n is the n-fold repetition of s.
   lean:
     path: lean/Arche/Developments/SameStep/Claim4.lean
     declaration: Arche.Developments.SameStep.Claim4.certificate
-    scope: 'All parts of the claim, for Lean''s natural numbers as exponents. That the sum is a repetition of the step is proved also on every system with the three
-      postulates. "By brackets only" is made precise: for exponents from 1 on the law holds wherever brackets may be moved; for the exponent 0 the proof also uses
-      that g^0 is neutral.'
+    scope: >-
+      All parts of the claim, for Lean's natural numbers as exponents. That the sum is a repetition of the step
+      is proved also on every system with the three postulates. "By brackets only" is made precise: for
+      exponents from 1 on the law holds wherever brackets may be moved; for the exponent 0 the proof also uses
+      that g^0 is neutral. The exchange of repetitions is proved by induction alone, and the commutativity of
+      the sum is derived from it. The order of the proof is seen in the lemmas of the file, not in the
+      statement.
     status: certified
     axioms:
     - propext

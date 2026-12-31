@@ -1,0 +1,227 @@
+owner: dev.top.finite.plane-colouring.seven-points
+piles:
+- name: wishes
+  title: Attempts and wishes
+  show: 2
+  place: after the remark on numbers larger than n
+  note: '*Two checks.* How many possibilities are there at one place? There must be finitely many, or a compact space of them.
+    And how many places does one wish look at? If there are finitely many possibilities at each place, and every set of them
+    is open, a wish on finitely many places is closed. In other compact spaces one has to check this.'
+  items:
+  - id: dev.top.finite.plane-colouring.seven-points/closed-wishes
+    marks:
+      purpose: recognise-closed-wish
+      capability: recognise
+      about:
+      - top.tube.fip
+      needs: []
+      world: lists of zeros and ones
+      load: 2
+      belief: Every condition on a list is a closed set.
+    form: choice
+    many: true
+    question: An attempt is an endless list $x_1, x_2, x_3, \dots$ of zeros and ones. Which wishes are closed sets of attempts?
+    options:
+    - $x_5 \ne x_7$
+    - no two ones stand next to each other
+    - at least one $1$ occurs
+    - among any ten neighbours there are at least three ones
+    - only finitely many ones occur
+    notes:
+    - ''
+    - ''
+    - How does one see that a list has no $1$? Is the list of zeros a limit of lists with a $1$?
+    - ''
+    - Can the list $1, 1, 1, \dots$ be a limit of such lists?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The first looks at two places. The second and the fourth are infinitely many wishes together, each of which
+      looks at finitely many places, and intersections of closed sets are closed. The list of zeros is a limit of lists with
+      a single $1$ far away. And every list is a limit of lists that end with zeros.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/finite-not-continue
+    marks:
+      purpose: early-choices
+      capability: recognise
+      about:
+      - logic.models.colouring
+      needs: []
+      world: graphs
+      load: 1
+      belief: What is right at the beginning remains right.
+    form: yesno
+    question: A graph with infinitely many points can be coloured with three colours. Somebody has coloured ten of its points
+      correctly with these three colours. Can the other points always be coloured with the same three colours, so that the
+      whole is coloured correctly?
+    answer: false
+    explanation: 'The ten points may be coloured in a way that leaves no colour for some other point: three of them, all joined
+      to that point, may have three different colours. The theorem promises some colouring, and not one that continues a given
+      one.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/few-colours
+    marks:
+      purpose: count-colours
+      capability: apply
+      about:
+      - logic.models.colouring
+      needs: []
+      world: graphs
+      load: 1
+      belief: An infinite graph needs many colours.
+    form: numbers
+    question: What is the smallest number of colours with which one can colour the graph?
+    rows:
+    - the integers, where $m$ and $n$ are joined if they differ by exactly $1$
+    - the integers, where $m$ and $n$ are joined if they differ by $1$ or $2$
+    - the points of the line, where $x$ and $y$ are joined if $|x - y| = 1$
+    answer:
+    - '2'
+    - '3'
+    - '2'
+    explanation: In the first and the third $0$ and $1$ are joined, so one colour is not enough. Odd and even is enough for
+      the first. In the second $0, 1, 2$ are joined with each other, and the remainders after division by $3$ do it. On the
+      line paint $x$ according to whether the greatest integer that is not greater than $x$ is even or odd. For $x + 1$ this
+      integer is larger by $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/bigger-and-bigger
+    marks:
+      purpose: finite-possibilities
+      capability: reconstruct
+      about:
+      - logic.models.colouring
+      needs: []
+      world: graphs
+      load: 2
+      belief: Tychonoff's theorem holds for all factors.
+    form: fault
+    question: 'Someone proves: if every finite part of a graph can be coloured with the colours $1, 2, 3, \dots$, then the
+      whole graph can. Which is the first line that is wrong?'
+    lines:
+    - An attempt gives each point some colour $1, 2, 3, \dots$ The attempts form a product.
+    - The wish that two joined points have different colours is closed.
+    - Any finitely many wishes can be granted, by assumption.
+    - The product is compact by Tychonoff's theorem, so all wishes can be granted.
+    answer: 3
+    explanation: 'The factors are infinite sets in which every subset is open, and these are not compact. The statement itself
+      is false: a graph with uncountably many points, any two of them joined, cannot be coloured with countably many colours,
+      and each finite part can.'
+    lean:
+      status: open
+      scope: To be written.
+- name: finite-reasons
+  title: Finite reasons
+  show: 2
+  place: after the note on König's lemma
+  note: '*Backwards.* If the whole is impossible, some finite part is. We know this if each place has finitely many possibilities
+    and each wish looks at finitely many places. With infinitely many possibilities at some place it may fail. So look for
+    such a place.'
+  items:
+  - id: dev.top.finite.plane-colouring.seven-points/which-companies
+    marks:
+      purpose: find-finite-obstruction
+      capability: apply
+      about:
+      - comb.order.hall-infinite
+      needs: []
+      world: lists
+      load: 2
+      belief: For infinitely many persons infinitely many candidates are enough.
+    form: choice
+    many: true
+    question: In which companies can everybody get a different candidate from the own list?
+    options:
+    - Person $n$ has the list $n, n + 1$, for $n = 1, 2, 3, \dots$
+    - Person $1$ has the list $1$. Person $n$ has the list $n - 1, n$, for $n = 2, 3, \dots$ And one more person has the list
+      $1, 2$.
+    - Person $n$ has the list $1, 2, \dots, n$, for $n = 1, 2, 3, \dots$
+    - Persons $1, 2, 3, \dots$ have the list $1, \dots, 10$.
+    notes:
+    - ''
+    - What is left for the last person, if person $1$ takes $1$ and so on?
+    - ''
+    - How many candidates have eleven of them together?
+    answer:
+    - 0
+    - 2
+    explanation: In the first and the third person $n$ takes $n$. In the second the persons $1$ and $2$ and the last one have
+      only the candidates $1$ and $2$ together. In the fourth eleven persons have ten candidates. Each time finitely many
+      persons show that it is impossible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/bound-on-size
+    marks:
+      purpose: find-finite-obstruction
+      capability: explain
+      about:
+      - logic.models.colouring
+      - top.finite.eg-plane-colouring
+      needs: []
+      world: plane
+      load: 1
+      belief: A proof that something finite exists gives a way to find it.
+    form: yesno
+    question: The plane cannot be coloured with three colours, and seven points show it. Suppose that $k$ colours are too
+      few for the plane. Does the theorem on finite parts tell how many points one needs to see it?
+    answer: false
+    explanation: It says that some finite set exists. The proof is by contradiction, in a product of uncountably many factors,
+      and it gives no number.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/moves-of-spindle
+    marks:
+      purpose: seven-points
+      capability: recognise
+      about:
+      - top.finite.eg-plane-colouring
+      needs: []
+      world: plane
+      load: 1
+      belief: Three colours are enough for a small figure.
+    form: numbers
+    question: In the figure of seven points the two pairs of triangles have the long diagonals $AD$ and $AD'$, both of length
+      $\sqrt3$.
+    rows:
+    - How many pairs of points have the distance $1$?
+    - With four colours, how many colours must at least occur among the seven points in a correct colouring?
+    answer:
+    - '11'
+    - '4'
+    explanation: 'Each pair of triangles has five sides, and there is the segment $DD''$. There are no others. Only $B$ and
+      $C$ have the distance $1$ from both $A$ and $D$, so $D$ does not have it from $B''$ or $C''$, and in the same way $D''$
+      does not have it from $B$ or $C$. The second pair is turned by an angle $\theta$ between $0^\circ$ and $60^\circ$. So
+      from $A$ one sees $B$ or $C$ and $B''$ or $C''$ at the angle $\theta$, $60^\circ - \theta$ or $60^\circ + \theta$, and
+      never at $60^\circ$. With three colours $D$ and $D''$ would both have the colour of $A$. So a correct colouring needs
+      a fourth. Four are enough: one for $A$ and $D$, one for $B$ and $B''$, one for $C$ and $C''$, and one for $D''$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.plane-colouring.seven-points/infinite-list
+    marks:
+      purpose: finite-possibilities
+      capability: explain
+      about:
+      - comb.order.hall-infinite
+      needs: []
+      world: lists
+      load: 3
+      belief: With infinite lists nothing can be said.
+    form: yesno
+    question: Every person of an infinite company has an infinite list, and any $m$ persons have together at least $m$ candidates.
+      The persons are counted, $1, 2, 3, \dots$ Can all get different candidates?
+    answer: true
+    explanation: Here one may go one after another. When person $n$ comes, only $n - 1$ candidates are taken, and the own
+      list is infinite. So infinite lists are no harm if *all* are infinite and the persons are counted. The trouble comes
+      from a mixture of finite and infinite lists.
+    lean:
+      status: open
+      scope: To be written.

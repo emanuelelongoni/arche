@@ -1,0 +1,61 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: >-
+    f = X^5+X^4-4X^3-3X^2+3X+1 has five different real roots, the largest is 1.68250 up to rounding down after five decimals, and x to x^2-2 permutes them in one cycle. The splitting field of
+    f in C has degree 5 over Q. For X^5-2 a root has degree 5 and the splitting field in C has degree 20. Over Q(x_1), for a root x_1, the quotient (X^5-2)/(X-x_1) is irreducible, and over the field of two
+    different roots X^5-2 splits.
+    Reason for the first quintic: with w = e^(2 pi i/11), Z^5 f(Z+1/Z) = 1+Z+...+Z^10, so the roots are r_k = w^k+w^(-k), k = 1,...,5, and r_k^2-2 = r_(2k) runs through k = 1, 2, 4, 3, 5, 1. The right side is irreducible by
+    Eisenstein at 11 after Z to Z+1, and w has degree 2 over the real field Q(r_1), so r_1 has degree 5.
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"Back to a field", existence'
+  claim: >-
+    Let f be monic of degree n at least 1 over a field K and A the ring of all its roots. An ideal of A that is different from A and has the largest possible dimension over K is maximal, and there is one.
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: '"Back to a field", the proof that any two are isomorphic'
+  claim: >-
+    Let L and L' be splitting fields of f over K, and let i, i' be embeddings of them over K into a field E. Then i(L) = i'(L'). Modulo 8 one has X^2-1 = (X-1)(X+1) = (X-3)(X+3), so over the ring Z/8 the list
+    of roots is not unique.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: '"Islands of numberings", the two cubics'
+  claim: >-
+    Let f in K[X] have degree n at least 1 and n different roots in its splitting field L over K. Call two numberings of the roots equivalent if the same polynomials in n letters over K vanish at both lists. Each class has |Aut(L/K)| =
+    [L:K] elements. For X^3-2 over Q there is one class, for X^3-3X+1 there are two, given by x_2 = x_1^2-2 and by x_3 = x_1^2-2.
+    Reason for the two: f(X^2-2) = f(X)(X^3-3X-1), and X to X^2-2 is a 3-cycle on the roots. f is irreducible, so each choice of the image of x_1 gives an automorphism of Q(x_1), which keeps the cycle.
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: '"Islands of numberings", the two quintics'
+  claim: >-
+    Numberings are compared by polynomial equations with coefficients in Q. Number the roots of X^5-2 in C in their order around the circle. Then x_1x_3 = x_2^2, x_2x_4 = x_3^2, x_3x_5 = x_4^2. Exactly 20 numberings of the five roots satisfy these three equations, namely those
+    that go around in equal steps of one to four corners, and they are the class of the given numbering. For the quintic of the opening the class of a numbering with x_{i+1} = x_i^2-2 (i = 1,...,4) has 5 elements, and
+    there are 24 classes.
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: The pause on X^3
+  claim: The ring of all roots of X^3 over a field K has dimension 6 and exactly one maximal ideal, with residue field K. In it x_1 is not 0 and x_1^3 = 0, so it is not isomorphic to a product of fields.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: 'Problem "Letters for the coefficients"'
+  claim: >-
+    For a field F and K = F[c_1,c_2,c_3] the ring of all roots of X^3-c_1X^2+c_2X-c_3 over K is isomorphic to F[x_1,x_2,x_3] with c_i going to the elementary symmetric polynomial s_i. So 1, x_1, x_1^2, x_2, x_1x_2, x_1^2x_2
+    is a basis of F[x_1,x_2,x_3] over F[s_1,s_2,s_3], and s_1, s_2, s_3 satisfy no polynomial equation over F except the trivial one. One has x_3 = s_1-x_1-x_2 and x_3^2 = (s_1^2-s_2)-s_1x_1-s_1x_2+x_1x_2.
+  lean: {status: open, scope: To be written.}
+- id: m8
+  place: 'Problem "A discount without a formula"'
+  claim: >-
+    Let f be monic over Q of degree n at least 2 with n different complex roots, L the field they generate, and d the product of x_i-x_j over i<j. If d is rational, then 2[L:Q] is at most n!. For an irreducible cubic [L:Q] is 3 if d is
+    rational and 6 if not. For X^3+pX+q one has d^2 = -4p^3-27q^2, because -d^2 is the product of the 3x_i^2+p; the splitting field of X^3-3X+1 has degree 3 and that of X^3-2 degree 6.
+  lean: {status: open, scope: To be written.}
+- id: m9
+  place: 'The tool "islands"'
+  claim: >-
+    The splitting fields over Q of X^3-2, X^3-3X+1, X^3-X, X^4-2, X^4+1 and X^4-X-1 have the degrees 6, 3, 1, 8, 4 and 24. On the numberings of the roots of X^3-3X+1, X^3-X, X^4-2, X^4+1 respectively the equations
+    x_2 = x_1^2-2; x_1 = -1 and x_2 = 0; x_1+x_3 = 0; x_2 = x_1^3 and x_3 = -x_1 are true exactly on one class of numberings that satisfy the same rational equations.
+    Reason for the degree 24: modulo 2 the quartic X^4-X-1 has no root and is not divisible by X^2+X+1, so it is irreducible. The derivative 4X^3-1 of
+    f = X^4-X-1 changes its sign exactly once, from negative to positive, f(0) = -1, and f tends to infinity at both ends. So f has exactly two real roots a, b, and the other two are a conjugate pair c, d, not real. Put u = ab, v = cd, s = a+b. Then uv = -1,
+    u+v = s^2 and s(v-u) = 1, so y = u+v is real with y^3+4y-1 = 0, which is irreducible. So the real field Q(a,b,y) has a degree divisible by 4 and by 3, and a root that is not real at least doubles it. The degree is at
+    most 4! = 24, so it is 24, and all permutations of the roots are automorphisms.
+  lean: {status: open, scope: To be written.}

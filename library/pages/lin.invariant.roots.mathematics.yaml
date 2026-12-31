@@ -1,0 +1,95 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: knob
+  place: the opening
+  claim: Let A be the real matrix with rows (1, 2), (2, 1). If λ is not −1 or 3, Av − λv = b has exactly one solution
+    for every b; for b = (1, 0) it is x = (1 − λ)/((1 − λ)² − 4), y = −2/((1 − λ)² − 4), which is (−1/3, 2/3) for λ =
+    0, and |x| tends to infinity as λ tends to 3 (λ ≠ 3). For λ = 3 there is no solution if b₁ + b₂ ≠ 0, in particular
+    for b = (1, 0), and infinitely many if b₁ + b₂ = 0, in particular for b = (1, −1). A(1, 1) = 3(1, 1).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageA.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageA.knob
+    scope: The whole claim, for real numbers. That |x| tends to infinity is stated as a limit for λ tending to 3 from
+      both sides, λ ≠ 3.
+- id: table
+  place: the table
+  claim: (1) λ is an eigenvalue of an upper triangular n by n matrix over a field if and only if it is an entry of the
+    diagonal. (2) If T² = T on a vector space over a field and T is neither 0 nor 1, the eigenvalues are exactly 0 and
+    1. (3) If T² = 1 on a real vector space and T is neither 1 nor −1, they are exactly 1 and −1. (4) If T^k = 0 and V
+    ≠ {0}, the only eigenvalue is 0. (5) The real matrix with rows (c, −s), (s, c), c² + s² = 1, s ≠ 0, has no real eigenvalue.
+    (6) For n ≥ 1 the operator of ℂⁿ that sends e_i to e_(i+1), with indices modulo n, has as eigenvalues exactly the
+    λ with λⁿ = 1, and these are n numbers; for n = 5 only 1 is real.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageA.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageA.table
+    scope: All six lines. Lines (1), (2) and (4) are proved over any field, and (2), (3) and (4) in any dimension. In
+      (6) the n numbers are counted as a set, and for n = 5 it is proved that 1 is an eigenvalue and that no other real
+      number is one.
+- id: shifts
+  place: the claim
+  claim: On the space of all real sequences let S(a)(n) = a(n + 1), and R(a)(0) = 0, R(a)(n + 1) = a(n). Every real λ
+    is an eigenvalue of S, and S − λ is surjective for every λ. R has no real eigenvalue, R is injective and not surjective.
+    S(R(a)) = a for all a, and R(S(1, 0, 0, …)) = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageA.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageA.shifts
+    scope: The whole claim, for real sequences and real λ.
+- id: always-one
+  place: the claim
+  claim: Every operator on a complex vector space of finite dimension at least 1 has an eigenvalue. Moreover, for an operator
+    T on any complex vector space (of any dimension), if p(T)v = 0 for some v ≠ 0 and some polynomial p ≠ 0, then some
+    root of p is an eigenvalue of T. If V has dimension n and v is in V, there is a polynomial p ≠ 0 of degree at most
+    n with p(T)v = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageA.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageA.always_one
+    scope: The whole claim. The proof is the one without the determinant; the second statement is proved in any dimension,
+      and the polynomial of degree at most n is found for every v, also for v = 0.
+- id: techniques
+  place: techniques
+  claim: If Tv = λv then p(T)v = p(λ)v for every polynomial p, so if v ≠ 0 and p(T) = 0 then p(λ) = 0. On a space of finite
+    dimension n over a field, there are at most n numbers λ for which T − λ is not bijective.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageB.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageB.techniques
+    scope: The whole claim, over any field. The first part holds in any dimension. For the second part the set of all
+      numbers c for which v ↦ Tv − cv is not bijective is proved to be finite with at most n elements.
+- id: neighbours
+  place: neighbours
+  claim: A square matrix over a field and its transpose have the same characteristic polynomial and the same eigenvalues.
+    The matrix with rows (0, 1), (1, 0) over ℝ has exactly the eigenvalues 1 and −1, and after exchanging its two rows
+    exactly the eigenvalue 1. The matrix with rows (1, 1), (0, 1) and the identity have the same characteristic polynomial
+    (t − 1)² and are not similar. In finite dimension 0 is an eigenvalue of T if and only if T is not injective, if and
+    only if det T = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageB.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageB.neighbours
+    scope: All parts. The transposed matrix is treated over any field and in any size, and the two matrices that are not
+      similar over any field. That 0 is an eigenvalue exactly if T is not injective, and exactly if det T = 0, is proved
+      for an operator on any space of finite dimension.
+- id: discs
+  place: problem
+  claim: Let A be a complex n by n matrix and r_i the sum of |a_ij| over j ≠ i. Every eigenvalue λ of A satisfies |λ −
+    a_ii| ≤ r_i for some i. If |a_ii| > r_i for all i, then A is invertible.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageB.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageB.discs
+    scope: The whole claim, for complex matrices of any size. The first part is Gershgorin's theorem from Mathlib, translated
+      to eigenvalues given by a column v ≠ 0 with Av = λv; the second part is derived from it.
+- id: both-orders
+  place: problem
+  claim: Let A be an m by n and B an n by m matrix over a field. AB and BA have the same eigenvalues other than 0. If
+    m = n, 0 is an eigenvalue of AB if and only if it is one of BA. For the operators S and R on real sequences (S deletes
+    the first term, R puts a 0 in front) 0 is an eigenvalue of R∘S and not of S∘R.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/EigenvaluePageB.lean
+    declaration: Arche.Drills.Claims.EigenvaluePageB.both_orders
+    scope: The whole claim. The matrices may have any sizes and entries in any field, and S and R are the operators on
+      all real sequences.

@@ -1,0 +1,65 @@
+id: nt.good-fractions.exact-criterion.proof
+kind: proof
+cluster: nt-good-fractions
+status: draft
+title: Solve for the remainder
+gist: The error decides how large the remainder after the last digit would have to be, and the condition says that
+  it is larger than one.
+body: |-
+  *The argument*
+
+  Let $p'$ be the numerator of $[b_0;\ldots,b_{n-1}]$, and $p'=1$ if $n=0$. By [[nt.digits.matrix]] $pq'-p'q=(-1)^{n+1}$.
+
+  *Step 1.* There is exactly one real $\omega$ with $q\omega+q'>0$ and $\alpha=\frac{p\omega+p'}{q\omega+q'}$, and $\omega>1$ holds exactly if the inequality in (a) holds. For $q\omega+q'>0$ we have
+  $$\frac{p\omega+p'}{q\omega+q'}-\frac pq=\frac{(-1)^n}{q\,(q\omega+q')}.$$
+  By the choice of $n$ the number $\alpha-\frac pq$ has the sign $(-1)^n$. So $\omega$ is determined by $q\omega+q'=\frac1{q\delta}$ with $\delta=|\alpha-\frac pq|$. The condition $\omega>1$ says $\frac1{q\delta}>q+q'$.
+
+  *Step 2.* If the inequality holds, then $\frac pq$ is a convergent. By the first step $\omega>1$. The matrix is a product of matrices with the digits $b_0,\ldots,b_n$. So by the second and third step of the proof of [[nt.good-fractions.recognise]] these are the first partial quotients of $\alpha$.
+
+  *Step 3.* If $\frac pq$ is a convergent, then the inequality holds. Let $\frac pq=\frac{p_k}{q_k}=[a_0;\ldots,a_k]$ with the partial quotients of $\alpha$. This is one of the two expansions. By (c) of [[nt.approx.convergents]] the error has the sign $(-1)^k$. So this is the expansion that was chosen, $n=k$, and $\omega=\alpha_{k+1}>1$ by (b) there.
+
+  *Step 4.* Part (b) holds. We have $q'\le q$, so $\frac1{2q^2}\le\frac1{q(q+q')}$. $\blacksquare$
+
+  *Remarks*
+
+  The bound in (a) is between $\frac1{2q^2}$ and $\frac1{q^2}$. For $\frac43$ and $\sqrt2$ the error is $0.0809$. The expansion with even $n$ is $[1;2,1]$, so $q'=2$, and the bound is $\frac1{15}=0.0666\ldots$ So $\frac43$ is no convergent of $\sqrt2$, although $0.0809<\frac19$.
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.good-fractions.exact-criterion
+requires:
+- atom: nt.good-fractions.recognise
+  capability: apply
+  reason: It says that a remainder larger than one makes the fraction a convergent.
+- atom: nt.digits.matrix
+  capability: apply
+  reason: It gives the determinant of two neighbouring convergents.
+- atom: nt.approx.convergents
+  capability: apply
+  reason: It gives the sign of the error of a convergent.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is exactly one real $\omega$ with $q\omega+q'>0$ and $\alpha=\frac{p\omega+p'}{q\omega+q'}$, and
+    $\omega>1$ holds exactly if the inequality in (a) holds.
+  title: The remainder that belongs to the error
+- id: s2
+  output: If the inequality holds, then $\frac pq$ is a convergent.
+  title: A small error gives a convergent
+  after:
+  - s1
+- id: s3
+  output: If $\frac pq$ is a convergent, then the inequality holds.
+  title: A convergent has a small error
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: The simpler bound
+  after:
+  - s2

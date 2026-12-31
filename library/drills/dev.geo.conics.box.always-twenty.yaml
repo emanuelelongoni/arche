@@ -1,0 +1,108 @@
+owner: dev.geo.conics.box.always-twenty
+piles:
+- name: box
+  title: Rectangles around an ellipse
+  show: 3
+  note: '*The diagonal stays.* If a rectangle has its four sides on tangents of the ellipse, $p^2 + q^2 = a^2 + b^2$ for the halves of its sides.'
+  items:
+  - id: dev.geo.conics.box.always-twenty/other-table
+    marks: {purpose: replace-the-wall, capability: apply, about: [geo.table.box], needs: [], world: another table, load: 1}
+    form: numbers
+    question: A table has the half axes $a = 12$ and $b = 5$.
+    rows:
+    - the length of a closed path with four bounces if the tangents at the bounces form a rectangle
+    - the radius of the circle from which one sees it under a right angle
+    answer:
+    - 52
+    - 13
+    explanation: $\sqrt{144 + 25} = 13$, and $4 \cdot 13 = 52$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.box.always-twenty/other-side
+    marks: {purpose: add-two-conditions, capability: apply, about: [geo.table.box], needs: [], world: a rectangle around an ellipse, load: 2}
+    form: choice
+    question: A rectangle has its four sides on tangents of an ellipse with the half axes $7$ and $4$. One of its sides has the length $8\sqrt2$. How long
+      is an adjacent side?
+    options:
+    - $2\sqrt{33}$
+    - $14$
+    - $\sqrt{33}$
+    - $8\sqrt2$
+    notes:
+    - ''
+    - Then $16$ would be the square of half the first side.
+    - Is this the whole side?
+    - This is so for a square.
+    answer: 0
+    explanation: $p = 4\sqrt2$, so $p^2 = 32$ and $q^2 = 49 + 16 - 32 = 33$. The side is $2q$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.box.always-twenty/a-square
+    marks: {purpose: add-two-conditions, capability: apply, about: [geo.table.box], needs: [], world: a square around an ellipse, load: 2, belief: Only
+        a circle has a square around it.}
+    form: choice
+    question: Is there a square with its four sides on tangents of the ellipse with $a = 4$ and $b = 3$?
+    options:
+    - yes, with the diagonal $10$
+    - yes, with the side $7$ and the diagonal $7\sqrt2$
+    - no, since the ellipse is no circle
+    - yes, with the side $5$
+    notes:
+    - ''
+    - Which circle contains the corners?
+    - Turn the rectangle by $90^\circ$. What happens to its two sides on the way?
+    - Is $5$ the side or half of the diagonal?
+    answer: 0
+    explanation: The corners lie on the circle with the radius $5$. The sides have the directions $45^\circ$ and $135^\circ$, since then $a^2u^2 + b^2v^2
+      = a^2v^2 + b^2u^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.box.always-twenty/angle-seen
+    marks: {purpose: compare-with-the-border, capability: recognise, about: [geo.table.box], needs: [], world: an ellipse seen from outside, load: 2}
+    form: choice
+    question: You stand outside the ellipse with $a = 4$, $b = 3$ at the point $(4, 4)$. How large is the angle under which you see it?
+    options:
+    - smaller than $90^\circ$
+    - exactly $90^\circ$
+    - larger than $90^\circ$
+    - this depends on the direction in which one looks
+    notes:
+    - ''
+    - Compare $\sqrt{32}$ with $5$.
+    - One tangent is upright. In which direction does the other one go?
+    - The angle between the two tangents is meant.
+    answer: 0
+    explanation: $\sqrt{32} > 5$, so the angle is not $90^\circ$. One tangent through $(4, 4)$ is $x = 4$. A line with the slope $m$ through this point is a tangent
+      if $(4 - 4m)^2 = 16m^2 + 9$, and this gives $m = \frac7{32}$. So one tangent goes straight down, and the other one goes to the left and a little down. The
+      angle between them is less than $90^\circ$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.box.always-twenty/not-any-path
+    marks: {purpose: check-the-hypothesis, capability: explain, about: [geo.table.box], needs: [], world: a ball on the table, load: 2, belief: Each path
+        with four bounces has the length twenty from each start.}
+    form: choice
+    question: A ball on our table starts at $(4, 0)$ and touches the ellipse with the half axes $3$ and $\sqrt2$, which has the same foci. What is true?
+    options:
+    - It is not home after four bounces.
+    - It is home after four bounces, but the way is not $20$.
+    - It is home after four bounces, and the way is $20$.
+    - Such a ball does not exist.
+    notes:
+    - ''
+    - Can the ball run back on a line that touches this inner ellipse? Look at the normals of the table.
+    - Which inner ellipse belongs to four bounces?
+    - Is $(4, 0)$ outside this ellipse?
+    answer: 0
+    explanation: The normal at a point $(x, y)$ off the long axis meets this axis at $\frac7{16}x$, so between the foci. A line that touches the inner ellipse does not
+      pass between the foci. So the ball never runs back on the same line. Suppose it is home after four bounces. If the last line were the first one, the
+      third bounce would be the first, and the ball would run back at the second. So these lines are the two tangents from $(4, 0)$, and they are mirror images
+      in the long axis. The path backwards is then the mirror image of the path, so the second bounce is on the axis. It is not at $(4, 0)$, since the ball does
+      not run back at the first bounce. So it is at $(-4, 0)$. The tangents of the inner ellipse from $(\pm4, 0)$ have the slopes $\pm\sqrt{2/7}$. So the first
+      bounce would be at $x = 0$ and $|y| = 4\sqrt{2/7} \approx 2.14$. But the edge is at $3$ there.
+    lean:
+      status: open
+      scope: To be written.

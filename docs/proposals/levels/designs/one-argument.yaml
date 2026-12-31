@@ -1,0 +1,216 @@
+title: The crossing
+question: What one argument do Cantor, Russell, Gödel and Turing share?
+answer: >-
+  They let a table meet its own diagonal, after every entry of the diagonal has been changed by a rule. If the changed diagonal is a row, the rule leaves the entry at the crossing as it is. So if the rule leaves nothing as it is, the changed diagonal is missing from the table. And if one can show that it is a row, one gets an entry that the rule does not change. For programs and for sentences this is one that speaks of itself. The line is short. The work is to find out which of the two cases one is in.
+belongs: >-
+  A reading belongs if its main step is a table that meets its own diagonal, or a program or a sentence that is applied to itself, or if it follows at once from such a step. One bridge is an exception. It carries the diagonal by a translation from words to sentences, because it answers a question that *truth* leaves open. That no program decides whether programs stop, and how this spreads by translation, is told before, in *no-procedure*. Which categories carry the argument belongs to *functions-objects*, and the laws of the word "provable" on their own belong to *modal*.
+readings:
+  - id: when-is-something-missing
+    question: When is something missing from every table?
+    role: spine
+    answer: >-
+      Go down the diagonal and change every entry by a rule. If the result is a row, then the entry at the crossing is one that the rule leaves as it is. So a rule that changes every entry gives something that is no row. This one line is the core of theorems of Cantor, Russell and Turing. Nothing is used about the length of the table.
+    opening: >-
+      Write a square table of digits, five by five. One of the rows must be made from the diagonal. Under each column put the last digit of 2x + 3, where x is the digit of the diagonal in that column. When you have managed it, tell me nothing but that. I name the digit where this row crosses the diagonal. It is 7, for everybody. Now try the same with 9 − x.
+    able:
+      - find the table, the rule and the crossing in a diagonal argument
+      - say why a changed diagonal is a row, or why it cannot be one
+      - find the place where a false diagonal argument breaks
+    needs:
+      sizes/what-always-larger: Cantor's theorem, that no set matches its set of subsets.
+      no-procedure/can-one-know-in-advance: The halting problem.
+    atoms: [cat.transpose.diagonal-scheme, cat.size.russell]
+    shows:
+      proofs: [cat.transpose.diagonal-scheme.proof, cat.size.russell.proof]
+      refutes: [logic.self.false-fixed-point-suffices]
+    leads:
+      one-argument/what-program-not-know-about: Something is missing here, and nobody says what it is good for. For programs one can compute what is missing.
+      one-argument/can-program-use-own-number: What if the changed diagonal is a row after all?
+      functions-objects/why-one-diagonal-argument-prove: The same argument with arrows, and the places in mathematics where it can be used.
+      size/which-collections-too-large-sets: Russell's argument shows that some descriptions do not give a set.
+    note: >-
+      Two wrong turns. The first is that the changed diagonal is always missing. It breaks at the digit 7. The second is that a digit that does not change is enough to find the row. The refuted claim has a table with only zeros and a rule that keeps only the 2. The proof that teaches most is the first step of cat.transpose.diagonal-scheme.proof, where a single entry is used. Put Cantor, Russell and Turing side by side with table, rule and reason, from logic.self.five-names, and keep the last two names of that atom for the later pages. Introduce Russell before his name is used: he asked in 1901 for the set of all sets that are not elements of themselves. Of cat.size.russell only the first two parts are needed. The picture is the square with the diagonal in one colour, a row in another one, and the cell that has both. Close with x.logic.self.digits, whose last part is a famous proof that seems to prove too much. Its first two parts can be done by trying all ten digits, and the calculation with common divisors comes afterwards.
+
+  - id: what-program-not-know-about
+    question: What does a program not know about programs?
+    role: spine
+    answer: >-
+      From every program that says "this one never stops" and is never wrong one can compute a program that never stops on its own number, and about which it does not say so. One can teach it this one answer, and then one computes the next one. Whether such a tester is honest is itself something that waiting cannot confirm in every case.
+    opening: >-
+      You buy a tester. It is a program itself. Give it the number of a program, and it answers "never stops", or it says something else, or nothing. Here "never stops" means that the program does not stop if it is given its own number. The seller guarantees that "never stops" is always true. Without trying it out you send back one number and write that this program never stops, and that the tester does not say so. How can you know something about programs that the tester does not?
+    able:
+      - describe the blind spot of a given tester as a program
+      - repair the tester once, and say why repairs do not come to an end
+      - say what is assumed when somebody claims to know more than a machine
+    needs:
+      one-argument/when-is-something-missing: The diagonal argument with its table and its rule.
+      no-procedure/what-universal-machine: The list of all programs, and inputs built into programs.
+      no-procedure/what-waiting-confirms: What a program can list. The complement of the set of programs that stop on their own number cannot be listed.
+      no-procedure/can-behaviour-be-read: Rice's theorem, for the closing problem.
+    atoms: [logic.diagonal.halting, logic.self.blind-spot]
+    shows:
+      proofs: [logic.self.blind-spot.proof]
+    leads:
+      one-argument/what-can-theory-arithmetic-not: A theory is a tester too. A proof that a program never stops is its answer.
+      no-procedure/when-waiting-never-helps: Scanners that find every harmful program and call no safe one harmful, and why none of them recognises all safe ones.
+      degrees/what-oracle-add: What if the tester may ask somebody who knows which programs stop?
+    note: >-
+      The wrong turn is to add the missing answer and to think that the tester is now complete. The repaired tester is honest again and has a new blind spot. Then comes a more tempting one, that we are cleverer than every machine. We know the answer only because we were told that the tester is honest. The proof that teaches most is the second step of logic.self.blind-spot.proof. It is Gödel's proof before any arithmetic. The next page changes the names and adds one step, because a theory is not known to be honest. If the program did stop, arithmetic would prove that it does, and the theory would contradict itself. Compare with logic.diagonal.halting, where the tester has to answer always. The picture is a field of all programs. The programs that never stop on their own number are shaded, the tester lights up a part of the shaded region, and one marked point outside the light can always be computed. Close with x.logic.self.honest-testers.
+
+  - id: what-can-theory-arithmetic-not
+    question: What can a theory of arithmetic not prove?
+    role: spine
+    answer: >-
+      Some true sentence of the form "at every time". The theory proves it for time 0, for time 1 and for each single time, and it does not prove the whole. This holds for every theory without contradiction that contains arithmetic and whose theorems a program can list. So new axioms do not end it. In every such theory some question stays open.
+    opening: >-
+      A sentence says of a certain program that it is still running at time 0, at time 1, at time 2 and so on for ever. Arithmetic proves that it is running at time 0. It proves this for time 1, for time 2, and for every single time you name. The sentence is true. And arithmetic does not prove it. The program can be written down. What does it do?
+    able:
+      - describe the program that waits for a proof about itself
+      - say for each conclusion which assumptions about the theory it uses
+      - explain why the completeness theorem and the incompleteness theorem agree
+    needs:
+      one-argument/what-program-not-know-about: The blind spot of an honest tester.
+      no-procedure/what-waiting-confirms: What a program can list is the domain of a computable partial function.
+      no-procedure/can-gaps-be-filled: The programs with the answer 0 and those with the answer 1 cannot be separated.
+      truth/can-machine-find-out: A program that can list the axioms can list all that follows from them.
+      truth/does-every-truth-have-proof: What is true in all models of a theory has a proof.
+      sentences/what-is-seen: Isomorphic structures have the same true sentences, for the closing problem.
+      truth/why-consistent-theory-have-model: A theory without a contradiction has a model.
+    atoms: [logic.self.case-by-case, logic.diagonal.incompleteness, logic.self.small-numbers, logic.self.undecided]
+    shows:
+      terms: [logic.proof-theory.arithmetic]
+      proofs: [logic.self.case-by-case.proof]
+      refutes: [logic.self.false-true-everywhere]
+    leads:
+      one-argument/can-theory-vouch-for-itself: What does a theory say about its own proofs?
+      undecidable-math/which-sets-equations-describe: Instead of a program one can take an equation. For each theory of this kind some polynomial equation has no solution in whole numbers, and the theory does not prove it.
+      strength/which-processes-end-for-reason: There one finds truths that arithmetic does not prove and that nobody has made for this purpose.
+    note: >-
+      Three wrong turns, all worth a pause. Every case has a proof, so take all these proofs together. But a proof is finite. Then, take the sentence as a new axiom. If all axioms are true, the new theory has a sentence of its own. Then, Gödel had proved that every truth has a proof. That was about truth in all models. The refuted claim shows a world in which the program does stop, at a time that is none of our numbers. The proof that teaches most is that of logic.self.case-by-case. It is the blind spot once more, and logic.diagonal.incompleteness is told in one paragraph as a form for any language, for theories that prove only true sentences. Introduce the theory by its axioms and by three small theorems. True equations between numbers can be proved, below n there are only the numbers from 0 to n-1, and every number is below n, equal to n or above n. Say also that it has a symbol for each function that is built by such recursions, so also for the clock of all programs. From logic.diagonal.fixed-point only part (a) is needed here, that true equations between numbers can be proved, and the page says why. If all theorems are true, the sentence itself stays open. Without this assumption the theorem of Rosser gives another sentence. The page states it, and its proof is a task for the reader with hints. The first hint is the question which answer comes first, and the second is logic.self.small-numbers. The picture is a row of lamps for the times 0, 1, 2 and so on, each with its small proof, and behind the dots a world with more times. Close with x.logic.self.which-assumption.
+
+  - id: can-program-use-own-number
+    question: Can a program use its own number?
+    role: spine
+    answer: >-
+      Yes. For every change of programs that can be computed there is a program whose function is not changed. So the first line of a program may be "let e be my own number". Such a program can print itself, or do the opposite of what is said about it.
+    opening: >-
+      Write down in ordinary words an instruction such that whoever follows it writes down exactly this instruction. "Write down this sentence" does not count, for one has to look at the sheet to see which sentence is meant. If the instruction contains the text that is to be written, it seems to be longer than itself. Is there such an instruction? And is there a program that begins by finding out its own number?
+    able:
+      - write a program that uses its own number
+      - prove that no program can decide something, by a program that does the opposite of what is said about it
+      - write an instruction in ordinary words that reproduces itself
+    needs:
+      one-argument/when-is-something-missing: What follows if the changed diagonal is a row.
+      no-procedure/what-universal-machine: The list of all programs, and inputs built into programs.
+      no-procedure/can-behaviour-be-read: Rice's theorem with a proof by translation.
+    atoms: [logic.diagonal.recursion-theorem, logic.self.scheme-up-to, logic.self.neighbours, logic.diagonal.rice]
+    shows:
+      proofs: [logic.diagonal.recursion-theorem.proof, logic.self.neighbours.proof, logic.diagonal.rice.proof-by-self-reference]
+      examples: [logic.diagonal.quine]
+      compares: [logic.diagonal.rice.comparison, logic.self.five-names]
+    leads:
+      one-argument/can-theory-vouch-for-itself: Sentences can speak about themselves in the same way.
+      one-argument/how-fast-can-function-grow: A program that looks up a bound for its own value and exceeds it.
+      proofs-programs/what-term-compute: In a calculus where everything is a function, each function has a value that it does not change, by the same construction.
+    note: >-
+      The first wrong turn is that a program that contains its own text must be longer than itself. It need not contain the text. It contains a recipe that is used twice, once as an order and once as material. The second one is to read φ with the number f(e) as if f(e) were e. For f(e) = e + 1 this never happens, and only the functions agree. The proof that teaches most is the second step of logic.diagonal.recursion-theorem.proof. Read it as the table of the first page, where two entries now count as the same if they are programs for the same function. This is logic.self.scheme-up-to. The changed diagonal can be computed, so it is a row. The picture is this table with the arrow from the diagonal to the row and with the crossing as a loop. Then the recipe in ordinary words. After the proof comes the surprise of logic.self.neighbours. In every list of all programs, whoever has made it, infinitely many neighbours compute the same function, if one program can run all programs of the list and a program can build inputs into them. Tell that Friedberg found a list without repetitions, and that one cannot build inputs into its programs. Close with x.logic.self.own-number.
+
+  - id: can-theory-vouch-for-itself
+    question: Can a theory prove that it makes no mistake?
+    role: spine
+    answer: >-
+      Only for sentences that it proves anyway. Let a theory contain arithmetic, let a program recognise its axioms, and let "has a proof" be written in the usual way. If the theory proves "if A has a proof, then A", then it proves A. Take a contradiction for A. If the theory proves that it is free of contradiction, then it is not. So a proof of this kind from inside would be a bad sign. And "is true" cannot even be said in the language.
+    opening: >-
+      Three sentences about numbers. In them "proof" means a proof from the axioms of arithmetic. The first says "I have no proof". The second says "I have a proof". The third says "I have no proof with fewer than a billion signs". Which of them are true, and which have a proof? Write down your guess for all three before you go on.
+    able:
+      - make a sentence that says something given about its own proofs
+      - find out with Löb's theorem whether such a sentence has a proof
+      - explain why "provable" can be said in the language of a theory and "true" cannot
+    needs:
+      one-argument/what-can-theory-arithmetic-not: Theories of arithmetic, and that they prove true equations between numbers.
+      one-argument/can-program-use-own-number: A program that uses its own number, and the table in which two entries need only be the same for our purpose.
+    atoms: [logic.diagonal.fixed-point, logic.modal.loeb, logic.diagonal.second-incompleteness, logic.self.no-truth-predicate, logic.diagonal.tarski]
+    shows:
+      proofs: [logic.diagonal.fixed-point.proof, logic.modal.loeb.proof, logic.self.no-truth-predicate.proof]
+      examples: [logic.self.eg-three-sentences]
+    leads:
+      modal/what-box-say-provability: The laws that "provable" obeys, collected in a small logic of their own. There sentences like the first two are solved by calculation.
+      strength/which-processes-end-for-reason: That arithmetic is free of contradiction can be proved, with an induction along a longer line than that of the numbers.
+    note: >-
+      The wrong turn is to call "if A has a proof, then A" harmless, since what is proved is true. We may say this of arithmetic. Arithmetic may say it only of what it proves anyway. Then read "has a proof" as "is true". If "is true" could be said with its usual laws, the same proof would prove everything, as in the joke "if this sentence is true, the moon is made of cheese". So put the proofs of logic.self.no-truth-predicate and logic.modal.loeb side by side, line by line, with the one step that has to be earned. From logic.modal.loeb use parts (a) and (c). Of logic.diagonal.second-incompleteness show the first two conditions, and tell the third as "arithmetic proves that it can check each of its own computations". Say plainly that the proof of this is long and that the library has it. That truth cannot be said in the language, the theorem of Tarski, follows from logic.self.no-truth-predicate in two lines. The words "in the usual way" in the answer matter. The end of logic.diagonal.second-incompleteness has another formula, true of the same sentences, for which arithmetic does prove that no contradiction has a proof. For the third sentence of the opening the atom counts numbers of proofs in place of signs. For signs the same argument works, if all symbols and variables are written with finitely many signs. Then there are only finitely many texts with fewer than a billion signs. The picture has two columns, "true" and "has a proof". Close with x.logic.self.slander, a theory without contradiction that says it has one. For its part (b) a sketch is enough.
+
+  - id: can-machine-find-what-follows
+    question: Can a machine find out whether a conclusion follows?
+    role: bridge
+    joins: [truth, undecidable-math]
+    answer: >-
+      Not every time. If the conclusion follows from the assumptions, there is a proof, and a machine that writes all proofs finds it. If it does not follow, the machine may search for ever. No machine answers in all cases, not even for sentences about finitely many functions and one relation. For one can hide in such sentences the questions about words that no program answers for all words.
+    opening: >-
+      Somebody gives you ten assumptions and a conclusion, all written with "every", "some", "and", "or", "not" and "if". No knowledge about the world is needed. The question is only whether the conclusion follows. In 1928 Hilbert and Ackermann asked for a procedure that answers every question of this kind. What would you do first, and when would you give up?
+    able:
+      - translate a question about rewriting words into a question whether a sentence is true everywhere
+      - prove that something does not follow by a structure made of words
+      - say which of the four questions "true everywhere, true somewhere, true in a finite structure, false somewhere" waiting can confirm
+    needs:
+      truth/does-every-truth-have-proof: What is true in all structures has a derivation.
+      truth/can-machine-find-out: A machine that writes all derivations, and what it leaves open.
+      undecidable-math/what-words-hide: Finitely many rules for words for which no program decides what can be reached.
+      no-procedure/how-one-unsolvable-question-make: An unsolvable question makes others by a translation.
+      no-procedure/what-waiting-confirms: If waiting confirms the yes and the no, the question can be decided.
+    atoms: [logic.self.church]
+    shows:
+      proofs: [logic.self.church.proof]
+    leads:
+      one-argument/what-can-theory-arithmetic-not: There a single theory leaves a question open. Here each question has an answer, and no program gives all of them.
+      definable/what-can-defined-with-addition: For some languages and structures a machine does find out everything.
+    note: >-
+      The wrong turn is that every truth has a proof, so a machine finds it. It does, if there is one. Nobody tells it when to stop. A second one is to look for a counterexample at the same time. If counterexamples were always finite, both searches together would settle everything. So the theorem also shows that some sentences are false only in infinite structures. The proof that teaches most is the third step of logic.self.church.proof. The world in which nothing holds that need not hold is made of the words themselves. This page has no new table. The diagonal is hidden in the question about words, which inherits it from the halting problem by a translation, and the page says so. The picture is a word as a tower of functions above one point, and a rule as an arrow between two towers of any height. The names are Church and Turing, both in 1936. Close with x.logic.self.has-a-model.
+
+  - id: how-fast-can-function-grow
+    question: Can one see from its growth that a function is missing from a list?
+    role: tangent
+    answer: >-
+      Sometimes. Ackermann's function grows faster than everything that a fixed number of loops with known lengths can produce, and yet a program computes it. Take the largest value that the programs up to the number n reach on the input 0. Whatever bound a program computes, this value is larger for infinitely many n.
+    opening: >-
+      1, 6, 21, 107, 47 176 870. A Turing machine reads and writes signs on a long tape, one cell at a time, and a table tells it what to do next. The numbers say how many steps such a machine with two signs and a table for 1, 2, 3, 4, 5 states can make at most, if it begins with an empty tape and stops at all. The fifth number was proved in 2024. What do you expect of the sixth? And could a program compute the whole sequence?
+    able:
+      - compare a function made with loops with a level of Ackermann's function
+      - turn a bound that can be computed into a contradiction
+      - tell growth beyond one class of functions from growth beyond all programs
+    needs:
+      one-argument/can-program-use-own-number: A program may use its own number.
+      no-procedure/what-universal-machine: The clock of a program.
+      no-procedure/can-one-know-in-advance: No program decides which programs stop.
+      little-machine/may-it-run-for-ever: If a program can run a list of programs that always stop, then the list misses a function that a program computes and that always has a value.
+    atoms: [logic.diagonal.ackermann, logic.diagonal.busy-beaver]
+    shows:
+      proofs: [logic.diagonal.ackermann.proof, logic.diagonal.busy-beaver.proof]
+    leads:
+      strength/which-processes-end-for-reason: Arithmetic cannot prove of every program that always stops that it does, and one sees this by growth.
+      no-procedure/can-one-know-in-advance: A time after which one may give up would be a bound of this kind.
+    note: >-
+      The wrong turn is that what grows so fast cannot be computed. A(4, 2) has 19 729 digits, and A is computed by three lines. Ackermann's proof is no diagonal argument until its last step, where the level is set equal to the number. Show composition and one recursion, and leave the first step to the reader. The proof that teaches most is that of the busy beaver. Whoever knows a bound allows a program to look it up. The numbers of the opening count steps and states, and the atom counts values and numbers of programs. Say that only the idea is the same. The value for 5 states is quoted. That the value for 6 states is not known was checked in 2026 and should be checked again. The picture has curves on a scale that has to be changed twice. Close with x.logic.self.bound-decides, a second proof in which no program knows itself.
+
+  - id: how-many-truths-have-no-proof
+    question: Are truths without a proof rare?
+    role: tangent
+    answer: >-
+      No. Nearly every long row of zeros and ones has no short description. But take a theory with true theorems that a program can list. For it there is a number such that it proves of no row that its shortest description is longer than this number. Yet this is true of all rows except finitely many.
+    opening: >-
+      Fix a language for programs in which each program is itself a row of zeros and ones. Toss a coin 1010 times and write down what comes. With a chance of more than 99.8 percent there is no program with at most 1000 signs that prints your row. Now prove it for your row. What could such a proof look like?
+    able:
+      - count how many words have a short description
+      - turn a search for a proof into a description that is too short
+      - explain why something can hold for nearly all cases and be provable for none
+    needs:
+      one-argument/what-can-theory-arithmetic-not: Theories whose theorems are true and can be listed.
+      no-procedure/what-universal-machine: One program that runs all programs.
+      chance-means/when-equally-likely: Chance as a part of equally likely cases.
+    atoms: [logic.diagonal.complexity-facts, logic.self.no-proof-of-complexity]
+    shows:
+      terms: [logic.diagonal.complexity]
+      proofs: [logic.diagonal.complexity-facts.proof, logic.self.no-proof-of-complexity.proof]
+    leads:
+      degrees/what-makes-single-sequence-random: There one asks which endless sequences deserve to be called random. The definition there uses tests that a program can list, in place of this length.
+    note: >-
+      The wrong turn is to prove it by counting. Counting shows that there are many such rows, and it does not say of a single one that it is one of them. The proof that teaches most begins with a sentence of Berry, "the first number that cannot be named with fewer than a hundred signs". This becomes a program that looks for a proof. The bound in the theorem belongs to the theory and to the way of describing, and not to the row. A stronger theory can have a larger one. For your theory 1000 may lie below the bound, and then the page has no objection to a proof for your row. The picture shows all rows of one length as grains, a few light ones with short names, and a sieve that catches none of the others. Close with x.logic.self.coins.

@@ -101,6 +101,8 @@ because subgroups contain their inverses. If $HK$ is a subgroup it equals its ow
 | Why is one inclusion enough? | the proof uses only one | invert both sides of $KH \subseteq HK$ to get $HK \subseteq KH$ |
 | Better for | finding the condition | remembering it, and for calculating with several subgroups |
 
+::proofs product-closes
+
 That $HK$ is then the smallest subgroup containing $H$ and $K$ needs no proof of its own: any subgroup that contains both contains all products $hk$.
 
 ::drills tests

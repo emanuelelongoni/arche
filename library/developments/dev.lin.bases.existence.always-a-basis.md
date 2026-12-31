@@ -91,7 +91,7 @@ A collection of sets, of any two of which one contains the other, is called a *c
 
 That there is a top is now the content of a principle about sets. It is called *Zorn's lemma*, and we use it without a proof. Let a non-empty collection of sets be given, such that the union of every non-empty chain in the collection belongs to the collection too. Then [the collection has a member that is contained in no larger one][^zorn].
 
-[^zorn]: Zorn's lemma is equivalent to the axiom of choice: from every set of a collection of non-empty sets one can choose a member, all at once. Most mathematicians accept it. One cannot do without it here: Andreas Blass proved in 1984 that the axiom of choice follows, if every vector space has a basis.
+[^zorn]: Zorn's lemma is equivalent to the axiom of choice: from every set of a collection of non-empty sets one can choose a member, all at once. Most mathematicians accept it. One cannot do without it here: [Andreas Blass proved in 1984](https://doi.org/10.1090/conm/031/763890) that the axiom of choice follows, if every vector space has a basis.
 
 :::atom lin.coords.between | There is a basis between an independent and a spanning set
 Let $J \subseteq A \subseteq V$, where $J$ is independent and $A$ spans $V$. Then there is a basis $B$ of $V$ with $J \subseteq B \subseteq A$.

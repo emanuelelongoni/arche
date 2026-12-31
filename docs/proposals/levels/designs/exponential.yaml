@@ -1,0 +1,127 @@
+title: Following a linear law
+question: What does it mean to take the exponential of an operator?
+answer: >-
+  It means to follow the law $x'=Ax$ for one unit of time. The solution that starts at $x_0$ is $e^{tA}x_0$, and to see it one splits the space, over the complex numbers, into parts on which $A$ is a number $\lambda$ plus a nilpotent operator $N$. One takes the factor $e^{\lambda t}$ out. The series for $e^{tN}$ stops, and the motion is $e^{\lambda t}$ times a polynomial in $t$. This settles what happens in the long run: everything dies out exactly if all eigenvalues have negative real parts, although some disturbances may grow at first. And it raises the question back, which maps can be reached by following a law that never changes.
+belongs: >-
+  A reading belongs if it asks about a linear law with finitely many numbers, in steps or in continuous time. That the exponential series converges and solves the law, also for a bounded operator on a Banach space, is proved in *What is a space whose points are maps?* One number and its rate stand in *How does one read the future from a rule for the rate?*, what a law that is not linear does near a point in *What happens near a point that stays put?*, and operators that are not bounded in *When does an operator generate a motion?*
+readings:
+  - id: how-linear-law-change-solved
+    exists: dev.ana.ode.exponential.ball-on-the-ice
+    question: How is a linear law of change solved?
+    role: spine
+    answer: >-
+      By splitting the space. If $(A-\lambda)^mv=0$, then $e^{tA}v=e^{\lambda t}\bigl(v+t(A-\lambda)v+\cdots+\frac{t^{m-1}}{(m-1)!}(A-\lambda)^{m-1}v\bigr)$, a finite sum, and over the complex numbers every vector is a sum of such $v$. So a linear law in finitely many numbers knows only three things: growing or dying, turning, and powers of $t$. One number is known without solving anything: for a real $A$ every volume is multiplied by $e^{t\operatorname{tr}A}$.
+    opening: >-
+      Three motions. The money in a bank that pays at every moment, a horse on a carousel, and a ball that rolls on ice. The first grows faster and faster, the second comes back, the third moves the same way in each second. One and the same formula, $e^{tA}x_0$, describes all three. Where is the $e$ in the ball on the ice?
+    able:
+      - calculate $e^{tA}$ for a matrix $A$ of size two from $A$ and its eigenvalues, without a basis of eigenvectors
+      - solve $x'=Ax$ by splitting the starting vector into parts that a power of $A-\lambda$ kills
+      - say which functions of $t$ can occur in a solution, and which cannot
+      - find the factor by which volumes grow from the trace alone
+    needs:
+      operators/maps-as-points: The exponential series of a map converges, and $e^{tA}x_0$ is the only solution.
+      canonical/how-factors-polynomial-split-space: Over the complex numbers the space is a sum of parts on which $A$ is a number plus a nilpotent operator.
+      determinant/what-map-do-to-volume: The determinant is the factor for volumes, and the trace.
+    helps:
+      invariant/which-triangles-can-reached: A triangular matrix shows its eigenvalues on the diagonal.
+      annihilate/why-operator-satisfy-own-polynomial: For size two, a matrix satisfies its characteristic polynomial.
+    atoms: [ana.ode.exponential, lin.further.exponential-parts, ana.ode.determinant]
+    shows:
+      proofs: [lin.further.exponential-parts.proof, ana.ode.determinant.proof-by-triangular-form, ana.ode.determinant.proof-by-a-differential-equation]
+      compares: [ana.ode.determinant.comparison]
+    leads:
+      exponential/what-equation-many-derivatives-ask: One number $x$ with $x''=ax+bx'$ and constant $a,b$ follows such a law, and there powers of $t$ appear by themselves.
+      loops-first/what-can-turning-number-prove: For a fixed $t$ the map $e^{tA}$ can be led back to the map that does nothing through invertible maps, by letting the time run back to $0$. So its determinant is positive if $A$ is real.
+      evolution/what-exponential-unbounded-operator: Heat also follows a linear law, but its operator is not bounded, and the series is no longer available for every start.
+      chains/how-long-take: A random walk that may jump at any moment follows a linear law for its chances. The columns of the matrix have the sum zero, because no chance is lost.
+    note: >-
+      The ball is $x'=v$, $v'=0$, with $N^2=0$ and $e^{tN}=1+tN$. In the plane of place and velocity a square of starts is sheared, and its area stays. The wrong turn is to believe that only $e^{\lambda t}$ can occur, and to look for a basis of eigenvectors. It breaks for the ball. For size two give the two formulas: $e^{tA}=e^{\lambda t}(1+t(A-\lambda))$ for one eigenvalue, and $e^{tA}=e^{\lambda t}P+e^{\mu t}(1-P)$ with $P=\frac{A-\mu}{\lambda-\mu}$ for two. The convergence of the series is not done again, and ana.ode.false-sum is refuted there too, with the same two matrices; link the carousel. The second proof of the determinant formula, that $\det e^{tA}$ satisfies $d'=\operatorname{tr}(A)d$, is the one that explains. The picture shows the three laws as three fields of arrows.
+      Part (c) of lin.further.exponential-parts, on Jordan blocks, may stay in the statement and is not needed on the page.
+
+  - id: what-equation-many-derivatives-ask
+    exists: dev.ana.ode.constant-coefficients.the-lost-solution
+    question: What does an equation with many derivatives ask?
+    role: spine
+    answer: >-
+      Which functions a polynomial in the derivative turns into zero. If the polynomial has the root $\lambda$ exactly $m$ times, it kills $e^{\lambda t}$ times every polynomial of degree less than $m$, and over the complex numbers nothing is killed but sums of such functions. For sequences the shift takes the place of the derivative. A root $\lambda\ne0$ gives $\lambda^j$ times such polynomials in $j$, and a root $0$ that occurs $m$ times leaves only the first $m$ terms free. If something pushes from outside, one adds what has become of the beginning and what has become of all pushes since then.
+    opening: >-
+      A heavy door with a closer. If the closer is weak, the door swings through several times. If it is strong, the door creeps. Somewhere between them is a setting at which the slowest part of the motion dies out as fast as possible. At exactly this setting something odd happens to the mathematics: one of the two solutions is lost.
+    able:
+      - write down all solutions of a linear equation with constant coefficients from the roots of a polynomial
+      - do the same for a recurrence, and find a formula for its terms
+      - explain why a double root brings a factor $t$, by letting two roots come together
+      - find the answer to a push from outside as an integral over the past
+    needs:
+      exponential/how-linear-law-change-solved: The exponential solves the law, and powers of $t$ occur.
+      canonical/how-factors-polynomial-split-space: The factors of a polynomial split the kernel.
+    helps:
+      annihilate/when-one-vector-carry-whole: One equation for one sequence is one matrix with a cyclic vector.
+    atoms: [ana.ode.constant-coefficients, ana.ode.variation]
+    shows:
+      proofs: [ana.ode.constant-coefficients.proof, ana.ode.variation.proof]
+    leads:
+      generating/what-recursion-as-function: The same formula for the terms of a recurrence comes from splitting a fraction into partial fractions. In both, a fraction that still has a double pole after cancelling brings a factor that grows with the index.
+      finite-fields/how-long-can-short-rule-run: Over a finite field the solutions of a recurrence repeat in the end, and from the beginning if the last coefficient is not zero. The question becomes after how many steps.
+      to-algebra/how-sudden-push: The function that is integrated against the push is the answer to one sudden push.
+    note: >-
+      The door is $y''+2cy'+y=0$. The roots are $-c\pm\sqrt{c^2-1}$. The slower of the two rates of dying out is $c$ for $c\le1$ and $c-\sqrt{c^2-1}<1$ for $c>1$, so for $c>0$ it is largest at $c=1$. This is what best means here. (If the door is let go at rest, then at $c=1$ it never quite closes in finite time, and with a weaker closer it swings through.) The key is one line: $(D-\lambda)(e^{\lambda t}u)=e^{\lambda t}u'$. The wrong turn is to count $n$ solutions $e^{\lambda t}$ for a polynomial of degree $n$. At a double root two of these functions become one. The space of solutions has still the dimension $n$, and the lost solution comes back as the limit of $\frac{e^{\mu t}-e^{\lambda t}}{\mu-\lambda}$. For pushes: $y''+y=\cos t$ has the solution $\frac t2\sin t$, because $D^2+1$ kills the push itself, so $(D^2+1)^2$ kills $y$, and each root occurs twice. This only says where to look. That it is a solution one sees by differentiating: the second derivative of $\frac t2\sin t$ is $\cos t-\frac t2\sin t$. That is what resonance is here. The picture shows the door for a weak, the best and a strong setting. The problem x.ana.ode.damped is the opening itself, so its solution is done on the page.
+
+  - id: what-powers-matrix-long-run
+    exists: dev.ana.ode.stability.worse-before-better
+    question: What do the powers of a matrix do in the long run?
+    role: spine
+    answer: >-
+      They tend to zero exactly if every eigenvalue is smaller than one in absolute value, and $e^{tA}$ tends to zero exactly if every eigenvalue of $A$ has a negative real part. On the way there some disturbances may grow for a time. But for such an $A$ one can measure lengths with another positive quadratic form, which falls along every solution of $x'=Ax$ other than zero. With this ruler the statement survives in part: for a law $x'=f(x)$ with a continuous derivative, $f(0)=0$ and such an $A$ as the derivative at $0$, all solutions that begin near enough to $0$ tend to $0$.
+    opening: >-
+      Two faults in a machine. The second dies out by itself. The first dies out as well, but as long as the second is there, it feeds the first. Everything decays, one would say. Yet with $x'=-x+10y$ and $y'=-y$ a second fault of size one drives the first up to almost four. When may one say that a disturbance dies out, and how does one see it?
+    able:
+      - decide from the eigenvalues whether all powers, or all solutions, tend to zero
+      - explain why a decay may begin with a growth, and give an example
+      - find a positive quadratic form that falls along every solution other than zero, for a matrix of size two whose eigenvalues have negative real parts
+      - carry the statement over to a law that is only nearly linear, for starts near enough to the point of rest
+    needs:
+      exponential/how-linear-law-change-solved: Each part of a solution is $e^{\lambda t}$ times a polynomial.
+      canonical/how-factors-polynomial-split-space: A complex matrix is a diagonalisable one plus a nilpotent one that commutes with it.
+      nearest/what-does-positivity-add: A positive form measures lengths.
+    helps:
+      contraction/when-law-change-fix-future: A law with a continuous derivative has for each start exactly one solution, at least for a short time.
+      best-linear/slope-becomes-map: The derivative is the linear part, and the error is small in comparison.
+    atoms: [lin.positive.powers-vanish, ana.ode.stability, ana.ode.linearise]
+    shows:
+      proofs: [lin.positive.powers-vanish.proof-by-nilpotent-parts, lin.positive.powers-vanish.proof-by-scaling, ana.ode.stability.proof, ana.ode.linearise.proof]
+      compares: [lin.positive.powers-vanish.comparison]
+    leads:
+      fixed/what-law-says-at-rest: There the theorem for laws comes from the theorem for steps, by looking once in each unit of time. Here it comes from a form that falls all the time.
+      control/what-can-reached-what-can: What if one may push? Then one can often choose the eigenvalues.
+      chains/what-chain: If a state can be left for ever, remove its row and its column. The powers of the remaining matrix hold the chances to be at each place and not to have visited the removed state before.
+      numerics/without-touching-matrix: If each step multiplies the error by the same matrix, the errors tend to zero for every first guess exactly if the powers of this matrix tend to zero.
+    note: >-
+      From $(0,1)$ the solution of the opening is $(10te^{-t},e^{-t})$, and its first coordinate has the largest value $\frac{10}e\approx3.68$, at $t=1$. The form is $V=x^2+10xy+51y^2=(x+5y)^2+26y^2$, and along the solutions $V'=-2x^2-2y^2$. The library calls half of it $x^{\mathsf T}Px$ with $P=\int_0^\infty e^{tA^{\mathsf T}}e^{tA}dt$: the value at $x$ is the whole future of $|x|^2$, added up. So it must fall. This is the idea of the page. The wrong turn is to watch the ordinary length, or to read the decay from the diagonal of a matrix that is not triangular. The picture shows a solution that goes far outside a circle and never leaves an ellipse. (From $(0,1)$ the length falls for a moment before it rises.) fixed/what-law-says-at-rest quotes ana.ode.linearise and leaves its proof to this page. Do it, but for a law with $f(x)=Ax+r(x)$, and quote that a solution does not end as long as it stays in a closed ball that lies in the open domain of the law.
+
+  - id: can-every-map-be-stopped-half-way
+    exists: dev.ana.ode.logarithm.wheels-that-turn-back
+    question: Can every movement be stopped half way?
+    role: tangent
+    answer: >-
+      Over the complex numbers yes: every invertible matrix is an exponential, so there is a law that arrives there after one unit of time, and a place half way. In dimension one or more there are many such laws, because a full turn more does not show. Over the real numbers a positive determinant is necessary and not sufficient. If a linear law itself changes continuously and with a period, one looks at it once in each period. After a change of coordinates that has the same period, and that may need complex numbers, it is a constant law.
+    opening: >-
+      In films the wheels of a coach sometimes seem to turn backwards. Suppose that the film has $24$ pictures in a second. From one picture to the next a spoke has gone nearly to the place of its neighbour, and the eye takes the shortest way. Suppose somebody gives you a linear map, the change from one picture to the next. What can you say about the motion between them?
+    able:
+      - find a logarithm of an invertible complex matrix of size two
+      - say which real matrices of size two are exponentials of real ones
+      - explain why a complex logarithm is never the only one
+      - reduce a linear law with a period to a law that does not change, over the complex numbers
+    needs:
+      exponential/how-linear-law-change-solved: The exponential of a number plus a nilpotent operator.
+      canonical/how-factors-polynomial-split-space: The splitting of a matrix.
+    helps:
+      canonical/which-operators-have-square-roots: If $e^L=M$, then $e^{L/2}$ is a square root of $M$.
+    atoms: [ana.ode.logarithm]
+    shows:
+      proofs: [ana.ode.logarithm.proof]
+    leads:
+      canonical/which-operators-have-square-roots: A matrix that is not invertible has no logarithm, but it may still have a square root.
+      coverings/what-can-lifted: For numbers the exponential winds the plane round the plane without zero, endlessly often, and a logarithm is a choice of a sheet.
+      heat-wave/how-string-sound: A law with a period in space and not in time. The same theorem says which waves run through a crystal.
+    note: >-
+      The real matrix $\begin{pmatrix}-1&0\\0&-2\end{pmatrix}$ has the determinant $2$ and is no exponential of a real matrix, since a real matrix $R$ with $R^2=M$ would commute with $M$, so be diagonal, and $r^2=-1$ is impossible. But $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$ is one: half a turn. The logarithm of $1+N$ is the finite sum $N-\frac{N^2}2+\cdots$. The wrong turn is that $\det M>0$ is enough. In the part on periodic laws the existence of $X(t)$ is quoted, and the step is $X(t+T)=X(t)X(T)$. The logarithm of $X(T)$ may have to be complex, also for a real law: if $R$ is a rotation by the angle $\pi t$, then $X(t)=R\begin{pmatrix}1&0\\0&2^t\end{pmatrix}$ has the period matrix with $-1,-2$ on the diagonal. Real matrices can have only one real logarithm, for example the one with $1,2$ on the diagonal. The picture shows two spokes and the two ways between them. Check the number of pictures in a second and the history of the wheel before they are told as facts.

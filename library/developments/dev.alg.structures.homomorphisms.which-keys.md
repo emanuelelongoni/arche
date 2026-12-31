@@ -77,7 +77,7 @@ For groups these are the subgroups, for vector spaces the subspaces, for rings w
 | $+$, $-$, $0$, $\cdot$, $1$ | only $\mathbb{Z}$ itself |
 :::
 
-[^noothers]: If there is a positive number in the part, let $n$ be the smallest. Divide any other element by $n$. The remainder lies in the part too, and it is smaller than $n$. So it is $0$.
+[^noothers]: If there is no positive number in the part, there is no negative one either, because one may change signs. Then the part is $\{0\}$, and $n = 0$. Otherwise let $n$ be the smallest positive number in it. Divide any other element by $n$. The remainder lies in the part too, and it is smaller than $n$. So it is $0$.
 
 So the numbers $0, 1, 2, \dots$ are a part of $\mathbb{Z}$ if one may add, and are not if one may also change signs.
 

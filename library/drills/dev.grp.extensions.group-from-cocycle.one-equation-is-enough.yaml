@@ -1,0 +1,66 @@
+owner: dev.grp.extensions.group-from-cocycle.one-equation-is-enough
+piles:
+- name: which-numbers
+  title: How many numbers fit?
+  show: 1
+  place: after the quarrel of the two wishes
+  note: '*One condition.* Only $x = y = z = t$ says something, and it says that $t \cdot m = m$. So count the elements that
+    $t$ leaves unchanged.'
+  items:
+  - id: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/allowed-entries
+    marks: {purpose: find-allowed-tables, capability: apply, about: [grp.sections.cocycle], needs: [], world: remainders,
+      load: 1, belief: Every table with zeros at the identity gives a group.}
+    form: numbers
+    question: Let $Q = \lbrace e, t \rbrace$ with $tt = e$ act on the remainders modulo $n$, and let $f(e, e) = f(e, t)
+      = f(t, e) = 0$ and $f(t, t) = m$. For how many remainders $m$ does the equation of the errors hold, if (a) $n = 10$
+      and $t \cdot a = -a$, (b) $n = 9$ and $t \cdot a = -a$, (c) $n = 10$ and $t \cdot a = a$, (d) $n = 8$ and $t \cdot
+      a = 3a$?
+    rows:
+    - (a)
+    - (b)
+    - (c)
+    - (d)
+    answer:
+    - 2
+    - 1
+    - 10
+    - 2
+    explanation: The equation says $t \cdot m = m$. In (a) this is $2m = 0$ modulo $10$, so $m$ is $0$ or $5$. In (b) only
+      $0$ is left. In (c) there is no condition. In (d) it is $2m = 0$ modulo $8$, so $m$ is $0$ or $4$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2/Entries.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2.Entries.allowed_entries
+      scope: "The full normalized cocycle equation on C₂ reduces to the fixed-point condition. Checks all four multipliers square to one, the allowed residues, both reductions to 2m = 0 and the counts 2, 1, 10, 2."
+- name: carry
+  title: Same or not?
+  show: 1
+  place: after the two extensions with nine elements
+  note: '*Look at the cube.* For the trivial action of $C_3$ on $C_3$ the cube of an element over $t$ is the same for all
+    choices. For equivalence it has to be the same element of $A$. For an isomorphism of groups less is enough.'
+  items:
+  - id: dev.grp.extensions.group-from-cocycle.one-equation-is-enough/cube-compared
+    marks: {purpose: extension-or-group, capability: apply, about: [grp.extensions.factor-set], needs: [], world: remainders,
+      load: 2, belief: Isomorphic groups are equivalent extensions.}
+    form: choice
+    many: true
+    question: Let $G_k$ be the group of the pairs of remainders modulo $3$ with $(a, x)(b, y) = (a + b + k\,f(x, y),\ x
+      + y)$. Here $f(x, y)$ is $1$ if $x + y \ge 3$ for $x, y$ in $\lbrace 0, 1, 2 \rbrace$, and otherwise $0$. The first
+      entries are the copy of $A$, and the second entry is the image in $Q$. Which statements are true?
+    options:
+    - $G_1$ and $G_2$ are isomorphic groups.
+    - $G_1$ and $G_2$ are equivalent extensions.
+    - $G_0$ and $G_1$ are isomorphic groups.
+    - The map $(a, x) \mapsto (2a, x)$ is an isomorphism from $G_1$ to $G_2$.
+    answer:
+    - 0
+    - 3
+    explanation: The cube of an element over $t = 1$ is $k$. So $G_1$ and $G_2$ are cyclic of order nine, but the cubes
+      $1$ and $2$ are different elements of $A$, and the extensions are not equivalent. In $G_0$ all cubes are $0$, so it
+      is not cyclic. And if one doubles the first entries, the entry that is left behind by a carry becomes $2$ in place
+      of $1$. So the last map respects products. But it is not the identity on $A$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2/Cube.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough2.Cube.certificate
+      scope: "All four options and the cube, order and cyclicity assertions. Isomorphism is a product-preserving bijection of the given group tables, and equivalence must also fix both ends. Doubling the first digit is an isomorphism which moves the kernel."

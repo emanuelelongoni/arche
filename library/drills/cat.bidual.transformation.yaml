@@ -1,0 +1,238 @@
+owner: cat.bidual.transformation
+piles:
+- name: rules
+  title: Does it look at the words?
+  show: 3
+  place: after the table of natural rules
+  note: '*Look for the worst translation.* Try a map that sends two elements to one, and an inclusion of a small set into
+    a larger one. If the rule survives both, look for the reason.'
+  items:
+  - id: cat.bidual.transformation/which-rules
+    marks: {purpose: recognise-naturality, capability: recognise, about: [cat.bidual.transformation], needs: [], world: lists,
+      load: 2, belief: A rule that names no special element is natural.}
+    form: choice
+    many: true
+    question: 'Each of these rules makes from every finite list of elements of a set $X$ another such list, for every set
+      $X$. Which of them give the same result before and after replacing the items by means of any map $f : X \to Y$?'
+    options:
+    - write each item twice, one after the other
+    - keep only the items that occur exactly once
+    - leave out the first item, if there is one
+    - turn the list round if its length is odd, and leave it if it is even
+    - keep the list if its first two items are equal, otherwise answer with the empty list
+    notes:
+    - ''
+    - Take the list $(1, 2)$ and a map with $f(1) = f(2)$.
+    - ''
+    - The length does not change when the items are replaced.
+    - Take the list $(1, 2)$ and a map with $f(1) = f(2)$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A rule passes if it depends only on the length of the list and on the places. The first, the third and
+      the fourth are of this kind. The two others ask whether items are equal, and a map can make different items equal.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.which_rules
+      scope: 'For lists over all sets, the first, third and fourth rule agree with every map, and the second and fifth do
+        not; for the fifth this holds whatever it does with lists of fewer than two items. Also proved: the counterexample
+        (1, 2), and that every rule that takes the items at places depending only on the length agrees with all maps.'
+  - id: cat.bidual.transformation/smallest-item
+    marks: {purpose: natural-for-which-arrows, capability: recognise, about: [cat.bidual.transformation], needs: [], world: integers,
+      load: 1, belief: 'A rule is natural or not, whatever the arrows are.'}
+    form: choice
+    question: 'For a non-empty finite list of numbers let the rule name its smallest number. For which of these kinds of
+      maps $f : \mathbb{Z} \to \mathbb{Z}$ is it true that $f$ of the smallest number is always the smallest of the numbers
+      $f(x)$, whatever the list and the map of that kind?'
+    options:
+    - all maps
+    - the maps that send different numbers to different numbers
+    - the maps with $f(x) \le f(y)$ whenever $x \le y$
+    - the maps with $f(x) \ge f(y)$ whenever $x \le y$
+    notes:
+    - Try $x \mapsto -x$.
+    - Try $x \mapsto -x$.
+    - ''
+    - Try $x \mapsto -x$.
+    answer: 2
+    explanation: Let $m$ be the smallest number of the list. If $m \le x$ always gives $f(m) \le f(x)$, then $f(m)$ is the
+      smallest value. The map $x \mapsto -x$ is one to one and exchanges smallest and largest.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.smallest_item
+      scope: Of the four kinds of maps only those with f(x) ≤ f(y) whenever x ≤ y always send the smallest number of a list
+        to the smallest value. The map x ↦ -x is one to one, reverses the order, fails, and exchanges smallest and largest.
+  - id: cat.bidual.transformation/centre-or-nothing
+    marks: {purpose: recognise-naturality, capability: explain, about: [cat.bidual.transformation, cat.natural.false-centre],
+      needs: [groups, permutations], world: small groups, load: 2, belief: A rule that names no special element is natural.}
+    form: yesno
+    question: 'For a group $G$ and $x \in G$ let the answer be $x$ if $x$ commutes with every element of $G$, and the neutral
+      element otherwise. Does this rule agree with every homomorphism $f : G \to H$: is $f$ of the answer for $x$ always
+      the answer for $f(x)$?'
+    answer: false
+    explanation: Let $H$ be the group of all permutations of three things, $G$ the subgroup that consists of the identity
+      and one exchange $x$, and $f$ the inclusion. In $G$ the answer for $x$ is $x$. In $H$ there are elements that do not
+      commute with $x$, and the answer is the identity. The rule has looked at the whole group.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.centre_or_nothing
+      scope: 'The rule does not agree with every homomorphism of groups. The counterexample is that of the explanation:
+        the inclusion of a subgroup of two elements in the group of all permutations of three things.'
+- name: square
+  title: Use the square
+  show: 4
+  place: after the pause on composing rules
+  note: '*Carry a known answer along a map.* The square turns the answer for one element into the answer for every element
+    that some map reaches from it.'
+  items:
+  - id: cat.bidual.transformation/one-value
+    marks: {purpose: known-from-one-value, capability: apply, about: [cat.bidual.transformation], needs: [], world: lists,
+      load: 2, belief: One value says nothing about other sets.}
+    form: numbers
+    question: 'A rule names for each set $X$ and each pair $(x, y)$ of elements of $X$ one element of $X$. For every map
+      $f : X \to Y$ it sends $(f(x), f(y))$ to $f$ of what it names for $(x, y)$. For $X = \lbrace 1, 2 \rbrace$ it names
+      $2$ for the pair $(1, 2)$. What does it name for these pairs of whole numbers?'
+    rows:
+    - $(7, 3)$
+    - $(5, 5)$
+    - $(2, 1)$
+    answer:
+    - 3
+    - 5
+    - 1
+    explanation: Let $f$ send $1$ to $x$ and $2$ to $y$. It sends the pair $(1, 2)$ to $(x, y)$, and so the answer $2$ to
+      $y$. The rule names the second element of each pair.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.one_value
+      scope: Every rule of the kind described that names 2 for the pair (1, 2) in {1, 2} names 3, 5 and 1, and names the
+        second element of every pair in every set. Such a rule exists.
+  - id: cat.bidual.transformation/count-the-rules
+    marks: {purpose: known-from-one-value, capability: apply, about: [cat.bidual.transformation], needs: [], world: lists,
+      load: 2, belief: 'There are infinitely many sets, so there are infinitely many rules.'}
+    form: numbers
+    question: A natural rule makes from each list of $n$ elements of a set a list of $m$ elements of the same set, for all
+      sets, and agrees with all maps. How many such rules are there?
+    rows:
+    - $n = 3$, $m = 2$
+    - $n = 2$, $m = 3$
+    - $n = 2$, $m = 1$
+    - $n = 0$, $m = 1$
+    answer:
+    - 9
+    - 8
+    - 2
+    - 0
+    explanation: Each of the $m$ places of the new list takes its item from one of the $n$ places of the old one. So there
+      are $n^m$ rules. For $n = 0$ and $m = 1$ one would have to name an element of any set from nothing, and in the empty
+      set there is none.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.count_the_rules
+      scope: There are exactly 9, 8, 2 and 0 natural rules, and n^m in general, over all sets of one universe. For n = 0
+        and m = 1 the empty set has the empty list and no list of one element.
+  - id: cat.bidual.transformation/reduce-first
+    marks: {purpose: move-the-map-past-the-rule, capability: apply, about: [cat.bidual.transformation, lin.exterior.determinant],
+      needs: [determinants], world: matrices, load: 2, belief: 'One has to calculate exactly first, and reduce at the end.'}
+    form: numbers
+    question: The matrix $\begin{pmatrix} 1003 & 502 \\ 251 & 1004 \end{pmatrix}$ has a determinant $d$. Which remainder
+      does $d$ leave on division by the given number?
+    rows:
+    - $5$
+    - $2$
+    answer:
+    - 0
+    - 0
+    explanation: The determinant is natural for ring maps, so one may reduce the entries first. Modulo $5$ the matrix is
+      $\begin{pmatrix} 3 & 2 \\ 1 & 4 \end{pmatrix}$ with determinant $12 - 2 = 10$, and that is $0$. Modulo $2$ it is $\begin{pmatrix}
+      1 & 0 \\ 1 & 0 \end{pmatrix}$ with determinant $0$. So $d$ is divisible by $10$, and we never calculated it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.reduce_first
+      scope: The determinant leaves the remainder 0 on division by 5 and by 2 and is divisible by 10. The two reduced matrices,
+        their determinants, and the rule that one may reduce the entries first, for every modulus, are proved as well.
+  - id: cat.bidual.transformation/undo-each
+    marks: {purpose: move-the-map-past-the-rule, capability: explain, about: [cat.bidual.transformation, cat.bidual.iso,
+        cat.bidual.undo], needs: [], world: any, load: 2, belief: To undo each map separately may destroy that they fit
+        together.}
+    form: yesno
+    question: 'Let $\alpha$ be a natural transformation between functors to sets, and suppose that every map $\alpha_X :
+      F(X) \to G(X)$ is a bijection. Do the inverse maps form a natural transformation from $G$ to $F$?'
+    answer: true
+    explanation: 'We know $G(f) \circ \alpha_X = \alpha_Y \circ F(f)$. Compose both sides with $\alpha_X^{-1}$ on the right
+      and with $\alpha_Y^{-1}$ on the left: $\alpha_Y^{-1} \circ G(f) = F(f) \circ \alpha_X^{-1}$. That is the square for
+      the inverses.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.undo_each
+      scope: For functors from any category to sets and a natural transformation whose maps are all bijections, the inverse
+        maps exist and form a natural transformation.
+- name: found-out
+  title: What does renaming change?
+  show: 2
+  place: after the origin of the notion
+  note: '*Rename and compare.* A renaming is a bijection of the set with itself. What a natural rule makes from something
+    that no renaming changes, no renaming changes either.'
+  items:
+  - id: cat.bidual.transformation/unchanged
+    marks: {purpose: compare-by-renaming, capability: apply, about: [cat.natural.false-pointwise, cat.bidual.transformation],
+      needs: [], world: three elements, load: 2, belief: 'If two constructions always give equally many things, they are
+        the same.'}
+    form: numbers
+    question: 'Let $X$ be a set with three elements. A bijection $f : X \to X$ turns a permutation $s$ of $X$ into $f \circ
+      s \circ f^{-1}$, and an order of $X$ (all elements in a row) into the row of the elements $f(x)$. How many are there?'
+    rows:
+    - orders of $X$
+    - permutations of $X$
+    - permutations that no bijection $f$ changes
+    - orders that no bijection $f$ changes
+    answer:
+    - 6
+    - 6
+    - 1
+    - 0
+    explanation: There are $3 \cdot 2 \cdot 1 = 6$ of each. A permutation that no renaming changes commutes with all permutations,
+      and with three elements only the identity does. An order is changed by every $f$ except the identity. So the two kinds
+      of things are equally many, but renaming acts on them in different ways.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.unchanged
+      scope: For every set of three elements there are 6 orders, 6 permutations, one permutation that no bijection changes
+        (the identity) and no such order. An order is changed by every bijection except the identity, and a permutation
+        is unchanged exactly by the bijections that commute with it.
+  - id: cat.bidual.transformation/faulty-matching
+    marks: {purpose: compare-by-renaming, capability: explain, about: [cat.natural.false-pointwise, cat.bidual.transformation],
+      needs: [], world: finite sets, load: 3, belief: What can be done for each object can be done for all of them in agreement.}
+    form: fault
+    question: 'Someone claims: *for each finite set $X$, the orders of $X$ and the permutations of $X$ can be matched one
+      to one, such that every bijection $X \to Y$ carries matched pairs to matched pairs.* Which is the first line that
+      does not follow?'
+    lines:
+    - Choose an order $x_1, \dots, x_n$ of each finite set $X$.
+    - Match the permutation $s$ of $X$ with the order $s(x_1), \dots, s(x_n)$. For each $X$ this is a bijection from the
+      permutations to the orders.
+    - 'A bijection $f : X \to Y$ carries permutations to permutations and orders to orders. So it carries matched pairs
+      to matched pairs.'
+    - So the matching agrees with all bijections.
+    answer: 2
+    explanation: 'The matching depends on the order that was chosen. If $f : X \to Y$ does not carry the chosen order of
+      $X$ to the chosen order of $Y$, then every matched pair goes to a pair that is not matched. And no better choice helps:
+      for $X = Y = \lbrace 1, 2 \rbrace$ the exchange of $1$ and $2$ leaves the identity as it is, but neither of the two
+      orders.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/NaturalRules.lean
+      declaration: Arche.Drills.Items.NaturalRules.faulty_matching
+      scope: Orders can be chosen for all finite sets and the matching of the second line is a bijection, but whatever orders
+        were chosen, some bijection does not carry matched pairs to matched pairs; f does so exactly if it carries the chosen
+        order to the chosen order. No other matching agrees with all bijections. That the third line is the first faulty
+        one is read off from these facts.

@@ -1,0 +1,192 @@
+title: Free, and forgotten
+question: What do free groups, discrete spaces and function sets have in common?
+answer: >-
+  Each of them has a partner. A homomorphism out of a free group is a function that starts at the letters. A continuous map out of a discrete space is just a function.
+  A map to a set of functions is a map of two variables. Every time the arrows out of what one functor makes correspond to the arrows into what another one gives,
+  and in a way that respects composition. Then each partner is known from the other, the left one keeps sums and the right one products.
+belongs: >-
+  A reading belongs if two functors between categories answer each other. Best solutions for one object are in best-solution, and partners between ordered sets in
+  adjoint-order. What a round trip leaves behind belongs to monads.
+readings:
+  - id: what-mean-free-on-something
+    question: What does it mean to be free on something?
+    role: spine
+    answer: >-
+      Something is free on a set if an arrow out of it may be chosen freely on the set and is then decided. So an arrow out is the same as a function from the set. There is a mirror image, something into which every function is an arrow. The two are in general different.
+    opening: >-
+      Three people Ann, Ben and Cem may or may not know each other, so there are eight possible networks. An arrow from one network to another is a function that never separates people who know each other, though it may make them one. In six of the networks one pair is treated unlike another. In the other two there are only strangers, or only friends. Which of these two should be called the free network on three people?
+    able:
+      - decide on which side a construction puts no condition on arrows
+      - count arrows by turning them into functions between sets
+      - say in what sense a row of functors can be a row of partners
+    needs:
+      best-solution/best-approximation: Universal arrows, here one for each set.
+      same-everywhere/what-functor: Functors, and the functor that forgets a structure.
+      same-everywhere/what-natural: Choices that respect all arrows.
+      free/which-maps-free-group-allow: Homomorphisms out of a free group are free choices for the letters.
+      adjoint-order/undo-the-undoing: Upper and lower adjoints of maps between ordered sets. A *partner* is here the same for functors.
+    atoms: [cat.partners.networks, grp.free.universal-property]
+    shows:
+      terms: [cat.adjoint.hom]
+      proofs: [cat.partners.networks.proof]
+      examples: [cat.partners.false-generous.witness, cat.adjunction.false-monadic.witness]
+      refutes: [cat.partners.false-generous]
+    leaves:
+      cat.cocomplete.free-ring: A free ring on a set, a further example. Free algebras of all kinds are in *What is the freest algebra with given laws?*
+      grp.free.free-group-needs-rank-generators: A question about free groups and not about partners.
+    leads:
+      gluing-spaces/what-topology-construction-deserve: The same with spaces. Every function out of a discrete space is continuous, and so is every function into a space in which only the empty set and the whole space are open.
+      monads/what-algebra-for-monad: Go from a set to the free group and back to its set of elements. More has come back than was sent. What this round trip knows about groups is the question there.
+    note: >-
+      The picture for the whole inquiry is a column with four functors, circles, strangers, people and friends, sets on the left, networks on the right, and the
+      arrows going to and fro. Beside it draw the eight networks on three people. The page opens with these eight. The wrong turn: free means that as
+      much as possible is allowed, so it is the network with all friendships. Test it with arrows out. From two friends to two strangers there are only the two constant
+      arrows, but from two strangers there are four. What is generous inside is a demand on whoever leaves. The proof that teaches most is step 2 of
+      [[cat.partners.networks.proof]], where a condition on pairs becomes a function on classes. Show steps 1 and 2 here, and say that part (b) is proved two pages
+      later. Say that a network is here a set with a relation that is mutual and in which all know themselves, and that the directed graphs of an earlier
+      inquiry are something else. For the free group recall the sentence on letters and put it in the same form. Of [[cat.adjunction.false-monadic.witness]] take only
+      that the discrete topology is a left partner of the points of a space. The page ends with x.cat.partners.count.
+
+  - id: choices-fit
+    question: If everybody chooses a best solution alone, why do the choices fit together?
+    role: spine
+    answer: >-
+      Because a best solution leaves nothing open for maps either. Each map between two given objects becomes exactly one map between their solutions, and so composites
+      must agree. A universal arrow for each single object is already a functor with a partner. Any two such functors are joined by exactly one isomorphism that respects
+      the universal arrows.
+    opening: >-
+      Tonight one person for each set builds a free group on this set, with their own signs and without a word to anybody else. Tomorrow a function between two of the sets
+      arrives. The two people have never met. Yet exactly one homomorphism between their groups sends each letter to the letter that the function gives, and these homomorphisms compose as
+      the functions do. Why does this need no agreement?
+    able:
+      - turn a universal arrow for each object into a functor
+      - say why equal numbers of arrows are not enough to make two functors partners
+      - compose two pairs of partners
+    needs:
+      free-forget/what-mean-free-on-something: Partners, and the condition of naturality.
+      best-solution/best-approximation: Uniqueness of universal arrows.
+      best-solution/one-object-answers: Functors to sets that are known from one object.
+    atoms: [cat.adjunction.four-forms, cat.adjunction.unique]
+    shows:
+      proofs: [cat.adjunction.four-forms.proof, cat.adjunction.unique.proof-by-units]
+      examples: [cat.partners.false-counts.witness]
+      refutes: [cat.partners.false-counts]
+    leaves:
+      cat.adjoint.unit: That the universal arrows form a natural transformation. It is one line in the proof of the theorem on the four forms. This atom has a longer proof.
+      cat.adjunction.reflective: Partners of an inclusion. It is met again with monads whose second round trip gives nothing new.
+    leads:
+      kill/polynomial-ring: The ring of polynomials with integer coefficients can be made in two steps, first the monomials and then their sums with coefficients. Both steps have partners, so their composite is the left partner of the functor from commutative rings to sets. This is x.cat.adjunction.composition, and by the theorem here it cannot come out differently.
+      monads/what-algebra-monad-have-with: When does a second round trip change nothing more? For abelian groups among groups this is so, since a group that has been made abelian stays as it is.
+    note: >-
+      The wrong turn: an adjunction says that there are as many arrows here as there, so count. Among ordered sets this is right, because there is at most one arrow. It can break when an object has a symmetry that $F$ forgets, although some arrow from the object to a $GB$ notices it, [[cat.partners.false-counts]]. Two friends can be exchanged, and their circle forgets this, but no arrow from them to strangers notices. So there the partner survives. The proof that teaches most is step 2 of
+      [[cat.adjunction.four-forms.proof]]. There $F(f)$ is defined as the only arrow that fits, and every law of a functor follows because both sides do
+      the same to the universal arrow. Show that (a) implies (b), which is one line and is needed on the next page, that (b) implies (c) and that (c) implies (a). Say (d) in one sentence. The page opens with the many people and not with the column of
+      the first page, because the question is about choices. Then draw one storey of the column as a square. The bottom is the given map, the sides are the two universal arrows, and
+      the top is dotted, because it is forced. Give x.cat.adjunction.composition at the end, first part (a).
+
+  - id: what-right-adjoint-preserve
+    question: Why is the product of two groups so easy to find, and their sum so hard?
+    role: spine
+    answer: >-
+      Because the functor that forgets has a left partner, and whatever has a left partner sends limits to limits. In the same way a functor with a right partner keeps colimits. The functor that forgets the group makes no such promise for sums. Two groups side by side have two neutral elements, so the sum is not kept, and this proves that there is no right partner. In the same way a single limit that is lost proves that there is no left partner, however cleverly one looks for it.
+    opening: >-
+      The product of two groups has the pairs as its elements. It is the same for rings, for spaces and for networks, and nobody has to think about it. Now put a set with two elements and a set with three side by side. That gives five elements. Join a group with two elements and a group with three in the freest way, with no relation between them, and the result is infinite. Why is the
+      one so tame and the other so wild?
+    able:
+      - say which limits or colimits a functor keeps because it has a partner
+      - prove with one small limit or colimit that a partner is missing
+      - find a space for which the set of pieces is not a best solution
+    needs:
+      free-forget/what-mean-free-on-something: The column of four functors.
+      free-forget/choices-fit: A partner is the same as a universal arrow for each object.
+      matching/how-all-limits-built-from: Limits, as best cones over a diagram.
+      gluing-cats/what-glued-along-what: Sums of groups, and why the one in the opening is infinite.
+      gluing-cats/how-all-colimits-built: Colimits.
+      connected/what-pieces-space: The pieces of a space, and that they need not be open.
+    atoms: [cat.adjunction.limits]
+    shows:
+      proofs: [cat.adjunction.limits.proof-by-arrows]
+      examples: [cat.adjunction.false-limits.witness, cat.partners.false-discrete.witness]
+      refutes: [cat.adjunction.false-limits, cat.partners.false-discrete]
+    leaves:
+      cat.adjunction.kleisli: Arrows with an effect belong to monads.
+    leads:
+      connected/what-pieces-space: The set of pieces is a best discrete solution for every space whose pieces are open. For the numbers $0,1,\frac12,\frac13,\dots$ there is none at all.
+      matching/which-functors-keep-limits: Another test, for finite limits only, which needs no partner.
+    note: >-
+      The page opens with groups, because the five elements and the infinite group are the surprise. The column of the first page comes back for the wrong turn. The strangers
+      had a left partner, the circles. So the discrete topology on a set should have one too, the set of pieces. It breaks at one point of the space
+      $\{0,1,\frac12,\frac13,\dots\}$. The piece $\{0\}$ is not open there, so the map to the discrete set of pieces is not continuous, and no other set does better,
+      [[cat.partners.false-discrete.witness]]. The proof that teaches most is the short one of [[cat.adjunction.limits]], arrows into the limit are cones, and
+      cones may be moved across. The page then pays the debt of the first page and shows steps 3 and 4 of [[cat.partners.networks.proof]]. The two lost
+      things are an equaliser on three people and a sum of two. The page ends with x.cat.partners.which. One of its answers returns to the inquiry on forgetting.
+      The mirror image of the law for brackets was false there for sets. "Put $B$ beside it" has no left partner unless $B$ is empty.
+
+  - id: when-functor-have-adjoint
+    question: Can one find the free group without writing down a single word?
+    role: spine
+    answer: >-
+      Yes. Take a set of groups with two chosen generators that contains a copy of every such group, multiply these groups together, and keep what the two families of chosen elements generate there. In general a functor from a category
+      with all small limits has a left partner exactly if it keeps these limits and if for each object a set of candidates is enough.
+    opening: >-
+      Take the group with two elements three times, and mark two elements in it each time, first $1,0$, then $0,1$, then $1,1$. In the product of the three put $x=(1,0,1)$ and $y=(0,1,1)$. They generate a group with four elements. This is the free group on two letters among all groups in which every square is $e$, though none of the three factors is free on two letters. Now drop the law. Nobody has an overview of the groups that two elements generate. Multiply them all together anyway.
+    able:
+      - build a free object as a part of a product
+      - say where the size of a collection matters, and give a case in which it fails
+      - decide with the two conditions whether a functor has a left partner
+    needs:
+      free-forget/what-right-adjoint-preserve: A functor with a left partner keeps limits.
+      free-forget/choices-fit: It is enough to find a universal arrow for each object.
+      best-solution/category-of-solutions: A universal arrow is the initial object among the solutions.
+      best-solution/no-best: Best quotients inside a product, and the finite groups, which have none.
+      matching/how-all-limits-built-from: Limits from products and equalisers.
+      sizes/what-fits-into-list: Countable sets.
+      subgroups/generate: The subgroup that some elements generate.
+    atoms: [cat.partners.free-without-words, cat.adjunction.initial, cat.adjunction.freyd]
+    shows:
+      proofs: [cat.partners.free-without-words.proof, cat.adjunction.initial.proof, cat.adjunction.freyd.proof]
+      examples: [cat.partners.eg-all-sets]
+      refutes: [cat.adjunction.false-freyd]
+    leads:
+      compact/what-if-every-function-extends: There the largest compact Hausdorff space is found in which the natural numbers are dense. One can find it in the same two steps, a product with one factor for each test, and in it the closure of the image, as in [[top.metrisation.stone-cech]]. The general theorem gives this space too, once one has bounded the size of the candidates.
+      free/what-word-cannot-shortened: The group is there, but which words are equal in it? That different words that cannot be shortened are different needs a group that tells them apart. This is what the building with words adds.
+    note: >-
+      Say at the start that the earlier page on best solutions did this for quotients of one group, which form a set by themselves. New is that the candidates are not given.
+      The wrong turn: then multiply all groups with two chosen elements. Each set $s$ gives a group $\{s\}$ with one element, so there is no set of them, and one cannot form a product as a set of families. One remark saves it, that every pair lies in a countable group. That this is no pedantry is shown by [[cat.partners.eg-all-sets]]. All sets, ordered by containing, have a limit for every diagram that is indexed by a set, and the functor to the category with one object and one arrow keeps them. Still it has no left partner, because no set contains all sets. The witness with ordinal numbers says the same and is linked. In the margin answer the question whether this is a circle, since the free group is countable and so belongs to the collection itself. It is none, for the collection was described without knowing this. Name the index set $J$ and the subgroup $U$ here, because $I$ and $F$ have other meanings in the general theorem. The proof that teaches most is that of [[cat.adjunction.initial]]. A product reaches everything, but in too many ways. "What $x$ and $y$
+      generate" is replaced by the part on which all arrows from the product to itself agree. Put the two proofs side by side, line for line. The second half, the part that stays in place, can be seen in the opening. Among the maps of the eight elements to themselves that respect addition and keep $x$ and $y$, there are eight, and exactly the four elements that $x$ and $y$ generate stay in place under all of them. For the first half one must add the group with four elements to the list, since no arrow leads from one of the three marked groups to it. Of [[cat.adjunction.freyd]] show step 3, and steps 1 and 2 in one sentence each. Link the page on the category of solutions and do not define initial objects again. The page opens with three small groups and not with the column, because the product can be seen there. The column returns at the end. x.cat.partners.two-ways finds the circles once more, without chains, and gives a case in which all small limits exist, and a set of candidates too, and only the keeping of limits fails.
+
+  - id: why-times-distributes
+    question: Why is $2\cdot(3+4)$ the same as $2\cdot3+2\cdot4$?
+    role: spine
+    answer: >-
+      Because multiplying by a set $B$ is a left partner. A map of two variables is a map to a set of functions. Left partners keep sums. So the bracket can be multiplied out in every category in which for each $K$ there is an object $K^B$ whose incoming arrows $A\to K^B$ are the arrows $A\times B\to K$. Where the law fails, some such object is missing. That the arrows from $B$ to $K$ form some object is not enough. Linear maps form a vector space, and the law fails for vector spaces.
+    opening: >-
+      Everybody learns the law for brackets first and the laws for powers later. Go the other way. Colour the seven rows of a rectangle with two columns, each place
+      black or white. A colouring is a choice of one of four dominoes for each row. For the first three rows and the last four rows one can choose
+      separately. So $2^{(3+4)\cdot2}=2^{3\cdot2}\cdot2^{4\cdot2}$, and the exponents agree. One cut through the rectangle would have shown this too. But a cut needs places, and the colourings are only maps out of the rectangle. So this second reason still works where a thing has no elements at all.
+    able:
+      - derive the law for brackets, and that $0\cdot b=0$, from arrows out
+      - show by one sum that some exponential is missing
+    needs:
+      free-forget/what-right-adjoint-preserve: A functor with a right partner keeps sums.
+      maps/parts: A table is a list of lists, and the laws of powers from counting maps.
+      gluing-cats/what-glued-along-what: Sums of groups, for the second half of the counterexample.
+      forgetting/what-turning-all-arrows-round: The law for brackets holds for sets, and its mirror image does not.
+      dimension/what-equal-dimension-buy: Dimension, for the counterexample with lines.
+    helps:
+      functions-objects/what-take-name-function: Why one wants functions as an object.
+    atoms: [cat.exponentials.set, cat.partners.distributive, cat.transpose.correspondence]
+    shows:
+      proofs: [cat.partners.distributive.proof]
+      examples: [cat.partners.false-brackets.witness]
+      refutes: [cat.partners.false-brackets]
+    leads:
+      tensors/how-map-become-tensor: The product of vector spaces does not distribute over their sum, but the tensor product does. For it linear maps from $U\otimes V$ to $W$ correspond to linear maps from $U$ to the space of all linear maps from $V$ to $W$.
+      functions-objects/what-take-name-function: Here objects of functions were a tool. There they are the subject.
+    note: >-
+      The page opens with a rectangle and not with the column, because the reader is to find the partner in arithmetic. Refer to the page on arrows turned round, which began with the same numbers. Draw the rectangle with seven rows and two columns, cut after the third row, and beside it
+      the same colouring as a row of seven dominoes. Say honestly that $2^n$ colourings of $n$ places are used and that different exponents give different powers, and that each step is a matching of
+      colourings and not a rule for powers. Otherwise the argument goes in a circle. The wrong turn: products and sums exist for groups and for vector spaces too, so
+      the law holds there. For lines one side has dimension $3$ and the other $4$. So one learns by wrong addition that something is missing. An exponential is explained here in
+      the words of [[cat.exponentials.set]], an object $K^B$ with an arrow of evaluation. The notation for transposes is that of [[cat.transpose.correspondence]],
+      whose part 3 is quoted, with its reason for sets. The proof that teaches most is that of [[cat.partners.distributive]]. It is the proof that left partners keep colimits, with one sum in place of all colimits, and it asks only for exponentials by the one object $B$. Counting colourings with two colours is enough for numbers. In a general category no single $K$ need be enough, and the proof puts for $K$ the two sides themselves. Say that an exponential may also be missing where the law holds. The page ends with x.cat.partners.brackets.

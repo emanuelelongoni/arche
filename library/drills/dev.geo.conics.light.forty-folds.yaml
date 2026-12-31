@@ -1,0 +1,161 @@
+owner: dev.geo.conics.light.forty-folds
+piles:
+- name: mirror
+  title: Fold and reflect
+  show: 3
+  note: '*Reflect one end in the tangent at the corner.* Then a way that obeys the law of the mirror becomes straight.'
+  items:
+  - id: dev.geo.conics.light.forty-folds/size-of-region
+    marks: {purpose: straighten-the-way, capability: apply, about: [geo.table.folds], needs: [], world: a disc of paper, load: 1}
+    form: numbers
+    question: A disc has the radius $10$, and the mark is at the distance $6$ from its centre. All possible creases together leave a region free.
+    rows:
+    - How long is it?
+    - How wide is it?
+    answer:
+    - 10
+    - 8
+    explanation: The foci are the mark and the centre, so $2c = 6$. The sum of the distances is the radius, $2a = 10$. So $2b = \sqrt{100 - 36} = 8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/mark-in-centre
+    marks: {purpose: special-case, capability: recognise, about: [geo.table.folds], needs: [], world: a disc of paper, load: 1}
+    form: choice
+    question: The mark is the centre of a disc with the radius $8$. What do all possible creases together leave free?
+    options:
+    - all points whose distance from the centre is less than $4$
+    - all points whose distance from the centre is less than $8$
+    - only the centre
+    - nothing, since all creases pass through the centre
+    notes:
+    - ''
+    - How far from the centre does a crease run?
+    - Lay a point of the edge on the centre. Where is the crease?
+    - The centre lies on a crease only if it has the same distance from itself as from the edge.
+    answer: 0
+    explanation: Each crease is perpendicular to a radius in its middle, so it has the distance $4$ from the centre. And each point at a distance of $4$ or more lies on such a line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/which-point-touches
+    marks: {purpose: straighten-the-way, capability: apply, about: [geo.table.folds], needs: [], world: a disc of paper, load: 2, belief: The crease touches
+        in the middle between the mark and the edge.}
+    form: choice
+    question: The point $G$ of the edge is laid on the mark $F_1$. Which description gives the point where the crease touches the ellipse, for every mark inside the disc and every $G$?
+    options:
+    - where it meets the segment from the centre to $G$
+    - where it meets the segment from $F_1$ to $G$
+    - where it is nearest to the centre
+    - where it is nearest to $F_1$
+    notes:
+    - ''
+    - This is the nearest point to $F_1$. Is the sum of the distances least there?
+    - Does the mark play no part?
+    - This is the foot of the perpendicular from $F_1$.
+    answer: 0
+    explanation: The sum of the distances is $|X - F_2| + |X - G|$, and this is least on the straight way from $F_2$ to $G$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/longest-way
+    marks: {purpose: only-the-tangent-counts, capability: explain, about: [geo.conics.reflection], needs: [], world: mirrors of different shapes, load: 2,
+      belief: Light always takes the shortest way.}
+    form: choice
+    question: A smooth mirror touches an ellipse at $P$ and otherwise runs strictly inside it. Light from one focus meets it at $P$. Compare the ways from
+      one focus over one point of this mirror to the other focus. What is true?
+    options:
+    - It leaves $P$ in the direction of the other focus, and the way over $P$ is the longest of all ways over this mirror.
+    - It leaves $P$ in the direction of the other focus, and the way over $P$ is the shortest of all ways over this mirror.
+    - It does not leave $P$ in the direction of the other focus, since the way over $P$ is not the shortest.
+    - All ways over the mirror are equally long.
+    notes:
+    - ''
+    - Is the sum of the distances larger or smaller inside the ellipse?
+    - What does the law of the mirror depend on?
+    - This is so for the ellipse itself.
+    answer: 0
+    explanation: The mirror has the same tangent at $P$ as the ellipse. And inside the ellipse the sum of the distances is less than $2a$.
+    lean:
+      status: open
+      scope: To be written.
+- name: foci
+  title: Through the foci
+  show: 3
+  note: '*Half angles.* In the triangle of the two foci and a point of the ellipse off the long axis the product of the tangents of the half angles at the foci is always
+    $\frac{a-c}{a+c}$.'
+  items:
+  - id: dev.geo.conics.light.forty-folds/half-angle-step
+    marks: {purpose: a-factor-at-each-step, capability: apply, about: [geo.table.focal-ray], needs: [], world: an elliptic table, load: 2}
+    form: numbers
+    question: An ellipse has $a = 5$ and $b = 4$. A ray starts in one focus with $\tan\frac{\theta_0}2 = \frac14$, where $\theta_0$ is its angle with the
+      direction to the other focus.
+    rows:
+    - $\tan\frac{\theta_1}2$
+    - $\tan\frac{\theta_2}2$
+    answer:
+    - 1
+    - 4
+    explanation: $c = 3$, so the factor is $\frac{5+3}{5-3} = 4$. After one reflection the ray is perpendicular to the axis.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/backwards
+    marks: {purpose: run-it-backwards, capability: explain, about: [geo.table.focal-ray], needs: [], world: an elliptic table, load: 2, belief: A ray that
+        is followed backwards goes away from the axis.}
+    form: choice
+    question: Follow a ray through the foci *backwards* for a long time, on a table with $a > b$. It is not on the long axis. Where do its lines go?
+    options:
+    - to the long axis, too
+    - to the short axis
+    - to the line through a focus perpendicular to the long axis
+    - they come back to the first line after some steps
+    notes:
+    - ''
+    - Does a line through a focus ever become the short axis?
+    - What does the formula say for negative $k$?
+    - Can a power of a factor larger than $1$ be $1$?
+    answer: 0
+    explanation: Keep the forward direction on each piece. Each step back divides $\tan\frac\theta2$ by $\frac{a+c}{a-c} > 1$. So it goes to $0$, and this is
+      the long axis as well. In the forward order $\tan\frac\theta2$ passes the value $1$ once, perhaps without taking it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/parabola-ray
+    marks: {purpose: straighten-the-way, capability: apply, about: [geo.conics.reflection-parabola], needs: [], world: a dish of an antenna, load: 1}
+    form: numbers
+    question: The dish $y^2 = 8x$ catches rays that come in parallel to the axis from the right. A ray on the line $y = 4$ meets the dish at a point $P$.
+    rows:
+    - the first coordinate of $P$
+    - the first coordinate of the focus
+    - the distance from $P$ to the focus
+    answer:
+    - 2
+    - 2
+    - 4
+    explanation: $16 = 8x$ gives $P = (2, 4)$. The focus is $(2, 0)$, since $4f = 8$. The ray is reflected towards the focus, straight down.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.light.forty-folds/same-time
+    marks: {purpose: equal-ways, capability: explain, about: [geo.conics.focal], needs: [], world: a dish of an antenna, load: 2, belief: Parallel rays
+        arrive at the focus at different times.}
+    form: choice
+    question: A dish is a finite piece of a parabola around its vertex. A wave front, a line perpendicular to the axis, comes to it from the open side and is still
+      beyond the rim. Do the parts that meet the dish all reach the focus at the same time after one reflection at the dish?
+    options:
+    - yes, since for each point of the parabola the distances to the focus and to the directrix are equal
+    - no, the outer parts arrive later, since their way after the reflection is longer
+    - no, the inner parts arrive later
+    - only if the mirror is small
+    notes:
+    - ''
+    - What about their way *before* the reflection?
+    - Add both parts of the way.
+    - Is the definition of the parabola only true near the axis?
+    answer: 0
+    explanation: Replace the way from $P$ to the focus by the way from $P$ on to the directrix. Then all ways lead straight from the front to the directrix,
+      and they are equally long. For $y^2 = 4fx$ and the front $x = L$ this is $(L - x) + (x + f) = L + f$.
+    lean:
+      status: open
+      scope: To be written.

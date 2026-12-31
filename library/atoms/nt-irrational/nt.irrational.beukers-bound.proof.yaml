@@ -1,0 +1,50 @@
+id: nt.irrational.beukers-bound.proof
+kind: proof
+cluster: nt-irrational
+status: draft
+title: The function for the logarithm of two, squared
+gist: The quotient in the triple integral is at most the square of the quotient that occurs for the logarithm of
+  two.
+body: |-
+  *The argument*
+
+  By the fifth step of [[nt.approx.zeta-three-integrals.proof]]
+  $$I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1K(x,y,w)^n\,\frac{dx\,dy\,dw}{1-(1-xy)w},\qquad K=\frac{x(1-x)\,y(1-y)\,w(1-w)}{1-(1-xy)w}.$$
+
+  *Step 1.* For $0<t<1$ and $0<w<1$ we have $\dfrac{w(1-w)}{1-(1-t)w}\le\dfrac1{(1+\sqrt t)^2}$. Write $1-(1-t)w=(1-w)+tw$ and multiply it by $1=(1-w)+w$. Then
+  $$\bigl((1-w)+tw\bigr)\bigl((1-w)+w\bigr)-(1+\sqrt t)^2w(1-w)=\bigl((1-w)-\sqrt t\,w\bigr)^2\ge0.$$
+
+  *Step 2.* For $0<x,y,w<1$ we have $K\le(\sqrt2-1)^4$. Let $s=\sqrt{xy}$. Then $x+y\ge2s$, so $(1-x)(1-y)=1-(x+y)+s^2\le(1-s)^2$. With the first step for $t=xy=s^2$
+  $$K\le\frac{s^2(1-s)^2}{(1+s)^2}=\Bigl(\frac{s(1-s)}{1+s}\Bigr)^2\le(3-2\sqrt2)^2=(\sqrt2-1)^4.$$
+  The last inequality is the one of the third step of [[nt.irrational.log-two.proof]].
+
+  *Step 3.* The bound holds. The integrand is positive, so $I_n>0$. By the second step $I_n$ is at most $(\sqrt2-1)^{4n}$ times the integral of $\frac1{1-(1-xy)w}$ over the cube, and this is $I_0=2\zeta(3)$. Finally $17+12\sqrt2>33.9$, and $(17-12\sqrt2)(17+12\sqrt2)=1$. $\blacksquare$
+source:
+  path: docs/commissions/next-designs/README.md
+  original: true
+references: []
+proves: nt.irrational.beukers-bound
+requires:
+- atom: nt.approx.zeta-three-integrals.proof
+  capability: apply
+  reason: Its fifth step gives the integral with positive integrand.
+- atom: nt.irrational.log-two.proof
+  capability: apply
+  reason: Its third step gives the largest value of a quotient in one variable.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<t<1$ and $0<w<1$ we have $\dfrac{w(1-w)}{1-(1-t)w}\le\dfrac1{(1+\sqrt t)^2}$.
+  title: The third variable
+- id: s2
+  output: For $0<x,y,w<1$ we have $K\le(\sqrt2-1)^4$.
+  title: The first two variables
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The bound
+  after:
+  - s2

@@ -86,7 +86,7 @@ The list $100, 100, \dots$ helped us because it was easy to find. It has no othe
 
 If $b \neq 0$, the solutions do not form a subspace. They do not contain $0$. But adding is still useful, across equations: from $T(v) = b$ and $T(v') = b'$ follows $T(v + v') = b + b'$. If a right side is a sum, one may look for a solution for each part, and add what one has found.
 
-How do the solutions lie among themselves? From any one to any other there is exactly one step $k$ in the kernel. It is the same with [points and shifts, or with days and numbers of days](/read/dev.grp.actions.torsor.points-without-origin). A set that is not empty, and that a group moves in this way, is called a [torsor](/atom/grp.actions.torsor). One can subtract its elements, and the difference is a step. The solutions of a linear equation, if there are any, are a torsor for the kernel: a copy of the kernel in which no element is marked as zero.
+How do the solutions lie among themselves? From any one to any other there is exactly one step $k$ in the kernel. It is the same with [points and shifts](/read/dev.grp.actions.torsor.points-without-origin), or with days and numbers of days: from any day to any other there is exactly one number of days, which may be negative. A set that is not empty, and that a group moves in this way, is called a [torsor](/atom/grp.actions.torsor). One can subtract its elements, and the difference is a step. The solutions of a linear equation, if there are any, are a torsor for the kernel: a copy of the kernel in which no element is marked as zero.
 
 ::drills parts-of-b
 

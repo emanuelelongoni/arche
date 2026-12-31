@@ -1,4 +1,5 @@
 # What the reader works on alone at the end of the inquiry. The format is in README.md.
+# The certificates for what the questions and notes assert are in lean/Arche/Drills/Claims/Structures.lean.
 - id: majority
   title: An algebra with one key
   question: |-
@@ -7,7 +8,7 @@
     1. Which subsets of $\{0, 1\}^2$ are closed under $m$? And which subsets of $\{0, 1\}^3$ with three elements?
     2. Find homomorphisms between products of copies of $\{0, 1\}$. Which maps from $\{0, 1\}^2$ to $\{0, 1\}$ respect $m$?
     3. Let $m(x, y, z)$ on the line of the real numbers be the one that lies between the other two. Compare: which of your results carry over? Show that the line is isomorphic to a part of a product of copies of $\{0, 1\}$.
-    4. Look for an operation "the one in the middle" in other places: for the points of a tree, for the crossings of a town in which every street of one direction crosses every street of the other, for the points of the plane. Where does it exist, and where does it fail?
+    4. Look for an operation "the one in the middle" in other places: for the points of a tree (a network in which exactly one way without repetition leads from each point to each other), for the crossings of a town in which every street of one direction crosses every street of the other, for the points of the plane. Where does it exist, and where does it fail?
   good:
     - "Each claim about all subsets or all maps comes with a reason, and not only with a list."
     - "The homomorphisms are described by one sentence that also covers products of any finite number of copies."
@@ -28,7 +29,7 @@
     - "The third part ends with a condition on $n$ that one can check by looking at its prime factors."
     - "The last part names what lattices have and groups have not, and shows where it enters."
   note: |-
-    On $\mathbb{Z}/2 \times \mathbb{Z}/2$ each of the three congruences with two classes has two partners. On a lattice a congruence has at most one. To prove it, let $\beta$ and $\gamma$ be partners of $\alpha$, and let $x \mathrel\beta y$ with $x \le y$. Choose $z$ with $x \mathrel\alpha z \mathrel\gamma y$ and look at $z' = (z \vee x) \wedge y$, which lies between $x$ and $y$.
+    On $\mathbb{Z}/2 \times \mathbb{Z}/2$ each of the three congruences with two classes has two partners. On a lattice a congruence has at most one. To prove it, let $\beta$ and $\gamma$ be partners of $\alpha$, and let $x \mathrel\beta y$ with $x \le y$. Choose $z$ with $x \mathrel\alpha z \mathrel\gamma y$ and look at $z' = (z \vee x) \wedge y$, which lies between $x$ and $y$. Then $z'$ is related to $x$ by $\alpha$ and by $\beta$. What follows?
   why: |-
     *Is the splitting part of the thing, or is it our choice?* A plane has many pairs of axes. A number has one factorisation into primes.
 - id: one-class-without-group

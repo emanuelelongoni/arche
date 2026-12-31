@@ -149,7 +149,7 @@ A short vector has small coordinates. The proof took vectors of a fixed size and
 
 [^pile]: On the page [When does a distance come from a length?](/read/dev.ana.near.unit-ball.no-dents), for all vector spaces over the real numbers with a finite basis.
 
-Think of a room. How far is a point from the floor, that is, how small can its distances from the points of the floor become? [The height tells it][^wall]. The third basis vector $b_3$ has some distance $\delta$ from the floor, which is spanned by $b_1$ and $b_2$. The point $t_1b_1 + t_2b_2 + t_3b_3$ is $|t_3|$ times as far, for a shift along the floor changes nothing, and if everything is stretched by the factor $t_3$, the floor stays the floor. Its length is at least its distance from the floor, because the floor contains $0$. So
+Think of a room. How far is a point from the floor, that is, how small can its distances from the points of the floor become? [The height tells it][^wall]. The third basis vector $b_3$ has some distance $\delta$ from the floor, which is spanned by $b_1$ and $b_2$. The point $t_1b_1 + t_2b_2 + t_3b_3$ is $|t_3|$ times as far. A shift along the floor changes nothing. If $t_3 = 0$, the point lies on the floor. Otherwise, if everything is stretched by the factor $t_3$, the floor stays the floor. Its length is at least its distance from the floor, because the floor contains $0$. So
 
 $$|t_3|\,\delta \le \|t_1b_1 + t_2b_2 + t_3b_3\| .$$
 

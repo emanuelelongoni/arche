@@ -1,0 +1,81 @@
+id: ana.asymptotics.liouville-green.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: A clock that keeps time with the oscillation
+gist: With another clock and another unit of length the equation becomes the one with constant stiffness, up to a
+  term without the large parameter.
+body: |-
+  *The idea*
+
+  Measure the time by the phase $s=S(t)$ and the deflection in the unit $q^{-1/4}$. Then the leading part of the stiffness is constant, and what remains of its change is a term that does not grow with $\lambda$.
+
+  *The argument*
+
+  Let $p=q^{-1/4}$. It is positive and twice continuously differentiable, and $S'=p^{-2}$. Let $L=S(1)$.
+
+  *Step 1.* If $u(t)=p(t)\,v(S(t))$, then $u''+\lambda^2qu=0$ is the same as $v''+\lambda^2v+rv=0$ on $[0,L]$, where $r(S(t))=p(t)^3p''(t)$. We have
+  $$u'=p'v+\frac1pv',\qquad u''=p''v+\frac{p'}{p^2}v'-\frac{p'}{p^2}v'+\frac1{p^3}v''=p''v+\frac1{p^3}v'',$$
+  where $v$, $v'$ and $v''$ are taken at $S(t)$. And $\lambda^2qu=\lambda^2p^{-3}v$. Multiply by $p^3$.
+
+  Let $K=\int_0^L|r(s)|\,ds$. The function $r$ and the number $K$ depend only on $q$.
+
+  *Step 2.* Part (a) holds. Let $B\ge0$ and $\theta$ be numbers with $B\cos\theta=v(0)$ and $-\lambda B\sin\theta=v'(0)$, and let $c(s)=B\cos(\lambda s+\theta)$. Then $v$ and $c$ have the same value and the same derivative at $0$. The equation for $v$ is $v''+\lambda^2v=-rv$. So by [[ana.ode.variation]]
+  $$v(s)=c(s)-\frac1\lambda\int_0^s\sin\bigl(\lambda(s-\sigma)\bigr)\,r(\sigma)\,v(\sigma)\,d\sigma.$$
+  Let $m=\max|v|$. Then $m\le B+\frac K\lambda m$. For $\lambda\ge2K$ this gives $m\le2B$, and so $|v-c|\le\frac{2KB}\lambda$. Multiply by $p$.
+
+  *Step 3.* Let $J(s)=v'(s)^2+\lambda^2v(s)^2$. Then $e^{-K/\lambda}J(0)\le J(s)\le e^{K/\lambda}J(0)$. We have $J'=2v'(v''+\lambda^2v)=-2rvv'$. As $2\lambda|v||v'|\le J$, this gives $|J'|\le\frac{|r|}\lambda J$. Put $H(s)=\frac1\lambda\int_0^s|r|$. Then $Je^{-H}$ never rises and $Je^H$ never falls. So if $J$ is $0$ at one place, it is $0$ everywhere, and then $v=0$ and $u=0$. In this case the claim is clear. If $u$ is not $0$, then $J$ is never $0$, and $|(\ln J)'|\le\frac{|r|}\lambda$. Integrate.
+
+  *Step 4.* Part (b) holds. With $u'=\frac1p(v'+pp'v)$ and $\sqrt q=p^{-2}$ we get
+  $$\frac{2E(t)}{\sqrt{q(t)}}=\bigl(v'+pp'v\bigr)^2+\lambda^2v^2=J+2pp'vv'+(pp')^2v^2,$$
+  taken at $S(t)$. Let $a=\max|pp'|$. The last two terms are at most $\bigl(\frac a\lambda+\frac{a^2}{\lambda^2}\bigr)J$ in absolute value. So $\frac{2E}{\sqrt q}$ differs from $J$ by a factor $1+O(\frac1\lambda)$, and $J$ differs from $J(0)$ by such a factor, by the third step. The bounds depend only on $q$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/large-parameter.yaml
+  original: true
+references: []
+proves: ana.asymptotics.liouville-green
+requires:
+- atom: ana.ode.variation
+  capability: apply
+  reason: Treat the small term as a source.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The new clock
+  output: The equation for v is v'' + λ²v + rv = 0, where r does not depend on λ.
+- id: s2
+  title: The solution stays near a pure oscillation
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: A quantity that hardly changes
+  output: The number v'² + λ²v² changes at most by the factor exp(K/λ).
+  after:
+  - s1
+- id: s4
+  title: The energy
+  output: Part (b) holds.
+  after:
+  - s3
+hypotheses:
+- hypothesis: q is twice continuously differentiable
+  used_in:
+  - s1
+- hypothesis: q is positive
+  used_in:
+  - s1
+- hypothesis: λ is large
+  used_in:
+  - s2
+  - s4
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: The clock $S(t)$ runs as fast as the phase, and the unit $q^{-1/4}$ follows the amplitude. In these coordinates the leading part of the stiffness no longer changes.
+  distance: 1
+  span:
+  - s1

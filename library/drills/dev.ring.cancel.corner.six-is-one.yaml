@@ -1,0 +1,202 @@
+owner: dev.ring.cancel.corner.six-is-one
+piles:
+- name: ones
+  title: Which one?
+  show: 5
+  place: before "Testing a candidate"
+  note: '*What must the one of a part do?* It has to leave each element of the part as it is, and it has to lie in the part
+    itself. Check both.'
+  items:
+  - id: dev.ring.cancel.corner.six-is-one/one-of-the-multiples
+    marks: {purpose: find-the-one, capability: apply, about: [ring.cancel.multiples], needs: [], world: clocks, load: 1}
+    form: numbers
+    question: Look at all multiples of $d$ on a clock with $n$ hours. (On a clock with $n$ hours one adds and multiplies
+      the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.) A *one* of a set $S$ is an element $e$ of
+      $S$ with $es = s = se$ for all $s$ in $S$. Find the one of these multiples, as a number from $0$ to $n - 1$.
+    rows:
+    - $n = 12$ and $d = 3$
+    - $n = 12$ and $d = 4$
+    - $n = 30$ and $d = 5$
+    - $n = 30$ and $d = 6$
+    answer:
+    - 9
+    - 4
+    - 25
+    - 6
+    explanation: 'The one is divisible by $d$ and leaves the remainder $1$ on division by $n/d$. For $12$ and $3$: divisible
+      by $3$ and remainder $1$ on division by $4$ gives $9$. For $12$ and $4$: $4$. For $30$ and $5$: remainder $1$ on division
+      by $6$ gives $25$. For $30$ and $6$: remainder $1$ on division by $5$ gives $6$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.one_of_the_multiples
+      scope: 'Proved: among the numbers from 0 to n - 1 the one of the multiples of d is 9, 4, 25 and 6, and no other number
+        is one. Also proved: in each case it is the only such number that is divisible by d and leaves the remainder 1 on
+        division by n/d.'
+  - id: dev.ring.cancel.corner.six-is-one/have-a-one
+    marks: {purpose: when-is-there-a-one, capability: recognise, about: [ring.cancel.multiples], needs: [], world: clocks,
+      load: 2, belief: The even hours always have a one.}
+    form: choice
+    many: true
+    question: On which clocks do these hours have a one among themselves? (On a clock with $n$ hours one adds and multiplies
+      the numbers $0$ to $n - 1$ and keeps the remainder on division by $n$.) A *one* of a set $S$ is an element $e$ of
+      $S$ with $es = s = se$ for all $s$ in $S$.
+    options:
+    - the multiples of $2$ with $12$ hours
+    - the multiples of $3$ with $15$ hours
+    - the multiples of $10$ with $100$ hours
+    - the multiples of $4$ with $100$ hours
+    - the multiples of $6$ with $18$ hours
+    answer:
+    - 1
+    - 3
+    explanation: If $n = dc$, the multiples of $d$ have a one exactly if $d$ and $c$ have no common divisor greater than
+      $1$. The pairs $d, c$ are $2, 6$, then $3, 5$, then $10, 10$, then $4, 25$, then $6, 3$. For example, the last two
+      digits $76$ do for the multiples of $4$ what $1$ does for all numbers.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.have_a_one
+      scope: 'Proved: the second and the fourth set have a one and the other three have none. Also proved: for all n = dc
+        with d and c positive there is a one exactly if d and c have no common divisor greater than 1, and 76 is the one
+        of the multiples of 4 with 100 hours.'
+  - id: dev.ring.cancel.corner.six-is-one/test-subrings
+    marks: {purpose: test-a-subring, capability: recognise, about: [ring.maps.subring-test], needs: [], world: numbers,
+      load: 1, belief: Closed under sums and products is enough.}
+    form: choice
+    many: true
+    question: Which of these sets contain $1$ and with $x$ and $y$ also $x - y$ and $xy$?
+    options:
+    - the numbers $a + b\sqrt2$ with integers $a$ and $b$
+    - the numbers $a + b\sqrt[3]2$ with integers $a$ and $b$
+    - the fractions that have, in lowest terms, an odd denominator
+    - the fractions whose denominator, in lowest terms, is a power of $2$ (also $2^0 = 1$)
+    - the even integers
+    - the numbers $0, 1, 2, 3, \dots$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: Differences of numbers $a + b\sqrt2$ are again of this form, and $(a + b\sqrt2)(c + d\sqrt2) = (ac + 2bd)
+      + (ad + bc)\sqrt2$. Fractions with odd denominators have differences and products with odd denominators, and the same
+      holds for powers of $2$. But $\sqrt[3]2 \cdot \sqrt[3]2 = \sqrt[3]4$ is not of the form $a + b\sqrt[3]2$ with integers
+      $a$ and $b$. The even integers do not contain $1$, and $0 - 1$ is not a natural number.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.test_subrings
+      scope: 'Proved: the first, the third and the fourth set pass the test and the other three fail it. Also proved: the
+        formula for the product, that the square of the real cube root of 2 is not a + b times that root for integers a
+        and b, and that 1 is not even.'
+  - id: dev.ring.cancel.corner.six-is-one/another-corner
+    marks: {purpose: what-an-idempotent-serves, capability: apply, about: [ring.cancel.corner], needs: [], world: matrices,
+      load: 2, belief: $es = s$ and $se = s$ say the same.}
+    form: choice
+    many: true
+    question: Let $e$ be the $2 \times 2$ matrix with all entries $\tfrac12$. Then $e^2 = e$. For which of these real matrices
+      $s$ is $es = s = se$?
+    options:
+    - $\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
+    - $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}$
+    - $\begin{pmatrix} -3 & -3 \\ -3 & -3 \end{pmatrix}$
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: If $es = s$, the two rows of $s$ are equal, and if $se = s$, the two columns are equal. So exactly the
+      matrices with four equal entries satisfy both. They are the multiples of $e$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.another_corner
+      scope: 'Proved: the first, the third and the fifth matrix satisfy es = s = se, and the other two do not. Also proved
+        for all real 2 by 2 matrices: es = s means equal rows, se = s means equal columns, and both together mean four equal
+        entries, or a multiple of e.'
+  - id: dev.ring.cancel.corner.six-is-one/image-of-one
+    marks: {purpose: what-an-idempotent-serves, capability: explain, about: [ring.cancel.corner], needs: [], world: any,
+      load: 3, belief: A map that respects sums and products sends $1$ to $1$.}
+    form: choice
+    many: true
+    question: 'Let $f : R \to S$ be a map between rings with $1$, commutative or not, with $f(x + y) = f(x) + f(y)$ and
+      $f(xy) = f(x)f(y)$ for all $x$ and $y$. Nothing is said about $f(1)$. What is always true?'
+    options:
+    - $f(1) = 1$
+    - $f(1)^2 = f(1)$
+    - If every element of $S$ is a value of $f$, then $f(1) = 1$.
+    - If $S$ is an integral domain and $f$ is not the zero map, then $f(1) = 1$.
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: From $1 \cdot 1 = 1$ we get $f(1)f(1) = f(1)$. And $f(1)f(x) = f(x) = f(x)f(1)$, so $f(1)$ is a one for
+      all values. If every element of $S$ is a value, it is the one of $S$. If $S$ has no zero divisors and $1 \ne 0$, then
+      $f(1)(f(1) - 1) = 0$ gives $f(1) = 0$ or $f(1) = 1$, and in the first case every value is $f(x) = f(1)f(x) = 0$. The
+      map that sends a real number $x$ to the pair $(x, 0)$ shows that $f(1)$ need not be $1$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.image_of_one
+      scope: 'Proved for all rings with 1, commutative or not: the second, the third and the fourth statement, the fourth
+        also for a ring S without zero divisors that is not commutative. The first is refuted by the map from x to (x, 0).
+        Also proved: f(1) is a one for all values.'
+- name: without
+  title: With one or without?
+  show: 2
+  place: before "Whole proof"
+  note: '*Test a candidate on simple elements.* What it has to do with them may already decide what it is. Then ask whether
+    it lies in the part.'
+  items:
+  - id: dev.ring.cancel.corner.six-is-one/sequences-with-a-one
+    marks: {purpose: test-on-simple-elements, capability: explain, about: [ring.seq.fades-identity], needs: [], world: sequences,
+      load: 2, belief: 'If each element has something that works as a one for it, then the set has a one.'}
+    form: choice
+    many: true
+    question: We add and multiply real sequences place by place. Which of these sets of sequences have a one among themselves?
+      A *one* of a set $S$ is an element $e$ of $S$ with $es = s = se$ for all $s$ in $S$.
+    options:
+    - the bounded sequences
+    - the sequences with limit $0$
+    - the sequences that are $0$ from some place on
+    - the sequences that are $0$ at the places $2, 4, 6, \dots$
+    - the convergent sequences
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: 'The sequence $1, 1, 1, \dots$ is bounded, and it is convergent. For the sequences that are $0$ at every
+      second place, take $1$ at the other places and $0$ there. A one for the sequences with limit $0$ would have to be
+      $1$ at every place: test it on the sequences with a single $1$ and zeros elsewhere. These sequences also belong to
+      the sequences that are $0$ from some place on. In both sets $1, 1, 1, \dots$ is missing.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.sequences_with_a_one
+      scope: 'Proved: the first, the fourth and the fifth set have a one, given explicitly, and the other two have none.
+        Also proved: whatever leaves every sequence with a single 1 as it is is 1, 1, 1, ..., and this is in neither of
+        the two sets.'
+  - id: dev.ring.cancel.corner.six-is-one/adjoined
+    marks: {purpose: add-a-one, capability: apply, about: [ring.cancel.corner], needs: [], world: pairs, load: 1}
+    form: numbers
+    question: The even integers have no one. Take the pairs $(k, x)$ of an integer $k$ and an even integer $x$, add them
+      place by place, and multiply them as if they were $k + x$, that is, $(k, x)(l, y) = (kl, ky + lx + xy)$. Compute the
+      two products.
+    rows:
+    - first place of $(1, 2)(3, 4)$
+    - second place of $(1, 2)(3, 4)$
+    - first place of $(-1, 2)(-1, 2)$
+    - second place of $(-1, 2)(-1, 2)$
+    answer:
+    - 3
+    - 18
+    - 1
+    - 0
+    explanation: $(1, 2)(3, 4) = (3, 4 + 6 + 8) = (3, 18)$, and $(-1, 2)(-1, 2) = (1, -2 - 2 + 4) = (1, 0)$. The pair $(1,
+      0)$ is the one of this new ring. So $(-1, 2)$ is its own inverse.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/SixIsOne.lean
+      declaration: Arche.Drills.Items.SixIsOne.adjoined
+      scope: 'Proved: the two products are (3, 18) and (1, 0), in the ring of all these pairs with sums taken in each place.
+        Also proved: (1, 0) is its one, the even integers have no one, and (k, x) -> k + x respects sums and products.'

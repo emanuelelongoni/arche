@@ -1,0 +1,125 @@
+owner: dev.grp.solvable.hall.several-primes
+piles:
+- name: hall
+  title: Subgroups for several primes
+  show: 2
+  place: before "What the conjugacy is good for"
+  note: '*Take the full power of each prime.* Then count by the normaliser.'
+  items:
+  - id: dev.grp.solvable.hall.several-primes/hall-order
+    marks:
+      purpose: order-of-a-hall-subgroup
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: solvable groups with 360 elements
+      load: 1
+      belief: One factor of each prime is enough.
+    form: numbers
+    question: A solvable group has $360 = 8 \cdot 9 \cdot 5$ elements. How many elements has a Hall subgroup?
+    rows:
+    - for $\{2, 5\}$
+    - for $\{3, 5\}$
+    - for $\{2, 3\}$
+    - for $\{7\}$
+    answer:
+    - 40
+    - 45
+    - 72
+    - 1
+    explanation: Each prime comes with its full power.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.hall.several-primes/guaranteed
+    marks:
+      purpose: which-orders-does-hall-guarantee
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: solvable groups with 36 elements
+      load: 2
+      belief: A solvable group has a subgroup for every divisor.
+    form: choice
+    many: true
+    question: A solvable group has $36$ elements. Which subgroups must exist by Hall's theorem?
+    options:
+    - one with $4$ elements
+    - one with $9$ elements
+    - one with $12$ elements
+    - one with $18$ elements
+    notes:
+    - ''
+    - ''
+    - $12$ and $3$ have a common factor.
+    - $18$ and $2$ have a common factor.
+    answer:
+    - 0
+    - 1
+    explanation: The theorem gives only those whose order and index have no common prime factor. For $36 = 4 \cdot 9$ these
+      are $1, 4, 9, 36$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.hall.several-primes/keep-or-cut
+    marks:
+      purpose: keep-or-cut-the-layer
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      - grp.solvable.schur-zassenhaus-abelian-case
+      needs: []
+      world: one solvable group
+      load: 2
+      belief: One keeps the layers of the other primes.
+    form: choice
+    question: The layers of a solvable group have $3$, $4$, $5$ and $2$ elements, from the top. Which ones does one cut off
+      for $\pi = \{2, 5\}$?
+    options:
+    - only the one with $3$
+    - those with $4$, $5$ and $2$
+    - the one with $4$, because $4$ is not a prime
+    notes:
+    - ''
+    - These are the ones to keep.
+    - It is a power of $2$, and $2$ lies in $\pi$.
+    answer: 0
+    explanation: Only the layer with $3$ elements belongs to a prime outside $\pi$. The others give $4 \cdot 5 \cdot 2 = 40$
+      elements.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.hall.several-primes/how-many-conjugates
+    marks:
+      purpose: count-hall-subgroups
+      capability: apply
+      about:
+      - grp.solvable.hall-existence
+      needs: []
+      world: 60 elements
+      load: 3
+      belief: The number leaves the remainder $1$ modulo $12$.
+    form: choice
+    many: true
+    question: A solvable group has $60$ elements. How many subgroups with $12$ elements can it have?
+    options:
+    - $1$
+    - $3$
+    - $5$
+    - $12$
+    notes:
+    - ''
+    - The number divides $5$.
+    - ''
+    - The number divides $5$.
+    answer:
+    - 0
+    - 2
+    explanation: 'They are Hall subgroups for $\{2, 3\}$, so all are conjugate. Their number is the index of the normaliser
+      $N_G(H)$ of one of them. As $H \subseteq N_G(H)$, this index divides $60 / 12 = 5$. Both occur: $1$ in the cyclic group,
+      and $5$ in the product of $C_3$ with the group of the $20$ maps $x \mapsto ax + b$ with $a \ne 0$ modulo $5$. There four of the maps fix a given point, and except $e$ each of them fixes only this point. So the five points give five different subgroups with four maps, and with $C_3$ five different ones with $12$ elements.'
+    lean:
+      scope: To be written.
+      status: open

@@ -272,7 +272,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* decide solvability by comparing the rank of the matrix with that of the matrix and right side together
    - *Afterwards the reader can* show that the rank of the matrix alone does not decide it
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
-   - *Leads to* [What do points say about polynomials?](rings.md#nullstellensatz): For polynomial equations over an algebraically closed field the answer is the same. Finitely many of them have no common solution only if a combination says $0 = 1$, but now the factors are polynomials.
+   - *Leads to* [What do the zeros remember of an equation?](rings.md#nullstellensatz): For polynomial equations over an algebraically closed field the answer is the same. Finitely many of them have no common solution only if a combination says $0 = 1$, but now the factors are polynomials.
 3. **Why does every road lead to the same reduced matrix?** **Exists:** `dev.lin.pivot.unique.same-form`. 5 atoms.
    - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
    - *Opening:* Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
@@ -458,7 +458,7 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
    - *Needs* [What does a determinant say where one cannot divide?](#determinant): A matrix over a field is invertible exactly when its determinant is not zero.
    - *Needs* [What does a linear map do to every volume?](#determinant): The determinant of a product, and why it does not depend on the basis.
    - *Leads to* [What does a prime see of a group action?](groups.md#fixed-points): Let $V\ne0$ be a finite space over the field with $p$ elements, and $T$ linear with $T^{p^k}=1$. By the congruence the number of fixed vectors is divisible by $p$. As $0$ is one, there is another: an eigenvector for the eigenvalue $1$.
-   - *Leads to* [Why is there one dominant direction?](#positive-matrices): If all entries of a real square matrix are positive, the directions of $v,Av,A^2v,\dots$ tend to one line that is kept, for almost every vector $v$.
+   - *Leads to* [Why does the beginning not matter?](#positive-matrices): If all entries of a real square matrix are positive, the directions of $v,Av,A^2v,\dots$ tend to one line that is kept, for almost every vector $v$.
    - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): Along an eigenvector the powers of a matrix are the powers of a number.
    - *For the writer:* The picture shows the plane with the two lines of the example, a vector, its two parts along the lines, and the image of each part. The definition of the characteristic polynomial is shown up to the minimal polynomial, which waits for the fourth page. A line says what the trace is, what monic means, and that determinants of matrices with polynomials as entries follow the same rules, as the pages on volume prove for every commutative ring. The definition of an invariant subspace is shown here for lines only.
 2. **What does an eigenvalue depend on?** **Exists:** `dev.lin.invariant.field.quarter-turn`. 5 atoms.
@@ -675,37 +675,10 @@ In finite dimension, exactly when every polynomial in the one has the same rank 
 
 ### When can several operators be made simple at once?
 
-Operators that share a basis of eigenvectors commute. For diagonalisable operators on a space of finite dimension the converse holds, for any number of them. The reason is that an operator which commutes with $T$ keeps every eigenspace of $T$. If the operators are not diagonalisable, but their characteristic polynomials split into factors of degree one, commuting still gives a common triangle. How many independent matrices can commute with each other is a different question, and its answer grows like a quarter of $n^2$.
-
-*What belongs here.* A reading belongs if it speaks of two or more operators on one space that commute. What commutes with one operator that has a cyclic vector belongs with annihilate, and operators that belong to the elements of a group and need not commute belong with complete-reducibility.
-
-1. **What do commuting operators share?** **Exists:** `dev.lin.several.shared.four-numbers-of-yours`. 2 atoms.
-   - *Answer:* In finite dimension commuting diagonalisable operators share a basis of eigenvectors. An operator that commutes with $T$ maps each eigenspace of $T$ into itself, so it can be studied there, where the dimension is smaller. If the operators are self-adjoint, the basis can be chosen orthonormal. A single eigenvector of one of them need not be an eigenvector of the others.
-   - *Opening:* Think of any four real numbers $a,b,c,d$, and put them into a square of four rows, $(a,b,c,d)$, $(b,a,d,c)$, $(c,d,a,b)$, $(d,c,b,a)$. The eigenvectors of your matrix are $(1,1,1,1)$, $(1,-1,1,-1)$, $(1,1,-1,-1)$ and $(1,-1,-1,1)$. How can one know them before the numbers are said?
-   - *Afterwards the reader can* find the eigenvectors of a matrix from operators that commute with it
-   - *Afterwards the reader can* prove that commuting diagonalisable operators have a common basis of eigenvectors, in two ways
-   - *Afterwards the reader can* say which hypothesis fails when there is no such basis
-   - *Afterwards the reader can* replace several commuting operators by one, over an infinite field
-   - *Needs* [When is there a basis of eigenvectors?](#invariant): Diagonalisable operators, their eigenspaces, and that the restriction of such an operator to a kept subspace is again diagonalisable.
-   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): Eigenspaces of a self-adjoint operator are perpendicular.
-   - *Leads to* [How large can a commuting family be?](#several): If there is no basis of eigenvectors, commuting operators share less, and there can be more of them.
-   - *Leads to* [Why are characters orthogonal?](groups.md#characters): If a finite abelian group acts by linear maps on a complex space of finite dimension, all its elements are diagonal in one basis. In the example the group consists of $1,P,Q,PQ$, and the four rows of signs are its characters.
-   - *Leads to* [How much of each wave is in a function?](analysis.md#fourier-series): Turning the circle by any angle commutes with turning it by any other. The waves are the functions that every turn only multiplies by a number.
-   - *For the writer:* Write the matrix as $a+bP+cQ+dPQ$, where $P$ exchanges the first two and the last two coordinates and $Q$ exchanges the two halves. The refuted hope is that every eigenvector of $P$ is one of $Q$: $(1,1,0,0)$ is not. It is right if the eigenspace is a line. The two proofs, by induction and by products of projections, get a map. The projections for the example are $\frac14(1\pm P)(1\pm Q)$, so a vector is split into four by averages with signs. Problem: over an infinite field one operator can stand for all. Over the field with two elements it cannot, already for the diagonal matrices of size three.
-2. **How large can a commuting family be?** *(tangent)* **Exists:** `dev.lin.several.size.five-of-size-four`. 2 atoms.
-   - *Answer:* At most $\lfloor n^2/4\rfloor+1$ independent matrices of size $n$ can commute with each other, over every field, and this number is reached. Diagonalisable matrices reach only $n$, and so do the polynomials in one matrix. The large families consist of the multiples of the identity and of blocks in a corner, whose products are all zero.
-   - *Opening:* Find as many independent matrices of size four as you can, any two of which commute. The diagonal matrices give four. The powers of one matrix give at most four. Can there be five?
-   - *Afterwards the reader can* write down a commuting family of the largest size
-   - *Afterwards the reader can* prove that commuting operators have a common eigenvector when their polynomials split, and then a common triangle
-   - *Afterwards the reader can* follow a proof by induction that removes a row and a column
-   - *Afterwards the reader can* explain why a larger field does not change the count
-   - *Needs* [What do commuting operators share?](#several): An operator that commutes with $T$ keeps the eigenspaces of $T$.
-   - *Needs* [Which triangles can be reached?](#invariant): A chain of kept subspaces, and what a triangular matrix says.
-   - *Needs* [When does one vector carry the whole operator?](#annihilate): What commutes with an operator that has a cyclic vector.
-   - *Needs* [What does a subspace become among the measurements?](#dual): The dimensions of a subspace and of the functionals that vanish on it add up to the dimension of the space.
-   - *Leads to* [How many commutators can one nest before nothing is left?](groups.md#nilpotent): Among groups of matrices the same corner blocks give large commutative subgroups, one step from the identity.
-   - *Leads to* [When does a triangle appear?](combinatorics.md#turan): Only alike. A graph on $n$ points without a triangle has at most $\lfloor n^2/4\rfloor$ edges, and the largest one also joins two halves completely.
-   - *For the writer:* The proof reduces to triangular matrices over a larger field. That the dimension does not change is lin.rank.extension-field, in the margin. Show the induction first with numbers: from $n-1$ to $n$ the bound grows by $\lfloor n/2\rfloor$. Rows from the one kernel and columns from the other must have the product zero, and a space of rows that kills a space of columns has at most the complementary dimension. The first surprise is $n=4$, for up to three the bound is $n$.
+1. **What do commuting operators share?** 4 atoms.
+   - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+2. **How large can a commuting family be?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [Can more numbers make two matrices similar?](#canonical) · [What does a subspace become among the measurements?](#dual) · [What do commuting operators share?](#several)
 
 <a id="exponential"></a>
 
@@ -800,7 +773,7 @@ A symmetric or alternating form, which gives a number for two vectors, decides w
    - *Needs* [Why is the row rank the column rank?](#rank): A table has as many independent rows as columns.
    - *Helped by* [What does a subspace become among the measurements?](#dual): A nondegenerate form turns each vector into a linear map to the numbers, a measurement.
    - *Leads to* [How is a form made diagonal?](#quadratic): In finite dimension a symmetric form has a basis of vectors that are perpendicular to each other, if $1+1\ne0$.
-   - *Leads to* [Why are there only even dimensions?](#symplectic): Let the dimension be finite, let every vector be perpendicular to itself, and let only zero be perpendicular to everything. Then there is a basis made of ordered pairs. The two vectors of a pair have the product $1$, and vectors of different pairs have the product $0$.
+   - *Leads to* [Why do alternating forms come in pairs?](#symplectic): Let the dimension be finite, let every vector be perpendicular to itself, and let only zero be perpendicular to everything. Then there is a basis made of ordered pairs. The two vectors of a pair have the product $1$, and vectors of different pairs have the product $0$.
    - *Leads to* [What does a subspace become among the measurements?](#dual): The perpendicular space is the space of measurements that are zero on the subspace, carried back by the form. This is a theorem and an example of duality.
    - *Leads to* [Why do two kinds of matrices give the same group of $168$ elements?](groups.md#no-simple-order): The seven columns in Hamming's code are all the nonzero vectors with three entries $0$ or $1$. Each of the $168$ invertible matrices of size three permutes them, and so permutes the seven places without changing the code. That group is studied there.
    - *Leads to* [How does one know that no whole number is missing?](numbers.md#whole-numbers): In a number field the trace of $xy$ is a symmetric form. A new basis changes its Gram determinant by $(\det P)^2$. There you see how this square factor can prove that a list of all whole numbers of the field is complete.
@@ -939,7 +912,7 @@ In finite dimension over the complex numbers, exactly those that commute with th
    - *Needs* [How is the shadow of a vector computed?](#nearest): A subspace without a nearest point.
    - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): If $k$ is square integrable on the unit square, $(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$ is a compact operator on $L^2([0,1])$. If also $k(t,s)=\overline{k(s,t)}$, the spectral theorem for compact operators writes $T$ with perpendicular eigenfunctions.
    - *Leads to* [What does the spectral theorem say for all of them?](analysis.md#spectral-ana): Multiplication by $t$ on $L^2([0,1])$ is self-adjoint and has no eigenvector. Every self-adjoint operator on a complex Hilbert space is of this kind: a unitary map turns it into multiplication by the real variable $t$ on a sum of spaces $L^2(\mu_i)$.
-   - Joins: [What is the nearest point of a subspace?](#nearest) · [Which operators on a Hilbert space have enough eigenvectors?](analysis.md#compact-operators) · [What goes wrong in infinitely many dimensions?](analysis.md#banach)
+   - Joins: [What is the nearest point of a subspace?](#nearest) · [Which operators on a Hilbert space have enough eigenvectors?](analysis.md#compact-operators) · [What goes wrong in infinitely many dimensions, and what holds?](analysis.md#banach)
    - *For the writer:* An outline for the bridge between linear algebra and analysis. A lane of analysis may change it. The picture shows two columns: on the left the steps of the proof in finite dimension, on the right what replaces each of them. A closed subspace replaces a subspace, a Cauchy sequence of vectors that come nearer and nearer replaces the finite formula for the nearest point, and compactness of the operator replaces compactness of the sphere. The page recalls complete spaces and functions with a square that can be integrated in the margin. It needs analysis that the inquiry itself does not need, so it stands at the end and nothing here depends on it.
 
 <a id="svd"></a>
@@ -1008,77 +981,11 @@ It makes an ellipsoid of it, which may be flat. There are perpendicular directio
 
 ### How far can eigenvalues move when a matrix moves?
 
-For a real symmetric or complex Hermitian matrix, no further than the push. Number the eigenvalues from the largest to the smallest. If $B$ is added, the eigenvalue with each number changes by at least the smallest and at most the largest eigenvalue of $B$. The reason is that each eigenvalue is a largest value among smallest values, and in this description no eigenvector occurs. So one can estimate the eigenvalues of a part, of a sum, and of a matrix of which only the diagonal is known. For other matrices this fails: a change of $10^{-16}$ in one entry can move eigenvalues by $0.1$. But discs around the diagonal entries still say where all eigenvalues lie.
-
-*What belongs here.* A reading belongs if it says something about the eigenvalues of a matrix without calculating them: from a part, from a neighbour, from the diagonal or from the size of the entries. The existence of perpendicular eigenvectors belongs with spectral, and methods that calculate eigenvalues belong with numerics.
-
-1. **How does an extremal principle find an eigenvalue?** **Exists:** `dev.lin.perturb.extremal.one-cut-two-numbers`. 2 atoms.
-   - *Answer:* The largest eigenvalue of a self-adjoint operator is the largest value of $\langle Tu,u\rangle$ on unit vectors. For the $k$-th one lets a subspace of dimension $k$ be chosen as well as possible, and takes the least value on it. The reason is a count of dimensions: every subspace of dimension $k$ meets the span of the last $n-k+1$ eigenvectors in more than zero. So if one row and the column with the same number are removed, each eigenvalue of the rest lies between two neighbours of the old list.
-   - *Opening:* An ellipsoid has the half-axes $3$, $2$ and $1$. A plane through its centre cuts it in an ellipse. However one holds the knife, the longer half-axis of the cut is at least $2$, and the shorter one is at most $2$. Who has told the knife about the middle axis?
-   - *Afterwards the reader can* find a lower bound for the $k$-th eigenvalue from one well chosen subspace of dimension $k$
-   - *Afterwards the reader can* prove the principle with two subspaces that must meet
-   - *Afterwards the reader can* say what the eigenvalues of a symmetric matrix can be when one row and one column have been removed
-   - *Afterwards the reader can* decide which cuts of an ellipsoid are circles
-   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): A self-adjoint operator has an orthonormal basis of eigenvectors, and its largest eigenvalue is the largest value on unit vectors.
-   - *Needs* [How much must two subspaces share?](#dimension): Two subspaces whose dimensions add up to more than the dimension of the space share a vector other than zero.
-   - *Helped by* [What do the signs of a real form mean?](#quadratic): The same count of dimensions shows there that the number of plus signs does not depend on the way.
-   - *Leads to* [How far can each eigenvalue move?](#perturb): The principle names no eigenvector. So one can compare two operators whose eigenvectors have nothing to do with each other.
-   - *Leads to* [How well is a graph connected?](combinatorics.md#spectra): A graph gives a symmetric matrix. One subspace on which its form is large proves that several eigenvalues are large, without calculating them.
-   - *Leads to* [How do coupled things oscillate?](physics.md#conserved): Equal masses joined by springs move in tones whose squared frequencies are the eigenvalues of a symmetric matrix. If one mass is held, a row and a column go, and the new tones lie between the old ones.
-   - *For the writer:* Take the form $q(x,y,z)=\frac{x^2}9+\frac{y^2}4+z^2$. At distance $r$ from the centre in the direction of the unit vector $u$ the surface has $r^{-2}=q(u)$, so a long half-axis belongs to a small eigenvalue. Say this early, for otherwise largest and smallest are exchanged in the head. The page needs the principle also in the second form, a smallest value among largest ones, which is the first form for $-T$. The wrong turn: one hopes that the second eigenvalue is the largest value on vectors perpendicular to the first eigenvector. This is true, but one must know that eigenvector, and for a second operator it is another one. In the last problem all lists that lie between are shown to occur, for different eigenvalues.
-2. **How far can each eigenvalue move?** **Exists:** `dev.lin.perturb.sum.no-further-than-the-push`. 1 atoms.
-   - *Answer:* Let $A$ and $B$ be Hermitian matrices of the same size, and number the eigenvalues from the largest to the smallest. Then the $k$-th eigenvalue of $A+B$ differs from the $k$-th of $A$ by at least the smallest and at most the largest eigenvalue of $B$. So if no eigenvalue of $B$ is negative, none goes down. If all entries change by at most $\varepsilon$, no eigenvalue moves by more than $n\varepsilon$. Without the symmetry nothing like this holds.
-   - *Opening:* One symmetric matrix has the eigenvalues $3$ and $1$, another one $1$ and $-1$. What are the eigenvalues of their sum? The question has no answer: $4$ and $0$ are possible, and so are $2$ and $2$. What is possible?
-   - *Afterwards the reader can* bound the eigenvalues of a sum of two symmetric matrices from the two lists
-   - *Afterwards the reader can* prove the bound from the extremal principle, and say where the symmetry is used
-   - *Afterwards the reader can* give a small change of a matrix that is not symmetric and moves its eigenvalues far
-   - *Afterwards the reader can* predict how eigenvalues move when $vv^*$ is added
-   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): The $k$-th eigenvalue is a largest value among smallest ones.
-   - *Needs* [What do the powers of a nilpotent matrix show?](#annihilate): The matrix with ones beside the diagonal, whose powers end in zero.
-   - *Leads to* [Which diagonals can a symmetric matrix have?](#perturb): The sum of the $k$ largest eigenvalues is again a largest value. It bounds sums of diagonal entries.
-   - *Leads to* [How are all eigenvalues found at once?](computation.md#numerics): A computer rounds at every step. For symmetric matrices this moves the eigenvalues only a little.
-   - *Leads to* [How well can a matrix be compressed?](#svd): Singular values are square roots of eigenvalues of a symmetric matrix, and they too move no further than the change, measured in the operator norm.
-   - *For the writer:* For size two everything can be calculated: turn $B$ by the angle $\varphi$ against $A$, and the eigenvalues of the sum in the opening are $2\pm2|\cos\varphi|$. The larger one runs through all numbers from $2$ to $4$. The proof has one line: on every subspace the smallest value rises by at most the largest eigenvalue of $B$. The more general inequality, with two numbers $i$ and $j$, needs three subspaces that meet, and it contains the first one again, so the page has a map of the two proofs. The wrong turn is to follow an eigenvector: when two eigenvalues come near to each other, the eigenvectors turn quickly, and one follows the number and not the vector. For the counterexample take sixteen basis vectors, each sent to the one before it, and join the ends by $10^{-16}$.
-3. **Which diagonals can a symmetric matrix have?** **Exists:** `dev.lin.perturb.diagonal.six-corners`. 4 atoms.
-   - *Answer:* Exactly those with the right sum in which, for each $k$, the $k$ largest entries together are at most the sum of the $k$ largest eigenvalues. That this is necessary comes from an extremal principle for sums. That it is enough comes from rotations in two coordinates: each lets two diagonal entries come nearer to each other, with the same sum. For size three the possible diagonals fill a hexagon with the six orders of the eigenvalues as corners, if these are different.
-   - *Opening:* A real symmetric matrix has the eigenvalues $6$, $2$ and $1$. Can it have $3,3,3$ on its diagonal? And $5,3,1$? And $4\frac12,4\frac12,0$? All three have the right sum.
-   - *Afterwards the reader can* decide whether a list is the diagonal of a symmetric matrix with given eigenvalues
-   - *Afterwards the reader can* build such a matrix with rotations in two coordinates
-   - *Afterwards the reader can* prove that the $k$ largest diagonal entries are together at most the sum of the $k$ largest eigenvalues
-   - *Afterwards the reader can* compare sums of a convex function over the diagonal and over the eigenvalues
-   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): An eigenvalue as an extreme value, and a value on a unit vector as an average of eigenvalues.
-   - *Needs* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral): Orthonormal eigenvectors.
-   - *Needs* [What lies between two points, and between many?](geometry.md#positive-weights): Averages with weights that are not negative, and the convex hull of points.
-   - *Leads to* [Is a solid given by its corners or by its walls?](geometry.md#polytopes): The hexagon is a polytope whose corners are the orders of a list. For $n$ different eigenvalues it has $n!$ corners.
-   - *Leads to* [How is uncertainty measured?](probability.md#entropy): Sharing more evenly raises the entropy, and the reason is the same inequality for a convex function.
-   - *Leads to* [Where must the eigenvalues lie?](#perturb): Here one knows the eigenvalues and asks for the diagonal. The other way round one knows the entries and asks where the eigenvalues are.
-   - *For the writer:* The matrix of the numbers $|u_{ij}|^2$ has rows and columns with the sum one. So the diagonal is an average of the eigenvalues, but not an arbitrary one. The wrong turn is that each entry only has to lie between the smallest and the largest eigenvalue. For size three, with the right sum, this is indeed enough. For size four it is not: the eigenvalues $6,3,2,1$ do not allow the diagonal $5,5,1,1$, because two entries together may be at most $9$. Work the route from $6,2,1$ over $5,3,1$ to $3,3,3$ in full. The picture is the hexagon in the plane of all lists with the sum nine.
-4. **Where must the eigenvalues lie?** **Exists:** `dev.lin.perturb.discs.where-to-look`. 2 atoms.
-   - *Answer:* Draw around each diagonal entry a disc in the complex plane whose radius is the sum of the sizes of the other entries in its row. Every eigenvalue lies in at least one of the discs. The reason is a look at the largest coordinate of an eigenvector. A disc need not contain an eigenvalue. For a real symmetric matrix, if some discs lie apart from the rest, they hold as many eigenvalues as there are discs, counted with multiplicity.
-   - *Opening:* Is this matrix invertible? Its diagonal is $10,-7,6$, and all other entries are small. One sees the answer without a determinant: a vector that is sent to zero would have a largest coordinate, and in this row nothing can cancel it.
-   - *Afterwards the reader can* draw the discs of a matrix and say what they prove and what they do not prove
-   - *Afterwards the reader can* prove that a matrix with a dominant diagonal is invertible
-   - *Afterwards the reader can* make the discs smaller by stretching the coordinates
-   - *Afterwards the reader can* bound the roots of a polynomial with a matrix
-   - *Needs* [Which lines does a map keep?](#invariant): An eigenvalue is a number for which $A-\lambda$ is not invertible.
-   - *Needs* [How far can each eigenvalue move?](#perturb): The eigenvalues of a symmetric matrix move without a jump.
-   - *Needs* [When does one vector carry the whole operator?](#annihilate): The companion matrix of a polynomial.
-   - *Leads to* [Can a poor guess repair itself?](computation.md#numerics): If the diagonal dominates, one can solve the equations by repeating a simple step, and every start leads to the solution.
-   - *Leads to* [When does a chain settle?](#positive-matrices): In the matrix of a chain each row has the sum one and no entry is negative. So all eigenvalues lie in the unit disc.
-   - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): The discs can show that all powers tend to zero without calculating an eigenvalue.
-   - *For the writer:* The refuted hope is that each disc holds an eigenvalue. For the rows $(0,1)$ and $(4,0)$ the eigenvalues are $2$ and $-2$, and the disc of radius one around zero is empty. With coordinates stretched by $1$ and $2$ both radii become $2$, and the discs touch both eigenvalues. The counting statement is proved for real symmetric matrices only, with the eigenvalues of $D+t(A-D)$, which move without a jump by the reading before. For other matrices it is true too, but the page does not prove it, so it does not say it. Close with x.lin.positive.root-bound.
-5. **Which values does a matrix take on unit vectors?** *(tangent)* **Exists:** `dev.lin.perturb.range.shadow-of-a-sphere`. 1 atoms.
-   - *Answer:* For a complex matrix $A$ the numbers $\langle v,Av\rangle$ with unit vectors $v$ form a convex compact set that contains all eigenvalues. For size two it is the shadow of a sphere, an ellipse with its interior, or a segment, or a point. For a normal matrix it is the convex hull of the eigenvalues, and so it tells nothing new. For other matrices it can be larger.
-   - *Opening:* The matrix with a single entry $2$ above the diagonal has only the eigenvalue zero. But on unit vectors its form takes every value in a whole disc. What is the shape of the set of values, for any matrix?
-   - *Afterwards the reader can* find the set of values for a normal matrix from its eigenvalues
-   - *Afterwards the reader can* explain why the set is convex, with the sphere whose points are the lines of the complex plane of dimension two
-   - *Afterwards the reader can* read from the set that all eigenvalues have a negative real part
-   - *Needs* [How does an extremal principle find an eigenvalue?](#perturb): Values on unit vectors as averages of eigenvalues, for self-adjoint operators.
-   - *Needs* [Which complex operators have an orthonormal basis of eigenvectors?](#spectral): Normal operators.
-   - *Needs* [What lies between two points, and between many?](geometry.md#positive-weights): Convex sets.
-   - *Leads to* [What is entanglement?](physics.md#entangled): The lines of the complex plane of dimension two are the points of a sphere. The same sphere describes the states of a quantum system with two levels.
-   - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): If the set lies to the left of the imaginary axis, no solution of $x'=Ax$ ever grows, not even for a short time.
-   - *For the writer:* Not needed on the spine. Over the real numbers the real symmetric part alone decides the values, so the page must work with complex vectors. The product is conjugate linear in the first place in the entry on this set, and in the second place elsewhere; choose one and say it.
+1. **How does an extremal principle find an eigenvalue?** 4 atoms.
+   - *Needs, traced:* [How much must two subspaces share?](#dimension) · [Which complex operators have an orthonormal basis of eigenvectors?](#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+2. **Which diagonals can a symmetric matrix have?** 3 atoms.
+3. **Where must the eigenvalues lie?** 4 atoms.
+   - *Needs, traced:* [What do prices prove about the cheapest plan?](analysis.md#cheapest-heap) · [What does a determinant say where one cannot divide?](#determinant)
 
 ## Forms
 
@@ -1145,10 +1052,46 @@ If a change of coordinates carries one into the other. If two is not zero, every
 
 ### How does an alternating form pair off the vectors?
 
-1. **Why are there only even dimensions?** 2 atoms.
-   - *Needs, traced:* [How is a form made diagonal?](#quadratic)
-2. **What do symplectic matrices preserve?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [Which numbers decide whether two matrices are similar?](#canonical) · [Why are there only even dimensions?](#symplectic)
+In an alternating form no vector sees itself, so none can be split off alone. But each vector that sees anything has a partner, and the two can be split off together. So the vectors that see something come in pairs, the rank is even, and there is only one form of each rank. The pairs are also the reason why the determinant of an alternating matrix is a square, and why a linear map that keeps such a form does more than keep the volume. The shadow of a ball on the plane of a pair does not get smaller.
+
+*What belongs here.* A reading belongs if it is about alternating forms on vector spaces, their normal form, or the maps that keep them. Products of vectors as such belong with grassmann, symmetric forms with quadratic, matchings with matching-c, and flows in phase space with phase-space.
+
+1. **Why do alternating forms come in pairs?** **Exists:** `dev.lin.skew.even.stakes`. 4 atoms.
+   - *Answer:* Because $b(v,v)=0$, a vector $e$ cannot be split off alone. If $b(e,f)=1$ for some $f$, the plane of $e$ and $f$ can be split off. What is left has two dimensions less. In the end only vectors remain that see nothing. So every alternating matrix has an even rank, and an odd one has the determinant $0$. A subspace in which nobody sees anybody has at most half the dimension of a space without such a rest.
+   - *Opening:* Rock beats scissors, scissors beat paper, paper beats rock, and the loser pays the winner. Change the three stakes as you like. There is always a way to mix the three moves such that no reply of the opponent wins or loses on average. With four moves this need not be so. What is it about the number three?
+   - *Afterwards the reader can* bring an alternating matrix into its normal form
+   - *Afterwards the reader can* say why the determinant is zero for odd size, also where one cannot divide by two
+   - *Afterwards the reader can* find the largest subspaces on which a form vanishes
+   - *Needs* [What does a form say without lengths?](#nearest): Forms, their matrices, and what it means that two vectors are perpendicular.
+   - *Needs* [Why are all volumes multiples of one?](#determinant): The sum over permutations, and why the transpose has the same determinant.
+   - *Needs* [How is a form made diagonal?](#quadratic): For symmetric forms one vector at a time is split off.
+   - *Leads to* [Why is the determinant of a skew matrix a square?](#symplectic): For even size the terms of the determinant do not cancel. What do they add up to?
+   - *Leads to* [What do groups have more than modules?](algebra.md#extensions-modules): The commutators in a central extension form an alternating map. If a finite group $G$ has a centre $Z$ of prime order and $G/Z$ is commutative, then the index of $Z$ is a square.
+   - *For the writer:* The mixture has the weights of the opposite stakes, and with stakes of the usual signs they are all positive. For other signs the numbers may be negative, and then it is no mixture of moves. Say this. The wrong turn is to look for a vector with $b(v,v)\ne0$, as for symmetric forms. The first proof for odd size divides by two. Over the field with two elements one needs the second one, or letters.
+2. **Why is the determinant of a skew matrix a square?** **Exists:** `dev.lin.skew.square.six-numbers`. 3 atoms.
+   - *Answer:* Because the matrix is a sum of planes, and the highest power of this sum is a multiple of the volume. The factor is the Pfaffian, a sum over all ways to pair off the indices. Under a change of the basis it is multiplied by the determinant of the change, and the matrix is multiplied by this determinant twice. So the determinant of the matrix is the square of the Pfaffian. For four rows it is the expression that decides whether a sum of planes is a plane. For odd size the Pfaffians that one gets by leaving out one index solve the homogeneous system.
+   - *Opening:* Write six whole numbers above the diagonal of a table with four rows, and below the diagonal the same numbers with the opposite sign. The determinant is a sum of products of four numbers. Calculate it. It is a square, every time.
+   - *Afterwards the reader can* calculate a Pfaffian by pairings and by expansion
+   - *Afterwards the reader can* use it to solve a homogeneous system of odd size
+   - *Afterwards the reader can* explain by a change of the basis why the determinant is a square
+   - *Needs* [Why do alternating forms come in pairs?](#symplectic): The normal form of an alternating matrix.
+   - *Needs* [When is a sum of planes again a plane?](#grassmann): Sums of planes and their square.
+   - *Needs* [What does a matrix do to areas?](#grassmann): What a map does to the top product.
+   - *Leads to* [Can one learn that everybody can be paired without finding a single pair?](combinatorics.md#matching-c): Pairings are perfect matchings. With letters for the lines of a graph the determinant tells whether there is one.
+   - *Leads to* [Can a ball be pressed into a thin tube?](#symplectic): A map that keeps the form keeps its highest power, so it keeps the volume with its sign.
+   - *For the writer:* That the determinant of a matrix of whole numbers is a square of a rational number follows at once from the normal form. That the root is a polynomial in the entries is more, and here letters help. Say both. The proof that lays two pairings over each other belongs with matchings. Do not divide by $n!$ over a field where it is zero. Close with x.lin.skew.tournament.
+3. **Can a ball be pressed into a thin tube?** *(bridge)* **Exists:** `dev.lin.skew.keep.thin-tube`. 4 atoms.
+   - *Answer:* It depends on what must stay the same. If only the volume counts, yes. A symplectic matrix keeps the sum of the areas of the shadows on the planes of the pairs. It keeps the volume too, because the volume is made from this form. But it can press a ball into a tube only if the two thin directions are not partners. On the plane of a pair the shadow of the ball never gets smaller. And with $\lambda$ also $\frac1\lambda$ is an eigenvalue.
+   - *Opening:* Clay can be rolled into a thread as thin as you like, and the volume stays the same. In mechanics the state of a body consists of places and momenta. Motion keeps the volume there too. Take a ball of states, that is, of uncertainty. Can one move it so that the place and the momentum in one direction both become almost certain?
+   - *Afterwards the reader can* test whether a matrix is symplectic
+   - *Afterwards the reader can* find out which tubes admit the ball
+   - *Afterwards the reader can* find the partners among the eigenvalues
+   - *Needs* [Why do alternating forms come in pairs?](#symplectic): Pairs of partners.
+   - *Needs* [Why is the determinant of a skew matrix a square?](#symplectic): The highest power of the form is a volume.
+   - *Needs* [What does a product of two vectors remember?](#grassmann): The area of a parallelogram in a space of any dimension.
+   - *Needs* [What does an eigenvalue depend on?](#invariant): Eigenvalues and their multiplicities.
+   - *Leads to* [Why has a symplectic space no local shape?](geometry.md#phase-space): Gromov proved the same for all smooth maps that keep the form in every point. This is much harder.
+   - *For the writer:* The image is an ellipsoid, and its shadow on the plane of a pair is a filled ellipse with at least the area of the disc. In a linear map this follows from two rows of the matrix. Say clearly that the uncertainty principle of quantum mechanics is another statement, and only alike. The proof for the determinant should be the one with the power of the form. The one with the eigenvalues can be compared in a line. Close with x.lin.skew.tubes.
 
 <a id="form-symmetries"></a>
 
@@ -1233,11 +1176,56 @@ A linear map on a new space, the tensor product, whose elements are sums of prod
 
 ### How can a whole subspace be written as one vector?
 
-1. **What does a product of vectors remember?** 3 atoms.
-   - *Needs, traced:* [Why are all volumes multiples of one?](#determinant)
-2. **How many lines meet four lines?** *(bridge)* 1 atoms.
-   - *Needs, traced:* [What does a product of vectors remember?](#grassmann)
-   - Joins: [What do equations know about their solutions, and solutions about their equations?](geometry.md#varieties-dict)
+Multiply the vectors of a basis, with a product that is $0$ if a factor occurs twice and is linear in each factor. The product remembers the subspace and one number more, the volume. Its coordinates are the minors, and a linear map acts on these products by its own minors. Not every sum of products is a product. For planes in a space of dimension $4$ one equation between six numbers decides, so the lines in space are the points of a quadric. To meet a given line is one linear condition on them. So one can calculate with lines as with points, and count how many of them meet four given ones.
+
+*What belongs here.* A reading belongs if it calculates with products of vectors, or writes subspaces by such products. The volume of $n$ vectors in dimension $n$ belongs with determinant, products without a sign belong with tensors, and forms that pair off the vectors belong with symplectic. Derivatives of alternating forms belong to analysis.
+
+1. **What does a product of two vectors remember?** **Exists:** `dev.lin.wedge.two.three-shadows`. 4 atoms.
+   - *Answer:* Exactly their plane and the area in it, with a sign. Two pairs of independent vectors have the same product if and only if slides lead from one to the other. In coordinates the product is the list of the areas of the shadows on all coordinate planes, and over the real numbers the squares of these areas add up to the square of the area. In three dimensions there are three coordinate planes and three axes, and only for this reason can one write the product as a vector.
+   - *Opening:* Hold a sheet of paper in a room, and let light fall on it straight from above, then straight from the front, then straight from the side. The three shadows have the areas $2$, $3$ and $6$. How large is the sheet? Its shape was not mentioned, and it does not matter. And how many shadows would one need in a space with four directions?
+   - *Afterwards the reader can* calculate a product of two vectors and read off the area and the plane
+   - *Afterwards the reader can* decide whether two pairs of vectors span the same plane with the same area
+   - *Afterwards the reader can* say what the cross product is and why it needs three dimensions
+   - *Needs* [Why must an area have a sign?](#determinant): Areas can be added only if they have a sign, and slides do not change them.
+   - *Needs* [What does a linear map do to every volume?](#determinant): Alternating maps in $n$ vectors, and why they are multiples of one.
+   - *Needs* [What is a tensor?](#tensors): A space that is made such that bilinear maps become linear.
+   - *Needs* [How is a determinant computed cleverly?](#determinant): The formula of Cauchy and Binet.
+   - *Leads to* [What does a matrix do to areas?](#grassmann): The coordinates of a product are minors. What does a matrix do to all of them at once?
+   - *Leads to* [How is the shadow of a vector computed?](#nearest): The number $|v|^2|w|^2-(v\cdot w)^2$ is not negative because it is the square of an area. This is the inequality of Cauchy and Schwarz with its error term.
+   - *For the writer:* A flat piece may have any shape, since the shadow on a plane multiplies all areas in the plane of the sheet by the same factor. The first wrong turn is to write the product as a vector at once. It works in three dimensions and hides that a plane, not a direction, is meant. It breaks for a stretching, where the arrow $v\times w$ does not follow its plane. The proof that teaches most is that $x\wedge v\wedge w=0$ finds the plane again. Build the space of products from coordinates, and prove the universal property for two factors in full, for $k$ factors by the same words. Close with x.lin.wedge.faces.
+2. **What does a matrix do to areas?** **Exists:** `dev.lin.wedge.maps.nine-minors`. 2 atoms.
+   - *Answer:* It acts linearly on the products of $k$ vectors, by a matrix whose entries are its minors with $k$ rows. One map after the other gives the product of these matrices. On the products of $n$ vectors nothing is left but a number, the determinant. The trace on the products of $k$ vectors is, up to a sign, a coefficient of the characteristic polynomial, and the eigenvalues there are the products of $k$ eigenvalues.
+   - *Opening:* A matrix with three rows has nine minors with two rows. Write them into a new matrix of the same size. Do this for two matrices $A$ and $B$, and multiply. One gets the matrix of the minors of $AB$. Why should that be so?
+   - *Afterwards the reader can* write down the matrix on products and use it for a composition
+   - *Afterwards the reader can* read the rank and the eigenvalues on products from those of the map
+   - *Afterwards the reader can* find the coefficients of a characteristic polynomial from minors
+   - *Needs* [What does a product of two vectors remember?](#grassmann): Products of vectors, their space and their coordinates.
+   - *Needs* [What does an eigenvalue depend on?](#invariant): Eigenvalues, the characteristic polynomial and the trace.
+   - *Needs* [How does the rank show without any choice?](#rank): The rank is the size of the largest minor that is not zero.
+   - *Leads to* [When is a sum of planes again a plane?](#grassmann): Products span the space of products. Do they fill it?
+   - *Leads to* [Which axes does a map prefer?](#svd): The largest factor for areas is the product of the two largest singular values.
+   - *For the writer:* The picture shows a plane and its image, and that the area of every figure in this plane is multiplied by the same number. This number depends on the plane, in contrast to the determinant. The proof to dwell on is the one for $\det(1+tf)$, since each vector of the basis either stays or moves. It explains why sums of minors on the diagonal occur. Warn that the minors that are not on the diagonal do not enter the trace. Close with x.lin.wedge.compound.
+3. **When is a sum of planes again a plane?** **Exists:** `dev.lin.wedge.sums.two-ropes`. 4 atoms.
+   - *Answer:* In three dimensions always. In four dimensions $e_1\wedge e_2+e_3\wedge e_4$ is no product. One equation between the six coordinates decides, and two rows of the table of coordinates already give the plane. Every element is a sum of products of independent vectors, so half the dimension is always enough. The planes in $K^4$, which are the lines in space, are the points of a quadric.
+   - *Opening:* Two ropes pull at a boat, at different points and in different directions. A force together with its moment is a product of two vectors in $\mathbb R^4$. Is there always one rope that has the same effect as two? That is the question whether a sum of two products is a product.
+   - *Afterwards the reader can* test six numbers and find the plane that belongs to them
+   - *Afterwards the reader can* shorten a sum of products
+   - *Afterwards the reader can* say when two lines in space meet
+   - *Needs* [What does a product of two vectors remember?](#grassmann): A product remembers its plane.
+   - *Needs* [How much must two subspaces share?](#dimension): How two planes in four dimensions can lie.
+   - *Leads to* [Why do alternating forms come in pairs?](#symplectic): To take one plane away at a time also brings every alternating form into its shortest shape.
+   - *Leads to* [How many lines meet four lines?](#grassmann): Lines are points on a quadric, and to meet a line is a linear condition.
+   - *For the writer:* Then count over the field with two elements. There are 35 planes and 63 elements that are not zero. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
+4. **How many lines meet four lines?** *(bridge)* **Exists:** `dev.lin.wedge.four.edges-of-a-cube`. 2 atoms.
+   - *Answer:* As many as a certain $2$ by $2$ matrix has lines that it keeps. If any two of the four lines are skew, two of them can be taken as the two axes of $K^2\oplus K^2$, the third one as the graph of the identity and the fourth one as the graph of a matrix $M$. The lines that meet all four belong to the eigenvectors of $M$. So there are two, one, none, or infinitely many over an infinite field. Over the complex numbers there is always one.
+   - *Opening:* Take three edges of a cube of which no two meet and no two are parallel, and prolong them. How many lines meet all three? Now add a diagonal of the cube that meets none of them. How many lines meet all four?
+   - *Afterwards the reader can* find the lines that meet three or four given lines
+   - *Afterwards the reader can* turn a question on lines in space into one on eigenvectors
+   - *Afterwards the reader can* tell from one number whether there are two real lines, one or none
+   - *Needs* [When is a sum of planes again a plane?](#grassmann): Lines in space are planes in a space of dimension four, and when two of them meet.
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvectors and the lines that a map keeps.
+   - *Leads to* [How much of a matrix can be read off from lines?](groups.md#gl): The four lines have two numbers that no choice of coordinates changes, the trace and the determinant of $M$. For four points on a line there is one, the cross ratio.
+   - *For the writer:* The lines that meet three lines form one family, and over the real numbers they fill a hyperboloid or a surface like it. Let the reader move a point along the first edge first. Then a line through this point meets the two others in exactly one way. The second proof uses the quadric and four linear conditions. It explains the number two without any coordinates, and says less about special positions. Compare the two. The number that decides is $(\operatorname{tr}M)^2-4\det M$, and up to a square factor it is the determinant of the pairings of the four lines. Close with x.lin.wedge.cube.
 
 <a id="tensor-symmetry"></a>
 
@@ -1255,69 +1243,84 @@ Linear algebra over an ordered field.
 
 ### When does a system of linear inequalities have a solution?
 
-Exactly if one cannot derive a contradiction from it by adding. If finitely many linear inequalities over the real numbers have no common solution, one can multiply them by numbers that are not negative and add them, and what comes out is $0\le-1$. So both answers have a short proof: a solution, or a list of multipliers. The same theorem says when a value is the best one. The multipliers prove that nothing larger is possible.
-
-*What belongs here.* A reading belongs if it is about finitely many linear inequalities over the real or the rational numbers and about the multipliers that prove something with them. Walls between general convex sets belong with positive-weights, and the corners and faces of what the inequalities cut out belong with polytopes.
-
-1. **What certifies that there is none?** **Exists:** `dev.lin.inequalities.none.zero-below-minus-two`. 3 atoms.
-   - *Answer:* Multipliers that are not negative. If one multiplies the inequalities $Ax\le b$ by them and adds, all unknowns disappear, and a negative number is left on the right. For a system without a solution there are always such multipliers. One finds them by getting rid of one unknown after the other. In the form with $Ax=b$ and $x\ge0$ the theorem says that a vector outside a cone can be separated from it by a plane.
-   - *Opening:* Three conditions, $x+2y\le4$, $x\ge y+3$ and $y\ge1$. Any two of them can be satisfied together. All three cannot. How do you convince somebody who does not want to search?
-   - *Afterwards the reader can* find multipliers that show that a system of linear inequalities has no solution
-   - *Afterwards the reader can* get rid of one unknown, and read the multipliers from the calculation
-   - *Afterwards the reader can* translate between inequalities and a vector outside a cone
-   - *Afterwards the reader can* say what changes when only whole numbers are allowed
-   - *Needs* [What prevents a system from being solvable?](#elimination): For equations a combination of the rows shows that there is no solution.
-   - *Needs* [When does a wall fit between two sets?](geometry.md#positive-weights): A wall between a closed convex set and a point outside.
-   - *Helped by* [What does a subspace become among the measurements?](#dual): A combination of the equations is a measurement that vanishes on all columns.
-   - *Leads to* [What is the best value of a linear function?](#inequalities): That nothing better exists is a statement that some system has no solution. So it too has multipliers as a proof.
-   - *Leads to* [What does volume force?](geometry.md#lattice-points): With whole numbers the theorem fails. There one needs other reasons, for example a volume.
-   - *Leads to* [What does a proof of "and", "or" and "if" consist of?](logic.md#proof-objects): A derivation is an object that somebody else can check line by line. Here it is a list of numbers.
-   - *For the writer:* Begin with equations, where any multipliers will do and the reason is known. The new thing is only that a multiplier for an inequality must not be negative. The elimination is shown on the opening, then once in general. The number of inequalities can grow very fast, so say that this is a proof and seldom a good method. The two proofs of the lemma of Farkas get a map. In the proof by separation the delicate step is that the cone is closed; show why a cone with infinitely many generators need not be. The refuted hope: over the whole numbers $2x\le1$, $-2x\le-1$ has no solution and no such proof. A betting example: either prices come from weights, or somebody can win without a risk.
-2. **What is the best value of a linear function?** **Exists:** `dev.lin.inequalities.best.two-offers`. 1 atoms.
-   - *Answer:* Every choice $y\ge0$ with $A^{\mathsf T}y\ge c$ proves an upper bound $b\cdot y$ for $c\cdot x$ on the set of the $x\ge0$ with $Ax\le b$. If this set is not empty and the values are bounded above, the best value is reached, the least bound is reached too, and they are equal. So a best solution comes with a proof that it is one. Then each multiplier that is not zero belongs to an inequality in which there is equality.
-   - *Opening:* Somebody bakes $x$ trays of bread and $y$ trays of cake, with $x+y\le4$ and $x+3y\le6$, and earns $3x+5y$. They claim that $14$ is the best possible. One line proves it: twice the first condition plus the second.
-   - *Afterwards the reader can* prove an upper bound for a linear function by adding conditions
-   - *Afterwards the reader can* write down the other problem, and explain what its unknowns mean as prices
-   - *Afterwards the reader can* find a best solution and its proof together, by looking where equality must hold
-   - *Afterwards the reader can* say what can happen if there is no solution or no bound
-   - *Needs* [What certifies that there is none?](#inequalities): Multipliers for a system without a solution.
-   - *Helped by* [What does a map become among the measurements?](#dual): The other problem has the transposed matrix.
-   - *Leads to* [What is a game worth?](#inequalities): If two sides choose secretly, each has a linear problem of its own, and these are the two problems of the theorem.
-   - *Leads to* [Why is the largest flow the smallest cut?](combinatorics.md#network): The largest flow is a best value, and a cut is a proof that no more can flow.
-   - *Leads to* [Is a solid given by its corners or by its walls?](geometry.md#polytopes): If the set of solutions is bounded and not empty, a best value is reached at a corner.
-   - *For the writer:* The prices are the answer to what an hour of the oven is worth. Keep the letters of the entry. The proof reads the contradiction as a better solution, and the case in which the last multiplier is zero is the one that writers forget. Show that both problems can be without a solution. The claim on equality is short and must be stated with both directions. With whole numbers a gap can remain: $2x\le1$, $x\ge0$, largest $x$.
-3. **What is a game worth?** *(tangent)* **Exists:** `dev.lin.inequalities.game.left-or-right`. 1 atoms.
-   - *Answer:* In a game with finitely many choices on each side, in which one side wins what the other loses, there is a number $v$ such that the first side can secure at least $v$ on average and the second can prevent more. For this both must choose by chance, with the right weights. If both had to choose openly and without chance, there would in general be a gap between the two.
-   - *Opening:* You hide a coin in one hand, and I guess. If it is in the left hand and I find it, I win $2$. If it is in the right hand and I find it, I win $1$. If I guess wrongly, I win nothing. What would you pay me to play, and how should you hide the coin?
-   - *Afterwards the reader can* compute the value of a small game and the weights of both sides
-   - *Afterwards the reader can* prove a value by giving one mixed choice for each side
-   - *Afterwards the reader can* explain why the order of choosing matters without chance and does not matter with it
-   - *Needs* [What is the best value of a linear function?](#inequalities): The best value and the best bound agree.
-   - *Leads to* [What is a stable bargain?](combinatorics.md#together-c): If more than two sides play, they can join forces. Then one asks for a division of the gain that no group wants to leave, and again multipliers decide whether there is one.
-   - *For the writer:* For the coin the hider takes the left hand with probability one third, and the value is two thirds. The proof by duality needs that all entries are positive, and adding one number to all entries changes nothing but the value.
-4. **How often is a best value certified by a wall?** *(bridge)* 5 atoms.
-   - *Answer:* Again and again, and with the same picture. What is possible forms a convex set. If something is not in it, a wall lies between, and the wall is a list of numbers that can be checked. For a flow it is a cut, for a matching a set with too few partners, for a division of a gain a timetable of groups that would gain more. In infinite dimension the wall needs one more condition on the sets.
-   - *Opening:* Five people want five different jobs, and it cannot be done. The shortest explanation names three of them who together know only two jobs. For a pipe network the shortest explanation is a cut. Are these explanations of one kind?
-   - *Afterwards the reader can* say in a given problem what the convex set, the point outside and the wall are
-   - *Afterwards the reader can* read the condition for a matching or a flow from the theorem on multipliers
-   - *Afterwards the reader can* explain what must be added when the numbers in the answer shall be whole
-   - *Needs* [What certifies that there is none?](#inequalities): Multipliers as a reason for a no.
-   - *Needs* [What is the best value of a linear function?](#inequalities): A best value and its proof.
-   - *Needs* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c): The condition for a matching.
-   - *Needs* [Why is the largest flow the smallest cut?](combinatorics.md#network): Flows and cuts.
-   - *Needs* [What is a stable bargain?](combinatorics.md#together-c): The core of a game with many players.
-   - *Leads to* [Are there enough continuous linear measurements?](analysis.md#banach): In infinite dimension the same walls show that there are enough continuous linear functions.
-   - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)
-   - *For the writer:* Not to be written before the readings on matchings, flows and bargains. The multipliers for flows and matchings can be taken to be whole numbers, and this does not follow from the theorem on inequalities. It is a property of these matrices, and the page must say where it comes from.
+1. **What certifies that there is none?** 3 atoms.
+   - *Needs, traced:* [What do few points decide?](geometry.md#helly)
+2. **What is the best value of a linear function?** 4 atoms.
+   - *Needs, traced:* [What certifies that there is none?](#inequalities) · [What does a determinant do to volume?](analysis.md#measure)
+3. **How often is a best value certified by a wall?** *(bridge)* 7 atoms.
+   - *Needs, traced:* [What certifies that there is none?](#inequalities)
+   - Joins: [When must many convex sets share a point?](geometry.md#helly) · [How much can flow through a network?](combinatorics.md#network) · [When can everyone be matched?](combinatorics.md#matching-c) · [What goes wrong in infinitely many dimensions, and what holds?](analysis.md#banach) · [How do many people decide?](combinatorics.md#together-c)
 
 <a id="positive-matrices"></a>
 
 ### What does a matrix with positive entries do in the long run?
 
-1. **Why is there one dominant direction?** 3 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [What can a turning number prove?](topology.md#loops-first)
-2. **When does a chain settle?** 5 atoms.
-3. **What becomes of this when plus is maximum?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](combinatorics.md#matching-c)
-4. **What does a chain of chances know as a matrix?** *(bridge)* 7 atoms.
-   - Joins: [What does it mean to take the exponential of an operator?](#exponential) · [When does a random walk forget where it began?](probability.md#chains) · [What do the eigenvalues of a graph know?](combinatorics.md#spectra)
+It turns every positive vector towards one direction, and in the end it multiplies by one number in each step. The reason is that averages with positive weights bring numbers closer together. Zeros in the matrix can spoil this only if some coordinates never hear of others, or if they hear of them only at fixed times. The number can be enclosed between two bounds after each step, with no equation to solve. It decides how fast a population grows, whether an economy can feed itself, and, for sums in place of products, the pace of a timetable.
+
+*What belongs here.* A reading belongs if it is about real matrices without negative entries and uses the order of the numbers. The random walker, his meetings and his times of return belong to chains. The calculation of eigenvalues of general matrices belongs to numerics, and the fixed-point theorem behind another proof of existence to loops-first.
+
+1. **Why does the beginning not matter?** **Exists:** `dev.lin.positive.direction.any-fraction`. 3 atoms.
+   - *Answer:* Compare two positive vectors by the least and the greatest ratio of their coordinates. A matrix with positive entries makes new ratios which are averages of the old ones, each with a weight that is not too small. So the gap between the least and the greatest ratio shrinks by a fixed factor in each step. The directions of all positive vectors come together, and their common limit is kept by the matrix. This is the only positive eigenvector up to a factor, and its eigenvalue is greater than the absolute value of every other one.
+   - *Opening:* Write down any fraction with a positive numerator and a positive denominator, $\frac{17}3$ for example. Make a new one: the new numerator is the old one plus twice the denominator, and the new denominator is the sum of the two. Go on like this. After eight steps you have $1.41421\ldots$, and so has your neighbour, who began with $\frac1{100}$. Where does the number come from, and where has the beginning gone?
+   - *Afterwards the reader can* find the growth and the direction of a positive matrix by repetition, with a bound for the error after each step
+   - *Afterwards the reader can* prove that there is only one positive direction that a positive matrix keeps
+   - *Afterwards the reader can* explain why no other eigenvalue is as large in absolute value
+   - *Needs* [What does an eigenvalue depend on?](#invariant): Eigenvalues and eigenvectors.
+   - *Needs* [What lies between two points, and between many?](geometry.md#positive-weights): An average with positive weights lies between the least and the greatest value.
+   - *Leads to* [How many zeros can growth bear?](#positive-matrices): All entries were positive. How many zeros does the theorem bear?
+   - *Leads to* [How can one enclose the growth without calculating it?](#positive-matrices): The least and the greatest ratio enclose the number. Does this work for every vector, without repetition?
+   - *Leads to* [What can a turning number prove?](topology.md#loops-first): For three coordinates the direction is a fixed point of a map of a triangle. That proof gives existence and no speed.
+   - *Leads to* [How are all eigenvalues found at once?](computation.md#numerics): The same repetition for matrices with negative entries, where a poor start can hide the largest eigenvalue.
+   - *For the writer:* Begin with the fraction and with the matrix $\begin{pmatrix}1&2\\1&1\end{pmatrix}$. The wrong turn: the start must leave some trace, as it does for a sum. It leaves one in the length, and none in the direction. The proof that teaches most is the first step by oscillation: ratios are averaged. Show the interval between the least and the greatest ratio on a line, step after step. Say that the fraction squared tends to two because the kept direction has $x+2y=\rho x$ and $x+y=\rho y$. Then the largest modulus, by the rescaling to rows with the sum one.
+2. **How many zeros can growth bear?** **Exists:** `dev.lin.positive.zeros.three-year-beetles`. 3 atoms.
+   - *Answer:* Draw an arrow from $j$ to $i$ whenever $a_{ij}\ne0$. If every place can be reached from every other, there is still one positive direction and one number for it. But other eigenvalues can have the same absolute value, and then the vector may go round for ever. This happens exactly if the lengths of all round trips have a common divisor greater than one. If they have none, some power of the matrix has only positive entries, and everything is as before.
+   - *Opening:* A beetle lives for at most three years. Half of the beetles survive the first year, a third of these the second, and each one that reaches the third year leaves six young ones and dies. Begin with $600$ young beetles. After three years there are again $600$ young ones and no others, and so on for ever. Begin with $600$, $300$ and $100$ of the three ages, and nothing ever changes. Why does this population remember its beginning?
+   - *Afterwards the reader can* read from the arrows whether there is one positive direction, and whether the start is forgotten
+   - *Afterwards the reader can* find the period of a matrix from two round trips
+   - *Afterwards the reader can* decide after how many steps all entries must be positive
+   - *Needs* [Why does the beginning not matter?](#positive-matrices): The theorem for positive entries.
+   - *Needs* [Which numbers can be reached from two?](numbers.md#division): The numbers that one reaches with steps of two lengths have the greatest common divisor as their measure.
+   - *Leads to* [How can links decide which page comes first?](#positive-matrices): A net of links has many places without a way back. One can add a small number to every entry.
+   - *Leads to* [When does a random walk forget where it began?](probability.md#chains): For a random walk the period is what two walkers have who never meet.
+   - *Leads to* [How can one tell whether two graphs have the same endless walks?](dynamics.md#symbols): The entries of the powers count ways. So the number of the theorem says how fast the number of ways grows.
+   - *For the writer:* The beetles are from a paper by Bernardelli of 1941. The wrong turn: if every place can be reached, then after many steps every place is reached from every other at the same time. The beetles break it. Existence without all positive entries follows by a trick worth showing: $(I+A)^{n-1}$ is positive and commutes with $A$. Close with the bound of Wielandt and the matrix that needs all of it.
+3. **How can one enclose the growth without calculating it?** **Exists:** `dev.lin.positive.bounds.ten-numbers`. 3 atoms.
+   - *Answer:* Take any positive vector and look at the ratios of its coordinates after one step and before. The number of growth lies between the least and the greatest of them. The best vector makes both equal. So a guess is a proof, from both sides. The row sums are the bounds for the vector of ones, and the positive row that the matrix keeps says what each coordinate is worth for the future.
+   - *Opening:* A savings club has a table with ten rows and ten columns of positive numbers, and each year the ten accounts are multiplied by it. Its treasurer says that in the long run the money grows by less than $5$ percent a year, and as a proof they write down ten numbers, nothing else. You check it in a minute with a pencil. How can ten numbers prove something about all years to come?
+   - *Afterwards the reader can* bound the growth from both sides with one vector
+   - *Afterwards the reader can* say how the growth changes when an entry grows
+   - *Afterwards the reader can* use the left eigenvector to compare what two starts leave behind
+   - *Needs* [Why does the beginning not matter?](#positive-matrices): The number and the direction.
+   - *Helped by* [What certifies that there is none?](#inequalities): A bound with a certificate that anybody can check.
+   - *Leads to* [When can an economy feed itself?](#positive-matrices): The case in which the number must be less than one.
+   - *Leads to* [Where must the eigenvalues lie?](#perturb): For general matrices, circles take the place of the two bounds.
+   - *For the writer:* The certificate: ten positive numbers $x$ with $Ax\le1.05x$. The wrong turn is that the largest entry decides the growth, or the largest row sum. Show two tables with the same row sums in another order. The proof is one line with the left eigenvector: $\rho\,ux=uAx$. The limit $\rho^{-k}A^k\to vu$ with $uv=1$ says that the past is remembered by one number, $ux$.
+4. **When can an economy feed itself?** **Exists:** `dev.lin.positive.economy.steel-for-steel`. 4 atoms.
+   - *Answer:* If making one unit of each good uses up amounts of the others, a demand $d$ needs a production $x$ with $x=Ax+d$. This is possible for every demand without negative production exactly if the growth number of $A$ is less than one, and exactly if one single plan exists that leaves something of every good. Then $x=d+Ad+A^2d+\cdots$: the demand, what is needed for it, what is needed for that, and so on.
+   - *Opening:* For a tonne of steel one needs $0.3$ tonnes of coal, and for the machines steel again. For a tonne of coal one needs steel for the mine. Everything needs everything. Someone wants to buy one more car. How much more steel must be made, if one counts the steel for the coal for the steel? And can it happen that the chain never ends?
+   - *Afterwards the reader can* decide from one plan whether every demand can be met
+   - *Afterwards the reader can* calculate the whole need by a series and by a system of equations, and explain why they agree
+   - *Afterwards the reader can* say why no negative number can appear in the answer
+   - *Needs* [How can one enclose the growth without calculating it?](#positive-matrices): One vector as a certificate.
+   - *Needs* [When does repeating a step lead to a solution?](analysis.md#contraction): The series of the powers.
+   - *Leads to* [What is the best value of a linear function?](#inequalities): If a good can be made in several ways, one looks for the best plan.
+   - *Leads to* [Where does the walker arrive first?](probability.md#chains): The same series counts how often a walker is at each place before he leaves.
+   - *For the writer:* Name Leontief. Keep the units clear: the entries depend on them, and the growth number does not, since a change of units is a diagonal change of basis. The wrong turn: a column sum above one means that the good eats more than it gives. It depends on the units. Prices are the row version: $p=pA+w$.
+5. **How can links decide which page comes first?** **Exists:** `dev.lin.positive.links.thousand-pages`. 2 atoms.
+   - *Answer:* A page is important if important pages point to it. This sentence is an equation for an eigenvector. It can have many solutions, or keep going round. If each reader leaves the links now and then and opens any page, all entries become positive. Then there is one solution, and each step of the repetition brings two guesses closer by the chance of staying with the links.
+   - *Opening:* Counting links is a bad way to rank pages, since anyone can make a thousand pages that point to their own. One wants to count a link the more, the more important the page is from which it comes. But this is what one wants to find out. How can one begin?
+   - *Afterwards the reader can* write down the equation and solve it for a small net
+   - *Afterwards the reader can* bound the number of steps for a wanted accuracy, whatever the size of the net
+   - *Afterwards the reader can* find out what a group of pages can gain by linking to each other
+   - *Needs* [How many zeros can growth bear?](#positive-matrices): What goes wrong without positive entries.
+   - *Leads to* [Where is the walker in the long run?](probability.md#chains): The same numbers as shares of time of a walker, and as waiting times.
+   - *For the writer:* The contraction has a two-line proof in the sum of absolute values: the common part of the two guesses cancels. The number of steps does not depend on the number of pages. The wrong turn: one must solve a system with a billion unknowns. Say what is known about the present ranking of search engines only with a source.
+6. **What is the pace of a timetable?** *(tangent)* **Exists:** `dev.lin.positive.pace.four-minutes`. 2 atoms.
+   - *Answer:* Trains wait for each other. The next departure is the greatest of several sums, so plus takes the place of times and the maximum that of plus. The theorem survives: if every station depends on every other, there is one pace, and it is the largest mean time of a round trip. No average over all trips counts, only the slowest round.
+   - *Opening:* Two stations have one circle line each, with rounds of $2$ and $3$ minutes, and there is a line between them, with $5$ minutes one way and $3$ minutes back. One train is on each of the four ways, and at each departure all trains wait for each other so that one can change. How often can a train leave? There are four numbers and one answer, $4$ minutes. Which of the four trips would you shorten?
+   - *Afterwards the reader can* find the pace of a small timetable and the trips that decide it
+   - *Afterwards the reader can* carry a calculation from plus and times to maximum and plus and back
+   - *Afterwards the reader can* say what remains of the theorem and what is lost
+   - *Needs* [How many zeros can growth bear?](#positive-matrices): Every place can be reached from every other.
+   - *Leads to* [How can one enclose the growth without calculating it?](#positive-matrices): The two bounds hold here as well, with differences in place of ratios.
+   - *For the writer:* The atom has the minimum. Say once that signs change it to the maximum. The round trips have the means 2, 3 and (5+3)/2 = 4, so the pace is 4, and only the ways between the stations are worth shortening, down to a mean of 3. The bridge is $h^{-1}\ln\rho(e^{hA})$ for large $h$.

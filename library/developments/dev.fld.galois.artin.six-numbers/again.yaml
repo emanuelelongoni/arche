@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Constant is one thing, fixed is another
+  ask: What is the difference between a constant and an element that a group fixes? Give an example of a fixed element that is not constant.
+  say: A constant is the same for every start. A fixed function $f$ satisfies $f(\sigma(x))=f(x)$ as an equation between functions, for every substitution $\sigma$ in the group. So for *each* start it has the same value at all images of this start, where it is defined. For the six substitutions the sum of the squares,
+    or $j$, is fixed and not constant.
+- part: How far down is the fixed field?
+  ask: How does one show that a guessed function $u$ generates the fixed field of a finite group $G$ of automorphisms of $\mathbb{Q}(x)$?
+  say: One first checks that $u$ is fixed. So $\mathbb{Q}(u)$ lies in the fixed field. Then one finds an equation of degree $|G|$ for $x$ over $\mathbb{Q}(u)$. The degree over the fixed field is $|G|$ by the theorem of Artin. So there is
+    no room between the two fields.
+- part: Half of it, and a step that breaks
+  ask: Every element has at most the degree $n$ over $K$. Why does this not yet bound the degree of the extension?
+  say: 'Take $K=\mathbb{F}_p(s_1,\dots,s_r)$ with independent variables, and adjoin a $p$th root of each. Every element has at most the degree $p$, since its $p$th power lies in $K$. But the extension has the degree $p^r$.'
+- part: The shortest solution
+  ask: What is the idea of the proof that $[L:L^G]\le|G|$?
+  say: Let $n=|G|$ be finite, and take any $u_1,\dots,u_{n+1}$ in $L$. The $n$ equations $\sum_j\sigma(u_j)x_j=0$, one for each $\sigma\in G$, have a solution other than $0$, since there are more unknowns than equations. An element $\tau$ of $G$ carries the equation
+    of $\sigma$ to the one of $\tau\sigma$. So a shortest solution other than $0$, with one entry $1$, is fixed. The equation of the identity then gives a relation between the $u_j$ with coefficients in the fixed field, not all $0$.
+- part: Finding fixed elements by adding up
+  ask: What does an orbit sum give, and what can go wrong?
+  say: Always a fixed element, but perhaps $0$ or a constant. Since different automorphisms are independent, not all orbit sums are $0$, and then every
+    fixed element is one.
+- part: Four points on a line
+  ask: What does $j$ say about four points on a line?
+  say: It is the same for all orders of the points, and two sets of four points can be carried to each other by a projective map exactly if their $j$ agree.

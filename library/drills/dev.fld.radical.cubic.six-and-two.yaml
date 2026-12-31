@@ -1,0 +1,203 @@
+owner: dev.fld.radical.cubic.six-and-two
+piles:
+- name: pairs
+  title: Partners
+  show: 2
+  place: before "What the square root says"
+  note: '*First the product, then the sum.* $UV=-\frac p3$ and $U^3+V^3=-q$.'
+  items:
+  - id: dev.fld.radical.cubic.six-and-two/real-root-by-formula
+    marks:
+      purpose: solve-a-cubic
+      capability: apply
+      about:
+      - fld.radical.cardano
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: One may add any two cube roots.
+    form: numbers
+    question: Find the real root with the formula. The numbers under the cube roots are whole.
+    rows:
+    - $x^3-6x-9=0$
+    - $x^3-9x-28=0$
+    - $x^3+6x-7=0$
+    - $x^3+18x-19=0$
+    answer:
+    - 3
+    - 4
+    - 1
+    - 1
+    explanation: For $x^3+px+q$ the numbers $U^3$ and $V^3$ have the sum $-q$ and the product $-\frac{p^3}{27}$. This gives
+      $8$ and $1$, then $27$ and $1$, then $8$ and $-1$, then $27$ and $-8$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.cubic.six-and-two/partner-of-a-cube-root
+    marks:
+      purpose: which-cube-roots-belong-together
+      capability: apply
+      about:
+      - fld.radical.cardano
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: The two real cube roots belong together, and otherwise one is free.
+    form: choice
+    question: For $x^3-6x-9$ somebody takes $U=2\omega$, with $U^3=8$. Which $V$ belongs to it?
+    options:
+    - $1$
+    - $\omega$
+    - $\omega^2$
+    - any of the three
+    notes:
+    - Then $UV=2\omega$.
+    - Then $UV=2\omega^2$.
+    - ''
+    - Only one product is right.
+    answer: 2
+    explanation: $UV$ must be $-\frac p3=2$. So $V=\frac1\omega=\omega^2$. The sum $2\omega+\omega^2=\frac{-3+\sqrt{-3}}2$
+      is a root.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.cubic.six-and-two/sum-of-cubes-first
+    marks:
+      purpose: unknown-from-sum-and-product
+      capability: apply
+      about:
+      - fld.radical.cardano
+      needs: []
+      world: roots of a cubic
+      load: 1
+      belief: The formula is needed to see what a sum of cube roots is.
+    form: numbers
+    question: What is $UV$ for this equation, if $U+V$ is a root by the formula?
+    rows:
+    - $x^3-15x-4=0$
+    - $x^3+12x-5=0$
+    - $x^3-3x+1=0$
+    answer:
+    - 5
+    - -4
+    - 1
+    explanation: $UV=-\frac p3$, where $p$ is the coefficient of $x$.
+    lean:
+      scope: To be written.
+      status: open
+- name: reading
+  title: What the square root tells
+  show: 2
+  place: before "Four roots, and five"
+  note: '*The square root is the product of the differences*, times a fixed number.'
+  items:
+  - id: dev.fld.radical.cubic.six-and-two/when-not-real
+    marks:
+      purpose: sign-of-the-discriminant
+      capability: apply
+      about:
+      - fld.radical.cardano
+      - fld.galois.cubic
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: Complex numbers appear in the formula if the equation has complex roots.
+    form: choice
+    many: true
+    question: For which of these equations does the formula take the square root of a negative number?
+    options:
+    - $x^3-6x+\sqrt{20}=0$
+    - $x^3+6x+\sqrt{44}=0$
+    - $x^3-3x+2=0$
+    - $x^3-15x-4=0$
+    notes:
+    - Here $\frac{q^2}4=5$ and $\frac{p^3}{27}=-8$.
+    - 'Here both summands are positive: $11+8$.'
+    - Two roots are equal, and the number is $0$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: 'This happens exactly if all three roots are real and different. The number under the square root is $\frac{q^2}4+\frac{p^3}{27}$:
+      it is $-3$, $19$, $1-1=0$ and $-121$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.cubic.six-and-two/what-an-exchange-does
+    marks:
+      purpose: values-under-permutations
+      capability: apply
+      about:
+      - fld.radical.cardano
+      needs: []
+      world: letters
+      load: 2
+      belief: Every permutation multiplies $u$ by a cube root of $1$.
+    form: choice
+    question: Treat $x_1,x_2,x_3$ as letters. The letters $x_1$ and $x_2$ change places. What happens to $u=x_1+\omega x_2+\omega^2x_3$?
+    options:
+    - It becomes $\omega u$.
+    - It becomes $v$.
+    - It becomes $\omega v$.
+    - It becomes $-u$.
+    notes:
+    - This happens if $x_1,x_2,x_3$ become $x_3,x_1,x_2$.
+    - For this $x_2$ and $x_3$ have to change places.
+    - ''
+    - Compare the factors of $x_3$. It stays in its place.
+    answer: 2
+    explanation: It becomes $x_2+\omega x_1+\omega^2x_3=\omega\,(x_1+\omega^2x_2+\omega x_3)=\omega v$. So $u^3$ becomes $v^3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: values
+  title: Counting values
+  show: 2
+  place: after "Four roots, and five"
+  note: '*Divide by what leaves it alone.*'
+  items:
+  - id: dev.fld.radical.cubic.six-and-two/how-many-values
+    marks:
+      purpose: number-of-values
+      capability: apply
+      about:
+      - fld.radical.resolvent-values
+      needs: []
+      world: letters
+      load: 2
+      belief: The number of values is $n!$ for every expression with different coefficients.
+    form: numbers
+    question: How many values does the expression take if the letters are permuted in all ways? Here $\zeta$ is a fifth root
+      of $1$, not $1$, and $i^2=-1$.
+    rows:
+    - $(x_1+ix_2-x_3-ix_4)^4$
+    - $x_1+ix_2-x_3-ix_4$
+    - $(x_1+\zeta x_2+\zeta^2x_3+\zeta^3x_4+\zeta^4x_5)^5$
+    - $x_1x_2+2x_3x_4$
+    answer:
+    - 6
+    - 24
+    - 24
+    - 6
+    explanation: The second row is the sum itself. Its four factors are different, so it has $24$ values. It is multiplied by a power of $i$ exactly if the letters move round, so its fourth power in the first row has $24:4$ values. For five letters it is $120:5$. The last is kept by exactly four permutations. They exchange $x_1,x_2$, or $x_3,x_4$, or both, or nothing.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.cubic.six-and-two/what-has-been-shown
+    marks:
+      purpose: method-or-impossibility
+      capability: state
+      about:
+      - fld.radical.resolvent-values
+      needs: []
+      world: letters
+      load: 2
+      belief: If the best known method fails, there is no formula.
+    form: yesno
+    question: No expression in five letters has exactly three or four values. Does this prove that no equation of degree five
+      has a formula with root signs?
+    answer: false
+    explanation: It shows only that the method of the cubic does not carry over. And $x^5-2=0$ has a formula.
+    lean:
+      scope: To be written.
+      status: open

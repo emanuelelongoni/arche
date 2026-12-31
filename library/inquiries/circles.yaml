@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: a-packing-of-your-own
+  title: A packing of your own
+  question: |-
+    Choose four circles that touch each other in pairs, in six different points, with whole curvatures, and not the ones from the reading. One of them contains the three others, and its curvature is counted as negative.
+
+    1. Say how you found them. Can an exchange make the sum of the four curvatures smaller? If so, exchange until no exchange does, and go on with this smallest quadruple.
+    2. Compute all positive curvatures up to $200$ that occur in your packing, with a program. Which remainders on division by $24$ occur among them?
+    3. Prove for division by $3$ or by $8$ that some remainder never occurs in your packing, however far one goes. If all occur, choose another packing.
+    4. Which remainders on division by $24$ can occur in the whole packing? Follow the four remainders through all exchanges, and do not take only those that you have seen up to $200$. List the positive numbers up to $200$ that have such a remainder and still do not occur. What do you expect if you go up to $10\,000$? Try it, and say which of your statements are proved.
+  good:
+    - "The four numbers satisfy Descartes' equation, and it is said which circle, if any, contains the others."
+    - "The program is described so well that another person would get the same list. It says why no circle with a curvature up to 200 is forgotten, and proves what it uses for this."
+    - "The proof in 3. follows a remainder through every possible exchange, and does not only look at the list."
+    - "In 4. an observation on finitely many numbers is not called a theorem."
+  note: "Start with a small negative number $-n$ and look for whole numbers that satisfy the equation. From a quadruple that is not a smallest one an exchange can give a larger circle. So go down to a smallest quadruple first. From there go outwards, and never undo the exchange that you have just made. Prove that in this direction the curvatures do not decrease. Then the program can stop in a branch as soon as the new curvature is above the bound."
+  why: Nobody knows in general which whole numbers a packing leaves out. Here you get to the edge of what is known with a page of your own calculation.
+- id: a-map-for-a-purpose
+  title: A map for a purpose
+  question: |-
+    Choose a purpose for a map of the whole earth or of a part of it. For example: to read the course of a ship, to compare the areas of forests, to find the shortest way of a plane from your town.
+
+    1. Say which property the map must have for this. Can a flat map have it exactly, on a piece of the sphere? Prove your answer, or name the theorem and say what it gives.
+    2. Take the shadow of the sphere from a lamp in one pole, on the plane of the equator. Compute for five places of your choice, other than the lamp, how much the map enlarges lengths and areas there.
+    3. Compare it for your purpose with one other map, for which you write down the formulas.
+    4. Where should the lamp stand for your purpose? It can stand at any point of the sphere. Take as the screen the plane through the centre of the sphere that is perpendicular to the direction of the lamp.
+  good:
+    - "The purpose decides which property is asked for, and not the other way round."
+    - "In 1. the difference between lengths, areas and angles is clear, and an impossibility is proved or quoted exactly."
+    - "The five numbers in 2. are computed from the latitudes, and one of them is checked with a small piece whose shadow is computed directly."
+    - "The comparison in 3. says what each of the two maps does worse."
+  note: "At the height $t < 1$ over the plane of the equator of a globe of radius $1$ the shadow from the north pole enlarges lengths by $\\frac1{1-t}$ and areas by the square of this. (A number below $1$ makes smaller.) For another lamp $L$ with its own screen put $t = L \\cdot P$ for the place $P$, the cosine of the angle between them."
+  why: Every flat map of the earth is wrong somewhere. One understands a map when one can say where, by how much, and why this was a good choice.
+- id: one-dimension-more
+  title: One dimension more
+  question: |-
+    Take one theorem about circles from these pages and look for its counterpart for balls in space. Candidates are the four beads, the equation of Descartes, the ring of six, the picture with rational points.
+
+    1. Write down two different statements that could be the counterpart.
+    2. Test both with numbers, in an example that is not symmetric.
+    3. Prove one of them, or refute both. Where does the proof for circles go through word for word, and where does it need something new?
+    4. Ask one question that has an answer in the plane and for which you do not find one in space.
+  good:
+    - "The two candidates are complete statements: it is said how many balls there are, which of them touch, and whether one may contain the others."
+    - "The example in 2. has at least three different radii, and the touching is checked with distances."
+    - "The proof names the step at which the dimension is used. If there is none, it holds in every dimension, and this is said."
+    - "The question in 4. is exact enough that one would recognise an answer."
+  note: "Balls are vectors, too: with the centre $a$ and the curvature $k$ take $ka$, $k$ and one more number, and the product is again $1$ for a ball with itself and $-1$ for touching from outside."
+  why: Going to another dimension is one of the oldest ways to find new questions. It also shows which parts of a proof you had really understood.

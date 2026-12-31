@@ -1,0 +1,173 @@
+owner: dev.ring.factoring.prime-digits.read-the-digits
+piles:
+- name: values
+  title: Count the prime values
+  show: 2
+  place: before "Why the digits of a prime are enough"
+  note: '*Where can a factor be $\pm1$?* Count the places for $1$ and for $-1$, and add this up for both factors. Then compare
+    with the number of prime values.'
+  items:
+  - id: dev.ring.factoring.prime-digits.read-the-digits/how-many-values
+    marks: {purpose: count-prime-values, capability: apply, about: [ring.factoring.prime-values], needs: [], world: integer
+        polynomials, load: 1}
+    form: numbers
+    question: A polynomial with integer coefficients has degree $n$. How many integers $m$ with a prime value $\lvert f(m)
+      \rvert$ does one need at least, if one wants to use the rule of the text to prove that $f$ is irreducible? A polynomial
+      with integer coefficients is *irreducible* here if it is not $0$ or $\pm1$ and not a product of two such polynomials
+      that are both different from $\pm1$.
+    rows:
+    - $n = 1$
+    - $n = 2$
+    - $n = 3$
+    - $n = 10$
+    answer:
+    - 3
+    - 5
+    - 7
+    - 21
+    explanation: The rule asks for more than $2n$ prime values, so for at least $2n + 1$ prime values. For $n = 1, 2, 3,
+      10$ these are $3, 5, 7, 21$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.how_many_values
+      scope: 'Proved: the smallest numbers greater than 2n are 3, 5, 7 and 21, and more than 2n prime values always prove
+        that a polynomial of degree n is irreducible. For n = 1 and n = 2 no smaller number is enough by any argument. For
+        n = 3 and n = 10 the numbers 7 and 21 are the smallest that the rule allows; that fewer values are not enough is
+        not claimed.'
+  - id: dev.ring.factoring.prime-digits.read-the-digits/what-is-proved
+    marks: {purpose: count-prime-values, capability: recognise, about: [ring.factoring.prime-values, ring.factoring.false-one-prime],
+      needs: [], world: integer polynomials, load: 2, belief: One prime value proves that a polynomial is irreducible.}
+    form: choice
+    many: true
+    question: A polynomial $f$ has integer coefficients. In which cases is it certain that $f$ is irreducible? A polynomial
+      with integer coefficients is *irreducible* here if it is not $0$ or $\pm1$ and not a product of two such polynomials
+      that are both different from $\pm1$.
+    options:
+    - $f$ has degree $2$, and its values at $0, 1, 2, 3, 4$ are prime numbers.
+    - $f$ has degree $2$, and its values at $0$ and $6$ are prime numbers.
+    - $f$ has degree $4$, and its values at nine different integers are prime numbers.
+    - $f$ has degree $2$, and no value at an integer is a prime number.
+    answer:
+    - 0
+    - 2
+    explanation: 'A factor of degree $d \ge 1$ can be $\pm1$ at no more than $2d$ places. So for degree $n$ more than $2n$
+      prime values are enough: $5 > 4$ and $9 > 8$. Two prime values are not enough: $(X - 1)(X - 5)$ has the prime values
+      $5$ at $0$ and $5$ at $6$. If no value is a prime number, nothing is known. The values of $X^2$ are squares, so none
+      is a prime number, and $X^2 = X \cdot X$. The values of $X^2 + X + 4$ are all even and at least $4$, and it is irreducible.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.what_is_proved
+      scope: 'Proved: the first and the third case are certain, and the second and the fourth are not, with the counterexamples
+        (X - 1)(X - 5) and X^2. Also proved: X^2 + X + 4 is irreducible and its values are even and at least 4, and a polynomial
+        of degree d at least 1 is 1 or -1 at no more than 2d integers.'
+- name: search
+  title: Digits and searches
+  show: 4
+  place: before "Many prime values, from memory"
+  note: '*Which values can a factor have?* At each place it divides the value of the polynomial. Two values determine a
+    polynomial of degree at most one, and three values one of degree at most two.'
+  items:
+  - id: dev.ring.factoring.prime-digits.read-the-digits/far-from-zeros
+    marks: {purpose: keep-away-from-zeros, capability: apply, about: [ring.factoring.prime-digits], needs: [], world: complex
+        plane, load: 1}
+    form: choice
+    many: true
+    question: A polynomial $f$ with integer coefficients has exactly the complex zeros $-1$, $2 + i$ and $2 - i$. If an
+      integer $m$ has a distance greater than $1$ from every zero, then no factor of positive degree has the value $\pm1$
+      at $m$. Which $m$ satisfy this condition?
+    options:
+    - $m = -2$
+    - $m = 0$
+    - $m = 1$
+    - $m = 2$
+    - $m = 3$
+    - $m = 10$
+    answer:
+    - 2
+    - 4
+    - 5
+    explanation: The distance of $m$ from $2 \pm i$ is $\sqrt{(m - 2)^2 + 1}$. It is greater than $1$ except for $m = 2$.
+      The distance from $-1$ is $\lvert m + 1 \rvert$, which is $1$ for $m = -2$ and $m = 0$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.far_from_zeros
+      scope: 'Proved for every integer polynomial with exactly these complex zeros: 1, 3 and 10 satisfy the condition, and
+        -2, 0 and 2 do not. Also proved: the distances of the explanation, and the sentence about factors that the question
+        uses, for every integer polynomial.'
+  - id: dev.ring.factoring.prime-digits.read-the-digits/read-as-digits
+    marks: {purpose: read-the-digits, capability: recognise, about: [ring.factoring.prime-digits], needs: [], world: integer
+        polynomials, load: 2, belief: 'If the number is not prime, the polynomial can be split.'}
+    form: choice
+    many: true
+    question: Read the digits of a number as coefficients. Which of these polynomials are irreducible? A polynomial with
+      integer coefficients is *irreducible* here if it is not $0$ or $\pm1$ and not a product of two such polynomials that
+      are both different from $\pm1$.
+    options:
+    - '$121$: $X^2 + 2X + 1$'
+    - '$101$: $X^2 + 1$'
+    - '$187$: $X^2 + 8X + 7$'
+    - '$113$: $X^2 + X + 3$'
+    - '$143$: $X^2 + 4X + 3$'
+    - '$1003$: $X^3 + 3$'
+    answer:
+    - 1
+    - 3
+    - 5
+    explanation: $X^2 + 2X + 1 = (X + 1)^2$, and $X^2 + 8X + 7 = (X + 1)(X + 7)$, and $X^2 + 4X + 3 = (X + 1)(X + 3)$. The
+      numbers $101$ and $113$ are prime, so their polynomials are irreducible. $1003 = 17 \cdot 59$ is not prime, and this
+      alone decides nothing. But if $X^3 + 3$ were not irreducible, it would have a factor $X - r$ with an integer $r$ and
+      $r^3 = -3$. There is no such integer.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.read_as_digits
+      scope: 'Proved: the six polynomials are those of the digits, those of 101, 113 and 1003 are irreducible, and the other
+        three are the products that the explanation gives. Also proved: 101 and 113 are prime, 1003 = 17 * 59, and no integer
+        has the third power -3.'
+  - id: dev.ring.factoring.prime-digits.read-the-digits/how-many-candidates
+    marks: {purpose: list-the-candidates, capability: apply, about: [ring.reduction.divisor-values], needs: [], world: integer
+        polynomials, load: 1}
+    form: numbers
+    question: Let $g$ be a factor of $f$, both with integer coefficients. How many pairs of integers $(g(0), g(1))$ have
+      to be looked at, if one knows only $f(0)$ and $f(1)$? Count positive and negative values.
+    rows:
+    - $f(0) = 1$, $f(1) = 1$
+    - $f(0) = 2$, $f(1) = 5$
+    - $f(0) = 6$, $f(1) = 1$
+    answer:
+    - 4
+    - 16
+    - 16
+    explanation: $g(0)$ divides $f(0)$, and $g(1)$ divides $f(1)$. The number $1$ has the divisors $\pm1$. The numbers $2$
+      and $5$ have four divisors each, and $6$ has eight. So there are $2 \cdot 2$, $4 \cdot 4$ and $8 \cdot 2$ pairs.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.how_many_candidates
+      scope: 'Proved: there are 4, 16 and 16 pairs of integers in which the first divides f(0) and the second divides f(1).
+        Each of these pairs occurs for some f and some factor g, so none can be left out.'
+  - id: dev.ring.factoring.prime-digits.read-the-digits/from-values-to-factor
+    marks: {purpose: list-the-candidates, capability: apply, about: [ring.reduction.divisor-values], needs: [], world: integer
+        polynomials, load: 2}
+    form: numbers
+    question: The polynomial $2X^3 + X^2 - X + 3$ has a factor $g = aX + b$ with $g(0) = 3$ and $g(1) = 5$, and the other
+      factor is $X^2 + cX + 1$. Find $a$, $b$ and $c$.
+    rows:
+    - $a$
+    - $b$
+    - $c$
+    answer:
+    - 2
+    - 3
+    - -1
+    explanation: $b = g(0) = 3$ and $a + b = 5$, so $a = 2$. In $(2X + 3)(X^2 + cX + 1)$ the coefficient at $X^2$ is $2c
+      + 3 = 1$. So $c = -1$. The coefficient at $X$ is $2 + 3c = -1$, as it should be.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ReadTheDigits.lean
+      declaration: Arche.Drills.Items.ReadTheDigits.from_values_to_factor
+      scope: 'Proved: a = 2, b = 3, c = -1 satisfy the conditions, and no other complex numbers do. The two coefficients
+        of the explanation are proved too.'

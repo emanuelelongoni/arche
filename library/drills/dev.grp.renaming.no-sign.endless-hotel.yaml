@@ -1,0 +1,123 @@
+owner: dev.grp.renaming.no-sign.endless-hotel
+piles:
+- name: no-sign
+  title: The action and its copy
+  show: 2
+  place: after the bench with the hotel
+  note: '*Ask what is left.* An action and its moved copy cancel where they agree. Then ask what a rule would have to say about it.'
+  items:
+  - id: dev.grp.renaming.no-sign.endless-hotel/what-is-left
+    marks: {purpose: exchange-as-commutator, capability: apply, about: [grp.renaming.no-sign], needs: [], world: Sym of the integers, load: 2,
+      belief: 'What is left of an action on infinitely many points and its copy also moves infinitely many points.'}
+    form: numbers
+    question: 'Let $a$ exchange $2k$ and $2k + 1$ for all $k \ge 0$ and leave every negative number alone. How many numbers are moved by $a\,s\,a^{-1}s^{-1}$ if $s$ is the step'
+    rows:
+    - $k \mapsto k + 2$
+    - $k \mapsto k + 6$
+    - $k \mapsto k - 4$
+    answer:
+    - 2
+    - 6
+    - 4
+    explanation: 'The copy of $a$ begins at the room $2$, $6$ or $-4$. What is left are the pairs between the two beginnings, and each pair has two numbers.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.no-sign.endless-hotel/infinite-product-of-signs
+    marks: {purpose: refute-a-sign, capability: recognise, about: [grp.renaming.no-sign], needs: [], world: Sym of the integers, load: 3,
+      belief: 'Some rule for even and odd can be saved by giving up a few exchanges.'}
+    form: fault
+    question: 'Somebody defends a sign for the hotel: "The first action $a$ exchanges $2k$ and $2k + 1$ for all $k \ge 0$, and I call it even. If only the exchange of $0$ and $1$ is taken out, I call the rest $b$ odd." Which is the first line that is wrong?'
+    options:
+    - 'The rest $b$ exchanges $2k$ and $2k + 1$ for all $k \ge 1$, and $ba = (0\,1)$.'
+    - 'With $a$ even and $b$ odd, $ba$ is odd, as it should be for an exchange.'
+    - 'As $b = sas^{-1}$ for the step $s$ by two rooms, the sign of $b$ is the product of the signs of $s$, $a$ and $s^{-1}$, if the rule respects products.'
+    - 'If the step $s$ is odd, this makes $b$ odd although $a$ is even.'
+    answer: 3
+    explanation: 'In $sas^{-1}$ the sign of $s$ occurs twice. So $b$ has the sign of $a$, whatever the sign of $s$ is. The rule cannot respect products.'
+    lean: {status: open, scope: To be written.}
+- name: finitary
+  title: Finitely many points at a time
+  show: 2
+  place: after the theorem on the infinite simple group
+  note: '*Finite, but not bounded.* Each finitary permutation lives on a finite set. No finite set is large enough for all.'
+  items:
+  - id: dev.grp.renaming.no-sign.endless-hotel/finitely-generated
+    marks: {purpose: finite-but-unbounded, capability: apply, about: [grp.permutations.finitary-permutation], needs: [], world: FSym, load: 3,
+      belief: 'Finitely many permutations can give a group that contains all finitary ones, if they are chosen well among them.'}
+    form: yesno
+    question: 'Can one choose finitely many finitary permutations of $\mathbb{N}$ so that every finitary permutation is a product of them and of their inverses?'
+    answer: false
+    explanation: 'All the chosen ones together move only finitely many numbers. Every product of them leaves the other numbers alone. An exchange of two of these is missing.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.no-sign.endless-hotel/closed-under-products
+    marks: {purpose: test-a-subgroup, capability: select, about: [grp.permutations.finitary-permutation], needs: [], world: Sym of N, load: 2,
+      belief: 'The permutations that move infinitely many points form a group, if one adds the identity.'}
+    form: choice
+    many: true
+    question: 'Which of these sets of permutations of $\mathbb{N}$ are subgroups?'
+    options:
+    - those that move at most ten numbers
+    - those that move only finitely many numbers
+    - those that move infinitely many numbers, and $e$
+    - those that send every even number to an even number
+    - those that leave all numbers from some place on alone
+    answer:
+    - 1
+    - 4
+    notes:
+    - Two exchanges of five pairs each can together move twenty numbers.
+    - ''
+    - The two actions in the hotel had a single exchange as their product. The same happens with $\mathbb{N}$.
+    - 'The cycle $\dots \to 3 \to 1 \to 0 \to 2 \to \dots$ sends every even number to an even one. Its inverse sends $0$ to $1$.'
+    - This is the second set again.
+    explanation: 'For infinite sets it is not enough to look at products. The inverse must be looked at too.'
+    lean: {status: open, scope: To be written.}
+- name: which-group
+  title: Where does it lie?
+  show: 3
+  place: after the theorem on the four normal subgroups
+  note: '*First look at what is moved.* Are these finitely or infinitely many numbers? If finitely many, write the permutation as a product of exchanges and count *these*. And do not forget $e$.'
+  items:
+  - id: dev.grp.renaming.no-sign.endless-hotel/everything
+    marks: {purpose: place-in-the-chain, capability: apply, about: [grp.renaming.normal-in-sym], needs: [], world: Sym of N, load: 2,
+      belief: 'The smallest normal subgroup that contains a permutation of infinitely many exchanges contains only permutations of a similar kind.'}
+    form: choice
+    many: true
+    question: 'For which of these permutations of $\mathbb{N}$ is every permutation of $\mathbb{N}$ a product of finitely many of its renamed copies and their inverses?'
+    options:
+    - $(0\,1\,2\,3\,\dots\,99)$
+    - the exchange of $10k$ and $10k + 1$ for all $k \ge 0$
+    - the permutation that turns each of the triples $3k, 3k + 1, 3k + 2$ in a circle
+    - $(0\,1)(2\,3)$
+    answer:
+    - 1
+    - 2
+    notes:
+    - It moves a hundred numbers. Products of copies always move finitely many.
+    - ''
+    - ''
+    - It gives only the even finitary permutations.
+    explanation: 'It is enough, and necessary, that the permutation moves infinitely many numbers.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.no-sign.endless-hotel/sign-of-the-step
+    marks: {purpose: no-hidden-sign, capability: apply, about: [grp.renaming.normal-in-sym], needs: [], world: Sym of N, load: 3,
+      belief: 'If the exchanges have to be even, one can still call other permutations odd.'}
+    form: yesno
+    question: 'Perhaps one can give up the exchanges. Is there a homomorphism from the group of all permutations of $\mathbb{N}$ to $\lbrace 1, -1 \rbrace$ that takes the value $-1$ at least once?'
+    answer: false
+    explanation: 'Its kernel would be a normal subgroup of index $2$. Of the four normal subgroups the first three have infinite index, and the last has index $1$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.no-sign.endless-hotel/two-mirrors
+    marks: {purpose: product-of-two-involutions, capability: apply, about: [grp.renaming.normal-in-sym], needs: [], world: Sym of the integers, load: 1,
+      belief: 'Two reflections commute, so their order does not matter.'}
+    form: numbers
+    question: 'Let $r(k) = -k$ and $r''(k) = 5 - k$ for all whole numbers $k$. Compute'
+    rows:
+    - $r'(r(3))$
+    - $r(r'(3))$
+    - $r'(r(r'(r(3))))$
+    answer:
+    - 8
+    - -2
+    - 13
+    explanation: 'The product $r''r$ is the step by $5$, and $rr''$ is the step back by $5$. Every permutation is such a product of two maps that are their own inverses.'
+    lean: {status: open, scope: To be written.}

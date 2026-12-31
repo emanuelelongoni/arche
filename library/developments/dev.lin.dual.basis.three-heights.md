@@ -121,7 +121,7 @@ The symbol $b_1^*$ looks as if it belonged to the vector $b_1$. But one vector a
 :::pause
 Let $b_1 = (1, 0)$ and $b_2 = (t, 1)$ in $K^2$, for some scalar $t$. Find $b_1^*(x, y)$ and $b_2^*(x, y)$. Which of them depends on $t$?
 +++
-We have $(x, y) = (x - ty)\,b_1 + y\,b_2$. So $b_1^*(x, y) = x - ty$, and $b_2^*(x, y) = y$. The vector that was left alone has the dual vector that changes! The reason is [in the zeros][^tilted]: $b_1^*$ is $0$ exactly on the multiples of $b_2$, and these change with $t$. And $b_2^*$ is $0$ exactly on the multiples of $b_1$.
+We have $(x, y) = (x - ty)\,b_1 + y\,b_2$. So $b_1^*(x, y) = x - ty$, and $b_2^*(x, y) = y$. The vector that was left alone has the dual vector that changes! The reason is [in the zeros][^tilted]: $b_1^*$ is $0$ exactly on the multiples of $b_2$, and these change with $t$. And $b_2^*$ is $0$ exactly on the multiples of $b_1$, which stay. It also has the value $1$ at $(0, 1) = b_2 - t\,b_1$ for every $t$, so it stays the same.
 :::
 
 [^tilted]: ![tilted]

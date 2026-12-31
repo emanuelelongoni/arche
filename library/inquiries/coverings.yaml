@@ -18,11 +18,11 @@
 - id: follow-the-roots
   title: Follow the roots
   question: |-
-    If a coefficient of a polynomial runs around a loop and the roots never meet on the way, the roots come back all together, but perhaps in other places.
+    If a coefficient of a polynomial runs around a loop, and on the way the degree stays the same and the roots never meet, the roots come back all together, but perhaps in other places.
 
     1. Choose a polynomial $p$ of degree four or five in $z$, and look at the equation $p(z) = w$, for example $z^4 - 4z = w$. The number $w$ may change. Find the finitely many values of $w$ for which two roots meet.
     2. Write a small program, or work by hand with many small steps, that follows all roots along a loop of $w$ that avoids these values. How small must a step be so that no two roots are confused? Give a reason and not only an experience. For example, show that during the whole step each root stays nearer to its old place than half the smallest distance between two of the old roots.
-    3. Choose one ordinary value of $w$, and from there take a loop around each of the special values. Write down how the roots are shuffled. Which shuffles do you get by putting loops together?
+    3. Choose one ordinary value of $w$, and around each special value a small disc, so that the discs do not meet. Join the chosen value to each disc by a way that does not cross itself. The ways shall meet only at the chosen value and avoid the other discs. For each special value go out along its way, once around the disc, and back. Write down how the roots are shuffled. Which shuffles do you get by putting these loops together? Why are these all shuffles that occur?
     4. Are the roots alike, that is, is there for any two roots over the same $w$ a rule without a jump, good for all ordinary $w$, that makes the second out of the first? How many sheets has the covering of all lists of the roots, and how many has one of its pieces?
     5. Find a polynomial of degree four for which not all shuffles occur. What is special about its form?
   good:
@@ -30,7 +30,7 @@
     - "The shuffles are written down so that somebody else can check them, with a picture of the loops."
     - "In the last part the missing shuffles are explained by a formula, and not only observed."
   why: |-
-    *The shuffles that occur measure how hard an equation is.* Look for formulas for the roots that are made of $w$, complex numbers, the four operations and root signs. If any two of the shuffles that occur can be exchanged, there are such formulas. If all shuffles of five roots occur, there are none. For a single value of $w$ the roots may still be simple numbers. This is the idea of Galois, and here one can watch it.
+    *The shuffles that occur measure how hard an equation is.* Look for formulas for the roots that are made of $w$, complex numbers, the four operations and root signs. Two theorems answer this, and they are used here without proof. The first says that the shuffles from all loops form the Galois group of the equation $p(z) = w$ over the field of all fractions of polynomials in $w$. The second is Galois's theorem: there are such formulas exactly if this group is solvable. A group in which any two elements can be exchanged is solvable, and the group of all shuffles of five things is not. So if any two of the shuffles that occur can be exchanged, there are such formulas. If all shuffles of five roots occur, there are none. For a single value of $w$ the roots may still be simple numbers. This is the idea of Galois, and here one can watch it.
 - id: nets-with-few-symmetries
   title: Nets over two rings
   question: |-

@@ -24,7 +24,7 @@ export const FILMS: { name: string; at: (t: number) => Fn; everywhere: (t: numbe
   { name: "the flash (not a film)", at: (t) => (x) => (x === 0 ? 0 : ridge(t, x)), everywhere: (t) => (t ? [-1, 1] : [0, 0]) },
 ];
 export type Wish = { a: number; b: number; c: number; d: number; line: boolean };
-/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, two different numbers that are compared here differ by more than 1e-7. */
+/** Less by more than the rounding of the machine. At times in steps of 1/200, with places and heights in steps of 1/10, the values at the two ends and the extrema between them are equal to a height or differ from it by more than 1e-7. */
 const less = (p: number, q: number) => q - p > 1e-13;
 /** Whether the picture at the time t sends the places from a to b, or the whole line, between the heights c and d. */
 export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
@@ -34,9 +34,8 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
     return c < lo && hi < d;
   }
   const f = film.at(t);
+  // The greatest and the least value are taken at an end, or at one of the places in the list below.
   const places = [a, b];
-  for (let k = 1; k < 80; k++) places.push(a + ((b - a) * k) / 80);
-  // The places at which the pictures can have their greatest and least values.
   for (const p of i === 2 ? [t, -t] : i === 1 ? [-3, -2, -1, 0, 1, 2, 3].map((n) => Math.PI * (n + 0.5) - 3 * t) : []) if (p >= a && p <= b) places.push(p);
   return places.every((x) => less(c, f(x)) && less(f(x), d));
 }

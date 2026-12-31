@@ -251,6 +251,12 @@ def test_a_reading_stays_as_it_is_online_with_all_that_is_its_own():
     assert files == {**live, READING.format("a.b"): "2"} and notes["online"] == [text]
 
 
+def test_certificates_go_with_the_version_of_their_text():
+    text, sheet = "library/atlas/lists.md", "library/atlas/certificates/lists.json"
+    assert target({text: "2", sheet: "2"}, {sheet: "3"}, {sheet: "1"})[0] == {text: "2", sheet: "2"}
+    assert target({text: "2", sheet: "2"}, {text: "3", sheet: "3"}, {text: "1", sheet: "1"})[0] == {text: "3", sheet: "3"}
+
+
 def test_an_entry_that_links_to_nothing_gives_way():
     path = ATOM.format("a")
     assert target({path: "x: 1"}, {path: "x: '[[gone.away]]'"}, {path: "x: 1"})[0] == {path: "x: 1"}

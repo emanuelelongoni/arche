@@ -490,6 +490,11 @@ def joined(ours, live, base, here=None, there=None, chosen=()):
     for name in whole:
         own = re.compile(rf"library/(?:developments/{re.escape(name)}(?:\.md$|/)|drills/{re.escape(name)}(?:\.yaml$|/))")
         out = {**{p: x for p, x in out.items() if not own.match(p)}, **{p: x for p, x in live.items() if own.match(p)}}
+    for path in [p for p in out if re.fullmatch(r"library/\w+/certificates/[\w-]+\.json", p)]:  # the certificates of a text belong to its version
+        text = path.replace("/certificates/", "/").removesuffix(".json") + ".md"
+        side = live if out.get(text) == live.get(text) else ours
+        if text in out and path in side:
+            out[path] = side[path]
     text_of = lambda files: lambda p: files[p][1] if "\n" in files[p][1] else astra.blob(files[p][1])  # noqa: E731
     for path, text in placed(out, text_of(out), live, text_of(live)).items():
         out[path] = (out[path][0], text)

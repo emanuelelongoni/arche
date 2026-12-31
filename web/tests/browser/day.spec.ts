@@ -27,7 +27,7 @@ test("the daily address follows local time, including the calendar, story bookma
   await page.clock.fastForward("03:00");
   await expect(heading(page)).toHaveText(/The black triangle/);
   await page.getByRole("link", { name: "Archē, to the front page" }).click();
-  await expect(page.locator("#main canvas")).toBeVisible();
+  await expect(page.locator("#main canvas[role]")).toBeVisible();
 });
 
 test("the page turns at midnight where the reader is, but not under their hands", async ({ page }) => {

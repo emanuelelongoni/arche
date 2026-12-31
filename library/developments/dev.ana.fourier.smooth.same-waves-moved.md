@@ -19,7 +19,7 @@ $$\cos2\pi x + \tfrac12\cos4\pi x + \tfrac13\cos6\pi x + \cdots$$
 At $x = 0$ this is $1 + \frac12 + \frac13 + \cdots$, and it grows beyond all bounds.
 
 [^arch]: ![moved]
-  The two sums with twenty waves: the sines (dark) and the cosines (red). The exact bound for the sines is the area under the first arch of $\frac{\sin t}t$, which is $1.8519\dots$ We only quote it here.
+  The two sums with twenty waves: the sines (above) and the cosines (below, red). The exact bound for the sines is the area under the first arch of $\frac{\sin t}t$, which is $1.8519\dots$ We only quote it here.
 
 Both times we took the same waves in the same amounts. So the amounts alone do not say how large a sum is. What do they say?
 

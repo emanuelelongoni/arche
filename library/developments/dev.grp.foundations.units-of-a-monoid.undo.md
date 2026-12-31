@@ -50,7 +50,7 @@ First $b$ gives $A, C, B$, and then $a$ gives $C, A, B$. In the other order, $a$
 :::
 
 [^cards]: ![cards]
-  Read from top to bottom. At the left $b$ is done first, at the right $a$. The dark line follows the card $A$.
+  Read from top to bottom. At the left $b$ is done first, at the right $a$. The thick line follows the card $A$.
 
 Which maps can be undone? To undo $f$ is to find a map $g$ with $gf = \mathrm{id}$ and $fg = \mathrm{id}$.
 

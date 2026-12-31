@@ -24,7 +24,7 @@ $g^3g^2 = g^5$ is not $g$. But $g^3g^4 = g^7 = g$. So a [half turn and two third
 :::
 
 [^turn]: ![turn]
-  A half turn, and then two thirds of a turn. The dark arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
+  A half turn, and then two thirds of a turn. The outer arrow is the half turn, the red one the two thirds. In the end one has gone round once and a sixth more.
 
 So $g$ has two pieces, $x = g^3$ of order $2$ and $y = g^4$ of order $3$. They commute, for they are powers of the same element.
 
@@ -102,7 +102,7 @@ Here $(1\,3)$ has order $2$, and $(1\,2\,3)(4\,5\,6)$ has order $3$.
 :::
 
 [^other]: ![other]
-  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The pale lines belong to $4$, $5$ and $6$.
+  Read from top to bottom. First each number moves on in its circle of three, then $1$ and $3$ change places. In the end $1$ and $2$ are exchanged. The faint lines belong to $4$, $5$ and $6$.
 
 :::pause
 Check this product. Which is the first equation in the proof that is no longer true?

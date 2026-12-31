@@ -28,7 +28,7 @@ It is a children's game, but there is a serious question in it. What does $1 \cd
 Let us draw what may go wrong. Two of [these towns][^faults] lead to a quarrel, and the third has empty doors.
 
 [^faults]: ![faults]
-  The dark house is the post office. Above: the signs lead back to it. In the middle: they lead back to a later house. Below: one house is never reached, and its sign points to itself.
+  The first house in each row is the post office. Above: the signs lead back to it. In the middle: they lead back to a later house. Below: one house is never reached, and its sign points to itself.
 
 - In the first town the postman comes back to the post office. The number there is $1$, and now it should be $8$.
 - In the second the way runs into a circle. One house is the next one of two different houses.

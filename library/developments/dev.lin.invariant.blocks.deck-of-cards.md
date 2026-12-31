@@ -13,7 +13,7 @@ Put a deck of cards on the table and look at it from the side. Now push it, so t
 In coordinates this is the map $T(x, y) = (x + y,\, y)$ of the plane. It is called a *shear*.
 
 [^cards]: ![cards]
-  The deck before the push (pale) and after it. The point $(x, y)$ goes to $(x + y, y)$.
+  The deck before the push (faint) and after it. The point $(x, y)$ goes to $(x + y, y)$.
 
 :::write guess line | Write your guess
 The horizontal line through $0$ is kept. Is there a second line through $0$ that the shear maps into itself?

@@ -17,13 +17,18 @@ export const judgeWords = (m) => (m.includes(0) && m.includes(2) ? "One judge is
 
 // ---- the leash
 export const lines = { person: [[0, 1.3], [2, 2.3], [4.4, 1.1], [6.2, 1.9], [8, 1.3]], dog: [[0, 0.5], [3.9, 0.9], [2.3, 2.9], [5, 2.7], [5.9, 0.1], [8, 0.6]] };
-/** The place after the share s of the whole length. */
+/** The place after the share s of the whole length. A line without length has one place only. */
 export function along(P, s) {
   const d = P.slice(1).map((p, i) => hyp(p[0] - P[i][0], p[1] - P[i][1]));
-  let rest = s * d.reduce((a, b) => a + b, 0), i = 0;
-  while (i < d.length - 1 && rest > d[i]) rest -= d[i++];
-  const u = Math.min(1, rest / d[i]);
-  return P[i].map((v, k) => v + (P[i + 1][k] - v) * u);
+  let rest = s * d.reduce((a, b) => a + b, 0), here = P[0];
+  for (let i = 0; i < d.length; i++) {
+    if (!d[i]) continue;
+    const u = Math.min(1, rest / d[i]);
+    here = P[i].map((v, k) => v + (P[i + 1][k] - v) * u);
+    if (rest <= d[i]) break;
+    rest -= d[i];
+  }
+  return here;
 }
 export const apart = (s, t, L = lines) => {
   const p = along(L.person, s), q = along(L.dog, t);
@@ -65,6 +70,8 @@ export function pull([s, t], [a, b], leash, way = []) {
   }
   return [s, t];
 }
+/** The place on the way in words. The end is named only if it is reached. */
+export const shareWords = (s) => (s === 1 ? "at the end of the way" : s >= 0.99 ? "just before the end of the way" : `at ${Math.round(100 * s)} percent of the way`);
 export const leashWords = ([s, t], leash) => {
   const now = `The two are ${apart(s, t).toFixed(2)} apart, and the leash is ${leash.toFixed(2)} long.`;
   if (s === 1 && t === 1) return `${now} Both have arrived. Does a shorter leash do as well?`;
@@ -89,7 +96,7 @@ export function byRule(slopes, late = true) {
 }
 export const reportWords = (slopes, answers) => {
   const e = errorOf(slopes, answers), ok = e <= 0.125 + 1e-9, said = answers.length ? `Your answers: ${answers.map((a) => (a ? "yes" : "no")).join(", ")}.` : "The first eighth of the hour is told without an answer.";
-  if (!ok) return `${said} The error has become ${e.toFixed(4)}. Go back, perhaps more than one step.`;
+  if (!ok) return `${said} The error has become ${e.toFixed(4)}. Go back until it is at most one eighth, and give the other answer there.`;
   return `${said} The error is ${e.toFixed(4)} at most so far.${answers.length === 7 ? " You are done, with seven answers." : ""}`;
 };
 
@@ -106,15 +113,17 @@ export function sail(c, [k, x], dir, most = M) {
   while (most-- > 0 && k < M && inside(c, k + 1, x + dir / M)) (k++, (x += dir / M));
   return [k, x];
 }
-/** The fewest turns: go on to the bank each time, begin to one side or to the other. */
+/** The turns if one goes on to the bank each time, beginning to one side or to the other; Infinity if this comes to a stop. For the three channels these are the fewest turns: check.mjs compares them with all courses that turn at small steps. */
 export function fewest(c) {
   return Math.min(...[1, -1].map((dir) => {
-    let at = [0, 0], turns = 0;
+    let at = [0, 0], turns = 0, stuck = 0;
     for (;;) {
-      at = sail(c, at, dir);
+      const next = sail(c, at, dir);
+      stuck = next[0] === at[0] ? stuck + 1 : 0;
+      at = next;
       if (at[0] === M) return turns;
+      if (stuck === 2) return Infinity;
       (turns++, (dir = -dir));
-      if (turns > 99) return Infinity;
     }
   }));
 }
@@ -126,13 +135,13 @@ export const tackWords = (c, k, turns, dir) => {
 
 // ---- the forest: a walk with five points
 export const lengthOf = (P) => P.slice(1).reduce((sum, p, i) => sum + hyp(p[0] - P[i][0], p[1] - P[i][1]), 0);
-/** The least width. It occurs across a side of the hull, so the directions across all lines through two of the points are enough. */
+/** The least width. It occurs across a side of the hull, so the directions across all lines through two different points are enough. The places are measured from the first point, so that small walks lose no digits. */
 export function narrowest(P) {
   let best = { width: Infinity };
-  const across = P.flatMap((p, i) => P.slice(i + 1).map((q) => [p[1] - q[1], q[0] - p[0]])).map(([x, y]) => [x, y, hyp(x, y)]).filter((v) => v[2] > 1e-9).map(([x, y, r]) => [x / r, y / r]);
+  const across = P.flatMap((p, i) => P.slice(i + 1).map((q) => [p[1] - q[1], q[0] - p[0]])).map(([x, y]) => [x, y, hyp(x, y)]).filter((v) => v[2] > 0).map(([x, y, r]) => [x / r, y / r]);
   for (const [c, s] of across.length ? across : [[0, 1]]) {
-    const v = P.map((p) => p[0] * c + p[1] * s), lo = Math.min(...v), hi = Math.max(...v);
-    if (hi - lo < best.width) best = { width: hi - lo, dir: [c, s], lo, hi };
+    const v = P.map((p) => (p[0] - P[0][0]) * c + (p[1] - P[0][1]) * s), lo = Math.min(...v), hi = Math.max(...v), first = P[0][0] * c + P[0][1] * s;
+    if (hi - lo < best.width) best = { width: hi - lo, dir: [c, s], lo: first + lo, hi: first + hi };
   }
   return best;
 }
@@ -175,15 +184,17 @@ export const lateWords = (delay, gap) => `She is ${delay.toFixed(2)} late. The g
 // ---- two clocks: slow by r seconds a day, watched for T days, hands of the length 1
 export const lagAngle = (r, T) => (2 * Math.PI * r * T) / 43200;
 export const clockGap = (r, T) => 2 * Math.sin(Math.min(Math.PI, lagAngle(r, T)) / 2);
+/** The hands have been opposite as soon as the slow clock is behind by six hours, 21 600 seconds. */
+export const opposite = (r, T) => r * T >= 21600;
 /** The error and the time in words, and the numbers that are said, with d digits. */
 const saidRate = (r, d) => +r.toPrecision(d), saidTime = (T, d) => +(T < 365.25 ? T : T / 365.25).toPrecision(d + 1);
 export const rateWords = (r, d = 2) => ((n) => (n < 1 ? `${n} of a second` : `${n} ${n === 1 ? "second" : "seconds"}`))(saidRate(r, d));
 export const daysWords = (T, d = 2) => ((v, unit) => `${v} ${unit}${v === 1 ? "" : "s"}`)(saidTime(T, d), T < 365.25 ? "day" : "year");
 /** So many digits that the numbers that are said lead to the same verdict. */
 export const clockDigits = (r, T, allowed) => {
-  const ok = clockGap(r, T) <= allowed;
+  const verdict = (r, T) => (opposite(r, T) ? 2 : clockGap(r, T) <= allowed ? 0 : 1);
   let d = 2;
-  while (d < 15 && clockGap(saidRate(r, d), saidTime(T, d) * (T < 365.25 ? 1 : 365.25)) <= allowed !== ok) d++;
+  while (d < 15 && verdict(saidRate(r, d), saidTime(T, d) * (T < 365.25 ? 1 : 365.25)) !== verdict(r, T)) d++;
   return d;
 };
 export const clockWords = (r, T, allowed) => {
@@ -191,13 +202,13 @@ export const clockWords = (r, T, allowed) => {
   const n = clockDigits(r, T, allowed);
   let d = 3;
   while (!ok && +g.toFixed(d) <= allowed) d++;
-  return `Slow by about ${rateWords(r, n)} a day. During about ${daysWords(T, n)} the greatest gap between the tips is ${g < 0.001 ? "less than 0.001" : g.toFixed(d)}, measured in hands. ${ok ? `That is as close as you ask, ${allowed.toFixed(2)} at most.${T < 36000 ? " Now look ten times as long." : ""}` : g > 1.9999 ? "The hands have been opposite. No gap can be larger." : `You allow only ${allowed.toFixed(2)}. Make the clock better.`}`;
+  return `Slow by about ${rateWords(r, n)} a day. During about ${daysWords(T, n)} the greatest gap between the tips is ${g < 0.001 ? "less than 0.001" : !opposite(r, T) && +g.toFixed(d) === 2 ? "just under 2" : g.toFixed(d)}, measured in hands. ${ok ? `That is as close as you ask, ${allowed.toFixed(2)} at most.${T < 36000 ? " Now look ten times as long." : ""}` : opposite(r, T) ? "The hands have been opposite. No gap can be larger." : `You allow only ${allowed.toFixed(2)}. Make the clock better.`}`;
 };
 
-// ---- the screw: the gap between the movement for z and the movement for 0, at the time t
+// ---- the screw: the gap between the movement for z and the movement for 0, at the time t, for z >= 0. At z = 0 all gaps are 0. The times are those of the corners of the drawn line; for the clock its zeros and greatest values are among them.
 export const families = {
-  clock: { name: "the slow clock", gap: (z, t) => 2 * Math.abs(Math.sin((z * t) / 2)), upTo: (z, T) => 2 * Math.sin(Math.min(Math.PI, z * T) / 2), ever: () => 2 },
-  outing: { name: "the short outing", gap: (z, t) => Math.max(0, 1 - Math.abs(t - z) / z), upTo: (z, T) => (T >= z ? 1 : T / z), ever: () => 1 },
+  clock: { name: "the slow clock", gap: (z, t) => 2 * Math.abs(Math.sin((z * t) / 2)), upTo: (z, T) => 2 * Math.sin(Math.min(Math.PI, z * T) / 2), ever: (z) => (z ? 2 : 0), times: (z) => [...range(201).map((k) => k / 20), ...range(Math.floor((10 * z) / Math.PI)).map((k) => ((k + 1) * Math.PI) / z)].sort((a, b) => a - b) },
+  outing: { name: "the short outing", gap: (z, t) => (z ? Math.max(0, 1 - Math.abs(t - z) / z) : 0), upTo: (z, T) => (z ? Math.min(1, T / z) : 0), ever: (z) => (z ? 1 : 0), times: (z) => [0, z, 2 * z, 10] },
 };
 /** The place of the screw, rounded as it is said. */
 export const screwAt = (v) => +(10 ** -v).toPrecision(2);

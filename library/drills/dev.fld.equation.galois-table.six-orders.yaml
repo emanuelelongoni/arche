@@ -71,8 +71,7 @@ piles:
     - symmetries
     answer:
     - 8
-    explanation: All factors have the same degree, the number of the symmetries. $24=3\cdot8$. It is tempting to say that the degrees cannot be known from
-      the number of factors alone. For most polynomials this is right. But here the group moves the $24$ values as it moves the $24$ orders of the roots,
+    explanation: All factors have the same degree, the number of the symmetries. $24=3\cdot8$. In general the number of factors does not tell their degrees. Over $\mathbb{Q}$ both $(x^8-2)(x^8-3)(x^8-5)$ and $(x^4-2)(x^8-3)(x^{12}-5)$ have the degree $24$ and three irreducible factors. But here the group moves the $24$ values as it moves the $24$ orders of the roots,
       and each orbit has as many elements as the group.
     lean:
       status: open
@@ -112,7 +111,7 @@ piles:
       needs: []
       world: differences of roots
       load: 3
-      belief: Every value of the chosen expression may be put in.
+      belief: If each of the six values gives an order of the roots, there are six symmetries.
     form: fault
     question: The equation is $x^3-7x+7=0$ over $\mathbb{Q}$. Let $A_1=\frac1{63}(35y^2-y^4-196)$, $A_2=\frac12(y-A_1)$ and $A_3=\frac12(-y-A_1)$. Which
       line contains the mistake?

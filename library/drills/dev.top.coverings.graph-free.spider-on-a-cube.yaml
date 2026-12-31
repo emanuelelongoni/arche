@@ -30,7 +30,11 @@ piles:
     - '6'
     - '64'
     explanation: $6 - 4 + 1 = 3$, $12 - 6 + 1 = 7$, and $10 - 5 + 1 = 6$. The chessboard has $81$ knots and $2 \cdot 8 \cdot
-      9 = 144$ wires, and $144 - 81 + 1 = 64$, one loop for each square.
+      9 = 144$ wires, and $144 - 81 + 1 = 64$, one loop for each square. To see such loops take all vertical wires and the
+      lowest row of horizontal wires as the tree. Go in the tree to the upper left corner of a square, clockwise around it,
+      and back in the tree. The word is the letter of the upper wire and then the inverse of the letter of the lower wire,
+      where the lowest row has no letters. So row by row, from below, one gets each letter back from these $64$ loops, and
+      they are a free basis.
     lean:
       status: open
       scope: To be written.
@@ -65,8 +69,8 @@ piles:
       belief: The order of letters does not matter.
     form: choice
     many: true
-    question: The classes of two loops $s$ and $t$ at one knot of a net are a free basis of the group of loops there. Which
-      walks can be deformed into $s \, t$, with the ends held fixed?
+    question: At one knot of a net the group of loops has a free basis with exactly two different elements, the classes of
+      the loops $s$ and $t$. Which walks can be deformed into $s \, t$, with the ends held fixed?
     options:
     - $s \, t \, t^{-1} \, t$
     - $t \, s$
@@ -173,12 +177,12 @@ piles:
     lines:
     - $H$ is the group of loops of a net that lies over the net with one knot and two wires.
     - Fix a knot above as the beginning. Then the class of a loop above is determined by the class of its image below.
-    - So there are at most as many independent loops above as below.
+    - So a free basis of the group above has at most as many elements as a free basis of the group below.
     - So $H$ needs at most two letters.
     answer: 2
     explanation: With a fixed beginning different classes above have different images. But a free basis above may go to a
       set below that is free too and yet not a part of a basis below, and such a set can have more than two elements. With
-      two sheets there are already three independent loops above.
+      two sheets a free basis above already has three elements.
     lean:
       status: open
       scope: To be written.

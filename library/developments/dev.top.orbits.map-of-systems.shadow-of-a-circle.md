@@ -19,7 +19,7 @@ $$128\,t^8 - 256\,t^6 + 160\,t^4 - 32\,t^2 - t + 1 = 0 .$$
 How many real solutions would you expect, and how would you look for them?
 :::
 
-The formula for quadratic equations does not help here directly. And yet the solutions of this equation fit on one line, and one can find them without looking at the equation at all. One only has to notice that $c$ is a very simple motion with inconvenient names.
+The formula for quadratic equations does not help here directly. And yet the solutions of this equation fit on one line, and one can find them without looking at the equation at all. One only has to notice that on the numbers from $-1$ to $1$ the map $c$ is the shadow of a very simple motion on a circle. A shadow can come back even when the point on the circle has not.
 
 ## Other names
 

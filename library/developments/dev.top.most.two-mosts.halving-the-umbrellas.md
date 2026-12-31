@@ -22,6 +22,8 @@ Can you still win? What would you write?
 
 You may bring the share back to $\frac12$, and then write heads and tails in turn for a million results. It is $\frac12$ again after each pair, and hardly leaves it in between. That will not help you. When my turn comes, I write tails until the share is below $\frac1{100}$. The next time heads until it is above $\frac{99}{100}$, then tails again. However long your part was, mine can be longer. You see the share return to $\frac12$ again and again, and you never see it stay.
 
+In the tool you begin with $500$ heads and $500$ tails, and I stop as soon as the share is exactly $\frac{99}{100}$ or $\frac1{100}$. One more result of the same kind would bring it above or below.
+
 ::live top-most/coin-game
 
 So in one sense nearly all sequences have the share $\frac12$. In another sense nearly none has a share at all. Both statements are about the same sequences, and both are right.
@@ -45,7 +47,7 @@ Let $G$ be the set of all sequences for which at some place after the thousandth
 *Open.* If the share is above $\frac{99}{100}$ after $n$ results, then every sequence with the same first $n$ results has this property. *Dense.* Whatever the beginning is, one can go on with heads until the share is above $\frac{99}{100}$. So there is a member of $G$ in every ball. My move in the game is the proof.
 :::
 
-The same is true with any other whole number $N$ in place of a thousand, and with any bound $1 - \frac1k$ in place of $\frac{99}{100}$, where $k$ is a whole number too. It is true for tails, too. These are countably many open dense sets, and they are enough. Most sequences lie in all of them.
+The same is true with any other positive integer $N$ in place of a thousand, and with any bound $1 - \frac1k$ in place of $\frac{99}{100}$, where $k$ is a positive integer too. It is true for tails, too. These are countably many open dense sets, and they are enough. Most sequences lie in all of them.
 
 :::atom top.most.no-share | No share
 For most sequences $x$ of zeros and ones the share of ones among the first $n$ entries comes as near to $0$ as you like and as near to $1$ as you like, again and again when $n$ grows. In particular it does not converge.
@@ -78,7 +80,11 @@ The fractions, certainly. Each has its own umbrella, and stands under the middle
 
 Let $B$ be the set of all who always stay dry. After $m$ halvings they are all under umbrellas of a total width of $\frac{2}{2^m}$ millimetres, and this is as small as we like. So $B$ has length zero. And let $A$ be the set of all others, who get wet sooner or later. The places that are wet at stage $m$ form a closed set without an interval of positive length, so $A$ is a union of countably many such sets. It is meagre.
 
+In the tool the fractions are listed by their denominators, and two of the points are no fractions. When one of these is wet, [no umbrella of the whole list][^whole-list] is over it, though the computer can try only finitely many.
+
 ::live top-most/umbrellas
+
+[^whole-list]: Let $x$ be $\sqrt{0.11}$ or $\sqrt{0.5}$, and put $a = 100x^2$, which is $11$ or $50$. Neither is a square, so $x$ is no fraction, and for a fraction $\frac pq$ from $0$ to $1$ the integer $aq^2 - 100p^2$ is not $0$. So $|x - \frac pq| = \frac{|aq^2 - 100p^2|}{100q^2(x + p/q)} \ge \frac1{200q^2}$. The $k$th fraction of the list has a denominator of at most $k$. Its umbrella reaches at most $\frac1{2^{k+1}}$ to each side, and from $k = 15$ on this is less than $\frac1{200k^2}$: it is so for $15$, and at each further step $2^{k+1}$ doubles, while $k^2$ grows by a smaller factor. So only the first $14$ umbrellas have to be tried.
 
 So the metre is cut into two heaps. [On the one scale][^scales], which weighs length, $B$ is nothing and $A$ is all. On the other, which weighs room, $A$ is nothing and $B$ is all.
 
@@ -115,12 +121,12 @@ But neither implies the other, as the two heaps show, and one must say which one
 
 One sentence connects the two after all. *If a set is closed and has length zero, it is nowhere dense.* For it contains no interval of positive length. So a set that is negligible for length and yet full of room cannot be closed, and not even a union of countably many closed sets. The set $B$ is of another kind: it is an intersection of countably many open sets.
 
-Now the coins and the line meet. A number between $0$ and $1$ has binary digits, zeros and ones, and to choose the number at random, evenly from the whole interval, is to toss a fair coin for its digits. In the sense of length, almost every number has the digit $1$ with the share $\frac12$. Even more is true: for almost every number, in every base $b \ge 2$ each block of $m$ digits occurs with its fair share $\frac1{b^m}$. Such numbers are called [normal](/atom/prob.limits.normal-numbers). In our other sense most numbers have no share of ones at all.
+Now the coins and the line meet. A number between $0$ and $1$ has binary digits, zeros and ones, and to choose the number at random, evenly from the whole interval, is to toss a fair coin for its digits. In the sense of length, almost every number has the digit $1$ with the share $\frac12$. Even more is true: for almost every number, in every integer base $b \ge 2$ and for every positive integer $m$, each block of $m$ digits occurs with its fair share $\frac1{b^m}$ in the limit. Such numbers are called [normal](/atom/prob.limits.normal-numbers). In our other sense most numbers have no share of ones at all.
 
 :::pause
 Prove the last sentence. Which open dense sets of numbers would you take?
 +++
-Let $G$ be the set of all $x$ between $0$ and $1$ that lie in the inside of some interval of the following kind: all its numbers have the same first $n$ binary digits, with $n \ge N$, and the share of ones among these is above $1 - \frac1k$. This is an open set. It is dense, for in every interval of positive length there is one in which the first $l$ digits are fixed, and in this one the numbers that go on with many ones. In the same way with zeros. For all $N$ and $k$ these are countably many sets. Most numbers lie in all of them, and they have no share.
+Let $G$ be the set of all $x$ between $0$ and $1$ that lie in the inside of some interval of the following kind: all its numbers have the same first $n$ binary digits, with $n \ge N$, and the share of ones among these is above $1 - \frac1k$. Here $N$ and $k$ are positive integers. This is an open set. It is dense, for in every interval of positive length there is one in which the first $l$ digits are fixed, and in this one the numbers that go on with many ones. In the same way with zeros. For all $N$ and $k$ these are countably many sets. Most numbers lie in all of them, and they have no share.
 :::
 
 So *most numbers are normal* is a theorem, and *most numbers are not normal* is a theorem. They do not contradict each other. The word was used for two things.

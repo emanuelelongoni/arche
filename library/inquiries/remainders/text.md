@@ -691,7 +691,7 @@ A cube with $48$ digits, and a square less than two million away. Marshall Hall 
 :::
 
 :::ours
-**Our answer.** A single clock can say no, and then the matter is closed for all numbers. That it does not say no is in general no yes. (For some equations it is: if a linear equation in whole numbers has a coefficient other than $0$, [one well-chosen clock decides it](A:nt.remainders.one-modulus).) A clock forgets how large a number is and which sign it has, and there are equations that no clock forbids and that have no solution.
+**Our answer.** If a polynomial equation with whole coefficients has no solution on one single clock, it has no solution in whole numbers. That it does not say no is in general no yes. (For some equations it is: if a linear equation in whole numbers has a coefficient other than $0$, [one well-chosen clock decides it](A:nt.remainders.one-modulus).) A clock forgets how large a number is and which sign it has, and there are equations that no clock forbids and that have no solution.
 
 But one may ask more of remainders than "does this clock forbid the equation?". One may let the clock depend on the numbers. For $y^2 = x^3 + 11$ no clock forbids everything, and yet one can say beforehand where each pair finds a clock that forbids it. And one may ask not for the solutions but for their number. If it leaves a remainder other than $0$, it is not $0$. Or one supposes that nothing is there, and the remainders of several counts contradict each other. So remainders can promise that something is there, though they do not say where: a solution on the clock $p$, or $p$ points with a whole centre among $4p - 3$.
 

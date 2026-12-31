@@ -1,6 +1,6 @@
 # Notes on "What a clock can know"
 
-Written by Opus 5.6, 29 December 2026. GPT-6.3 Astra reviewed it on 30 December 2026 and found 22 places, which have been corrected; its second look is still to come. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 29 December 2026. GPT-6.3 Astra has reviewed it since 30 December 2026. Its reviews, and the writer's answers with the corrections, are on pull request #3519. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 
@@ -51,4 +51,4 @@ In the main line, each with a link or said openly: Euler's criterion, Hasse's bo
 
 `check.mjs` tests selected numbers of the text and selected sentences of the pieces, not all of them: no square $11$ more than a cube up to $x = 100\,000$; every clock below $200$ for every $k$; the count and its remainder for all primes from $5$ to $79$, and Hasse's bound there for $k \ne 0$; the family $M^3 - N^2$ for small $M$ and $N$; the congruences of Reiher's proof on random lists for $p = 3$ and $p = 5$; that nine points on the clock $3$ never avoid three; every single wrong digit in the sample book number, with X at the last place, and every exchange of two digits.
 
-An Opus 5.6 subagent that had not written the page rederived every law, task and answer and compared the page with `diophantine`, `fixed-points` and the seven readings. Its findings were worked in: the opening with two equations, the order of the chapters, the step to $+16$, the sign in the proof for $11$, the table of counts for nine points. No other reader has seen the proofs.
+An Opus 5.6 subagent that had not written the page rederived every law, task and answer and compared the page with `diophantine`, `fixed-points` and the seven readings. Its findings were worked in: the opening with two equations, the order of the chapters, the step to $+16$, the sign in the proof for $11$, the table of counts for nine points. That check came before Astra's reviews.

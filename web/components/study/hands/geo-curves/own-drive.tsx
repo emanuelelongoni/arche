@@ -28,7 +28,7 @@ export default function OwnDrive() {
       <Dial id="drive-c" label={<>Held to the left by {k}/12</>} value={k} min={0} max={12} on={hold} says={`${k} twelfths`} />
       <Dial id="drive-n" label={<>Periods {n}</>} value={n} min={1} max={12} on={go} says={String(n)} />
       <div className="duo duo--even">
-        <Sheet says="The road, with its first period thick">
+        <Sheet says="The road. The piece that is driven in the first period of the record is thick">
           <path className="hair" d={v.d(way, false)} />
           <path className="with" d={v.d(one, false)} />
           {Array.from({ length: n + 1 }, (_, i) => <circle key={i} className={i ? "crumb" : "tick"} cx={v.x(way[i * PER] as P)} cy={v.y(way[i * PER] as P)} r={i ? 4 : 6} />)}

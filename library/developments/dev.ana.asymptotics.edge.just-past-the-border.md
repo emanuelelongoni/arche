@@ -24,7 +24,7 @@ Give a number, and a reason. And if the border is $10$ instead of $5$?
 
 We need the area to the right of a large number $x$,
 $$Q(x) = \int_x^\infty e^{-t^2/2}\,dt .$$
-The highest point of the integrand is at the edge, $t = x$. [Inside an interval][^inside] a highest point has the slope $0$. If the second derivative $\varphi''$ is below $0$ there, the neighbourhood that counts has a width of the size $\frac1{\sqrt\lambda}$. But here the exponent $-\frac{t^2}2$ has the slope $-x$ at the edge. It falls at once, and steeply.
+The highest point of the integrand is at the edge, $t = x$. [Inside an interval][^inside] a highest point has the slope $0$, if there is a slope at all. If the second derivative $\varphi''$ is below $0$ there, the neighbourhood that counts has a width of the size $\frac1{\sqrt\lambda}$. But here the exponent $-\frac{t^2}2$ has the slope $-x$ at the edge. It falls at once, and steeply.
 
 [^inside]: There one enlarges by the root of the large number and sees a bell. [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)
 
@@ -143,7 +143,7 @@ The surprise is this: beyond $\delta$ the sum of the terms $c_kt^{\alpha_k}$ nee
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - At an edge with a slope the width is $\frac1\lambda$, and one sees $e^{-\kappa u}$ under the glass. At a level edge with $\varphi'' < 0$ one sees half a bell.
-- Rare values lie, on average, just past the border: the average excess beyond $x$ is about $\frac1x$ for large $x$. Single values can lie much farther out.
+- For the bell curve $e^{-t^2/2}$ the values beyond a high border $x$ lie, on average, just past it: the average excess is about $\frac1x$. Single values can lie much farther out.
 - For $\int_0^\infty f(t)e^{-\lambda t}\,dt$ the behaviour of $f$ at $0$ gives all terms: $t^\alpha$ becomes $\frac{\Gamma(\alpha + 1)}{\lambda^{\alpha + 1}}$.
 - One may integrate wrong terms where the mistake is exponentially small.
 :::
@@ -161,7 +161,7 @@ Cut the integral at $0$, and put $s = \sqrt t$ in the right half and $s = -\sqrt
 $$\frac{g(\sqrt t) + g(-\sqrt t)}{2\sqrt t} = g(0)\,t^{-1/2} + \frac{g''(0)}2\,t^{1/2} + O(t^{3/2}) .$$
 Watson's lemma, with the exponents $-\frac12, \frac12, \frac32, \dots$, gives
 $$\sqrt{\frac\pi\lambda}\,\Bigl(g(0) + \frac{g''(0)}{4\lambda} + \cdots\Bigr) .$$
-So the corrections go in steps of $\frac1\lambda$. The first one contains only $g''(0)$ and not the slope of $g$, because the weight $e^{-\lambda s^2}$ is the same on both sides and the odd part of $g$ gives $0$. If the exponent is not symmetric, for example $-s^2 + s^3$ near $0$, the slope of $g$ does appear.
+So the corrections go in steps of $\frac1\lambda$. The first one contains only $g''(0)$ and not the slope of $g$, because the weight $e^{-\lambda s^2}$ is the same on both sides and the odd part of $g$ gives $0$. If the exponent is not symmetric, the slope of $g$ can appear. Take $-s^2 + s^3$ on $[-\frac12, \frac12]$ and put $s = \frac u{\sqrt\lambda}$. The term $g'(0)\frac u{\sqrt\lambda}$ of $g$ meets the term $\frac{u^3}{\sqrt\lambda}$ from the exponent, and together they give $\frac{g'(0)}{\lambda^{3/2}}\int_{-\infty}^\infty u^4e^{-u^2}\,du = \frac{3\sqrt\pi\,g'(0)}{4\lambda^{3/2}}$. This has the same size as the first correction.
 :::
 
 :::write layers proof | Where the light stays

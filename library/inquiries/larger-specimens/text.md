@@ -343,7 +343,7 @@ If $i \ne j$, the triangles are neighbours, and exactly one of them is black. So
 If $i = j$, the side lies on the rim. The first rule says $w_i = -w_i$, so $w_i = 0$, which is right. The second says nothing.
 :::
 
-So the stones say everything, the rim included. It also goes back: if seven functions $w_i$ fulfil these rules and the equation inside, change the signs on the black triangles again and unfold. Then there is no jump, no kink, and the height is $0$ on the rim. So they fit together to a pure tone of the drum, as far as one can see without the corners. We come back to these.
+So the stones say everything, the rim included. It also goes back: if seven functions $w_i$ fulfil these rules and the equation inside, change the signs on the black triangles again and unfold. Then there is no jump, no kink, and the height is $0$ on the rim. If not all seven functions are $0$ everywhere, they fit together to a pure tone of the drum, as far as one can see without the corners. We come back to these.
 
 And now comes the whole secret. For each committee add the three functions of its members.
 
@@ -401,7 +401,7 @@ $$\lambda_2 - \lambda_1 = \frac{3\pi^2}{A^2} .$$
 This gives $A$, and then $\lambda_1$ gives $B$.
 :::
 
-So among the rectangles one can hear the shape. ([The library does it in another way](A:x.geo.drums.rectangles), with the area and the lowest tone.) [One can always hear the area](A:geo.drums.weyl). It decides how fast the number of tones grows if one goes up. Both our drums have the area $\frac72$.
+So among the rectangles one can hear the shape. ([The library does it in another way](A:x.geo.drums.rectangles), with the area and the lowest tone.) For each drum that fits into some circle and whose rim is held fast [one can hear the area](A:geo.drums.weyl). It decides how fast the number of tones grows if one goes up. Both our drums have the area $\frac72$.
 
 But two pictures that are the same up to mixing are hard to tell apart by ear. How far does this idea reach?
 
@@ -414,7 +414,7 @@ You may use that for the same fingerprint there is a matrix $T$ with an inverse 
 +++ Ours
 If $s$ carries $i$ to $j$, then on the side $s$ one has $u_i = u_j$, and the slopes outwards are opposite, $\text{slope of } u_i = -\text{slope of } u_j$. For $i = j$ the second rule says that the slope is $0$, and that is just the free rim. So the rules hold for all sides, without signs. In matrices they are $u = Pu$ for the heights and the same with a minus for the slopes. With $TP = QT$ the functions $Tu$ fulfil the rules of the other surface, and $T^{-1}$ leads back.
 
-At the corners more care is needed than before, because here the angles round a point need not add up to a full turn. For example, let the things be the $168$ renamings themselves, and let $g$ carry $x$ to $gx$. The product $bc$ has the order $3$. So six triangles meet at each corner between a side $b$ and a side $c$, and each of them has its right angle there. The equation and the rules at the sides alone do not exclude a height that grows without bound there. So one says again with integrals what a pure tone is. Take lists $u$ of $n$ heights on the triangle that have, with their slopes, finite integrals of the squares, and with $u = Pu$ on the sides. Let $a(u, w)$ be the sum of the integrals over the products of the slopes, and $\langle u, w\rangle$ the sum of the integrals of $u_iw_i$. Then $u$ is a pure tone if $a(u, w) = \lambda\langle u, w\rangle$ for all such lists $w$. Let $T^t$ be $T$ with rows and columns exchanged. As $a$, $b$ and $c$ have the square $1$, the matrices $P$ and $Q$ do not change if rows and columns are exchanged. So $PT^t = T^tQ$, and $T^t$ carries lists for the second surface to lists for the first. So $a(Tu, w) = a(u, T^tw) = \lambda\langle u, T^tw\rangle = \lambda\langle Tu, w\rangle$, and $Tu$ is a pure tone of the second surface.
+At the corners more care is needed than before, because here the angles round a point need not add up to a full turn. For example, let the things be the $168$ renamings themselves, and let $g$ carry $x$ to $gx$. The product $bc$ has the order $3$. So six triangles meet at each corner between a side $b$ and a side $c$, and each of them has its right angle there. The equation and the rules at the sides alone do not exclude a height that grows without bound there. So one says again with integrals what a pure tone is. Take lists $u$ of $n$ heights on the triangle that have, with their slopes, finite integrals of the squares, and with $u = Pu$ on the sides. Let $a(u, w)$ be the sum of the integrals over the products of the slopes, and $\langle u, w\rangle$ the sum of the integrals of $u_iw_i$. Then $u$ is a pure tone if it is not $0$ everywhere and $a(u, w) = \lambda\langle u, w\rangle$ for all such lists $w$. Let $T^t$ be $T$ with rows and columns exchanged. As $a$, $b$ and $c$ have the square $1$, the matrices $P$ and $Q$ do not change if rows and columns are exchanged. So $PT^t = T^tQ$, and $T^t$ carries lists for the second surface to lists for the first. So $a(Tu, w) = a(u, T^tw) = \lambda\langle u, T^tw\rangle = \lambda\langle Tu, w\rangle$, and $Tu$ is a pure tone of the second surface. (It is not $0$ everywhere, because $T$ can be undone.)
 :::
 
 For a rim that is held fast we needed a colouring in black and white, so that neighbours always differ. Is that only a trick, and could one do without it?
@@ -439,7 +439,7 @@ For a rim held fast the argument needs a mixing *and* a colouring of both drums.
 
 (From here on a drum is always bounded and in one piece.)
 
-- *Copies of one piece.* The pairs of drums in the plane that we know of are made in this way, from copies of one piece that are laid down in two ways.
+- *Copies of one piece.* In the pairs of drums in the plane that are drawn in the works that we have read, both drums are made from copies of one piece that are laid down in two ways.
 - *Corners.* In the pairs that are drawn in the works that we have read, the drums have corners on the rim, and none of them is convex.
 - *Seven.* With fewer than seven things in one piece no group has two pictures with the same fingerprint that do not show the same. We know this from a computer, which has gone through all groups of rearrangements of up to six things.
 

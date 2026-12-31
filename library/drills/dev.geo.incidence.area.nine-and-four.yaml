@@ -84,8 +84,8 @@ piles:
 - name: pick
   title: Area by counting
   show: 2
-  note: '*Points on a side:* let $(a, b)$ be the step from corner to corner, and $g = \gcd(a, b)$. The shortest whole step in this direction is $\left(\frac
-    ag, \frac bg\right)$. So there are $g - 1$ lattice points between the corners.'
+  note: '*Points on a side:* let $(a, b)$ be the step from corner to corner, and $g = \gcd(a, b)$. The step $u = \left(\frac
+    ag, \frac bg\right)$ has two coordinates without a common divisor greater than $1$. If $tu$ has integer coordinates, $t$ is a fraction whose denominator in lowest terms divides both of them, so $t$ is an integer. The points between are $u, 2u, \dots, (g - 1)u$, counted from one corner. So there are $g - 1$ lattice points between the corners.'
   items:
   - id: dev.geo.incidence.area.nine-and-four/right-triangle
     marks: {purpose: area-by-counting, capability: apply, about: [geo.incidence.lattice-triangles], needs: [], world: a lattice triangle, load: 2}
@@ -153,8 +153,8 @@ piles:
       step of the proof for triangles does not carry over?
     options:
     - that the box spanned by the three edges at a corner contains no lattice points but its corners
-    - that three edges with this property reach every lattice point with whole steps
-    - that a matrix with whole entries and an inverse with whole entries has the determinant $\pm1$
+    - that three edges with this property reach every lattice point with integer steps
+    - that a matrix with integer entries and an inverse with integer entries has the determinant $\pm1$
     - that the tetrahedron has a sixth of the volume of the box
     notes:
     - ''
@@ -164,8 +164,8 @@ piles:
     answer: 0
     explanation: Two empty triangles fill a parallelogram, and the second is a copy of the first. The box in space consists of the tetrahedron,
       its reflected copy at the opposite corner, and a piece between them with two thirds of the volume. That the two
-      copies are empty says nothing about this piece, and it can contain lattice points. For the edges $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 2)$ it contains
-      $(1, 1, 1)$.
+      copies are empty does not exclude further lattice points inside this piece. For the edges $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 2)$ half of their sum is
+      $(1, 1, 1)$. This is the centre of the box, and it lies inside the piece between.
     lean:
       status: open
       scope: To be written.

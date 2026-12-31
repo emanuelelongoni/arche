@@ -49,7 +49,7 @@ piles:
     question: 'For the step $(x, y) \mapsto \bigl(\frac x2 + y^3,\ 3y\bigr)$: is the set of the points that stay near $(0, 0)$ a piece of the line $y =
       0$?'
     answer: true
-    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the unstable manifold, the set of the points whose backward orbits tend to $(0, 0)$. It is $x = \frac2{53}y^3$.
+    explanation: The second coordinate is tripled in each step. So only points with $y = 0$ can stay, and they come in. The term $y^3$ bends only the unstable manifold, the set of the points whose backward orbits tend to $(0, 0)$. It is $x = \frac2{53}y^3$. For let $w = x - \frac2{53}y^3$. A step turns $w$ into $\frac x2 + y^3 - \frac{54}{53}y^3 = \frac w2$. So backwards $w$ is doubled in each step, while $y$ is divided by three, and the past tends to $(0, 0)$ exactly if $w = 0$.
     lean:
       status: open
       scope: To be written.
@@ -91,7 +91,7 @@ piles:
     - The value $x_0^u$ is given in this way.
     notes:
     - ''
-    - It is still there, with the factor $\varepsilon$.
+    - It is still there, as the term $-A^{-1}\varphi^u(x_k)$. For two sequences with the distance $D$ these terms differ by at most $\lambda\varepsilon D$.
     - It is what we look for.
     answer: 0
     explanation: On $E^u$ the map $A^{-1}$ makes every length at most $\lambda$ times as long. With the rest the factor is at most $\lambda(1 + \varepsilon)$, and this is at most $\lambda + \varepsilon < 1$. Solved for $x_{k+1}^u$ the same equation would multiply the unknown by $A$, which enlarges on $E^u$.
@@ -117,7 +117,7 @@ piles:
     form: yesno
     question: An orbit of a map with a saddle at $0$ tends to $0$. Must its first point lie in the local stable manifold $W$?
     answer: false
-    explanation: It may start far away, or it may start in the ball and leave it once. But from some time on its points lie in $W$.
+    explanation: It may start far away. For some maps it may also start in the ball, leave it and come back. But from some time on its points lie in $W$.
     lean:
       status: open
       scope: To be written.

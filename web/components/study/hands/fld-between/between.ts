@@ -54,10 +54,16 @@ export function beside(p: number[], a: number[], b: number[]) {
   return gap(p, [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
 }
 
+/** Where points are drawn in a picture with the middle (c, c): the farthest one stands at the distance reach, or nearer if all points are nearer than least. The places are rounded here, once, so that the marks are counted exactly where they are drawn. */
+export function spots(points: number[][], c: number, least: number, reach: number) {
+  const far = Math.max(least, ...points.map(([x, y]) => Math.hypot(x, y))), cut = (t: number) => Math.round(100 * t) / 100;
+  return points.map(([x, y]) => [cut(c + (reach * x) / far), cut(c - (reach * y) / far)]);
+}
+
 /** Marks that touch or overlap. The first mark is the number itself, a disc of radius 7. The others are rings, and their rim is at 5.9. */
 export const touching = (points: number[][]) => {
   const rim = (p: number[]) => (p === points[0] ? 7 : 5.9);
-  return bunches(points, (a, b) => rim(a) + rim(b));
+  return bunches(points, (a, b) => rim(a) + rim(b) + 1e-9);
 };
 
 /** For marks that overlap: how many there are, a free place (x, y) for this number, and the mark (to) that a short line joins it with. The middle of the picture is (c, c). */

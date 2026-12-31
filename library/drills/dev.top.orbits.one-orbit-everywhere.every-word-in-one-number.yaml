@@ -55,7 +55,7 @@ piles:
     - How many points has its orbit?
     answer:
     - 1
-    explanation: 'A dense orbit needs every finite word among the digits, and this is also enough, since each word belongs to a small interval. In the second number every word occurs, even twice in a row. In the first number the word $11$ never occurs. In the third every row of zeros
+    explanation: 'A dense orbit must come into the inside of the interval of each word, so every finite word must occur among the digits. This is also enough. For every interval contains the whole interval of some word, and when the digits before this word have been dropped, the number lies in it. In the second number every word occurs, even twice in a row. In the first number the word $11$ never occurs. In the third every row of zeros
       is short: $000$ does not occur. A fraction has only finitely many points in its orbit.'
     lean:
       status: open
@@ -156,7 +156,7 @@ piles:
     - It is the same step.
     - ''
     answer: 2
-    explanation: Every fraction has a finite orbit, so no orbit is dense here. But one still gets from every region to every other. Take a fraction $q$ in the second region and so many steps $n$ that an arc in the first one is stretched over the whole circle. Then some point of the arc goes to $q$. It has the form $\frac{q + j}{2^n}$ with an integer $j$, so it is a fraction. Among the fractions one can choose points closer and closer to a point that is missing, so the space is not complete.
+    explanation: Every fraction has a finite orbit, so no orbit is dense here. But one still gets from every region to every other. Choose an open arc of the full circle that contains a fraction and whose fractions all belong to the first region. Take a fraction $q$ in the second region and so many steps $n$ that the arc is stretched over the whole circle. Then some point of the arc goes to $q$. It has the form $\frac{q + j}{2^n}$ with an integer $j$, so it is a fraction and belongs to the first region. Among the fractions one can choose points closer and closer to a point that is missing, so the space is not complete.
       That is where the proof breaks.
     lean:
       status: open

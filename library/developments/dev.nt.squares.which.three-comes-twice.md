@@ -100,7 +100,7 @@ How many numbers are good? [Up to $100$ there are $43$][^square]. Up to $1000$ a
 
 ## With fractions it is no easier
 
-$3$ is not a sum of two squares of integers. Could it be a sum of two squares of *fractions*? Between $0$ and $3$ there are only two squares of integers, $0$ and $1$, but infinitely many squares of fractions.
+$3$ is not a sum of two squares of integers. Could it be a sum of two squares of *fractions*? Among the numbers from $0$ to $3$ there are only two squares of integers, $0$ and $1$, but infinitely many squares of fractions.
 
 :::pause
 Suppose $3 = \left(\frac xz\right)^2 + \left(\frac yz\right)^2$ with integers $x, y, z$ and $z \ne 0$. How often does the prime $3$ occur in $x^2 + y^2 = 3z^2$?
@@ -122,7 +122,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Sums of two squares of fractions give no further integers.
 :::
 
-*What comes next?* Between $1493$ and $1508$ there is no sum of two squares. [How long can one have to wait for the next one?](/read/dev.nt.squares.next.fifteen-steps) And if there is a way, [how many are there?](/read/dev.nt.squares.ways.twenty-four-points)
+*What comes next?* None of the $14$ integers from $1494$ to $1507$ is a sum of two squares. [How long can one have to wait for the next one?](/read/dev.nt.squares.next.fifteen-steps) And if there is a way, [how many are there?](/read/dev.nt.squares.ways.twenty-four-points)
 
 ## Problems
 

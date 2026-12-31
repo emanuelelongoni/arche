@@ -50,8 +50,8 @@ piles:
   - id: dev.geo.curves.turn.outer-lane/index-belt
     marks: {purpose: use-the-difference, capability: apply, about: [geo.roads.lanes], needs: [], world: a rope around the earth, load: 1}
     form: numbers
-    question: A rope lies tightly around the equator of the earth. It is made $10$ metres longer and held at the same height everywhere. How high is this,
-      in metres? (Give two decimals.) How high would it be for a ball of the size of an orange?
+    question: A rope lies tightly around the equator of the earth. It is made $10$ metres longer and held straight above the equator, at the same height all the way round. How high is this,
+      in metres? (Give two decimals.) How high would it be if one did the same with a ball of the size of an orange?
     rows:
     - around the earth
     - around the orange
@@ -66,7 +66,7 @@ piles:
   - id: dev.geo.curves.turn.outer-lane/index-eight
     marks: {purpose: count-the-turns, capability: recognise, about: [geo.roads.lanes], needs: [], world: a track with loops, load: 2}
     form: choice
-    question: A closed track consists of four loops. In each loop the direction makes exactly one full turn, in three of them to the left and in one to the right. No bend is too sharp for its lanes. How much longer is the right
+    question: A closed track consists of four loops. In each loop the direction makes exactly one full turn, in three of them to the left and in one to the right. No bend is too sharp for its lanes. How much longer than the track itself is the right
       lane at the distance $d$?
     options:
     - $4\pi d$
@@ -79,8 +79,8 @@ piles:
     - This is the answer for a track without crossings.
     - The size only matters if a bend is too sharp.
     answer: 0
-    explanation: The rotation index is $3 - 1 = 2$. So the right lane is longer by $2 \cdot 2\pi d = 4\pi d$. Turns to the right are taken back from those
-      to the left. Whoever adds all sizes measures something else, namely how much the driver works at the wheel, and not the difference of the lanes.
+    explanation: The rotation index is $3 - 1 = 2$. So the right lane is longer than the track by $2 \cdot 2\pi d = 4\pi d$. Turns to the right are taken back from those
+      to the left. Whoever adds the sizes of the four turns gets $8\pi$. This is not what the difference between the right lane and the track needs. (It is not how much the driver works at the wheel either. Within a loop one may steer to both sides, and only the sum of this is one full turn.)
     lean:
       status: open
       scope: To be written.
@@ -91,7 +91,7 @@ piles:
     answer: true
     explanation: The difference to the middle is $d$ times the angle by which the direction has turned. Here the direction has turned by an odd multiple
       of half a turn, so $\pi d$ is possible. An example is the drop $(\sin t, -\sin^2t\cos t)$ for $0 \le t \le \pi$, enlarged until no bend is too sharp. It
-      leaves $0$ to the east, leads to the north in the middle and comes back to $0$ to the west, so its direction turns by half a turn to the left. The whole number of full turns came only from the condition
+      leaves $0$ to the east, leads to the north in the middle and comes back to $0$ to the west. Its velocity to the east is $\cos t$, positive before the middle and negative after it. So the angle of the direction begins at $0$, stays between $-\frac\pi2$ and $\frac\pi2$ up to the middle and between $\frac\pi2$ and $\frac{3\pi}2$ after it, and ends at $\pi$. This is half a turn to the left. The whole number of full turns came only from the condition
       that the direction is back at the end.
     lean:
       status: open
@@ -106,7 +106,7 @@ piles:
     form: choice
     question: Where does the proof of Hopf's theorem use that the road has no crossings?
     options:
-    - The direction from one place to another must exist for every pair.
+    - The direction from an earlier place to a later one must exist for every pair except the start and the end.
     - The direction of the road must be continuous
     - There must be a lowest point
     - The angle on the long side must be continuous
@@ -116,7 +116,7 @@ piles:
     - Every closed road has one, with or without crossings.
     - It is continuous for every smooth road.
     answer: 0
-    explanation: If $\gamma(s) = \gamma(t)$ for $s < t$, and this is not only the start and the end, there is no direction from one to the other. Then the triangle has a hole at the point $(s, t)$,
+    explanation: For $s = t$ and for the start and the end together the proof puts in the limits. If $\gamma(s) = \gamma(t)$ for another pair $s < t$, there is no direction from one to the other. Then the triangle has a hole at the point $(s, t)$,
       and the way along the long side can give another angle than the way along the two short sides. A good question for each proof is which line fails
       for the figure eight.
     lean:
@@ -195,7 +195,7 @@ piles:
     - 0.5
     explanation: The end of the road is the mean of the directions, $c = \frac{1 + i}2$. Subtract it everywhere, and the integral becomes $0$. As $|c| =
       \frac1{\sqrt2} < 1$, no velocity becomes $0$. The mean lies inside the circle because the directions are not all the same. Spread evenly, the correction
-      is as small as possible, because every other correction with the same integral is larger than $|c|$ somewhere. (The road still has a kink in the middle and at the start. Here we only ask for the place.)
+      is as small as possible. For if $b(s)$ is any correction with the same integral, $|c| = \bigl|\int_0^1b\bigr| \le \int_0^1|b|$, so $|b|$ cannot be smaller than $|c|$ everywhere. (The road still has a kink in the middle and at the start. Here we only ask for the place.)
     lean:
       status: open
       scope: To be written.

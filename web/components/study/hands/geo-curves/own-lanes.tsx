@@ -23,7 +23,7 @@ export default function OwnLanes() {
   const [i, choose] = useState(0);
   const [points, put] = useState(START[0][1]);
   const [d, wide] = useState(0.4);
-  const { middle, line, length, turns, other, sharp, still, tight } = lane(points, d);
+  const { middle, line, length, turns, other, extra, sharp, still, tight } = lane(points, d);
   return (
     <>
       <Choose names={START.map((x) => x[0])} at={i} on={(k) => { choose(k); put(START[k][1]); }} label="Begin with" />
@@ -34,11 +34,11 @@ export default function OwnLanes() {
           {!still && !tight && <path className="with" d={v.d(line)} />}
         </Field>
         <div className="duo__say" aria-live="polite">
-          {still ? <p>At one place this road stops. There it has no direction, so it has no lane and no number of turns. Move a point.</p> : tight ? <p>One bend of this road is too tight to be measured. Move a point.</p> : (
+          {still ? <p>At one place the speed on this road is 0 or too small to find a reliable direction. So no lane and no number of turns are shown. Move a point.</p> : tight ? <p>One bend of this road is too tight to be measured. Move a point.</p> : (
             <>
               <p>The road is {dec(length, 2)} long, and the right lane {dec(other, 2)}. The difference is {dec(other - length, 2)}.</p>
               <p>Divided by the distance {dec(d, 1)} and by 2π this is {d ? dec((other - length) / d / 2 / Math.PI, 2) : "not defined"}. The direction of the road makes {turns < 0 ? `${-turns} full turn${turns === -1 ? "" : "s"} to the right` : `${turns} full turn${turns === 1 ? "" : "s"}${turns ? " to the left" : ""}`}.</p>
-              {sharp && <p>Some bend is too sharp for this lane. There it leads backwards, and it is longer than the turns say.</p>}
+              {sharp && <p>Some bend is too sharp for this lane. There it leads backwards, and so it is longer than the turns say, {extra < 0.005 ? "by less than 0.005" : `by ${dec(extra, 2)}`}.</p>}
             </>
           )}
         </div>

@@ -36,31 +36,66 @@ export function smooth(points: readonly P[], n = 360) {
   const at = curve(points);
   return Array.from({ length: n }, (_, j) => at((TAU * j) / n));
 }
-/** Length and turns of a closed road, and its lane at the distance d on the right. `still`: the road stops somewhere. `tight`: a bend is too tight to be measured. */
+/** Length and turns of a closed road, and its lane at the distance d on the right. `still`: at one place the speed is 0 or too small for a reliable direction. `tight`: a bend is too tight to be measured. `extra`: by how much the lane is longer than the turns say, because it leads backwards on some stretch (`sharp`). */
 export function lane(points: readonly P[], d: number, n = 720) {
   const at = curve(points), c = smooth(points, n), speed = (t: number) => Math.hypot(...at(t)[1]);
+  /** The least value of f near the place m of a grid with the step h. */
+  const least = (f: (t: number) => number, m: number, h: number) => {
+    let [l, r] = [m - h, m + h];
+    for (let k = 0; k < 60; k++) { const [a, b] = [l + (r - l) / 3, r - (r - l) / 3]; if (f(a) < f(b)) r = b; else l = a; }
+    return f((l + r) / 2) < f(m) ? (l + r) / 2 : m;
+  };
   // How fast the direction can turn is at most |acceleration| / speed. Look for its largest value also between the places, where the speed is least.
   let fast = 0, still = false;
   const v = c.map((x) => Math.hypot(...x[1]));
   v.forEach((x, j) => {
     let t = (TAU * j) / n;
-    if (x <= v[(j + n - 1) % n] && x <= v[(j + 1) % n]) {
-      let [l, r] = [t - TAU / n, t + TAU / n];
-      for (let k = 0; k < 60; k++) { const [a, b] = [l + (r - l) / 3, r - (r - l) / 3]; if (speed(a) < speed(b)) r = b; else l = a; }
-      if (speed((l + r) / 2) < x) t = (l + r) / 2;
-    }
+    if (x <= v[(j + n - 1) % n] && x <= v[(j + 1) % n]) t = least(speed, t, TAU / n);
     const low = speed(t);
     if (low < 1e-5) still = true; else fast = Math.max(fast, Math.hypot(...at(t)[2]) / low);
   });
-  const fine = Math.max(1, Math.ceil((4 * TAU * fast) / n)), tight = !still && fine > 100;
-  let [length, turn, other] = [0, 0, 0], sharp = false;
-  if (!still && !tight) for (let j = 0; j < fine * n; j++) {
-    const [, w, a] = at((TAU * j) / (fine * n)), x = Math.hypot(...w), k = (w[0] * a[1] - w[1] * a[0]) / x ** 3, dt = TAU / (fine * n);
-    length += x * dt; turn += (k * x * dt) / TAU; other += Math.abs(1 + d * k) * x * dt;
-    if (1 + d * k < 0) sharp = true;
+  const fine = Math.max(1, Math.ceil((4 * TAU * fast) / n)), tight = !still && fine > 100, middle = c.map((x) => x[0]);
+  if (still || tight) return { middle, line: [] as P[], length: 0, turns: 0, other: 0, extra: 0, sharp: false, still, tight };
+
+  /** The speed, and the factor 1 + dκ of the lane. */
+  const both = (t: number) => { const [, w, a] = at(t), x = Math.hypot(...w); return [x, 1 + (d * (w[0] * a[1] - w[1] * a[0])) / x ** 3, (w[0] * a[1] - w[1] * a[0]) / x ** 2]; };
+  const factor = (t: number) => both(t)[1], N = fine * n, h = TAU / N, f: number[] = [];
+  let [length, turn] = [0, 0];
+  for (let j = 0; j < N; j++) { const [x, y, w] = both(j * h); length += x * h; turn += (w * h) / TAU; f.push(y); }
+  const turns = Math.round(turn) + 0;
+  // The stretches on which the lane leads backwards: also those between two places of the grid.
+  const places: number[] = [];
+  let first = -1;
+  f.forEach((y, j) => {
+    places.push(j * h);
+    if (y >= 0 && y < 1 && y <= f[(j + N - 1) % N] && y <= f[(j + 1) % N]) { const t = least(factor, j * h, h); if (factor(t) < -1e-9) places.push(t); }
+    if (first < 0 && y > 0) first = j * h;
+  });
+  places.sort((a, b) => a - b);
+  const from = Math.max(0, places.indexOf(first)), round = [...places.slice(from), ...places.slice(0, from + 1).map((t) => t + TAU)];
+  const root = (a: number, b: number) => { const s = factor(a) < 0; for (let k = 0; k < 60; k++) { const m = (a + b) / 2; if (factor(m) < 0 === s) a = m; else b = m; } return (a + b) / 2; };
+  let extra = 0, open = first < 0 ? round[0] : NaN;
+  const back = (a: number, b: number) => { // Simpson's rule for what the lane goes backwards between a and b
+    const m = 2 * Math.max(8, Math.ceil((2 * (b - a)) / h)), k = (b - a) / m;
+    for (let j = 0; j <= m; j++) { const [x, y] = both(a + j * k); extra += (2 * -y * x * k * (j === 0 || j === m ? 1 : j % 2 ? 4 : 2)) / 3; }
+  };
+  for (let j = 1; j < round.length; j++) {
+    const [y, z] = [factor(round[j - 1]) < 0, factor(round[j]) < 0];
+    if (!y && z) open = root(round[j - 1], round[j]);
+    if (y && !z) { back(open, root(round[j - 1], round[j])); open = NaN; }
   }
-  const line = c.map(([p, w], j) => (v[j] < 1e-6 ? p : [p[0] + (d * w[1]) / v[j], p[1] - (d * w[0]) / v[j]] as P));
-  return { middle: c.map((x) => x[0]), line, length, turns: Math.round(turn) + 0, other, sharp, still, tight };
+  if (!Number.isNaN(open)) back(open, round.at(-1)!);
+
+  // The drawing: more places where the direction turns quickly.
+  const beside = (t: number): P => { const [p, w] = at(t), x = Math.hypot(...w); return [p[0] + (d * w[1]) / x, p[1] - (d * w[0]) / x]; };
+  const angle = (a: P, b: P) => Math.abs(Math.atan2(a[0] * b[1] - a[1] * b[0], a[0] * b[0] + a[1] * b[1]));
+  const line: P[] = [];
+  const draw = (a: number, b: number, depth: number) => {
+    const m = (a + b) / 2, [u, w, x] = [at(a)[1], at(m)[1], at(b)[1]];
+    if (depth && (angle(u, w) > 0.05 || angle(w, x) > 0.05)) { draw(a, m, depth - 1); draw(m, b, depth - 1); } else line.push(beside(a));
+  };
+  for (let j = 0; j < n; j++) draw((TAU * j) / n, (TAU * (j + 1)) / n, 12);
+  return { middle, line, length, turns, other: length + TAU * d * turns + extra, extra, sharp: extra > 0, still, tight };
 }
 
 /** An oval from its radii 2 + a cos θ + b cos(2θ − w) + e cos 3θ, over one full turn. */

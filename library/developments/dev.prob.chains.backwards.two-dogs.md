@@ -62,7 +62,7 @@ So for the second film every step is as frequent as the step back. No test can f
 
 "Then one only has to wait for a long time, and the first film becomes like the second." This is nearly true, but not quite. Each jump changes the number of fleas on the first dog by one. So this number is even after an even number of jumps and odd after an odd number. [Even and odd are never forgotten](/read/dev.prob.chains.forget.six-starts).
 
-And where was the direction of time in the first film? The rule of the jumps is the same in both. *Only the beginning is different.* A film in which all fleas are on one dog begins with something that is very rare in balance, and it very probably goes on to what is frequent. This is what shows us its direction. It need not show it with certainty: with a very small chance all fleas are together again at the end.
+And where was the direction of time in the first film? The rule of the jumps is the same in both. *Only the beginning is different.* A film in which all fleas are on one dog begins with something that is very rare in balance, and it very probably does not end with it. For all $100$ fleas to be together after the last jump, there must be a single flea on one of the dogs before it, and just this one must jump. This has a chance of at most $\frac1{100}$. If at one end of the film all fleas are together and at the other end they are not, we know its direction. In at least $99$ of $100$ such films we can see it.
 
 :::note
 *Paul and Tatiana Ehrenfest* invented the dogs in 1907. They wanted to explain why heat flows only one way, although the laws for the single particles look the same backwards.
@@ -116,7 +116,7 @@ It is enough to look at the round trips in which no state occurs twice, except t
 
 If the fleas jump for ever, then one day all of them are on the first dog again. This has the chance $1$, because one can get from every state to every state. [The time of the way back](/read/dev.prob.chains.share.knight-in-the-corner) is on average $\frac1{\pi_{100}} = 2^{100}$ jumps, and this is more than $10^{30}$.
 
-With one jump in each second this is more than a million million times the age of the universe. So the film in which the fleas gather on one dog is not impossible. And it need not take so long: with the chance $\frac1{100}$ the second jump already brings the first flea back. But once the fleas are well mixed, *everything comes back, and hardly anybody will see it.*
+With one jump in each second this is more than a million million times the age of the universe. So the film in which the fleas gather on one dog is not impossible. And it need not take so long: with the chance $\frac1{100}$ the second jump already brings the first flea back. But suppose that now $50$ fleas are on each dog. In balance the way from $50$ to $100$ in $t$ jumps is as frequent as the way back, so $\pi_{50}$ times the chance of the first is $\pi_{100}$ times the chance of the second. So for each later second the chance that all are on the first dog is at most $\frac{\pi_{100}}{\pi_{50}} = 1 / \binom{100}{50}$. Add this up over the next $10^{10}$ seconds, more than $300$ years. The chance to see it at all in this time is less than $10^{-18}$. *Everything comes back, and hardly anybody will see it.*
 
 :::write whole-proof proof | Three states
 A chain has the states $1, 2, 3$, and all $p_{xy}$ with $x \ne y$ are positive. Show that there is a distribution $\pi$ with $\pi_xp_{xy} = \pi_yp_{yx}$ for all $x, y$ exactly if

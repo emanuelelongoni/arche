@@ -6,7 +6,7 @@ import { Card, onSize, useData } from "./parts";
 import "./spiral.css";
 
 const FONT = '500 100px "Newsreader Cut", "Newsreader Fallback", Georgia, serif';
-const INKS = ["#8a0022", "#b30038"];
+const INKS = ["#8a0022", "#a80034"];
 /** A letter is this much of its distance from the middle, and each turn lies this much further in. */
 const SIZE = 0.17;
 const IN = 0.036;

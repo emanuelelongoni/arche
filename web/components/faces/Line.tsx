@@ -56,6 +56,7 @@ export default function Line() {
     const [room, map] = [line.current!, small.current!];
     const [large, little] = [room, map].map((e) => [...e.querySelectorAll<HTMLElement>("[data-w]")]);
     let from: number[] = [];
+    let was = room.scrollWidth;
     let asked = 0;
     let here = true;
     const show = () => {
@@ -65,13 +66,20 @@ export default function Line() {
     };
     const measure = () => {
       if (!here) return;
+      was = room.scrollWidth;
       const left = room.getBoundingClientRect().left - room.scrollLeft;
       from = large.map((e) => e.getBoundingClientRect().left - left);
       show();
     };
     measure();
     void document.fonts.ready.then(measure);
-    const leave = onSize(room, measure);
+    const leave = onSize(room, () => {
+      // The same place in the proof, though all letters are of another size.
+      const at = room.scrollLeft / was;
+      was = room.scrollWidth;
+      room.scrollLeft = at * was;
+      measure();
+    });
     room.onscroll = () => (asked ||= requestAnimationFrame(show));
     room.onkeydown = (e) => {
       const by = { ArrowLeft: -0.5, ArrowRight: 0.5 }[e.key];

@@ -46,16 +46,16 @@ export default function Overprint() {
           const side = e.currentTarget.clientHeight / 100;
           if (h.moved) pull([most(h.off[0] + dx / side), most(h.off[1] + dy / side)]);
         }}
-        onPointerCancel={() => (held.current = null)}
+        onPointerCancel={(e) => e.pointerId === held.current?.id && (held.current = null)}
         onClick={() => {
           const moved = held.current?.moved;
           held.current = null;
           if (!moved) next();
         }}
-        onLostPointerCapture={() => {
+        onLostPointerCapture={(e) => {
           // The click, if there is one, comes first or right after.
           const h = held.current;
-          setTimeout(() => held.current === h && (held.current = null));
+          if (e.pointerId === h?.id) setTimeout(() => held.current === h && (held.current = null));
         }}
         onKeyDown={(e) => {
           const by = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, -4], ArrowDown: [0, 4] }[e.key];

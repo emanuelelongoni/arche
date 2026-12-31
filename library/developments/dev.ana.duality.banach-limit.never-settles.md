@@ -40,7 +40,7 @@ One familiar law gets lost. For the first lamp $x \cdot x = x$, since $0 \cdot 0
 
 ::drills forced
 
-## The largest long average
+## The upper bound of the long averages
 
 In place of $x$ one may take the average of $x$ and its shifts:
 $$\frac{x + Sx + S^2x + \dots + S^{n-1}x}n , \qquad Sx = (x_2, x_3, x_4, \dots) .$$
@@ -57,25 +57,25 @@ What do you conclude about $L(x)$ if no window of length $1000$ has an average o
 Then $0.7$ minus the averaged sequence has no negative terms, so $L(x) \le 0.7$. One length of the window is enough for this, and it does not matter that the windows may begin anywhere.
 :::
 
-So the largest average over windows of length $n$ is an upper bound for $L(x)$, for every $n$. For longer windows [these bounds settle at a number][^fekete]. Call it
+So for every $n$ the supremum of the averages over windows of length $n$ is an upper bound for $L(x)$. (There need not be a largest average: for $x_m = 1 - \frac1m$ the averages come as near to $1$ as you like and never reach it.) For longer windows [these bounds settle at a number][^fekete]. Call it
 
 $$p(x) = \lim_{n \to \infty}\ \sup_{m \ge 1}\ \frac{x_m + \dots + x_{m + n - 1}}n .$$
 
-[^fekete]: The largest sum over $n + k$ places is at most the largest over $n$ places plus the largest over $k$ places. For such numbers $s_n$ the quotients $\frac{s_n}n$ tend to their infimum. This is called *Fekete's lemma*.
+[^fekete]: Let $s_n$ be the supremum of the sums over $n$ neighbouring places. Then $s_{n + k} \le s_n + s_k$. For such numbers $s_n$ that are bounded below by a multiple of $n$, the quotients $\frac{s_n}n$ tend to their infimum. This is called *Fekete's lemma*.
 
-So $L(x) \le p(x)$. And from $-x$ one gets a lower bound, $L(x) \ge -p(-x)$, which is the limit of the *smallest* window averages.
+So $L(x) \le p(x)$. And from $-x$ one gets a lower bound, $L(x) \ge -p(-x)$, which is the limit of the *infima* of the window averages.
 
-Now to the second lamp. Its blocks become as long as one likes. So for every $n$ there is a window of length $n$ in which it is on all the time, and another one in which it is off. Hence $p(x) = 1$ and $-p(-x) = 0$. The promises say nothing at all about it.
+Now to the second lamp. Its blocks become as long as one likes. So for every $n$ there is a window of length $n$ in which it is on all the time, and another one in which it is off. Hence $p(x) = 1$ and $-p(-x) = 0$. So the windows give only $0 \le L(x) \le 1$ for this lamp. This we knew before, since all its terms lie between $0$ and $1$. Which of these numbers really occur, we still have to find out.
 
 :::recall guess
 This was your guess for the second lamp. If it was $\frac12$, or a number between $\frac13$ and $\frac23$, you have probably [averaged from the beginning][^begin]. If you said that there is no rule at all, read on.
 :::
 
-[^begin]: From the first second on, the average goes up and down for ever, between about $\frac13$ and $\frac23$. It does not settle either.
+[^begin]: After $k$ blocks without light and $k$ with light, $4^k - 1$ seconds have gone by, and $2 + 8 + \dots = \frac23(4^k - 1)$ of them had light. So the average is exactly $\frac23$. After the next block without light, $4^k$ seconds long, it is $\frac23\cdot\frac{4^k - 1}{2\cdot4^k - 1}$. This is a little less than $\frac13$ and tends to $\frac13$. Within a block the average only falls or only rises. So it goes up and down for ever and does not settle either.
 
 ## Every number in between
 
-It remains to see that such rules exist. Look at $p$. It is an old acquaintance: $p(x + y) \le p(x) + p(y)$, since the largest average of a sum is at most the sum of the largest averages, and $p(tx) = tp(x)$ for $t \ge 0$. It is a [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear).
+It remains to see that such rules exist. Look at $p$. It is an old acquaintance: $p(x + y) \le p(x) + p(y)$, since the supremum of the averages of a sum is at most the sum of the two suprema, and $p(tx) = tp(x)$ for $t \ge 0$. It is a [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear).
 
 *And every linear $L$ with $L \le p$ is a fair rule.* This is the heart of the matter. That sizes are respected is quickly seen. The surprise is the shift.
 
@@ -85,7 +85,7 @@ Let $z = x - Sx$. What is the average of $z$ over a window of length $n$? What f
 Almost everything cancels: $z_m + \dots + z_{m + n - 1} = x_m - x_{m + n}$. This is at most $2\sup|x|$ in size, and divided by $n$ it goes to $0$. So $p(z) = 0$, and in the same way $p(-z) = 0$. Now $L(z) \le 0$ and $-L(z) \le 0$, so $L(z) = 0$ and $L(x) = L(Sx)$.
 :::
 
-So the fair rules are exactly the linear functions below $p$. How many of them there are, and [which values they can have at a given $x$](/read/dev.ana.measure.hahn-banach.price-of-a-pear), is told by the theorem of Hahn and Banach, if one begins with the subspace $\{0\}$: all numbers from $-p(-x)$ to $p(x)$.
+So the fair rules are exactly the linear functions below $p$. [Which values they can have at a given $x$](/read/dev.ana.measure.hahn-banach.price-of-a-pear), is told by the theorem of Hahn and Banach, if one begins with the subspace $\{0\}$: exactly the numbers from $-p(-x)$ to $p(x)$. Each of them is the value of at least one rule. Two different rules may well agree on one sequence. For example, all of them agree on the lamp that is on every other second, and yet some give $0$ and others $1$ to the lamp whose times double.
 
 :::atom ana.duality.almost-convergent | What all Banach limits agree on
 A *Banach limit* is a linear $L : \ell^\infty \to \mathbb R$ on the bounded real sequences with $L(1, 1, \dots) = 1$, with $L(x) \ge 0$ if all $x_n \ge 0$, and with $L(x_2, x_3, \dots) = L(x_1, x_2, \dots)$. With $p$ as above:
@@ -97,7 +97,7 @@ A *Banach limit* is a linear $L : \ell^\infty \to \mathbb R$ on the bounded real
 
 Sequences as in (b) are called *almost convergent*. This is a theorem of Lorentz. For the second lamp, every number from $0$ to $1$ is the value of some fair rule.
 
-But do not ask to see one. Each single number that the promises force can be computed. A whole rule, for all bounded sequences at once, comes from [Zorn's lemma](/read/dev.ana.measure.hahn-banach.price-of-a-pear), and it is known that without some form of the axiom of choice one cannot prove that there is any.
+But do not ask to see one. Where the promises force a number, it is the limit of the averages over long windows. A whole rule, for all bounded sequences at once, comes here from [Zorn's lemma](/read/dev.ana.measure.hahn-banach.price-of-a-pear). This proof says that there is one, and it does not single one out.
 
 ::drills averages
 
@@ -114,7 +114,7 @@ Let $e_n$ be the sequence that is $1$ at the place $n$ and $0$ elsewhere. The we
 
 So a Banach limit looks only at what happens at infinity. It is a measurement of $\ell^\infty$ that no finite part of the sequence influences.
 
-On $c_0$, and on $\ell^p$ with $p < \infty$, this cannot happen.
+On $c_0$, and on $\ell^p$ with $1 \le p < \infty$, only the measurement $0$ is like this. For a bounded linear function that is $0$ on all sequences that end with zeros is $0$ everywhere there, because each sequence $x$ is the limit of the sequences that one gets by cutting $x$ off.
 
 :::write null proof | The measurements of null sequences
 Let $c_0$ be the space of the sequences with the limit $0$, with $\sup|x_n|$ as length, and let $f$ be a bounded linear function on it. Put $y_n = f(e_n)$.
@@ -129,7 +129,7 @@ For the first part, let $f$ measure a sequence of $N$ signs followed by zeros.
 
 2. So $\sum|y_n| \le \|f\|$, and $\varphi_y(x)$ converges for every bounded $x$. The functions $f$ and $\varphi_y$ agree on all $e_n$, and so on all sequences that end with zeros. Let $x$ be in $c_0$, and let $x^{(N)}$ be $x$ cut off after $N$ places. Then $\|x - x^{(N)}\| = \sup_{n > N}|x_n| \to 0$. As both functions are continuous, $f(x) = \varphi_y(x)$.
 
-3. In the last step. For $x = (1, 1, 1, \dots)$ the sequences that end with zeros keep the distance $1$ from $x$, and continuity does not reach it.
+3. In the last step. For $x = (1, 1, 1, \dots)$ each sequence that ends with zeros has at least the distance $1$ from $x$, and the continuity of $f$ and $\varphi_y$ says nothing about $x$.
 :::
 
 :::atom ana.duality.sequence-spaces | The measurements of sequences
@@ -146,9 +146,9 @@ So in the chain $c_0,\ \ell^1,\ \ell^\infty$ each space after the first is the s
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - There are fair limits for all bounded sequences. They respect sums, sizes and shifts, and not products.
-- Whatever all of them agree on can be computed, by averages over long windows that may begin anywhere.
+- Where all of them agree, their value is the limit of the averages over long windows, uniformly in the place where the windows begin.
 - Where the window averages leave an interval, every number in it is the value of some fair limit.
-- A Banach limit is a measurement of $\ell^\infty$ without weights. On $c_0$ and on $\ell^p$ with $p < \infty$ all measurements have weights.
+- A Banach limit is a measurement of $\ell^\infty$ without weights. On $c_0$ and on $\ell^p$ with $1 \le p < \infty$ all bounded linear measurements have weights.
 :::
 
 ## Problems
@@ -158,7 +158,7 @@ Let $\alpha$ be an irrational number. A lamp is on in the second $n$ if the frac
 +++ hint
 A window that begins later is the same rule with another starting point.
 +++
-The window of length $n$ that begins at $m$ consists of the seconds $m - 1 + k$ with $k = 1, \dots, n$, so $\beta = (m - 1)\alpha$. Its average lies within $\varepsilon$ of $\frac14$ for all $m$, if $n \ge N$. So the averages tend to $\frac14$ uniformly in $m$, and every Banach limit gives $\frac14$. The lamp is not periodic, and all the same nothing is left to choose.
+The window of length $n$ that begins at $m$ consists of the seconds $m - 1 + k$ with $k = 1, \dots, n$, so $\beta = (m - 1)\alpha$. Its average lies within $\varepsilon$ of $\frac14$ for all $m$, if $n \ge N$. So the averages tend to $\frac14$ uniformly in $m$, and every Banach limit gives $\frac14$. The lamp is not periodic. For suppose that it had the period $d$. Then it would be the same in all the seconds $d, 2d, 3d, \dots$, always on or always off. But $d\alpha$ is irrational too, so by the same fact it is on in about a quarter of them. And all the same nothing is left to choose.
 
 For $\alpha = \frac13$ the fractional parts are $\frac13, \frac23, 0, \frac13, \dots$ The lamp is on every third second, and the value is $\frac13$.
 :::
@@ -183,4 +183,4 @@ The three claims are the three promises, applied to sequences of zeros and ones:
 A single number has $P = 0$, since its sequence has the usual limit $0$. So every finite set has $P = 0$. The set of all numbers is a union of infinitely many single numbers, and for infinite unions nothing was promised. If one asked for infinite sums too, there would be no such chance at all: infinitely many zeros would have to add up to $1$.
 :::
 
-A measurement that nobody can write down has been found as a point in an interval. [Convex sets](/read/dev.ana.duality.separation.last-entry) will show the same theorem from its geometric side.
+For each number of an interval there is a rule with this value, although the proof does not show us the rule. [Convex sets](/read/dev.ana.duality.separation.last-entry) will show the same theorem from its geometric side.

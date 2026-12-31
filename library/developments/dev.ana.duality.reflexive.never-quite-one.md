@@ -23,7 +23,7 @@ What is the most that you can earn, and which function earns it?
 ## Nearly is not enough
 
 :::pause steep
-Let $h$ [fall in a straight line][^steep] from $1$ to $-1$ between $\frac12 - s$ and $\frac12 + s$. How much does it earn? Can any continuous function earn exactly $1$?
+Let $0 < s \le \frac12$. Let $h$ be $1$ up to $\frac12 - s$, then [fall in a straight line][^steep] to $-1$ at $\frac12 + s$, and stay there. How much does it earn? Can any continuous function earn exactly $1$?
 +++
 One loses two small triangles with the area $\frac s2$ each. So the earning is $1 - s$, and it comes as near to $1$ as one likes.
 
@@ -34,7 +34,7 @@ To earn $1$, both halves must bring $\frac12$. The left half brings $\frac12$ on
   Three functions that fall more and more steeply. The two shaded triangles are what the first one loses.
 
 :::recall guess
-This was your guess. If you named a function that jumps in the middle, you have seen the way out as well: it is the best one, only it does not belong to the space.
+This was your guess. If you named the function that is $1$ on the left and jumps to $-1$ in the middle, you have seen the way out as well: it is a best one, only it does not belong to the space.
 :::
 
 This is no curiosity. Whoever looks for a shortest curve, a cheapest plan or a state of least energy, first of all looks for something *that need not exist*. In the nineteenth century even great mathematicians took the existence for granted, and it was wrong.
@@ -49,12 +49,14 @@ The usual way to prove that a best one exists has four steps. It is called the *
 :::pause which
 Which of the steps fails for the functions with the steep fall?
 +++
-The second. For any $t < \frac12$ their values tend to $1$, for any $t > \frac12$ to $-1$. No continuous function could be the limit, not even [in the weak sense][^point].
+In the space of the continuous functions, with the largest $|h(t)|$ as length, it is the second. For any $t < \frac12$ their values tend to $1$, for any $t > \frac12$ to $-1$. No continuous function could be the limit, not even [in the weak sense][^point].
+
+But it depends on the sense in which one asks for a limit. Take the space $L^1$ of the integrable functions, with the area between $|h|$ and the axis as length. There two functions that differ only on a set of the length $0$ count as the same. In this space they do converge, to the function that jumps from $1$ to $-1$: the distance is the area of the two triangles, $s$. Then the third step fails, because no continuous function differs from the jump only on a set of the length $0$. It would have to be $1$ on the whole left half and $-1$ on the whole right half, and at $\frac12$ both at once.
 :::
 
 [^point]: The value at a point is a measurement of the continuous functions. A weak limit $h$ would satisfy $h(t) = 1$ for $t < \frac12$ and $h(t) = -1$ for $t > \frac12$.
 
-Steps three and four were easy here. They are easy quite often, if one asks only for weak convergence: a [closed convex set contains the weak limits](/read/dev.ana.duality.mazur.fine-stripes) of its points, and a weak limit is never longer than the members. So everything hangs on the second step. *In which spaces has every bounded sequence a part that converges weakly?*
+If one asks only for weak convergence, steps three and four are often easy. A [closed convex set contains the weak limits](/read/dev.ana.duality.mazur.fine-stripes) of its points. If $f$ is a bounded linear function, as in our problem, then $f(x_n) \to f(x)$. And if one looks for a shortest vector, one has $\|x\| \le \liminf\|x_n\|$ for a weak limit $x$. So everything hangs on the second step. *In which spaces has every bounded sequence a part that converges weakly?*
 
 ::drills steps
 
@@ -90,7 +92,7 @@ Goldstine's theorem says that the vectors of the ball are everywhere among the e
 
 And the question from above? By a theorem of Eberlein and Šmulian, which we only quote, the reflexive spaces are exactly the Banach spaces in which every bounded sequence has a part that converges weakly. We shall do without it and use the compactness of the ball.
 
-Every Hilbert space is reflexive, and so are the spaces $L^p$ for $1 < p < \infty$. The continuous functions on $[0, 1]$ are not. The reason is the example from the beginning, as the next section shows.
+Every real Hilbert space is reflexive: by [Riesz's theorem](/atom/ana.measure.riesz) its measurements are the inner products with its vectors, and one uses this twice. The spaces $L^p$ for $1 < p < \infty$ are reflexive too. This rests on the fact, which we only quote, that their measurements are the integrals against the functions of $L^q$ with $\frac1p + \frac1q = 1$, and again one goes up twice. The continuous functions on $[0, 1]$ are not. The reason is the example from the beginning, as the next section shows.
 
 ::drills reflexive
 
@@ -139,11 +141,13 @@ How special are reflexive spaces? A deep theorem of James says: if *every* bound
 
 And what can you do with a task like the one at the beginning, if the space is not reflexive? One can ask a larger space.
 
-The bounded functions, with or without jumps, form the space $L^\infty$. It is the dual space of the space $L^1$ of the integrable functions, and $f(h) = \int g\,h$ with $g = 1$ on the left and $-1$ on the right is a question that an element $g$ of $L^1$ asks. So on this ball compactness is back, and the best function exists: $h = g$, with its jump.
+Let $L^\infty$ be the space of the measurable functions on $[0, 1]$ that are bounded outside a set of length $0$. Two functions that differ only on a set of length $0$ count as the same, and the length of $h$ is the smallest $C$ with $|h| \le C$ outside such a set. We quote that $L^\infty$ is the dual space of the space $L^1$ of the integrable functions: the function $h$ measures $g$ by $\int g\,h$, and the lengths fit. So by the theorem of Banach and Alaoglu its closed unit ball is compact in the weak-star topology. Our $f$ is $f(h) = \int g\,h$ with $g = 1$ on the left and $-1$ on the right. This $g$ lies in $L^1$, so $f$ is continuous for this topology. Hence a best function exists: $h = g$, with its jump.
 
 This is the pattern of much of modern analysis. *First enlarge the space until a best element exists for a cheap reason. Then study this element, and perhaps find that it was a good function all along.*
 
-Such a larger space always exists: $X^{**}$ is one. But its elements may be hard to describe. And the new space should be a dual space, and [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
+For a bounded linear $f$ on the closed unit ball of $X$ such a larger space always exists: take $X^{**}$, and in place of $f$ the function $\psi \mapsto \psi(f)$. It continues $f$, and it is continuous for the weak-star topology, so it has a largest value on the ball of $X^{**}$. This value is $\|f\|$, no more than one could come near to before. (Another continuation of $f$ [need not have a largest value][^other].) But the elements of $X^{**}$ may be hard to describe. One would like to take a smaller dual space, or $X$ itself, but [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
+
+[^other]: Take $X = \ell^1$ and $f(x) = \sum\frac n{n + 1}x_n$, as in the first problem below. The elements $\psi$ of $X^{**}$ measure bounded sequences, among them the $e_n$. Put $F(\psi) = \sum\frac n{n + 1}\psi(e_n)$. If one lets $\psi$ measure $N$ suitable signs followed by zeros, one sees that $\sum_{n \le N}|\psi(e_n)| \le \|\psi\|$. So the series converges, and $|F(\psi)| < 1$ if $\|\psi\| \le 1$. For a vector $x$ in place of $\psi$ one has $\psi(e_n) = x_n$, so $F$ continues $f$. And $F$ comes as near to $1$ as one likes, already at the vectors $e_n$.
 
 ## What to take with you
 

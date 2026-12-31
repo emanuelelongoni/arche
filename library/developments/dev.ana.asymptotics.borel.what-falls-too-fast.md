@@ -50,7 +50,9 @@ This was your thought about what the coefficients do not see. Compare:
 
 An expansion in powers measures with the powers of $\frac1\lambda$. What is smaller than each of them counts as nothing. Such a function is called *flat* at infinity. The coefficients of $F$ are those of $F + (\text{flat})$, and conversely two functions with the same coefficients differ by a flat one.
 
-You may know the same thing at another place. With $x = \frac1\lambda$ the function $e^{-\lambda}$ becomes $e^{-1/x}$, and this has all derivatives $0$ at $x = 0$ from the right. [A Taylor series does not see it either](/read/dev.ana.deriv.taylor.wandering-centre).
+You may know the same thing at another place. With $x = \frac1\lambda$ the function $e^{-\lambda}$ becomes $e^{-1/x}$ for $x > 0$. Give it the value $0$ for $x \le 0$. Then [all its derivatives at $0$ are $0$][^smooth]. [A Taylor series does not see it either](/read/dev.ana.deriv.taylor.wandering-centre): there the example is $e^{-1/x^2}$.
+
+[^smooth]: For $x > 0$ each derivative is a polynomial in $\frac1x$ times $e^{-1/x}$, as one sees by differentiating again and again. Also after division by $x$ this tends to $0$ for $x \to 0$. So if a derivative has the value $0$ at $0$, the next one exists there and is $0$ too.
 
 ::drills flat
 
@@ -66,7 +68,7 @@ $c_0d_2 + c_1d_1 + c_2d_0$. For a given $N$ write $F = P + O(\lambda^{-N})$ and 
 
 Integration is harmless too. If $F$ is continuous and $c_0 = c_1 = 0$, then
 $$\int_\lambda^\infty F(s)\,ds \sim \sum_{k \ge 2}\frac{c_k}{k - 1}\,\lambda^{1 - k} ,$$
-because an error of at most $Cs^{-N}$ integrates to at most $\frac C{N - 1}\lambda^{1 - N}$.
+because for $N \ge 2$ an error of at most $Cs^{-N}$ integrates to at most $\frac C{N - 1}\lambda^{1 - N}$. (Without $c_0 = c_1 = 0$ this can fail: for $F(s) = \frac1s$ the integral is infinite.)
 
 And differentiation?
 
@@ -84,7 +86,7 @@ At $\lambda = \ln(2\pi m)$ this is $1$, for every whole number $m \ge 1$. The fu
 If $F$ is infinitely often differentiable and $F(\lambda) \sim \sum c_k\lambda^{-k}$, then $F'(\lambda) \sim \sum(-k)c_k\lambda^{-k - 1}$.
 :::
 
-It *is* true if one knows from elsewhere that $F'$ has an expansion in powers of $\frac1\lambda$ at all. Then integrate that one and compare. So a bound for a function says nothing about its derivative, while a bound for the derivative says much about the function.
+It *is* true if one knows from elsewhere that $F'$ has an expansion in powers of $\frac1\lambda$ at all. Let $F'(s) = d_0 + \frac{d_1}s + O(s^{-2})$ be continuous. Integrate from $\lambda$ to $2\lambda$: $F(2\lambda) - F(\lambda) = d_0\lambda + d_1\ln2 + O(\lambda^{-1})$. The left side tends to $c_0 - c_0 = 0$. So $d_0 = 0$, and then $d_1 = 0$. Now one may integrate the expansion of $F'$ from $\lambda$ to $\infty$ and compare it with $c_0 - F(\lambda)$. But without such knowledge a function can be smaller than every power, and its derivative need not even tend to $0$.
 
 ::drills rules
 
@@ -98,10 +100,10 @@ Adding all terms is hopeless if the series diverges. But nobody asks us to add t
 :::pause late
 At a given $\lambda$, which terms of $\sum c_k\lambda^{-k}$ would you rather leave out for the moment? What could you do with them later?
 +++
-Those that are still large at this $\lambda$. For each fixed $k$ the term $c_k\lambda^{-k}$ with $k \ge 1$ becomes small in the end, however large $c_k$ is. So *let it begin only when it has become small*. At every place only finitely many terms are at work, and in the long run each one is.
+Those that are still large at this $\lambda$, except the constant $c_0$. For each fixed $k \ge 1$ the term $c_k\lambda^{-k}$ becomes small in the end, however large $c_k$ is. So *let it begin only when it has become small*. And let the places where the terms begin tend to infinity. Then at every place only finitely many terms are at work, and in the long run each one is.
 :::
 
-This is the whole idea, and it is Émile Borel's. If one switches the terms on suddenly, the function jumps. So use soft switches.
+This is the whole idea, and it is Émile Borel's. If one switches the terms on suddenly, the function can jump. With soft switches it stays smooth.
 
 :::write switches proof | Let each term begin late
 Let $\chi$ be an infinitely often differentiable function with $\chi(s) = 0$ for $s \le 1$, $\chi(s) = 1$ for $s \ge 2$, and values between $0$ and $1$. Put
@@ -135,8 +137,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A function determines its coefficients, one after the other, as limits.
 - The coefficients determine the function only up to something flat, that is, smaller than every power.
-- Add, multiply, integrate: yes. Differentiate: only if the derivative is known to have an expansion.
-- Every list of coefficients occurs. Let each term begin only when it has become small.
+- Add, multiply: yes. Integrate to infinity: yes, if $F$ is continuous and $c_0 = c_1 = 0$. Differentiate: only if the derivative is known to have an expansion.
+- Every list of coefficients occurs. Let the term $k \ge 1$ begin, softly, only where it has at most the size $2^{-k}\lambda^{-(k - 1)}$, and let the places where the terms begin tend to infinity.
 :::
 
 ## Problems
@@ -154,7 +156,7 @@ Look at $y' + y = \frac1\lambda$ for $\lambda > 0$. Suppose that a solution and 
 +++ hint
 The solutions are $y(\lambda) = e^{-\lambda}\bigl(C + \int_1^\lambda\frac{e^s}s\,ds\bigr)$. Integrate by parts again and again.
 +++
-Put $y = \sum_{k \ge 0}a_k\lambda^{-k}$. Then $y' = -\sum ka_k\lambda^{-k - 1}$. Comparing the coefficients of $\lambda^0$, $\lambda^{-1}$ and $\lambda^{-k - 1}$ gives $a_0 = 0$, $a_1 = 1$ and $a_{k + 1} = ka_k$. So $a_k = (k - 1)!$ for $k \ge 1$.
+Let $y \sim \sum_{k \ge 0}a_k\lambda^{-k}$. As $y'$ has an expansion too, it is $y' \sim -\sum_{k \ge 1}ka_k\lambda^{-k - 1}$. (These are expansions and not equations between numbers: the series will turn out to diverge.) The sum of the two must be the expansion of $\frac1\lambda$. Comparing the coefficients of $\lambda^0$, $\lambda^{-1}$ and $\lambda^{-k - 1}$ gives $a_0 = 0$, $a_1 = 1$ and $a_{k + 1} = ka_k$ for $k \ge 1$. So $a_k = (k - 1)!$ for $k \ge 1$.
 
 For the second part integrate by parts $N$ times:
 $$\int_1^\lambda\frac{e^s}s\,ds = \Bigl[e^s\sum_{k = 1}^N\frac{(k - 1)!}{s^k}\Bigr]_1^\lambda + N!\int_1^\lambda\frac{e^s}{s^{N + 1}}\,ds .$$

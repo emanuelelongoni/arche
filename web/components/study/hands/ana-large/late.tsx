@@ -8,12 +8,13 @@ import { late } from "./near";
 
 const N = 7;
 const Y = (v: number) => 180 - 38 * Math.min(4.2, Math.max(-4, Math.log10(v)));
-const big = (v: number) => (v >= 1000 ? Math.round(v).toLocaleString("en-US") : v >= 10 ? dec(v, 0) : dec(v, 1));
+/** The large number for a place of the slider, rounded. We calculate with the rounded number. */
+const large = (at: number) => { const v = 10 ** (at / 8); return v < 10 ? Math.round(10 * v) / 10 : Math.round(v); };
 
-/** The terms k!/λ^k, each of which begins only when it has become small. */
+/** The terms k!/λ^k. Each of them except the constant one begins only when it has become small. */
 export default function Late() {
   const [at, setAt] = useState(8);
-  const lam = 10 ** (at / 8);
+  const lam = large(at);
   const terms = late(lam, N);
   const on = terms.filter((t) => t.on > 0).length;
   const plain = terms.reduce((s, t) => s + t.term, 0);
@@ -21,7 +22,7 @@ export default function Late() {
   return (
     <>
       <p>
-        The coefficients are 1, 1, 2, 6, 24, 120, 720, …, and <i>λ</i> = <Scrub value={at} min={1} max={42} px={10} label="The large number, in eighths of a power of ten" show={(v) => big(10 ** (v / 8))} on={setAt} />.
+        The coefficients are 1, 1, 2, 6, 24, 120, 720, …, and <i>λ</i> = <Scrub value={at} min={1} max={42} px={10} label="The large number, in eighths of a power of ten" show={(v) => (large(v) < 10 ? dec(large(v), 1) : large(v).toLocaleString("en-US"))} on={setAt} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 360" className="art art--square" role="img" aria-label={`The sizes of the first ${N} terms. ${on} of them have begun.`}>
@@ -43,12 +44,12 @@ export default function Late() {
             {on === 1 ? "Only the first term has begun." : `${on} of these ${N} terms have begun.`}
           </p>
           <p>
-            Each dot shows the size of a term. On the line it is 1, above it larger, below it smaller, by equal steps for equal factors. Dashed terms have not begun.
+            Each dot shows the size of a term. On the line it is 1, above it larger, below it smaller, by equal steps for equal factors. All terms below 0.0001 stand on the lowest level. Dashed terms have not begun.
           </p>
           <p>
-            The {N} terms add up to {big(plain)}. What has begun gives {dec(soft, 4)}.
+            The {N} terms add up to {dec(plain, 4)}. What has begun gives {dec(soft, 4)}. Both are rounded.
           </p>
-          <p>{on < N ? `The next one begins at λ = ${terms[on].from.toLocaleString("en-US")}. How large will it be then?` : "Each of them, except the constant first one, was small when it began."}</p>
+          <p>{on < N ? `The next one begins just after λ = ${terms[on].from.toLocaleString("en-US")}. How large is the whole term there, before the switch makes it smaller?` : "Each of them, except the constant first one, was small when it began."}</p>
         </Said>
       </div>
     </>

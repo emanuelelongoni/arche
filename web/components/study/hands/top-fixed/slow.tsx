@@ -25,7 +25,7 @@ export default function Slow() {
     <>
       <Choose names={SLOW.map((f) => f.name)} at={i} on={setI} label="The step" />
       <p>
-        Start at <Scrub value={s} min={5} max={95} px={5} label="The start, in hundredths" show={(v) => dec(v / 100)} on={setS} />.
+        Start at <Scrub value={s} min={5} max={95} px={5} label="The start" show={(v) => dec(v / 100)} on={setS} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 440" className="art art--square" role="img" aria-label={`Above the orbit of ${name}, below the same orbit in the ruler 1/x${sup[q]}`}>

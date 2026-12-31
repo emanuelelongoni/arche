@@ -115,10 +115,12 @@ export const light = (x: number) => Math.cos((2 / 3) * (-x) ** 1.5 - Math.PI / 4
 export const shadow = (x: number) => Math.exp((-2 / 3) * x ** 1.5) / (2 * Math.sqrt(Math.PI) * x ** 0.25);
 
 const smooth = (t: number) => t * t * (3 - 2 * t);
+/** The same with two derivatives that are 0 at both ends, so that a rest can follow smoothly. */
+const smoother = (t: number) => t ** 3 * (10 - 15 * t + 6 * t * t);
 /** How the frequency goes up from 1 to 2. Its average is 1.5 for each hand. */
 export const HANDS: [string, (t: number) => number][] = [
   ["evenly", (t) => 1 + smooth(t)],
-  ["with a rest in the middle", (t) => 1.5 + (t < 0.4 ? smooth(t / 0.4) - 1 : t > 0.6 ? smooth((t - 0.6) / 0.4) : 0) / 2],
+  ["with a rest in the middle", (t) => 1.5 + (t < 0.4 ? smoother(t / 0.4) - 1 : t > 0.6 ? smoother((t - 0.6) / 0.4) : 0) / 2],
   ["at one blow", (t) => (t < 0.5 ? 1 : 2)],
 ];
 /** The string while the peg is turned during `swings` swings, from the phase `start` on. The width at the beginning is 1. */

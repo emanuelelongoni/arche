@@ -95,8 +95,7 @@ piles:
       load: 1
       belief: The shadow falls off like a plain exponential.
     form: numbers
-    question: By which power of $e$ does the exponential factor of $\operatorname{Ai}$ go down from $x = 1$ to $x = 4$? And from $x = 4$ to $x = 9$? Give
-      the differences of the exponents.
+    question: Let $F(x) = e^{-\frac23x^{3/2}}$ be the exponential factor of $\operatorname{Ai}$ in the shadow. Find the positive $d$ with $F(4) = e^{-d}F(1)$, and the one with $F(9) = e^{-d}F(4)$.
     rows:
     - from $1$ to $4$
     - from $4$ to $9$
@@ -192,10 +191,9 @@ piles:
     notes:
     - It falls to about $10^{-10}$.
     - ''
-    - Linear equations have solutions everywhere.
+    - The factor $x$ is continuous on the whole line, and a linear equation $y'' = q(x)y$ with such a factor has solutions on the whole line.
     answer: 1
-    explanation: Rounding adds a tiny multiple of a growing solution. Growing solutions grow about like $e^{\frac23x^{3/2}}$, which is more than $10^9$
-      at $x = 10$. Only the exact starting values belong to the solution that tends to $0$.
+    explanation: Let $u$ be the solution with $u(0) = 0$ and $u'(0) = 1/\operatorname{Ai}(0)$. The solution with the rounded values is a multiple of $\operatorname{Ai}$, with a factor very near to $1$, plus a tiny multiple of $u$. For $x > 0$ we have $u'' = xu > 0$, so $u$ grows, and a calculation gives $u(10) \approx 1.4 \cdot 10^9$. With the starting values $0.355028$ and $-0.258819$ the factor before $u$ is about $1.3 \cdot 10^{-7}$, and even the exact solution is about $185$ at $10$. Only multiples of the exact pair $\operatorname{Ai}(0)$, $\operatorname{Ai}'(0)$ belong to solutions that tend to $0$.
     lean:
       status: open
       scope: To be written.

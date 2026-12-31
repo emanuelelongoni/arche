@@ -1,8 +1,7 @@
 # The mathematics stated here in its own prose that no atom holds, with its certificates (R16).
 - id: m1
   place: The beginning and "Between up and down"
-  claim: For F(x, y) = (x/2, 2y + x^2) the values in the text and the table; if y > 0, or y < -x^2, at some time, the second coordinate is unbounded. For
-    x = 1 exactly one start has a bounded orbit.
+  claim: For F(x, y) = (x/2, 2y + x^2) the values in the text and the table; if y > 0, or y < -x^2, at some time, the second coordinate is unbounded. For x = 1 exactly one start has a bounded orbit. The map commutes with (x, y) -> (tx, t^2 y).
   lean:
     status: open
     scope: To be written.
@@ -20,9 +19,16 @@
   lean:
     status: open
     scope: To be written.
+- id: m6
+  place: '"Near, and only near"'
+  claim: Let r > 0 and let chi be smooth on the line, 1 for |y| <= r and 0 for |y| >= 3r/2. Then F(x, y) = (x/2, 2y chi(y)) carries (0, 3r/4) to (0, 3r/2) and this to (0, 0).
+  lean:
+    status: open
+    scope: To be written.
 - id: m4
+
   place: Problem "How fast one is thrown out"
-  claim: The difference of the second coordinates of the orbits of (1, y) and (1, y + e) after n steps is 2^n e.
+  claim: The difference of the second coordinates of the orbits of (1, y) and (1, y + e) after n steps is 2^n e. The orbit of (1, -4/7 + e) satisfies -x^2 <= y <= 0 after n steps exactly if -3/7 <= 8^n e <= 4/7.
   lean:
     status: open
     scope: To be written.

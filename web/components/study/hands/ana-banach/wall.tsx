@@ -12,6 +12,9 @@ export default function Wall() {
   const found = against(f);
   const list = f.map((_, i) => (!found ? 0 : i === found.k ? found.entry : i === found.k + 1 ? 1 : 0));
   const show = (v: number) => (Number.isInteger(v) ? dec(v, 0) : dec(v, 3));
+  // the exact entry, as a fraction where the decimals do not end after three places
+  const whole = (v: number) => Math.abs(1000 * v - Math.round(1000 * v)) < 1e-9;
+  const exact = found && (whole(found.entry) ? show(found.entry) : `${found.entry < 0 ? "−" : ""}${Math.abs(1 + found.next)}/${Math.abs(f[found.k])}`);
   const X = (i: number) => 50 + 66 * i;
   return (
     <>
@@ -26,7 +29,7 @@ export default function Wall() {
         , and all later ones are 0.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 300" className="art art--square" role="img" aria-label={found ? `The list with ${show(found.entry)} at place ${found.k + 1} and 1 after it gives −1.` : "All weights are 0."}>
+        <svg viewBox="0 0 460 300" className="art art--square" role="img" aria-label={found ? `The list with ${exact} at place ${found.k + 1} and 1 after it gives −1.` : "All weights are 0."}>
           <text className="rl-left" x="14" y="26">weights</text>
           <text className="rl-left" x="14" y="176">list</text>
           <path className="axis" d="M14 84H446M14 234H446" />
@@ -45,10 +48,10 @@ export default function Wall() {
             <>
               <p className="big">This good list gives −1.</p>
               <p>
-                It has {found.k === 5 ? "a 1 at the seventh place, the first one outside the picture" : `the last entry 1, at place ${found.k + 2}`}. At place {found.k + 1} stands {show(found.entry)}. This is the place of the first weight that is not 0.
+                It has {found.k === 5 ? "a 1 at the seventh place, the first one outside the picture" : `the last entry 1, at place ${found.k + 2}`}. At place {found.k + 1} stands {exact}{whole(found.entry) ? "" : `, about ${show(found.entry)}`}. This is the place of the first weight that is not 0.
               </p>
               <p>
-                {show(found.entry)} · {f[found.k] < 0 ? `(${show(f[found.k])})` : show(f[found.k])} + 1 · {found.next < 0 ? `(${show(found.next)})` : show(found.next)} {Number(found.entry.toFixed(3)) === found.entry ? "=" : "≈"} −1. Choose other weights. What do you have to do so that no such list is found?
+                {exact} · {f[found.k] < 0 ? `(${show(f[found.k])})` : show(f[found.k])} + 1 · {found.next < 0 ? `(${show(found.next)})` : show(found.next)} = −1. Choose other weights. What do you have to do so that no such list is found?
               </p>
             </>
           ) : (

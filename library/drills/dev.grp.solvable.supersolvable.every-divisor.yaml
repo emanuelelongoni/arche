@@ -49,14 +49,14 @@ piles:
       load: 2
       belief: Each term has to be normal in the one before.
     form: choice
-    question: Every finite solvable group has a chain whose layers have prime order and in which each term is normal in the one before. What must be true of such a chain to show that the group is supersolvable?
+    question: Every finite solvable group has a chain whose layers have prime order and in which each term is normal in the one before. Which additional condition does the definition of supersolvable require of such a chain?
     options:
     - Every term is normal in the whole group.
     - Every layer has a prime number of elements.
     - Every term is commutative.
     notes:
     - ''
-    - This is already so.
+    - This is already given.
     - The first term is the group itself.
     answer: 0
     explanation: This is the definition. In $A_4$ the chain $A_4 \supset V \supset \{e, (1\,2)(3\,4)\} \supset \{e\}$ does not satisfy it, because the third term is not normal in $A_4$.
@@ -68,7 +68,8 @@ piles:
       purpose: constructions-that-keep-supersolvable
       capability: state
       about:
-      - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+      - grp.solvable.supersolvable-closure
+      - grp.solvable.false-supersolvable-closed-under-extensions
       needs: []
       world: finite groups
       load: 2

@@ -55,7 +55,7 @@ If $x = \sin^n(z)$ with $z$ in the first stair, then $h(\sin x) = 2^{-n-1}h_0(z)
 Where did we use that it is the sine? Only here: it is continuous and strictly increasing, it keeps $0$, and it moves every other point nearer to $0$.
 
 :::atom top.fixed.one-step-decides | One stair decides everything
-Let $f : [0, a] \to [0, a]$ and $g : [0, b] \to [0, b]$ be continuous and strictly increasing with $f(0) = 0$, $g(0) = 0$, and $f(x) < x$, $g(x) < x$ for all other $x$. Let $h_0$ be an increasing bijection from $[f(a), a]$ to $[g(b), b]$. There is exactly one increasing bijection $h : [0, a] \to [0, b]$ that agrees with $h_0$ on $[f(a), a]$ and satisfies
+Let $a, b > 0$, and let $f : [0, a] \to [0, a]$ and $g : [0, b] \to [0, b]$ be continuous and strictly increasing with $f(0) = 0$, $g(0) = 0$, and $f(x) < x$, $g(x) < x$ for all other $x$. Let $h_0$ be an increasing bijection from $[f(a), a]$ to $[g(b), b]$. There is exactly one increasing bijection $h : [0, a] \to [0, b]$ that agrees with $h_0$ on $[f(a), a]$ and satisfies
 $$h(f(x)) = g(h(x)) \qquad\text{for all } x .$$
 Both $h$ and its inverse are continuous. So $f$ and $g$ are conjugate.
 :::
@@ -109,7 +109,7 @@ You know how the two orbits fall. About how large is $h(x)$ for a small $x$, for
 +++
 A dictionary sends the only fixed point $0$ to $0$. So it increases, and $h(1) = 1$. After $n$ presses one is at $a_n$, and the name is $2^{-n}$. For $a_{n+1} < x \le a_n$ the name $h(x)$ lies between $2^{-n-1}$ and $2^{-n}$. Since $n\,a_n^2 \to 3$, the exponent $-\log_2 h(x)$ divided by $\frac3{x^2}$ tends to $1$ for $x \to 0$. For $x = 0.1$ this exponent lies between $294$ and $295$. (The value $h(x)$ itself is not close to $2^{-3/x^2}$. Only the exponents are, in proportion.)
 
-Such a function is flatter at $0$ than every power. For on this stair $\frac{h(x)}{x^k} \le \frac{2^{-n}}{a_{n+1}^k}$, and this tends to $0$ for every $k$, because $a_{n+1}$ falls only like $\sqrt{3/n}$. With $k = 1$ this says $h'(0) = 0$. And for the way back $\frac x{h(x)} \to \infty$.
+Such a function is flatter at $0$ than every power. For on this stair $\frac{h(x)}{x^k} \le \frac{2^{-n}}{a_{n+1}^k}$ for every $k \ge 0$, and this tends to $0$, because $a_{n+1}$ falls only like $\sqrt{3/n}$. With $k = 1$ this says $h'(0) = 0$. And for the way back $\frac x{h(x)} \to \infty$.
 :::
 
 *The coarser the changes that one allows, the less one sees.* Of the multiplications of the line, continuous names see only seven kinds. Names with an invertible derivative at the fixed point see the eigenvalues. This is not a defect of the coarse view. What it still sees does not depend on any measuring.
@@ -123,7 +123,7 @@ What is left open is the other half of the question. The sine near $0$ is not th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Take two intervals $[0, a]$ and $[0, b]$, each with a continuous and strictly increasing step into itself that keeps $0$ and moves every other point down. To write a dictionary between them, choose the names on the first stair. The rest is forced.
+- Take two intervals $[0, a]$ and $[0, b]$ with $a, b > 0$, each with a continuous and strictly increasing step into itself that keeps $0$ and moves every other point down. To write a dictionary between them, choose the names on the first stair. The rest is forced.
 - So two such steps are always the same up to names, however different their speeds.
 - A dictionary with an invertible derivative at the fixed point keeps the eigenvalues there.
 - What one sees depends on which changes of names one allows.
@@ -136,7 +136,7 @@ Let $f(x) = \frac x{1 + x}$ and $g(x) = \frac x2$ on $[0, 1]$, where $g$ is used
 +++ hint
 In the ruler $u = \frac1x$ the step $f$ becomes $u \mapsto u + 1$. How does one turn adding into halving?
 +++
-$\frac1{f(x)} = \frac1x + 1$. So $h(x) = 2^{1 - 1/x}$ for $x > 0$ and $h(0) = 0$ satisfies $h(f(x)) = 2^{1 - 1/x - 1} = \frac12h(x)$ and $h(1) = 1$. It increases, and $2^{1 - 1/x} \to 0$ for $x \to 0$, so it is continuous, a bijection of $[0, 1]$, and so is its inverse. As it must be, its slope at $0$ is $0$.
+$\frac1{f(x)} = \frac1x + 1$. So $h(x) = 2^{1 - 1/x}$ for $x > 0$ and $h(0) = 0$ satisfies $h(f(x)) = 2^{1 - 1/x - 1} = \frac12h(x)$ and $h(1) = 1$. It increases, and $2^{1 - 1/x} \to 0$ for $x \to 0$, so it is continuous, a bijection of $[0, 1]$, and so is its inverse. Its slope at $0$ is $0$: with $t = \frac1x$ we have $\frac{h(x)}x = 2t\,2^{-t} \to 0$ for $x \to 0$. A slope other than $0$ was impossible, since the multipliers $1$ and $\frac12$ differ.
 :::
 
 :::write self proof | Translate a motion into itself

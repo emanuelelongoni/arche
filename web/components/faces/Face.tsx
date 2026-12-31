@@ -32,7 +32,7 @@ export function Face({ date, touch }: { date: string; touch?: () => void }) {
   }, []);
   const Show = SHOWS[id];
   return (
-    <section ref={box} className="face" data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
+    <section ref={box} className="face light-day" data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
       <h2 id="reference">Reference</h2>
       <div className="face__body">{near && <Show key={id} />}</div>
       <footer>

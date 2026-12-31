@@ -27,7 +27,7 @@ export async function mountYours(host, signal) {
   const line = (g, k) => {
     const o = goal(g),
       d = o.order.filter(has).length;
-    return `<li><a href="/way#${S.goals.length === 1 && S.goals[0] === g ? "journey" : "to-" + g}"><span>${o.h}${S.rest.includes(g) ? " <small>resting</small>" : ""}</span><small>${d} of ${o.order.length}</small><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${RIDGE}" fill="#cddcb0"/><clipPath id="way-${k}"><rect width="${(200 * d) / Math.max(1, o.order.length)}" height="26"/></clipPath><path clip-path="url(#way-${k})" d="${RIDGE}" fill="#dd8420"/></svg></a></li>`;
+    return `<li><a href="/way#${S.goals.length === 1 && S.goals[0] === g ? "journey" : "to-" + g}"><span>${o.h}${S.rest.includes(g) ? " <small>resting</small>" : ""}</span><small>${d} of ${o.order.length}</small><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${RIDGE}" fill="var(--moss-soft)"/><clipPath id="way-${k}"><rect width="${(200 * d) / Math.max(1, o.order.length)}" height="26"/></clipPath><path clip-path="url(#way-${k})" d="${RIDGE}" fill="var(--read)"/></svg></a></li>`;
   };
   const words = papers
     .filter((p) => p.id.startsWith("answer:") && p.answer?.source.trim())

@@ -1,5 +1,6 @@
 "use client";
 
+import { lightNow, onLight } from "../../lib/light";
 import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -90,10 +91,14 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       if (!known.has(key)) known.set(key, space.matrix(key));
       return known.get(key)!;
     };
+    const sheets = papers(space);
     for (const [key, g] of groups.current) {
       const m = at(key);
       g.style.display = m ? "" : "none";
-      if (m) g.setAttribute("transform", `translate(${m.x} ${m.y}) scale(${m.k})`);
+      if (!m) continue;
+      g.setAttribute("transform", `translate(${m.x} ${m.y}) scale(${m.k})`);
+      const strokes = latest.current?.strokes.filter((s) => s.at === key) ?? [];
+      strokes.forEach((s, i) => g.children[i]?.classList.toggle("light-day", onPaper(s, m, sheets)));
     }
     for (const t of latest.current?.things ?? []) {
       const el = cards.current.get(t.id);
@@ -104,6 +109,11 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     }
   }, [space]);
   useEffect(() => space.watch(place), [space, place]);
+  useEffect(() => {
+    const gone = new AbortController();
+    onLight(place, gone.signal);
+    return () => gone.abort();
+  }, [place]);
   useEffect(place);
 
   const put = useCallback(
@@ -121,7 +131,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
 
   // ── The pencil ────────────────────────────────────────────────────────────────────────────
   useEffect(() => {
-    let now: { pointer: number; stroke: Stroke; m: Matrix; x: number; y: number; t: number; far: number; pen: boolean } | null = null;
+    let now: { pointer: number; stroke: Stroke; m: Matrix; x: number; y: number; t: number; far: number; pen: boolean; sheets: ReturnType<typeof papers> } | null = null;
     let rubbing: { pointer: number; before: Marks; any: boolean } | null = null;
     let last = { t: -1e9, x: 0, y: 0 };
     let quietUntil = 0;
@@ -138,9 +148,10 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     const paint = () => {
       if (!wet.current) return;
       if (!now) return wet.current.setAttribute("d", "");
-      const { stroke: s, m } = now;
+      const { stroke: s, m, sheets } = now;
       wet.current.setAttribute("d", outline(s.pts, s.size, s.tool, false));
       wet.current.setAttribute("transform", `translate(${m.x} ${m.y}) scale(${m.k})`);
+      wet.current.classList.toggle("light-day", onPaper(s, m, sheets));
       wet.current.style.fill = INK[s.ink];
       wet.current.style.opacity = s.tool === "marker" ? "0.22" : "1";
     };
@@ -237,6 +248,8 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
         t: e.timeStamp,
         far: 0,
         pen,
+        // Measured once: the page does not move under a stroke.
+        sheets: papers(space),
         stroke: { id: newId(), at: a.key, quote: a.quote, tool: tool === "marker" ? "marker" : "pen", ink, size: SIZE / m.k, pts: [local(e, m)] },
       };
       paint();
@@ -445,6 +458,24 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
         board={board} undo={past.length ? undo : undefined} redo={future.length ? redo : undefined} written={paper.strokes.length + paper.things.length > 0} ink={ink} />
     </>
   );
+}
+
+/** At night some sheets on the page stay light: pictures, exercises, work with a paper of its own. Ink on them has to be
+ * the dark ink of the day. Where they are, in pixels of the layer; none at another hour, when every page is light. */
+function papers(space: Space) {
+  if (lightNow() !== "night") return [];
+  return [...document.querySelectorAll(".plate, .fig, .light-day:not(path)")].map((e) => {
+    const r = e.getBoundingClientRect();
+    const [x, y] = space.toLayer(r.left, r.top);
+    return { x, y, w: r.width, h: r.height };
+  });
+}
+/** Whether the middle of a stroke lies on one of them. */
+function onPaper(s: Stroke, m: Matrix, sheets: ReturnType<typeof papers>) {
+  if (!sheets.length) return false;
+  const p = s.pts[s.pts.length >> 1];
+  const [x, y] = [m.x + p[0] * m.k, m.y + p[1] * m.k];
+  return sheets.some((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
 }
 
 function Line({ s }: { s: Stroke }) {

@@ -27,7 +27,7 @@ export default function Cobweb() {
         The step takes <i>x</i> to <Scrub value={a} min={10} max={220} px={4} label="The factor before the cosine, in hundredths" show={(v) => dec(v / 100)} on={setA} /> · cos <i>x</i>. Start at <Scrub value={s} min={-100} max={200} px={3} label="The start, in hundredths" show={(v) => dec(v / 100)} on={(v) => (setS(v), setN(0))} />.
       </p>
       <div className="duo">
-        <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The curve meets the diagonal at ${dec(p, 3)}, with the slope ${dec(slope, 3)}`}>
+        <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The curve meets the diagonal at about ${dec(p, 3)}, with a slope of about ${dec(slope, 3)}`}>
           <path className="axis" d={`M20 ${Y(0)}H440M${X(0)} 20V440`} />
           <path className="rl-dash" d={`M${X(-1.3)} ${Y(-1.3)}L${X(2.2)} ${Y(2.2)}`} />
           <path className="rl-a" d={graph(f, X, Y, -1.3, 2.2)} />
@@ -38,9 +38,9 @@ export default function Cobweb() {
         <Said tall="15em">
           <p className="big">After {n === 1 ? "1 step" : `${n} steps`}: about {dec(o[n], 4)}</p>
           <p>
-            The number that stays put is {dec(p, 4)}. The slope there is {dec(slope, 3)}.
+            The number that stays put is about {dec(p, 4)}. The slope there is about {dec(slope, 3)}.
           </p>
-          <p>{size < 1 ? "The size of the slope is less than 1. Near this number each step makes the error smaller." : "The size of the slope is more than 1. Near this number each step makes the error larger. Start as close to it as you can."}{Math.abs(size - 1) < 0.02 && " But the size is close to 1, so this goes slowly."}</p>
+          <p>{size < 1 ? "The size of the slope is less than 1. Near this number each step makes an error that is not 0 smaller in size." : "The size of the slope is more than 1. Near this number each step makes an error that is not 0 larger in size. Start as close to it as you can."}{Math.abs(size - 1) < 0.02 && " But the size is close to 1, so this goes slowly."}</p>
           <p className="hands__acts">
             <Act on={() => setN(Math.min(LAST, n + 1))} off={n >= LAST}>
               Take a step

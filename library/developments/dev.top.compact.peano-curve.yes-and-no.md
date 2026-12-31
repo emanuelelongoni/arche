@@ -108,7 +108,7 @@ Can this be done with a circle, a ball together with its surface, or a crooked c
 Let $X$ be a nonempty compact space with a distance. There is a continuous map from the space $S$ of all endless lists of zeros and ones to $X$ that reaches every point of $X$.
 :::
 
-*The pieces.* [For every radius finitely many balls make up $X$](/read/dev.top.compact.three-forms.one-more-axis). The closure of a ball of radius $r$ has a diameter of at most $2r$. So for every size there are finitely many closed sets of at most this diameter that together make up $X$. Take such sets with diameters of at most $\frac12$. If there are, say, $5$ of them, three answers are enough to name them, for there are $8$ lists of three answers. The remaining names are given a second time. *Every list must name some piece, and every piece must have a name. Nobody asks for only one name.*
+*The pieces.* [For every radius finitely many balls make up $X$](/read/dev.top.compact.three-forms.one-more-axis). The closure of a ball of radius $r$ has a diameter of at most $2r$. So for every size there are finitely many closed sets of at most this diameter that together make up $X$. Take such sets with diameters of at most $\frac12$. If there are, say, $5$ of them, three answers are enough to name them, for there are $8$ lists of three answers. Give each piece one list of its own. The three lists that are left become second names for three of the pieces. *Every list must name some piece, and every piece must have a name. Nobody asks for only one name.*
 
 Now cut each piece $P$ again. Take finitely many closed sets with diameters of at most $\frac14$ that make up $X$, and use their intersections with $P$, as far as these are not empty. Name them by the next few answers. And so on.
 
@@ -154,7 +154,7 @@ Two different lists of answers never have the same time, so these are all, and t
 
 There is exactly one other time. Between $\frac13$ and $\frac23$ one walks straight from $(\frac12, 1)$ to $(\frac12, 0)$, and at the time $\frac12$ one is in the middle.
 
-In every other gap the first digit is $0$ or $2$. Its two ends have lists that agree up to some place. There the earlier end has $0$ and the later end has $1$. After it the earlier end has only the digit $1$, for if a $0$ came later, one could change it to $1$ and would get a time of $C$ inside the gap. In the same way the later end has only the digit $0$ after it. So the lists go on with $0, 1, 1, \dots$ and $1, 0, 0, \dots$ Therefore one coordinate is the same at both ends, and the other one is not, for there the late digits are all $1$ at one end and all $0$ at the other. If the lists agree in the first two places or more, both ends lie in the same closed quarter of the square. The middle of the square is a corner of this quarter, so it can only be an end of the segment, and the ends belong to times that we have counted. If they agree in the first place only, the gap is the one between $\frac19$ and $\frac29$ or the one between $\frac79$ and $\frac89$. One walks from $(\frac12, \frac12)$ to $(0, \frac12)$ or from $(1, \frac12)$ to $(\frac12, \frac12)$, and again the middle is only an end.
+In every other gap the first digit is $0$ or $2$. Its two ends have lists that agree up to some place. There the earlier end has $0$ and the later end has $1$. After it the earlier end has only the digit $1$, for if a $0$ came later, one could change it to $1$ and would get a time of $C$ inside the gap. In the same way the later end has only the digit $0$ after it. So the lists go on with $0, 1, 1, \dots$ and $1, 0, 0, \dots$ Therefore one coordinate is the same at both ends, and the other one is not, for there the late digits are all $1$ at one end and all $0$ at the other. If the lists agree in the first two places or more, both ends lie in the same closed quarter of the square. The middle of the square is a corner of this quarter, so it can only be an end of the segment. If it is one, the time of this end belongs to $C$ and is among the four that we have counted. If they agree in the first place only, the gap is the one between $\frac19$ and $\frac29$ or the one between $\frac79$ and $\frac89$. One walks from $(\frac12, \frac12)$ to $(0, \frac12)$ or from $(1, \frac12)$ to $(\frac12, \frac12)$, and again the middle is only an end.
 :::
 
 :::write memory proof | From memory
@@ -172,7 +172,7 @@ On each gap $g$ is continuous. Let $t \in C$, and let $t_k \to t$ with $t_k > t$
 :::
 
 :::write cube proof | Infinitely many dimensions
-Let $Q$ be the space of all endless lists $(x_1, x_2, \dots)$ of numbers between $0$ and $1$. Is there a continuous map from the interval $[0, 1]$ to $Q$ that reaches every point of $Q$?
+Let $Q$ be the space of all endless lists $(x_1, x_2, \dots)$ of numbers $x_n$ with $0 \le x_n \le 1$, with the distance $d(x, y) = \sum_{n \ge 1} 2^{-n}|x_n - y_n|$. Is there a continuous map from the interval $[0, 1]$ to $Q$ that reaches every point of $Q$?
 +++ hint
 First find a continuous map from the space of lists of zeros and ones onto $Q$. You need not deal out any digits.
 +++ hint
@@ -180,7 +180,7 @@ How does one check that a map into $Q$ is continuous?
 +++
 Yes. By the theorem on lists of compact spaces $Q$ is a compact space with a distance. By the last theorem there is a continuous map from $S$ onto $Q$. As $c$ is a continuous bijection from the compact space $S$ to $C$, its inverse is continuous. So there is a continuous map $g$ from $C$ onto $Q$.
 
-In each gap $(u, v)$ walk straight in every coordinate: the $n$-th coordinate of $g$ goes linearly from its value at $u$ to its value at $v$. The values stay between $0$ and $1$. For one coordinate this is a function from $[0, 1]$ to $[0, 1]$ that is continuous on $C$ and linear in the gaps. The argument with the disc, now with a small interval in its place, shows that it is continuous. A sequence in $Q$ converges if it converges in every coordinate. So the whole map is continuous. It reaches every point of $Q$ already at the times of $C$.
+In each gap $(u, v)$ walk straight in every coordinate: the $n$-th coordinate of $g$ goes linearly from its value at $u$ to its value at $v$. The values stay in $[0, 1]$. For one coordinate this is a function from $[0, 1]$ to $[0, 1]$ that is continuous on $C$ and linear in the gaps. The argument with the disc, now with a small interval in its place, shows that it is continuous. A sequence in $Q$ converges if it converges in every coordinate. So the whole map is continuous. It reaches every point of $Q$ already at the times of $C$.
 
 One can also deal out the digits directly: let the answers with the numbers $2^{n - 1} (2k - 1)$, for $k = 1, 2, 3, \dots$, be the digits of $x_n$. Every number $1, 2, 3, \dots$ is of this form for exactly one $n$ and one $k$.
 :::

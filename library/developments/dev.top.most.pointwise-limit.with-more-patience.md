@@ -39,17 +39,17 @@ Take a fraction. There the values tend to $1$, so some $f_{n}$ is larger than $\
 These intervals lie in each other, so they have a common point $x$. At $x$ infinitely many of the $f_n$ are larger than $\frac23$ and infinitely many smaller than $\frac13$. So there the $f_n$ do not converge at all, against what we had supposed. One limit is not enough for $D$.
 
 :::pause
-The argument used that $D$ takes the two values $0$ and $1$ in every interval. Put the fractions on a list. Would the argument work for a function that jumps at every fraction, but so that along the list the jumps tend to $0$?
+The argument used two fixed numbers, $\frac13$ and $\frac23$: in every interval $D$ has values below the one and above the other. Now take a function that swings less and less around the fractions. We put the fractions on a list, and around the $n$th one there is an interval on which any two values differ by at most $\varepsilon_n$, where the numbers $\varepsilon_n$ tend to $0$. Can there still be two fixed numbers $a < b$ with values below $a$ and above $b$ in every interval?
 +++
-No. It needs two fixed numbers, here $\frac13$ and $\frac23$, such that in every small interval there are values below the one and above the other. Then the function would swing by at least $\frac13$ in every interval around every fraction. But around a fraction with a small jump there is an interval in which it swings only a little more than this jump.
+No. Then in every interval around every fraction there would be two values that differ by more than $b - a$. But as soon as $\varepsilon_n < b - a$, there is an interval around the $n$th fraction without two such values. So the intervals cannot be chosen as before. (This does not show yet that such a function is a limit. The argument might still work on a smaller set of points, and at the end we shall meet a function for which it does.)
 :::
 
 ## With more patience
 
-So try small jumps. Put the fractions on a list $r_1, r_2, r_3, \dots$ At $r_1$ build a steep ramp of height $\frac12$, at $r_2$ one of height $\frac14$, at $r_3$ one of height $\frac18$, and add them up. [The first function][^ramps] has one ramp, the second has two and they are steeper, the third three and steeper still. In the $k$th function each of the $k$ ramps begins at its fraction and is $\frac1k$ wide. Each of these functions is continuous.
+So try small jumps. Put the fractions on a list $r_1, r_2, r_3, \dots$, each of them once. At $r_1$ build a steep ramp of height $\frac12$, at $r_2$ one of height $\frac14$, at $r_3$ one of height $\frac18$, and add them up. [The first function][^ramps] has one ramp, the second has two and they are steeper, the third three and steeper still. In the $k$th function each of the $k$ ramps begins at its fraction and is $\frac1k$ wide. Each of these functions is continuous.
 
 [^ramps]: ![ramps]
-  Four ramps, and the staircase to which such functions lead. At each jump the lower value counts, for the step begins only to the right of the fraction.
+  Four ramps, and below them the four steps to which these ramps lead. At each jump the lower value counts, for the step begins only to the right of the fraction. The sum of all the steps increases on every interval, and that cannot be drawn.
 
 What do they converge to? As the widths tend to $0$, the ramp at $r_n$ ends up as a step: $0$ up to and at $r_n$, and $\frac1{2^n}$ after it. So [the limit is][^tail]
 
@@ -104,7 +104,7 @@ So the staircase with a jump at every fraction was already close to the worst. T
 :::pause
 Did we use that the space is complete, or only that one would like it to be? Let the space consist of the fractions alone, with a list $r_1, r_2, \dots$ of them, and let $f$ be *any* function on it. Find continuous functions that converge to $f$ at each point.
 +++
-Let $f_k$ take the right values at $r_1, \dots, r_k$, join these points of the graph by straight pieces, and go on constantly to the left and to the right. Each $f_k$ is continuous, and at the point $r_n$ all of them from the $n$th on have the value $f(r_n)$. So among the fractions every function is a limit of continuous functions, also one that is continuous nowhere, such as the function that is $1$ if the denominator in lowest terms is a power of $2$, and $0$ if not. Without completeness there need not be a single point at which the limit is continuous. The word *most* survives, for the exceptions still lie in countably many closed sets without a ball. But among the fractions it says nothing, since there all points together are such an exception.
+Put the first $k$ fractions of the list in the order of their size. Let $f_k$ take the right values at them, join neighbouring points of the graph by straight pieces, and go on constantly to the left and to the right. Each $f_k$ is continuous, and at the point $r_n$ all of them from the $n$th on have the value $f(r_n)$. So among the fractions every function is a limit of continuous functions, also one that is continuous nowhere, such as the function that is $1$ if the denominator in lowest terms is a power of $2$, and $0$ if not. (In every interval there are numbers $\frac m{2^j}$ and also numbers $\frac13 + \frac m{2^j}$, if $j$ is large enough, and the denominator of the second kind keeps its factor $3$.) Without completeness there need not be a single point at which the limit is continuous. The word *most* survives. For the sets $F_{k,N}$ are still closed, and for each $k$ they fill the space. So a point outside $G_k$ lies in some $F_{k,N}$, but no ball around it does. For fixed $k$ and $N$ the points of $F_{k,N}$ without such a ball form a closed set that contains no ball. So the exceptions still lie in countably many closed sets without a ball. But among the fractions it says nothing, since there all points together are such an exception.
 :::
 
 ::drills spared
@@ -124,7 +124,7 @@ $$g'(x) = 2x\sin\tfrac1x - \cos\tfrac1x ,$$
 and close to $0$ this swings again and again between numbers near $1$ and near $-1$.
 
 [^wave]: ![wave]
-  The curve $x^2\sin\frac1x$ lies between two parabolas that touch the axis, so its slope at $0$ is $0$. On the way there it goes up and down without end.
+  The curve $x^2\sin\frac1x$ lies between two parabolas that touch the axis, so its slope at $0$ is $0$. On the way there it goes up and down without end. For $0 < |x| < 0.02$ the swings are too small to be drawn. The point marks the value $0$ at $0$.
 
 ::drills slopes
 

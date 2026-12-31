@@ -64,7 +64,7 @@ export default function Waiting() {
               ? `At this point nothing ever happens. But look at the points beside it: they wait longer and longer, and no stage serves for all of them.${at === 0 ? " Here the limit jumps." : " Yet the limit is 0 everywhere, without a jump."}`
               : at === 2
                 ? "One stage is good enough for all points together, the one that is needed at 1. This is so for every error, since the values at the stage n are at most 1/n. So the limit is continuous."
-                : `Near this point one stage serves for all: take the longest wait in a small interval around it. ${at === 0 ? "Go closer to 1, and it becomes longer." : "Go closer to 0, and it becomes longer."}`}
+                : `Near this point one stage serves for all: take the longest wait in a small interval around it. ${at === 0 ? "The wait can stay the same for a while, but towards 1 it grows without bound." : "The wait can stay the same for a while, but towards 0 it grows without bound."}`}
           </p>
         </Said>
       </div>

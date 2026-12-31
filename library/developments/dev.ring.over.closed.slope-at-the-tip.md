@@ -37,10 +37,10 @@ So the polynomials in $x$ and $y$ become, on this curve, the polynomials in $s$ 
 [^same]: In the ring of the curve two polynomials in $x$ and $y$ count as equal if their difference is a multiple of $y^2-x^3$. With $y^2=x^3$ each of them can be written as $a(x)+y\,b(x)$. Inserting $s$ gives $a(s^2)+s^3b(s^2)$. The first part has only even powers of $s$, the second only odd ones. So this is $0$ only if $a=b=0$. Different elements of the ring stay different.
 
 :::recall guess
-The value at the tip should be $0$. And there is *no* such polynomial $P$. For $P(s^2,s^3)-s$ would be $0$ for all $s\ne0$, so for infinitely many numbers, and it would be the polynomial $0$. But in it $s$ has the coefficient $-1$. (Over a finite field another polynomial can have the same values. As a polynomial in $s$ the slope is missing there too.) The slope is a fraction that has a sensible value at every point of the curve, and still it is no polynomial in $x$ and $y$.
+The value at the tip should be $0$. And there is *no* such polynomial $P$. For $P(s^2,s^3)-s$ would be $0$ for all $s\ne0$, so for infinitely many numbers, and it would be the polynomial $0$. But in it $s$ has the coefficient $-1$. (Over a field with $q$ elements $y\,x^{q-2}$ has the same values as the slope: for $s\ne0$ it is $s\cdot s^{2(q-1)}=s$, and at the tip it is $0$. But only the values are equal. As a polynomial in $s$ the slope is missing there too.) The slope is a fraction that has a sensible value at every point of the curve, and still it is no polynomial in $x$ and $y$.
 :::
 
-How could one have noticed that the slope has a sensible value, without knowing $s$ before? By the equation $s^2-x=0$. It is monic, so [$s$ is integral over the ring of the curve](/read/dev.ring.over.projection.missing-point), and over the complex numbers its values cannot run away. Here the equation even shows that $s$ comes near to $0$ if $x$ does. That $s$ does not belong to the ring is another matter. For this we needed the missing term.
+How could one have noticed that the slope has a sensible value, without knowing $s$ before? By the equation $s^2-x=0$. It is monic, so [$s$ is integral over the ring of the curve](/read/dev.ring.over.projection.missing-point), and over the complex numbers its values stay bounded near each point of the curve. Here the equation says $|s|^2=|x|$. So $s$ comes near to $0$ if $x$ does. That $s$ does not belong to the ring is another matter. For this we needed the missing term.
 
 :::atom ring.comm.ufd-closed | Integrally closed
 Let a ring be commutative, with $1\ne0$ and without zero divisors. It is called *integrally closed* if every fraction of its elements that is integral over it belongs to it. Every such ring with unique factorisation is integrally closed.
@@ -58,7 +58,7 @@ $$p^n=-q\,(a_1p^{n-1}+\dots+a_nq^{n-1}) .$$
 A prime factor of $q$ would divide $p^n$, and so $p$. But $\frac pq$ is in lowest terms. So $q$ has no prime factor. It is a unit, and $\frac pq\in A$.
 :::
 
-So $\mathbb Z$ and $K[X]$ are integrally closed, and also $K[X,Y]$ with two free letters $X$ and $Y$, for [this ring has unique factorisation too](/atom/ring.content.gauss-ufd). The ring $K[s^2,s^3]$ of our curve is not. Then it has no unique factorisation either. This one can see: $x\cdot x\cdot x=y\cdot y$. And neither $x=s^2$ nor $y=s^3$ is a product of two elements without an inverse. For each such element other than $0$ has at least the degree $2$ in $s$, and so a product of two has at least the degree $4$. Also $x$ and $y$ do not differ only by a unit.
+So $\mathbb Z$ and $K[X]$ are integrally closed, and also $K[X,Y]$ with two free letters $X$ and $Y$, for [with a ring $A$ the ring $A[Y]$ has unique factorisation too](/atom/ring.content.inheritance), and here $A=K[X]$. The ring $K[s^2,s^3]$ of our curve is not. Then it has no unique factorisation either. This one can see: $x\cdot x\cdot x=y\cdot y$. And neither $x=s^2$ nor $y=s^3$ is a product of two elements without an inverse. For each such element other than $0$ has at least the degree $2$ in $s$, and so a product of two has at least the degree $4$. Also $x$ and $y$ do not differ only by a unit.
 
 ::drills slope
 
@@ -143,7 +143,7 @@ A negative number cannot be paid. So every $n>c$ can be paid, for $c-n<0$ cannot
 There are integers $u,v$ with $ua+vb=1$. So $s=(s^a)^u(s^b)^v$. One of the exponents may be negative, and then this is a fraction.
 :::
 
-For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. Each of these curves has only one bad point. *How many independent linear conditions must a polynomial in the parameter satisfy? This number measures how bad the point is.* It is the dimension of $K[s]$ modulo the ring of the curve, as a vector space over $K$. If a curve has several bad points, the number counts them all together.
+For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. Each of these curves has only one bad point. *How many independent linear conditions must a polynomial in the parameter satisfy?* For the tip it is the one condition $p'(0)=0$, and for the double point $p(1)-p(-1)=0$. This number measures how bad the point is. It is the dimension of $K[s]$ modulo the ring of the curve, as a vector space over $K$. Here $K[s]$ must be the integral closure of this ring. If a curve of this kind has several bad points, the dimension is a sum with one part for each of them. We do not prove this here.
 
 ::drills coins
 
@@ -154,7 +154,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A fraction can have a sensible value at every point of a curve and still not be a polynomial in the coordinates.
 - A monic equation shows that a fraction is integral, and over the complex numbers its values then stay bounded near each point. Whether it belongs to the ring is a second question. A ring that contains all its integral fractions is called integrally closed.
-- Unique factorisation makes a ring integrally closed. This is the test for rational roots.
+- Unique factorisation makes a ring integrally closed. For the integers this says: a rational root of a monic polynomial with integer coefficients is an integer. It is a part of the test for rational roots.
 - The curve $y^2=x^2(x+1)$ is a line with two points glued together, if $1+1\ne0$. Above its double point the slope has the values $1$ and $-1$.
 - For $x=s^a$, $y=s^b$ without a common factor of $a$ and $b$ the missing powers are the amounts that two coins cannot pay.
 :::
@@ -176,5 +176,5 @@ For the second part look for the smallest exponents that one cannot do without.
 
 2. None of $3$, $4$, $5$ is a sum of the others, for the smallest sum is $6$. So each of the three is needed.
 
-3. The product of two polynomials in the coordinates is one too. $\{1,3\}$ is possible: $2$ and $5$ generate $2,4,5,6,\dots$ But $\{2\}$ is not possible: if $s$ is not missing, then $s^2$ is not missing either. In general the exponents that are left have to contain $0$, and with $m$ and $n$ also $m+n$. This is also enough, for then the combinations of these powers form a ring. (With only three powers as coordinates it is not enough. If $1,2,3$ are missing, then $4,5,6,7$ are all needed, for none of them is a sum of smaller ones that are left.)
+3. The product of two polynomials in the coordinates is one too. $\{1,3\}$ is possible: $2$ and $5$ generate $2,4,5,6,\dots$ But $\{2\}$ is not possible: if $s$ is not missing, then $s^2$ is not missing either. In general the exponents that are left have to contain $0$, and with $m$ and $n$ also $m+n$. This is also enough, for then the combinations of these powers form a ring. And finitely many coordinates will do. If only $0$ is left, no coordinate is needed. Otherwise let $d$ be the smallest positive exponent that is left. For each remainder modulo $d$ that occurs take the smallest exponent with this remainder. Every other one is such an exponent plus a multiple of $d$. (Three powers as coordinates are not always enough. If exactly $1,2,3$ are missing, then $4,5,6,7$ are left and all needed, for a sum of two positive exponents that are left is at least $8$.)
 :::

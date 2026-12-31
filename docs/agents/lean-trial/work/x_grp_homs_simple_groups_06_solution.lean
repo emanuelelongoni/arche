@@ -129,10 +129,10 @@ lemma k6_pow2_ne : k6gen ^ 2 ≠ 1 := by
 
 lemma orderOf_k6 : orderOf k6gen = 3 := by
   rw [orderOf_eq_iff (by decide : 0 < 3)]
-  refine ⟨k6_pow3, fun m hm h => ?_⟩
+  refine ⟨k6_pow3, fun m hm hmpos => ?_⟩
   interval_cases m
-  · exact k6_ne_one (by simpa using h)
-  · exact k6_pow2_ne h
+  · simpa using k6_ne_one
+  · exact k6_pow2_ne
 
 lemma card_K6 : Nat.card K6 = 3 := by simp only [K6, Nat.card_zpowers, orderOf_k6]
 
@@ -179,7 +179,7 @@ lemma closed_finiteOdd : ClosedUnderExtensions FiniteOdd := by
   have hA : Finite A :=
     Nat.finite_of_card_ne_zero (by
       rw [hcard]
-      exact (mul_ne_zero Nat.card_ne_zero Nat.card_ne_zero))
+      exact (Nat.mul_pos Nat.card_pos Nat.card_pos).ne')
   refine ⟨hA, ?_⟩
   rw [hcard]
   exact Odd.mul hK.2 hQ.2

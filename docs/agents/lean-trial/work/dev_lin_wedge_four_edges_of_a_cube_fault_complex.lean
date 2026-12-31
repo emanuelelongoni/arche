@@ -80,9 +80,8 @@ theorem main :
     (¬ ∀ (M : Mat2), ∃ μ : ℝ, ∃ v : Fin 2 → ℝ,
       Module.End.HasEigenvector M.mulVecLin μ v) ∧
     (∃ M : Mat2, ∀ μ : ℝ, ∀ v : Fin 2 → ℝ,
-      ¬ Module.End.HasEigenvector M.mulVecLin μ v) ∧
-    (2 = 2) :=
+      ¬ Module.End.HasEigenvector M.mulVecLin μ v) :=
   ⟨charpoly_degree_two, charpoly_degree_two', line2_false,
-    ⟨rotation, rotation_witness⟩, rfl⟩
+    ⟨rotation, rotation_witness⟩⟩
 
 end Trial

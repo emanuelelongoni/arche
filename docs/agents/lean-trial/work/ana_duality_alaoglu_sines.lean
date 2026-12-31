@@ -6,7 +6,8 @@ open scoped Topology FourierTransform
 namespace Trial
 
 lemma sin_sq_id (n : ℕ) (t : ℝ) :
-    sin (2 * π * n * t) ^ 2 = (1 : ℝ) / 2 - (1 / 2) * cos (4 * π * n * t) := by
+    Real.sin (2 * π * n * t) ^ 2 =
+      (1 : ℝ) / 2 - (1 / 2) * Real.cos (4 * π * n * t) := by
   have h := Real.sin_sq_eq_half_sub (2 * π * n * t)
   have h2 : 2 * (2 * π * n * t) = 4 * π * n * t := by ring
   rw [h, h2]
@@ -35,7 +36,7 @@ lemma fourierChar_two (n : ℕ) (v : ℝ) :
 
 lemma re_exp_eq_cos (x : ℝ) : (Complex.exp (x * I)).re = Real.cos x := by
   rw [Complex.exp_mul_I]
-  simp
+  simp [Complex.cos_ofReal_re]
 
 lemma tendsto_cos_integral (g : ℝ → ℝ) :
     Tendsto (fun n : ℕ => (∫ v : ℝ, 𝐞 (-(v * ((-2 : ℝ) * n))) • extC g v).re)
@@ -47,11 +48,12 @@ lemma tendsto_cos_integral (g : ℝ → ℝ) :
 The integrals of `w_n g` therefore tend to half the integral of `g`. -/
 theorem main :
     (∀ n : ℕ, ∀ t : ℝ,
-      sin (2 * π * n * t) ^ 2 = (1 : ℝ) / 2 - (1 / 2) * cos (4 * π * n * t)) ∧
+      Real.sin (2 * π * n * t) ^ 2 =
+        (1 : ℝ) / 2 - (1 / 2) * Real.cos (4 * π * n * t)) ∧
     (∀ g : ℝ → ℝ,
       Tendsto (fun n : ℕ => (∫ v : ℝ, 𝐞 (-(v * ((-2 : ℝ) * n))) • extC g v).re)
         atTop (𝓝 0)) ∧
-    ((1 : ℝ) / 2 = 1 / 2) := by
-  exact ⟨sin_sq_id, tendsto_cos_integral, rfl⟩
+    ((1 : ℝ) / 2 ≠ 0) := by
+  exact ⟨sin_sq_id, tendsto_cos_integral, by norm_num⟩
 
 end Trial

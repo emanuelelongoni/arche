@@ -110,76 +110,118 @@ lemma card_ct (m : Multiset ℕ)
         ∏ n ∈ m.toFinset, (m.count n).factorial) := by
   rw [card_cycleType_fin6, ite_eq_left ⟨hs, hp⟩]
 
+lemma fac6 : Nat.factorial 6 = 720 := by
+  simp [Nat.factorial]
+
+lemma mem_pair {a b x : ℕ} : x ∈ ({a, b} : Multiset ℕ) → x = a ∨ x = b := by
+  simp [insert_eq_cons]
+
+lemma mem_triple {a b c x : ℕ} : x ∈ ({a, b, c} : Multiset ℕ) → x = a ∨ x = b ∨ x = c := by
+  simp [insert_eq_cons]
+
+lemma card_formula (m : Multiset ℕ) (hs : m.sum ≤ 6) (hp : ∀ a ∈ m, 2 ≤ a)
+    {N : ℕ}
+    (hN : Nat.factorial 6 / ((6 - m.sum).factorial * m.prod *
+      ∏ n ∈ m.toFinset, (m.count n).factorial) = N) :
+    #({g : Perm (Fin 6) | g.cycleType = m} : Finset _) = N := by
+  rw [card_ct m hs hp, hN]
+
 lemma card_id :
     #({g : Perm (Fin 6) | g.cycleType = (0 : Multiset ℕ)} : Finset _) = 1 := by
-  rw [card_ct 0 (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
 lemma card_2 :
     #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ)} : Finset _) = 15 := by
-  rw [card_ct ({2} : Multiset ℕ) (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
 lemma card_22 :
     #({g : Perm (Fin 6) | g.cycleType = ({2, 2} : Multiset ℕ)} : Finset _) = 45 := by
-  rw [card_ct ({2, 2} : Multiset ℕ) (by decide) (by intro a ha; simp only [mem_insert, mem_singleton] at ha; omega)]
-  decide
+  apply card_formula
+  · simp [pair_sum]
+  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
+  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
 
 lemma card_222 :
     #({g : Perm (Fin 6) | g.cycleType = ({2, 2, 2} : Multiset ℕ)} : Finset _) = 15 := by
-  rw [card_ct ({2, 2, 2} : Multiset ℕ) (by decide)
-    (by intro a ha; simp only [mem_insert, mem_singleton] at ha; omega)]
-  decide
+  apply card_formula
+  · simp [triple_sum]
+  · intro a ha; rcases mem_triple ha with rfl | rfl | rfl <;> omega
+  · simp [triple_sum, insert_eq_cons, Nat.factorial, fac6]
 
 lemma card_3 :
     #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ)} : Finset _) = 40 := by
-  rw [card_ct ({3} : Multiset ℕ) (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
 lemma card_33 :
     #({g : Perm (Fin 6) | g.cycleType = ({3, 3} : Multiset ℕ)} : Finset _) = 40 := by
-  rw [card_ct ({3, 3} : Multiset ℕ) (by decide)
-    (by intro a ha; simp only [mem_insert, mem_singleton] at ha; omega)]
-  decide
+  apply card_formula
+  · simp [pair_sum]
+  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
+  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
 
 lemma card_4 :
     #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ)} : Finset _) = 90 := by
-  rw [card_ct ({4} : Multiset ℕ) (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
 lemma card_24 :
     #({g : Perm (Fin 6) | g.cycleType = ({2, 4} : Multiset ℕ)} : Finset _) = 90 := by
-  rw [card_ct ({2, 4} : Multiset ℕ) (by decide)
-    (by intro a ha; simp only [mem_insert, mem_singleton] at ha; omega)]
-  decide
+  apply card_formula
+  · simp [pair_sum]
+  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
+  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
 
 lemma card_5 :
     #({g : Perm (Fin 6) | g.cycleType = ({5} : Multiset ℕ)} : Finset _) = 144 := by
-  rw [card_ct ({5} : Multiset ℕ) (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
 lemma card_23 :
     #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ)} : Finset _) = 120 := by
-  rw [card_ct ({2, 3} : Multiset ℕ) (by decide)
-    (by intro a ha; simp only [mem_insert, mem_singleton] at ha; omega)]
-  decide
+  apply card_formula
+  · simp [pair_sum]
+  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
+  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
 
 lemma card_6 :
     #({g : Perm (Fin 6) | g.cycleType = ({6} : Multiset ℕ)} : Finset _) = 120 := by
-  rw [card_ct ({6} : Multiset ℕ) (by decide) (by simp)]
-  decide
+  apply card_formula
+  · simp
+  · simp
+  · simp [Nat.factorial, fac6]
 
-lemma lcm_id : (0 : Multiset ℕ).lcm = 1 := by decide
-lemma lcm_2 : ({2} : Multiset ℕ).lcm = 2 := by decide
-lemma lcm_22 : ({2, 2} : Multiset ℕ).lcm = 2 := by decide
-lemma lcm_222 : ({2, 2, 2} : Multiset ℕ).lcm = 2 := by decide
-lemma lcm_3 : ({3} : Multiset ℕ).lcm = 3 := by decide
-lemma lcm_33 : ({3, 3} : Multiset ℕ).lcm = 3 := by decide
-lemma lcm_4 : ({4} : Multiset ℕ).lcm = 4 := by decide
-lemma lcm_24 : ({2, 4} : Multiset ℕ).lcm = 4 := by decide
-lemma lcm_5 : ({5} : Multiset ℕ).lcm = 5 := by decide
-lemma lcm_23 : ({2, 3} : Multiset ℕ).lcm = 6 := by decide
-lemma lcm_6 : ({6} : Multiset ℕ).lcm = 6 := by decide
+lemma lcm_id : (0 : Multiset ℕ).lcm = 1 := lcm_zero
+lemma lcm_2 : ({2} : Multiset ℕ).lcm = 2 := by rw [lcm_singleton, normalize_eq]
+lemma lcm_22 : ({2, 2} : Multiset ℕ).lcm = 2 := by
+  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq, lcm_same, normalize_eq]
+lemma lcm_222 : ({2, 2, 2} : Multiset ℕ).lcm = 2 := by
+  rw [insert_eq_cons, lcm_cons, insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq,
+    lcm_same, normalize_eq, lcm_same, normalize_eq]
+lemma lcm_3 : ({3} : Multiset ℕ).lcm = 3 := by rw [lcm_singleton, normalize_eq]
+lemma lcm_33 : ({3, 3} : Multiset ℕ).lcm = 3 := by
+  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq, lcm_same, normalize_eq]
+lemma lcm_4 : ({4} : Multiset ℕ).lcm = 4 := by rw [lcm_singleton, normalize_eq]
+lemma lcm_24 : ({2, 4} : Multiset ℕ).lcm = 4 := by
+  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq]
+  simp [Nat.lcm]
+lemma lcm_5 : ({5} : Multiset ℕ).lcm = 5 := by rw [lcm_singleton, normalize_eq]
+lemma lcm_23 : ({2, 3} : Multiset ℕ).lcm = 6 := by
+  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq]
+  simp [Nat.lcm]
+lemma lcm_6 : ({6} : Multiset ℕ).lcm = 6 := by rw [lcm_singleton, normalize_eq]
 
 lemma orderOf_eq_lcm (σ : Perm (Fin 6)) : orderOf σ = σ.cycleType.lcm :=
   (lcm_cycleType σ).symm
@@ -380,9 +422,14 @@ lemma orderOf_eq_six_iff (g : Perm (Fin 6)) :
     · exact orderOf_23_eq g h
     · exact orderOf_6_eq g h
 
-lemma ne_cycleTypes {m n : Multiset ℕ} (h : m ≠ n) {g : Perm (Fin 6)}
-    (hm : g.cycleType = m) (hn : g.cycleType = n) : False :=
-  h (hm.symm.trans hn)
+lemma ne_of_card {m n : Multiset ℕ} (h : m.card ≠ n.card) : m ≠ n := by
+  intro heq; exact h (congrArg card heq)
+
+lemma pair_card (a b : ℕ) : ({a, b} : Multiset ℕ).card = 2 := by
+  simp [insert_eq_cons]
+
+lemma triple_card (a b c : ℕ) : ({a, b, c} : Multiset ℕ).card = 3 := by
+  simp [insert_eq_cons]
 
 lemma card_order_1 :
     #({g : Perm (Fin 6) | orderOf g = 1} : Finset _) = 1 := by
@@ -394,9 +441,12 @@ lemma card_order_1 :
 
 lemma card_order_2 :
     #({g : Perm (Fin 6) | orderOf g = 2} : Finset _) = 75 := by
-  have hne1 : ({2} : Multiset ℕ) ≠ {2, 2} := by decide
-  have hne2 : ({2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
-  have hne3 : ({2, 2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
+  have hne1 : ({2} : Multiset ℕ) ≠ {2, 2} :=
+    ne_of_card (by simp [pair_card])
+  have hne2 : ({2} : Multiset ℕ) ≠ {2, 2, 2} :=
+    ne_of_card (by simp [triple_card])
+  have hne3 : ({2, 2} : Multiset ℕ) ≠ {2, 2, 2} :=
+    ne_of_card (by simp [pair_card, triple_card])
   have hc := card_filter_or3
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 2} : Multiset ℕ))
@@ -413,7 +463,8 @@ lemma card_order_2 :
 
 lemma card_order_3 :
     #({g : Perm (Fin 6) | orderOf g = 3} : Finset _) = 80 := by
-  have hne : ({3} : Multiset ℕ) ≠ {3, 3} := by decide
+  have hne : ({3} : Multiset ℕ) ≠ {3, 3} :=
+    ne_of_card (by simp [pair_card])
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({3, 3} : Multiset ℕ))
@@ -427,7 +478,8 @@ lemma card_order_3 :
 
 lemma card_order_4 :
     #({g : Perm (Fin 6) | orderOf g = 4} : Finset _) = 180 := by
-  have hne : ({4} : Multiset ℕ) ≠ {2, 4} := by decide
+  have hne : ({4} : Multiset ℕ) ≠ {2, 4} :=
+    ne_of_card (by simp [pair_card])
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({4} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 4} : Multiset ℕ))
@@ -449,7 +501,8 @@ lemma card_order_5 :
 
 lemma card_order_6 :
     #({g : Perm (Fin 6) | orderOf g = 6} : Finset _) = 240 := by
-  have hne : ({2, 3} : Multiset ℕ) ≠ {6} := by decide
+  have hne : ({2, 3} : Multiset ℕ) ≠ {6} :=
+    ne_of_card (by simp [pair_card])
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2, 3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({6} : Multiset ℕ))

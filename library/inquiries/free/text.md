@@ -240,7 +240,7 @@ Here the two pictures of this part of the line overlap, and so they do not show 
 :::piece machines
 :::
 
-*Each row shows where all histories with so many steps carry the part $0 \le x < \frac1{1-\mu}$ of the line. The left end of a bar belongs to it, the right end does not. Choose the numbers $\lambda$ and $\mu$, and write two histories below.*
+*Each row shows where all histories with so many steps carry the part $0 \le x < \frac1{1-\mu}$ of the line. The left end of a bar belongs to it, the right end does not. A bar that is too narrow to be seen has a small arrow above it. Choose the numbers $\lambda$ and $\mu$, and write two histories below.*
 
 Take $\lambda = \frac23$ and $\mu = \frac35$. Together they are more than $1$, so the bars overlap, and with each further step they lie more thickly on one another. But for two histories to give the same map it is not enough that their bars overlap. The bars must be *exactly* the same.
 
@@ -256,9 +256,9 @@ Then, with twenty-seven steps, each history on two lines:
 
 $$\begin{gathered} DTTTTTTTTTTDDT \\ DDTDDDDDDDDDD \\ \text{and} \\ TTDDDDDDTTDDTD \\ TDTDDTTDDTDTT \end{gathered}$$
 
-Both multiply by $\frac{32768}{6591796875}$ and add $\frac{242996824}{146484375}$. They are the same map. So these machines forget after all, and up to the twenty-sixth step one could not notice it. (This example is in a paper by [Julien Cassaigne and François Nicolas](https://arxiv.org/abs/0808.3112). They took it from work by Paweł Gawrychowski, Jacek Gutan and Andrzej Kisielewicz.)
+Both multiply by $\frac{32768}{6591796875}$ and add $\frac{242996824}{146484375}$. They are the same map. So these machines forget after all, and up to the twenty-sixth step one could not notice it. (This example is in a paper by [Julien Cassaigne and François Nicolas](https://arxiv.org/abs/0808.3112). They took it from work by Paweł Gawrychowski, Marin Gutan and Andrzej Kisielewicz.)
 
-For bricks we had a method that always comes to an end, since only finitely many things could stick out. Here no such list is known. Cassaigne and Nicolas reduce the question for a whole kind of tables of numbers to these two machines, and they count it among the open ones: *given two fractions $\lambda$ and $\mu$, do the machines forget?* If one finds two different histories with the same map, the answer is yes. If one finds none after a million years, one knows nothing.
+For bricks we had a method that always comes to an end, since only finitely many things could stick out. Here no such list is known. So the question is: *given two fractions $\lambda$ and $\mu$, do the machines forget?* Now $\lambda$ and $\mu$ may be any fractions, also larger than $1$ or negative. Cassaigne and Nicolas know only methods that need not come to an end. They also cite a result of Cassaigne, Tero Harju and Juhani Karhumäki: a method for all these pairs of machines would answer the same question for any two tables $\begin{pmatrix} p & q \\ 0 & r \end{pmatrix}$ of fractions, and that question they count among the open ones. If one finds two different histories with the same map, the answer is yes. If one finds none after a million years, one knows nothing.
 
 :::answer 1
 **When does the end know the whole way?** What proves that it does? What proves that it does not? And what proves nothing?
@@ -308,7 +308,7 @@ Look at $m = 2$ first. If $|x| < |y|$, the steps $a$ and $A$ make $x$ the larger
 :::piece home
 :::
 
-*Press on a point.* The piece goes back from it, and in each step it makes the larger number smaller, until this is no longer possible. The place where it ends we call the *home* of the point. The green points have their home on the line from left to right, the blue ones on the line from below to above, and the white ones on a diagonal.
+*Press on a point.* The piece goes back from it, and in each step it makes the larger of the two numbers smaller, both taken without their signs, until this is no longer possible. The place where it ends we call the *home* of the point. The green points have their home on the line from left to right, the blue ones on the line from below to above, and the white ones on a diagonal.
 
 :::try visible
 Let $m = 2$. (a) Suppose that $|x| < |y|$. Show that after a step $a$ or $A$ the first number is the larger one, without its sign. (b) Now let $x$ and $y$ be whole numbers, both different from $0$, and $|x| \ne |y|$. Show that exactly one of the four steps makes $|x| + |y|$ smaller. (c) Where does it end, if one always takes this step?
@@ -350,7 +350,7 @@ Prove it. Use the pair $(1,0)$, unless the history consists only of steps $a$ or
 +++ A hint
 Several steps $a$ one after the other add $nmy$ to $x$. How small can $|x + nmy|$ be if $|x| < |y|$?
 +++ Another hint
-Follow $(1,0)$. At which moment does it leave its place, and which of its two numbers is the larger one from then on, after each change between the letters?
+Follow $(1,0)$. At which moment does it leave its place, and which of its two numbers is the larger one from then on, without its sign, after each change between the letters?
 +++ Ours
 If the history consists of $n$ steps $a$, it carries $(0,1)$ to $(nm, 1)$, and similarly for $A$.
 
@@ -712,9 +712,9 @@ For the third one the twin is short as well, and this proves nothing. We calcula
 
 ## Still open
 
-**Fractions.** For the step lengths that are fractions between $0$ and $2$ the twin does not help, since a fraction is its own twin. Some of them forget, as $\frac12$ does. For no fraction in this part of the line does anybody know that it remembers. Roger Lyndon and Joseph Ullman asked whether all of them forget. For $m = \frac sr$ with $s$ from $1$ to $5$ this is a consequence of a theorem by [Sang-hyun Kim and Thomas Koberda](https://arxiv.org/abs/1901.06375) from $2019$. In a [paper that was last changed in July 2026](https://arxiv.org/abs/2512.20524) Wonyong Jang and Dongryung Yi call it a long-standing open problem.
+**Fractions.** For the step lengths that are fractions between $0$ and $2$ the twin does not help, since a fraction is its own twin. Some of them forget, as $\frac12$ does. For no fraction in this part of the line does anybody know that it remembers. Roger Lyndon and Joseph Ullman asked whether all of them forget. For $m = \frac sr$ with $s$ from $1$ to $5$ this is a consequence of a theorem by [Sang-hyun Kim and Thomas Koberda](https://arxiv.org/abs/1901.06375) from $2019$. In a [paper that was last changed in July 2026](https://arxiv.org/abs/2512.20524) Wonyong Jang and Dongryung Yi call a more general question a long-standing open problem. There a number $\alpha$ stands in the place of $m^2$, and $\alpha$ may be any fraction between $-4$ and $4$. Our question is the case $\alpha = m^2$ with a fraction $m$ between $0$ and $2$.
 
-**Two machines.** Whether $x \mapsto \lambda x$ and $x \mapsto \mu x + 1$ forget, for two given fractions: no method is known that always gives an answer. Now take steps with *three* numbers, where each new number is a sum of multiples of the old ones with whole factors. Somebody gives you a finite list of such steps, as long as they like. It is known that no method decides for every such list whether two different histories have the same map. David Klarner, Jean-Camille Birget and Wade Satterfield published this in $1991$. A gap in their proof was closed [thirty years later](https://arxiv.org/abs/2112.02408), but by then Julien Cassaigne, Tero Harju and Juhani Karhumäki had already proved more in another way. For lists of steps with two numbers the same is an open question.
+**Two machines.** Whether $x \mapsto \lambda x$ and $x \mapsto \mu x + 1$ forget, for any two given fractions: no method is known that always gives an answer. Now take steps with *three* numbers, where each new number is a sum of multiples of the old ones with whole factors. Somebody gives you a finite list of such steps, as long as they like. It is known that no method decides for every such list whether two different histories have the same map. David Klarner, Jean-Camille Birget and Wade Satterfield published this in $1991$. A gap in their proof was closed [thirty years later](https://arxiv.org/abs/2112.02408), but by then Julien Cassaigne, Tero Harju and Juhani Karhumäki had already proved more in another way. For lists of steps with two numbers the same is an open question.
 
 :::answer 3
 **When does the end know the whole way?** Where would you look first, if somebody gave you two steps that you have never seen?
@@ -723,7 +723,7 @@ For the third one the twin is short as well, and this proves nothing. We calcula
 :::ours
 If the end means the whole map, it knows the way if and only if the steps obey no rule of their own: no two histories have the same map. (If steps can be taken back, a step and its opposite cancel. That does not count, and it is the only rule.) Such steps are called *free*. If one sees only where *one* chosen point ends, even free steps can bring it to the same place by two different histories, as in the task with the ring.
 
-To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the line, the jump out of one part of the plane into another. If the last step always shows, if it can be undone, and if one sees when to stop, everything shows. If you see no such place, a remainder may help, or the steps may have a twin where the last step can be seen.
+To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the part from $0$ to $2$ for the machines that halve, the jump out of one part of the plane into another. If the last step always shows, if it can be undone, and if one sees when to stop, everything shows. If you see no such place, a remainder may help, or the steps may have a twin where the last step can be seen.
 
 To *disprove* it, two different histories with the same map are enough. If steps can be taken back, one word is enough that brings everything back and does not become empty when the detours are cut out. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. And one may have to look for a long time: for the two machines with $\frac23$ and $\frac35$ the first two different histories with the same map have twenty-seven steps each.
 

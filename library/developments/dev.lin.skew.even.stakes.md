@@ -49,9 +49,9 @@ The determinant of $A^{\mathsf T}$ is that of $A$. But $A^{\mathsf T}=-A$, and h
 Over the real numbers this is the end of the proof. Over the field with two elements $2=0$, and the equation says nothing. But the claim is true there as well.
 
 :::write pairs-of-terms proof | Without dividing
-Take $n=3$. Which terms of the determinant can be different from $0$, although the diagonal is $0$? Why do they cancel? Say it in general: each term belongs to a permutation $\sigma$ without a fixed point. Which other permutation has the opposite term?
+Take $n=3$. Which terms of the determinant can be different from $0$, although the diagonal is $0$? Why do they cancel? Then take any odd $n$. The terms that contain an entry of the diagonal are $0$. Each other term belongs to a permutation $\sigma$ without a fixed point. Which permutation has the opposite term?
 +++ hint
-Write a term as the product of the $a_{\sigma(j)j}$. Then $a_{12}a_{23}a_{31}$ belongs to $1\to3\to2\to1$.
+The term of $\sigma$ is $\operatorname{sgn}(\sigma)\prod_j a_{\sigma(j)j}$. For example $a_{12}a_{23}a_{31}$ belongs to $1\to3\to2\to1$, whose sign is $+$.
 +++
 For $n=3$ only two terms contain no entry of the diagonal, $a_{12}a_{23}a_{31}$ and $a_{13}a_{21}a_{32}$. Both have the sign $+$. The second one is $(-a_{31})(-a_{12})(-a_{23})$, the opposite of the first.
 
@@ -69,7 +69,7 @@ Is there a table for four moves for which no mixture gives $0$ against every rep
 +++
 Yes. Let each move beat all moves with a larger number, with the stake $1$. Then
 $$A=\begin{pmatrix}0&1&1&1\\-1&0&1&1\\-1&-1&0&1\\-1&-1&-1&0\end{pmatrix}$$
-has the determinant $1$: the first row gives $1-1+1$. So $Ax=0$ only for $x=0$, and no mixture makes all replies equal. Here the first move never loses. A mixture that uses a later move with a positive probability loses on average against the first move. So against an opponent who knows the mixture, only the first move is best.
+has the determinant $1$: the first row gives $1-1+1$. So $Ax=0$ only for $x=0$, and no mixture gives $0$ against every reply. It cannot give every reply the same other gain $c$ either: from $Ax=c\,(1,1,1,1)^{\mathsf T}$ and $x_1+\dots+x_4=1$ one gets $c=x^{\mathsf T}Ax$, and this is $0$, because the terms $a_{ij}x_ix_j$ and $a_{ji}x_jx_i$ cancel. Here the first move never loses. A mixture that uses a later move with a positive probability loses on average against the first move. So only the first move gives the largest gain that is certain on average against every reply.
 :::
 
 ::drills tables
@@ -85,11 +85,11 @@ We say that $v$ *sees* $w$ if $b(v,w)\ne0$. If $b(v,w)=0$, we call them *perpend
 For symmetric forms one [splits off one vector at a time](/read/dev.lin.forms.diagonal.table-of-squares), if $2\ne0$ in the field. As long as the form is not $0$, there is a $v$ with $b(v,v)\ne0$, and then the vectors perpendicular to $v$ are a complement of its line.
 
 :::pause
-What goes wrong here, if $b$ is not $0$? What is the smallest part that one can split off such that $b$ is nondegenerate on it, that is, such that only $0$ is perpendicular to the whole part?
+What goes wrong here, if $b$ is not $0$? What is the smallest dimension, other than $0$, of a part $U$ on which $b$ is nondegenerate, that is, in which only the vector $0$ is perpendicular to all of $U$?
 +++
 There is no $v$ with $b(v,v)\ne0$. On each line $b$ is $0$, and a vector lies in its own perpendicular space, so this is no complement.
 
-If $b$ is not $0$, there are $e$ and $f$ with $b(e,f)\ne0$, and we can scale $f$ such that $b(e,f)=1$. These two belong together. Perhaps one can split off the plane of $e$ and $f$.
+If $b$ is not $0$, there are $e$ and $f$ with $b(e,f)\ne0$, and we can scale $f$ such that $b(e,f)=1$. These two belong together. In their plane $b(xe+yf,f)=x$ and $b(xe+yf,e)=-y$, so only $0$ is perpendicular to the whole plane. The smallest dimension is two. Perhaps one can split off this plane.
 :::
 
 :::write split proof | Split off a pair
@@ -112,7 +112,7 @@ Why do $r$ and $s$ depend only on $b$? The vectors that are perpendicular to eve
 
 [Everybody has at most one partner][^pairs]. The $g_j$ are perpendicular to everything. If there are none, $b$ is called *nondegenerate*, or *symplectic*. Then the dimension is even. [This is the case that one needs most often](/atom/lin.forms.alternating). *For an odd number of moves $Ax=0$ always has a solution $x\ne0$, because at least one vector remains without a partner.* But there need not be a mixture among the solutions. Let the first of three moves beat both others, with positive stakes. If no entry of $x$ is negative, the first row of $Ax=0$ gives $x_2=x_3=0$, and then the second one gives $x_1=0$.
 
-Compare this with symmetric forms. There one has to ask which numbers stand on the diagonal, and the answer [depends on the field](/read/dev.lin.forms.finite.circle-on-a-clock). Here nothing remains to be asked. On a space of dimension $n$ over any field there is, up to a change of the basis, exactly one alternating form for each even rank from $0$ to $n$, and none for an odd rank.
+Compare this with symmetric forms over a field in which $2\ne0$. They have a basis in which the matrix is diagonal, and then one still has to ask which numbers on the diagonal can be changed into which others. The answer [depends on the field](/read/dev.lin.forms.finite.circle-on-a-clock). Here nothing remains to be asked. On a space of dimension $n$ over any field there is, up to a change of the basis, exactly one alternating form for each even rank from $0$ to $n$, and none for an odd rank.
 
 [^pairs]: ![pairs]
   An alternating form with $r=3$ and $s=2$. A line stands for the value $b(e_i,f_i)=1$, read from left to right, and for $b(f_i,e_i)=-1$ in the other direction. All other values between basis vectors are $0$.
@@ -121,7 +121,7 @@ Compare this with symmetric forms. There one has to ask which numbers stand on t
 
 ## Do it with a graph
 
-Over the field with two elements an alternating matrix is something that one can draw. Take $n$ points, and join $i$ and $j$ if $a_{ij}=1$. The sign plays no role, since $-1=1$. A graph here has finitely many points, no point is joined to itself, and its lines have no direction. So the graphs with $n$ numbered points are exactly the alternating matrices with $n$ rows, and every graph has an even rank.
+Over the field with two elements an alternating matrix is something that one can draw. Take $n$ points, and join $i$ and $j$ if $a_{ij}=1$. The sign plays no role, since $-1=1$. A graph here has finitely many points, two different points are joined by one line or by none, no point is joined to itself, and the lines have no direction. So the graphs with $n$ numbered points are exactly the alternating matrices with $n$ rows, and every graph has an even rank.
 
 To split off a pair means: choose a line $ef$ and remove $e$ and $f$. The other points have to be made perpendicular to $e$ and $f$. As we saw, $x$ becomes $x-b(x,f)\,e+b(x,e)\,f$. So for two other points $x,y$ the new value is
 $$\begin{aligned}b(x,y)&+b(x,e)\,b(y,f)\\ &+b(x,f)\,b(y,e) .\end{aligned}$$

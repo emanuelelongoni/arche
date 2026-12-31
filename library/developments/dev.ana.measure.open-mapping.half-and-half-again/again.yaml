@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: Rough answers are enough
+  ask: How does one get exact solutions from rough ones?
+  say: Solve for the error, then for the error of the error. The lengths have a finite sum, and in a complete space the solutions add up.
+- part: Solvable, at a price
+  ask: How does one find one $C$ such that every $y$ has a solution with $\|x\| \le C\|y\|$?
+  say: 'Let $Y$ be complete. By Baire some closed set $F_n$ contains a ball with the radius $r$. Differences move it to $0$, and by stretching every $y$ can be solved up to $\frac12\|y\|$ at the price $\frac{2n}r\|y\|$. Then asking again in the complete space $X$ gives exact solutions at twice this price.'
+- part: Two ways to measure the same things
+  ask: When do two norms bound each other?
+  say: If the space is complete for both, and one is at most a constant times the other.
+- part: What cannot always be solved
+  ask: How does one prove that some null sequence is no sequence of Fourier coefficients?
+  say: If all were, there would be one number $C$ such that for every $N$ the sequence with $1$ for $|n| \le N$ and $0$ for all other $n$ came from a function $f_N$ with $\int_0^1 |f_N| \le C$. Then the partial sums at $0$ of all finite sums $P$ of waves with $|P| \le 1$ would be at most $C$ in size. But they can be as large as one likes.

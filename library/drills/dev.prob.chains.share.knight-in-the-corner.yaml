@@ -41,19 +41,19 @@ piles:
     marks: {purpose: find-what-counts, capability: explain, about: [lin.positive.graph-walk], needs: [], world: two towns, load: 2}
     form: choice
     question: In a connected town the square $x$ has two streets and $y$ has two streets as well. The square $x$ is in the busy centre, $y$ is at the end
-      of a long quiet road. Which one is visited more often in the long run by a walker who takes each of the streets at a square with the same chance?
+      of a long quiet road. A walker takes each of the streets at a square with the same chance. For which of the two is the mean share of the time in the long run larger?
     options:
-    - Both equally often
-    - $x$, because more ways lead through the centre
-    - $y$, because the walker is caught on the long road
+    - For neither, the two are equal.
+    - For $x$, because more ways lead through the centre
+    - For $y$, because the walker is caught on the long road
     - This depends on where the walker begins.
     notes:
     - ''
     - Only the streets that touch the square count. Many ways lead through the squares near $x$, but only two streets lead into $x$ itself.
     - However long they stay near the end of the road, only the number of streets at $y$ itself counts in the long run.
-    - In a connected town the shares in the long run do not depend on it.
+    - In a connected town with finitely many streets the mean shares in the long run do not depend on it.
     answer: 0
-    explanation: 'The share is the number of streets at the square divided by twice the number of all streets. So it is the same for $x$ and $y$. How the visits
+    explanation: 'The mean share tends to the number of streets at the square divided by twice the number of all streets. So it is the same for $x$ and $y$. How the visits
       are spread in time can be different, but this depends on the whole map, and we do not know it. The average does not see it.'
     lean:
       status: open

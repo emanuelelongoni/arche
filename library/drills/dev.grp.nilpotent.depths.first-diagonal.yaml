@@ -53,7 +53,7 @@ piles:
     - only on the diagonal with the number $2$
     notes:
     - ''
-    - Take $x$ with a $1$ in row $1$, column $3$, and $y$ with a $1$ in row $3$, column $6$.
+    - Let $x$ have above the diagonal only one $1$, in row $1$ and column $3$, and let $y$ have only one, in row $3$ and column $6$. Then $[x, y]$ has a $1$ in the corner.
     - $2 + 3 = 5$, and there is only one place on the diagonal with the number $5$.
     - The depth is at least $5$. So the diagonal with the number $2$ is zero.
     answer: 0
@@ -65,7 +65,7 @@ piles:
   title: Three in a circle
   show: 2
   place: before "Depths add in every group"
-  note: '*Two of three.* In general one alone is not enough. If two of the three subgroups are the same, one check covers both.'
+  note: '*Two of three.* In general one alone is not enough. Sometimes the two that one has to check are the same subgroup. If $H = K$, then $[[K, L], H]$ and $[[L, H], K]$ are equal, so one check is enough for $[[H, K], L]$.'
   items:
   - id: dev.grp.nilpotent.depths.first-diagonal/two-of-three
     marks:

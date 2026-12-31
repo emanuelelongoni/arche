@@ -9,7 +9,7 @@ raised: 2026-12-30
 mathematics-changed: yes
 ---
 
-Two ropes pull at a boat, at different points and in different directions. Can one replace them by *one* rope that has the same effect?
+Two ropes pull at a boat, at different points and in different directions. Can one replace them by *one* rope that has the same effect? Here a rope is only a force that pulls along a line. This line may lie anywhere in space, and we do not ask whether one could tie a rope to the boat there.
 
 In [the problems of an earlier page](/read/dev.lin.wedge.two.three-shadows) a force $F$ that pulls at the point $a$ became the product $(1,a)\wedge(0,F)$ in $\Lambda^2\mathbb R^4$. Its six coordinates give the force $F=(p_{01},p_{02},p_{03})$ and the moment $a\times F=(p_{23},-p_{13},p_{12})$. It remembers the line along which the force pulls, and nothing about where on this line the rope is tied.
 

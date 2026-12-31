@@ -28,7 +28,7 @@ test("the turning line grants a wish for an open set of times over a compact set
   assert.equal(FILMS.length, 3);
 });
 
-test("the times that grant a wish are found exactly", () => {
+test("the times that grant a wish are found for the settings of the tool", () => {
   const wish = (a: number, b: number, c: number, d: number, line = false) => ({ a, b, c, d, line });
   // sin(0.1) is a little less than 0.1, so a very short time grants this wish.
   const short = granted(1, wish(-0.1, 0.1, -0.1, 0.1));
@@ -88,7 +88,7 @@ test("margins settle or shrink", () => {
   assert.ok(margin(3, 60, 0, 0.5) >= 0.25);
 });
 
-test("the greatest radius is found exactly", () => {
+test("the greatest radius is found for the settings of the tool", () => {
   near(margin(3, 1, 0.96, 0.4), 0.96);
   for (const [p, e, n] of [[0.05, 0.1, 25], [0.06, 0.1, 16], [0.11, 0.1, 4], [0.24, 0.2, 4], [0.32, 0.4, 25], [0.44, 0.2, 1], [0.45, 0.5, 25]]) assert.ok(margin(3, n, p, e) <= p + 1e-12, `${p}`);
   near(margin(0, 1, 0, 0.5), 0.5);

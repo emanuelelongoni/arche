@@ -44,12 +44,12 @@ Let $J$ be the interval from $t_0$ to $t_0 + h$ with $h > 0$, let $B$ be a close
 
 $$x(t) = x_0 + \int_{t_0}^t F(s, x(s)) \, ds.$$
 
-*Measure an attempt by this equation.* For a continuous function $x_k$ from $J$ to $B$ let the *error* $\varepsilon_k$ be the greatest distance of the two sides on $J$. To show that the errors tend to $0$, it is enough to find larger numbers that do. We do not ask how well $x_k'$ agrees with the law. Many methods produce polygons, and a polygon has corners at which there is no speed.
+*Measure an attempt by this equation.* For a continuous function $x_k$ from $J$ to $B$ let the *error* $\varepsilon_k$ be the greatest distance of the two sides on $J$. To show that the errors tend to $0$, it is enough to find larger numbers that do. We do not ask how well $x_k'$ agrees with the law. Many methods produce polygons, and a polygon can have corners, at which it has no derivative.
 
-The law must be given on the whole ball, also where a height is negative. So for the bucket that fills we take $2 \sqrt{|x|}$, and for a bucket that runs out $-2 \sqrt{\max(x, 0)}$. If an attempt for the second law comes below $0$, it stands still from there on.
+The law must be given on the whole ball, also where a height is negative. So for the bucket that fills we take $2 \sqrt{|x|}$, and for a bucket that runs out $-2 \sqrt{\max(x, 0)}$. The second law has the speed $0$ at all heights $x \le 0$.
 
 - A solution with a slightly wrong start $a$ has the error $|a - x_0|$.
-- *Euler's polygon* with $k$ steps keeps the speed $F$ of the beginning of each step until its end. Suppose that $|F| \le M$ and that $Mh$ is at most the radius of $B$. Then the polygons stay in $B$, and their errors tend to $0$ for $k \to \infty$. This is a problem at the end.
+- *Euler's polygon* with $k$ equal steps begins at $x_0$, and it keeps the speed $F$ of the beginning of each step until its end. (For the bucket that runs out it may cross the height $0$ within a step. Then it finishes this step with the old speed, and it stands still from the next step on.) Suppose that $|F| \le M$ and that $Mh$ is at most the radius of $B$. Then the polygons stay in $B$, and their errors tend to $0$ for $k \to \infty$. This is a problem at the end.
 
 ## Do not compare, choose
 
@@ -91,13 +91,15 @@ Look at part (c). Suppose that $x$ is the only solution, but the attempts do not
 
 *Nobody has estimated how far an attempt is from the solution.* The proof says that the attempts arrive, and it does not say when.
 
-Is there a law where this helps? Its speeds at two places should not be bounded by $L$ times the distance, for any $L$, and still there should be only one solution. Play the film forwards. The bucket runs out with the speed $-2 \sqrt x$. Suppose that two buckets with this law begin at the same height. If one were ever higher than the other, it would fall faster.
+Is there a law where this helps? There should be only one solution, although for no $L$ do the speeds at two places always differ by at most $L$ times the distance. Play the film forwards. The bucket runs out with the speed $-2 \sqrt x$. Suppose that two buckets with this law begin at the same height. If one were ever higher than the other, it would fall faster.
 
 :::pause
 Make this a proof. Let $x$ and $y$ be two solutions for the law $-2 \sqrt x$ with the same start. Look at the derivative of $(x - y)^2$.
 +++
 It is $2 (x - y)(x' - y') = -4 (x - y) \left( \sqrt x - \sqrt y \right)$. The two brackets have the same sign or are both $0$. So the derivative is never positive, and $(x - y)^2$ does not increase. It begins at $0$ and is never negative. So it stays $0$.
 :::
+
+Attempts may also come below $0$, so we need the same for the law $-2 \sqrt{\max(x, 0)}$ at all real heights. The proof stays the same. The derivative of $(x - y)^2$ is now $-4 (x - y) \left( \sqrt{\max(x, 0)} - \sqrt{\max(y, 0)} \right)$. The last bracket is $0$ or has the sign of $x - y$, since $\sqrt{\max(x, 0)}$ never decreases when $x$ grows.
 
 So for the bucket that runs out, *every* method converges whose errors tend to $0$. The slope of $-2 \sqrt x$ near $0$ has no bound, and it does not matter.
 
@@ -138,7 +140,7 @@ Put infinitely many buckets side by side. The state is the list $x = (x_1, x_2, 
 Since the inflow $\frac1n$ is positive, the height $x_n$ is positive for $t > 0$. There $\sqrt{x_n}$ has a derivative greater than $\frac12$. So $x_n(t) \ge \frac{t^2}4$, *for every* $n$. This list does not tend to $0$. So at no time $t > 0$ is there a state that a solution could have.
 :::
 
-In this space every Cauchy sequence converges. It converges in each place of the list, uniformly for all places, and a uniform limit of lists that tend to $0$ tends to $0$ too. The law itself is harmless. The list of the speeds tends to $0$ if the list of the heights does. And if two states differ by at most $\delta$, their speeds differ by at most $\sqrt \delta$. So it is even uniformly continuous, and it is bounded on each ball. Attempts can be made as before, by acting on old news. On each short interval one integrates a known continuous function whose values are lists that tend to $0$. It is uniformly continuous, so its Riemann sums are a Cauchy sequence, and their limit is such a list again.
+In this space every Cauchy sequence converges. It converges in each place of the list, uniformly for all places, and a uniform limit of lists that tend to $0$ tends to $0$ too. The law itself is harmless. The list of the speeds tends to $0$ if the list of the heights does. And if two states differ by at most $\delta$, their speeds differ by at most $\sqrt \delta$. So it is even uniformly continuous, and it is bounded on each ball. Attempts can be made as before, by acting on old news. On each short interval one integrates a known continuous function whose values are lists that tend to $0$. Take Riemann sums for which the longest piece becomes as short as one likes. Two such sums differ by at most the length of the interval times the greatest difference between values of the function at two times whose distance is at most the sum of the two longest pieces. The function is uniformly continuous, so this is small for late sums. Hence the sums are a Cauchy sequence, and their limit is such a list again.
 
 *Only one step breaks:* the values do not lie in a compact set. At no time $t > 0$ does any part of the states $x_k(t)$ converge. Suppose that a part converges to a list $a$, and look at the $n$th bucket alone. Its heights are attempts for a law on the line, with errors that tend to $0$. So by the theorem a part of this part converges to a solution for the $n$th bucket, and $a_n \ge \frac{t^2}4$. This holds for every $n$, and so $a$ does not tend to $0$. In infinite dimension the claim is false.
 
@@ -203,4 +205,6 @@ Let $s$ be the last time with $x(s) = y(s)$. Then $x < y$ on $(s, 1]$, for $x(1)
 *It stays between.* Suppose that $z(t) > y(t)$ for some $t$. Let $t'$ be the first time after $t$ with $z(t') = y(t')$. It exists, since $z(1) = c < y(1)$. Between $t$ and $t'$ we have $z > y$, so $z' = F(t, y(t)) = y'$ there, and $z - y$ is constant. But it is $0$ at $t'$ and positive at $t$, a contradiction. In the same way $z$ is never below $x$.
 
 So $z' = F(t, z)$ on $[s, 1]$, and $z(s) = x(s) = y(s)$. If $s = 0$, then $z(0) = 0$, and we are done. If $s > 0$, let $z = x$ before $s$. At $s$ the derivatives from both sides are $F(s, x(s))$. So $z$ is a solution on $[0, 1]$ with $z(0) = 0$ and $z(1) = c$.
+
+The same holds for any other common start $a$. Use the law $F(t, a + u)$ for the start $u = 0$, and add $a$ to its solutions. By Peano's theorem with a large ball there is at least one solution on $[0, 1]$. So the heights that can be reached at the time $1$ always form an interval, which may be a single point.
 :::

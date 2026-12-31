@@ -40,7 +40,7 @@ export function grants(i: number, t: number, { a, b, c, d, line }: Wish) {
   return places.every((x) => less(c, f(x)) && less(f(x), d));
 }
 
-/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. */
+/** The times from −1 to 1 that grant a wish, as intervals without gaps, and whether the time 0 has granted neighbours before and after it. For the settings of the tool, with places and heights in steps of 1/10: the ends are machine numbers, and cuts closer than 1e-10 count as one. */
 export function granted(i: number, wish: Wish) {
   const { a, b, c, d, line } = wish;
   // Between two neighbours in this list the answer cannot change: at its times a height is met at an end of the places, or the spot enters or leaves them.
@@ -118,7 +118,7 @@ function places(i: number, k: number, v: number): number[] {
   if (i === 3 && v > -1e-12) put(v * v - 1 / k);
   return found;
 }
-/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and a place closer than 1e-12 to an end of the interval counts as the end. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
 export function margin(i: number, n: number, x: number, e: number) {
   let best = Infinity;
   for (let k = 1; k <= n; k++) {

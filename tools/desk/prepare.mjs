@@ -133,6 +133,14 @@ export async function blamed(repo, pulls, error) {
 /** What the site and the counts are made from. When it is the same as before, nothing has to be built. */
 export const made = async (site) => createHash("sha256").update((await run("git", ["-C", site, "ls-tree", "HEAD"])).split("\n").filter((l) => !/\t(tools|tests|jobs|\..*|[A-Z]+\.md)$/.test(l)).join("\n")).digest("hex");
 
+/** The site hand-off needs the same import resolution as the preview. */
+export function mergeOptions(attributes, preview = false) {
+  writeFileSync(attributes, "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
+  const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
+  const driver = (name) => `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, name))} %O %A %B`;
+  return ["-c", `core.attributesFile=${attributes}`, "-c", `merge.rules.driver=${driver("rules.mjs")}`, "-c", `merge.views.driver=${driver("views.mjs")}`];
+}
+
 /** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
 export async function gather(repo, site, pulls, tell, made = null) {
   const git = (...args) => run("git", ["-C", repo, ...args]);
@@ -148,14 +156,11 @@ export async function gather(repo, site, pulls, tell, made = null) {
     await git("worktree", "add", "-q", "--detach", site, first);
   }
   // Style sheets, lists of checks and the list of scenes grow by whole entries: keep both sides. A style sheet is joined by whole rules (rules.mjs).
-  const unions = join(site, "..", "unions");
-  writeFileSync(unions, "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n");
-  const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
-  const rules = `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, "rules.mjs"))} %O %A %B`;
+  const options = mergeOptions(join(site, "..", "unions"), true);
   for (const [i, branch] of branches.entries()) {
     tell("Putting the branches together", `${i + 1} of ${branches.length}`);
     try {
-      await there("-c", `core.attributesFile=${unions}`, "-c", `merge.rules.driver=${rules}`, "merge", "-q", "--no-edit", "-X", "theirs", branch);
+      await there(...options, "merge", "-q", "--no-edit", "-X", "theirs", branch);
     } catch (e) {
       // What is left is a file deleted on one side or added on both: the newer side counts.
       const files = (await there("diff", "--name-only", "--diff-filter=U")).split("\n").filter(Boolean);

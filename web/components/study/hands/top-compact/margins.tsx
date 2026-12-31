@@ -33,12 +33,14 @@ export default function Margins() {
   const n = 240;
   // The poorest points of the coverings, 1/20 and 1/16, are among the points that are compared, if the window shows them.
   const xs = [...Array.from({ length: n + 1 }, (_, i) => (i / n) * wide), 1 / 20, 1 / 16].filter((x) => x <= wide).sort((a, b) => a - b).filter((x) => k.zero || x > 0);
-  const d = xs.map((x, i) => `${i ? "L" : "M"}${X(x).toFixed(1)} ${H(Math.min(room(k, x), 1.2 * tall)).toFixed(1)}`).join("");
+  // Without 0 the curve is drawn down to its end at 0, which does not belong to it.
+  const d = (k.zero ? "" : `M${X(0).toFixed(1)} ${H(0).toFixed(1)}`) + xs.map((x, i) => `${i || !k.zero ? "L" : "M"}${X(x).toFixed(1)} ${H(Math.min(room(k, x), 1.2 * tall)).toFixed(1)}`).join("");
   const p = clamp(y, k.zero ? 0 : wide / 200, wide);
   // The largest common margin, which is hard to hit by hand: close to it one means it. The level is compared, drawn and named with four decimals.
   const common = k.zero ? (k.thin ? 0.0375 : 0.05) : 0;
   const h = Math.abs(level - common) < tall / 150 ? common : Math.round(clamp(level, tall / 100, tall) * 1e4) / 1e4;
-  const poor = xs.filter((x) => room(k, x) < h - 1e-12);
+  // Without 0 the room of y is 3y/5 in both windows, so exactly the points below 5h/3 have less room than h.
+  const poor = k.zero ? xs.filter((x) => room(k, x) < h - 1e-12) : [0, Math.min(wide, (5 * h) / 3)];
   const best = room(k, p);
   const c = helper(k, p);
   const [a, b] = ofPoint(k, c);
@@ -75,7 +77,7 @@ export default function Margins() {
         </text>
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
-        <p className="big">{poor.length ? (k.zero ? `The level ${dec(h, 4)} is greater than ${k.thin ? "3/80 = 0.0375" : "1/20 = 0.05"}. So it is not a margin for all points.` : `The level ${dec(h, 4)} is not a margin for all points.`) : view && k.zero ? "In this window every point has so much room." : view ? "Under the curve, as far as one can see here." : k.zero ? `The level ${dec(h, 4)} is a margin for all points.` : "Under the curve? Look closer at 0."}</p>
+        <p className="big">{poor.length ? (k.zero ? `The level ${dec(h, 4)} is greater than ${k.thin ? "3/80 = 0.0375" : "1/20 = 0.05"}. So it is not a margin for all points.` : `The level ${dec(h, 4)} fails at every point y with 0 < y < 5/3 · ${dec(h, 4)}.`) : view ? "In this window every point has so much room." : `The level ${dec(h, 4)} is a margin for all points.`}</p>
         <p>
           The point at about {say(p)} has room for about {say(best)}, in the set of {c === 0 ? "0" : c === 1 ? "1" : `about ${say(c)}`}.{" "}
           {k.zero ? (k.thin ? "The poorest point is 1/16, with room for 3/80 = 0.0375." : "The poorest point is 1/20, with room for 1/20.") : "Towards 0 the room shrinks with the point, and no level lies under the whole curve."}

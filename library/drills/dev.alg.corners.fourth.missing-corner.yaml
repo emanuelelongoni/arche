@@ -99,7 +99,7 @@ piles:
     explanation: A closed relation with three corners and without the fourth shows it. If a closed relation contains all $(a, a)$ and is
       not symmetric, there are such corners. For the
       whole numbers with $+$ the order does this. If $a$ divides $b$ and $c$ divides $d$, then $ac$ divides $bd$, and $1$
-      divides $2$ but $2$ does not divide $1$. With the change of sign it is not closed. "Leaves the same remainder" is an equivalence relation, and there
+      divides $2$ but $2$ does not divide $1$. The order on the integers is not closed under the change of sign, since $0 \le 1$ but not $0 \le -1$. "Leaves the same remainder" is an equivalence relation, and there
       three corners always force the fourth.
     lean:
       scope: To be written.
@@ -160,7 +160,7 @@ piles:
     - 1
     - 4
     explanation: Let $d$ be the greatest common divisor. If $a$ modulo $m$ and $b$ modulo $n$ come from one integer, then $d$ divides
-      $b - a$. Conversely, let $b - a = td$, and write $d = um + vn$ with integers $u, v$. Then $a + tum = b - tvn$ is such an integer. So there is one block
+      $b - a$. Conversely, let $b - a = td$. Then $d = um + vn$ with integers $u, v$. For let $r$ be the least positive number of this form. The remainders of $m$ and $n$ after division by $r$ have this form too and are smaller than $r$, so they are $0$. So $r$ divides $m$ and $n$. And $d$ divides every number of this form, so $d$ divides $r$, and $r = d$. Then $a + tum = b - tvn$ is such an integer. So there is one block
       for each remainder modulo $d$.
     lean:
       scope: To be written.

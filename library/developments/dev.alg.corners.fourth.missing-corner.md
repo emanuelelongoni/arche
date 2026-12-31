@@ -142,7 +142,7 @@ This is useful for a "no". *One single relation shows that there is no formula.*
 
 ## Did we use the laws?
 
-Where did the proof use that the class is described by laws? It used that the free algebra *belongs* to the class. If not, the assumption about corners says nothing about it.
+Where did the proof use that the class is described by laws? For every class one can take the terms and count two as one if they agree in all members of the class. If laws describe the class, this algebra of terms belongs to the class, and it is the free algebra. If it lies outside the class, the assumption about corners says nothing about it.
 
 Here is a class where this fails. Take the *finite* Latin squares, with the multiplication as the only operation. A set $R$ of pairs that is closed under multiplication is then closed under both divisions as well, because [in a finite set one gets back by going on][^finite]. So three corners force the fourth.
 
@@ -171,7 +171,7 @@ Let $R$ be a set of pairs in which three corners force the fourth. The *row* of 
 Let $c$ be in the row of $a$ and in the row of $b$. Let $d$ be in the row of $b$. Then $(a, c)$, $(b, c)$, $(b, d)$ are in $R$, so $(a, d)$ is. So the row of $b$ is contained in that of $a$, and in the same way the other way round.
 :::
 
-So the rows fall into classes, the columns too, and one sees blocks. For algebras the classes can even calculate.
+So the rows fall into classes, the columns too, and one sees blocks. Now let $R$ be an algebra of pairs, and look only at the rows and columns that are not empty. Then one can even calculate with the classes.
 
 :::atom alg.corners.fibre-product | Blocks along a common quotient
 Let a class of algebras be described by laws and have the properties above. Let $A$ and $B$ be members, and let $R$ be an algebra of pairs in $A \times B$ such that each element of $A$ and each element of $B$ occurs. Then there are an algebra $C$ and homomorphisms $f : A \to C$ and $g : B \to C$, both onto, such that
@@ -188,7 +188,7 @@ Let $f(a)$ be the class of any $b$ with $(a, b)$ in $R$. There is one, and any t
 Let $f(a) = g(b)$. Then there is a $b'$ in the row of $a$ that is related to $b$. So $b'$ and $b$ lie in the row of some $a'$. The rows of $a$ and $a'$ have $b'$ in common, so they are equal. So $b$ is in the row of $a$.
 :::
 
-For the clocks $C$ is the clock with two hours: a number modulo $4$ and one modulo $6$ belong together if both are even or both are odd. For groups this is [Goursat's description of the subgroups of a product](/atom/grp.products.goursat).
+For the clocks $C$ is the clock with two hours: a number modulo $4$ and one modulo $6$ belong together if both are even or both are odd. For groups this is [Goursat's description of the subgroups of a product](/atom/grp.products.goursat). For a subgroup in which not every element of the two groups occurs, one takes for $A$ and $B$ the elements that do.
 
 ::drills blocks
 

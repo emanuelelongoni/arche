@@ -98,7 +98,7 @@ The law answers many questions at once. Say each time what the things, the renam
 +++ A hint
 Rearrange in (a) the eleven places, in (b) the people, in (c) the $n$ elements. Take one word, one way to form pairs, one set, and ask what leaves it as it is.
 +++ Ours
-Each time any two of the things can be turned into each other, so there is only one shape.
+Each time any two of the things can be turned into each other, so there is only one shape. For two words, send the places of each letter in the first to the places of the same letter in the second. For two ways to form pairs, send the pairs of the first to the pairs of the second, and in each pair the two people to the two people. For two sets of $k$ elements, send the one to the other, and the elements outside the one to those outside the other.
 
 (a) The $11!$ rearrangements of the places turn words into words. A word stays as it is if places with S are exchanged among themselves, and in the same way those with I and with P. There are $4$ S, $4$ I, $2$ P and one M. So there are $\frac{11!}{4!\,4!\,2!} = 34\,650$ words.
 
@@ -168,7 +168,7 @@ With $a$ red and $b$ blue elements there are $a!\,b!$ symmetries. The sum of all
 :::
 
 :::answer 1
-If all forms with names are equally likely, then each shape occurs in proportion to its weight, one divided by the number of its symmetries.
+Let one finite group of renamings act on finitely many forms, at least one, and let all these forms be equally likely. Then each shape occurs in proportion to its weight, one divided by the number of its symmetries.
 :::
 
 # Heads or tails
@@ -216,7 +216,7 @@ Show that the probability that a random drawing with $n$ points has a symmetry o
 +++ A hint
 How many rearrangements move exactly $m$ points? A rough bound is enough.
 +++ Another hint
-Add the probabilities for all $\sigma$ that move something. You get a geometric series.
+For each $m$ multiply your bound for the number of $\sigma$ by the bound for the probability in the last task. Add these products, beginning with $m = 2$. For large $n$ the sum is smaller than that of an infinite geometric series.
 +++ Ours
 If $\sigma$ moves exactly $m$ points, one can choose these points in $\binom nm$ ways and then rearrange them in at most $m!$ ways. So there are at most $\binom nm m! = n(n-1)\cdots(n-m+1) \le n^m$ such $\sigma$. And $m = 1$ is not possible.
 
@@ -428,7 +428,7 @@ Modulo $2^k$ one can divide by $3$. So the first rule says what $x_1$ is.
 +++ Ours
 The first rule says $x_1 = -\frac73x_2$. So $x_2$ alone generates the group. Put this into the second rule: $-14x_2 + 2x_2 = -12x_2 = 0$. One can divide by $-3$, and what is left is $4x_2 = 0$. So the group is $\mathbb Z/4$.
 
-This always works. If only zeros are left, each element that is left gives a piece $\mathbb Z/2^k$. Otherwise take a number that is not $0$ and is divisible by $2$ least often. Modulo $2^k$ all the others are multiples of it. So one can subtract multiples of its rule from the other rules, until its column is clear. The rules generate the same subgroup as before. Then one can clear its row, if one takes other elements in place of $x_1, \dots, x_n$ that generate the same group. After this one element has a rule for itself, and one goes on with the rest.
+This always works. If only zeros are left, each element that is left gives a piece $\mathbb Z/2^k$. Otherwise take a number that is not $0$ and is divisible by $2$ least often. Modulo $2^k$ all the others are multiples of it. So one can subtract multiples of its rule from the other rules, until its column is clear. The rules generate the same subgroup as before. Now call this number $a$ and let it stand with $x_1$. Every number in its row is a multiple of $a$, so its rule is $ax_1 + ab_2x_2 + \dots + ab_nx_n = 0$. Take $y_1 = x_1 + b_2x_2 + \dots + b_nx_n$ in place of $x_1$ and keep the others. One gets $x_1$ back by subtracting, so these elements generate the same group. The rule becomes $ay_1 = 0$. The other rules do not contain $x_1$ any more, so they stay as they are. So $y_1$ has a rule for itself, and one goes on with the rest.
 :::
 
 :::piece rules
@@ -468,7 +468,7 @@ Let $p = 2$, $n = 2$ and $k \ge 2$. How likely is it that the two rules leave (a
 
 Compare with what the piece shows for two elements and rules: $37.5\,\%$, $28.1\,\%$ and $2.3\,\%$. And see how the numbers were made. There are always two questions. *How many $N$ leave the group $A$? And how likely is it that the rules generate exactly this $N$?* The second answer had the same factor $\frac38$ each time. The first question is a question about patterns.
 
-And here is the answer to the riddle, before the proof. From here on a map from a group to a group is always a homomorphism. To look for an $N$ that leaves $A$ is to look for a map from all rows *onto* $A$, and to take what goes to $0$. If one applies the $s$ symmetries of $A$ afterwards, one gets $s$ different maps, the first one among them, and all have the same $N$. *So each $N$ is described $s$ times, and we divide by $s$.* All the rest only has to come out nearly the same for all groups.
+And here is the answer to the riddle, before the proof. From here on a map from a group to a group is always a homomorphism. To look for an $N$ that leaves $A$ is to look for a map from all rows *onto* $A$, and to take what goes to $0$. If one applies the $s$ symmetries of $A$ afterwards, one gets $s$ different maps, the first one among them, and all have the same $N$. *So each $N$ is described $s$ times, and we divide by $s$.* For the rest it is enough that the other factors have the same limit for each fixed group $A$, as the number of rules grows.
 
 For this rest we need three small facts. The first one says when random rows of remainders modulo $p$ generate everything.
 
@@ -647,13 +647,13 @@ And there are other limits.
 ## What you have in your hand
 
 - *Count forms.* Things of one shape: the number of renamings divided by the number of symmetries.
-- *Test a list.* Add the weights. If the sum is too small, it says how much is missing.
+- *Test a list.* First check that no shape stands on it twice. Then subtract the sum of the weights from the known total. The difference is the weight of the shapes that are missing.
 - *Count shapes.* If there are finitely many things and at least one: the total weight times the average number of symmetries, taken over all things. If this average is nearly $1$, the total weight is nearly the number of shapes.
 - *Count what lies behind maps.* Kernels of homomorphisms onto a finite group $A$: the number of these homomorphisms divided by the number of symmetries of $A$.
 - *Before you divide,* ask whether a renaming other than the neutral one leaves some thing as it is. If none does, dividing gives the number of shapes. If one does, it gives the total weight.
 
 :::answer 3
-Symmetries say how often the same thing is described. So one divides by them. If all $N$ forms are equally likely, as with networks and tables, a shape with $s$ symmetries has the probability $\frac g{Ns}$. With groups made of random rules one divides by $s$ to count the kernels, and for each group the probability goes to $\frac{c_p}s$.
+Symmetries say how often the same thing is described. So one divides by them. If all $N$ forms are equally likely, as with networks and tables, a shape with $s$ symmetries has the probability $\frac g{Ns}$. With groups made of random rules one divides by $s$ to count the kernels, and for each fixed finite commutative group $A$ whose number of elements is a power of $p$ the probability goes to $\frac{c_p}s$ as the number of elements and rules grows. For this $k$ must be so large that $p^{k-1}x = 0$ for all $x$ in $A$. It may also grow.
 :::
 
 # Your turn
@@ -729,7 +729,7 @@ And what about all finite groups? Of the nearly fifty thousand million shapes of
 :::ours
 How often does a shape occur? First count its forms. If every form is equally likely, a shape with $s$ symmetries has an $s$th part of what it would have if only the trivial one were there. So the star is rare, and the most symmetric group has the fewest tables. But each single table is as likely as any other.
 
-One need not see the names. A group that comes out of random numbers has never been given a name. But we know it only by the maps that lead to it, and these are repeated by its symmetries. So the same $\frac1s$ appears, with a factor that goes to $c_p$ for each group.
+One need not see the names. A group that comes out of random numbers has never been given a name. But we know it only by the maps that lead to it, and these are repeated by its symmetries. So the same $\frac1s$ appears. The factor before it goes to $c_p$ for each fixed group, if $k$ is large enough for that group.
 
 If one adds one divided by the symmetries, one gets simple results: $e$ for all finite sets, a product for all commutative groups with a power of $p$ elements. If one adds $1$ for each shape, the results are seldom simple. The symmetries are not an ornament of the things. They belong to the way in which one counts them.
 

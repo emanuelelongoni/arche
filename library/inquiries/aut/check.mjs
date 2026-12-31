@@ -33,6 +33,8 @@ for (const n of [4, 5, 6]) for (const o of X.orders([...Array(n).keys()])) {
   const m = o.filter((v, i) => v !== i).length; if (!m) continue; const seen = new Set(); let c = 0;
   for (const q of X.pairs(n)) { let k = `${q}`; if (seen.has(k)) continue; c++; for (let r = q; !seen.has((k = `${[...r].sort((a, b) => a - b)}`)); r = r.map((v) => o[v])) seen.add(k); }
   assert(c - (n * (n - 1)) / 2 <= (-m * (n - 2)) / 4 + 1e-9);
+  const moved = X.pairs(n).filter((q) => `${q.map((v) => o[v]).sort((a, b) => a - b)}` !== `${q}`).length;
+  assert(2 * moved >= m * (n - 2));
 }
 // the number of shapes of drawings, by the renamings that keep them, with whole numbers of any size
 const parts = (n, most = n) => (n === 0 ? [[]] : Array.from({ length: Math.min(n, most) }, (_, i) => i + 1).flatMap((a) => parts(n - a, a).map((r) => [a, ...r])));

@@ -7,7 +7,7 @@ import { sceneOf, type SceneName } from "../../lib/views/scenes";
 import { Space } from "../../lib/views/space";
 import { FLOOR, FLOORS, VIEWS, type OrderIn } from "../../lib/views/types";
 import { Close, Finder, Head, Rows, useData, Waiting } from "./parts";
-import { BAR, BAR_BENEATH } from "./ViewBar";
+import { viewTop } from "./ViewBar";
 
 /** Goals to begin with. */
 const GOALS: [name: string, readings: string[]][] = [
@@ -75,7 +75,7 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
         },
         covered: () => {
           const box = side.current!.getBoundingClientRect();
-          const top = 56 + (window.matchMedia(BAR_BENEATH).matches ? BAR : 0);
+          const top = viewTop();
           return window.innerWidth > 760 ? { left: box.right + 8, top, bottom: 0 } : { left: 0, top, bottom: window.innerHeight - box.top };
         },
       },

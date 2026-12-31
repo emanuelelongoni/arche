@@ -28,9 +28,9 @@ All places here are rounded. The first one is at $0.995$, $0.9975$, $0.9987$, an
 
 ::live top-fixed/track
 
-So the gate attracts everything. But does it hold what is near? A runner that starts just behind it, at a small $x > 0$, has to climb from $x$ to nearly $1$, and one step has at most the length $\frac18$. So the first place that is at least $\frac14$ is at most $\frac38$. There the runner is at least a quarter of the track away from the gate, however small $x$ was. So here is a resting place to which everything tends, and from which some points as near as you like first go far away.
+So the gate attracts everything. But does it hold what is near? A runner that starts just after it, at a small $x > 0$, has to climb from $x$ to nearly $1$, and one step has at most the length $\frac18$. So the first place that is at least $\frac14$ is at most $\frac38$. There the runner is at least a quarter of the track away from the gate, however small $x$ was. So here is a resting place to which everything tends, and from which some points as near as you like first go far away.
 
-These are two different properties, and [they have two names][^words]. The gate is *attracting*: what is near tends to it. It is not *stable*: what is near does not stay near.
+These are two different properties, and [they have two names][^words]. The gate is *attracting*: what is near tends to it. It is not *stable*: some starts, as near to the gate as you like, lead at least a quarter of the track away.
 
 [^words]: A fixed point $p$ is *stable* if for every $\varepsilon > 0$ there is $\delta > 0$ such that whatever starts closer than $\delta$ to $p$ stays closer than $\varepsilon$ for ever. It is *attracting* if there is $\delta > 0$ such that whatever starts closer than $\delta$ tends to $p$. With both it is *asymptotically stable*. [The number that decides](/read/dev.top.fixed.multiplier.cosine-key)
 
@@ -44,7 +44,7 @@ $x \mapsto -x$, or the step that leaves every point where it is. All distances f
 This was your guess about the two runners. Compare:
 :::
 
-After five steps they are at about $0.9997$ and at $0.073$. After twenty steps the first one is within $0.00000001$ of the gate, though never exactly there, and the second is at about $0.997$. The same distance at the beginning, and two different fates on the way. How could this happen? Behind the gate and in front of it the track looks different. The slope of the step is $\frac12$ at $x = 1$ and $\frac32$ at $x = 0$. The gate pulls on one side and pushes on the other, and what is pushed away comes back from behind.
+After five steps they are at about $0.9997$ and at $0.073$. After twenty steps the first one is within $0.00000001$ of the gate, though never exactly there, and the second is at about $0.997$. The same distance at the beginning, and two different fates on the way. How could this happen? Just after the gate and just before it the step does different things. The slope of the step is $\frac12$ at $x = 1$ and $\frac32$ at $x = 0$. The gate pulls on one side and pushes on the other, and what is pushed away comes back from the other side, where $x$ is close to $1$.
 
 ::drills words
 
@@ -57,7 +57,7 @@ Let $f : \mathbb R \to \mathbb R$ be continuous with $f(0) = 0$, and let $f^n(x)
 +++ hint
 If not, then $f(x) > x$ for all these $x$. Why? The orbit of such a point climbs at first, and it must come back. Look at the first place from which it does not climb any further.
 +++
-No $x$ with $0 < |x| < \delta$ is a fixed point, since its orbit tends to $0$. So the continuous function $f(x) - x$ has no zero between $0$ and $\delta$, and [it has one sign there](/read/dev.top.connected.intervals.nobody-at-a-border). Suppose that $f(x) > x$ for all $x$ from $0$ to $\delta$.
+No $x$ with $0 < |x| < \delta$ is a fixed point, since its orbit tends to $0$. So the continuous function $f(x) - x$ has no zero between $0$ and $\delta$, and [it has one sign there](/read/dev.top.connected.intervals.nobody-at-a-border). Suppose that $f(x) > x$ for every $x$ with $0 < x < \delta$.
 
 Let $0 < a < \delta$. An orbit that starts at $a > 0$ and climbs at every step cannot tend to $0$. So there is a first $n$ for which $b = f^n(a)$ satisfies $f(b) \le b$. Up to then the orbit has climbed, and as $f(a) > a$, we have $n \ge 1$ and $b > a$. The continuous function $f(x) - x$ is positive at $a$ and not positive at $b$. So it has a zero $q$ with $a < q \le b$, and $q$ is a fixed point.
 
@@ -66,12 +66,12 @@ Now $f^n$ is continuous, $f^n(0) = 0$ and $f^n(a) = b \ge q$. So some $y$ with $
 
 This is the heart of the matter. *If a point just to the right of $0$ moved to the right and came back in the end, there would be another resting place further right, and some runner in between would land exactly on it and be stuck there.* On the round track a runner comes home without turning round, and so no other resting place is needed.
 
-So near $0$, on the right of it each step goes to the left, and on the left of $0$ each step goes to the right. Is $0$ stable now?
+So near $0$, on the right of it each step goes to the left, and on the left of $0$ each step goes to the right. Is this alone enough to make $0$ stable?
 
 :::pause jump
-Not yet. Which step moves every point towards the other side of $0$ and may still carry it further away?
+No. Even $-2x$ does it. Find a continuous step that carries every $x \ne 0$ to the other side of $0$ and some points further away from $0$, and for which $0$ attracts all the same.
 +++
-For example $-2x$ for $x \ge 0$. From $0.1$ one gets to $-0.2$. This is less than $0.1$, as it has to be, but further from $0$. If the step for $x < 0$ is $-\frac x4$, one then gets to $0.05$. So two steps together halve the distance, from the right and from the left, and $0$ attracts.
+For example $-2x$ for $x \ge 0$. From $0.1$ one gets to $-0.2$. This is less than $0.1$, as it has to be, but further from $0$. If the step for $x < 0$ is $-\frac x4$, one then gets to $0.05$. So two steps together halve the distance, from the right and from the left, and $0$ attracts. This $0$ is stable too, but the directions of the single steps do not show it.
 :::
 
 Two steps together are a continuous map as well, and it attracts too. So the same argument gives $f(f(x)) < x$ on the right and $f(f(x)) > x$ on the left. From these two facts one builds a house [that nobody leaves][^house].
@@ -124,7 +124,7 @@ Why does the converse hold? Each point of a small compact ball needs some time t
 What about steps in the plane, or motions without steps? There one can go round. Put the track into the plane as a circle, and let all points outside and inside drift towards the circle while they run. Then everything except the centre tends to the gate, and [the gate still does not hold what is near][^plane].
 
 [^plane]: ![plane]
-  In polar coordinates $r' = r(1 - r)$ and $\theta' = 1 - \cos\theta$, in the plane without the centre. There $r(t) \to 1$. For $0 < \theta < 2\pi$ the angle grows and tends to $2\pi$ from below. So everything tends to the point $(1, 0)$, and what starts a little above it goes nearly all the way round and passes the opposite side. If one looks only once a second, one sees the same: $\cot\frac\theta2$ falls by exactly $1$ each second, so from the place on the circle with $\cot\frac\theta2 = N$ one is exactly opposite the gate after $N$ seconds.
+  In polar coordinates $r' = r(1 - r)$ and $\theta' = 1 - \cos\theta$, in the plane without the centre. There $r(t) \to 1$. For $0 < \theta < 2\pi$ the angle grows and tends to $2\pi$ from below. So everything tends to the point $(1, 0)$, and what starts a little above it goes nearly all the way round and passes the opposite side. If one looks only once a second, one sees the same: The derivative of $\cot\frac\theta2$ with respect to time is $-\frac{\theta'}{2\sin^2(\theta/2)} = -\frac{1 - \cos\theta}{2\sin^2(\theta/2)} = -1$. So for a whole number $N \ge 1$ one gets from the place on the circle with $\cot\frac\theta2 = N$ in $N$ seconds to the place with $\cot\frac\theta2 = 0$, that is $\theta = \pi$, exactly opposite the gate.
 
 This is an example of a differential equation, and it has infinitely many derivatives away from the centre. Smoothness does not help. [The refuted claim and its example](/atom/ana.plane-flows.false-attracting)
 

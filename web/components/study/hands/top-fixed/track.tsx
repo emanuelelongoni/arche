@@ -42,7 +42,7 @@ export default function Track() {
           <p>
             On the whole way the runner gets as far as about {dec(far, 3)} of the track from the gate{home === 0 ? ", and is at most one hundredth away from the beginning." : `, and is at most one hundredth away for good after ${home === 1 ? "1 step" : `${home} steps`}.`}
           </p>
-          <p>Is there a start behind the gate, as near to it as you like, that stays near on the way?</p>
+          <p>Can a runner who starts after the gate, between 0 and 0.01, stay within one hundredth of it all the way?</p>
           <p className="hands__acts">
             <Act on={() => setN(n + 1)} off={n >= LAST}>
               Take a step

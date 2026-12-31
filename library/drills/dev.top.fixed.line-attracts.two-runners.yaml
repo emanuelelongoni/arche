@@ -48,15 +48,15 @@ piles:
       load: 2
       belief: One orbit that goes away is enough.
     form: choice
-    question: What must one show to prove that $p$ is *not* stable?
+    question: Let $p$ be a fixed point. Which of these says exactly that $p$ is *not* stable?
     options:
     - There is one start whose orbit gets away from $p$.
     - There is an $\varepsilon > 0$ such that from starts as near to $p$ as you like some orbit gets at least $\varepsilon$ away from $p$.
     - Every orbit goes far away.
     notes:
-    - Perhaps nearer starts stay.
+    - This follows, but it is not enough. Perhaps nearer starts stay.
     - ''
-    - That is much more than needed.
+    - The orbit of $p$ itself stays at $p$.
     answer: 1
     explanation: 'The definition says: for every $\varepsilon$ there is a $\delta$. Its negation says: there is an $\varepsilon$ such that no $\delta$ will
       do. So for this one $\varepsilon$ there are starts as near as you like whose orbits are at some time at least $\varepsilon$ away.'
@@ -157,11 +157,11 @@ piles:
     question: Where does the proof of the theorem use that the space is a line?
     options:
     - Where a limit is a fixed point.
-    - Where a continuous function has a least value.
+    - Where a continuous function with real values has a least value on a compact set that is not empty.
     - Where a point just to the right of $0$ moves to the right and comes back, and so there must be another fixed point.
     notes:
     - This is true in each metric space.
-    - A continuous function with real values has a least value on every closed arc too.
+    - This is true on every compact set that is not empty, also on a closed arc.
     - ''
     answer: 2
     explanation: On the line a point that has moved to the right can come back only by turning round. Then $f(x) - x$ changes its sign, and there is a fixed point in between. On a circle an orbit can leave the point on one side and come back on the other, without ever turning round. The runners do this.
@@ -200,7 +200,7 @@ piles:
     - 0
     - 2
     explanation: Under halving seven steps are enough for all, since $2^{-7} < \frac1{100}$. Under $\frac x{1 + |x|}$ the point $x > 0$ is at $\frac x{1
-      + nx} \le \frac1n$, so $101$ steps are enough. For $x < 0$ the distances are the same. The runners need longer and longer, the nearer to the gate they start just behind it. A step makes $x$ at most $\frac32$ times as large, so from $x < \frac14\left(\frac23\right)^N$ one is still below $\frac14$ after $N$ steps.
+      + nx} \le \frac1n$, so $101$ steps are enough. For $x < 0$ the distances are the same. The runners need longer and longer, the nearer to the gate they start just after it. A step makes $x$ at most $\frac32$ times as large, so from $x < \frac14\left(\frac23\right)^N$ one is still below $\frac14$ after $N$ steps.
     lean:
       status: open
       scope: To be written.
@@ -218,14 +218,14 @@ piles:
     question: A common time $N$ is known for $\varepsilon$. Which step of the proof of stability needs that $N$ is one number?
     options:
     - that each $T^n$ is continuous
-    - that there is a smallest $\delta$ for the times before $N$
+    - that one can choose a positive radius for each time before $N$ and take the smallest of those chosen
     - that $T(p) = p$
     notes:
     - This holds for all $n$.
     - ''
     - This has nothing to do with $N$.
     answer: 1
-    explanation: Before the time $N$ there are only the start itself and the maps $T, \dots, T^{N-1}$. Each gives its own positive $\delta$, and finitely many positive numbers have a smallest one, which is positive. Infinitely many need not have one. For example, no positive number is smaller than all of $1, \frac12, \frac13, \dots$
+    explanation: Before the time $N$ there are only the start itself and the maps $T, \dots, T^{N-1}$. For each of them one chooses a positive $\delta$ that serves for it, and finitely many positive numbers have a smallest one, which is positive. Infinitely many need not have one. For example, no positive number is smaller than all of $1, \frac12, \frac13, \dots$
     lean:
       status: open
       scope: To be written.

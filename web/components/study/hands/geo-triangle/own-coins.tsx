@@ -26,7 +26,7 @@ export default function OwnCoins() {
   const height = (i: number) => foot(corner[i], corner[(i + 1) % 3], corner[(i + 2) % 3]);
   const straight = [0, 1, 2].some((i) => Math.abs(dot(sub(corner[(i + 1) % 3], corner[i]), sub(corner[(i + 2) % 3], corner[i]))) < 1e-9);
   const says = equal
-    ? "Two coins lie on each other. Now there are too few new points. Move one of them."
+    ? "Some of the coins lie exactly on each other. Then they share their whole rim, and there is no single new point for them. Turn the coins until all three lie at different places."
     : show === 0
       ? touch
         ? "Two of the coins only touch at the marked point, and one of the new points has fallen on it. The fourth coin still fits."

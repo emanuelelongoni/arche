@@ -133,7 +133,7 @@ Let $h$ be in $G$ and let $z = g(x)$ be any point. Then $\pi(h(z)) = \pi(hg(x)) 
 ## What to take with you
 
 - A symmetry of a group keeps what can be said with products. What the group does with points is another matter.
-- To find a map that respects a transitive group, choose the image of one point and let the group do the rest. Then check that no point gets two names, and that no two points get the same one.
+- To make an automorphism $\alpha$ of a transitive group visible, give one point $x$ a new name $y$ and let the group do the rest: $g(x)$ gets the name $\alpha(g)(y)$. No point gets two names exactly if $\alpha(G_x)$ is contained in $G_y$. For a relabelling the two must be equal, so that no two points get the same name either.
 - "Well defined" and "injective" are often the same calculation, read in two directions.
 - If something cannot be seen on some points, take others. A group can always be seen completely on itself.
 

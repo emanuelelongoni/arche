@@ -9,8 +9,8 @@ const CASES = [
   { name: "x³ − 3x + 1", top: "The field of the roots has degree 3. It is real, and the tower leaves it at once.", rungs: [["ℚ", 6, 3], ["ω", 3, 3], ["∛ω", 1, 1]], end: "The first step did nothing to the roots. The second one took all three symmetries away." },
   { name: "x⁴ − 2x² − 1", top: "Four roots: ±√(1 + √2) and ±√(1 − √2).", rungs: [["ℚ", 8, 8], ["√2", 4, 4], ["√(1 + √2)", 2, 2], ["√(1 − √2)", 1, 1]], end: "The last rung is the image of the one before. Without it two symmetries would be left, the identity and one more." },
   { name: "x⁵ − 2", top: "Five roots: ⁵√2 times the fifth roots of 1.", rungs: [["ℚ", 20, 20], ["ζ", 5, 5], ["⁵√2", 1, 1]], end: "ζ is a fifth root of 1. The first layer has four symmetries, ζ to ζ, ζ², ζ³, ζ⁴, and the second has five." },
-  { name: "x³ + x² − 2x − 1", top: "The roots are 2cos(k · 360°/7) with k = 1, 2, 3.", rungs: [["ℚ", 6, 3], ["ζ", 1, 1]], end: "ζ is a seventh root of 1. One root sign, and no cube root." },
-  { name: "x⁵ − 5x + 1", top: "Five roots, and all 120 permutations of them are symmetries.", rungs: [["ℚ", 120, 120], ["√−51", 60, 60], ["any root sign", 60, 60], ["another one", 60, 60]], end: "And so on. However many root signs come, the 60 even permutations stay." },
+  { name: "x³ + x² − 2x − 1", top: "The roots are 2cos(k · 360°/7) with k = 1, 2, 3.", rungs: [["ℚ", 6, 3], ["ζ", 1, 1]], end: "ζ is a seventh root of 1. One root sign, and no cube root. The field step has six symmetries, ζ to ζᵏ with k = 1, …, 6. But k and −k do the same to the three roots, so only three different ones are seen there." },
+  { name: "x⁵ − 5x + 1", top: "Five roots, and all 120 permutations of them are symmetries.", rungs: [["ℚ", 120, 120], ["√−51", 60, 60], ["any root sign", 60, 60], ["another one", 60, 60]], end: "And so on. √−51 is up to a rational factor the product of the differences of the roots, and it changes its sign under each odd permutation. After it, however many root signs come, the 60 even permutations stay." },
 ] as { name: string; top: string; rungs: [string, number, number][]; end: string }[];
 
 /** Two ladders side by side: fields going up, groups going down. The reader adds one root sign after the other. */
@@ -43,7 +43,7 @@ export default function Ladders() {
         </svg>
         <div className="duo__say" aria-live="polite">
           <p className="big">{rungs[n][2] === 1 ? "Only the identity is left. All roots are reached." : `${rungs[n][2]} symmetries of the roots of ${name} are left.`}</p>
-          {n > 0 && <p>{rungs[n][2] === rungs[n - 1][2] ? "This step did not change the symmetries of the roots." : `This layer had ${rungs[n - 1][2] / rungs[n][2]} symmetries, and they commute.`}</p>}
+          {n > 0 && <p>{rungs[n][2] === rungs[n - 1][2] ? "This step did not change the symmetries of the roots." : `This step divided the number of the symmetries of the roots by ${rungs[n - 1][2] / rungs[n][2]}. The quotient of the two groups is commutative.`}</p>}
           {done && <p>{end}</p>}
         </div>
       </div>

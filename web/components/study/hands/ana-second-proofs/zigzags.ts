@@ -6,7 +6,7 @@ export const T = (x: number, n = 24) => {
   for (let k = 0; k < n; k++) sum += near(2 ** k * x) / 2 ** k;
   return sum;
 };
-/** The first n binary digits of a number p/q with 0 <= p < q, exactly. */
+/** The first n binary digits of p/q after the point, for safe integers 0 <= p < q and n >= 0. Where there are two expansions it is the one that ends in zeros. */
 export function digits(p: number, q: number, n: number) {
   const out: number[] = [];
   let r = p;

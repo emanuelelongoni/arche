@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, type ReactNode } from "react";
-import { act, paper, rooms, way, type Group, type V } from "./mirrors.ts";
+import { act, dot, paper, rooms, way, type Group, type V } from "./mirrors.ts";
 import "./mirrors.css";
 
 const R = 3.1;
@@ -23,12 +23,13 @@ export function Sphere({ g, centre, radius = R, half = false, label, press, chil
         const key = [a, b].map((v) => v.map((x) => (Math.round(x * 1e4) + 0).toString()).join()).sort().join("|");
         if (seen.has(key)) continue;
         seen.add(key);
-        d += line(way(a, b, 24).map(at).filter(([x, y]) => Math.hypot(x, y) < (half ? 1.001 : 40) * K));
+        // The point opposite to the centre has no place on the paper. A wall that ends there goes on without end.
+        d += line(way(a, b, 24).filter((q) => 1 + dot(q, centre ?? g.centre) > 1e-4).map(at).filter(([x, y]) => Math.hypot(x, y) < (half ? 1.001 : 40) * K));
       }
       return d;
     });
     return { walls, all };
-  }, [g, at, half]);
+  }, [g, at, half, centre]);
   const near = (x: number, y: number) => all.reduce((best, r) => {
     const far = (q: V) => { const [u, v] = at(q).map((c) => c / K); return Math.hypot(u - x, v - y) / (1 + u * u + v * v); };
     return far(r.middle) < far(best.middle) ? r : best;
@@ -47,6 +48,12 @@ export function Sphere({ g, centre, radius = R, half = false, label, press, chil
 export const path = (at: (x: V) => [number, number], ps: V[]) => line(ps.map(at));
 /** The outline of the room of a word. */
 export const outline = (g: Group, word: string, at: (x: V) => [number, number]) => `${path(at, [0, 1, 2].flatMap((i) => way(act(g, word, g.corners[i]), act(g, word, g.corners[(i + 1) % 3]), 24)))}Z`;
+/** How far the walls of the room of a word stay from its middle on the paper. */
+export const space = (g: Group, word: string, at: (x: V) => [number, number]) => {
+  const [u, v] = at(act(g, word, g.middle));
+  const edge = [0, 1, 2].flatMap((i) => way(act(g, word, g.corners[i]), act(g, word, g.corners[(i + 1) % 3]), 60)).filter((q) => 1 + dot(q, g.centre) > 1e-4);
+  return Math.min(...edge.map((q) => { const [x, y] = at(q); return Math.hypot(x - u, y - v); }));
+};
 /** A place in the room of the word, close to wall i, for its number. */
 export const beside = (g: Group, word: string, i: number): V => {
   const [a, b] = [0, 1, 2].filter((j) => j !== i).map((j) => g.corners[j]);

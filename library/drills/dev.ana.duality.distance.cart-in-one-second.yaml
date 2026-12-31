@@ -17,8 +17,7 @@ piles:
       load: 1
       belief: Any measurement that shows the right number is a proof.
     form: choice
-    question: In the plane let the length of $(a, b)$ be $|a| + |b|$. The vectors $(s, s)$ are free. Which measurement proves that $(3, 1)$ has the distance
-      $2$ from them?
+    question: In the plane let the length of $(a, b)$ be $|a| + |b|$. The vectors $(s, s)$ are free. Which of these functions, just as it stands, is linear, is $0$ on all free vectors, never shows more than the length, and shows $2$ at $(3, 1)$? It proves that $(3, 1)$ has the distance $2$ from them.
     options:
     - $f(a, b) = a - 1$
     - $f(a, b) = a - b$
@@ -46,11 +45,10 @@ piles:
       load: 1
       belief: A measurement that is not the best one proves nothing.
     form: numbers
-    question: Somebody multiplies the force of the cart by $\frac14 - t$ and not by $\frac12 - t$. Then $1 = \int_0^1(\frac14 - t)w\,dt \le \frac5{16}\max|w|$.
-      Which lower bound for the force do they get, in newton?
+    question: Somebody multiplies the force of the cart by $\frac14 - t$ and not by $\frac12 - t$. Then $1 = \int_0^1(\frac14 - t)w\,dt \le \frac5{16}M$ with $M = \sup|w|$. Which lower bound for the strength $M$ do they get, in newton?
     answer: 3.2
     explanation: It is $\frac{16}5 = 3.2$, a correct bound, only not the best one. The area between $1 - t$ and the constant $\frac34$ is $\frac12(\frac1{16}
-      + \frac9{16}) = \frac5{16}$. Every blind measurement gives a true statement. Only the best one meets a plan.
+      + \frac9{16}) = \frac5{16}$. Since $\int w = 0$, every constant may be subtracted from $1 - t$, and each one gives a true bound. Only the best bound is reached by a plan.
     lean:
       status: open
       scope: To be written.
@@ -75,8 +73,7 @@ piles:
     - What does $f$ say about all the others?
     - ''
     answer: 2
-    explanation: From $f$ the distance is at least $7$, from $u$ it is at most $7$. So both are best, and neither needs a further proof. If the numbers
-      were $7$ and $6.5$, you would know that the distance lies between them.
+    explanation: From $f$ the distance is at least $7$, from $u$ it is at most $7$. So both are best, and neither needs a further proof. If $\|x - u\|$ were $7$ and $f(x)$ only $6.5$, you would know that the distance is at least $6.5$ and at most $7$.
     lean:
       status: open
       scope: To be written.
@@ -84,7 +81,7 @@ piles:
   title: Distances without angles
   show: 2
   place: after the theorem on the distance
-  note: '*A nearest vector gives an upper bound, a blind measurement a lower one.*'
+  note: '*Each vector of $U$ gives an upper bound, each blind measurement of norm at most $1$ a lower one.*'
   items:
   - id: dev.ana.duality.distance.cart-in-one-second/area-median
     marks:
@@ -97,7 +94,7 @@ piles:
       load: 2
       belief: The nearest constant is always the mean.
     form: numbers
-    question: Take functions on $[0, 1]$ with the area under $|g|$ as length. Let $g = 1$ on $[0, \frac13]$ and $g = 0$ elsewhere. How far is $g$ from the
+    question: Take integrable functions on $[0, 1]$ with the area under $|g|$ as length. Two functions that differ only on a set of the length $0$ count as the same. Let $g = 1$ on $[0, \frac13]$ and $g = 0$ elsewhere. How far is $g$ from the
       constants? Give a fraction or a decimal number.
     answer: 1/3
     explanation: 'For a constant $c$ between $0$ and $1$ the area is $\frac13(1 - c) + \frac23c = \frac13 + \frac c3$, so $c = 0$ is best. The proof by
@@ -128,7 +125,7 @@ piles:
     - For the measurement no completeness is needed.
     answer: 1
     explanation: 'Hahn and Banach give a best measurement in every normed space. A nearest vector can be missing: in the polynomials with $\max|p|$ on $[0,
-      1]$, those with $p''(1) = 0$ come as near as one likes to $x$ and never reach it.'
+      1]$, those with $p''(1) = 0$ come as near as one likes to $x$ and never reach it. It can be missing for a closed $U$ too: take the sequences that tend to $0$, with $\max|y_n|$ as length, and let $U$ consist of those with $F(y) = \sum_{n \ge 1}2^{-n}y_n = 0$. For $x = (1, 0, 0, \dots)$ each difference $r = x - u$ has $F(r) = \frac12$, so its length is at least $\frac12$. The value $\frac1{2(1 - 2^{-N})}$ at the first $N$ places and $0$ after them comes near to this. But length $\frac12$ would need $r_n = \frac12$ for every $n$, and then $r$ does not tend to $0$.'
     lean:
       status: open
       scope: To be written.

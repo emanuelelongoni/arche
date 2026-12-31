@@ -53,7 +53,7 @@ For (a): how many points of a lattice lie on the circle through the tip of $v$?
 +++ hint
 For (b): among the powers of $\varrho$ there is the turn by $\frac{360°}m$. Subtract two neighbours.
 +++
-(a) On the circle about $0$ through the tip of $v$ there are only finitely many points of the lattice. The images of $v$ under $\varrho, \varrho^2, \varrho^3, \dots$ all lie there. So two of them are equal, $\varrho^kv = \varrho^lv$ with $k < l$. Then $\varrho^{l-k}$ leaves $v$ alone, and a rotation of the plane that leaves an arrow alone is the identity.
+(a) On the circle about $0$ through the tip of $v$ there are only finitely many points of the lattice. The images of $v$ under $\varrho, \varrho^2, \varrho^3, \dots$ all lie there. So two of them are equal, $\varrho^kv = \varrho^lv$ with $k < l$. Then $\varrho^{l-k}$ leaves $v$ alone. As $v \ne 0$, it fixes two different points of the plane, $0$ and the tip of $v$. So it is the identity.
 
 (b) The powers of $\varrho$ are $m$ different turns whose $m$-th power is the identity. So they are all the turns by multiples of $\frac{360°}m$. Let $\sigma$ be the turn by the smallest positive angle, $\frac{360°}m$. Then $\sigma v - v$ is an arrow of the lattice. The tips of $v$ and $\sigma v$ have the distance $2|v|\sin\frac{180°}m$. For $m \ge 7$ this is less than $2|v|\sin 30° = |v|$, and it is not $0$. This cannot be.
 :::

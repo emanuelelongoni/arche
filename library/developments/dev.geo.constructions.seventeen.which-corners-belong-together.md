@@ -66,7 +66,7 @@ $$A=c_1+c_2+c_4+c_8,\qquad B=c_3+c_6+c_5+c_7 .$$
 :::pause yes
 Before we go on: is it important that $1,2,4,8$ are powers of $2$? Do the powers of $2$ belong together in a polygon with $13$ corners as well?
 +++
-There, doubling gives $1,2,4,8,16=3,6,12$, and only $12$ is the mirror image of $1$. So the six corners $1,2,4,5,3,6$ (as $8=-5$) belong together, and these are all, up to mirror images. What matters is that the doubling *comes back early*. For $17$ it comes back after four steps, because $2^4=16=-1$.
+There, doubling gives $1,2,4,8,16=3,6,12$, and only $12$ is the mirror image of $1$. So the six corners $1,2,4,5,3,6$ (as $8=-5$) belong together, and these are all, up to mirror images. Their sum is just $-1$. For one square root the doubling must visit exactly *half* of the mirror pairs. For $17$ it visits four of the eight, because $2^4=16=-1$. To come back early is not enough: with $31$ corners it visits $1,2,4,8,16=-15$ and is back, five of fifteen pairs, and this sum has degree $3$.
 :::
 
 The sum $A+B$ is easy. All $17$ corners together have the sum $0$, so $1+A+B=0$ and $A+B=-1$. What is the product? It consists of $16$ products, and for each of them
@@ -92,6 +92,10 @@ So $A$ and $B$ are the solutions of $x^2+x-4=0$. One of them is positive and one
 And $1,2,3,4$? Their sum also has images under the symmetries. But no multiplication, except by $\pm1$, sends this family to itself. So [the sum has eight different images][^eight], and its degree is $8$. A number that comes from rational numbers with one square root has a degree of at most $2$.
 
 [^eight]: The numbers $c_1,\dots,c_8$ are linearly independent over $\mathbb{Q}$. A relation between them would be a polynomial equation for $\zeta$ of degree at most $16$ without a constant term. Divided by $\zeta$ it would have degree at most $15$. So different families have different sums.
+
+How large is the degree in general? Let $p$ be an odd prime, $c_k=2\cos\frac{k\cdot360°}p$ and $j\ne0$ a corner. Multiply $j$ again and again by a number $m$ that is not a multiple of $p$, until you are back at $j$ or at its mirror image. Say that you have visited $d$ mirror pairs. Their $2d$ numbers are the products $jh$, where $h$ runs through the group $H$ that $m$ and $-1$ generate among the $p-1$ numbers other than $0$. A symmetry multiplies all numbers by some $u$ and makes the family $ujH$ out of $jH$. These families are the cosets of $H$. Two different ones have no number in common, and there are $\frac{p-1}{2d}$ of them. As for $17$, [different families have different sums][^any-prime]. So the sum has $\frac{p-1}{2d}$ different images, and this is its degree.
+
+[^any-prime]: The polynomial $X^{p-1}+\dots+X+1$ is irreducible for each prime $p$, by the same proof. So $\zeta$ has degree $p-1$, and a relation between $c_1,\dots,c_{(p-1)/2}$ would again give an equation for $\zeta$ of a degree that is at most $p-2$.
 
 ::drills families
 
@@ -188,7 +192,7 @@ So $A$ and $B$ are the roots of $x^2+x-h$, that is, $\frac{-1\pm\sqrt{1+4h}}2=\f
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The symmetries that decide are not the rotations. They multiply the numbers of the corners.
-- Corners belong together if a multiplication leads round among them. If for a prime $p$ it leads through $d$ mirror pairs, their sum has the degree $\frac{p-1}{2d}$. The longer the way, the smaller the degree.
+- Corners belong together if a multiplication leads round among them. Let $p$ be an odd prime. If the way from a corner other than $0$ leads through $d$ mirror pairs until it is back, their sum has the degree $\frac{p-1}{2d}$. The longer the way, the smaller the degree.
 - For $17$ corners one halves the $16$ symmetries three times. Each time costs one square root. The drawing has four circles, because the second step takes two.
 - For $n\ge3$ the regular polygon with $n$ corners can be drawn exactly if $n$ is a power of $2$ times different primes of the form $2^{2^k}+1$. There may be no such prime, and the power may be $1$.
 - To find a product of two such sums, do not multiply. Count, and use the symmetry.

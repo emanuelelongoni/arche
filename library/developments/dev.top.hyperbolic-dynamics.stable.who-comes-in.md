@@ -126,10 +126,10 @@ One calls $W$ the *local stable manifold*. (A *manifold* is a curve, a surface o
 :::pause return
 Can a point leave the ball, travel about and come back, and in the end tend to $0$ all the same? Would it be in $W$?
 +++
-Nothing forbids it. The theorem knows only the ball. Such a point is not in $W$, because its orbit leaves the ball. But from some time on its orbit is in $W$: if it tends to $0$, it is at last in the ball for ever.
+Yes, this can happen. In the plane let $F(x, y) = \bigl(\frac x2,\ 2y\,\chi(y)\bigr)$, where $\chi$ is a smooth function with $\chi(y) = 1$ for $|y| \le r$ and $\chi(y) = 0$ for $|y| \ge \frac32r$. For the norm take the larger one of $|x|$ and $|y|$. The point $\bigl(0, \frac34r\bigr)$ lies in the ball of the radius $r$. It goes to $\bigl(0, \frac32r\bigr)$, outside the ball, and then to $(0, 0)$. Such a point is not in $W$, because its orbit leaves the ball. But from some time on its orbit is in $W$: if it tends to $0$, it is at last in the ball for ever.
 :::
 
-So the set of *all* points that tend to $0$ consists of $W$ and all points that get into $W$ at some time. It is called the *global* stable set. Now let $F$ be a map of the whole space that is one to one, with a continuous derivative in both directions. Then this set is called the global stable *manifold*, and it can be long and wound. The points whose backward orbits tend to $0$ form the global unstable one. A point other than $0$ in both is called *homoclinic*. If the two cross there without touching, [very complicated motions](/atom/top.hyperbolic-dynamics.homoclinic) arise, as in [this example](/atom/top.hyperbolic-dynamics.horseshoe). Poincaré found this in the problem of three bodies, and he wrote that he did not even try to draw the figure.
+So the set of *all* points that tend to $0$ consists of $W$ and all points that get into $W$ at some time. It is called the *global* stable set. Now let $F$ map $\mathbb R^n$ one to one onto the whole of $\mathbb R^n$, and let $F$ and $F^{-1}$ be continuously differentiable. Then this set is called the global stable *manifold*, and it can be long and wound. The points whose backward orbits tend to $0$ form the global unstable one. A point other than $0$ in both is called *homoclinic*. If the two cross there without touching, [very complicated motions](/atom/top.hyperbolic-dynamics.homoclinic) arise, as in [this example](/atom/top.hyperbolic-dynamics.horseshoe). Poincaré found this in the problem of three bodies, and he wrote that he did not even try to draw the figure.
 
 The [theorem of Hartman and Grobman](/read/dev.top.hyperbolic-dynamics.hartman.four-is-two-squared) gives a set like the local $W$ as well: carry a small ball of $E^s$ back by the change of names, the *conjugacy*. But the names are only continuous. That the points of $W$ form a surface with a *continuous derivative* is new. And as the names are given only near $0$, that theorem too says nothing about points that leave and come back.
 
@@ -163,15 +163,15 @@ For $q(x) = x^2$ the orbit has bounded $x_k$, and the same calculation holds. It
 :::
 
 :::write away proof | How fast one is thrown out
-In the opening example let $(1, y)$ and $(1, y + \eta)$ be two starts. How far apart are their second coordinates after $n$ steps? Suppose that the start is off the right one by $10^{-10}$ and that all steps are exact. After how many steps does one see on which side one is thrown out? How does one find the right start by trying?
+In the opening example let $(1, y)$ and $(1, y + \eta)$ be two starts. How far apart are their second coordinates after $n$ steps? Suppose that the start is off the right one by $10^{-10}$ and that all steps are exact. After how many steps does the point leave the strip $-x^2 \le y \le 0$, so that one sees the side? How does one find the right start by trying, without knowing it?
 +++ hint
 The term $x^2$ is the same for both.
 +++
 The first coordinates are equal at each time. So the difference of the second ones is doubled in each step, and after $n$ steps they are $2^n|\eta|$ apart. An error of $10^{-10}$ becomes about $1$ after $33$ steps.
 
-But the decision falls earlier. After $n$ steps the strip $-x^2 \le y \le 0$ has only the height $4^{-n}$. Let the start differ from the right one, which is $-\frac47$ by the last problem, by $\eta$. Then after $n$ steps the point is at the height $-\frac47 4^{-n} + 2^n\eta$. It is still in the strip exactly if $-\frac37 \le 8^n\eta \le \frac47$. For $\eta = \pm10^{-10}$ this holds for $n \le 10$ and no longer. So after $11$ steps one sees the side.
+But the decision falls earlier. After $n$ steps the strip $-x^2 \le y \le 0$ has only the height $4^{-n}$. Let the start differ from the right one, which is $-\frac47$ by the last problem, by $\eta$. Then after $n$ steps the point is at the height $-\frac47 4^{-n} + 2^n\eta$. It is still in the strip exactly if $-\frac37 \le 8^n\eta \le \frac47$. For $\eta = \pm10^{-10}$ this holds for $n \le 10$ and no longer. So after $11$ steps the point is outside the strip, above it or below it.
 
-This helps to find the right start: each step without a decision makes the interval of the possible starts eight times as short. So halve the interval between a start that goes up and one that goes down, again and again.
+This helps to find the right start: each step without a decision makes the interval of the possible starts eight times as short. So begin with the interval from $-1$, which goes down, to $0$, which goes up. Follow its middle until it leaves the strip, and let it replace the end that goes to the same side. Do this again and again. Each middle is a fraction whose denominator is a power of $2$, so it is never $-\frac47$ and leaves the strip at some time. The intervals shrink to the right start.
 :::
 
 :::write both-ways proof | In and out

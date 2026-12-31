@@ -51,7 +51,7 @@ Which of the steps fails for the functions with the steep fall?
 +++
 In the space of the continuous functions, with the largest $|h(t)|$ as length, it is the second. For any $t < \frac12$ their values tend to $1$, for any $t > \frac12$ to $-1$. No continuous function could be the limit, not even [in the weak sense][^point].
 
-But it depends on the sense in which one asks for a limit. If the length is the area between $|h|$ and the axis, and functions with a jump belong to the space, then they do converge, to the function that jumps from $1$ to $-1$. Then the third step fails, because this function is not continuous.
+But it depends on the sense in which one asks for a limit. Take the space $L^1$ of the integrable functions, with the area between $|h|$ and the axis as length. There two functions that differ only on a set of the length $0$ count as the same. In this space they do converge, to the function that jumps from $1$ to $-1$: the distance is the area of the two triangles, $s$. Then the third step fails, because no continuous function differs from the jump only on a set of the length $0$. It would have to be $1$ on the whole left half and $-1$ on the whole right half, and at $\frac12$ both at once.
 :::
 
 [^point]: The value at a point is a measurement of the continuous functions. A weak limit $h$ would satisfy $h(t) = 1$ for $t < \frac12$ and $h(t) = -1$ for $t > \frac12$.
@@ -145,7 +145,9 @@ Let $L^\infty$ be the space of the measurable functions on $[0, 1]$ that are bou
 
 This is the pattern of much of modern analysis. *First enlarge the space until a best element exists for a cheap reason. Then study this element, and perhaps find that it was a good function all along.*
 
-For a bounded linear $f$ on the closed unit ball of $X$ such a larger space always exists: take $X^{**}$, and in place of $f$ the function $\psi \mapsto \psi(f)$. It continues $f$, and it is continuous for the weak-star topology, so it has a largest value on the ball of $X^{**}$. This value is $\|f\|$, no more than one could come near to before. (Another continuation of $f$ need not have a largest value.) But the elements of $X^{**}$ may be hard to describe. One would like to take a smaller dual space, or $X$ itself, but [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
+For a bounded linear $f$ on the closed unit ball of $X$ such a larger space always exists: take $X^{**}$, and in place of $f$ the function $\psi \mapsto \psi(f)$. It continues $f$, and it is continuous for the weak-star topology, so it has a largest value on the ball of $X^{**}$. This value is $\|f\|$, no more than one could come near to before. (Another continuation of $f$ [need not have a largest value][^other].) But the elements of $X^{**}$ may be hard to describe. One would like to take a smaller dual space, or $X$ itself, but [there are spaces that are none](/read/dev.ana.duality.krein-milman.ball-without-corners).
+
+[^other]: Take $X = \ell^1$ and $f(x) = \sum\frac n{n + 1}x_n$, as in the first problem below. The elements $\psi$ of $X^{**}$ measure bounded sequences, among them the $e_n$. Put $F(\psi) = \sum\frac n{n + 1}\psi(e_n)$. If one lets $\psi$ measure $N$ suitable signs followed by zeros, one sees that $\sum_{n \le N}|\psi(e_n)| \le \|\psi\|$. So the series converges, and $|F(\psi)| < 1$ if $\|\psi\| \le 1$. For a vector $x$ in place of $\psi$ one has $\psi(e_n) = x_n$, so $F$ continues $f$. And $F$ comes as near to $1$ as one likes, already at the vectors $e_n$.
 
 ## What to take with you
 

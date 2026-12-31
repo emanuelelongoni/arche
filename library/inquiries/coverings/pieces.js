@@ -46,7 +46,7 @@ export const pieces = {
     const draw = () => {
       g.replaceChildren();
       const tiles = range(7).flatMap((a) => range(5).map((b) => [a - 3, b - 2]));
-      // First all tiles, then all lamps, then all people, so that nothing covers a raised hand.
+      // First all tiles, then all lamps, then the strong frame, then all people, so that nothing covers a raised hand.
       for (const [a, b] of tiles) {
         const [x, y] = at(X.hall.w * (a - 0.5), X.hall.l * (b + 0.5));
         S("rect", { x: f1(x), y: f1(y), width: k * X.hall.w, height: k * X.hall.l, class: "hall__frame" }, g);
@@ -55,6 +55,8 @@ export const pieces = {
         const l = X.image(rule, lamp, a, b);
         dot(g, at(l.x, l.y), 6, "hall__lamp");
       }
+      const [x, y] = at(-X.hall.w / 2, X.hall.l / 2);
+      S("rect", { x, y, width: k * X.hall.w, height: k * X.hall.l, class: "hall__own" }, g);
       for (const [a, b] of tiles) {
         const own = !a && !b, p = X.image(rule, me, a, b), [cx, cy] = at(p.x, p.y), who = S("g", { transform: `translate(${f1(cx)} ${f1(cy)}) scale(${p.hand} 1)`, class: own ? "hall__me" : "hall__copy" }, g);
         S("path", { d: "M-9 0L-14 -15", class: "hall__arm" }, who);
@@ -63,8 +65,6 @@ export const pieces = {
         dot(who, [0, 0], 5, "hall__head");
         S("path", { d: "M-3 -4L0 -10L3 -4Z", class: "hall__head" }, who);
       }
-      const [x, y] = at(-X.hall.w / 2, X.hall.l / 2);
-      S("rect", { x, y, width: k * X.hall.w, height: k * X.hall.l, class: "hall__own" }, g);
       says.textContent = me.hand > 0 ? "You raise your left hand." : "You have been mirrored. To somebody who stayed in the hall, you now raise your right hand.";
     };
     const go = (dx, dy) => () => ((me = X.step(rule, me, dx * me.hand, dy)), draw());

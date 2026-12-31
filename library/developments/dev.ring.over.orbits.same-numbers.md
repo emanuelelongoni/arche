@@ -42,7 +42,7 @@ Yes, the pair can be found up to the change of both signs. And three made-up num
 
 ## A group and its invariants
 
-Behind the example stands a group with two elements, $1$ and the change of both signs. In general let a finite group $G$ act on $K^n$ by linear maps. The set of all $gv$ with $g\in G$ is the *orbit* of the point $v$. A polynomial $F$ is called *invariant* if it stays the same polynomial when one inserts any of the linear maps $g$. Then $F(gv)=F(v)$ for all $g$ and all $v$. Over an infinite field one can also take this as the definition. Over a finite field it asks for less. For example $x^3-x$ is $0$ at each of the three numbers modulo $3$, but if $x$ is replaced by $-x$, it becomes another polynomial.
+Behind the example stands a group with two elements, $1$ and the change of both signs. In general let a finite group $G$ act on $K^n$ by linear maps. The set of all $gv$ with $g\in G$ is the *orbit* of the point $v$. A polynomial $F$ is called *invariant* if it stays the same polynomial when one inserts any of the linear maps $g$. Then $F(gv)=F(v)$ for all $g$ and all $v$. Over an infinite field one can also take this as the definition. Over a finite field equal values can be a weaker condition. For example $x^3-x$ is $0$ at each of the three numbers modulo $3$, but if $x$ is replaced by $-x$, it becomes another polynomial.
 
 The invariants form a ring $A$ in the ring $B$ of all polynomials. How large is it? Some invariants one gets for nothing.
 
@@ -104,7 +104,7 @@ A prime ideal need not belong to a point of the plane. Its zeros can form a whol
 :::pause
 Let the group consist of $1$ and the change of both signs on $\mathbb C^2$. Let $Q$ be the ideal of all polynomials that are $0$ on the line $y=x+1$. Which other prime ideal contains the same invariants?
 +++
-The ideal of the line $y=x-1$. The change of signs sends $(x,x+1)$ to $(-x,-x-1)$, and this is a point $(t,t-1)$ with $t=-x$. An invariant that is $0$ on one line is $0$ on the other one. The two *ideals* are one orbit. The orbits of the points of the plane are still pairs: each point of one line belongs together with its negative on the other one.
+The ideal of the line $y=x-1$. The change of signs sends $(x,x+1)$ to $(-x,-x-1)$, and this is a point $(t,t-1)$ with $t=-x$. An invariant that is $0$ on one line is $0$ on the other one. The two *ideals* are one orbit. On these lines the orbits of points are pairs: each point of one line belongs together with its negative on the other one.
 :::
 
 ::drills orbits
@@ -125,7 +125,7 @@ Above each prime number lies exactly one orbit: *two ideals, or one*. In this wa
 
 ## Real numbers
 
-That all values that satisfy the equations come from a point used that $K$ is algebraically closed. Without this, one half of the theorem stays: points with the same invariants still form one orbit. The other half does not.
+That all values that satisfy the equations come from a point used that $K$ is algebraically closed. Without this, one half of the theorem stays: for a finite group points with the same invariants still form one orbit. The other half can fail.
 
 :::pause
 Let $x^2=-1$, $xy=0$, $y^2=0$. The equation $uw=v^2$ holds. Where is the pair?
@@ -161,9 +161,9 @@ The orbit of $(1,0)$ comes as near to $(0,0)$ as one likes. A polynomial with th
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- $\prod_g(X-gb)$ has invariant coefficients. So every element is integral over the invariants of a finite group.
+- Let a finite group act on a commutative ring by automorphisms. Then $\prod_g(X-gb)$ has invariant coefficients. So every $b$ is integral over the invariants.
 - For a finite group two points have the same invariants exactly if they lie in one orbit. The proof makes an invariant by a product over the group.
-- Let a list of invariants generate all of them. Over an algebraically closed field those values of the list occur that satisfy all equations between its members.
+- Let a finite group act by linear maps over an algebraically closed field, and let a list of invariants generate all of them. Then exactly those values of the list occur that satisfy all equations between its members.
 - For a finite group that acts on a commutative ring the prime ideals above a given one form one orbit.
 - Over the real numbers, or for an infinite group, one half or the other can fail.
 :::

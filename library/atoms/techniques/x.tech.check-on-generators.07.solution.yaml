@@ -21,16 +21,20 @@ source:
 solves: x.tech.check-on-generators.07
 techniques:
 - atom: tech.test-against-infinite-groups
-  citation: '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies
-    for finite sets.'
+  citation: '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite
+    sets.'
 references:
 - grp.cosets.false-conjugate-into-is-equal
 - grp.cosets.normality-on-generators
 - tech.test-against-infinite-groups
 annotations:
   technique_note:
-  - '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite
-    sets.'
+  - '[[tech.test-against-infinite-groups]]: the step that fails is one that counting justifies for finite sets.'
   related_uses:
   - '[[grp.cosets.false-conjugate-into-is-equal]] is the same phenomenon for one element; [[grp.cosets.normality-on-generators]]
     states the correct test, with $t^{-1} s t$ as well as $t s t^{-1}$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B52.lean
+  declaration: Arche.Lessons.Sol.L8.B52.wrong_step
+  scope: The counterexample in GL_2(Q) with all its asserted properties, the correct steps 1, 2 and 5 to 6 for all
+    groups, and the statement for every finite H. That step 3 is the wrong one is shown by the counterexample.

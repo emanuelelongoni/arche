@@ -23,11 +23,10 @@ source:
 solves: x.tech.compute-with-central-commutators.04
 techniques:
 - atom: tech.linearise-commutators-on-an-abelian-normal-subgroup
-  citation: 'None from the registry. The solution writes commutators with $t$ through the action of $t$
-    on the abelian normal subgroup $N$: in additive notation on $N$, the commutator $[t, m]$ is $(\sigma
-    - 1)m$, and $D$ is the image of $\sigma - 1$, killed by $3$ because $\sigma - 1$ kills $3N \le Z$.
-    This move is proposed in the nilpotent cluster as [[tech.linearise-commutators-on-an-abelian-normal-subgroup]]
-    and is not yet in the registry.'
+  citation: 'None from the registry. The solution writes commutators with $t$ through the action of $t$ on the abelian
+    normal subgroup $N$: in additive notation on $N$, the commutator $[t, m]$ is $(\sigma - 1)m$, and $D$ is the
+    image of $\sigma - 1$, killed by $3$ because $\sigma - 1$ kills $3N \le Z$. This move is proposed in the nilpotent
+    cluster as [[tech.linearise-commutators-on-an-abelian-normal-subgroup]] and is not yet in the registry.'
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.index-two-normal
@@ -38,12 +37,18 @@ references:
 - tech.linearise-commutators-on-an-abelian-normal-subgroup
 annotations:
   technique_note:
-  - 'None from the registry. The solution writes commutators with $t$ through the action of $t$ on the
-    abelian normal subgroup $N$: in additive notation on $N$, the commutator $[t, m]$ is $(\sigma - 1)m$,
-    and $D$ is the image of $\sigma - 1$, killed by $3$ because $\sigma - 1$ kills $3N \le Z$. This move
-    is proposed in the nilpotent cluster as [[tech.linearise-commutators-on-an-abelian-normal-subgroup]]
-    and is not yet in the registry.'
+  - 'None from the registry. The solution writes commutators with $t$ through the action of $t$ on the abelian normal
+    subgroup $N$: in additive notation on $N$, the commutator $[t, m]$ is $(\sigma - 1)m$, and $D$ is the image
+    of $\sigma - 1$, killed by $3$ because $\sigma - 1$ kills $3N \le Z$. This move is proposed in the nilpotent
+    cluster as [[tech.linearise-commutators-on-an-abelian-normal-subgroup]] and is not yet in the registry.'
   related_uses:
-  - '[[grp.extensions.derived-exponent-divides-index]]; Exercise 3, where the index is $p^2$ and the move
-    works; [[grp.nilpotent.dihedral-nilpotent]], where commutators with a cyclic normal subgroup are computed
-    in the same way.'
+  - '[[grp.extensions.derived-exponent-divides-index]]; Exercise 3, where the index is $p^2$ and the move works;
+    [[grp.nilpotent.dihedral-nilpotent]], where commutators with a cyclic normal subgroup are computed in the same
+    way.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B60.lean
+  declaration: Arche.Lessons.Sol.L8.B60.sol04
+  scope: 'Proved for every group: centre of index 6 implies every non-identity element of G'' has order 3; also
+    that G/Z is not cyclic, that G'' is not central, and the three families of examples with centre of index 6 and
+    G'' of order 3 (dicyclic of order 12 as QuaternionGroup 3, S3 x C for any abelian C). Left out: the identification
+    of G/Z with S3 (the proof does not use it) and the remark on what the bound of Schur gives.'

@@ -17,13 +17,13 @@ source:
 solves: x.tech.ask-for-the-converse.09
 techniques:
 - atom: tech.ask-for-the-converse
-  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle
-    step: the converse of the prime-order case is stated, the search finds the smallest witness $Q_8$,
-    and the extra hypothesis "abelian" repairs it.'
+  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the
+    converse of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra hypothesis
+    "abelian" repairs it.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle
-    step: the converse of the prime-order case is stated, the search finds the smallest witness $Q_8$,
-    and the extra hypothesis "abelian" repairs it.'
+  citation: '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the
+    converse of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra hypothesis
+    "abelian" repairs it.'
 references:
 - grp.abelian.unique-subgroup-of-order-p-cyclic
 - grp.actions.false-unique-subgroup-of-order-p
@@ -37,9 +37,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the
-    converse of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra
-    hypothesis "abelian" repairs it.'
+  - '[[tech.ask-for-the-converse]], with [[tech.search-the-small-groups-first]] as its middle step: the converse
+    of the prime-order case is stated, the search finds the smallest witness $Q_8$, and the extra hypothesis "abelian"
+    repairs it.'
   related_uses:
   - '[[grp.pgroups.unique-subgroup-of-order-p]], which finds all $p$-groups with this property; [[grp.actions.false-unique-subgroup-of-order-p]];
     [[grp.zoo.q8]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B47.lean
+  declaration: Arche.Lessons.Sol.L8.B47.onePerPrime
+  scope: Refutes the statement with Q8, shows that a group of order at most 15 with one subgroup of each prime order
+    and not cyclic is isomorphic to Q8 or to the dicyclic group of order 12 (both are witnesses), counts the involutions
+    of the other small groups, and proves the abelian repair.

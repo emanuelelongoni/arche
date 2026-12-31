@@ -26,8 +26,12 @@ references:
 - tech.identify-a-quotient-by-a-surjection
 annotations:
   technique_note:
-  - '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]:
-    the map on cosets exists because $\mathbb{Z}$ lies in the kernel of $f$.'
+  - '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]: the map
+    on cosets exists because $\mathbb{Z}$ lies in the kernel of $f$.'
   related_uses:
-  - '[[grp.zoo.circle]]; [[grp.linear.projective-groups]], where the determinant plays the part of $f$;
-    [[grp.homs.first-isomorphism]].'
+  - '[[grp.zoo.circle]]; [[grp.linear.projective-groups]], where the determinant plays the part of $f$; [[grp.homs.first-isomorphism]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B66.lean
+  declaration: Arche.Lessons.Sol.L8.B66.circle_quotient
+  scope: The map x to cos 2πx + i sin 2πx is a surjective homomorphism from the reals to Mathlib's Circle with kernel
+    the integers, and it induces an isomorphism from R/Z to Circle.

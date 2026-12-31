@@ -24,9 +24,15 @@ references:
 - grp.abelian.false-maximal-cyclic-subgroup-is-a-factor
 annotations:
   technique_note:
-  - None from the registry. Part (a) relies on the existence of a complement proved in the third worked
-    instance and finds the complements by listing the elements of order $2$; (b) is a direct check of
-    the subgroups of order $4$.
+  - None from the registry. Part (a) relies on the existence of a complement proved in the third worked instance
+    and finds the complements by listing the elements of order $2$; (b) is a direct check of the subgroups of order
+    $4$.
   related_uses:
   - '[[grp.abelian.false-maximal-cyclic-subgroup-is-a-factor]]; [[grp.abelian.false-every-cyclic-subgroup-is-a-factor]];
     [[grp.abelian.cyclic-of-maximal-order-is-direct-factor]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B56.lean
+  declaration: Arche.Lessons.Sol.L8.B56.complements_in_Z8_Z2
+  scope: 'Both lists in Z/8 x Z/2, with complement meaning IsCompl in the subgroup lattice: the two complements
+    of (1,0), that every cyclic subgroup containing v equals the one v generates, that v has no complement, and
+    the element orders and subgroups of order 4 used.'

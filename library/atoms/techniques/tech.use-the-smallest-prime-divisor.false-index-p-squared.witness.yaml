@@ -17,12 +17,17 @@ source:
 refutes: tech.use-the-smallest-prime-divisor.false-index-p-squared
 references: []
 title: A reflection in the dihedral group of order 8
-gist: A subgroup of order $2$ and index $4$ that a rotation moves, and a subgroup of order $3$ in $A_4$
-  with trivial core.
+gist: A subgroup of order $2$ and index $4$ that a rotation moves, and a subgroup of order $3$ in $A_4$ with trivial
+  core.
 parts:
 - id: object
   title: The subgroups
 - id: failure
   title: The step that breaks
-  reason: The greatest common divisor of the order with the factorial of the index is the whole order
-    in both witnesses.
+  reason: The greatest common divisor of the order with the factorial of the index is the whole order in both witnesses.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B42.lean
+  declaration: Arche.Lessons.Sol.L8.B42.index_p_squared_witness
+  scope: Both witnesses, that no group of order below 8 is one, the two non-abelian groups of order 8 and normality
+    of every subgroup of Q8, the four conjugates and trivial core in A4, and the divisibility facts of the closing
+    paragraph.

@@ -17,9 +17,9 @@ source:
 solves: x.tech.define-the-smallest-such-object.10
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer:
-    the image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle
-    C \rangle$. That a smallest normal subgroup with abelian quotient exists is a known theorem and is only used here.'
+  citation: '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the image
+    of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle C \rangle$. That
+    a smallest normal subgroup with abelian quotient exists is a known theorem and is only used here.'
 references:
 - grp.cosets.false-normal-closure-is-union-of-conjugates
 - grp.foundations.false-join-is-product-set
@@ -28,10 +28,15 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the
-    image of $\langle C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle
-    C \rangle$. That a smallest normal subgroup with abelian quotient exists is a known theorem and is only used here.'
+  - '[[tech.check-on-generators]] for the repair, which is commentary and not part of the answer: the image of $\langle
+    C \rangle$ under conjugation is a subgroup containing $C$, so it contains $\langle C \rangle$. That a smallest
+    normal subgroup with abelian quotient exists is a known theorem and is only used here.'
   related_uses:
-  - '[[grp.solvable.derived-subgroup]]; [[grp.cosets.false-normal-closure-is-union-of-conjugates]], the
-    same mistake for normal closures; [[grp.foundations.false-join-is-product-set]], the same mistake
-    for joins.'
+  - '[[grp.solvable.derived-subgroup]]; [[grp.cosets.false-normal-closure-is-union-of-conjugates]], the same mistake
+    for normal closures; [[grp.foundations.false-join-is-product-set]], the same mistake for joins.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B68.lean
+  declaration: Arche.Lessons.Sol.L8.B68.step_four_wrong
+  scope: 'Proved: the S_3 counterexample to the identity of step 4, steps 1, 2, 3 and the repaired step 5 in every
+    group, that the generated subgroup is the smallest normal one with abelian quotient, and that C is closed in
+    S_3. That C need not be a subgroup is shown with a group of order 1024 built in the file.'

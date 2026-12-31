@@ -73,6 +73,25 @@ while (tried < 300) {
 // clovers alone
 for (const N of range(12).map((n) => n + 1)) { const may = [0, 2, 9, 11].includes(N % 12); if (N < 9 || may) assert.equal(X.cover(N, X.CLOVERS) !== null, may && N % 3 !== 1); }
 for (const N of range(60).map((n) => n + 1)) if (N % 3 !== 1) { const k = Math.ceil(N / 3); assert.equal(((N * (N + 1)) / 6 - k) % 2 === 0, [0, 2, 9, 11].includes(N % 12)); }
+// the fillings with clovers alone that the piece shows, and the block that leads from N to N + 12 rows
+for (const [n, up, down] of [[2, 1, 0], [9, 9, 6], [11, 13, 9], [12, 15, 11]]) {
+  const c = X.clovers(n);
+  assert.equal(new Set(c.flatMap((t) => t.cells).map(X.key)).size, (n * (n + 1)) / 2);
+  assert.equal(c.length * 3, (n * (n + 1)) / 2);
+  for (const t of c) assert.deepEqual(X.placed(t.what, t.place)[0], t.cells);
+  assert.deepEqual([up, down], [c.filter((t) => t.what === "up").length, c.filter((t) => t.what === "head").length]);
+}
+assert.equal(X.clovers(8), null);
+for (const [r, s] of [[2, 3], [3, 2]]) assert(X.cover(0, X.CLOVERS, range(r).flatMap((i) => range(s).map((j) => [i, j]))));
+for (const N of [2, 9, 11, 12]) { // twelve rows, the block, and a tray that begins at the cell (12, 12)
+  const parts = [X.tray(12), range(N).flatMap((i) => range(12).map((j) => [12 + i, j])), X.at(X.tray(N), [12, 12])];
+  assert.deepEqual(new Set(parts.flat().map(X.key)), new Set(X.tray(N + 12).map(X.key)));
+}
+{ // five rows can be filled with bars and clovers in thirty ways
+  const T = X.tray(5), used = new Set(), have = new Set(T.map(X.key));
+  const ways = () => { const c = T.find((d) => !used.has(X.key(d))); if (!c) return 1; let n = 0; for (const s of [...X.BARS, ...X.CLOVERS]) { const t = X.at(s, c).map(X.key); if (t.every((k) => have.has(k) && !used.has(k))) { t.forEach((k) => used.add(k)); n += ways(); t.forEach((k) => used.delete(k)); } } return n; };
+  assert.equal(ways(), 30);
+}
 // the least number of clovers is reached: k of them, all upright
 const few = { 2: [[0, 0]], 3: [[0, 0]], 5: [[0, 0], [2, 2]], 6: [[4, 3], [0, 0]], 8: [[5, 1], [0, 0], [6, 3]], 9: [[7, 0], [5, 2], [7, 5]], 11: [[1, 0], [7, 4], [9, 6], [6, 6]], 12: [[6, 6], [10, 8], [4, 4], [9, 0]] };
 for (const [n, l] of Object.entries(few)) { const up = l.flatMap((c) => X.at(X.CLOVERS[0], c)).map(X.key), rest = X.tray(+n).filter((c) => !up.includes(X.key(c))); assert.equal(l.length, Math.ceil(n / 3)); assert(rest.length === 0 || X.cover(+n, X.BARS, rest)); }
@@ -83,6 +102,7 @@ for (const w of X.SWAPS) { assert.deepEqual(X.board(w).at(-1), [0, 0]); assert.e
 assert(new Set(X.SWAPS.map(X.least)).size > 1);
 for (const n of [1, 2, 3]) assert.equal(X.least(rect(n, n)), n * n);
 assert.equal(X.least(rect(3, 2)), 6);
+{ const w = "abABaabABAbaaBAA"; assert(X.reduce(w) === w && X.key(X.board(w).at(-1)) === "0,0"); assert.equal(X.least(w), 0); } // only a lower bound
 // halving: exact fractions as pairs x·2^k + d with BigInt
 const maps = (w) => { let c = [1n, 0], d = [0n, 0]; const add = ([p, k], s) => [p + s * 2n ** BigInt(k), k]; for (const x of w) { if (x === "a") d = add(d, 1n); if (x === "A") d = add(d, -1n); if (x === "t") { c = [c[0], c[1] + 1]; d = [d[0], d[1] + 1]; } if (x === "T") { c = [2n * c[0], c[1]]; d = [2n * d[0], d[1]]; } } return { c, d }; };
 const adds = (w) => { const { c, d } = maps(w); assert.equal(c[0], 2n ** BigInt(c[1])); return Number(d[0]) / 2 ** d[1]; };
@@ -140,6 +160,11 @@ for (const p of range(9)) for (const q of range(9)) if (p && q) {
   assert.equal(flat(p, q), (p % 2 === 0 || q % 2 === 0) && (p % 3 === 0 || q % 3 === 0));
   assert.equal(X.cover(0, [shape(2, 3), shape(3, 2)], S) !== null, may);
 }
+
+// the ring of three times three squares: one tile alone has an effect
+{ const A = [1, 0, 2], B = [0, 2, 1], e = [0, 1, 2], then = (...l) => e.map((x) => l.reduce((y, m) => m[y], x)), right = (x) => (x === 2 ? A : e), up = (y) => (y === 2 ? B : e); // both are their own reverse
+  const loud = range(3).flatMap((x) => range(3).map((y) => [x, y])).filter(([x, y]) => then(right(x), up(y), right(x), up(y)).join() !== e.join());
+  assert.deepEqual(loud, [[2, 2]]); }
 
 // what the pieces can say
 assert.equal(X.sayTray(5, [], "", "bars"), "0 bars. 15 cells free.");

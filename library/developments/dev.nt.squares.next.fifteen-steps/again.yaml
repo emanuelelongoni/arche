@@ -3,12 +3,13 @@
   ask: How does one make sure that a prime $q$ divides a number exactly once?
   say: Ask for the remainder $q$ modulo $q^2$. Then the number is a multiple of $q$ and not of $q^2$.
 - part: As many as one likes
-  ask: Why are there gaps of any length?
-  say: Take one prime $q_i \equiv 3$ modulo $4$ for each neighbour and ask for $n + i \equiv q_i$ modulo $q_i^2$. The squares have no common factors, so
-    there is such an $n$.
+  ask: Why are there arbitrarily long gaps?
+  say: Take $k$ different primes $q_i \equiv 3$ modulo $4$, one for each neighbour. There are enough, since there are infinitely many. Ask for $n + i \equiv q_i$
+    modulo $q_i^2$. No two of the squares have a common factor, so there is such an $n$.
 - part: A promise in three lines
-  ask: How does one build a sum of two squares near $n$?
+  ask: How does one build a sum of two squares near a positive integer $n$?
   say: Take the largest square $x^2 \le n$ and then the first square $y^2 \ge n - x^2$. The sum is less than $2\sqrt2\sqrt[4]n + 1$ larger than $n$.
 - part: What nobody knows
   ask: What is not known about the steps?
-  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough. The known examples are much shorter than the fourth root allows.
+  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough. One knows only that infinitely many steps are longer than a fixed
+    constant times $\log n$.

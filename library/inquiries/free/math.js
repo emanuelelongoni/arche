@@ -5,7 +5,7 @@ export const step = (s, [x, y], m = 1) => (s === "a" ? [x + m * y, y] : s === "A
 /** Histories are written from the last step back, so the last letter acts first. */
 export const run = (word, p, m = 1) => [...word].reverse().reduce((q, s) => step(s, q, m), p);
 export const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
-/** The only history of two positive numbers without a common divisor, from (1, 1), the last step first. */
+/** The only history of two positive whole numbers whose only common divisor is 1, from (1, 1), the last step first. */
 export const past = (x, y) => {
   let w = "";
   while (x !== y) if (x > y) ((x -= y), (w += "a")); else ((y -= x), (w += "b"));
@@ -56,7 +56,7 @@ export const machine = (word, l, m) => {
   }
   return [s, c];
 };
-/** The same with ordinary numbers: where the piece [0, p] of the line goes. */
+/** The same with ordinary numbers: the two ends of the image of 0 <= x < p, where p = 1/(1 - m). The left end belongs to it, the right end does not. */
 export const bar = (word, l, m) => {
   let s = 1, c = 0;
   for (const t of [...word].reverse()) t === "D" ? ((s *= l), (c *= l)) : ((s *= m), (c = c * m + 1));
@@ -116,7 +116,7 @@ export const smallSays = (word, p) => {
 };
 export const fooledSay = (word) => { const l = word ? worlds.filter((p) => fooled(word, p)) : []; return word ? (l.length ? `Of the worlds with 3, 5, 7 and 11 it fools: ${l.join(", ")}.` : "It fools none of the worlds with 3, 5, 7 and 11.") : ""; };
 
-// ---- Rounds: x grows by m y, then y falls by m x
+// ---- Rounds: add m y to x, then subtract m times the new x from y
 export const round = ([x, y], m) => { const u = x + m * y; return [u, y - m * u]; };
 export const kept = ([x, y], m) => x * x + y * y + m * x * y;
 export const closing = (k, j = 1) => 2 * Math.sin((Math.PI * j) / k);
@@ -125,7 +125,7 @@ export const shears = (m) => ({ a: [1, m, 0, 1], A: [1, -m, 0, 1], b: [1, 0, m, 
 export const matrix = (word, m) => [...word].reduce((M, s) => mul(M, shears(m)[s]), [1, 0, 0, 1]);
 /** Where one stands after each half round. */
 export const walk = (m, rounds, start = [0, 1]) => { const l = [start]; let p = start; for (let i = 0; i < rounds; i++) { const u = [p[0] + m * p[1], p[1]]; p = [u[0], u[1] - m * u[0]]; l.push(u, p); } return l; };
-/** The first round after which the pair (0, 1) is less than 0.02 away from its place, and how far it is away then. Null if there is none. */
+/** The first of the rounds 1 to `most` after which the pair (0, 1) is less than 0.02 away from its place, and how far it is away then. Null if it is none of these. */
 export const nearest = (m, most = 40) => {
   const l = walk(m, most).filter((_, i) => i && i % 2 === 0), far = l.map(([x, y]) => Math.hypot(x, y - 1));
   const k = far.findIndex((d) => d < 0.02);
@@ -135,7 +135,12 @@ export const roundsSays = (m) => {
   if (m >= 2) return "The points run away and do not come back.";
   const n = nearest(m);
   if (!n) return "The points stay on an ellipse. After none of the first 40 rounds is the point closer than 0.02 to the beginning.";
-  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001" : n.far.toFixed(4)} away.`;
+  return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001 away" : `less than 0.02 away, about ${n.far.toFixed(5)}`}.`;
+};
+/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. */
+export const nudge = (m, d) => {
+  const q = (m - 0.1) / 0.0005, on = Math.abs(q - Math.round(q)) < 1e-6, k = on ? Math.round(q) + d : d > 0 ? Math.ceil(q) : Math.floor(q);
+  return +(0.1 + 0.0005 * Math.max(0, Math.min(4400, k))).toFixed(4);
 };
 // ---- what the other pieces say
 export const lists = [["a", "aaba", "baab"], ["ab", "abb"], ["aba", "bab", "abab"], ["a", "ab", "bb"]];

@@ -81,7 +81,7 @@ A pair of numbers knew its whole past. **When does the end know the whole way?**
 # Two readers
 @ What if the steps are made of other steps?
 
-Now a history is written on a strip of paper as a text, for example $ababa$. The writer is in a hurry. Instead of single letters they have stamps, and each stamp prints several letters at once. We call these printed words *bricks*. Say the bricks are $a$, $ab$ and $ba$. You see only the text, without gaps. Can you see which stamps were used?
+Now a history is written on a strip of paper as a text, for example $ababa$. The writer is in a hurry. Instead of single letters they have stamps, and each stamp prints a word, which may also be a single letter. We call these printed words *bricks*. Say the bricks are $a$, $ab$ and $ba$. You see only the text, without gaps. Can you see which stamps were used?
 
 :::try tworead
 Find a text that can be put together from the bricks $a$, $ab$, $ba$ in two ways.
@@ -115,7 +115,7 @@ Let the reader who is behind always lay the next brick. Then one is ahead by som
 +++ Another hint
 What can stick out? Compare it with the bricks.
 +++ Ours
-Take a text with two readings, and take away equal bricks at the beginning. Then the readings begin with different bricks. Lay these two, and from then on let always the reader who is behind lay the next brick. So each text with two readings can be followed.
+Take a text with two readings, and take away equal bricks at the beginning. Then the readings begin with different bricks. Lay these two, and from then on let always the reader who is behind lay the next brick, until both rows are equally long for the first time. The reader who is behind still has a brick, because the text is not yet at its end. So the two rows become equally long at the latest at the end of the text. Perhaps it happens earlier. Then this first part of the text already has two readings, and we need no more.
 
 The rest of the game depends only on the letters that stick out, not on what lies before them. After the first two bricks the end of the longer one sticks out. After each further brick it is a part of what stuck out before, or the end of the new brick. So what sticks out is always the end of some brick, and there are only finitely many possible remnants.
 
@@ -161,7 +161,7 @@ This is once more the algorithm of Euclid! With numbers, one takes the smaller f
 :::try commute
 Two words that are not empty satisfy $uv = vu$. What follows? And how can one test in one line whether two bricks forget?
 +++ Ours
-Then $uv = vu$ is a text with two readings. (If $u$ and $v$ are the same word, there is nothing to show.) So both are repetitions of one word. Therefore two bricks forget exactly if $uv = vu$. One has to write only two words side by side and compare. (An empty word is no brick. It satisfies $uv = vu$ with every word $v$.)
+If $u = v$, both are repetitions of $u$. If $u$ and $v$ are different, then $uv = vu$ is a text with two readings, and by the law both are repetitions of one word. Therefore two *different* bricks forget exactly if $uv = vu$. One has to write only two words side by side and compare. (An empty word is no brick. It satisfies $uv = vu$ with every word $v$.)
 :::
 
 So two bricks either remember everything, or they do not even remember which of the two came first.
@@ -240,7 +240,7 @@ Here the two pictures of this part of the line overlap, and so they do not show 
 :::piece machines
 :::
 
-*Each row shows where all histories with so many steps carry the part of the line from $0$ to $\frac1{1-\mu}$. Choose the numbers $\lambda$ and $\mu$, and write two histories below.*
+*Each row shows where all histories with so many steps carry the part $0 \le x < \frac1{1-\mu}$ of the line. The left end of a bar belongs to it, the right end does not. Choose the numbers $\lambda$ and $\mu$, and write two histories below.*
 
 Take $\lambda = \frac23$ and $\mu = \frac35$. Together they are more than $1$, so the bars overlap, and with each further step they lie more thickly on one another. But for two histories to give the same map it is not enough that their bars overlap. The bars must be *exactly* the same.
 
@@ -339,7 +339,7 @@ Now let a pair satisfy the rule. Go home. The rule stays true on the way, and at
 
 Now to the question. The point $(1,0)$ alone does not know everything, since the steps $a$ and $A$ do not move it. So we ask again for the whole map: is it possible that two different histories do the same with *all* pairs?
 
-If they did, cut away the steps at the left end that both have in common. Something is left, since the histories are different. Now do the one and take back the other. For example, take $abb$ and $aab$. Both have $a$ at the left end, and $bb$ and $ab$ are left. To do $ab$ and then take back $bb$ is $BBab$. Where the two meet, $B$ and $a$ stand beside each other, and this is no detour, because $a$ and $b$ were different. It is so in general. (If one of the two was used up, only the other one is left.) So there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history that brings everything back?*
+If they did, cut away the steps at the left end that both have in common. Something is left, since the histories are different. Now do the one and take back the other. For example, take $abb$ and $aab$. Both have $a$ at the left end, and $bb$ and $ab$ are left. To do $ab$ and then take back $bb$ is $BBab$. Where the two meet, $B$ and $a$ stand beside each other, and this is no detour, because $a$ and $b$ were different. It is so in general. (If one of the two was used up, only the other one is left.) So there would be a history with at least one step that brings every pair back to its place. So it is enough to ask: *is there a history with at least one step that brings everything back?*
 
 :::law Long steps
 Let $m \ge 2$. No history with at least one step brings every pair back to its place. So the map of a history knows the whole way.
@@ -372,7 +372,7 @@ There a hidden word is read from four numbers, and the argument with the two par
 :::
 
 :::try ring
-Let $m = 2$, and begin with $(1,1)$. Find a history that comes back to $(1,1)$. Why does this not contradict the law?
+Let $m = 2$, and begin with $(1,1)$. Find a history with at least one step that comes back to $(1,1)$. Why does this not contradict the law?
 +++ Ours
 $(1,1)$ becomes $(-1,1)$ by $A$, then $(-1,-1)$ by $b$, then $(1,-1)$ by $A$, and $(1,1)$ by $b$. So $bAbA$ brings this pair back. But it does not bring all pairs back. By the law it cannot, and really $(1,0)$ first stays in its place, then goes to $(1,2)$, to $(-3,2)$ and to $(-3,-4)$. The law speaks of the map. A single pair may be badly chosen, and then it forgets.
 :::
@@ -394,7 +394,7 @@ Take a sheet of paper on a table. Choose two motions $x$ and $y$ of the sheet. E
 
 $$x\,y\,X\,X\,Y\,x\,y\,x\,Y\,X\,X\,y\,x\,Y .$$
 
-Fourteen motions, and none beside its opposite.
+These are fourteen letters, and no letter stands beside its opposite letter.
 
 :::piece paper
 :::
@@ -410,7 +410,7 @@ Let $c = xyXY$ and $d = yXYx$. What does one get from $c\,d\,C\,D$, where $C$ an
 +++ A hint
 What is special about two shifts?
 +++ Ours
-In $c$ and in $d$ each of the four motions occurs once, so both are shifts. Two shifts can be done in any order with the same result: $cd = dc$. So $cdCD$ brings everything back.
+In $c$ and in $d$ each of the four letters $x, y, X, Y$ occurs once, so both are shifts. Two shifts can be done in any order with the same result: $cd = dc$. So $cdCD$ brings everything back.
 
 Now write it out. We have $C = yxYX$ and $D = XyxY$. So
 $$cdCD = xyXY \cdot yXYx \cdot yxYX \cdot XyxY .$$
@@ -540,7 +540,7 @@ A single world with finitely many places never knows the whole way. But each wor
 
 We have put remainders in the place of numbers, and the steps went along. In the same way one may put another *step length* in the place of $2$. For $m = 1$ a word with twelve letters brings everything back. For $m \ge 2$ no word does. What happens for $m$ between $0$ and $2$?
 
-Go in rounds: first $a$, then $B$. This is the word $Ba$, again and again. In words: $x$ grows by $my$, then $y$ falls by $m$ times the *new* $x$.
+Go in rounds: first $a$, then $B$. This is the word $Ba$, again and again. In words: add $my$ to $x$, then subtract $m$ times the *new* $x$ from $y$.
 
 :::piece rounds
 :::
@@ -563,7 +563,7 @@ For $0 < m < 2$ both factors are positive. As the number stays the same, neither
 For $m = 2$ the second factor is $0$, and this reason breaks down. And from $2$ on the point $(0,1)$ really runs away. In the beginning $|y| - |x| = 1$. Half a round puts $x' = x + my$ in the place of $x$, and $|x'| \ge 2|y| - |x|$, so $|x'| - |y| \ge |y| - |x|$. Now $x'$ is the larger one, and the next half round changes $y$ in the same way. So the difference of the two sizes never falls below $1$, and the larger size grows by at least $1$ in each half round.
 :::
 
-So with a step smaller than $2$ the pair stays on its ellipse for ever. Sometimes it comes back exactly.
+So with a step smaller than $2$ a pair other than $(0,0)$ is on its ellipse again after each full round, and $(0,0)$ stays where it is. Sometimes it comes back exactly.
 
 :::law Rounds
 Let $m = 2\sin\frac{j\pi}{k}$ with whole numbers $0 < j < k$ and $\frac jk \ne \frac12$. Then after $k$ rounds every pair is back in its place. So with this step length the end does not know the way.
@@ -583,7 +583,7 @@ $$x_{n+1} + x_{n-1} = (2 - m^2)\,x_n .$$
 Put $\theta = \frac{2j\pi}{k}$. As $m = 2\sin\frac\theta2$, we have $2 - m^2 = 2 - 4\sin^2\frac\theta2 = 2\cos\theta$. The numbers $\cos n\theta$ and $\sin n\theta$ satisfy the same rule. As $\theta$ is no multiple of $\pi$, $\sin\theta \ne 0$. So one can choose $\alpha$ and $\beta$ such that $\alpha\cos n\theta + \beta\sin n\theta$ is $x_0$ for $n = 0$ and $x_1$ for $n = 1$. By the rule it is then $x_n$ for all $n$. But these numbers repeat after $k$ rounds, since $k\theta$ is a multiple of $2\pi$. And if $x_k = x_0$ and $x_{k+1} = x_1$, then also $y_k = y_0$, since $my_k = x_{k+1} - x_k$ and $m \ne 0$.
 :::
 
-For $k = 6$ and $j = 1$ this is $m = 1$: here everything is back after six rounds, and that is another word with twelve letters. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. For the fractions $\frac jk$ lie everywhere between $0$ and $\frac12$, and the sine grows there from $0$ to $1$ without a jump. So everywhere there are steps that forget.
+For $k = 6$ and $j = 1$ this is $m = 1$: here everything is back after six rounds, and that is another word with twelve letters. For $k = 5$ we get two steps, $m = 1.1755\dots$ and $m = 1.9021\dots$, very near to $2$. The numbers $2\sin\frac{j\pi}{k}$ lie everywhere between $0$ and $2$: in each piece of this line, however short, there is one. For the fractions $\frac jk$ lie everywhere between $0$ and $\frac12$, and while $t$ goes from $0$ to $\frac12$, the number $2\sin \pi t$ grows from $0$ to $2$ without a jump. So everywhere there are steps that forget.
 
 :::try half
 Let $m = \frac12$. This is none of the numbers in the law. Find nevertheless a history that brings every pair back.

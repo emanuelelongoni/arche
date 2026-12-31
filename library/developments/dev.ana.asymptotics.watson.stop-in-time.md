@@ -56,7 +56,9 @@ If one multiplies the right side of the finite sum by $1 + t$, all powers cancel
 As $0 < \frac1{1 + t} < 1$ for $t > 0$, the integral lies between $0$ and $\int_0^\infty t^Ne^{-\lambda t}\,dt = \frac{N!}{\lambda^{N + 1}}$. So *the error is smaller than the first term left out*, and it has the sign of this term. The value $F(\lambda)$ lies between $S_N$ and $S_{N + 1}$, for every $N$.
 :::
 
-So every pair of neighbouring sums is a pair of bounds. For $\lambda = 10$ this gives $0.091545 < S_{10} < F(10) < S_{11} < 0.091582$. In fact $F(10) = 0.0915633\dots$
+So every pair of neighbouring sums is a pair of bounds. For $\lambda = 10$ this gives $0.091545 < S_{10} < F(10) < S_{11} < 0.091582$. In fact $F(10) = 0.0915633\dots$, [as another calculation shows][^digits].
+
+[^digits]: We have $F(\lambda) = \int_0^\infty\frac{e^{-s}}{\lambda + s}\,ds$. Integrate from $0$ to $40$ by Simpson's rule with $400\,000$ steps of the length $10^{-4}$. The part beyond $40$ is at most $e^{-40}$. For $\lambda \ge 1$ the fourth derivative has at most the size $1 + 4 + 12 + 24 + 24 = 65$, so the error of the rule is at most $\frac{40}{180} \cdot 10^{-16} \cdot 65 < 1.5 \cdot 10^{-15}$. We calculated with $25$ digits. This gives $F(1) = 0.596347362323\dots$, $F(10) = 0.091563333939\dots$ and $F(20) = 0.047718545496\dots$
 
 ::live ana-large/stop
 
@@ -84,10 +86,12 @@ So the error at the best place is *exponentially small* for large whole $\lambda
 :::pause compare
 Two series, each for its own number. One converges, but slowly: $1 - \frac12 + \frac13 - \cdots$ for $\ln 2$. The other diverges, but after twenty terms its error is below $10^{-9}$: the one for $F(20)$, as in the last row of the table. Which of the two gives its number up to an error of $10^{-8}$ with less work?
 +++
-The divergent one. For $\ln 2$ one needs a hundred million terms before the bound for the error, the first term left out, is below $10^{-8}$. Convergence is a promise about what happens *after infinitely many terms*. It says nothing about the first twenty.
+The divergent one. For $\ln 2$ integrate the finite sum for $\frac1{1 + t}$ from $0$ to $1$. After $n$ terms the error has the size $\int_0^1\frac{t^n}{1 + t}\,dt$, and this lies between $\frac1{2(n + 1)}$ and $\frac1{n + 1}$. So with fewer than $49\,999\,999$ terms the error is larger than $10^{-8}$. Convergence alone promises that *some* number of terms is enough. It does not say how many.
 :::
 
-But the divergent series has a price. *For a given $\lambda$ its partial sums have a best accuracy*, and adding more terms does not lead beyond it. If you need more, you need a larger $\lambda$, or you must do something else with the terms. The next part shows an example.
+But the divergent series has a price. *For a given $\lambda$ its partial sums [have a best accuracy][^best]*, and adding more terms does not lead beyond it. If you need more, you need a larger $\lambda$, or you must do something else with the terms. The next part shows an example.
+
+[^best]: For whole $\lambda$ we have seen it. For every $\lambda > 0$ it follows from the problem "Two errors share a term" below.
 
 :::atom ana.asymptotics.expansion | Asymptotic expansion
 Let $\alpha_0 < \alpha_1 < \cdots$. One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$ for $\lambda \to \infty$ if for every $N$ there are $C$ and $\Lambda$ with
@@ -104,9 +108,9 @@ Look at the order of the choices. *First $N$ is fixed, then $\lambda$ grows.* Fo
 In the table the error is about *half* of the smallest term. Is this an accident?
 
 :::write half proof | Why one half
-Let $\lambda = N$. The error is $\int_0^\infty\frac1{1 + t}\,\bigl(te^{-t}\bigr)^N\,dt$. Which place wins for large $N$? Conclude that the error, divided by the first term left out, tends to $\frac12$.
+Let $\lambda = N$. The size of the error is $\int_0^\infty\frac1{1 + t}\,\bigl(te^{-t}\bigr)^N\,dt$. Which place wins for large $N$? Conclude that the size of the error, divided by the size of the first term left out, tends to $\frac12$.
 +++ hint
-Where is $te^{-t}$ largest? The first term left out is the same integral without the factor $\frac1{1 + t}$.
+Where is $te^{-t}$ largest? The size of the first term left out is the same integral without the factor $\frac1{1 + t}$.
 +++
 The function $te^{-t}$ has its highest point at $t = 1$. By [Laplace's method](/read/dev.ana.asymptotics.laplace.copy-of-a-copy) an integral $\int g(t)(te^{-t})^N\,dt$, divided by the one with $g = 1$, tends to $g(1)$, if $g$ is measurable and bounded, and continuous on $[\frac12, 2]$. For on this interval one can use the method, and we have seen for $n!$ that the parts with $t \le \frac12$ and $t \ge 2$ do not count. Here $g(t) = \frac1{1 + t}$, so $g(1) = \frac12$.
 :::
@@ -138,16 +142,20 @@ Let $e_N = |F(\lambda) - S_N|$ be the error after $N$ terms. Show that $e_N + e_
 What is $\frac{t^N}{1 + t} + \frac{t^{N + 1}}{1 + t}$?
 +++
 The sum is $t^N$. Integrate it against $e^{-\lambda t}$. So the two errors add up to the term that lies between the two sums, as one also sees from the picture: the truth cuts the step from $S_N$ to $S_{N + 1}$ into two pieces. At least one of the two errors is at least half of the term, and every term is at least as large as the smallest one.
+
+Take the same equation for $N + 1$ and subtract. Then $e_{N + 2} - e_N = \frac{(N + 1)!}{\lambda^{N + 2}} - \frac{N!}{\lambda^{N + 1}}$, and for $N + 1 \ge \lambda$ this is not negative. So from there on the errors do not fall any more, if one looks only at the even $N$ or only at the odd ones. Hence for every $\lambda$ the smallest error is among finitely many of them.
 :::
 
 :::write squares proof | Only even powers
-Let $H(\lambda) = \int_0^\infty\frac{e^{-\lambda t}}{1 + t^2}\,dt$. Find its expansion with a bound for the error. Where should one stop, and about how small is the smallest term?
+Let $H(\lambda) = \int_0^\infty\frac{e^{-\lambda t}}{1 + t^2}\,dt$. Find its expansion with a bound for the error. Where should one stop to make this bound as small as possible, and about how small is it then?
 +++ hint
 Use the finite sum for $\frac1{1 + s}$ with $s = t^2$.
 +++
 As before
 $$H(\lambda) = \sum_{k < N}(-1)^k\frac{(2k)!}{\lambda^{2k + 1}} + R_N, \qquad |R_N| \le \frac{(2N)!}{\lambda^{2N + 1}} .$$
-From the term $k$ to the term $k + 1$ the size is multiplied by $\frac{(2k + 1)(2k + 2)}{\lambda^2}$. Let $k$ be the first number for which this is at least $1$. Then the term $k$ is the smallest one (if the factor is exactly $1$, the next is equally small), and one stops before it. The distance between $2k$ and $\lambda$ stays bounded, so by Stirling's formula this term is $\frac{(2k)!}{\lambda^{2k + 1}} \sim \sqrt{\frac{2\pi}\lambda}\,e^{-\lambda}$, as small as before. It takes only half as many terms.
+From the term $k$ to the term $k + 1$ the size is multiplied by $\frac{(2k + 1)(2k + 2)}{\lambda^2}$. Let $k$ be the first number for which this is at least $1$. Then the term $k$ is the smallest one (if the factor is exactly $1$, the next is equally small), and one stops before it. The distance between $2k$ and $\lambda$ stays bounded, so by Stirling's formula this term is $\frac{(2k)!}{\lambda^{2k + 1}} \sim \sqrt{\frac{2\pi}\lambda}\,e^{-\lambda}$, as small as before. It takes only about half as many terms.
+
+This is the best place for the *bound*. The error itself can be a little smaller one step later. For $\lambda = 3$ the factors are $\frac29$ and $\frac{12}9$, so the bound is smallest after one term. But $H(3) = 0.29196$, rounded, and after one term the sum is $\frac13$, after two $\frac7{27} = 0.259\dots$ The second is nearer.
 :::
 
 :::write tail proof | The tail of the bell curve
@@ -155,11 +163,13 @@ Let $Q(3)$ be the area to the right of $3$ under $e^{-t^2/2}$. The number $e^{9/
 +++ hint
 By which factor does the size change from the term $k$ to the term $k + 1$?
 +++
-The factor is $\frac{2k + 1}9$. It is less than $1$ for $k < 4$ and exactly $1$ for $k = 4$. So the terms with $k = 4$ and $k = 5$ are the smallest, both $\frac{105}{19683} = 0.00533$. The sums after $4$, $5$ and $6$ terms are $\frac{220}{729}$, $\frac{2015}{6561}$ and again $\frac{220}{729}$. So
+The factor is $\frac{2k + 1}9$. It is less than $1$ for $k < 4$ and exactly $1$ for $k = 4$. So the terms with $k = 4$ and $k = 5$ are the smallest, both of the size $\frac{105}{19683} = \frac{35}{6561} \approx 0.00533$. The sums after $4$, $5$ and $6$ terms are $\frac{220}{729}$, $\frac{2015}{6561}$ and again $\frac{220}{729}$. So
 $$0.30178 < \tfrac{220}{729} < e^{9/2}Q(3) < \tfrac{2015}{6561} < 0.30712 .$$
-With the last term at half weight one gets $0.30445$, and its error is less than half of the term, $0.0027$. The true value is $0.30459$, rounded. Since $3$ is not very large, the partial sums cannot do much better.
+With the last term at half weight one gets $\frac{3995}{13122} \approx 0.30445$, and the error of this fraction is less than half of the term, $\frac{35}{13122} < 0.0027$. The true value [is $0.30459$, rounded][^tail]. Since $3$ is not very large, the partial sums cannot do much better.
 :::
+
+[^tail]: With $t = 3 + \frac s3$ it is $\frac13\int_0^\infty e^{-s - s^2/18}\,ds$. Simpson's rule with the same steps as for $F(10)$ gives $0.304590298710\dots$ Here too the fourth derivative stays below $65$ and the part beyond $40$ below $e^{-40}$.
 
 [^parts]: Let $I_j = \int_3^\infty t^{-2j}e^{-t^2/2}\,dt$. Integration by parts gives $I_j = \frac{e^{-9/2}}{3^{2j + 1}} - (2j + 1)I_{j + 1}$. Begin with $I_0 = Q(3)$ and use this $N$ times. Then $e^{9/2}Q(3)$ is the sum of the first $N$ terms plus $(-1)^N \cdot 1 \cdot 3 \cdots (2N - 1)\,e^{9/2}I_N$. As $I_N > 0$, the remainder has by turns the sign $+$ and $-$.
 
-The error at the best stop falls like $e^{-\lambda}$, apart from a slowly changing factor. Is this the place where something begins that the series cannot see at all? [What does an expansion know about its function?](/read/dev.ana.asymptotics.borel.what-falls-too-fast)
+For large whole $\lambda$ the error at the best stop falls like $e^{-\lambda}$, apart from a slowly changing factor. Is this the place where something begins that the series cannot see at all? [What does an expansion know about its function?](/read/dev.ana.asymptotics.borel.what-falls-too-fast)

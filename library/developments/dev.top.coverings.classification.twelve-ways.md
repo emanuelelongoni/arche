@@ -52,7 +52,7 @@ No. The reflection carries the big torus to the other big torus. But it moves th
 
 ## From a subgroup to a covering
 
-Let $X$ be a space that [can be unfolded](/read/dev.top.coverings.universal.map-of-walks). The points of the unfolded space are the walks from $x$, up to deformation. Now let $H$ be any subgroup of the group of loops at $x$. *Count two walks to the same place as one if they differ by a loop in $H$*: go out along the one and back along the other, and require that the class of this loop belongs to $H$.
+Let $X$ be path connected and locally path connected, let $x$ be a point of it, and let every point have a neighbourhood whose loops can be pulled to a point in $X$. Then $X$ [can be unfolded](/read/dev.top.coverings.universal.map-of-walks). The points of the unfolded space are the walks from $x$, up to deformation. Now let $H$ be any subgroup of the group of loops at $x$. *Count two walks to the same place as one if they differ by a loop in $H$*: go out along the one and back along the other, and require that the class of this loop belongs to $H$.
 
 :::pause
 What do you get if $H$ contains only the neutral element? And if $H$ is the whole group?
@@ -63,6 +63,8 @@ In the first case two walks count as one only if they are homotopic. This is the
 Is this a covering of $X$? The points of the new space are classes of points of the unfolded space, and its open sets are those whose inverse images are open. Let $U$ be a small open set below in which any two points are joined by a path and whose loops can be pulled to a point in $X$. If two walks end at one place of $U$, one may add the same path in $U$ to both of them: they count as one before exactly if they do so after it, for in the loop out and back the added piece cancels. *So whole sheets over $U$ are made one, or nothing of them.* Each group of such sheets gives one copy of $U$. And the new space is path connected, for the unfolded space is.
 
 Let $e$ be the class of standing still. Which loops at $x$ have a closed lift from $e$? Those that count as standing still, and these are the loops whose class lies in $H$. *So every subgroup occurs.* The number of sheets [is the index of $H$](/read/dev.top.coverings.criterion.two-impossible-roots).
+
+What if $H$ lies in another subgroup $K$? Send each class of walks for $H$ to the class for $K$ that contains it. Every class for $K$ is reached. Over a small $U$ as above whole sheets go to whole sheets, each as a copy, for the place below stays the same. *So the space for $H$ is a covering of the space for $K$*, and over each place of $X$ it has at least as many points.
 
 ## From a covering to a subgroup
 
@@ -126,11 +128,11 @@ This was your guess. Did you find twelve?
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A covering in one piece with a marked point $e$ over $x$ is named by a subgroup: the classes of the loops at $x$ whose lift from $e$ is closed. Every subgroup occurs, if the space can be unfolded.
+- A covering in one piece with a marked point $e$ over $x$ is named by a subgroup: the classes of the loops at $x$ whose lift from $e$ is closed. If the space below is as in the theorem, every subgroup occurs.
 - The number of sheets is the index.
-- Another marked point gives a conjugate subgroup. So without a marked point conjugate subgroups mean the same covering.
+- Another marked point gives a conjugate subgroup. Let the space below be path connected and locally path connected. Then two coverings with nonempty path connected spaces above are isomorphic exactly if their subgroups for points over the same $x$ are conjugate.
 - The space above alone does not name the covering. If a covering of a torus is in one piece and has a finite number $n \ge 1$ of sheets, the space above is a torus.
-- If $H$ is a part of $K$, the covering that belongs to $H$ lies over the one that belongs to $K$. It has at least as many sheets.
+- If $H$ is a part of $K$, the space that belongs to $H$ is a covering of the one that belongs to $K$. Over the space below it has at least as many sheets.
 :::
 
 ## Problems

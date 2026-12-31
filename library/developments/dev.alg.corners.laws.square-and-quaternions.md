@@ -137,7 +137,7 @@ So of two sets that decide together one decides alone. Now cut. All places toget
 
 If the place $i$ decides, then a row becomes in $B$ what its entry at the place $i$ says. So $B$ is an image of the set of all entries that occur at the place $i$, and this is a part of $A$. $\blacksquare$
 
-*The places vote. If there are finitely many of them, there is one that decides alone. There can be more than one such place, for example if two places always have the same entry.*
+*The places vote. If there are finitely many of them, there is one that decides alone. There can be more than one such place. If a second place always has the same entry as one that decides, it decides too.*
 
 ## If there are infinitely many places
 

@@ -21,7 +21,9 @@
 - id: m4
   place: '"Using the walk twice", the pause'
   claim: 'For T(x, y, z) = 4z^3 - z - x on the unit sphere there is no continuous z: [0, pi] -> (-1, 1) such that for each
-    t the point with longitude t and height z(t) and its opposite point have the same value of T.'
+    t the point with longitude t and height z(t) and its opposite point have the same value of T. The condition says h(z)
+    = cos t for h(z) = (4z^3 - z)/sqrt(1 - z^2). On [1/2, 1) h increases from 0 to infinity with positive derivative, and
+    h has a strict local minimum with a value in (-1, 0) at z = sqrt((3 - sqrt 7)/4).'
   lean:
     scope: To be written.
     status: open
@@ -34,8 +36,15 @@
     status: open
 - id: m6
   place: the drill fields-without-zero
-  claim: On the boundary of a compact convex body with smooth boundary and with 0 inside there is no continuous tangent field
-    without a zero.
+  claim: On the boundary of a compact convex body in R^3 with smooth boundary and with 0 in its interior every continuous
+    tangent field has a zero.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: the recall answer
+  claim: For p on the unit sphere in R^3 the orthogonal projection P to the plane through 0 at right angles to p satisfies
+    P(x) = P(-x) for x on the sphere exactly if x = p or x = -p.
   lean:
     scope: To be written.
     status: open

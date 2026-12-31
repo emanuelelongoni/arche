@@ -18,7 +18,7 @@ Now add one small term and repeat
 $$(x, y) \mapsto \bigl(\tfrac x2 + 100y,\ \tfrac y2 + x^2\bigr) .$$
 At $(0, 0)$ the derivative is the same as before. But from $(0, 1)$ the third step leads already beyond a million, and the numbers grow beyond every bound. From $(0, 0.00001)$ the orbit dies out. [Both can be proved][^scaled].
 
-[^scaled]: Let $X = 400x$ and $Y = 80000y$. In these numbers the step is $(X, Y) \mapsto \bigl(\frac{X + Y}2, \frac{Y + X^2}2\bigr)$. If no number is negative, larger numbers give larger images. From $(0, y)$ the first image has $X = Y = t$ with $t = 40000y$, and the second is $\bigl(t, \frac{t + t^2}2\bigr)$. For $0 < t < 1$ this is not larger than $(t, t)$ in either coordinate, so from there on both coordinates never grow. For $t > 1$ they never fall. If they stay bounded, they tend to a point that the step does not move, and in this quarter of the plane these are only $(0, 0)$ and $(1, 1)$. So for $t < 1$ the orbit tends to $(0, 0)$, and for $t > 1$ it is unbounded. Here $t = 0.4$ and $t = 40000$.
+[^scaled]: Let $X = 400x$ and $Y = 80000y$. In these numbers the step is $(X, Y) \mapsto \bigl(\frac{X + Y}2, \frac{Y + X^2}2\bigr)$. If no number is negative, larger numbers give larger images. From $(0, y)$ the first image has $X = Y = t$ with $t = 40000y$, and the second is $\bigl(t, \frac{t + t^2}2\bigr)$. For $0 < t < 1$ this is not larger than $(t, t)$ in either coordinate, so from there on both coordinates never grow. For $t > 1$ they never fall. If they stay bounded, they tend to a point that the step does not move, and in this quarter of the plane these are only $(0, 0)$ and $(1, 1)$. So for $0 \le t < 1$ the orbit tends to $(0, 0)$, and for $t > 1$ it is unbounded. Here $t = 0.4$ and $t = 40000$.
 
 :::write guess line
 What do the two eigenvalues $\frac12$ still promise for the second step, and what do they not promise?
@@ -32,7 +32,7 @@ Which property of $A$ takes the place of "$|\lambda| < 1$"?
 
 The first idea is: $A$ makes every vector other than $0$ shorter. Then [there is one factor $q < 1$ for all vectors][^factor], and the proof from the line works with $q$ in place of $|f'(p)|$. But our matrix does not do this. It sends $(0, 1)$ to $(100, \frac12)$. The rest $R(v)$ is small compared with $v$. Is it also small compared with what a hundredfold enlargement does with it later? One would have to follow the orbit over many steps.
 
-[^factor]: The vectors of the length $1$ in $\mathbb R^n$ form a compact set. The continuous function $|Av|$ has a greatest value $q$ there, and $q < 1$. So $|Av| \le q\,|v|$ for all $v$.
+[^factor]: For $n = 0$ take $q = 0$. Otherwise the vectors of the length $1$ in $\mathbb R^n$ form a compact set that is not empty. The continuous function $|Av|$ has a greatest value $q$ there, and $q < 1$. So $|Av| \le q\,|v|$ for all $v$.
 
 ## Another ruler
 
@@ -86,9 +86,9 @@ $$|F(x)|' \le s_0|x|' + (s - s_0)|x|' = s\,|x|' .$$
 As $s < 1$, the point $F(x)$ is again closer than $r$ to $0$, and one can go on. So $|F^k(x)|' \le s^k|x|'$, and in the old norm $|F^k(x)| \le |F^k(x)|' \le s^kC|x|$. The condition $|x|' < r$ holds if $|x| < \frac rC = \delta$.
 :::
 
-What if one eigenvalue lies outside the unit circle? Then there are directions in which $A$ enlarges, and others in which it need not. Split the space: $V$ for the eigenvalues with $|\mu| > 1$ and $W$ for the others. ($W$ may consist of $0$ alone.) Each vector is $x = v + w$. In rulers that fit, $A$ makes $v$ at least $a$ times as long, and $w$ at most $b$ times as long, with $1 < b < a$.
+What if one eigenvalue lies outside the unit circle? Split the space: $V$ for the eigenvalues with $|\mu| > 1$ and $W$ for the others. In $V$ there is more than $0$, while $W$ may consist of $0$ alone. Each vector is $x = v + w$. In rulers that fit, $A$ makes $v$ at least $a$ times as long, and $w$ at most $b$ times as long, with $1 < b < a$.
 
-[Look at the vectors in which the part $v$ is at least as long as the part $w$][^cone]. They form a double cone around $V$. The step keeps them in the cone, because $v$ grows by a larger factor than $w$. The small rest $R$ cannot spoil this as long as one is near $0$: there it changes both factors by at most a small $\varepsilon$, with $1 < b + \varepsilon < a - \varepsilon$. So in the cone each step makes $v$ at least $a - \varepsilon$ times as long, and this is a fixed factor larger than one. Hence whatever starts in the cone near $0$, but not at $0$ itself, must leave the neighbourhood at some time. What it does afterwards is not said.
+[Look at the vectors in which the part $v$ is at least as long as the part $w$][^cone]. They form a double cone around $V$. As the length of the whole vector take the larger one of the two lengths. In the cone this is $|v|$. So near $0$ both parts of the small rest $R$ have at most the length $\varepsilon|v|$, where $\varepsilon > 0$ is chosen with $b + \varepsilon < a - \varepsilon$. After the step the first part has at least the length $(a - \varepsilon)|v|$, and the second one at most $b|w| + \varepsilon|v| \le (b + \varepsilon)|v|$. So the step keeps the vector in the cone and makes its part in $V$ at least $a - \varepsilon$ times as long. This is a fixed factor larger than one. Hence whatever starts in the cone near $0$, but not at $0$ itself, must leave the neighbourhood at some time. What it does afterwards is not said.
 
 [^cone]: ![cone]
   A point of the double cone other than $0$ stays in the cone as long as it is near, and its part $v$ becomes longer by at least a fixed factor at each step.
@@ -107,7 +107,7 @@ If all of them have an absolute value greater than $1$, then $p$ is repelling.
 This was your guess about the promise. Compare:
 :::
 
-They promise that near $(0, 0)$ everything dies out, and even at a geometric rate: after $k$ steps the length is at most $Cs^k$ times what it was. A single step may make it longer. They say nothing about how near. For our map from $(0, y)$ with $y = 0.00002$ the orbit still dies out, with $y = 0.00003$ it is unbounded. The border is at $y = \frac1{40000}$, and with $h > 0$ in place of $100$ [it would be at $\frac1{4h^2}$][^border]. The large entry $100$ has nothing to do with *whether* the point attracts, but much to do with *how far*.
+They promise that near $(0, 0)$ everything dies out, and even at a geometric rate: after $k$ steps the length is at most $Cs^k$ times what it was. A single step may make it longer. They say nothing about how near. For our map from $(0, y)$ with $y = 0.00002$ the orbit still dies out, with $y = 0.00003$ it is unbounded. For $y \ge 0$ the border is at $y = \frac1{40000}$, and with $h > 0$ in place of $100$ [it would be at $\frac1{4h^2}$][^border]. The large entry $100$ has nothing to do with *whether* the point attracts, but much to do with *how far*.
 
 [^border]: Take $X = 4hx$ and $Y = 8h^2y$. Then the step is again $(X, Y) \mapsto \bigl(\frac{X + Y}2, \frac{Y + X^2}2\bigr)$, and $t = 4h^2y$. At the border itself $t = 1$, and the orbit comes to rest at $X = Y = 1$ after one step.
 
@@ -137,7 +137,7 @@ Eigenvalues promise something about the repetition of *one* matrix. Small eigenv
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If all eigenvalues lie inside the unit circle, everything near comes in. After $k$ steps the error is at most $Cs^k$ times what it was, but a single step may make it longer.
-- One can choose the ruler. In a length that fits, the matrix shrinks every vector other than $0$ by a fixed factor at least.
+- One can choose the ruler. If all eigenvalues are smaller than $s$ in absolute value, where $0 < s < 1$, there is a length in which the matrix makes every vector at most $s$ times as long.
 - One eigenvalue outside is enough to spoil stability. The picture is a cone: whatever starts in it near the point, but not at the point, must leave the neighbourhood at some time. It may come back later.
 - Along a cycle multiply the matrices first.
 :::
@@ -157,7 +157,7 @@ Let $a$ and $b$ be real numbers and $F(x, y) = (ax - by + x^2,\ bx + ay - xy)$. 
 +++ hint
 Read $(x, y)$ as the complex number $x + iy$.
 +++
-The derivative at $(0, 0)$ is $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$, with the eigenvalues $a \pm ib$ of the absolute value $\sqrt{a^2 + b^2}$. So the point is asymptotically stable for $a^2 + b^2 < 1$, and for $a^2 + b^2 > 1$ it is even repelling, since both eigenvalues lie outside the unit circle. The linear part multiplies $z = x + iy$ by $a + ib$. If this number is not $0$, the point is turned by the angle of $a + ib$, and its distance is multiplied by $\sqrt{a^2 + b^2}$. If it is $0$, every point goes to $(0, 0)$. The whole step sends $z$ to $(a + ib)z + x\bar z$, so for $z \ne 0$ near $0$ one step multiplies $z$ by nearly $a + ib$. If $b \ne 0$, each step near $(0, 0)$ turns the point by nearly the same angle. For $b = 0$ the linear part does not go round: it keeps each line through $(0, 0)$. For $a^2 + b^2 = 1$ the eigenvalues do not decide.
+The derivative at $(0, 0)$ is $\begin{pmatrix} a & -b \\ b & a \end{pmatrix}$, with the eigenvalues $a \pm ib$ of the absolute value $\sqrt{a^2 + b^2}$. So the point is asymptotically stable for $a^2 + b^2 < 1$, and for $a^2 + b^2 > 1$ it is even repelling, since both eigenvalues lie outside the unit circle. The linear part multiplies $z = x + iy$ by $a + ib$. If this number is not $0$, the point is turned by the angle of $a + ib$, and its distance is multiplied by $\sqrt{a^2 + b^2}$. If it is $0$, every point goes to $(0, 0)$. The whole step sends $z$ to $(a + ib)z + x\bar z$, so for $z \ne 0$ near $0$ one step multiplies $z$ by nearly $a + ib$. If $b \ne 0$, each step near $(0, 0)$ turns the point by nearly the same angle. For $b = 0$ the linear part keeps each ray from $(0, 0)$ if $a > 0$. If $a < 0$, it makes half a turn and sends each ray to the opposite one. If $a = 0$, it sends everything to $(0, 0)$. For $a^2 + b^2 = 1$ the eigenvalues do not decide.
 :::
 
 :::write triangular proof | One after the other
@@ -165,7 +165,7 @@ Let $F(x, y) = \bigl(f(x),\ g(x, y)\bigr)$ be differentiable at $(0, 0)$ with $F
 +++ hint
 What is the form of the matrix?
 +++
-The derivative is $\begin{pmatrix} f'(0) & 0 \\ \ast & \frac{\partial g}{\partial y}(0, 0) \end{pmatrix}$. Its eigenvalues are the numbers on the diagonal, $f'(0)$ and $\frac{\partial g}{\partial y}(0, 0)$. The entry $\ast = \frac{\partial g}{\partial x}(0, 0)$ does not change them. If both numbers have absolute values less than $1$, the point is asymptotically stable whatever $\ast$ is, and $\ast$ can only change the constant $C$ and the size of the neighbourhood. If one of them has the absolute value $1$, it can matter more: $(x, y) \mapsto (x, y + cx)$ is stable at $(0, 0)$ for $c = 0$ and not for $c \ne 0$.
+The derivative is $\begin{pmatrix} f'(0) & 0 \\ \ast & \frac{\partial g}{\partial y}(0, 0) \end{pmatrix}$. Its eigenvalues are the numbers on the diagonal, $f'(0)$ and $\frac{\partial g}{\partial y}(0, 0)$. The entry $\ast = \frac{\partial g}{\partial x}(0, 0)$ does not change them. If both numbers have absolute values less than $1$, the point is asymptotically stable whatever $\ast$ is. In the bound $Cs^k$ of the theorem the same numbers $s$ are allowed for every $\ast$, but $C$ and the neighbourhood may depend on it. The rate of a single orbit may depend on it too: for $(x, y) \mapsto \bigl(\frac x4, \frac y2 + cx\bigr)$ the orbit of $(1, 0)$ shrinks like $4^{-k}$ if $c = 0$, and only like $2^{-k}$ if $c \ne 0$. If one of them has the absolute value $1$, it can matter more: $(x, y) \mapsto (x, y + cx)$ is stable at $(0, 0)$ for $c = 0$ and not for $c \ne 0$.
 :::
 
 ::problem x.top.fixed.last-years-food

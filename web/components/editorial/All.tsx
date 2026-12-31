@@ -30,6 +30,7 @@ export function All() {
       await fetchAll();
     } catch (e) {
       tell(e instanceof Error ? e.message : "That did not work.");
+      await fetchAll();
     }
   };
   if (!got) return <p role="status">{told}</p>;
@@ -39,7 +40,7 @@ export function All() {
   const copy = (some: Comment[]) =>
     act(async () => {
       await navigator.clipboard.writeText(handing(some)).catch(() => Promise.reject(new Error("The browser did not allow copying.")));
-      await handed(some.map((c) => c.id));
+      await handed(some);
     }, `Copied: ${some.length} ${some.length === 1 ? "comment" : "comments"}. Paste them to Claude.`);
   return (
     <>
@@ -73,6 +74,7 @@ export function All() {
               <Words of={c.words} />
               {c.reply && (
                 <div className={css.reply}>
+                  {!c.handed && !c.settled && <p>Claude, before the last change:</p>}
                   <Words of={c.reply} />
                 </div>
               )}
@@ -81,7 +83,7 @@ export function All() {
                   {c.by || "An editor whose account is gone"}, {day(c.at)}
                   {c.handed && !c.settled && (c.reply ? ". Claude waits for an answer" : ". Claude has it")}
                 </span>
-                <button type="button" onClick={() => void act(() => settle([c.id], !c.settled))}>
+                <button type="button" onClick={() => void act(() => settle(c, !c.settled))}>
                   {c.settled ? "Open again" : "Settled"}
                 </button>
               </p>

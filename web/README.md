@@ -184,7 +184,7 @@ DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz            # sa
 DATABASE_URL=… node scripts/bring-back.mjs 2026-12-31.jsonl.gz --write
 ```
 
-It adds what is missing and changes no row that is there. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
+It adds what is missing and changes no row that is there. So what somebody deleted since the copy comes back too. Who was tagged as an editor does not, since a tag may have been taken away: those named in `EDITORS` tag them again. The tables must exist: open `/api/account` once before. A reader who has signed up again in the meantime gets their work under the new account. Each restored account also gets a new number for its `life`; a browser that remembers another then offers everything it holds, and both are put together, so what was written after the copy and is still in a browser is not lost. After going back in time by Neon's own means, do the same by hand: `update study_readers set life = extract(epoch from now())::bigint`.
 
 Do not keep a copy in this repository or on a page: it is public, and the file holds what people wrote.
 

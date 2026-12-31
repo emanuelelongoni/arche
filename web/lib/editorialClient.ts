@@ -32,12 +32,15 @@ export async function load(page?: string, signal?: AbortSignal): Promise<{ keepe
   return (await r.json()) as { keeper: boolean; comments: Comment[] };
 }
 
-const WHY: Record<number, string> = { 403: "You are not signed in as an editor any more.", 413: "This comment is too long.", 429: "Those are too many comments for one day." };
+const WHY: Record<number, string> = {
+  409: "Somebody has changed or deleted some of it since. Look at the new words first.",
+  403: "You are not signed in as an editor any more.", 413: "This comment is too long.", 429: "Those are too many comments for one day." };
 async function send(method: string, what: object | null, query = "") {
   const r = await fetch(`/api/editorial${query}`, { method, ...(what && { headers: { "content-type": "application/json" }, body: JSON.stringify(what) }) }).catch(() => null);
   if (!r?.ok) throw new Closed((r && WHY[r.status]) ?? "It could not be sent. What you wrote is still here.");
 }
+const states = (some: Comment[]) => some.map(({ id, changed }) => ({ id, changed }));
 export const keep = (c: { id: string; page: string; title: string; spot: Spot | null; words: string }) => send("POST", c);
 export const drop = (id: string) => send("DELETE", null, `?id=${id}`);
-export const settle = (ids: string[], settled: boolean) => send("PATCH", { ids, settled });
-export const handed = (ids: string[]) => send("PATCH", { ids, handed: true });
+export const settle = (c: Comment, settled: boolean) => send("PATCH", { comments: states([c]), settled });
+export const handed = (some: Comment[]) => send("PATCH", { comments: states(some), handed: true });

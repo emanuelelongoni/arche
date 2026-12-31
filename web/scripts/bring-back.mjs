@@ -43,7 +43,8 @@ for (const t of ["study_readers", "study_papers", "study_reviews", "study_editor
 const life = Date.now();
 const work = [];
 for (const [t, name] of Object.entries(tables))
-  for (let i = 0; i < rows[t].length; ) {
+  // Who is an editor is not brought back: a tag may have been taken away since.
+  if (t !== "study_editors") for (let i = 0; i < rows[t].length; ) {
     const some = [];
     for (let size = 0; i < rows[t].length && size < 4_000_000; i++) (some.push(rows[t][i]), (size += JSON.stringify(rows[t][i]).length));
     work.push(db.query(`insert into ${name} select * from json_populate_recordset(null::${name}, $1::json) on conflict do nothing`, [JSON.stringify(some)]));

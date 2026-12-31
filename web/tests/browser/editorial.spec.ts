@@ -54,15 +54,45 @@ test("an editor comments on marked words, on a part and on a whole page, and set
   await expect(page.getByText("Press what you mean")).toHaveCount(0);
 
   await page.goto("/editorial");
-  await expect(page.locator("main article")).toHaveCount(2);
+  // Another file's test may have put a comment on another page.
+  const here = page.locator("main section", { has: page.locator(`h2 a[href="${READING}"]`) }).locator("article");
+  await expect(here).toHaveCount(2);
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.getByRole("button", { name: "Copy 2 new for Claude" }).click();
-  await expect(page.getByText("Copied: 2 comments")).toBeVisible();
+  await page.getByRole("button", { name: /^Copy \d+ new for Claude/ }).click();
+  await expect(page.getByText(/^Copied: \d+ comments/)).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain(`(\`${READING}\`)`);
   expect(copied).not.toContain("@");
-  await page.locator("main article").first().getByRole("button", { name: "Settled" }).click();
-  await expect(page.locator("main article")).toHaveCount(1);
+  await here.first().getByRole("button", { name: "Settled" }).click();
+  await expect(here).toHaveCount(1);
+});
+
+test("what an editor has written is not lost by looking at something else", async ({ browser }) => {
+  const page = await device(browser);
+  await signIn(page, "chief");
+  await page.goto(READING);
+  const list = page.getByRole("region", { name: "Editors' comments on this page" });
+  const heading = () => page.locator("main h2").first().click({ force: true });
+  await comment(page).click();
+  await heading();
+  await field(page).fill("A long unfinished comment");
+  await page.getByRole("button", { name: /^Comments, / }).click();
+  await expect(list).toContainText("A long unfinished comment");
+  // Another one beside it, left with Escape.
+  await comment(page).click();
+  await heading();
+  await field(page).fill("B");
+  await field(page).press("Escape");
+  await expect(list.getByText("Not kept yet")).toHaveCount(2);
+  await list.locator("article", { hasText: "A long unfinished" }).getByRole("button", { name: "Go on writing" }).click();
+  await expect(field(page)).toHaveValue("A long unfinished comment");
+  await page.getByRole("button", { name: "Discard" }).click();
+  await comment(page).click();
+  await page.keyboard.press("Escape");
+  await page.reload();
+  await expect(field(page)).toHaveValue("B");
+  await page.getByRole("button", { name: "Discard" }).click();
+  await expect(field(page)).toHaveCount(0);
 });
 
 test("nobody but editors reads, writes or changes a comment", async ({ browser, request }) => {
@@ -72,10 +102,10 @@ test("nobody but editors reads, writes or changes a comment", async ({ browser, 
   await signIn(page, "reader-only");
   // The browser believes it is an editor, and the server does not.
   await page.evaluate(() => localStorage.setItem("arche-editor.user-reader-only", JSON.stringify({ yes: true, at: Date.now() })));
-  const [[theirs]] = await sql("select id from study_editorial limit 1");
+  const [[theirs, changed]] = await sql("select id, changed::text from study_editorial limit 1");
   expect(await api(page, "GET")).toBe(403);
   expect(await api(page, "POST", some())).toBe(403);
-  expect(await api(page, "PATCH", { ids: [theirs], settled: true })).toBe(403);
+  expect(await api(page, "PATCH", { comments: [{ id: theirs, changed }], settled: true })).toBe(403);
   expect(await api(page, "DELETE", undefined, `/api/editorial?id=${theirs}`)).toBe(403);
   expect(await api(page, "GET", undefined, "/api/editorial/editors")).toBe(403);
   expect(await api(page, "POST", { email: "reader-only@example.org" }, "/api/editorial/editors")).toBe(403);
@@ -108,9 +138,20 @@ test("a tagged editor comments at once, changes only their own, and stops when t
   // They may comment, and not tag others.
   expect(await api(page, "GET", undefined, "/api/editorial/editors")).toBe(403);
   // Settled, and then said in other words: it is open again.
-  expect(await api(page, "PATCH", { ids: [mine.id], settled: true })).toBe(200);
+  const now = async () => ({ id: mine.id, changed: (await sql("select changed::text from study_editorial where id = $1", [mine.id]))[0][0] });
+  const before = await now();
+  expect(await api(page, "PATCH", { comments: [before], settled: true })).toBe(200);
   expect(await api(page, "POST", { ...mine, words: "Other words" })).toBe(200);
+  // Nobody settles or hands on new words by looking at the old ones.
+  expect(await api(chief, "PATCH", { comments: [before], settled: true })).toBe(409);
+  expect(await api(chief, "PATCH", { comments: [before], handed: true })).toBe(409);
   expect(await sql("select settled, words from study_editorial where id = $1", [mine.id])).toEqual([[null, "Other words"]]);
+  // On a day with too many, a kept comment can still be changed, and a new one is refused aloud.
+  await sql("insert into study_editorial (id, reader, page, title, words) select gen_random_uuid(), 'user-second', '/about', 'T', 'Many' from generate_series(1, 500)");
+  expect(await api(page, "POST", some())).toBe(429);
+  expect(await api(page, "POST", { ...mine, words: "Changed all the same" })).toBe(200);
+  expect(await sql("select words from study_editorial where id = $1", [mine.id])).toEqual([["Changed all the same"]]);
+  await sql("delete from study_editorial where words = 'Many'");
   // An address that its owner has not confirmed does not count.
   await sql(`update neon_auth."user" set "emailVerified" = false where id = 'user-second'`);
   expect(await api(page, "GET")).toBe(403);
@@ -169,7 +210,7 @@ test("Claude reads the open comments with its key, asks, is answered and settles
   await expect(page.getByText("Which bound do you mean?")).toBeVisible();
   await field(page).fill("The bound is wrong: the second one");
   await page.getByRole("button", { name: "Keep", exact: true }).click();
-  await expect.poll(async () => (await open()).find((c) => c.id === mine.id)).toMatchObject({ words: "The bound is wrong: the second one", reply: null, handed: null });
+  await expect.poll(async () => (await open()).find((c) => c.id === mine.id)).toMatchObject({ words: "The bound is wrong: the second one", reply: "Which bound do you mean?", handed: null });
 
   // What was read before the answer came settles nothing.
   expect(await say([{ id: mine.id, changed: read.changed, reply: "Done.", settles: true }])).toEqual([]);
@@ -177,8 +218,12 @@ test("Claude reads the open comments with its key, asks, is answered and settles
   expect(await say([{ id: mine.id, changed: now.changed, reply: "Done.", settles: true }])).toEqual([mine.id]);
   expect((await open()).some((c) => c.id === mine.id)).toBe(false);
   // Opened again by hand, it is new for Claude, with the answer it had.
-  expect(await api(page, "PATCH", { ids: [mine.id], settled: false })).toBe(200);
+  expect(await api(page, "PATCH", { comments: [{ id: mine.id, changed: now.changed }], settled: false })).toBe(200);
   expect((await open()).find((c) => c.id === mine.id)).toMatchObject({ reply: "Done.", handed: null });
+  // Whoever says the same once more after an answer insists.
+  expect(await say([{ id: mine.id, changed: now.changed, reply: "It is right, because" }])).toEqual([mine.id]);
+  expect(await api(page, "POST", { ...mine, words: now.words })).toBe(200);
+  expect((await open()).find((c) => c.id === mine.id)).toMatchObject({ handed: null, words: now.words });
 });
 
 test("a visitor without an account asks nothing about editors", async ({ page }) => {

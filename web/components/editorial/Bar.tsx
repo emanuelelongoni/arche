@@ -31,19 +31,22 @@ function spotOf(a: Anchor, from: Element | null): Spot {
   return { kind: a.kind, quote: clip(a.quote, 7900), before: a.before, after: a.after, way: a.way.length > 1500 ? "" : a.way, heading: a.heading && clip(a.heading, 390), address: (location.pathname + location.search + location.hash).slice(0, 1000), within: sheet?.getAttribute("href")!.slice("/atom/".length) ?? null };
 }
 
-/** A comment that was not kept yet comes back when its page does. It goes with the window. */
+/** What was written and not kept yet, each comment under its own id, the last touched last. It goes with the window. */
 const drafts = {
   key: (page: string) => `arche-editorial.${reader?.id}.${page}`,
-  get(page: string): Draft | null {
+  all(page: string): Draft[] {
     try {
-      return JSON.parse(sessionStorage.getItem(this.key(page)) ?? "null") as Draft | null;
+      return JSON.parse(sessionStorage.getItem(this.key(page)) ?? "[]") as Draft[];
     } catch {
-      return null;
+      return [];
     }
   },
-  set(page: string, d: Draft | null) {
+  /** Keeps it, or with null takes it away. */
+  set(page: string, id: string, d: Draft | null) {
+    const rest = this.all(page).filter((x) => x.id !== id);
+    if (d?.words.trim()) rest.push(d);
     try {
-      if (d?.words.trim()) sessionStorage.setItem(this.key(page), JSON.stringify(d));
+      if (rest.length) sessionStorage.setItem(this.key(page), JSON.stringify(rest));
       else sessionStorage.removeItem(this.key(page));
     } catch {}
   },
@@ -58,6 +61,7 @@ export function Bar({ off }: { off: () => void }) {
   const [pointing, point] = useState(false);
   const [chosen, choose] = useState<{ spot: Spot; at: Box } | null>(null);
   const [told, tell] = useState("");
+  const [, again] = useState(0);
   const [ring, setRing] = useState<Box | null>(null);
 
   const fetchAll = useCallback(
@@ -79,7 +83,7 @@ export function Bar({ off }: { off: () => void }) {
     setOpen(false);
     point(false);
     choose(null);
-    setDraft(drafts.get(page));
+    setDraft(drafts.all(page).at(-1) ?? null);
     void fetchAll(gone.signal);
     return () => gone.abort();
   }, [page, fetchAll]);
@@ -144,7 +148,7 @@ export function Bar({ off }: { off: () => void }) {
     };
   }, []);
 
-  const comment = useCallback(() => (draft ? undefined : chosen ? begin(chosen.spot) : point((p) => !p)), [draft, chosen, begin]);
+  const comment = useCallback(() => (draft ? undefined : chosen ? begin(chosen.spot) : (setOpen(false), point((p) => !p))), [draft, chosen, begin]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && pointing) {
@@ -168,6 +172,7 @@ export function Bar({ off }: { off: () => void }) {
       return true;
     } catch (e) {
       tell(e instanceof Error ? e.message : "That did not work.");
+      await fetchAll();
       return false;
     }
   };
@@ -179,6 +184,13 @@ export function Bar({ off }: { off: () => void }) {
     setTimeout(() => setRing(null), 1600);
   };
 
+  // Written and not kept: shown in the list, so that nothing is lost by looking at something else.
+  const unfinished = draft ? [] : drafts.all(page);
+  const discard = (id: string) => {
+    drafts.set(page, id, null);
+    setDraft(null);
+    again((n) => n + 1);
+  };
   const waiting = comments.filter((c) => !c.settled).length;
   return (
     <>
@@ -201,10 +213,11 @@ export function Bar({ off }: { off: () => void }) {
           <Composer
             key={draft.id}
             draft={draft}
-            leave={() => (drafts.set(page, null), setDraft(null))}
+            leave={() => (setDraft(null), setOpen(drafts.all(page).length > 0))}
+            discard={() => discard(draft.id)}
             kept={async (words) => {
               if (await act(() => keep({ id: draft.id, page: draft.page, title: draft.title, spot: draft.spot, words }))) {
-                drafts.set(page, null);
+                drafts.set(page, draft.id, null);
                 setDraft(null);
                 setOpen(true);
                 return true;
@@ -222,7 +235,21 @@ export function Bar({ off }: { off: () => void }) {
                 </button>
               </header>
               <p className={css.small}>All editors see these.</p>
-              {!comments.length && <p>There is none on this page yet.</p>}
+              {!comments.length && !unfinished.length && <p>There is none on this page yet.</p>}
+              {unfinished.map((d) => (
+                <article key={d.id} className={css.one}>
+                  <Words of={clip(d.words, 300)} />
+                  <p className={css.acts}>
+                    <button type="button" className={css.plain} onClick={() => setDraft(d)}>
+                      Go on writing
+                    </button>
+                    <button type="button" className={css.plain} onClick={() => discard(d.id)}>
+                      Discard
+                    </button>
+                    <span className={css.small}>Not kept yet</span>
+                  </p>
+                </article>
+              ))}
               {comments.map((c) => (
                 <article key={c.id} className={c.settled ? css.settled : css.one}>
                   {c.spot && (
@@ -232,19 +259,24 @@ export function Bar({ off }: { off: () => void }) {
                   )}
                   <Words of={c.words} />
                   {!c.mine && <p className={css.small}>{c.by || "An editor whose account is gone"}</p>}
-                  {c.reply && <div className={css.reply}><Words of={c.reply} /></div>}
+                  {c.reply && (
+                    <div className={css.reply}>
+                      {!c.handed && !c.settled && <p className={css.small}>Claude, before the last change:</p>}
+                      <Words of={c.reply} />
+                    </div>
+                  )}
                   <p className={css.acts}>
                     {c.mine && (
                       <>
-                        <button type="button" className={css.plain} onClick={() => setDraft({ ...c, old: true })}>
-                          {c.reply && !c.settled ? "Answer" : "Edit"}
+                        <button type="button" className={css.plain} onClick={() => setDraft({ ...(drafts.all(page).find((d) => d.id === c.id) ?? c), reply: c.reply, old: true })}>
+                          {c.reply && c.handed && !c.settled ? "Answer" : "Edit"}
                         </button>
                         <button type="button" className={css.plain} onClick={() => void act(() => drop(c.id))}>
                           Delete
                         </button>
                       </>
                     )}
-                    <button type="button" className={css.plain} onClick={() => void act(() => settle([c.id], !c.settled))}>
+                    <button type="button" className={css.plain} onClick={() => void act(() => settle(c, !c.settled))}>
                       {c.settled ? "Open again" : "Settled"}
                     </button>
                     {c.handed && !c.settled && <span className={css.small}>{c.reply ? "Claude waits for your answer" : "Claude has it"}</span>}
@@ -266,9 +298,9 @@ export function Bar({ off }: { off: () => void }) {
               <path d="M5 5.5h14v10h-7.5L7.5 19v-3.5H5zM12 8v5M9.5 10.5h5" />
             </svg>
           </button>
-          {comments.length > 0 && (
+          {comments.length + unfinished.length > 0 && (
             <button type="button" aria-expanded={open} title="Comments on this page" aria-label={`Comments, ${waiting} open`} onClick={() => (setDraft(null), setOpen(!open))}>
-              <i>{waiting || "✓"}</i>
+              <i>{waiting || (unfinished.length ? "…" : "✓")}</i>
             </button>
           )}
         </div>
@@ -284,7 +316,7 @@ const About = ({ spot }: { spot: Spot }) => (
   </>
 );
 
-function Composer({ draft, leave, kept }: { draft: Draft; leave: () => void; kept: (words: string) => Promise<boolean> }) {
+function Composer({ draft, leave, discard, kept }: { draft: Draft; leave: () => void; discard: () => void; kept: (words: string) => Promise<boolean> }) {
   const [words, set] = useState(draft.words);
   const [busy, setBusy] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -307,13 +339,13 @@ function Composer({ draft, leave, kept }: { draft: Draft; leave: () => void; kep
       </header>
       <p className={css.spot}>{draft.spot ? <About spot={draft.spot} /> : "The whole page"}</p>
       {draft.reply && <div className={css.reply}><Words of={draft.reply} /></div>}
-      <textarea ref={field} value={words} maxLength={10_000} placeholder="What should change?" aria-label="Your comment" onKeyDown={key} onChange={(e) => (set(e.target.value), drafts.set(draft.page, { ...draft, words: e.target.value }))} />
+      <textarea ref={field} value={words} maxLength={10_000} placeholder="What should change?" aria-label="Your comment" onKeyDown={key} onChange={(e) => (set(e.target.value), drafts.set(draft.page, draft.id, { ...draft, words: e.target.value }))} />
       <p className={css.acts}>
         <button type="button" className={css.go} disabled={busy || !words.trim()} title="⌘ Enter" onClick={() => void send()}>
           Keep
         </button>
-        <button type="button" className={css.plain} onClick={leave}>
-          Cancel
+        <button type="button" className={css.plain} onClick={discard}>
+          {draft.old ? "Leave as it was" : "Discard"}
         </button>
         <span className={css.small}>All editors see it.</span>
       </p>

@@ -40,13 +40,13 @@ export default function PrivacyPage() {
           <p>We keep what you write, the passage and the page, but not who you are. A code made from your connection's address stops floods of reports and is taken away with the first report of the next day.</p>
 
           <h2>If you are an editor</h2>
-          <p>Editors are the few people who have been asked to comment on the texts. We keep that you are one, and your comments with the passage and the page. The other editors see them with your address. They are given to an AI model of Anthropic, which works on the texts, without your address. Deleting your account deletes them.</p>
+          <p>Editors are the few people who have been asked to comment on the texts. We keep that you are one, and your comments with the passage and the page. The other editors see them with your address. They are given to an AI model of Anthropic, which works on the texts, without your address. It notes for itself what it did: the number of the comment, the page and in a few words what was asked, not who asked. Deleting your account deletes the comments, and these notes stay.</p>
 
           <h2>Who works for us</h2>
           <ul>
             <li>Vercel: the site, the counting of visits, the nightly copies.</li>
             <li>Neon, a company of Databricks: the accounts, the database, and the emails with the codes.</li>
-            <li>Anthropic: the reviews and the reading of handwriting.</li>
+            <li>Anthropic: the reviews, the reading of handwriting, and the work on the comments of editors.</li>
           </ul>
           <p>They act on our instructions. They or companies behind them are in the United States, and data that goes there does so under the contract terms that the European Commission has approved for it.</p>
 

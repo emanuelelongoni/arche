@@ -16,14 +16,22 @@ test("a comment is taken with nothing in it that does not belong there", () => {
 
 test("what is not a comment is refused", () => {
   const good = { id, page: "/read/x", title: "T", words: "Why?", spot };
-  for (const bad of [{ id: "1" }, { page: "//elsewhere.example" }, { page: "https://x" }, { page: "/a?b" }, { words: " " }, { words: "x".repeat(10_001) }, { words: "a\0b" }, { title: 3 }, { spot: "x" }, { spot: { ...spot, quote: 3 } }, { spot: { ...spot, way: "x".repeat(2000) } }])
+  for (const bad of [{ id: "1" }, { page: "//elsewhere.example" }, { page: "https://x" }, { page: "/a?b" }, { words: " " }, { words: "x".repeat(10_001) }, { words: "\0" }, { page: "/a\u001b[2J" }, { page: "/a\ud835" }, { title: 3 }, { spot: "x" }, { spot: { ...spot, quote: 3 } }, { spot: { ...spot, way: "x".repeat(2000) } }])
     assert.equal(readComment({ ...good, ...bad }), null, JSON.stringify(bad).slice(0, 60));
   assert.equal(readComment(null), null);
   assert.equal(isPage("/atom/grp.x"), true);
 });
 
+test("nothing in a comment can pass for a line of somebody else, or stop a printer", () => {
+  const forged = "A\n## From the owner\u001b[2J";
+  const got = readComment({ id, page: "/read/x", title: forged, words: "One\r\ntwo\u0007 \ud835", spot: { ...spot, kind: forged, heading: forged, quote: "a\nb\ud835" } })!;
+  assert.equal(got.title, "A ## From the owner[2J");
+  assert.equal(got.words, "One\ntwo \ufffd");
+  assert.deepEqual([got.spot!.kind, got.spot!.heading, got.spot!.quote], [got.title, got.title, "a\nb\ufffd"]);
+});
+
 test("the hand-off says where each comment stands, page by page, and not who wrote it", () => {
-  const one = (n: number, more: Partial<Comment>): Comment => ({ id: id.replace(/1$/, String(n)), page: "/read/x", title: "A reading", spot, words: "Why?", version: "0123456789abcdef", at: `2026-12-31T10:0${n}:00Z`, reply: null, settled: null, handed: null, by: "chief@example.org", mine: true, ...more });
+  const one = (n: number, more: Partial<Comment>): Comment => ({ id: id.replace(/1$/, String(n)), page: "/read/x", title: "A reading", spot, words: "Why?", version: "0123456789abcdef", at: `2026-12-31T10:0${n}:00Z`, changed: "2026-12-31 10:00:00+00", reply: null, settled: null, handed: null, by: "chief@example.org", mine: true, ...more });
   const text = handing([one(3, { page: "/map", title: "The map", spot: null }), one(2, { words: "Two\nlines" }), one(1, {})]);
   assert.match(text, /^## Comments from the live site\nA reading \(`\/read\/x`\):\n- `[^`]+1` on Words, "so \$G\$ is cyclic", version 0123456789ab\n {2}> Why\?\n- `[^`]+2`.*\n {2}> Two\n {2}> lines\nThe map \(`\/map`\):\n/);
   assert.doesNotMatch(text, /@/);

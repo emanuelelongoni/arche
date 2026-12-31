@@ -335,7 +335,7 @@ The lamps measure one shift, round a circle. What if two things are shifted at t
 
 A ship sends twelve short tones into the water, one after the other, each of another height. The echo of a submarine comes back later, and the delay tells how far away it is. If the submarine comes nearer or goes away, all heights are shifted a little, by nearly the same amount if they are close together. This tells how fast the distance changes. The ship wants *both*. So it compares what it hears with copies of its own signal, shifted in time and in height, and asks which copy fits.
 
-Draw the signal as twelve dots on a board, one in each column (time) and one in each row (height). The trouble comes from false copies. If the tones simply climb, one after the other, there is a shifted copy that nearly covers the original. In the noise of the sea nobody can tell the two apart.
+Draw the signal as twelve dots on a board, one in each column (time) and one in each row (height). The trouble comes from false copies. If the tones simply climb, one after the other, there is a shifted copy that nearly covers the original: shift all dots by one column and one row, and eleven of the twelve lie on dots of the original. If there is much noise in the sea, it can be hard to tell the two apart.
 
 :::piece echo
 :::

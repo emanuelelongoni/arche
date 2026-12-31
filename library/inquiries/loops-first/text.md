@@ -1,7 +1,7 @@
 title: Back where it began
 question: What does a closed line remember?
 design: loops-first
-needs: continuous functions, and that they take every value in between; angles; a little calculation with remainders
+needs: continuous functions, and that they take every value in between; angles; a little calculation with remainders; for one proof, integrals of continuous functions
 colour: #6b4a8c
 form: chapters
 
@@ -21,7 +21,7 @@ Stand on the dot, and turn your head so that you always look at the tip of the p
 :::piece draw
 :::
 
-*Draw a line of your own, or take one of the others.* Each larger region shows the number that belongs to its dots. Keep a line that you like. You will meet it again.
+*Draw a line of your own, or take one of the others.* A number in a region belongs to all dots of this region. Small regions may stay without one. Keep a line that you like. You will meet it again.
 
 :::law The numbers of the regions
 In one region the number is the same everywhere. Step over the line at a place that the pencil passes only once, from its right side to its left side. Then the number grows by $1$. Far outside the number is $0$.
@@ -37,14 +37,14 @@ Three reasons why the number is whole, and how to count it along a ray.
 A number that cannot change a little forces every polynomial that is not constant to have a complex zero.
 :::
 
-In the next tasks the line crosses itself only finitely often. In each crossing just two passages meet, and they do cross and not only touch. No piece of the line is drawn twice.
+In the next tasks the line crosses itself only finitely often. In each crossing just two passages meet, and they do cross and not only touch. No piece of the line is drawn twice. And let the line consist of finitely many straight pieces, its sides.
 
 :::try gap
 Can there be a line with a region that has the number $2$, and without any region that has the number $1$?
 +++ A hint
 Walk from this region to the far outside.
 +++ Ours
-No. Walk from the region with the number $2$ to a place far outside, and avoid the crossings of the line. At each step over the line the number changes by exactly $1$, up or down. At the end it is $0$. Whoever goes from $2$ to $0$ in steps of size $1$ comes through $1$.
+No. Walk straight from a dot in the region with the number $2$ to a place far outside. Choose the direction such that the way meets no corner and no crossing of the line, and runs along no side. Only finitely many directions are excluded. So the way steps over the line only finitely often, and each time over one side. At each step over the line the number changes by exactly $1$, up or down. At the end it is $0$. Whoever goes from $2$ to $0$ in steps of size $1$ comes through $1$.
 :::
 
 :::try chess
@@ -56,7 +56,7 @@ It always works. Give one colour to the even numbers and the other one to the od
 :::
 
 :::try fewest
-A line goes round some dot $n$ times, $n \ge 1$. Show that it crosses itself at least $n - 1$ times. You may use that a line without crossings goes round each dot at most once.
+A line goes round some dot $n$ times, $n \ge 1$. Show that it crosses itself at least $n - 1$ times. You may use that a line that does not meet itself goes round each dot at most once.
 +++ A hint
 At a crossing the pencil arrives twice and leaves twice. Can you let it leave differently?
 +++ Another hint
@@ -84,14 +84,14 @@ Take a point $a$, and draw a ray from $a$ that leads straight away from $0$. Whi
 +++ Ours
 The number $\frac12(x_iy_{i+1} - x_{i+1}y_i)$ is the area of the triangle $0P_iP_{i+1}$, with a plus sign if the side from $P_i$ to $P_{i+1}$ goes to the left as seen from $0$, and with a minus sign if it goes to the right.
 
-Let $a$ be a point that lies on no line through $0$ and a corner other than $0$, and on no line through two neighbouring corners, and let $a \ne 0$. Draw the ray from $a$ that leads straight away from $0$. It meets the side from $P_i$ to $P_{i+1}$ exactly if $a$ lies in the triangle $0P_iP_{i+1}$. As $0$ and $a$ lie on one line with the ray, the side crosses the ray to the left as seen from $a$ exactly if it does so as seen from $0$. The number of $a$ is the number of crossings of the ray to the left, less the number of crossings to the right. For come along the ray from far outside to $a$. There the number is $0$, and each side that crosses to the left adds $1$, each one that crosses to the right takes $1$ away. So the number of $a$ is the number of triangles with a plus sign that contain $a$, less the number of those with a minus sign.
+Let $a$ be a point that lies on no line through $0$ and a corner other than $0$, and on no line through two neighbouring corners, and let $a \ne 0$. Draw the ray from $a$ that leads straight away from $0$. It meets the side from $P_i$ to $P_{i+1}$ exactly if $a$ lies in the triangle $0P_iP_{i+1}$. As $0$ and $a$ lie on one line with the ray, the side crosses the ray to the left as seen from $a$ exactly if it does so as seen from $0$. The number of $a$ is the number of crossings of the ray to the left, less the number of crossings to the right, and if several sides cross the ray at one place, each of them counts. For stand on $a$ and look at the pencil. One looks along the ray exactly at these crossings. From one crossing to the next to the same side one makes a whole round, and two that follow each other to opposite sides cancel. So the number of $a$ is the number of triangles with a plus sign that contain $a$, less the number of those with a minus sign.
 
 This holds for all points $a$ except for those on finitely many straight lines, and these have no area. So the sum of the areas of the triangles, with their signs, counts each region with its number.
 :::
 
 So the line remembers an area, and one need not look at anything but the line. In 1854 Jakob Amsler [built an instrument](https://en.wikipedia.org/wiki/Planimeter) that does this. One leads a pin once round a lake on the map, and reads the area off a small wheel.
 
-But this is a delicate memory. If somebody pushes the line a little, the area changes a little. The number of a dot is of another kind. It stays *exactly* the same, until the line touches the dot. From now on we look for such things.
+But this is a delicate memory. If somebody moves the corners of such a line a little, the area changes a little. The number of a dot is of another kind. It stays *exactly* the same, until the line touches the dot. From now on we look for such things.
 
 # Where the pencil looks
 @ Can one iron an eight until it is a ring?
@@ -111,7 +111,7 @@ Drive round a roundabout before you go on.
 A small loop to the left turns the direction once more to the left. It adds $1$. A small loop to the right adds $-1$. A ring that is run through against the clock has the turning number $1$. With $k - 1$ small loops to the left it has the number $k$, for $k \ge 1$. An eight turns as far to the left in its one half as it turns to the right in the other one, so it has the number $0$. With loops to the right one gets all negative numbers.
 :::
 
-Somebody irons your line. It may be moved and bent and stretched, and it may pass through itself. But at each moment it has to be a smooth closed line, and its direction must change without jumps while it is ironed. In particular a small loop may not be pulled tight until it is gone. In the loop the direction makes a whole round, and in the last moment this round would vanish with a jump.
+Somebody irons your line. It may be moved and bent and stretched, and it may pass through itself. But at each moment it has to be a smooth closed line, and its direction must change without jumps while it is ironed. In particular a small loop may not be pulled tight until it is gone. On a roundabout the direction makes a whole round. Also in a small loop that ends at a crossing the directions cannot all be nearly the same, for otherwise the pencil would only go forwards and could not come back to the crossing. So in the last moment the direction would jump.
 
 :::try iron
 Show: If one line can be ironed into another one, they have the same turning number. And if two smooth closed lines have the same turning number $k \ne 0$, one can be ironed into the other.
@@ -124,9 +124,11 @@ Take directions between the two, $(1 - t)\,\theta_0(s) + t\,\theta_1(s)$. The li
 
 *It is enough.* Enlarge or shrink both lines until they have the length $1$, and let the pencil move with the speed $1$. All this is ironing. Now the first line is given by a continuous angle $\theta_0(s)$ for $0 \le s \le 1$ with $\theta_0(1) = \theta_0(0) + 2\pi k$, and the second one in the same way by $\theta_1$. Write $e(\theta) = (\cos\theta, \sin\theta)$ for the arrow with the direction $\theta$. For $0 \le t \le 1$ let
 $$\theta_t(s) = (1 - t)\,\theta_0(s) + t\,\theta_1(s), \qquad m_t = \int_0^1 e(\theta_t(s))\,ds .$$
-A pencil with the velocity $e(\theta_t(s))$ would miss its beginning by $m_t$. So let it have the velocity $e(\theta_t(s)) - m_t$. Then it comes back.
+A pencil with the velocity $e(\theta_t(s))$ would miss its beginning by $m_t$. So let it have the velocity $e(\theta_t(s)) - m_t$. Then it comes back. Its place after the time $s$ is
+$$p_t + \int_0^s \left(e(\theta_t(u)) - m_t\right) du ,$$
+where $p_t$ moves straight from the beginning of the first line to that of the second one. This depends without jumps on $s$ and $t$ together, and so does the velocity.
 
-Does it ever stand still? The arrow $m_t$ is a mean of arrows of the length $1$. It is shorter than $1$, unless all these arrows are equal. But $\theta_t(1) = \theta_t(0) + 2\pi k$ with $k \ne 0$, so the arrows are not all equal. So $|m_t| < 1$, and the velocity is never $0$. It has the same value at the end as at the beginning, since $e(\theta_t(1)) = e(\theta_t(0))$. So at each moment $t$ we have a smooth closed line. For $t = 0$ and $t = 1$ there was no mistake, $m_t = 0$, and we have the two given lines, up to their place on the table.
+Does it ever stand still? The arrow $m_t$ is a mean of arrows of the length $1$. It is shorter than $1$, unless all these arrows are equal. But $\theta_t(1) = \theta_t(0) + 2\pi k$ with $k \ne 0$, so the arrows are not all equal. So $|m_t| < 1$, and the velocity is never $0$. It has the same value at the end as at the beginning, since $e(\theta_t(1)) = e(\theta_t(0))$. So at each moment $t$ we have a smooth closed line. For $t = 0$ and $t = 1$ there was no mistake, $m_t = 0$, and we have the two given lines.
 :::
 
 Hassler Whitney [published this in 1937](https://en.wikipedia.org/wiki/Regular_homotopy). [It also holds for the number $0$](A:top.intersections.whitney-graustein). Only there one has to avoid that at some moment all arrows are equal. Let both lines begin at a point where their angle is largest. Then at each moment the mean of the two angles, too, is largest at the beginning. It could be the same everywhere only if both angles were, and a line with a single direction never comes back. So *the turning number is all that a smooth line remembers* if it is ironed. The eight cannot become a ring. A ring that is run through to the left cannot become a ring that is run through to the right.
@@ -154,7 +156,7 @@ On the first part, from $(0, 0)$ to $(0, 1)$, one stands at the lowest point and
 
 *Here are the two ways through the triangle.* Each point of the triangle is a pair $(s, t)$. The arrow shows the direction from the earlier place to the later one. On the side $s = t$ it shows the direction of the pencil, and at the corner $(0, 1)$ the opposite of the direction at the beginning.
 
-So if somebody drives round on a road that does not cross itself, the car has turned by exactly one round when it is back, however many bends to the left and to the right there are.
+So if somebody drives round on a road that does not meet itself, the car has turned by exactly one round when it is back, however many bends to the left and to the right there are.
 
 # The extra round
 @ How often does a coin turn when it rolls round a coin?
@@ -241,7 +243,7 @@ In the piece one counts $5$ meetings. For the second question take two lines wit
 :::
 
 :::try mustmeet
-The bright line is straight and has the numbers $(r, s)$, which have no common factor. The dark line has the numbers $(p, q)$, and it may be as wild as it likes. Show that it is on the bright line at $|ps - qr|$ moments at least. Show that it is there at exactly so many moments if it is straight too and $ps \ne qr$.
+The bright line is straight and has the numbers $(r, s)$, which have no common factor. The dark line has the numbers $(p, q)$, and it may be as wild as it likes. We count the moments of one way round, and the end is not counted again, for it is the beginning. A straight line is run through with constant speed. Show that it is on the bright line at $|ps - qr|$ moments at least. Show that it is there at exactly so many moments if it is straight too and $ps \ne qr$.
 +++ A hint
 In the large plane the bright line has many copies. Find a function of $x$ and $y$ that is constant on each of them.
 +++ Another hint
@@ -283,7 +285,9 @@ Each nail gives a number, how often the line goes round it. On the screen two nu
 
 Let us call a line *caught* if it cannot be pulled together to its beginning without touching a nail, and otherwise *loose*. The beginning is held in its place.
 
-From each nail draw a straight cut downwards to the edge of the table. The beginning lies on neither of them. Follow the line from its beginning. If it crosses the cut of the left nail from left to right, write $a$. If it crosses from right to left, write $a^{-1}$. For the right nail write $b$ and $b^{-1}$. So each line gets a *word*.
+From each nail draw a straight cut downwards to the edge of the table. The beginning lies on neither of them. Let the line consist of finitely many straight pieces, with no corner on a cut. Every other line can first be brought into this form. For it keeps some distance from the nails. Put corners on it, so close together that between two neighbours the line moves by less than half of this distance, move the corners off the cuts by still less, and let each point of the line go straight to the corresponding point of the new one. On the way no point meets a nail, and the beginning rests.
+
+Follow the line from its beginning. If it crosses the cut of the left nail from left to right, write $a$. If it crosses from right to left, write $a^{-1}$. For the right nail write $b$ and $b^{-1}$. So each such line gets a *word*.
 
 :::piece words
 :::
@@ -310,7 +314,7 @@ And if something remains? Then we have to show that *nobody* will ever pull the 
 Put some cards in a row. Choose a shuffle for the letter $a$ and another one for the letter $b$, and for $a^{-1}$ and $b^{-1}$ take the shuffles that undo them. Do the shuffles of a word one after the other. If a line is moved without touching a nail, and without moving its beginning, the shuffles of its word still bring the cards into the same order as before.
 :::
 
-The reason is short, if we work with lines that have finitely many corners. We take from topology that each deformation can then be replaced by small steps. In each step one side of a small triangle is replaced by the two other ones, or the reverse, and no nail lies in the triangle. A cut that enters the triangle also leaves it. If it leaves through one of the two other sides, the letter stays. If it enters through the one of them and leaves through the other, a letter and its reverse are written or crossed out, one after the other. So the word only changes by such pairs, and to do a shuffle and undo it does nothing to the cards.
+The reason is short, if we work with lines that have finitely many corners. We take from topology that each deformation can then be replaced by small steps. In each step one side of a small triangle is replaced by the two other ones, or the reverse, and no nail lies in the triangle. The triangles can be taken so small that each meets at most one cut, and no corner lies on a cut. A cut that enters the triangle also leaves it. If it leaves through one of the two other sides, the letter stays. If it enters through the one of them and leaves through the other, a letter and its reverse are written or crossed out, one after the other. So the word only changes by such pairs, and to do a shuffle and undo it does nothing to the cards.
 
 A line that rests at its beginning has the empty word, and it moves no card. So if a word moves a card, for some choice of the two shuffles, its line is caught.
 
@@ -328,7 +332,7 @@ Number the places from $0$ to $n$. The letter number $i$ has to carry a card fro
 So the shuffle for $a$ is fixed for some places, and it carries different places to different ones. As many places are free at the start as at the goal. Fill them in any way. Do the same for $b$. Then the word carries the card from $0$ to $1$, from $1$ to $2$, and at last to $n$.
 :::
 
-So each word has a pack of cards made to measure. No single pack is enough for all words. For $n$ cards the word in which $a$ stands $n!$ times does nothing, whatever shuffle one takes for $a$.
+So each word has a pack of cards made to measure. No single pack is enough for all words. For $n$ cards the word in which $a$ stands $n!$ times does nothing, whatever shuffle one takes for $a$. For if one repeats the shuffle, each card is back for the first time after at least $1$ and at most $n$ steps, and this number divides $n!$.
 
 :::piece cards
 :::
@@ -364,7 +368,7 @@ For the first half, choose another point of the same line as its beginning.
 +++ Another hint
 Suppose that the line shrinks to a point while its beginning runs along a way. How can one do the same with the beginning held?
 +++ Ours
-Let the beginning slide along the line itself, over the crossing that belongs to $a$. The line on the table is still the same, but now one reads $b$ first and $a$ last.
+Let the beginning slide along the line itself, over the crossing that belongs to $a$. The line on the table is still the same, but now one reads $b$ first and $a$ last. The new beginning is at another place. So lead it back to the old one, on a way that runs high above the nails and crosses no cut: at each moment go first along the part of the way that is done, backwards, then once round the line, and then along this part again. This adds no letter. Now the line has its old beginning and the word $b\,a$. Two lines with the same beginning and the same short word can be moved into each other. So it can be moved into every line with this beginning and the word $b\,a$.
 
 For the second half, suppose that the line shrinks to a point while its beginning runs along a way $c$. At each moment take the following line: go from the old beginning along $c$ to the place where the beginning is now, once round the line as it is now, and back along $c$. All these lines begin at the old place. The first one is the given line. The last one goes along $c$, rests, and goes back, and it can be drawn back along $c$ to the beginning. So the line could have been pulled together with its beginning held. It was not caught.
 :::
@@ -391,7 +395,7 @@ Draw its shadow on the table. At each crossing leave a gap in the line that runs
 :::piece knot
 :::
 
-*Touch an arc to change its colour.* At each crossing three passages meet, the arc above and the two ends of arcs below it. The rule: *at each crossing there are either three equal colours or three different ones.* With a single colour this always works. On which of the three ropes can you use more than one colour?
+*Touch an arc to change its colour.* At each crossing two pieces of the rope cross. Look at three colours there: that of the piece above, and those at the two ends of the gap below it. The rule: *at each crossing these are either three equal colours or three different ones.* With a single colour this always works. On which of the three ropes can you use more than one colour?
 
 Now the rope is pulled about, and its shadow changes all the time. But it changes only in three ways that matter. A small loop is made or straightened. A piece is pushed over another one, or drawn back. A piece is pushed across a crossing, above it, below it, or between its two lines.
 
@@ -454,9 +458,11 @@ The shuffle for $x$ undoes itself. So for the cards it does not matter in which 
 First $x$ and then $y$ carries $c$ to $c + 2(y - x)$. First $y$ and then $x$ carries $c$ to $c - 2(y - x)$. The two places differ by $4(y - x)$, and this is not divisible by $3$ if $x$ and $y$ are different. So the order counts.
 :::
 
-So once more *the witness consists of three cards*. If at least two colours are used, there are two threads for which the order counts. In the space round a plain ring the order never counts.
+One crossing is not yet a proof about all deformations of a thread. For this we take a theorem of Wilhelm Wirtinger from topology. Let all threads have the same fixed beginning above the picture. Then each closed thread can be put together from the threads round the arcs, run through forwards or backwards, and all equalities between such products follow from those at the crossings: the thread round $z$ equals $x\,y\,x^{-1}$ or $x^{-1}y\,x$. Our shuffles undo themselves, so the calculation holds for both. So every thread has a shuffle that no deformation changes.
 
-The same rule works with [any number of colours](A:top.knots.colouring), if one calculates with remainders.
+So once more *the witness consists of three cards*. If at least two colours are used in a colouring, there are two threads for which the order counts. In the space round a plain ring the order never counts, for there every thread is made of a single one and its reverse.
+
+The number of colourings can also be used with [any number $n \ge 2$ of colours](A:top.knots.colouring). Then the rule is that $y + z$ and $2x$ leave the same remainder on division by $n$. What we have just said about the order was shown for three colours only.
 
 :::answer 2
 Words between nails, colours on a rope. **What does a closed line remember?** What did you need each time to prove that something is not forgotten?
@@ -471,13 +477,13 @@ On the surface of a ball every closed line can be pulled together to a point. Su
 Why this is so, even for a line that runs through every point of the surface.
 :::
 
-But sometimes they see enough. In 1904 Henri Poincaré asked about spaces that look near each of their points like the space in which we live, that are finite, in one piece and without a rim. Suppose that in such a space every closed line can be pulled together. Is it then the three-dimensional *sphere*, the rim of a ball in four dimensions? In 2002 and 2003 Grigori Perelman [put papers on the net](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture) that prove it. He declined the prize of a million dollars.
+But sometimes they see enough. In 1904 Henri Poincaré asked about spaces that look near each of their points like the space in which we live, so that they have no rim. They are not empty, they are compact and in one piece, and any two of their points have neighbourhoods that do not meet. Suppose that in such a space every closed line can be pulled together. Is it then homeomorphic to the three-dimensional *sphere*, the rim of a ball in four dimensions? In 2002 and 2003 Grigori Perelman [put papers on the net](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture) that prove it. He declined the prize of a million dollars.
 
 ## Spaces with rules
 
-Between the nails there was one rule only: what stands beside its reverse may be crossed out. One can build spaces with further rules. Bend a wire into some rings that all begin at the same point, one ring for each letter. Closed lines that begin there are words, just as between the nails. Now sew in a skin. Take a disc, and lead its rim along the rings, for example three times round the ring $a$. Then the line $a\,a\,a$ can be pulled together over the skin. For each rule one sews in one disc.
+Between the nails there was one rule only: what stands beside its reverse may be crossed out. One can build spaces with further rules. Bend a wire into some rings that all begin at the same point, one ring for each letter. As between the nails, a finite word in these letters describes a closed line that begins there. Now sew in a skin. Take a disc, and lead its rim along the rings, for example three times round the ring $a$. Then the line $a\,a\,a$ can be pulled together over the skin. For each rule one sews in one disc.
 
-In such a space a closed line can be pulled together exactly if its word can be made empty in the following way: one may cross out or write in a letter with its reverse, and one may also cross out or write in, at any place, the rim of a disc, forwards or backwards.
+We take a theorem about such spaces from topology. Every closed line that begins at the common point can be deformed until it runs only along the rings and has a finite word, also if it ran through the discs before. And two words belong to lines that can be deformed into each other exactly if one word becomes the other one by finitely many steps. In particular a closed line can be pulled together exactly if its word can be made empty in the following way: one may cross out or write in a letter with its reverse, and one may also cross out or write in, at any place, the rim of a disc, forwards or backwards.
 
 :::try thirds
 There is one letter $a$ and the rule $a\,a\,a = \text{nothing}$. How many closed lines are there, if two lines count as the same when one can be deformed into the other? Prove that $a$ itself is caught.
@@ -503,9 +509,9 @@ Nobody would see this at a glance. The rules look harmless, and they pull everyt
 There is a list of finitely many letters and finitely many rules such that no computer program can decide, for each word, whether it can be made empty.
 :::
 
-Pyotr Novikov [proved this](A:grp.undecidable.novikov-boone) [in 1955, and William Boone in another way in 1958](https://en.wikipedia.org/wiki/Word_problem_for_groups). The list can be built of wire and skin, though perhaps not in a space with only three dimensions. So there is a space, made of finitely many rings and discs, in which the question "is this line loose?" has an answer each time, but no method finds it each time. If a line is loose, one finds it out some day, by trying all steps in a row. What no method can find for every line is that it is caught.
+Pyotr Novikov [proved this](A:grp.undecidable.novikov-boone) [in 1955, and William Boone in another way in 1958](https://en.wikipedia.org/wiki/Word_problem_for_groups). The list can be built of wire and skin, though perhaps not in a space with only three dimensions. So there is a space, made of finitely many rings and discs, in which the question "is the line with this word loose?" has an answer each time, but no method finds it each time. If a line is loose, one finds it out some day, by trying all steps in a row. What no method can find for every line is that it is caught.
 
-A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails: write down the word and shorten it. For a rope, too, there is one. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that tells of every knotted or tangled rope whether it can be untied.
+A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails, if the line is given by its finitely many corners: write down the word and shorten it. For a rope, too, there is one. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that tells of every knotted or tangled rope whether it can be untied.
 
 # Your turn
 @ What has not been forgotten?
@@ -529,6 +535,8 @@ Exchange the ways out at each crossing, as you did for the dots.
 +++ Another hint
 What happens to the turning of the direction if one rounds off the two new corners? How often do the lines turn that remain at the end?
 +++ Ours
+First make the two pieces at each crossing straight close to the crossing. This can be done by a little ironing in a small disc that contains nothing else of the line, so $k$ and $d$ stay the same.
+
 The pencil runs through a crossing once in a direction $u$ and once in a direction $v$. Exchange the ways out. At the one new corner the direction changes from $u$ to $v$, at the other one from $v$ to $u$. Round off both corners. The two turns are equally large, less than half a round, and they go to opposite sides. So together they are $0$, and the sum of the turning numbers of all lines is still the old turning number $k$.
 
 Each time the number of closed lines changes by exactly $1$. If the two passages belong to one line, it falls into two. If they belong to two lines, these become one. At the beginning there is one line. So after $d$ exchanges the number of lines is even if $d$ is odd, and odd if $d$ is even. None of these lines crosses itself or touches itself, so each of them has the turning number $1$ or $-1$. So $k$ is a sum of as many numbers $\pm1$ as there are lines, and it is odd exactly if this number of lines is odd. So $k$ is odd exactly if $d$ is even.
@@ -557,13 +565,13 @@ The first one gives $C = 2A - B$, and the third one $D = 2B - C = 3B - 2A$. Put 
 $$a\,b\,a^{-1} = b\,b, \quad b\,c\,b^{-1} = c\,c, \quad c\,d\,c^{-1} = d\,d, \quad d\,a\,d^{-1} = a\,a .$$
 Somebody looks for four shuffles of finitely many cards that obey these rules, as witnesses. Show that only the four shuffles that do nothing obey them.
 +++ A hint
-If one repeats a shuffle of finitely many cards often enough, everything is as before. Let $n_a$ be the least number of repetitions after which the shuffle $a$ has done nothing. What do the rules say about $n_a$ and $n_b$?
+If one repeats a shuffle of finitely many cards often enough, everything is as before. Let $n_a \ge 1$ be the least number of repetitions, at least one, after which the shuffle $a$ has done nothing. What do the rules say about $n_a$ and $n_b$?
 +++ Another hint
 Show that $n_b$ divides $2^{n_a} - 1$. Then look at the smallest prime number that divides one of the four numbers.
 +++ Ours
-From $a\,b\,a^{-1} = b^2$ one gets $a\,b^m a^{-1} = b^{2m}$, and so, step by step, $a^k\,b\,a^{-k} = b^{2^k}$. For $k = n_a$ the shuffle $a^k$ does nothing. So $b = b^{2^{n_a}}$, and $2^{n_a} - 1$ repetitions of $b$ do nothing. So $n_b$ divides $2^{n_a} - 1$. In the same way $n_c$ divides $2^{n_b} - 1$, $n_d$ divides $2^{n_c} - 1$, and $n_a$ divides $2^{n_d} - 1$.
+From $a\,b\,a^{-1} = b^2$ one gets $a\,b^m a^{-1} = b^{2m}$, and so, step by step, $a^k\,b\,a^{-k} = b^{2^k}$. For $k = n_a$ the shuffle $a^k$ does nothing. So $b = b^{2^{n_a}}$, and $2^{n_a} - 1$ repetitions of $b$ do nothing. If $m$ repetitions of $b$ do nothing, $n_b$ divides $m$: divide $m$ by $n_b$. The remainder is smaller than $n_b$, and so many repetitions do nothing too, so it is $0$. So $n_b$ divides $2^{n_a} - 1$. In the same way $n_c$ divides $2^{n_b} - 1$, $n_d$ divides $2^{n_c} - 1$, and $n_a$ divides $2^{n_d} - 1$.
 
-Suppose that not all four numbers are $1$. Let $\ell$ be the smallest prime number that divides one of them. As the rules go round in a ring, we may say that it divides $n_b$. Then $\ell$ divides $2^{n_a} - 1$. So $\ell$ is odd. Let $e$ be the least positive number for which $\ell$ divides $2^e - 1$. Then $e$ divides $n_a$, and $e$ is larger than $1$, since $\ell$ does not divide $2^1 - 1 = 1$. And $e \le \ell - 1$, since $\ell$ divides $2^{\ell - 1} - 1$, by Fermat. So $e$ has a prime factor that is smaller than $\ell$, and it divides $n_a$. But $\ell$ was the smallest one. This is a contradiction.
+Suppose that not all four numbers are $1$. Let $\ell$ be the smallest prime number that divides one of them. As the rules go round in a ring, we may say that it divides $n_b$. Then $\ell$ divides $2^{n_a} - 1$. So $\ell$ is odd. Let $e$ be the least positive number for which $\ell$ divides $2^e - 1$. Then $e$ divides $n_a$, by the same division with remainder, and $e$ is larger than $1$, since $\ell$ does not divide $2^1 - 1 = 1$. And $e \le \ell - 1$, since $\ell$ divides $2^{\ell - 1} - 1$, by Fermat. So $e$ has a prime factor that is smaller than $\ell$, and it divides $n_a$. But $\ell$ was the smallest one. This is a contradiction.
 :::
 
 Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higman_group). With them the letters are *not* nothing, for he proved that [infinitely many different words remain](A:grp.trees.higman). So in the space with four rings and four discs there are lines that are caught, and no finite pack of cards will ever bear witness to it.
@@ -572,15 +580,15 @@ Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higma
 
 *The tangled rope.* There is a procedure that tells whether a rope can be untied. Is there a quick one, whose time grows only like a power of the number of crossings? [This is not known](https://en.wikipedia.org/wiki/Unknotting_problem). In 2021 Marc Lackenby announced a procedure that is nearly as quick.
 
-*Rules that hide well.* Take two letters and the rules $a\,a\,a = b\,b\,b\,b$ and $a\,b\,a = b\,a\,b$. One can show that both letters are nothing. Write each rule as the rim of its disc, $a\,a\,a\,b^{-1}b^{-1}b^{-1}b^{-1}$ and $a\,b\,a\,b^{-1}a^{-1}b^{-1}$. But can one also change these two words, step by step, into the words $a$ and $b$? The allowed steps are: write one of the words backwards with all letters reversed, put a letter before it and its reverse behind it, write the other word behind it, or cross out or write in a letter beside its reverse. James Andrews and Morton Curtis [supposed in 1965](https://en.wikipedia.org/wiki/Andrews%E2%80%93Curtis_conjecture) that for as many rules as letters this always works if all letters are nothing. For these two words nobody has found the steps. If one may add further letters together with the rules that they are nothing, then the steps can be found, as a preprint of 2024 reports. [A preprint of January 2025](https://arxiv.org/abs/2501.18601) writes such steps out, found with the help of a computer.
+*Rules that hide well.* Take two letters and the rules $a\,a\,a = b\,b\,b\,b$ and $a\,b\,a = b\,a\,b$. Both letters are nothing. For the second rule gives $(a\,b)\,a\,(a\,b)^{-1} = b\,a\,b\,b^{-1}a^{-1} = b$, and so $(a\,b)\,a^3\,(a\,b)^{-1} = b^3$. But $a^3 = b^4$ may change places with $a$ and with $b$, so the left side is $a^3$. So $b^3 = a^3 = b^4$, and $b$ is nothing. Then $a$ is nothing too, for $b = (a\,b)\,a\,(a\,b)^{-1}$. Write each rule as the rim of its disc, $a\,a\,a\,b^{-1}b^{-1}b^{-1}b^{-1}$ and $a\,b\,a\,b^{-1}a^{-1}b^{-1}$. But can one also change these two words, step by step, into the words $a$ and $b$? The allowed steps are: write one of the words backwards with all letters reversed, put a letter before it and its reverse behind it, write the other word behind it, or cross out or write in a letter beside its reverse. James Andrews and Morton Curtis [supposed in 1965](https://en.wikipedia.org/wiki/Andrews%E2%80%93Curtis_conjecture) that for as many rules as letters this always works if all letters are nothing. For these two words nobody has found the steps. If one may add further letters together with the rules that they are nothing, then the steps can be found, as a preprint of 2024 reports. [A preprint of January 2025](https://arxiv.org/abs/2501.18601) writes such steps out, found with the help of a computer.
 
 :::found
-- Each region of a closed line has a whole number, and at each step over the line it changes by one
-- The line alone knows the area, counted with these numbers
-- Two smooth lines can be ironed into each other exactly if they have the same turning number, and without a crossing it is $1$ or $-1$
-- A coin that rolls along a closed line makes extra rounds, as many as the turning number says
+- Each region of a closed line has a whole number, and at each step over a place that the pencil passes only once it changes by one
+- A line of straight pieces alone knows the area, counted with these numbers
+- Two smooth lines can be ironed into each other exactly if they have the same turning number, and for a line that does not meet itself it is $1$ or $-1$
+- A small coin that rolls along a smooth closed line with the turning number $k$ makes $k$ rounds more than on a straight line if it rolls on the right side, and $k$ fewer on the left side
 - On a screen without edges two whole numbers are remembered, and they can force two lines to meet
-- Between two nails a word is remembered, and a row of cards proves it
+- Between two nails a short word is remembered, and a row of cards proves it
 - Three colours prove that a knot is a knot, and that there are infinitely many of them
 - There are spaces in which no procedure tells which lines are loose
 :::
@@ -590,7 +598,7 @@ Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higma
 :::
 
 :::ours
-A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole word in which the order counts. A rope that cannot pass through itself remembers, among other things, how often it can be coloured.
+A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole short word in which the order counts. A rope that cannot pass through itself remembers, among other things, how often it can be coloured.
 
 To know completely what is remembered one needs two proofs that go in opposite directions. The one shows how lines with the same memory can be moved into each other, by taking means, by pulling up or by crossing out. The other one shows that lines with different memories cannot be moved into each other, and for this one needs a witness that no move can deceive, such as a whole number or a shuffle of cards. For the ropes the colours are only a witness, and two different knots may have equally many.
 

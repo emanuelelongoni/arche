@@ -67,7 +67,12 @@ export const level = (pts, y) => {
   return cuts.slice(0, -1).map(([x, s], i) => ((n -= s), [x, cuts[i + 1][0], n]));
 };
 
-/** One good place for the number of each region: the dot of a grid that lies deepest in it. */
+const bend = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+/** Do the straight pieces from a to b and from c to d have a point in common? */
+const touch = (a, b, c, d) =>
+  [0, 1].every((k) => Math.max(a[k], b[k]) >= Math.min(c[k], d[k]) && Math.max(c[k], d[k]) >= Math.min(a[k], b[k])) &&
+  bend(a, b, c) * bend(a, b, d) <= 0 && bend(c, d, a) * bend(c, d, b) <= 0;
+/** One good place for the number of each region: the dot of a grid that lies deepest in it. From dot to dot one never steps over the line. */
 export const labels = (pts, size = 48, deep = 0.035) => {
   const at = (i) => (i + 0.5) / size, num = [], room = [];
   for (let j = 0; j < size; j++) {
@@ -90,7 +95,7 @@ export const labels = (pts, size = 48, deep = 0.035) => {
       if (i === 0 || j === 0 || i === size - 1 || j === size - 1) edge = true;
       for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) {
         const d = b * size + a;
-        if (a >= 0 && b >= 0 && a < size && b < size && !seen.has(d) && num[d] === v && room[d] > 0.006) (seen.add(d), pile.push(d));
+        if (a >= 0 && b >= 0 && a < size && b < size && !seen.has(d) && num[d] === v && room[d] > 0.006 && !pts.some((p, k) => touch([at(i), at(j)], [at(a), at(b)], p, pts[(k + 1) % pts.length]))) (seen.add(d), pile.push(d));
       }
     }
     if (room[best] > deep && !(v === 0 && edge)) out.push({ at: [at(best % size), at(Math.floor(best / size))], n: v });
@@ -114,8 +119,15 @@ export const turned = (pts) => {
   for (let i = 1; i <= n; i++) out.push(out[i - 1] + near(dir[i % n] - dir[i - 1]) / TAU);
   return out;
 };
+/** The first step at which the direction is not clear: the pencil stands still, or it turns back sharply. */
+export const unclear = (pts) => {
+  const n = pts.length, side = (i) => [0, 1].map((c) => pts[(i + 1) % n][c] - pts[i % n][c]), still = (i) => Math.hypot(...side(i)) < 1e-9;
+  for (let i = 1; i <= n; i++) if (still(i - 1) || still(i) || Math.abs(near(step([0, 0], side(i)) - step([0, 0], side(i - 1)))) > 0.8 * Math.PI) return i;
+  return Infinity;
+};
 export const turning = (pts) => Math.round(turned(pts).at(-1));
 export const turnWords = (pts, i) => {
+  if (i >= unclear(pts)) return "Here the direction is not clear. Draw a line without stops and without sharp turns back.";
   const t = turned(pts), end = i >= pts.length;
   return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${say(t[i])} rounds.`;
 };
@@ -196,7 +208,18 @@ export const short = (w) => {
   return out.join("");
 };
 export const show = (w) => (w ? [...w].map((c) => (c === c.toLowerCase() ? c : `${c.toLowerCase()}⁻¹`)).join(" ") : "empty");
+/** Why a line has no word: it runs into a nail, or it begins on a cut. */
+export const noWord = (pts) => {
+  const hit = nails.some((a) => pts.some((p, i) => {
+    const q = pts[(i + 1) % pts.length], v = [q[0] - p[0], q[1] - p[1]], l = v[0] ** 2 + v[1] ** 2;
+    const u = l ? Math.max(0, Math.min(1, ((a[0] - p[0]) * v[0] + (a[1] - p[1]) * v[1]) / l)) : 0;
+    return Math.hypot(p[0] + u * v[0] - a[0], p[1] + u * v[1] - a[1]) < 0.002;
+  }));
+  if (hit) return "The line runs into a nail. Draw it round the nail.";
+  return nails.some(([x, y]) => pts[0][1] < y && Math.abs(pts[0][0] - x) < 1e-6) ? "The line begins on a cut. Begin at another place." : "";
+};
 export const wordWords = (pts) => {
+  if (noWord(pts)) return noWord(pts);
   const w = word(pts), s = short(w);
   return `Word: ${show(w)}. ${w === s ? (w ? "Nothing can be crossed out." : "The line never crosses a cut.") : `Short word: ${show(s)}.`}`;
 };

@@ -3,7 +3,7 @@ piles:
 - name: beside
   title: Beside the goal
   show: 2
-  note: '*Begin at the moment that matters.* From there it is always the same game.'
+  note: '*Wait for the first visit beside the chosen place.* One can recognise it from the walk so far. With a fair coin the game that begins there is the same from both sides.'
   items:
   - id: dev.prob.chains.first.last-hour/five
     marks: {purpose: use-the-clock, capability: apply, about: [prob.chains.last-on-circle], needs: [], world: a ring with five places, load: 1}
@@ -51,16 +51,15 @@ piles:
     explanation: 'Now the walker mostly goes forward: one, two, three, and so on. So the hour eleven, just behind the start, is usually the last one, and
       one o''clock is hardly ever the last. One still waits for the first moment beside the hour, but now it matters on which side this is. The walk begins
       beside the eleven and beside the one. For the eleven to be the last, the walker must get round to the ten first, going forward. For the one to be the
-      last, they must get round to the two first, going backward. For a gambler with one coin who wants $11$ these chances are about $0.889$ and less than
-      one in a thousand million.'
+      last, they must get round to the two first, going backward. Both are a gambler with one coin who wants $11$. If each round is won with the chance $p \ne \frac12$, let $r = \frac{1 - p}p$. The function $\frac{1 - r^k}{1 - r^{11}}$ is $0$ for $k = 0$ and $1$ for $k = 11$, and between them it is $p$ times its value at $k + 1$ plus $1 - p$ times its value at $k - 1$. So it is the chance with $k$ coins. For $k = 1$ and $p = 0.9$ this is about $0.889$, and for $p = 0.1$ it is less than one in a thousand million.'
     lean:
       status: open
       scope: To be written.
 - name: harmonic
   title: Averages of neighbours
   show: 2
-  note: '*Where such a function takes its largest value, all values one step later are equally large.* If a goal can be reached from everywhere, this gives
-    uniqueness, and with it the right to guess.'
+  note: '*If such a function takes its largest value outside of the goals, all values one step later are equally large.* If a goal can be reached from everywhere, this, used for the
+    difference of two solutions, gives uniqueness, and with it the right to guess.'
   items:
   - id: dev.prob.chains.first.last-hour/line
     marks: {purpose: guess-a-function, capability: apply, about: [prob.chains.harmonic], needs: [], world: a gambler, load: 1}
@@ -108,7 +107,7 @@ piles:
     - The walker is often caught at this square.
     notes:
     - ''
-    - Then the station itself would be a neighbour with a larger value, or some neighbour would be nearer.
+    - Even if the station is next door, it has the value $1$, and no value is larger. So the value here would not be larger than at all neighbours.
     - The number of streets does not matter. An average is never larger than all its parts.
     - This changes the time and not the condition for the chance.
     answer: 0
@@ -121,7 +120,7 @@ piles:
 - name: times
   title: Times
   show: 2
-  note: '*One more than the average one step later.* And a new street may lead astray.'
+  note: '*At the goal the time is $0$. Everywhere else it is one more than the average one step later.* And a new street may lead astray.'
   items:
   - id: dev.prob.chains.first.last-hour/row
     marks: {purpose: calculate-a-time, capability: apply, about: [prob.chains.hitting], needs: [], world: a row of squares, load: 1}
@@ -141,8 +140,8 @@ piles:
   - id: dev.prob.chains.first.last-hour/sum
     marks: {purpose: read-the-law, capability: recognise, about: [prob.chains.commute], needs: [], world: wires, load: 2}
     form: yesno
-    question: In a town with $10$ streets one can get from every square to every other one, and all streets are open in both directions. A walker takes each
-      street at a square with the same chance. Now one new street is built. Can the average time for the way from $a$ to $b \ne a$ and back become longer by
+    question: In a town with $10$ streets one can get from every square to every other one, and all streets are open in both directions. Each street joins two different squares, and no two streets join the same two. A walker takes each
+      street at a square with the same chance. Now one new street is built, and all this still holds. Can the average time for the way from $a$ to $b \ne a$ and back become longer by
       more than one tenth of the old time?
     answer: false
     explanation: 'The time for the way there and back is twice the number of streets times the electric resistance between $a$ and $b$. A new wire does

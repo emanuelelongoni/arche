@@ -10,6 +10,7 @@ import { formOf, shownBy, withCues, type Item } from "./form";
 import { aloudHtml, benchOf, worldsOf } from "./hands";
 import type { BenchView } from "./bench";
 import type { World } from "../components/Worlds";
+import { onSite } from "./subjectKeys";
 import { proofMap, type ProofMapSpec, type ProofMapView } from "./proofmap";
 
 export interface Development {
@@ -64,7 +65,7 @@ export function developments(): Map<string, Development> {
   if (g.__archeDevs) return g.__archeDevs;
   const out = new Map<string, Development>();
   for (const f of listDir(DIR)) {
-    if (!f.startsWith("dev.") || !f.endsWith(".md")) continue;
+    if (!f.startsWith("dev.") || !f.endsWith(".md") || !onSite(f)) continue;
     const text = readFileSync(path.join(ROOT, DIR, f), "utf8");
     const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
     if (!m) continue;
@@ -214,6 +215,7 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
       }
       case "atom":
       case "problem": {
+        if (!onSite(i.id)) return [];
         const a = loadAtom(i.id);
         if (!a) return missing(i.id);
         const sol = i.type === "problem" ? loadAtom(`${i.id}.solution`) : null;

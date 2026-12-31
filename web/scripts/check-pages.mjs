@@ -5,7 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
-import { listed } from "../lib/subjectKeys.ts";
+import { onSite } from "../lib/subjectKeys.ts";
 import { readPlan } from "../lib/plan.ts";
 
 const web = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -13,14 +13,14 @@ const root = process.env.ARCHE_ROOT ?? path.join(web, "..");
 const origin = process.argv[2] ?? "http://localhost:3000";
 const want = Number(process.argv[3] ?? 600);
 
-const devs = readdirSync(path.join(root, "library/developments")).filter((f) => /^dev\..*\.md$/.test(f)).map((f) => `/read/${f.slice(0, -3)}`);
-const clusters = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) =>
+const devs = readdirSync(path.join(root, "library/developments")).filter((f) => /^dev\..*\.md$/.test(f) && onSite(f)).map((f) => `/read/${f.slice(0, -3)}`);
+const clusters = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory() && onSite(d.name)).map((d) =>
   readdirSync(path.join(root, "library/atoms", d.name)).filter((f) => f.endsWith(".yaml")).sort().map((f) => `/atom/${f.slice(0, -5)}`),
 );
 const each = Math.ceil(want / clusters.length);
 const atoms = clusters.flatMap((c) => Array.from({ length: Math.min(each, c.length) }, (_, i) => c[Math.floor(((i + 0.5) * c.length) / Math.min(each, c.length))]));
 // The atoms whose page teaches.
-const taught = readdirSync(path.join(root, "library/pages")).filter((f) => /^(?!README).*\.md$/.test(f)).map((f) => `/atom/${f.slice(0, -3)}`);
+const taught = readdirSync(path.join(root, "library/pages")).filter((f) => /^(?!README).*\.md$/.test(f) && onSite(f)).map((f) => `/atom/${f.slice(0, -3)}`);
 const garden = JSON.parse(readFileSync(path.join(web, "data/garden.json"), "utf8"));
 const plan = readPlan(root);
 const all = plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries));
@@ -66,7 +66,10 @@ const wrong = {
   "placeholder left": /@@[MN]\d+@@|\]\[\^|\{\{\d+\}\}/,
   undefined: />undefined<|\bNaN\b/,
 };
-const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
+const stored = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+const families = stored.filter(onSite).map((name) => `/family/${name}`);
+// What the repository holds of other subjects has no page.
+const none = [...stored.filter((name) => !onSite(name)).map((name) => `/family/${name}`), ...readdirSync(path.join(root, "library/developments")).filter((f) => /^dev\..*\.md$/.test(f) && !onSite(f)).map((f) => `/read/${f.slice(0, -3)}`), ...[...file.keys()].filter((id) => !onSite(id)).map((id) => `/atom/${id}`)];
 const views = ["rests-on", "throws-light-on", "is-a-case-of", "is-made-of", "is-proved-by"].flatMap((v) => [`/views/${v}`, `/views/data/${v}`]);
 const queue = ["/", "/library", "/plan", ...views, ...trees, ...treatises, ...guides, ...subjects, ...arcs, ...turns, ...Object.keys(garden.moved), ...families, ...inquiries, ...parts, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...new Set([...taught, ...atoms])];
 const total = queue.length;
@@ -89,9 +92,7 @@ await Promise.all(
       // The data of a view is no page.
       if (!/^\/(treatise|subject|arc|atlas|views\/data)\//.test(url) && !/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
       if (url === "/library") for (const f of families) {
-        const { id } = JSON.parse(readFileSync(path.join(root, "library/clusters", f.slice("/family/".length) + ".json"), "utf8"));
-        const show = listed(id.split(".")[0]);
-        if (seen.includes(`href="${f}"`) !== show) bad.push(`${url}: ${f} ${show ? "is not there" : "should not be listed"}`);
+        if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
       }
       if (taught.includes(url) && !(seen.includes('class="pile"') && seen.includes('class="kin"'))) bad.push(`${url}: does not show its drills and neighbours`);
       if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);
@@ -114,6 +115,10 @@ await Promise.all(
     }
   }),
 );
+for (const url of none) {
+  const r = await fetch(origin + url);
+  if (r.status !== 404) bad.push(`${url}: status ${r.status}, and it should not be on the site`);
+}
 for (const b of bad) console.error(b);
 console.log(`${total} pages (${devs.length} written developments, ${gathered.length} gathered with ${shown} atoms, ${chapters.size} chapters with ${entries} entries, ${inquiries.length} inquiries with ${parts.length} chapters, ${families.length} families, ${atoms.length} atoms from ${clusters.length} clusters) in ${((Date.now() - t0) / 1000).toFixed(1)} s, slowest ${slowest} ms, ${bad.length} faults`);
 process.exit(bad.length ? 1 : 0);

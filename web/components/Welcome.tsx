@@ -8,7 +8,7 @@ const Hello = () => (
   <header className="hello">
     <h1>A free place to study seriously, for a lifetime.</h1>
     <p>
-      <i>Archē</i> is Greek for a beginning, and for the ground on which something stands. This one begins with mathematics. The sciences, philosophy and the other humanities are to follow.
+      <i>Archē</i> is Greek for a beginning, and for the ground on which something stands. This one is about mathematics.
     </p>
   </header>
 );

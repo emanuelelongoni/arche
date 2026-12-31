@@ -63,6 +63,10 @@
   place: 'The law "Held is held"'
   claim: 'Let $a_i,b_i\in\mathbb R^3$, $a_i\ne b_i$, for $i\le n$, such that the vectors $(d_i,a_i\times d_i)$ with $d_i=a_i-b_i$ span $\mathbb R^6$. There is $\delta>0$ such that every rotation $R$ and $s\in\mathbb R^3$ with $\|R-1\|<\delta$, $|s|<\delta$ and $|Ra_i+s-b_i|=|a_i-b_i|$ for all $i$ satisfies $R=1$ and $s=0$.'
   lean: {scope: To be written., status: open}
+- id: small-errors
+  place: 'After try playsize, "That is what the first instant knows"'
+  claim: 'Let $a_i,b_i\in\mathbb R^3$, $a_i\ne b_i$, for $i\le n$, such that the vectors $(d_i,a_i\times d_i)$ with $d_i=a_i-b_i$ span $\mathbb R^6$, and let $B\subset\mathbb R^3$ be bounded. There are $\delta,C>0$ such that every rotation $R$ and $s\in\mathbb R^3$ with $\|R-1\|<\delta$ and $|s|<\delta$ satisfy $|Rx+s-x|\le C\max_i\bigl||Ra_i+s-b_i|-|a_i-b_i|\bigr|$ for all $x\in B$. The same holds in the plane, with rotations and shifts of the plane and rows $(d_i,\det(a_i,d_i))$ that span $\mathbb R^3$.'
+  lean: {scope: To be written., status: open}
 - id: orderly
   place: 'Try orderly and try playsize'
   claim: 'Let $0<r<s$, let $u_1,u_2,u_3$ be the corners of an equilateral triangle on the unit circle of the plane, and $R_\theta$ the rotation by $\theta$. If $|t+rR_\theta u_i-su_i|=s-r$ for $i=1,2,3$, then $t=0$ and $\cos\theta=1$. If $|t+rR_\theta u_i-su_i|\le s-r+\varepsilon$ for all $i$, then $2rs(1-\cos\theta)\le2(s-r)\varepsilon+\varepsilon^2$, and more exactly $|t|^2+2rs(1-\cos\theta)\le2(s-r)\varepsilon+\varepsilon^2$. For $0\le\varepsilon\le2r$ there is a $\theta$ for which $t=0$ satisfies the bounds with equality.'
@@ -81,11 +85,11 @@
   lean: {scope: To be written., status: open}
 - id: legs
   place: 'Try table'
-  claim: 'Let $a_1,\dots,a_4$ be the corners of a square in the plane $z=0$, in order. The $f\in\mathbb R^4$ with $\sum f_i(e_3,a_i\times e_3)=0$ are the multiples of $(1,-1,1,-1)$. If $c_1,c_2,c_3$ in the plane $z=0$ do not lie in one line, the vectors $(e_3,c_i\times e_3)$ are independent. For $p$ in the plane $z=0$ the vector $(e_3,p\times e_3)$ is a combination of them with coefficients $\ge0$ if and only if $p$ lies in the triangle $c_1c_2c_3$.'
+  claim: 'Let $a_1,\dots,a_4$ be the corners of a square in the plane $z=0$, in order. The $f\in\mathbb R^4$ with $\sum f_i(e_3,a_i\times e_3)=0$ are the multiples of $(1,-1,1,-1)$. If $c_1,c_2,c_3$ in the plane $z=0$ do not lie in one line, the vectors $(e_3,c_i\times e_3)$ are independent. For $p$ in the plane $z=0$ the vector $(e_3,p\times e_3)$ is a combination of them with coefficients $\ge0$ if and only if $p$ lies in the closed triangle $c_1c_2c_3$. The coefficients $\lambda_i$ satisfy $\sum\lambda_i=1$ and $\sum\lambda_ic_i=p$.'
   lean: {scope: To be written., status: open}
 - id: rim
   place: 'Try playsize, the right plate'
-  claim: 'Let $r,l>0$, $u_1,u_2,u_3$ the corners of an equilateral triangle on the unit circle, $J$ the quarter turn and $b_i=ru_i+lJu_i$. The derivative of $|rR_\theta u_i-b_i|$ at $\theta=0$ is $-r$, and its square is $l^2+2r^2(1-\cos\theta)-2rl\sin\theta$.'
+  claim: 'Let $r,l>0$, $u_1,u_2,u_3$ the corners of an equilateral triangle on the unit circle, $J$ the quarter turn and $b_i=ru_i+lJu_i$. For $L(\theta)=|rR_\theta u_i-b_i|$ we have $L(\theta)^2=l^2+2r^2(1-\cos\theta)-2rl\sin\theta$ and $L^{\prime}(0)=-r$.'
   lean: {scope: To be written., status: open}
 - id: pencil
   place: 'The remark after try quadratic'

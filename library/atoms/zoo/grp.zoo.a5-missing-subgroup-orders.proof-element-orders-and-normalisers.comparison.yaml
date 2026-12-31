@@ -19,3 +19,13 @@ source_proof_group:
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.zoo.a5-missing-subgroup-orders.proof-act-on-the-cosets
+  capability: read
+  reason: The comparison says the coset-action proof is one argument for all three orders and uses only that $A_5$ is simple and $60 > 4!$.
+- atom: grp.zoo.a5-missing-subgroup-orders.proof-element-orders-and-normalisers
+  capability: read
+  reason: The comparison says this proof avoids simplicity and uses a different fact for each order, including the normaliser $N_{A_5}(P)$ in the order-$20$ case.
+- atom: tech.compare-the-order-with-n-factorial
+  capability: apply
+  reason: The comparison uses the test that a simple group of order $n$ has no proper subgroup of index $k$ when $n$ does not divide $k!$.

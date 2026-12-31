@@ -28,6 +28,16 @@ references:
 - grp.pgroups.burnside-basis
 - tech.check-on-generators
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The missing step says that the stabiliser in $K$ of every tuple in $T$ is trivial.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula is what makes the conclusion of step 4 follow once the stabiliser is trivial.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: If $a$ fixes $y_1,\dots,y_d$, which generate $G$ by hypothesis, then it fixes the subgroup they generate and hence every element of $G$.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]], [[tech.check-on-generators]].'

@@ -15,6 +15,22 @@ references:
 - grp.classification.order-8.proof-largest-element-order
 - grp.products.internal-semidirect-product
 - x.grp.classification.order-8.08
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The definition and multiplication data of $Q_8$ identify the non-abelian group of order $8$ and its element $-1$ that the argument uses.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroup list says that $Q_8$ has only one involution and that every subgroup of order $4$ contains it.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The definition of an involution is needed to read the requirement that the element $x$ in a complement of order $2$ be one.
+- atom: grp.products.complement
+  capability: read
+  reason: The definition of a complement explains why a subgroup of order $2$ would have to meet a subgroup of order $4$ only in the identity.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The recognition theorem says a semidirect product of this form needs just such a complement, so its absence rules out the decomposition for $Q_8$.
 relations:
 - relation: uses
   target: grp.zoo.q8-subgroup-lattice

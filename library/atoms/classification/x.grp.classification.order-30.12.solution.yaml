@@ -40,6 +40,46 @@ references:
 - grp.zoo.dn
 - tech.act-by-conjugation-on-subgroups
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: To conclude that a subgroup with a distinct conjugate is not normal, the normality condition on conjugates is used.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The elements being counted and conjugated are involutions, that is elements of order $2$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A subgroup $L$ of order $6$ contains an involution $b$ and a subgroup of order $3$ by Cauchy's theorem.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $P$ is normal, the product $P \langle b \rangle$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives that $P \langle b \rangle$ has order $6$, and the same count applies to $Q$ for order $10$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroups $P$ of order $3$ and $Q$ of order $5$ are cyclic, so $P \cong C_3$ and their automorphisms can be counted.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The only automorphism of $P \cong C_3$ is the identity or inversion, and also on $Q$ the involution acts as identity or inversion.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: When $b$ centralises $P$, an element $c \ne e$ of order $3$ commutes with the involution $b$ of order $2$, so $cb$ has order $6$.
+- atom: grp.classification.eg-four-groups-of-order-30
+  capability: apply
+  reason: The twists and the counts of involutions for $C_{30}$, $D_{15}$, $C_5 \times S_3$ and $C_3 \times D_5$ are read from the table.
+- atom: grp.cosets.unique-subgroup-of-its-order-normal
+  capability: apply
+  reason: A subgroup that is the only one of its order is normal, which gives normality of $P$ and $Q$ and of the single subgroups in the table.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The subgroups of order $2$ are Sylow $2$-subgroups, so any two involutions $b, b'$ satisfy $b' = g b g^{-1}$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Calling the subgroups of order $2$ the Sylow $2$-subgroups uses the definition of a Sylow $p$-subgroup.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $g$ carries the product $P \langle b \rangle$ to $P \langle b' \rangle$, giving $g (P \langle b \rangle) g^{-1} = P \langle b' \rangle$.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]], [[tech.act-by-conjugation-on-subgroups]].'

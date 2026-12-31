@@ -25,6 +25,28 @@ references:
 - grp.order.eg-divisors-as-exponent-vectors
 - grp.permutations.cayley
 - tech.read-the-hasse-diagram
+requires:
+- atom: grp.order.down-set-embedding
+  capability: apply
+  reason: It states that $x \mapsto {\downarrow} x$ is an order embedding and that the inclusions among the down-sets match the original comparisons, which is what part (a) checks.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The solution is an order embedding in part (a) and uses that such a map is injective in part (b).
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The sets ${\downarrow} a$, ${\downarrow} b$, ${\downarrow} c$ and ${\downarrow} d$ are principal down-sets in this definition.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: Part (c) is exactly this example for $12 = 2^2 \cdot 3$, sending $2^i 3^j$ to the pair $(i, j)$ in the product of two chains.
+- atom: grp.order.product-order
+  capability: read
+  reason: The target $\lbrace 0, 1, 2 \rbrace \times \lbrace 0, 1 \rbrace$ in part (c) is compared coordinatewise in the product order.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: read
+  reason: The set $D(12)$ whose elements are embedded in parts (b) and (c) is the divisibility poset of the divisors of $12$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The converse inclusion in part (b) uses that coprime factors both dividing a number have their product dividing it, which is Euclid's lemma.
 annotations:
   technique_note:
   - '[[tech.read-the-hasse-diagram]] in (a). Parts (b) and (c) use none from the registry; they represent

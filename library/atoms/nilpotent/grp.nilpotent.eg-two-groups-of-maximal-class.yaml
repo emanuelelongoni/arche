@@ -15,3 +15,19 @@ source:
 references:
 - grp.nilpotent.dihedral-nilpotent
 - grp.nilpotent.maximal-class-series
+requires:
+- atom: grp.nilpotent.dihedral-nilpotent
+  capability: apply
+  reason: It handles the relation $s^{-1}rs=r^u$ and gives the displayed lower and upper series terms in all three groups.
+- atom: grp.nilpotent.maximal-class-series
+  capability: apply
+  reason: It gives the predictions $\gamma_i=Z_{4-i}$, $[G:G']=4$ and $\lvert Z(G)\rvert=2$.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_2,\gamma_3,\gamma_4$ are those of the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The terms $Z_1,Z_2,Z_3$ are those of the upper central series.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It supplies the list of normal subgroups of $D_8$ and marks those of index at least $4$ as $\gamma_2,\gamma_3,\gamma_4$.

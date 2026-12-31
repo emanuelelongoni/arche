@@ -13,3 +13,16 @@ source:
 refutes: grp.series.false-every-series-has-an-unrefinable-refinement
 references:
 - lesson.grp.series.composition-series
+requires:
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: A last non-zero term of a series of $\mathbb{Z}$ has the form $m\mathbb{Z}$, and $2m\mathbb{Z}$ is a strictly smaller non-zero subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $\mathbb{Z}$ is abelian, all its subgroups are normal, so the series and the insertion are subnormal.
+- atom: grp.series.refinement
+  capability: recognise
+  reason: Inserting $2m\mathbb{Z}$ between $G_j$ and $G_{j+1}$ is claimed to be a proper refinement of the given series.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The result is asserted to be a subnormal series, so the condition on successive terms must be known.

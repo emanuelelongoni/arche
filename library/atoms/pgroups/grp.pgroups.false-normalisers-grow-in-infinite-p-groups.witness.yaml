@@ -24,3 +24,13 @@ refutes: grp.pgroups.false-normalisers-grow-in-infinite-p-groups
 references:
 - grp.pgroups.false-infinite-p-group-has-centre
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.pgroups.eg-infinite-p-groups
+  capability: read
+  reason: The witness works inside the explicit infinite group $W$ built from finitely supported functions, so its construction and the stated element orders are needed.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The condition that $(f,b)$ normalises $H$ is read directly from the definition of the normaliser of a subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: That every element of $W$ has order dividing $p^2$ is what identifies $W$ as a $p$-group here.

@@ -26,6 +26,28 @@ references:
 - grp.actions.decomposition-into-transitive-actions
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.circle
+requires:
+- atom: grp.actions.decomposition-into-transitive-actions
+  capability: apply
+  reason: It says each orbit, in particular each circle $S_\rho$, is transitive under the restriction.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The computation shows that the orbit of $v$ is the set of vectors of the same length as $v$, and that the orbit of $\rho e_1$ is $S_\rho$.
+- atom: grp.actions.orbit-representatives
+  capability: read
+  reason: The vectors $\rho e_1$ with $\rho \ge 0$ are said to form a set of orbit representatives.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) computes the stabiliser of $e_1$ as the matrices with first column $e_1$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action is not transitive because there is more than one orbit, while it is transitive on each circle.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: Membership in $O_2$ is checked by $M^{\mathsf T} M = I$ for the constructed matrix and for the two matrices fixing $e_1$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Matrix multiplication on column vectors, as in $Mv$, belongs to the general linear group setting used throughout the computation.
 annotations:
   technique_note:
   - None from the registry. The orbits are found by an invariant (the length) and an explicit matrix for

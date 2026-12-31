@@ -22,6 +22,19 @@ references:
 - grp.free.eg-small-free-groups
 - grp.free.rotations-of-a-word
 - tech.count-by-successive-choices
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The counts of reduced words rest on conditions such as $y_2 \ne y_1^{-1}$ and $y_3 = y_1^{-1}$, so inverse pairs and reduced words are used.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The counts use the criterion for a word to be cyclically reduced and the notion of rotations of a word.
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: It is applied to say that two cyclically reduced words are conjugate exactly when one is a rotation of the other.
+- atom: grp.free.rotations-of-a-word
+  capability: apply
+  reason: The count of classes of length $3$ uses that the number of rotations is a divisor $d$ of $3$ and that $d = 1$ exactly for $y^3$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

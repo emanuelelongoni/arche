@@ -17,6 +17,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The random family tree is an infinite probability space, and the claims about what happens almost surely need such a space.
+- atom: prob.finite.martingale
+  capability: read
+  reason: Part (a) asks for a number making the family sizes into a fair game, so the definition of a fair game in terms of the expected next value given the past is needed.
+- atom: ana.line.supremum
+  capability: read
+  reason: Part (b) speaks of $Z_n$ tending to $0$ or to $\infty$, so convergence of a sequence of real numbers must be understood.
 exercises:
 - atom: prob.martingales.no-debts
   capability: recognise

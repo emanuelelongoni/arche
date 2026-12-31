@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: The proof uses that $Ax$ and $T(V)$ are invariant subspaces under the operators considered.
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field
+  capability: apply
+  reason: Because $K$ is algebraically closed, the restriction of $TS$ to the finite-dimensional space $T(V)$ has an eigenvalue $\lambda$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Since $TS-\lambda$ is not injective on $T(V)$, its kernel is nonzero and the map $T'=(TS-\lambda)T$ has rank strictly smaller than that of $T$.
+- atom: lin.rank.factorisation
+  capability: apply
+  reason: A rank-one map takes the form $x\mapsto f(x)y$, and at the end every linear map is decomposed as a sum of rank-one maps.
+- atom: lin.further.annihilators
+  capability: apply
+  reason: If the subspace $W$ of the dual space is not the whole dual, there is a nonzero vector $x$ annihilating every $f\circ S'$ in $W$.
 proves: ring.noncomm.burnside
 parts:
 - id: idea

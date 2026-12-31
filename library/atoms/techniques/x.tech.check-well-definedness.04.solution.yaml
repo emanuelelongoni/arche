@@ -21,6 +21,28 @@ references:
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
 - x.tech.check-well-definedness.17
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The order $k$ of $x$ and the fact that every exponent sending an element to the identity is divisible by its order are used.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The power $(xN)^k$ is the identity because $x^k=e$, and the example tests the order of $1+N$ by the least exponent landing in $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Powers of $x$ and the identity coset $N$ in $G/N$ come from the quotient group operation.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The element $y=x^{k/p}$ has order $p$ by the theorem on the order of a power once $p$ divides $k$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of $x$ is finite because it divides the order of the finite group $G$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The counterexample takes the additive cyclic group modulo $6$ and computes with its elements.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since the group modulo $6$ is abelian, the subgroup $N$ is normal and the quotient group is defined.
 annotations:
   technique_note:
   - None from the registry. The solution applies the formula for the order of a power, $\lvert g^d \rvert

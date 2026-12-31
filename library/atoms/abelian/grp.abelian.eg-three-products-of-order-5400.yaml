@@ -23,3 +23,22 @@ references:
 - grp.abelian.isomorphism-criterion
 - grp.abelian.size-of-killed-subgroup
 - grp.products.crt
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The splits $C_6\cong C_2\times C_3$, $C_{20}\cong C_4\times C_5$, and the analogous ones use the Chinese remainder theorem for coprime factors.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The lists $2,4;3,9;5,5$ and $2,4;3,3,3;5,5$ are compared as elementary divisors.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: The elementary divisors are what yield $G_1\cong G_2$ and show that $G_3$ is isomorphic to neither.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $G_1[3]$ and $G_3[3]$ denotes the elements killed by $3$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The count $|G_1[3]|=\gcd(3,6)\gcd(3,20)\gcd(3,45)=9$, against $27$ for $G_3$, uses the formula for $|G[n]|$ in a product of cyclic groups.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Collecting the largest elementary divisor for each prime, then the next largest, yields $G_1\cong C_{180}\times C_{30}$.

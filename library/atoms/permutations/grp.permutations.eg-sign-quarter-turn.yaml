@@ -12,3 +12,10 @@ source:
   last: 473
 references:
 - grp.permutations.sign-on-a-finite-set
+requires:
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The sign of a $4$-cycle and the multiplicative rules for signs are used to get sign $-1$ for corners and sign $1$ for edges after a sequence of turns.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The statement that a quarter turn is a $4$-cycle on the corners and on the edges, and a product of two $4$-cycles on all $20$ positions, uses cycle notation.

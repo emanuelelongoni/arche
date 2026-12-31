@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group is $C_{12}=\langle g\rangle$, so its cyclic generation is part of the question.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks for endomorphisms of $C_{12}$, which are homomorphisms from the group to itself.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: read
+  reason: The idempotent endomorphisms asked for are those used in the theorem relating them to direct decompositions.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The counting question asks for decompositions $C_{12}=H\times K$ as internal direct products.

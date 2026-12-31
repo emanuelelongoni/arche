@@ -28,6 +28,19 @@ references:
 - grp.pgroups.unique-subgroup-of-order-p.proof-maximal-normal-abelian-subgroup
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: In $Q_8$ the centre has order $2$, so it cannot equal the maximal normal abelian subgroup of order $4$ required by line C.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The subgroups of order $4$ in $Q_8$ supply a maximal abelian subgroup larger than its centre.
+- atom: grp.cosets.normality-at-index-two
+  capability: apply
+  reason: Those subgroups of order $4$ have index two in $Q_8$ and are therefore normal.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The units modulo $2^m$ are not cyclic for $m \ge 3$, which is why line G fails for $p=2$.
 annotations:
   technique_note:
   - '[[tech.take-a-self-centralising-normal-subgroup]] (line D) and [[tech.act-on-normal-subgroup-by-automorphisms]]

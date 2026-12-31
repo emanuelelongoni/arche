@@ -47,6 +47,31 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The multiplication formula gives $(x, 1)^2 = (x + ax, 0)$ and shows how the second coordinate contributes to the centre.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: The centre of $G_a$ is read off from the two conditions $ax \equiv x$ and $a^j$ acting trivially.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: When $a \equiv 1$ the action is trivial, so $G_a$ is abelian and its centre has order $2n$.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The congruences $(a - 1)x \equiv 0$ and $(a + 1)x \equiv 0$ have respectively $\gcd(n, a - 1)$ and $\gcd(n, a + 1)$ solutions.
+- atom: grp.foundations.involution
+  capability: apply
+  reason: The second invariant is the number of involutions of $G_a$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the order of the centre and the number of involutions, so the two gcd values agree for $a$ and $b$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem reduces the final congruence to the prime-power factors $r^e$ of $n$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The proof measures $v(a - 1)$ and $v(a + 1)$ and uses that the exponents add in the product $(a - 1)(a + 1)$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (two invariants together); [[tech.argue-one-prime-at-a-time]];

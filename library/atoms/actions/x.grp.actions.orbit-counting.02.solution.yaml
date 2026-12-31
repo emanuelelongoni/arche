@@ -30,6 +30,28 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - tech.count-orbits-by-averaging
 - x.grp.actions.actions.15
+requires:
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It gives the eight $3$-cycles of $A_4$ and the fact that they form two conjugacy classes of four elements each.
+- atom: grp.actions.eg-class-equation-of-a4
+  capability: apply
+  reason: It shows that $(1\,2\,3)$ and its inverse $(1\,3\,2)$ lie in different conjugacy classes of $A_4$.
+- atom: grp.actions.fixed-points-constant-on-classes
+  capability: apply
+  reason: Since inverse $3$-cycles fix the same points, all eight $3$-cycles in the two classes fix the same number $m$ of points.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Applied with $|A_4|=12$, two orbits and the three involution fixed counts, it yields $2\cdot 12 = 10 + 3\cdot 2 + 8m$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Each orbit size divides $12$, because the orbit size times the stabiliser order is $|A_4|=12$.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: The two orbit sizes add up to the ten points of $X$, leaving only $4$ and $6$ as divisors of $12$ with sum $10$.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: Part (c) uses the action of $A_4$ on the six two-element subsets and computes the subsets fixed by elements of orders $2$ and $3$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

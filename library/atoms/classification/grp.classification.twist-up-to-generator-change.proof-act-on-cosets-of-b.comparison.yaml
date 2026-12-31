@@ -21,3 +21,16 @@ source_proof_group:
 - grp.classification.twist-up-to-generator-change.proof-act-on-cosets-of-b
 references:
 - grp.classification.eg-affine-model
+requires:
+- atom: grp.classification.twist-up-to-generator-change.proof-replace-b-by-a-power
+  capability: read
+  reason: The comparison follows this proof's replacement of $b$ by a power and its transport of the multiplication table.
+- atom: grp.classification.twist-up-to-generator-change.proof-act-on-cosets-of-b
+  capability: read
+  reason: The comparison follows this proof's move to the concrete affine group and its explicit isomorphism.
+- atom: grp.classification.eg-affine-model
+  capability: read
+  reason: The comparison says the required model $A_U$ of a non-abelian group of order $pq$ comes from this affine example.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The comparison judges this proof by whether the action on cosets is faithful and by the kernel of that action.

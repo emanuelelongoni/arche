@@ -13,6 +13,19 @@ source:
 references:
 - grp.order.false-complemented-means-squarefree-cyclic
 - x.grp.order.mixed-sheet.21
+requires:
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The statement concerns the subgroup lattice $\operatorname{Sub}(G)$ with inclusion.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The first assertion is an order isomorphism between $\operatorname{Sub}(G)$ and the subsets of $X$.
+- atom: grp.order.eg-power-set-lattice
+  capability: read
+  reason: The target order is the lattice of subsets $\mathcal{P}(X)$ under inclusion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The characterization singles out cyclic groups of squarefree order.
 relations:
 - relation: uses
   target: grp.order.ore-locally-cyclic

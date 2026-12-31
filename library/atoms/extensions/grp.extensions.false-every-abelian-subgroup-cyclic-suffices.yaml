@@ -11,3 +11,13 @@ source:
   first: 417
   last: 425
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis says that every abelian subgroup is cyclic, so commutativity of subgroups is part of the condition being negated.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The property attributed to every abelian subgroup is being cyclic.
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The conclusion is that the group is a Z-group, whose meaning is given with metacyclic groups.

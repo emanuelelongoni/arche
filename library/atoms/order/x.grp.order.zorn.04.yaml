@@ -24,3 +24,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement concerns every abelian subgroup $A$ of a group $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The conclusion is that $A$ lies in a maximal abelian subgroup of $G$, so maximality of a subgroup is used.
+- atom: grp.order.zorn
+  capability: read
+  reason: One displayed assertion invokes Zorn's lemma on the family $\mathcal{F}$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: One displayed assertion introduces a chain $\mathcal{C}$ in $\mathcal{F}$.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The displayed assertions order the family by inclusion and speak of an upper bound $U$ and a maximal element $M$.

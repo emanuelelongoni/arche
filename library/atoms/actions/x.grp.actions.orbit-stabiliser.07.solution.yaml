@@ -26,6 +26,19 @@ references:
 - grp.actions.orbit-counting
 - grp.actions.orbit-stabiliser-finite-count
 - tech.count-two-ways
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity is used to replace the orbit of a point by the whole set $X$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The proof counts the fixing pairs by comparing the orbit of a point with the whole of $X$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: For each point $x$ the count of pairs over $x$ is the size of its stabiliser $G_x$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The formula gives every point stabiliser the size obtained by dividing the group order by $n$, so the total number of fixing pairs is the group order.
 annotations:
   packaging:
   - Contradiction, resting on a count of one set in two ways.

@@ -18,3 +18,13 @@ refutes: grp.sylow.false-converse-of-higher-power-congruence
 references:
 - grp.sylow.counting
 - grp.sylow.eg-order-twenty
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The first witness is the dihedral group $D_5$ of order $10$, so its rotation-reflection description is needed to list the five reflection subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: In $D_5$ a Sylow $2$-subgroup has order $2$, which identifies the reflection subgroups as the Sylow $2$-subgroups counted by $n_2$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Two distinct subgroups of order $2$ meet in the identity and have index $2$ in each, so the quoted index uses that notion.

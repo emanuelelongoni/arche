@@ -19,6 +19,10 @@ references:
 - grp.free.von-dyck
 - tech.abelianise
 - tech.abelianise.eg-trefoil-group-is-infinite
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The assignments $a↦0$, $b↦1$, $c↦0$ send both relators to $0$ in $ℤ$, so von Dyck gives a homomorphism $G→ℤ$ that is onto and shows $G$ is infinite.
 annotations:
   technique_note:
   - '[[tech.abelianise]].'

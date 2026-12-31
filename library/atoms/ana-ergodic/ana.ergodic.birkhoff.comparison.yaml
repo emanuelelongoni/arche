@@ -12,6 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: The maximal inequality $\mu(\sup_n A_n|f|>c)\le\frac1c\int|f|\,d\mu$ is read in a measure space.
+- atom: ana.integrate.linear
+  capability: read
+  reason: Linearity of the integral is what allows the maximal inequality to be used as a tool in the first proof.
 compares:
 - ana.ergodic.birkhoff.proof
 - ana.ergodic.birkhoff.proof-by-blocks

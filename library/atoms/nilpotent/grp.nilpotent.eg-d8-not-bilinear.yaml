@@ -14,3 +14,16 @@ source:
   last: 399
 references:
 - grp.nilpotent.eg-two-groups-of-maximal-class
+requires:
+- atom: grp.nilpotent.eg-two-groups-of-maximal-class
+  capability: read
+  reason: The non-example takes $D_8$ of order $16$ and class $3$ and its presentation from this example.
+- atom: grp.nilpotent.class-two-identities
+  capability: state
+  reason: Rule (C4) and identity 3, which the counterexample checks, are the identities stated there.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computation $[r, s] = r^{-2}$ uses the commutator definition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: To show $[r, s]$ is not central, the example checks that it does not commute with $s$.

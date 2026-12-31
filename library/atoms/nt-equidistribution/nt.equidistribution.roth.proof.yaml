@@ -29,6 +29,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof counts the at least $2^{n-1}$ empty boxes among the $2^n$ dyadic boxes and later sums their contributions.
+- atom: ana.integral.rules
+  capability: apply
+  reason: The identities for $\int h_I$ and for products such as $\iint Df_r$, as well as the absolute-value estimate, use linearity, inequalities and interval additivity of integrals.
+- atom: ana.integral.fubini
+  capability: apply
+  reason: Products such as $\iint h_I(x)h_{I'}(y)dxdy$ are separated into products of one-variable integrals by computing the double integral one direction at a time.
+- atom: ana.inequalities-two.hoelder
+  capability: apply
+  reason: The Cauchy--Schwarz step $(\iint DF)^2\le(n+1)\iint D^2$ is the case of Hölder's integral inequality with both exponents equal to two.
 proves: nt.equidistribution.roth
 parts:
 - id: idea

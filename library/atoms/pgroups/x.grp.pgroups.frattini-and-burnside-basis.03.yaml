@@ -15,3 +15,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Every part asks when an ordered tuple has $\langle x,y\rangle=G$ or generates the group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_4$, $C_9$, $C_3$ and $C_2$ denote cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4\times C_2$, $C_3\times C_3$ and $C_9\times C_3$ are direct products.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) asks for the proportion of generating ordered pairs of $V_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) includes the dihedral group $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) includes the quaternion group $Q_8$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part (b) includes the Heisenberg group of order $27$.

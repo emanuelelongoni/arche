@@ -41,6 +41,34 @@ references:
 - lesson.grp.pgroups.order-p-cubed
 - tech.count-by-successive-choices
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: It supplies the pair $(x,y)$, the data $(r,s)$ and the normal form $x^a y^b$ used to count all automorphisms.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It preserves the group relations and generated subgroups used to say that an automorphism carries $(x,y)$ to a pair with the same data.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: It preserves element orders, so $\varphi(x)$ must again have order $N$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism is determined by the images of $x$ and $y$ because these generate $G$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The $N/2$ generators of $\langle x\rangle$ are the possible values of $x'$ in the three families.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It supplies the counts of outside elements with the required square in the dihedral, quaternion and semidihedral cases.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It gives that outside elements have order at most $4<N$ and how they square in those three families.
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: Part 4 gives the $2^{n-1}$ elements of order $N$ in $M_{2^n}$, and the relations needed to count their partners $y'$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It identifies the unique involution $z$ of the cyclic subgroups $\langle x\rangle$ and $\langle x'\rangle$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] with [[tech.count-by-successive-choices]]: automorphisms

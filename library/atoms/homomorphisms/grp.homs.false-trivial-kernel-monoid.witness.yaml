@@ -19,6 +19,13 @@ source:
 refutes: grp.homs.false-trivial-kernel-monoid
 references:
 - grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The witness checks that $\lbrace 0, 1, 2 \rbrace$ and $\lbrace 0, 1 \rbrace$ under $\max$ are monoids with identity $0$.
+- atom: cat.group.monoids
+  capability: read
+  reason: The calculation $f(\max(x, y)) = \max(f(x), f(y))$ together with $f(0) = 0$ checks the product and identity conditions for a homomorphism of monoids.
 title: Three numbers under the maximum
 gist: A map of monoids that merges two elements away from the identity, where no inverse exists to bring
   the collision back to it.

@@ -29,6 +29,52 @@ references:
 - grp.series.false-unique-composition-series-implies-cyclic
 - grp.series.unique-composition-series
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: Part (a) counts the composition series of $C_6$ by the formula for cyclic groups, giving $2!/(1!\,1!) = 2$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: Part (b) uses that $S_3$ has exactly one composition series.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The smaller groups are ruled out by the classification of the groups of order less than $6$.
+- atom: x.grp.series.composition-series.01.solution
+  capability: apply
+  reason: The only non-cyclic group on that list, $V_4$, has three composition series as Exercise 1 shows.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The answer in (b) is $S_3$, and the data sheet shows that it has order $6$ and is not cyclic.
+- atom: grp.permutations.finitary-permutation
+  capability: read
+  reason: The construction in (c) starts from permutations of finite support, so the reader needs support and $\mathrm{FSym}(\mathbb{N})$.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: For $\sigma$ of finite support the sign is taken after choosing a finite set $F$ containing the support; this is the sign of a permutation of the finite set $F$.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The independence of $F$ uses that the sign is the product over the cycles of $(-1)^{\text{length} - 1}$, and enlarging $F$ adds only fixed points.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The multiplicativity $\operatorname{sgn}(\sigma\tau) = \operatorname{sgn}(\sigma)\operatorname{sgn}(\tau)$ is the sign homomorphism on the permutations of $F$.
+- atom: grp.permutations.finitary-alternating-group
+  capability: read
+  reason: The kernel of $\operatorname{sgn}$ is $\mathrm{FAlt}(\mathbb{N})$ by definition of the even finitary permutations.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: From the homomorphism $\operatorname{sgn}$ onto $\lbrace \pm 1 \rbrace$ the first isomorphism theorem gives that $\mathrm{FAlt}(\mathbb{N})$ is normal and has index $2$.
+- atom: grp.permutations.finitary-alternating-group-simple
+  capability: apply
+  reason: '$\mathrm{FAlt}(\mathbb{N})$ is simple, which gives the last factor of the composition series.'
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: The factor $\mathrm{FSym}(\mathbb{N}) / \mathrm{FAlt}(\mathbb{N})$ of order $2$ is simple because a simple abelian group has prime order.
+- atom: grp.products.coordinate-factor-quotients
+  capability: apply
+  reason: The series $\mathrm{FAlt}(\mathbb{N}) \times C_2 > \mathrm{FAlt}(\mathbb{N}) \times 1 > 1$ has factors $C_2$ and $\mathrm{FAlt}(\mathbb{N})$ by the coordinate-factor quotients.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The chains exhibited are composition series because their factors are simple.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -19,6 +19,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.paths.narayana
+  capability: read
+  reason: It identifies the Catalan numbers as counts of up-and-down paths that stay above the axis, so $C_{i+j}$ counts a Dyck path cut into two such pieces.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: The signed-product definition makes transposition preserve the determinant and shows a triangular matrix with diagonal entries $1$ has determinant $1$.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: After transposition the triangular matrices have diagonal entries $1$, so each has determinant $1$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The identities $C_{i+j}=\sum_k B_{ik}B_{jk}$ exhibit the Catalan matrices as $BB^{\mathsf T}$ and $B'B'^{\mathsf T}$, whose determinants multiply.
 proves: comb.paths.hankel
 parts:
 - id: idea

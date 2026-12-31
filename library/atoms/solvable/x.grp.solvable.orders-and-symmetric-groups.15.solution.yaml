@@ -31,6 +31,34 @@ references:
 - grp.solvable.solvable-orders-reduce-to-simple
 - tech.ask-for-the-converse
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It excludes every $n<60$ from the answer and marks $60$ as the first possible order.
+- atom: grp.solvable.nonsolvable-section-criterion
+  capability: apply
+  reason: Its part (b) supplies a non-abelian simple composition factor $G_i/G_{i+1}$ when $G$ is non-solvable.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of that composition factor divide $n$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: It constructs $T\times C_{n/s}$ of order $n$ and its subgroup $T\times 1\cong T$.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Its subgroup clause in contrapositive form shows that a product containing the non-solvable copy $T\times 1$ cannot be solvable.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: A simple group of order $60$ or $168$ is not cyclic of prime order, so it is not solvable.
+- atom: grp.sylow.simple-of-order-60
+  capability: apply
+  reason: It identifies the simple group of order $60$ named in the answer as $A_5$.
+- atom: grp.solvable.false-nonsolvable-contains-a5.witness
+  capability: apply
+  reason: This witness gives the non-solvable group $GL_3(\mathbb F_2)$ of order $168$, settling $n=168$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: It shows that $A_5$ and $S_5$ are not solvable, accounting for the displayed orders $60$ and $120$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]; [[tech.ask-for-the-converse]].'

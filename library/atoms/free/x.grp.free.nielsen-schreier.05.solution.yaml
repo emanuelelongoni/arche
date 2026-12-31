@@ -26,6 +26,16 @@ references:
 - grp.free.schreier-basis
 - grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: apply
+  reason: The membership test by exponent sums and the basic generator values $\gamma(\epsilon,b)=u$, $\gamma(a,b)=v$, $\gamma(a^2,a)=w$ and $\gamma(a^2,b)=z$ come from the example.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The letter-by-letter rewriting uses the definition of $\gamma(t,y)$ and statement 2 for inverse letters $y^{-1}$.
+- atom: grp.free.free-group
+  capability: apply
+  reason: Because $u,v,w,z$ are a free basis, the reduced expressions obtained for $b^3$, $aba^{-1}b^{-1}$, $bab$ and $ab^{-1}ab^{-1}$ are unique.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

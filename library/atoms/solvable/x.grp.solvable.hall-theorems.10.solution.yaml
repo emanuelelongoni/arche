@@ -33,6 +33,31 @@ references:
 - grp.sylow.simple-168-first-facts
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The question asks for $p$-complements, so the definition fixes the required order and complement property for each of the three primes.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They supply existence, conjugacy and the count of Sylow subgroups used for the groups of order $7$ and $21$ and for the normaliser index.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The normalisers of the eight subgroups of order $7$ are conjugate because conjugation moves one subgroup to another and carries its normaliser along.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: A supposed subgroup of index $3$ acts on its three cosets, giving the homomorphism from $G$ to $S_3$ and a normal kernel contained in that subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Since $G$ is simple, a kernel of the action that is smaller than $G$ must be trivial.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The trivial kernel makes the action homomorphism injective, so $G$ would embed in $S_3$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It supplies the order $6$ of $S_3$, which contradicts an embedding of a group of order $168$.
+- atom: grp.solvable.false-hall-subgroups-conjugate-in-every-group.witness
+  capability: apply
+  reason: The witness gives the fourteen Hall subgroups of order $24$ in two conjugacy classes, seven vector stabilisers and seven plane stabilisers.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]] for $p = 3$; [[tech.narrow-the-sylow-count]] for $p =

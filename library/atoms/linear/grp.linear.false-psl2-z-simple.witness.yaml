@@ -15,6 +15,19 @@ references:
 - grp.homs.first-isomorphism
 - grp.linear.normal-subgroups-of-primitive-groups
 - grp.linear.sl2-over-the-integers
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: apply
+  reason: Statement 2 gives the reduction homomorphism onto $SL_2(\mathbb{F}_2)$ of order $6$ and the elementary matrix $E_{12}(2)$ used to show that $\Gamma$ is larger than $\{I,-I\}$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem shows that the kernel $\Gamma$ is normal of index $6$, as the witness states.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Since $\{I,-I\}\le\Gamma$, this theorem reads $\Gamma/\{I,-I\}$ as a normal subgroup of $PSL_2(\mathbb{Z})$ of index $6$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: A non-trivial normal subgroup of index $6$ shows that $PSL_2(\mathbb{Z})$ is not simple.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B12.lean
   declaration: Arche.Lessons.Sol.L4.B12.psl2_int_not_simple

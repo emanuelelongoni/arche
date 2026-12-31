@@ -19,3 +19,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.projective-frames
+  capability: read
+  reason: The question refers to a matrix fixing every point of the standard frame, spelling out the points $\\langle e_1\\rangle,\\dots,\\langle e_n\\rangle$ and $\\langle e_1+\\dots+e_n\\rangle$.
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The notation $\\langle e_i\\rangle$ and the condition that $g$ fixes these one-dimensional subspaces concern projective points under the matrix action.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The proof begins with $g\\in GL_n(F)$ and writes its action on the vectors $e_i$.

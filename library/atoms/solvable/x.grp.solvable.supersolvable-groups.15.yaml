@@ -17,3 +17,22 @@ task:
   form: prove
 references:
 - grp.solvable.huppert-converse
+requires:
+- atom: grp.solvable.huppert-converse
+  capability: read
+  reason: The whole supposition is that this theorem has a counterexample, so its statement fixes what properties the chosen group of least order has.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The counterexample is stipulated to have every maximal subgroup of prime index.
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The counterexample is assumed not to be supersolvable, and part (a) asks when quotients are supersolvable.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) concerns the quotient group by a normal subgroup of the minimal counterexample.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part (b) asks for the unique minimal normal subgroup and its structure.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (b) asks the reader to see that the minimal normal subgroup is elementary abelian of order a power of $p$.

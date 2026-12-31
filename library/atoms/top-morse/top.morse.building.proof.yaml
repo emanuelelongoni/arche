@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.morse.matching
+  capability: read
+  reason: Pairs, critical simplices and the acyclicity condition define the blocks and the arrows between them.
+- atom: top.simplicial.complex
+  capability: read
+  reason: Simplices, faces and cofaces give the relation $\sigma\prec\tau$ and the unique intermediate simplex used in the path continuation.
+- atom: top.simplicial.collapse
+  capability: read
+  reason: The conclusions that $K_i$ collapses to $K_{i-1}$ and that $K$ collapses to $L$ are stated with this notion of collapse.
+- atom: set.order.rankings
+  capability: apply
+  reason: A finite order with no closed path can be ranked so that all arrows go to earlier blocks.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Repeating the closed path of blocks uses the finiteness of the set of simplices, so some simplex must occur twice.
 proves: top.morse.building
 parts:
 - id: idea

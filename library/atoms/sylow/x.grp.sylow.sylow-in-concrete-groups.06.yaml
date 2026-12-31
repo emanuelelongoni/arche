@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It fixes the symmetric groups $S_n$ in which the Sylow $p$-subgroups are sought.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes what the Sylow $p$-subgroups of $S_n$ are.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It fixes what it means for such a Sylow subgroup to be cyclic.

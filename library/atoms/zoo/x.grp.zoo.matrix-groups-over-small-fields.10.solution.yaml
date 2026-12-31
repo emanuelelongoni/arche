@@ -30,6 +30,34 @@ references:
 - grp.zoo.s4-sylow-subgroups
 - tech.count-elements-by-order
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.zoo.gl2-f3-data-sheet
+  capability: apply
+  reason: The count starts from $|GL_2(\mathbb{F}_3)| = 48 = 16 \cdot 3$ and from the eight elements of order $3$ recorded in the data sheet.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Each group of order $3$ contains two elements of order $3$, because every non-identity element has order dividing $3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The Sylow $3$-subgroups have order $3$ and a Sylow $2$-subgroup $P$ has order $16$, which is used in the argument.
+- atom: grp.linear.projective-line-action
+  capability: apply
+  reason: The assertions that a subgroup fixes a line pointwise and that a matrix preserves or swaps pairs of the four lines use the action of invertible matrices on one-dimensional subspaces.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The determinant test for matrices with entries $\pm1$ uses the $2\times2$ determinant formula $x\epsilon - y\gamma$.
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  capability: apply
+  reason: The map $\pi$ from $GL_2(\mathbb{F}_3)$ onto $S_4$ with kernel $\{\pm I\}$ transfers the Sylow $2$-subgroups between the two groups.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: If $P$ did not contain $-I$, the product $P\{\pm I\}$ would have order $32$, which uses the subgroup-product size formula.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The equalities giving the order of $\pi(P)$ and the preimage description $P = \pi^{-1}(\pi(P))$ use that every fibre of $\pi$ has the kernel's size.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The three Sylow $2$-subgroups of $GL_2(\mathbb{F}_3)$ match the three Sylow $2$-subgroups of $S_4$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]], [[tech.count-elements-by-order]].'

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.groebner.order
+  capability: apply
+  reason: In the lexicographic order with $x_1$ largest, a monomial containing one of $x_1,\ldots,x_k$ is larger than every monomial without them.
+- atom: ring.groebner.basis
+  capability: apply
+  reason: Being a Gröbner basis says that the leading monomial of $f$ is divided by the leading monomial of some $g\in G$.
 proves: ring.groebner.elimination
 parts:
 - id: idea

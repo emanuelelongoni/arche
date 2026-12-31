@@ -23,3 +23,16 @@ references:
 - grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
 - lesson.grp.pgroups.counting-subgroups
 - tech.induct-through-the-centre
+requires:
+- atom: grp.pgroups.subgroups-of-every-order.proof-quotient-by-central-element
+  capability: read
+  reason: The comparison describes this central-subgroup proof as dividing by a central subgroup of order $p$ and using ordinary induction.
+- atom: grp.pgroups.subgroups-of-every-order.proof-through-the-whole-centre
+  capability: read
+  reason: The comparison describes this proof as dividing by the whole centre and needing the abelian lemma and strong induction.
+- atom: grp.pgroups.central-chain
+  capability: read
+  reason: The third bullet compares the nested chain obtained in this theorem with pulling subgroups back from quotients.
+- atom: grp.pgroups.subgroups-of-every-order.proof-conjugation-fixes-a-subgroup
+  capability: read
+  reason: The final part compares this genuinely different proof by conjugation orbits and counting modulo $p$.

@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The argument concerns the groups $C_3 \rtimes_\varphi H$ and their dependence on the action $\varphi$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The acting group is $H=C_4\times C_2$, whose elements and multiplication occur in the proposed argument.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The homomorphisms take values in $\operatorname{Aut}(C_3)$, and step 3 introduces an element of $\operatorname{Aut}(H)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(C_3)|=2$, the fact used in step 2.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: 'It is what makes step 1 valid: the product is non-abelian exactly when the action is non-trivial.'
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: Step 4 asserts that $\varphi\sim\psi$, so the definition of equivalent actions is being tested.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: Step 5 invokes the criterion to pass from equivalent actions to isomorphic semidirect products.

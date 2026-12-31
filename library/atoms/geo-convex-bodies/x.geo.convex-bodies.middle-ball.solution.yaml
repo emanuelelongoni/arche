@@ -27,6 +27,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The coordinates that lie in $[-2,2]$, the distance $\sqrt n$ of a centre $(\pm1,\ldots,\pm1)$ from $0$, and the point $re_1$ are Euclidean coordinate facts used here.
+- atom: ana.near.norm
+  capability: apply
+  reason: The criterion for two balls having a common interior point uses the norm estimates $|x-p|<r$, $|x-q|<s$ and $|p-q|<r+s$, and the point $p+\frac r{r+s}(q-p)$.
+- atom: top.base.metric
+  capability: read
+  reason: The strict inequalities $|x-p|<r$ and $|x-q|<s$ describe points in the metric balls around $p$ and $q$.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The proof turns common interior point into the strict inequality description of the interior of each closed ball.
 solves: x.geo.convex-bodies.middle-ball
 parts:
 - id: answer

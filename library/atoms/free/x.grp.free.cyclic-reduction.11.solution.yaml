@@ -16,6 +16,16 @@ references:
 - grp.actions.orbit-counting
 - grp.free.conjugacy-in-free-groups
 - grp.free.rotations-of-a-word
+requires:
+- atom: grp.free.conjugacy-in-free-groups
+  capability: apply
+  reason: Statement 3 identifies the cyclically reduced elements of the class of $g$ with its rotations.
+- atom: grp.free.rotations-of-a-word
+  capability: apply
+  reason: Statement 1 says a word of length $6$ has exactly $d$ rotations where $d$ is the length of its primitive root, so $k$ can only be $1$, $2$, $3$ or $6$.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Checking the examples $a^6$, $ababab$, $aabaab$ and $a^5 b$ as cyclically reduced uses the criterion on first and last letters.
 annotations:
   technique_note:
   - None from the registry. The count of rotations is the lemma on periods; the examples are chosen by

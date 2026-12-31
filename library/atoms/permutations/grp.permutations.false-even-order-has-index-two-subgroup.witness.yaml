@@ -17,3 +17,16 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.permutations.order-twice-odd
 - grp.pgroups.subgroups-of-every-order
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The witness is the group $A_4$, and its order $12$ comes from the theorem on the alternating group.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The first sentence invokes the linked theorem that $A_4$ has no subgroup of the order an index-$2$ subgroup would have.
+- atom: grp.cosets.index
+  capability: read
+  reason: The argument applies the notion of a subgroup of index $2$ to conclude the excluded subgroup order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $A_4$ has order $12$, Lagrange's theorem converts index $2$ into the subgroup order excluded by the theorem.

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The question asks about the elements $a^kxa^{-k}$ and the relation $axa^{-1}=x^t$ in an arbitrary group.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The integers $k$ and $t$ may be negative, so the definition of integer powers including negative exponents is needed.

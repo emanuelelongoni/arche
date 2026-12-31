@@ -14,3 +14,19 @@ source:
   last: 466
 references:
 - grp.zoo.dn-vertex-labelling
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The example places $D_5$ inside the symmetric group $S_5$ and works with permutations of the five vertices.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It writes $\rho = (1\,2\,3\,4\,5)$ and $\sigma = (2\,5)(3\,4)$ and computes $\sigma\rho\sigma$ by following the points.
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: It identifies the rotation through $72$ degrees and the reflection in the vertical axis with the permutations $\rho$ and $\sigma$.
+- atom: grp.zoo.dn-normal-form
+  capability: state
+  reason: It gives the normal form of every element, so the displayed forms from $e$ and $\rho$ through $\sigma\rho^4$ are all the elements of $D_5$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It gives the order $120$ of the symmetric group on five elements in which the $10$ elements of $D_5$ sit.

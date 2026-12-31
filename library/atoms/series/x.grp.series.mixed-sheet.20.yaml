@@ -18,3 +18,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The definition of completely reducible uses direct products of simple groups, so the term simple group must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question speaks of a direct product of simple groups, of direct products of completely reducible groups, and of a group built from $N$ and $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (a) and (d) ask about quotients of a completely reducible group and about the quotient $G/N$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (c) asks about subnormal subgroups of a completely reducible group.

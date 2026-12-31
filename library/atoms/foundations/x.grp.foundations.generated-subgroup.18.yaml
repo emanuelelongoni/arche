@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The ambient group in the problem is the symmetric group of all bijections of $\mathbb{R}$ under composition.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The elements $\gamma_n = \tau^{-n}\sigma\tau^{n}$ and the powers $\gamma_n^2$ use integer powers, including negative exponents.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The groups $G = \langle \sigma, \tau \rangle$ and $H_n = \langle \gamma_n \rangle$ are defined by generating subsets.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (c) and (d) ask that $H_{n-1}$ be a proper subgroup of $H_n$ and that $U$ be a subgroup of $G$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (d)'s conclusion that $U$ is not finitely generated uses the definition of a finite generating set.

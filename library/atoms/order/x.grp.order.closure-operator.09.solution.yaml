@@ -17,6 +17,16 @@ references:
 - grp.order.eg-topological-closure
 - grp.order.false-every-closure-is-finitary
 - grp.order.union-of-chain-of-subgroups.proof-two-elements-in-one-member
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The explanation compares order-preservation with the asserted equality and uses (C1) and closedness in the calculation.
+- atom: grp.order.algebraic-closure-operator
+  capability: apply
+  reason: The reverse inclusion is shown to hold in the algebraic case because every element produced lies in the closure of a finite subset.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The counterexample is a chain of closed sets, and the reason finite subsets lie in one member uses that a finite subset of a chain is contained in a largest member.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking which property of $c$ the step uses, and noticing

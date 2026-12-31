@@ -22,6 +22,16 @@ references:
 - grp.permutations.generators-of-sn
 - tech.reach-a-known-generating-set
 - x.grp.linear.transvections.14
+requires:
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 2 gives $E_{ij}(a)=[E_{i,j-1}(a),E_{j-1,j}(1)]$ and its lower-index analogue used in the induction.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: It concludes $H=SL_n(F)$ once $H$ contains every elementary transvection.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Both $U_n(F)$ and the lower unitriangular group lie in $SL_n(F)$, the target of the generation statement.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]]: the elementary transvections, known to generate, are built

@@ -11,3 +11,10 @@ source:
   first: 370
   last: 378
 references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The claim speaks of a subgroup that is itself free with a basis, so the notion of a free abelian group and its basis is needed.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: The hypothesis and conclusion both use rank $n$, which is the number of elements in a finite basis of a free abelian group.

@@ -17,6 +17,19 @@ references:
 - grp.linear.normal-subgroups-of-sl-and-gl
 - grp.linear.psl-inside-pgl
 - grp.linear.psl2-f5-is-a5
+requires:
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It gives the index $\gcd(2, 4) = 2$ of the subgroup $\pi(SL_2(\mathbb{F}_5))$ in $PGL_2(\mathbb{F}_5)$.
+- atom: grp.linear.psl2-f5-f7-simple
+  capability: apply
+  reason: The antecedent of the false implication holds because $PSL_2(\mathbb{F}_5)$ is simple.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, so the index-two subgroup is a proper normal subgroup of $PGL_2(\mathbb{F}_5)$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: That proper normal subgroup shows $PGL_2(\mathbb{F}_5)$ is not simple.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B10.lean
   declaration: Arche.Lessons.Sol.L4.B10.pgl_not_simple

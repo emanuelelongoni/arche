@@ -44,6 +44,70 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The proof uses that $n_7$ divides $9$ and is $\equiv 1 \pmod 7$, forcing $n_7=1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The uniqueness of the Sylow $7$-subgroup makes $N$ normal by the criterion for Sylow subgroups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The Sylow $7$-subgroup is cyclic because its order is the prime $7$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The Sylow $7$-subgroup and the Sylow $3$-subgroup meet only in $e$ because their orders $7$ and $9$ are coprime.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The product count $7 \cdot 9 = 63$ together with the trivial intersection gives $G \cong C_7 \rtimes P$.
+- atom: grp.classification.eg-order-9
+  capability: apply
+  reason: The subgroup $P$ of order $9$ is either $C_9$ or $C_3 \times C_3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies $\operatorname{Aut}(C_7)$ with $(\mathbb{Z}/7)^\ast$, of order $6$, and describes its elements as multiplications by units.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem bounds the order of $\varphi(b)$ by the orders $9$ and $6$, and later bounds the order of an intersection of subgroups of order $3$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: When the image of $\varphi \colon P \to \operatorname{Aut}(C_7)$ has order $3$, the domain $P$ of order $9$ gives a kernel $L$ of order $3$.
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: Changing the generator of a cyclic acting group replaces the action by the corresponding power, so the actions by $2$ and $4$ give isomorphic groups.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: A trivial action gives a direct product, which produces $C_7 \times C_9$ and $C_7 \times C_3 \times C_3$.
+- atom: grp.products.crt
+  capability: apply
+  reason: Coprime orders give $C_7 \times C_9 \cong C_{63}$ and $C_7 \times C_3 \cong C_{21}$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal and $\langle b \rangle \le G$, the product $N\langle b \rangle$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $N\langle b \rangle$ order $21$ and later gives the order count for the direct product with $L$.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: Elements of $L$ commute with $N$ and with $P$, so testing the centre on the generators $N$ and $P$ makes $L$ central.
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: apply
+  reason: Reading off the complement gives a homomorphism $G \to P$ with kernel $N$, so $G/N \cong P$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: Composing with the projection $P \to P/\langle b \rangle$ gives a homomorphism whose kernel is $N\langle b \rangle$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: As the kernel of that homomorphism, $N\langle b \rangle$ is normal in $G$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The normal subgroups $L$ and $N\langle b \rangle$ meet trivially and have orders multiplying to $63$, so they give a direct product.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Cyclicity, commutativity and the possible element orders are isomorphism invariants used to show the four groups are different.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It shows that every element of $C_3 \times (C_7 \rtimes C_3)$ has order dividing $21$, unlike $C_7 \rtimes C_9$ which contains an element of order $9$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] and [[tech.recognise-a-product-from-inside]] for the splitting; [[tech.classify-actions-up-to-equivalence]]

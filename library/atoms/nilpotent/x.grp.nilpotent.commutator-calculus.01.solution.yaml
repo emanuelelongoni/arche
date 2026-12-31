@@ -27,6 +27,19 @@ references:
 - grp.nilpotent.hall-witt
 - grp.zoo.heisenberg-p
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: It supplies the commutator and conjugation conventions under which $[\sigma, \tau] = \sigma^{-1}\sigma^\tau$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The permutations $(1\,2)$, $(2\,3)$, $(1\,2\,3\,4)$ and their products are computed in $S_4$.
+- atom: tech.conjugate-by-relabelling
+  capability: apply
+  reason: It gives the replacement of each entry of a cycle by $\tau^{-1}(i)$ that computes $\sigma^\tau$ throughout part (a).
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The entries of the $3 \times 3$ upper unitriangular integer matrices and their product rule show that every commutator has the form $1 + t e_{13}$.
 annotations:
   technique_note:
   - None from the registry. The three elements are computed from their definitions.

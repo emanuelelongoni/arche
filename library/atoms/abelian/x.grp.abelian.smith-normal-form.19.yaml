@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It supplies the quotient group $G/H$ appearing in all three parts.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It gives the direct products $H\times\mathbb{Z}$ and $H\times C_2$ in parts (a) and (b).
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It fixes the meaning of the isomorphisms asserted in (a), (b) and (c).
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: It fixes what it means for $G$ to be finitely generated in part (c).
+- atom: grp.abelian.finitely-generated-structure
+  capability: read
+  reason: It supplies the decomposition of a finitely generated abelian group into a free abelian part and a finite part, which gives content to the ranks of $G$ and $H$ in part (c).

@@ -30,6 +30,25 @@ references:
 - grp.pgroups.centre-nontrivial
 - tech.eliminate-from-a-complete-list
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: For $p=2$ the group of order $8$ is a $2$-group, so its centre cannot be $\{e\}$.
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: For $p\ge5$ it lists the possible groups of order $4p$, including the existence of $F_{4p}$ when $p\equiv1\pmod4$.
+- atom: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+  capability: apply
+  reason: Its computation of the invariants shows that among the order-$4p$ groups only $F_{4p}$ has trivial centre.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The case $p=3$ concerns $A_4$ and its $3$-cycles and double transpositions.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The identities for $d c d^{-1}$ and the conjugate of $(1\,2)(3\,4)$ follow by relabelling the points of the cycles.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: To show that a $3$-cycle and a double transposition are not central, one uses the condition for belonging to the centre.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]], [[tech.search-the-small-groups-first]].'

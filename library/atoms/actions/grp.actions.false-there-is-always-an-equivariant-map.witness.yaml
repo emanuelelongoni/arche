@@ -15,3 +15,16 @@ references:
 - grp.actions.eg-cube-and-its-coset-spaces
 - grp.actions.maps-between-coset-spaces
 - grp.actions.stabilisers-under-equivariant-maps
+requires:
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The obstruction is to the existence of an equivariant map $f \colon X \to Y$, so the definition of equivariant map is used.
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Part 2 is applied to see that the image of a point fixed by $C_2$ must again be fixed by $C_2$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: To apply the claim, the witness has to see the one-point set and the left-multiplication action on $C_2$ as transitive actions.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The witness speaks of points fixed by $C_2$ and observes that $t$ fixes no point of $Y$, so the definition of fixed point is used.

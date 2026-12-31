@@ -21,6 +21,13 @@ references:
 - grp.series.operator-isomorphism-theorems
 - grp.series.operator-jordan-holder
 - tech.check-well-definedness
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: Since $A$ is a $W$-subgroup, $w(a)\in A$, so the expression $w(a)(A \cap B)$ can be evaluated by $\varphi$.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Its quotient construction supplies the two quotient-operator identities used in the chain of equalities.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]] (the operators on a quotient are defined on representatives, and

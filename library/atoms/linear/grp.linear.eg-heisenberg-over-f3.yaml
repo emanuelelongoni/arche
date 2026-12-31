@@ -15,3 +15,13 @@ references:
 - grp.linear.false-heisenberg-is-the-only-non-abelian-group-of-order-p-cubed
 - grp.linear.heisenberg-group
 - grp.linear.heisenberg-over-prime-fields
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The product rule, the centre $Z=\lbrace (0,0,c)\rbrace$ and the commutator formula give $(1,0,0)(0,1,0)=(1,1,1)$ and $[s, s']=(0,0,1\cdot1-0\cdot0)$.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: This supplies the count of $27$ elements of $H(\mathbb{F}_3)$ and the fact that every element other than the identity has order $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $Z$ has order $3$, Lagrange's theorem makes a proper subgroup $S\cap Z$ of $Z$ trivial.

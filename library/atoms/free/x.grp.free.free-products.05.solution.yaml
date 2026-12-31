@@ -36,6 +36,37 @@ references:
 - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
 - tech.count-elements-by-order
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: A homomorphism $C_2\ast C_3\to K$ is identified with a pair $(x,y)$ satisfying $x^2=e$ and $y^3=e$, by the mapping property of the free product.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The count in $S_3$ uses its three transpositions and two $3$-cycles as the non-identity solutions of $x^2=e$ and $y^3=e$.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: The count in $S_4$ uses the $6$ transpositions, $3$ double transpositions and $8$ three-cycles.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The count in $A_4$ uses its $3$ double transpositions and $8$ three-cycles.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The number of homomorphisms is computed by multiplying the choices for $x$ and $y$, and similarly for the surjective cases.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The surjectivity onto $S_4$ uses that $y$ is even while $x$ must be odd, so $x$ is a transposition.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It supplies that the orders of $x$ and $y$ divide the orders of the subgroups they lie in, so the generated subgroup has order divisible by $2$ and $3$, and the stabiliser by $3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For the image $H$ on four points with point stabiliser $H_d$, the orbit-stabiliser formula gives $|H| = 4\cdot |H_d|$.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: Since $H\le S_4$ has order divisible by $12$ and contains an odd permutation, the only subgroup of order $12$ in $S_4$ being $A_4$ forces $H=S_4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: For $A_4$, the generated subgroup has order divisible by $6$ but $A_4$ has no subgroup of order $6$, so it is all of $A_4$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.count-elements-by-order]] for the numbers of

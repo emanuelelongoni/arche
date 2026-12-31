@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.eg-heisenberg-over-rings
+  capability: read
+  reason: The group $H_m$ in the question is the integer Heisenberg group with the third coordinate reduced modulo $m$, as described there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first quantity asked for is $Z(H_m)$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The question asks for the set of commutators of $H_m$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question asks for the derived subgroup $H_m'$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The final request compares the exponent of $H_m'$ with $n$.

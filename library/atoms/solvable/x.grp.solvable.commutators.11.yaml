@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis says that every commutator $[a,b]$ lies in the centre and satisfies $[a,b]^p=e$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre is where all commutators are required to lie.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks whether the map sending $g$ to $g^p$ is a homomorphism.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The question uses the powers $g^p$, $[a,b]^p$ and $g^2$.

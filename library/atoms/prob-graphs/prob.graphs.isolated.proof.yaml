@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.graphs.model
+  capability: apply
+  reason: The proof works in $G(n,p)$ and uses the independence of its edges to obtain $(1-p)^{kn-k(k+1)/2}$ for a set of $k$ isolated vertices.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The identity $E\binom{X_n}k=\binom nk(1-p)^{kn-k(k+1)/2}$ comes from expressing $\binom{X_n}k$ as a sum over the sets of $k$ vertices and adding expectations.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The binomial coefficient counts the sets of $k$ isolated vertices, and the alternating sums use $\binom kj\binom xk=\binom xj\binom{x-j}{k-j}$.
 proves: prob.graphs.isolated
 parts:
 - id: idea

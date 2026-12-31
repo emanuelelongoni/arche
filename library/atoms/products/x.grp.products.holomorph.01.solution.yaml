@@ -27,6 +27,22 @@ references:
 - grp.products.holomorph
 - grp.products.semidirect-inverse-and-powers
 - lesson.grp.products.semidirect-families
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: Every product and inverse in parts (a) to (d) is computed with the rule $(b,a)(d,c)=(b+ad,ac)$.
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: The inverse $(2,3)^{-1}=(4,5)$ uses the inverse formula $(b,a)^{-1}=(a^{-1}(-b),a^{-1})$ for this semidirect product.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: Part (e) identifies $\Theta(2,3)$ as the map $x \mapsto 3x+2$ on $\mathbb{Z}/7$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Parts (b) and (d) check powers until the identity to determine the least exponent, for example $(4,6)^2=(0,1)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The second coordinate $3$ has order $6$ modulo $7$, so the order of $(2,3)$ must be a multiple of $6$.
 annotations:
   technique_note:
   - None from the registry. Each item is evaluated by the product rule of the definition.

@@ -22,3 +22,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Step (1) uses the definition of the orbit $G\cdot x$ to see that $g\mapsto g\cdot x$ is surjective.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: Step (5) uses the assertion that the orbits partition $X$ when it multiplies the number of orbits by $|G|$.

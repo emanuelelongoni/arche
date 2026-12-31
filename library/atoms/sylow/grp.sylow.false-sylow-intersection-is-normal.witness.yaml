@@ -12,3 +12,19 @@ source:
   last: 499
 refutes: grp.sylow.false-sylow-intersection-is-normal
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The two order-$8$ subgroups are Sylow $2$-subgroups of $S_5$, so the Sylow definition is needed.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It produces the order-$8$ subgroups of the copy of $S_4$ fixing $5$ and shows that two of them meet in the four-group $V$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It describes $V$ as the normal four-group of three double transpositions in $S_4$, which fixes the support on the first four points and makes $S_4$ normalise $V$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The computation that the normaliser is the set of permutations fixing $5$ uses the definition of normaliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A subgroup whose normaliser is a proper copy of $S_4$ cannot be normal in $S_5$ by the definition of normality.

@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The notation $t_s\, m_2\, t_s^{-1}$ for maps of $\mathbb{F}_5$ comes from the affine group and its translations and multiplications.
+- atom: ring.residues.prime-field
+  capability: recognise
+  reason: The maps act on $\mathbb{F}_5$, so the fact that residues modulo the prime $5$ form a field must be recognised.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) asks for the order of $f$, so the order of a group element must be understood.

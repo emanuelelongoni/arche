@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis says that the finite group $G$ is solvable, and the requested conclusion is a normal subgroup of prime index.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup to be found must be normal, not merely arbitrary.
+- atom: grp.cosets.index
+  capability: read
+  reason: The desired subgroup must have prime index in $G$.

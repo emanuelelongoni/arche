@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The argument and the question speak of $3$-cycles moving points, fixed points and the support of $x$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Step 1 says that two $3$-cycles in $A_4$ have the same cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Step 1 claims that because the cycle types agree there is $\sigma\in S_4$ with $\sigma x\sigma^{-1}=y$, which is the theorem quoted for examination.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Step 4 uses that the transposition $(d\,f)$ with support disjoint from that of $x$ commutes with $x$.

@@ -19,3 +19,16 @@ references:
 - grp.products.dihedral-as-semidirect
 - grp.zoo.infinite-dihedral
 - grp.zoo.z-automorphisms
+requires:
+- atom: grp.zoo.z-automorphisms
+  capability: apply
+  reason: The theorem leaves only the identity and $x\mapsto -x$ as automorphisms of $\mathbb{Z}$.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The maps $x\mapsto x+k$ and $x\mapsto -x+k$ are obtained by combining translations with those two automorphisms in the holomorph.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: The normaliser theorem shows that any permutation of $\mathbb{Z}$ conjugating every translation to a translation is one of these maps.
+- atom: grp.products.centre-of-holomorph
+  capability: apply
+  reason: The theorem on the centre of the holomorph explains why it is trivial here from the fact that $0$ is the only integer fixed by negation.

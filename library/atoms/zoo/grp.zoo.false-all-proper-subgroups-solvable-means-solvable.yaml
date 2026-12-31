@@ -11,3 +11,16 @@ source:
   first: 563
   last: 571
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim restricts to a finite group, so the definition of finiteness and order is used.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement is about proper subgroups, so the group-theoretic meaning of a subgroup is needed.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The word proper in the hypothesis excludes the whole group, as this convention states.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis and conclusion both use solvable, so the existence of a subnormal series with abelian factors is the property being tested.

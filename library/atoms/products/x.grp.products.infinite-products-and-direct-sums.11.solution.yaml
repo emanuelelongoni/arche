@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.products.internal-direct-sum
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.products.internal-direct-sum
+  capability: apply
+  reason: Part (b) of the internal direct sum theorem gives that $x$ has only one reduced expression in $G$, so $F_1$ and $F_2$ must coincide.
+- atom: x.grp.products.infinite-products-and-direct-sums.03.solution
+  capability: apply
+  reason: The expression of $x$ as a product of elements of distinct members, because the members commute elementwise and generate $A$, is the result of Exercise 3 applied inside $A$.
 annotations:
   technique_note:
   - None from the registry. The missing step applies the uniqueness of reduced expressions to two expressions

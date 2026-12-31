@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The problem fixes a normal subgroup $N$ of $G$ and asks about the possible values of its order, so normality is part of every hypothesis.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses count elements of order $5$, $3$ and $2$, so the order of an element must be known.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) asks to prove that $G$ is simple, a condition on the normal subgroups of $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last hypothesis says that no element other than $e$ commutes with every element of $G$, so the meaning of commuting is needed.

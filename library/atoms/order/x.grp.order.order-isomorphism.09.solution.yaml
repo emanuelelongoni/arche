@@ -32,6 +32,31 @@ references:
 - grp.order.eg-order-reversing-bijections
 - grp.order.subgroups-of-cyclic-as-divisors
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The map $H \mapsto H/N$ turns the interval $[N,G]$ in $\operatorname{Sub}(G)$ into $\operatorname{Sub}(G/N)$, which is the reduction used in all four parts.
+- atom: grp.order.eg-correspondence-in-d4
+  capability: apply
+  reason: Part (a) takes from this example both that $D_4/Z(D_4)$ is a four-group and the list of its five subgroups and their preimages.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: Part (b) identifies the subgroup poset of $\mathbb{Z}/12\mathbb{Z}$ with $D(12)$ and lists the subgroups by the divisors $m \mid 12$.
+- atom: grp.order.eg-order-reversing-bijections
+  capability: apply
+  reason: This example shows that $D(12)$ is self-dual, which is why the reversed order still has the shape of $D(12)$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Part (c) uses the isomorphism $S_4/V \cong H/(H \cap V) \cong S_3$ obtained from the second isomorphism theorem.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) needs the elements $i,j,k$ of $Q_8$ and the fact that each squares into $\lbrace \pm 1 \rbrace$, so that $Q_8/\lbrace \pm 1 \rbrace$ is a four-group.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The four intermediate subgroups in part (c) include $A_4$, so the reader needs the group meant by $A_4$ inside $S_4$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The six subgroups above $V$ correspond to the six subgroups of $S_3$, whose list yields the three subgroups of order $8$ and $A_4$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

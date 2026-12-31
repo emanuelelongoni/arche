@@ -13,3 +13,16 @@ source:
 refutes: grp.order.false-product-of-subgroup-lattices
 references:
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness counts subgroups of $C_2 × C_2$ and products $A × B$, so the direct product construction is needed.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The count of five subgroups of $C_2 × C_2$, including the diagonal, is the subgroup list for this Klein four-group.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The witness compares $Sub(C_2 × C_2)$ with $Sub(C_2) × Sub(C_2)$, so the subgroup-poset notation is needed.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Having five elements against four shows that the two posets are not order-isomorphic, since an order isomorphism is a bijection.

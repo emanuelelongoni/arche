@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks how many complements the subgroup $P$ has.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first listed group is the cyclic group $C_{42}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Several cases are direct products such as $C_7\times S_3$ and $C_2\times(C_7\rtimes C_3)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Case (d) uses the semidirect product $C_7\rtimes C_3$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Cases (c) and (e) use the dihedral groups written $D_7$ and $D_{21}$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Case (f) is the group of maps $x\mapsto ax+b$ of $\mathbb{F}_7$.

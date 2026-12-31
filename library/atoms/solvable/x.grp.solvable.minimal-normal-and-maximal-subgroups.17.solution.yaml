@@ -28,6 +28,46 @@ references:
 - grp.solvable.p-groups-solvable
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: Part (a) lets $P$ act on $N$ by $y \mapsto gyg^{-1}$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $|F| \equiv |N| \equiv 0 \pmod p$ for the fixed points of $P$ on $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The proof uses normality of $P$ to write $g = h g' h^{-1}$ and to show $F$ is normal in $G$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimality of $N$ forces the non-trivial normal subgroup $F$ to be $N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: In part (b) centrality gives $N \le Z(G)$ and makes every subgroup of $N$ normal in $G$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The proof speaks of the $p$-subgroup $P$ and of finite $p$-groups.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: 'Part (c) forms $C_G(N)$ and assumes the index $[G : C_G(N)]$ is a power of $p$.'
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: It makes $C_G(N)$ normal in $G$, so the quotient $G/C_G(N)$ acts on $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) forms the quotient $\bar G = G/C_G(N)$.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: 'If $[G : C_G(N)]$ is a power of $p$, the quotient $\bar G$ is a finite $p$-group.'
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: It makes a finite $p$-group solvable before applying the elementary abelian theorem in part (b).
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It gives that a minimal normal subgroup of the finite $p$-group is elementary abelian.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: It makes a non-trivial element of $N$ have order $p$, which forces $|N| = p$ once every subgroup is normal.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], [[tech.act-on-normal-subgroup-by-automorphisms]].'

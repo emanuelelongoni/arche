@@ -13,3 +13,10 @@ source:
 references:
 - grp.foundations.at-most-phi-elements-of-order-d
 - grp.foundations.cyclic-by-counting
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The condition uses $x^d = e$ for every $d \ge 1$, so the definition of integer powers in a group is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion says that the group is cyclic, so the definition of a cyclic group is needed.

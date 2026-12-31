@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: '$N_d$ counts elements of order $d$, and lines A and C speak of the order of an element.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question asks for an order of lines proving that $G$ is cyclic, so the meaning of cyclic must be understood.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The number $\varphi(d)$ and its sum occur in lines B, D, E and F.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Line A uses that the order of every element divides $n$, so that $n=\sum_{d\mid n}N_d$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: Line E uses $\sum_{d\mid n}\varphi(d)=n$ to squeeze the sum of the $N_d$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Line F asserts that a cyclic group of order $d$ has $\varphi(d)$ generators, so the count of generators is needed.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Lines C and G use that an element of order $d$ has $d$ different powers and an element of order $n$ has all $n$ powers in $G$.

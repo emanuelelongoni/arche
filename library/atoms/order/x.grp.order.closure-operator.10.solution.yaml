@@ -16,6 +16,25 @@ references:
 - grp.order.false-double-centraliser
 - grp.order.galois-closure
 - grp.order.galois-closure.proof-apply-the-maps-three-times
+requires:
+- atom: grp.order.galois-connection
+  capability: apply
+  reason: Lines A and B put $y=f(x)$ and the roles of the two posets into the defining equivalence.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Line C is justified by applying the order-reversing map $f$ to the inequality obtained in A.
+- atom: grp.order.poset
+  capability: apply
+  reason: Line D concludes equality from the two inequalities by antisymmetry in $Q$.
+- atom: grp.order.galois-closure
+  capability: apply
+  reason: The discussion of the excluded lines uses that the idempotence in statement 3 and the injectivity statement 4 are proved from the identity being shown.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The counterexample in $C_2$ evaluates the centraliser map twice on the singleton containing the identity.
+- atom: cat.graphs.idempotent-set
+  capability: apply
+  reason: The objection to line E uses the meaning of idempotence of $g\circ f$.
 annotations:
   technique_note:
   - None from the registry; the proof is the move proposed below as *apply a Galois map three times*.

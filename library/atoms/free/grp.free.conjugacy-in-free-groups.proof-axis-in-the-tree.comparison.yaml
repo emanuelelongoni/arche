@@ -30,3 +30,16 @@ source_proof_group:
 references:
 - grp.free.free-action-implies-free
 - grp.free.free-product-normal-form
+requires:
+- atom: grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
+  capability: apply
+  reason: The comparison identifies this as the letter-peeling proof, which works inward from the conjugator one letter at a time.
+- atom: grp.free.conjugacy-in-free-groups.proof-axis-in-the-tree
+  capability: apply
+  reason: The comparison identifies this as the axis proof, which locates $g$ as the image of $e$ and places it on the axis of $d$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The comparison says both proofs rest on the fact that $c$ is cyclically reduced, and that the word read along an axis is preserved by moving it.
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  capability: apply
+  reason: The axis proof needs the lemma on the axis, whose cancellation bookkeeping the comparison contrasts with peeling letter by letter.

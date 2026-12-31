@@ -14,6 +14,13 @@ source:
   first: 171
   last: 178
 references: []
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The theorem is about a word $w$ in $X$ and its value under a map $\varphi \colon X \to G$, so words, values and relations must be defined.
+- atom: grp.free.free-group
+  capability: read
+  reason: The first condition is that the product of the letters of $w$ in $F(X)$ is the identity, so the free group $F(X)$ must be understood.
 relations:
 - relation: contrasts-with
   target: grp.permutations.cayley

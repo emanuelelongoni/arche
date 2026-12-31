@@ -18,3 +18,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Part (a) defines dimension as the number of vectors in a basis of a finite-dimensional vector space.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: Part (b) defines the rank as the number of elements in a basis of a finitely generated free abelian group.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Part (c) writes the sign as $(-1)^m$ when a permutation is a product of $m$ transpositions.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (d) defines the index as the number of right cosets of a subgroup.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (d) speaks of right cosets of a subgroup, so the notion of a coset on the right is needed.

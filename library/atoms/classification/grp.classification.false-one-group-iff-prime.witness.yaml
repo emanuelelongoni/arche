@@ -15,3 +15,10 @@ references:
 - grp.classification.cyclic-orders
 - grp.classification.eg-order-15
 - grp.products.crt
+requires:
+- atom: grp.classification.eg-order-15
+  capability: apply
+  reason: The example establishes that every group of order $15$ is cyclic, so $15$ gives an order with only one group even though $15$ is not prime.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The classification of cyclic groups ensures that all cyclic groups of order $15$ are isomorphic, so cyclicity really leaves just one group at this order.

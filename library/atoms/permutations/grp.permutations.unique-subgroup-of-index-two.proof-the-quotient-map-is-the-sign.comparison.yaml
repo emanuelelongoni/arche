@@ -18,3 +18,16 @@ source_proof_group:
 - grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square
 - grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign
 references: []
+requires:
+- atom: grp.permutations.unique-subgroup-of-index-two.proof-index-two-contains-every-square
+  capability: read
+  reason: The comparison contrasts the square proof's use of the generation of $A_n$ by $3$-cycles with the quotient-map proof.
+- atom: grp.permutations.unique-subgroup-of-index-two.proof-the-quotient-map-is-the-sign
+  capability: read
+  reason: The comparison contrasts the quotient-map proof's use of the uniqueness of the sign and checks that it is not circular.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: The comparison states that the square proof uses the generation of $A_n$ by $3$-cycles.
+- atom: grp.permutations.sign-is-unique
+  capability: read
+  reason: The comparison states that the quotient-map proof uses the uniqueness of the sign and that its proof does not use the present theorem.

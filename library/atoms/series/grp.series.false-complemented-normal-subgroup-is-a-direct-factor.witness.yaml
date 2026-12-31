@@ -14,3 +14,16 @@ refutes: grp.series.false-complemented-normal-subgroup-is-a-direct-factor
 references:
 - grp.products.false-complemented-is-direct-factor
 - grp.series.direct-factors-and-idempotents
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The witness exhibits $\langle (1\,2) \rangle$ as a complement of $A_3$ in $S_3$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The refutation is that $A_3$ is not a direct factor of $S_3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument that no complement of $A_3$ is normal uses the definition of a normal subgroup.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The witness also says that $S_3$ is indecomposable, so it has no nontrivial direct decomposition.

@@ -14,6 +14,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The lower sets of $\{1,2,3,6\}$ are formed from the divisibility order, and its partial-order properties are being used.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: The example sets $P=L=\{1,2,3,6\}$, and this set must be seen to be a complete lattice under divisibility to satisfy the hypothesis.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The refutation uses that an order embedding is injective, so no embedding from a six-element lattice into a four-element one can exist.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: With six lower sets and only four elements of $L$, an injective assignment is impossible by the pigeonhole principle.
 refutes: cat.sides.false-lower-sets
 parts:
 - id: argument

@@ -16,3 +16,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_4 \times C_2$ and $C_{p^a} \times C_{p^b}$ are external direct products, so their operation is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: A decomposition is defined as an unordered pair of cyclic subgroups whose internal direct product is the whole group, which is exactly the direct-factor notion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors in every decomposition and in the named groups are cyclic subgroups, so their definition is needed.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: Part (c) asks about a primary cyclic decomposition, whose definition belongs to the elementary-divisor definition.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: Part (c) states the condition in terms of every primary component being cyclic, so that notion is needed.

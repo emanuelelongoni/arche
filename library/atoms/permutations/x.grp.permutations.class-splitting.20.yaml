@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Saying that the permutations fix $n+1$ and $n+2$ uses the notion of fixed points of a permutation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question concerns $x,y\in A_n$ and conjugacy inside $A_{n+2}$ or $A_{n+1}$, so the definition of the alternating group as the even permutations is used.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The hypothesis and both questions concern elements conjugate in $S_n$, $A_{n+2}$ or $A_{n+1}$.

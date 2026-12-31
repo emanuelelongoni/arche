@@ -9,6 +9,13 @@ source:
   part: result
 references:
 - A.xIV.2.17
+requires:
+- atom: ring.witt.division-literal
+  capability: read
+  reason: 'It supplies the notion of a division ring used in the statement: in a ring with identity every nonzero element is a two-sided unit.'
+- atom: ring.commutative
+  capability: read
+  reason: The claim is that a division ring of order $64$ is commutative, so the notion of a commutative ring is needed.
 relations:
 - relation: specialises
   target: ring.witt.wedderburn

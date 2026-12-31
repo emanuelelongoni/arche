@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The quoted proof concerns an isomorphism $φ:G→H$ and its homomorphism property.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof begins with $z∈Z(G)$ and ends with $φ(z)∈Z(H)$.

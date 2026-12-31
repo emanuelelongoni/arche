@@ -18,3 +18,19 @@ references:
 - grp.nilpotent.eg-centre-larger-than-derived
 - grp.nilpotent.series-of-products
 - grp.pgroups.order-p-cubed
+requires:
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: This theorem gives the centre $C_2\times\lbrace e,r^2\rbrace$ and the derived subgroup $1\times\lbrace e,r^2\rbrace$ of $C_2\times D_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness uses $D_4$ and its element $r^2$, whose multiplication and order come from this data sheet.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison $G' < Z(G)$ uses the definition of the centre of a group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ in the comparison is the derived subgroup, so its definition is needed.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that the class is $2$ uses the notion of nilpotency class.

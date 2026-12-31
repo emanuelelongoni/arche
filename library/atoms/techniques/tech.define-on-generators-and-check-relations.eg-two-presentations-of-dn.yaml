@@ -25,3 +25,10 @@ source:
 references:
 - grp.free.dihedral-presentation
 - grp.free.infinite-dihedral-presentation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The two groups are given by generators and relators, and the proof works with the words $r^n,s^2,srsr$ and $u^2,v^2,(uv)^n$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: It produces $\varphi$ and $\psi$ from the relator checks and shows that two homomorphisms with the same values on generators are equal, making them inverse to each other.

@@ -12,3 +12,10 @@ source:
   last: 431
 references:
 - grp.zoo.binary-words-hamming-weight
+requires:
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: apply
+  reason: The check gets $\operatorname{wt}(u) = 4$, $\operatorname{wt}(v) = 5$ and weight $3$ for $u \wedge v$, verifying $4 + 5 - 2 \times 3 = 3$.
+- atom: grp.zoo.binary-word-parity-kernel
+  capability: apply
+  reason: The parity check uses that $\pi$ is a homomorphism, so $\pi(v) = \pi(u) + \pi(u \oplus v) = \pi(u \oplus v)$.

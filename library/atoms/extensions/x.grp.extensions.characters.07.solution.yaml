@@ -25,6 +25,13 @@ references:
 - grp.extensions.fixed-space-dimension
 - grp.extensions.permutation-character
 - tech.take-inner-products-with-the-irreducible-characters
+requires:
+- atom: grp.extensions.character
+  capability: apply
+  reason: The inner product with $1_G$ gives $\langle \chi, 1_G \rangle = \frac{1}{|G|}\sum_{g \in G}\chi(g) = \frac{\chi(e)}{|G|}$.
+- atom: grp.extensions.fixed-space-dimension
+  capability: apply
+  reason: It identifies that inner product with $\dim V^G$, an integer, so $|G|$ divides $\chi(e)$.
 annotations:
   technique_note:
   - '[[tech.take-inner-products-with-the-irreducible-characters]].'

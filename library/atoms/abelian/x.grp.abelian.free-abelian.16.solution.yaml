@@ -30,6 +30,25 @@ references:
 - grp.abelian.rank-well-defined
 - tech.distinguish-by-an-invariant
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Uniqueness of prime factorisation is what forces the two sides $\prod_{c_p>0}p^{c_p}=\prod_{c_p<0}p^{-c_p}$ to have the same primes and hence every $c_p$ to be $0$.
+- atom: nt.division.exponent
+  capability: read
+  reason: The coefficients $c_p$ are defined as the exponent of $p$ in $a$ minus its exponent in $b$, so that notion of prime exponent is used.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: Its definition of a basis and its unique coordinates show that the primes form a basis, and its free abelian groups have no non-identity element of finite order.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: The rank theorem turns the infinite basis into the conclusion that $\mathbb{Q}_{>0}$ has no finite basis.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (b) uses that $-1$ has order $2$ while a free abelian group has no non-identity element of finite order.
+- atom: grp.abelian.eg-q-has-no-basis
+  capability: apply
+  reason: It supplies the fact that the additive group $\mathbb{Q}$ has no basis, which makes $\mathbb{Q}_{>0}$ not isomorphic to it.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] (part (c) compares two infinite groups that both have no element

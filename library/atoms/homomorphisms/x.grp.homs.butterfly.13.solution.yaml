@@ -32,6 +32,22 @@ references:
 - grp.series.jordan-holder
 - grp.series.schreier-refinement
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes $MN$ normal in $G$ as a product of normal subgroups, gives $MN = NM$, and makes $M \cap N$ normal as an intersection.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusions $M \trianglelefteq MN$ from $M \le MN$ and $M \trianglelefteq G$, and that $M \cap N$ is normal in $M$, are checked from the definition of a normal subgroup.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: For each of the four configurations the subgroups $L$, $L_0$, $R$, $R_0$ and the bottom of the body are computed from their definitions.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: Applied to each of the four configurations, it yields the stated isomorphisms of quotients.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Values such as $L_0 = M\lbrace e \rbrace = M$ and $L = MN$ are set products of subgroups.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]. The two middle matchings pass between opposite sides of the diamond

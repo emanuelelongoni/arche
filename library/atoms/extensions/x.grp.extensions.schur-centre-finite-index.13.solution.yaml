@@ -33,6 +33,31 @@ references:
 - grp.solvable.eg-derived-subgroup-of-dihedral-groups
 - tech.expand-a-commutator-of-products
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proof writes $Z = Z(G)$ and uses the central elements in the description of $A$, of the kernel, and of products.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient groups $G/Z$, $A/Z$ and $G/N$, their cosets and their identity cosets are used throughout the argument.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The quotient is $S_3$; the proof takes a $3$-cycle and a transposition and uses that $A_3$ is cyclic of order $3$.
+- atom: tech.lift-from-a-quotient
+  capability: apply
+  reason: The subgroup $A = \pi^{-1}(A_3)$ is the lift of an index-$2$ normal subgroup, so it is normal of index $2$ in $G$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product rule $[ab, t] = (a [b, t] a^{-1})\,[a, t]$ and the identity $t [a, t] t^{-1} = [t a t^{-1}, t]$ are quoted from the commutator identities.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $N = \varphi(A) \cong A/Z \cong A_3$ from the kernel $Z$ of $\varphi$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The final identification $G' = N$ uses that every element of $N$ is a commutator and hence lies in $G'$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The last step uses that $G/N$ abelian forces $G' \le N$.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]] ($[ab, t]$); [[tech.translate-into-commutator-language]]

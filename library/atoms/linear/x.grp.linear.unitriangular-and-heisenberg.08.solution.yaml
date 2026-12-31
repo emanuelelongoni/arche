@@ -16,6 +16,19 @@ references:
 - grp.linear.false-unitriangular-has-exponent-p
 - grp.linear.orders-of-unipotent-matrices
 - x.grp.linear.gl-and-sl.15
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: A strictly upper triangular $n\times n$ matrix has $N^n=0$, and $N^p$ is a product of at least $n$ factors from $\mathcal{N}_1$ when $n\le p$.
+- atom: grp.linear.orders-of-unipotent-matrices
+  capability: apply
+  reason: The correctness of the binomial argument and the computation $g^4=I+N^4=I$ both use the theorem on orders of unipotent matrices.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The witness $N=e_{12}+e_{23}$ satisfies $N^2=e_{13}\ne 0$ by the rule for multiplying matrix units.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Showing $g^2\ne I$ and $g^4=I$ makes $g$ have order $4$ by the definition of order.
 annotations:
   technique_note:
   - None from the registry. The flawed step is found by testing the smallest case where $n > p$. The binomial

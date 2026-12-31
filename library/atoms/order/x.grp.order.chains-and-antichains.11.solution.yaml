@@ -33,6 +33,34 @@ references:
 - grp.zoo.false-every-nontrivial-group-has-a-maximal-subgroup.witness
 - tech.search-the-small-groups-first
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.subgroups-form-a-chain
+  capability: apply
+  reason: The Prüfer $2$-group has the subgroup chain $P_0\subsetneq P_1\subsetneq\cdots$ and stops in the descending direction.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The ascending and descending chain conditions are the properties being exhibited or excluded.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The meanings of chain and antichain are needed for the discrete infinite poset in (b) and the infinite chain in (d).
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) requires maximality of the subgroups of orders $6$, $8$ and $12$ in $S_4$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: It provides a Sylow $2$-subgroup of $S_4$ of order $8$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the possible orders of subgroups strictly containing the proposed maximal subgroups of $S_4$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of order $12$ in $S_4$ has index $2$ and therefore contains every square.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The $3$-cycles are squares and generate $A_4$, so an index-two subgroup of $S_4$ containing them is $A_4$.
+- atom: grp.order.acc-iff-maximal-condition
+  capability: apply
+  reason: The dual form gives a least element in every non-empty subset of the chain and produces a strictly ascending sequence.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (c): $S_3$, $D_4$, $Q_8$ and $A_4$ have maximal subgroups

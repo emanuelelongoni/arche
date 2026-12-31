@@ -14,6 +14,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: The last part treats congruence classes on an algebra with an operation $m$.
+- atom: alg.structures.quotient
+  capability: read
+  reason: A congruence class is compatible with the operation, so equal replacements such as $m(a,b,c)$ and $m(a,a,c)$ remain in the same class.
 proves: alg.corners.common-point
 parts:
 - id: argument

@@ -45,6 +45,46 @@ references:
 - tech.list-the-possible-kernels
 - tech.narrow-the-sylow-count
 - tech.normalise-a-sylow-intersection
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The proof assumes that $G$ is simple and refutes this by producing a non-trivial proper normal subgroup, so the defining condition of simplicity is used.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: Since a simple abelian group has prime order, $G$ of order $180$ cannot be abelian, as the proof notes before embedding it in an alternating group.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A value $n_p = 1$ would make the Sylow $p$-subgroup normal, so simplicity gives $n_p > 1$ for every prime $p$ used in the argument.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The Sylow theorems give the allowed values of $n_5$ and $n_3$ and the divisibility and congruence conditions used throughout.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: It embeds $G$ in $A_6$ when $n_5 = 6$ and in $A_4$ when $n_3 = 4$, and also rules out index $2$ or $5$ through the factorial bound.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $H$ of $A_6$ has index $2$, so it is normal and contradicts the simplicity of $A_6$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: The contradiction uses that $A_6$ is simple, since a proper subgroup of index $2$ is then impossible.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The numbers $360$ and $12$ used for the orders and index of $A_6$ and $A_4$ come from the order of the alternating groups.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The count of $144$ elements of order $5$ uses that distinct Sylow $5$-subgroups meet only in the identity.
+- atom: grp.sylow.sylow-intersection-normaliser
+  capability: apply
+  reason: Part 2 gives that $M = N_G(D)$ has order $9t$ with $t$ a multiple of $n_3(M)$ at least $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that a proper subgroup $D$ of the Sylow $3$-subgroup $P$ of order $9$ has order $3$, and that $t$ divides $20$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The notation $N_G(D)$ is read as the normaliser of $D$, so that index $1$ for $M = N_G(D)$ means $D$ is normal in $G$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The non-identity elements of a Sylow $3$-subgroup of order $9$ have order $3$ or $9$, as used in the count of $80$ such elements.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]],

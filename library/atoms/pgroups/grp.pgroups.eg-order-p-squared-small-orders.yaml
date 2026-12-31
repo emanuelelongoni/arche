@@ -20,3 +20,16 @@ source:
   first: 276
   last: 289
 references: []
+requires:
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The fact that there are exactly two groups of each order $4$, $9$ and $25$, namely $C_{p^2}$ and $C_p \times C_p$, comes from this classification.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The chain of three subgroups in $C_{p^2}$ and the number $1$ of subgroups of order $p$ in the rows for $C_4$, $C_9$ and $C_{25}$ use the subgroup theorem for cyclic groups.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The element-order counts in the rows for $C_{p^2}$, such as $20$ for $C_{25}$, use the theorem counting elements of each order in a cyclic group.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: The counts of subgroups of order $p$ in $C_p \times C_p$, namely $3$, $4$ and $6$, and the $p+1$ subgroups forming the diamond come from this subgroup count.

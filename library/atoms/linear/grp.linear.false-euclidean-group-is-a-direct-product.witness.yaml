@@ -14,6 +14,16 @@ refutes: grp.linear.false-euclidean-group-is-a-direct-product
 references:
 - grp.linear.translations-normal-in-euclidean-group
 - grp.products.internal-direct-product
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: It defines the rotation $\mathrm{Rot}(\pi)$, the translation $t_{e_1}$ and the groups whose product is tested.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The conjugation formula in part 1 gives $\mathrm{Rot}(\pi)\,t_{e_1} = t_{-e_1}\,\mathrm{Rot}(\pi)$.
+- atom: grp.products.internal-direct-product
+  capability: recognise
+  reason: The recognition theorem for an internal direct product says its two factors commute elementwise, which the non-commuting pair $\mathrm{Rot}(\pi)$ and $t_{e_1}$ contradicts.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.euclideanNotDirect

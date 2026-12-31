@@ -13,6 +13,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: The quantity $M$ is defined as the supremum of the allowed values, so the least-upper-bound notion is needed.
+- atom: nt.division.divides
+  capability: read
+  reason: The fractions in lowest terms require numerator and denominator to be coprime, which is the coprimality notion supplied by the target.
 relations:
 - relation: uses
   target: nt.good-fractions.same-end

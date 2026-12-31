@@ -19,3 +19,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The assumptions $\gamma_3(G)=1$ and $\gamma_4(G)=1$ and the term $[x,y,x]$ are read from the lower central series.
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its convention fixes the commutators $[x^n,y]$, $[x,y]^n$ and $[x,y,x]$ in the question.

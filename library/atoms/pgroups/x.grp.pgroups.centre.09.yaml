@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Both acting and acted-on groups are finite $p$-groups.
+- atom: grp.actions.action
+  capability: read
+  reason: The hypothesis is an action of $P$ on $N$ by automorphisms.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Each element of $P$ acts as an automorphism of $N$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) asks for a non-identity point fixed by every element of $P$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (b) and (c) involve the centre of a $p$-group and $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) assumes that $N$ is a normal subgroup of $G$.

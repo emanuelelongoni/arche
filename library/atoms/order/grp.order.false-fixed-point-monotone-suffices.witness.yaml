@@ -12,3 +12,16 @@ source:
   last: 540
 refutes: grp.order.false-fixed-point-monotone-suffices
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The witness uses the two-element poset $P = \lbrace p, q \rbrace$ with $p$ and $q$ incomparable.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Checking the hypothesis about every chain requires seeing that $\lbrace p \rbrace$ and $\lbrace q \rbrace$ are the chains.
+- atom: grp.order.supremum
+  capability: read
+  reason: Each singleton chain is said to be its own supremum, which uses the definition of supremum.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map that swaps $p$ and $q$ is checked to be order-preserving, and that is the hypothesis under which it has no fixed point.

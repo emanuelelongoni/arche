@@ -76,6 +76,46 @@ references:
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
 - tech.tabulate-and-guess
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It forces the Sylow numbers $n_5 = 1$, $n_7 = 1$ and $n_p = 1$ used to obtain normal subgroups in orders $20$, $28$ and $4p$.
+- atom: x.grp.classification.order-12-completeness.02.solution
+  capability: apply
+  reason: The cited product decomposition gives $G = NP$ with each element written once for the coprime normal factor and the subgroup of order $4$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A subgroup $P$ of order $4$ is cyclic or Klein four, giving the two shapes whose actions are listed.
+- atom: grp.classification.split-data-determine-group
+  capability: apply
+  reason: It reduces the candidates to the shape of $P$ and its twist and identifies actions differing by an isomorphism of $P$.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: The non-zero classes modulo $5$, $7$ and a general prime $p$ form cyclic groups of orders $4$, $6$ and $p-1$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In the trivial action case the commuting elements of orders $4$ and $5$ multiply to an element of order $20$, giving $C_{20}$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: It recognises the groups in which an involution inverts an element of odd order as $D_{10}$ and $D_{14}$.
+- atom: grp.classification.order-12.proof-normal-sylow-3
+  capability: apply
+  reason: The order-$12$ sign proof supplies the fork $n_3 = 4$ or $1$ and the behaviour of the two involutions in its third case.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: It guarantees the existence of the candidate groups as semidirect products built from the listed actions.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: It ensures that the different counts of elements of orders $2$, $4$ and $10$ in the table separate the five candidates.
+- atom: grp.zoo.f20
+  capability: read
+  reason: It identifies the faithful action of a cyclic group of order $4$ on a group of order $5$ as the Frobenius group $F_{20}$.
+- atom: grp.classification.order-6.proof-largest-order
+  capability: read
+  reason: That proof's first step is the requirement of an element of order $2$ commuting with $a$ which fails for the twist $t = 2$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: It counts the twists satisfying $t^4 = 1$ in a cyclic group of order $p-1$ as four or two according to divisibility by $4$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], [[tech.classify-actions-up-to-equivalence]],

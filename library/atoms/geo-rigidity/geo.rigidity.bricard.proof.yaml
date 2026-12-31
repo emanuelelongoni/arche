@@ -36,6 +36,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.cont.continuous
+  capability: apply
+  reason: The definition of continuity, and its preservation under sums, products and compositions, is used to check that the coordinates and all six moving corners depend continuously on $t$.
+- atom: geo.convex.hull
+  capability: read
+  reason: The point $X$ is written with two positive weights as a convex combination, so it is an inner point of both segments.
+- atom: geo.motions.space
+  capability: read
+  reason: The computations of $|AB|$, $|AB'|$ and the other distances take place in Euclidean space $\mathbb R^3$.
 proves: geo.rigidity.bricard
 parts:
 - id: idea

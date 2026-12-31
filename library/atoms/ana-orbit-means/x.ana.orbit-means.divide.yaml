@@ -18,6 +18,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.ergodic.ergodic
+  capability: read
+  reason: The question asks which of the listed maps are ergodic for length or area.
+- atom: ana.ergodic.birkhoff
+  capability: read
+  reason: Part (d) quotes the fact that for a non-ergodic map the averages of a function still converge almost everywhere.
+- atom: ana.near.maps
+  capability: read
+  reason: Part (d) takes a continuous function $f$ on $(\mathbb R/\mathbb Z)^2$.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The domains are $\mathbb R/\mathbb Z$ and its square, namely the circle and torus on which the maps are defined.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The words 'length or area' refer to the Lebesgue measure on the circle and the torus.
 exercises:
 - atom: ana.orbit-means.stretching
   capability: apply

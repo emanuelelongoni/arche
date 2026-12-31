@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The proof works in the Hilbert space with its inner product and norm, and completeness gives the limit of the Cauchy sequence of almost nearest points.
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: The estimate for the distance between two almost nearest points is the parallelogram identity applied to $x-y$ and $x-z$.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The infimum $d$ and the choice of points $y_n$ with distance close to $d$ use the least-upper-bound property of the reals.
+- atom: top.baire.closed-limit
+  capability: apply
+  reason: Because $C$ is closed, the limit $c$ of the Cauchy sequence $y_n$ belongs to $C$.
+- atom: ana.near.limits
+  capability: apply
+  reason: The first step gives Cauchy bounds, and the property that distance passes to the limit gives the equality of the limiting distance with $d$.
 proves: ana.measure.projection
 parts:
 - id: idea

@@ -18,3 +18,19 @@ source_proof_group:
 - grp.foundations.q-no-maximal-subgroup.proof-a-multiple-of-everything
 references:
 - grp.foundations.eg-chain-of-roots-of-unity
+requires:
+- atom: grp.foundations.q-no-maximal-subgroup.proof-divide-the-missing-element
+  capability: reconstruct
+  reason: This is the division proof that applies the fixed-multiple proof to $y=x/d$.
+- atom: grp.foundations.q-no-maximal-subgroup.proof-a-multiple-of-everything
+  capability: reconstruct
+  reason: This is the fixed-multiple proof that shows every element is a $d$-th multiple.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The comparison concludes that no group with the stated property has a maximal subgroup.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The fixed-multiple proof is said to apply to any abelian group with that property.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The comparison speaks of every element being a $d$-th multiple of another for every $d≥1$.

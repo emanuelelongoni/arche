@@ -11,3 +11,22 @@ source:
   first: 519
   last: 527
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The numerator $N_G(H)$ is the normaliser of the subgroup $H$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The denominator $C_G(H)$ is the centraliser of the subgroup $H$.
+- atom: grp.cosets.centraliser-normal-in-normaliser
+  capability: apply
+  reason: For $N_G(H)/C_G(H)$ to be a quotient group, $C_G(H)$ is normal in $N_G(H)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $N_G(H)/C_G(H)$ is the quotient group of $N_G(H)$ by the normal subgroup $C_G(H)$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The right side $\operatorname{Aut}(H)$ is the automorphism group of $H$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim asserts that $N_G(H)/C_G(H)$ and $\operatorname{Aut}(H)$ are isomorphic groups.

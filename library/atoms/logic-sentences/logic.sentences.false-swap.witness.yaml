@@ -24,6 +24,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: logic.sentences.quantifiers
+  capability: read
+  reason: The refutation distinguishes the two orders $\forall y\,\exists x\;y<x$ and $\exists x\,\forall y\;y<x$ in the natural numbers.
+- atom: logic.sentences.truth
+  capability: read
+  reason: It checks the first sentence by $x=y+1$ and the second by $x<x$, using the truth of quantified formulas in a structure.
 refutes: logic.sentences.false-swap
 parts:
 - id: the-example

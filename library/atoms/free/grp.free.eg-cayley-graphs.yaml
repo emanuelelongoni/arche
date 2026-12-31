@@ -14,3 +14,13 @@ source:
   first: 430
   last: 437
 references: []
+requires:
+- atom: grp.free.cayley-graph
+  capability: read
+  reason: The arrows between the residue classes and the distances from $0$ are read from the Cayley graph of a group for the quoted set $S$.
+- atom: grp.free.cayley-connectivity-and-distance
+  capability: apply
+  reason: Calling $3$ the distance from $0$, and comparing the largest and summed distances, uses the fact that graph distance is the length of a shortest walk between the vertices.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The assertion that adding elements keeps every old walk a new walk uses the notion of a walk in a labelled graph together with its edge labels.

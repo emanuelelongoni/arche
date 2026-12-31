@@ -13,3 +13,16 @@ source:
 refutes: grp.pgroups.false-dihedral-or-quaternion-only
 references:
 - grp.pgroups.units-mod-prime-power
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The witness names $SD_{16}$ as a semidihedral $2$-group, one of the families the claim leaves out.
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: The quoted involution counts $5$, $9$ and $1$ distinguish $SD_{16}$ from the dihedral and generalised quaternion groups of order $16$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The witness counts involutions in $SD_{16}$, $D_8$ and $Q_{16}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness points to an element of order $8$ in $SD_{16}$.

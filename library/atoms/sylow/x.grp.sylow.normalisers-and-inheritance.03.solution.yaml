@@ -23,6 +23,19 @@ references:
 - grp.sylow.sylow-descends-to-subgroup
 - grp.sylow.sylow-of-subgroup
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.sylow.eg-sylow-subgroups-of-s4
+  capability: apply
+  reason: The three Sylow $2$-subgroups $D_a$, $D_b$ and $D_c$ and their elements are taken from this example.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Each intersection has order $2$, so it is a Sylow $2$-subgroup of $H$ of order $6$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The description by $4$-cycles, products of two disjoint transpositions and transpositions uses the cycle decomposition of a permutation.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The notation $n_2(H)$ and $n_2(S_4)$ used in the answer is the number of Sylow $2$-subgroups.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'

@@ -11,6 +11,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: nt.whole.number-field
+  capability: read
+  reason: The claim speaks of a number field $K$ of degree $2$ and asks for $\alpha\in\mathcal O_K$.
+- atom: nt.whole.norm
+  capability: read
+  reason: The conclusion concerns the possible values $N(\alpha)=p$ and $N(\alpha)=-p$.
+- atom: nt.ideals.split
+  capability: read
+  reason: The hypothesis that the prime $p$ splits in $K$ uses the splitting of a prime in the ring of whole numbers.
 relations:
 - relation: contrasts-with
   target: nt.whole.gaussian-table

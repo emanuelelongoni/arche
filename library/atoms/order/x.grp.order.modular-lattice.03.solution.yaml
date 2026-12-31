@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond
 - grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon
+requires:
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The missing expression and the first and fourth equalities use the distributive law in the displayed chain.
+- atom: grp.order.lattice
+  capability: apply
+  reason: The remaining equalities use absorption, such as $x\wedge(x\vee z)=x$, and the two given hypotheses.
 annotations:
   technique_note:
   - None from the registry. The step is one application of the distributive law.

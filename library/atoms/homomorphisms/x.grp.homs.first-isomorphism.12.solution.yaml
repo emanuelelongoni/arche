@@ -26,6 +26,22 @@ references:
 - grp.solvable.schur-zassenhaus
 - tech.compare-sizes-to-force-equality
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The proof uses the projection $\pi:G\to G/N$ and its kernel $N$.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: The restriction $\pi_K$ of the projection to $K$ is used as a homomorphism from $K$ into $G/N$.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: This theorem gives that the order of the image of $\pi_K$ divides $\lvert K\rvert$.
+- atom: grp.homs.order-of-image-finite-codomain
+  capability: apply
+  reason: This theorem gives that the order of the image of $\pi_K$ divides the order of its finite codomain.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$ has order equal to the index of $N$, so its order is the coprime number used in the divisibility argument.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]] in (a), [[tech.compare-sizes-to-force-equality]] in (b).'

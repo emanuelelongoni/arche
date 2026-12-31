@@ -14,6 +14,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: The functions $h$ and the required $g$ are total computable, so the meaning of a program that always stops with an output is needed.
 exercises:
 - atom: logic.machines.naming
   capability: apply

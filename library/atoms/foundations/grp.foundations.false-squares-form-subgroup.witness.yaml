@@ -25,6 +25,10 @@ references:
 - grp.foundations.square-law-abelian
 - grp.zoo.a4
 - grp.zoo.dic3
+requires:
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The first witness is the alternating group $A_4$, and the reader needs its description as the even permutations together with its $3$-cycles and double transpositions to compute the squares.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.squaresFormSubgroup

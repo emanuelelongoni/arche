@@ -12,3 +12,10 @@ source:
   last: 413
 refutes: grp.permutations.false-conjugation-by-the-inverse
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness computes with the cycles $σ=(1 2 3)$ and $τ=(1 2)$ and with their products, so cycle notation is used.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $σ τ σ^{-1}=(σ(1) σ(2))$ is the relabelling rule for a conjugated permutation.

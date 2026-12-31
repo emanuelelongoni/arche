@@ -51,6 +51,31 @@ references:
 - tech.ask-what-the-proof-used
 - tech.count-fixed-points-mod-p
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: Step 0 uses that conjugate elements have the same order, so $gSg^{-1}$ is again a $p$-subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The containment $gSg^{-1}\le Q$ is conjugated back to $S\le g^{-1}Qg$, and $gSg^{-1}$ is a subgroup.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Step 1 starts from $T\le N_G(R)$ and uses that every power $t^k$ again normalises $R$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The product $RT$ is a subgroup because $RT=TR$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The action of $T$ on the finite set $\Omega$ of conjugates is the conjugation action on subgroups.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem rules out a prime $q\ne p$ dividing the order of the finite image $\overline{T}$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: The fixed-point congruence makes the number of members of $\Omega$ fixed by $T$ congruent to $|\Omega|$ modulo $p$.
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: Part (d) identifies the subgroups $\lbrace e, \rho_k \rbrace$ whose conjugates are infinite in number in the infinite dihedral group.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]], [[tech.multiply-by-a-normal-subgroup]], [[tech.count-fixed-points-mod-p]].'

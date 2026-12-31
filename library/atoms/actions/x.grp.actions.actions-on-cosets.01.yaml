@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the elements and multiplication of $Q_8$, so the listed subgroups $\langle -1\rangle$, $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$ are the subgroups meant.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It makes $Q_8/L$ a left-multiplication action and fixes the cosets and action asked about.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: It supplies the kernel of an action and says what it means for the action on $Q_8/L$ to be faithful.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: It supplies the notion of transitivity used when asking how many transitive actions $Q_8$ has.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: It supplies the isomorphism of actions that 'up to isomorphism' compares.

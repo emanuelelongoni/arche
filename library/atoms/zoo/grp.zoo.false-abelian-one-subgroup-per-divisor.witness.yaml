@@ -15,3 +15,19 @@ references:
 - grp.foundations.cyclic-by-counting
 - grp.zoo.order-two-forced
 - x.grp.zoo.cyclic-groups-and-integers.03
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The direct product explains the group $\mathbb{Z}/2 \times \mathbb{Z}/2$ and its componentwise product.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies $\mathbb{Z}/2$ as the cyclic additive group used as each factor of the counterexample.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The counterexample must be abelian, so the commuting condition is checked for $\mathbb{Z}/2 \times \mathbb{Z}/2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $\mathbb{Z}/2$ is cyclic, each factor is abelian, and hence the product $\mathbb{Z}/2 \times \mathbb{Z}/2$ is abelian.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The three displayed two-element sets have to be checked as subgroups of order $2$.

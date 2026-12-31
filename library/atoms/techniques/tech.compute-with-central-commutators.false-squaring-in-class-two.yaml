@@ -13,3 +13,16 @@ source:
 references:
 - grp.pgroups.p-th-power-map-class-two
 - grp.solvable.power-of-product-with-central-commutator
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis speaks about every commutator of $G$ and fixes the convention $[x, y] = xyx^{-1}y^{-1}$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: For a commutator to be central it must lie in the centre of $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis that a central commutator has order dividing a prime $p$ uses element order.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim asks whether $x \mapsto x^p$ is a homomorphism.

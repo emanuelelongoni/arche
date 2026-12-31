@@ -12,3 +12,13 @@ source:
   last: 448
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim says that $3$-cycles are conjugate in $A_n$, the alternating group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim speaks of $3$-cycles as permutations.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The phrase conjugate in $A_n$ means conjugation by an even permutation of $S_n$.

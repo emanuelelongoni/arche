@@ -18,6 +18,16 @@ references:
 - grp.linear.fano-plane
 - grp.linear.isometry-determined-by-three-points
 - grp.linear.projective-frames
+requires:
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The incidence facts that two lines meet in one point and that a collineation fixing three non-collinear points fixes all seven come from the Fano plane description.
+- atom: lin.maps.linear
+  capability: read
+  reason: Line C is rejected because assuming $\\rho$ is linear is assuming what the argument is proving.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The final comparison uses the $168$ invertible matrices in $GL_3(\\mathbb{F}_2)$ against the bound of $168$ collineations.
 annotations:
   technique_note:
   - None from the registry. The order is read off from which line uses what an earlier line established.

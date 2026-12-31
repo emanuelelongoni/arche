@@ -13,3 +13,16 @@ source:
   first: 235
   last: 245
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The claim compares the two groups built as semidirect products from the actions $f$ and $f'$, so the reader needs that construction.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The actions are homomorphisms into the automorphism group of $N$, so the reader needs the definition of that group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion says the two semidirect products are not isomorphic, so the reader needs what an isomorphism of groups is.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $f$ and $f'$ are called homomorphisms into the automorphism group, so the reader needs the definition of a group homomorphism.

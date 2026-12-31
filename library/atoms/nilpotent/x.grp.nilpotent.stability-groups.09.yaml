@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The object $V$ is an elementary abelian $p$-group of order $p^m$, so the question works with its description as a vector space.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors $W_i/W_{i+1}$ and their orders $p^{d_i}$ are quotient groups.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The question asks about the stability group of the chain $V=W_0\ge W_1\ge \dots \ge W_n=0$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The conclusion places the image inside $GL_m(\mathbb{F}_p)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $U_m(\mathbb{F}_p)$ of upper unitriangular matrices is the target subgroup.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The phrase conjugate in $GL_m(\mathbb{F}_p)$ uses conjugacy of subgroups by a change of basis.

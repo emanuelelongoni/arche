@@ -24,6 +24,31 @@ references:
 - tech.rule-out-a-complement-by-element-orders
 - tech.split-with-a-section
 - x.grp.extensions.split-extensions.07
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Checking that reduction modulo $8$ is onto with kernel $\lbrace 1,9\rbrace$ uses the group structure of the units modulo $16$ and $8$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The verification of step 1 checks that reduction modulo $8$ respects products, which is the homomorphism condition.
+- atom: tech.define-on-generators-and-check-relations
+  capability: apply
+  reason: The failure of both lifts of $3$ to satisfy their square relation in $U(16)$ rules out a homomorphism $s$ by checking defining relations on generators.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The equality $\langle3\rangle\langle7\rangle=\lbrace1,3,7,5\rbrace$ is recognised as a direct product of two subgroups of order $2$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: That no homomorphic section exists and therefore $K$ has no complement is the equivalence between sections and complements.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The identification $U(16)\cong C_4\times C_2$ with $C_2=\langle15\rangle$ is supplied by the theorem on units modulo a power of two.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Every coordinate in $C_2^3$ has order at most $2$, so the order formula for products shows that $C_2^3$ has no element of order $4$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The element $3$ has order $4$ in $U(16)$, while $C_2^3$ has none, so preservation of element orders rules out an isomorphism.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]], whose relation check is the step that was done in the wrong group;

@@ -14,3 +14,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim asks whether $H$ lies in a normal subgroup of order $p^{k+1}$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis that $G$ is a $p$-group is part of the question, so its meaning is needed.

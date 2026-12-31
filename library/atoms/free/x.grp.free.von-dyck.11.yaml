@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: A presentation of each of the two groups is what the question asks the reader to use for the counts.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts the automorphisms of $Q_8$ and of $D_5$, so the definition of an automorphism and of its group is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ whose automorphisms are counted in part (a) is the quaternion group of order eight.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_5$ whose automorphisms are counted in part (b) is the dihedral group of the regular pentagon.

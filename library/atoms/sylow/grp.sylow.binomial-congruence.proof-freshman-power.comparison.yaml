@@ -20,3 +20,13 @@ source_proof_group:
 - grp.sylow.binomial-congruence.proof-freshman-power
 references:
 - grp.actions.lucas-congruence
+requires:
+- atom: grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
+  capability: read
+  reason: The comparison contrasts the orbit-counting proof with the polynomial proof, so the counting proof must be known.
+- atom: grp.sylow.binomial-congruence.proof-freshman-power
+  capability: read
+  reason: The comparison explains what the polynomial proof gives and what it fails to give for $k<n$, so that proof must be known.
+- atom: grp.sylow.binomial-congruence
+  capability: state
+  reason: The comparison is about the congruence for $\binom{p^n m}{p^k}$ and distinguishes the case $k=n$ from general $k$, so the exact statement is needed.

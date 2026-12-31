@@ -21,6 +21,16 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign.proof-count-inversions
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: To rewrite $(a b)$ as $s_a(a+1 b)s_a^{-1}$ the proof uses the formula for a conjugated permutation.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The factorisation is written with the adjacent transpositions $s_a$, through $s_{b-1}$, whose notation comes from generating sets of $S_n$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The entire factorisation is in cycle notation, involving $(a b)$ and the adjacent transpositions $s_i$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

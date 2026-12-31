@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The group $G=\langle a\rangle\times\langle b\rangle$ with $|a|=2$ and $|b|=4$ is an internal direct product of two cyclic subgroups.
+- atom: grp.abelian.character
+  capability: read
+  reason: The question asks for the characters of $G$ and their orders in $\widehat{G}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The data $|a|=2$ and $|b|=4$, and the order of each character in $\widehat{G}$, use the order of an element.

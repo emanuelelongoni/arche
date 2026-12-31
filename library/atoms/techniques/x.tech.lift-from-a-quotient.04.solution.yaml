@@ -24,6 +24,31 @@ references:
 - grp.cosets.order-in-quotient
 - tech.bezout-on-exponents
 - tech.lift-from-a-quotient.false-lift-an-element-of-the-same-order
+requires:
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of $gN$ is the least $k\ge 1$ with $g^k\in N$, and it divides the order of $g$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The possible orders of $g$ and the conclusion that $h$ has order $3$ use the notion of the order of an element.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Every element of $N$ has order dividing $4$, which is the fact needed to get $g^{12}=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identities $g^{12}=(g^3)^4$, $h=g\cdot g^3$ and $h^3=(g^3)^4$ are calculations with powers.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^{12}=e$ the argument concludes that $|g|$ divides $12$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The step that $h=g\cdot g^3$ lies in the coset $gN$ uses the definition of that coset.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The checks $gN\ne N$ when $g\notin N$ and $hN=gN$ when $h\in gN$ use the criterion for equality of cosets.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: For the examples, $G/N$ is used as a group of order $3$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

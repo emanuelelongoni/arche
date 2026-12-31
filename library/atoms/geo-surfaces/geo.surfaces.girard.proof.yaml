@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: geo.integral.hausdorff-area
+  capability: apply
+  reason: The area on the sphere is the two-dimensional measure, additive and unchanged by rotations, so the piece between two half planes has area proportional to its angle.
+- atom: lin.coords.basis
+  capability: read
+  reason: The linear independence of $a,b,c$ lets each point be written as $x_1a+x_2b+x_3c$, so the signs of the $x_i$ separate the eight triangles.
 proves: geo.surfaces.girard
 parts:
 - id: idea

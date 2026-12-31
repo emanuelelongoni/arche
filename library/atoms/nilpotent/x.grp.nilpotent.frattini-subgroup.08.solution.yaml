@@ -19,6 +19,16 @@ references:
 - grp.nilpotent.generators-modulo-frattini
 - grp.pgroups.eg-generating-pairs-of-d4
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.nilpotent.generators-modulo-frattini
+  capability: apply
+  reason: Step 2 is part 1 of the theorem applied to $S = \lbrace g_1, \dots, g_d \rbrace$, so generating the tuple modulo $\Phi(G)$ is equivalent to generating $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The entry works with $\Phi = \Phi(G)$ as the subgroup by which the tuples are reduced, so the reader needs the definition of the Frattini subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The answer sends $(g_1, \dots, g_d)$ to $(g_1\Phi, \dots, g_d\Phi)$ in the quotient $G/\Phi$, so the quotient-group construction is used.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

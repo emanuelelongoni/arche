@@ -31,6 +31,34 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.recognise-a-product-from-inside
 - x.grp.abelian.primary-decomposition.11
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It makes every subgroup of a cyclic group cyclic and supplies the subgroups of order $p$ inside the cyclic factors $Z_1,Z_2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It restricts the order of a subgroup of $C_p\times C_p$ other than the whole group to $1$ or $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It says that a group of prime order is cyclic, so the subgroup of $C_p\times C_p$ of order $p$ occurring in the first paragraph is cyclic.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Solution A writes $G$ as an internal direct product of cyclic subgroups of orders $d_1\mid d_2\mid\cdots\mid d_r$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Since $d_1>1$, it provides a prime $p$ dividing $d_1$, and then $p$ also divides $d_2$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: Because $P_1\cap P_2=\{e\}$, the product $P=P_1P_2$ is an internal direct product of order $p^2$.
+- atom: x.grp.abelian.primary-decomposition.11.solution
+  capability: apply
+  reason: Solution B uses the criterion that a finite abelian group whose primary components are all cyclic is cyclic.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: It supplies at least one subgroup of order $p$ in the nontrivial abelian $p$-group $G$, so a non-cyclic $G$ must have a second one.
+- atom: grp.abelian.unique-subgroup-of-order-p-cyclic
+  capability: apply
+  reason: A finite abelian $p$-group with only one subgroup of order $p$ is cyclic, so a non-cyclic one has two different such subgroups $P_1,P_2$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] for $P_1 P_2$; [[tech.argue-one-prime-at-a-time]] in Solution

@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.cyclic-unit-groups
+  capability: read
+  reason: Part (d) asks to compare the condition on $s(n)$ with the list of $n$ for which the unit group modulo $n$ is cyclic, so that list must be known.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (d) asks whether the property implies cyclic for finite abelian groups in general, so the notion of a cyclic group is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) tests finite abelian groups in general, so the meaning of abelian is part of the question.

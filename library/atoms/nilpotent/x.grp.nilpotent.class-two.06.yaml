@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The definition of the map uses the commutator $[x, g]$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (a) and (b) use the condition $[x, g]\in Z(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks when $\varphi_x$ is a homomorphism.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (b) speaks of $G$ having class at most $2$.

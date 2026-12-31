@@ -25,6 +25,22 @@ references:
 - grp.series.eg-chief-series-of-standard-groups
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.q8-subgroup-lattice
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The answer reads off which normal chains cannot be lengthened and hence are chief series.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The $Q_8$ part uses the complete list of subgroups and that each subgroup of order $4$ contains $-1$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: The $Q_8$ part needs that every subgroup of $Q_8$ is normal when it reads off normal chains.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: The $D_6$ part starts from the complete list of normal subgroups of orders $1, 2, 3, 6, 6, 6, 12$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The answer uses that a factor of prime index cannot be refined, since no subgroup lies between its terms.
 annotations:
   technique_note:
   - None from the registry. The chief series are the longest chains in a known list of normal subgroups.

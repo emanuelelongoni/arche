@@ -12,3 +12,22 @@ source:
   last: 549
 refutes: grp.nilpotent.false-commutator-of-subgroups-associative
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness takes $H=K=\langle (1\,2)\rangle$ and $L=S_3$ and uses the elements $(1\,2)$, $(1\,3)$ and $(1\,2\,3)$ of $S_3$.
+- atom: grp.cosets.commutator-powers
+  capability: read
+  reason: The computations $[(1\,2),(1\,3)]=(1\,2\,3)$ and $[(1\,2),(1\,2\,3)]\ne e$ use the commutator of two elements.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The expressions $[H,K]$, $[[H,K],L]$, $[K,L]$ and $[H,A_3]$ are commutators of subgroups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The equality $[H,K]=1$ is justified by the fact that $H$ is abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The assertion that $[K,L]=A_3$ because it lies in the derived subgroup $A_3$ uses the derived subgroup.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The identification of the derived subgroup of $S_3$ as $A_3$ is used to locate $[K,L]$ inside $A_3$.

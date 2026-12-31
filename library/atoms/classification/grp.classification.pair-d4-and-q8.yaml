@@ -34,3 +34,16 @@ references:
 - grp.classification.nonabelian-order-8
 - grp.classification.order-8
 - grp.classification.order-8.proof-largest-element-order
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The comparison takes $D_4$ with $a=r$ and $b=s$ and uses that $s r s^{-1}=r^3$ and $s^2=e$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The comparison takes $Q_8$ with $a=i$ and $b=j$, where $j^2=-1=i^2$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The comparison computes $j i j^{-1}$ through the products $ji=-k$ and $kj=-i$ in $Q_8$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The comparison computes $s r s^{-1}$ by renaming the points in the cycles of the permutation $r$.

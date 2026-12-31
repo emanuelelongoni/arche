@@ -11,3 +11,19 @@ source:
   first: 501
   last: 509
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The question is whether the table satisfies the definition of a group, whose associativity is the missing law.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The assertion is about a table being the table of a group, so the definition of the multiplication table of a group is needed.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The hypothesis says the table is commutative, so the definition of a commutative binary operation is needed.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The hypothesis assumes a two-sided identity, so the definition of a two-sided neutral element is needed.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The hypothesis assumes a two-sided inverse for every element, so the definition of inverse is needed.

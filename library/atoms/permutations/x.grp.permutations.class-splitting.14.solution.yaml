@@ -19,6 +19,19 @@ techniques: []
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.splitting-by-centraliser
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The proof begins by using that $H$ has index $2$ and is therefore normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The inside and outside multiplication rules are read in the two-element quotient $G/H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality gives $g H g^{-1} = H$ and keeps $t g t^{-1}$ inside $H$.
+- atom: grp.cosets.conjugate
+  capability: apply
+  reason: The proof splits the $G$-class into $H$-classes of $x$ and $x'$ and compares conjugation by an outside element.
 annotations:
   packaging:
   - Direct, by cases on whether a conjugator is inside or outside $H$.

@@ -18,3 +18,19 @@ source:
   last: 353
 references:
 - grp.actions.stabiliser-of-subset-under-translation
+requires:
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: apply
+  reason: It says the stabiliser $K$ of a two-element subset has order $1$ or $2$ and, when it has order $2$, the subset is a single right coset of $K$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit sizes $6/2 = 3$ and $6$ are read off from the stabiliser orders $2$ and $1$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The total number of subsets is $\binom{6}{2} = 15$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The subsets of the first kind are right cosets and the displayed orbits are left cosets of $\langle (1\,2) \rangle$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives three right cosets for each subgroup of order $2$, so the count is $3 \times 3 = 9$ subsets of the first kind.

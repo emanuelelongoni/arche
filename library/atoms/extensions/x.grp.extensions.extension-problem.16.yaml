@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question concerns all extensions of $N$ by $Q$ and equivalence with a displayed product extension, so the definition of extension and equivalence is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The hypothesis that every automorphism of $N$ is inner uses the definition of an inner automorphism.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assumption that $N$ has trivial centre uses the definition of the centre of a group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison extension is built on $N\times Q$, so the direct product operation must be understood.

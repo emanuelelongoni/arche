@@ -36,6 +36,37 @@ references:
 - grp.series.pair-c12-and-d4
 - tech.take-a-maximal-normal-subgroup
 - x.grp.series.composition-series.02
+requires:
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It supplies the counts $1$ for $C_8$, $3$ for $C_{12}$, and also the recursive value needed for $C_6$.
+- atom: grp.series.eg-flags-in-c2-cubed
+  capability: apply
+  reason: 'It supplies the value $C_2^3$: $21$ in part (a).'
+- atom: grp.series.pair-c12-and-d4
+  capability: apply
+  reason: 'It supplies the value $D_4$: $7$ in part (a).'
+- atom: x.grp.series.composition-series.02.solution
+  capability: apply
+  reason: It supplies the quoted values for $Q_8$ and $D_6$ among the ten groups.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: 'It supplies the value $A_4$: $3$ and the normal-subgroup information used for $A_4$ in part (b).'
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Its recursion gives $c = 1 + 1 + 3 = 5$ for $C_4 \times C_2$, and part 3 gives $c = \binom{3}{1} \cdot 3 \cdot 1 = 9$ for $C_6 \times C_2$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: It forces an index-$2$ subgroup of $C_4 \times C_2$ to contain $(2, 0)$, and in $\mathrm{Dic}_3$ it forces containment of $a^2$ and $a^3$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It converts the index-$2$ subgroups of $C_4 \times C_2$ containing $(2, 0)$ into the three subgroups of order $2$ of the quotient $C_2 \times C_2$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It gives the coprime decomposition $C_6 \times C_2 \cong V_4 \times C_3$ used in the counting theorem.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: It supplies the presentation and relations of $\mathrm{Dic}_3$ with $a^6 = e$, $x^2 = a^3$ and $x a x^{-1} = a^{-1}$ used throughout the argument.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]]: every count goes through the maximal normal subgroups.'

@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.induced-actions
+  capability: read
+  reason: The question concerns the action of $S_5$ on two-element subsets induced from its action on the five points.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (a) averages over conjugacy classes of $S_5$, so the reader needs the definition of conjugate elements and their classes.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) averages the numbers of points fixed by each permutation over the conjugacy classes.
+- atom: grp.actions.orbit-counting
+  capability: read
+  reason: Part (a) asks for an orbit count obtained by averaging fixed points, which is the rule supplied by orbit counting.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (b) asks for the number of orbits on ordered pairs of two-element subsets.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (a) asks the reader to show that the action is transitive, meaning that it has one orbit.

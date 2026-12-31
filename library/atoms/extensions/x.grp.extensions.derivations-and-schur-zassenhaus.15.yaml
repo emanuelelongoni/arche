@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The claim concerns a complement of $A$ first in $H$ and then in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The coprimality hypothesis uses $[G : H]$ and the note uses $[G : A]$, so the index notation is required.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: '$A$ is assumed to be an abelian normal subgroup throughout the statement.'

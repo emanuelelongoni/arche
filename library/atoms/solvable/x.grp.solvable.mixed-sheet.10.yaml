@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The fragments argue about solvability of $G$, so that defining notion is required.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The fragments mention Sylow $3$-subgroups and Sylow $2$-subgroups.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Lines (c) and (d) apply the divisibility and congruence rules for $n_3$ and $n_2$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line (f) assumes that $G$ is simple, so the meaning of simple must be known.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: Lines (f) and (h) use injectivity and the kernel $K=\ker\varphi$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Line (h) uses that an injection into $S_4$ would force $108$ to divide $24$.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: Lines (a) and (g) conclude solvability from a solvable kernel and quotient.
+- atom: grp.solvable.p-groups-solvable
+  capability: read
+  reason: Lines (a) and (g) use that a $3$-group is solvable.

@@ -32,6 +32,34 @@ references:
 - grp.solvable.order-below-60-solvable
 - grp.solvable.sn-not-solvable
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In part (a), a subgroup $H$ of index $2$ is normal, which lets the quotient $G/H$ be formed.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients of order $2$ and $3$ occurring in parts (a) and (e) are cyclic, hence abelian.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Parts (a), (c) and (e) conclude solvability of $G$ from a solvable normal subgroup and a solvable quotient.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: Part (b) uses that $S_5$ is not solvable, and part (d) uses the same fact for $A_5$.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: It makes $S_4$ and the proper subgroups of $A_5$ solvable once their orders are known.
+- atom: grp.permutations.subgroups-of-a5
+  capability: apply
+  reason: The possible orders of proper subgroups of $A_5$ are what allow part (d) to apply the small-order theorem to them.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Part (c) needs $Z(G)$ to be abelian and normal before the extension theorem can be used.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: Part (e) uses the determinant map from $GL_2(\mathbb{F}_3)$ onto $\mathbb{F}_3^\times$ with kernel $SL_2(\mathbb{F}_3)$.
+- atom: grp.solvable.eg-sl2-f3-from-q8-and-c3
+  capability: apply
+  reason: It supplies the normal subgroup $Q$ of order $8$ and the quotient of order $3$ used to see that $SL_2(\mathbb{F}_3)$ is solvable.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] in (a), (c) and (e).'

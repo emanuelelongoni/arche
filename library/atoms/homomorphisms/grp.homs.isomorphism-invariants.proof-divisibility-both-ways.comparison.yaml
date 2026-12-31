@@ -17,3 +17,13 @@ source_proof_group:
 - grp.homs.isomorphism-invariants.proof-transport-each-property
 - grp.homs.isomorphism-invariants.proof-divisibility-both-ways
 references: []
+requires:
+- atom: grp.homs.isomorphism-invariants.proof-transport-each-property
+  capability: read
+  reason: The comparison calls this the equation-carrying proof, which uses injectivity directly and shows that the two sets of exponents are equal.
+- atom: grp.homs.isomorphism-invariants.proof-divisibility-both-ways
+  capability: read
+  reason: The comparison calls this the order-division proof, which uses the homomorphism in the other direction and the divisibility of orders.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison distinguishes the proofs by how they compare the order of $f(a)$ with the order of $a$.

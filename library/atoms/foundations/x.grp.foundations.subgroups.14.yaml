@@ -18,3 +18,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question starts with a proper subgroup $H$ and later considers another subgroup $K$ containing $G\setminus H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (d) asks about right cosets of $H$ and distinguishes exactly two from at least three.

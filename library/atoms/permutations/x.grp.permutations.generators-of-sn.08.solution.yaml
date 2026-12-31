@@ -30,6 +30,22 @@ references:
 - grp.permutations.transposition-graph
 - grp.permutations.transposition-graph.proof-conjugate-along-a-path
 - tech.check-on-generators
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The first item obtains the second adjacent transposition by relabelling the first one.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The answers for the sets of transpositions depend on whether their graph is connected or has two components.
+- atom: grp.permutations.transposition-and-n-cycle
+  capability: apply
+  reason: The second item uses the criterion for a transposition together with a $5$-cycle.
+- atom: grp.permutations.eg-generators-square
+  capability: apply
+  reason: The third item uses that both generators preserve the edges of the square, so the generated group has order at most $8$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The third item needs the size of $S_4$ to see that a subgroup of order at most $8$ cannot be the whole group.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]] in (c), where it is enough that both generators preserve the square.'

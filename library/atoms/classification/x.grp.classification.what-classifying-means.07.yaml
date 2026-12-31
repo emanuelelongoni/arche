@@ -17,3 +17,16 @@ task:
   form: prove
 references:
 - grp.classification.standard-invariants
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The first group is the additive group $ℚ$, and the second is built from it.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $ℚ×ℚ$ is the direct product in which pairs are added coordinatewise.
+- atom: grp.classification.standard-invariants
+  capability: state
+  reason: Part (a) asks that the two groups agree on each of the five invariants stated in this theorem.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks to show that $ℚ$ and $ℚ×ℚ$ are not isomorphic.

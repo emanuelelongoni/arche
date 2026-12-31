@@ -21,6 +21,19 @@ references:
 - grp.solvable.commutator-identities
 - tech.compute-with-central-commutators
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product rule for commutators gives $[g g', h] = \big(g\, [g', h]\, g^{-1}\big)\, [g, h]$, which is the expansion presented in line C.
+- atom: grp.extensions.commutator-pairing
+  capability: apply
+  reason: The definition of $c$ through $\iota(c(x x', y)) = [g g', h]$ is what lets line E combine the simplified commutators.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The element $[g', h]$ lies in $\iota(A)$, which is central, so conjugating it by $g$ leaves it unchanged as line D states.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Injectivity of $\iota$ is used in line E to pass from equality after applying $\iota$ to equality in $A$.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]], [[tech.compute-with-central-commutators]].'

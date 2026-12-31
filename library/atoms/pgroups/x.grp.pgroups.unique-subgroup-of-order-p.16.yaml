@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks to prove that the multiplicative group $G$ is cyclic, so the definition of a cyclic group is needed.
+- atom: grp.linear.quaternions
+  capability: read
+  reason: Part (b) works with the quaternions and the element $\zeta=(1+i)/\sqrt 2$ in the group of unit quaternions.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The notation $Q_{16}=\langle\zeta,j\rangle$ names the generalised quaternion group of order $16$.
+- atom: ring.poly.root-bound
+  capability: read
+  reason: Part (a) allows only the fact that a polynomial of degree $d$ over a field has at most $d$ roots, which is this bound.

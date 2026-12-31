@@ -18,3 +18,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The subgroups in (a) and (b) lie in $U_3(\mathbb F_q)$ and $U_4(\mathbb F_q)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question asks for the largest order of an abelian subgroup.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: It asks for the largest order of a subgroup and for abelian subgroups of order $q^4$.

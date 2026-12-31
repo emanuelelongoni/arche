@@ -18,3 +18,16 @@ task:
   form: explore
 references:
 - grp.zoo.dicn
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The presentation of $\mathrm{Dic}_n$ and the known order $4n$ with normal forms are the definition and data of the dicyclic group.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (a) asks for the number of involutions, so the meaning of an involution is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for a cyclic normal subgroup $N$, so normality must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks for cyclic subgroups $N$ and $C$, so the notion of a cyclic group is required.

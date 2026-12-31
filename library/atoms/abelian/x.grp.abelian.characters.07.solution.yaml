@@ -23,6 +23,19 @@ references:
 - grp.abelian.cyclic-of-maximal-order-is-direct-factor.proof-extend-the-identity
 - grp.abelian.homomorphisms-into-divisible-extend
 - tech.extend-a-homomorphism-one-element-at-a-time
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Step (4) treats $x^{j-j'}$ as $e$, whereas the equation only gives $x^{j-j'}$ in $H$ and the order $n$ need not divide $j-j'$.
+- atom: grp.abelian.character-extension.proof-one-element-at-a-time
+  capability: apply
+  reason: The repair uses the computation in that proof after choosing $w$ with $w^m=\psi(x^m)$ to show $\chi$ is well defined.
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: For $C_4$ it leaves $w=\pm i$ as the two possible values at the generator that restrict to $\psi(x^2)=-1$.
+- atom: grp.abelian.eg-characters-of-c4
+  capability: apply
+  reason: The two characters obtained in the instance are the ones named $\chi_1$ and $\chi_3$ in the list of characters of $C_4$.
 annotations:
   technique_note:
   - '[[tech.extend-a-homomorphism-one-element-at-a-time]].'

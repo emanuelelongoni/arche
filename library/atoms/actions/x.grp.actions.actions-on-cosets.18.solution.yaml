@@ -47,6 +47,31 @@ references:
 - grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
 - tech.interpret-the-fixed-points
 - tech.tabulate-and-guess
+requires:
+- atom: grp.actions.maps-between-coset-spaces
+  capability: apply
+  reason: The fixed point counts in (a) and the nonzero pattern in (b) use the criterion on cosets $aK$ with $a^{-1}La$ inside $K$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The table uses the orders, elements, and subgroup behaviour of the six-element group $S_3$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The first row counts cosets, and the diagonal entries are indices such as $[N_{S_3}(K):K]$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The diagonal entry is the number of cosets of $K$ in its normaliser $N_{S_3}(K)$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate $a^{-1}Ka$ has the same order as $K$, so the inclusion $a^{-1}Ka$ in $K$ becomes equality.
+- atom: grp.actions.decomposition-into-orbits
+  capability: apply
+  reason: Parts (c) and (d) write an action as a disjoint union of copies of the four coset spaces of $S_3$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The weighted sums come from the definition of the sets $X^L$ of points fixed by every element of $L$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Fixed points on disjoint pieces are added, and the table entries are used as weights in the total counts.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.interpret-the-fixed-points]].'

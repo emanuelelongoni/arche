@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks to count homomorphisms from $S_3$ to $C_6$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The source group $S_3$ is the symmetric group on three letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target $C_6$ is the cyclic group of order $6$.

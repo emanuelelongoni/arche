@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question asks which permutations commute with the transpositions $(1\,2)$ and $(2\,3)$ in $S_n$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The question imposes on $\tau$ the condition of commuting with the given permutations, so the definition of commuting elements is needed.

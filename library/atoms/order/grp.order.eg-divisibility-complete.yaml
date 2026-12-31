@@ -28,3 +28,19 @@ references:
 - grp.order.complete-lattice
 - grp.order.eg-number-orders
 - grp.order.finite-lattice-is-complete
+requires:
+- atom: grp.order.eg-number-orders
+  capability: apply
+  reason: This example supplies the infimum $\gcd$ and supremum $\operatorname{lcm}$ in $(\mathbb{N},\mid)$, and that $0$ is its greatest element.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The identification of $\langle S\rangle$ as the smallest subgroup containing $S$ turns $S\subseteq c\mathbb{Z}$ into $\langle S\rangle\subseteq c\mathbb{Z}$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It says that the subgroup $\langle S\rangle$ of $\mathbb{Z}$ is $d\mathbb{Z}$ for exactly one $d\in\mathbb{N}$, the value later shown to be $\bigwedge S$.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Statement 1 completes $(\mathbb{N},\mid)$ and gives $\bigvee S=\bigwedge U(S)$ as the infimum of the common multiples.
+- atom: grp.order.finite-lattice-is-complete
+  capability: apply
+  reason: Statement 1 in its form for suprema lets the join of a non-empty finite set be built two elements at a time from the joins $s_i\vee s_j$.

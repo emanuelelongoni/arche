@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: '$\Pi = \mathbb{Z}^{\mathbb{N}}$ is the direct product of all integer copies, written as sequences.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The map $f : \Pi \to \mathbb{Z}$ in part (a) is a homomorphism.'
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: Part (b) asks whether $\Pi$ has a basis, that is, whether it is free abelian.
+- atom: grp.abelian.baer-specker
+  capability: read
+  reason: The permission that $\Pi$ is not countable is part 1 of the Baer-Specker theorem.

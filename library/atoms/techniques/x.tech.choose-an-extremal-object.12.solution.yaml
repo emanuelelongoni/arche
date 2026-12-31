@@ -27,6 +27,28 @@ references:
 - grp.zoo.cn-generators
 - tech.choose-an-extremal-object.false-largest-order-is-exponent
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: For each divisor $d$ the argument counts elements of order $d$ and observes that $\langle g\rangle$ has $d$ elements, so the definition of the order of an element is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Every element order divides $|G|$, so the numbers $\psi(d)$ are indexed by the divisors of $|G|$ and sum to $|G|$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The cyclic subgroup $\langle g\rangle$ of order $d$ is a copy of $\mathbb{Z}/d$, so the count in $\mathbb{Z}/d$ applies.
+- atom: grp.zoo.cn-generators
+  capability: apply
+  reason: It gives that $\langle g\rangle$ has exactly $\varphi(d)$ elements of order $d$, so $\psi(d)$ is either $0$ or $\varphi(d)$.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The symbol $\varphi(d)$ denotes the number of residues coprime to $d$, and its value is used in the inequalities and in $\varphi(|G|)\ge 1$.
+- atom: grp.foundations.totient-sum
+  capability: apply
+  reason: The identity $\sum_{d\mid |G|}\varphi(d)=|G|$ turns $\psi(d)\le\varphi(d)$ into the equality squeeze.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The proof ends by showing that $G$ is cyclic, which this definition identifies as $G=\langle g\rangle$ for one element $g$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

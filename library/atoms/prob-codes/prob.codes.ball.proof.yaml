@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: A word with $i$ ones has $\binom ni$ alternatives, giving the summand $\binom ni\lambda^i(1-\lambda)^{n-i}$.
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof assigns weights to the words so that their total probability is $1$, with a word carrying $\lambda^i(1-\lambda)^{n-i}$.
+- atom: prob.independence.definition
+  capability: apply
+  reason: Choosing each place to be $1$ with probability $\lambda$ independently makes the probability of a word with $i$ ones equal to $\lambda^i(1-\lambda)^{n-i}$.
 proves: prob.codes.ball
 parts:
 - id: idea

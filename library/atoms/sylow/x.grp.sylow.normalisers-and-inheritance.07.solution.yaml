@@ -17,6 +17,13 @@ references:
 - grp.pgroups.normalisers-grow
 - grp.sylow.normaliser-self-normalising
 - x.grp.sylow.normalisers-and-inheritance.16
+requires:
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The criterion says that $M=N_G(P)$ is normal in $G$ exactly when $N_G(M)=G$, and that $P$ is normal in $G$ exactly when every element of $G$ normalises $P$.
+- atom: grp.sylow.normaliser-self-normalising
+  capability: apply
+  reason: For the Sylow subgroup $P$ with $M=N_G(P)$, it states $N_G(M)=M$, so $N_G(M)=G$ forces $M=G$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the normaliser theorem once and compares two descriptions

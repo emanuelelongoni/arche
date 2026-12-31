@@ -29,6 +29,25 @@ references:
 - grp.free.trefoil-two-presentations
 - tech.change-the-presentation
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.pair-braid-relation-and-cyclic-group-of-order-six
+  capability: apply
+  reason: Case 1 gives $x = b^{-1}a$ and $y = a^{-1}b^2$, so $a$ and $b$ generate $B$.
+- atom: grp.free.trefoil-two-presentations
+  capability: apply
+  reason: Statement 2 gives the homomorphism $p \colon B \to \mathbb{Z}$ with $p(\bar x) = p(\bar y) = 1$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The homomorphism satisfies $p(z) = 6$ and therefore $p(z^k) = 6k$ for every integer $k$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Since $z$ is a power of $a$ and a power of $b$, it commutes with each of them.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The elements commuting with $z$ form a subgroup of $B$ containing $a$ and $b$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Because $a$ and $b$ generate $B$, a subgroup containing both is all of $B$.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]] (the generators $a$, $b$ make the centrality visible); [[tech.detect-in-a-concrete-model]]

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) asks whether two ordered triples lie in the same orbit under $PSL_2(\mathbb{F}_5)$ or $PSL_2(\mathbb{F}_7)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The question concerns the groups $PSL_2(\mathbb{F}_q)$ and matrices of determinant $1$ that represent their elements.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The ordered triples are points of $P^1(\mathbb{F}_q)$, and $PSL_2(\mathbb{F}_q)$ acts on them through its action on the projective line.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The requested explicit matrix must be checked to have determinant $1$.

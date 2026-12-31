@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.eg-real-and-complex-units
+  capability: read
+  reason: The problem is about a subgroup of the multiplicative group $\mathbb{C}^\times$ of non-zero complex numbers, whose construction must be available.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The target $\mu_n$ is the group of $n$-th roots of unity, which this entry defines and orders.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The group $V_4$ appearing in the deduction is identified in the classification of groups of order $4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The deduction asks for a subgroup isomorphic to $V_4$, so the isomorphism notion is needed.

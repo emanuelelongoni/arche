@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The problem starts with a simple group $G$, so the reader needs the definition of a simple group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The phrase that an element other than the identity commutes with every element describes a non-trivial centre, so the reader needs the definition of the centre.

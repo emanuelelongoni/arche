@@ -16,6 +16,16 @@ references:
 - grp.actions.eg-centre-of-a-p-group
 - grp.actions.false-every-group-has-non-trivial-centre
 - grp.actions.fixed-point-congruence
+requires:
+- atom: grp.zoo.s3-classes-and-trivial-centre
+  capability: apply
+  reason: It gives the classes of $S_3$, including the class of three transpositions of size $3$, and gives $Z(S_3)=\lbrace e\rbrace$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The actual equation is $6=1+2+3$, so the step claiming all non-central class sizes are even fails.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: 'It justifies step (2): every class size divides $|S_3|=6$.'
 annotations:
   technique_note:
   - None from the registry. The flaw is found by computing one class.

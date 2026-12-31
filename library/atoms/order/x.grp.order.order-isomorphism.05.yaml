@@ -21,3 +21,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The argument is set in a poset $P$ and uses the order relation to form the set $R$ of pairs $x \le y$ in $P \times P$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The claim to inspect begins with an order-preserving map and concludes that it is an automorphism.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The conclusion that $f$ is an automorphism is the statement that it is an order isomorphism of $P$ onto itself.

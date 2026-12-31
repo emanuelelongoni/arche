@@ -12,6 +12,22 @@ source:
   last: 450
 refutes: grp.linear.false-two-transvections-generate-sl2
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The witness works with $SL_2(𝔽_4)$ and with the determinant-one matrices over the subfield $𝔽_2$ as a subgroup.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It uses the quoted orders $6$ and $60$ for $SL_2(𝔽_2)$ and $SL_2(𝔽_4)$.
+- atom: fld.power.one-field
+  capability: read
+  reason: The counterexample chooses a field of four elements, whose existence is supplied here.
+- atom: fld.finite.prime-base
+  capability: read
+  reason: The text needs $𝔽_2$ to be the two-element subfield of $𝔽_4$ containing all entries of the two generators.
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: The two generators are elementary transvections, which explains what the matrices with entries $0$ and $1$ are.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B14.lean
   declaration: Arche.Lessons.Sol.L4.B14.two_transvections_do_not_generate

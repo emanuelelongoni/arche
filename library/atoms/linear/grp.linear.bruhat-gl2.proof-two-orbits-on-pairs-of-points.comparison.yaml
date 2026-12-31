@@ -22,3 +22,10 @@ references:
 - grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points
 - grp.linear.bruhat.proof-relative-position-of-two-flags
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+requires:
+- atom: grp.linear.bruhat-gl2.proof-solve-for-the-factors
+  capability: read
+  reason: The computation with four unknowns is the algebraic proof that gives the factors by formula.
+- atom: grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points
+  capability: read
+  reason: The geometric proof reads $\gamma\ne0$ as moving $\langle e_1\rangle$ and reads $x=\alpha/\gamma$ as the image point.

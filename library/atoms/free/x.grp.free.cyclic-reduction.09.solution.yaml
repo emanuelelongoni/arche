@@ -16,6 +16,13 @@ references:
 - grp.free.conjugacy-in-free-groups
 - grp.free.conjugacy-in-free-groups.proof-peel-the-conjugator
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: The answer identifies the rotation $c'$ and compares the rotations of a cyclically reduced word when explaining why step (5) fails.
+- atom: grp.free.reduced-words-form-a-group
+  capability: apply
+  reason: To see that the claim is false it uses that the distinct reduced words $ab$ and $ba$ are different elements of $F$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what has been proved; step (5) assumes the conclusion.

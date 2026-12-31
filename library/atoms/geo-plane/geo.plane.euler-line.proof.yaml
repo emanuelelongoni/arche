@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: The proof verifies the common points of the medians and altitudes and uses the circumcircle, centroid and orthocentre of a triangle.
+- atom: geo.affine.average
+  capability: apply
+  reason: The midpoints $\frac{b+c}{2}$ and the centroid $\frac{a+b+c}{3}$ are affine averages of the vertices.
+- atom: geo.affine.flat
+  capability: read
+  reason: The argument checks that $g$ lies on each median and $h$ on each altitude, where two lines of different directions meet in only one point.
+- atom: geo.motions.space
+  capability: apply
+  reason: The lengths and perpendicularity are computed with vectors and scalar products, as in $\langle b+c,b-c\rangle=|b|^2-|c|^2=0$.
 proves: geo.plane.euler-line
 parts:
 - id: idea

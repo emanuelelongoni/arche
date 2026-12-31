@@ -21,6 +21,16 @@ references:
 - grp.sylow.sylow-count-factorial
 - tech.act-on-cosets
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: read
+  reason: It justifies that the kernel found in B lies inside $S$ and is not $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line C uses simplicity to make $\varphi$ injective.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line D applies Lagrange's theorem to the image, which is isomorphic to $G$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.list-the-possible-kernels]].'

@@ -26,3 +26,25 @@ references:
 - grp.foundations.order-of-commuting-product
 - tech.compute-order-as-lcm
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.order-in-product.proof-kill-both-coordinates
+  capability: read
+  reason: The comparison begins with the power proof that takes powers of a pair entry by entry, so the reader must know what that proof does.
+- atom: grp.products.order-in-product.proof-intersect-the-kernels
+  capability: read
+  reason: The comparison sets the kernel proof beside the power proof and discusses its use of a homomorphism into the product and of its kernel.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both proofs rest on the fact stated at the start that powers of a pair are taken entry by entry, which is the product operation on $G \times H$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The power proof works with single exponents and the definition of the order, so the term order of an element must be known.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel proof packages exponents as a homomorphism into the product and reads the order off its kernel, so homomorphism and kernel must be understood.
+- atom: tech.map-into-a-product-by-components
+  capability: recognise
+  reason: The comparison identifies the kernel proof's move as the technique that a kernel into a product is the intersection of the component kernels.
+- atom: grp.foundations.lattice-of-z-gcd-and-lcm
+  capability: read
+  reason: The kernel proof is said to show where the least common multiple comes from through $m\mathbb{Z} \cap n\mathbb{Z} = \operatorname{lcm}(m, n)\mathbb{Z}$, so that identity is used.

@@ -19,3 +19,13 @@ source:
 references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.dihedral-as-semidirect
+requires:
+- atom: grp.products.dihedral-as-semidirect
+  capability: apply
+  reason: The opening sentence quotes part 4 for the order of $r^i$ and for the order $2$ of every $r^i s$ in $D_n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The tables count the elements of $D_4$, $D_5$ and $D_6$ of each order.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The general statement that a cyclic group of even order has exactly one element of order $2$ is used for the half turn.

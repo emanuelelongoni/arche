@@ -18,3 +18,10 @@ refutes: grp.extensions.false-maschke-for-infinite-groups
 references:
 - grp.extensions.irreducibles-of-abelian-groups
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The witness is a representation $\rho$ of $\mathbb{Z}$ on $\mathbb{C}^2$, and the argument speaks of an invariant line and of an invariant complement.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The proof that $\mathbb{C}e_1$ is the only invariant line uses that an invariant line is spanned by an eigenvector of $\rho(1)$.

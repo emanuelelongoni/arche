@@ -19,3 +19,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both $C_4=\langle c\rangle$ and the requirement that $c^k\mapsto J^k$ be well defined use the notion of a cyclic group.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $J^k$ act on $F^2$ and must be invertible, so $GL_2(F)$ and matrix products are needed.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The question asks when the map is a representation with invariant lines and when it is irreducible.

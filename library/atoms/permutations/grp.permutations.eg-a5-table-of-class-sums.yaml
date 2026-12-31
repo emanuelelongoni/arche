@@ -29,3 +29,13 @@ source:
   last: 371
 references:
 - grp.permutations.classes-of-a5
+requires:
+- atom: grp.permutations.classes-of-a5
+  capability: read
+  reason: The table uses the class sizes $15$, $20$, $12$ and $12$ of $A_5$ and the two classes of five-cycles.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Organising the possible normal subgroups as choices of classes to add to the identity uses that a normal subgroup is a union of conjugacy classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The column asking whether each total divides $60$ uses that a subgroup order divides the order of $A_5$.

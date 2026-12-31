@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.extensions.count-classes-on-a-middle-group
 - grp.extensions.twisted-classes
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: Reading $D_4/Z$ as a central extension is what makes the cosets of $Z$ lifts over $\mathbb{F}_2^2$ whose squares give $q$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The cosets of $Z=\{e,r^2\}$ are the four sets whose squares are used to read off the values of $q$.
+- atom: grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+  capability: apply
+  reason: The formula $\gamma = q(e_1 + e_2) - q(e_1) - q(e_2) = 1$ selects the three forms with one value $1$ and separates them from the form of $Q_8$.
+- atom: grp.extensions.central-extensions-of-c2-by-v4
+  capability: apply
+  reason: The list of forms for $C_2$ by $V_4$ identifies the other two forms belonging to $D_4$ and shows that neither form of $Q_8$ occurs there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The relations $i^2 = j^2 = k^2 = -1$ and that every element outside the centre of $Q_8$ has order $4$ force $q$ to be $1$ at all three non-zero points.
 annotations:
   technique_note:
   - None from the registry. Each part reads the values of $q$ off the orders of elements.

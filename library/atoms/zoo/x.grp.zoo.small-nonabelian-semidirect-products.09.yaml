@@ -22,3 +22,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The lines work with elements such as $U(a,b,c)$ and with the product rule of $H_p$, both defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The task is to prove that the centre of $H_p$ is $\lbrace U(0,0,z):z\in\mathbb{F}_p\rbrace$, so the notion of central element and centre defined there is required.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line G speaks of the quotient of $H_p$ by its centre, whose construction as a coset group is given there.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line G also says that this quotient is cyclic, so the meaning of a cyclic group given there is needed to assess the line.

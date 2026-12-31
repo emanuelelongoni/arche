@@ -26,6 +26,34 @@ references:
 - grp.solvable.supersolvable-maximal-subgroups-prime-index
 - grp.zoo.eg-a4-as-psl2-f3
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+  capability: apply
+  reason: It shows that $SL_2(\mathbb{F}_3)$ has no subgroup of order $12$, which leaves only the listed proper orders for subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange restricts subgroup orders and rules out intermediate multiples of $8$ and of $6$, and restricts a core to an order dividing $6$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The data sheet supplies that $Q$ is the only subgroup of order $8$, that $-I$ is the only involution, and the counts of elements of order $6$ in $SL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The absence of subgroups strictly between order $8$ and $24$ or strictly between $6$ and $24$ is checked against the definition of a maximal subgroup.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: Sylow's theorems provide the four conjugate Sylow $3$-subgroups and place the subgroups of orders $2$ and $4$ inside the unique Sylow $2$-subgroup $Q$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: A central element $-I$ of order $2$ and an element of order $3$ generate a cyclic subgroup of order $6$, as commuting elements of coprime orders do.
+- atom: grp.zoo.eg-a4-as-psl2-f3
+  capability: apply
+  reason: It identifies the quotient by $\lbrace \pm I \rbrace$ with $A_4$ and hence its minimal normal subgroup $Q/\lbrace \pm I \rbrace$ of order $4$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $SL_2(\mathbb{F}_3)/Q$ of order $3$ is $C_3$, and a minimal normal subgroup of $C_3$ is itself of order $3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $SL_2(\mathbb{F}_3)/Q$ and $SL_2(\mathbb{F}_3)/\lbrace \pm I \rbrace$ are the quotient groups whose minimal normal subgroups are found.
 annotations:
   technique_note:
   - '[[tech.list-the-possible-kernels]] for the cores.'

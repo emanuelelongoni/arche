@@ -14,6 +14,10 @@ refutes: grp.foundations.false-same-order-same-power
 references:
 - grp.foundations.powers-of-a-power
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The counterexample is the residue $1$ modulo $5$ under addition, where $1$ and $2$ have order $5$ and $-1 \equiv 4$, so the additive group of residues is needed.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B08.lean
   declaration: Arche.Lessons.Sol.L1.B08.sameOrderSamePower

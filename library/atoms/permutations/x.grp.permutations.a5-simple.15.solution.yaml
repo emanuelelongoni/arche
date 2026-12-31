@@ -31,6 +31,28 @@ references:
 - grp.permutations.normal-subgroups-of-sn.proof-intersect-with-an
 - grp.permutations.subgroup-half-even
 - tech.intersect-two-normal-subgroups
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives that $A_5$ is normal in $S_5$ with index $2$, so $A_5$ is one of the three subgroups whose normality is asserted.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The verification that $M$ is normal in $A_5$ and the later step with the conjugate $g z g^{-1}$ both use the defining condition for a normal subgroup.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The simplicity of $A_5$ forces the normal subgroup $M$ to be either $A_5$ or the trivial subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The step placing $z$ in the centre of $S_5$ uses the definition of the centre as the elements commuting with everything.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes $|N|$ a multiple of $60$ dividing $120$ in the case where $A_5$ lies between the trivial subgroup and $N$.
+- atom: grp.permutations.subgroup-half-even
+  capability: apply
+  reason: It splits the case $M$ trivial into $N$ inside $A_5$ or exactly half of the elements of $N$ even, which gives $|N| = 2 |M| = 2$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The fact that the centre of $S_5$ is the trivial subgroup rules out the nontrivial element $z$ arising in the second case.
 annotations:
   technique_note:
   - '[[tech.intersect-two-normal-subgroups]].'

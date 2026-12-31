@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: state
+  reason: Step (3) invokes the exact Hall–Witt identity and draws a consequence from it.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The expressions $[H, K, L]$, $[K, L, H]$ and $[L, H, K]$ are iterated commutators of subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step (6) uses that the elements $[c, k]$ generate the subgroup $[L, H, K]$.

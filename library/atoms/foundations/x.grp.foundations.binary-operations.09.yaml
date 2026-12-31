@@ -25,3 +25,7 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The claimed proof is set in a semigroup, and the induction compares every bracketed product with $L(a_1, \dots, a_n)$ using its associative operation.

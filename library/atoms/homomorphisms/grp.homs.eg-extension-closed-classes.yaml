@@ -24,3 +24,19 @@ references:
 - grp.solvable.products-of-solvable-groups
 - grp.sylow.p-core
 - grp.sylow.product-with-normal-p-subgroup
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The identity $|A| = |K| \cdot |A/K|$ for finite $A$ is Lagrange's theorem applied to $K\trianglelefteq A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The classes $A/K$ used in the criterion form a group only because the quotient by a normal subgroup is defined.
+- atom: grp.extensions.extension
+  capability: read
+  reason: The classes discussed are classes closed under extensions, so the notion of an extension of groups is required.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The bullet on finite $p$-groups uses the definition of a $p$-group and that a finite $p$-group has order a power of $p$.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: The bullet on solvable groups cites the theorem that solvable groups are closed under subgroups, quotients and extensions.

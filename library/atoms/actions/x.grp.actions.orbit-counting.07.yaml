@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The average is taken over the numbers $|\mathrm{Fix}(g)|$, so the notion of the points fixed by $g$ is needed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: For each case the problem names a point and asks for the orbits of its stabiliser, whose definition as the elements fixing that point is required.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The required lists are the orbits of the stabiliser, so the notion of the orbit of a point under an action is used.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Case (b) uses the group $A_4$ on the four points, so the reader needs the definition of the alternating group.

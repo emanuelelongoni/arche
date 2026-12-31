@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The generators $r,a$ and the element $z$ are specified by their orders, and element orders distinguish the two families.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) constructs an automorphism $\alpha$ and compares it with every automorphism of $G$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The condition in part (a) is that the cyclic subgroup $C$ is characteristic in $G$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: Part (b) speaks of the holomorph of $G$ inside $\operatorname{Sym}(G)$.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part (b) asks for regular normal subgroups of the holomorph.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asserts and compares isomorphisms between the two holomorphs and non-isomorphism of the original groups.

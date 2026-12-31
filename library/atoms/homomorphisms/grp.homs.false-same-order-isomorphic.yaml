@@ -12,6 +12,10 @@ source:
   last: 393
 references:
 - grp.cosets.prime-order-cyclic
+requires:
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion asks whether two groups with the same number of elements are isomorphic, so the definition of an isomorphism of groups is directly in use.
 relations:
 - relation: equivalent-to
   target: grp.foundations.false-same-order-isomorphic

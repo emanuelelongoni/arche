@@ -9,6 +9,13 @@ source:
   first: 187
   last: 197
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The theorem is about a conjugate $gHg^{-1}$ contained in $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: One hypothesis is that $H$ has finite index in $G$.
 relations:
 - relation: specialises
   target: grp.order.conjugates-form-antichain

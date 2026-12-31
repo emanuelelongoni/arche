@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis speaks of the Sylow $2$-subgroups, so that notion is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The Sylow $2$-subgroups are assumed cyclic, so the definition of a cyclic group is needed.
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The requested subgroup has index $2$, so that phrase must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The requested subgroup must be normal, so normality is part of the statement.

@@ -16,3 +16,22 @@ source_proof_group:
 - grp.order.canonical-factorisation.proof-quotient-by-the-kernel
 - grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
 references: []
+requires:
+- atom: grp.order.canonical-factorisation.proof-quotient-by-the-kernel
+  capability: reconstruct
+  reason: It is the kernel-relation proof that applies the theorem on maps on classes.
+- atom: grp.order.canonical-factorisation.proof-send-each-value-to-its-fibre
+  capability: reconstruct
+  reason: It is the inverse-first proof acting on the image rather than on the quotient.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The first proof forms the quotient by the relation of having the same value.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: The kernel relation is contained in another relation in the generalisation described.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The first proof is an application of the theorem on maps on classes.
+- atom: grp.order.map-between-quotients
+  capability: apply
+  reason: The generalisation to any relation contained in the kernel is a statement about maps between quotients.

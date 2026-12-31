@@ -28,6 +28,31 @@ references:
 - grp.nilpotent.lower-factors-from-generators
 - grp.nilpotent.nilpotent-group
 - tech.check-on-generators
+requires:
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: The maps $\beta_i$ are homomorphisms in each variable whose images generate $\gamma_{i+1}/\gamma_{i+2}$.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The recurrence for the lower series turns $\gamma_i=\gamma_{i+1}$ into $\gamma_{i+1}=\gamma_{i+2}$.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: If $xG'$ generates $G/G'$, every element of that quotient is a power of $xG'$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The proof works throughout with the cosets modulo $G'$ and with the case $G'=1$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Nilpotence gives $\gamma_{c+1}=1$ for some $c$, which forces $G'=1$ together with part (b).
+- atom: grp.nilpotent.eg-s3-a4-s4-three-ways
+  capability: apply
+  reason: For the example $S_3$ it records the derived subgroup and non-abelian nature needed to see that $G/G'=S_3/A_3$ is cyclic of order $2$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the order $2$ of $S_3/A_3$ from the orders of $S_3$ and $A_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms $G/G'$ and, in the example, $S_3/A_3$ as quotient groups.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]]: the factor is controlled by the values of a map that is multiplicative

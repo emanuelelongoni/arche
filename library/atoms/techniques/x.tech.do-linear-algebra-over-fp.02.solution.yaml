@@ -22,6 +22,16 @@ references:
 - grp.foundations.group
 - tech.do-linear-algebra-over-fp.false-exponent-p-is-enough
 - tech.evaluate-a-product-two-ways
+requires:
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: From $a^2=e$ and $b^2=e$ it follows that $a=a^{-1}$ and $b=b^{-1}$, because an inverse is unique.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It gives $(ab)^{-1}=b^{-1}a^{-1}$, so the inverse forced by $(ab)^2=e$ also equals $ba$.
+- atom: grp.foundations.abelian-group
+  capability: recognise
+  reason: Having shown $ab=ba$ for all $a,b\in G$, the definition says that $G$ is abelian.
 annotations:
   technique_note:
   - '[[tech.evaluate-a-product-two-ways]]: the element $(ab)^{-1}$ is evaluated once by the hypothesis

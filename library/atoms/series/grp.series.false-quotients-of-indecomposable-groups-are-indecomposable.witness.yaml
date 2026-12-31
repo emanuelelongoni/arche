@@ -12,3 +12,13 @@ source:
   last: 637
 refutes: grp.series.false-quotients-of-indecomposable-groups-are-indecomposable
 references: []
+requires:
+- atom: grp.series.symmetric-quaternion-and-a4-indecomposable
+  capability: apply
+  reason: It gives that the quaternion group $Q_8$ is indecomposable.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The central quotient $Q_8/Z(Q_8)$ has order $4$ and every element squares to the identity, so it is a copy of $V_4$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The classification of groups of order $4$ shows that $V_4$ is a direct product of two nontrivial subgroups, so the quotient is decomposable.

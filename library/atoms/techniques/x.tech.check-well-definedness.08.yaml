@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $A$ in $PGL_2(F_5)=GL_2(F_5)/Z$ are invertible $2\times2$ matrices, so $GL_2(F_5)$ carries the group structure used in the quotient.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Both rules use $\det A$ for a matrix in $GL_2(F_5)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The notation $[A]$ denotes the coset of $Z$ in the quotient group $GL_2(F_5)/Z$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The second rule asks whether the stated map is a homomorphism onto $\lbrace 1,-1\rbrace$.

@@ -21,3 +21,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The problem starts with $C=C_G(H/K)$, whose meaning is given in the definition of the centraliser of a chief factor.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The object $H/K$ is a chief factor of $G$, so the chief-factor definition is part of the setting.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Line P uses that $H/K$ is a minimal normal subgroup of $G/K$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line Q speaks of $H/K$ as a simple group, so the definition of a simple group is needed to examine that line.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Line T asserts that the centre is a characteristic subgroup, whose definition is needed to understand the line.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Lines R and T refer to the centre of $H/K$ and of a group, so the definition of the centre is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines R and U work with the quotient groups $H/K$ and $HC/C$, so the construction of a quotient group is directly used.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: Line U states the isomorphism $HC/C\cong H/(H\cap C)$, which is an instance of the second isomorphism theorem.

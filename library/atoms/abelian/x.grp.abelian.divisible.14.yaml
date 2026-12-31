@@ -19,3 +19,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Every part asks for the number of homomorphisms between the displayed groups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The definition introduces $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}(2^\infty)$, the targets and sources in the five parts.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (d) uses the direct product $\mathbb{Z}/4 \times \mathbb{Z}/2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $\mathbb{Z}/12$, $\mathbb{Z}/8$ and the other cyclic quotients are formed as quotient groups.

@@ -28,6 +28,19 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.sym-depends-only-on-cardinality
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The counterexample $(1\,2\,3)(1\,2) = (1\,3)$ and its support $\lbrace 1, 3 \rbrace$ are computed from the cycle and support definitions.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The value $\sigma^2 = (1\,2)^2 (3\,4\,5)^2 = (3\,5\,4)$ and the equation $(1\,2)^2 = e$ use powers of permutations.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The equality $\sigma^2 = (1\,2)^2(3\,4\,5)^2$ is justified because disjoint cycles commute.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: Renaming by $\tau$ gives $\tau\sigma\tau^{-1}(\tau(x)) = \tau(\sigma(x))$ and compares the supports through the bijection $f = \tau$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], in part (e).'

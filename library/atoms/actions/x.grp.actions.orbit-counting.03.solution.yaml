@@ -22,6 +22,16 @@ references:
 - grp.actions.weighted-orbit-counting
 - tech.count-two-ways
 - x.grp.actions.orbit-stabiliser.07
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It proves that line C is false, because an orbit has $|G|/|G_x|$ points rather than $|G|$.
+- atom: grp.actions.fixed-points-constant-on-classes
+  capability: apply
+  reason: It explains why line H would need each class counted as often as it has elements, since all elements of a class fix equally many points.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The rejection of line H depends on replacing a sum over the group by one over class representatives only with the class sizes as weights.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]].'

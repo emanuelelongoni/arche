@@ -28,6 +28,31 @@ references:
 - grp.zoo.q8-classes-and-centre
 - grp.zoo.sl2-f3-data-sheet
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The proposed group is $Q_8 \times C_3$, and its componentwise multiplication gives $(x, y)^2 = (x^2, y^2)$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The factor $Q_8$ in the construction is the quaternion group, whose multiplication and non-abelian nature are used.
+- atom: grp.zoo.cn
+  capability: apply
+  reason: For the factor $C_3$, only the identity squares to $e$, as recorded in the cyclic group of order $3$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The assertion that only $\pm 1$ square to $e$ in $Q_8$ comes from the class and centre data for $Q_8$.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The centre $Z(Q_8) \times C_3$ of order $6$ is calculated with the rule for the centre of a direct product.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: The separation from $SL_2(\mathbb{F}_3)$ uses the fact that $SL_2(\mathbb{F}_3)$ has centre of order $2$.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: The conclusion that the two groups are not isomorphic rests on the centre order being preserved by every isomorphism.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The verification that $(-1, e)$ is the only element of order $2$ uses the definition of element order.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

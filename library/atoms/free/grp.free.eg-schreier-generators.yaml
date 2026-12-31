@@ -24,3 +24,13 @@ source:
   first: 412
   last: 429
 references: []
+requires:
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: It gives the Schreier generators and says they generate the subgroup, which is what the four values and the pair of translations are checked against.
+- atom: grp.free.schreier-lemma.proof-move-representatives-to-the-left
+  capability: apply
+  reason: That version of the proof explains the letters $L = T^{-1} = T$ and $W = \lbrace (1\,2), (1\,2\,3), (1\,3\,2) \rbrace$ and why the six $\delta(w, \ell)$ generate $A_3$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It tells that $A_3$ consists of the even permutations, so $(1\,2)$ is outside it and $(1\,2\,3)$ lies in it when the transversal is read.

@@ -18,3 +18,10 @@ source:
   last: 589
 references:
 - grp.products.generalised-dihedral
+requires:
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: The definition and theorem classify $\operatorname{Dih}(A)$ through $A[2]$ and identify the cases where inversion acts trivially, which gives the centre and the abelian cases listed for the five groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The explicit map is checked against the componentwise multiplication of $\operatorname{Dih}(C_4)\times C_2$ and of $C_4\times C_2$.

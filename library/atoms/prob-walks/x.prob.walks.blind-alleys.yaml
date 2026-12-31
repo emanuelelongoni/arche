@@ -17,6 +17,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The problem uses connected graphs, neighbours, walks and, in part (c), a tree, so the definitions of graph, walk and tree are needed.
+- atom: prob.walks.closed-streets
+  capability: read
+  reason: Parts (a) and (c) refer to the bound with the numbers $c_n$ that implies a certain return in the plane, so that criterion for a walk on a graph is needed.
+- atom: ana.series.sum
+  capability: read
+  reason: Part (b) asks that $\sum\frac1{c_n}$ be finite, so the definition of convergence of an infinite series is needed.
+- atom: comb.walks.shorten
+  capability: read
+  reason: The numbers $c_n$ use the distance from $a$, which is the least length of a walk from $a$.
 exercises:
 - atom: prob.walks.closed-streets
   capability: apply

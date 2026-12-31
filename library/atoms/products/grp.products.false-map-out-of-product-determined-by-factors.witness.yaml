@@ -13,3 +13,13 @@ source:
 refutes: grp.products.false-map-out-of-product-determined-by-factors
 references:
 - grp.cosets.quotient-group
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The group $P=\prod_{k\in\mathbb{N}}C_2$ and its coordinate subgroups are those of the infinite direct product.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The subgroup $W=\bigoplus_{k\in\mathbb{N}}C_2$ consists of the finite-support sequences, which is why $(1,1,1,\dots)\notin W$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map $q:P\to P/W$ is the quotient map, so $q$ is trivial exactly when its values lie in $W$.

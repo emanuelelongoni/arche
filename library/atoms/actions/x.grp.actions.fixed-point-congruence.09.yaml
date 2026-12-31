@@ -20,3 +20,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Step (1) proposes an action on left cosets, so the definition of an action is used to check that step.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The argument acts on the set of left cosets $gH$ of $H$ in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that $p$ divides $[G:H]$, and step (2) counts the cosets modulo $p$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion concerns whether $N_G(H)$ differs from $H$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Steps (4) and (5) involve the group $C_G(H)$ and its relation to $H$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Steps (2), (3) and (4) count the cosets fixed by $H$.
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Step (2) quotes the fixed-point congruence for the action of $H$ on the cosets.

@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes $N\trianglelefteq G$ and asks whether the subgroup $H$ satisfies $H\trianglelefteq G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis $HN=G$ uses the product of the subgroups $H$ and $N$ as a subset of $G$.

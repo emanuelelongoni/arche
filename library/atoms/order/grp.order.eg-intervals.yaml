@@ -16,3 +16,13 @@ source:
   last: 421
 references:
 - grp.homs.correspondence
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The notation $[2,12]$ and $[Z(D_4),D_4]$ is the interval between two elements in the poset.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The symbols $2\lessdot4\lessdot12$ and $2\lessdot6\lessdot12$ record covers in the divisor order.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies the interval $[Z(D_4),D_4]$ with the subgroups of $D_4/Z(D_4)$.

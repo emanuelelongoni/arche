@@ -25,6 +25,34 @@ references:
 - grp.extensions.schur-zassenhaus-abelian-kernel
 - grp.solvable.hall-existence
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The proof starts from $G = A \langle b \rangle$ with $A = G' = \langle a \rangle$ cyclic and $\gcd(m, n) = 1$, the structure theorem for Z-groups.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup $\langle a^{m/d_1} \rangle$ of order $d_1$, the subgroup $B_2$ of order $d_2$, and uniqueness of a subgroup of given order in the cyclic quotient all use the subgroup description for cyclic groups.
+- atom: grp.cosets.subgroup-of-normal-cyclic
+  capability: apply
+  reason: The statement that every subgroup of $A$ is normal in $G$ uses that subgroups of a cyclic normal subgroup are normal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The isomorphism $H/(H \cap A) \cong HA/A$ used to compute $|H \cap A|$ and $|HA/A|$ is the second isomorphism theorem.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Both the existence of the complement $K$ of $H \cap A$ in $H$ and the conjugacy $K = x B_2 x^{-1}$ by $x \in A$ come from this theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: From $AK/A = AB_2/A$ the proof passes to $AK = AB_2$ by the correspondence of subgroups in the quotient.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The final equality $H = x H_d x^{-1}$ shows the required conjugacy, and the conclusion for any two subgroups uses conjugacy of subgroups as an equivalence.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The product $\langle a^{m/d_1} \rangle B_2$ is a subgroup because $\langle a^{m/d_1} \rangle$ is normal, giving the claimed $H_d$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The order of this product is the product of the two coprime orders because the factors meet trivially, which gives the order $d$ of $H_d$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

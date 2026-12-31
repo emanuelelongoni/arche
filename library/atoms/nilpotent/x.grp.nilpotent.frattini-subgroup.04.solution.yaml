@@ -32,6 +32,31 @@ references:
 - grp.zoo.cn-subgroup-lattice
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: It identifies $\Phi(G)$ as the intersection of the maximal subgroups in the two inclusions.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The proof starts with a maximal subgroup $M$ and uses that no subgroup lies strictly between it and $G$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It translates subgroups of $G/M$ into subgroups of $G$ above $M$ in both directions.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/M$ and $G/pG$ are formed and used as groups in the proof.
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: It rules out finite cyclic $G/M$ of composite order by producing a proper subgroup from a divisor.
+- atom: grp.foundations.subgroups-of-infinite-cyclic
+  capability: apply
+  reason: It rules out an infinite cyclic $G/M$ because such a group has proper non-trivial subgroups.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It makes $V = G/pG$ a vector space over $\mathbb{F}_p$ so that its subgroups are subspaces.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It shows that a subgroup of prime index is maximal by forbidding an intermediate index.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.lift-from-a-quotient]].'

@@ -18,3 +18,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The triple commutators $[L, H, K]$ and the subgroups $[L, H]$ and $[H, K]$ in the question are defined there.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Step (4) says that the elements $[c, k]$ generate $[L, H, K]$, so the meaning of generating is needed.

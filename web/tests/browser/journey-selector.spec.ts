@@ -183,7 +183,8 @@ for (const width of [390, 1290]) {
   test(`combined entry goals count each step and warn only about active gaps at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     const bar = page.locator("#main .bar");
-    await page.goto("/way#atom-grp.foundations.mixed-group");
+    // This entry has no list of prerequisites on purpose; see item 7 of library/PREREQUISITES.md.
+    await page.goto("/way#atom-grp.series.minimal-normal-subgroups-commute");
     await expect(bar).toContainText("0 of 1");
     await page.locator(".preview [data-go]").click();
     await expect(page.locator(".journey.preview")).toHaveCount(0);

@@ -13,6 +13,16 @@ source:
 refutes: tech.abelianise.false-same-image-means-conjugate
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: For $S_3$ it gives $S_3'=A_3$, the singleton class $\lbrace e\rbrace$, and the separate class containing $(1\,2\,3)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The notation $S_3'$ and the fact that $e$ and $(1\,2\,3)$ both lie in it are read through the derived subgroup.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: Every homomorphism to an abelian group vanishes on $S_3'=A_3$, so $e$ and $(1\,2\,3)$ have the same image.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B34.lean
   declaration: Arche.Lessons.Sol.L8.B34.abelianiseWitness

@@ -69,6 +69,13 @@ references:
 - tech.reduce-to-finitely-many
 - top.compact.countable-product.proof
 - top.filters.false-unordered-series.witness
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The opening situation concerns a sum with infinitely many terms, which is defined through the limits of its finite beginnings.
+- atom: ana.near.limits
+  capability: read
+  reason: The move speaks of a moment from which a single term does no harm, so the notion of convergence of a sequence is needed.
 grain: strategy
 parts:
 - id: cue

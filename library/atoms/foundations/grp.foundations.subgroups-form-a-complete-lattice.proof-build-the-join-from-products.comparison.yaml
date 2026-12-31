@@ -20,3 +20,16 @@ source_proof_group:
 - grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
 references:
 - grp.foundations.eg-subspaces-of-r3
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice.proof-apply-the-intersection-theorem
+  capability: apply
+  reason: The comparison describes this as the closure-system proof, which reaches the join from above as the intersection of everything that could contain it.
+- atom: grp.foundations.subgroups-form-a-complete-lattice.proof-build-the-join-from-products
+  capability: apply
+  reason: This is the proof from below whose elements are finite products from the union, and the comparison sets its need for group operations against the closure-system proof.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The comparison speaks of the join of subgroups and of which elements it contains, so the reader needs the definition of that join.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The claim that the closure-system proof works for any family closed under intersections uses the meaning of that property.

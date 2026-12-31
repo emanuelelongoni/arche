@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $PSL_3(\mathbb{F}_4)$ in the claim is the projective quotient defined there.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: The identification of the centre of $SL_3(\mathbb{F}_4)$ with the scalar matrices $I,wI,w^2I$ uses the centre description.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks about elements of order $5$ and of order $15$, and about having cube equal to the identity.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The subspaces $L=\ker(A-I)$ and $\Pi=\ker(A^2+\varepsilon A+I)$ are defined through kernels.
+- atom: lin.turn.eigen
+  capability: read
+  reason: Part (b) asks that $A$ have no eigenvector in $\Pi$, so the eigenvalue and eigenvector notions are required.
+- atom: lin.maps.direct
+  capability: read
+  reason: The decomposition in (b) is the direct sum $\mathbb{F}_4^3=L\oplus\Pi$.
+- atom: ring.splitting.names
+  capability: read
+  reason: It supplies the four-element field $\mathbb{F}_4$ and the element $w$ occurring in $Z=\lbrace I,wI,w^2I\rbrace$.

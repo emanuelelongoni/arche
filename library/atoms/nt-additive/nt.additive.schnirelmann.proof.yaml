@@ -24,6 +24,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: The infimum defining $\sigma(A)$ and $\sigma(B)$ yields $A(n)\ge\alpha n$ and at least $\beta l_i$ elements of $B$ in a gap of length $l_i$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the separate gaps together with the elements $a_1,\ldots,a_k$ gives $(A+B)(n)\ge k+\beta(n-k)$.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: When neither $n\in A$ nor $n\in B$, the $A(n)$ elements and the $B(n)$ numbers $n-b$ lie between $1$ and $n-1$, so two must coincide.
+- atom: ana.ineq.bernoulli
+  capability: apply
+  reason: Together with the Archimedean bound it controls the size of $(1-\alpha)^k$ and lets it fall to at most $\frac12$.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: It supplies an integer $k$ large enough that $(1-\alpha)^k\le\frac12$ in the last step.
 proves: nt.additive.schnirelmann
 parts:
 - id: idea

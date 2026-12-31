@@ -26,6 +26,25 @@ references:
 - grp.homs.first-isomorphism
 - grp.zoo.v4
 - tech.fibres-are-cosets
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The case $n = 12$, $k = 8$ writes $y^8 = g^{8j}$, and the proof uses $(g^k)^j$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The list of $8j$ modulo $12$ gives the same power $g^{8j}$ exactly when the exponents agree modulo $12$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The proof expands $(y y_0^{-1})^k = y^k y_0^{-k}$ because powers of $g$ commute.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: The proof identifies the $k$-th powers with $\langle g^k \rangle = \langle g^d \rangle$ and counts $n/d$ elements.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: The proof uses the $d$ powers $z$ of $g$ with $z^k = e$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The $d$ elements $z y_0$ are different by cancellation.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], in the step that all solutions are $z y_0$.'

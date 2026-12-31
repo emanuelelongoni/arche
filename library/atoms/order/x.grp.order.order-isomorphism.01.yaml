@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The question concerns maps on ordered sets such as $(\mathbb{N},\mid)$ and the power set of $X$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The four properties asked of each map are the notions of preserving, reversing and embedding an order.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The phrase order isomorphism of the given poset onto itself is defined through preservation and reflection of the order.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: read
+  reason: The lattice of subgroups of a finite cyclic group identifies the divisors in $D(12)$ with subgroups and so supplies the order used in part (e).

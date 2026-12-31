@@ -12,3 +12,13 @@ source:
   last: 541
 refutes: grp.classification.false-order-12-normal-sylow-3
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group entry shows that $A_4$ has the order required by the hypothesis, so it is one of the groups to which the assertion applies.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The subgroup list shows that $A_4$ has four subgroups of order $3$, exactly as the witness states.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The list of normal subgroups of $A_4$ contains none of order $3$, showing that this group has no normal subgroup of the required kind.

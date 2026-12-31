@@ -11,3 +11,13 @@ source:
   first: 459
   last: 467
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The statement is about proper subgroups, so the group-theoretic meaning of a subgroup is needed.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The word proper in the hypothesis excludes the whole group, as this convention states.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both the hypothesis and the conclusion say cyclic, so the existence of a generator for the whole group is the property under discussion.

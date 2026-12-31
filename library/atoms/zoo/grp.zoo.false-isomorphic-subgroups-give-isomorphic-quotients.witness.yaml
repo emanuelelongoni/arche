@@ -19,6 +19,31 @@ references:
 - grp.cosets.lagrange
 - grp.zoo.order-two-forced
 - grp.zoo.z-subgroups
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $G$ is built as a direct product in the witness, so the coordinatewise addition used for $H$, $K$ and $2(a,b)$ must be available.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The factors in $G$ are the cyclic residue groups, which supply the additions and the orders of $H$ and $K$.
+- atom: grp.products.product-abelian-iff
+  capability: recognise
+  reason: Both factors are abelian, so the product criterion makes $G$ abelian and hence makes $H$ and $K$ normal for the quotients.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of the coset $(1,0)+K$ and the statement that every element of $G/H$ has order at most $2$ use the notion of element order.
+- atom: grp.zoo.order-two-forced
+  capability: apply
+  reason: The two subgroups $H$ and $K$ both have order $2$, so the forced table shows they are isomorphic as the hypothesis of the false claim requires.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives the quotient orders from the sizes of $G$, $H$ and $K$, yielding the stated order $4$ for both quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $G/H$ and $G/K$ and the coset calculation $(1,0)+K$ use the coset group structure.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The final $G/H \not\cong G/K$ follows because $G/H$ has no element of order $4$ while the coset $(1,0)+K$ has order $4$ in $G/K$, and isomorphisms preserve element orders.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B3.lean
   declaration: Arche.Lessons.Sol.L8.B3.subgroups_not_quotients

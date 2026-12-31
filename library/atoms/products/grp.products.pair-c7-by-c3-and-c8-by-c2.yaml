@@ -43,3 +43,22 @@ references:
 - grp.products.false-isomorphic-images-same-product
 - grp.products.semidirect-cyclic-acting-group
 - grp.products.semidirect-isomorphism-criterion
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The rules $(x,j)(y,k)=(x+2^j y,j+k)$ and $(x,j)(y,k)=(x+4^j y,j+k)$ are the twisted multiplications in the two semidirect products.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The prompt and summary speak of the image of $H$ in $\operatorname{Aut}(N)$ and of conjugate subgroups there.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Involutions are the elements $g\ne e$ with $g^2=e$, and counting them separates the three Case 2 groups.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Because an isomorphism preserves order, it carries involutions to involutions, so the counts $5,3,9$ rule out isomorphisms.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: The closing explanation applies the general rule that actions differing by an automorphism of $H$ and an automorphism of $N$ give isomorphic products.
+- atom: grp.products.semidirect-cyclic-acting-group
+  capability: apply
+  reason: For the cyclic acting groups in both cases, equivalence is decided by whether the images in $\operatorname{Aut}(N)$ are conjugate subgroups.

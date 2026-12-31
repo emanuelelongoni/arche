@@ -16,6 +16,19 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
 - grp.permutations.cayley
+requires:
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Stabilisers along an orbit are conjugate, giving $G_y=gG_xg^{-1}$ when $y$ is the image of $x$ under $g$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Abelianness gives $gkg^{-1}=k$ for every $k$, so $gG_xg^{-1}=G_x$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Transitivity puts every point of $X$ in the orbit of a fixed $x$, so part (a) makes all point stabilisers equal to $G_x$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: When $G$ is finite the formula gives the orbit-stabiliser quotient $|G|/|G_x|=|G|$ once $G_x$ is the identity subgroup.
 annotations:
   technique_note:
   - None from the registry. The action is given in the statement, and the solution applies [[grp.actions.stabilisers-conjugate]]

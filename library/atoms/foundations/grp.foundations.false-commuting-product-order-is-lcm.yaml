@@ -11,3 +11,10 @@ source:
   first: 523
   last: 531
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The assertion compares $|ab|$ with $|a|$ and $|b|$, so the definition of the order of an element is needed.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The right side is a least common multiple of two integers, whose defining property as a common multiple dividing every other is given here.

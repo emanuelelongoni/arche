@@ -35,6 +35,61 @@ references:
 - grp.pgroups.order-p-cubed-invariants
 - tech.do-linear-algebra-over-fp
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The elements $X,Y$ generating $H_p$ and its normal form are specified by the definition of $H_p$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The count is a count of automorphisms of $H_p$, so the definition of an automorphism is used.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: The observation that an automorphism is determined by $(\alpha(X),\alpha(Y))$ because $X,Y$ generate uses determination on generators.
+- atom: grp.cosets.commutator-powers
+  capability: read
+  reason: The definition of $z=[u,v]$ and the conclusion $[u,v]\ne e$ for non-commuting $u,v$ use the commutator.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $z$ is placed in $Z(H_p)$, so the centre of the group is used.
+- atom: grp.pgroups.order-p-cubed-invariants
+  capability: apply
+  reason: The equalities $u^p=v^p=z^p=e$ because $H_p$ has exponent $p$ come from the invariant table.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The number $p^2+p-1$ of conjugacy classes and the identification $\Phi(H_p)=Z(H_p)$ of order $p$ come from the shape theorem.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient $H_p/Z(H_p)$ and the possible proper subgroup are abelian because they have order $p^2$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The step $z=[u,v]\in Z(H_p)$ from the abelianness of $H_p/Z(H_p)$ uses the criterion for an abelian quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $H_p/Z(H_p)$ and $H_p/\Phi(H_p)$ use the quotient group construction.
+- atom: grp.pgroups.heisenberg-recognition
+  capability: apply
+  reason: The existence of an isomorphism with $\psi(u)=X$ and $\psi(v)=Y$ is exactly the recognition theorem for $H_p$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The formula for the number of commuting pairs as $|G|$ times the number of classes uses orbit counting for conjugation.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A non-commuting pair generates a subgroup, and the proof compares its order with that of $H_p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order comparisons, including that a non-commuting pair generates all of $H_p$, use Lagrange's theorem.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: The criterion that $(u,v)$ generates exactly when its image in $V=H_p/\Phi(H_p)$ is a basis is Burnside's basis theorem.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Calling $V=H_p/\Phi(H_p)$ a plane over $\mathbb{F}_p$ and counting its bases uses that an elementary abelian $p$-group is a vector space.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: The value $8$ for the number of automorphisms of $D_4$ is taken from the theorem on small $p$-groups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The $p=2$ exception uses that a non-commuting pair of $D_4$ may contain an element of order $4$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.do-linear-algebra-over-fp]] in the second count.'

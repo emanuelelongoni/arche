@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: set.choice.well-order
+  capability: read
+  reason: Step 1 forms $y^+$ as the smallest element of $Y$ above $y$ and considers subsets well ordered by $<$ or by $>$.
+- atom: ana.line.dense
+  capability: apply
+  reason: It uses that the interval $(y,y^+)$ contains a rational number.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The conclusion that $Y$ is countable draws on the countability of the rational numbers, assembled as a countable union of countable pieces.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: Step 2 starts by taking a well-order $\prec$ of $\mathbb R$.
 proves: logic.sets.sierpinski-colouring
 parts:
 - id: idea

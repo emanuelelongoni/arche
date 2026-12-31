@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The question asks whether the given condition on $T$ proves that the operation is associative.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The hypothesis on $T$ and the set $L$ in the argument are stated in terms of subsets closed under the operation.

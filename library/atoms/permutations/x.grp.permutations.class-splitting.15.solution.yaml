@@ -21,6 +21,19 @@ references:
 - grp.zoo.dn
 - grp.zoo.q8
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Part (a) uses every reflection as $r^j s$ and the identity $s r s^{-1} = r^{-1}$ to compute the class of $r^k$ as $\lbrace r^k, r^{-k}\rbrace$.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: Part (b) takes the classes $\lbrace 1\rbrace$, $\lbrace -1\rbrace$, $\lbrace \pm i\rbrace$, $\lbrace \pm j\rbrace$, $\lbrace \pm k\rbrace$ and the commutation calculation $j i j^{-1} = -i$ from the quaternion relations.
+- atom: grp.actions.class-splitting-in-normal-subgroup
+  capability: apply
+  reason: This general splitting theorem applies to the index-two normal subgroup $R$ and subgroup $H$, deciding whether the ambient class is one subgroup class or splits into two.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The one-element classes of $r^k$ in the abelian group $R$ and of $\pm 1$ in $Q_8$ use that central elements have singleton conjugacy classes.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'

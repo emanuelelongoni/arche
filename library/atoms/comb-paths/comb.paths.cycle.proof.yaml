@@ -23,6 +23,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Pairs consisting of a sequence and a good $j$ are counted once by the sequences and once by their $m$ rotations with the $s$ good choices.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: The number of sequences with the prescribed multiplicities is $\frac{m!}{m_0!m_1!\cdots}$.
 proves: comb.paths.cycle
 parts:
 - id: idea

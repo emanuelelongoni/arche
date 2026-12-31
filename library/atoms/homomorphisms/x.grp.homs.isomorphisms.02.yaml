@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The hypothesis states that $f\colon G\to H$ is an injective homomorphism, so the product-preserving condition is part of the question.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion compares the orders of $a$ and $f(a)$, and the counterexample has infinite order on one side and finite order on the other.

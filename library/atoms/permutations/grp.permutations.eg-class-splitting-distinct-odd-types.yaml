@@ -24,3 +24,10 @@ source:
   first: 369
   last: 386
 references: []
+requires:
+- atom: grp.permutations.class-splitting-in-an
+  capability: state
+  reason: The list selects exactly the cycle types with all parts odd and pairwise distinct, which are the ones whose $S_n$-class splits in $A_n$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The partitions in the table are read as cycle types of elements of $S_n$, so that the part $1$ records a fixed point.

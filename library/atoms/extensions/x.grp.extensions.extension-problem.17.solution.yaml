@@ -34,6 +34,28 @@ references:
 - grp.products.holomorph
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The proof constructs an extension and checks extension morphisms, equivalence and kernels, so the defining conditions are used.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: The outer action theorem says that the map is well defined on classes and gives the conjugation classes $\kappa_g$ used to define $\Theta$.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The quotient map $\mathrm{pr}:\operatorname{Aut}(N)\to\operatorname{Out}(N)$ and the cosets $\psi(q)$ come from the definition of the outer automorphism group.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The elements $c_n$ are inner automorphisms, and the kernel of the projection consists of inner automorphisms.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The injectivity of $j$ uses that $c_n$ is the identity only when $n$ lies in $Z(N)$, which is trivial.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Injectivity of $j$ is proved by showing that its kernel is trivial.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The model is built inside $\operatorname{Aut}(N)\times Q$, so multiplication of pairs uses the direct product.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]; [[tech.realise-inside-a-concrete-group]] (every

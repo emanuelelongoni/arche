@@ -23,3 +23,10 @@ compares:
 references:
 - grp.foundations.finite-subgroup-test
 - grp.order.false-monotone-self-bijection-infinite
+requires:
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The comparison discusses composites of order-preserving maps and their failure to preserve the argument on infinite posets, so the definition of order-preserving is needed.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The comparison states that an order isomorphism induces a bijection of comparable pairs, which uses the definition of an order isomorphism.

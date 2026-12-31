@@ -27,6 +27,25 @@ references:
 - grp.abelian.unique-subgroup-of-order-p-cyclic
 - tech.count-elements-by-order
 - tech.pass-to-the-character-group
+requires:
+- atom: grp.abelian.character
+  capability: apply
+  reason: Real-valued characters satisfy $\chi(g)^2=1$ for all $g$, so they are the elements of $\widehat{G}[2]$.
+- atom: grp.abelian.dual-group
+  capability: apply
+  reason: It gives $|\widehat{G}[2]|=|G[2]|$ in part (a) and $\widehat{G}\cong G$ in part (b).
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: For a cyclic group of order $N$, it bounds the solutions of $x^2=e$ by $\gcd(2,N)\le2$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The order of $(x,y)$ is the least common multiple of $|x|\in\{1,2,4\}$ and $|y|\in\{1,2,3,6\}$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: It supplies the count of two elements of order $4$ in $C_4$ and of two of order $3$ and two of order $6$ in $C_6$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counts $2\cdot2=4$ and $2\cdot4=8$ multiply the numbers of choices in the two cyclic factors.
 annotations:
   technique_note:
   - '[[tech.pass-to-the-character-group]], [[tech.count-elements-by-order]].'

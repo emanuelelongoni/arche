@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The generators $r=(1\,2\,3\,4)$ and $s=(2\,4)$ are written in cycle notation for permutations of the four corners.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The list $e,r,r^2,r^3$ and the products $rs,r^2s,r^3s$ uses powers of $r$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question asks to find all subgroups of the group $D_4$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The request to draw the subgroup diagram uses the covering relation and diagram of a subgroup lattice.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The final request names the maximal and minimal subgroups, so their definitions are needed.

@@ -24,6 +24,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.incidence.lines
+  capability: read
+  reason: The proof forms the point set $P=(A+A)\times(A\cdot A)$ and the lines $y=a(x-b)$, and counts their incidences.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof identifies the number $N$ of points of $P=(A+A)\times(A\cdot A)$ and counts incidences of the $L$ lines with at least $n$ points each.
 proves: comb.incidence.sum-product
 parts:
 - id: idea

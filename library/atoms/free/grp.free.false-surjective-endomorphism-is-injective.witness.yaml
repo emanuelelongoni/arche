@@ -12,3 +12,19 @@ source:
   last: 395
 refutes: grp.free.false-surjective-endomorphism-is-injective
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The witness takes the free group $F(X)$ on the infinite set $X = \lbrace x_1, x_2, x_3, \dots \rbrace$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The image of a homomorphism and its kernel are used when $f$ is shown not injective and $\ker f$ is formed.
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The rule $f(x_1)=e$ and $f(x_{i+1})=x_i$ defines a homomorphism from $F(X)$ because homomorphisms out of a free group are determined by generator images.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: The basis elements generate $F(X)$ and $x_1$ is not the identity, so the image contains every generator and $f$ is not injective.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the image is all of $F(X)$, the first isomorphism theorem identifies $F(X)/\ker f$ with $F(X)$.

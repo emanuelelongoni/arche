@@ -14,3 +14,13 @@ refutes: grp.order.false-monotone-self-bijection-infinite
 references:
 - grp.order.finite-monotone-bijection
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.order.poset
+  capability: apply
+  reason: The witness checks that $m \preccurlyeq n$ iff $m = n$ or $0 \le m \le n$ is reflexive, antisymmetric and transitive, which is the definition of a partial order.
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: The map $f(n) = n + 1$ is shown to preserve the order because $m \preccurlyeq n$ with $m \ne n$ gives $0 \le m + 1 \le n + 1$ and hence $m + 1 \preccurlyeq n + 1$.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: The map is not an automorphism because $0 \preccurlyeq 1$ while $-1 \not\preccurlyeq 0$, so the reader needs the definition of an order isomorphism to see that the inverse fails.

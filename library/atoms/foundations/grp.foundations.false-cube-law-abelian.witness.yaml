@@ -24,6 +24,13 @@ references:
 - grp.foundations.false-exponent-three-abelian
 - grp.linear.heisenberg-group
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The witness is the Heisenberg group over the field of three elements, given by the matrices in that definition.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The step producing $M^3 = I + 3N + 3N^2 + N^3$ uses the binomial theorem for the commuting matrices $I$ and $N$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B02.lean
   declaration: Arche.Lessons.Sol.L1.B02.cube_law_abelian_witness

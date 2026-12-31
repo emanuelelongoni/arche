@@ -21,3 +21,16 @@ source_proof_group:
 - grp.products.centre-of-product.proof-intersect-centralisers
 references:
 - tech.check-on-generators
+requires:
+- atom: grp.products.centre-of-product.proof-test-against-each-factor
+  capability: reconstruct
+  reason: The comparison calls this the entrywise proof, testing centrality on $G \times 1$ and $1 \times H$.
+- atom: grp.products.centre-of-product.proof-intersect-centralisers
+  capability: reconstruct
+  reason: The comparison calls this the centraliser-intersection proof, which reduces the centre to centralisers and the centralisers to entries.
+- atom: tech.check-on-generators
+  capability: recognise
+  reason: The comparison identifies the entrywise argument as an instance of checking a claim on generators.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The general formula in the comparison for $C_G(A) \times C_H(B)$ uses centralisers of subsets.

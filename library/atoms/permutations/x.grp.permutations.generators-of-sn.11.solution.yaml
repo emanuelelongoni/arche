@@ -16,6 +16,16 @@ references:
 - grp.permutations.eg-generators-square
 - grp.permutations.false-any-transposition-with-an-n-cycle
 - grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes the conjugate $4$-cycle by the relabelling formula.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: It contrasts the false claim with the theorem's case where the transposition joins two adjacent entries of the $n$-cycle.
+- atom: grp.permutations.eg-generators-square
+  capability: apply
+  reason: It identifies the group of order $8$ in the counterexample with the symmetries of a square and gives that $H$ has order $8$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the exact hypotheses of the result it quotes.

@@ -19,3 +19,19 @@ source_proof_group:
 references:
 - grp.free.presentation
 - grp.nilpotent.nilpotent-group
+requires:
+- atom: grp.solvable.central-commutator-powers.proof-induct-on-the-exponents
+  capability: read
+  reason: The comparison says this proof follows the conjugate $xhx^{-1}$ and inducts along the powers of $y$ and then of $x$.
+- atom: grp.solvable.central-commutator-powers.proof-commutator-map-is-a-homomorphism
+  capability: read
+  reason: The comparison says this proof follows the commutator and shows that the commutator with $x$ depends homomorphically on $h$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The comparison links the two proofs through the expression of $[x,h]$ using $xhx^{-1}$ and $h^{-1}$, so the definition of commutator is used.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: The comparison says the conjugation proof uses only that conjugation is an automorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: The comparison says negative exponents come free in the homomorphism proof because homomorphisms respect inverses.

@@ -21,3 +21,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a), (b) and (d) turn on the distinction between finite and infinite index.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks for a normal subgroup of $F_2$ of finite index.
+- atom: grp.free.rank
+  capability: read
+  reason: Parts (a) and (b) speak of free rank and inequalities between ranks.
+- atom: grp.free.free-group
+  capability: read
+  reason: The statements use $F_2$ and free bases of $F(a, b)$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Part (d) concerns every finitely generated subgroup of infinite index.

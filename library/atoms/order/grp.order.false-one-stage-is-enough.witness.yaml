@@ -13,3 +13,22 @@ source:
 refutes: grp.order.false-one-stage-is-enough
 references:
 - grp.cosets.lagrange
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The first computation shows that the map sends $\lbrace g \rbrace$ to $\lbrace g, g^2 \rbrace$ and that to $\lbrace g, g^2, e \rbrace = C_3$, so it is not idempotent as a closure operator must be.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The witness computes $\langle (1\,2) \rangle \langle (1\,3) \rangle = \lbrace e, (1\,2), (1\,3), (1\,2)(1\,3) \rbrace$ as a product of subsets, so the reader needs that product.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The witness lists the union of the conjugates of $\langle (1\,2) \rangle$ as $\lbrace e, (1\,2), (1\,3), (2\,3) \rbrace$, so the reader needs the definition of conjugating a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Both four-element sets are excluded as subgroups by the fact that a subgroup of $S_3$ has order dividing $6$, which is Lagrange's theorem.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: The product $\langle (1\,2) \rangle \langle (1\,3) \rangle$ has four elements and so is not a subgroup, hence cannot be the join of the two subgroups, which the reader must know is a subgroup.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The union of the conjugates of $\langle (1\,2) \rangle$ has four elements and so is not a subgroup, hence cannot be the normal closure, which the reader must know is a subgroup.

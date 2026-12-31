@@ -14,3 +14,16 @@ refutes: grp.classification.false-p-cubed-same-shape
 references:
 - grp.classification.eg-order-27-invariants
 - grp.classification.order-27.proof-centre-and-cube-map
+requires:
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The definitions of the two non-abelian groups of order $27$ supply the presentations in which the stated subgroups are found.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The definition of an internal semidirect product turns a normal subgroup with a complement into the semidirect decompositions asserted for both groups.
+- atom: grp.products.complement
+  capability: read
+  reason: The definition of a complement is what the specified subgroup must satisfy in each of the two groups.
+- atom: grp.classification.eg-order-27-invariants
+  capability: apply
+  reason: The table shows that one group has $13$ subgroups of order $3$ and the other has $4$, so neither has a unique such subgroup.

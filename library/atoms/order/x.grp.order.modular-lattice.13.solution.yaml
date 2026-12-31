@@ -24,6 +24,22 @@ references:
 - grp.order.m3-n5-criterion
 - grp.order.pentagon-criterion
 - x.grp.order.modular-lattice.05
+requires:
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The distributive laws and absorption justify the expansions in the first part of the proof.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The modular law (M) is what the identity reduces to under the assumption $x \le z$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The fact that an identity involving only meets and joins passes to every sublattice lets the argument reduce to excluding copies of $M_3$ and $N_5$.
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: The diamond criterion is used both to see the failure in $M_3$ and to conclude distributivity from the absence of $M_3$ and $N_5$.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: The pentagon criterion turns modularity plus the absence of an $M_3$ copy into the absence of an $N_5$ copy.
 annotations:
   technique_note:
   - None from the registry. The first part expands with (D) and its dual; the third part rules out the

@@ -16,6 +16,13 @@ references:
 - grp.free.axis-of-a-cyclically-reduced-word.proof-nearest-point-of-the-axis
 - grp.free.cyclically-reduced-word
 - grp.free.free-groups-torsion-free
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The missing step checks that $z \omega^{-1}$ and $\alpha^{-1} z^{-1}$ are inverse pairs only when $z = \omega$ or $z = \alpha^{-1}$, using the definition of an inverse pair.
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: It also uses statement 1 for $c^{-1}$ being cyclically reduced and statement 2 for uniqueness of the cyclic reduction.
 annotations:
   technique_note:
   - None from the registry. The step checks the two junctions against the two facts already known about

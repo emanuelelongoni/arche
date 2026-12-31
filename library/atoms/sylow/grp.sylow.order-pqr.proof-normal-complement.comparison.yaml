@@ -19,3 +19,22 @@ source_proof_group:
 - grp.sylow.order-pqr.proof-count-elements
 - grp.sylow.order-pqr.proof-normal-complement
 references: []
+requires:
+- atom: grp.sylow.order-pqr.proof-count-elements
+  capability: read
+  reason: This is the counting proof whose inequality and use of $n_r = pq$ the comparison identifies as its weak point.
+- atom: grp.sylow.order-pqr.proof-normal-complement
+  capability: read
+  reason: This is the proof that counts nothing and uses Burnside's theorem.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: The normal-complement proof invokes Burnside's theorem, whose proof needs the transfer.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: The comparison says the smallest prime has a cyclic Sylow subgroup with a normal complement.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The phrase normal complement in the comparison refers to the normal-complement notion defined there.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The counting proof, unlike the other, uses only the Sylow theorems and a count.

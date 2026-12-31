@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question speaks of unions of conjugacy classes of $S_5$, so the reader needs the definition of conjugate elements and their classes.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The classes are described by double transpositions, three-cycles and the other listed cycle types, so the reader needs the definition of cycle type.

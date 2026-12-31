@@ -16,6 +16,16 @@ references:
 - grp.linear.superdiagonal-filtration
 - grp.linear.triangular-group-solvable
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: The product-of-levels result turns $C\in\mathcal{N}_1$ into the needed higher-level membership for the commutator difference.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The bracket $[x,y]$ is manipulated as the commutator defined here in the proposed ordering and in the two counterexamples.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: The counterexamples use $e_{12}e_{23}=e_{13}\ne 0$ and $[E_{12}(1),E_{23}(1)]=E_{13}(1)$ from this rule for matrix units and transvections.
 annotations:
   technique_note:
   - None from the registry. The lines are ordered by following which line each one refers to.

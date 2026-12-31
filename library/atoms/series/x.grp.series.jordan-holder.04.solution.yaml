@@ -26,6 +26,49 @@ references:
 - grp.linear.psl-simple
 - grp.series.order-from-factors
 - grp.sylow.no-simple-below-60
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Counting the non-zero first column and a second column outside its span gives the cited value $|GL_2(\mathbb{F}_3)|=48$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The reported list $C_2,C_2,C_2,C_2,C_3$ and $l=5$ are composition factors and composition length in the sense of this definition.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: It allows the solution to take a composition series $G_0>\cdots>G_n=1$ because the group is finite.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: It gives the product formula that makes the orders of the factors multiply to $48=2^4\cdot3$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: Every simple factor here has order at most $48$, so the theorem makes it abelian.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: As the simple factors are abelian, this theorem forces each of them to have prime order.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The conclusion that $48=2^4\cdot3$ yields four factors $C_2$ and one factor $C_3$ uses unique factorisation.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It identifies $SL$ as the kernel of $\det:GL_2(\mathbb{F}_3)\to\mathbb{F}_3^\times$, normal of index $2$ and order $24$.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: For $g\in SL$ with trace $t$ it gives the identity $g^2=tg-I$ used to describe $Q$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It shows that an element of order $4$ has a square of order $2$, hence square $-I$ here.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The product relations make $Q$ a non-empty finite closed subset, so this test gives that $Q$ is a subgroup.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation preserves element orders, so the set $Q$ of elements of order $1$, $2$ or $4$ is carried into itself and is normal in $SL$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index $2$ inclusions in $GL_2(\mathbb{F}_3)>SL>Q>\langle J\rangle>Z>1$ are normal for this reason.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotients of order $2$ or $3$ in the displayed chain are consequently $C_2$ or $C_3$.
 annotations:
   technique_note:
   - None from the registry. The first solution uses the order formula and the absence of non-abelian simple

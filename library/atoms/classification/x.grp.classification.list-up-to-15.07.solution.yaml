@@ -26,6 +26,43 @@ references:
 - grp.homs.inner-automorphisms
 - grp.zoo.units-mod-n
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The rule that the product of two different elements among $x$, $y$, $z$ is the third, and that each squares to $e$, is the structure of $V_4$ used to show every permutation is an automorphism.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The permutations of the three elements $x$, $y$, $z$ form $S_3$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Automorphisms of $C_{15}$ correspond to the units modulo $15$, whose list and powers are examined here.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Among the groups of order $8$ this classification leaves $C_4 \times C_2$ as the abelian group with an element of order $4$ and none of order $8$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The quotients by the centres that give $Inn(Q_8)$ and $Inn(D_6)$ come from this theorem.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The centre $Z(Q_8)$ is the pair of elements $1$ and $-1$, as recorded here.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Every element of $Q_8$ squares to $1$ or $-1$, which makes every element of the quotient square to the identity.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A group of order $4$ in which every element squares to the identity is $V_4$ by the classification of groups of order $4$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The rules for $r$ and $s$ in $D_6$ are what make the commutator $s r s^{-1} r^{-1} = r^{-2}$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The element $r^3$ is the non-identity element of $Z(D_6)$, so the quotient has order $6$.
+- atom: grp.nilpotent.class-two-inner-automorphisms
+  capability: apply
+  reason: The step that a non-abelian quotient by $Z(D_6)$ forces the commutator $r^{-2}$ outside $Z(D_6)$ uses this criterion.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: The non-abelian group of order $6$ is identified as $S_3$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]]: in (b), (c) and (d) the order and one or two invariants

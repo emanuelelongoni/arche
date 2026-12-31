@@ -14,6 +14,13 @@ refutes: grp.zoo.false-subgroups-of-abelian-groups-are-characteristic
 references:
 - grp.homs.characteristic-subgroup
 - grp.zoo.v4-automorphisms
+requires:
+- atom: grp.zoo.v4-automorphisms
+  capability: apply
+  reason: It supplies the automorphism $\alpha$ of $V_4$ that swaps $a$ and $b$ and fixes $ab$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: It defines characteristic subgroups, so the reader can see that $\langle a \rangle$, moved by $\alpha$ to $\langle b \rangle$, is not characteristic.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B7.lean
   declaration: Arche.Lessons.Sol.L8.B7.abelian_not_characteristic

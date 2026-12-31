@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The bounds on the difference of two digit expansions and on the covering lengths use the values of sums of powers of one third as infinite series.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The claim that $C$ has Lebesgue measure $0$ uses the construction of Lebesgue measure and its value on intervals.
+- atom: ana.measure.space
+  capability: read
+  reason: Monotonicity and countable subadditivity turn a covering of $C$ by intervals of total length $(2/3)^n$ into the bound on its measure.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: The closed and bounded set formed by the intersection of the $C_n$ is compact by the theorem on compact closed bounded sets of the line.
+- atom: set.size.same-size
+  capability: read
+  reason: The conclusion that $C$ is not countable rests on the notion of two sets having the same size, since a countable set is one that can be paired with a list.
 proves: ana.measure.cantor-set
 parts:
 - id: idea

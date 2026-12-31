@@ -16,6 +16,10 @@ references:
 - grp.cosets.centraliser
 - grp.permutations.centraliser-of-n-cycle
 - x.grp.permutations.conjugacy.11
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The supplied step and the following one concern the fixed points of $\alpha$ and its support.
 annotations:
   technique_note:
   - None from the registry. The missing step uses that the elements commuting with $\alpha$ form a subgroup,

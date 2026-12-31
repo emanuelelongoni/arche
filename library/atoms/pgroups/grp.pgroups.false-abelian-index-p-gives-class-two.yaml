@@ -9,3 +9,13 @@ source:
   first: 597
   last: 616
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The false claim concerns a finite $p$-group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is that the abelian subgroup has index $p$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The asserted conclusion bounds the nilpotency class of the group by $2$.

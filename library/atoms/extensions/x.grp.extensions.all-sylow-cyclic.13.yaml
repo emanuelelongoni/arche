@@ -22,3 +22,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The lines use $G'$ and $G''$, the derived subgroup of $G$ and that of $G'$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Line C speaks of the abelianisation $G'/G''$ being cyclic.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Line F uses that $G$ is solvable and not trivial to get $G' \ne G$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Line D passes from an abelian image to $G' \le C_G(G'')$, using that a quotient with abelian image kills the derived subgroup.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: Line B claims that $\operatorname{Aut}(G'')$ is abelian because $G''$ is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Line E concludes that $G'$ is abelian from a cyclic quotient by a central subgroup $G''$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Line D identifies the kernel of the conjugation homomorphism with $C_G(G'')$ and uses that subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The words 'lies in the centre of $G'$' and 'central subgroup' in the lines require the centre of a group.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The parenthetical fact that an abelian group with cyclic Sylow subgroups is cyclic needs the splitting of a finite abelian group into its primary parts.
+- atom: grp.products.product-of-cyclics-cyclic-iff
+  capability: apply
+  reason: The same parenthetical fact uses that a product of cyclic groups of pairwise coprime orders is cyclic.

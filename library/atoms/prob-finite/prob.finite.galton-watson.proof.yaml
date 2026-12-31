@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: By independence of the children's families, the probability that all $k$ families die out by generation $t$ is $q_t^k$, which gives $q_{t+1}=f(q_t)$.
+- atom: ana.line.monotone
+  capability: apply
+  reason: The increasing sequence $q_t$ bounded by $1$ has a limit $q$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Continuity of $f$ lets the limit of $q_{t+1}=f(q_t)$ satisfy $f(q)=q$, and gives $g(s)>1$ for $s$ close to $1$ when $\mu>1$.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Since $g(0)=1-p_0\le1$ and $g(s)>1$ near $1$ when $\mu>1$, the intermediate value theorem gives $s<1$ with $g(s)=1$.
 proves: prob.finite.galton-watson
 parts:
 - id: idea

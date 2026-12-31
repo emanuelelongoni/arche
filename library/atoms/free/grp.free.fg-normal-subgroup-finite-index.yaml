@@ -13,6 +13,19 @@ source:
 references:
 - grp.free.false-fg-normal-subgroups-have-finite-index-in-any-group
 - grp.free.false-finitely-generated-subgroups-have-finite-index
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem concerns a normal subgroup $N$ of a free group $F(X)$ on any set $X$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The hypothesis and the equivalent form speak of a finitely generated subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion says that $N$ has finite index in $F$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that $N$ is normal in $F$, not merely a subgroup.
 relations:
 - relation: uses
   target: grp.free.core-graph

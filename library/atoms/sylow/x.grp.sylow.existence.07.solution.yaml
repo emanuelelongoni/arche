@@ -19,6 +19,13 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.existence.proof-class-equation-induction
 - tech.induct-through-the-centre
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The error is that a group structure on the cosets under $(aX)(bX)=abX$ requires $X$ to be normal, as the quotient group theorem states.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The check of the last step uses Lagrange's theorem for $X\le Q$, counting the cosets of $X$ in $Q$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it needs; the witness shows that the need

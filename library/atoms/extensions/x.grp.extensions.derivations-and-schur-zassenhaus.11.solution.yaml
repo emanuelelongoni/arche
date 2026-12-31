@@ -58,6 +58,16 @@ references:
 - tech.pair-off-with-an-involution
 - tech.test-against-infinite-groups
 - x.grp.extensions.factor-sets.13
+requires:
+- atom: grp.extensions.h1-of-cyclic
+  capability: apply
+  reason: The formula for $H^1$ of a finite cyclic group with $n = 2$ gives $N(a) = a + t \cdot a = 0$, hence $\ker N = \mathbb{Z}$ and $H^1 \cong \mathbb{Z}/2\mathbb{Z}$ here.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: For this $C_2$ action the theorem identifies $H^2$ with $A^Q/N(A)$, and $A^Q$ consists only of $0$, so $H^2 = 0$.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: It identifies the complements with graphs of derivations and says two are conjugate exactly when their labels differ by $(1 - t)\mathbb{Z} = 2\mathbb{Z}$, giving the two classes.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]]: with $Q$ finite cyclic no finite module can work, so the search

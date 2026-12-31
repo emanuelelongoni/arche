@@ -15,3 +15,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question concerns subgroups of $C_m \times C_n$, with cyclic factors of orders $m$ and $n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It counts the subgroups of the direct product $C_m \times C_n$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The objects being counted are subgroups of $C_m \times C_n$.

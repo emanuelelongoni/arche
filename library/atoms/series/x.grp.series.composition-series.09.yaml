@@ -21,3 +21,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement is about an abelian group $A$, and several lines use that subgroups and quotients of an abelian group stay abelian.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Line B starts from a composition series $A = A_0 > A_1 > \cdots > A_n = 1$, so the reader needs its definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line C claims that each factor being cyclic forces $A$ to be cyclic, so the reader needs what a cyclic group is.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Line F writes $A_i$ as a union of cosets of $A_{i+1}$ in $A_i$, so the reader needs cosets.
+- atom: grp.cosets.left-cosets-partition
+  capability: read
+  reason: Line F writes $A_i$ as the union of the $q_{i+1}$ cosets of $A_{i+1}$, which uses that left cosets partition the group.
+- atom: grp.cosets.cosets-same-size
+  capability: read
+  reason: Line F says each coset has size $|A_{i+1}|$, so the reader needs that all cosets of a subgroup have its size.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Line E says each factor $A_i/A_{i+1}$ is simple, so the reader needs the definition of a simple group.
+- atom: grp.homs.simple-abelian
+  capability: read
+  reason: Line A turns simplicity of the abelian factor $A_i/A_{i+1}$ into prime order, which is the classification of simple abelian groups.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: Line E concludes that $A_i/A_{i+1}$ is abelian because it is a quotient of a subgroup of $A$; this is what passes to a quotient.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Line G says every subgroup of the abelian group $A$ is normal, so the reader needs that all subgroups of an abelian group are normal.

@@ -16,3 +16,13 @@ source:
 references:
 - grp.free.cyclic-and-abelian-presentations
 - grp.free.homs-out-of-a-presentation
+requires:
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: read
+  reason: The presentation of $C_n$ by one generator with relator $a^n$ comes from the theorem on cyclic presentations.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The count of maps $C_n \to H$ through elements $h$ with $h^n = e$ uses the theorem on homomorphisms out of a presentation.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Calling those elements those whose order divides $n$ uses the order of an element.

@@ -25,6 +25,13 @@ references:
 - grp.series.cancellation-and-roots
 - grp.series.false-cancellation-in-all-groups
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Part 1 gives $G/H\cong K$ and $G/H\cong L$, so transitivity of isomorphism yields $K\cong L$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The example uses $V_4=\langle a\rangle\times\langle b\rangle=\langle a\rangle\times\langle ab\rangle$ in the Klein four-group $V_4$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]]: both complements are identified with the one quotient

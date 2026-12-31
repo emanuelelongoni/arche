@@ -12,3 +12,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies what $S_7$ and $S_6$ are, so that a permutation of seven or six points is an element of the relevant group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for a permutation of order $12$, that is for the least positive power of a permutation that is the identity.

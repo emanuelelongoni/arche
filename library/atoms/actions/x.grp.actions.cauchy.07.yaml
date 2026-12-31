@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.cauchy-abelian
+  capability: state
+  reason: The quoted step for abelian $G$ is the abelian case of Cauchy's theorem, so its statement must be known to check that step.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument forms $C_G(a)$ and uses its order, so the reader needs the definition of the centraliser of an element.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: state
+  reason: The claim that $C_G(a)$ is a group needs the fact that a centraliser is a subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument asks for an element of order $p$, so the reader needs the definition of the order of an element.

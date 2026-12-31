@@ -39,6 +39,19 @@ references:
 - grp.classification.standard-invariants
 - tech.count-elements-by-order
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both groups named in the answer are written as direct products $C_4 \times C_4$ and $C_2 \times Q_8$, so componentwise multiplication in a direct product must be understood.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The element counts $1, 3, 12$ are read from the least common multiple of coordinate orders, as when $(a, q)$ has order the least common multiple of $|a|$ and $|q|$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The description of $Q_8$ as having one element $1$, one $-1$ and six elements $\pm i, \pm j, \pm k$ of order $4$, and the noncommutation of $(e, i)$ and $(e, j)$, use the multiplication in $Q_8$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: Part 2 says being abelian is an isomorphism invariant, so $C_4 \times C_4$ abelian and $C_2 \times Q_8$ not abelian prevents an isomorphism.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], [[tech.count-elements-by-order]].'

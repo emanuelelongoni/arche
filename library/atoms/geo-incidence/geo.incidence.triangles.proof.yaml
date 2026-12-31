@@ -27,6 +27,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: apply
+  reason: The set $\operatorname{conv}S$ and its boundary corners $p_1,\dots,p_k$ come from the convex hull of $S$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The final count $3N=2E-h$ counts pairs of a triangle and one of its sides in two ways.
 proves: geo.incidence.triangles
 parts:
 - id: idea

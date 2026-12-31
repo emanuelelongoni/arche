@@ -21,6 +21,19 @@ references:
 - grp.nilpotent.lower-centralises-upper.proof-induct-through-the-centre
 - grp.nilpotent.upper-central-series
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The element criterion from it makes both $[x, g]$ and $[x, h]$ central for $x \in Z_2(G)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It is used when conjugating a central element such as $[x, g]$ by $h$ is said to leave it unchanged.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: It supplies the rule $[x, gh] = [x, h] [x, g]^h$ and allows both sides to be multiplied out to $x^{-1} h^{-1} g^{-1} x g h$.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: It fixes the commutator $[x, g]$ and the power $[x, g]^h$ whose expansions are compared in the first equality.
 annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]].'

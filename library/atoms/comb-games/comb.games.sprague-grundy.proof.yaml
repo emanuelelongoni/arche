@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.games.game
+  capability: read
+  reason: Part (a) is about a winning strategy from a position of an impartial game with finitely many moves and bounded length of play.
+- atom: comb.games.nim
+  capability: read
+  reason: The proof uses the moves of a heap of $a$ stones in Nim and the operation $\oplus$ that adds binary digits without carrying.
+- atom: nt.digits.expansion
+  capability: read
+  reason: Step 3 compares the binary digits of $c$ and $a\oplus b$ and chooses the highest place where they differ.
 proves: comb.games.sprague-grundy
 parts:
 - id: idea

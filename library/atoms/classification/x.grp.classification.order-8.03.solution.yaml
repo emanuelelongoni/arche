@@ -19,6 +19,16 @@ references:
 - grp.classification.false-unique-involution-cyclic
 - grp.classification.order-8
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.classification.order-8
+  capability: apply
+  reason: By the classification of groups of order $8$, $G$ is one of the five listed groups.
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: apply
+  reason: The counts $1, 3, 7, 5, 1$ of involutions for the five groups are read from the invariant table.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the number of involutions, so the count identifies whether $G$ is $C_2^3$, $D_4$ or $C_4 \times C_2$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]].'

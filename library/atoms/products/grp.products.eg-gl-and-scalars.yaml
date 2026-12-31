@@ -14,6 +14,16 @@ source:
   first: 413
   last: 420
 references: []
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The theorem says that $SL_n(\mathbb{R})$ is the kernel of the determinant and is normal in $GL_n(\mathbb{R})$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant rules give $\det(\lambda I)=\lambda^n$ and the equivalence between lying in $ZS$ and having determinant $\lambda^n$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The odd-dimensional conclusion uses $Z\cap S$ and $ZS$ exactly as the two conditions of the recognition theorem for an internal direct product.
 relations:
 - relation: same-idea-as
   target: grp.linear.false-gl-is-sl-times-scalars

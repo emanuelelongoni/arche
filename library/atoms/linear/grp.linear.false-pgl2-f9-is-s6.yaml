@@ -11,3 +11,16 @@ source:
   first: 760
   last: 768
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The claim names $PGL_2(\mathbb{F}_9)$ and $PSL_2(\mathbb{F}_9)$.
+- atom: grp.linear.psl2-f9-is-a6
+  capability: read
+  reason: The stated reason quotes $PSL_2(\mathbb{F}_9) \cong A_6$, and the refutation concerns whether this forces the projective group to be $S_6$.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It gives the index $2$ of $PSL_2(\mathbb{F}_9)$ inside $PGL_2(\mathbb{F}_9)$ used in the stated comparison.
+- atom: grp.cosets.index
+  capability: read
+  reason: The assertion says that the copy of $PSL_2(\mathbb{F}_9)$ has index $2$ in each of the two groups.

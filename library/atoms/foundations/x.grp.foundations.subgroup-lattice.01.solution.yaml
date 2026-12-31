@@ -23,6 +23,22 @@ references:
 - grp.foundations.order-of-power
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (a) uses that $\mathbb{Z}/12$ has exactly one subgroup of each order dividing $12$, namely $\langle12/d\rangle$ for order $d$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (b) computes $|8|=12/\gcd(12,8)=3$ in order to identify $\langle8\rangle$ with $\langle4\rangle$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: The subgroup diagram is read and drawn using covering relations in the subgroup lattice.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) names maximal and minimal subgroups from the diagram, which uses their definitions.
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The symbols $\wedge$ and $\vee$ in part (b) denote the meet and join of subgroups in the subgroup lattice.
 annotations:
   technique_note:
   - None from the registry. The subgroups are read off from the description of the subgroups of a cyclic group,

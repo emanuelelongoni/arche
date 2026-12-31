@@ -12,3 +12,13 @@ source:
   last: 498
 references:
 - grp.products.subdirect-is-fibre-product
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroup whose Goursat quotient is considered lies in $G \times H$, so the direct product definition is used.
+- atom: grp.products.goursat
+  capability: read
+  reason: The claim names the Goursat quotient of a subgroup of $G \times H$, so the definition of the Goursat section quotient is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison with a quotient of $G$ and a quotient of $H$ uses the notion of a quotient group.

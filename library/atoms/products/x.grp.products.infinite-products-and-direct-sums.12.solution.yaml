@@ -22,6 +22,34 @@ references:
 - grp.abelian.torsion-subgroup
 - grp.products.direct-factor-quotient
 - grp.products.false-product-of-torsion-is-torsion
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: The product $P$ is operated place by place when $mf=0$ and when $ng-f$ is computed.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The subgroup $T$ consists of the elements with finite support, which is how membership in the direct sum is decided.
+- atom: grp.products.support
+  capability: apply
+  reason: The proof writes $\operatorname{supp} f$ and concludes that it lies among the finitely many prime divisors of $m$, so the support definition controls membership in $T$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The residue arithmetic in $\mathbb{Z}/p$, where $m f(p)\equiv0\pmod p$ forces $f(p)=0$ for $p\nmid m$, is the additive cyclic group modulo $p$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (a) shows that $mf=0$ for some $m\ge1$ exactly when $f$ has finite order, and concludes that the same set is $T$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: For $p\nmid m$ the proof uses that $m$ is invertible modulo $p$, and in part (b) it defines $g(p)=n^{-1} f(p)$ when $p\nmid n$.
+- atom: grp.abelian.divisible-group
+  capability: apply
+  reason: The quotient statement that every coset is $n$ times a coset is used to show $D$ is divisible, so $d=p d'$ for some $d'\in D$.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: If $P$ were the internal direct product of $T$ and $D$, the quotient rule gives $D\cong P/T$.
+- atom: nt.primes.infinite
+  capability: apply
+  reason: The element with $1$ in every place has infinite support only because there are infinitely many primes, so $T\ne P$ and $D\ne0$.
 annotations:
   technique_note:
   - None from the registry. (a) and (b) work place by place, using that a number prime to $p$ is invertible

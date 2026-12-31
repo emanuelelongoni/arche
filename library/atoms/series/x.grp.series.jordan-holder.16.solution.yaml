@@ -29,6 +29,25 @@ references:
 - grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
 - tech.choose-an-extremal-object
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: These quotient maps $G \to G/M_j$ are the coordinates of the map $\varphi_J$.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: 'It turns the family of coordinate maps into the homomorphism $\varphi_J : G \to \prod_{j \in J} G/M_j$.'
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since the kernel of $\varphi_J$ is $D_J$, it identifies $G/D_J$ with the image of $\varphi_J$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: If $D_J \not\le M_i$, then $D_J M_i$ is a normal subgroup strictly containing the maximal normal subgroup $M_i$, so it must equal $G$.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It ensures that the product $D_J M_i$ of normal subgroups is again a normal subgroup, which is then used to enlarge the good set.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three subgroups of order $2$ in $V_4$ give the example with three maximal normal subgroups whose products have order $8$ while $V_4$ has order $4$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]: $G/D$ embeds in the product of the quotients. [[tech.choose-an-extremal-object]]:

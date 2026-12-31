@@ -20,6 +20,22 @@ references:
 - grp.extensions.eg-extensions-of-c2-by-c2
 - grp.extensions.false-every-extension-splits
 - tech.look-at-the-smallest-case
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The displayed extension through $\mathbb{Z}/4$ and the conclusion about a trivial kernel use the defining properties of an extension.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Showing that every automorphism of $C_2$ is inner requires the definition of an inner automorphism.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction between $C_4$ and $C_2\times C_2$ rests on an element of order $4$, so the order of an element must be available.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The step from trivial $N$ to $\pi$ being an isomorphism uses that a homomorphism with trivial kernel is injective.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison with $N\times C_2$ and the identification $C_2\cong N\times C_2$ use the direct product.
 annotations:
   technique_note:
   - '[[tech.look-at-the-smallest-case]].'

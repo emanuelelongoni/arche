@@ -16,6 +16,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: All parts work with rings having an identity, whose basic laws are fixed here.
+- atom: ring.commutative
+  capability: read
+  reason: Part (a) asks when multiplication is commutative, which is the extra condition defined here.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Part (c) counts left zero divisors, so the convention about zero as divisor and witness is needed.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Parts (b) and (c) ask for rings up to isomorphism, whose meaning is given here.
 exercises:
 - atom: ring.cancel.squarefree
   capability: apply

@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement to be proved counts the normal subgroups of $G$ next to all its subgroups.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that the finite group $G$ is a $p$-group, that is, has order a power of $p$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The checking at the end is done for $D_4$, whose subgroups and normal subgroups have to be known.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The checking at the end is done for $Q_8$, whose subgroups and normal subgroups have to be known.

@@ -21,6 +21,28 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.pgroups.elementary-abelian-subgroup-count
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The descriptions of $C_9$ and $C_{25}$ by residues use cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Writing $C_3\times C_3$ as pairs modulo $3$ uses the direct product.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The first sentence, that a subgroup has order $1$, $p$ or $p^2$, uses Lagrange's theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $p$ is $\lbrace e\rbrace$ together with $p-1$ elements of order $p$ because a group of prime order is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counting argument speaks of elements of order $p$, so the order of an element is used.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The counts of elements of order $3$ in $C_9$ and order $5$ in $C_{25}$ use the formula for the order of a power.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The listed subgroups $\langle (1,0)\rangle$, $\langle (0,1)\rangle$, $\langle (1,1)\rangle$ and $\langle (1,2)\rangle$ require generated-subgroup notation.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

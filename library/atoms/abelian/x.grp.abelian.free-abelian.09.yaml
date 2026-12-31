@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $\ker f$ and the homomorphism conditions on $f$ and $s$ are what the displayed expression and equality are about.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: The notation $\ker f+s(F)$ is the product (sum) of two subgroups, so the subgroup-product notion is needed to read the conclusion $A=\ker f+s(F)$.

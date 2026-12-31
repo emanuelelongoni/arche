@@ -22,6 +22,34 @@ references:
 - grp.linear.normal-subgroups-of-primitive-groups.proof-stabiliser-is-maximal
 - grp.nilpotent.frattini-nilpotent
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The subgroup property of $NG_x$ comes from the normality of $N$, not from normality of $G_x$.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: Since $NG_x$ is a subgroup containing the maximal subgroup $G_x$, it equals $G_x$ or $G$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Primitivity makes $G_x$ maximal, producing the two cases of the argument.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: From $NG_x=G_x$ one reads $N\le G_x$, and the same product notation is used in the remaining assertions.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The valid use of normality of $N$ gives $N=gNg^{-1}$, whereas the erroneous assertion assumes normality of $G_x$.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugating the stabiliser gives $gG_xg^{-1}=G_{g\cdot x}$.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: apply
+  reason: A subgroup lying in every point stabiliser lies in the kernel $K$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Every point is $g\cdot x$, and $G\cdot x=X$ is used to see that $N\cdot x=X$ makes $N$ transitive.
+- atom: grp.linear.a5-by-iwasawa
+  capability: apply
+  reason: The example of $A_5$ with the point stabiliser $A_4$ shows that a point stabiliser in a primitive group need not be normal.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]].'

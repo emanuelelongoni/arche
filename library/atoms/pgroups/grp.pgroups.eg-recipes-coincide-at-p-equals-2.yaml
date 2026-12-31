@@ -16,3 +16,10 @@ source:
 references:
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
 - grp.pgroups.pair-unitriangular-over-f3-and-f2
+requires:
+- atom: grp.pgroups.pair-unitriangular-over-f3-and-f2
+  capability: apply
+  reason: Case 2 identifies the unitriangular group over $\mathbb{F}_2$ with $H_2$ and gives $u=(1,1,0)$ of order $4$ inverted by $v=(1,0,0)$.
+- atom: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+  capability: apply
+  reason: The case $b^2=e$ of this proof recognises a group with $x$ of order $4$ inverted by $y$ of order $2$ as $D_4$.

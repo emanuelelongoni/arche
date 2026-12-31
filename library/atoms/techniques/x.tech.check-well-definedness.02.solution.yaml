@@ -27,6 +27,19 @@ references:
 - grp.order.eg-roots-of-unity
 - grp.zoo.circle
 - tech.check-well-definedness
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Addition of classes and the identity class in the quotient group are read from the quotient group structure.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Replacing a name $x$ by $x+k$ is legitimate exactly when the difference $k$ is an integer, which is the coset equality criterion.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: For parts (a) and (d) the identities $2(x+y)=2x+2y$ and the product formula check the homomorphism law.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: Part (d) uses complex numbers built from cosine and sine, so complex arithmetic is used.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

@@ -13,6 +13,10 @@ source:
 references:
 - grp.free.false-local-confluence-suffices
 - grp.free.false-terminating-rewriting-has-unique-normal-forms
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: The claim is about a rewriting system that is terminating and locally confluent and about the irreducible form of its elements.
 relations:
 - relation: generalises
   target: grp.free.reduced-words

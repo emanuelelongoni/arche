@@ -12,6 +12,10 @@ source:
   last: 693
 references:
 - grp.solvable.burnside-paqb
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim says that a finite group of order divisible by at most three primes is solvable, so the definition of a solvable group is needed.
 relations:
 - relation: same-idea-as
   target: grp.solvable.false-three-primes-always-solvable

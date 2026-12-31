@@ -21,6 +21,19 @@ techniques:
 references:
 - grp.actions.eg-six-bead-inventory
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The split of $D_5$ into rotations and five reflections, each fixing one corner and swapping the other four in pairs, determines the five one-cycles, the five-cycle and the reflection cycle pattern.
+- atom: grp.actions.cycle-index
+  capability: read
+  reason: It turns the counts of cycles of each symmetry into the requested cycle-index polynomial $Z$.
+- atom: grp.actions.polya-enumeration
+  capability: apply
+  reason: Evaluating the cycle index at $3$ gives the $39$ colourings, and substituting $a_i=b^i+w^i$ gives the coefficients by number of black corners.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: The coefficients $5$ and $10$ in the powers of $b+w$ are the binomial coefficients used for one and two black corners.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

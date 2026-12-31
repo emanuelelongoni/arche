@@ -17,3 +17,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The circle, centre, radius and angle are taken in the Euclidean plane described here, where lengths and angles are available.
+- atom: geo.between.convex
+  capability: read
+  reason: The condition that $C$ lies strictly between $D$ and $B$ uses the betweenness on a segment defined here.
+- atom: geo.constructions.ruler
+  capability: read
+  reason: The statement that the sliding step is not allowed with an ordinary ruler depends on the rules for a ruler alone given here.

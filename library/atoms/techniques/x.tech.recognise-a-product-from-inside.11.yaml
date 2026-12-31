@@ -19,3 +19,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: The argument concerns the alternating group $A_4$ and its double transpositions.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The final claim identifies the displayed subgroup $V$ with $V_4$ and discusses $V_4 \times C_3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed steps use cycles such as $(1\,2)(3\,4)$ and $(1\,2\,3)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 1 claims that $V$ is a normal subgroup of $A_4$, and step 5 invokes normality of one factor.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Step 3 uses the coprime orders $4$ and $3$ to conclude $V \cap H = \lbrace e \rbrace$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Step 4 uses the trivial intersection to calculate $|VH| = |V| \cdot |H| = 12$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Step 5 and the final claim involve the direct product $V \times H$ and the group $V_4 \times C_3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question is whether the claimed isomorphism $A_4 \cong V_4 \times C_3$ follows from the steps.

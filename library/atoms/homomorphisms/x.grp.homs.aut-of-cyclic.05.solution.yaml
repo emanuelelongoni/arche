@@ -21,6 +21,22 @@ references:
 - grp.homs.eg-generator-mod-25
 - grp.homs.units-mod-n-decomposition
 - grp.homs.units-mod-odd-prime-power
+requires:
+- atom: grp.homs.units-mod-n-decomposition
+  capability: apply
+  reason: The solution applies the decomposition theorem to get $(\mathbb{Z}/2p^e)^\times \cong (\mathbb{Z}/2)^\times \times (\mathbb{Z}/p^e)^\times$.
+- atom: grp.homs.units-mod-power-of-two
+  capability: apply
+  reason: The collapse to an isomorphism modulo $p^e$ uses the statement that $(\mathbb{Z}/2)^\times$ is trivial.
+- atom: grp.homs.primitive-root
+  capability: apply
+  reason: Checking the powers of $3$ modulo $5$ and of $5$ modulo $3$ against all units follows the definition of a primitive root.
+- atom: grp.homs.units-mod-odd-prime-power
+  capability: apply
+  reason: Part 3 of the theorem promotes the noncongruences $3^4=81=3\cdot25+6\not\equiv1\pmod{25}$ and $5^2=25\not\equiv1\pmod9$ to primitive roots modulo $25$ and $27$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Because reduction modulo $p^e$ is an isomorphism, identifying primitive roots modulo $2p^e$ with those modulo $p^e$ uses that an isomorphism preserves the order of a class.
 annotations:
   technique_note:
   - None from the registry. The solution combines the decomposition with the lifting criterion.

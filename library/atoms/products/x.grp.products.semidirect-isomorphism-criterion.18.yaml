@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The whole question uses $D_4=\langle r,s\rangle$, its rotation $r$ of order $4$ and its reflection $s$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $G_s$ and $G_r$ are semidirect products of $D_4$ by $C_2$ with the specified actions.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question asks to compare with $D_4\times C_2$ and count its involutions.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: Part (b) asks why both actions, although by inner automorphisms, behave differently.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Part (a) asks for the number of involutions in $G_s$, $G_r$ and $D_4\times C_2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks which of $G_s$ and $G_r$ is isomorphic to $D_4\times C_2$.

@@ -12,3 +12,10 @@ source:
   last: 443
 references:
 - grp.nilpotent.nilpotent-implies-solvable
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The false claim compares the class $c$ of a nilpotent group with its derived length.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The notion of derived length compared with $c$ is defined by the derived series.

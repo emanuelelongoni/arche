@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Markov's inequality applied to $e^{sQ}$ gives $P(Q\ge(1+\varepsilon)k)\le e^{-s(1+\varepsilon)k}(1-2s)^{-k/2}$.
+- atom: prob.independence.product
+  capability: apply
+  reason: Independence of $Z_1,\ldots,Z_k$ makes $E(e^{sQ})$ the product of the $k$ means computed in Step 1, giving the factor $(1-2s)^{-k/2}$.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: The value of the Gaussian integral is used to compute $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ from $\frac1{\sqrt{2\pi}}\int e^{-(1-2s)x^2/2}dx$.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Substitution and integration by parts give $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ and $E(Z_1^2)=1$.
 proves: prob.concentration.chi-square
 parts:
 - id: idea

@@ -22,3 +22,19 @@ references:
 - grp.products.equivalent-actions
 - grp.products.semidirect-cyclic-acting-group
 - grp.products.semidirect-isomorphism-converse
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The elements $(x,u^i v^j)$ and their square formula are read in the semidirect product attached to $\varphi$ or $\psi$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The groups $N=\mathbb{Z}/3$, $C_4$ and $C_2$ are the cyclic groups used in the witness.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The acting group is $H=\langle u\rangle\times\langle v\rangle\cong C_4\times C_2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The identification of the common image with $\lbrace\pm1\rbrace=\operatorname{Aut}(\mathbb{Z}/3)$ uses the automorphisms of a cyclic group of order $3$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The conclusion that the two products are not isomorphic follows because they have $3$ and $7$ involutions respectively.

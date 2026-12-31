@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The task asks for the only Sylow $p$-subgroup of $K$, and lines (d) and (f) use the maximality definition.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Lines (c), (e), (h) and (d) speak of $p$-subgroups and of $S$ being a $p$-group.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: Line (e) states that a normal Sylow subgroup contains every $p$-subgroup, which is the fact a reader must check about that line.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line (b) asserts that $S\cap K$ is normal in $G$, so judging that option requires the definition of normality.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Line (g) speaks of $Q$ being conjugate in $G$ to a subgroup of $S$, so the notion of a conjugate subgroup is present.

@@ -9,6 +9,19 @@ source:
 body: Let a finite group G act transitively on a nonempty set X and let H ≤ G. Then H acts transitively
   on X if and only if G = H Gₓ for some x ∈ X, equivalently for every x ∈ X.
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The statement assumes that $G$ is a finite group, so the definition of a finite group is used.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Both the action of $G$ and the restricted action of $H$ are asserted to be transitive, which uses the definition of transitive action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The notation $G_x$ is the stabiliser of the point $x$, so its definition is used.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equality $G = H G_x$ uses the product of the subgroup $H$ and the stabiliser $G_x$ as a product set.
 relations:
 - relation: specialises
   target: grp.actions.transitive-subgroup-factorisation

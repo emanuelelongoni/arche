@@ -54,3 +54,34 @@ references:
 - grp.sylow.no-simple-below-60
 - x.grp.series.composition-series.02
 - x.grp.series.jordan-holder.04
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both cases list and count composition series, so the reader needs the definition of a composition series.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The prompt and summary compare composition factors with multiplicity and composition length.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: This example gives the normal subgroups of $S_4$ and hence its three composition series $S_4>A_4>V_4>K>1$.
+- atom: x.grp.series.jordan-holder.04
+  capability: apply
+  reason: The case on the matrix group $SL_2$ over three elements uses the trace identity $g^2=tg-I$ and the resulting normal subgroup $Q$ isomorphic to $Q_8$.
+- atom: x.grp.series.composition-series.02
+  capability: apply
+  reason: The composition series of $Q_8$ counted for the matrix group are supplied by this exercise.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: The argument uses that a simple quotient of order less than $60$ must be abelian.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Combined with the bound below $60$, this theorem makes a simple quotient have prime order $2$ or $3$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: A maximal normal subgroup $M$ has simple quotient, which lets the argument restrict the order of the quotient.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: The exclusion of a subgroup of index $2$ uses that such a subgroup contains every square and every element of odd order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index-$3$ case uses that $|M|=8$, so every element of $M$ has order dividing $8$.

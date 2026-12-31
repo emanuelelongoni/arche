@@ -59,6 +59,58 @@ references:
 - x.grp.foundations.cyclic-groups.13
 - x.grp.foundations.order-of-element.12
 - x.grp.foundations.subgroup-lattice.16
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (a) has $s(s(x)) = x^4$ for $s(x) = x^2$, which is an exponent law.
+- atom: x.grp.foundations.subgroup-lattice.16
+  capability: apply
+  reason: Part (b) uses the group $\mu_{2^\infty}$ and the fact that its proper subgroups are the finite $\mu_{2^k}$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (c) takes $S_3$ and lists its element orders $1, 2, 2, 2, 3, 3$ as the witness.
+- atom: grp.foundations.element-of-lcm-order
+  capability: apply
+  reason: Part (d) uses that commuting elements of orders $4$ and $6$ give an element of order $\operatorname{lcm}(4, 6) = 12$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Parts (d), (h) and (j) use that all elements of an abelian group commute when products are reordered or combined.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (f), (h) and (j) use the order of $x$, the order $2$ of the class of $-1$, and elements of order $3$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Part (e) uses that the solutions of $x^d = e$ in a cyclic group number $d$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part (e) uses that a cyclic group of order $n$ has $\varphi(d)$ elements of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The comparison $\varphi(d) \le d - 1 < d$ for $d \ge 2$ uses that $\varphi(d)$ counts numbers coprime to $d$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Part (f) uses that the order of $x$ divides $|H|$ and $|K|$ when $x$ lies in the finite subgroups $H$ and $K$.
+- atom: x.grp.foundations.cyclic-groups.13
+  capability: apply
+  reason: Part (g) uses the entry showing that $\mathbb{Q}_{>0}$ is not cyclic.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Part (g) uses that being cyclic is carried by an isomorphism from $\mathbb{Q}_{>0}$ to a cyclic subgroup.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: 'Part (g) notes that $\langle 2 \rangle = \lbrace 2^k : k \in \mathbb{Z} \rbrace$ is a subgroup.'
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: Part (h) uses that the product $P$ of all elements of a finite abelian group is $1$ or the only element of order $2$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Part (h) uses that $(\mathbb{Z}/n)^\times$ is a finite abelian group for $n \ge 3$.
+- atom: grp.foundations.chain-of-subgroups-cyclic
+  capability: apply
+  reason: Part (i) invokes the theorem that a finite group whose subgroups are comparable under inclusion is trivial or cyclic of prime power order.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Part (j) uses that $x^{-1}$ has the same order $3$ as $x$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]] in (j); [[tech.test-against-infinite-groups]] in (b); [[tech.distinguish-by-an-invariant]]

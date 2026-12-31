@@ -21,3 +21,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Step 1 supposes that $G$ is simple of order $56$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Steps 2, 4 and 5 concern Sylow $7$-subgroups and Sylow $2$-subgroups.
+- atom: grp.sylow.counting
+  capability: read
+  reason: It supplies the divisibility and congruence tests used to restrict $n_7$ and $n_2$.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: It explains why simplicity excludes a single Sylow subgroup in steps 2 and 4.
+- atom: grp.cosets.prime-order-cyclic
+  capability: read
+  reason: It justifies step 3's claim that distinct subgroups of order $7$ meet only in $e$ and contain $6$ nonidentity elements.

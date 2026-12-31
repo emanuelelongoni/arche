@@ -19,6 +19,19 @@ references:
 - grp.nilpotent.closure-properties.proof-intersect-and-push-a-central-series
 - grp.nilpotent.eg-abelian-factors-not-central
 - tech.squeeze-between-series
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: It gives the inclusion $[G_{i+1}, G] \le G_i$ that makes line B's step and line D's step work inside a central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: It supplies the element criterion that line B invokes, so that the accepted upward induction step is valid.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: It defines the lower-central terms and the recurrence used by line D, whose accepted step is part of the downward induction.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It supplies the commutator-subgroup monotonicity behind the condition $[G_{i+1}, G] \le G_i$ that B uses and the corresponding step in D.
 annotations:
   technique_note:
   - '[[tech.squeeze-between-series]].'

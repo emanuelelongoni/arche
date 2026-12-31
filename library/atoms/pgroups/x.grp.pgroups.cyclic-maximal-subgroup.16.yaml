@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.pgroups.cyclic-maximal-subgroup
+  capability: read
+  reason: At $p=2$ it names the four $2$-group families that are the groups of order $32$ in the question.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) separates cyclic subgroups of order $4$ from those isomorphic to $V_4$, so cyclicity must be understood.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It defines $V_4$, the other isomorphism type among the subgroups of order $4$ to be counted.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) asks which general fact about $p$-groups the counts illustrate.

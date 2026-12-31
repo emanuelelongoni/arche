@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Parts (a) and (b) ask about the subgroups and proper subgroups of $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) compares the elements of order $4$ of $D_4$ and $Q_8$, so the reader needs the definition of $Q_8$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part (a) asks whether $D_4$ is the internal direct product of two proper non-trivial subgroups, so the defining conditions for an internal direct product are needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks whether every proper subgroup of $D_4$ is abelian, so the meaning of commuting elements and of an abelian group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) counts elements of order $4$, so the notion of the order of an element is needed.

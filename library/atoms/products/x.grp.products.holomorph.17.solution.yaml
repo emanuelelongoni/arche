@@ -49,6 +49,25 @@ references:
 - grp.zoo.false-isomorphic-subgroups-are-conjugate
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: It identifies $H$ with the holomorph of $\mathbb{Z}/8$ inside $\operatorname{Sym}(\mathbb{Z}/8)$ and gives $H=T\rtimes M$ with $M=\{f_{a,0}\}\cong(\mathbb{Z}/8)^\times$.
+- atom: grp.products.semidirect-intermediate-subgroups
+  capability: apply
+  reason: Part 1 gives that the subgroups containing $T$ are exactly the subgroups $T\rtimes B$ for subgroups $B$ of $M$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The unit group $\{1,3,5,7\}$ is a four-group, and its five subgroups give the five subgroups containing $T$.
+- atom: x.grp.products.holomorph.02.solution
+  capability: apply
+  reason: The order counts sorted by multiplier, including that $A=f_{5,1}$ has order $8$, are taken from Exercise 2.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The relation $f_{a,0}t_1f_{a,0}^{-1}=t_a$ recognizes $K_a$ as $C_8\rtimes_a C_2$, and similarly recognizes $K=\langle A\rangle\rtimes\langle B\rangle$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The different numbers $9$, $5$ and $3$ of elements of order $2$ show that no two of the three groups are isomorphic.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]] for each $K_a$ and for $K$; [[tech.distinguish-by-an-invariant]]

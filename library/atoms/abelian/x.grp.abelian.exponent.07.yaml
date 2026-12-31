@@ -22,3 +22,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Step (1) rests on commutativity, and the claim is set in an abelian group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The symbols $|a|$, $|b|$ and the order of $ab$ throughout the argument use the definition of element order.
+- atom: grp.foundations.shifted-power-law
+  capability: state
+  reason: Step (1), $(ab)^k=a^k b^k$, is the power rule for commuting elements and must be examined here.

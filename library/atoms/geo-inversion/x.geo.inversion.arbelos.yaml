@@ -13,6 +13,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.inversion.map
+  capability: read
+  reason: The instruction to use an inversion with centre $0$ requires knowing what an inversion of the plane is.
+- atom: lin.turn.fields
+  capability: read
+  reason: The phrase positive imaginary part and the use of the real axis place the picture in the complex numbers.
 exercises:
 - atom: geo.inversion.circles
   capability: apply

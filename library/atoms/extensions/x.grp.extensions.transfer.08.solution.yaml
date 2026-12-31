@@ -16,6 +16,13 @@ references:
 - grp.extensions.transfer
 - grp.extensions.transfer.proof-change-the-transversal-and-reindex
 - grp.extensions.transfer.proof-monomial-matrices
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proof uses part 1 of the transfer theorem to see that the map sending each $i$ to $g'(i)$ permutes the indices, so the first product contains the same factors.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The reason that order does not matter in $H/H'$, and that the two products can be separated, is that $H/H'$ is an abelian quotient.
 annotations:
   technique_note:
   - None from the registry. The step reindexes a product along a permutation.

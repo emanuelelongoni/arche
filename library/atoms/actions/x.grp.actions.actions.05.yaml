@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Parts (a) and (c) ask about faithful actions, so one needs the definition that a faithful action is one in which only the identity fixes every point.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (b) asserts that every element of a group of order $7$ fixes every point of a five-point set, which uses the notion of fixed points of an action.

@@ -30,6 +30,28 @@ references:
 - grp.products.direct-product
 - grp.zoo.s3
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The proof counts elements satisfying $x^2=e$ as the identity together with the elements of order $2$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The coordinate formula $(g,h)^2=(g^2,h^2)$ comes from multiplication in the direct product.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For a prime $p$, $x^p=e$ leaves only the identity and elements of order $p$ because the order divides $p$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The value $3$ for the number of elements of order $2$ in $S_3$ comes from its transpositions.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: The value $5$ for $D_4$ is supplied by the list consisting of the half turn and the four reflections.
+- atom: x.grp.products.direct-product.03.solution
+  capability: apply
+  reason: The failure for order $4$ uses the quoted count that $C_4\times C_4$ has $12$ elements of order $4$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The counts in $C_4$ use which orders occur in a cyclic group, including that $C_4$ has $2$ elements of order $4$ and $C_4$ has $4$ solutions of $x^4=e$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

@@ -16,3 +16,13 @@ source_proof_group:
 - grp.homs.units-mod-n-decomposition.proof-injective-then-count
 - grp.homs.units-mod-n-decomposition.proof-build-the-preimage
 references: []
+requires:
+- atom: grp.homs.units-mod-n-decomposition.proof-injective-then-count
+  capability: read
+  reason: The comparison calls this the counting proof and says it settles surjectivity by an injection between finite sets of the same size.
+- atom: grp.homs.units-mod-n-decomposition.proof-build-the-preimage
+  capability: read
+  reason: The comparison calls this the explicit proof and says it constructs the preimage and its idempotents.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The counting proof concludes surjectivity because an injective map between finite sets of the same size is onto.

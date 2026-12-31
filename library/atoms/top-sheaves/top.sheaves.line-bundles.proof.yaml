@@ -22,6 +22,28 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The proof interprets the transition functions $c_{ij}$ as a Čech cocycle and compares its cohomology class.
+- atom: top.built.sum
+  capability: read
+  reason: In constructing the bundle from a cocycle the proof starts with the disjoint union of the pieces $U_i$ times $K$.
+- atom: top.built.quotient
+  capability: apply
+  reason: Identifying points across overlapping pieces forms the quotient space that carries the new line bundle.
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: The Lebesgue number of a cover gives the short overlapping intervals on which the bundle has compatible frames.
+- atom: top.trace.box
+  capability: apply
+  reason: The closed interval $[0,1]$ is compact, which is what allows the finite overlapping frame construction.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: For the nontrivial real bundle the proof uses a continuous section satisfying $s(0)=-s(1)$, whose zero follows from the intermediate value theorem.
+- atom: top.built.patching
+  capability: apply
+  reason: Part (c) checks continuity of the proposed trivialisation in each frame and concludes it is continuous globally.
 proves: top.sheaves.line-bundles
 parts:
 - id: idea

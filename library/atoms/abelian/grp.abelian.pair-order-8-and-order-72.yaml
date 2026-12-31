@@ -41,3 +41,19 @@ references:
 - grp.abelian.primary-decomposition
 - grp.abelian.size-of-killed-subgroup
 - grp.products.crt
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: Case 1 classifies the abelian groups of order $8$ by lists $(e_1, \dots, e_m)$ with $e_1 + \cdots + e_m = 3$ and asserts that the list depends only on the group.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The counts $2$, $4$ and $8$ of solutions of $x^2 = e$ in the three groups are obtained from the factor-by-factor count of killed elements.
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: Case 2 splits an abelian group of order $72$ into its $2$-component of order $8$ and its $3$-component of order $9$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identities $C_6 \times C_{36}$ and $C_{12} \times C_{18}$ come from merging cyclic factors of coprime orders in $C_2 \times C_4 \times C_3 \times C_9$.
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The number $3$ for order $8$ and the product $3 \times 2 = 6$ for order $72$ come from counting possible exponent partitions prime by prime.

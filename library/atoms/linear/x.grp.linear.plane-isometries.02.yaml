@@ -16,3 +16,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The proof concerns an isometry $s$ with $s(0)=0$, so the definition of an isometry of the plane is needed.
+- atom: lin.singular.dots
+  capability: read
+  reason: The expression uses $s(x)\cdot s(y)$ and squared lengths $|s(x)|^2$, so the dot product and norm must be understood.

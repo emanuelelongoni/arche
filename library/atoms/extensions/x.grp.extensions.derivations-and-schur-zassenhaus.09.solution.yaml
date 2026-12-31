@@ -19,6 +19,31 @@ references:
 - grp.extensions.complements-and-h1
 - grp.sylow.frattini-argument
 - x.grp.extensions.derivations-and-schur-zassenhaus.10
+requires:
+- atom: grp.extensions.extension
+  capability: apply
+  reason: The ordering uses the extension maps $\iota$ and the unique element of $K_{d'}$ lying over $y$.
+- atom: grp.extensions.section
+  capability: apply
+  reason: It supplies the homomorphic section $\sigma$ and the element $\sigma(y)$ over $y$.
+- atom: grp.extensions.derivation
+  capability: apply
+  reason: It defines the coboundary derivations $d_a$, so line E yields $d'-d=d_a\in B^1(Q,A)$.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: It shows that each $K_d$ is a subgroup and that $\iota(A)K_d=G$, as used in lines C and D.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: It identifies the action of $Q$ on $A$ as conjugation by a lift, which gives $\sigma(y)\iota(-a)=\iota(-y\cdot a)\sigma(y)$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The arrangement of the lines works with the conjugate subgroups $gK_dg^{-1}$ and $K_{d'}$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The counterexample uses $S_3$ with $A=A_3$, where the rotation $r$ does not commute with the reflection $s$.
+- atom: grp.cosets.eg-conjugate-subgroups-s3-d4
+  capability: apply
+  reason: It records that the three order-$2$ complements in $S_3$ are distinct and conjugate, so line Y is false.
 annotations:
   technique_note:
   - None from the registry. The lines are the proof of item 4 of [[grp.extensions.complements-and-h1]],

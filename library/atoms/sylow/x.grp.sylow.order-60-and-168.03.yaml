@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The question asks for the cycle type of the permutation induced on six subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The six subgroups in the question are the Sylow $5$-subgroups of $A_5$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The action on the six subgroups is by conjugation, so the conjugation action on subgroups is the setting in which fixed points are counted.
+- atom: grp.sylow.eg-a5
+  capability: read
+  reason: The assertion in the question that $A_5$ has six Sylow $5$-subgroups is the count from the Sylow subgroups of $A_5$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question distinguishes elements of order $2$, $3$ and $5$, so the order of an element is used.

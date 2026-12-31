@@ -12,3 +12,10 @@ source:
   last: 516
 references:
 - grp.pgroups.counting-subgroups
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim concerns the number of conjugates of a $p$-subgroup, so the defining condition of a finite $p$-subgroup used for Sylow subgroups is needed.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The assertion counts conjugates of a subgroup, so conjugate subgroups must be defined.

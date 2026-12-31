@@ -16,3 +16,13 @@ source:
   last: 121
 references:
 - grp.zoo.units-mod-n
+requires:
+- atom: nt.division.congruence
+  capability: apply
+  reason: From $ax \equiv ay \pmod n$ the proof reads that $n$ divides $a(x-y)$, using how congruence respects products.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Euclid's lemma turns $n$ dividing $a(x-y)$ and $\gcd(a,n)=1$ into $n$ dividing $x-y$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Since $\mathbb{Z}/n$ is finite, injectivity of $m_a$ gives that $1$ is a value of $m_a$.

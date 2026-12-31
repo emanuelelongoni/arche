@@ -18,6 +18,16 @@ references:
 - grp.homs.isomorphism-invariants
 - grp.order.isomorphism-invariants
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The proof reads an order isomorphism as a bijection that preserves and reflects the order in the candidate lines.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The hypothesis and the final line concern $y$ covering $x$, so the definition of a cover is needed to see what E contradicts.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The rejection of F rests on the distinction between preserving the order and reflecting it; preserving goes from $P$ to $Q$, while reflection is needed back from $Q$ to $P$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

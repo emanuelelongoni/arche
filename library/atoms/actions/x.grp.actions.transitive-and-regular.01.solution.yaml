@@ -27,6 +27,25 @@ references:
 - grp.sylow.conjugacy
 - tech.restrict-the-action-to-a-subgroup
 - x.grp.actions.orbit-stabiliser.05
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The orbit of a corner under $H$ is the listed set of its images under the elements of $H$.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: A transitive action has one orbit, while the listed cases with two or four orbits are not transitive.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The orbit sizes in (a) to (d) divide $|H|$, so a subgroup of order $1$ or $2$ cannot have an orbit of size $4$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The text writes the stabiliser of a corner in $H$ as $H \cap G_x$, where $G_x$ is its stabiliser in $D_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The data sheet supplies $r^2 = (1\,3)(2\,4)$, $s = (2\,4)$ and $rs = (1\,2)(3\,4)$ for reading the orbits.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: state
+  reason: It lists the subgroups of order $4$ as $\langle r \rangle$, $V = \lbrace e, r^2, rs, r^3 s \rbrace$ and $W = \lbrace e, r^2, s, r^2 s \rbrace$.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]].'

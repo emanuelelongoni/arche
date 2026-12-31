@@ -34,6 +34,28 @@ references:
 - grp.linear.triangular-and-diagonal-groups
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: Statement 6 gives $|P|=q^2(q-1)|GL_2(\\mathbb{F}_q)|$ and hence the order in (a).
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula $|GL_2(\\mathbb{F}_q)|=(q^2-1)(q^2-q)$ and the value $11232=|GL_3(\\mathbb{F}_3)|$ come from the order of the general linear group.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: Statement 3 gives transitivity on lines, and the final basis argument carries any incident point-line pair to $\\langle e_1\\rangle$ on $\\langle e_1,e_2\\rangle$.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: It supplies the number $q^2+q+1$ of lines and the $q+1$ points on each line.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of the stabiliser of a line is $|GL_3(\\mathbb{F}_q)|/(q^2+q+1)$ by this formula.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: Fixing the point and the line is exactly being upper triangular, so the subgroup is $B_3(\\mathbb{F}_q)$ with $(q-1)^3$ diagonal and $q^3$ above-diagonal choices.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Moving one incident pair to another makes its stabiliser a conjugate, hence of the same order $216$.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]] in (b) and in the check in (d); [[tech.stabilise-a-flag]] in

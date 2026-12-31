@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question asks for extensions of $V_4$ by $C_2$ up to equivalence and for their middle groups, so the definition of extension is needed.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The kernel $V_4$ in the question is the Klein four-group, so its identity and multiplication must be known.

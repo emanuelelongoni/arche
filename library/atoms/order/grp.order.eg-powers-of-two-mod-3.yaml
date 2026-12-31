@@ -16,3 +16,10 @@ source:
   first: 366
   last: 368
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The quotients by congruence modulo $3$ and modulo $2$ are the residue classes between which the rule is being tested.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The numbers $1$ and $4$ lie in one class modulo $3$ yet $2^1$ and $2^4$ differ modulo $3$, so the first rule fails independence of representatives, while the parity reduction satisfies the criterion.

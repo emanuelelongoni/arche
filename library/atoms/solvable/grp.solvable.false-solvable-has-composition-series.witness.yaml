@@ -13,3 +13,19 @@ source:
 refutes: grp.solvable.false-solvable-has-composition-series
 references:
 - lesson.grp.solvable.closure-properties
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The witness supposes a composition series of $\mathbb{Z}$ and uses that its factors are simple.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The additive group $\mathbb{Z}$ is solvable because it is abelian, in the sense of the definition of solvability.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: Every non-zero subgroup of $\mathbb{Z}$ is $m\mathbb{Z}$, and then $2m\mathbb{Z}$ is a proper non-zero subgroup of it.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: To contradict the composition series, $G_{n-1} = m\mathbb{Z}$ must fail to be simple.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $2m\mathbb{Z}$ is normal in $m\mathbb{Z}$ because all subgroups of an abelian group are normal.

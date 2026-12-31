@@ -10,3 +10,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The claim concerns a complex polynomial of degree $n\ge1$ and its derivative.
+- atom: ring.multiple.simple
+  capability: read
+  reason: The roots $\alpha_1,\dots,\alpha_n$ are listed with multiplicities, so the distinction between simple and repeated factors is used.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The condition $f'(z)=0$ refers to the formal derivative polynomial of $f$.

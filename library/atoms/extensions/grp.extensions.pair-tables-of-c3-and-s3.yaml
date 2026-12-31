@@ -49,3 +49,28 @@ references:
 - grp.extensions.character-table-facts
 - grp.extensions.pair-permuting-coordinates
 - grp.extensions.permutation-character
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: Both cases display representations of finite groups and compare their traces, so the basic vocabulary of a linear representation is used.
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+  reason: The trace computations use that a $1 \times 1$ matrix is its own trace and that taking a direct sum adds traces.
+- atom: grp.extensions.pair-permuting-coordinates
+  capability: read
+  reason: The plane $S$ on which $S_3$ permutes coordinates in Case 2 is the representation described there.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case 2 uses the six elements of $S_3$ grouped into the classes $e$, the three transpositions and the two $3$-cycles.
+- atom: lin.turn.fields
+  capability: read
+  reason: Case 1 uses complex numbers such as $\omega = e^{2\pi i/3}$ and complex conjugation.
+- atom: grp.extensions.character-orthogonality
+  capability: state
+  reason: The shared conclusion that different rows give $0$ and a row against itself gives $1$ is the orthogonality theorem for irreducible characters.
+- atom: grp.extensions.permutation-character
+  capability: state
+  reason: The observation that the squares of the first column add up to $|G|$ is supplied there.
+- atom: grp.extensions.character-table-facts
+  capability: state
+  reason: The comparison between the number of rows and the number of conjugacy classes is one of the facts stated there.

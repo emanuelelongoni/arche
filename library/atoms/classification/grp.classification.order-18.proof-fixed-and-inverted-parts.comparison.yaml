@@ -19,3 +19,16 @@ source_proof_group:
 - grp.classification.order-18.proof-canonical-forms
 - grp.classification.order-18.proof-fixed-and-inverted-parts
 references: []
+requires:
+- atom: grp.classification.order-18.proof-canonical-forms
+  capability: read
+  reason: The comparison identifies this as the canonical-form proof, which uses matrices and reaches $C_9$ by arithmetic modulo $9$.
+- atom: grp.classification.order-18.proof-fixed-and-inverted-parts
+  capability: read
+  reason: The comparison identifies this as the splitting proof, which writes $P_+$ and $P_-$ as the eigenspaces $E_+$ and $E_-$ for $P=C_3\times C_3$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: state
+  reason: The comparison says the splitting proof treats $C_9$ by noting that a cyclic group of prime-power order has only one subgroup of prime order.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The comparison says a cyclic group of prime-power order cannot be the direct product of two non-trivial subgroups.

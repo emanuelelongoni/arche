@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.zorn
+  capability: read
+  reason: The task takes Zorn's lemma as its hypothesis, so its exact statement about non-empty posets and chains with upper bounds must be known.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The task is to prove the axiom of choice directly, so the choice-function formulation to be proved must be known.

@@ -50,6 +50,31 @@ references:
 - tech.realise-inside-a-concrete-group
 - tech.tabulate-and-guess
 - x.grp.pgroups.cyclic-maximal-subgroup.13
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The solution uses $|S|=p(p-1)(p+1)$ to obtain the $2$-parts $8,8,16$ and the order of a Sylow $2$-subgroup.
+- atom: grp.foundations.involution
+  capability: apply
+  reason: Part (a) starts from $g^2=I$ in $\operatorname{SL}_2(\mathbb{F}_p)$ and finds the elements of order $2$.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The solution chooses a Sylow $2$-subgroup $T$ and reads its order as the $2$-part of $|S|$.
+- atom: grp.sylow.containment
+  capability: apply
+  reason: The explicit eight-element subgroup $\langle a,b\rangle$ is placed inside a Sylow $2$-subgroup $T$ by the containment theorem.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: After showing that $T$ has only the involution $-I$, the solution invokes the dichotomy that such a $2$-group is cyclic or generalised quaternion.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The relations of $a$ and $b$ give the pair data $(-1,2)$, which identifies $\langle a,b\rangle$ with $Q_8$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: The names $Q_8$ and $Q_{16}$ for the Sylow subgroups are the generalised quaternion groups fixed in this definition.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $T$ is shown to be non-abelian, the theorem that cyclic groups are abelian rules out the cyclic alternative.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]] in (a): an involution is diagonalised and its determinant

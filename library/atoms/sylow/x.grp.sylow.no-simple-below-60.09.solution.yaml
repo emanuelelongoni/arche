@@ -27,6 +27,19 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
 - x.grp.sylow.counting-elements.15
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruence conditions give $n_2 \in \lbrace 1, 7 \rbrace$ and $n_7 \in \lbrace 1, 8 \rbrace$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The value $1$ in $n_2 \in \lbrace 1, 7 \rbrace$ would make the Sylow $2$-subgroup normal, so simplicity forces $n_2 = 7$.
+- atom: grp.homs.simple-abelian
+  capability: apply
+  reason: Because $112$ is not prime, $G$ is not abelian.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: It embeds $G$ in $A_7$, so $112$ must divide $7!/2 = 2520$, which it does not.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]].'

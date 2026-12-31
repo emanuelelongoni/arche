@@ -29,6 +29,43 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-by-conjugation-on-elements
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The count of $m$ involutions in $D_m$ and the list of $7$ involutions in $D_6$ come from the theorem on involutions of dihedral groups.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The cyclic group $C_{2m}$ has exactly one involution because a cyclic group of even order has one element of order $2$.
+- atom: grp.classification.order-18-model-invariants
+  capability: apply
+  reason: The counts $1,1,9,3,9$ for the five groups of order $18$ are read from the invariant table.
+- atom: grp.classification.eg-four-groups-of-order-30
+  capability: apply
+  reason: The counts $1,15,3,5$ for the four groups of order $30$ are read from the table of the four groups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof speaks of a Sylow $2$-subgroup of order $2$, so the definition of a Sylow $p$-subgroup is used.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Existence of a Sylow $2$-subgroup supplies a subgroup of order $2$ in a group of order $2m$ with $m$ odd.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Any two Sylow $2$-subgroups are conjugate, so if $g\{e,b\}g^{-1} = \{e,b'\}$ then $g b g^{-1} = b'$ and the involutions form one class.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The class of $b$ has size the index $2m/|C_G(b)|$, which divides $|G| = 2m$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: Since $b \in C_G(b)$, the order $2$ of $b$ divides the even number $|C_G(b)|$, and hence the class size is odd.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Alternatively, the number of involutions is the number $n_2$ of Sylow $2$-subgroups, which is odd and divides $m$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: In $D_6$ the sets $\lbrace s, r^2 s, r^4 s \rbrace$ and $\lbrace rs, r^3 s, r^5 s \rbrace$, together with $r^3$, are three classes.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4 = C_2 \times C_2$ the three involutions are central and form three classes.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.act-by-conjugation-on-elements]].'

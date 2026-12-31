@@ -13,3 +13,16 @@ source:
 refutes: grp.series.false-same-length-series-are-equivalent
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness uses the element $r$ of order $4$ in $D_4$ and its subgroups $\langle r\rangle$ and $\langle r^2\rangle$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors of the two series are quotient groups by the normal subgroups $\langle r\rangle$ and $\langle r^2\rangle$.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It identifies $D_4/\langle r^2\rangle$ with $V_4$ and shows that $\langle r^2\rangle$ is central.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The classification of groups of order $4$ distinguishes $C_4$ from $V_4$, so the factors of the two series are not isomorphic.

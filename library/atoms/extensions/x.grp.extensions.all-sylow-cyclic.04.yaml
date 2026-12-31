@@ -18,3 +18,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The four questions are about metacyclic groups, so the definition requiring a cyclic normal subgroup with cyclic quotient is used throughout.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) and the counterexample in part (b) concern $Q_8$, whose definition supplies the group being tested.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (c) and (d) concern the condition that every Sylow subgroup is cyclic, so the definition of Sylow subgroup is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The word cyclic in the metacyclic condition, in splitting and in the Sylow hypothesis uses the definition of a cyclic group.
+- atom: grp.products.complement
+  capability: read
+  reason: The wording of part (b) speaks of a complement to $N$, so that notion is required to understand the claim.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ in the metacyclic and split-extension conditions uses the notion of a quotient group.

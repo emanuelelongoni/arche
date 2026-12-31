@@ -13,6 +13,10 @@ source:
 refutes: tech.apply-dedekind-modular-law.false-factorisation-passes-to-every-subgroup
 references:
 - grp.order.distributive-lattice
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: Its table gives $V_4=⟨a⟩⟨b⟩$ and shows that the third subgroup $⟨ab⟩$ meets $⟨a⟩$ and $⟨b⟩$ only at $e$.
 lean:
   path: lean/Arche/Lessons/Sol/First/B03.lean
   declaration: Arche.Lessons.Sol.First.B03.factorisation_does_not_pass_down

@@ -16,6 +16,16 @@ source:
   last: 194
 refutes: tech.use-the-smallest-prime-divisor.false-index-p-squared
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In $D_4$ the element $s$ and the rotation $r$ satisfy $r s r^{-1}=r^2 s\ne s$, which gives the subgroup $\lbrace e,s\rbrace$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $\lbrace e,s\rbrace$ has index $4=2^2$ in a group of order $8$.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: Because the conjugate $r s r^{-1}$ of $s$ is not in $\lbrace e,s\rbrace$, the subgroup is not normal.
 title: A reflection in the dihedral group of order 8
 gist: A subgroup of order $2$ and index $4$ that a rotation moves, and a subgroup of order $3$ in $A_4$
   with trivial core.

@@ -27,6 +27,19 @@ references:
 - grp.permutations.splitting-by-centraliser
 - tech.conjugate-by-relabelling
 - tech.fibres-are-cosets
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Parts (a) and (b) relabel the entries of $\tau$ by $\sigma$ and $\sigma^{-1}$, and part (c) uses the same alignment to list the conjugators.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Part (c) uses part 3 to make the conjugators carrying $\tau$ to $\mu$ the coset $\sigma\,C_{S_7}(\tau)$.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: For type $5,1,1$ it gives $|C_{S_7}(\tau)|=5\cdot1^2\cdot2!=10$ and the description $\tau^j\epsilon$ with $\epsilon\in\lbrace e,(6\,7)\rbrace$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The centraliser count starts from the cycle type $5,1,1$ of $\tau$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]].'

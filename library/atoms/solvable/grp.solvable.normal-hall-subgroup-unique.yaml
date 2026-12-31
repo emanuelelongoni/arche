@@ -13,6 +13,19 @@ source:
   first: 170
   last: 176
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed to be a Hall subgroup of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 describes $N$ as the elements $g\in G$ with $g^n=e$, equivalently whose order divides $n$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 3 concludes that the subgroup $N$ is characteristic in $G$.
 relations:
 - relation: generalises
   target: grp.sylow.normal-iff-unique

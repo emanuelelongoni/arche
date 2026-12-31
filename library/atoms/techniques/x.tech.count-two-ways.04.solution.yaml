@@ -22,6 +22,19 @@ references:
 - grp.linear.order-of-gl
 - grp.sylow.sylow-of-gl
 - tech.count-by-successive-choices
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: The count is a count of matrices whose effect can be undone, as the definition of an invertible matrix says.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The second count restricts attention to the upper triangular matrices named in the question.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: The text uses that an upper triangular matrix with diagonal entries $a,d$ has determinant $ad$.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: The equivalence of invertibility with $a\ne0$ and $d\ne0$ comes from the determinant test for invertibility.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

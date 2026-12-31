@@ -27,6 +27,16 @@ references:
 - grp.foundations.false-subgroups-of-q-are-multiples
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The join in (a) is computed as $2ℤ$ from the gcd formula, and the intersection in (b) as $12ℤ$ from the least common multiple formula.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The description of the subgroups as $nℤ$ supplies every non-trivial subgroup used in the arguments for (c) through (f).
+- atom: grp.foundations.hasse-diagram
+  capability: apply
+  reason: Showing that $2ℤ$ covers $6ℤ$ means showing that no subgroup lies strictly between them, as the definition of covering requires.
 annotations:
   technique_note:
   - None from the registry. Each part reads a containment as a divisibility.

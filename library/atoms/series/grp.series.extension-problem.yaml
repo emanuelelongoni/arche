@@ -19,6 +19,22 @@ references:
 - grp.extensions.extension
 - grp.extensions.extension-problem
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.jordan-holder
+  capability: apply
+  reason: The definition begins with the theorem that every finite group has a well-defined list of composition factors.
+- atom: grp.series.composition-series
+  capability: read
+  reason: A composition series $G = G_0 > \cdots > G_n = 1$ is described as building $G$ in $n$ steps with normal subgroups and simple quotients.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Hölder's programme is stated in terms of the list of composition factors that remains after forgetting how the steps are glued.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 1 asks for all finite simple groups, and each step of the series uses a simple quotient $G_i / G_{i+1}$.
+- atom: grp.extensions.extension
+  capability: read
+  reason: Part 2 defines the extension problem by asking for groups with normal subgroup isomorphic to $N$ and quotient isomorphic to $Q$, which is the notion made precise here.
 relations:
 - relation: illuminates
   target: grp.extensions.extension

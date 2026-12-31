@@ -14,3 +14,7 @@ refutes: grp.permutations.false-number-of-transpositions-is-determined
 references:
 - grp.permutations.minimal-transposition-length
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first counterexample rewrites the cycle $(1\,2\,3)$ as products of transpositions, so the reader needs the definition of cycles to check the displayed factorisations.

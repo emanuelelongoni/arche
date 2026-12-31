@@ -20,6 +20,22 @@ references:
 - grp.free.free-group-no-nontrivial-direct-product
 - grp.free.free-groups-torsion-free
 - grp.zoo.s3
+requires:
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: Both parts use that $u^m=e$ with $m$ non-zero forces $u=e$ in a free group.
+- atom: grp.free.centralisers-cyclic
+  capability: apply
+  reason: Part (a) puts $u$ and $v$ in the cyclic centraliser of $g=u^m=v^n$, and part (b) uses the transitivity of commuting with non-identity elements there.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Part (a) concludes that the cyclic centraliser $C_F(g)$ is abelian, hence $uv=vu$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The proof uses that $u$ commutes with its own power $u^m$ and $v$ with $v^n$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (c) computes the products of the transpositions $(1\,2)$ and $(1\,3)$ and notes that they order the two $3$-cycles differently.
 annotations:
   technique_note:
   - None from the registry. Both parts place the elements in one centraliser and use that it is cyclic.

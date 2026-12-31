@@ -21,3 +21,22 @@ source:
 references:
 - grp.foundations.order-of-power
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The first half works with $\mathbb{Z}/8$ as the residues modulo $8$ under addition and with its subgroups.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second half uses $Q_8$ with elements $\pm1,\pm i,\pm j,\pm k$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: An odd residue $u$ has order $8/\gcd(8,u)=8$ by the theorem on the order of a power.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The text assigns order $4$ to each of $\pm i,\pm j,\pm k$ and order $2$ to $-1$ in $Q_8$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Both halves determine what the subgroups of $\mathbb{Z}/8$ and $Q_8$ can be.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The second half forms $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$ as subgroups of $Q_8$.

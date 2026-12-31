@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The question uses relations on a set, their inverses $R^{-1}$ and $Q^{-1}$, and the composite $Q\circ R$, all from the definition of relation here.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The terms reflexive, symmetric and transitive in part (b) are the three defining properties of an equivalence relation here.
+- atom: grp.order.poset
+  capability: read
+  reason: The term antisymmetric in part (b) is the condition from the definition of a partial order here.

@@ -13,3 +13,7 @@ source:
 refutes: grp.free.false-deficiency-is-an-invariant
 references:
 - grp.free.positive-deficiency-infinite
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness uses the presentations $\langle a \mid a^2 \rangle$ and $\langle a \mid a^2, a^4 \rangle$ and the fact that $a^4 = (a^2)^2$ is a consequence, all read from this definition.

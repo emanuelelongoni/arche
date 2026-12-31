@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The question concerns rotations of the plane and uses the translation notation $t_c$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) asks for the unique fixed point of $f$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The map is written using the matrix $R_\theta$ acting on a vector, so matrix notation is needed.

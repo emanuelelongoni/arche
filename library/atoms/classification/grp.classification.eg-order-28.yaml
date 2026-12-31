@@ -18,3 +18,28 @@ source:
   first: 463
   last: 474
 references: []
+requires:
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: The theorem supplies the list of the four groups of order $28$ and the unique normal subgroup of order $7$, as the case $p=7$.
+- atom: grp.classification.order-4p-distinct
+  capability: apply
+  reason: The theorem supplies the orders of the centres, the numbers of involutions and the numbers of elements of order $2p$, which at $p=7$ give those entries of the table.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: The final paragraph separates the cases where a Sylow $2$-subgroup is cyclic or is $V_4$, using the two groups of order $4$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The last paragraph argues according to the two possible types of a Sylow $2$-subgroup, so the meaning of a Sylow subgroup is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The argument with $V_4$ uses the kernel of the homomorphism $V_4\to\lbrace\pm1\rbrace$ determined by the action.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The opening line computes the orders of $1,2,3,4,5,6$ in $(\mathbb{Z}/7)^\times$, so the group of units modulo $7$ must be understood.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_{14}$ appears in the table with the twist of $b$ on $a$, so the definition of the dihedral group is needed.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The group $\mathrm{Dic}_7$ is listed with twist $-1$, so the definition of the dicyclic groups is needed.

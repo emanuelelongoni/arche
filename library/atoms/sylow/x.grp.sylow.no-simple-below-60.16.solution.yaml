@@ -26,6 +26,13 @@ references:
 - grp.sylow.sylow-of-sn
 - tech.compare-the-order-with-n-factorial
 - tech.count-two-ways
+requires:
+- atom: grp.sylow.prime-power-factorial-test
+  capability: apply
+  reason: The deduction in part (b) uses that $p^k$ not dividing $(m-1)!$ makes a group of order $p^k m$ non-simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The closing statement counts the orders that can be orders of simple groups, so the condition of simplicity is being used.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]] (pairs $(i, j)$ in (a)), [[tech.compare-the-order-with-n-factorial]].'

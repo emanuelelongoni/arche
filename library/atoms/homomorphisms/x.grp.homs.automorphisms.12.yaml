@@ -13,3 +13,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: The question asks for $|Aut(D_n)|$ and $|Out(D_n)|$, so the elements of $D_n$ in normal form must be understood.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The quantity $|Aut(D_n)|$ requires the definition of the automorphism group of a group.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The quantity $|Out(D_n)|$ requires the definition of the outer automorphism group.

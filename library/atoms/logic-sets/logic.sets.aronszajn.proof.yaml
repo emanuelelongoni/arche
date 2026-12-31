@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.sets.ordinals
+  capability: read
+  reason: The construction uses successor and limit ordinals and restricts a map to $\beta<\alpha$ with $\alpha<\omega_1$.
+- atom: logic.sets.omega-one
+  capability: read
+  reason: The final contradiction is that an injective map $\omega_1\to\mathbb N$ would make the uncountable set of countable ordinals countable.
+- atom: logic.ordinals.recursion
+  capability: apply
+  reason: Step 1 constructs the maps $e_\alpha$ by recursion through all $\alpha<\omega_1$.
+- atom: set.maps.gluing
+  capability: apply
+  reason: At a limit ordinal the maps $t_n$ agree on overlaps, and their common continuation is the map $e_\alpha$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: Part (b) and the unboundedness argument use that countably many countable collections of finite modifications remain countable.
 proves: logic.sets.aronszajn
 parts:
 - id: idea

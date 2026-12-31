@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: read
+  reason: The question speaks of $n_p$, the number of Sylow $p$-subgroups, and asks for the primes at which only one value is allowed.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: The phrase that the only allowed value is $1$ is exactly the condition of an order forced at the prime $p$.

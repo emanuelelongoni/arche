@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The exercise asks for the number of composition series of four groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Two of the groups are direct products, including $C_{10} \times C_{10}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notation $C_2$, $C_3$, $C_5$ and $C_{10}$ refers to cyclic groups.

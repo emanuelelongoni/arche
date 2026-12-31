@@ -22,6 +22,13 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: The step $y_{k+1}-x=G(y_k-x)+e_k$ uses linearity of $G$ to move $G$ across the difference.
+- atom: ana.near.norm
+  capability: apply
+  reason: The induction uses the triangle inequality and homogeneity of the norm to derive the recursion for $d_k$.
 proves: lin.numeric.self-correction
 parts:
 - id: idea

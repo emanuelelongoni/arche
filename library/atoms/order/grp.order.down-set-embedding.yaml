@@ -12,6 +12,13 @@ source:
   last: 243
 references:
 - grp.order.interval-and-down-set
+requires:
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The map $x↦↓x$ is built from the principal down-set $↓x$ supplied by this definition.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The claim that $x↦↓x$ is an order embedding and that $P$ is isomorphic to its family of principal down-sets takes the criterion for an order embedding from this entry.
 relations:
 - relation: uses
   target: grp.order.interval-and-down-set

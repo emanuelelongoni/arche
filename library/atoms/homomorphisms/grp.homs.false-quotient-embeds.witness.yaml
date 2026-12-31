@@ -22,6 +22,25 @@ references:
 - grp.zoo.q8
 - tech.distinguish-by-an-invariant
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $G = Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ and the equalities $i^2 = j^2 = k^2 = -1$ are those of the quaternion group.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: The subgroup $N = Z(Q_8)$ is normal because the centre of a group is a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $Q_8/N$ has four elements and identity coset $N$ as a quotient group by the normal subgroup $N$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A four-element group in which the square of every element is the identity coset is $V_4$, by the classification of groups of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison uses that $Q_8$ has exactly one element of order $2$ while $V_4$ has three elements of order $2$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so no subgroup of $Q_8$ with exactly one element of order $2$ can be isomorphic to $V_4$.
 title: The quaternion group modulo its centre
 gist: The quotient of the quaternion group by its centre has three elements of order two, and the group
   itself has one.

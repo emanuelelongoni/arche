@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The proof estimates norms and inner products of averages of a bounded sequence in a Hilbert space.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Cauchy and Schwarz bound the square of the norm of the averaged sum by the average of squared norms.
+- atom: ana.near.limits
+  capability: read
+  reason: The proof lets $N\to\infty$ in the inner averages and then takes the upper limit in the squared norm.
 proves: ana.ergodic.van-der-corput
 parts:
 - id: idea

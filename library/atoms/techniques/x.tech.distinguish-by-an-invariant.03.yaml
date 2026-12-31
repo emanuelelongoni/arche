@@ -19,3 +19,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Steps 2 and 3 compare $Z(S_4)$ and $Z(A_4 \times C_2)$, so the definition of the centre is used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $A_4 \times C_2$ and the expression $Z(A_4) \times C_2$ are direct products.
+- atom: grp.products.product-centre-coordinatewise
+  capability: read
+  reason: Step 3 quotes that the centre of a direct product is the product of the centres.
+- atom: grp.homs.isomorphism-invariants
+  capability: read
+  reason: Step 2 uses that an isomorphism carries the centre onto the centre, making the two centre sizes equal.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_4$, whose centre is the missing calculation, is the symmetric group on four points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The other group is $A_4 \times C_2$, so $A_4$ must be understood as the alternating group on four points.

@@ -18,6 +18,31 @@ references:
 - grp.classification.order-30
 - grp.classification.order-4p
 - x.grp.classification.orders-2p-pq-and-p-squared.01
+requires:
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: The classification of the groups of order $44$ and $52$ follows from this theorem, which applies to both primes.
+- atom: grp.classification.order-4p-distinct
+  capability: apply
+  reason: It shows that the listed groups of orders $44$ and $52$ are pairwise non-isomorphic, so the counts four and five are correct.
+- atom: grp.classification.f4p
+  capability: apply
+  reason: It provides the group $F_{52}$ and the action $b a b^{-1}=a^5$ described for it.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The actions in $D_{22}$ and $D_{26}$ use the dihedral normal form and conjugation by a reflection.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: In the dihedral cases it identifies the involutions that make up the subgroup $V_4$.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The actions in the two dicyclic groups use their defining relation.
+- atom: grp.homs.cyclic-unit-groups
+  capability: apply
+  reason: The units modulo $11$ are cyclic of order $10$ by this criterion, which explains why there is no element of order $4$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: The count of elements of each order in a cyclic group of order $10$ restricts the solutions of $t^4 ≡ 1$ to $1$ and $10$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the theorem on order $4p$ and finds a square root of

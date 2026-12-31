@@ -72,6 +72,16 @@ references:
 - tech.iterate-until-the-chain-stabilises
 - tech.solve-for-one-piece-at-a-time
 - top.hyperbolic-dynamics.shadowing.proof
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: When every distance shrinks by a fixed factor $q<1$ on a complete non-empty space, Banach's theorem supplies the limit of the repeated steps.
+- atom: ana.contract.power
+  capability: apply
+  reason: It allows a power of $T$, rather than $T$ itself, to be the contraction that makes the repeated guesses settle.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Step (d) uses continuity to pass the relation $x_{n+1}=T(x_n)$ to the limit and keep the limit fixed.
 grain: strategy
 parts:
 - id: cue

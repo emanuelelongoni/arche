@@ -22,6 +22,19 @@ references:
 - grp.abelian.number-of-abelian-groups
 - grp.abelian.type-of-p-group-unique
 - tech.count-by-successive-choices
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: Under its bijection, a class corresponds to a $t$-tuple of partitions and the count with $d(G) \le k$ is $\prod_i P_{\le k}(a_i)$.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: It gives $d(G) = \max_p m_p$, the largest number of parts among the partitions, which is the basis of the count.
+- atom: tech.count-by-successive-choices
+  capability: apply
+  reason: The product over the primes is obtained by choosing each partition of $a_i$ in turn.
+- atom: grp.abelian.eg-order-72
+  capability: apply
+  reason: The final check uses the table of $d(G)$ in the example with six groups of order $72$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

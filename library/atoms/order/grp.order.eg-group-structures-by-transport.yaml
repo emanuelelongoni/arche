@@ -17,3 +17,13 @@ source:
   last: 509
 references:
 - grp.order.every-set-a-group
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The verification that associativity, identity and inverses for $\ast$ follow from the corresponding axioms in $G$ uses the group axioms.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The first bullet obtains a group structure on a set with $n\ge 1$ elements from the group $\mathbb{Z}/n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The definition of an isomorphism of groups shows that the bijection $\beta$ with $\beta(x \ast y)=\beta(x)\beta(y)$ is an isomorphism.

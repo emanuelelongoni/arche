@@ -12,3 +12,13 @@ source:
   last: 368
 refutes: grp.solvable.false-power-of-product-without-centrality
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The witness expands the commutator $[y,x]$ in $S_3$ from the definition of commutator.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The witness uses the identity $[y,x] = [x,y]^{-1}$ to replace the commutator by $y^{-1}$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The witness uses the orders of the two permutations in its power calculation, and this theorem gives those orders from the cycle lengths.

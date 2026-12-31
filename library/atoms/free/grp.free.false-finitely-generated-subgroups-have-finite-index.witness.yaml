@@ -14,3 +14,19 @@ refutes: grp.free.false-finitely-generated-subgroups-have-finite-index
 references:
 - grp.free.conjugates-free-of-infinite-rank
 - grp.free.fg-normal-subgroup-finite-index
+requires:
+- atom: grp.free.conjugates-free-of-infinite-rank
+  capability: apply
+  reason: Statement 2 makes $a$, $bab^{-1}$ and $b^2ab^{-2}$ a free basis of $H$, so $H$ has rank $3$.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The homomorphism $F(a,b)\to\mathbb{Z}$ with $a\mapsto0$ and $b\mapsto1$ comes from the universal property.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem identifies the cosets of the kernel with its image $\mathbb{Z}$, so the kernel has infinite index.
+- atom: grp.cosets.index
+  capability: read
+  reason: Infinite index means that the kernel has infinitely many cosets, and $H$ lies in that kernel.
+- atom: grp.free.rank
+  capability: read
+  reason: The assertion that $H$ has rank $3$ uses the definition of rank of a free group.

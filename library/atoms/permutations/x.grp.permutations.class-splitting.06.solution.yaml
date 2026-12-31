@@ -34,6 +34,31 @@ references:
 - tech.conjugate-by-relabelling
 - tech.fibres-are-cosets
 - tech.work-cycle-by-cycle
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The explicit conjugators in parts (b) and (c) are found by rewriting the cycles, and the relabelling rule explains why $(4\,5)(6\,7)$ and $(1\,4)(2\,5\,3\,6)$ carry one permutation to the other.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: Part (a) computes the order of the centraliser of $x = (1\,2\,3\,4\,5)$ in $S_6$ by the formula, obtaining $5 \cdot 1 = 5$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: Part (a) concludes that the order-$5$ centraliser of $x = (1\,2\,3\,4\,5)$ equals $\langle x\rangle$ using that a $5$-cycle has order $5$.
+- atom: grp.permutations.conjugators-of-one-parity
+  capability: apply
+  reason: Parts (a) and (d) use the theorem that once one conjugator has a parity, every other conjugator has the parity determined by the centraliser.
+- atom: grp.permutations.centraliser-distinct-cycle-lengths
+  capability: apply
+  reason: Part (d) identifies the centraliser in $S_8$ of the type $5,3$ as the products of powers of the two cycles, of order $15$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Part (b) uses that $(6\,7)$ commutes with $x$ because $x$ fixes $6$ and $7$, and part (c) interchanges the two disjoint $3$-cycles.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parities of the cycles and of powers of odd cycles, such as the assertion that all elements of $\langle x\rangle$ are even, are read from the sign of a cycle.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The solution multiplies parity signs to see that products such as $(1\,4)(2\,5\,3\,6)$ and $(2\,3)(5\,8)(6\,7)$ are even or odd.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]], [[tech.fibres-are-cosets]], [[tech.work-cycle-by-cycle]].'

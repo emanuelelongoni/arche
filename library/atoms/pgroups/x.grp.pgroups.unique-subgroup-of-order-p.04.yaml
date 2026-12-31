@@ -18,3 +18,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The hypothesis and step 1 concern an involution $t$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: read
+  reason: Step 1 says that $g t g^{-1}$ has order $2$; this is the fact that conjugates have the same order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step 1 concludes that $t$ is central, and the question asks why $t$ lies in the centre.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Step 2 introduces a Sylow $2$-subgroup $S$ of $G$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: Step 4 concludes that $S$ is cyclic or generalised quaternion.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: read
+  reason: Step 4 invokes the theorem on $p$-groups with exactly one subgroup of order $p$.

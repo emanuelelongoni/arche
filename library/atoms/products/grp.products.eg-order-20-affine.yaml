@@ -15,3 +15,13 @@ source:
 references:
 - grp.products.holomorph-of-cyclic
 - grp.zoo.f20
+requires:
+- atom: grp.products.pair-triangle-and-affine-maps
+  capability: apply
+  reason: Case 2 supplies the composition rule of the affine maps $f_{b,a}(x)=ax+b$ and identifies it with the twisted product of pairs.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It defines the pairs and multiplication of $C_5\rtimes_2 C_4$, whose elements are matched with $f_{b,2^j}$.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: Because the powers $1,2,4,3$ exhaust $\operatorname{Aut}(\mathbb{Z}/5)$, it identifies the resulting group with the holomorph of $C_5$.

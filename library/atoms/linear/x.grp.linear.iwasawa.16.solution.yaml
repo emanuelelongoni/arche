@@ -64,6 +64,61 @@ references:
 - tech.iwasawa-criterion
 - tech.reach-a-known-generating-set
 - tech.write-generators-as-commutators
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: A proper block demonstrates imprimitivity, and the absence of proper blocks proves primitivity.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: A block containing a point is a union of orbits of its stabiliser.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: A permutation acts on $k$-subsets by $g(T)$, and complementing subsets gives an equivariant bijection $X_k\to X_{n-k}$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: For the action on $X_k$ it suffices to show that the stabiliser $H$ of $T$ is a maximal subgroup.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The proof assumes $H\le M\le S_n$ and shows that any $M\ne H$ equals $S_n$, which is the definition of maximality.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(c\,d)$ by $g$ gives $(g(c)\,g(d))$, and conjugating $(1\,2)$ by $h\in H$ gives $(h(1)\,h(2))$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Once $M$ contains all transpositions, the theorem that transpositions generate $S_n$ gives $M=S_n$; the same generation supplies the conjugates of $A$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The counts $2(n-2)$, $\binom{n-2}{2}$ and $\binom{2k}{k}$ are binomial counts of subsets.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroups $A=\langle(1\,2)\rangle$ and $A=\langle(3\,4\,5)\rangle$ are abelian because they are cyclic.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The formula $h(1\,2)h^{-1} = (h(1)\,h(2)) = (1\,2)$ shows that $A$ is normal in $H$.
+- atom: grp.linear.iwasawa
+  capability: apply
+  reason: The criterion is applied to the primitive action on $X_2$ in part (d) and to the actions of $A_5$ and $A_6$ in part (e).
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The derived subgroup of $S_n$ is $A_n$, which completes the description of normal subgroups of $S_n$.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The check that no non-identity permutation fixes every two-element subset proves faithfulness of the action.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The finite orbit-stabiliser formula gives stabiliser orders $60/10=6$ and $360/15=24$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group supplies the orders $60$ and $360$ for $A_5$ and $A_6$, and the restriction of the action to even permutations.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The four-group $V$ consisting of $e$ and three double transpositions is abelian.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The identity $(a\,b)(d\,e)\cdot(b\,c)(d\,e)=(a\,b\,c)$ shows that the conjugates of $V$ generate $A_6$, since $3$-cycles generate $A_n$.
+- atom: grp.solvable.an-perfect
+  capability: apply
+  reason: '$A_6$ is perfect, so the criterion can be applied with $A_6''=A_6$.'
 annotations:
   technique_note:
   - '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c), where

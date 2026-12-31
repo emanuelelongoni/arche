@@ -23,3 +23,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The displayed proof starts from a subnormal chain and concludes normality, so subnormal subgroups must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The candidate lines write indices such as $[G:H]$, $[G:L]$ and $[L:H]$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Several candidate lines use the quotient $L/H$ and its subgroup $KH/H$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The line concluding normality from $H$ being characteristic in $L$ requires the definition of a characteristic subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The chain uses the normality relation and the proof asks to conclude that $H$ is normal in $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The candidate line invoking Sylow's theorem names a Sylow subgroup of $L$, so that notion must be understood.

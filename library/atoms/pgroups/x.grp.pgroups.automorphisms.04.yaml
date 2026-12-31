@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) asks for the characteristic subgroups of $D_4$ and part (c) for its Frattini quotient.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) asks for the characteristic subgroups of $Q_8$ and part (c) for its Frattini quotient.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Part (c) asks which subspaces of $G/\Phi(G)$ are mapped to themselves.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: Part (c) asks about the action of every automorphism of $G$ on the Frattini quotient $G/\Phi(G)$.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: read
+  reason: The question compares invariant subspaces of $G/\Phi(G)$ with invariant subgroups of $G$.

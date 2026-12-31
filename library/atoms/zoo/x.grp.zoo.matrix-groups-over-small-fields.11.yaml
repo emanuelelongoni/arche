@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.psl2-f7
+  capability: read
+  reason: All four questions concern the projective special linear group $PSL_2(\mathbb{F}_7)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Questions about subgroups of index $2$ and index $7$ use the number of cosets as the index of a subgroup.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_7$ in the question is the alternating group on seven points.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The questions whether $PSL_2(\mathbb{F}_7)$ is isomorphic to a subgroup of $A_7$ or $S_6$ require the notion of isomorphism.

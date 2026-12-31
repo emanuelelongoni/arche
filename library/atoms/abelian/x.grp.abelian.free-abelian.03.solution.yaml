@@ -19,6 +19,16 @@ references:
 - grp.abelian.false-independent-set-extends-to-basis
 - grp.abelian.index-is-determinant
 - grp.abelian.rank-well-defined
+requires:
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: It gives that a basis of $\mathbb{Z}^2$ has exactly two elements.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: It gives $ad-bc=\pm1$ for the basis $(a,b),(c,d)$ and conversely makes $(a,b),(c,d)$ a basis when $ad-bc=1$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity supplies integers $x,y$ with $ax+by=1$ when $\gcd(a,b)=1$.
 annotations:
   technique_note:
   - None from the registry. Necessity reads off the determinant condition; sufficiency builds the second

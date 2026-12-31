@@ -19,3 +19,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Each part asks whether a group, subgroup or quotient is solvable, so the notion of a solvable group must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) speak of a subgroup of index $2$ or $5$, so the index of a subgroup is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) refers to $Z(G)$, so the centre of a group must be known.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) applies solvability to the quotient $G/Z(G)$, which requires the quotient group construction.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (e) names the matrix group $GL_2(\mathbb{F}_3)$, whose definition is needed to understand the statement.

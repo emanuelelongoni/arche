@@ -32,6 +32,34 @@ references:
 - tech.count-elements-until-no-room
 - tech.lift-from-a-quotient
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It restricts $n_7$ to $1$ or $15$ and $n_5$ to $1$ or $21$, and gives the value $1$ in the quotient of order $21$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Distinct subgroups of order $7$ or $5$ meet only in $e$, so the counts give $90$ elements of order $7$ and $84$ of order $5$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It turns $n_7=1$ or $n_5=1$ into normality of the corresponding Sylow subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $G/P_5$ a group of order $21$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It supplies the normal subgroup $H$ of order $35$ as the preimage of the subgroup of order $7$ in $G/P_5$.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: Because $5$ does not divide $7-1$, it makes the group $H$ of order $35$ cyclic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group has exactly one subgroup of each order dividing its own, so $H$ has exactly one subgroup $P_7$ of order $7$.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: The subgroup $P_7$ is characteristic in $H$ because automorphisms must preserve the unique subgroup of order $7$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: With $H$ normal in $G$, the characteristic subgroup $P_7$ is normal in $G$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]], [[tech.lift-from-a-quotient]], [[tech.pass-through-a-characteristic-subgroup]].'

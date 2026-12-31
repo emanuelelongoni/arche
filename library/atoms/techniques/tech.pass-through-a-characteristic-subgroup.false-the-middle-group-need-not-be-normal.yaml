@@ -13,3 +13,16 @@ source:
   first: 218
   last: 228
 references: []
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The hypothesis is that $K$ is characteristic in the subgroup $H$ of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion to be examined is that $K$ is normal in $G$, not only in $H$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The version in practice takes $K$ to be a Sylow $p$-subgroup $P$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: That version speaks of the subgroup $N_G(P)$, the normaliser of $P$ in $G$.

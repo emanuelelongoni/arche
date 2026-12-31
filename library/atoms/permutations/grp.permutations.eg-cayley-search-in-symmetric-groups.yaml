@@ -15,3 +15,16 @@ source:
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.permutations.alternating-group
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem converts the existence of a finite group with the stated property into the existence of a subgroup of some $S_n$ with that property.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The conclusion that a permutation group of order $12$ with no subgroup of order $6$ answers the question for all groups uses that isomorphisms preserve this property.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The example takes $A_4$ to be the even permutations of four points and uses its order $12$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: The answer yes at order $12$ is the absence in $A_4$ of a subgroup of order $6$.

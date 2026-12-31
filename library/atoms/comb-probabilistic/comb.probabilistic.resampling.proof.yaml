@@ -27,6 +27,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.independence.blocks
+  capability: apply
+  reason: For different vertices $w$ the prepared values lie at different places in the independent lists, so the $k$ conditions are independent and their probabilities multiply.
+- atom: prob.chance.discrete
+  capability: apply
+  reason: The number of times that $A$ is taken is a nonnegative integer-valued random variable, and its finite mean is the sum of the probabilities over the different trees.
 proves: comb.probabilistic.resampling
 parts:
 - id: idea

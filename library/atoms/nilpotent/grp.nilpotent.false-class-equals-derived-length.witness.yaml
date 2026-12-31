@@ -14,3 +14,16 @@ refutes: grp.nilpotent.false-class-equals-derived-length
 references:
 - grp.nilpotent.derived-length-bound
 - grp.nilpotent.eg-groups-of-order-8-and-16
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The first object $D_8$ is cited as nilpotent of class $3$, so the notion of nilpotency class is needed.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: This is the source for the fact that the dihedral group $D_8$ of order $16$ has class $3$.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: The equality $D_8'=\langle r^2\rangle$ used in the witness is the derived subgroup formula for the dihedral group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Since $D_8'=\langle r^2\rangle$ is abelian, the definition of derived length shows that $D_8$ has derived length $2$ rather than $3$.

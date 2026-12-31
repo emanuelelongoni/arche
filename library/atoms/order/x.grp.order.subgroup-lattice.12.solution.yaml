@@ -30,6 +30,28 @@ references:
 - grp.pgroups.counting-subgroups
 - tech.act-by-conjugation-on-subgroups
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It gives the action $g\cdot H=gHg^{-1}$ on $\operatorname{Sub}(G)$ and that $gHg^{-1}$ is a subgroup.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For a $p$-group acting on a finite set it gives $\lvert\operatorname{Sub}(G)\rvert\equiv\lvert\operatorname{NSub}(G)\rvert\pmod p$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The size of an orbit divides $\lvert G\rvert$, so an orbit that is not a single point has size divisible by $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A subgroup is a fixed point of conjugation exactly when $gHg^{-1}=H$ for all $g$, that is, when it is normal.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: For $D_4$ it gives the ten subgroups and the four non-normal ones, forming the two orbits $\lbrace\langle s\rangle,\langle r^2s\rangle\rbrace$ and $\lbrace\langle rs\rangle,\langle r^3s\rangle\rbrace$.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It supplies the six normal subgroups of $D_4$, so that $10-6=4$ is even.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It gives the six subgroups of $Q_8$, all of them normal.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the group acts on its own subgroup lattice. [[tech.count-fixed-points-mod-p]]:

@@ -18,6 +18,22 @@ references:
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.dn-subgroups
 - grp.zoo.false-normal-subgroups-of-dn-lie-in-the-rotations
+requires:
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The theorem describes every subgroup as a cyclic $R_d$ or as $H_{d,k}$, with $H_{d,k}\cong D_{n/d}$ and order $2n/d$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It makes $H_{n/2,k}$ normal only when $n/2 \le 2$, so $n=2$ and $n=4$ are the only candidates.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: A subgroup defined by a single generator $R_d$ is cyclic, while the required subgroup is not.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group $V_4$ is not cyclic, whereas every $R_d$ is, which rules out the rotation subgroups.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: read
+  reason: The convention for the degenerate group $D_2$ identifies it as $V_4$, which is the candidate for $n=2$ and for $H_{n/2,k}$.
 annotations:
   technique_note:
   - None from the registry. The candidates are read off the list of subgroups and tested against the list of normal

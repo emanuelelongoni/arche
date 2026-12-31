@@ -12,6 +12,16 @@ source:
   last: 589
 references:
 - grp.order.correspondence-lattice-isomorphism
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: Ordering the subgroups by inclusion gives the poset whose structure the claim compares with the two smaller posets.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: It supplies the quotient group $G/N$ whose subgroups appear as one of the two determining pieces.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: It says what an isomorphism between the two ordered collections of subgroups must preserve.
 relations:
 - relation: contrasts-with
   target: grp.order.correspondence-lattice-isomorphism

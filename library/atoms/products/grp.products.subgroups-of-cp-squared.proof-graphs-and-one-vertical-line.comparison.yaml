@@ -15,3 +15,13 @@ source_proof_group:
 - grp.products.subgroups-of-cp-squared.proof-count-generators
 - grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line
 references: []
+requires:
+- atom: grp.products.subgroups-of-cp-squared.proof-count-generators
+  capability: read
+  reason: The comparison contrasts the generator-counting proof of the subgroup count with the graph proof, so the counting proof must be read.
+- atom: grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line
+  capability: read
+  reason: The comparison contrasts the graph proof of the subgroup count with the generator-counting proof, so the graph proof must be read.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The generator-counting proof is summarised as needing only Lagrange's theorem to count elements, so that theorem is used.

@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors in $(C_p \times C_p) \rtimes C_q$ are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The normal factor is the direct product $C_p \times C_p$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The question counts groups formed as semidirect products by $C_q$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The groups are to be counted up to isomorphism, and part (c) asks how to tell them apart without the converse theorem.

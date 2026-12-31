@@ -14,6 +14,19 @@ solves: x.grp.extensions.schur-centre-finite-index.03
 techniques: []
 references:
 - grp.extensions.derived-exponent-divides-index
+requires:
+- atom: grp.extensions.derived-exponent-divides-index
+  capability: apply
+  reason: With $n=[G:Z(G)]$, the theorem gives $g^n=e$ for every $g\in G'$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The equality $g^n=e$ shows that every element of $G'$ has finite order, to which the hypothesis applies.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: From every element of $G'$ being trivial the argument concludes that all commutators are trivial, using the definition of the derived subgroup.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The displayed equality $ab = [a, b]\, ba = ba$ turns trivial commutators into commutativity of all pairs.
 annotations:
   technique_note:
   - None from the registry. The solution applies the exponent theorem and the hypothesis directly.

@@ -19,3 +19,22 @@ source:
 references:
 - grp.abelian.orthogonality-relations
 - grp.abelian.subgroups-and-quotients-match
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The elements $e,a,b,c$ and their multiplication are those of $V_4$, as defined here.
+- atom: grp.abelian.character
+  capability: read
+  reason: The symbols $\psi_0,\dots,\psi_3$ are characters, and multiplication of characters uses the dual group defined here.
+- atom: grp.abelian.character-group-properties
+  capability: read
+  reason: The assertion that the dual is abelian and the products $\psi_1^2=\psi_2^2=\psi_0$ use the abelian group structure of the character group stated here.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The row and column sums seen to be zero are exactly instances of the orthogonality relations.
+- atom: grp.abelian.double-annihilator
+  capability: read
+  reason: The notation $\langle a\rangle^\perp$ for characters trivial on a subgroup is the annihilator described here.
+- atom: grp.abelian.subgroups-and-quotients-match
+  capability: apply
+  reason: The final comparison of the three subgroups of order $2$ with subgroups of index $2$ relies on the promised matching of subgroups and quotients.

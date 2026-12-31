@@ -41,3 +41,22 @@ source:
   last: 162
 references:
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Case 1 begins with the group of invertible $2$ by $2$ real matrices, so the reader needs the general linear group.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Case 1 uses that the determinant satisfies the product law and computes the displayed determinants in order to check the homomorphism property.
+- atom: grp.zoo.circle
+  capability: read
+  reason: Case 2 uses the exponential map onto the complex numbers of modulus $1$ and identifies the values reached with the circle group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases identify cosets of a kernel with values and then read the quotient group as a copy of the values.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The determinant and the winding map are both checked to be homomorphisms, so the reader needs the homomorphism definition.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The closing summary uses the first isomorphism theorem to say that the same correspondence holds for every homomorphism.

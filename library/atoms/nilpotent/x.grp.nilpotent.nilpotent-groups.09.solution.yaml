@@ -18,6 +18,13 @@ references:
 - grp.nilpotent.central-quotient-criterion
 - grp.nilpotent.false-extension-closed
 - grp.pgroups.false-normal-of-order-p-squared-central
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: A central series of $N$ controls $[N_{i+1},N]$ rather than $[N_{i+1},G]$, which is exactly why step (4) is wrong.
+- atom: grp.nilpotent.false-extension-closed.witness
+  capability: apply
+  reason: The counterexample $S_3$ with $N=A_3$ shows that $[A_3,S_3]=A_3$ is not contained in $\lbrace e\rbrace$ and that the claimed conclusion fails.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definition of a central series, which names

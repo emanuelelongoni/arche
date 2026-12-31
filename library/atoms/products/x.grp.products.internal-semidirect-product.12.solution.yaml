@@ -23,6 +23,19 @@ references:
 - grp.products.semidirect-intermediate-subgroups
 - grp.zoo.s4-subgroups
 - tech.apply-dedekind-modular-law
+requires:
+- atom: grp.products.semidirect-intermediate-subgroups
+  capability: apply
+  reason: The theorem gives the bijection $K\mapsto K\cap P$ and the normality test for subgroups containing $V$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The subgroup list of $S_3$ supplies the possible subgroups of $P$, among them the three order-two subgroups and the normal subgroups used in (b).
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The subgroup $VA_3$ consists of even permutations and has order $12$, so it is $A_4$.
+- atom: grp.products.eg-s4-over-klein
+  capability: apply
+  reason: The example provides the decomposition $S_4=V\rtimes P$ and identifies $V$ with the three double transpositions.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]], through the theorem used.'

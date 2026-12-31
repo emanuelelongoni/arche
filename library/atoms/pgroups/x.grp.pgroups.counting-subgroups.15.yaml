@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.counting-normal-subgroups
+  capability: read
+  reason: The symbol $\nu_k(G)$ belongs to the theorem on counting normal subgroups modulo $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each pair $(N,M)$ has a normal subgroup $N$ as its first component.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Each pair $(N,M)$ has a maximal subgroup $M$ containing $N$.

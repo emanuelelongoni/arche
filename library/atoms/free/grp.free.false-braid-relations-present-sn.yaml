@@ -12,3 +12,10 @@ source:
   last: 743
 references:
 - grp.free.symmetric-group-presentation
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The claim says that the displayed relations alone present $S_n$, so the definition of a presentation by generators and relators is needed.
+- atom: grp.free.symmetric-group-presentation
+  capability: read
+  reason: The symbols $s_1, \dots, s_{n-1}$ are the adjacent transpositions in this presentation of $S_n$.

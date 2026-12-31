@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The groups $N$ and $G/N$ are required to be simple while $G$ is not, so the definition of simple is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition $N \trianglelefteq G$ is part of both questions, so normal subgroups must be understood.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The problem asks about $G/N$, so the quotient group construction is required.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Both parts ask for the group of the smallest possible order, so the order of a group is part of the question.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) requires $G$ to be non-abelian, so the notion of an abelian group is needed.

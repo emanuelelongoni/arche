@@ -10,6 +10,16 @@ source:
   first: 161
   last: 163
 references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The theorem is stated under the axiom of choice, so the reader must know what is being assumed.
+- atom: grp.order.finite-character
+  capability: read
+  reason: The hypothesis of finite character on the family of subsets is the defining condition of the theorem.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The conclusion about a member maximal under inclusion uses the notion of a maximal element in a poset.
 relations:
 - relation: specialises
   target: grp.order.zorn-for-set-families

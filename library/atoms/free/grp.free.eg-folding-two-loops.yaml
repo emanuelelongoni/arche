@@ -38,3 +38,16 @@ source:
   last: 753
 references:
 - grp.free.folding
+requires:
+- atom: grp.free.folding
+  capability: apply
+  reason: The wedge of the closed walks reading $ab$ and $a^2 b^{-1}$, and its one fold to a graph that is the core of $H$, use the theorem on folding.
+- atom: grp.free.core-graph
+  capability: apply
+  reason: The conclusion that the core is not complete and hence $H$ has infinite index uses the theorem on the core of a subgroup.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: The rank $4 - 3 + 1 = 2$ and the free basis $ab$, $ba^{-2}$ are read from the spanning tree by the spanning-tree basis theorem.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: The table deciding membership by reading words from $1$, including stopping at an absent letter and at $p \ne 1$, uses the rules for reading in a folded graph.

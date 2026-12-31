@@ -21,6 +21,25 @@ references:
 - grp.products.crt
 - lesson.grp.abelian.generators
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: The proof splits each cyclic group by the Chinese remainder theorem to read its $p$-power elementary divisors.
+- atom: grp.abelian.isomorphism-criterion
+  capability: apply
+  reason: Having shown the two groups have the same elementary divisors, the proof concludes they are isomorphic by the isomorphism criterion.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The proof compares the $p$-power elementary divisors of the two groups, such as those arising from $p^a$ and $p^b$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The last paragraph deduces the invariant factors in the three cases, including when $\gcd(m, n) > 1$ and when $\gcd(m, n) = 1$.
+- atom: nt.division.exponent
+  capability: read
+  reason: The notation $v_p(m)$ and $v_p(n)$ uses the exponent of a prime in a number.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The equalities $v_p(\gcd(m, n)) = \min(a, b)$ and $v_p(\operatorname{lcm}(m, n)) = \max(a, b)$ use the rules for prime exponents in gcd and lcm.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

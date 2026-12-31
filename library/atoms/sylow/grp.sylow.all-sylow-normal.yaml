@@ -19,3 +19,16 @@ source:
 references:
 - grp.nilpotent.finite-characterisation
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement is about the normal Sylow $p_i$-subgroups $P_i$, so the notion of Sylow subgroup is required.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: The parenthetical equivalence with $n_{p_i}(G)=1$ is the theorem linking normality of a Sylow subgroup to being the only one.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map from $P_1\times P_2\times\dots\times P_k$ to $G$ uses the external direct product.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The conclusion that $G$ is the internal direct product of its Sylow subgroups uses the criterion for recognising a product of several factors.

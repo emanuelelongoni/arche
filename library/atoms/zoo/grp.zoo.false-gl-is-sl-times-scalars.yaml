@@ -11,6 +11,19 @@ source:
   first: 607
   last: 615
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_n(F)$, the group whose decomposition the claim asserts.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines $SL_n(F)$, one of the two proposed direct factors.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: It identifies the group of non-zero scalar matrices inside $GL_n(F)$, the other proposed factor.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: It defines what it means for a group to be the internal direct product of two of its subgroups, which is the structure claimed for $GL_n(F)$.
 relations:
 - relation: same-idea-as
   target: grp.linear.false-gl-is-sl-times-scalars

@@ -12,3 +12,10 @@ source:
   last: 528
 references:
 - grp.foundations.subgroups-of-z
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim describes every subgroup of the additive rationals, so the definition of a subgroup is needed.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The ambient structure is $(\mathbb{Q}, +)$ as a group, so the reader needs the entry defining the rationals under addition as a group.

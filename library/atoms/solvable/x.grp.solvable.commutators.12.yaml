@@ -18,3 +18,22 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for elements of finite order and compares the orders of $x$, $y$ and $[x,y]$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The condition and all comparisons involve the commutator $[x,y]$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis requires $[x,y]$ to commute with $x$ and with $y$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) asks for examples in $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) asks for examples in $Q_8$.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: Part (a) asks for pairs in the Heisenberg group of upper unitriangular matrices over the ring modulo $4$.

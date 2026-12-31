@@ -14,3 +14,13 @@ source_proof_group:
 - grp.sylow.containment.proof-enlarge-then-conjugate
 - grp.sylow.containment.proof-fixed-coset
 references: []
+requires:
+- atom: grp.sylow.containment.proof-enlarge-then-conjugate
+  capability: read
+  reason: The comparison says the proof that enlarges the subgroup and conjugates treats conjugacy as known and adds only the cited fixed-point fact.
+- atom: grp.sylow.containment.proof-fixed-coset
+  capability: read
+  reason: The comparison explains that the fixed-coset proof avoids conjugacy and recovers it in the Sylow case, so that proof must be known.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: The conjugate proof treats conjugacy of Sylow subgroups as known, while the fixed-coset proof gives it back when the subgroup is Sylow.

@@ -39,6 +39,34 @@ references:
 - grp.actions.orbits-on-cosets-are-double-cosets
 - tech.count-orbits-by-averaging
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H$ is normal of index $2$, every conjugacy class of $G$ lies inside $H$ or inside its complement.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Normality of $H$ means that a class of $G$ meeting $H$ is contained in $H$.
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index
+  capability: apply
+  reason: For the prime index $2$, each class of $G$ contained in $H$ is the union of one or two classes of $H$.
+- atom: grp.actions.complement-of-index-two-is-one-class
+  capability: apply
+  reason: Part 1 shows that conjugation by $H$ carries the coset $aH$ to itself, so $H$ acts on $aH$.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: Each class of $G$ in $aH$ is a union of $H$-orbits under conjugation, so its number is at most the number of orbits.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: 'Orbit counting gives $m=\frac{1}{|H|}\sum_{h\in H}|\lbrace y\in aH : hy=yh\rbrace|$ for the number $m$ of orbits on $aH$.'
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The terms $C_G(h)\cap aH$ and $C_H(h)=C_G(h)\cap H$ use centralisers.
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: If $c\in C_G(h)\cap aH$, then $aH=cH$ and $C_G(h)\cap aH=c(C_G(h)\cap H)$.
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: It gives $\frac{1}{|H|}\sum_{h\in H}|C_H(h)|=k(H)$, which bounds the number of orbits by $k(H)$.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]] for the classes outside $H$; [[tech.restrict-the-action-to-a-subgroup]],

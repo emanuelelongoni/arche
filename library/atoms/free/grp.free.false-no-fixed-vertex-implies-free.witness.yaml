@@ -14,3 +14,13 @@ refutes: grp.free.false-no-fixed-vertex-implies-free
 references:
 - grp.free.free-action-implies-free
 - grp.free.free-groups-torsion-free
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The definition of a tree and of an action by automorphisms is needed to see that exchanging $p$ and $q$ fixes no vertex.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The non-identity element $g$ of $C_2 = \lbrace e, g \rbrace$ has order $2$, so the notion of the order of an element is used.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: The theorem that free groups are torsion-free excludes an element of order $2$ in a free group, so $C_2$ is not free.

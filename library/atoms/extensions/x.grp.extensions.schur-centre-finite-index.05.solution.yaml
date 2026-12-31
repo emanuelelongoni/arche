@@ -24,6 +24,22 @@ references:
 - grp.extensions.eg-exponent-in-small-groups
 - grp.zoo.sl2-f3
 - lesson.grp.extensions.central-extensions
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The example takes $G=SL_2(\mathbb{F}_3)$ of order $24$ with the surjective homomorphism $\rho \colon G \to A_4$ of kernel $\lbrace\pm I\rbrace$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The argument uses that $Z(A_4)$ is trivial and that $A_4'=V_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison with the trivial centre of $A_4$ identifies $Z(G)=\lbrace\pm I\rbrace$.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: The surjection carries $G'$ onto $A_4'=V_4$, so $G'\lbrace\pm I\rbrace=\rho^{-1}(V_4)$ has order $8$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The element $-I$ is exhibited as the commutator $[a, b] = (ab)^2$ of explicit matrices.
 annotations:
   technique_note:
   - None from the registry. The witness is found among small finite groups, and its derived subgroup is

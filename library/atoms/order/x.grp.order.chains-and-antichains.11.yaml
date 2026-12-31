@@ -18,3 +18,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Parts (b) and (d) ask for an infinite antichain and an infinite chain in a poset, so these notions are needed.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Parts (a), (b) and (d) use the ascending or descending chain conditions on subgroups or on posets.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (c) asks for a finite group whose maximal subgroups have three different orders.

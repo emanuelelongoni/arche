@@ -20,3 +20,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: Part (a) asks whether $Q$ fits a template whose conditions are $\lvert G \rvert = 8$, $a^2 = b^2$, $a^2 = c^2$ and $c^2 = abc$.
+- atom: lin.pivot.product
+  capability: read
+  reason: Testing $c^2 = abc$ for the displayed matrices uses the rule for multiplying matrices.
+- atom: lin.turn.fields
+  capability: read
+  reason: The entries $i$ and $-i$ of the displayed matrices require the arithmetic and notation of the complex numbers.

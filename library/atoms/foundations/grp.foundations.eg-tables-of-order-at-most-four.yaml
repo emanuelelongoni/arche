@@ -23,3 +23,16 @@ source:
 references:
 - grp.foundations.false-latin-square-is-a-group-table
 - grp.foundations.pair-residues-mod-4-and-rectangle
+requires:
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The whole calculation fills in multiplication tables and asks when a filled table is the table of a group.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The tables obtained for residues modulo $2$, modulo $3$ and modulo $4$ are matched with the already known addition tables of the residue classes.
+- atom: grp.foundations.pair-residues-mod-4-and-rectangle
+  capability: apply
+  reason: The first table with $aa = e$ is identified with the rectangle table from that pair, which supplies one of the order four group tables.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: A renaming carries products to products and therefore carries associativity across, which is how the renamed tables are shown to be group tables.

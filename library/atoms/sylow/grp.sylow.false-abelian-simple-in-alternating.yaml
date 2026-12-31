@@ -11,3 +11,16 @@ source:
   first: 473
   last: 481
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The false assertion is about simple groups, so its hypothesis uses the definition that no proper non-trivial normal subgroup exists.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis speaks of a subgroup of index $n>1$, so the reader needs the definition of index.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The conclusion places the group inside $A_n$, so the alternating group as the group of even permutations must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim says the simple group is isomorphic to a subgroup, which uses the definition of an isomorphism of groups.

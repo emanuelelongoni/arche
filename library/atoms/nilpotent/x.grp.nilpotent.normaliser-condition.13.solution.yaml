@@ -14,6 +14,28 @@ solves: x.grp.nilpotent.normaliser-condition.13
 techniques: []
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.nilpotent.normaliser-condition
+  capability: apply
+  reason: The normaliser condition gives $N_G(M)=G$ for the maximal subgroup $M$, which is the step that makes $M \trianglelefteq G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Maximality of $M$ is what rules out a subgroup strictly between $1$ and $Q=G/M$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $Q=G/M$ supplies the group in which $x$ is chosen and whose order gives $[G:M]=p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence for $G/M$ turns maximality of $M$ into the statement that the only subgroups of $Q$ are $1$ and $Q$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: From $\langle x\rangle=Q$ the solution concludes that $Q$ is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The infinite-order alternative is excluded because $x^2\ne e$ and $x=x^{2k}$ would force $x^{2k-1}=e$.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: For an order $m$ and a divisor $d$, the formula for the order of $x^d$ gives $\langle x^d\rangle$ an order strictly between $1$ and $m$.
 annotations:
   technique_note:
   - None from the registry. The step reads off the subgroups of a cyclic group.

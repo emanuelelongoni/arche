@@ -29,6 +29,16 @@ references:
 - grp.zoo.a5-normal-subgroups
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: A normal subgroup $N$ contains the identity class and whole classes, so $|N|=1+63a+72b+56c$ with the stated ranges.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem requires $|N|$ to divide $504=8\cdot63$, which controls the possible values of $1+63a+72b+56c$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that the only normal subgroups have orders $1$ and $504$ means that $PSL_2(\mathbb{F}_8)$ is simple.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

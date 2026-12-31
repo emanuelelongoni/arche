@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The question concerns the solutions of $g^p=e$ and later powers of group elements.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: It asks whether the solutions form a subgroup of order $p^2$ or $p^3$.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The two groups $H_p$ and $C_{p^2} \rtimes C_p$ named in part (b) are defined among the order $p^3$ models.

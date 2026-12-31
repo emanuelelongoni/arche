@@ -19,3 +19,13 @@ task:
   form: prove
 references:
 - grp.free.polyhedral-presentations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The question defines $Q = \langle x, y \mid x^2,\ y^4,\ (xy)^3 \rangle$ and asks for proofs from its relators.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $\xi = (1\,2)$ and $\eta = (1\,2\,3\,4)$ and the product $(1\,2)(2\,3)(3\,4)$ are written in cycle notation.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) asks for $Q \cong S_4$, so the meaning of an isomorphism of groups must be available.

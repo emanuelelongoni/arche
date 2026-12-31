@@ -24,6 +24,16 @@ references:
 - grp.permutations.subgroup-half-even
 - grp.sylow.normal-iff-unique
 - tech.catch-elements-of-coprime-order
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that the order of $h$ divides $|H|$, so coprimality with $d$ passes from $|H|$ to the order of $h$.
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: The lemma on elements of order coprime to the index turns that coprimality into the membership of $h$ in $N$.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It supplies that $A_n$ is a normal subgroup of $S_n$ of index $2$, which gives $H$ inside $A_n$ when $|H|$ is odd.
 annotations:
   technique_note:
   - '[[tech.catch-elements-of-coprime-order]].'

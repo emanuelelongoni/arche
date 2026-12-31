@@ -37,6 +37,34 @@ references:
 - tech.duality-by-transpose
 - tech.interpret-the-fixed-points
 - tech.stabilise-a-flag
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: A matrix fixes $\langle e_1 \rangle$ and $\langle e_1, e_2 \rangle$ exactly when it is upper triangular, and over $\mathbb{F}_2$ its diagonal entries are $1$.
+- atom: grp.linear.eg-heisenberg-over-f2-is-d4
+  capability: apply
+  reason: This identifies $D = U_3(\mathbb{F}_2)$ with the Heisenberg group, which the cited example identifies with $D_4$.
+- atom: grp.linear.fano-plane
+  capability: apply
+  reason: The count of $7$ points and $3$ lines through a point, and the order $|G| = 168$, are facts about the Fano plane and its collineations.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: Statement 1 turns fixed lines into vectors fixed by $g^{-T}$, so $E_{21}(1)$ and $E_{32}(1)$ show that the only fixed line is the kernel of the form $x_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: Since $|G| = 168 = 8 \cdot 21$ and $D$ has order $8$, $D$ is a Sylow $2$-subgroup.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: A basis $v_1, v_2, v_3$ adapted to a point and a line through it is chosen and extended to the three-dimensional space.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: The matrix with these basis vectors as columns is the matrix supplied by the regular action of $GL_3(\mathbb{F}_2)$ on ordered bases.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The flag stabilisers form one orbit, so they are the conjugates of $D$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: Every Sylow $2$-subgroup is a conjugate of $D$, so the flag stabilisers exhaust them.
 annotations:
   technique_note:
   - '[[tech.stabilise-a-flag]]; [[tech.interpret-the-fixed-points]] (a fixed flag of a subgroup means the subgroup

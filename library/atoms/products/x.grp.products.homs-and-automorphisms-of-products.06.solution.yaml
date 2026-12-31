@@ -30,6 +30,22 @@ references:
 - grp.products.eg-aut-of-klein
 - grp.products.product-commutative-associative
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.aut-of-product-factorwise
+  capability: apply
+  reason: Part 3 splits automorphisms across factors of coprime orders, which is the main reduction in all three parts.
+- atom: grp.products.crt
+  capability: apply
+  reason: The cyclic factors $C_6$ and $C_{12}$ are split into $C_3\times C_2$ and $C_4\times C_3$ by the Chinese remainder theorem.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: After splitting, the factors are regrouped into the coprime factors to which the automorphism-product theorem applies.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism groups of $C_2,C_3,C_4,C_5$ are obtained as the corresponding unit groups.
+- atom: grp.products.eg-aut-of-klein
+  capability: apply
+  reason: Part (b) uses $\operatorname{Aut}(C_2\times C_2)\cong S_3$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]]: each group was split into its parts of prime power order, the

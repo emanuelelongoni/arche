@@ -16,6 +16,16 @@ source:
   last: 194
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim speaks of a subgroup whose index is $p^2$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion is that such a subgroup is normal.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The prime $p$ is the smallest prime dividing $|G|$, so the order of the finite group is used.
 title: Index the square of the smallest prime is not enough
 gist: The argument that settles index $p$ does not reach index $p^2$, even when $p$ is the only prime
   dividing the order.

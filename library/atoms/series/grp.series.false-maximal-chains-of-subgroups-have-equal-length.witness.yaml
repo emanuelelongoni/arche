@@ -22,3 +22,13 @@ references:
 - grp.cosets.lagrange
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It rules out a subgroup strictly between $C_3$ and $A_4$, since such a subgroup would have order $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces the order of a subgroup strictly between $V_4$ and $A_4$ to be a multiple of $4$ dividing $12$, and no such number exists.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The middle term $V_4$ is the Klein four-group of order $4$ through which the chain $V_4>C_2>1$ runs.

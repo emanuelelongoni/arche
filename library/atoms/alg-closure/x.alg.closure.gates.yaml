@@ -18,6 +18,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: alg.laws.clone
+  capability: read
+  reason: The question asks whether an operation can be obtained by composing the given operations.
+- atom: alg.closure.invariant
+  capability: read
+  reason: An impossibility is to be proved by a relation preserved by all operations on the left but not by the operation on the right.
+- atom: alg.laws.boolean-operations
+  capability: read
+  reason: The operations of negation, conjunction and disjunction on zero and one are the ones being compared.
 exercises:
 - atom: alg.closure.pol-inv
   capability: apply

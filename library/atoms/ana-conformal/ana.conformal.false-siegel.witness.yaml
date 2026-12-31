@@ -29,6 +29,31 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The witness is built with complex numbers and the map $f(z)=\lambda z+z^2$.
+- atom: ana.near.norm
+  capability: read
+  reason: The proof uses absolute values $|\lambda^q-1|$ and $|z_k|$ for complex numbers.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: The claim and the argument concern holomorphic maps near $0$ with prescribed derivatives.
+- atom: nt.irrational.test
+  capability: apply
+  reason: The smallness of $|\lambda^q-1|$ together with $\lambda^q\ne1$ uses that multiples of the irrational number $\alpha$ approach integers without reaching them.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Because $h'(0)=1\ne0$, the function $h$ is injective on a small disc around $0$.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: The polynomial $f^q(z)-z$ of degree $2^q$ has all its roots in the complex numbers, which permits the product estimate.
+- atom: ring.splitting.linear
+  capability: read
+  reason: Factoring the monic polynomial into linear factors makes the modulus of its constant term the product of the moduli of its roots.
+- atom: ana.near.limits
+  capability: read
+  reason: The bound on $\ln|z_k|$ is used to conclude $z_k\to0$ along the chosen sequence.
 refutes: ana.conformal.false-siegel
 parts:
 - id: the-example

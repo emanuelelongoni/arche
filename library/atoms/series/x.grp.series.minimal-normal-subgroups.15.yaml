@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (c) concern minimal normal subgroups of $G \times H$ and of its factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The entry works with $G \times H$ and the two projections to its factors.
+- atom: grp.series.socle
+  capability: read
+  reason: Part (b) asks for the identity $\operatorname{Soc}(G \times H) = \operatorname{Soc}(G) \times \operatorname{Soc}(H)$.

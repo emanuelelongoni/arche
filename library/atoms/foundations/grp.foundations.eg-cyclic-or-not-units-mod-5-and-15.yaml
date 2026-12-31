@@ -15,3 +15,19 @@ references:
 - grp.foundations.eg-orders-of-units-mod-15
 - grp.foundations.order-of-cyclic-group
 - x.grp.foundations.first-consequences.04
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The groups $(\mathbb{Z}/5)^\times$ and $(\mathbb{Z}/15)^\times$ are the groups of invertible residue classes described there.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion rests on element orders such as $|2|=4$ and the absence of an element of order $8$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 decides cyclicity from the largest element order, and gives that $|2|=4$ makes the first group cyclic.
+- atom: grp.foundations.eg-orders-of-units-mod-15
+  capability: read
+  reason: The counts $1$ (one element), $2$ (three) and $4$ (four) among the units modulo $15$ are taken from this computation.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The statement that the generators of $(\mathbb{Z}/5)^\times$ are its elements of order $4$, namely $2$ and $3=2^3$, uses the description of generators of a cyclic group.

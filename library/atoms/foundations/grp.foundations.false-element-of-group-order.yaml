@@ -12,3 +12,10 @@ source:
   last: 415
 references:
 - grp.foundations.order-divides-group-order
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The assertion starts with a group of order $n$, so the order of a group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both assertions speak of an element of order $n$ or of a divisor of $n$, so the order of an element is needed.

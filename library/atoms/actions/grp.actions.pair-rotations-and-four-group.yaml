@@ -40,3 +40,22 @@ source:
   first: 80
   last: 113
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The two cases use the rotations and reflections of the square, with $a=rs$, $b=r^2$ and $c=r^3s$ from the dihedral group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The groups are shown not isomorphic by the fact that $r$ has order $4$ and every element of $V$ has order at most $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion that the two groups are not isomorphic uses the definition of an isomorphism of groups.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Recognising from a single orbit and no nontrivial fixing element that both actions are regular uses the definition of a regular action.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The comparison says each table has a single orbit, so the definition of a transitive action explains why each group can carry any corner to any other.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The diagonal entries show that only $e$ fixes a corner, which is the condition for a free action.

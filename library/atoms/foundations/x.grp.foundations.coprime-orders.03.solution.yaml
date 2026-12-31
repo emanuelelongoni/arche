@@ -28,6 +28,22 @@ references:
 - grp.foundations.false-order-of-product-divides-lcm
 - grp.foundations.order-of-commuting-product
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the group modulo $2$ where $a=b=1$ gives the counterexample to (a).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the orders $2$ and $1$ in that counterexample and the meaning of the orders appearing throughout.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: Its first part gives the divisibility by the least common multiple used in (b) and (c).
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It supplies $S_3$ and its permutations in the counterexample to (d).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It determines the orders of the permutations used in the counterexample to (d).
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]: (a) drops coprimality and (d) drops commutativity from the theorem on coprime orders,

@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The question asks for the subnormal subgroups of four explicit groups together with their defects, so the defining chain and the defect are needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) asks for all subnormal subgroups of $S_4$, so the symmetric group on four letters must be understood.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) asks for all subnormal subgroups of $A_4$, so the alternating group on four letters must be understood.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (c) concerns $D_6$, the twelve symmetries of a regular hexagon, so the dihedral group and its elements must be understood.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (d) asks to check every subgroup of $Q_8$, so the quaternion group must be understood.

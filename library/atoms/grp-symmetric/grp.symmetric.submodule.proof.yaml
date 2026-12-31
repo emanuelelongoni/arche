@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: grp.symmetric.specht
+  capability: read
+  reason: The proof works with the tabloids $\{s\}$, the elements $k_t\{s\}$ and $e_t$, and the subspace $S^\lambda$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The cancellation of the terms for $\pi$ and $\pi\tau$ uses that a transposition changes the sign.
+- atom: lin.spectral.orthonormal-basis
+  capability: read
+  reason: The final conclusion $U\subseteq(S^\lambda)^\perp$ uses the orthogonal complement of a subspace.
 proves: grp.symmetric.submodule
 parts:
 - id: idea

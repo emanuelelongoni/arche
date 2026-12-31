@@ -19,6 +19,13 @@ references:
 - grp.solvable.commutator-identities
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The first equality replaces $hg$ by $[h,g]gh$ using item 2, the exchange rule for commutators.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Moving $[h,g]$ past $g$ uses the hypothesis that the two elements commute.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

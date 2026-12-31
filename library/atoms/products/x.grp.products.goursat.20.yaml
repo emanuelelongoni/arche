@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The statement concerns a subgroup $L \le G \times H$, so the reader needs the direct product group.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: Hypothesis (b) uses the subgroup $1 \times H$ inside $G \times H$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both the hypothesis and the phrase $L \cong G$ use the notion of isomorphic groups.
+- atom: grp.products.eg-graph-of-a-homomorphism
+  capability: read
+  reason: The conclusion asked in (a), (b) and (c) is that $L$ is the graph of a homomorphism $G \to H$.

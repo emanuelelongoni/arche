@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof works with the vertices, edges, paths and degrees $d(v_1)$ and $d(v_n)$ of the graph $G$.
+- atom: comb.walks.names
+  capability: read
+  reason: The complete graph and cycles are the named graph objects used when edges are added and the full cycle is assembled.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: The two sets of positions, with $d(v_1)+d(v_n)\ge n$ among $n-1$ indices, must overlap by the pigeonhole principle.
 proves: comb.graphs.ore
 parts:
 - id: idea

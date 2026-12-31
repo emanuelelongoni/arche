@@ -16,3 +16,19 @@ source:
   last: 366
 references:
 - grp.free.rank
+requires:
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: Calling the number of maps to $C_2$ an invariant but not a complete one uses the definition of an isomorphism invariant.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The elements written as pairs in the product group, and their orders, are read in the direct product.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Counting homomorphisms and using the image of $1$ or of a pair of generators uses the defining product-preserving property of a group homomorphism.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: The conclusion that the image of an element of order $3$ has order dividing both $3$ and $2$ uses the result on the order of the image of a finite-order element.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The distinction from the integers by the existence of an element of order $3$ uses the fact that an isomorphism preserves element orders.

@@ -11,3 +11,13 @@ source:
   first: 518
   last: 526
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis requires $N$ to be a non-trivial normal subgroup, so the definition of normality is part of the statement.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/N$ compared with $G$ is a quotient group, so its construction from the cosets of a normal subgroup is needed.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion is that $G/N$ is not isomorphic to $G$, so the definition of isomorphic groups is the relation being denied.

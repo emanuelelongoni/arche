@@ -13,6 +13,10 @@ source:
 references:
 - grp.abelian.converse-of-lagrange
 - grp.pgroups.subgroups-of-every-order
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The claim gives a property of every finite solvable group, so the definition of a solvable group is needed.
 relations:
 - relation: contrasts-with
   target: grp.solvable.supersolvable-subgroups-of-every-order

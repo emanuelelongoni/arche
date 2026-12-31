@@ -18,3 +18,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The group $O_2$ in the question, whose elements preserve the dot product of $\mathbb{R}^2$, is the orthogonal group in dimension two described there.
+- atom: grp.linear.positive-definite-inner-product
+  capability: read
+  reason: Parts (a), (b) and (c) ask for an inner product on $\mathbb{R}^2$ and for its preservation by matrices.
+- atom: grp.linear.general-linear-group-group-laws
+  capability: read
+  reason: The matrices $M$ and $T$ are taken inside $GL_2(\mathbb{R})$, whose multiplication and invertibility are specified there.

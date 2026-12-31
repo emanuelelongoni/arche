@@ -16,6 +16,25 @@ references:
 - grp.classification.cyclic-orders
 - grp.extensions.cyclic-numbers
 - grp.sylow.order-pq-structure
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conditions $r^n \equiv 1 \pmod p$ and $r \not\equiv 1 \pmod p$ give the order $d$ of $r$ modulo $p$ with $d > 1$ and $d \mid n$, so the order-of-an-element criterion is used.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The sentence that $d$ divides $p - 1$, the order of $(\mathbb{Z}/p)^\times$, explicitly uses Lagrange's theorem in that finite group.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The group $(\mathbb{Z}/p)^\times$ whose order is $p - 1$ is the group of invertible residue classes modulo $p$.
+- atom: grp.extensions.all-sylow-cyclic
+  capability: apply
+  reason: The two halves of $\gcd(m, n(r - 1)) = 1$ used in the proof come from the structure theorem for Z-groups in the reduction.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The reference to $p - 1$, which divides $\varphi(N)$ by (1), requires the meaning of Euler's function $\varphi$.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The reason why $p - 1$ divides $\varphi(N)$ under the product formula of the reduction rests on the calculation of Euler's function for primes.
 annotations:
   technique_note:
   - None from the registry. The missing step is arithmetic on the order of $r$ modulo $p$, with Lagrange's

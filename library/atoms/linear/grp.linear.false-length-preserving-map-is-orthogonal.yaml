@@ -12,3 +12,10 @@ source:
   last: 449
 references:
 - grp.linear.o2-rotations-and-reflections
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The claim concerns a map of the plane fixing $0$ and membership in $O_2$.
+- atom: lin.rail.real
+  capability: read
+  reason: Preserving the length of every vector is read with the usual length in the real plane.

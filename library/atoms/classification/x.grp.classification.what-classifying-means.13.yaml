@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) restricts to finite abelian groups, so the meaning of abelian is needed.
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: Both claims ask whether the same number of elements of each order forces isomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both parts ask whether the two groups being compared must be isomorphic.

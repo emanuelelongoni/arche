@@ -23,6 +23,22 @@ references:
 - grp.zoo.d4
 - tech.lift-from-a-quotient
 - tech.lift-from-a-quotient.eg-subgroups-above-the-centre-of-d6
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem matches the subgroups of $G$ containing $N$ with the subgroups of $D_4$, multiplying orders by $5$ and preserving normality.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The three subgroups of $D_4$ of index $2$ are normal, which accounts for three of the normal subgroups above $N$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The proposition that the centre is normal, and so is every subgroup of it, gives the normality of $\langle r^2\rangle$ in the count.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate $r s r^{-1}=r^2s\notin\langle s\rangle$ shows that a subgroup of order $2$ fails the normality condition.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The theorem lists the ten subgroups of $D_4$, including the five of order $2$ and the three of order $4$, whose preimages are counted in $G$.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]].'

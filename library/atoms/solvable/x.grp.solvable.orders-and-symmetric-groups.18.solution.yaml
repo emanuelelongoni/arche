@@ -26,6 +26,40 @@ references:
 - grp.solvable.burnside-paqb
 - grp.solvable.false-three-primes-always-solvable
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The proof chooses a Sylow $q$-subgroup $Q$ of order $q^b>1$, whose existence in $G$ comes from this theorem.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives $Z(Q)\ne 1$, so an element $z\ne e$ in $Z(Q)$ can be chosen.
+- atom: grp.actions.conjugation-action-properties
+  capability: read
+  reason: It identifies the conjugacy class of $z$ as the orbit under conjugation and the centraliser as its stabiliser.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: It converts the orbit size of $z$ into the index $[G:C_G(z)]$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: It makes $[G:C_G(z)]$ divide $[G:Q]=p^a$ from $Q\le C_G(z)\le G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis that $G$ is simple restricts the normal subgroup $Z(G)$ to $1$ or $G$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: It supplies the fact that $Z(G)$ is a normal subgroup to which simplicity is applied.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Because $z\notin Z(G)$, it implies that the class of $z$ has more than one element.
+- atom: grp.sylow.eg-sylow-subgroups-of-s4
+  capability: apply
+  reason: This example supplies the order $2^3\cdot 3$ of $S_4$ and its Sylow $2$- and $3$-subgroups used in the check.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: apply
+  reason: It gives the class sizes $8$ for the $3$-cycles and $3$ for the double transpositions in $S_4$.
+- atom: grp.zoo.a5-classes
+  capability: apply
+  reason: It gives the class sizes $1,12,12,15,20$ of $A_5$, none of which is a prime power larger than $1$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]].'

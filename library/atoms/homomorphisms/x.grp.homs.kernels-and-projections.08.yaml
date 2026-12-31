@@ -14,3 +14,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question concerns a homomorphism $f:G\to H$ and the sets $f(G)$ and $f(N)$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The condition speaks about the images $f(G)$ and $f(N)$ of subsets under $f$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The required examples must have $N$ normal in $G$ while $f(N)$ is not normal in $G$ or in $H$.

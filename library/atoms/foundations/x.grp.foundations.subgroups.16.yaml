@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Each $G_i$ is assumed to be a subgroup of $G_{i+1}$ and must also become a subgroup of $U$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The question asks for an operation on $U$ under which $U$ is a group.
+- atom: grp.foundations.operation
+  capability: read
+  reason: It asks for exactly one operation on $U$, so the notion of a binary operation on a set is in use.

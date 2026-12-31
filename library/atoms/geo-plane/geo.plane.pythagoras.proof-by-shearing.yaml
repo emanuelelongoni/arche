@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof uses vectors $p,q$, the quarter turn $J$, right angles and lengths in the Euclidean plane.
+- atom: lin.volume.plane
+  capability: apply
+  reason: The equality of areas under sliding one side of a parallelogram along its line, and the formula base times height, are the area rules used throughout.
 proves: geo.plane.pythagoras
 parts:
 - id: idea

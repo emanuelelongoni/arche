@@ -19,6 +19,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: The inequalities $\langle p_i,e\rangle>\langle p_{i-1},e\rangle$ and the definition of a summit use the inner product in the height direction.
+- atom: geo.surfaces.girard.proof
+  capability: apply
+  reason: The area contributed by a corner is obtained from the two lunes of angle $\alpha_i$ whose four opposite lunes cover the sphere.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: The mean of $2\mu$ is computed by adding the corner contributions $\frac{\alpha_i}{\pi}$ and using linearity of the mean.
+- atom: ana.measure.space
+  capability: read
+  reason: Directions perpendicular to a side form a set of area $0$, and the conclusions about positive area use measure on the sphere.
 proves: geo.roads.summits
 parts:
 - id: argument

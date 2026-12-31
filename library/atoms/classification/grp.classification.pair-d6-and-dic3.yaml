@@ -51,6 +51,34 @@ references:
 - grp.classification.nonabelian-order-8
 - grp.classification.pair-d4-and-q8
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 is the group of symmetries of a regular hexagon, with generators satisfying $a^6=e$, $b^2=e$ and $b a b^{-1}=a^{-1}$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Case 1 writes $a=(1\,2\,3\,4\,5\,6)$ and $b=(2\,6)(3\,5)$ and computes by relabelling the entries of a cycle.
+- atom: grp.cosets.index
+  capability: read
+  reason: The shared discussion says that $\langle a\rangle$ has index $2$, so the index of a subgroup is used.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The shared discussion uses that $\langle a\rangle$ has index $2$ and therefore is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: From the quotient of order $2$ the text concludes that $b^2\in\langle a\rangle$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: Both cases count involutions and show that the six reflections or six matrices are involutions.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The computation of $(a^i b)^2$ uses $b a^i b^{-1}=(b a b^{-1})^i=a^{-i}$.
+- atom: grp.classification.pair-d4-and-q8
+  capability: read
+  reason: The comparison recalls through this pair that $D_4$ has five involutions and $Q_8$ has one.
+- atom: grp.classification.nonabelian-order-8
+  capability: read
+  reason: The prompt asks what the two non-abelian groups of order $8$ showed that predicts the split according to the value of $b^2$.
 relations:
 - relation: same-idea-as
   target: grp.classification.pair-d4-and-q8

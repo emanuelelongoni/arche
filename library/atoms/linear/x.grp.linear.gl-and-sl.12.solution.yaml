@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.linear.false-triangular-normal-in-gl
 - grp.linear.unitriangular-normal-in-triangular
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: '$U_n(F)$ consists of upper triangular matrices with zeros on the diagonal, and $u-I$ carrying $V_j$ into $V_{j-1}$ is the flag description used for step (1).'
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The conjugate $sE_{12}(1)s^{-1}=E_{21}(1)$ is not in $U_n(F)$, which shows that $U_n(F)$ is not normal.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: The matrix $s$ exchanging $e_1$ and $e_2$ is a permutation matrix, so the permutation-matrix rules give $s=s^{-1}$.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The matrices $E_{12}(1)$ and $E_{21}(1)$ are elementary transvections, and their defining matrices give the counterexample.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Matrix multiplication gives $N^2=e_{21}e_{21}=0$ and $s\,e_{12}\,s^{-1}=e_{21}$, and makes the conjugate product telescope.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it claims, and a witness refutes the false one.

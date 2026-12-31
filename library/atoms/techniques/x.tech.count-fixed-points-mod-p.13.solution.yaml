@@ -25,6 +25,25 @@ references:
 - grp.sylow.order-p2q
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It forces $n_3$ to divide $4$ and be $1$ modulo $3$, so $n_3$ is $1$ or $4$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once there is only one Sylow $3$-subgroup or one Sylow $2$-subgroup, that subgroup is normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow $3$-subgroup has order $3$ and a Sylow $2$-subgroup has order $4$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Two different Sylow $3$-subgroups meet only in $e$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each Sylow $3$-subgroup of order $3$ contains two elements of order $3$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: No element of the Sylow $2$-subgroup of order $4$ has order $3$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.count-elements-until-no-room]].'

@@ -24,6 +24,34 @@ references:
 - grp.zoo.dn
 - tech.reach-a-known-generating-set
 - x.grp.linear.transvections.08
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The element $P$ is shown to belong to $SL_3(\mathbb F_2)$ by the condition on its determinant, and the conclusion is $\langle x,P\rangle=SL_3(\mathbb F_2)$.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Part 2 gives $[E_{12}(1),E_{23}(1)]=E_{13}(1)$ and the other commutators used to obtain all six $E_{ij}(1)$.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: It turns containing all six $E_{ij}(1)$ into $\langle x,P\rangle=SL_3(\mathbb F_2)$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The membership of $P$ in $SL_3(\mathbb F_2)$ is checked by saying every determinant over $\mathbb F_2$ is $1$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley-Hamilton makes every power of $g$ a combination $a_0I+a_1g+a_2g^2$, leaving at most $7$ powers.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: It supplies the order $168$ against which the bound $14$ elements of $\langle s,t\rangle$ is compared.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The final line uses that the transvections of $SL_3(\mathbb F_2)$ have order $2$ and generate the group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: When $s$ and $t$ have order $2$, the calculation $srs^{-1}=r^{-1}$ yields $sr^k=r^{-k}s$ for every $k$ and hence the word bound.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The rearrangement of products of $s$ and $r$ controls the size of $\langle s,t\rangle=\langle r,s\rangle$.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]] in (a): conjugates and commutators of the two elements produce

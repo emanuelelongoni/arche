@@ -14,3 +14,19 @@ refutes: grp.order.false-multiplying-by-n-is-homomorphism
 references:
 - grp.order.closure-operator
 - grp.order.false-closure-of-intersection
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness works inside $V_4 = \lbrace e, a, b, ab \rbrace$ and multiplies its elements, so the reader needs the elements and the table of $V_4$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The subgroup $N = \langle ab \rangle$ must be normal for the hypothesis of the claim to hold, which follows because $V_4$ is abelian and every subgroup of an abelian group is normal.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: Both images are computed as products $\langle a \rangle N = \lbrace e, a, ab, b \rbrace = V_4$ and $\langle b \rangle N = V_4$, so the reader needs the product of subsets of a group.
+- atom: grp.order.subgroup-lattice
+  capability: apply
+  reason: The witness reads the meet of $\langle a \rangle$ and $\langle b \rangle$ as $\langle a \rangle \cap \langle b \rangle = \lbrace e \rbrace$ and the meet of the two images as $V_4$, so the reader needs the lattice operations on $\operatorname{Sub}(G)$.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: apply
+  reason: The refutation is that the image of the meet is $N$ while the meet of the images is $V_4 \ne N$, so the reader needs to know that a lattice homomorphism preserves meets.

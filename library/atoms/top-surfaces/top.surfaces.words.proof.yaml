@@ -19,6 +19,28 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Part (b) uses a finite two-dimensional simplicial complex, its triangles, edges and vertex links.
+- atom: top.built.quotient
+  capability: apply
+  reason: The glued polygon and the glued triangles are quotient spaces obtained by identifying paired sides.
+- atom: top.built.recognise
+  capability: apply
+  reason: The proof needs to recognise the quotient as compact and Hausdorff and to relate the glued complex to the polygon model.
+- atom: top.connected.in-one-piece
+  capability: read
+  reason: The surface is required to be connected, and connectedness is used when passing between triangles.
+- atom: top.infinity.embedding
+  capability: read
+  reason: The claim that every point has a neighbourhood homeomorphic to an open disc uses the notion of a homeomorphism.
+- atom: top.trace.box
+  capability: apply
+  reason: The source polygon lies in a closed bounded rectangle, whose compactness makes the polygon compact.
+- atom: top.sep.cut
+  capability: apply
+  reason: A closed polygon inside that compact rectangle is compact, which is then carried through the quotient.
 proves: top.surfaces.words
 parts:
 - id: idea

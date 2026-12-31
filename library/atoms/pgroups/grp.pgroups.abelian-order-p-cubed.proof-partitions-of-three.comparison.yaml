@@ -16,3 +16,10 @@ references:
 - grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order
 - grp.pgroups.non-abelian-order-p-cubed-odd
 - grp.pgroups.non-abelian-order-p-cubed-odd.proof-extend-a-normal-subgroup-of-order-p-squared
+requires:
+- atom: grp.pgroups.abelian-order-p-cubed.proof-split-off-an-element-of-largest-order
+  capability: read
+  reason: The comparison identifies the proof by hand as carrying out the inductive step with an element of largest order and its complement.
+- atom: grp.pgroups.abelian-order-p-cubed.proof-partitions-of-three
+  capability: read
+  reason: The comparison identifies the quotation proof as using the structure theorem and hiding the correction made in the hand proof.

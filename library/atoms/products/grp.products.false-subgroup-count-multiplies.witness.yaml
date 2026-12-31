@@ -12,3 +12,10 @@ source:
   last: 471
 refutes: grp.products.false-subgroup-count-multiplies
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first counterexample counts the subgroups of $C_2 \times C_2$ against those of its two factors.
+- atom: grp.products.eg-subgroups-of-c2-c3-and-c2-c2
+  capability: apply
+  reason: The quoted fact that $C_2 \times C_2$ has $5$ subgroups is what makes the two counts differ.

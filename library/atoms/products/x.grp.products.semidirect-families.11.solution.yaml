@@ -31,6 +31,25 @@ references:
 - grp.permutations.order-of-k-transitive-group
 - grp.products.affine-group-classes
 - tech.build-a-set-to-act-on
+requires:
+- atom: grp.products.affine-group
+  capability: apply
+  reason: The affine maps and the order of the affine group supply the form $ax+b$ and the value $q(q-1)$ used in the solution.
+- atom: ring.witt.field
+  capability: apply
+  reason: Part (a) divides by $x-y$ and takes $(y-x)^{-1}$, which is allowed because $F$ is a field.
+- atom: grp.actions.action
+  capability: apply
+  reason: Part (b) defines a group action by $f\cdot(x,y)=(f(x),f(y))$, so the action axioms are being used.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: The proof shows that every ordered pair of distinct points can be carried to $(0,1)$, so the action is transitive.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of the stabiliser of a pair is obtained from the finite orbit–stabiliser formula.
+- atom: grp.actions.transporter-is-coset
+  capability: apply
+  reason: The elements carrying one ordered pair to another form a coset of a stabiliser, so transitivity together with trivial stabiliser gives uniqueness.
 annotations:
   technique_note:
   - 'For (a), none from the registry: two linear equations are solved. For (b), [[tech.build-a-set-to-act-on]]:

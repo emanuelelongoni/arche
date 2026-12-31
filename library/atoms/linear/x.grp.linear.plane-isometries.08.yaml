@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: It defines the rotations $\mathrm{Rot}(\theta)$ and reflections $\mathrm{Ref}(\varphi)$ whose conjugacy classes in $O_2$ are asked for.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The requested conjugacy class is the set of conjugates of an element, which is the notion defined here.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The final comparison is with the classes of reflections in the dihedral group $D_4$, whose elements are described here.

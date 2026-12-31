@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (a) and (b) ask for the number and uniqueness of composition series of ten specified groups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part (b) distinguishes normal series from general composition series, so the definitions of subnormal and normal series are needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks for series whose terms are normal in the whole group, so the meaning of a normal subgroup is required.
+- atom: grp.classification.order-up-to-15
+  capability: read
+  reason: The ten groups named in the question of orders $8$ and $12$ are identified in this classification of small groups.

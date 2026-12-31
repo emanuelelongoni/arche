@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.rank
+  capability: read
+  reason: The question asks for the rank of each intersection.
+- atom: grp.free.free-group
+  capability: read
+  reason: The question asks for a free basis of each intersection.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The question asks about intersections of two subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Each pair of subgroups is given by a finite generating list.

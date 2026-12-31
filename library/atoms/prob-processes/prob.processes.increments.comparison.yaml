@@ -12,6 +12,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.processes.increments
+  capability: read
+  reason: The comparison is about how the two proofs establish the independence of the counts in disjoint intervals and describe the process.
+- atom: prob.processes.poisson
+  capability: read
+  reason: It defines the Poisson process through independent exponential waiting times, whose restarting after a fixed time is what the first proof exploits.
+- atom: ana.density.decomposition
+  capability: read
+  reason: The second proof is described as using the joint density of the arrival times, so the notion of a density with respect to the underlying measure is needed.
+- atom: prob.independence.blocks
+  capability: read
+  reason: The new description throws a Poisson number of points independently into the interval, so independence of their positions is part of what is stated.
 compares:
 - prob.processes.increments.proof-by-memory
 - prob.processes.increments.proof-by-uniform-points

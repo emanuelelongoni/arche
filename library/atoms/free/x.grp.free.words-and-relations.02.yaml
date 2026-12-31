@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.template
+  capability: read
+  reason: The bracket $[\, a \mid a^m = e \,]$ is a template, and its fitting groups are to be found.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The groups are to be found up to isomorphism.

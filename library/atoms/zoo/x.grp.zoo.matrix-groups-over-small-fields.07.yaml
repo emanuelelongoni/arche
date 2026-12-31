@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups $SL_2(\mathbb{F}_p)$ appearing in the statement are defined by determinant $1$ matrices.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim concerns the only element of order $2$ and the elements of order $2$ in a subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The deduction asks about a subgroup isomorphic to $C_2 \times C_2$, so the notion of isomorphism is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $C_2 \times C_2$ names the direct product of two cyclic groups of order $2$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: The factor $C_2$ in $C_2 \times C_2$ is the cyclic group of order $2$.

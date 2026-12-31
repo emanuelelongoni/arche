@@ -18,3 +18,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The question defines a symmetry as an isometry of the plane that carries the subset onto itself.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Each part asks for the order of the group of symmetries.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each symmetry group is to be named up to isomorphism.

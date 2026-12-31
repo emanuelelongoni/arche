@@ -12,3 +12,13 @@ source:
   last: 439
 refutes: grp.nilpotent.false-converse-of-lagrange-implies-nilpotent
 references: []
+requires:
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The list of the six subgroups of $S_3$ shows that $S_3$ has subgroups of orders $1,2,3,6$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The refutation depends on the central-series definition of a nilpotent group, which shows that $S_3$ is not nilpotent.
+- atom: grp.nilpotent.finite-characterisation
+  capability: recognise
+  reason: The criterion on Sylow subgroups shows that $S_3$ is not nilpotent.

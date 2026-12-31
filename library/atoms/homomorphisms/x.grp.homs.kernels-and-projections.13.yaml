@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal so that the quotient cosets and projection exist.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The question speaks of the individual cosets $N$, $rN$, $sN$ and unions of cosets.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (b)-(d) ask for subgroups of $G/N$ and count them in $D_4/N$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: It uses the projection $\pi:G\to G/N$ to the quotient.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Parts (a) and (d) concern $D_4$, its elements $r,s$, and $N=\lbrace e,r^2\rbrace$.

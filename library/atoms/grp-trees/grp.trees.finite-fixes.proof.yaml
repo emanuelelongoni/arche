@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The proof starts with a tree and the hypothesis that no element exchanges the two ends of an edge.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The proof takes the finite orbit of a vertex and the union of the paths between points of that orbit.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion is that some vertex is fixed by all of $G$, so common fixed points are used.
 proves: grp.trees.finite-fixes
 parts:
 - id: idea

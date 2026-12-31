@@ -36,6 +36,16 @@ references:
 - grp.order.zorn
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Zorn's lemma supplies the maximal partial order $R \in \mathcal{O}$ from the chain-bound verification.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The proof checks reflexivity, antisymmetry and transitivity for $U$ and $R'$, and concludes that $R$ is total.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: For a chain $\mathcal{K}$ of $\mathcal{O}$ it is used that any two of its members are comparable, so both relevant pairs lie in one partial order.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs

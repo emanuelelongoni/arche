@@ -11,3 +11,13 @@ source:
   first: 413
   last: 421
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The claim concerns a subset of a monoid, so the definition of a monoid is needed to know what structure the subset might inherit.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The assertion that the subset contains the neutral element uses the definition of a neutral element of the operation.
+- atom: grp.foundations.closed-subset
+  capability: read
+  reason: The hypothesis on the subset is closure under the operation, so the definition of a closed subset is needed.

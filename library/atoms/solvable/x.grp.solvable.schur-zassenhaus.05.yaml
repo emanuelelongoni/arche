@@ -16,3 +16,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for the number of complements of $P$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) is about prescribing the isomorphism class of $G$ and showing the four listed groups are pairwise non-isomorphic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The list contains the direct products $C_6\times C_2$ and $S_3\times C_2$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $C_3\rtimes C_4$ is a semidirect product with an inverting generator.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_{12}$ and $C_6$ are cyclic.

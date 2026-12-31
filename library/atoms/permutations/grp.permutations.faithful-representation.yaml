@@ -12,3 +12,10 @@ source:
   last: 124
 references:
 - grp.permutations.eg-cayley-numbers-and-matrices
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A representation is a homomorphism from $G$ to another group, so the homomorphism notion is part of the definition.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: 'A permutation representation is a homomorphism $\varphi : G \to \mathrm{Sym}(X)$, and $\mathrm{Sym}(X)$ is the symmetric group of the set $X$.'

@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The notation $|a| = m$, $|b| = n$, and the tested conclusion $|ab| = L$ use the order of an element.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The argument works with the powers $(ab)^k$, $a^k$, and $b^{-k}$.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The letter $L$ denotes the least common multiple of $m$ and $n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: read
+  reason: Step (5) turns $a^k = e = b^{-k}$ into $m \mid k$ and $n \mid k$.

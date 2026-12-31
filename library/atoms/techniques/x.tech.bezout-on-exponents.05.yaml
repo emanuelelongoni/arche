@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms between the two groups, so the reader needs the notion of a map that preserves the group product.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the additive groups modulo $12$, $18$ and $35$ named in the question and says they are cyclic with their standard generators.

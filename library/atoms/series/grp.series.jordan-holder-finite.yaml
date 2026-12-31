@@ -9,6 +9,16 @@ source:
 body: For a finite group, any two composition series have the same multiset of composition factors up
   to isomorphism.
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The statement quantifies over two composition series of a finite group, so the definition of composition series is required.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The statement says the two series have the same composition factors, so the definition of composition factors is required.
+- atom: grp.order.multiset
+  capability: read
+  reason: The conclusion speaks of the same multiset of factors, so the notion of multiplicity in a multiset must be understood.
 relations:
 - relation: specialises
   target: grp.series.jordan-holder

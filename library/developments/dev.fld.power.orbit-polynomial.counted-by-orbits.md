@@ -84,7 +84,7 @@ Now polynomials can be counted by counting elements. For our field with $64$ ele
 :::pause no
 "Every element of $K$ lies in a ring of six, so there are $\frac{64}6$ polynomials." The number $\frac{64}6$ is not a whole one. Does one get the number of irreducible polynomials of degree $6$ if one rounds it up or down?
 +++
-$\frac{64}6=10\frac23$, so one would get $10$ or $11$, and there are $9$. The mistake is that elements of smaller fields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
+$\frac{64}6=10\frac23$, so one would get $10$ or $11$, and there are $9$. The mistake is that the elements of smaller subfields have shorter rings. One must take them away first: $\frac{64-10}6=9$.
 :::
 
 In general let $N_d$ be the number of monic irreducible polynomials of degree $d$ over a field with $q$ elements. In $K$ they account for $dN_d$ elements, if $d$ divides $n$. Every element of $K$ lies in exactly one ring. (The number $N_d$ also counts the [necklaces][^beads] with $d$ beads in $q$ colours whose $d$ positions, turned by $0,1,\dots,d-1$ places, are all different.) So:
@@ -107,7 +107,7 @@ Check the last one. Which rings are to be taken away from the $4096$ elements?
 The divisors of $12$ are $1,2,3,4,6,12$. The rings with the smaller lengths have $1\cdot2+2\cdot1+3\cdot2+4\cdot3+6\cdot9=76$ elements. So $4096-76=4020$ remain, and $\frac{4020}{12}=335$.
 :::
 
-There is also a formula that gives $N_n$ at once. Look at the fields with $q^{n/r}$ elements in $K$, one for each prime divisor $r$ of $n$. They contain $F$, and every field that contains $F$ and is smaller than $K$ lies in one of them. One takes away the elements of all of these, puts back what has been taken away twice, and so on. For $q=2$ and $n=12$ they have $2^6$ and $2^4$ elements, and $2^2$ are in both:
+There is also a formula that gives $N_n$ at once. Look at the fields with $q^{n/r}$ elements in $K$, one for each prime divisor $r$ of $n$. They contain $F$. And every field $E\ne K$ with $F\subseteq E\subseteq K$ lies in one of them: it has $q^d$ elements with a divisor $d<n$ of $n$, and if the prime number $r$ divides $\frac nd$, then $d$ divides $\frac nr$. One takes away the elements of all of these, puts back what has been taken away twice, and so on. For $q=2$ and $n=12$ they have $2^6$ and $2^4$ elements, and $2^2$ are in both:
 
 $$N_{12}=\frac{2^{12}-2^6-2^4+2^2}{12}=335 .$$
 
@@ -115,13 +115,13 @@ In general one has [$N_n=\frac1n\sum_{d\mid n}\mu(d)\,q^{n/d}$][^mobius], with t
 
 [^mobius]: $\mu(d)$ is $0$ if a square larger than $1$ divides $d$. Otherwise it is $1$ or $-1$, depending on whether $d$ has an even or an odd number of prime divisors. [Taking a sum over divisors apart](/atom/nt.functions.mobius)
 
-What does this say about the guess? Let $n\ge2$. The elements of $K$ that lie in smaller fields containing $F$ are [at most $2q^{n/2}$][^few]. So
+What does this say about the guess? Let $n\ge2$. The elements of $K$ that lie in a field $E\ne K$ with $F\subseteq E\subseteq K$ are [at most $2q^{n/2}$][^few]. So
 
 $$\frac{q^n-2q^{n/2}}n\le N_n\le\frac{q^n}n .$$
 
 There are $q^n$ monic polynomials of degree $n$. So about *one in $n$* is irreducible. For degree $20$ modulo $2$ it is a little less than one in twenty. The exact number is $52\,377$, and $\frac{2^{20}}{20}=52\,428.8$. The prime numbers behave in a similar way. Among the integers from $M$ to $2M$ the part of the primes, multiplied by $\ln M$, tends to $1$ as $M$ grows. This is the prime number theorem, and it is hard to prove.
 
-[^few]: A smaller field that contains $F$ has $q^d$ elements with a divisor $d\le\frac n2$ of $n$, and there is one for each such $d$. If $m$ is the largest whole number with $m\le\frac n2$, they have together at most $q+q^2+\dots+q^m\le2q^m$ elements.
+[^few]: Such a field $E$ has $q^d$ elements with a divisor $d\le\frac n2$ of $n$, and $K$ contains exactly one for each such $d$. If $m$ is the largest whole number with $m\le\frac n2$, they have together at most $q+q^2+\dots+q^m\le2q^m$ elements.
 
 ::drills count
 

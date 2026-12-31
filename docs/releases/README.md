@@ -124,6 +124,20 @@ The command stops if an approved text shows or links to something that is held b
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
 3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
 
+### The target
+
+Texts, tools and certificates also go online from open pull requests, so the working branch lacks some of what is online. A release made from it alone would take that away. Make the target like this, with the whole history in the checkout (`git fetch --unshallow`):
+
+```sh
+python3 tools/release.py target --work <the working branch with main merged>    # prints the commit; --list names each file
+```
+
+It compares both sides with the commit where they parted. What only the site has stays, and what only one side changed comes from that side. Where both changed a file, the side that went on from the other's version counts. If neither did, a text stays as it is online, an entry gets the changes of both if they do not touch, and everything else comes from the working branch. Look at the entries that it lists as joined. `prepare` stops if a tool that is online would vanish.
+
+### Without all certificates
+
+Only if the owner says so for one release, in their own words: `prepare --unproved "<why>"` lets the atoms without a certificate go online too, and `log --unproved "<why>"` writes the reason and the number of these atoms into the log. The yes of a text then says that it was given before proofs and reviews were complete, and the texts go into the register of what is still to verify. The next release holds such atoms back again.
+
 ## What comes besides texts
 
 The owner decided this on 28 December 2026: **everything goes through triage**, also what probably needs no attention from them. Whatever is no text stands at the bottom of the page "Going online" of the desk, in groups, and goes online only if they selected it and handed it off. A group is approved as a whole, in the same line as a text:

@@ -185,6 +185,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
   // What the solution does, under names that serve elsewhere. It stands behind the solution, since it would give it away.
   const used = [...new Set(near.solutions.flatMap((s) => (loadAtom(s)?.techniques ?? []).flatMap((t) => (t && hasAtom(t.atom) ? [t.atom] : []))))].slice(0, 4);
+  // What a problem trains. Named behind the solution, and before it only to whoever asks for a second hint.
+  const trains = near.practises.filter((t) => hasAtom(t) && !used.includes(t));
+  const helps = trains.filter((t) => loadAtom(t)?.kind === "statement" && near.solutions.some((s) => loadAtom(s)?.requires?.some((r) => r?.atom === t)));
   const technique = a.kind === "technique";
   const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
   const smaller = (a.components ?? []).filter(hasAtom);
@@ -296,13 +299,19 @@ export default async function AtomPage({ params, searchParams }: Props) {
           </p>
         )}
         {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
-        {a.kind === "problem" && <NoIdea />}
+        {a.kind === "problem" && <NoIdea helps={helps} />}
         {near.solutions.length > 0 && (
           <details className="solution">
             <summary>Show a solution</summary>
             {near.solutions.map((s) => (
               <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
             ))}
+            {trains.length > 0 && (
+              <>
+                <h4>This practises</h4>
+                <AtomRows ids={trains} gist={gistOf} />
+              </>
+            )}
             {used.length > 0 && (
               <>
                 <h4>{used.length > 1 ? "Techniques" : "Technique"}</h4>

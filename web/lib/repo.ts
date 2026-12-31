@@ -4,6 +4,7 @@ import path from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { parse } from "yaml";
 import { onSite } from "./subjectKeys.ts";
+import { practised, type Facts } from "./practises";
 
 /** The checkout this app stands in. Set ARCHE_ROOT when `web/` is run from elsewhere. */
 export const ROOT = process.env.ARCHE_ROOT ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..");
@@ -280,6 +281,8 @@ export interface Incoming {
   examples: string[];
   falseClaims: string[];
   problems: string[];
+  /** For a problem: at most two theorems or techniques that it trains, the first the most. See lib/practises.ts. */
+  practises: string[];
   /** Atoms of any kind that name this one among what they require. */
   usedBy: string[];
   /** Atoms that name this one in a relation. Which relation and why is in the atom that says it. */
@@ -292,7 +295,7 @@ export interface Incoming {
 }
 
 type Links = Map<string, Incoming>;
-const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], usedBy: [], relatedBy: [], comparisons: [], atWork: [], partOf: [] });
+const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], practises: [], usedBy: [], relatedBy: [], comparisons: [], atWork: [], partOf: [] });
 
 const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 
@@ -318,6 +321,7 @@ function scanLinks(): Links {
   const titles: NonNullable<Store["titled"]> = [];
   const needs = new Map<string, Set<string>>();
   const shown: { id: string; list: "examples" | "falseClaims" | "problems" }[] = [];
+  const facts: Facts = { atoms: new Map(), needed: new Map() };
   const at = (id: string) => {
     let x = links.get(id);
     if (!x) links.set(id, (x = none()));
@@ -326,6 +330,10 @@ function scanLinks(): Links {
   for (const [id, file] of atomPaths()) {
     let section = "";
     let kind = "";
+    let cluster = "";
+    let named = false;
+    let last = "";
+    const uses = new Map<string, string>();
     const single: Record<string, string> = {};
     const targets = new Set<string>();
     const requires = new Set<string>();
@@ -339,15 +347,23 @@ function scanLinks(): Links {
       if (top) {
         section = top[1];
         if (section === "kind") kind = top[2].trim();
-        else if (section === "title" && top[2]) titles.push({ id, kind, title: top[2].trim().replace(/^(['"])(.*)\1$/, "$2").replaceAll("''", "'") });
+        else if (section === "cluster") cluster = top[2].trim();
+        else if (section === "body" && /^['"]?\*\*/.test(top[2])) named = true;
+        else if (section === "title" && top[2]) (named = true), titles.push({ id, kind, title: top[2].trim().replace(/^(['"])(.*)\1$/, "$2").replaceAll("''", "'") });
         else if (section === "proves" || section === "refutes" || section === "solves") single[section] = top[2].trim().replace(/^['"]|['"]$/g, "");
       } else if (section === "requires" || section === "relations" || section === "exercises") {
         const m = REF.exec(line);
         if (m) {
-          if (section === "requires") requires.add(m[1]);
+          if (section === "requires") requires.add((last = m[1])), uses.set(last, "");
           else targets.add(m[1]);
           if (section === "relations") relates.add(m[1]);
+        } else if (section === "requires") {
+          const c = /^\s+capability: (\w+)/.exec(line);
+          if (c) uses.set(last, c[1]);
         }
+      } else if (section === "body") {
+        // Older entries have their name in bold at the beginning.
+        if (!named && last !== "body" && line.trim()) (last = "body"), (named = /^\s*\*\*/.test(line));
       } else if (section === "techniques") {
         const m = REF.exec(line);
         if (m) moves.add(m[1]);
@@ -363,6 +379,8 @@ function scanLinks(): Links {
       }
     }
     needs.set(id, requires);
+    facts.atoms.set(id, { kind, cluster, named, uses, solves: single.solves });
+    for (const t of requires) facts.needed.set(t, (facts.needed.get(t) ?? 0) + 1);
     for (const t of requires) at(t).usedBy.push(id);
     for (const t of relates) at(t).relatedBy.push(id);
     for (const t of moves) at(t).atWork.push(id);
@@ -387,8 +405,12 @@ function scanLinks(): Links {
   for (const { id, list } of shown) for (const t of needs.get(id)!) if (!at(t)[list].length) bare[list].add(t);
   for (const { id, list } of shown.sort((a, b) => needs.get(a.id)!.size - needs.get(b.id)!.size || (a.id < b.id ? -1 : 1)))
     for (const t of needs.get(id)!) if (bare[list].has(t) && at(t)[list].length < 8) at(t)[list].push(id);
+  for (const [p, trained] of practised(facts)) {
+    at(p).practises.push(...trained);
+    for (const t of trained) if (!at(t).problems.includes(p)) at(t).problems.push(p);
+  }
   store.titled = titles;
-  for (const x of links.values()) for (const l of Object.values(x) as string[][]) l.sort();
+  for (const x of links.values()) for (const [k, l] of Object.entries(x) as [string, string[]][]) if (k !== "practises") l.sort();
   return links;
 }
 

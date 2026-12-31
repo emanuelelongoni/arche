@@ -104,7 +104,7 @@ export function problemsOf(id: string): { id: string; html: string }[] {
   const rank = (p: string) => {
     const a = loadAtom(p);
     const said = [...(a?.requires ?? []).map((r) => r?.atom), ...(a?.relations ?? []).map((r) => r?.target), ...(a?.references ?? [])];
-    return p.startsWith(`x.${id}.`) ? 0 : said.includes(id) ? 1 : 2;
+    return p.startsWith(`x.${id}.`) ? 0 : incoming(p).practises.includes(id) ? 1 : said.includes(id) ? 2 : 3;
   };
   return incoming(id)
     .problems.map((p) => ({ id: p, rank: rank(p), level: loadAtom(p)?.task?.level ?? 9 }))

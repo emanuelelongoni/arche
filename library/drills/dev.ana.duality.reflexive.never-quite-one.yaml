@@ -27,8 +27,7 @@ piles:
     - ''
     - It would be the best one.
     answer: 1
-    explanation: 'The limit $0$ exists, but it is not allowed: the set of the $x > 0$ is not closed. This is the simplest failure. For the continuous functions
-      of this page the set is closed, and there is no limit at all.'
+    explanation: 'The limit $0$ exists, but it is not allowed: the set of the $x > 0$ is not closed. This is the simplest failure. For the steep functions of this page it is different: in the space of the continuous functions they have no limit at all, not even a weak one.'
     lean:
       status: open
       scope: To be written.
@@ -43,8 +42,7 @@ piles:
       load: 2
       belief: A limit is always as good as the members.
     form: choice
-    question: In a Hilbert space the candidates $x_n$ converge weakly to $x$. For which tasks is it certain that $x$ is at least as good as the limit of
-      the values?
+    question: In a real Hilbert space the candidates $x_n$ converge weakly to $x$. For each task suppose that the values of the candidates, $\|x_n\|$ or $f(x_n)$, converge. For which tasks is it certain that $x$ is at least as good as this limit?
     many: true
     options:
     - Make $\|x\|$ small.
@@ -57,7 +55,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: 'Lengths can only shrink in a weak limit, so for small lengths this is good, and for large ones it is bad: $e_n$ has the length $1$ and
+    explanation: 'The length of a weak limit is at most the limit of the lengths. For small lengths this is good, and for large ones it can be bad: $e_n$ has the length $1$ and
       the limit $0$. A linear measurement converges.'
     lean:
       status: open
@@ -87,7 +85,7 @@ piles:
     notes:
     - This is the first dual.
     - ''
-    - This comes up only from $\ell^1$.
+    - This is the first dual of $\ell^1$ and the second dual of $c_0$.
     answer: 1
     explanation: For $p = \frac32$ we have $\frac1q = 1 - \frac23 = \frac13$, so the first dual is $\ell^3$. The dual of $\ell^3$ is $\ell^{3/2}$ again,
       by the same formula. This is what makes the space reflexive.
@@ -142,7 +140,7 @@ piles:
   title: Does a best one exist?
   show: 2
   place: after the theorem on best points
-  note: '*Reflexive space, closed convex set: yes.* Otherwise look closer.'
+  note: '*Reflexive space, closed convex set that is not empty: it has a shortest vector.* Otherwise look closer.'
   items:
   - id: dev.ana.duality.reflexive.never-quite-one/attained-where
     marks:

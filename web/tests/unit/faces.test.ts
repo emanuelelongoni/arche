@@ -12,6 +12,7 @@ const { CLAIMS } = await import("../../lib/faces/make/claims.ts");
 const { says, words } = await import("../../lib/faces/make/numbers.ts");
 const { TOPS, under } = await import("../../lib/faces/make/descent.ts");
 const counted = (await import("../../lib/faces/make/numbers.json")).default as [number, string[]][];
+const { listed } = await import("../../lib/subjectKeys.ts");
 const { hasAtom, hasReading } = await import("../../lib/repo.ts");
 const made = <T>(id: keyof typeof MAKERS) => MAKERS[id]() as T;
 
@@ -80,4 +81,13 @@ test("prints, the proof, the questions and the stripes are whole", () => {
   const { stripes } = made<{ stripes: { families: { name: string; many: number }[] }[] }>("stripes");
   assert.ok(stripes.length > 10);
   for (const f of stripes.flatMap((s) => s.families)) assert.ok(f.many > 0, f.name);
+});
+test("nothing comes from a subject that is withdrawn", () => {
+  const ids = (x: unknown): string[] =>
+    typeof x === "string" ? (/^(?:dev\.)?[a-z]+(?:\.[a-z0-9-]+)+$/.test(x) ? [x] : []) : x && typeof x === "object" ? Object.values(x).flatMap(ids) : [];
+  for (const id of Object.keys(MAKERS) as (keyof typeof MAKERS)[]) {
+    const all = ids(MAKERS[id]());
+    assert.ok(id === "stripes" || all.length > 0, id);
+    assert.deepEqual(all.filter((a) => !listed(a.replace(/^dev\./, "").split(".")[0])), [], id);
+  }
 });

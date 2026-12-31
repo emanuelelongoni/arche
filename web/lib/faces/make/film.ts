@@ -1,19 +1,20 @@
 import { plainText } from "../../render";
 import { atomHead, kindName, titled } from "../../repo";
+import { listed } from "../../subjectKeys";
 import { familyTitle, subjectOf } from "../../subjects";
 import type { FilmData, FilmPart, FilmRow } from "../data";
 
 const EACH = 400;
 const flat = (s: string) => plainText(s).replace(/\s+/g, " ").trim();
-/** Two families whose names are only short forms. */
-const NAMES: Record<string, string> = { Tech: "Techniques", Chem: "Chemistry" };
+/** A family whose name is only a short form. */
+const NAMES: Record<string, string> = { Tech: "Techniques" };
 const named = (s: string) => NAMES[s] ?? s;
 
 /** Every entry with a title, but for exercises and false claims that are not questions: the largest subject first, then by family and title. */
 export function film() {
   const subjects = new Map<string, Map<string, { id: string; kind: string; title: string; gist: string }[]>>();
   for (const { id, kind } of titled()) {
-    if (id.startsWith("x.") || kind === "problem" || kind === "solution") continue;
+    if (id.startsWith("x.") || !listed(id.split(".")[0]) || kind === "problem" || kind === "solution") continue;
     const head = atomHead(id);
     if (!head?.title) continue;
     // Some false claims have a false title and others the truth. In tiny print nobody could tell, so only those that ask are shown.

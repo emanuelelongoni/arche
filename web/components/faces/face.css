@@ -22,11 +22,12 @@
   outline-offset: 2px;
 }
 .front .face h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  padding: 0.1em var(--edge) 0;
-  font: 400 clamp(74px, 23.5vw, 480px) / 0.86 var(--serif);
-  letter-spacing: -0.055em;
-  white-space: nowrap;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .face__body {
   min-height: 90vh;

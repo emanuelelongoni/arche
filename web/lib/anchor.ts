@@ -1,0 +1,246 @@
+// A passage of a page, named so that it is found again when the page is opened elsewhere or its text has changed since.
+// Used for the reader's own comments and highlights (study/Marks.tsx) and for what editors say about a text. Nothing
+// here is drawn, stored or sent.
+
+export interface Anchor {
+  /** "Words" for a chosen passage, otherwise what the part is: "Paragraph", "Figure", "Formula", … */
+  kind: string;
+  /** The passage, with each formula as its TeX between dollar signs, as in the source of the text. */
+  quote: string;
+  /** What stands just before and after it. */
+  before: string;
+  after: string;
+  /** The way to the element that holds it, from the nearest one with a name. */
+  way: string;
+  /** The last heading before it. */
+  heading: string | null;
+}
+
+const AROUND = 40;
+const PARTS = "p, li, h1, h2, h3, h4, figure, table, canvas, svg, form, fieldset, button, a.card, blockquote, dt, dd, summary, textarea, input, label, .katex-display, article, section, aside, header";
+const NAMES = [[".drill, .pause, .pile, fieldset, form", "Question"], ["figure, canvas, svg, .aside", "Figure"], ["button, summary", "Button"], [".katex-display", "Formula"], ["table", "Table"], ["h1, h2, h3, h4", "Heading"], ["li", "Point"], ["textarea, input", "Field"], ["p, blockquote, dd, dt", "Paragraph"]];
+/** Between two of these a space is read, although none may be typed there. */
+const APART = /^(p|li|ul|ol|dl|dt|dd|div|h[1-6]|section|article|aside|header|footer|main|nav|figure|figcaption|table|thead|tbody|tr|td|th|blockquote|details|summary|form|fieldset|legend|button|br|hr)$/;
+/** What the reader put on the page, and what is not text. */
+const NOT_TEXT = "style, script, noscript, template, .katex-error, [data-study]";
+const SPACE = /[\s\u200b]/;
+
+const clip = (s: string, most: number) => (s.length > most ? `${s.slice(0, most).trimEnd()}…` : s);
+
+// ── The text of an element, and where each piece of it stands ─────────────────────────────────
+
+/** A piece of text, or a formula, which is always taken whole. */
+interface Piece {
+  node: Text | Element;
+  at: number;
+  end: number;
+  /** A space stood before it already, so spaces at its beginning were left out. */
+  spaced: boolean;
+}
+export interface Flat {
+  text: string;
+  pieces: Piece[];
+}
+
+/** The text of a node with runs of spaces read as one, and for each character of it the place in the node. */
+function flatten(raw: string, spaced: boolean): { text: string; from: number[] } {
+  let text = "";
+  const from: number[] = [];
+  for (let i = 0; i < raw.length; i++) {
+    const space = SPACE.test(raw[i]);
+    if (space && spaced) continue;
+    text += space ? " " : raw[i];
+    from.push(i);
+    spaced = space;
+  }
+  return { text, from };
+}
+
+/** Everything an element says, formulas as they were typed. */
+export function read(root: Element): Flat {
+  let text = "";
+  const pieces: Piece[] = [];
+  const spaced = () => !text || text.endsWith(" ");
+  const add = (node: Piece["node"], more: string, was: boolean) => {
+    if (more) pieces.push({ node, at: text.length, end: (text += more).length, spaced: was });
+  };
+  const walk = (el: Element) => {
+    if (el.classList.contains("katex")) {
+      const tex = (el.querySelector("annotation")?.textContent ?? el.textContent ?? "").replace(/\s+/g, " ").trim();
+      // The sign after a formula is set inside it, so that no line ends between the two.
+      return add(el, `$${tex}$${el.querySelector(".katex-html .stop")?.textContent ?? ""}`, spaced());
+    }
+    const apart = APART.test(el.localName) || el.classList.contains("katex-display");
+    if (apart && !spaced()) text += " ";
+    for (let x = el.firstChild; x; x = x.nextSibling) {
+      if (x instanceof Text) {
+        const was = spaced();
+        // Most pieces have no run of spaces, and this is done for whole pages.
+        add(x, was || /[\s\u200b]{2}|[^\S ]|\u200b/.test(x.data) ? flatten(x.data, was).text : x.data, was);
+      } else if (x instanceof Element && !x.matches(NOT_TEXT)) walk(x);
+    }
+    if (apart && !spaced()) text += " ";
+  };
+  walk(root);
+  return { text, pieces };
+}
+
+/** What an element says, with its formulas as they were typed. */
+export const words = (el: Element) => read(el).text.trim();
+
+function rangeIn({ pieces }: Flat, from: number, to: number): Range | null {
+  const first = pieces.find((p) => p.end > from);
+  const last = pieces.findLast((p) => p.at < to);
+  if (!first || !last) return null;
+  const range = document.createRange();
+  const place = (p: Piece, i: number) => flatten((p.node as Text).data, p.spaced).from[Math.max(0, i - p.at)] ?? 0;
+  if (first.node instanceof Text) range.setStart(first.node, place(first, from));
+  else range.setStartBefore(first.node);
+  if (last.node instanceof Text) range.setEnd(last.node, place(last, to - 1) + 1);
+  else range.setEndAfter(last.node);
+  return range;
+}
+
+// ── Naming a passage ──────────────────────────────────────────────────────────────────────────
+
+/** The part of the page that an element belongs to, the smallest that one would speak of. */
+export function part(el: Element): Element | null {
+  const small = el.closest(".katex-display, button, summary, canvas, svg, textarea, input, table") ?? el.closest(PARTS);
+  if (!small) return null;
+  // A drawing or a field is a part of its figure, unless that is most of the page.
+  const whole = small.closest("figure, .drill, .pause, .pile, .aside, form, fieldset");
+  const fits = whole && whole.getBoundingClientRect().height < innerHeight * 0.9;
+  return !small.matches("button, p, li, summary, .katex-display") && fits ? whole : small;
+}
+
+function way(el: Element): string {
+  const steps: string[] = [];
+  for (let x: Element | null = el; x; x = x.parentElement) {
+    if (x === document.body || !x.parentElement) {
+      steps.unshift(x.localName);
+      break;
+    }
+    // The names that React makes up are others the next time.
+    if (x.id && !/^(_r|:r|«r)/.test(x.id)) {
+      steps.unshift(`#${CSS.escape(x.id)}`);
+      break;
+    }
+    const { localName } = x;
+    steps.unshift(`${localName}:nth-of-type(${[...x.parentElement.children].filter((y) => y.localName === localName).indexOf(x) + 1})`);
+  }
+  return steps.join(" > ");
+}
+
+function headingOf(node: Node): string | null {
+  const before = [...document.querySelectorAll("h1, h2, h3")].findLast((h) => h.contains(node) || h.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return before ? clip(words(before), 120) : null;
+}
+
+/** Names the chosen words, or nothing where there are none. A formula that is touched is taken whole. */
+export function anchorOf(range: Range): Anchor | null {
+  const common = range.commonAncestorContainer;
+  const inner = common instanceof Element ? common : common.parentElement;
+  const el = inner?.closest(".katex")?.parentElement ?? inner;
+  if (range.collapsed || !el || el.closest(NOT_TEXT)) return null;
+  const home = el.closest(PARTS) ?? el;
+  const flat = read(home);
+  const touched = flat.pieces.filter((p) => range.intersectsNode(p.node));
+  let [from, to] = [Infinity, -1];
+  for (const p of touched) {
+    let [a, b] = [p.at, p.end];
+    if (p.node instanceof Text) {
+      const { from: places } = flatten(p.node.data, p.spaced);
+      const at = (offset: number) => {
+        const i = places.findIndex((x) => x >= offset);
+        return p.at + (i < 0 ? places.length : i);
+      };
+      if (p.node === range.startContainer) a = at(range.startOffset);
+      if (p.node === range.endContainer) b = at(range.endOffset);
+    }
+    if (a < b) [from, to] = [Math.min(from, a), Math.max(to, b)];
+  }
+  while (from < to && flat.text[from] === " ") from++;
+  while (to > from && flat.text[to - 1] === " ") to--;
+  if (from >= to) return null;
+  return {
+    kind: "Words",
+    quote: flat.text.slice(from, to),
+    before: flat.text.slice(Math.max(0, from - AROUND), from),
+    after: flat.text.slice(to, to + AROUND),
+    way: way(home),
+    heading: headingOf(range.startContainer),
+  };
+}
+
+/** Names a whole part: a figure, a button, a paragraph. */
+export function anchorAt(el: Element): Anchor {
+  const own = words(el);
+  // A scene shows something else at each step of its text, so say which step was on the screen.
+  const beside = el.matches("canvas, svg") || !own
+    ? [...document.querySelectorAll("main p, article p, section p")].find((p) => {
+        const b = p.getBoundingClientRect();
+        return b.height && b.top < innerHeight * 0.6 && b.bottom > innerHeight * 0.3;
+      })
+    : null;
+  return {
+    kind: NAMES.find(([css]) => el.matches(css))?.[1] ?? "Part",
+    quote: clip(own || (beside ? `beside: ${words(beside)}` : ""), 280),
+    before: "",
+    after: "",
+    way: way(el),
+    heading: headingOf(el),
+  };
+}
+
+// ── Finding it again ──────────────────────────────────────────────────────────────────────────
+
+const common = (a: string, b: string) => {
+  let n = 0;
+  while (n < a.length && n < b.length && a[n] === b[n]) n++;
+  return n;
+};
+const back = (s: string) => [...s].reverse().join("");
+
+/** Where the passage stands in a text now. Of several equal ones the one with the same neighbours; if its own words were changed, what now stands between those neighbours. */
+export function locate(text: string, { quote, before, after }: Pick<Anchor, "quote" | "before" | "after">): [number, number] | null {
+  if (!quote) return null;
+  let best: [number, number] | null = null;
+  let most = -1;
+  for (let i = text.indexOf(quote); i >= 0; i = text.indexOf(quote, i + 1)) {
+    const alike = common(back(text.slice(Math.max(0, i - before.length), i)), back(before)) + common(text.slice(i + quote.length, i + quote.length + after.length), after);
+    if (alike > most) [most, best] = [alike, [i, i + quote.length]];
+  }
+  if (best || before.length < 12 || after.length < 12) return best;
+  const i = text.indexOf(before);
+  if (i < 0 || text.indexOf(before, i + 1) >= 0) return null;
+  const from = i + before.length;
+  const to = text.indexOf(after, from);
+  const now = to - from;
+  return now > 0 && now < quote.length * 2 + 20 && now > quote.length / 2 - 20 && text.slice(from, to).trim() ? [from, to] : null;
+}
+
+/**
+ * The passage or part on the page as it is now, or null. To find several, give the same `known` each time, so that the
+ * page is read only once, and a new one after the page has changed.
+ */
+export function find(anchor: Anchor, root: Element = document.body, known: Map<Element, Flat> = new Map()): Range | Element | null {
+  const flat = (el: Element) => known.get(el) ?? (known.set(el, read(el)), known.get(el)!);
+  let el: Element | null = null;
+  try {
+    el = anchor.way ? document.querySelector(anchor.way) : null;
+  } catch {
+    // Not a way that this browser can read.
+  }
+  if (el && !root.contains(el)) el = null;
+  if (anchor.kind === "Words") {
+    for (const home of el && el !== root ? [el, root] : [root]) {
+      const at = locate(flat(home).text, anchor);
+      if (at) return rangeIn(flat(home), ...at);
+    }
+    return null;
+  }
+  const beside = anchor.quote.startsWith("beside: ");
+  const start = anchor.quote.replace(/^beside: /, "").replace(/…$/, "").slice(0, 60);
+  if (el && (!start || beside || flat(el).text.includes(start))) return el;
+  return (start && [...root.querySelectorAll("p, li, h1, h2, h3, figure, button, table")].find((x) => flat(x).text.includes(start))) || el;
+}

@@ -199,7 +199,7 @@ A year has about $365\frac14$ days, counted from noon to noon. How often does th
 +++ A hint
 How many days would there be in a year if the earth did not turn at all?
 +++ Ours
-It is noon at a place when the place looks towards the sun. Seen from the earth, the direction to the sun turns once in a year, in the same sense in which the earth itself turns. If the earth turns $T$ times, it overtakes the sun $T - 1$ times. So $T - 1 = 365\frac14$, and the earth turns about $366\frac14$ times. One turn is about four minutes shorter than a day.
+Think of the half plane that begins at the axis of the earth and contains the place. It is noon there when the sun is in this half plane. We measure all directions against the distant stars. The direction from the earth to the sun turns once in a year, in the same sense in which the earth itself turns. If the earth turns $T$ times, the half plane overtakes the sun $T - 1$ times. So $T - 1 = 365\frac14$, and the earth turns about $366\frac14$ times. One turn is about four minutes shorter than a day.
 
 If it turned in the opposite sense just as fast, there would be $T + 1 = 367\frac14$ days.
 
@@ -397,14 +397,16 @@ Draw its shadow on the table. At each crossing leave a gap in the line that runs
 
 *Touch an arc to change its colour.* At each crossing two pieces of the rope cross. Look at three colours there: that of the piece above, and those at the two ends of the gap below it. The rule: *at each crossing these are either three equal colours or three different ones.* With a single colour this always works. On which of the three ropes can you use more than one colour?
 
-Now the rope is pulled about, and its shadow changes all the time. But it changes only in three ways that matter. A small loop is made or straightened. A piece is pushed over another one, or drawn back. A piece is pushed across a crossing, above it, below it, or between its two lines.
+Now the rope is pulled about. What is allowed? It is not enough that the rope never meets itself. For one could pull a knot in it tighter and tighter, until it shrinks to a point and is gone. So let all the space round the rope move along with it. At the beginning everything is in its place. At each moment the whole space is carried to itself, so that different points stay different, without jumps, and also without jumps on the way back. And all this changes with the time without jumps. If this is so, we say that the rope is *moved*.
+
+The shadow changes all the time. But one can also come from the first shadow to the last one by deforming the picture on the table and by finitely many steps of three kinds. A small loop is made or straightened. A piece is pushed over another one, or drawn back. A piece is pushed across a crossing, above it, below it, or between its two lines.
 
 :::piece shadows
 :::
 
 *Go slowly through each of the three moves.* Here the paint only tells the pieces apart. It is not yet a colouring by the rule.
 
-That these three moves are enough was shown by [James Alexander and Garland Briggs in 1926 and by Kurt Reidemeister in 1927](https://en.wikipedia.org/wiki/Reidemeister_move). We take it from them.
+That these three moves are enough goes back to [James Alexander and Garland Briggs in 1926 and by Kurt Reidemeister in 1927](https://en.wikipedia.org/wiki/Reidemeister_move). We take it from them.
 
 :::try moves
 Give the colours the numbers $0$, $1$ and $2$. Show first that the rule says: if $x$ is the colour above and $y$ and $z$ are the colours below, then $y + z$ and $2x$ leave the same remainder on division by $3$. Then show that *the number of colourings does not change* under the three moves.
@@ -443,7 +445,7 @@ Cut one arc of the first picture, near one of its ends. Now there are two arcs w
 $$x + z = 2y, \qquad y + z = 2x, \qquad x' + y = 2z .$$
 The first one gives $x = 2y - z$, and the last one $x' = 2z - y$. Their difference is $3y - 3z$, so with remainders on division by $3$ *both ends have the same colour*. The second rule then holds by itself, for $2x - y - z = 3y - 3z$ too. So for each colour $x$ of the end one may choose $y$ freely, and all the rest is determined. These are $3$ possibilities.
 
-Now the knots follow each other in one rope. The end of each one is the beginning of the next one, so one colour runs through all of them. Choose it, and then choose freely in each knot. This gives $3 \cdot 3^n$ colourings. For $n = 0, 1, 2, 3, \dots$ these numbers are all different. So no two of these ropes can be deformed into each other, and there are infinitely many knots.
+Now the knots follow each other in one rope. The end of each one is the beginning of the next one, so one colour runs through all of them. Choose it, and then choose freely in each knot. This gives $3 \cdot 3^n$ colourings. For $n = 0, 1, 2, 3, \dots$ these numbers are all different. So no two of these ropes can be moved into each other, and there are infinitely many knots.
 :::
 
 These colours are old friends. Stand above the table, let a thread down, lead it below one arc and up again to you. This is a closed line in the space round the rope, and the rope is the nail. If the arc has the colour $x$, let the thread shuffle three cards: the card number $x$ stays, and the two others change places. In numbers, the card $c$ goes to the place $2x - c$.
@@ -458,7 +460,7 @@ The shuffle for $x$ undoes itself. So for the cards it does not matter in which 
 First $x$ and then $y$ carries $c$ to $c + 2(y - x)$. First $y$ and then $x$ carries $c$ to $c - 2(y - x)$. The two places differ by $4(y - x)$, and this is not divisible by $3$ if $x$ and $y$ are different. So the order counts.
 :::
 
-One crossing is not yet a proof about all deformations of a thread. For this we take a theorem of Wilhelm Wirtinger from topology. Let all threads have the same fixed beginning above the picture. Choose a direction in which one runs along the rope. For each arc take the thread that comes straight from the beginning, goes below the arc from its right side to its left side, and returns straight. Each arc gets a letter of its own for its thread, also if two arcs have the same colour. Then each closed thread can be put together from these threads, run through forwards or backwards. And all equalities between such products follow from those at the crossings. If $x$ is the thread of the arc above and $y$ and $z$ are those of the arcs below, then $z$ equals $x\,y\,x^{-1}$ or $x^{-1}y\,x$, depending on the directions at this crossing. Our shuffles undo themselves, so the calculation holds for both. So every thread has a shuffle that no deformation changes.
+One crossing is not yet a proof about all deformations of a thread. For this we take a theorem of Wilhelm Wirtinger from topology. Let all threads have the same fixed beginning above the picture. Choose a direction in which one runs along the rope. For each arc take a thread that first goes high above the picture to a place on the right of this arc, away from the crossings. There it goes straight down, just below the arc to its left side, and straight up again, so near to the arc that it goes below no other one. High above the picture it returns to the beginning. Each arc gets a letter of its own for its thread, also if two arcs have the same colour. Then each closed thread can be put together from these threads, run through forwards or backwards. And all equalities between such products follow from those at the crossings. If $x$ is the thread of the arc above and $y$ and $z$ are those of the arcs below, then $z$ equals $x\,y\,x^{-1}$ or $x^{-1}y\,x$, depending on the directions at this crossing. Our shuffles undo themselves, so the calculation holds for both. So every thread has a shuffle that no deformation changes.
 
 So once more *the witness consists of three cards*. If at least two colours are used in a colouring, there are two threads for which the order counts. In the space round a plain ring the order never counts, for there every thread is made of a single one and its reverse.
 
@@ -511,7 +513,7 @@ There is a list of finitely many letters and finitely many rules such that no co
 
 Pyotr Novikov [proved this](A:grp.undecidable.novikov-boone) [in 1955, and William Boone in another way in 1958](https://en.wikipedia.org/wiki/Word_problem_for_groups). The list can be built of wire and skin, though perhaps not in a space with only three dimensions. So there is a space, made of finitely many rings and discs, in which the question "is the line with this word loose?" has an answer each time, but no method finds it each time. If a line is loose, one finds it out some day, by trying all steps in a row. What no method can find for every line is that it is caught.
 
-A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails, if the line is given by its finitely many corners: move the corners off the cuts as before, write down the word and shorten it. For a rope, too, there is one. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that tells of every knotted or tangled rope whether it can be untied.
+A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails, if the line is given by its finitely many corners: move the corners off the cuts as before, write down the word and shorten it. For a closed rope there is another question. It is not whether the rope can be pulled together as a line that may pass through itself, for in space this is always possible. It is whether the rope can be moved into a plain ring. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that decides this for every shadow with finitely many crossings.
 
 # Your turn
 @ What has not been forgotten?
@@ -598,7 +600,7 @@ Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higma
 :::
 
 :::ours
-A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, and its direction changes without jumps along the line and during the move together, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole short word in which the order counts. A rope that cannot pass through itself remembers, among other things, how often it can be coloured.
+A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, and its direction changes without jumps along the line and during the move together, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole short word in which the order counts. A rope that is moved together with all the space round it remembers, among other things, how often it can be coloured.
 
 To know completely what is remembered one needs two proofs that go in opposite directions. The one shows how lines with the same memory can be moved into each other, by taking means, by pulling up or by crossing out. The other one shows that lines with different memories cannot be moved into each other, and for this one needs a witness that no move can deceive, such as a whole number or a shuffle of cards. For the ropes the colours are only a witness, and two different knots may have equally many.
 

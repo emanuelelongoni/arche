@@ -22,20 +22,20 @@ const put = ([x, y]) => [W * x, W * (1 - y)];
 const TINTS = { 1: "one", 2: "two", 3: "three" };
 
 /** A sheet of paper on which one draws a closed line with a finger, or takes one that is there. */
-const paper = (box, words, given, draw) => {
+const paper = (box, words, given, draw, compare = () => "") => {
   const svg = picture(box, `0 0 ${W} ${W}`, words), row = el('<div class="paper__row"></div>');
   svg.classList.add("paper");
   S("rect", { x: 1, y: 1, width: W - 2, height: W - 2, class: "paper__sheet" }, svg);
   const all = S("g", {}, svg), trace = S("path", { class: "paper__trace" }, svg);
-  let hand = null, now = mine ? "mine" : Object.keys(given)[0];
+  let hand = null, change = "", now = mine ? "mine" : Object.keys(given)[0];
   const show = () => {
     const list = Object.entries(given).map(([k, v]) => [k, v.name]);
     if (mine) list.push(["mine", "Your line"]);
-    row.replaceChildren(choice(list, now, (k) => ((now = k), again())));
+    row.replaceChildren(choice(list, now, (k) => ((now = k), (change = ""), again())));
   };
   const again = () => {
     all.replaceChildren();
-    draw(all, now === "mine" ? mine : given[now].points);
+    draw(all, now === "mine" ? mine : given[now].points, change);
   };
   const place = (e) => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -56,7 +56,7 @@ const paper = (box, words, given, draw) => {
   });
   const end = () => {
     if (!hand) return;
-    if (hand.length > 12) (mine = X.fromFinger(hand).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4))), store.set(KEY, mine), (now = "mine"), show();
+    if (hand.length > 12) (mine = X.fromFinger(hand).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4))), (change = compare(hand, mine)), store.set(KEY, mine), (now = "mine"), show();
     hand = null;
     trace.setAttribute("d", "");
     again();
@@ -66,8 +66,10 @@ const paper = (box, words, given, draw) => {
   show();
   return { svg, row, again, over: S("g", {}, svg) };
 };
-const arrowhead = (parent, [x, y], angle, cls, size = 11) => S("path", { d: `M${size} 0L${-size * 0.8} ${size * 0.75}L${-size * 0.4} 0L${-size * 0.8} ${-size * 0.75}Z`, transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(angle)})`, class: cls }, parent);
+const arrowhead = (parent, [x, y], angle, cls, size = 11) => angle !== null && S("path", { d: `M${size} 0L${-size * 0.8} ${size * 0.75}L${-size * 0.4} 0L${-size * 0.8} ${-size * 0.75}Z`, transform: `translate(${f1(x)} ${f1(y)}) rotate(${f1(angle)})`, class: cls }, parent);
+/** The direction of the line at a point, or null if the line stands still there. */
 const heading = (pts, i) => {
+  if (X.still(pts, i)) return null;
   const p = put(pts[i % pts.length]), q = put(pts[(i + 1) % pts.length]);
   return (Math.atan2(q[1] - p[1], q[0] - p[0]) * 180) / Math.PI;
 };
@@ -85,7 +87,7 @@ export const pieces = {
       X.labels(pts).forEach((l) => text(g, [put(l.at)[0], put(l.at)[1] + 9], "draw__number", X.say(l.n, 0)));
       says.textContent = X.drawWords(pts);
     });
-    box.append(side(note("Draw on the sheet with a finger or with the mouse. The line closes itself."), says, sheet.row));
+    box.append(side(note("Draw on the sheet with a finger or with the mouse. When you let go, the line is closed and smoothed."), says, sheet.row));
     sheet.again();
   },
 
@@ -110,8 +112,8 @@ export const pieces = {
         return [r * Math.cos(a), r * Math.sin(a)];
       });
       if (i < X.unclear(now)) S("path", { d: join(spiral), class: "turn__spiral" }, dial);
-      const a = (heading(now, i) * Math.PI) / 180;
-      seg(dial, [[0, 0], [38 * Math.cos(a), 38 * Math.sin(a)]], "turn__hand");
+      const here = heading(now, i), a = (here * Math.PI) / 180;
+      if (here !== null) seg(dial, [[0, 0], [38 * Math.cos(a), 38 * Math.sin(a)]], "turn__hand");
       says.textContent = X.turnWords(now, i);
     };
     box.append(side(says, slider("The way of the pencil, in percent", 0, 100, 1, 0, (v) => ((way = v / 100), move())), sheet.row));
@@ -176,7 +178,7 @@ export const pieces = {
 
   words(box) {
     const says = line();
-    const sheet = paper(box, "A closed line between two nails, and a cut below each nail", X.cords, (g, pts) => {
+    const sheet = paper(box, "A closed line between two nails, and a cut below each nail", X.cords, (g, pts, change) => {
       X.nails.forEach((p, k) => {
         const [x, y] = put(p);
         seg(g, [[x, y], [x, W - 2]], `words__cut words__cut--${"ab"[k]}`);
@@ -186,9 +188,9 @@ export const pieces = {
       [30, 110, 190].forEach((i) => arrowhead(g, put(pts[i]), heading(pts, i), "paper__arrow"));
       X.nails.forEach((p, k) => dot(g, put(p), 11, `words__nail words__nail--${"ab"[k]}`));
       dot(g, put(pts[0]), 8, "words__start");
-      says.textContent = X.wordWords(pts);
-    });
-    box.append(side(note("Draw a line of your own. The white point is its beginning."), says, sheet.row));
+      says.textContent = X.wordWords(pts) + change;
+    }, X.wordChange);
+    box.append(side(note("Draw a line of your own. When you let go, it is closed and smoothed, and only the line that you see then counts. Smoothing can change where the line begins and which nails it goes round. The white point is its beginning."), says, sheet.row));
     sheet.again();
   },
 
@@ -236,15 +238,14 @@ export const pieces = {
   shadows(box) {
     const svg = picture(box, "-160 -125 320 250", "Two or three pieces of a rope, and one of them moves"), says = line();
     let kind = "loop", at = 0;
-    const strand = (points, name, c, skip = 0, whole = false) => {
-      const cut = points.slice(skip, points.length - skip);
-      if (!whole) S("path", { d: join(cut), class: "shadows__gap" }, svg);
+    const strand = ({ points, name, colour: c, gap }) => {
+      if (gap) S("path", { d: join(gap === "all" ? points : gap), class: "shadows__gap" }, svg);
       S("path", { d: join(points), class: `shadows__line shadows__line--${c}` }, svg);
       if (name) text(svg, name[1], "shadows__name", name[0]);
     };
     const draw = () => {
       svg.replaceChildren();
-      X.move(kind, at).forEach((s) => strand(s.points, s.name, s.colour, s.skip, kind === "loop" && at >= 0.5));
+      X.move(kind, at).forEach(strand);
       says.textContent = X.moveWords(kind, at);
     };
     const s = slider("Before and after", 0, 100, 1, 0, (v) => ((at = v / 100), draw()));

@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { LibraryReference } from "../../components/study/Reference";
-import { subjects } from "../../lib/subjects";
-import { listed } from "../../lib/subjectKeys";
+import { shelves } from "../../lib/themes";
 
 export const metadata: Metadata = { title: "Reference" };
 
@@ -14,10 +13,14 @@ export default function LibraryPage() {
       <main className="page library">
         <LibraryReference>
           <h1 className="t-h1">Reference</h1>
+          {/* The same as components/study/Reference.tsx draws in its place, so that nothing moves when that has loaded. */}
           <nav className="reference-index" aria-label="Reference by subject">
-            {subjects().filter((s) => listed(s.key)).map((s) => (
-              <details key={s.key} data-subject={s.key}>
-                <summary>{s.title}</summary>
+            {shelves().map((s) => (
+              <details key={s.id} data-subject={s.id}>
+                <summary>
+                  <b>{s.title}</b>
+                  <span>{s.themes.join(", ")}</span>
+                </summary>
                 <ul>
                   {s.families.map((f) => <li key={f.name}><a href={`/family/${f.name}`}>{f.title}</a></li>)}
                 </ul>

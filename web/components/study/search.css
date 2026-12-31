@@ -101,20 +101,42 @@
 .library .search__reference {
   scroll-margin-top: 70px;
 }
+/* The first view of Reference, before the catalogue has loaded: as .fields in app/way/style.css, with room for its choices. */
 .reference-index {
-  margin: 20px 0;
+  columns: 330px 3;
+  column-gap: 48px;
+  margin-top: 60px;
+  font-style: normal;
 }
 .reference-index details {
+  break-inside: avoid;
+  padding: 8px 0 6px;
   scroll-margin-top: 70px;
-  border-top: 1px solid var(--rule);
 }
 .reference-index summary {
   cursor: pointer;
-  padding: 12px 0;
+  list-style: none;
+}
+.reference-index summary::-webkit-details-marker {
+  display: none;
+}
+.reference-index summary b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 23px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.2;
+}
+.reference-index summary span {
+  display: block;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink-3);
 }
 .reference-index ul {
-  padding: 0 0 16px 1em;
-  columns: 17em;
+  padding: 8px 0 8px 1em;
 }
 .reference-index a {
   display: inline-block;

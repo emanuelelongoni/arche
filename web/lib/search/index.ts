@@ -9,6 +9,7 @@ import { books } from "../books";
 import { byHand, claimOf } from "../false";
 import { shelves } from "../chapters";
 import { developments } from "../developments";
+import { once } from "../once";
 import { formOf, wordsOf, type Form } from "../form";
 import { gathered, inquiries, plan } from "../inquiries";
 import { texText } from "../render";
@@ -33,6 +34,8 @@ export interface Doc {
   where: string;
   /** Everything it is called, as rows of words. The first is its name. */
   called: string[];
+  /** For a problem: the entries on whose pages it stands as an exercise. */
+  trains?: string[];
   /** How much rests on it. */
   used: number;
   /** What must stand before the name, because the name alone would read as true: "Not true:", "Counterexample to:", or FROM. */
@@ -69,7 +72,7 @@ function titleOf(id: string): string | null {
   return bold ?? (a.kind === "technique" ? (a.details?.name ?? null) : null);
 }
 /** Links as the words that a reader sees in their place. */
-const nameless = (s: string) => s.replace(REF, (_, id: string, w?: string) => w ?? (titleOf(id) ?? id).replace(REF, "$1"));
+const nameless = (s: string) => once(s, titleOf).replace(REF, (_, id: string, w?: string) => w ?? (titleOf(id) ?? id).replace(REF, "$1"));
 const plainText = (s: string) => texText(nameless(s).replace(/\*+/g, ""));
 const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
@@ -162,6 +165,11 @@ function* entries(): Generator<Entry> {
     const a = atomHead(id);
     if (a) heads.set(id, a);
   }
+  const trains = new Map<string, string[]>();
+  const train = (p: string, id: string) => trains.set(p, [...new Set([...(trains.get(p) ?? []), id])]);
+  for (const id of heads.keys()) for (const p of incoming(id).problems) train(p, id);
+  // The exercises of a lesson have its name: x.grp.cosets.lagrange.01.
+  for (const [p, a] of heads) if (a.kind === "problem" && heads.has(p.replace(/^x\.(.+)\.[^.]+$/, "$1"))) train(p, p.replace(/^x\.(.+)\.[^.]+$/, "$1"));
   for (const [id, a] of heads) {
     // The solution of a problem is not for somebody who looks for the problem.
     if (a.kind === "solution" || !listed(id.split(".")[0])) continue;
@@ -174,7 +182,7 @@ function* entries(): Generator<Entry> {
     const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(a.kind === "problem" && trains.has(id) && { trains: trains.get(id) }), ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
       names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };

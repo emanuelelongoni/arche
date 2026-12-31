@@ -1,6 +1,7 @@
 // Atom bodies and prose to HTML. The display conventions are those of tools/render_development.py.
 import katex from "katex";
 import { Marked } from "marked";
+import { once } from "./once";
 import { hasAtom, hasReading, loadAtom } from "./repo";
 import { onSite } from "./subjectKeys";
 
@@ -71,7 +72,7 @@ function refs(md: string, { onPage }: RenderOptions): string {
   const link = (id: string, words: () => string) =>
     hasAtom(id) ? `<a class="ref" href="${onPage?.has(id) ? `#${id}` : `/atom/${id}`}">${words()}</a>` : `<span class="ref">${words()}</span>`;
   return outsideMath(
-    md.replace(WORDED, (_, id: string, words: string) => link(id, () => words)),
+    once(md, (id) => (hasAtom(id) ? linkText(id) : null)).replace(WORDED, (_, id: string, words: string) => link(id, () => words)),
     (s) => s.replace(REF, (whole, id: string) => (hasAtom(id) ? link(id, () => linkText(id)) : id.includes(".") ? link(id, () => escapeHtml(id)) : whole)),
   );
 }
@@ -123,8 +124,12 @@ export function bodyUnderTitle(id: string, options?: RenderOptions): string {
   return atomBody(a?.title || a?.kind === "refuted-claim" ? body : body.replace(/^\s*\*\*[\s\S]+?\*\*\s*(?=\S)/, ""), options);
 }
 
-/** One paragraph's worth of Markdown, without the paragraph. */
-export const inline = (s: string, options?: RenderOptions) => md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, "$1");
+/** One paragraph's worth of Markdown, without the paragraph. Several paragraphs become lines, so that no tag is left without its partner. */
+export const inline = (s: string, options?: RenderOptions) =>
+  md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, (whole, inner: string) => {
+    const lines = inner.replace(/<\/p>\s*<p>/g, "<br>");
+    return lines.includes("</p>") ? whole : lines;
+  });
 
 /** A title without links, for places that are links already. */
 export const titleHtml = (id: string) => inline(atomTitle(id)).replace(/<\/?a\b[^>]*>/g, "");

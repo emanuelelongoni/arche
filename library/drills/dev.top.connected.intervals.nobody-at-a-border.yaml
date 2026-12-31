@@ -1,0 +1,350 @@
+owner: dev.top.connected.intervals.nobody-at-a-border
+piles:
+- name: walk
+  title: Where the steps pile up
+  show: 2
+  place: after the pause on the painted fractions
+  note: '*Short steps are the whole difficulty.* Take the numbers from $1$ to $2$, or only the fractions among them. If any
+    two points nearer to each other than one fixed distance $\delta > 0$ had the same colour, one could go from $1$ to $2$
+    in $n$ equal steps with $\frac1n < \delta$, and the colour would never change. Watch what changes when each point brings
+    its own length, and who lives at the place that the walk never passes.'
+  items:
+  - id: dev.top.connected.intervals.nobody-at-a-border/shrinking-steps
+    marks:
+      purpose: steps-pile-up
+      capability: apply
+      about:
+      - top.connected.intervals
+      needs: []
+      world: real line
+      load: 1
+      belief: Infinitely many steps forward get past every number.
+    form: numbers
+    question: Each number $t$ with $1 \le t < 2$ gets a stretch that reaches from $t$ to both sides, on each side as far as
+      the distance $\frac{2 - t}2$. A walker starts at $1$ and always goes forward to the end of the stretch of the place
+      where they stand.
+    rows:
+    - The place after three steps, as a fraction
+    - The least upper bound of all places reached
+    answer:
+    - 15/8
+    - '2'
+    explanation: From $t$ one gets to $t + \frac{2 - t}2$, halfway to $2$. So the places are $1, \frac32, \frac74, \frac{15}8,
+      \dots$ After $n$ steps the walker is at $2 - \frac1{2^n}$. So $2$ is the least upper bound, and it is never reached.
+      No stretch of a number below $2$ contains $2$. But each neighbourhood of $2$, however short, contains all places from
+      some step on.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/one-length
+    marks:
+      purpose: one-length-for-all
+      capability: explain
+      about:
+      - top.connected.intervals
+      needs: []
+      world: rational numbers
+      load: 2
+      belief: A gap in the numbers is enough to paint them, even with one length for all.
+    form: yesno
+    question: All fractions from $1$ to $2$ are painted blue or red. There is one number $\delta > 0$, the same for all, such
+      that any two of these fractions whose distance is less than $\delta$ have the same colour. Must all of them have the
+      same colour?
+    answer: true
+    explanation: Choose a whole number $n$ with $\frac1n < \delta$. Between any two fractions one can walk in finitely many
+      steps of a length of at most $\frac1n$, over fractions only. No step changes the colour. In the painting by $x^2 < 2$
+      there is no such $\delta$, since there are blue and red fractions as near to each other as one likes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/one-number-less
+    marks:
+      purpose: where-the-proof-uses-the-point
+      capability: reconstruct
+      about:
+      - top.connected.intervals
+      needs: []
+      world: real line
+      load: 2
+      belief: The least upper bound of a part of a set belongs to the set.
+    form: fault
+    question: Let $X$ be the interval $[1, 2]$ without the number $\frac32$. Each point of $X$ has a stretch in its own colour,
+      where only points of $X$ count, and $1$ is blue. Someone claims that all of $X$ is then blue. Which is the first line
+      that does not follow?
+    lines:
+    - Let $T$ be the set of all $t$ in $X$ such that all points of $X$ from $1$ to $t$ are blue. It contains $1$.
+    - $T$ is bounded, so it has a least upper bound $s$ in the real numbers, and $1 \le s \le 2$.
+    - The number $s$ has a colour, and a stretch in this colour.
+    - Some $t$ of $T$ lies in this stretch, so the stretch is blue.
+    - If $s < 2$, then points beyond $s$ belong to $T$. So $s = 2$.
+    answer: 2
+    explanation: 'The least upper bound may be $\frac32$, and this number is not in $X$. It has no colour. Paint everything
+      below $\frac32$ blue and everything above it red: then this is what happens.'
+    lean:
+      status: open
+      scope: To be written.
+- name: line
+  title: Which parts of the line hold together?
+  show: 2
+  place: after the set of your own
+  note: '*Look for a missing number between two numbers of the set.* On the line this decides everything, as soon as the set
+    is not empty. In the plane there is no such simple test, and there it is worth drawing the figure before you answer.'
+  items:
+  - id: dev.top.connected.intervals.nobody-at-a-border/which-parts
+    marks:
+      purpose: connected-parts-of-the-line
+      capability: recognise
+      about:
+      - top.connected.intervals
+      needs: []
+      world: real line
+      load: 2
+      belief: A set that comes near to every number is in one piece.
+    form: choice
+    many: true
+    question: Which of these sets of real numbers are connected?
+    options:
+    - all $x$ with $x^3 < 2$
+    - all $x$ with $x^2 > 1$
+    - all $x$ with $x^2 \le 5x$
+    - all numbers that are not whole
+    - all numbers that are not fractions
+    - the set that contains only the number $7$
+    notes:
+    - ''
+    - Is $0$ in it?
+    - ''
+    - Which numbers are missing?
+    - Between any two of them there is a fraction.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 5
+    explanation: The first is the interval of all $x < \sqrt[3]2$, the third is $[0, 5]$, and the last contains no two numbers
+      that could have a gap between them. In the second $0$ is missing between $-2$ and $2$. In the fourth $1$ is missing
+      between $\frac12$ and $\frac32$. In the fifth every fraction is missing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/fill-the-gaps
+    marks:
+      purpose: connected-parts-of-the-line
+      capability: apply
+      about:
+      - top.connected.intervals
+      needs: []
+      world: real line
+      load: 1
+      belief: The ends of an interval must belong to it.
+    form: numbers
+    question: How many numbers must one add at least, so that the set becomes connected?
+    rows:
+    - $[0, 1)$ together with $(1, 2]$
+    - all $x$ with $0 < x < 10$ that are not whole
+    - all $x$ with $x^2 \ne x$
+    answer:
+    - '1'
+    - '9'
+    - '2'
+    explanation: One has to add the numbers that are missing between two numbers of the set, and no others. In the first set
+      this is $1$. In the second these are $1, 2, \dots, 9$, but not $0$ and $10$. In the third $0$ and $1$ are missing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/common-points
+    marks:
+      purpose: line-and-plane-differ
+      capability: recognise
+      about:
+      - top.connected.in-one-piece
+      - top.connected.intervals
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Common points of two sets in one piece are in one piece.
+    form: yesno
+    question: Let $A$ and $B$ be connected parts of the plane that have at least one common point. Do their common points
+      always form a connected set?
+    answer: false
+    explanation: 'Let $A$ be the upper and $B$ the lower half of the circle $x^2 + y^2 = 1$, both with their ends. Each is
+      the image of $[-1, 1]$ under a continuous map, $t \mapsto (t, \sqrt{1 - t^2})$ or $t \mapsto (t, -\sqrt{1 - t^2})$,
+      so each is connected. Their common points are $(-1, 0)$ and $(1, 0)$ only. The function $x$ has the values $-1$ and
+      $1$ there and no value between them, so these two points do not form a connected set. On the line the answer would be
+      yes: if $a < b$ lie in both sets, so do all numbers between them.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/a-border
+    marks:
+      purpose: there-is-a-border
+      capability: explain
+      about:
+      - top.connected.in-one-piece
+      needs: []
+      world: any space
+      load: 2
+      belief: The border of a set belongs to the set.
+    form: choice
+    many: true
+    question: Let $X$ be a connected space and $A$ a part of it that is not empty and not all of $X$. What must exist? Choose
+      all that must.
+    options:
+    - a point *of $A$* such that each of its neighbourhoods contains a point outside $A$
+    - a point *outside $A$* such that each of its neighbourhoods contains a point of $A$
+    - a point of $X$ such that each of its neighbourhoods contains points of $A$ and points outside $A$
+    - a point of $A$ and a point outside $A$ that have no common neighbourhood
+    notes:
+    - Take the line, and all $x < 0$.
+    - Take the line, and all $x \le 0$.
+    - ''
+    - What about $X$ itself?
+    answer:
+    - 2
+    explanation: If there were no point of the third kind, one could paint $A$ blue and the rest red. For the line and all
+      $x < 0$ the only such point is $0$, which is not in $A$. For all $x \le 0$ it is $0$ again, and now it is in $A$. The
+      whole space is a common neighbourhood of any two points.
+    lean:
+      status: open
+      scope: To be written.
+- name: maps
+  title: Forward and backward
+  show: 2
+  place: after the set of your own and its image
+  note: '*Which way does it go?* Sets in one piece go forward along a continuous map, and paintings go backward. Ask of each
+    question which of the two it needs.'
+  items:
+  - id: dev.top.connected.intervals.nobody-at-a-border/images-of-an-interval
+    marks:
+      purpose: images-of-connected-sets
+      capability: recognise
+      about:
+      - top.trace.image
+      needs: []
+      world: real line
+      load: 2
+      belief: Every connected set of numbers is an image of $[0, 1]$.
+    form: choice
+    many: true
+    question: Which of these sets are the image of $[0, 1]$ under some continuous real function?
+    options:
+    - $[2, 5]$
+    - $(0, 1)$
+    - the set that contains only $3$
+    - $[0, 1]$ together with $[2, 3]$
+    - all $x \ge 0$
+    notes:
+    - ''
+    - Has it a greatest number?
+    - ''
+    - Is it in one piece?
+    - Is it bounded?
+    answer:
+    - 0
+    - 2
+    explanation: The image must be connected. This excludes the fourth. A continuous function on $[0, 1]$ also has a greatest
+      and a least value, and this excludes $(0, 1)$ and the half line. The first is the image under $t \mapsto 2 + 3t$, and
+      the third belongs to a constant function.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/skip-a-value
+    marks:
+      purpose: show-that-a-space-falls-apart
+      capability: select
+      about:
+      - top.trace.image
+      needs: []
+      world: plane figure
+      load: 2
+      belief: It is enough that a function skips a value.
+    form: choice
+    question: Let $X$ be the set of all pairs $(x, y)$ of real numbers with $x \ne y^2$. Which function shows by its values
+      that $X$ is not connected?
+    options:
+    - $x$
+    - $x + y^2$
+    - $x - y^2$
+    - $(x - y^2)^2$
+    notes:
+    - Which value does it skip on $X$?
+    - It has the value $0$ at $(-1, 1)$.
+    - ''
+    - Has it values on both sides of the value that it skips?
+    answer: 2
+    explanation: The function $x - y^2$ is continuous, has the value $1$ at $(1, 0)$ and the value $-1$ at $(-1, 0)$, and
+      never the value $0$ on $X$. The last one skips $0$ too, but its values are exactly the numbers greater than $0$, since
+      it has the value $u > 0$ at $(\sqrt u, 0)$. The first two take every real value on $X$. At $(t, 0)$ with $t \ne 0$ both
+      have the value $t$. The value $0$ is taken by $x$ at $(0, 1)$ and by $x + y^2$ at $(-1, 1)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/own-square
+    marks:
+      purpose: values-in-between
+      capability: apply
+      about:
+      - top.trace.image
+      needs: []
+      world: any space
+      load: 1
+      belief: A function whose values satisfy an equation with two solutions takes both.
+    form: yesno
+    question: Let $f$ be a continuous real function on a connected space, and let $f(x)^2 = f(x)$ for every point $x$. Must
+      $f$ be constant?
+    answer: true
+    explanation: Each value is $0$ or $1$. If both occurred, every number between them would be a value, and $\frac12$ is
+      not equal to its square. So there are only two such functions, and on a space in two pieces there are more.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/behind-a-set
+    marks:
+      purpose: behind-a-connected-set
+      capability: apply
+      about:
+      - top.trace.reverse
+      needs: []
+      world: real line
+      load: 2
+      belief: What lies behind a set in one piece is in one piece.
+    form: numbers
+    question: A continuous function goes from an interval to the line. The points that it sends into the given set form one
+      or more separate intervals. How many?
+    rows:
+    - $x \mapsto x^2$ on the line, the set $[1, 4]$
+    - $x \mapsto x^2$ on the line, the set $[0, 4]$
+    - $x \mapsto \cos x$ on $[0, 4 \pi]$, the set of all $y \ge \frac12$
+    answer:
+    - '2'
+    - '1'
+    - '3'
+    explanation: Behind $[1, 4]$ lie $[-2, -1]$ and $[1, 2]$, but behind $[0, 4]$ lies $[-2, 2]$. The cosine is at least $\frac12$
+      exactly at the numbers whose distance from some multiple of $2 \pi$ is at most $\frac{\pi}3$. In $[0, 4 \pi]$ these
+      are $[0, \frac{\pi}3]$, $[\frac{5 \pi}3, \frac{7 \pi}3]$ and $[\frac{11 \pi}3, 4 \pi]$. So a set in one piece may come
+      from several.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.intervals.nobody-at-a-border/broken-map
+    marks:
+      purpose: converse-of-the-image-theorem
+      capability: explain
+      about:
+      - top.trace.image
+      needs: []
+      world: real line
+      load: 2
+      belief: A map that keeps sets in one piece is continuous.
+    form: yesno
+    question: Let $f$ be a real function on $[0, 1]$, and suppose that it takes with any two values every value between them,
+      on every interval inside $[0, 1]$. Must it be continuous?
+    answer: false
+    explanation: Let $f(0) = 0$ and $f(x) = \sin \frac1x$ for $x > 0$. On an interval that contains $0$ and another point
+      it takes all values from $-1$ to $1$. For if $\sin \theta = u$, then $f$ has the value $u$ at $\frac1{\theta + 2 \pi
+      n}$, and for large $n$ this number lies in the interval. On an interval without $0$ the function is continuous, so there
+      too it takes every value between any two values that it has on this interval. But it is not continuous at $0$, since
+      it takes the value $1$ as near to $0$ as one likes, and $f(0) = 0$. So the theorem on images cannot be turned round.
+    lean:
+      status: open
+      scope: To be written.

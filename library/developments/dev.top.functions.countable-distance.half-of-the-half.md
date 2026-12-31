@@ -27,6 +27,8 @@ $$d(x, y) = \sum_{n \ge 1} \frac{|f_n(x) - f_n(y)|}{2^n}.$$
 
 ::live top-functions/weights
 
+In the second row of weights the sum of all $\frac1{n^2}$ is [known to be $\frac{\pi^2}6$](/atom/ana.series.basel). Take away the first ten weights, and you have what the later places can add at most.
+
 *This is a distance.* It is $0$ only if all functions agree, so only for $x = y$. And for each single term one has $|f_n(x) - f_n(z)| \le |f_n(x) - f_n(y)| + |f_n(y) - f_n(z)|$.
 
 *It has the right open sets.* Fix $x$. As a function of $y$, the sum $d(x, y)$ is [a uniformly convergent series of continuous functions][^uniform], so it is continuous on $X$. So each ball around $x$ is open in $X$. This says that the map from $X$ to the metric space $(X, d)$ that leaves every point where it is, is continuous. It is a bijection from a compact space to a Hausdorff space. *So it is a homeomorphism.* We had to check only that balls are open in $X$. That every open set of $X$ is open for the distance comes from compactness.
@@ -75,7 +77,7 @@ Let $J$ be an uncountable set. The space of all lists of digits $0$ and $1$ with
 :::pause
 The points of the space can still be told apart by functions, for each digit is a continuous function. Where is the contradiction to the theorem on countably many functions?
 +++
-There is none. Here one needs uncountably many functions. For any list of functions there are, by the same argument, two different points at which all of them agree.
+There is none. Here one needs uncountably many functions. Let a list of continuous real functions be given, and a point $x$. For each of them there are countably many places that decide its value near $x$ in the way just described. All together these are still countably many. Change $x$ at another place, and none of the functions notices it.
 :::
 
 :::recall guess
@@ -84,7 +86,7 @@ There is no such distance. That one formula fails would not be enough. The proof
 
 ## Without compactness
 
-In a space that is not compact, functions that tell points apart need not be enough. It is enough if they [tell points from closed sets](/read/dev.top.metrisation.completely-regular.all-the-values). When can countably many functions do this?
+In a Hausdorff space that is not compact, countably many functions that tell points apart need not be enough. It is enough if there are *countably many* continuous functions to $[0, 1]$ that [tell points from closed sets](/read/dev.top.metrisation.completely-regular.all-the-values). When are there such functions?
 
 Suppose that $X$ is a Hausdorff space with two properties.
 
@@ -97,7 +99,7 @@ Then the topology of $X$ comes from a distance.
 
 Such a space is [normal][^fold], so there is a function between any two disjoint closed sets. For each pair $U, V$ of sets of the base with $\overline U \subseteq V$ choose a continuous $f$ from $X$ to $[0, 1]$ that is $1$ on $\overline U$ and $0$ outside $V$. *There are only countably many pairs*, so this is a list $f_1, f_2, \dots$
 
-[^fold]: Let $A$ and $B$ be closed and disjoint. Cover $A$ by a list of open sets $U_n$ whose closures do not meet $B$, and $B$ by sets $V_n$ whose closures do not meet $A$. From $U_n$ take away the closures of $V_1, \dots, V_n$, and from $V_n$ those of $U_1, \dots, U_n$. The new sets are open. All new $U_n$ together still cover $A$, all new $V_n$ together cover $B$, and no new $U_m$ meets a new $V_n$. So the two unions separate $A$ and $B$.
+[^fold]: Let $A$ and $B$ be closed and disjoint. Let $U_1, U_2, \dots$ be a list of the sets of the base whose closures do not meet $B$, and $V_1, V_2, \dots$ one of those whose closures do not meet $A$. If there are too few, fill the list with empty sets. The $U_n$ cover $A$: as the space is regular, each point of $A$ has an open set around it whose closure does not meet $B$, and this contains a set of the base around the point. In the same way the $V_n$ cover $B$. From $U_n$ take away the closures of $V_1, \dots, V_n$, and from $V_n$ those of $U_1, \dots, U_n$. The new sets are open. All new $U_n$ together still cover $A$, all new $V_n$ together cover $B$, and no new $U_m$ meets a new $V_n$. So the two unions separate $A$ and $B$.
 
 These functions tell points from closed sets. Let $O$ be open and $x \in O$. Some $V$ of the base lies in $O$ and contains $x$. As $X$ is regular, some $U$ of the base contains $x$ and has its closure in $V$. The function of this pair is $1$ at $x$ and $0$ outside $O$.
 
@@ -120,7 +122,7 @@ The topology of a space comes from a distance if and only if its points are clos
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If countably many continuous functions from a compact space to $[0, 1]$ tell its points apart, the sum of their differences with the weights $\frac12, \frac14, \frac18, \dots$ is a distance that gives the topology.
+- If countably many continuous functions from a compact space to $[0, 1]$ tell its points apart, the sum of the absolute differences $|f_n(x) - f_n(y)|$ with the weights $\frac12, \frac14, \frac18, \dots$ is a distance that gives the topology.
 - The topology of a compact Hausdorff space comes from a distance exactly if countably many *continuous* functions to $[0, 1]$ tell its points apart.
 - To show that there is no distance at all, find a property of every distance. The distance from $x$ is continuous and $0$ only at $x$. On lists with uncountably many places no continuous function is $0$ at only one point.
 - A regular Hausdorff space with a countable base has a distance.
@@ -143,13 +145,13 @@ For (c) find a countable base of $Y$. Begin with a countable base of $X$, and ta
 +++
 (a) Yes. The product is a compact Hausdorff space. On each factor there is, by the theorem, a list of continuous functions to $[0, 1]$ that tell its points apart. Apply them to the coordinates. All together these are countably many continuous functions on the product. Two different points differ in some coordinate, so one of the functions tells them apart.
 
-(b) No. The space is compact, for an open set around $\infty$ leaves only finitely many points to be covered. It is a Hausdorff space, since $\lbrace x \rbrace$ and its complement are open for $x \in D$. Let $f$ be continuous. For each $n$ the set where $|f(x) - f(\infty)| < \frac1n$ is open and contains $\infty$, so only finitely many points are outside. Hence $f(x) = f(\infty)$ for all but countably many $x$. For a list of functions this holds for all of them at once, outside of countably many points. As $D$ is uncountable, there is a point $x$ in $D$ that no function of the list tells from $\infty$.
+(b) No. The space is compact, for an open set around $\infty$ leaves only finitely many points to be covered. It is a Hausdorff space, since $\lbrace x \rbrace$ and its complement are open for $x \in D$. Let $f$ be continuous. For each $n$ the set where $|f(x) - f(\infty)| < \frac1n$ is open and contains $\infty$, so only finitely many points are outside. Hence $f(x) = f(\infty)$ for all but countably many $x$. For a list of continuous real functions the exceptional points of all of them together are still only countably many. As $D$ is uncountable, there is a point $x$ in $D$ that no function of the list tells from $\infty$.
 
 (c) Yes. $Y$ is compact as the image of a compact space, and so it is regular. It is enough to find a countable base. For each $n$ finitely many balls of radius $\frac1n$ cover $X$, and all these balls together are a countable base of $X$. For let $x$ lie in an open set $O$, and let the ball of radius $r$ around $x$ lie in $O$. Choose $n$ with $\frac2n < r$. One of the balls of radius $\frac1n$ contains $x$, and all its points are nearer to $x$ than $\frac2n$, so it lies in $O$. Let $\mathcal B$ be the family of all unions of finitely many of them. It is countable. For $B$ in $\mathcal B$ let $W_B$ be the set of all $y$ such that all points $x$ with $p(x) = y$ lie in $B$. The other points of $Y$ form the image of the closed set $X \setminus B$. This image is compact, so it is closed, and $W_B$ is open. Now let $V$ be open in $Y$ and $y \in V$. The points $x$ with $p(x) = y$ form a compact set inside the open set $p^{-1}(V)$. So finitely many balls of the base inside $p^{-1}(V)$ cover it. Let $B$ be their union. Then $y \in W_B$. If $y' \in W_B$, then $y' = p(x)$ for some $x$, for $p$ reaches every point, and $x \in B$, so $y' \in V$. So $W_B \subseteq V$. The countably many sets $W_B$ are a base.
 :::
 
 :::write memory proof | From memory
-Prove that no distance gives the topology of the space of all functions from an uncountable set $J$ to $\lbrace 0, 1 \rbrace$, in which a set is open if with each function it contains all functions that agree with it at some finitely many places.
+Prove that no distance gives the topology of the space of all functions from an uncountable set $J$ to $\lbrace 0, 1 \rbrace$, with the following open sets. A set is open if for each function $x$ in it there are finitely many places such that every function that agrees with $x$ at these places belongs to the set.
 +++ hint
 Suppose there were a distance $d$. Look at the continuous function $y \mapsto d(x, y)$.
 +++

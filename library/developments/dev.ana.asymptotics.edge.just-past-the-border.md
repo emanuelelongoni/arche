@@ -92,7 +92,7 @@ with $\xi$ between $a$ and $a + \frac u\lambda$, by the mean value theorem. For 
 
 For the tail of the bell curve we want more than the first term. After the substitution $t = x + h$ it is
 $$Q(x) = e^{-x^2/2}\int_0^\infty e^{-h^2/2}\,e^{-xh}\,dh .$$
-This is an integral of the form $\int_0^\infty f(t)\,e^{-\lambda t}\,dt$, with $f(t) = e^{-t^2/2}$ and $\lambda = x$. Such an integral is called the *Laplace transform* of $f$. Only small $t$ count, and for small $t$ we know $f$ well:
+So $e^{x^2/2}Q(x)$ is an integral of the form $\int_0^\infty f(t)\,e^{-\lambda t}\,dt$, with $f(t) = e^{-t^2/2}$ and $\lambda = x$. Such an integral is called the *Laplace transform* of $f$. Only small $t$ count, and for small $t$ we know $f$ well:
 $$f(t) = 1 - \frac{t^2}2 + \frac{t^4}8 - \cdots$$
 
 :::pause terms
@@ -161,7 +161,9 @@ Cut the integral at $0$, and put $s = \sqrt t$ in the right half and $s = -\sqrt
 $$\frac{g(\sqrt t) + g(-\sqrt t)}{2\sqrt t} = g(0)\,t^{-1/2} + \frac{g''(0)}2\,t^{1/2} + O(t^{3/2}) .$$
 Watson's lemma, with the exponents $-\frac12, \frac12, \frac32, \dots$, gives
 $$\sqrt{\frac\pi\lambda}\,\Bigl(g(0) + \frac{g''(0)}{4\lambda} + \cdots\Bigr) .$$
-So the corrections go in steps of $\frac1\lambda$. The first one contains only $g''(0)$ and not the slope of $g$, because the weight $e^{-\lambda s^2}$ is the same on both sides and the odd part of $g$ gives $0$. If the exponent is not symmetric, the slope of $g$ can appear. Take $-s^2 + s^3$ on $[-\frac12, \frac12]$ and put $s = \frac u{\sqrt\lambda}$. The term $g'(0)\frac u{\sqrt\lambda}$ of $g$ meets the term $\frac{u^3}{\sqrt\lambda}$ from the exponent, and together they give $\frac{g'(0)}{\lambda^{3/2}}\int_{-\infty}^\infty u^4e^{-u^2}\,du = \frac{3\sqrt\pi\,g'(0)}{4\lambda^{3/2}}$. This has the same size as the first correction.
+So the corrections go in steps of $\frac1\lambda$. The first one contains only $g''(0)$ and not the slope of $g$, because the weight $e^{-\lambda s^2}$ is the same on both sides and the odd part of $g$ gives $0$. If the exponent is not symmetric, the slope of $g$ can appear. Take $-s^2 + s^3$ on $[-\frac12, \frac12]$, and let $J$ be what the term $g'(0)s$ of $g$ gives there. Put $s = \frac u{\sqrt\lambda}$ and subtract the odd function $ue^{-u^2}$, whose integral is $0$:
+$$\lambda^{3/2}J = g'(0)\int_{|u| \le \sqrt\lambda/2}u\,e^{-u^2}\,\sqrt\lambda\,\bigl(e^{u^3/\sqrt\lambda} - 1\bigr)\,du .$$
+Here $\frac{|u|^3}{\sqrt\lambda} \le \frac{u^2}2$. So by the mean value theorem the function under the integral has at most the size $u^4e^{-u^2/2}$, and for fixed $u$ it tends to $u^4e^{-u^2}$. By dominated convergence $\lambda^{3/2}J$ tends to $g'(0)\int_{-\infty}^\infty u^4e^{-u^2}\,du = \frac{3\sqrt\pi}4\,g'(0)$. So the slope can count as much as the first correction, which is of the order $\lambda^{-3/2}$ too.
 :::
 
 :::write layers proof | Where the light stays

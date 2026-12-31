@@ -48,7 +48,7 @@ export default function Edges() {
         {need < 0 ? (
           <>
             <p className="big">What is dropped has no bound.</p>
-            <p>The {N === 1 ? "first edge gives" : `first ${N} edges give`} a point of length {dec(start(e, N), 2)}. This number grows without end, and what lies to the right of the cut is as long as one likes. No cut will do.</p>
+            <p>Take the first {N === 1 ? "edge" : `${N} edges`} and zeros after that. This gives a point of length about {dec(start(e, N), 2)}. The length grows without end, and what lies to the right of the cut is as long as one likes. No cut will do.</p>
           </>
         ) : (
           <>

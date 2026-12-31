@@ -107,7 +107,7 @@ The exchange changes the determinant from $d$ to $-d$, with $d \ne 0$. So it is 
 Every invertible matrix over a field $F$ is a product of slides.
 :::
 
-This is false as soon as $F$ has an element $d$ other than $0$ and $1$: the diagonal matrix with $d$ and ones is invertible, and its determinant is not $1$. "Row operations generate all invertible matrices" is true, but there one may also multiply a row by a number.
+This is false as soon as $F$ has an element $d$ other than $0$ and $1$: the diagonal matrix with $d$ and ones is invertible, and its determinant is not $1$. "Row operations generate all invertible matrices" is true, but there one may also multiply a row by any number of the field except $0$.
 
 ::drills reach
 

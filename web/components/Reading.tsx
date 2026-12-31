@@ -174,12 +174,12 @@ function Blocks({ blocks, all, id, page }: { blocks: Block[]; all: Block[]; id?:
               </section>
             );
           case "live":
-            return <Live key={i} name={b.name} state={b.state} />;
+            return <Live key={i} name={b.name} said={b.said} state={b.state} />;
           case "said":
             return <LiveText key={i} name={b.name} html={b.html} />;
           case "figure":
             return (
-              <figure key={i} className="plate plate--still">
+              <figure key={i} className="plate plate--still" data-said={/data-said="([^"]*)"/.exec(b.svg)?.[1]}>
                 <div dangerouslySetInnerHTML={{ __html: b.svg }} />
                 {b.html && <figcaption dangerouslySetInnerHTML={{ __html: b.html }} />}
               </figure>

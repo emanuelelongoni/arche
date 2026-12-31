@@ -1,3 +1,4 @@
+import { sheet } from "../lib/sheets";
 import type { Treatise } from "../lib/treatises";
 import { ReadingBar } from "./study/ReadingBar";
 import { Header } from "./Mark";
@@ -6,7 +7,7 @@ import { Scene, Signs } from "./Scene";
 /** A page of the higher levels: one argument, or one history, beside one scene that the text moves. */
 export function Moving({ t, kind }: { t: Treatise; kind: "treatise" | "subject" | "arc" | "turn" }) {
   return (
-    <div className="treatise light-day" data-style={t.name}>
+    <div className={`treatise ${sheet("treatise", t.name)}`} data-style={t.name}>
       <Header immersive />
       <main>
         <Signs>

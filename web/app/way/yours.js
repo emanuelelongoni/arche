@@ -4,30 +4,31 @@ import { library } from "./resume.js";
 import { makeJourney } from "./journey.js";
 import { country, home, mountScene } from "./scene.js";
 import { surface } from "./surface.js";
-import { watchTitles } from "./tree.js";
+import { treeTools, watchTitles } from "./tree.js";
 import { hrefOf } from "../../components/study/Board";
 import { all, isEmpty } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 const n = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
-const RIDGE = "M0 26L36 18L58 20L96 10L118 13L160 3L200 26Z";
 
 /** Returns what takes the picture away, or nothing if this reader has not begun. */
 export async function mountYours(host, signal) {
   const [[D, placement], papers] = await Promise.all([library(), all().catch(() => [])]);
   if (signal.aborted) return;
-  const { S, R, has, goal } = makeJourney(D, placement);
+  const J = makeJourney(D, placement);
+  const { S, R, has, goal } = J;
   const done = R.flatMap((_, i) => (has(i) ? [i] : []));
   if (!done.length && !S.goals.length) return void host.shadowRoot?.replaceChildren();
   const per = new Map();
   for (const i of done) if (D.subjects[R[i].t]) per.set(R[i].t, (per.get(R[i].t) ?? 0) + 1);
   // First the ways that were chosen, then the subjects in which something is done.
   const ways = [...new Set([...S.goals, ...[...per].sort((a, b) => b[1] - a[1]).map(([t]) => "subject-" + D.subjects[t].id)])].filter(goal);
-  const line = (g, k) => {
+  const { tree } = treeTools(J);
+  const line = (g) => {
     const o = goal(g),
       d = o.order.filter(has).length;
-    return `<li><a href="/way#${S.goals.length === 1 && S.goals[0] === g ? "journey" : "to-" + g}"><span>${o.h}${S.rest.includes(g) ? " <small>resting</small>" : ""}</span><small>${d} of ${o.order.length}</small><svg viewBox="0 0 200 26" preserveAspectRatio="none" aria-hidden="true"><path d="${RIDGE}" fill="var(--moss-soft)"/><clipPath id="way-${k}"><rect width="${(200 * d) / Math.max(1, o.order.length)}" height="26"/></clipPath><path clip-path="url(#way-${k})" d="${RIDGE}" fill="var(--read)"/></svg></a></li>`;
+    return `<li><a href="/way#${S.goals.length === 1 && S.goals[0] === g ? "journey" : "to-" + g}"><span>${o.h}${S.rest.includes(g) ? " <small>resting</small>" : ""}</span><small>${d} of ${o.order.length}</small>${tree(o, { small: true })}</a></li>`;
   };
   const words = papers
     .filter((p) => p.id.startsWith("answer:") && p.answer?.source.trim())

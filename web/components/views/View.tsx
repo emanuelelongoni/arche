@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { orderOf, reach, wayTo, type Order } from "../../lib/views/order";
 import { sceneOf, type SceneName } from "../../lib/views/scenes";
 import { Space } from "../../lib/views/space";
@@ -117,7 +117,8 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
     window.history.replaceState(window.history.state, "", window.location.pathname + (say && `?${say}`));
   }, [items, subjects, at, goals, known, subject]);
 
-  useEffect(() => {
+  // Before the page is painted, so that Escape works from the first moment that there is something to let go of.
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || document.querySelector("dialog[open], .going-veil, .sheet-veil")) return;
       if (typed) setTyped("");

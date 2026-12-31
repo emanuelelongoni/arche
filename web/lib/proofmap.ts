@@ -55,7 +55,7 @@ const blend = (a: number, b: number, k: number) => {
 const g = globalThis as typeof globalThis & { __archeMaps?: Map<string, ProofMapView> };
 
 /** Computed once for each description, and kept. */
-export function proofMap(spec: ProofMapSpec, figure: (name: string) => string | null): ProofMapView {
+export function proofMap(spec: ProofMapSpec, figure: (name: string, caption?: string) => string | null): ProofMapView {
   g.__archeMaps ??= new Map();
   const key = JSON.stringify(spec);
   const view = g.__archeMaps.get(key) ?? compute(spec, figure);
@@ -63,11 +63,11 @@ export function proofMap(spec: ProofMapSpec, figure: (name: string) => string | 
   return view;
 }
 
-function compute(spec: ProofMapSpec, figure: (name: string) => string | null): ProofMapView {
+function compute(spec: ProofMapSpec, figure: (name: string, caption?: string) => string | null): ProofMapView {
   return { alt: spec.alt, caption: spec.caption ? inline(spec.caption) : "", sizes: [grow(spec, "wide", figure), grow(spec, "narrow", figure)] };
 }
 
-function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string) => string | null): ProofMapView["sizes"][number] {
+function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string, caption?: string) => string | null): ProofMapView["sizes"][number] {
   const W = WIDTH[name];
   const H = spec.height[name];
   const thin = name === "wide" ? 1 : 0.62;
@@ -75,7 +75,7 @@ function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string
   const rooms = Object.fromEntries(
     Object.entries(spec.rooms).map(([id, r]) => {
       const [x, y, w, h] = r[name];
-      return [id, { x: (x * W) / 100, y, w: (w * W) / 100, h, tone: r.tone ?? "", html: (r.figure ? (figure(r.figure) ?? "") : "") + inline(r.text) }];
+      return [id, { x: (x * W) / 100, y, w: (w * W) / 100, h, tone: r.tone ?? "", html: (r.figure ? (figure(r.figure, r.text) ?? "") : "") + inline(r.text) }];
     }),
   );
   const struts = spec.struts.map(([a, b, t = 11, bends = 0]) => {

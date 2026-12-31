@@ -41,7 +41,7 @@ function Rows({ members, built }: { members: Member[]; built: boolean }) {
 /** The chapters of an inquiry that is written, each with its question. */
 function Chapters({ q }: { q: Written }) {
   return (
-    <section className="inq inq--home" style={{ "--you": q.colour } as CSSProperties}>
+    <section className="inq inq--home" style={{ "--own": q.colour } as CSSProperties}>
       <p className="inq__ask" dangerouslySetInnerHTML={{ __html: q.question }} />
       <ol className="inq__chapters">
         {q.chapters.map((c, i) => (

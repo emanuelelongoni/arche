@@ -1,10 +1,10 @@
 import { surface } from "./surface.js";
-import { centreTree, treeTools, watchTitles } from "./tree.js";
+import { centreTree, hideWay, showWay, treeTools, watchTitles, watchWays } from "./tree.js";
 
 /** A window on the current journey, without replacing the open text. */
 export function mountPanel(host, D, journey, signal) {
   const { S, R, has, goal, plan } = journey;
-  const { tree, united, name, next, LEAF } = treeTools(journey);
+  const { tree, united, name, next, LEAF, rests } = treeTools(journey);
   const o = S.goals.length > 1 ? united(plan()) : goal(S.goals[0]);
   const root = surface(host);
   root.classList.add("pocket");
@@ -14,6 +14,7 @@ export function mountPanel(host, D, journey, signal) {
   const [pane, tools, details] = root.children;
   const toggle = tools.querySelector("button");
   const titles = watchTitles(root, signal);
+  watchWays(root, signal);
   const here = location.pathname;
   const href = (i) => R[i].href;
   const isHere = (i) => href(i) === here || href(i) === here + location.hash;
@@ -68,6 +69,8 @@ export function mountPanel(host, D, journey, signal) {
     chosen?.setAttribute("aria-pressed", "false");
     const clearing = chosen === button;
     chosen = clearing ? null : button;
+    if (clearing) hideWay(diagram);
+    else showWay(diagram, button.dataset.k, "chosen");
     tabStop(button);
     if (clearing) {
       details.hidden = true;
@@ -87,7 +90,7 @@ export function mountPanel(host, D, journey, signal) {
     const topic = s.read.length ? "" : target.entry !== undefined
       ? `<a href="/atom/${D.entries[target.entry][0]}">Open the entry</a>`
       : `<a href="/way#to-${target.id}">See this journey</a>`;
-    details.innerHTML = `<div><h2>${name(s)}</h2><button type="button" class="link" aria-label="Close stage">×</button></div>${topic}${links.join("")}`;
+    details.innerHTML = `<div><h2>${name(s)}</h2><button type="button" class="link" aria-label="Close stage">×</button></div>${topic}${links.join("")}${rests(o, +button.dataset.k)}`;
     details.hidden = false;
     details.scrollTop = 0;
     if (button.matches(":focus-visible")) details.querySelector("button").focus({ preventScroll: true });

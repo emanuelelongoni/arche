@@ -4,6 +4,7 @@ import { ViewBar } from "../../../components/views/ViewBar";
 import { Cloth } from "../../../components/views/Cloth";
 import { View } from "../../../components/views/View";
 import { VIEWS, viewNames, type ViewName } from "../../../lib/views/types";
+import { sheet } from "../../../lib/sheets";
 import "../views.css";
 
 type Props = { params: Promise<{ view: string }> };
@@ -21,7 +22,7 @@ export default async function ViewPage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className="view light-day" data-view={view}>
+      <main className={`view ${sheet("view", view)}`} data-view={view}>
         <div className="page-tools">
           <ViewBar here={`/views/${view}`} />
         </div>

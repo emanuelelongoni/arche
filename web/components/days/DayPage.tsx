@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { sheet } from "../../lib/sheets";
 import { dateAt, FAMILIES, FIRST, inWords, plus, short, shownOn, type PostId } from "../../lib/days/days";
 import { FIRST_FACE } from "../../lib/faces/faces";
 import { DOORS, useDoor, type Door } from "../../lib/study/door";
@@ -229,7 +230,7 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
           {Tells && told && (
             <div className="told" ref={goTo} tabIndex={-1}>
               <Tells />
-              <p data-style={shown.post.id}>
+              <p className={sheet("story", shown.post.id)} data-style={shown.post.id}>
                 <button type="button" onClick={close}>
                   Close the story
                 </button>

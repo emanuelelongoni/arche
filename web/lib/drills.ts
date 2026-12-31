@@ -1,4 +1,5 @@
 // The drills of library/drills, set for a page. The format is in library/drills/README.md.
+import { marked } from "./said";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
@@ -100,10 +101,11 @@ function signs() {
   return (m.__archeSigns = out);
 }
 
-export type Figure = (name: string) => string | null;
-export const drillFigure: Figure = (name) => {
+/** A figure by its name, with the marks for what `caption` says of its colours (lib/said.ts). */
+export type Figure = (name: string, caption?: string) => string | null;
+export const drillFigure: Figure = (name, caption = "") => {
   const file = path.join(DIR, "figures", `${name}.svg`);
-  return existsSync(file) ? readFileSync(file, "utf8") : null;
+  return existsSync(file) ? marked(readFileSync(file, "utf8"), caption) : null;
 };
 
 const FIG = /^!\[([\w-]+)\]\s*$/m;
@@ -114,7 +116,7 @@ export function noteHtml(text: string, figure: Figure): string {
   const flat = (html: string) => html.replace(/<p>/g, '<span class="aside__p">').replace(/<\/p>/g, "</span>");
   return text
     .split(FIG)
-    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
+    .map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(p, text) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p.trim())) : ""))
     .join("");
 }
 /** A note of the teacher, which hangs on no phrase. */

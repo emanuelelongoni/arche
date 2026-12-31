@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Put a cube inside a glass ball, both with the same centre. Now turn the cube so that it covers its old place, but not by the turn that moves nothing. Exactly two points of the ball have not moved. Stick a pin into each of them, if there is none yet. Do this for every such turn.
+Put a cube inside a glass ball, both with the same centre. Now turn the cube so that it covers its old place, but not by the turn that moves nothing. Exactly two points on the surface of the ball have not moved. Stick a pin into each of them, if there is none yet. Do this for every such turn.
 
 [In the end there are $26$ pins][^pins]: six over the middles of the faces, eight over the corners, twelve over the middles of the edges. The cube has $24$ rotations. The pins are two more.
 
@@ -75,7 +75,7 @@ $$\Bigl(1 - \frac1{n_1}\Bigr) + \dots + \Bigl(1 - \frac1{n_k}\Bigr) = 2 - \frac2
 and there are $(k - 2)N + 2$ poles.
 :::
 
-*So "two more" is no accident. It says that there are three kinds of pins.* The pyramid over a square has four rotations and only two pins, where the line through the tip and the middle of the base meets the ball. No rotation exchanges them, so there are two kinds, and the formula gives $0 \cdot 4 + 2 = 2$.
+*So "two more" is no accident. It says that there are three kinds of pins.* The pyramid over a square has four rotations and only two pins, where the line through the tip and the middle of the base meets the surface of the ball. No rotation exchanges them, so there are two kinds, and the formula gives $0 \cdot 4 + 2 = 2$.
 
 Can there be other numbers of kinds?
 

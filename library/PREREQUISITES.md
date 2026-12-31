@@ -50,7 +50,7 @@ Most definitions and statements have one to four prerequisites, and a proof has 
 
 ## An empty list and a missing one
 
-`requires: []` says that somebody looked, and that nothing is needed beyond the basics and the entry this one is tied to by `proves`, `solves`, `refutes` or `compares`. A missing field says that nobody has looked. Never write `[]` to silence a report. If you cannot decide, leave the field out and say why in the pull request.
+`requires: []` says that somebody looked, and that nothing is needed beyond the basics and the entry this one is tied to by `proves`, `solves`, `refutes` or `compares`. A missing field says that nobody has looked, or that item 7 above asks to leave it out. Never write `[]` to silence a report. If you cannot decide, leave the field out and say why in the pull request.
 
 ## Example
 

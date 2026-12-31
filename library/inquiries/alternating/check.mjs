@@ -26,7 +26,7 @@ for (let k = 0; k < 4000; k++) {
   if (M === 1 && X.rings(a).length === 1 && X.rings(b).length === 1) assert.equal(X.shape(X.after(b, a))[0], X.moved(a).length + X.moved(b).length - 1);
 }
 
-// one shuffle: for every x of five and six things, the choice of c in the text, and then a ring of three
+// one shuffle: for every x of five, six or seven things that moves something, the choice of c in the text, and then a ring of three
 for (const n of [5, 6, 7]) for (const x of all(n)) {
   const a = X.moved(x)[0];
   if (a === undefined) continue;
@@ -162,4 +162,12 @@ for (const p of [5, 7, 11]) {
   for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let t = 0; t < p; t++) { const w = left(f(r, t), f(q, 1)), d = (w[0] + p) % p; assert(w.every((j, i) => j === (i + d) % p)); }
 }
 assert.equal(X.sayUses(2n ** 55n).split(" ")[0], "36028797018963968"); assert(X.sayBall(X.shrink(5, 5, 0.001, 5)).includes("less than 0.1°"));
+// the number of steps comes from the list, and a rounded input says so
+assert.equal(X.sayBall(X.shrink(25, 25, 90)), "After six times 0.2° are left."); assert(X.sayBall(X.shrink(25, 25, 90, 1)).startsWith("After one time "));
+assert.deepEqual([45, 44.96, 44.999, 89.96, 0.05, 0].map(X.showInput), ["45°", "44.96°", "about 45°", "89.96°", "less than 0.1°", "0°"]);
+// the slides: the push that is left, from the formula in the text
+for (const p of [5, 7]) for (let r = 1; r < p; r++) for (let q = 1; q < p; q++) for (let s = 0; s < p; s++) for (let t = 0; t < p; t++) {
+  const w = left(X.still(p).map((i) => (r * i + s) % p), X.still(p).map((i) => (q * i + t) % p));
+  for (let i = 0; i < p; i++) assert((r * q * (w[i] - i) - (q - 1) * s - (1 - r) * t) % p === 0);
+}
 console.log("alternating: all numbers agree");

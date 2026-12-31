@@ -24,7 +24,7 @@ Doing something and undoing it at once is no use. What could come in between?
 +++ Another hint
 Turn the first ring on. Do something small. Turn the first ring back.
 +++ Ours
-Turn A on, turn B on, turn A back, turn B back. Three beads have changed places, in a ring of three. All others are at home, however large the two rings are.
+Turn A on, turn B on, turn A back, turn B back. Three beads have changed places, in a ring of three. Start with *All home* to count them. From any other arrangement too, every other bead ends where it was before these four turns, however large the two rings are.
 :::
 
 The four moves look like nothing. All that was done has been undone. But it was undone in the wrong order, and *what is left over is the difference that the order makes*.
@@ -32,11 +32,11 @@ The four moves look like nothing. All that was done has been undone. But it was 
 :::try why
 Follow the beads through the four moves, and explain why there are exactly three. Which places do they come from?
 +++ A hint
-Most beads of A never come to the crossing. What do they notice of B?
+Which beads of A, apart from the one at the crossing and the one just before it, ever visit the crossing? What do they notice of B?
 +++ Another hint
 Three things can happen that are out of the ordinary. A bead lies at the crossing at the beginning. A bead is brought to the crossing by A. A bead is brought to the crossing by B.
 +++ Ours
-Take a bead that lies on A at the beginning, not at the crossing, and that A does not bring to the crossing. It takes a step with A. B does not touch it. A takes it back. In the last move B does not touch it either. So it is at home. A bead of B that is not at the crossing and is not brought there by B feels only the two moves of B, and is at home as well.
+Take a bead that lies on A at the beginning, not at the crossing, and that A does not bring to the crossing. It takes a step with A. B does not touch it. A takes it back. In the last move B does not touch it either. So it is back where it began. A bead of B that is not at the crossing and is not brought there by B feels only the two moves of B, and is back as well.
 
 Three beads remain.
 
@@ -141,9 +141,9 @@ The perfect riffle is the shuffle that magicians practise for years. The pack is
 :::try onlookers
 The machine makes the outer riffle. Choose three slots so that after two uses exactly three cards have moved.
 +++ A hint
-When do the four moves of $x$ and $h$ leave exactly three?
+Which condition on the common places have we already proved sufficient for exactly three to move?
 +++ Ours
-When $x$ and $h$ have a single place in common. So let $h$ pass round the numbers of the top slot, the bottom slot and any third slot $p$. Of these three only $p$ is moved by the riffle. By the law on one place in common, the two uses leave a ring of three.
+It is sufficient that $x$ and $h$ have a single place in common. So let $h$ pass round the numbers of the top slot, the bottom slot and any third slot $p$. Of these three only $p$ is moved by the riffle. By the law on one place in common, the two uses leave a ring of three.
 :::
 
 So two uses are enough whenever the machine moves something and leaves two slots in peace.
@@ -297,7 +297,7 @@ The inner riffle of $52$ cards is a single ring. (Number the places from $1$ to 
 *Whatever even order of the pack one wishes, two uses of the inner riffle are enough.* One may even demand that the machine runs once on and once back. For a full ring backwards is a full ring.
 
 :::law One difference
-Let $\pi$ be an even shuffle of $n \ge 1$ things. Then there are two shuffles $g$ and $h$ with $\pi = h^{-1}g^{-1}hg$. For $g$ one can take a ring through all things. Here $h$ may be any shuffle, also an odd one.
+Let $\pi$ be an even shuffle of $n \ge 1$ things. Then there are two shuffles $g$ and $h$ with $\pi = h^{-1}g^{-1}hg$. For $g$ one can take a ring through all things. The proof chooses $h$ among all shuffles. It need not be even.
 :::
 
 :::try difference
@@ -540,11 +540,11 @@ For the ball one can see what is wrong. Two small turns that commute have the sa
 :::try eigen
 Show that then $h$ must move some vector of length $1$ by $\sqrt2$, which is more than $\frac12$. Work with vectors that have complex coordinates. You may use that a map that does not change lengths has a basis of eigenvectors, and that eigenvectors for different eigenvalues are at right angles.
 +++ A hint
-Let $V_\lambda$ be the space of the eigenvectors of $g$ for $\lambda$. Which are the eigenvectors of $g'$ for $\lambda$?
+Let $V_\lambda = \ker(g - \lambda I)$, the eigenspace of $g$ for $\lambda$. What is the eigenspace of $g'$ for $\lambda$?
 +++ Another hint
 As $g$ and $g'$ commute, $g'$ carries $V_\lambda$ to itself. So $V_\lambda$ has a basis of vectors that are eigenvectors of both. If $g' \ne g$, some vector of such a basis has two different eigenvalues for the two maps.
 +++ Ours
-If $gv = \lambda v$, then $g'(h^{-1}v) = h^{-1}gv = \lambda h^{-1}v$. So the eigenvectors of $g'$ for $\lambda$ are $h^{-1}V_\lambda$.
+Let $V_\lambda = \ker(g - \lambda I)$. We have $g'v = \lambda v$ exactly when $g(hv) = \lambda hv$. So the eigenspace of $g'$ for $\lambda$ is $h^{-1}V_\lambda$.
 
 Since $g$ and $g'$ commute, $g'$ carries each $V_\lambda$ to itself, and $V_\lambda$ has a basis of eigenvectors of $g'$. All these bases together are a basis of the whole space. If each vector of this basis had the same eigenvalue for $g$ and for $g'$, the two maps would be equal. So there is a vector $v$ of length $1$ with $gv = \lambda v$ and $g'v = \mu v$ and $\mu \ne \lambda$. Then $v$ is in $h^{-1}V_\mu$, so $hv$ is in $V_\mu$. And $v$ is in $V_\lambda$. So $v$ and $hv$ are at right angles, both of length $1$, and $|hv - v| = \sqrt2$.
 
@@ -671,7 +671,7 @@ How many edge places belong to both faces? How many corner places?
 +++ Ours
 The right face and the top face have one edge place in common, and two corner places. So exactly three edge cubes have moved, in a ring. By the task on the overlap at most $3 \cdot 2 = 6$ corner cubes have moved. In fact there are four. Let R carry the corners round in the ring $p \to q \to r \to s$, where $p$ and $q$ are the two common places. Then U is the ring $p \to q \to t \to u$ or the ring $q \to p \to t \to u$. If one follows the corners through the four moves, one finds two swaps, $p \leftrightarrow q$ and $s \leftrightarrow u$ in the first case, $p \leftrightarrow s$ and $q \leftrightarrow u$ in the second.
 
-If one does it three times, the ring of three has gone round once, and every edge cube is back at its place. They also lie as they lay before. To see this, mark one side of each edge place: the upper or lower side if it has one, and otherwise the front or back side. Both R and U carry marked sides to marked sides. So an edge cube that is back at its place is not flipped. So this row of twelve quarter turns moves *only corners*. The two swaps are done three times, so the same two swaps are left. It is a first gentle move, and there are gentler ones. The left face contains only one of the four places, a corner that U moves and R does not. So the four moves of this row and a turn of the left face move only three corner cubes, and no edge. This is how one can solve the cube without having learned anything by heart.
+If one does it three times, the ring of three has gone round once, and every edge cube is back at its place. They also lie as they lay before. To see this, mark one side of each edge place: the upper or lower side if it has one, and otherwise the front or back side. Both R and U carry marked sides to marked sides. So an edge cube that is back at its place is not flipped. So this row of twelve quarter turns moves *only corners*. The two swaps are done three times, so the same two swaps are left. It is a first gentle move, and there are gentler ones. The left face contains only one of the four places, a corner that U moves and R does not. So the four moves of this row and a turn of the left face move only three corner cubes, and no edge. So we can now cycle three corners without moving an edge. A full solution must also deal with the orientations and with the edges, and it needs an ordinary turn if the edges are permuted oddly.
 :::
 
 :::try slides
@@ -679,7 +679,7 @@ Let $p \ge 5$ be a prime. The places are the remainders $0, 1, \dots, p - 1$ of 
 +++ A hint
 Look only at the factor $r$. What happens to it if one does one move after another?
 +++ Ours
-If one does two of the moves one after the other, the factors are multiplied. So after the four moves the factor is $r^{-1}r'^{-1}rr' = 1$, and what is left over is $i \mapsto i + s$, a push by $s$. Two pushes commute. So the four moves of two of them leave nothing.
+If one does two of the moves one after the other, the factors are multiplied. So after the four moves the factor is $1$. In full, for $a(i) = ri + s$ and $b(i) = qi + t$ the four moves that start with $a$ leave $$i \mapsto i + \frac{(q-1)s + (1-r)t}{rq},$$ calculated modulo $p$. This is a push, possibly by $0$. Two pushes commute. So the four moves of two of them leave nothing.
 
 Two steps, and all is silent. And there is no ring of three: a move that leaves two places $i \ne j$ alone has $ri + s = i$ and $rj + s = j$, so $r(i - j) = i - j$, so $r = 1$ and $s = 0$. So a move that is not nothing leaves at most one place alone. A ring of three would leave $p - 3 \ge 2$ places alone.
 :::

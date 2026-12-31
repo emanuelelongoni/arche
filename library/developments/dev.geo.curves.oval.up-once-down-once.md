@@ -44,7 +44,7 @@ $$\int_0^{2\pi}\varrho(\theta)\cos\theta\,d\theta = 0, \qquad \int_0^{2\pi}\varr
 Let $\varrho > 0$ be continuous with the period $2\pi$. If both integrals are $0$, the road is closed after one full turn, has no crossings, and lies to the left of each of its tangents. Every closed road without crossings that bends to the left everywhere arises in this way, up to a shift, if one starts where it leads to the east.
 :::
 
-A road is called *closed* here if after one round everything is as at the start: the place, the direction and also the radius. In the second part we have used [that the direction of a closed road without crossings makes one full turn](/read/dev.geo.curves.turn.outer-lane).
+A road is called *closed* here if after one round everything is as at the start: the place, the direction and also the curvature $\kappa$, with its sign. Where $\kappa > 0$ this means that the radius is the same, too. In the second part we have used [that the direction of a closed road without crossings makes one full turn](/read/dev.geo.curves.turn.outer-lane).
 
 That there are no crossings in the first part is easy to see. Stand anywhere on the road and look in its direction. While the direction turns through the first half turn, the road leads away from your tangent to the left, and in the second half it comes back. As it is back on the tangent only at the end, it was on the left of it all the time.
 
@@ -79,7 +79,7 @@ These partners lie symmetrically to the direction $c = \frac{a + b}2$. They are 
 For two changes the pairs worked. With a better form of the argument one sees at once why it is a question of waves. Let $\varrho$ have a continuous derivative, the slope $\varrho'$.
 
 :::pause
-Let the road be closed. Compute $\int_0^{2\pi}\varrho'\,d\theta$, $\int_0^{2\pi}\varrho'\cos\theta\,d\theta$ and $\int_0^{2\pi}\varrho'\sin\theta\,d\theta$.
+Let the road be closed after one full turn, so that $\varrho$ has the period $2\pi$. Compute $\int_0^{2\pi}\varrho'\,d\theta$, $\int_0^{2\pi}\varrho'\cos\theta\,d\theta$ and $\int_0^{2\pi}\varrho'\sin\theta\,d\theta$.
 +++
 The first one is $0$, because the radius comes back. For the two others integrate by parts: $\int\varrho'\cos = \int\varrho\sin = 0$ and $\int\varrho'\sin = -\int\varrho\cos = 0$. *All three are $0$.*
 :::
@@ -131,7 +131,7 @@ It rises from $\frac59$ at $t = 0$ to $3$ at $t = \pi$, and falls again. *So the
 :::pause
 At which place does the proof fail for this road?
 +++
-Its direction makes two full turns. So in one round the angle grows by $4\pi$, and the radius has the period $4\pi$ and not $2\pi$. The two vertices lie at $a$ and $b = a + 2\pi$, because the two halves of the road are mirror images. So the old weight is $\sin\frac{\theta - a}2\sin\frac{\theta - b}2 = -\sin^2\frac{\theta - a}2$, and it never changes its sign. A weight that changes it at the two places is $\sin\frac{\theta - a}4\sin\frac{\theta - b}4 = -\frac12\sin\frac{\theta - a}2$. This is a wave that goes up and down once in two full turns, and nothing says that the radius lacks it.
+Its direction makes two full turns. So in one round the angle grows by $4\pi$, and the radius has the period $4\pi$ and not $2\pi$. The two vertices lie at $a$ and $b = a + 2\pi$, because the two halves of the road are mirror images. So the old weight is $\sin\frac{\theta - a}2\sin\frac{\theta - b}2 = -\sin^2\frac{\theta - a}2$, and it never changes its sign. A weight that changes it at the two places is $\sin\frac{\theta - a}4\sin\frac{\theta - b}4 = -\frac12\sin\frac{\theta - a}2$. This is a wave that goes up and down once in two full turns, and closing after two turns does not say that the *slope* lacks it. Integrated by parts this would say that $\int\varrho\cos\frac{\theta - a}2\,d\theta = 0$ over the two turns. Here it is not $0$, because the radius is larger where this cosine is positive.
 :::
 
 And what if a road without crossings bends to the left in some places and to the right in others? Then the angle goes forwards and backwards, and one cannot use it to say where one is. Where $\kappa = 0$ there is no radius either, so one counts the vertices with the curvature. The theorem is still true: *on every closed road without crossings the curvature is at least four times largest or smallest among its neighbours*, if it is not constant and the road is smooth. Adolf Kneser proved this in 1912. It needs [another proof](https://arxiv.org/abs/math/0609268), and we do not give one.

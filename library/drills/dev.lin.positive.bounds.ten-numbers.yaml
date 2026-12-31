@@ -56,7 +56,7 @@ piles:
     - A guess gives a bound even if it is bad. A better guess gives a better bound.
     answer: 0
     explanation: From $Ax \ge 1.03\,x$ follows $A^kx \ge 1.03^kx$. For other accounts $z$, not all empty, every entry of $Az$ is
-      positive, because the table is. So there is a number $\varepsilon > 0$ with $Az \ge \varepsilon x$, and $A^{k+1}z \ge \varepsilon\,1.03^kx$. The factor $\varepsilon$ is paid once and not every year. So the certificate holds for all beginnings.
+      positive, because the table is. So there is a number $\varepsilon > 0$ with $Az \ge \varepsilon x$, and $A^{k+1}z \ge \varepsilon\,1.03^kx$. The factor $\varepsilon$ is paid once and not every year. So the certificate holds for every beginning in which not all accounts are empty.
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/guess-largest
     marks:
@@ -99,7 +99,7 @@ piles:
     - 20
     explanation: We need $uA = 2u$ with $u = (1, w)$. The first column gives $1 + \frac w2 = 2$, so $w = 2$. The second column gives $4 = 2w$, the same.
       So the value is $10 + 2 \cdot 5 = 20$. An old animal is worth more, although it dies soon, because it has four young ones next year. If you got $\frac14$,
-      you have calculated the shares $v$ in place of the values $u$.
+      you have found the number of old animals for each young one in the long run. This comes from the column $v = (4, 1)$ and not from the row $u$.
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/worth-two-roles
     marks:
@@ -122,10 +122,10 @@ piles:
     notes:
     - ''
     - This is the age that is most frequent in the end. It need not be the one that contributes most.
-    - The shares forget it, but not the size.
+    - The proportions forget it, but not the size.
     - Such products occur when an entry of the matrix is changed, and not when animals are added once.
     answer: 0
-    explanation: The population divided by $\rho^k$ tends to $(ux)v$, and the number of all animals to $(ux)$ times the sum of the $v_j$. The ten animals change $x$, and they raise $ux$ by $10u_i$. The shares $v$ are the same in
+    explanation: The population divided by $\rho^k$ tends to $(ux)v$, and the number of all animals to $(ux)$ times the sum of the $v_j$. The ten animals change $x$, and they raise $ux$ by $10u_i$. The proportions, those of $v$, are the same in
       any case. So the row answers "what is it worth?" and the column answers "what will it look like?".
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/worth-split

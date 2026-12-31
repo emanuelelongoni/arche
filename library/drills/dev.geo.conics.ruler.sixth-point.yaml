@@ -99,7 +99,8 @@ piles:
     - Which object replaces "lies on the conic"?
     - Only points were given. What do they become?
     answer: 0
-    explanation: Points become lines, "on a line" becomes "through a point", and points of a conic become tangents of a conic.
+    explanation: Points become lines, "on a line" becomes "through a point", and points of a conic become tangents of a conic. The tangents of the
+      conic with the matrix $A$ are the solutions for $A^{-1}$, so the conic is known if its tangents are.
     lean:
       status: open
       scope: To be written.
@@ -117,7 +118,7 @@ piles:
     - ''
     - Take a hexagon that is not symmetric.
     - This would be a word from Pascal's theorem.
-    - Cut off a corner of a square only a little.
+    - Take the square with the corners $(\pm1, \pm1)$ and cut off the two right corners along $x + y = \sqrt2$ and $x - y = \sqrt2$.
     answer: 0
     explanation: This is Brianchon's theorem for a circle. The point need not be the centre.
     lean:
@@ -140,7 +141,8 @@ piles:
     - This is true, but which lines join opposite corners here?
     answer: 0
     explanation: The corners of the hexagon are, in turn, a point of contact and a corner of the triangle. Opposite to a corner of the triangle is the point
-      of contact on the opposite side.
+      of contact on the opposite side. To be exact, take two tangents near to each side. For six different tangents the theorem holds. The three diagonals move
+      into the three lines, and the determinant of their coefficients is $0$ all the time, so also at the end.
     lean:
       status: open
       scope: To be written.

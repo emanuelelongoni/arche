@@ -71,7 +71,7 @@ Let $X$ be a compact Hausdorff space.
 Part (c) now follows. A homeomorphism $h : X \to Y$ gives the isomorphism $g \mapsto g \circ h$ from $C(Y)$ to $C(X)$. Conversely, an isomorphism $C(X) \to C(Y)$ sends maximal ideals to maximal ideals, and it respects intersections and inclusions. By (a) it gives a bijection from $X$ to $Y$. By (b) this bijection and its inverse respect closures. So it is a homeomorphism.
 
 :::note
-*Nothing else was given.* We used only sums and products. We did not use the size of a function, nor that some functions are positive. In fact the ring knows this too: $f$ has only values $\ge 0$ exactly if $f$ is a square in the ring.
+*Nothing else was given.* We used only sums and products. We did not use the size of a function, nor that some functions are positive. In fact the ring knows this too: $f$ has only values $\ge 0$ exactly if $f$ is a square in the ring. A square has no negative values. Conversely, if $f \ge 0$ everywhere, then $x \mapsto \sqrt{f(x)}$ is continuous, since the square root is continuous on the numbers $t \ge 0$, and its square is $f$.
 :::
 
 ::drills read-the-ring
@@ -86,7 +86,7 @@ How can one see in the ring whether a single point $x$ is an open set of $X$?
 If $\lbrace x \rbrace$ is open, then the function $e$ that is $1$ at $x$ and $0$ elsewhere is continuous. It satisfies $e^2 = e$, and [each product $e f$ is a constant multiple of $e$][^mult], namely $f(x) \, e$. Conversely, look for an $e$ outside $M_x$ with $e^2 = e$ such that each $ef$ is a constant multiple of $e$. Outside $M_x$ means here that $e(x) = 1$. Then the open set where $e = 1$ contains no point except $x$, for some $f$ would have different values at the two points. So $\lbrace x \rbrace$ is open exactly if there is such an $e$.
 :::
 
-[^mult]: One can say it without constants too: the multiples of $e$ form a field in which $e$ is the one.
+[^mult]: One can say it without constants too: the multiples of $e$ form a field in which $e$ is the one. If all multiples of $e$ are constant multiples, they are a copy of $\mathbb R$. Conversely, let them form a field, and let $e(x) = 1$. The map that sends each multiple to its value at $x$ is a homomorphism from this field to $\mathbb R$ that sends $e$ to $1$, so it is one to one. Now $ef$ and $f(x) \, e$ have the same value at $x$, so they are equal.
 
 And if one knows that a piece is a circle or a closed interval with two different ends, how does one see which of them it is? Take away one point. In the interval only the two ends can be taken away without breaking the rest. In a circle no single point breaks it, for what remains is like an open interval. *Every such sentence about $X$ is a sentence about its ring*, since the ring determines closures, and closures determine everything else. The translation may be long, but it exists.
 
@@ -101,7 +101,7 @@ The theorem is about compact Hausdorff spaces. Both words are needed. Two points
 :::pause
 Take only the *bounded* sequences. Then they also form a ring. Of which compact space is it the ring of all continuous functions?
 +++
-Every bounded function on $\mathbb N$ extends in exactly one way to [the largest compact space around it](/read/dev.top.metrisation.completely-regular.all-the-values), $\beta \mathbb N$. So the ring is $C(\beta \mathbb N)$, and its maximal ideals are the points of $\beta \mathbb N$. The maximal ideals of the ring of bounded functions form not $\mathbb N$ but a much larger space. Still one can find $\mathbb N$ in it: its points are exactly those points of $\beta \mathbb N$ that are open by themselves. For the function that is $1$ at $n$ and $0$ at all other numbers extends, and the extension is $1$ only at $n$. And every nonempty open set of $\beta \mathbb N$ contains a point of $\mathbb N$.
+Every bounded function on $\mathbb N$ extends in exactly one way to [the largest compact Hausdorff space in which it is dense](/read/dev.top.metrisation.completely-regular.all-the-values), $\beta \mathbb N$. So the ring is $C(\beta \mathbb N)$, and its maximal ideals are the points of $\beta \mathbb N$. The maximal ideals of the ring of bounded functions form not $\mathbb N$ but a much larger space, with at least as many points as there are real numbers from $0$ to $1$. For number the fractions from $0$ to $1$ and extend this sequence to $\beta \mathbb N$. The image is compact, so it is closed, and it contains all these fractions. So it is the whole interval. Still one can find $\mathbb N$ in it: its points are exactly those points of $\beta \mathbb N$ that are open by themselves. For the function that is $1$ at $n$ and $0$ at all other numbers extends, and the extension is $1$ only at $n$. And every nonempty open set of $\beta \mathbb N$ contains a point of $\mathbb N$.
 :::
 
 :::recall guess

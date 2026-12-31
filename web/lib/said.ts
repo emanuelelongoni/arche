@@ -16,7 +16,6 @@ const LIGHT =
 /** Dots can be told apart by which is darker, on a dark page too. A dark cell, part or line is compared with what lies round it, and that is dark at night. */
 const DARK_SHAPE =
   "dark (?:\\w+ )?(?:cells?|fields?|squares?|parts?|pieces?|lines?|paths?|arrows?|triangles?|edges?|strips?|bands?|boxes|box|areas?|regions?|curves?|sides?|bars?|tiles?|rows?|columns?|digits?|places?|hours?|rectangles?|discs?|segments?|stretch(?:es)?|half|halves|blocks?|sectors?)";
-const OPEN_DOTS = "(?:open|hollow|empty) (?:dots?|ones?|points?|circles?)";
 
 /** What `caption` says of the figure `svg`. `around` is the whole text it stands in. */
 export function saidOfFigure(
@@ -47,7 +46,6 @@ export function saidOfFigure(
   else if (
     inks.has("c") &&
     !has(caption, HOLLOW) &&
-    !has(around, OPEN_DOTS) &&
     (dark ||
       light ||
       (has(around, "dark (?:ones?|dots?|points?)") && !has(around, HOLLOW)))
@@ -77,10 +75,20 @@ export function saidOfWords(words: string): string {
 }
 
 /** The same for a piece of an inquiry. Light and dark change places in it at night, and that makes a brown of gold. */
-export const saidOfPiece = (words: string) =>
-  [saidOfWords(words), /\b(?:gold|golden|yellow)\b/i.test(words) ? "shade" : ""]
+export function saidOfPiece(words: string): string {
+  const colours = words
+    .replace(/^:::.*$/gm, "")
+    .replace(
+      /\bgolden (?:ratio|number|rectangles?|section|mean)\b|\bof gold\b/gi,
+      "",
+    );
+  return [
+    saidOfWords(colours),
+    has(colours, "gold|golden|yellow") ? "shade" : "",
+  ]
     .filter(Boolean)
     .join(" ");
+}
 
 /** The words of a script that a reader may see: no comments, no names of classes, no imports. */
 export const wordsOf = (code: string) =>

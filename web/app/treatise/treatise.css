@@ -475,13 +475,16 @@
 }
 @media screen {
   [data-light="morning"] .treatise:not(.light-dark) {
-    --mark: color-mix(in oklab, var(--k) 76%, var(--c));
+    --mark: color-mix(in oklab, var(--k) 60%, var(--c));
   }
   [data-light="evening"] .treatise:not(.light-dark) {
     --mark: color-mix(in oklab, var(--k) 62%, var(--c));
   }
   [data-light="night"] .treatise:not(.light-dark, .light-turns) {
-    --mark: color-mix(in oklab, var(--k) 50%, var(--c));
+    --mark: color-mix(in oklab, var(--k) 38%, var(--c));
+  }
+  [data-light="night"] .treatise.light-turns {
+    --mark: color-mix(in oklab, var(--k) 70%, var(--c));
   }
 }
 /* The ink of this one is nearer to its paper than elsewhere, so the moon shines brighter on it. */

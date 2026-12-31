@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { marked, saidOfFigure, saidOfWords, wordsOf } from "../../lib/said.ts";
+import {
+  marked,
+  saidOfFigure,
+  saidOfPiece,
+  saidOfWords,
+  wordsOf,
+} from "../../lib/said.ts";
 
 const svg = (...inks: string[]) =>
   `<svg class="fig">${inks.map((c) => `<circle class="${c}"/>`).join("")}</svg>`;
@@ -63,4 +69,12 @@ test("light that shines is not a colour, and code is not words", () => {
     "",
   );
   assert.equal(saidOfWords(wordsOf("<p>The dark point is 0.</p>")), "shade");
+});
+
+test("the golden ratio is no colour", () => {
+  assert.equal(
+    saidOfPiece(":::try golden\nThe golden ratio is the limit."),
+    "",
+  );
+  assert.equal(saidOfPiece("The golden line is the axis."), "shade");
 });

@@ -455,7 +455,7 @@ Whether a positive integer $a$ is a square modulo an odd prime $p$ that does not
 ### What do sums of roots of unity count?
 
 1. **What are Gauss and Jacobi sums?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Which finite field lies in which?](fields.md#finite-fields) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
+   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What are the orthogonality relations for?](groups.md#duality-ab) · [Which finite field lies in which?](fields.md#finite-fields) · [When is the power of a sum the sum of the powers?](rings.md#first-rings) · [How does one check a factorisation in many variables without multiplying out?](rings.md#polynomials) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 2. **How many points has a curve modulo $p$?** 5 atoms.
    - *Needs, traced:* [What are Gauss and Jacobi sums?](#gauss-sums)
 
@@ -1045,6 +1045,7 @@ No integer lies strictly between $0$ and $1$. If $\alpha$ is a fraction with the
 ### When does good approximation bound the number of solutions?
 
 1. **How is a polynomial made to vanish?** 4 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does one learn by counting the same thing twice?](combinatorics.md#counting-means)
 2. **Why are there finitely many solutions?** 5 atoms.
 
 <a id="spread"></a>
@@ -1053,8 +1054,9 @@ No integer lies strictly between $0$ and $1$. If $\alpha$ is a fraction with the
 
 1. **Do they come near every place?** 5 atoms.
 2. **How is evenness tested?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Can a function hide from all waves?](analysis.md#fourier-series) · [Do they come near every place?](#spread)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [In how many ways can one choose?](combinatorics.md#counting-means) · [Can a function hide from all waves?](analysis.md#fourier-series) · [What must one remember about the real numbers?](logic.md#numbers) · [Do they come near every place?](#spread)
 3. **How even can points be?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](combinatorics.md#counting-means) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [May one integrate in either order?](analysis.md#limit-integral) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 
 ## The primes
 
@@ -1214,8 +1216,11 @@ Every number is built from primes, and one knows how many numbers there are. Thi
 
 1. **How does one find three in a row?** 5 atoms.
 2. **What do few sums force?** 8 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](combinatorics.md#counting-means)
 3. **Which sums are all different?** *(tangent)* 4 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [When have two collections the same number of elements?](combinatorics.md#counting-means) · [Why can a number not be factored in two ways?](#division) · [What are the orthogonality relations for?](groups.md#duality-ab) · [What does a finite ring know by counting?](rings.md#first-rings) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What does a derivative control?](analysis.md#inequalities-ana) · [What must one remember about the real numbers?](logic.md#numbers) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What happens on a finite group?](analysis.md#uncertainty)
 4. **Can sums and products both be few?** *(tangent)* 4 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [When have two collections the same number of elements?](combinatorics.md#counting-means) · [What are the orthogonality relations for?](groups.md#duality-ab) · [What does a finite ring know by counting?](rings.md#first-rings) · [How often can points and lines meet?](geometry.md#incidence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What does convexity give for nothing?](analysis.md#inequalities-ana) · [What if one cuts the values and not the domain?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 
 ## Larger rings of numbers
 
@@ -1226,7 +1231,7 @@ Ideals, units and the way primes behave.
 ### How do primes behave in larger rings of numbers?
 
 1. **What are the integers of a field?** 4 atoms.
-   - *Needs, traced:* [Which properties of a ring let ideals factor where numbers do not?](#ideals) · [When does a shadow cover the whole line?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points)
+   - *Needs, traced:* [Which properties of a ring let ideals factor where numbers do not?](#ideals) · [Which fractions belong to a curve?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points)
 2. **What becomes of a prime number?** 4 atoms.
    - *Needs, traced:* [What are the integers of a field?](#ideals)
 3. **How many classes of ideals are there?** 5 atoms.
@@ -1254,7 +1259,7 @@ Ideals, units and the way primes behave.
 1. **What is the Frobenius element of a prime?** 4 atoms.
    - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [Which primes stay prime?](rings.md#gaussian) · [Which fields are made of roots of unity?](fields.md#kummer) · [Why is there no zero at one?](#progressions)
 2. **How is a field known from its primes?** 3 atoms.
-   - *Needs, traced:* [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [How many classes of ideals are there?](#ideals) · [What do invariants know about a point?](rings.md#integral) · [What does volume force?](geometry.md#lattice-points) · [How does one know that no whole number is missing?](#whole-numbers) · [What does a prime split into if there is no number to divide it?](#whole-numbers) · [How many ideals have a given norm?](#zeta-fields)
+   - *Needs, traced:* [How do primes split in a larger ring?](rings.md#dedekind) · [What does the group of an equation know about its factors modulo a prime?](#frobenius) · [How many classes of ideals are there?](#ideals) · [What does volume force?](geometry.md#lattice-points) · [How does one know that no whole number is missing?](#whole-numbers) · [What does a prime split into if there is no number to divide it?](#whole-numbers) · [How many ideals have a given norm?](#zeta-fields)
 3. **How often does each symmetry occur as a Frobenius element?** 0 atoms.
    - *Missing, proof:* Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones. nt.frobenius.density states it without proof; the cyclotomic case is proved.
 4. **What does the group of an equation know about its factors modulo a prime?** *(bridge)* 5 atoms.
@@ -1267,7 +1272,7 @@ Ideals, units and the way primes behave.
 ### What does the zeta function of a field count?
 
 1. **How many ideals have a given norm?** 4 atoms.
-   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [What do invariants know about a point?](rings.md#integral) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
+   - *Needs, traced:* [How does a bent map move volume?](analysis.md#averages) · [How do primes split in a larger ring?](rings.md#dedekind) · [Which rings have this property?](rings.md#dedekind) · [What does a circle know about its inside?](analysis.md#holomorphic) · [How many units?](#ideals) · [What are the three theorems?](analysis.md#limit-integral) · [What does a determinant do to volume?](analysis.md#measure) · [How does one know that no whole number is missing?](#whole-numbers)
 2. **What does it give for quadratic and cyclotomic fields?** 6 atoms.
    - *Needs, traced:* [What are the integers of a cyclotomic field?](#cyclotomic) · [How do primes split in a larger ring?](rings.md#dedekind) · [What is a character for?](#progressions) · [How many ideals have a given norm?](#zeta-fields)
 
@@ -1288,9 +1293,9 @@ Ideals, units and the way primes behave.
 1. **What does it take for a series of $p$-adic numbers to converge?** 5 atoms.
    - *Needs, traced:* [What happens if the digits go on to the left?](#approximations)
 2. **Where are the zeros?** 3 atoms.
-   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Can countably many thin sets fill the plane?](topology.md#baire) · [What do invariants know about a point?](rings.md#integral) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
+   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Can countably many thin sets fill the plane?](topology.md#baire) · [How do primes split in a larger ring?](rings.md#dedekind) · [What does convexity give for nothing?](analysis.md#inequalities-ana) · [Does a subspace still have a basis?](rings.md#pid-modules) · [What do many coprime ideals give?](rings.md#split-ring)
 3. **What do Bernoulli numbers know?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [Why are the units modulo a prime cyclic?](groups.md#cyclic)
+   - *Needs, traced:* [What happens if the digits go on to the left?](#approximations) · [How far apart can two maps with the same derivative be?](analysis.md#best-linear) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [Which areas can be calculated?](analysis.md#riemann-integral) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
 
 <a id="local-global"></a>
 
@@ -1312,9 +1317,9 @@ Cubic curves and functions with many symmetries.
 ### How many rational points does a curve have?
 
 1. **What is the group of a cubic?** 4 atoms.
-   - *Needs, traced:* [Which right triangles have integer sides?](#diophantine)
+   - *Needs, traced:* [Which right triangles have integer sides?](#diophantine) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a small field see in a larger one?](fields.md#seen-from-below)
 2. **What are the points of finite order?** 3 atoms.
-   - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [Which primes stay prime?](rings.md#gaussian)
+   - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [Why can a number not be factored in two ways?](#division) · [What is the group of a cubic?](#elliptic-curves) · [Which primes stay prime?](rings.md#gaussian) · [When do the powers of an element come back?](groups.md#order-of-element) · [How does one recognise a subgroup?](groups.md#subgroups)
 3. **Why do finitely many points generate all?** 5 atoms.
    - *Needs, traced:* [What is the group of a cubic?](#elliptic-curves) · [What are the points of finite order?](#elliptic-curves) · [How does a matrix describe an abelian group?](groups.md#fg-abelian)
 4. **How many points are there modulo a prime?** 2 atoms.

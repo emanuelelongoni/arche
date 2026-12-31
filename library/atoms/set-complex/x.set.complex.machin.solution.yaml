@@ -1,0 +1,47 @@
+id: x.set.complex.machin.solution
+kind: solution
+cluster: set-complex
+status: draft
+title: Compare two products
+gist: Two numbers with the same direction have the same angle up to whole turns, and an estimate excludes the whole
+  turns.
+body: |-
+  *The answer*
+
+  (a) $(5+i)^4=476+480i=2(1+i)(239+i)$. (b) So $4\alpha-\beta$ is the angle of $1+i$.
+
+  *The argument*
+
+  *Step 1.* The two products agree up to the factor $2$. We have $(5+i)^2=24+10i$, and $(24+10i)^2=576-100+480i=476+480i$. On the other side $(1+i)(239+i)=239-1+(1+239)i=238+240i$.
+
+  *Step 2.* The angles agree up to whole turns. The factor $2$ does not change the direction. So $4\alpha$ and $\beta$ plus half a right angle differ by whole turns.
+
+  *Step 3.* There are no whole turns. The angle $2\alpha$ of $24+10i$ is less than half a right angle, because $10<24$. So $4\alpha$ lies between $0$ and a right angle. The angle $\beta$ lies between $0$ and half a right angle. Hence $4\alpha-\beta$ and half a right angle differ by less than a whole turn, and therefore not at all. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+solves: x.set.complex.machin
+requires:
+- atom: set.complex.turn
+  capability: apply
+  reason: The angle of a product is the sum of the angles, up to whole turns.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiply
+  output: The two products agree up to the factor $2$.
+- id: s2
+  title: Compare directions
+  output: The angles agree up to whole turns.
+  after:
+  - s1
+- id: s3
+  title: Exclude whole turns
+  output: There are no whole turns.
+  after:
+  - s2

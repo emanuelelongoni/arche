@@ -23,6 +23,7 @@ A ring is a collection of additive maps that is closed under sums, negatives and
    - *Afterwards the reader can* decide whether a given abelian group can be a module over $\mathbb Z/n$, $\mathbb Q$ or $\mathbb Z[i]$, and in how many ways
    - *Afterwards the reader can* say why the side on which the scalars stand matters if the ring does not commute
    - *Afterwards the reader can* find a ring among the additive maps of its own additive group
+   - *Helped by* [Why are tables multiplied in this strange way?](linear.md#tables): The product of two tables, and why the order matters.
    - *Helped by* [What do adding, shuffling and turning have in common?](groups.md#group-laws): Groups come from maps that can be undone. Here the maps can also be added, and need not be undone.
    - *Helped by* [What does Cayley's embedding look like among all permutations?](groups.md#coset-actions): Cayley's embedding of a group is the same argument with one operation.
    - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A vector space with one operator is a module over the polynomials. This is a theorem, [[mod.operator.structure]], and it is the action of a ring again.
@@ -746,6 +747,7 @@ Modulo $p$ the Gaussian integers are a field, two copies of a field, or a ring w
    - *Afterwards the reader can* decide what kind of ring $\mathbb Z[i]/(p)$ is and count its units
    - *Afterwards the reader can* write a prime number that is $1$ modulo $4$ as a sum of two squares, by one power of a nonsquare and Euclid's algorithm
    - *Afterwards the reader can* say which half of the argument fails for $\sqrt{-5}$
+   - *Needs* [What is a number that turns the plane?](logic.md#quarter-turns): Complex numbers, the conjugate, and that lengths are multiplied.
    - *Needs* [What is the value of a ring element at a point?](#ideal-points): Calculating modulo an ideal, and prime ideals.
    - *Needs* [Which pairs of remainders occur?](#split-ring): A ring can be a product of two others.
    - *Needs* [What is a prime, and what is only irreducible?](#unique-factorisation): Prime and irreducible are two different words.
@@ -1254,7 +1256,7 @@ Over an algebraically closed field exactly if $1$ is not a combination of the eq
 ### How many equations does it take to cut a space down to a point?
 
 1. **What does one equation do?** 5 atoms.
-   - *Needs, traced:* [What do invariants know about a point?](#integral) · [What may be checked near each point?](#local) · [Can a field be made from finitely many numbers?](#nullstellensatz)
+   - *Needs, traced:* [What may be checked near each point?](#local) · [How many free coordinates has a set of solutions?](#nullstellensatz)
 2. **What does the growth of a graded ring measure?** 2 atoms.
    - *Needs, traced:* [How does one count what overlaps?](combinatorics.md#counting-means) · [What does one equation do?](#dimension-ring) · [What is division by several polynomials?](#groebner) · [Can a part need more generators than the whole?](#noetherian) · [If each element of an ideal kills something, is there one thing that all of them kill?](#noetherian) · [Can infinitely many equations say more than finitely many?](#noetherian)
 3. **How can algebra tell that a point is smooth?** 4 atoms.
@@ -1273,7 +1275,7 @@ Over an algebraically closed field exactly if $1$ is not a combination of the eq
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [When does $1+a+a^2+\cdots$ have a meaning?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [Can fractions help to factor an integer polynomial?](#polynomials) · [Why does unique factorisation survive one more variable?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [When does a factorisation lift?](#completion)
+   - *Needs, traced:* [What happens if the digits go on to the left?](numbers.md#approximations) · [When does a factorisation lift?](#completion) · [What does convexity give for nothing?](analysis.md#inequalities-ana)
 5. **What does a complete ring contain?** *(tangent)* 2 atoms.
    - *Needs, traced:* [When does a factorisation lift?](#completion) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable)
 
@@ -1297,7 +1299,7 @@ Where elements fail to factor, ideals succeed.
 ### When is every ideal a product of primes?
 
 1. **Which rings have this property?** 4 atoms.
-   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local)
+   - *Needs, traced:* [What is a completion?](#completion) · [What is left if one looks only near a prime ideal?](#ideal-points) · [Which fractions belong to a curve?](#integral) · [What can a calculation modulo $2$ say about real numbers?](#local) · [What may be checked near each point?](#local) · [Can one go on for ever naming elements that are missing?](#noetherian) · [When are two factorisations the same?](#unique-factorisation)
 2. **What do modules over such a ring look like?** 2 atoms.
    - *Needs, traced:* [Which rings have this property?](#dedekind)
 3. **How do primes split in a larger ring?** 3 atoms.
@@ -1308,9 +1310,9 @@ Where elements fail to factor, ideals succeed.
 ### What can be seen of a field through its valuations?
 
 1. **When is divisibility a total order?** 3 atoms.
-   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the value of a ring element at a point?](#ideal-points) · [When does a shadow cover the whole line?](#integral) · [What else becomes zero?](#kill) · [Can one go on for ever naming elements that are missing?](#noetherian) · [How do the cosets form a group?](groups.md#quotient-group) · [When are two factorisations the same?](#unique-factorisation)
 2. **How are values of a polynomial bounded?** 2 atoms.
-   - *Needs, traced:* [What is a tropical curve?](geometry.md#tropical)
+   - *Needs, traced:* [What may be checked near each point?](#local) · [What is a tropical curve?](geometry.md#tropical)
 
 <a id="k0"></a>
 
@@ -1336,7 +1338,7 @@ Existence theorems turned into procedures.
 2. **When is a set of generators good enough?** 3 atoms.
    - *Needs, traced:* [What is division by several polynomials?](#groebner)
 3. **How are unknowns eliminated?** 3 atoms.
-   - *Needs, traced:* [Can fractions help to factor an integer polynomial?](#polynomials)
+   - *Needs, traced:* [What does a linear map do to every volume?](linear.md#determinant) · [What does a determinant say where one cannot divide?](linear.md#determinant) · [Why are all volumes multiples of one?](linear.md#determinant) · [What is division by several polynomials?](#groebner) · [How does one adjoin a root?](#kill) · [Do its values determine a polynomial?](#polynomial-choices) · [Can fractions help to factor an integer polynomial?](#polynomials) · [What can one element generate?](#ring-actions)
 
 <a id="syzygies"></a>
 
@@ -1350,20 +1352,22 @@ Existence theorems turned into procedures.
 
 1. **Which polynomials survive every permutation?** 6 atoms.
 2. **Why are there finitely many generators?** 3 atoms.
-   - *Needs, traced:* [Can infinitely many equations say more than finitely many?](#noetherian)
+   - *Needs, traced:* [What does a prime see of a group action?](groups.md#fixed-points) · [Can infinitely many equations say more than finitely many?](#noetherian) · [Do its values determine a polynomial?](#polynomial-choices)
 3. **How are invariants counted?** 2 atoms.
-   - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [What does one equation do?](#dimension-ring) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants)
+   - *Needs, traced:* [What does the sum of a diagonal know?](groups.md#characters) · [When is there a basis of eigenvectors?](linear.md#invariant) · [Why are there finitely many generators?](#invariants) · [How many free coordinates has a set of solutions?](#nullstellensatz)
 4. **What are the invariants of the solids and of matrices?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens)
+   - *Needs, traced:* [What can be made of a single permutation if one may rename the points?](groups.md#alternating) · [What may a linear map do on a basis?](linear.md#basis) · [What does a linear map do to every volume?](linear.md#determinant) · [What can one know about the roots of an equation without finding them?](fields.md#group-of-equation) · [Which polynomials survive every permutation?](#invariants) · [Can one watch less of an icosahedron and still see a group?](groups.md#larger-specimens) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials)
 
 <a id="real-roots"></a>
 
 ### How are the real roots of a polynomial counted?
 
 1. **What do signs of coefficients show?** 4 atoms.
-   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin)
+   - *Needs, traced:* [Why does one square root pay for all real equations?](fields.md#adjoin) · [Why is no value skipped?](analysis.md#continuity) · [How does one calculate with slopes, and what do they force?](analysis.md#derivative-first) · [What does the sign of a slope say?](analysis.md#derivative-first) · [Do its values determine a polynomial?](#polynomial-choices) · [Can one see that a factor occurs twice without finding it?](#polynomials) · [How often can a root of an irreducible polynomial be repeated?](fields.md#separable) · [Must one be able to divide in order to have one generator?](#unique-factorisation)
 2. **Where do the roots of the derivative lie?** 1 atoms.
+   - *Needs, traced:* [Can one see that a factor occurs twice without finding it?](#polynomials)
 3. **Why is Fermat's equation easy for polynomials?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [Why is there no preferred square root of minus one?](fields.md#places-for-a-field) · [Do its values determine a polynomial?](#polynomial-choices) · [Do two polynomials share a root, if nobody can find the roots?](#polynomials)
 
 ## What a ring acts on
 
@@ -1571,6 +1575,7 @@ A ring through its simple modules.
 1. **What is the Jacobson radical?** 4 atoms.
    - *Needs, traced:* [Can a space be found again in its ring of functions?](#ideal-points) · [What does Schur's lemma say of a ring?](#semisimple) · [Can a function be zero at every point and not be zero?](#spectrum)
 2. **When does a law on powers force commutativity?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [Can there be finite quaternions?](fields.md#finite-fields)
 
 <a id="weyl"></a>
 

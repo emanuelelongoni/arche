@@ -1,0 +1,28 @@
+id: ana.exp.euler
+kind: statement
+cluster: ana-exp
+status: draft
+title: An imaginary power is a turn
+gist: The exponential function wraps the plane round zero, and each number other than zero is reached infinitely
+  often.
+body: |-
+  (a) For real $x$ and $y$
+  $$e^{iy}=\cos y+i\sin y,\qquad e^{x+iy}=e^x(\cos y+i\sin y).$$
+  So $|e^z|$ is $e^x$ for the real part $x$ of $z$, and the imaginary part of $z$ is an angle of $e^z$. The first formula is named after *Euler*.
+
+  (b) $e^z=1$ holds exactly for $z=2\pi ik$ with an integer $k$. So $e^z=e^{z'}$ exactly if $z-z'$ is an integer multiple of $2\pi i$.
+
+  (c) Every complex number $w\ne0$ is a value of the exponential function. If $\varphi$ is an angle of $w$, the solutions of $e^z=w$ are $z=\log|w|+i(\varphi+2\pi k)$ for all integers $k$. They are called the *logarithms* of $w$.
+
+  (d) For real $t$ and $n\ge1$ the number $\bigl(1+\frac{it}n\bigr)^n$ has a length between $1$ and $e^{t^2/2n}$, and it has an angle that tends to $t$ for $n\to\infty$. So it tends to $\cos t+i\sin t$.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+requires:
+- atom: ana.exp.series
+  capability: read
+  reason: Powers of $e$ with complex exponents are defined by the series.
+- atom: ana.exp.circle
+  capability: read
+  reason: Cosine and sine are defined by their series, and angles by the length of an arc.

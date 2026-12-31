@@ -294,7 +294,7 @@ A sequence taken as one series can undergo operations that make no sense for its
 
 1. **What does a diagram show?** 5 atoms.
 2. **What does a $q$ add to a binomial coefficient?** 4 atoms.
-   - *Needs, traced:* [How many invertible matrices are there?](groups.md#gl)
+   - *Needs, traced:* [What do functions with given zeros and poles look like?](analysis.md#continuation) · [How many invertible matrices are there?](groups.md#gl) · [What does a circle know about its inside?](analysis.md#holomorphic)
 
 <a id="tableaux"></a>
 
@@ -303,17 +303,18 @@ A sequence taken as one series can undergo operations that make no sense for its
 1. **How does a permutation become two tableaux?** 4 atoms.
 2. **How many tableaux are there?** 3 atoms.
 3. **What is a Schur polynomial?** 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [How is a determinant computed cleverly?](linear.md#determinant) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](#tableaux)
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [How is a determinant computed cleverly?](linear.md#determinant) · [What does a set of elements generate?](groups.md#subgroups) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](#tableaux)
 
 <a id="tilings"></a>
 
 ### How many ways are there to tile a region?
 
 1. **When is there none?** 4 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 2. **How does a determinant count tilings?** 7 atoms.
    - *Needs, traced:* [How many tableaux are there?](#tableaux)
 3. **How are two tilings joined?** 3 atoms.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension) · [When do differences come from heights?](#graph-means)
 
 <a id="closed-forms"></a>
 
@@ -536,6 +537,7 @@ For finitely many people, either all can be matched, or there is one thing that 
 
 1. **What is independence without vectors?** 5 atoms.
 2. **When does greed succeed?** 2 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means)
 3. **What do two notions of independence share?** 7 atoms.
    - *Needs, traced:* [What is independence without vectors?](#matroids)
 
@@ -812,7 +814,7 @@ From above one needs a good order. A point pays only for neighbours that already
 ### What does it mean that one graph is inside another?
 
 1. **What is a minor?** 3 atoms.
-   - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [Which are the only obstacles?](#planar)
+   - *Needs, traced:* [How few lines hold everything together?](#graph-means)
 2. **How much is a graph like a tree?** 8 atoms.
    - *Needs, traced:* [What is a minor?](#minors) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
@@ -823,7 +825,7 @@ From above one needs a good order. A point pays only for neighbours that already
 1. **What does Euler's formula forbid?** 4 atoms.
    - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What does a closed curve do to the plane?](topology.md#fixed-hex)
 2. **Which are the only obstacles?** 6 atoms.
-   - *Needs, traced:* [What does Euler's formula forbid?](#planar)
+   - *Needs, traced:* [What is a minor?](#minors) · [What does Euler's formula forbid?](#planar)
 
 <a id="spectra"></a>
 
@@ -832,6 +834,7 @@ From above one needs a good order. A point pays only for neighbours that already
 1. **What do powers of the matrix count?** 5 atoms.
    - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb)
 2. **How well is a graph connected?** 7 atoms.
+   - *Needs, traced:* [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 3. **What does electricity know about spanning trees?** 4 atoms.
    - *Needs, traced:* [How few lines hold everything together?](#graph-means) · [How well is a graph connected?](#spectra)
 
@@ -948,8 +951,11 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 ### How many edges can a graph have before a given piece must appear?
 
 1. **When does a triangle appear?** 5 atoms.
+   - *Needs, traced:* [How is a product of sums bounded?](analysis.md#inequalities-ana)
 2. **What about other pieces?** 3 atoms.
+   - *Needs, traced:* [What is left when objects cancel in pairs?](#count-first) · [What does one learn by counting the same thing twice?](#counting-means) · [How few colours keep neighbours apart?](#graph-means) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What does convexity give for nothing?](analysis.md#inequalities-ana) · [When does a triangle appear?](#turan)
 3. **What does every large graph look like from afar?** 3 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [What does convexity give for nothing?](analysis.md#inequalities-ana)
 
 <a id="chance-exists"></a>
 
@@ -958,6 +964,7 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 1. **What does an average guarantee?** 7 atoms.
    - *Needs, traced:* [Why may expectations always be added?](probability.md#independence)
 2. **What if bad events hardly depend on each other?** 3 atoms.
+   - *Needs, traced:* [Is it enough to look at pairs?](probability.md#independence) · [What is $e$?](analysis.md#series)
 3. **What else can chance be made to do?** 4 atoms.
    - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [Why may expectations always be added?](probability.md#independence) · [How is the critical point found?](probability.md#thresholds)
 
@@ -966,8 +973,11 @@ Not wildly enough. If all pairs, or all numbers, get finitely many colours, then
 ### When does algebra bound a combinatorial quantity?
 
 1. **Why do clubs need members?** 6 atoms.
+   - *Needs, traced:* [How is one basis exchanged for another?](linear.md#dimension) · [How does rank behave under sums and products?](linear.md#rank)
 2. **When does a polynomial have a nonzero value?** 5 atoms.
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices)
 3. **Which families of sets avoid a pattern?** *(tangent)* 4 atoms.
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means) · [What do powers of the matrix count?](#spectra)
 
 ## Perfectly even arrangements
 
@@ -981,8 +991,9 @@ Designs, codes, squares.
 2. **What are orthogonal squares?** 3 atoms.
    - *Needs, traced:* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c) · [What is a point at infinity?](geometry.md#projective)
 3. **What do matrices of signs give?** 2 atoms.
+   - *Needs, traced:* [When have two collections the same number of elements?](#counting-means) · [How many numbers have the square one?](rings.md#first-rings) · [How does one recognise a subgroup?](groups.md#subgroups)
 4. **Which designs are the exceptions?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [When may a design exist?](#designs)
+   - *Needs, traced:* [When may a design exist?](#designs) · [How does a code correct an error?](groups.md#dimension-subgroups) · [What does equal dimension buy?](linear.md#dimension)
 
 <a id="games"></a>
 
@@ -990,9 +1001,9 @@ Designs, codes, squares.
 
 1. **When has a game a winner before it begins?** 3 atoms.
 2. **Why is every impartial game a heap?** 3 atoms.
-   - *Needs, traced:* [Strike out the squares. Which number is the hundredth that is left?](categories.md#adjoint-order)
+   - *Needs, traced:* [Strike out the squares. Which number is the hundredth that is left?](categories.md#adjoint-order) · [What happens if the digits go on to the left?](numbers.md#approximations)
 3. **What does an invariant forbid?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles)
+   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [What can one still do when only remainders are kept?](numbers.md#division) · [How can one see whether an infinite sum has a value?](analysis.md#series)
 
 <a id="together-c"></a>
 
@@ -1001,4 +1012,4 @@ Designs, codes, squares.
 1. **Can votes be added up fairly?** 4 atoms.
 2. **What is a stable bargain?** 6 atoms.
 3. **What makes honesty pay?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [May one integrate in either order?](analysis.md#limit-integral)
+   - *Needs, traced:* [What does a variance promise?](probability.md#averages-settle) · [What can be shared without envy?](topology.md#fixed-hex) · [May one integrate in either order?](analysis.md#limit-integral)

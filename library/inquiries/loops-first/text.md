@@ -1,7 +1,7 @@
 title: Back where it began
 question: What does a closed line remember?
 design: loops-first
-needs: continuous functions, and that they take every value in between; angles; a little calculation with remainders; for one proof, integrals of continuous functions
+needs: continuous functions, and that they take every value in between; angles; a little calculation with remainders; for one proof, derivatives and integrals of continuous functions
 colour: #6b4a8c
 form: chapters
 
@@ -96,7 +96,7 @@ But this is a delicate memory. If somebody moves the corners of such a line a li
 # Where the pencil looks
 @ Can one iron an eight until it is a ring?
 
-Now draw as a car drives. The pencil never stands still, and its direction changes without jumps, also at the place where the end meets the beginning. Let us call such a line *smooth*. This time nobody stands on a dot. Look only at the direction in which the pencil moves. At the end it is the same as at the beginning. So this direction, too, has turned by a whole number of rounds. This is the *turning number* of the line.
+Now draw as a car drives. The pencil never stands still, and its speed and its direction change without jumps, also at the place where the end meets the beginning. Let us call such a line *smooth*. This time nobody stands on a dot. Look only at the direction in which the pencil moves. At the end it is the same as at the beginning. So this direction, too, has turned by a whole number of rounds. This is the *turning number* of the line.
 
 :::piece turn
 :::
@@ -111,7 +111,7 @@ Drive round a roundabout before you go on.
 A small loop to the left turns the direction once more to the left. It adds $1$. A small loop to the right adds $-1$. A ring that is run through against the clock has the turning number $1$. With $k - 1$ small loops to the left it has the number $k$, for $k \ge 1$. An eight turns as far to the left in its one half as it turns to the right in the other one, so it has the number $0$. With loops to the right one gets all negative numbers.
 :::
 
-Somebody irons your line. It may be moved and bent and stretched, and it may pass through itself. But at each moment it has to be a smooth closed line, and its direction must change without jumps while it is ironed. In particular a small loop may not be pulled tight until it is gone. On a roundabout the direction makes a whole round. Also in a small loop that ends at a crossing the directions cannot all be nearly the same, for otherwise the pencil would only go forwards and could not come back to the crossing. So in the last moment the direction would jump.
+Somebody irons your line. It may be moved and bent and stretched, and it may pass through itself. But at each moment it has to be a smooth closed line. And the place, the speed and the direction of the pencil must change without jumps if the time on the way and the moment of the ironing change together. In particular a small loop may not be pulled tight until it is gone. On a roundabout the direction makes a whole round. Also in a small loop that ends at a crossing the directions cannot all be nearly the same, for otherwise the pencil would only go forwards and could not come back to the crossing. So in the last moment the direction would jump.
 
 :::try iron
 Show: If one line can be ironed into another one, they have the same turning number. And if two smooth closed lines have the same turning number $k \ne 0$, one can be ironed into the other.
@@ -122,7 +122,7 @@ Take directions between the two, $(1 - t)\,\theta_0(s) + t\,\theta_1(s)$. The li
 +++ Ours
 *The same number is necessary.* While the line is ironed, its turning number changes without jumps, and it is whole. So it does not change.
 
-*It is enough.* Enlarge or shrink both lines until they have the length $1$, and let the pencil move with the speed $1$. All this is ironing. Now the first line is given by a continuous angle $\theta_0(s)$ for $0 \le s \le 1$ with $\theta_0(1) = \theta_0(0) + 2\pi k$, and the second one in the same way by $\theta_1$. Write $e(\theta) = (\cos\theta, \sin\theta)$ for the arrow with the direction $\theta$. For $0 \le t \le 1$ let
+*It is enough.* Enlarge or shrink both lines until they have the length $1$. This is ironing. Then change the timetable of the pencil until it moves with the speed $1$. Let $\gamma(u)$ be its place at the time $u$, with $0 \le u \le 1$, and $\sigma(u) = \int_0^u |\gamma'(v)|\,dv$ the way it has done. As $|\gamma'|$ is continuous and positive, $\sigma$ has an inverse $\tau$, and its derivative is continuous and positive too. For $0 \le t \le 1$ let the pencil be at $\gamma\left((1 - t)\,u + t\,\tau(u)\right)$ at the time $u$. In the brackets stands a function with a positive derivative, and this has the same value at both ends. So this is ironing as well, and for $t = 1$ the pencil has the speed $1$. Now the first line is given by a continuous angle $\theta_0(s)$ for $0 \le s \le 1$ with $\theta_0(1) = \theta_0(0) + 2\pi k$, and the second one in the same way by $\theta_1$. Write $e(\theta) = (\cos\theta, \sin\theta)$ for the arrow with the direction $\theta$. For $0 \le t \le 1$ let
 $$\theta_t(s) = (1 - t)\,\theta_0(s) + t\,\theta_1(s), \qquad m_t = \int_0^1 e(\theta_t(s))\,ds .$$
 A pencil with the velocity $e(\theta_t(s))$ would miss its beginning by $m_t$. So let it have the velocity $e(\theta_t(s)) - m_t$. Then it comes back. Its place after the time $s$ is
 $$p_t + \int_0^s \left(e(\theta_t(u)) - m_t\right) du ,$$
@@ -249,14 +249,14 @@ In the large plane the bright line has many copies. Find a function of $x$ and $
 +++ Another hint
 Take $h(x, y) = sx - ry$. Which values has $h$ on the copies of the bright line? How does $h$ change along the dark line?
 +++ Ours
-Let the screen have the sides $1$. In the large plane the bright line runs in the direction $(r, s)$, so $h(x, y) = sx - ry$ is constant along it, say $h = c$. If one moves it by $m$ to the right and by $n$ upwards, $h$ changes by $sm - rn$. As $r$ and $s$ have no common factor, this takes every whole number as a value. So the copies of the bright line consist of exactly those points at which $h - c$ is a whole number.
+Let the screen have the sides $1$. In the large plane the bright line runs in the direction $(r, s)$, so $h(x, y) = sx - ry$ is constant along it, say $h = c$. If one moves it by $m$ to the right and by $n$ upwards, $h$ changes by $sm - rn$. This takes every whole number as a value. For let $d$ be the smallest positive value. Divide $r$ or $s$ by $d$. The remainder is a value too, and it is smaller than $d$, so it is $0$. So $d$ divides $r$ and $s$, and as these have no common factor, $d = 1$. The multiples of $1$ are all whole numbers. So the copies of the bright line consist of exactly those points at which $h - c$ is a whole number.
 
 Now follow the dark line. At its end it is $p$ to the right of its beginning and $q$ above it, so $h$ has changed by $sp - rq = ps - qr$ in all. And $h$ changes without jumps. Say that this change is $D > 0$. Among the numbers from the first value of $h$ up to, but not including, the last one there are exactly $D$ that differ from $c$ by a whole number. The dark line takes each of them, at different moments. For $D < 0$ it is the same in the other direction, and for $D = 0$ there is nothing to show.
 
-If the dark line is straight, $h$ changes evenly. So it takes each value only once, and there are exactly $|D|$ such moments.
+If the dark line is straight and $D \ne 0$, $h$ changes evenly. So it takes each value only once, and there are exactly $|D|$ such moments.
 :::
 
-So the two numbers force the lines to meet. This is more than a computer game. If one glues the right side of the screen to its left side and the upper side to the lower one, one gets the surface of a ring, a *torus*.
+So if $ps \ne qr$, the numbers force the lines to meet. If $ps = qr$, they leave it open. Two level lines at different heights never meet, and two at the same height meet at every moment. This is more than a computer game. If one glues the right side of the screen to its left side and the upper side to the lower one, one gets the surface of a ring, a *torus*.
 
 :::try double
 Show that a closed line on the screen with the numbers $(2, 0)$ must meet itself. You may use that an endless line in the plane that does not meet itself, and that repeats itself again and again on its way to the right, cuts the plane into a part above it and a part below it.
@@ -343,7 +343,7 @@ So each word has a pack of cards made to measure. No single pack is enough for a
 A closed line with a fixed beginning can be pulled together to its beginning exactly if its short word is empty.
 :::
 
-The word tells even more. Let two lines have the same beginning. Run through the first one, and then backwards through the second one. This line is loose exactly if the first can be moved into the second. For a way that is run through backwards and then forwards can be drawn back. So one may put the second line, backwards and forwards, behind the first one, and then the loose part shrinks away. If both have the same short word, everything can be crossed out. If their short words are different, cross out what is equal at their ends. Something remains, and it is short, so the line is caught. So *two lines can be moved into each other exactly if they have the same short word*. For one and the same line it follows that the order of crossing out does not matter.
+The word tells even more. Let two lines have the same beginning. Run through the first one, and then backwards through the second one. This line is loose exactly if the first can be moved into the second. For a way that is run through backwards and then forwards can be drawn back. So one may put the second line, backwards and forwards, behind the first one, and then the loose part shrinks away. If both have the same short word, everything can be crossed out. If their short words are different, cross out what is equal at their ends. Something remains, and it is short, so the line is caught. So *two lines with the same beginning can be moved into each other, with this beginning held, exactly if they have the same short word*. For one and the same line it follows that the order of crossing out does not matter.
 
 So this line remembers more than numbers. It remembers a story, first left round the one nail, then right round the other one, and the order counts.
 
@@ -368,12 +368,12 @@ For the first half, choose another point of the same line as its beginning.
 +++ Another hint
 Suppose that the line shrinks to a point while its beginning runs along a way. How can one do the same with the beginning held?
 +++ Ours
-Let the beginning slide along the line itself, over the crossing that belongs to $a$. The line on the table is still the same, but now one reads $b$ first and $a$ last. The new beginning is at another place. So lead it back to the old one, on a way that runs high above the nails and crosses no cut: at each moment go first along the part of the way that is done, backwards, then once round the line, and then along this part again. This adds no letter. Now the line has its old beginning and the word $b\,a$. Two lines with the same beginning and the same short word can be moved into each other. So it can be moved into every line with this beginning and the word $b\,a$.
+Let the beginning slide along the line itself, over the crossing that belongs to $a$. The line on the table is still the same, but now one reads $b$ first and $a$ last. The new beginning is at another place. So lead it to the beginning of the second line, on a way that runs high above the nails and crosses no cut: at each moment go first along the part of the way that is done, backwards, then once round the line, and then along this part again. This adds no letter. Now both lines have the same beginning and the word $b\,a$. So the one can be moved into the other.
 
 For the second half, suppose that the line shrinks to a point while its beginning runs along a way $c$. At each moment take the following line: go from the old beginning along $c$ to the place where the beginning is now, once round the line as it is now, and back along $c$. All these lines begin at the old place. The first one is the given line. The last one goes along $c$, rests, and goes back, and it can be drawn back along $c$ to the beginning. So the line could have been pulled together with its beginning held. It was not caught.
 :::
 
-Count two lines with the same beginning as equal if one can be moved into the other. They can be run through one after the other, and one can calculate with them as with words. This is the *fundamental group* of the table with two nails.
+Count two lines with the same beginning as equal if one can be moved into the other while the beginning is held. They can be run through one after the other, and one can calculate with them as with words. This is the *fundamental group* of the table with two nails.
 
 :::read R:dev.top.loops.group.forget-the-timetable | Why do loops form a group?
 What has to be forgotten so that going back undoes going forth.
@@ -390,7 +390,7 @@ Among the rotations of space there is a closed way that is caught, and run throu
 
 Until now the line was allowed to pass through itself. Take a real rope, tie a knot into it, and join its two ends. If the rope could pass through itself, one could lay it flat as a ring, for in space there are no nails. But it cannot. *The rope is in its own way.*
 
-Draw its shadow on the table. At each crossing leave a gap in the line that runs below. So the picture falls into *arcs*. Each arc runs from one gap to the next one. We assume that in each crossing only two passages meet.
+Draw its shadow on the table. At each crossing leave a gap in the line that runs below. So the picture falls into *arcs*. Each arc runs from one gap to the next one. We assume that the rope can be laid with finitely many straight pieces, and that its shadow has only finitely many crossings. In each of them just two passages meet, and they cross and do not only touch.
 
 :::piece knot
 :::
@@ -458,7 +458,7 @@ The shuffle for $x$ undoes itself. So for the cards it does not matter in which 
 First $x$ and then $y$ carries $c$ to $c + 2(y - x)$. First $y$ and then $x$ carries $c$ to $c - 2(y - x)$. The two places differ by $4(y - x)$, and this is not divisible by $3$ if $x$ and $y$ are different. So the order counts.
 :::
 
-One crossing is not yet a proof about all deformations of a thread. For this we take a theorem of Wilhelm Wirtinger from topology. Let all threads have the same fixed beginning above the picture. Then each closed thread can be put together from the threads round the arcs, run through forwards or backwards, and all equalities between such products follow from those at the crossings: the thread round $z$ equals $x\,y\,x^{-1}$ or $x^{-1}y\,x$. Our shuffles undo themselves, so the calculation holds for both. So every thread has a shuffle that no deformation changes.
+One crossing is not yet a proof about all deformations of a thread. For this we take a theorem of Wilhelm Wirtinger from topology. Let all threads have the same fixed beginning above the picture. Choose a direction in which one runs along the rope. For each arc take the thread that comes straight from the beginning, goes below the arc from its right side to its left side, and returns straight. Each arc gets a letter of its own for its thread, also if two arcs have the same colour. Then each closed thread can be put together from these threads, run through forwards or backwards. And all equalities between such products follow from those at the crossings. If $x$ is the thread of the arc above and $y$ and $z$ are those of the arcs below, then $z$ equals $x\,y\,x^{-1}$ or $x^{-1}y\,x$, depending on the directions at this crossing. Our shuffles undo themselves, so the calculation holds for both. So every thread has a shuffle that no deformation changes.
 
 So once more *the witness consists of three cards*. If at least two colours are used in a colouring, there are two threads for which the order counts. In the space round a plain ring the order never counts, for there every thread is made of a single one and its reverse.
 
@@ -483,10 +483,10 @@ But sometimes they see enough. In 1904 Henri Poincaré asked about spaces that l
 
 Between the nails there was one rule only: what stands beside its reverse may be crossed out. One can build spaces with further rules. Bend a wire into some rings that all begin at the same point, one ring for each letter. As between the nails, a finite word in these letters describes a closed line that begins there. Now sew in a skin. Take a disc, and lead its rim along the rings, for example three times round the ring $a$. Then the line $a\,a\,a$ can be pulled together over the skin. For each rule one sews in one disc.
 
-We take a theorem about such spaces from topology. Every closed line that begins at the common point can be deformed until it runs only along the rings and has a finite word, also if it ran through the discs before. And two words belong to lines that can be deformed into each other exactly if one word becomes the other one by finitely many steps. In particular a closed line can be pulled together exactly if its word can be made empty in the following way: one may cross out or write in a letter with its reverse, and one may also cross out or write in, at any place, the rim of a disc, forwards or backwards.
+We take a theorem about such spaces from topology. Every closed line that begins at the common point can be deformed until it runs only along the rings and has a finite word, also if it ran through the discs before. In all that follows the beginning is held at the common point. Then two words belong to lines that can be deformed into each other exactly if one word becomes the other one by finitely many steps. In particular a closed line can be pulled together exactly if its word can be made empty in the following way: one may cross out or write in a letter with its reverse, and one may also cross out or write in, at any place, the rim of a disc, forwards or backwards.
 
 :::try thirds
-There is one letter $a$ and the rule $a\,a\,a = \text{nothing}$. How many closed lines are there, if two lines count as the same when one can be deformed into the other? Prove that $a$ itself is caught.
+There is one letter $a$ and the rule $a\,a\,a = \text{nothing}$. How many closed lines are there, if two lines count as the same when one can be deformed into the other with the beginning held? Prove that $a$ itself is caught.
 +++ A hint
 Look for a witness.
 +++ Ours
@@ -511,7 +511,7 @@ There is a list of finitely many letters and finitely many rules such that no co
 
 Pyotr Novikov [proved this](A:grp.undecidable.novikov-boone) [in 1955, and William Boone in another way in 1958](https://en.wikipedia.org/wiki/Word_problem_for_groups). The list can be built of wire and skin, though perhaps not in a space with only three dimensions. So there is a space, made of finitely many rings and discs, in which the question "is the line with this word loose?" has an answer each time, but no method finds it each time. If a line is loose, one finds it out some day, by trying all steps in a row. What no method can find for every line is that it is caught.
 
-A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails, if the line is given by its finitely many corners: write down the word and shorten it. For a rope, too, there is one. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that tells of every knotted or tangled rope whether it can be untied.
+A single line may still be decided, by a proof or by a witness. And for some spaces there is a method for all lines, for example for the table with two nails, if the line is given by its finitely many corners: move the corners off the cuts as before, write down the word and shorten it. For a rope, too, there is one. Wolfgang Haken found [a procedure](https://en.wikipedia.org/wiki/Unknotting_problem) that tells of every knotted or tangled rope whether it can be untied.
 
 # Your turn
 @ What has not been forgotten?
@@ -598,7 +598,7 @@ Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higma
 :::
 
 :::ours
-A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole short word in which the order counts. A rope that cannot pass through itself remembers, among other things, how often it can be coloured.
+A closed line that may be moved remembers what no permitted move can change. So the answer depends on what is permitted. If it only has to keep off one point, it remembers one whole number. If it has to stay smooth on the table, and its direction changes without jumps along the line and during the move together, it remembers how often its direction has turned. On a screen without edges it remembers two numbers, and between two nails, with its beginning held, a whole short word in which the order counts. A rope that cannot pass through itself remembers, among other things, how often it can be coloured.
 
 To know completely what is remembered one needs two proofs that go in opposite directions. The one shows how lines with the same memory can be moved into each other, by taking means, by pulling up or by crossing out. The other one shows that lines with different memories cannot be moved into each other, and for this one needs a witness that no move can deceive, such as a whole number or a shuffle of cards. For the ropes the colours are only a witness, and two different knots may have equally many.
 

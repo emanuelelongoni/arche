@@ -137,9 +137,12 @@ piles:
     answer:
     - 1
     - 3
-    explanation: One can walk exactly if $f(x)$ has a limit for $x \to 0$. In the second case it is $0$, and in the last it
-      is $1$. In the first and third the heights keep swinging between two fixed values, $-1$ and $1$ or $-\frac12$ and $\frac12$.
-      The proof then works with a shorter time, in which the height changes by less than half of the difference.
+    explanation: These functions are continuous for $x > 0$, and for such a function one can walk exactly if $f(x)$ tends
+      to a number for $x \to 0$. If it does, add this number as the value at $0$ and walk along the graph. If one can walk,
+      then shortly after the last moment on the wall the height is still near its value at this moment, while the first coordinate
+      takes all small positive values. So $f(x)$ tends to this value. In the second case the limit is $0$, and in the last
+      it is $1$, the derivative of the sine at $0$. In the first and third the heights keep swinging between two fixed values,
+      $-1$ and $1$ or $-\frac12$ and $\frac12$, and there is no limit.
     lean:
       status: open
       scope: To be written.
@@ -203,9 +206,11 @@ piles:
     question: Is there a continuous map from $[0, 1]$ onto the set $K$ that consists of the curve $y = \sin \frac1x$ for $0
       < x \le 1$ and its wall?
     answer: false
-    explanation: The image of $[0, 1]$ under a continuous map is path connected, since from the image of one time to the image
-      of another the map itself is a path. But $K$ is not. So $K$ is a closed and bounded set in one piece that no pen draws
-      in a finite time.
+    explanation: The image of $[0, 1]$ under a continuous map $f$ is path connected, since $t \mapsto f((1 - t)u + tv)$ is
+      a path in it from $f(u)$ to $f(v)$. But $K$ is not. And $K$ is closed and bounded. It lies in the rectangle $0 \le x
+      \le 1$, $-1 \le y \le 1$. All points of the rectangle with $x = 0$ belong to it, and around a point with $x > 0$ and
+      $y \ne \sin \frac1x$ there is a disc without points of $K$, since the sine curve is continuous there. So a closed and
+      bounded set in one piece need not be such an image.
     lean:
       status: open
       scope: To be written.
@@ -262,9 +267,10 @@ piles:
     - '6'
     - '1'
     - '10'
-    explanation: The first is a product of a set in two pieces and a set in three. Each of the $2 \cdot 3$ rectangles is connected,
-      and no connected part meets two of them. In the second each circle touches the next in one point, so the colour goes
-      on. In the third the circles do not meet.
+    explanation: The first is a product of a set in two pieces and a set in three. Each of the $2 \cdot 3$ squares is connected.
+      No connected part meets two of them, for between two different ones there is a gap in $x$ or in $y$, and this coordinate
+      would skip a value. In the second each circle touches the next in one point, so the colour goes on. In the third there
+      is a gap between each circle and the next, for example at $x = n + \frac12$. So no connected part meets two circles.
     lean:
       status: open
       scope: To be written.

@@ -21,7 +21,7 @@ export default function Forces() {
   const { F, M, dot } = forces(G, h);
   const none = G.every((x) => x === 0);
   const [big, small] = SAY[verdict(G, h)];
-  const P = (x: number, y: number, z: number) => iso(x, y, z, 24);
+  const P = (x: number, y: number, z: number) => iso(x, y, z, 18);
   const arrow = (a: V3, d: V3, k: string) => {
     const [x, y] = P(a[0] + d[0], a[1] + d[1], a[2] + d[2]);
     return <><path className={k} d={way([P(...a), [x, y]])} /><circle cx={x} cy={y} r={4.5} className={k === "l" ? "a" : "b"} /></>;
@@ -33,7 +33,7 @@ export default function Forces() {
         The first force is (1, 0, 0) and pulls at the origin. The second one is ({G.map((g, i) => <span key={i}>{i > 0 && ", "}<Scrub value={g} min={-2} max={2} label={`Coordinate ${i + 1} of the second force`} on={(n) => put(G.map((o, j) => (j === i ? n : o)) as V3)} /></span>)}) and pulls at (0, 0, <Scrub value={h} min={-2} max={2} label="The height at which the second force pulls" on={lift} />).
       </p>
       <div className="duo">
-        <svg viewBox="-120 -110 240 220" className="lw" style={{ maxWidth: 380 }} role="img" aria-label="Two arrows in space and the lines along which they pull">
+        <svg viewBox="-120 -110 240 220" className="lw" style={{ maxWidth: 380 }} role="img" aria-label={none ? "One force through the origin and the line along which it pulls" : "Two arrows in space and the lines along which they pull"}>
           <path className="g" d={way([P(-3, -3, 0), P(3, -3, 0), P(3, 3, 0), P(-3, 3, 0)], true)} />
           <path className="g" d={way([P(0, 0, 0), P(0, 0, h)])} />
           <path className="f" d={far([0, 0, 0], [1, 0, 0])} />

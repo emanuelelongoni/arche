@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Take squared paper that goes on without end. You may push it and turn it, but not turn it over. About which points can one turn it so that it falls on itself?
+Take squared paper that goes on without end. You may push it and turn it, but not turn it over. About which points can one turn it, not by $0°$, so that it falls on itself?
 
 About a crossing one can turn it by a quarter. About the middle of a square, too. And about the middle of a side one can turn it by a half. There are no others. Can one carry a crossing to the middle of a square by a push or a turn that keeps the paper? No, since crossings go to crossings. So there are [three kinds of centres][^cell].
 
@@ -25,12 +25,12 @@ Do the same for a honeycomb. Is the sum an accident again?
 
 ## Up to shifts
 
-We know [this sum from the sphere](/read/dev.grp.linear.pole-counting-equation.two-more). There it was $2 - \frac2N$ for a group of $N$ rotations. We counted pairs of a rotation and a pole. Each rotation had two poles.
+We know [this sum from the sphere](/read/dev.grp.linear.pole-counting-equation.two-more). There it was $2 - \frac2N$ for a group of $N$ rotations. We counted pairs of a rotation and a pole. Each rotation other than the identity had two poles.
 
 Let $\Gamma$ be the group of a pattern, [a crystallographic group](/read/dev.grp.centres.two-centres.paper-on-the-table) of the plane. Suppose that it contains shifts and turns only, and at least one turn other than the identity. There are infinitely many turns now, so one cannot simply count. But the shifts form a lattice $L$, and one can ask everything *up to shifts*. Let $n$ be the number of different linear parts. They are turns about $0$, and they are the multiples of $\frac{360°}n$. For squared paper $n = 4$.
 
 :::pause no
-In the plane a turn has one centre, not two. So perhaps each linear part gives one centre up to shifts. Test this with the half turns of squared paper.
+In the plane a turn other than the identity has one centre, not two. So perhaps each linear part other than $1$ gives one centre up to shifts. Is this right? Test it with the half turns of squared paper.
 +++
 No. The half turns are $(x, y) \mapsto (a - x, b - y)$ with whole numbers $a, b$. The centre is $\bigl(\frac a2, \frac b2\bigr)$. Up to shifts there are four of them: the crossing, the middle of the square, and the middles of an upright and of a level side.
 :::
@@ -66,7 +66,7 @@ Up to shifts there is only one centre for the turn by $60°$. So all centres for
 
 ## The same count
 
-Now count pairs, as on the sphere. A pair consists of a linear part $A \ne 1$ and a class of centres for $A$ up to shifts. For squared paper there are three linear parts, the turns by $90°$, $180°$ and $270°$. They have $2 + 4 + 2 = 8$ classes, and this is $2 \cdot 4$. For $n = 2$ there are $4 = 2 \cdot 2$ pairs.
+Now count pairs, as on the sphere. A pair consists of a linear part $A \ne 1$ and a class of centres for $A$ up to shifts. For squared paper there are three such linear parts, the turns by $90°$, $180°$ and $270°$. They have $2 + 4 + 2 = 8$ classes, and this is $2 \cdot 4$. For $n = 2$ there are $4 = 2 \cdot 2$ pairs.
 
 :::write twice-n proof | Always $2n$
 Show that the numbers $2 - 2\cos t$ for all linear parts $A \ne 1$ of $\Gamma$ have the sum $2n$.
@@ -87,7 +87,7 @@ $\Gamma$ permutes the classes of centres up to shifts. The shifts do nothing. So
 +++ hint
 Which elements of $P$ leave the class of $p$ in its place?
 +++
-Every element $\gamma$ of $\Gamma$ carries centres that differ by a vector of $L$ to such centres, because its linear part carries $L$ to itself. So $\Gamma$ permutes the classes. Shifts leave every class in its place, so only the linear part of $\gamma$ matters, and the group $P$ of the linear parts acts. Two centres are of one kind exactly if their classes lie in one orbit of $P$.
+Let $\gamma$ be in $\Gamma$, with the linear part $A$. If $\delta$ is a turn in $\Gamma$ about $p$, then $\gamma\delta\gamma^{-1}$ is a turn in $\Gamma$ about $\gamma(p)$ by the same angle, and $\gamma^{-1}$ leads back. So $\gamma$ carries centres to centres with the same number of turns. And $\gamma(p + b) = \gamma(p) + Ab$, where $A$ carries $L$ to itself. So $\gamma$ carries classes to classes. In this way $\Gamma$ permutes the classes. Shifts leave every class in its place, so only the linear part of $\gamma$ matters, and the group $P$ of the linear parts acts. Two centres are of one kind exactly if their classes lie in one orbit of $P$.
 
 Let $A$ in $P$ leave the class of $p$ in its place. Then some $\gamma$ with the linear part $A$ carries $p$ to $p + b$ with $b$ in $L$. After the shift by $-b$ we have an element with the linear part $A$ that leaves $p$ alone. So the stabiliser of the class of $p$ consists of the linear parts of the turns about $p$, and there are $m_i$ of them. The orbit has $\frac n{m_i}$ classes.
 
@@ -119,7 +119,7 @@ Two brackets make less than $2$, and five make at least $\frac52$. So $k$ is $3$
 For $k = 3$ the equation says $\frac1{m_1} + \frac1{m_2} + \frac1{m_3} = 1$. The smallest number $m_3$ is at most $3$, since otherwise the sum would be at most $\frac34$. If $m_3 = 3$, all are $3$. If $m_3 = 2$, then $\frac1{m_1} + \frac1{m_2} = \frac12$. Multiply by $2m_1m_2$: $2m_1 + 2m_2 = m_1m_2$, and this is the same as $(m_1 - 2)(m_2 - 2) = 4$. So the brackets are $2, 2$ or $4, 1$, and $(m_1, m_2)$ is $(4, 4)$ or $(6, 3)$.
 :::
 
-So again only turns of the orders $2$, $3$, $4$ and $6$ are left. This is a second road to [the orders of a lattice](/read/dev.grp.reflections.crystal.five-arrows). It gives more, since it says how many kinds of centres there are.
+So again the turns other than the identity can only have the orders $2$, $3$, $4$ and $6$. This is a second road to [the orders of a lattice](/read/dev.grp.reflections.crystal.five-arrows). It gives more, since it says how many kinds of centres there are.
 
 | | sphere | plane |
 |---|---|---|
@@ -137,15 +137,15 @@ For the honeycomb the middles of the cells have $6$ turns, the corners have $3$,
 
 ## What to take with you
 
-- With infinitely many motions one counts up to shifts. Then a turn with the linear part $A$ has $\det(1 - A)$ classes of centres.
+- With infinitely many motions one counts up to shifts. For each linear part $A \ne 1$ the centres of *all* turns in the group with this linear part form $\det(1 - A)$ classes.
 - These numbers are $4$, $3$, $2$, $1$ for a half, a third, a quarter and a sixth. Over all linear parts they add up to $2n$, because the turns have the sum $0$.
-- The equation has only four solutions. A pattern without mirrors and glides that has a centre has three or four kinds of centres.
+- The equation has only four solutions. A crystallographic group of the plane that consists of shifts and turns, with at least one turn other than the identity, has three or four kinds of centres.
 - Sphere and plane have the same equation, up to $\frac2N$.
 
 ## Problems
 
 :::write pillow proof | A pattern as a pillow
-Take a piece of a pattern and glue together the points that a motion of the pattern carries to each other. For squared paper with its shifts and turns the result is this: cut out two equal triangles with the angles $45°$, $45°$, $90°$, lay them on top of each other, and glue all three sides. This gives a flat pillow with three corners.
+Take a piece of a pattern that contains at least one point from each orbit, and glue together the points of the piece that a motion of the pattern carries to each other. For squared paper with sides of length $1$, a crossing at $0$, and its shifts and turns, one can take the square $0 \le x, y \le \frac12$. For a shift brings each point into $-\frac12 \le x, y \le \frac12$, and a turn about $0$ from there into this square. The quarter turn about $0$ carries $(t, 0)$ to $(0, t)$, and the one about the middle $\bigl(\frac12, \frac12\bigr)$ of a square of the paper carries $\bigl(t, \frac12\bigr)$ to $\bigl(\frac12, t\bigr)$. Nothing else is glued. For up to shifts by whole numbers a quarter turn carries $(x, y)$ to $(-y, x)$ or $(y, -x)$, and a half turn carries it to $(-x, -y)$. If $0 \le t \le \frac12$, a shift by a whole number brings $-t$ back between $0$ and $\frac12$ only for $t = 0$ and $t = \frac12$, and then to $t$ itself. So a half turn brings only corners of the square back into it, each to itself, and a quarter turn brings back only points of the edge, to themselves or to the points named above. Now cut the piece along the diagonal from $0$ to the middle. The result is this: cut out two equal triangles with the angles $45°$, $45°$, $90°$, lay them on top of each other, and glue all three sides. This gives a flat pillow with three corners.
 
 (a) How large are the angles round the three corners of the pillow, on both sides together? Compare with the orders $4$, $4$, $2$ of the centres.
 

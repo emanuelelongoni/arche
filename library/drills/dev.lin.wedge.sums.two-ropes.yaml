@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: A sum of two products needs two planes.
     form: choice
-    question: Which product is $e_1\wedge e_2+e_2\wedge e_3$ in $\Lambda^2K^3$?
+    question: Which product is $e_1\wedge e_2+e_2\wedge e_3$ in $\Lambda^2\mathbb R^3$?
     options:
     - $(e_1+e_3)\wedge e_2$
     - $(e_1-e_3)\wedge e_2$
@@ -59,8 +59,7 @@ piles:
     - 0
     - 1
     - 3
-    explanation: $\Lambda^{n-1}K^n$ is covered by the theorem, and $\Lambda^nK^n$ has dimension one. In $\Lambda^2K^5$ the
-      sum $e_1\wedge e_2+e_3\wedge e_4$ is still no product.
+    explanation: $\Lambda^{n-1}K^n$ is covered by the theorem, and $\Lambda^nK^n$ has dimension one. In $\Lambda^2K^5$ the sum $e_1\wedge e_2+e_3\wedge e_4$ is still no product. If it were $v\wedge w$, one could drop the last coordinate of $v$ and of $w$. This changes none of the numbers $p_{ij}$ with $i,j\le4$, and so the sum would be a product in $\Lambda^2K^4$.
     lean:
       scope: To be written.
       status: open
@@ -109,7 +108,7 @@ piles:
       load: 2
       belief: Six numbers can be chosen freely.
     form: numbers
-    question: Which value of $p_{34}$ makes the numbers belong to a plane? The row gives $p_{12},p_{13},p_{14},p_{23},p_{24}$.
+    question: Which real value of $p_{34}$ makes the numbers belong to a plane in $\mathbb R^4$? The row gives $p_{12},p_{13},p_{14},p_{23},p_{24}$.
     rows:
     - $1,2,3,3,5$
     - $2,0,1,4,7$
@@ -174,7 +173,7 @@ piles:
   title: Lines with numbers
   show: 1
   place: before "How many forces are enough?"
-  note: '*Two planes with a common vector.*'
+  note: '*Two planes with a common vector that is not $0$.*'
   items:
   - id: dev.lin.wedge.sums.two-ropes/do-they-meet
     marks:
@@ -261,7 +260,7 @@ piles:
     - 3
     - 1
     explanation: The first sum is $e_1\wedge(e_2+e_3+e_4)$. The second one is $(e_1+e_3)\wedge e_2+(e_3+e_5)\wedge e_4$, and
-      these four vectors are independent. The third one consists of six independent vectors. The fourth one is $(e_1-e_3)\wedge
+      these four vectors are independent, so by the rank of the table no shorter sum exists. The third one consists of six independent vectors. The fourth one is $(e_1-e_3)\wedge
       e_2$.
     lean:
       scope: To be written.

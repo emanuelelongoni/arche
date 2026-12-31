@@ -21,7 +21,7 @@ Then it is announced that the exchange was a mistake, and all go back, except th
 But compare the two actions. Is there any difference between them, except that the second begins two rooms later?
 
 :::write guess line
-Suppose that somebody has a rule that calls every rearrangement of this hotel even or odd. What must the rule say about the first action, and what about the second?
+Suppose that somebody has a rule that gives every rearrangement of this hotel a sign, $1$ or $-1$, so that the sign of a product is always the product of the signs. Can the two actions have different signs? And can a single exchange have the sign $-1$?
 :::
 
 ## Two actions of the same kind
@@ -54,27 +54,31 @@ The step by two rooms has nowhere to send the guests of $8$ and $9$. If they go 
 
 ::live grp-renaming/hotel
 
-The same idea forbids many other things. If a collection without one of its members looks like the whole collection, one cannot count its members by a number that adds up properly. The second problem at the end applies this to dimensions.
+On the bench the number of pairs that are left is always even if the action moves only finitely many guests. If all pairs from some place on change places, it is odd exactly if the step is odd. For let the action consist of all pairs from one place on, and move it on by $m$ pairs. Then exactly $m$ pairs are left. If now a single pair is added to the action or taken out of it, this changes what is left at two places only, at this pair and $m$ pairs further on. So the number stays even or stays odd.
+
+The same idea forbids many other things. Suppose that a collection without one of its members looks like the whole collection. If a number is given to such collections, and collections that look alike get the same one, then the whole and the part get the same number. If besides the numbers of two separate parts add up to the number of the whole, and if the numbers are whole numbers, or at least such that $a = a + b$ makes $b = 0$, the single member can only have the number $0$, and not $1$. The second problem at the end applies this to dimensions.
 
 ::drills no-sign
 
 ## What moves only finitely much
 
-So a sign cannot be given to all permutations. But the permutations $(0\,1)$ and $(0\,1\,2)$ are surely odd and even, in the hotel as anywhere. For which permutations does the sign survive?
+So a sign cannot be given to all permutations. But the permutations $(0\,1)$ and $(0\,1\,2)$ are surely odd and even, in the hotel as anywhere. For which permutations can we calculate the sign as before, on a finite set that contains all points they move?
 
 :::atom grp.permutations.finitary-permutation | Finitary permutations
 A permutation $\sigma$ of $X$ is called *finitary* if it moves only finitely many points. These permutations form the group $\operatorname{FSym}(X)$.
 :::
 
-Take a finitary $\sigma$ and a finite set $Y$ that contains all points it moves. Then $\sigma$ shuffles the points of $Y$, and there it has a sign. If one takes a larger $Y$, only points are added that $\sigma$ leaves alone. This does not change the number of exchanges that one needs. So the sign [depends only on $\sigma$][^compare].
+It is a group, because $e$ moves nothing, the inverse of $\sigma$ moves the same points as $\sigma$, and a product moves only points that one of its factors moves.
 
-[^compare]: Two sets $Y$ and $Y'$ need not lie one in the other. But both lie in their union, and it is finite.
+Take a finitary $\sigma$ and a finite set $Y$ that contains all points it moves and is not empty. Then $\sigma$ shuffles the points of $Y$, and there it has a sign. If one takes a larger $Y$, only points are added that $\sigma$ leaves alone. A product of exchanges that gives $\sigma$ on the smaller set also gives it on the larger one. So the sign [depends only on $\sigma$][^compare].
+
+[^compare]: Two sets $Y$ and $Y'$ need not lie one in the other. But both lie in their union, and it is finite. For the same reason two finitary permutations $\sigma$ and $\tau$ can be looked at on one finite set. There the sign of $\sigma\tau$ is the product of the two signs.
 
 :::atom grp.permutations.finitary-sign | The sign that remains
-Every finitary permutation has a sign, the sign that it has on any finite set which contains all points it moves. For two finitary permutations the sign of the product is the product of the signs.
+Let $X$ be a set with at least one point. Every finitary permutation of $X$ has a sign, the sign that it has on any finite set which contains all points it moves and is not empty. For two finitary permutations the sign of the product is the product of the signs.
 :::
 
-The even ones among them form the group $\operatorname{FAlt}(X)$. It is what becomes of $A_n$ when $n$ grows without end. Has it become more complicated?
+The even ones among them form the group $\operatorname{FAlt}(X)$. It consists of the even permutations of all finite sets $Y$ in $X$, where the points outside $Y$ stay. For $X = \mathbb N$ it is what becomes of $A_n$ when $n$ grows without end. Has it become more complicated?
 
 :::pause
 Let $x$ and $y$ be even finitary permutations of an infinite set, and $x \ne e$. Can $y$ be built from renamed copies of $x$ and of $x^{-1}$? The renamings should be even and finitary too.
@@ -82,7 +86,7 @@ Let $x$ and $y$ be even finitary permutations of an infinite set, and $x \ne e$.
 The two together move only finitely many points. Add some points, if necessary, so that there are at least five, and call this finite set $Y$. On $Y$ we are back at [the shuffles of five or more cards](/read/dev.grp.renaming.three-cycle.hundred-cards), and there $y$ can be built from $x$.
 :::
 
-This is already the whole proof of the next theorem. Each time one needs only finitely many points, though not always the same ones.
+So a normal subgroup of the even finitary permutations that contains some $x \ne e$ contains every $y$. Each time one needs only finitely many points, though not always the same ones. And there are infinitely many even finitary permutations: fix two points $p$ and $q$, and take $(p\,q\,r)$ for all other $r$.
 
 :::atom grp.permutations.finitary-alternating-group-simple | An infinite simple group
 Let $X$ be infinite. Then $\operatorname{FAlt}(X)$ is an infinite group, and its only normal subgroups are $\lbrace e \rbrace$ and $\operatorname{FAlt}(X)$ itself.
@@ -92,7 +96,7 @@ Let $X$ be infinite. Then $\operatorname{FAlt}(X)$ is an infinite group, and its
 
 ## Everything from one
 
-Now take all permutations of $\mathbb{N}$, and ask our old question. Which normal subgroups are there? So far we know $\lbrace e \rbrace$, the even finitary ones, all finitary ones, and everything. A renamed copy of a permutation moves just as many points as the permutation itself, so the finitary ones do form a normal subgroup.
+Now take all permutations of $\mathbb{N}$, and ask our old question. Which normal subgroups are there? So far we know $\lbrace e \rbrace$, the even finitary ones, all finitary ones, and everything. A renamed copy of a permutation moves just as many points as the permutation itself, so the finitary ones do form a normal subgroup. And if $\sigma$ is a product of exchanges, the copy is the product of the renamed exchanges, just as many. So the even finitary ones form a normal subgroup too, whatever the renaming is.
 
 Let $N$ be a normal subgroup that contains a permutation $\sigma$ which moves infinitely many numbers. It need not be a nice one. We show in four steps that $N$ contains *all* permutations of $\mathbb{N}$.
 
@@ -101,11 +105,11 @@ Let $N$ be a normal subgroup that contains a permutation $\sigma$ which moves in
 [^free]: ![free]
   Above are numbers $a_1, a_2, \dots$, below them their images under $\sigma$. The renaming $g$ exchanges pairs above. What is left exchanges pairs above and below, and $a_3, a_4, a_7, a_8, \dots$ stay where they are.
 
-Choose numbers $a_1, a_2, a_3, \dots$ that are moved by $\sigma$, one after the other, so that none of them is the image of another. This is possible, since each number that has been chosen forbids only three, itself, its image, and the number whose image it is. Let $g$ exchange $a_1$ and $a_2$, then $a_5$ and $a_6$, then $a_9$ and $a_{10}$, and so on. The renamed copy $g\sigma g^{-1}$ lies in $N$, and so does
+Choose numbers $a_1, a_2, a_3, \dots$ that are moved by $\sigma$, one after the other, so that none of them is the image of another. This is possible, since each number that has been chosen forbids at most three, itself, its image, and the number whose image it is. Let $g$ exchange $a_1$ and $a_2$, then $a_5$ and $a_6$, then $a_9$ and $a_{10}$, and so on. The renamed copy $g\sigma g^{-1}$ lies in $N$, and so does
 
 $$t = (g\sigma g^{-1})\,\sigma^{-1} = g \cdot (\sigma g^{-1} \sigma^{-1}) .$$
 
-In the second form we can read off what $t$ does. It is $g$ together with a copy of $g^{-1}$ that acts on the images $\sigma(a_i)$. So $t$ exchanges infinitely many pairs of numbers, and also leaves infinitely many numbers alone. Let us call this an *exchange with room*.
+In the second form we can read off what $t$ does. It is $g$ together with a copy of $g^{-1}$ that acts on the images $\sigma(a_i)$. So $t$ exchanges infinitely many pairs of numbers, and leaves all others alone, and these are infinitely many too. Such a permutation, which consists of infinitely many exchanged pairs and infinitely many numbers that stay, and of nothing else, we call an *exchange with room*.
 
 **Second: all of this kind.** Two exchanges with room look the same. Both consist of pairs that can be numbered $1, 2, 3, \dots$, and of single numbers that can be numbered too. Rename pair by pair and single by single. So $N$ contains every exchange with room.
 
@@ -120,15 +124,15 @@ Think of two mirrors. Let $r(k) = -k$ and $r'(k) = 1 - k$. Then $r'(r(k)) = 1 + 
 :::
 
 [^mirrors]: ![mirrors]
-  The reflection $r$ above, $r'$ below. Starting with $-3$, $-2$, $-1$, $1$ or $2$, go along an arc above and then along one below: you have moved on by one. The number $0$ has no arc above, because $r$ leaves it where it is. For the numbers at the edge an arc leads out of the picture, but the rule is the same.
+  The reflection $r$ above, $r'$ below. Starting with $-3$, $-2$, $-1$, $1$ or $2$, go along an arc above and then along one below: you have moved on by one. The number $0$ has no arc above, because $r$ leaves it where it is. Starting with $3$ also works: above to $-3$, and below to $4$. For $4$ the arc above leads out of the picture, to $-4$, but the rule is the same.
 
-Every permutation of an infinite set moves its points in separate cycles. Some have finite length, others are endless in both directions. On an endless one do as in the pause, and on [a circle do the same with its turns and reflections](/read/dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle). Do it on all cycles at once. So $\rho = r'r$, both factors lie in $N$ by the third step, and $\rho$ lies in $N$. So $N$ is everything.
+Every permutation $\rho$ moves its points in separate cycles. Take a point $x_0$ in each, and let $x_i = \rho^i(x_0)$ for every whole number $i$. If the cycle is endless, all $x_i$ are different. If it has the finite length $l$, the indices count modulo $l$. In both cases let $r(x_i) = x_{-i}$ and $r'(x_i) = x_{1-i}$. Each of the two is its own inverse, and $r'(r(x_i)) = x_{i+1}$, also for the lengths $1$ and $2$. Do it on all cycles at once. So $\rho = r'r$, both factors lie in $N$ by the third step, and $\rho$ lies in $N$. So $N$ is everything.
 
 And if $N$ contains only finitary permutations? Then we meet $N$ with $\operatorname{FAlt}(\mathbb{N})$, as [with finitely many points](/read/dev.grp.permutations.normal-subgroups-of-sn.two-notes). What they have in common is normal in $\operatorname{FAlt}(\mathbb{N})$, and this group is simple. So it is everything or only $e$.
 
 *Only $e$.* Suppose that some $n \ne e$ lies in $N$, say $n(a) = b$ with $b \ne a$. Let $t = (a\,c\,d)$ with $c$ and $d$ different from $a$ and $b$. Then $ntn^{-1}t^{-1}$ lies in $N$, and it is even, so it is $e$. Hence $ntn^{-1} = t$. But $ntn^{-1} = (b\;n(c)\;n(d))$ moves $b$, and $t$ does not. So $N = \lbrace e \rbrace$.
 
-*Everything.* Then $N$ lies between $\operatorname{FAlt}(\mathbb{N})$ and $\operatorname{FSym}(\mathbb{N})$. The first is a half of the second, so $N$ is one of the two.
+*Everything.* Then $N$ lies between $\operatorname{FAlt}(\mathbb{N})$ and $\operatorname{FSym}(\mathbb{N})$. An exchange is odd, and the sign respects products, so $\operatorname{FSym}(\mathbb{N})$ consists of $\operatorname{FAlt}(\mathbb{N})$ and one other coset, the odd ones. If $N$ contains one odd element, it contains this whole coset. So $N$ is one of the two.
 
 :::atom grp.renaming.normal-in-sym | Four normal subgroups
 The normal subgroups of the group of all permutations of $\mathbb{N}$ are exactly
@@ -158,7 +162,7 @@ For the step $s$ in the hotel shows it: no power $s^m$ with $m \ne 0$ is finitar
 And what lies above the finitary permutations? The group $\operatorname{Sym}(\mathbb{N})/\operatorname{FSym}(\mathbb{N})$ describes what one still sees of a permutation if one does not care about finitely many numbers. It is simple, because no normal subgroup lies between. So in this way the infinite group has been [taken apart into three simple pieces](/atom/grp.series.composition-series): one infinite, one with two elements, and one infinite again.
 
 :::recall guess
-The rule must call both actions the same, because the second is a renamed copy of the first. So the single exchange comes out even, and this is where every rule fails.
+If the rule respects products, it must give both actions the same sign, because the second is a renamed copy of the first. So the single exchange comes out even, and this is where every rule fails.
 :::
 
 For sets that are larger than $\mathbb{N}$, such as [the set of the real numbers](/atom/top.trace.interval-uncountable), there are further normal subgroups. The last problem finds one.
@@ -176,9 +180,9 @@ If $\varphi$ is a homomorphism to $\lbrace 1, -1 \rbrace$, then $\varphi(sas^{-1
 ## What to take with you
 
 - To refute every rule of some kind at once, use only what the rule must do in any case. Here it was that it respects products.
-- In an infinite collection a part can look like the whole. Then a quantity that adds up cannot see the difference between them.
-- If a question concerns only finitely many things at a time, answer it in a finite set that is large enough.
-- A thing and its renamed copy: if they are almost equal, the quotient is small and precise. If they are far apart, it is large and has room. Both can be useful.
+- In an infinite collection a part can look like the whole. Then a quantity that is a whole number, adds up, and is equal for things that look alike must give the difference between them the value $0$.
+- To check an equation between products of finitely many *finitary* permutations, or to find their signs, look at them on one finite set that is not empty and contains everything they move. For other permutations this fails: $asa^{-1}s^{-1} = (0\,1)$ has a solution in the hotel and none on a finite set.
+- A thing and its renamed copy: if they are almost equal, the quotient is small and precise. Or let the renaming $g$ exchange infinitely many separate pairs and leave all other points alone. If $\sigma$ carries the points of these pairs to other points, and infinitely many points are neither among them nor among their images, then $g\sigma g^{-1}\sigma^{-1}$ is an exchange with room. Both can be useful.
 - To get everything from one element, first make something simple out of it, then all of the same shape, then their products.
 
 ## Problems

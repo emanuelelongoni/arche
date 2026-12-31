@@ -3,7 +3,7 @@ import test from "node:test";
 import { arc, dot, reach, wild } from "../../components/study/hands/top-loops/ball.ts";
 import { band, rim, rounds } from "../../components/study/hands/top-loops/band.ts";
 import { north, south } from "../../components/study/hands/top-loops/flat.ts";
-import { image, turns, type C } from "../../components/study/hands/top-loops/leash.ts";
+import { MAPS, cis, image, nearest, turns, type C } from "../../components/study/hands/top-loops/leash.ts";
 import { changes, place } from "../../components/study/hands/top-loops/plan.ts";
 import { around, ends, follow, START, STEPS } from "../../components/study/hands/top-loops/roots.ts";
 import { NOTES, VOYAGES, short, sums } from "../../components/study/hands/top-loops/voyages.ts";
@@ -26,6 +26,15 @@ test("short angles give the true turns if the notes are near enough", () => {
 test("the turns of the image change at the roots only", () => {
   assert.deepEqual([0.3, 0.75, 0.8, 0.95, 1.05, 1.15, 1.2, 2].map((r) => turns(image(0, r))), [0, 0, 1, 1, 3, 3, 5, 5]);
   assert.equal(turns(image(0, 1)), null);
+  // Between two of the points the image comes nearer to 0 than at the points.
+  assert.equal(nearest(0, 1.15).toPrecision(2), "0.0075");
+  assert.equal(nearest(0, 0), 1);
+  // two places on this circle are nearly equally close, and the nearest of the points lies at the wrong one
+  assert.ok(nearest(0, 1.083986) < 0.460203);
+  for (let k = 0; k <= 40; k++) for (const m of [0, 1]) {
+    const r = k / 20, by = Math.min(...Array.from({ length: 20000 }, (_, j) => Math.hypot(...MAPS[m].at(cis(j / 20000).map((c) => r * c) as [number, number]))));
+    assert.ok(nearest(m, r) <= by + 1e-12 && nearest(m, r) > by - 1e-3);
+  }
   assert.deepEqual([0.05, 0.95, 1.05, 2].map((r) => turns(image(1, r))), [1, 1, -2, -2]);
   assert.equal(turns(image(1, 1)), null);
 });

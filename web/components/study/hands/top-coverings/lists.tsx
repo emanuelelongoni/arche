@@ -30,7 +30,7 @@ export default function Lists() {
   const home = key(at) === "123";
   return (
     <>
-      <p>Each knot is a list of the three sheets. A loop moves every entry of the list. Go along a (full lines) or b (broken lines).</p>
+      <p>Each knot is a list of the three sheets. The shuffle of a loop is applied to every entry of the list, and some entries may stay as they are. Go along a (full lines) or b (broken lines).</p>
       <div className="rows">
         <Choose names={PAIRS.map((p) => p.name)} at={i} on={(k) => (setI(k), setAt([0, 1, 2]))} label="What the loops do with the sheets" />
       </div>

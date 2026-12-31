@@ -1,19 +1,21 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Waiting
   ask: How does one get the next departures?
-  say: At each station take the greatest of the sums of a departure and a trip.
+  say: At each station take the greatest of the sums of a departure and a trip, if trains leave as soon as the last one has come.
 - part: Another way to calculate
   ask: What takes the place of plus and times?
   say: The maximum and plus. There is no minus for the maximum.
 - part: A round trip as a proof
   ask: What does a round trip prove?
-  say: The time between two departures is at least the mean of its trips.
+  say: If all stations have a departure every $P$ minutes, then $P$ is at least the mean of the trips of this round.
 - part: Building the timetable
   ask: Where does a timetable with the best pace come from?
   say: Subtract $\mu$ from every trip and take the longest ways from a station on the slowest round.
 - part: What remains, and what is lost
-  ask: What do ordinary positive matrices have that timetables lack?
-  say: They always forget the beginning, they keep only one direction, and every entry has an influence.
+  ask: What do ordinary positive matrices have that timetables can lack?
+  say: For beginnings without negative entries, other than $0$, the direction is always forgotten, and only one direction is kept. And if a single entry is
+    raised, the growth always becomes larger.
 - part: A bridge
   ask: How does a sum become a maximum?
-  say: For large $h$ the greatest of the terms $e^{ha}$ decides, and $\frac1h\ln$ brings it back.
+  say: The sum of $n$ terms $e^{ha}$ lies between the greatest term and $n$ times this term. After $\frac1h\ln$ the two bounds differ by $\frac{\ln n}h$, and
+    this tends to $0$ for large $h$.

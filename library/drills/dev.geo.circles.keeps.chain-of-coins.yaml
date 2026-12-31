@@ -46,8 +46,8 @@ piles:
     - $\frac13$
     notes:
     - ''
-    - This is the image of the point $2$. It lies in the image, but not in the middle.
-    - The image of the circle lies inside the unit circle.
+    - This is the image of the point $2$. It lies inside the image circle, but not in the middle.
+    - No point of the image circle is outside the unit circle. It lies in the unit disc and touches the edge at $1$. So its centre is in this disc, too.
     - This is an end of the diameter, the image of $3$.
     answer: 0
     explanation: 'The ends of the diameter are $1$ and $3$, and they go to $1$ and $\frac13$. The middle is $\frac23$. The formula says the same: $\frac{2}{4
@@ -77,7 +77,7 @@ piles:
     form: choice
     question: One sees something in the image of a figure under an inversion. Which claim may one carry back to the figure without a further reason?
     options:
-    - Two of the circles touch.
+    - Two figures, each a circle or a line, have exactly one common point, if one counts $\infty$.
     - Two of the circles are equally large.
     - Three points lie on one line.
     - One circle has its centre on another one.
@@ -87,7 +87,7 @@ piles:
     - They come from three points on a circle or a line, and any three points are that.
     - Centres do not go to centres.
     answer: 0
-    explanation: Touching means to have exactly one common point, and an inversion moves the points one by one. The other three claims speak of lengths,
+    explanation: This is touching, in the plane with $\infty$, and an inversion moves the points one by one. (Two circles that touch in the image may come from two parallel lines, which touch at $\infty$.) The other three claims speak of lengths,
       straightness or centres. In the stack all coins are equally large, and in the chain no two circles of the upper half are. So for these one has to
       calculate.
     lean:
@@ -121,8 +121,8 @@ piles:
   - id: dev.geo.circles.keeps.chain-of-coins/choose-three
     marks: {purpose: choose-the-centre, capability: recognise, about: [geo.circles.eg-two-halves], needs: [], world: three circles that touch, load: 1}
     form: choice
-    question: Three circles touch each other in three different points. One would like to see two parallel lines with a circle between them. Which centre
-      does one take for the inversion?
+    question: Three circles touch each other in three different points. One would like to see two parallel lines with a circle between them. Which choice
+      of the centre works for all such figures?
     options:
     - One of the three points where two of them touch
     - The centre of the largest circle
@@ -130,7 +130,7 @@ piles:
     - The middle of the gap between the three
     notes:
     - ''
-    - No circle goes through it by necessity, so all may stay circles.
+    - This works only if this centre is itself a point where the other two touch, as in the figure of the text. In general no circle goes through it, and all stay circles.
     - Then only one circle becomes a line.
     - No circle goes through this point, so nothing becomes straight.
     answer: 0
@@ -149,8 +149,8 @@ piles:
     answer:
     - 27
     - 102
-    explanation: The radius with the number $n$ is $\frac1{n^2 + 2}$. The square is the square of the height in the stack, and the $2$ comes from the coins
-      and the walls. One needs none of the circles between. With square roots one would have to compute all ten, one after the other.
+    explanation: The radius with the number $n$ is $\frac1{n^2 + 2}$. The $n^2$ is the square of the height in the stack, measured in diameters of a coin, and
+      the $2$ comes from the coins and the walls. One needs none of the circles between. A way that gets each circle from the one before would need all ten steps.
     lean:
       status: open
       scope: To be written.

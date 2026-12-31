@@ -4,12 +4,14 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import other from "../../data/names.json";
+import { books } from "../books";
 import { shelves } from "../chapters";
 import { developments } from "../developments";
 import { formOf, wordsOf, type Form } from "../form";
 import { gathered, inquiries, plan } from "../inquiries";
 import { texText } from "../render";
 import { atomHead, atomTexts, incoming, PACK, ROOT } from "../repo";
+import { listed } from "../subjectKeys";
 import { familyTitle, subjects } from "../subjects";
 import { formulasIn, pieces, shortNames, signs, withoutFormulas } from "./formula";
 import { fold, words } from "./words";
@@ -103,7 +105,8 @@ const prose = ({ items, notes }: Form) =>
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 
 function* entries(): Generator<Entry> {
-  const place = new Map(subjects().flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
+  const visible = subjects().filter((s) => listed(s.key));
+  const place = new Map(visible.flatMap((s) => s.families.map((f) => [f.name, `${f.title} · ${s.title}`] as const)));
   /** What readings and pages call an atom. */
   const told = new Map<string, Set<string>>();
   const tell = (id: string, name: string) => told.set(id, (told.get(id) ?? new Set()).add(name));
@@ -117,7 +120,7 @@ function* entries(): Generator<Entry> {
   }
   for (const [id, a] of heads) {
     // The solution of a problem is not for somebody who looks for the problem.
-    if (a.kind === "solution") continue;
+    if (a.kind === "solution" || !listed(id.split(".")[0])) continue;
     const x = incoming(id);
     const own = titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
     const titled = own !== null;
@@ -151,8 +154,15 @@ function* entries(): Generator<Entry> {
       const questions = q.members.map((m) => m.question).join(" ");
       const e = plain(`/inquiry/${q.name}`, `inquiry:${q.name}`, "inquiry", q.title, t.title, q.question === q.title ? q.answer : q.question, q.chapters.length ? 20 : q.designed ? 14 : 3);
       yield { ...e, texts: [...e.texts, [1, `${q.answer} ${q.chapters.map((c) => `${c.title}. ${c.ask}`).join(" ")} ${questions}`]] };
+      for (const [i, chapter] of q.chapters.entries()) {
+        yield plain(`/inquiry/${q.name}/${i + 1}`, `inquiry:${q.name}/${i + 1}`, "chapter", chapter.title, q.title, chapter.ask);
+      }
     }
-  for (const s of subjects()) {
+  for (const book of books()) {
+    const e = plain(book.href, `${book.kind}:${book.name}`, book.kind, book.title, book.where, book.question, 22, [book.name]);
+    yield { ...e, texts: [...e.texts, [1, book.sections.map((s) => `${s.title} ${s.question}`).join(" ")]] };
+  }
+  for (const s of visible) {
     yield plain(`/library#${s.key}`, `subject:${s.key}`, "subject", s.title, "", s.families.slice(0, 5).map((f) => f.title).join(", ") + (s.families.length > 5 ? " …" : ""), 60);
     for (const f of s.families) yield plain(`/family/${f.name}`, `family:${f.name}`, "family", f.title, s.title, "", 8, [f.name.replaceAll("-", " ")]);
   }
@@ -238,7 +248,7 @@ export function make(): Index {
 /** Says of which library the index was made: every file with its size and its last change. */
 function stamp(): string {
   const h = createHash("sha256");
-  for (const at of ["library/atoms", "library/developments", "library/inquiries", "docs/proposals/levels", "web/data", "web/lib"]) {
+  for (const at of ["library/atoms", "library/developments", "library/inquiries", "library/treatises", "library/subjects", "library/arcs", "library/atlas", "docs/proposals/levels", "web/data", "web/lib"]) {
     const folder = path.join(/*turbopackIgnore: true*/ ROOT, at);
     if (!existsSync(/*turbopackIgnore: true*/ folder)) continue;
     for (const f of readdirSync(/*turbopackIgnore: true*/ folder, { recursive: true, withFileTypes: true }))

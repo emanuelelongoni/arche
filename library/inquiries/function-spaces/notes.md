@@ -24,7 +24,7 @@ The exact number $2^{n-1}$ was worked out for this text without a source at hand
 
 ## On trust
 
-Reported without proof, and no argument leans on it: the theorem of Bringmann, the best walks for the strip and for the triangle, the law about each bounded time, the full theorem of Ascoli and Arzelà, and the space in which nobody can obey (these three are proved in the library), "Still open".
+Reported without proof, and no argument leans on it: the theorem of Bringmann, the best walks for the strip and for the triangle, the law about each bounded time, the full theorem of Ascoli and Arzelà, and the space in which nobody who starts at $0$ can obey (these three are proved in the library, the last one for a law without a bound; the text bounds its coordinates), "Still open".
 
 ## Theorems
 
@@ -35,7 +35,7 @@ Reported without proof, and no argument leans on it: the theorem of Bringmann, t
 | At most one right meaning | `top.mapping.one-topology` |
 | During each bounded time | `top.mapping.wishes`, `top.mapping.uniform-on-compacts` |
 | No right meaning for times that are fractions | `top.mapping.locally-compact` |
-| Nobody can obey in a space with infinitely many directions | `top.mapping.false-everywhere` |
+| Nobody who starts at $0$ can obey in a space with infinitely many directions | `top.mapping.false-everywhere`, whose law is not bounded; the bound $2$ for each coordinate was added here |
 
 For the others no atom was found by a search through names and words.
 

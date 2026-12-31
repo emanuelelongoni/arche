@@ -1,7 +1,7 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: One inequality for all years
   ask: Why does one inequality hold for all years?
-  say: A matrix without negative entries keeps inequalities. From $Ax \le qx$ follows $A^kx \le q^kx$.
+  say: A matrix without negative entries keeps inequalities, and so does a factor $q \ge 0$. So from $Ax \le qx$ follows $A^kx \le q^kx$.
 - part: Every guess is a proof
   ask: What does a positive column say about the growth?
   say: The least and the greatest ratio of $Ax$ to $x$ enclose $\rho$.
@@ -10,7 +10,8 @@
   say: What a unit of each coordinate is worth for the future. The value $ux$ is multiplied by exactly $\rho$ in each step.
 - part: What the size remembers
   ask: What is left of the beginning after a long time?
-  say: One number, $ux$. The rest is $\rho^k$ and the shares $v$.
+  say: If the matrix is primitive and $uv = 1$, then $\rho^{-k}A^kx$ tends to $(ux)\,v$. So one number is left, $ux$. The rest is $\rho^k$ and the proportions of $v$.
 - part: If one entry grows
   ask: Why does the growth become strictly larger?
-  say: The old $v$ has ratios of at least $\rho$ in the new matrix, and they are not all equal.
+  say: For the old $v$ all ratios in the new matrix are at least the old $\rho$, and at least one is larger. The new growth is an average of them with positive
+    weights, so it is larger than the old $\rho$.

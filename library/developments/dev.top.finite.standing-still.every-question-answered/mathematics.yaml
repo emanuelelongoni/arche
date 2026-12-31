@@ -10,8 +10,9 @@
     status: open
 - id: m2
   place: '"The largest and the smallest"'
-  claim: The numbers with one new point behind each remainder class modulo m form a compact Hausdorff space R_m in which N
-    is dense and discrete. There is a continuous map from R_m to R_k that fixes N iff k divides m.
+  claim: For m >= 1 let R_m be the disjoint union of the one-point compactifications of the m remainder classes of the discrete
+    space N modulo m. This is a compact Hausdorff space in which N is dense and discrete. There is a continuous map from R_m
+    to R_k that fixes N iff k divides m.
   lean:
     scope: To be written.
     status: open
@@ -24,9 +25,15 @@
     status: open
 - id: m4
   place: '"New points for one sequence"'
-  claim: The least number of new points of a compact Hausdorff space around the discrete dense N to which a bounded sequence
-    extends is the number of its accumulation values if this is finite. For the sequence sin n there are at least as many
-    new points as numbers in [-1,1].
+  claim: 'The least number of new points of a compact Hausdorff space around the discrete dense N to which a bounded sequence
+    extends is the number of its accumulation values if this is finite. Proof: the closure of the points (1/n, a_n) in the
+    plane has the new points (0, v), one for each accumulation value v. Conversely each accumulation value is the value at
+    some new point, by compactness. The same holds for finitely many bounded sequences and their joint accumulation values.
+    For the sequence sin n there are at least as many new points as numbers in [-1,1], because every number in [-1,1] is an
+    accumulation value. Proof of this: divide the circle into M equal arcs. Two of the angles 0, 1, ..., M lie in the same
+    arc, so their difference q >= 1 is a rotation by an angle of absolute value less than 2 pi / M, and not 0 since pi is
+    irrational. For every N the angles N, N + q, N + 2q, ... up to one full turn come within 2 pi / M of every angle. Let
+    M grow, and take sines.'
   lean:
     scope: To be written.
     status: open

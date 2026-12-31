@@ -4,8 +4,8 @@ piles:
   title: What the count can be
   show: 2
   place: before "Known one, there is another"
-  note: '*A multiple, not a number.* The theorem does not say how many solutions there are. It forbids most numbers, and $0$
-    is not among the forbidden ones.'
+  note: '*A multiple, not a number.* The theorem does not say how many solutions there are. It rules out every number that is not a multiple of $p$, and $0$
+    is a multiple of $p$.'
   items:
   - id: dev.nt.remainders.warning.never-fifty/possible-counts
     marks:
@@ -74,8 +74,8 @@ piles:
   title: One more unknown
   show: 2
   place: after "and four for degree three"
-  note: '*Add the degrees first.* Then compare with the number of unknowns, and look whether zero is a solution. All three
-    things are needed.'
+  note: '*Add the degrees first.* Then compare with the number of unknowns. This is enough for the count. To get a second
+    solution from it, look whether zero is a first one.'
   items:
   - id: dev.nt.remainders.warning.never-fifty/how-many-unknowns
     marks:
@@ -117,7 +117,8 @@ piles:
       belief: An equation in many unknowns has solutions other than zero because there are many points.
     form: choice
     many: true
-    question: For which of these does the theorem give a solution other than zero modulo every prime $p$?
+    question: The theorem on a zero other than the obvious one has two conditions, on the degrees and on the constant terms.
+      Which of these satisfy both as they are written, for every prime $p$?
     options:
     - $xy + z^2 = 0$
     - $x^2 + y^2 = 0$
@@ -135,8 +136,8 @@ piles:
     - 2
     - 3
     explanation: In the first, third and fourth the degrees add up to $2 < 3$, $3 < 4$ and $2 + 1 < 4$. In $x^2 + y^2$ there
-      are only two unknowns, and modulo $3$ zero is the only solution. For $x^2 + y^2 + z^2 = 3$ zero is no solution unless
-      $p = 3$, so the theorem gives nothing for the other primes.
+      are only two unknowns, and modulo $3$ zero is the only solution. In $x^2 + y^2 + z^2 = 3$ there is a constant term unless
+      $p = 3$. (It has the solution $(1, 1, 1)$, so there the theorem on the count gives others.)
     lean:
       scope: To be written.
       status: open
@@ -169,8 +170,8 @@ piles:
   title: Only the origin
   show: 2
   place: before "What about the bundles of seven"
-  note: '*Look for a norm behind the form.* These forms come from a larger field. If the number that one adds is
-    there already, the field is not larger, and the form has other zeros.'
+  note: '*Look for a norm behind the form.* The cubic form comes from a larger field. So does $x^2 + cy^2$ if $-c$ is not a
+    square modulo $7$. If $-c = s^2$, no larger field is needed for the root $s$, and $(s, 1)$ is another zero.'
   items:
   - id: dev.nt.remainders.warning.never-fifty/values-of-the-form
     marks:
@@ -211,7 +212,7 @@ piles:
       belief: $x^2 + cy^2$ has only the zero $(0, 0)$ because sums of squares are not negative.
     form: choice
     many: true
-    question: For which $c$ has $x^2 + cy^2$ modulo $7$ no zero except $(0, 0)$?
+    question: For which of these $c$ has $x^2 + cy^2$ modulo $7$ no zero except $(0, 0)$?
     options:
     - $c = 1$
     - $c = 2$
@@ -228,8 +229,7 @@ piles:
     - 0
     - 1
     explanation: If $y \ne 0$, a zero gives $\left( \frac xy \right)^2 = -c$. So there is another zero exactly if $-c$ is
-      a square. The squares other than $0$ are $1, 2, 4$. For $c = 1, 2$ we have $-c \equiv 6, 5$, no squares. For $c = 3,
-      5, 6$ we have $-c \equiv 4, 2, 1$.
+      a square. The squares other than $0$ are $1, 2, 4$. For $c = 1, 2$ we have $-c \equiv 6, 5$, no squares. For $c = 3, 5, 6$ we have $-c \equiv 4, 2, 1$. (The class $c = 4$, which is not in the list, belongs to the first two, for $-4 \equiv 3$.)
     lean:
       scope: To be written.
       status: open

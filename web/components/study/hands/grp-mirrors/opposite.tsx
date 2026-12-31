@@ -8,13 +8,18 @@ import { Sphere, Mark, beside, outline } from "./sphere";
 const SOLIDS: { name: string; g: Group }[] = [{ name: "Mirrors of the cube", g: CUBE }, { name: "Mirrors of the tetrahedron", g: TETRA }];
 const ORDERS = ["123", "132", "213", "321"];
 const minus = (x: V): V => [-x[0], -x[1], -x[2]];
-/** A corner of some room from which the first room and the opposite one are seen in the same size. */
+/** The corner of a room whose direction is closest to a right angle with the middle of the first room. */
 const side = (g: Group): V => rooms(g).flatMap((r) => g.corners.map((c) => act(g, r.word, c))).reduce((b, c) => {
   const far = (x: V) => Math.abs(x[0] * g.middle[0] + x[1] * g.middle[1] + x[2] * g.middle[2]);
   return far(c) < far(b) - 1e-9 ? c : b;
 });
 const LONGEST = SOLIDS.map(({ g }) => rooms(g).at(-1)!.word);
 const SIDES = SOLIDS.map(({ g }) => side(g));
+/** A corner that the product carries to the opposite point. Seen from there, no room of the walk lies behind the drawing. */
+const AXES = SOLIDS.map(({ g }) => ORDERS.map((c) => rooms(g).flatMap((r) => g.corners.map((v) => act(g, r.word, v))).find((v) => {
+  const w = act(g, c, v);
+  return Math.hypot(w[0] + v[0], w[1] + v[1], w[2] + v[2]) < 1e-6;
+})!));
 
 /** The first room, the opposite one, and two ways to carry the first to the second. Below, the product of the three walls. */
 export default function Opposite() {
@@ -31,7 +36,7 @@ export default function Opposite() {
       <Choose names={SOLIDS.map((s) => s.name)} at={n} on={(i) => (go(i), turn(0))} label="Which mirrors" />
       <Choose names={["The product of mirrors", <>The map <i>x</i> ↦ −<i>x</i></>, "The product of all three walls"]} at={how} on={(i) => (by(i), turn(0))} label="What to see" />
       <div className="duo">
-        <Sphere g={g} centre={SIDES[n]} radius={2.7} label="The rooms on the sphere, the first room and the opposite one">
+        <Sphere g={g} centre={how === 2 ? AXES[n][c] : SIDES[n]} radius={2.7} label={how < 2 ? "The rooms on the sphere, the first room and the opposite one" : "The rooms on the sphere, the first room and its images under the powers of the product of the three walls, as far as you have gone"}>
           {(at) => {
             const put = (x: V, t: string, key: string) => <Mark key={key} at={at} x={x} size={0.11} most={0.34}>{t}</Mark>;
             return (

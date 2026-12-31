@@ -32,7 +32,7 @@ They do cancel. But one does not see why. The three corners depend on each other
 :::pause
 How many tangents fix a conic? [Exchange points and lines](/read/dev.geo.conics.ruler.sixth-point) in what you know about [five points](/read/dev.geo.conics.five.moved-nail).
 +++
-Five. If no four of five lines pass through one point, then the coefficients of the lines, taken as points of the plane of lines, lie on exactly one conic there. So at most one conic touches all five. (A conic here is given by an invertible symmetric matrix. Then its tangents form such a conic, too.)
+Five. Take five different lines, no four through one point. Their coefficients are five points of the plane of lines, no four on one line. So up to a factor just one equation of degree two holds for all five. This equation may belong to a pair of lines. But if a conic is given by an invertible symmetric matrix, its tangents satisfy such an equation, too, and the conic can be found from it. So *at most* one such conic touches all five lines.
 :::
 
 *Five lines touch the inner ellipse. If the six sides touch any common conic at all, this conic must be the inner ellipse, and we are done.* So we may forget the inner ellipse and look only at two triangles on one conic.
@@ -45,7 +45,7 @@ Let $A, B, C, A', B', C'$ be six different points on a real conic that is no pai
 
 There is no hypothesis on the two triangles. Take any six points on a circle. *That their six sides have a common conic is a surprise in itself.*
 
-We know a test for six points on a conic, the converse of Pascal's theorem. For six lines it reads: go around the hexagon that they form, and join opposite corners. If the three lines pass through one point, the six lines touch a conic. The order of the lines is ours to choose.
+We know a test for six points on a conic, the converse of Pascal's theorem. For six lines it reads: go around the hexagon that they form, and join opposite corners. If no three of the six lines pass through one point, and the three joining lines do, then the six lines touch a conic. The order of the lines is ours to choose.
 
 :::pause
 Take the six sides in the order $AB$, $BC$, $C'A'$, $B'C'$, $A'B'$, $CA$. The corners of this hexagon are the common points of neighbouring lines. Which three lines join opposite corners?
@@ -72,7 +72,7 @@ $B, C, A, C', A', B'$. The sides are $BC$, $CA$, $AC'$, $C'A'$, $A'B'$, $B'B$. O
 
 So Pascal's theorem for the six corners says that $U$, $V$, $W$ are on one line. And the test for the six sides needs just this. *One theorem for points and one for lines, and between them the same three points.*
 
-Two things have to be checked. No three of the six sides pass through one point, because each line contains only two of the six corners. And the conic of the test is no pair of lines, for otherwise three of the six sides would pass through one point.
+Two things have to be checked. No three of the six sides pass through one point. For two of any three sides belong to the same triangle, and they meet in one of its corners. The third side already contains two other corners, and no line contains three points of the conic. And the conic of the test is no pair of lines, for otherwise three of the six sides would pass through one point.
 
 ## All triangles close
 
@@ -120,7 +120,9 @@ Let a circle with the radius $r > 0$ lie inside a circle with the radius $R$, an
 :::pause
 What does Euler's formula say about the largest coin that fits into a triangle whose corners lie on a given circle?
 +++
-$d^2 \ge 0$ gives $R \ge 2r$. So the coin has at most half the radius of the circle, and it has exactly half of it if the centres fall together. Then the triangle has equal sides.
+First, no coin in the triangle is larger than the inscribed circle. Join the centre of a coin with the radius $t$ to the three corners. This gives three triangles over the sides, each with a height of at least $t$. So the area is at least $\frac{pt}2$, where $p$ is the perimeter. For the inscribed circle the area is exactly $\frac{pr}2$. So $t \le r$.
+
+Now $d^2 \ge 0$ gives $R \ge 2r$. So a coin has at most half the radius of the circle. It has exactly half of it only if it is the inscribed circle and the centres fall together. Then the three sides are chords at the same distance from the centre of the large circle. So they are equally long.
 :::
 
 :::write whole-proof proof | All or none, from memory
@@ -134,7 +136,7 @@ First show that the six corners are different.
 :::
 
 :::recall guess
-One need not follow the third side. Six side lines of two triangles in one conic always touch a second one, and five tangents fix a conic. So the second triangle has no choice. This was your guess about the plan:
+One need not follow the third side. If two triangles have six different corners on a conic that is no pair of lines, their six side lines touch a second one, and five tangents fix such a conic. So the second triangle has no choice. This was your guess about the plan:
 :::
 
 ## What to take with you
@@ -143,7 +145,7 @@ One need not follow the third side. Six side lines of two triangles in one conic
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To compare all cases with one, do not move from one to the other. Put both into one picture and look for one object that belongs to both.
-- Five conditions fix a conic. So it is enough to find *some* conic with six properties, if five of them hold for the given one.
+- Two conics that are no pairs of lines and have five common tangents are equal. So it is enough to find *some* conic that touches all six sides, if five of them already touch the given one.
 - In Pascal's theorem the order of the points is free. Choose it so that it speaks of the points that you need.
 - If one case decides all, look at the most symmetric one.
 :::

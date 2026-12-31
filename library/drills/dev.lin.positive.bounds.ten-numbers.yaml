@@ -26,7 +26,8 @@ piles:
     - 5
     - 4.4
     explanation: For the first guess the ratios are the sums of the rows, $4$, $5$ and $3$. The second guess is the result of this step. It is sent to $(16,
-      22, 12)$, with the ratios $4$, $4.4$ and $4$. So the growth lies between $4$ and $4.4$. The true value is about $4.21$. If you took $22$ as the bound,
+      22, 12)$, with the ratios $4$, $4.4$ and $4$. So the growth lies between $4$ and $4.4$. The guess $(135, 196, 103)$ goes to $(569, 826, 434)$
+      and shows that the true value lies between $4.213$ and $4.215$. If you took $22$ as the bound,
       you have forgotten to divide by the guess.
     lean: &id001
       status: open
@@ -52,10 +53,10 @@ piles:
     - ''
     - For this one needs $Ax \le 1.03\,x$.
     - Every positive beginning is at least a small multiple of $x$, and $A$ keeps inequalities.
-    - A guess gives a bound even if it is bad. A better guess gives a better bound.
+    - Every positive guess gives a bound. If one tries $Ax$ next, the lower bound does not get worse, because $A(Ax) \ge 1.03\,Ax$.
     answer: 0
-    explanation: From $Ax \ge 1.03\,x$ follows $A^kx \ge 1.03^kx$. For other accounts $z$ there is a number $\varepsilon > 0$ with $z \ge \varepsilon x$,
-      so $A^kz \ge \varepsilon\,1.03^kx$. The factor $\varepsilon$ is paid once and not every year. So the certificate holds for all beginnings.
+    explanation: From $Ax \ge 1.03\,x$ follows $A^kx \ge 1.03^kx$. For other accounts $z$, not all empty, every entry of $Az$ is
+      positive, because the table is. So there is a number $\varepsilon > 0$ with $Az \ge \varepsilon x$, and $A^{k+1}z \ge \varepsilon\,1.03^kx$. The factor $\varepsilon$ is paid once and not every year. So the certificate holds for every beginning in which not all accounts are empty.
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/guess-largest
     marks:
@@ -98,7 +99,7 @@ piles:
     - 20
     explanation: We need $uA = 2u$ with $u = (1, w)$. The first column gives $1 + \frac w2 = 2$, so $w = 2$. The second column gives $4 = 2w$, the same.
       So the value is $10 + 2 \cdot 5 = 20$. An old animal is worth more, although it dies soon, because it has four young ones next year. If you got $\frac14$,
-      you have calculated the shares $v$ in place of the values $u$.
+      you have found the number of old animals for each young one in the long run. This comes from the column $v = (4, 1)$ and not from the row $u$.
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/worth-two-roles
     marks:
@@ -110,8 +111,9 @@ piles:
       world: a column and a row
       load: 2
     form: choice
-    question: In the long run a population has the shares $v$, and $u$ is the positive row with $uA = \rho u$. A shelter can take in ten more animals of
-      one age, once. Which age should it choose, so that there are as many animals as possible in the far future?
+    question: The matrix $A$ of a population is primitive, $v$ is its positive column and $u$ its positive row, $uA = \rho u$ and $uv = 1$. A shelter can
+      take in ten more animals of one age, once. After division by $\rho^k$ the number of all animals has a limit. Which age makes this limit as large as
+      possible?
     options:
     - The age with the greatest $u_i$
     - The age with the greatest $v_i$
@@ -119,11 +121,11 @@ piles:
     - The age with the greatest product $u_iv_i$
     notes:
     - ''
-    - This is the age that is most frequent in the end, and not the one that contributes most.
-    - The shares forget it, but not the size.
+    - This is the age that is most frequent in the end. It need not be the one that contributes most.
+    - The proportions forget it, but not the size.
     - Such products occur when an entry of the matrix is changed, and not when animals are added once.
     answer: 0
-    explanation: In the end the population is $\rho^k(ux)v$. The ten animals change $x$, and they raise $ux$ by $10u_i$. The shares $v$ are the same in
+    explanation: The population divided by $\rho^k$ tends to $(ux)v$, and the number of all animals to $(ux)$ times the sum of the $v_j$. The ten animals change $x$, and they raise $ux$ by $10u_i$. The proportions, those of $v$, are the same in
       any case. So the row answers "what is it worth?" and the column answers "what will it look like?".
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/worth-split
@@ -151,7 +153,7 @@ piles:
 - name: raise
   title: If an entry grows
   show: 2
-  note: '*In a connected system no improvement is lost.*'
+  note: '*If every place can be reached from every other along the arrows, no improvement is lost.*'
   items:
   - id: dev.lin.positive.bounds.ten-numbers/raise-strict
     marks:
@@ -166,8 +168,8 @@ piles:
     question: In an irreducible matrix without negative entries the entry in one place is raised from $0$ to $0.001$. Does the growth number surely become
       larger?
     answer: true
-    explanation: 'The old positive direction $v$ is a guess for the new matrix. All ratios are at least $\rho$, and one is larger. So they are not all equal,
-      and the new growth is strictly larger. In a system in two parts it can be otherwise: if the slower part is improved a little, the growth of the whole
+    explanation: 'The old positive direction $v$ is a guess for the new matrix. All ratios are at least $\rho$, and one is larger. The new growth
+      is an average of them with positive weights, so it is strictly larger. In a system in two parts it can be otherwise: if the slower part is improved a little, the growth of the whole
       stays the same.'
     lean: *id001
   - id: dev.lin.positive.bounds.ten-numbers/raise-two-parts
@@ -219,5 +221,5 @@ piles:
     - 5
     explanation: One row now has the sum $5$ and the others $4$. For the exact value let the entry stand in the first row. The kept direction is $(s, t,
       t, t)$ with $s + 4t = \rho s$ and $s + 3t = \rho t$. So $(\rho - 1)(\rho - 3) = 4$ and $\rho = 2 + \sqrt5 \approx 4.24$. On the diagonal the same
-      raise gives a little more, about $4.30$, because there the entry feeds itself.
+      raise gives a little more. There $2s + 3t = \rho s$, so $(\rho - 2)(\rho - 3) = 3$ and $\rho = \frac{5 + \sqrt{13}}2 \approx 4.30$. On the diagonal the entry feeds itself.
     lean: *id001

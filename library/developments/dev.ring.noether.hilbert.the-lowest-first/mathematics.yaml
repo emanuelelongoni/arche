@@ -9,16 +9,17 @@
 - id: m2
   place: The leading coefficients
   claim: The ideal of the integer polynomials whose coefficients of $1$ and $X$ are even is $(2, X^2)$, and it is not generated
-    by $X^2$. Its leading coefficients are the even numbers in degrees $0$ and $1$ and all integers in each degree from $2$
-    on.
+    by $X^2$. Its leading coefficients of degree $d$ form together with $0$ the even numbers for $d = 0, 1$ and all integers for $d
+    \ge 2$.
   lean:
     scope: To be written.
     status: open
 - id: m3
   place: The tool
   claim: 'For finitely many polynomials in $\mathbb{Z}[X]$ that are not all $0$, let $l_k \ge 0$ generate the leading coefficients
-    in degree $k$ of the ideal, with $0$. A strong Gröbner basis over $\mathbb{Z}$ gives them: $l_k$ is the greatest common
-    divisor of the leading coefficients of its members of degree at most $k$.'
+    in degree $k$ of the ideal, with $0$. Let all given polynomials have degree at most $3$, and let $W$ be the smallest subgroup of the polynomials of degree at
+    most $3$ that contains them and contains $Xw$ for each $w$ in $W$ of degree less than $3$. Then $W$ consists of all members
+    of the ideal of degree at most $3$, and $l_k = l_3$ for $k \ge 3$. For $0 \le k \le 3$ the member of degree $k$ in a triangular basis of $W$ has the leading coefficient $l_k$ up to the sign, and $l_k = 0$ if there is no such member.'
   lean:
     scope: To be written.
     status: open
@@ -34,3 +35,8 @@
   lean:
     scope: To be written.
     status: open
+- id: m6
+  place: The notes "when" and "many-needed"
+  claim: Let $m \ge 1$ and $f_i = \prod_{1 \le j \le m,\, j \ne i} (x - j)$ for $1 \le i \le m$. The equations $f_1 = 0, \dots,
+    f_m = 0$ have no common integer solution, and any $m - 1$ of them have one. In $\mathbb{Z}[t]/(t^2)$ the class of $t$ is
+    not $0$, and its hundredth power is $0$.

@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
+import { listed } from "../lib/subjectKeys.ts";
 import { readPlan } from "../lib/plan.ts";
 
 const web = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -87,7 +88,11 @@ await Promise.all(
       // Treatises, subjects, arcs and turns of the atlas carry no notice of their own (the owner, 27 December 2026).
       // The data of a view is no page.
       if (!/^\/(treatise|subject|arc|atlas|views\/data)\//.test(url) && !/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
-      if (url === "/library") for (const f of families) if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
+      if (url === "/library") for (const f of families) {
+        const { id } = JSON.parse(readFileSync(path.join(root, "library/clusters", f.slice("/family/".length) + ".json"), "utf8"));
+        const show = listed(id.split(".")[0]);
+        if (seen.includes(`href="${f}"`) !== show) bad.push(`${url}: ${f} ${show ? "is not there" : "should not be listed"}`);
+      }
       if (taught.includes(url) && !(seen.includes('class="pile"') && seen.includes('class="kin"'))) bad.push(`${url}: does not show its drills and neighbours`);
       if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);
       if (gathered.includes(url)) {

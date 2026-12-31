@@ -31,7 +31,7 @@
     scope: To be written.
 - id: sandwich
   place: 'Try sandwich and try spiral'
-  claim: 'A curve in the open disc of radius $R$ that moves by its curvature exists as a smooth curve at most for the time $R^2/2$. If its inside contains a closed disc of radius $r$, its area is positive at least up to the time $r^2/2$, as long as it exists.'
+  claim: 'A smooth closed curve without crossings in the open disc of radius $R$ that moves by its curvature exists as a smooth curve at most for the time $R^2/2$. If its inside contains a closed disc of radius $r$, its area is positive at least up to the time $r^2/2$, as long as it exists.'
   lean:
     status: open
     scope: To be written.
@@ -61,7 +61,7 @@
     scope: To be written.
 - id: rings
   place: 'Try ring_count and try two_hits'
-  claim: 'The number of common points of a closed curve of length $L$ with the circle of radius $r$ around $c$ has the integral $4rL$ over all $c$. If the curve bounds a convex set $K$ of area $A$ and $r$ lies between the radius of a largest disc in $K$ and that of the smallest disc around $K$, then $rL \ge A + \pi r^2$.'
+  claim: 'The number of common points of a smooth closed curve without crossings of length $L$, run through once, with the circle of radius $r$ around $c$ has the integral $4rL$ over all $c$. If the curve bounds a convex set $K$ of area $A$ and $r$ lies between the radius of a largest disc in $K$ and that of the smallest disc around $K$, then $rL \ge A + \pi r^2$.'
   lean:
     status: open
     scope: To be written.
@@ -73,7 +73,7 @@
     scope: To be written.
 - id: ratio
   place: 'Try ratio and the law "Rounder and rounder"'
-  claim: 'Along the motion by curvature $(L^2/A)'' = -\frac{2L}A(\int\kappa^2\,ds - \pi L/A)$. For convex curves that are symmetric about a point $L^2/A$ does not grow.'
+  claim: 'For a smooth closed plane curve without crossings that moves by its curvature, with the enclosed area $A$, $(L^2/A)'' = -\frac{2L}A(\int\kappa^2\,ds - \pi L/A)$. For convex curves that are symmetric about a point $L^2/A$ does not grow.'
   lean:
     status: open
     scope: To be written.
@@ -91,19 +91,25 @@
     scope: To be written.
 - id: average
   place: 'Try average and try foam_rest'
-  claim: 'In a finite net on a torus with three walls at each corner and with cells that are discs the average number of walls of a cell is $6$. If such a net rests under the motion by curvature with angles of $120^\circ$, all walls are straight and all cells have six walls. The cells need not have the same area.'
+  claim: 'In a finite net on a torus with three walls at each corner and with cells that are discs the average number of walls of a cell is $6$. If the torus is flat, a rectangle whose opposite sides are glued together, and such a net on it rests under the motion by curvature with angles of $120^\circ$, all walls are straight and all cells have six walls. The cells need not have the same area.'
   lean:
     status: open
     scope: To be written.
 - id: eight
   place: 'Try eight, and the text under the piece that follows it'
-  claim: 'In a smooth figure eight that moves by its curvature, with the inner angle $\varphi$ of the loops at the crossing, both loops lose the area $\pi + \varphi$ in each unit of time. So the difference of the areas is constant, and a motion that is smooth with one crossing ends before the time $A_2/\pi$, where $A_2$ is the smaller area. If instead the small loop lies inside the large one, with the inner angle $\varphi$ at the crossing, the inner loop loses $\pi + \varphi$ and the outer one $3\pi - \varphi$ in each unit of time.'
+  claim: 'In a smooth figure eight that moves by its curvature, with the inner angle $\varphi(t)$ of the loops at the crossing at the time $t$, both loops lose area at this moment with the speed $\pi + \varphi(t)$. So the difference of the areas is constant, and a motion that is smooth with one crossing ends before the time $A_2/\pi$, where $A_2$ is the smaller area. If instead the small loop lies inside the large one, with the inner angle $\varphi(t)$ at the crossing, the speeds of the loss are $\pi + \varphi(t)$ for the inner loop and $3\pi - \varphi(t)$ for the outer one.'
   lean:
     status: open
     scope: To be written.
 - id: globe
   place: 'Try globe'
   claim: 'On the unit sphere the area $A$ on the left of a closed curve without crossings that moves by its geodesic curvature satisfies $A'' = A - 2\pi$.'
+  lean:
+    status: open
+    scope: To be written.
+- id: wires
+  place: 'The text "In space"'
+  claim: 'The unit circles in the planes $z = 0$ and $y = 0$ with the centres $(0, 0, 0)$ and $(1, 0, 0)$ have no common point. If both move by their curvature, they meet at the time $3/8$ in $(1/2, 0, 0)$.'
   lean:
     status: open
     scope: To be written.
@@ -115,7 +121,7 @@
     scope: To be written.
 - id: fire
   place: 'Try fire'
-  claim: 'If a closed curve without crossings moves inwards with the speed $1$, $L^2 - 4\pi A$ is constant as long as the curve is smooth and has no crossings.'
+  claim: 'If one closed curve without crossings, with the land as its inside, moves inwards with the speed $1$, $L^2 - 4\pi A$ is constant as long as the curve is smooth and has no crossings.'
   lean:
     status: open
     scope: To be written.

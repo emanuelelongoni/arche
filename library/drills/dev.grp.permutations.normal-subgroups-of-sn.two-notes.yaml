@@ -41,7 +41,7 @@ piles:
   title: All homomorphisms
   show: 2
   place: after the theorem on homomorphisms from the symmetric group
-  note: '*First ask whether there is room.* If the other group is too small, or contains no copy, only the elements $t$ with $t^2 = e$ are left. Do not forget $t = e$.'
+  note: '*First ask whether there is room.* Let $n \ge 5$. If the other group contains no copy of $S_n$, the homomorphisms from $S_n$ to it belong to its elements $t$ with $t^2 = e$, one to each. Do not forget $t = e$.'
   items:
   - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/count-homomorphisms
     marks: {purpose: count-homomorphisms, capability: apply, about: [grp.permutations.homomorphic-images-of-sn], needs: [], world: S6, load: 2,
@@ -64,18 +64,18 @@ piles:
     marks: {purpose: one-value-decides, capability: apply, about: [grp.permutations.homomorphic-images-of-sn], needs: [], world: S7, load: 2,
       belief: 'From one value of a homomorphism one learns only the values at the powers.'}
     form: choice
-    question: 'A homomorphism $f$ from $S_7$ to a group $G$ sends the cycle $(1\,2\,3\,4\,5\,6\,7)$ to $e$. What can $f((1\,2\,3\,4))$ be?'
+    question: 'A homomorphism $f$ from $S_7$ to a group $G$ sends the cycle $(1\,2\,3\,4\,5\,6\,7)$ to $e$. Which description gives exactly the possible values of $f((1\,2\,3\,4))$, whatever the group $G$ is?'
     options:
     - only $e$
-    - any $t$ in $G$ with $t^2 = e$, and nothing else
-    - any $t$ in $G$ with $t^4 = e$
-    - nothing can be said
+    - all $t$ in $G$ with $t^2 = e$
+    - all $t$ in $G$ with $t^4 = e$
+    - all elements of $G$
     answer: 1
     notes:
     - The sign, for example, sends the first cycle to $1$ and the second to $-1$.
     - ''
-    - It is true that $t^4 = e$, but more is known.
-    - The cycle of length seven is even and not $e$.
+    - Every value $t$ has $t^4 = e$, but not every such $t$ occurs. In a cyclic group of order $4$ a generator does not, because the kernel contains $A_7$.
+    - The cycle of length seven is even and not $e$, so for each $f$ all even permutations go to $e$. The square of $(1\,2\,3\,4)$ is even, so $t^2 = e$. In a group with three elements only $t = e$ has this property.
     explanation: 'The kernel contains an even permutation other than $e$, so it contains $A_7$. Then all odd permutations have the same value $t$, and $t^2 = e$. Every such $t$ occurs. The cycle $(1\,2\,3\,4)$ is odd.'
     lean: {status: open, scope: To be written.}
 - name: forced
@@ -99,7 +99,7 @@ piles:
     - 12
     - 4
     - 24
-    explanation: 'An exchange gives everything, and so does a cycle of length four. A cycle of length three gives $A_4$. Only for a double exchange do $e$ and its conjugates already form a group.'
+    explanation: 'An exchange gives everything, and so does a cycle of length four. A cycle of length three gives $A_4$. Of these four, only for the double exchange do $e$ and the conjugates already form a group.'
     lean: {status: open, scope: To be written.}
   - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/shuffle-the-days
     marks: {purpose: action-on-the-pairings, capability: apply, about: [grp.permutations.s4-modulo-v4], needs: [], world: S4, load: 2,

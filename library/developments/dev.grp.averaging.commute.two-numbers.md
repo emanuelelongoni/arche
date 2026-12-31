@@ -29,20 +29,20 @@ So the entries are equal along each orbit of the group on *pairs* of towns. All 
 
 $$T = \begin{pmatrix} a & b & b \\ b & a & b \\ b & b & a \end{pmatrix}$$
 
-[Fewer renamings][^bands] leave more freedom. If the towns stand on a circle and only turns are allowed, $n$ towns have $n$ free numbers.
+[Fewer renamings][^bands] can leave more freedom, namely if an orbit on pairs falls into several ones. Let the towns stand at equal distances on a circle, and let all turns be allowed that carry towns to towns, and nothing else. Then two pairs $(i, j)$ are in the same orbit exactly if $j - i$ is the same modulo $n$. So $n$ towns have $n$ free numbers.
 
 [^bands]: ![bands]
-  Six towns. On the left all renamings are allowed, on the right only the turns of a circle. Equal shades are equal numbers.
+  Six towns. On the left all renamings are allowed, on the right only the six turns of a circle on which they stand at equal distances. Equal shades are equal numbers.
 
-This settles the question, and yet it explains nothing. *Why two?* On [the page before](/read/dev.grp.averaging.split.centre-of-six) the lists fell into two pieces, the constant ones and those with the sum zero.
+This settles the question, and yet it explains nothing. *Why two?* Let us go back to all renamings and to the rule with $a$ on the diagonal and $b$ everywhere else. From now on let there be $n \ge 2$ towns, and let the numbers be complex. As on [the page before](/read/dev.grp.averaging.split.centre-of-six), each list is a constant one plus one with the sum zero: subtract the average. So the space of the lists is the direct sum of two kept subspaces, the constant lists $L$ and the lists with the sum zero $S$.
 
 :::pause
-What does $T$ do to a constant list, and what to a list with the sum zero? Take $n$ towns.
+What does $T$ do to a constant list, and what to a list with the sum zero?
 +++
-A constant list $(c, \dots, c)$ goes to $(a + (n - 1)b)$ times itself. For a list $x$ with the sum zero the new number of the town $i$ is $ax_i + b(0 - x_i) = (a - b)x_i$. So $T$ multiplies by $a + (n - 1)b$ on the first piece and by $a - b$ on the second one.
+A constant list $(c, \dots, c)$ goes to $(a + (n - 1)b)$ times itself. For a list $x$ with the sum zero the new number of the town $i$ is $ax_i + b(0 - x_i) = (a - b)x_i$. So $T$ multiplies by $a + (n - 1)b$ on $L$ and by $a - b$ on $S$.
 :::
 
-*One number for each piece.* Is this an accident of the towns, or is it always so?
+*One number for each of the two parts.* We shall see that under all renamings $S$ cannot be split any further. Is it an accident of the towns that a part of this kind gets one number, or is it always so?
 
 ## Zero or perfect
 
@@ -56,14 +56,14 @@ The kernel is kept: if $Tv = 0$, then $T\rho(g)v = \rho'(g)Tv = 0$. The image is
 If $V$ is irreducible, the kernel is $V$ or zero. If $V'$ is irreducible, the image is zero or $V'$. So $T$ is zero, or it is one-to-one and onto.
 :::
 
-So between two pieces there is nothing in between. A map that commutes with the group is zero, or it shows that the pieces are the same.
+So between two pieces there is nothing in between. A map that commutes with the group is zero, or it is an isomorphism, and the group acts on both pieces in the same way.
 
-Now let $V = V'$. Numbers commute with everything, so each $\lambda\,\mathrm{id}$ is allowed. Is there more?
+Now let $V = V'$, with the same action. Numbers commute with everything, so each $\lambda\,\mathrm{id}$ is allowed. Is there more?
 
 :::pause
 Let $T$ commute with the group on a piece $V$ over the complex numbers, of finite dimension. $T$ has [an eigenvalue](/atom/grp.linear.eigenvalue-over-algebraically-closed-field) $\lambda$. Which map would you look at now?
 +++
-$T - \lambda\,\mathrm{id}$. It commutes with the group, too. It has a kernel, so it is not one-to-one. So it is zero, and $T = \lambda\,\mathrm{id}$.
+$T - \lambda\,\mathrm{id}$. It commutes with the group, too. An eigenvector is not zero and lies in its kernel, so it is not one-to-one. So it is zero, and $T = \lambda\,\mathrm{id}$.
 :::
 
 :::atom grp.extensions.schur-lemma | Schur's lemma
@@ -86,7 +86,7 @@ Show it for all $n \ge 2$. Let $W \ne 0$ be a kept subspace of $S$, over the com
 A list $x \ne 0$ with the sum zero is not constant, for $nc = 0$ gives $c = 0$. So there are such $i$ and $j$. The difference is $(x_i - x_j)(e_i - e_j)$. So $e_i - e_j \in W$, and by renaming $e_k - e_l \in W$ for all $k \ne l$. These lists span $S$. So $W = S$.
 :::
 
-So there are two pieces, $L$ and $S$. For $n \ge 3$ they have different dimensions. For $n = 2$ both are lines, but the exchange is $1$ on one of them and $-1$ on the other. So there are no maps between them, and on each of them there are only numbers. *These are the two free numbers, for a hundred towns as well.* Another rule with the same symmetry may have other numbers, but it has the same pieces. The pieces belong to the symmetry and not to the rule.
+So there are two pieces, $L$ and $S$. For $n \ge 3$ they have different dimensions. For $n = 2$ both are lines, but the exchange is $1$ on one of them and $-1$ on the other. So the only map between them that commutes with all renamings is zero, and on each of them only numbers commute. *These are the two free numbers, for a hundred towns as well.* Another rule with the same symmetry may have other numbers, but it has the same pieces. The pieces belong to the symmetry and not to the rule.
 
 If a kind of piece occurs more than once, there is more freedom. Let $V$ be a complex space of finite dimension that consists of pieces of $r$ different kinds, the $i$-th kind $m_i$ times. Then a map that commutes with the group is given by a matrix of $m_i^2$ numbers for each kind. So the number of free numbers is
 
@@ -109,7 +109,7 @@ By Schur's lemma: write the space as a direct sum of pieces. Then $T$ is a table
 :::pause
 Turn the real plane by $0^\circ$, $120^\circ$ and $240^\circ$. No real line is kept, so the plane is a piece. Which linear maps commute with these three turns? What becomes of the second part of the lemma?
 +++
-*All* turns commute with them, and more generally all maps $a + bJ$, where $J$ is the turn by $90^\circ$. (There are no others.) They are not only numbers. The step that fails is the eigenvalue: a turn by $90^\circ$ has no real one.
+*All* turns commute with them, and more generally all maps $a + bJ$, where $J$ is the turn by $90^\circ$. There are no others. For the turn by $120^\circ$ is $-\frac12 + \frac{\sqrt3}2J$, so a map $T$ that commutes with it commutes with $J$. If $Te_1 = ae_1 + be_2$, then $Te_2 = TJe_1 = JTe_1 = -be_1 + ae_2$, and $T = a + bJ$. These maps are not only numbers. The step that fails is the eigenvalue: a turn by $90^\circ$ has no real one.
 :::
 
 The maps $a + bJ$ are calculated like the complex numbers $a + bi$. So over the real numbers a piece [may bring its own numbers with it](/atom/grp.extensions.false-schur-scalar-over-any-field). By the first part of the lemma one can always divide by such a map, if it is not zero. *Over the complex numbers the plane falls into two lines, and all is in order again.*
@@ -129,12 +129,12 @@ The irreducible complex representations of a finite abelian group have dimension
 :::
 
 :::pause
-Let $A_1, \dots, A_k$ be complex $n \times n$ matrices that commute, and let some power of each be the identity. Show that there is a basis of vectors that are eigenvectors of all $A_i$ at once.
+Let $A_1, \dots, A_k$ be complex $n \times n$ matrices that commute, and for each $i$ let $A_i^{d_i}$ be the identity for some whole number $d_i \ge 1$. Show that there is a basis of vectors that are eigenvectors of all $A_i$ at once.
 +++
-The products of the $A_i$ form a finite abelian group. By [the page before](/read/dev.grp.averaging.split.centre-of-six) the space is a sum of pieces, for over $\mathbb C$ one may divide by any order. Each piece is a line. A vector on each line gives the basis.
+The products of powers of the $A_i$ form an abelian group. It is finite, because the exponent of $A_i$ only matters modulo $d_i$. By [the page before](/read/dev.grp.averaging.split.centre-of-six) the space is a sum of pieces, for over $\mathbb C$ one may divide by any order. Each piece is a line. A vector other than zero on each line gives the basis.
 :::
 
-For the towns on a circle this basis can be written down. Let $\omega = e^{2\pi i/n}$. The list $v_m = (1, \omega^m, \omega^{2m}, \dots)$ is multiplied by $\omega^m$, if everybody takes the number of the next town. The $n$ numbers $\omega^m$, for $m = 0, \dots, n - 1$, are different. So the lists that are multiplied by $\omega^m$ form only a line, and each rule that commutes with the turns keeps this line. So each $v_m$ is an eigenvector of *every* rule that respects the turns. [These lists][^waves] are waves around the circle. Whoever sharpens a picture or cleans a sound from noise uses this basis.
+For $n$ towns at equal distances on a circle, with all $n$ turns, this basis can be written down. Let $\omega = e^{2\pi i/n}$. The list $v_m = (1, \omega^m, \omega^{2m}, \dots)$ is multiplied by $\omega^m$, if everybody takes the number of the next town. The $n$ numbers $\omega^m$, for $m = 0, \dots, n - 1$, are different. So the lists that are multiplied by $\omega^m$ form only a line, and each rule that commutes with the turns keeps this line. So each $v_m$ is an eigenvector of *every* rule that respects the turns. [These lists][^waves] are waves around the circle. Fourier's methods to clean a sound from noise use this basis, and those for pictures use such waves in two directions.
 
 [^waves]: ![waves]
   The real parts of $v_1$, $v_2$ and $v_3$ for twelve towns on a circle.
@@ -149,18 +149,18 @@ By $2 + i^m + i^{-m}$, so by $4, 2, 0, 2$. The list $v_2 = (1, -1, 1, -1)$ is wi
 
 ## Equal frequencies
 
-Two of the four numbers were equal. The same happens in chemistry. A molecule vibrates, and its frequencies are found from a matrix. If the molecule has a symmetry, this matrix commutes with the group.
+Two of the four numbers were equal. The same happens in chemistry. A molecule vibrates a little about its position of rest. For small vibrations one takes the forces as linear, and then the frequencies are found from a matrix: its eigenvalues are their squares, up to a factor. If the molecule has a symmetry, this matrix commutes with the group.
 
-Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. So it is a sum of pieces. *If a piece of dimension two occurs, two frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
+Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. For a finite group it is then a sum of pieces, by Maschke's theorem. (This also holds if the molecule has infinitely many symmetries. They keep all lengths, if one measures each displacement with the root of the mass as a factor, so with a subspace they also keep the vectors at right angles to it.) *If a piece of dimension two occurs, two of these frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
 
-A molecule of methane has a carbon atom in the middle of four hydrogen atoms, with the symmetry of a tetrahedron. It can vibrate in nine independent ways, but it has at most four frequencies. They belong to pieces of the dimensions $1$, $2$, $3$ and $3$, whatever the forces are, as long as they respect the symmetry. (To find these four pieces one needs the [traces of the symmetries](/atom/grp.extensions.character-orthogonality), and we only state the result.)
+A molecule of methane has a carbon atom in the middle of four hydrogen atoms, with the symmetry of a tetrahedron. For small vibrations it can vibrate in nine independent ways, but it has at most four different frequencies. They belong to pieces of the dimensions $1$, $2$, $3$ and $3$, whatever the forces are, as long as they respect the symmetry. (One way to find these four pieces uses the [traces of the symmetries](/atom/grp.extensions.character-orthogonality). We only state the result.)
 
 :::write whole-proof proof | Schur's lemma, from memory
 Let a group act irreducibly on complex spaces $V$ and $V'$ of finite dimension. Show without looking back: a linear map $T : V \to V'$ that commutes with the group is zero or an isomorphism, and for $V = V'$ (with the same action) it is a number times the identity.
 +++ hint
 Which two kept subspaces does $T$ give?
 +++ hint
-For the second part make a map that commutes with the group and has a kernel.
+For the second part make a map that commutes with the group and sends some vector other than zero to zero.
 +++
 *Zero or an isomorphism.* If $Tv = 0$, then $T\rho(g)v = \rho'(g)Tv = 0$. So $\ker T$ is kept, and it is $0$ or $V$. If it is $V$, then $T = 0$. Let it be $0$. The image is kept, as $\rho'(g)Tv = T\rho(g)v$. So it is $0$ or $V'$. It is not $0$, since $V \ne 0$ and $T$ is one-to-one. So $T$ is one-to-one and onto.
 
@@ -168,7 +168,7 @@ For the second part make a map that commutes with the group and has a kernel.
 :::
 
 :::recall guess
-There are two free numbers for three towns and for a hundred, one for each piece. If only the turns of a circle are allowed, there are as many as towns. This was your guess about the towns:
+There are two free numbers for three towns and for a hundred, one for each piece. If the towns stand at equal distances on a circle and exactly the turns are allowed that carry towns to towns, there are as many as towns. This was your guess about the towns:
 :::
 
 ## What to take with you
@@ -177,9 +177,9 @@ There are two free numbers for three towns and for a hundred, one for each piece
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The kernel and the image of a map that commutes with a group are kept. So between pieces it is zero or perfect.
-- If there is an eigenvalue $\lambda$, look at $T - \lambda$. It commutes with the group, too, and it has a kernel. So over the complex numbers a piece of finite dimension allows only numbers.
+- If there is an eigenvalue $\lambda$, look at $T - \lambda$. It commutes with the group, too, and it sends an eigenvector to zero. So over the complex numbers a piece of finite dimension allows only numbers.
 - A rule with much symmetry has as many free numbers as the group has orbits on pairs. Over the complex numbers this is also the sum of the squares $m_i^2$.
-- Over the complex numbers a finite abelian group has only pieces of dimension one. So operators of finite order that commute have a common basis of eigenvectors.
+- Over the complex numbers a finite abelian group has only pieces of dimension one. So finitely many complex matrices of finite order that commute with each other have a common basis of eigenvectors.
 :::
 
 ## Problems
@@ -207,7 +207,7 @@ Between any two of $n \ge 4$ towns there is one road. A rule computes from one c
 :::
 
 :::write only-complement proof | When the complement is the only one
-A group acts on a space $V = W \oplus U$ of finite dimension over $\mathbb C$, and $W$ and $U$ are kept. Show that $U$ is the only kept complement of $W$ exactly if the only linear map $U \to W$ that commutes with the group is zero. What does this say about the lists of $n$ towns?
+A group acts on a space $V = W \oplus U$ of finite dimension over $\mathbb C$, and $W$ and $U$ are kept. Show that $U$ is the only kept complement of $W$ exactly if the only linear map $U \to W$ that commutes with the group is zero. What does this say about the lists of $n \ge 2$ towns, if all renamings are allowed?
 +++ hint
 Another complement is the set of all $u + Tu$ for a linear map $T : U \to W$.
 +++
@@ -215,5 +215,5 @@ Let $U'$ be a complement of $W$. For each $u \in U$ there is exactly one $w \in 
 
 When is $U'$ kept? $\rho(g)(u + Tu) = \rho(g)u + \rho(g)Tu$ lies in $U'$ exactly if $\rho(g)Tu = T\rho(g)u$. So the kept complements belong to the maps $T$ that commute with the group. There is only one exactly if there is only the map $T = 0$.
 
-For the towns $W = S$ and $U = L$ are pieces of different kinds. So by Schur's lemma $T = 0$, and the constant lists are the only kept complement of $S$.
+For $n \ge 2$ towns and all renamings $W = S$ and $U = L$ are pieces of different kinds. So by Schur's lemma $T = 0$, and the constant lists are the only kept complement of $S$.
 :::

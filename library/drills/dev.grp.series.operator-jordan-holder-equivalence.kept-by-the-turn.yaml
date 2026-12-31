@@ -72,7 +72,7 @@ piles:
       belief: Any map of a group to itself can serve as an operator.
     form: choice
     many: true
-    question: Which maps can be taken as operators on a group $G$ that need not be commutative?
+    question: Which formulas give an operator on every group $G$, whether it is commutative or not, and for every $g$ that is allowed?
     options:
     - $x \mapsto gxg^{-1}$ for a fixed $g$
     - $x \mapsto x^2$
@@ -103,7 +103,7 @@ piles:
     form: yesno
     question: A finite group has $l$ pieces without operators and $k$ pieces with some operators. Is always $k \le l$?
     answer: true
-    explanation: 'A complete route with operators is a route without repetitions in the ordinary sense. It can be refined to an ordinary complete route, and that has at least as many steps. The operators forbid groups on the way. So pieces grow together, and they never break up. The plane modulo $7$ has two pieces, and with the quarter turn only one.'
+    explanation: 'A complete route with operators is a route without repetitions in the ordinary sense. It can be refined to an ordinary complete route, and that has at least as many steps. Operators can rule out groups on the way. Each step of the route with operators gives one or more steps when one refines it without them, so equality is possible. The plane modulo $7$ has two pieces, and with the quarter turn only one.'
     lean:
       status: open
       scope: To be written.

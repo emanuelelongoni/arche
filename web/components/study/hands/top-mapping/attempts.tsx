@@ -23,7 +23,7 @@ export default function Attempts() {
   const pts = out ? polygon(k) : [];
   return (
     <>
-      <p>{out ? "The bucket runs out from the height 1. The polygon keeps the speed of the beginning of each step." : "The bucket fills. Go through the attempts one after the other."}</p>
+      <p>{out ? "The bucket runs out from the height 1. The polygon keeps the speed of the beginning of each step. If it comes below 0, it stands still from the next step on." : "The bucket fills. Go through the attempts one after the other."}</p>
       <Choose names={["the bucket that fills", "the bucket that runs out"]} at={out} on={setOut} label="The law" />
       <svg ref={svg} viewBox="0 0 640 362" className="art maps" role="group" aria-label="Heights of water against time, with solutions and one attempt">
         <defs>
@@ -43,8 +43,8 @@ export default function Attempts() {
         <Grip svg={svg} x={L + (W * (k - 1)) / (MOST - 1)} y={S} now={k} min={1} max={MOST} says={out ? `${k} steps` : `attempt ${k}`} kind="b" label={out ? "The number of steps" : "The number of the attempt"} move={(p) => put(((p - L) / W) * (MOST - 1) + 1)} nudge={(d) => put(k + d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
-        <p className="big">{out ? `With ${k} ${k === 1 ? "step" : "steps"} the polygon is at most ${dec(apart(k), 3)} away from the thin line.` : `Attempt ${k} begins at ${even ? dec(1 / k ** 2, 4) : "0"}. At the time 1 it stands at ${even ? dec((1 + 1 / k) ** 2, 3) : "0"}.`}</p>
-        <p>{out ? "The thin line is the solution." : "The thin lines are solutions that begin at the height 0."}</p>
+        <p className="big">{out ? `With ${k} ${k === 1 ? "step" : "steps"} the polygon is at most ${dec(Math.ceil(apart(k) * 1000 - 1e-9) / 1000, 3)} away from the thin line.` : `Attempt ${k} begins at ${even ? dec(1 / k ** 2, 4) : "0"}. At the time 1 it stands at ${even ? dec((1 + 1 / k) ** 2, 3) : "0"}.`}</p>
+        <p>{out ? "The thin line is the solution." : "The thin lines are solutions that begin at the height 0."}{even && !out ? " The two numbers are rounded." : ""}{out && k < 4 ? ` This polygon ends at about the height ${dec(pts[k], 2)}, below the picture.` : !out && k === 2 ? " This attempt leaves the picture at the top." : ""}</p>
       </div>
     </>
   );

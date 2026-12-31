@@ -3,13 +3,13 @@ piles:
 - name: row
   title: One row, many paths
   show: 2
-  note: '*Look at the distance only.* Where the two walkers stand does not matter, and who moves first does not either. What counts is how far apart they
-    are.'
+  note: '*Look at the distance only.* In an endless row of independent dice of the same kind, let the one who is behind always move. Then the chances for the next distance depend only on
+    the distance now.'
   items:
   - id: dev.prob.chains.forget.six-starts/coins
     marks: {purpose: find-the-chance, capability: apply, about: [prob.mixing.dice-row], needs: [], world: a row of coins, load: 1}
     form: numbers
-    question: Coins lie in a row. A walker goes on by $1$ place if the coin shows heads and by $2$ places if it shows tails. Two walkers begin on neighbouring
+    question: Fair coins, tossed independently, lie in an endless row. A walker goes on by $1$ place if the coin shows heads and by $2$ places if it shows tails. Two walkers begin on neighbouring
       coins, and the one who is behind always moves. What is the chance that they are together after one move? After at most three moves?
     rows:
     - one move
@@ -26,7 +26,7 @@ piles:
   - id: dev.prob.chains.forget.six-starts/new-die
     marks: {purpose: find-the-reason, capability: explain, about: [prob.mixing.dice-row.proof], needs: [], world: a row of dice, load: 2}
     form: choice
-    question: Two walkers move along a row of dice, and the one who is behind always moves. Why is each move independent of the earlier ones?
+    question: Two walkers move along a row of dice, and the one who is behind always moves. Why is the number that is read next, as long as they are apart, independent of all numbers read before?
     options:
     - The walker reads a die from which nobody has moved before.
     - The dice are thrown anew for each move.
@@ -39,8 +39,8 @@ piles:
     - The distance changes in most moves. Only the chance of a hit stays the same.
     answer: 0
     explanation: The places from which moves are made become larger all the time, because the one behind stands at the smallest of the two places and the
-      next one behind stands further on. So the number on the die is news. If one let the walker in front move, both would read the same dice later, and
-      the calculation would be much harder. The rule changes nothing about the paths, it only chooses the order in which we look.
+      next one behind stands further on. So the number on the die is news. If one let the walker in front move first, the other one could later come
+      to a die that has been read already, and the calculation would be much harder. The rule changes nothing about the paths, it only chooses the order in which we look.
     lean:
       status: open
       scope: To be written.
@@ -98,7 +98,7 @@ piles:
     - ''
     - A knight can do this as well.
     - In a corner it is $3$ against $2$ and in the middle $8$ against $8$. But the number of moves does not matter here.
-    - This is a reason for forgetting more slowly, not for forgetting.
+    - Short moves alone decide nothing. What counts is whether two kings can be on one square at the same time.
     answer: 0
     explanation: With round trips of $2$ and of $3$ moves two kings can make up for any difference between even and odd. One of them goes to and fro, and
       the other one round a triangle. The knight changes colour with each move, so all its round trips are even. That one can get everywhere is true for
@@ -109,11 +109,11 @@ piles:
   - id: dev.prob.chains.forget.six-starts/rest
     marks: {purpose: change-one-thing, capability: recognise, about: [prob.mixing.forgets], needs: [], world: a chessboard, load: 2}
     form: yesno
-    question: A knight tosses a coin before each move. For heads it stays where it is, for tails it moves at random. Does this walk forget its start?
+    question: A knight tosses a fair coin before each move. For heads it stays where it is, for tails it moves at random. Does this walk forget its start?
     answer: true
-    explanation: 'Now the number of moves in a given time is not fixed any more. Two knights on squares of different colours can be at one place at the
-      same time: one of them rests once more than the other. The colour after $1000$ steps depends on how often the knight rested, and nobody knows this.
-      So a rest now and then removes the only thing that the walk remembered.'
+    explanation: 'Now the number of moves in a given time is not fixed any more. Take any two squares $x$ and $y$. One knight can go on some way from $x$ to
+      $y$, while the other one rests on $y$ all the time. Both have a positive chance. So from any two starts two knights can be on one square at the same
+      time, and by the theorem the start is forgotten. It is not enough to say that nobody knows how often the knight has rested.'
     lean:
       status: open
       scope: To be written.
@@ -125,17 +125,18 @@ piles:
   - id: dev.prob.chains.forget.six-starts/bound
     marks: {purpose: use-a-meeting, capability: apply, about: [prob.mixing.forgets.proof], needs: [], world: a chain with a favourite place, load: 1}
     form: numbers
-    question: From each state of a chain one goes to the state $a$ in the next step with a chance of at least $\frac12$. By how much can the chance of an
-      event after $5$ steps depend on the start, at most? After how many steps is this bound less than one thousandth for the first time?
+    question: From each state of a chain one goes to the state $a$ in the next step with a chance of at least $\frac12$, and nothing else is known. By how much
+      can the chance of an event after $5$ steps depend on the start, at most? After how many steps is this bound less than one thousandth for the first time?
     rows:
     - after 5 steps
     - steps
     answer:
     - 1/32
     - 10
-    explanation: Let both walkers toss a common coin and go to $a$ for heads. They are still apart after $t$ steps only if tails came each time, so with
-      the chance $2^{-t}$ at most. This is $\frac1{32}$ for $t = 5$, and $2^{-10} = \frac1{1024}$. The number of states does not matter. Without the common
-      coin both would go to $a$ at the same time only with the chance $\frac14$, and the bound would be worse.
+    explanation: Let both walkers toss a common fair coin and go to $a$ for heads. For tails a walker at $x$ goes to $y \ne a$ with the chance $2p_{xy}$, and to $a$ with
+      the chance $2p_{xa} - 1$. So each one alone follows the chain. Once they have met, they stay together. They are still apart after $t$ steps only if tails came each time, so with
+      the chance $2^{-t}$ at most. This is $\frac1{32}$ for $t = 5$, and $2^{-10} = \frac1{1024}$. The number of states does not matter. And the bound can be reached. Let there be two states, let nobody leave $a$, and let one stay at $b$ or go to $a$ with equal chances. Then the chances to be at $b$ after $t$ steps are $2^{-t}$ and $0$. If the
+      two moved independently, we would only know that both go to $a$ at the same time with a chance of at least $\frac14$, and the bound would be worse.
     lean:
       status: open
       scope: To be written.
@@ -151,7 +152,7 @@ piles:
     notes:
     - ''
     - After the meeting they are as dependent as possible.
-    - A single walker remembers nothing at all. What we compare are the chances for two starts.
+    - That they have met by a certain time can even tell something about their starts. It guarantees only that these two walks agree from now on. The chances at a fixed time can still be different for the two starts.
     - The argument has no error. The bound holds for every $t$.
     answer: 0
     explanation: We only want to compare two numbers, the chances for one start and for the other one. For this each walker must be a true copy of the chain.

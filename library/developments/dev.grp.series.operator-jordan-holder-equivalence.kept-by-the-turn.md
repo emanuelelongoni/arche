@@ -51,7 +51,7 @@ The intersections $G_i \cap H_j$. The products $(G_{i+1} \cap H_j)(G_i \cap H_{j
 - *Intersections.* If $A$ carries $U$ into $U$ and $W$ into $W$, it carries $U \cap W$ into both. So the intersection is allowed.
 - *Products.* $A(uw) = A(u)A(w)$, because $A$ is a homomorphism. So the product of two allowed subgroups is allowed, if it is a subgroup.
 - *Images.* If $N$ is normal and allowed, $A$ also acts on the quotient $G/N$, by $gN \mapsto A(g)N$. The image of an allowed subgroup is allowed there.
-- *The isomorphisms* in the proof carry a coset to a coset of the same element. So they respect $A$.
+- *The isomorphisms* in the proof come from one map: it goes from $G_i \cap H_j$ to $B_j/B_{j+1}$ and carries $d$ first to $dG_{i+1}$ and then to the coset of that. Both steps respect $A$. So the isomorphism that one gets by dividing by the kernel respects $A$, and so does its inverse. For the columns it is the same.
 
 That is all. So the theorem holds in the new game, at no cost, and it says even a little more.
 
@@ -64,10 +64,10 @@ A *composition series with operators* is a subnormal series of allowed subgroups
 :::
 
 :::atom grp.series.operator-jordan-holder-equivalence | The theorem on routes, with maps
-Any two composition series with operators of the same group have the same number of factors, and the factors agree up to order by isomorphisms *that respect the operators*.
+Let a group with operators be given, so that both the group and what each $w$ does are fixed. Any two of its composition series with operators have the same number of factors, and the factors agree up to order by isomorphisms *that respect the operators*.
 :::
 
-The maps must be homomorphisms. This is used in the second point.
+The proof uses that the maps are homomorphisms: in the second point, and in the third, where they act on the quotients. For other maps the second point can fail.
 
 :::pause
 Find a map from a group to itself that is no homomorphism, and two subgroups that it carries into themselves, while it does not carry their product into itself.
@@ -79,7 +79,7 @@ Take the triples of numbers modulo $2$. Let the map leave everything alone, exce
 
 ## The pieces remember more
 
-For $p = 5$ the plane has two kept lines, and so two pieces with five elements. As groups they are equal. But on the line of $(2, 1)$ the turn multiplies by $2$, and on the line of $(3, 1)$ by $3$. There is no isomorphism between them that respects the turn. *The theorem keeps the two apart.* Whichever way one goes down, one finds one piece on which $A$ is multiplication by $2$, and one on which it is multiplication by $3$.
+For $p = 5$ the plane has two kept lines, and so two pieces with five elements. As groups they are isomorphic. But on the line of $(2, 1)$ the turn multiplies by $2$, and on the line of $(3, 1)$ by $3$. There is no isomorphism $f$ between them that respects the turn. For $f(2v) = 2f(v)$, and it would have to be $3f(v)$. *The theorem keeps the two apart.* On every complete route one finds one piece on which $A$ is multiplication by $2$, and one on which it is multiplication by $3$.
 
 If one knows [eigenvalues](/read/dev.lin.invariant.lines.ten-times), one sees that the theorem has found them.
 
@@ -89,14 +89,14 @@ If one knows [eigenvalues](/read/dev.lin.invariant.lines.ten-times), one sees th
 No. The plane with nine points has two pieces as a group. With the quarter turn as operator it has one.
 :::
 
-A further map can forbid subgroups, but it never allows new ones. So pieces can become larger, and there can be fewer of them, but never more.
+A further map can forbid subgroups, but it never allows new ones. So if the group has a complete route with $n$ pieces without the new map, then a route that the new map allows is one of the old routes, and without repetitions it has [at most $n$ steps](/atom/grp.series.operator-jordan-holder). The longest one is complete for the new game. So there can be fewer pieces, but never more. If there was no complete route before, there may be one now: $\mathbb Q$ with addition has none, and with all multiplications by rational numbers as maps it is a single piece.
 
 What happens with other choices of the maps? [One proof covers them all](/atom/grp.series.one-refinement-argument-three-settings).
 
 | the group | the maps | the allowed subgroups | the pieces |
 |---|---|---|---|
 | any group | none | all subgroups | simple groups |
-| any group $G$ | all conjugations $x \mapsto gxg^{-1}$ | normal subgroups of $G$ | parts of $G$ into which no normal subgroup of $G$ fits |
+| any group $G$ | all conjugations $x \mapsto gxg^{-1}$ | normal subgroups of $G$ | quotients $H/K$ of normal subgroups $K < H$ of $G$, with no normal subgroup of $G$ strictly between them |
 | [a module](/read/dev.mod.first.action.what-a-ring-does) over a ring | the multiplications by elements of the ring | submodules | simple modules |
 | a vector space | the multiplications by numbers of the field | subspaces | lines |
 | a vector space | the numbers and a matrix $A$ | subspaces that $A$ keeps | for $C_p \times C_p$ and the quarter turn: lines or the whole plane |
@@ -104,7 +104,7 @@ What happens with other choices of the maps? [One proof covers them all](/atom/g
 :::pause
 Take $S_4$ with all conjugations as maps. What are the pieces?
 +++
-The normal subgroups are $S_4$, $A_4$, $V$ and $\lbrace e \rbrace$. So there is one route, and the pieces have $2$, $3$ and $4$ elements. Without the maps $V$ fell into two pieces. Now it is one, because the conjugations exchange the three subgroups with two elements.
+A normal subgroup consists of whole classes of conjugate elements, and $e$ is one of them. The classes have $1$, $3$, $6$, $6$ and $8$ elements: $e$, the double exchanges, the exchanges, the circles of four and the circles of three. A sum that contains the $1$ and divides $24$ is $1$, $1 + 3 = 4$, $1 + 3 + 8 = 12$ or $24$. So the normal subgroups are $S_4$, $A_4$, $V$ and $\lbrace e \rbrace$. So there is one complete route, and the pieces have $2$, $3$ and $4$ elements. Without the maps $V$ fell into two pieces. Now it is one, because the conjugations exchange the three subgroups with two elements.
 :::
 
 ## A field, and the dimension
@@ -133,7 +133,7 @@ $$5 = (2 + \mathrm i)(2 - \mathrm i), \qquad 2 = -\mathrm i\,(1 + \mathrm i)^2, 
 
 Two different factors, one factor twice, a single factor. That is just what we have found.
 
-It is no accident. A subgroup of the Gaussian integers that multiplication by $\mathrm i$ carries into itself is an *ideal*. The kept subspaces of the plane modulo $p$ correspond to the ideals that contain $p$. Every ideal of the Gaussian integers consists of the multiples of a single number $d$, and it contains $p$ exactly if $d$ divides $p$. So a route down through the plane is a way to split off one prime factor of $p$ after the other. *Which prime numbers stay prime among the Gaussian integers was a question about pieces.*
+It is no accident. A subgroup of the Gaussian integers that multiplication by $\mathrm i$ carries into itself is an *ideal*. The kept subspaces of the plane modulo $p$ correspond to the ideals that contain $p$. Every ideal of the Gaussian integers consists of the multiples of a single number $d$, and it contains $p$ exactly if $d$ divides $p$. So each step of a complete route down through the plane splits off one prime factor of $p$. *Which prime numbers stay prime among the Gaussian integers was a question about pieces.*
 
 :::write whole-proof proof | The number of vectors in a basis
 Let $V$ be a vector space with a finite basis $v_1, \dots, v_n$ and another finite basis $w_1, \dots, w_m$. Prove with the theorem on routes with operators that $m = n$. Say which group, which maps and which allowed subgroups you take, and why the routes are complete.
@@ -150,8 +150,8 @@ In the same way the second basis gives a complete route with $m$ steps. By the t
 ## What to take with you
 
 - When a proof is finished, read it again and ask what it has used. Often it proves more than it says.
-- A theorem on subgroups holds for allowed subgroups, if intersections, products and images of allowed ones are allowed.
-- More maps can forbid subgroups. Then there can be fewer pieces, and never more.
+- The proof of the theorem on routes works for allowed subgroups, because every subgroup that it makes is allowed and every isomorphism in it respects the maps.
+- More maps can forbid subgroups. If there was a complete route before, there can then be fewer pieces, and never more.
 - The pieces remember how the maps act on them. For a matrix this gives the eigenvalues.
 
 ## Problems
@@ -169,11 +169,11 @@ Compare with the planes modulo $5$, $2$ and $3$.
 +++ hint
 A line is kept if $f' = \lambda f$ for some $f \ne 0$ in it. Which functions satisfy this?
 +++
-If the line of $f \ne 0$ is kept, then $f' = \lambda f$, so $f$ is a multiple of $e^{\lambda x}$. Conversely the line of $e^{\lambda x}$ is kept if this function satisfies the equation.
+If the line of $f \ne 0$ is kept, then $f' = \lambda f$. The derivative of $e^{-\lambda x}f(x)$ is $e^{-\lambda x}(f'(x) - \lambda f(x)) = 0$. So this function is constant, and $f(x) = f(0)\,e^{\lambda x}$. Conversely the line of $e^{\lambda x}$ is kept if this function satisfies the equation.
 
 (a) $e^{\lambda x}$ satisfies the equation exactly if $\lambda^2 = -1$. So there are two kept lines, those of $e^{\mathrm ix}$ and $e^{-\mathrm ix}$. This is like $p = 5$.
 
-(b) Now $\lambda^2 = 2\lambda - 1$, so $(\lambda - 1)^2 = 0$ and $\lambda = 1$. There is one kept line, that of $e^x$. The space also contains $xe^x$, since $(xe^x)' = xe^x + e^x$ and $(xe^x)'' = xe^x + 2e^x = 2(xe^x + e^x) - xe^x$. On the quotient by the line $D$ multiplies by $1$ again, because $D(xe^x) = xe^x + e^x$. So there are two equal pieces and only one way down. This is like $p = 2$.
+(b) Now $\lambda^2 = 2\lambda - 1$, so $(\lambda - 1)^2 = 0$ and $\lambda = 1$. There is one kept line, that of $e^x$. The space also contains $xe^x$, since $(xe^x)' = xe^x + e^x$ and $(xe^x)'' = xe^x + 2e^x = 2(xe^x + e^x) - xe^x$. On the quotient by the line $D$ multiplies by $1$ again, because $D(xe^x) = xe^x + e^x$. So there are two pieces that are isomorphic also with $D$, and only one complete route. This is like $p = 2$.
 
 (c) There is no real $\lambda$ with $\lambda^2 = -1$. So no line is kept, and $V$, spanned by $\cos$ and $\sin$, is one piece. This is like $p = 3$.
 :::

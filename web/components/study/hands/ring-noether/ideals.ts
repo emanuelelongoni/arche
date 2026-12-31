@@ -121,13 +121,14 @@ export const membership = (f: Quad, c: number) => ({
   point: !f[0] && f[1] === c * f[2],
   both: !f[0] && !f[1] && !f[2] && !f[5],
 });
-/** Runs [x, y, length] of small squares that lie no farther than about `wide` from the zeros of f, on a square grid with n places in [-r, r]. */
+/** Runs [x, y, length] of small squares that lie no farther than about `wide` from the zeros of f, on a square grid with n places in [-r, r]. For whole r and whole coefficients the value is computed without rounding, as n²f, so that a zero in the middle of a square is never lost. */
 export function zeros(f: Quad, r: number, n: number, wide: number): [number, number, number][] {
   const out: [number, number, number][] = [];
   const near = (i: number, j: number) => {
-    const [x, y] = [((2 * i + 1) / n - 1) * r, (1 - (2 * j + 1) / n) * r];
-    const slope = Math.hypot(f[1] + 2 * f[3] * x + f[4] * y, f[2] + f[4] * x + 2 * f[5] * y);
-    return Math.abs(value(f, x, y)) <= slope * wide;
+    const [x, y] = [(2 * i + 1 - n) * r, (n - 2 * j - 1) * r];
+    const slope = Math.hypot(f[1] * n + 2 * f[3] * x + f[4] * y, f[2] * n + f[4] * x + 2 * f[5] * y);
+    const height = n * n * f[0] + n * (f[1] * x + f[2] * y) + f[3] * x * x + f[4] * x * y + f[5] * y * y;
+    return Math.abs(height) <= slope * n * wide;
   };
   for (const j of span(n))
     for (let i = 0; i < n; i++) {

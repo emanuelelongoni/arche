@@ -17,10 +17,13 @@ export const placesAt = (h, level) => {
   });
   return out;
 };
+// the numbers i for which the device shows the level all the way from the place i to the next one
+export const stretches = (h, level) => h.flatMap((a, i) => (a === level && h[(i + 1) % h.length] === level ? [i] : []));
 export const heightWords = (h, level) => {
   const lo = Math.min(...h), hi = Math.max(...h), n = placesAt(h, level).length;
   if (lo === hi) return level === lo ? "The device shows the same everywhere." : "The device never shows this. It shows the same everywhere.";
   if (!n) return "The device never shows this number.";
+  if (stretches(h, level).length) return `The device shows ${Math.round(level)} along a whole stretch. So infinitely many places have this reading.`;
   return `The device shows ${Math.round(level)} at ${n === 1 ? "one place" : `${n} places`}.${n === 1 ? (level === lo ? " It is the least reading." : level === hi ? " It is the greatest reading." : "") : ""}`;
 };
 
@@ -29,7 +32,7 @@ export const delayed = (theta, alpha) => [Math.cos(theta), Math.cos(theta + alph
 const two = (x) => x.toFixed(2).replace("-", "−");
 export const delayWords = (theta, alpha) => {
   const [u, v] = delayed(theta, alpha), flat = Math.abs(Math.sin(alpha)) < 1e-9;
-  return `The first reading is ${two(u)}, the second ${two(v)}. ${flat ? "The second one says nothing new." : "Together they belong to one place only."}`;
+  return `Rounded to two decimals the first reading is ${two(u)}, the second ${two(v)}. ${flat ? "The second one says nothing new." : "The two exact readings together belong to one place only."}`;
 };
 
 // ---- networks in space and their photographs
@@ -88,18 +91,21 @@ export const coneWords = (st, x) => {
 // ---- five sheets of squares: 5n cells, the sheet q leaves out the cells with the number q modulo 5
 export const CELLS = 15;
 export const inStreet = (x, q) => {
-  const c = x * CELLS, i = Math.floor(c);
-  return c > i && i % 5 === q;
+  // A number that differs from a line of the grid only by the rounding of the machine lies on this line, and lines belong to no street.
+  const c = x * CELLS;
+  return Math.abs(c - Math.round(c)) > 1e-9 && Math.floor(c) % 5 === q;
 };
 export const dark = (x, y, q) => !inStreet(x, q) && !inStreet(y, q);
+// If the first or the last cell is a street, the point 0 or 1 is a block by itself.
 export const blocks = (q) => {
-  const out = [];
+  const out = q === 0 ? [[0, 0]] : [];
   let from = null;
   for (let i = 0; i <= CELLS; i++) {
     const street = i === CELLS || i % 5 === q;
     if (street && from !== null) (out.push([from / CELLS, i / CELLS]), (from = null));
     if (!street && from === null) from = i;
   }
+  if ((CELLS - 1) % 5 === q) out.push([1, 1]);
   return out;
 };
 export const darkSheets = (x, y) => [0, 1, 2, 3, 4].filter((q) => dark(x, y, q)).length;

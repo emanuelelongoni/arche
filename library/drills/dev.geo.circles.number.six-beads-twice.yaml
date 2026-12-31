@@ -59,7 +59,7 @@ piles:
 - name: read
   title: What does it say?
   show: 2
-  note: '*Compare with $1$ and $-1$.* There the circles touch.'
+  note: '*Compare with $1$ and $-1$.* Two different circles touch from inside for $1$ and from outside for $-1$.'
   items:
   - id: dev.geo.circles.number.six-beads-twice/read-half
     marks: {purpose: read-the-number, capability: recognise, about: [geo.circles.invariant], needs: [], world: two circles, load: 1}
@@ -128,7 +128,8 @@ piles:
     - 7
     - 3
     explanation: $g = \frac{196 + 1 - 1}{28} = 7$, and $1 + 2\tan^2\frac\pi n = 7$ gives $\tan\frac\pi n = \sqrt3$, so $\frac\pi n = 60^\circ$ and $n =
-      3$. The three beads are not all equally large, because the coin is not in the middle. But that there are three of them one knows before one has drawn
+      3$. The three beads are not all equally large. If all had the radius $t$, their centres would be $14 - t$ from the
+      one centre and $1 + t$ from the other, and two circles with different centres have at most two common points. But that there are three beads one knows before one has drawn
       any.
     lean:
       status: open
@@ -149,20 +150,21 @@ piles:
   - id: dev.geo.circles.number.six-beads-twice/beads-more
     marks: {purpose: compare-rings, capability: explain, about: [geo.circles.closing-number], needs: [], world: a coin that is pushed, load: 2}
     form: choice
-    question: A coin is pushed from the middle of a ring towards the edge. What happens to $g$ and to the number of beads that one round needs?
+    question: A coin is pushed from the middle of a ring towards the edge. What happens to $g$, and to the angle $2\alpha$ from
+      bead to bead that one sees after an inversion to one centre?
     options:
-    - $g$ becomes smaller, and one needs more beads.
-    - $g$ becomes larger, and one needs more beads.
-    - $g$ becomes smaller, and one needs fewer beads.
+    - Both become smaller.
+    - $g$ becomes larger, and the angle becomes smaller.
+    - $g$ becomes smaller, and the angle becomes larger.
     - Nothing changes, because the sizes stay the same.
     notes:
     - ''
     - $\delta^2$ is subtracted in the numerator.
-    - For small $g$ the angle from bead to bead is small.
+    - By $\tan^2\alpha = \frac{g - 1}2$ both go in the same direction.
     - The number depends on the distance of the centres, too.
     answer: 0
-    explanation: In $g$ the square of the distance is subtracted. And $\tan^2\frac\pi n = \frac{g - 1}2$ is small if $n$ is large. When the coin comes close
-      to the edge, $g$ approaches $1$, and the number of beads grows without a bound. When it touches, no number is enough.
+    explanation: In $g$ the square of the distance is subtracted. And $\tan^2\alpha = \frac{g - 1}2$, so $\alpha$ becomes smaller, too. The chain closes after one round
+      only at those moments when $\frac\pi\alpha$ is a whole number, and this is then the number of beads. When the coin comes close to the edge, $g$ approaches $1$, and $\frac\pi\alpha$ grows without a bound. When it touches, no chain closes.
     lean:
       status: open
       scope: To be written.

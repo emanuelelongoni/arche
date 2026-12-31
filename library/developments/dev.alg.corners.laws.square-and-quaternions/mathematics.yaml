@@ -20,9 +20,16 @@
   lean:
     scope: To be written.
     status: open
+- id: m8
+  place: Laws that nobody has written down
+  claim: The law x ∨ (y ∧ (x ∨ (z ∧ (x ∨ y)))) = x ∨ (y ∧ z) holds in the pentagon. In the diamond it fails if x, y, z are the
+    three middle elements.
+- id: m9
+  place: With a vote they do
+  claim: A group with more than one element has no majority term.
 - id: m4
   place: The proof from memory
-  claim: 'Let A have a majority term, let C be a part of Aⁿ with n ≥ 1, and let h : C → B be onto with B irreducible. Then
+  claim: 'Let A have a majority term, let C be a part of Aⁿ with n ≥ 1, and let h : C → B be a homomorphism that is onto, with B irreducible. Then
     h(c) depends only on one entry of c.'
   lean:
     scope: To be written.
@@ -44,7 +51,8 @@
 - id: m7
   place: Problem "The same trick once more"
   claim: Let z be a central element of order 2 of a group G that contains a cyclic group of order 4, let N be normal of index
-    2 with z in N, and t² = z. The elements of N and the gt with g outside N form a group with |G| elements, for finite G,
+    2 with z in N, and let T = {1, t, t², t³} be another cyclic group of order 4. In the
+    quotient of G × T by {(e, 1), (z, t²)} the elements of N and the gt with g in G outside N form a group with |G| elements, for finite G,
     in which all laws of G hold. For the group of the square and the rotations it is the quaternion group, and for the subgroup
     {e, ρ², σ, ρ²σ} again the group of the square.
   lean:

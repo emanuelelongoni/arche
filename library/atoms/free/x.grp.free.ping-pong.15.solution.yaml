@@ -15,7 +15,7 @@ body: |-
 
   If $r \ne 0$ and $|p| < |r|$: in the same way exactly one of the numbers $r + 2kp$ lies in $(-|p|, |p|]$; it is even and $|p|$ is odd, so $|r + 2kp| < |p|$. The matrix $b^k M$ has first column $(p,\ r + 2kp)$, lies in $\Gamma'$, and has smaller $|p| + |r|$. By induction $b^k M \in \Gamma$, so $M \in \Gamma$.
 
-  *The index.* $SL_2(\mathbb{Z}/2)$ has $6$ elements (it is the group of all invertible $2 \times 2$ matrices over the field with two elements: the first column is one of $3$ non-zero vectors and the second one of the $2$ vectors not a multiple of it). The reductions of $T$ and $L$ are two different elements of order $2$ that do not commute. The subgroup they generate has order dividing $6$ ([[grp.cosets.lagrange]]) and greater than $3$, since it contains the identity, the two generators and their two different products; so it is everything. Hence reduction modulo $2$ is onto, and $[SL_2(\mathbb{Z}) : \Gamma(2)] = 6$ by [[grp.homs.first-isomorphism]]. Therefore
+  *The index.* $SL_2(\mathbb{Z}/2)$ has $6$ elements (it is the group of all invertible $2 \times 2$ matrices over the field with two elements: the first column is one of $3$ non-zero vectors and the second one of the $2$ vectors not a multiple of it). Let $T = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ and $L = \begin{pmatrix} 1 & 0 \\ 1 & 1 \end{pmatrix}$. Their reductions are two different elements of order $2$ that do not commute. The subgroup they generate has order dividing $6$ ([[grp.cosets.lagrange]]) and greater than $3$, since it contains the identity, the two generators and their two different products; so it is everything. Hence reduction modulo $2$ is onto, and $[SL_2(\mathbb{Z}) : \Gamma(2)] = 6$ by [[grp.homs.first-isomorphism]]. Therefore
 
   $$[SL_2(\mathbb{Z}) : \Gamma] = [SL_2(\mathbb{Z}) : \Gamma(2)]\,[\Gamma(2) : \Gamma'] = 6 \cdot 2 = 12$$
 
@@ -58,5 +58,6 @@ annotations:
     a subgroup by writing it as a kernel"; [[tech.identify-a-quotient-by-a-surjection]] for the two indices.'
   related_uses:
   - The generation step of [[grp.free.psl2z-is-free-product]] is the same descent with all quotients allowed;
-    [[grp.linear.sl2-over-the-integers]] has both the descent and reduction modulo $m$; the subgroup $\Gamma(2)$
-    is the witness of [[grp.linear.false-psl2-z-simple]].
+    [[grp.linear.sl2-over-the-integers]] has both the descent and reduction modulo $m$; the image
+    $\Gamma(2)/\lbrace I, -I \rbrace$ is the normal subgroup of $PSL_2(\mathbb{Z})$, neither trivial nor
+    everything, that refutes [[grp.linear.false-psl2-z-simple]].

@@ -84,7 +84,7 @@ export default function Commands() {
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6em" } as React.CSSProperties}>
         <p>
-          The first helper strikes out partners, and the square stands as after your program. The second one also exchanges <i>a</i> and <i>b</i>, {same(u, v) ? "and this time the square stands the same." : "and now the square stands differently!"}
+          The first helper strikes out partners, and the square stands as after your program. The second one also exchanges neighbours <i>a</i> and <i>b</i>, each also as its “undo”, until all <i>a</i> stand on the left, {same(u, v) ? "and this time the square stands the same." : "and now the square stands differently!"}
         </p>
         <p>{commute ? "These two commands commute, so the second helper is harmless for every program." : same(u, v) ? "But these two commands do not commute. Find a program with which the second helper does harm." : "These two commands do not commute."}</p>
       </div>

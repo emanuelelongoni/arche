@@ -22,7 +22,7 @@ export default function OwnStar() {
       <Dial id="star-d" label={<>The lane {d} m along the inward normals</>} value={d} min={0} max={400} step={5} on={far} says={`${d} metres`} />
       <Dial id="star-t" label="Walk along the northern border" value={g} min={0} max={180} step={2} on={go} says={`place ${g} of 180`} />
       <div className="duo duo--even">
-        <Sheet says="An ellipse, a lane inside, the star of the centres, and a string">
+        <Sheet says="An ellipse, the lane along its inward normals, the star of the centres, and a string">
           <path className="tri-side" d={v.d(BORDER)} />
           <path className="hair" d={v.d(STAR)} />
           <path className="with" d={v.d(all.map((x) => inside(x, d / 100)))} />

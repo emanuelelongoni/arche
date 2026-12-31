@@ -22,8 +22,12 @@ export const place = (s) => s.reduce((p, x, k) => add(p, by(x / 180, CORNERS[k])
 export const angles = (p) => CORNERS.map((c) => 60 + 120 * dot(p, c));
 /** The nearest shape with whole angles of at least `min` degrees. */
 export const whole = (s, min = 1) => {
-  let t = s.map((x) => Math.max(min, Math.round(x)));
-  for (let d = 180 - t[0] - t[1] - t[2]; d; d = 180 - t[0] - t[1] - t[2]) t[t.indexOf(Math.max(...t))] += Math.sign(d);
+  const t = s.map((x) => Math.max(min, Math.round(x)));
+  for (let d = 180 - t[0] - t[1] - t[2]; d; d = 180 - t[0] - t[1] - t[2]) {
+    // One degree more or less, where it costs least.
+    const e = Math.sign(d), cost = t.map((x, i) => (x + e < min ? Infinity : 2 * e * (x - s[i])));
+    t[cost.indexOf(Math.min(...cost))] += e;
+  }
   return t;
 };
 export const letter = (s, e = 1e-7) => (s.some((x) => Math.abs(x - 90) < e) ? "" : "OABC"[1 + s.findIndex((x) => x > 90)]);

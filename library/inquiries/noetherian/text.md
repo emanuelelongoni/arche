@@ -17,18 +17,18 @@ A point jumps about the plane. A rule tells it where to go next, for instance fr
 
 Two of the four are easy to understand. The rule $(x, y) \mapsto (x + 1, y + 2x + 1)$ keeps the point on $y = x^2$, for if $y = x^2$, then $y + 2x + 1 = (x + 1)^2$. One line of algebra, and all jumps are settled at once.
 
-But the rule $(x, y) \mapsto (x + 1, y)$ is a warning. On the curve
+But the rule $(x, y) \mapsto (x + 1, y)$ is a warning. Take the plane with real coordinates. On the curve
 
 $$y = x(x-1)(x-2)(x-3)(x-4)$$
 
 the point $(0, 0)$ is seen five times, at $x = 0, 1, 2, 3, 4$. At the sixth look it is gone. With more factors it would stay for a hundred looks, or for a million, and then leave.
 
 :::try sixlooks
-Show that with this rule and this curve six looks always suffice, wherever the point starts: if it is on the curve at the first six looks, it stays for ever. (In fact no point passes all six.) How many looks suffice if there are a hundred factors?
+Show that with this rule and this curve, in the real plane, six looks always suffice, wherever the point starts: if it is on the curve at the first six looks, it stays for ever. (In fact no point passes all six.) How many looks suffice if there are a hundred factors?
 +++ A hint
 Let the point start at $(a, b)$, and write $h(x)$ for the right side. What do the first six looks say about $h(x) - b$?
 +++ Ours
-If the point is on the curve at the first six looks, then $h(a + k) = b$ for $k = 0, \dots, 5$. So the polynomial $h(x) - b$, which is not $0$, has six zeros. But its degree is $5$, so it has at most five. So no point at all passes six looks, and nothing is left to show.
+If the point is on the curve at the first six looks, then $h(a + k) = b$ for $k = 0, \dots, 5$. So the polynomial $h(x) - b$, which is not $0$, has six different zeros $a, a + 1, \dots, a + 5$. But its degree is $5$, so it has at most five. So no point at all passes six looks, and nothing is left to show.
 
 With a hundred factors $101$ looks suffice, by the same reason. And $100$ are not enough, as the start $(0, 0)$ shows.
 :::
@@ -236,7 +236,7 @@ If $h = 0$, there is nothing to show. If not, the largest term of $h$ lies to th
 Go on like this. Below each product of powers there are only finitely many others, so after finitely many steps $0$ remains. Together, $h$ is a sum of multiples of the $g_i$.
 :::
 
-How does one find such $g_i$, and how does one decide whether a given polynomial is new? The example shows the way. Bruno Buchberger made a method of it in 1965. Begin with a finite list of polynomials other than $0$. Take two of them. Multiply each by a number and a product of powers, so that both largest terms become the *least* common multiple of the two products of powers, with the number $1$ in front. In the difference they cancel. Now take away multiples of the polynomials in the list, until no term is a multiple of one of their largest terms. If something other than $0$ remains, add it to the list. Do this for every pair, the new ones included. [This ends, and then the largest terms of the list show all corners](A:ring.groebner.algorithm). We do not prove that here. Such a list is called a *Gröbner basis*. After that a polynomial lies in the ideal exactly if nothing remains of it. So the test for new is a calculation.
+How does one find such $g_i$, and how does one decide whether a given polynomial is new? The example shows the way. Bruno Buchberger made a method of it in 1965. Begin with a finite list of polynomials other than $0$. Take two of them. Multiply each by a number and a product of powers, so that both largest terms become the *least* common multiple of the two products of powers, with the number $1$ in front. In the difference they cancel. Now take away multiples of the polynomials in the list, until no term is a multiple of one of their largest terms. If something other than $0$ remains, add it to the list. Do this for every pair, the new ones included. [This ends, and then the largest terms of the list show all corners](A:ring.groebner.algorithm). We do not prove that here. Such a list is called a *Gröbner basis*. After that a polynomial lies in the ideal exactly if nothing remains of it. So the test for new is a calculation, if one can calculate exactly with the coefficients and see whether one of them is $0$.
 
 :::law Hilbert's theorem
 (David Hilbert, 1890) Let $S$ be any set of polynomials in $n$ unknowns with coefficients in a field. One can choose finitely many polynomials in the ideal of $S$ such that all of $S$ lies in their ideal. And a list of polynomials in which each entry is new for the ones before it always ends.
@@ -369,7 +369,7 @@ The game is made move by move, so an endless list would give an endless game. Th
 There is a number that depends only on the number $n$ of the unknowns, the degree $e$ of the condition and the degree $d$ of the rule, and with so many looks one always knows whether a point stays for ever.
 :::
 
-So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new, which Buchberger's method decides. Then one *knows* that it is over.
+So here is an answer to the question how long it can take: the number of unknowns alone is not enough, but with the two degrees it is. In general this bound is far too large to be used. But notice what one has besides. One need not know beforehand how long it takes. One calculates $p_1, p_2, \dots$ until one of them is not new. If one can add, multiply and divide the coefficients exactly and see whether a number is $0$, as with fractions or on a clock $p$, Buchberger's method decides this. Then one *knows* that it is over.
 
 :::read R:dev.ring.noether.finish.what-is-missing | Can one go on for ever naming elements that are missing?
 The same game in the whole numbers and with polynomials over them. Why each climb stops, and why there need not be a longest.
@@ -621,23 +621,23 @@ With infinitely many unknowns replace $x_1$ by $0$ and $x_{i+1}$ by $x_i$. Every
 +++ A hint
 For the first part the curve with several factors helps. For the second let the rule push the coordinates on.
 +++ Ours
-In the plane take $(x, y) \mapsto (x + 1, y)$ and $y = x(x-1) \cdots (x - r + 2)$, with $r - 1$ factors. For $r = 1$ the product is empty, and the curve is $y = 1$: it is never left, and one look suffices. For $r \ge 2$ the start $(0, 0)$ passes $r - 1$ looks and then leaves. And $r$ looks suffice, for a polynomial of degree $r - 1$ that is not constant does not take the same value $r$ times.
+In the real plane take $(x, y) \mapsto (x + 1, y)$ and $y = x(x-1) \cdots (x - r + 2)$, with $r - 1$ factors. For $r = 1$ the product is empty, and the curve is $y = 1$: it is never left, and one look suffices. For $r \ge 2$ the start $(0, 0)$ passes $r - 1$ looks and then leaves. And $r$ looks suffice, for a polynomial of degree $r - 1$ that is not constant does not take the same value at $r$ different places.
 
 With $r$ unknowns take $(x_1, \dots, x_r) \mapsto (x_2, \dots, x_r, x_1)$ and the condition $x_1 = 0$. The looks ask for $x_1 = 0$, then $x_2 = 0$, up to $x_r = 0$, and after that they repeat. The point $(0, \dots, 0, 1)$ passes $r - 1$ looks and fails at the last one.
 :::
 
 ## Still open
 
-**How many equations?** Finitely many equations are always enough. But how many? Calculate with complex numbers in projective space, where all terms of an equation have the same degree. Are two equations enough for each curve that is a single piece? Take the curve of the points $(s^4 : s^3t : st^3 : t^4)$. If one calculates in a field that contains a clock $\ell$, with a prime $\ell$, two are enough for it, as Robin Hartshorne showed in 1979. With complex numbers nobody knows.
+**How many equations?** Finitely many equations are always enough. But how many? Calculate with complex numbers in projective space of dimension three, with four coordinates, where all terms of an equation have the same degree. Are two equations enough for each curve there that is a single piece? Take the curve of the points $(s^4 : s^3t : st^3 : t^4)$. If one calculates in a field that contains a clock $\ell$, with a prime $\ell$, two are enough for it, as Robin Hartshorne showed in 1979. With complex numbers nobody knows.
 
-**Does it ever come there?** Let a starting point with whole coordinates be given, a rule that consists of sums $ax + by + \cdots$ with whole numbers, and a plane $ax + by + \cdots = 0$ of the same kind. Is there a method that decides in each such case whether the point ever gets to the plane? Until 2026 this was known only up to four coordinates. In December 2026 [proofs for any number of them](https://mathworld.wolfram.com/SkolemProblem.html) were announced. For one of them a second person is reported to have checked a proof written for a computer. Others still wait. So perhaps this question is no longer open.
+**Does it ever come there?** Let a starting point with whole coordinates be given, a rule that consists of sums $ax + by + \cdots$ with whole numbers, and a plane $ax + by + \cdots = 0$ of the same kind. All these numbers may be negative. Is there a method that decides in each such case whether the point ever gets to the plane? Until 2026 this was known only up to four coordinates. In December 2026 [proofs for any number of them](https://mathworld.wolfram.com/SkolemProblem.html) were announced. For one of them a second person is reported to have checked a proof written for a computer. Others still wait. So perhaps this question is no longer open.
 
 :::answer 3
 **Which lists must come to an end?** Answer for the last time. Say what "new" has to mean, what one learns without knowing when it ends, and where it fails.
 :::
 
 :::ours
-**Our answer.** Lists in which each entry must be new, if "new" means: not obtained from the earlier ones by multiplying and adding, and if there are finitely many unknowns. Behind it stands something simpler. Whole numbers cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
+**Our answer.** Lists in which each entry must be new, if "new" means: not obtained from the earlier ones by multiplying and adding, and if there are finitely many unknowns. Behind it stands something simpler. Whole numbers from $0$ on cannot fall for ever. So in an endless list of points with finitely many such coordinates some point lies above an earlier one. The largest terms carry this over from numbers to polynomials.
 
 From the ending alone a great deal follows. Infinitely many conditions say no more than finitely many. For each rule and each curve there is a number $N$ such that a point that is on the curve at the first $N$ looks stays there for ever. A set of solutions falls into finitely many pieces. And what holds for all sets of solutions can be proved by looking at a smallest one for which it fails.
 

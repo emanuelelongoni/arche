@@ -21,7 +21,7 @@ export const Q = {
   inv: (a) => Q.of(a[1], a[0]),
   zero: (a) => a[0] === 0n,
 };
-/** Numbers on the clock p, for a prime p. */
+/** Numbers on the clock p, for a prime p so small that (p - 1)² is an exact JavaScript number. */
 export const clock = (p) => {
   const of = (n) => ((n % p) + p) % p;
   const pow = (a, e) => (e ? (e % 2 ? (a * pow(a, e - 1)) % p : pow((a * a) % p, e / 2)) : 1);
@@ -188,7 +188,7 @@ export const boardWords = (named) => {
   if (l === 0) return `${mv}, and nothing is left. The game is over.`;
   return `${mv}. ${l === Infinity ? "Infinitely many crossings are left" : `${l} ${l === 1 ? "crossing is" : "crossings are"} left`}.`;
 };
-/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. */
+/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. Exact for the small m used here, up to 51. */
 export const record = (m) => 2 ** (m + 2) - m - 3;
 export const slowWords = (m, named) => {
   const n = named.length, l = left(named), mv = `${n} ${n === 1 ? "move" : "moves"}`;

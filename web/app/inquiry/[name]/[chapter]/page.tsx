@@ -31,7 +31,7 @@ function Part({ b, inquiry }: { b: View; inquiry: string }) {
     case "h2":
       return <h2 id={b.id} dangerouslySetInnerHTML={{ __html: b.html }} />;
     case "piece":
-      return <Piece inquiry={inquiry} name={b.name} />;
+      return <Piece inquiry={inquiry} name={b.name} said={b.said} />;
     case "law":
       return (
         <section className="inq__law">
@@ -99,7 +99,7 @@ export default async function ChapterPage({ params }: Props) {
   const home = `/inquiry/${name}`;
   const next = q.chapters[n];
   return (
-    <div className="inq light-day" style={{ "--you": q.colour } as CSSProperties}>
+    <div className="inq" style={{ "--own": q.colour } as CSSProperties}>
       <Header immersive />
       <main className="inq__page" key={n}>
         <header className="inq__head">

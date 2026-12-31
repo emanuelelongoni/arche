@@ -16,6 +16,10 @@ export const lightAt = (hour: number): Light =>
 /** The light the page has now. Day where nothing was said, as without scripts. */
 export const lightNow = (): Light => (document.documentElement.dataset.light as Light | undefined) ?? "day";
 
+/** What stays light at night, so that ink on it has to be the dark ink of the day: pictures whose words call something
+ * black or white, and work with a paper of its own that is neither dark nor turned dark. */
+export const STAYS_LIGHT = "[data-said~='shade'], .light-day:not(path, .light-turns, .light-dark, .inq__piece:not([data-said~='shade']))";
+
 /** Calls back whenever the light of the page changes. */
 export function onLight(call: (l: Light) => void, signal?: AbortSignal) {
   if (signal?.aborted) return;
@@ -23,5 +27,5 @@ export function onLight(call: (l: Light) => void, signal?: AbortSignal) {
 }
 
 /** Runs in the head, before anything is painted, so that no page flashes in the wrong light. Afterwards it looks again at
- * the next full hour, and whenever the reader comes back to the page. The colour of the browser's own bar is a tag of this script and not of React. */
-export const LIGHT_SCRIPT = `(()=>{const L=${JSON.stringify(Object.entries(LIGHTS).map(([l, x]) => [l, x.from, x.top]))},h=document.documentElement,m=document.createElement("meta");m.name="theme-color";document.head.append(m);let t;const s=()=>{const d=new Date(),l=[...L].reverse().find(x=>x[1]<=d.getHours())||L[3],o=h.dataset.light;h.dataset.light=l[0];m.content=l[2];clearTimeout(t);t=setTimeout(s,36e5-(d.getMinutes()*6e4+d.getSeconds()*1e3)+500);if(o&&o!==l[0])dispatchEvent(new Event("arche-light"))};s();document.addEventListener("visibilitychange",()=>document.hidden||s());addEventListener("focus",s);addEventListener("pageshow",s)})()`;
+ * the next full hour, whenever the reader comes back to the page, and when React has made the page anew and the light is gone from it. The colour of the browser's own bar is a tag of this script and not of React. */
+export const LIGHT_SCRIPT = `(()=>{const L=${JSON.stringify(Object.entries(LIGHTS).map(([l, x]) => [l, x.from, x.top]))},h=()=>document.documentElement,m=document.createElement("meta");m.name="theme-color";document.head.append(m);let t;const s=()=>{const d=new Date(),l=[...L].reverse().find(x=>x[1]<=d.getHours())||L[3],o=h().dataset.light;h().dataset.light=l[0];m.content=l[2];m.isConnected||document.head.append(m);clearTimeout(t);t=setTimeout(s,36e5-(d.getMinutes()*6e4+d.getSeconds()*1e3)+500);if(o&&o!==l[0])dispatchEvent(new Event("arche-light"))};s();for(const x of[{childList:true},{attributes:true,subtree:true,attributeFilter:["data-light"]}])new MutationObserver(()=>h()&&(h().dataset.light||s())).observe(document,x);document.addEventListener("visibilitychange",()=>document.hidden||s());addEventListener("focus",s);addEventListener("pageshow",s)})()`;

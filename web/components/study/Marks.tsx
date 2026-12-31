@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type Ref } from "react";
 import { anchorOf, find, isHidden, type Anchor } from "../../lib/anchor";
 import { isWritten } from "../../lib/study/backup";
-import { lightNow } from "../../lib/light";
+import { lightNow, STAYS_LIGHT } from "../../lib/light";
 import { INK } from "../../lib/study/ink";
 import { barsOf, between, pathOf, wordAt, type Bar } from "../../lib/study/lines";
 import type { Space } from "../../lib/study/space";
@@ -144,7 +144,7 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
         while (taken.some((o) => Math.abs(o.y - y) < SIGN && Math.abs(o.x - right) < SIGN)) y += 6;
         taken.push({ x: right, y });
       }
-      next.set(m.id, { bars, light: night && !!holder.closest(".plate, .fig, .light-day"), x: right, y });
+      next.set(m.id, { bars, light: night && !!holder.closest(STAYS_LIGHT), x: right, y });
     }
     setSpots((was) => (JSON.stringify([...was]) === JSON.stringify([...next]) ? was : next));
   }, [host, layer, onLayer, space, stand]);

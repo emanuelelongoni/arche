@@ -163,6 +163,68 @@ test("long combined journeys and phone journeys default to the tree and can swit
   await expect(page.locator(".tree")).toBeVisible();
 });
 
+test("the tree shows a long line only for the stage that is pointed at or chosen", async ({ page }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const tree = page.locator("#pane .tree");
+  const far = tree.locator(".ways .far").first();
+  await expect(far).toHaveCSS("opacity", "0");
+  const stage = tree.locator(`[data-k="${(await far.getAttribute("data-e"))!.split("-")[1]}"]`);
+  const before = await tree.locator("svg").first().innerHTML();
+  await stage.hover();
+  await expect(tree.locator(".over .far.lit").first()).toHaveCSS("opacity", "1");
+  await page.mouse.move(5, 5);
+  // Nothing of it stays behind.
+  await expect(tree.locator(".over, .dim")).toHaveCount(0);
+  expect(await tree.locator("svg").first().innerHTML()).toBe(before);
+  await stage.click();
+  await expect(tree.locator(".over .far.lit").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator(".view .about")).toContainText("Rests on");
+});
+
+test("every name fits on its card, also a long one of a goal, and a goal has a frame", async ({ page }) => {
+  for (const [width, goal] of [[1440, "subject-groups"], [320, "subject-groups"], [1440, "reading-108"], [320, "reading-108"], [390, "reading-0"], [1440, "reading-294"], [320, "reading-294"], [390, "question-sylow"]] as const) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`/way#to-${goal}`);
+    await expect(page.locator(".tree .stage").first()).toBeVisible();
+    const cut = await page.locator(".tree .stage").evaluateAll((l) => l.filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+    expect(cut, `${goal} at ${width}`).toEqual([]);
+    // No word loses a letter to the next line.
+    const split = await page.locator(".tree .stage b").evaluateAll((l) => l.flatMap((b) => [...b.childNodes].filter((n) => n.nodeType === 3).flatMap((n) => [...n.textContent!.matchAll(/[\p{L}]+/gu)].filter((w) => {
+      const r = document.createRange();
+      r.setStart(n, w.index);
+      r.setEnd(n, w.index + w[0].length);
+      return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+    }).map((w) => w[0]))));
+    expect(split, `${goal} at ${width}`).toEqual([]);
+    const top = page.locator(".tree .stage.goal");
+    if (await top.count()) await expect(top.first()).toHaveCSS("border-top-width", "2px");
+  }
+});
+
+test("the overview shows every stage without its name, and a leaf leads to its card", async ({ page }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  const cards = await page.locator("#pane .stage").count();
+  await page.getByRole("button", { name: "Overview" }).click();
+  const buds = page.locator(".whole [data-k]");
+  await expect(buds).toHaveCount(cards);
+  // One stop for the Tab key, and arrows from there.
+  await expect(page.locator('.whole [tabindex="0"]')).toHaveCount(1);
+  await page.locator('.whole [tabindex="0"]').focus();
+  await page.keyboard.press("Home");
+  for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowUp");
+  await expect(buds.nth(3)).toBeFocused();
+  const title = (await buds.nth(3).getAttribute("data-node-title"))!;
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-shape="tree"]')).toHaveAttribute("aria-pressed", "true");
+  const card = page.locator('#pane .stage[aria-pressed="true"]');
+  await expect(card).toHaveAttribute("data-node-title", title);
+  await expect(card).toBeInViewport();
+  await expect(page.locator(".view .about")).toBeVisible();
+});
+
 test("Close Reference returns to the opener, including from the alphabetical index", async ({ page }) => {
   await page.goto("/way");
   const open = page.getByRole("link", { name: "Find a journey" });

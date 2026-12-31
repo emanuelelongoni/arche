@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { faceOn, type FaceId } from "../../lib/faces/faces";
+import { sheet } from "../../lib/sheets";
 import "./face.css";
 
 /** Only the face that is shown is fetched, code, style and data. */
@@ -32,7 +33,7 @@ export function Face({ date, touch }: { date: string; touch?: () => void }) {
   }, []);
   const Show = SHOWS[id];
   return (
-    <section ref={box} className="face light-day" data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
+    <section ref={box} className={`face ${sheet("face", id)}`} data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
       <h2 id="reference">Reference</h2>
       <div className="face__body">{near && <Show key={id} />}</div>
       <footer>

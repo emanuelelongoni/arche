@@ -125,7 +125,7 @@ function places(i: number, k: number, v: number): number[] {
   if (i === 3 && v > 0) inside(v * v - 1 / k);
   return found;
 }
-/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is a machine number, and heights closer than SAME count as equal. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
+/** The greatest r such that all places closer than r to x serve for the error e and the first n functions of a family. Infinity if the whole interval serves. For the settings of the tool, with places in steps of 1/100 and errors in steps of 1/10: the radius is computed up to the rounding of the machine, and heights closer than SAME count as equal. A continuous function reaches the error for the first time at a place where it is met exactly, so the nearest such place decides. */
 export function margin(i: number, n: number, x: number, e: number) {
   let best = Infinity;
   for (let k = 1; k <= n; k++) {
@@ -135,7 +135,7 @@ export function margin(i: number, n: number, x: number, e: number) {
   return best;
 }
 
-/** Euler's polygon with k steps for x′ = −2√x from the height 1, on the times from 0 to 2. */
+/** Euler's polygon with k equal steps for x′ = −2√max(x, 0) from the height 1, on the times from 0 to 2. */
 export function polygon(k: number) {
   const out = [1];
   for (let i = 0; i < k; i++) out.push(out[i] - (4 / k) * Math.sqrt(Math.max(out[i], 0)));

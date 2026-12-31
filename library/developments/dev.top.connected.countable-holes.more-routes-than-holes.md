@@ -84,9 +84,9 @@ If $p = q$, take $m = p$ and stand still. And there are points outside $D$, sinc
 [^more]: The holes that lie in this plane are countable too. There is a plane through $p$ and $q$ if there is a direction other than the one from $p$ to $q$, that is, if $n \ge 2$.
 
 :::pause
-On the line one hole is enough to stop a walker. Which sentence of the proof is false there?
+On the line one hole is enough to stop a walker. What goes wrong with the proof there?
 +++
-That two different routes have only $p$ and $q$ in common. There are many routes on the line too, for one may first go too far and then turn back. But every way from $p$ to $q$ passes through all numbers between them. So one hole between them spoils all routes at once.
+On the line only one point is equally far from $p$ and $q$, the one in the middle. So the proof gives only one route. There are many other routes, for one may first go too far and then turn back. But two of these have more than $p$ and $q$ in common, since every way from $p$ to $q$ passes through all numbers between them. So one hole between them spoils all routes at once.
 :::
 
 :::recall guess
@@ -180,7 +180,7 @@ A point $x$ of a space $X$ is *harmless* if $X$ without $x$ is connected.
 
 (a) Show that a homeomorphism carries harmless points to harmless points, and the others to others.
 
-(b) Count the harmless points of the intervals $(0, 1)$, $[0, 1)$ and $[0, 1]$, of the letter Y, of the letter X and of a circle. Here Y consists of three segments and X of four, which have one end in common and no other common points. All ends belong to the figures. Conclude that no two of the six figures are homeomorphic.
+(b) Count the harmless points of the intervals $(0, 1)$, $[0, 1)$ and $[0, 1]$, of the letter Y, of the letter X and of a circle. Here Y consists of three closed segments and X of four, each with more than one point. In each figure the segments have one end in common, and any two of them have no other common point. All ends belong to the figures. Conclude that no two of the six figures are homeomorphic.
 +++ hint
 For Y and X look at three kinds of points: free ends, inner points of a segment, and the place where all segments meet.
 +++
@@ -208,7 +208,7 @@ If $f$ had a positive and a negative value, how often would it take the value $0
 +++
 (a) A polynomial is continuous. If it had a positive and a negative value, $0$ would lie strictly between two values, and there would be uncountably many zeros.
 
-(b) By (a) the value $0$ is the least or the greatest value of $f$. Let it be the least. The function $x \mapsto f(x, y_0)$ of one variable has its least value at $x_0$, so its derivative there is $0$. The same holds for $y$. If $0$ is the greatest value, look at $-f$.
+(b) By (a) the value $0$ is the least or the greatest value of $f$. Let it be the least. The polynomial $g(x) = f(x, y_0)$ in one variable has its least value at $x_0$. So $\frac{g(x_0 + h) - g(x_0)}h$ is at least $0$ for $h > 0$ and at most $0$ for $h < 0$. A polynomial has a derivative, and this is the limit from both sides, so it is $0$. The same holds for $y$. If $0$ is the greatest value, look at $-f$.
 
 (c) It has the value $1$ at $(1, 0)$ and $-1$ at $(-1, 0)$. So by (a) it has uncountably many real zeros. One variable more has changed everything.
 :::

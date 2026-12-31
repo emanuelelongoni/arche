@@ -26,7 +26,7 @@ Somebody covers $[0, 1]$ by open sets of any kind. Is there always one margin th
 
 Let a space with a distance be covered by a family of open sets. We say that the point $x$ has the *margin* $r > 0$ if the ball $B(x, r)$ lies in some set of the family. Every point has some margin, because it lies in one of the sets, and this set is open. We look for one number that is a margin for all points.
 
-*First attempt.* Choose one margin for each point, and take the least of the chosen numbers. In a space with finitely many points this works. But infinitely many positive numbers need not have a least one. In the opening the margin $x$ that each $x > 0$ has in its own set comes as near to $0$ as one likes.
+*First attempt.* Choose one margin for each point, and take the least of the chosen numbers. In a space with finitely many points, but at least one, this works. (In the empty space every positive number is a margin for all points.) But infinitely many positive numbers need not have a least one. In the opening the margin $x$ that each $x > 0$ has in its own set comes as near to $0$ as one likes.
 
 *Second attempt.* The interval $[0, 1]$ is compact. This means:
 
@@ -44,7 +44,7 @@ Is $\frac1{10}$ a margin for the number $\frac1{20}$?
 No. Everything closer to $\frac1{20}$ than $\frac1{10}$ contains $0$, so only the set of $0$ could contain it. But it also contains $\frac{12}{100}$, and this number is not in the set of $0$.
 :::
 
-The point $\frac1{20}$ is covered, but it lies near the end of the set that covers it. *Being covered is not the same as having room.* A number that is a margin for a few points need not be a margin for the points in between.
+The point $\frac1{20}$ is covered, but it lies near the end of the set that covers it. *Whoever is covered has some room, but not always as much as one wants.* A number that is a margin for a few points need not be a margin for the points in between.
 
 ## Half the room
 
@@ -71,7 +71,7 @@ Such a number is called a *Lebesgue number* of the covering.
 For $[0, 1]$ there always is one. If your reason was that every point has some margin, it is not enough yet: this holds for the numbers strictly between $0$ and $1$ too, and there the open sets $\frac x2 < y < 2x$ have no common margin, because every margin of $y$ is less than $y$.
 :::
 
-In the tool you can see how much room each point has. The height of the curve above a point is the least upper bound of all its margins, for all sets of the family.
+In the tool you can examine the points up to $0.4$ and, in a second view, those up to $0.04$. The height of the curve above a point is the least upper bound of all its margins, for all sets of the family. Where the curve leaves the window, the words below still tell this number.
 
 ::live top-compact/margins
 
@@ -81,7 +81,7 @@ Take $0$ away from the space, and with it the set of $0$. Then the space $(0, 1]
 Yes, every number up to $1$ and beyond is one, for the set of the number $1$ is now the whole space. Without compactness a common margin is not forbidden. It is only no longer promised. With the thinner sets, for $x$ all numbers between $\frac x2$ and $2x$, [there is none][^thin].
 :::
 
-[^thin]: Everything closer to $y$ than $y$ comes as near to $0$ as one likes, and the set of $x$ contains nothing below $\frac x2$. So every margin of $y$ is less than $y$. More exactly, $y$ has in the set of $x$ the room $y - \frac x2$ to the left and, if $x \le \frac12$, the room $2x - y$ to the right. For $y \le \frac58$ the choice $x = \frac45 y$ is the best, and it gives $\frac35 y$. For if $x > \frac12$, the room is less than $y - \frac14$, and this is not more than $\frac35 y$. If $0$ and its set are added, $y$ has the room $\frac1{10} - y$ there. The numbers $\frac35 y$ and $\frac1{10} - y$ are equal at $y = \frac1{16}$, and there the room is least, $\frac3{80}$.
+[^thin]: Everything closer to $y$ than $y$ comes as near to $0$ as one likes, and the set of $x$ contains nothing below $\frac x2$. So every margin of $y$ is less than $y$. More exactly, let $y$ lie in the set of $x$. If $x > \frac12$, this set goes as far as $1$, and $y$ has the room $y - \frac x2$, which is less than $y - \frac14$. If $x \le \frac12$, it has the smaller of the two rooms $y - \frac x2$ to the left and $2x - y$ to the right. This is at most $\frac35 y$, as one sees from the second number for $x \le \frac45 y$ and from the first for $x > \frac45 y$. For $y \le \frac58$ the choice $x = \frac45 y$ gives exactly $\frac35 y$, and $y - \frac14$ is not more. So this is the best. For $y > \frac58$ a set with $x \le \frac12$ gives at most $1 - y$, which is less than $y - \frac14$, and the sets with $x > \frac12$ come as near to $y - \frac14$ as one likes. Now add $0$ and its set. For $y < \frac1{10}$ it gives the room $\frac1{10} - y$. The numbers $\frac35 y$ and $\frac1{10} - y$ are equal at $y = \frac1{16}$, and there the room is least, $\frac3{80}$. For $y > \frac58$ it is more than $\frac38$.
 
 ::drills margins
 
@@ -97,7 +97,7 @@ Look back at the proof. What did it use about margins? Only the three points in 
 
 A family of subsets that contains the empty set, all subsets of its members, and the union of any two members, is called [an *ideal* of subsets][^ideal].
 
-[^ideal]: The name comes from algebra. The subsets of a set form a ring, with the symmetric difference as sum and the intersection as product. The ideals of this ring are exactly these families. For an ideal of the ring contains with $A$ every product $A \cap B$, so every subset of $A$. With $A$ and $B$ it contains $A \cup B$, which is the sum of $A$, $B$ and $A \cap B$. Conversely, if a family has the three properties, it contains with $A$ and $B$ their symmetric difference, a subset of $A \cup B$, and with $A$ every $A \cap C$.
+[^ideal]: The name comes from algebra. The subsets of a set form a ring, with the symmetric difference as sum and the intersection as product. To see this, replace each subset by the function that is $1$ on it and $0$ elsewhere, and calculate modulo $2$. Then sum and product are those of the values. Each subset is its own negative, since $1 + 1 = 0$. The ideals of this ring are exactly these families. For an ideal of the ring contains with $A$ every product $A \cap B$, so every subset of $A$. With $A$ and $B$ it contains $A \cup B$, which is the sum of $A$, $B$ and $A \cap B$. Conversely, if a family has the three properties, it contains with $A$ and $B$ their symmetric difference, a subset of $A \cup B$, and with $A$ every $A \cap C$.
 
 :::pause
 One often thinks of the members of an ideal as the small sets. Does one of the three rules say that they are small? And may the whole space be a member?

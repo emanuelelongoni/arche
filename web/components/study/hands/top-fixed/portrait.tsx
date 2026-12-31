@@ -13,12 +13,12 @@ const U = (t: number) => 150 + 4 * t;
 const V = (d: number) => 130 - 3.2 * d;
 const STARTS = Array.from({ length: 12 }, (_, i) => [1.15 * Math.cos((Math.PI * i) / 6 + 0.2), 1.15 * Math.sin((Math.PI * i) / 6 + 0.2)]);
 const SAYS: Record<ReturnType<typeof face>, [string, string]> = {
-  saddle: ["A saddle", "Motions that start exactly on one line come in. All others go away in the end, even those that first come nearer. The resting point is not stable."],
-  "node in": ["A node, coming in", "Every motion comes to rest, and in the end along one direction."],
+  saddle: ["A saddle", "The resting point itself stays. Other motions that start exactly on one line come in. All the rest go away in the end, even those that first come nearer. The resting point is not stable."],
+  "node in": ["A node, coming in", "Every motion tends to the resting point. Each one but the rest itself has a direction in the end, that of an eigenvector. It can depend on the start."],
   "node out": ["A node, going out", "Every motion except the rest itself goes away."],
-  "focus in": ["A focus, coming in", "Every motion turns round the point for ever and comes to rest."],
-  "focus out": ["A focus, going out", "Every motion turns round the point and goes away."],
-  centre: ["A centre", "The motions run on ellipses. The smallest change of the trace destroys this picture."],
+  "focus in": ["A focus, coming in", "Every motion except the rest itself turns round the point for ever and tends to it."],
+  "focus out": ["A focus, going out", "Every motion except the rest itself turns round the point and goes away."],
+  centre: ["A centre", "Every motion except the rest itself runs on an ellipse. The smallest change of the trace destroys this picture."],
   border: ["On the border", "One eigenvalue is 0. There is more than one resting point here."],
 };
 
@@ -44,7 +44,7 @@ export default function Portrait() {
   return (
     <>
       <p>
-        The trace is <Scrub value={t} min={-30} max={30} px={6} label="The trace, in tenths" show={(v) => dec(v / 10, 1)} on={setT} /> and the determinant <Scrub value={d} min={-20} max={30} px={6} label="The determinant, in tenths" show={(v) => dec(v / 10, 1)} on={setD} />.
+        The trace is <Scrub value={t} min={-30} max={30} px={6} label="The trace" show={(v) => dec(v / 10, 1)} on={setT} /> and the determinant <Scrub value={d} min={-20} max={30} px={6} label="The determinant" show={(v) => dec(v / 10, 1)} on={setD} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`Motions near the resting point: ${SAYS[f][0]}`}>

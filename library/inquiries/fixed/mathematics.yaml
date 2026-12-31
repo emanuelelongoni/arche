@@ -1,7 +1,7 @@
 # What the text states in its own words and no atom was found to hold.
 - id: fold-row
   place: 'Try odd'
-  claim: 'For an odd $n$ and $0 < p < n$ there is a word of length $k \ge 1$ in the maps $L(x) = \frac x2$ and $R(x) = \frac{x+1}2$ whose composition $w$ satisfies $w(\frac pn) = \frac pn$, and then $w(x) - \frac pn = 2^{-k}(x - \frac pn)$ for all $x$. There is no such word for $\frac16$.'
+  claim: 'For integers $p$ and $n$ with $n$ odd and $0 < p < n$ there is a word of length $k \ge 1$ in the maps $L(x) = \frac x2$ and $R(x) = \frac{x+1}2$ whose composition $w$ satisfies $w(\frac pn) = \frac pn$, and then $w(x) - \frac pn = 2^{-k}(x - \frac pn)$ for all $x$. There is no such word for $\frac16$.'
   lean: { status: open, scope: To be written. }
 - id: factor-golden
   place: 'Try factor'
@@ -9,7 +9,7 @@
   lean: { status: open, scope: To be written. }
 - id: names-golden
   place: 'Try names'
-  claim: 'With $u(x) = (x - \varphi)/(x + \frac1\varphi)$ one has $u(1 + \frac1x) = -\varphi^{-2}u(x)$ for $x \notin \{0, -\frac1\varphi\}$. So every orbit of $x \mapsto 1 + \frac1x$ on the reals that never meets $0$ and does not begin at $-\frac1\varphi$ tends to $\varphi$.'
+  claim: 'With $u(x) = (x - \varphi)/(x + \frac1\varphi)$ one has $u(1 + \frac1x) = -\varphi^{-2}u(x)$ for $x \notin \{0, -\frac1\varphi\}$. The inverse is given by $x - \varphi = \sqrt5\,\frac u{1 - u}$ for $u \ne 1$. So every orbit of $x \mapsto 1 + \frac1x$ on the reals that never meets $0$ and does not begin at $-\frac1\varphi$ tends to $\varphi$.'
   lean: { status: open, scope: To be written. }
 - id: binet
   place: 'Try fibonacci'
@@ -49,7 +49,7 @@
   lean: { status: open, scope: To be written. }
 - id: race
   place: 'Try race'
-  claim: 'Under $n$ midpoint steps the part $A$ becomes $(\frac\varphi2)^n$ times the linear image of the regular pentagon turned by $36n$ degrees, and $B$ shrinks by $(\frac1{2\varphi})^n$ in the same sense. So the ratio of the parts shrinks by $\varphi^{-2}$ in each step.'
+  claim: 'Under $n$ midpoint steps the part $A$ becomes $(\frac\varphi2)^n$ times the linear image of the regular pentagon turned by $36n$ degrees (first turned, then mapped). In each step $A_k$ goes to $-\frac\varphi2A_{k+3}$ and $B_k$ to $\frac1{2\varphi}B_{k+3}$. So for $A \ne 0$ and $\|P\|^2 = \sum_k|P_k|^2$ the quotient $\|B\|/\|A\|$ is multiplied by $\varphi^{-2}$ in each step.'
   lean: { status: open, scope: To be written. }
 - id: four-friends
   place: 'Try four'
@@ -57,7 +57,7 @@
   lean: { status: open, scope: To be written. }
 - id: muller-limits
   place: 'Try curve'
-  claim: 'Let $w_n = \alpha 100^n + \beta 6^n + \gamma 5^n$ be never $0$. If $\alpha \ne 0$, then $\frac{w_{n+1}}{w_n} \to 100$. If $\alpha = 0 \ne \beta$, the limit is $6$. With $w_0 = 1$ one has $\alpha = 0$ if and only if $v = 11 - \frac{30}u$ for $u = w_1$, $v = \frac{w_2}{w_1}$, $u \ne 0$.'
+  claim: 'Let $w_n = \alpha 100^n + \beta 6^n + \gamma 5^n$ be never $0$. If $\alpha \ne 0$, then $\frac{w_{n+1}}{w_n} \to 100$. If $\alpha = 0 \ne \beta$, the limit is $6$. If $\alpha = \beta = 0$, all quotients are $5$. With $w_0 = 1$ one has $\alpha = 0$ if and only if $v = 11 - \frac{30}u$ for $u = w_1$, $v = \frac{w_2}{w_1}$, $u \ne 0$.'
   lean: { status: open, scope: To be written. }
 - id: muller-start
   place: 'Try quotients'
@@ -65,11 +65,11 @@
   lean: { status: open, scope: To be written. }
 - id: muller-factors
   place: 'Chapter "The computer that is wrong", after try hundred'
-  claim: 'The map $(u, v) \mapsto (v, 111 - \frac{1130}v + \frac{3000}{uv})$ has the fixed points $(5,5)$, $(6,6)$, $(100,100)$, and its derivative there has the eigenvalues $\frac65, 20$, then $\frac56, \frac{100}6$, then $\frac5{100}, \frac6{100}$.'
+  claim: 'The map $(u, v) \mapsto (v, 111 - \frac{1130}v + \frac{3000}{uv})$ has the fixed points $(5,5)$, $(6,6)$, $(100,100)$, and its derivative there has the eigenvalues $\frac65, 20$, then $\frac56, \frac{100}6$, then $\frac5{100}, \frac6{100}$. At $(r, r)$ the matrix has the rows $(0, 1)$ and $(-\frac{3000}{r^3}, \frac{1130}{r^2} - \frac{3000}{r^3})$, the trace $\frac{s+t}r$ and the determinant $\frac{st}{r^2}$, where $s$ and $t$ are the other two roots.'
   lean: { status: open, scope: To be written. }
 - id: cure
   place: 'Try cure'
-  claim: 'The map $x \mapsto 11 - \frac{30}x$ has the fixed points $5$ and $6$ with the derivatives $\frac65$ and $\frac56$.'
+  claim: 'The map $x \mapsto 11 - \frac{30}x$ has the fixed points $5$ and $6$ with the derivatives $\frac65$ and $\frac56$. If $|e_{n+1}| \le s|e_n| + \epsilon$ with $0 \le s < 1$ for all $n$, then $\limsup|e_n| \le \frac\epsilon{1-s}$. For $6 \le x \le 18.5$ the value lies in $[6, 10)$ and its distance from $6$ is $\frac5x|x - 6| \le \frac56|x - 6|$.'
   lean: { status: open, scope: To be written. }
 - id: product-falls
   place: 'Try product'
@@ -85,7 +85,7 @@
   lean: { status: open, scope: To be written. }
 - id: flow-circles
   place: 'Try flow'
-  claim: 'Every solution of $x^\prime = x(z-y)$, $y^\prime = y(x-z)$, $z^\prime = z(y-x)$ with positive shares of sum $1$, other than the constant one, is periodic, and $xyz$ is constant along it.'
+  claim: 'Every solution of $x^\prime = x(z-y)$, $y^\prime = y(x-z)$, $z^\prime = z(y-x)$ with positive shares of sum $1$, other than the constant one, is periodic, and $xyz$ is constant along it. On the vectors with sum $0$ the derivative of the law at $(\frac13, \frac13, \frac13)$ has the square $-\frac13$ and the eigenvalues $\pm\frac i{\sqrt3}$.'
   lean: { status: open, scope: To be written. }
 - id: reach
   place: 'Try reach'
@@ -93,7 +93,7 @@
   lean: { status: open, scope: To be written. }
 - id: no-names
   place: 'Try third'
-  claim: 'For $\lambda = e^{2\pi i p/q}$ there is no injective map $h$ of a neighbourhood of $0$ in $\mathbb C$ with $h(0) = 0$ and $h(\lambda z + z^2) = \lambda h(z)$ near $0$.'
+  claim: 'For integers $p$ and $q \ge 1$ and $\lambda = e^{2\pi i p/q}$ there is no injective map $h$ of a neighbourhood of $0$ in $\mathbb C$ with $h(0) = 0$ and $h(\lambda z + z^2) = \lambda h(z)$ near $0$.'
   lean: { status: open, scope: To be written. }
 - id: golden-diophantine
   place: 'Try golden'
@@ -113,11 +113,11 @@
   lean: { status: open, scope: To be written. }
 - id: two-means
   place: 'Try means'
-  claim: 'For $x \ge y > 0$ the difference $d$ of the pair becomes at most $\min(\frac d2, \frac{d^2}{8y})$ under $(x, y) \mapsto (\frac{x+y}2, \sqrt{xy})$.'
+  claim: 'For $x \ge y > 0$ the difference $d$ of the pair becomes at most $\min(\frac d2, \frac{d^2}{8y})$ under $(x, y) \mapsto (\frac{x+y}2, \sqrt{xy})$. For $x > y$ and the common limit $m$ of the two numbers the quotient $d_{n+1}/d_n^2$ tends to $\frac1{8m}$.'
   lean: { status: open, scope: To be written. }
 - id: walk-eigenvalues
   place: 'Chapter "Five friends in a field", before the law'
-  claim: 'On five vectors of the plane with sum $0$ the map that replaces $P_k$ by $\frac{P_k + P_{k+1}}2$ has the complex eigenvalues $\cos 36° \cdot e^{\pm i\pi/5}$ and $\cos 72° \cdot e^{\pm 2\pi i/5}$, each of multiplicity $2$.'
+  claim: 'On five vectors of the plane with sum $0$ the map that replaces $P_k$ by $\frac{P_k + P_{k+1}}2$ has the complex eigenvalues $\frac{1 + e^{2\pi ij/5}}2$, $j = 1, \dots, 4$. These are $\cos 36° \cdot e^{\pm i\pi/5}$ and $\cos 72° \cdot e^{\pm 2\pi i/5}$, each of multiplicity $2$.'
   lean: { status: open, scope: To be written. }
 - id: upside-down
   place: 'Try tangle'

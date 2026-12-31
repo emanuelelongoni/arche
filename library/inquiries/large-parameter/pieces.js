@@ -24,14 +24,14 @@ const plane = (box, cover) => {
       const pts = open ? X.chain(0, { covered: true, to: last, fade: 0 }) : X.chain(disc), xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
       const box4 = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)], k = Math.min(75, 320 / (box4[1] - box4[0] || 1), 320 / (box4[3] - box4[2] || 1)), at = ([a, b]) => [555 + k * (a - (box4[0] + box4[1]) / 2), 195 - k * (b - (box4[2] + box4[3]) / 2)];
       S("path", { d: path(pts.map(at)), class: "spot__chain" }, svg);
-      const [a, b] = [at(pts[0]), at(pts.at(-1))];
+      const [a, b] = [at(pts[0]), at(open ? pts.at(-1) : X.limit(disc))];
       S("path", { d: path([a, b]), class: "spot__sum" }, svg), S("circle", { cx: a[0], cy: a[1], r: 6, class: "spot__from" }, svg), S("circle", { cx: b[0], cy: b[1], r: 6, class: "spot__to" }, svg);
       text(svg, [170, 390], "spot__num", "what is free"), text(svg, [555, 390], "spot__num", "the chain");
       says(words, open ? X.ringWords(open) : X.spotWords(disc));
     };
     if (cover) box.append(words, quiet("How many regions are left open:"), buttons([1, 2, 3, 6, 10].map((k) => [`$${k}$`, () => ((open = k), draw())])));
     else box.append(words, slider("The disc, in half turns:", 0, 12, 0.1, 0, (v) => ((disc = v), draw())));
-    box.append(el('<p class="quiet"><span class="spot__key"></span>from the beginning to the end of the chain</p>'));
+    box.append(el('<p class="quiet"><span class="spot__key"></span>from the beginning of the chain to its end, or to the place where the end goes</p>'));
     draw();
 };
 
@@ -85,17 +85,16 @@ export const pieces = {
     let n = 100, share = 50;
     const draw = () => {
       svg.replaceChildren();
-      const k = Math.round((n * share) / 100), A = X.people(n), B = X.money(n), top = Math.max(...A, ...B), x = (i) => 40 + (680 * i) / n;
+      const k = Math.ceil((n * share) / 100), A = X.people(n), B = X.money(n), top = Math.max(...A, ...B), w = 680 / (n + 1), x = (i) => 40 + w * i;
       const hill = (a, base, cls) => {
-        const y = (i) => base - (120 * a[i]) / top, all = a.map((_, i) => [x(i), y(i)]);
-        S("path", { d: `M${x(0)} ${base}${path(all).replace("M", "L")}L${x(n)} ${base}Z`, class: cls }, svg);
-        if (k <= n) S("path", { d: `M${x(k)} ${base}${path(all.slice(k)).replace("M", "L")}L${x(n)} ${base}Z`, class: `${cls} money__chosen` }, svg);
+        const y = (i) => base - (120 * a[i]) / top, bars = (from) => `M${x(from).toFixed(2)} ${base}${a.slice(from).map((_, i) => `V${y(from + i).toFixed(2)}H${x(from + i + 1).toFixed(2)}`).join("")}V${base}Z`;
+        S("path", { d: bars(0), class: cls }, svg), S("path", { d: bars(k), class: `${cls} money__chosen` }, svg);
       };
       hill(A, 145, "money__people"), hill(B, 290, "money__gold");
       S("path", { d: "M40 145H720M40 290H720", class: "money__floor" }, svg), S("path", { d: `M${x(k)} 14V290`, class: "money__cut" }, svg);
       text(svg, [90, 40], "money__num", "people"), text(svg, [90, 185], "money__num", "money");
-      for (const q of [0, 0.5, 1]) text(svg, [x(q * n), 318], "money__num", Math.round(q * n));
-      says(words, X.moneyWords(n, k));
+      for (const q of [0, 0.5, 1]) text(svg, [x(q * n) + w / 2, 318], "money__num", Math.round(q * n));
+      says(words, `At least $${share}$ per cent heads: that means at least $${k}$. ${X.moneyWords(n, k)}`);
     };
     box.append(words, slider("The border, in per cent of heads:", 0, 100, 1, 50, (v) => ((share = v), draw())), quiet("The number of rounds:"), choice([10, 100, 1000].map((v) => [v, `$${v}$`]), 100, (v) => ((n = v), draw())));
     draw();
@@ -119,24 +118,32 @@ export const pieces = {
     const hand = grip(svg, { label: () => "Your place on the lake", cls: "duck__grip", step: 8, at: () => place, to: ([x, y]) => {
       (place = [Math.min(690, Math.max(20, x)), Math.min(405, Math.max(15, y))]), draw();
     } });
+    // Very near to the middle line or to the border the place itself jumps onto the line.
+    const near = ([x, y]) => {
+      const seen = Math.atan2(Math.abs(y - D[1]), D[0] - x);
+      return seen < 0.004 ? 0 : Math.abs(seen - X.EDGE) < 0.004 ? X.EDGE : seen;
+    };
+    const onto = ([x, y]) => [x, D[1] + (y < D[1] ? -1 : 1) * (D[0] - x) * Math.tan(near([x, y]))];
     const draw = () => {
       circles.replaceChildren(), back.replaceChildren();
       if (rings) for (let d = 100; d <= 900; d += 100) S("circle", { cx: D[0] - 0.75 * d, cy: D[1], r: d / 4, class: "duck__circle" }, circles);
-      const [x, y] = place, beta = Math.atan2(Math.abs(y - D[1]), D[0] - x), side = y < D[1] ? -1 : 1;
+      place = onto(place);
+      const [x, y] = place, beta = near(place), side = y < D[1] ? -1 : 1;
       for (const th of X.waves(beta)) {
         const a = Math.PI / 2 - th, dx = 46 * Math.cos(a), dy = 46 * Math.sin(a) * -side;
         S("path", { d: `M${x - dx} ${y - dy}L${x + dx} ${y + dy}`, class: "duck__here" }, back);
       }
       hand.draw(), says(words, X.duckWords(beta, V));
     };
+    const go = (p) => () => ((place = p), draw());
     const show = el('<div class="duck__show"></div>');
     show.append(choice([[false, "the waves"], [true, "the circles too"]], false, (v) => ((rings = v), draw())));
-    box.append(words, quiet("How fast it swims, in metres per second:"), choice([[0.5, "a duck, $0.5$"], [1, "a swan, $1$"], [4, "a barge, $4$"]], 0.5, (v) => ((V = v), draw())), show);
+    box.append(words, quiet("How fast it swims, in metres per second:"), choice([[0.5, "a duck, $0.5$"], [1, "a swan, $1$"], [4, "a barge, $4$"]], 0.5, (v) => ((V = v), draw())), quiet("Go to a place:"), buttons([["inside", go([330, 110])], ["on the border", go([316, 210 - 400 * Math.tan(X.EDGE)])], ["exactly behind", go([330, 210])], ["outside", go([420, 60])]]), show);
     draw();
   },
 
   planet(box) {
-    const svg = picture(box, "0 0 760 360", "The light of the star behind the opening, on a scale of powers of ten"), words = line(), x = (l) => 70 + (670 * l) / X.TOP, y = (v) => 20 + (290 * Math.min(14, -Math.log10(Math.max(v, 1e-14)))) / 14;
+    const svg = picture(box, "0 0 760 360", "The greatest light of the star from each place on, on a scale of powers of ten"), words = line(), x = (l) => 70 + (670 * l) / X.TOP, y = (v) => 20 + (290 * Math.min(14, -Math.log10(Math.max(v, 1e-14)))) / 14;
     let kind = "clear", at = 200;
     const draw = () => {
       svg.replaceChildren();
@@ -159,7 +166,7 @@ export const pieces = {
     let n = 2, all = [];
     const draw = () => {
       svg.replaceChildren();
-      const end = Math.max(5, Math.sqrt(n) + 5), x = (r) => 40 + (680 * r) / end, W = Array.from({ length: 341 }, (_, i) => [(end * i) / 340, X.weight(n, (end * i) / 340)]), top = Math.max(...W.map((w) => w[1]));
+      const end = Math.max(5, Math.sqrt(n) + 5, ...all), x = (r) => 40 + (680 * r) / end, W = Array.from({ length: 341 }, (_, i) => [(end * i) / 340, X.weight(n, (end * i) / 340)]), top = Math.max(...W.map((w) => w[1]));
       S("path", { d: `M40 200${path(W.map(([r, w]) => [x(r), 200 - (165 * w) / top])).replace("M", "L")}L720 200Z`, class: "shell__hill" }, svg);
       if (all.length) S("path", { d: all.map((r) => `M${x(Math.min(r, end)).toFixed(1)} 206v20`).join(""), class: "shell__points" }, svg);
       S("path", { d: "M40 200H720", class: "shell__floor" }, svg), S("circle", { cx: 40, cy: 200, r: 7, class: "shell__middle" }, svg);

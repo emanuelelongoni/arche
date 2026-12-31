@@ -24,7 +24,7 @@ export const ROWS: Row[] = [
   { name: "powers that get flat", f: (n, x) => x ** n / n, limit: () => 0, rest: (N, x) => x ** N / N },
 ];
 export const MOST = 400;
-/** The first stage that is good enough at x for this error, or 0 if it comes later than MOST. */
+/** The first stage that is good enough at x for this error, or 0 if it comes later than MOST. Meant for the values of the tool: x a multiple of 1/400 and errors from 1 to 50 hundredths. The 1e-12 only allows for rounding. */
 export function wait(row: Row, x: number, error: number) {
   for (let N = 1; N <= MOST; N++) if (row.rest(N, x) <= error + 1e-12) return N;
   return 0;

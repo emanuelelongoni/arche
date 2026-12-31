@@ -20,9 +20,9 @@ Opened on 30 December 2026.
 
 ## On trust
 
-Nothing in the main line. Told as history or as physics, and no argument leans on it beyond what the text says: the speed of waves in deep water, the picture of the arrows for light, the bounds for the circle problem and for the equation of Erdős and Moser.
+In the main line only theorems with a link to an atom. Told as history or as physics, and no argument leans on it beyond what the text says: the speed of waves in deep water, the picture of the arrows for light, the bounds for the circle problem and for the equation of Erdős and Moser.
 
-Calculations, repeated by `check.mjs`: all numbers for sums, coins, money, openings, shells and slices. The average number of meetings of four friends, 0.49, is a sum up to 1500 with a leading term for the rest. That the endlessly smooth opening leaves about $e^{-\sqrt\lambda}$ is known up to a power of $\lambda$; the text says "about", and the script compares it at three places.
+Calculations, repeated by `check.mjs`: all numbers for sums, coins, money, openings, shells and slices. The average number of meetings of four friends, 0.49: the sum over the first 10 000 rounds is 0.48737, and the rest is below 0.0072, because the chance after round n is at most $2(\pi(n - 1))^{-3/2}$. The largest $p_k$ of n = 2m satisfies $m\,p_m^2 < 1/\pi$: these numbers go to $1/\pi$, and they rise, because the quotient of the one for m + 1 and the one for m is $\frac{(2m + 1)^2}{4m(m + 1)} > 1$. The sum of `check.mjs` leaves out the $p_k$ that are more than $4\sqrt n$ steps from the middle. By `bell`, and for odd n as means of two neighbours in the row before, their fourth powers are at most $e^{-64}$. There are fewer than 51 million of them, so together they are less than $10^{-20}$. The largest one for odd n is not larger than that for n - 1, and the sum of the $p_k^2$ is the largest chance for 2n throws. For the smooth opening the text claims only what it proves: faster than every power, and not like an exponential function.
 
 ## Theorems
 
@@ -32,11 +32,12 @@ Statements of the atoms were read. Their certificates were not looked at.
 |---|---|
 | Laplace's method | `ana.asymptotics.laplace` |
 | Area under the bell | `ana.integral.gaussian` |
+| Strong law of large numbers (try quarter) | `prob.martingales.strong-law` |
+| Stirling's formula (try crowd) | `ana.series.stirling` |
 | Weak law of large numbers | `prob.finite.markov-chebyshev`, part (c) |
 | Return in the plane and not in space | `prob.finite.polya`, for the walk with 2d neighbours. The walk of the differences of the friends has other steps. The text proves its own case and only says that the border is the same |
 | One simple standstill | `ana.asymptotics.stationary-phase` |
-| Polynomials come near to continuous functions (try parts) | Weierstrass, used without a link |
-| Product for the sine (try slice) | used without a link |
+| Polynomials come near to continuous functions (try parts) | `ana.integral.weierstrass` |
 
 The other claims of the text are listed in `mathematics.yaml`, all without a certificate.
 

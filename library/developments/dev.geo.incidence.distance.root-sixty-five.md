@@ -175,7 +175,7 @@ Erdős described the grid in 1946 and conjectured that nothing is much better: f
 
 [^sawin]: W. Sawin, [*An explicit lower bound for the unit distance problem*](https://arxiv.org/abs/2605.20579) (2026).
 
-So the truth is somewhere between the exponents $1.014$ and $\frac43$. The upper one has stood since 1984. All of this is only quoted here.
+So the truth is somewhere between the exponents $1.014$ and $\frac43$. The upper one is from 1984. [A manuscript of September 2026](https://github.com/openai/math/blob/main/lean/docs/167.md) claims a slightly smaller exponent, with a proof checked in Lean; in December 2026 we knew of no other confirmation. All of this is only quoted here.
 
 :::write whole-proof proof | Circles in place of lines
 You may use this: a graph with $v \ge 1$ vertices, without loops and double edges, that is drawn in the plane such that no two edges without a common end meet, has at most $3v$ edges. From it follows, as you know, that such a graph with $n \ge 1$ vertices and $e \ge 4n$ edges, drawn in the plane in any way, has at least $\frac{e^3}{64n^2}$ pairs of edges without a common end that meet.

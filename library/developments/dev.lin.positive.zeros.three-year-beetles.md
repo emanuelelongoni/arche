@@ -73,7 +73,7 @@ The difference from before is a small one. For the eigenvalues other than $\rho$
 
 What do the beetles have that hinders them from forgetting? All round trips have a length that is a multiple of $3$. So one can hang up a clock with three hours. The beetles of age $1$ at hour $0$ that survive the year are of age $2$ at hour $1$. Take the beetles that are young in the first year and those that are young in the second year. A descendant of the first group and one of the second *are never of the same age in the same year*.
 
-In general let $h$ be the greatest common divisor of the lengths of all round trips. It is called the *period* of $A$.
+In general let $A$ be irreducible, from here to the end of this section, and let $h$ be the greatest common divisor of the lengths of all round trips. It is called the *period* of $A$.
 
 :::pause
 Suppose that beetles already have a few young ones in their second year, so that there is also an arrow from $2$ to $1$. Which round trips are there now? What is the period? Which lengths of round trips from $1$ to $1$ are possible?
@@ -81,7 +81,7 @@ Suppose that beetles already have a few young ones in their second year, so that
 There are round trips of the lengths $2$ and $3$. The period is $1$. A round trip from $1$ comes back to $1$ for the first time after two or three steps, then again after two or three, and so on, in any order. So the possible lengths are the numbers $2a + 3b$ with whole numbers $a, b \ge 0$ that are not both $0$. These are all numbers from $2$ on: an even one is made of twos, and an odd one of a three and twos.
 :::
 
-In general, too, all large lengths occur that the clock allows. Fix a place $p$. Round trips from $p$ can be made one after the other, so their lengths can be added. [The greatest common divisor of these lengths is $h$ again][^same]. [All multiples of the greatest common divisor can be written as $2a + 3b$ and so on, if negative numbers are allowed](/read/dev.nt.division.linear-equation.reached-from-two). Without negative numbers some small ones may be missing, but [from some number on all multiples are reached](/atom/prob.chains.aperiodic.proof). Now let $A$ be irreducible with $h = 1$. To go from one place to another, take a fixed path over $p$ and make round trips from $p$ on the way. So one can come from every place to every place in exactly $k$ steps for all large $k$. *Then $A$ is primitive, and [every beginning other than $0$ without negative entries is forgotten][^forget].*
+In general, too, all large lengths occur that the clock allows. Fix a place $p$. Round trips from $p$ can be made one after the other, so their lengths can be added. [The greatest common divisor of these lengths is $h$ again][^same]. Divide them all by $h$. This gives whole numbers without a common divisor greater than $1$, and with two of them their sum is among them, too. [Some small numbers may be missing, but from some number on all are there](/atom/prob.chains.aperiodic.proof). So *from some number on every multiple of $h$ is the length of a round trip from $p$.* Now let $h = 1$. To go from one place to another, take a fixed path over $p$ and make round trips from $p$ on the way. So one can come from every place to every place in exactly $k$ steps for all large $k$. *Then $A$ is primitive, and [every beginning other than $0$ without negative entries is forgotten][^forget].*
 
 [^same]: Let $d$ be the greatest common divisor of the lengths of the round trips from $p$. Take any round trip, say from $q$ and of the length $t$. Go from $p$ to $q$ and back, once with this round trip in between and once without it. Both lengths are multiples of $d$, and so is their difference $t$. So $d$ divides the lengths of all round trips, and $d = h$.
 
@@ -99,7 +99,7 @@ Calculate $(Az)_i$. Which hour have all places $j$ from which an arrow leads to 
 They all have the hour $c(i) - 1$. So $(Az)_i = \sum_j a_{ij}\zeta^{-c(i) + 1}v_j = \zeta \cdot \zeta^{-c(i)}\,(Av)_i = \rho\zeta\,z_i$. *So $\rho\zeta$ is an eigenvalue.*
 :::
 
-For the other direction one reads this backwards. Let $Az = \lambda z$ with $z \ne 0$ and $|\lambda| = \rho$, and put $\zeta = \frac\lambda\rho$. Then $\rho|z| \le A|z|$, and multiplied by the kept positive row $u$ both sides are equal. So $\rho|z| = A|z|$, and $|z|$ is a multiple of $v$, so no $z_j$ is $0$. The equation also says that in no sum $\sum_j a_{ij}z_j$ anything cancels: all numbers that enter at one place have the same direction. This is the direction of $\lambda z_i$. So for each arrow $j \to i$ we have $\frac{z_j}{|z_j|} = \zeta\,\frac{z_i}{|z_i|}$: along each arrow the direction turns by the same angle. After a round trip of the length $k$ it must be back, so $\zeta^k = 1$. As $h$ is a sum of multiples of such lengths, negative ones allowed, $\zeta^h = 1$.
+For the other direction one reads this backwards. Let $Az = \lambda z$ with $z \ne 0$ and $|\lambda| = \rho$, and put $\zeta = \frac\lambda\rho$. Then $\rho|z| \le A|z|$, and multiplied by the kept positive row $u$ both sides are equal. So $\rho|z| = A|z|$, and $|z|$ is a multiple of $v$, so no $z_j$ is $0$. The equation also says that in no sum $\sum_j a_{ij}z_j$ anything cancels: all numbers that enter at one place have the same direction. This is the direction of $\lambda z_i$. So for each arrow $j \to i$ we have $\frac{z_j}{|z_j|} = \zeta\,\frac{z_i}{|z_i|}$: along each arrow the direction turns by the same angle. After a round trip of the length $k$ it must be back, so $\zeta^k = 1$. For large $q$ both $qh$ and $(q + 1)h$ are lengths of round trips. So $\zeta^{qh} = \zeta^{(q + 1)h} = 1$, and the quotient is $\zeta^h = 1$.
 
 :::figure powers
 The powers 1 to 7. A dark field is a positive entry. Above: the beetles of the opening. Below: beetles that also have young ones in their second year. From the fifth power on there is no zero.
@@ -148,7 +148,7 @@ It would be enough if some beetles had young ones a year earlier, however few. T
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If nothing can cancel, it is enough to ask whether there is a path.
-- "Every place can be reached" does not say ["all at the same time"](/read/dev.prob.chains.forget.six-starts). If the lengths of all round trips have a common divisor $d > 1$, there is a clock with $d$ hours that never stops.
+- "Every place can be reached" does not say ["all at the same time"](/read/dev.prob.chains.forget.six-starts). If the matrix is irreducible and the lengths of all round trips have a common divisor $d > 1$, there is a clock with $d$ hours that never stops.
 - If a matrix is inconvenient, look for a better one that commutes with it.
 - If an irreducible matrix without negative entries has several eigenvalues of the *greatest* absolute value, there is a clock.
 :::

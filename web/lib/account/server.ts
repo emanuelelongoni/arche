@@ -86,6 +86,7 @@ export const ready = () =>
       sql()`create table if not exists study_editorial (
         id uuid primary key, reader text not null, page text not null, title text not null, spot json, words text not null, version text,
         made timestamptz not null default now(), changed timestamptz not null default now(), handed timestamptz, reply text, replied timestamptz, settled timestamptz)`,
+      sql()`alter table study_editorial add column if not exists replied timestamptz`,
       sql()`create index if not exists study_editorial_page on study_editorial (page)`,
     ])
     .catch((e: unknown) => {

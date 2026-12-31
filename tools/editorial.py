@@ -40,14 +40,18 @@ STATES = {"new": "NEW", "reopened": "ANSWERED OR OPENED AGAIN", "taken": "TAKEN,
 MAY = re.compile(r"""library/(?:arcs|atlas|atoms|clusters|developments|drills|guides|index|inquiries|migration|mistakes|pages|paths|placement|rubrics|subjects|techniques|treatises)/.+\.(?:ya?ml|md|json|svg|txt)
     | library/false-claims\.yaml | docs/releases/read/[^/]+\.yaml | design/[^/]+\.css
     | web/app/(?:.+/)?(?:page\.tsx|[^/]+\.css) | web/components/.+\.(?:tsx?|css|svg) | web/lib/days/\w+\.ts | web/tests/.+\.ts
+    | library/inquiries/[^/]+/(?:pieces\.js|math\.js|style\.css) | web/scenes/.+\.[jt]sx?
     | web/public/(?:days|treatise)/.+\.(?:jpg|png|svg|webp) | tools/(?:reading|page)_figures_\w+\.py | tools/drill_figures\.py""", re.VERBOSE)
 MAY_NOT = re.compile(r"""(?:.*/)?(?:readme|contract|agents|claude)\.md | (?:.*/)?certificates/.* | (?:.*/)?\..*
-    | web/(?:app|components)/(?:account|connect|editorial|offline|privacy|study)/.*""", re.VERBOSE | re.IGNORECASE)
-CODE = re.compile(r"\.(?:tsx?|py|css|svg)$")
-# Code that touches what readers write, accounts, the server's settings or the machine, before or after the change.
-KEEPS = re.compile(r"localStorage|sessionStorage|indexedDB|/study/|/account/|/api/|server-only|\bprocess\b|globalThis|\brequire\(|child_process|node:|\beval\b|new Function|os\.environ|subprocess|\bsocket\b|urllib|\bexec\(")
-# Lines that whoever compares old and new has to look at. Finding none proves nothing.
-LOOK = re.compile(r"https?:|\bfetch\b|import\(|dangerouslySetInnerHTML|<script|<iframe|\bon\w+=\"|document\.cookie|@import|url\(", re.IGNORECASE)
+    | web/(?:app|components)/(?:account|connect|editorial|offline|privacy)/.* | web/components/study/[^/]+\.tsx?""", re.VERBOSE | re.IGNORECASE)
+CODE = re.compile(r"\.(?:[jt]sx?|py|css|svg)$")
+# In code, no line that comes or goes may reach for the machine or the server's settings.
+MACHINE = re.compile(r"""server-only|use\ server|next/headers|\bprocess\s*[.\[?]|globalThis|\brequire\s*\(|child_process|["'](?:node:[\w/]+|fs|fs/promises|os|net|http|https|vm|module)["']
+    |\beval\b|new\ Function|import\s*\(\s*[^"'\s]|\bimport\ os\b|\bfrom\ os\b|\bos\.\w+\s*[(\[]|os\.environ|importlib|__import__|subprocess|\bsocket\b|urllib|http\.client|\bexec\w*\s*\(""", re.VERBOSE)
+# Nor may one touch what readers write, or accounts.
+KEEPS = re.compile(r"localStorage|sessionStorage|indexedDB|/study/|/account/|/api/")
+# What whoever compares old and new has to look at. Finding nothing proves nothing.
+LOOK = re.compile(r"https?:|[\"'(]//|\bfetch\b|import\(|dangerouslySetInnerHTML|<script|<iframe|\bon\w+=[\"'{]|document\.cookie|@import|url\(|^\s*status:", re.IGNORECASE)
 
 
 def seen_file():
@@ -133,6 +137,10 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, check=True).stdout
 
 
+def lines(data):
+    return data.decode("utf-8", "replace").split("\n")
+
+
 def judge(path, kind, mode_before, mode, before, after):
     """Why a changed file needs the owner's yes, or None. `before` and `after` are its bytes."""
     if not MAY.fullmatch(path) or MAY_NOT.fullmatch(path):
@@ -141,17 +149,26 @@ def judge(path, kind, mode_before, mode, before, after):
         return "taken away"
     if mode != "100644" and mode != mode_before or mode not in ("100644", "100755"):
         return "not an ordinary file"
-    if CODE.search(path) and not path.startswith("web/tests/") and any(KEEPS.search(x.decode("utf-8", "replace")) for x in (before, after)):
-        return "code that touches what readers write, accounts, settings or the machine"
+    if CODE.search(path):
+        for line in set(lines(before)) ^ set(lines(after)):
+            if MACHINE.search(line) or not path.startswith("web/tests/") and KEEPS.search(line):
+                return f"touches the machine, settings, accounts or what readers write: {one(line)[:120]}"
     return None
 
 
-def to_look_at(path, before, after):
-    """The new lines of a file that a reader of the change must not miss."""
+def to_look_at(path, kind, before, after):
+    """What a reader of the change must not miss in a file."""
     if b"\0" in after:
         return [] if re.search(r"\.(?:jpg|png|webp)$", path) else ["not a text"]
-    old = set(before.decode("utf-8", "replace").split("\n"))
-    return [line for line in after.decode("utf-8", "replace").split("\n") if line not in old and LOOK.search(line)]
+    out = []
+    if path.startswith("web/tests/"):
+        out.append("a new test, which a session will run" if kind == "A" else "a test that was there is changed")
+    elif re.search(r"\.(?:py|js)$", path):
+        out.append("a program")
+    elif CODE.search(path) and KEEPS.search(after.decode("utf-8", "replace")):
+        out.append("elsewhere this file handles what readers write, or accounts. Is every name under which something is kept the same?")
+    old = set(lines(before))
+    return out + [line for line in lines(after) if line not in old and LOOK.search(line)]
 
 
 def check_paths(base):
@@ -168,10 +185,8 @@ def check_paths(base):
         if why := judge(path, kind, mode_before, mode, before, after):
             no += 1
             print(f"ASK THE OWNER  {one(path)}: {why}")
-        for line in to_look_at(path, before, after):
+        for line in to_look_at(path, kind, before, after):
             print(f"look at        {one(path)}: {one(line)[:160]}")
-        if path.startswith("web/tests/") and kind == "M":
-            print(f"look at        {one(path)}: a test that was there is changed")
     print(f"{no} of {len(changed)} changed files need the owner's yes." if no else f"May be merged, once its lines are looked at: {len(changed)} changed files.")
     return 1 if no else 0
 

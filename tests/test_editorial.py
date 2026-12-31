@@ -101,7 +101,7 @@ def why(path, kind="M", mode="100644", before=b"", after=b"words"):
 
 def test_what_a_run_may_change_by_itself():
     may = ["library/atoms/cone/mod.x.yaml", "library/drills/x.yaml", "library/developments/a.md", "library/developments/x/figures/a.svg", "library/false-claims.yaml", "web/components/Sheet.tsx",
-           "web/app/reading.css", "web/app/about/page.tsx", "web/tests/browser/find.spec.ts", "tools/reading_figures_groups.py", "design/lights.css", "web/public/days/a.jpg"]
+           "web/app/reading.css", "web/app/about/page.tsx", "web/tests/browser/find.spec.ts", "tools/reading_figures_groups.py", "design/lights.css", "web/public/days/a.jpg", "library/inquiries/banach/pieces.js", "library/inquiries/banach/style.css", "web/scenes/x.js", "web/components/study/hands/fld-ask/own.tsx", "web/components/study/search.css"]
     assert [p for p in may if why(p)] == []
     asks = ["AGENTS.md", "library/README.md", "library/atoms/readme.md", "library/atoms/CLAUDE.md", ".github/workflows/online.yml", ".claude/skills/x/SKILL.md", "library/.gitattributes", "tools/check.py", "tools/editorial.py",
             "docs/agents/editorial.md", "docs/releases/log.jsonl", "docs/proposals/levels/x.yaml", "web/package.json", "web/package-lock.json", "web/next.config.ts", "web/vercel.json", "web/proxy.ts", "web/scripts/speed.mjs",
@@ -109,14 +109,22 @@ def test_what_a_run_may_change_by_itself():
             "library/treatises/certificates/x.md", "library/evidence/x.json", "library/atoms/x.py", "lean/Arche/Lessons.lean", "argparse.py", "library/atoms/x.yaml\nfoo.sh"]
     assert [p for p in asks if not why(p)] == []
     assert why("library/drills/x.yaml", kind="D") and why("web/components/Sheet.tsx", mode="100755") and why("library/drills/x.yaml", mode="120000")
-    # Not code that touches what readers write, before or after.
-    assert why("web/components/Drill.tsx", before=b"localStorage.setItem(") and why("web/app/about/page.tsx", after=b'process["env"]')
+    # No line of code that comes or goes reaches for the machine or for what readers write.
+    tsx = "web/components/Drill.tsx"
+    assert why(tsx, before=b"a\nlocalStorage.setItem(key", after=b"a") and why(tsx, after=b"localStorage.setItem(")
+    assert not why(tsx, before=b"localStorage.setItem(\nold", after=b"localStorage.setItem(\nThis process is called a fibre.")
+    for line in (b'process["env"]', b"process.env.X", b'import { readFileSync } from "fs"', b'"use server"', b'import { headers } from "next/headers"', b'execSync("env")', b"await import(name)"):
+        assert why("web/app/about/page.tsx", after=line) and why("web/tests/browser/x.spec.ts", kind="A", after=line), line
+    for line in (b"import os", b"import importlib", b"from http.client import *", b"import subprocess"):
+        assert why("tools/reading_figures_x.py", after=line), line
 
 
 def test_the_lines_to_look_at():
-    after = "old http://x\n++ a\nnew\u2028https://elsewhere.example\n\x0cfetch (1)".encode()
-    assert len(editorial.to_look_at("library/x.md", b"old http://x", after)) == 2
-    assert editorial.to_look_at("library/x.md", b"", b"a\0b") == ["not a text"]
+    after = "old http://x\n++ a\nnew\u2028https://elsewhere.example\n\x0cfetch (1)\n![x](//elsewhere.example/x)\nstatus: verified".encode()
+    assert len(editorial.to_look_at("library/x.md", "M", b"old http://x", after)) == 4
+    assert editorial.to_look_at("library/x.md", "A", b"", b"a\0b") == ["not a text"]
+    for path, kind, after in (("web/tests/x.ts", "A", b""), ("web/tests/x.ts", "M", b""), ("tools/drill_figures.py", "M", b""), ("web/scenes/x.js", "M", b""), ("web/components/Drill.tsx", "M", b"localStorage"), ("library/x.svg", "M", b"<g onclick='a'/>")):
+        assert editorial.to_look_at(path, kind, b"", after), path
 
 
 def test_a_branch_cannot_change_its_judge(tmp_path):

@@ -380,7 +380,7 @@ test("a visitor sees the proofs as they are listed, each with what one needs to 
   await expect(needs.first()).toContainText("To follow it you need");
   // A tool opens beside the page, and the proof stays as it is.
   await needs.first().getByRole("link").first().click();
-  await expect(page.locator("dialog.sheet .sheet__body")).not.toBeEmpty();
+  await expect(page.locator(".sheet .sheet__body")).not.toBeEmpty();
   await expect(page.locator(".route").first()).not.toHaveAttribute("open", "");
 });
 

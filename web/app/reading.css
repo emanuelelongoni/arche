@@ -894,9 +894,9 @@
   border-left: var(--hairline) solid var(--rule-strong);
   background: var(--air);
   color: var(--ink);
-  box-shadow: -30px 0 60px -40px rgba(33, 51, 40, 0.3);
-}
-.sheet[open] {
+  box-shadow: -30px 0 60px -40px var(--cast);
+  outline: 0;
+  contain: content;
   animation: sheet var(--dur-base) var(--ease-out);
 }
 @keyframes sheet {
@@ -904,12 +904,6 @@
     transform: translateX(28px);
     opacity: 0;
   }
-}
-.sheet::backdrop {
-  background: rgba(33, 51, 40, 0.14);
-}
-.sheet__in:focus {
-  outline: none;
 }
 .sheet__in {
   display: flex;

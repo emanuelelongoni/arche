@@ -603,7 +603,8 @@ export class Terrain {
     clearTimeout(this.breath);
     if (this.still || !this.seen || document.hidden) return;
     this.breath = setTimeout(() => {
-      if (!this.frame && this.deep < 1.2) requestAnimationFrame(() => this.gone.signal.aborted || this.show2());
+      // Under the open search nothing needs to move, and drawing all of it would hold up the typing.
+      if (!this.frame && this.deep < 1.2 && !document.querySelector(".going-veil")) requestAnimationFrame(() => this.gone.signal.aborted || this.show2());
       this.air();
     }, 50);
   }

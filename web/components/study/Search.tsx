@@ -121,7 +121,7 @@ export function Search({ route, browse, close, follow }: {
   }, [asked, current, failed]);
   useEffect(() => {
     if (!current || backTo.current === null) return;
-    const dialog = box.current?.closest("dialog");
+    const dialog = box.current?.closest(".going");
     if (dialog) dialog.scrollTop = backTo.current;
     backTo.current = null;
   }, [current]);
@@ -192,7 +192,7 @@ export function Search({ route, browse, close, follow }: {
             setQ(e.target.value);
             // The field stays on screen while reading the index. A new search
             // belongs at the top even if the previous one ended far below it.
-            const sheet = e.target.closest("dialog");
+            const sheet = e.target.closest(".going");
             if (sheet) sheet.scrollTop = 0;
             else {
               const search = e.target.closest(".search");
@@ -230,8 +230,9 @@ export function Search({ route, browse, close, follow }: {
           {places.map((p) => (
             <li key={p.href}>
               <a className="hit" data-leave="" href={p.preview ?? p.href}>
-                {p.name ? <span className="search__name" dangerouslySetInnerHTML={{ __html: p.name }} /> : <span className="search__name">{p.title}</span>}
-                {p.says && !p.preview && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
+                {p.name ? <span className="search__name">{p.lead && <><i>{p.lead}</i> </>}<span dangerouslySetInnerHTML={{ __html: p.name }} /></span> : <span className="search__name">{p.title}</span>}
+                {p.claim && <span className="search__says"><i>Not true:</i> <span dangerouslySetInnerHTML={{ __html: p.claim }} /></span>}
+                {p.says && !p.claim && !p.preview && <span className="search__says" dangerouslySetInnerHTML={{ __html: p.says }} />}
                 <small>{[p.kind, p.where, p.steps && `${p.steps} ${p.steps === 1 ? "step" : "steps"}`].filter(Boolean).join(" · ")}</small>
               </a>
               {journey?.canAdd(p) && <button type="button" className="search__add"

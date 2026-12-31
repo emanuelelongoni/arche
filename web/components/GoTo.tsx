@@ -3,6 +3,7 @@
 import { planningRoute, referenceRoute } from "../lib/search/kinds";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useOver } from "./over";
 import { Search } from "./study/Search";
 
 const PLACES = [
@@ -18,16 +19,31 @@ const PLACES = [
 /** Whether a key pressed here is a letter of something being written. */
 const isWriting = (e: EventTarget | null) => e instanceof HTMLElement && (e.isContentEditable || !!e.closest("input, textarea, select, [contenteditable], .cm-editor"));
 
+const onMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
+
+/** What the sheet will need, fetched when somebody reaches for it, so that it is there when it opens. */
+let ready = false;
+function prepare() {
+  if (ready) return;
+  ready = true;
+  const again = () => void (ready = false);
+  // A server that has just started reads its index for a second or two. This has it do so before the first question.
+  fetch("/api/find?warm=1").catch(again);
+  Promise.all([import("../app/way/reference.js"), import("../app/way/resume").then((m) => m.library())]).catch(again);
+}
+
 /** One search everywhere. The original /way index addresses still open the
- * sheet, without replacing the tree or disturbing its scroll position. */
-export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
+ * sheet, without replacing the tree or disturbing its scroll position. A page
+ * without the bar (`bare`) still has the keys. */
+export function GoTo({ way = false, map, bare = false }: { way?: boolean; map: string; bare?: boolean }) {
   const [route, setRoute] = useState("");
-  const box = useRef<HTMLDialogElement>(null);
+  const [keys, setKeys] = useState("");
+  const veil = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   const from = useRef(false);
   const planning = planningRoute(route);
   const path = usePathname();
   const close = useCallback(() => {
-    box.current?.close();
     setRoute("");
     if (history.state?.archeSearch) history.replaceState({ ...history.state, archeSearch: null }, "");
     if (way && referenceRoute(location.hash)) {
@@ -56,7 +72,6 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
       const current = (way && referenceRoute(location.hash)) || back?.route || "";
       if (back) from.current = back.from;
       if (current && e && !referenceRoute(new URL(e.oldURL).hash)) from.current = true;
-      if (!current) box.current?.close();
       setRoute(current);
     };
     change();
@@ -64,30 +79,31 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, [way, path]);
+  useEffect(() => setKeys(onMac() ? "⌘ K" : "Ctrl K"), []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.defaultPrevented || e.isComposing) return;
-      const k = (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
+      // On a Mac, Control with K cuts the rest of a line that is being written.
+      const k = (e.metaKey || (e.ctrlKey && !(onMac() && isWriting(e.composedPath()[0])))) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === "k";
       if (!k && !(e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !isWriting(e.composedPath()[0]))) return;
       e.preventDefault();
-      if (k && box.current?.open) close();
-      else if (box.current?.open) box.current.querySelector("input")?.focus();
+      if (e.repeat) return;
+      if (k && box.current) close();
+      else if (box.current) box.current.querySelector("input")?.focus();
       else open();
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [close, open]);
+  const round = useOver(!!route, veil, box, close);
   useEffect(() => {
-    const d = box.current;
-    if (route && d && !d.open) {
-      d.showModal();
-      d.querySelector("input")?.focus({ preventScroll: true });
-    }
+    if (route) prepare();
   }, [route]);
 
   return (
     <>
-      <a className="goto" href={way ? "#reference" : "/find"} aria-label="Find anything" aria-haspopup="dialog"
+      {!bare && <a className="goto" href={way ? "#reference" : "/find"} aria-label="Find anything" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K"
+        onPointerEnter={prepare} onPointerDown={prepare} onFocus={prepare}
         onClick={(e) => {
           if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
           e.preventDefault();
@@ -100,22 +116,18 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
           <path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" />
         </svg>
         <span>Find anything</span>
-      </a>
+        {keys && <kbd aria-hidden="true">{keys}</kbd>}
+      </a>}
       {route && (
-        <dialog ref={box} className="going" aria-label={planning ? "Find a journey" : "Go to"} onCancel={(e) => { e.preventDefault(); close(); }}
+        <div ref={veil} popover="manual" className="going-veil"
           onClick={(e) => {
             if (e.target === e.currentTarget) close();
             const link = e.nativeEvent.composedPath().find((n) => n instanceof HTMLAnchorElement);
             // Returning to the same page must also dismiss the sheet.
             if (link instanceof HTMLAnchorElement && link.href === location.href && !e.defaultPrevented) close();
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault();
-              e.stopPropagation();
-              close();
-            }
           }}>
+        <div ref={box} role="dialog" aria-modal="true" tabIndex={-1} className="going" aria-label={planning ? "Find a journey" : "Go to"}>
+          <span tabIndex={0} aria-hidden="true" onFocus={() => round(true)} />
           <div className="going__sheet">
             <Search route={route} browse={browse} close={close} follow={(words, kind) => {
               // Back from a result should reopen these answers, only for this history entry.
@@ -128,7 +140,9 @@ export function GoTo({ way = false, map }: { way?: boolean; map: string }) {
               ))}
             </nav>}
           </div>
-        </dialog>
+          <span tabIndex={0} aria-hidden="true" onFocus={() => round(false)} />
+        </div>
+        </div>
       )}
     </>
   );

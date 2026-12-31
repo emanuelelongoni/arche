@@ -33,6 +33,10 @@ export interface Doc {
   called: string[];
   /** How much rests on it. */
   used: number;
+  /** What must stand before the name, because the name alone would read as true: "Not true:", "Counterexample to:". */
+  lead?: string;
+  /** What a false claim claims, as Markdown, where its name does not say it. */
+  claim?: string;
 }
 export interface Index {
   docs: Doc[];
@@ -80,6 +84,23 @@ function opening(md: string, most: number): string {
   return n < 0 ? text : `${parts.slice(0, n).join(" ").replace(/[,.;:]$/, "")} …`;
 }
 
+const FALSE = /^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?(?:\s*\([\s\S]*\))?(?::\s*|[.\s]*$)|\s*\(false\)\.?$/gi;
+/**
+ * How a false claim is called. Where the text itself marks its name as false ("False: …", "… (false)"), or has no
+ * name, `said` is the claim. Many claims have a name of their own, and it may be a question, a topic or
+ * even the truth ("Not every extension splits"). Nothing is said about such a name, and `claim` is what is claimed.
+ */
+export function falseClaim(a: { title?: string; body: string }): { said: string } | { name: string; claim: string } {
+  const lead = /^\s*\*\*([\s\S]+?)\*\*/.exec(a.body)?.[1].trim();
+  const text = a.body.replace(/^\s*\*\*[\s\S]+?\*\*/, "").split(/\*{0,2}Why it is tempting|\n\s*\n(?!\s*\$\$)/)[0].trim();
+  const claim = opening(text, 160).replace(/^False[.:]\s*/, "").replace(/^["“]([^"“”]*)["”]\.?$/, "$1");
+  const name = a.title ?? lead;
+  if (!name) return { said: claim };
+  const bare = name.replace(FALSE, "").trim();
+  if (bare !== name.trim()) return { said: bare || claim };
+  return { name, claim: name.replace(/\W/g, "") === claim.replace(/\W/g, "") ? "" : claim };
+}
+
 /** A name with formulas as somebody would type it: "the order of S_4" gives order, s4. */
 const row = (md: string) => words(md.replace(/\$\$?([^$]+)\$\$?/g, (_, f: string) => ` ${shortNames(f).join(" ") || signs(f).filter((x) => /^\w+$/.test(x)).join(" ")} `), false).join(" ");
 
@@ -122,14 +143,16 @@ function* entries(): Generator<Entry> {
     // The solution of a problem is not for somebody who looks for the problem.
     if (a.kind === "solution" || !listed(id.split(".")[0])) continue;
     const x = incoming(id);
-    const own = titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
+    const about = a.kind === "refuted-claim" ? a : a.kind === "witness" && titleOf(id) === null && a.refutes ? heads.get(a.refutes) : undefined;
+    const untrue = about && falseClaim(about);
+    const own = untrue ? ("said" in untrue ? untrue.said : a === about ? untrue.name : untrue.claim || untrue.name) : titleOf(id) ?? (a.refutes && titleOf(a.refutes) ? `Witness for: ${titleOf(a.refutes)}` : null);
     const titled = own !== null;
     const heading = titled ? nameless(own).replace(/^(?:Definition|Theorem|Lemma|Proposition|Corollary|Example|Remark)\s*\(([\s\S]+)\)$/, "$1").replace(/^(?:Witness for: )?(?:False|Refuted)(?: (?:claim|statement))?:\s*/i, "").replace(/^["“]([^"“”]*)["”]\.?$/, "$1") : opening(a.body, 70);
     const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length },
-      names: [...(names[id] ?? []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length, ...(untrue && (a !== about ? { lead: "Counterexample to:" } : "said" in untrue ? { lead: "Not true:" } : untrue.claim && { claim: untrue.claim })) },
+      names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };
   }

@@ -20,7 +20,7 @@ In the plane, if a convex set does not contain $0$, one can [draw a line through
 
 $$f(x) = f_1x_1 + f_2x_2 + f_3x_3 + \cdots .$$
 
-[^plane]: Here is a proof for a convex set $D$ in $\mathbb R^n$ that is not empty and does not contain $0$. We look for a vector $u$ of length $1$ with $u \cdot d \ge 0$ for all $d \in D$. First take only finitely many points of $D$. All their weighted means form a convex, closed and bounded set inside $D$. It does not contain $0$, so it has a point $q \ne 0$ that is nearest to $0$, and then $q \cdot d \ge |q|^2 > 0$ for each of the chosen points $d$. So $u = \frac q{|q|}$ serves them all. Now for each $d \in D$ the vectors $u$ of length $1$ with $u \cdot d \ge 0$ form a closed part of the sphere. Any finitely many of these parts have a common point, as we have just seen. Because the sphere is compact, all of them have one.
+[^plane]: Here is a proof for a convex set $D$ in $\mathbb R^n$ that is not empty and does not contain $0$. We look for a vector $u$ of length $1$ with $u \cdot d \ge 0$ for all $d \in D$. First take only finitely many points of $D$. All their weighted means form a convex set inside $D$. The possible weights form a closed and bounded set, and the mean depends continuously on them, so the set of the means is closed and bounded too. It does not contain $0$, so it has a point $q \ne 0$ that is nearest to $0$. Let $d$ be one of the chosen points and $0 < s \le 1$. Then $q + s(d - q)$ is also a weighted mean, so $|q + s(d - q)|^2 \ge |q|^2$, that is, $2s\,q \cdot (d - q) + s^2|d - q|^2 \ge 0$. Divide by $s$ and let $s$ tend to $0$. This gives $q \cdot d \ge |q|^2 > 0$. So $u = \frac q{|q|}$ serves them all. Now for each $d \in D$ the vectors $u$ of length $1$ with $u \cdot d \ge 0$ form a closed part of the sphere. Any finitely many of these parts have a common point, as we have just seen. Because the sphere is compact, all of them have one.
 
 :::write guess line
 Which weights do you choose, so that $f(x)$ is never negative for a good list $x$? Not all weights may be $0$. Write down your first choice and try it.
@@ -37,7 +37,7 @@ Let $x$ have the entry $t$ at the place $k$, the entry $1$ at the place $k + 1$,
 :::
 
 :::recall guess
-This was your choice. Perhaps it had weights that grow very fast, so that the last entry counts most. But a good list may have an entry before the last one that is larger still.
+This was your choice. Perhaps it had weights that grow very fast, so that the last entry counts most. But an earlier entry may be as large as one likes, and it may have the sign opposite to that of its weight. If this weight is not $0$, such an entry outweighs the last one, and the sum is negative.
 :::
 
 :::atom ana.duality.false-wall | One might think
@@ -58,7 +58,7 @@ So let us ask for room. From here on all spaces are real, and $f$ always has rea
 
 $$p(x) = \inf\bigl\{t > 0 : \tfrac xt \in C\bigr\} .$$
 
-This is called the [Minkowski functional][^gauge] of $C$, or its *gauge*. If $C$ is the unit ball, it is the norm. If $C$ is an interval $(-1, 3)$ on the line, then $p(3) = 1$ and $p(-3) = 3$. As $C$ is open, $x$ lies in $tC$ exactly for $t > p(x)$, and not in the copy with $t = p(x)$ itself. If $C$ reaches endlessly far in the direction of $x$, then $p(x) = 0$.
+This is called the [Minkowski functional][^gauge] of $C$, or its *gauge*. If $C$ is the unit ball, it is the norm. If $C$ is an interval $(-1, 3)$ on the line, then $p(3) = 1$ and $p(-3) = 3$. As $C$ is open, for $t > 0$ the point $x$ lies in $tC$ if and only if $t > p(x)$. So if $p(x) > 0$, it does not lie in the copy with $t = p(x)$ itself. If $C$ reaches endlessly far in the direction of $x$, or if $x = 0$, then $p(x) = 0$, and every factor $t > 0$ will do.
 
 [^gauge]: ![gauge]
   A convex set around $0$ and copies of it blown up by the factors $\frac12$, $1$, $2$. Here $x$ lies on the edge of the copy with the factor $2$, and $p(x) = 2$.
@@ -81,7 +81,7 @@ lies in $C$, and $p(x + y) \le s + t$. Now let $s$ and $t$ go down to $p(x)$ and
 3. If $x \in C$, then also $(1 + \varepsilon)x \in C$ for a small $\varepsilon > 0$, since $C$ is open. So $p(x) \le \frac1{1 + \varepsilon} < 1$. If $p(x) < 1$, some $t < 1$ has $\frac xt \in C$, and $x$ lies between $0$ and $\frac xt$.
 :::
 
-The first two parts together are the [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear) of Hahn and Banach. *The second part is where the convexity of $C$ goes in.* And by the third part one can get it back: if $x$ and $y$ lie in $C$ and $0 \le t \le 1$, then $p((1 - t)x + ty) \le (1 - t)p(x) + tp(y) < 1$, so the point between them lies in $C$.
+The first two parts together are the [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear) of Hahn and Banach. The first and the third part use only that $C$ is open and contains with each point the segment to $0$. *The second part is where one needs that $C$ is convex.* And for such a $C$ one can get this back from the second part: if $x$ and $y$ lie in $C$ and $0 \le t \le 1$, then $p((1 - t)x + ty) \le (1 - t)p(x) + tp(y) < 1$, so the point between them lies in $C$.
 
 Now let $z$ be a point outside $C$. On the line through $z$ define $f(tz) = t$. This is allowed: for $t > 0$ we have $f(tz) = t \le t\,p(z) = p(tz)$, because $p(z) \ge 1$, and for $t \le 0$ the left side is not positive and the right side is not negative. So $f$ extends to the whole space, still with $f \le p$. Then
 
@@ -93,7 +93,7 @@ $$f(x) \le p(x) < 1 = f(z) \qquad\text{for all } x \in C .$$
 
 ## Two sets
 
-For two disjoint convex sets $A$ and $B$, both not empty, one uses [a trick that you may know][^trick]: look at the set of all differences $a - b$. It is convex, and it does not contain $0$. A wall between this set and $0$ tells us how a wall between $A$ and $B$ must be directed, because $f(a - b) < 0$ says $f(a) < f(b)$. Where it stands is another question. With $c = \inf_{b \in B}f(b)$ we have $f(a) \le c \le f(b)$ for all $a$ and $b$, and the wall is $f = c$. If $A$ is open, even $f(a) < c$, because from $a$ one can go a little further in $A$ to a point with a larger $f$.
+For two disjoint convex sets $A$ and $B$, both not empty, one uses [a trick that you may know][^trick]: look at the set of all differences $a - b$. It is convex, and it does not contain $0$. A wall between this set and $0$ gives a direction for a wall between $A$ and $B$. Choose the sign of $f$ so that $f(a - b) \le 0$ for all $a$ and $b$. This says $f(a) \le f(b)$. Where it stands is another question. With $c = \inf_{b \in B}f(b)$ we have $f(a) \le c \le f(b)$ for all $a$ and $b$, and the wall is $f = c$. If $A$ is open, even $f(a) < c$, because from $a$ one can go a little further in $A$ to a point with a larger $f$.
 
 [^trick]: [How can one show that there is no common point?](/read/dev.geo.helly.walls.nearly-one-point) There three sets are separated in this way.
 
@@ -137,7 +137,7 @@ So whoever knows all bounded measurements knows all closed convex sets. No other
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - In infinitely many dimensions a convex set can lie on no side of any wall. What it lacks is room.
-- An open convex set around $0$ has a gauge $p(x)$: its copies with a factor $t > p(x)$ contain $x$, and no smaller ones do. It is sublinear, because the set is convex.
+- An open convex set around $0$ has a gauge $p(x)$: for $t > 0$ the copy $tC$ contains $x$ if and only if $t > p(x)$. It is sublinear, because the set is convex.
 - With the gauge as a bound, the theorem of Hahn and Banach builds the wall.
 - A closed convex set is the intersection of half-spaces.
 :::

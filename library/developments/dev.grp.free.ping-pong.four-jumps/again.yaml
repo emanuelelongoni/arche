@@ -1,7 +1,7 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Undo the last step
   ask: How does one read a word in $a=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $b=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ from its matrix?
-  say: Compare the absolute values in the first column. If the upper one is larger, the reduced word begins with a power of $a$, otherwise with a power of $b$. Undo the power that makes this absolute value smaller than the other one, and go on until $(1,0)$ is left. Then the matrix is a power of $a$, which one reads from the second column. This gives the reduced word.
+  say: As long as the first column $(x,y)$ has $y \ne 0$, compare $|x|$ and $|y|$. If $|x|$ is larger, the reduced word begins with a power of $a$, otherwise with a power of $b$. Undo the power that makes the larger absolute value smaller than the other one. If the first column is $(1,0)$, perhaps from the start, the matrix is the power $a^{q/2}$ with $q$ the upper right entry. For $q = 0$ no letter is added. This gives the reduced word.
 - part: Where is the point?
   ask: Why does no reduced word in these two matrices except the empty one give the identity?
   say: Each $a^n$ with $n \ne 0$ throws the points with $|x|<|y|$ to $|x|>|y|$, and each $b^n$ with $n \ne 0$ the other way. A reduced word that is not empty and begins and ends with a power of $a$ carries every point with $|x|<|y|$ to one with $|x|>|y|$. Other words are conjugated into this form.

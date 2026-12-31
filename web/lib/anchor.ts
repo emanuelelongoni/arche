@@ -99,11 +99,15 @@ export function read(root: Element): Flat {
 /** What a part says itself. A note is a part of its own, since it stands in the paragraph or, on a narrow page, below it. */
 const own = ({ text, notes }: Flat) => text.slice(0, notes);
 const noteOf = (n: Node) => (n instanceof Element ? n : n.parentElement)?.closest(ASIDE) ?? null;
-/** Each note is on the page twice, once for a page with a margin and once for one without, and the style shows one. */
+/** Each note is on the page twice, once for a page with a margin and once for one without, and so is a map of proofs. The style shows one. */
+const COPY = ".proofs__in";
 export const isHidden = (n: Node) => {
-  const note = noteOf(n);
-  return !!note && getComputedStyle(note).display === "none";
+  const copy = (n instanceof Element ? n : n.parentElement)?.closest(`${ASIDE}, ${COPY}`);
+  return !!copy && getComputedStyle(copy).display === "none";
 };
+
+/** What a passage is looked for in. */
+const HOMES = `${PARTS}, ${COPY}`;
 
 /** What an element says, with its formulas as they were typed. */
 export const words = (el: Element) => read(el).text.trim();
@@ -164,7 +168,7 @@ export function anchorOf(range: Range): Anchor | null {
   if (range.collapsed || !el || el.closest(NOT_TEXT)) return null;
   // What goes over a note in the margin does not take it along, unless it begins there.
   const begins = noteOf(range.startContainer);
-  const home = begins ?? el.closest(PARTS) ?? el;
+  const home = begins ?? el.closest(HOMES) ?? el;
   const flat = read(home);
   const text = own(flat);
   const touched = flat.pieces.filter((p) => range.intersectsNode(p.node) && noteOf(p.node) === begins);
@@ -285,8 +289,8 @@ function* partsWith(quote: string, root: Element, flat: (el: Element) => Flat): 
     while (n < pieces.length - 1 && pieces[n].end <= i) n++;
     const { node } = pieces[n];
     const note = noteOf(node);
-    let x: Element | null = note ?? (node instanceof Element ? node : node.parentElement)?.closest(PARTS) ?? null;
-    while (!note && x && x !== root && root.contains(x) && !own(flat(x)).includes(quote)) x = x.parentElement?.closest(PARTS) ?? null;
+    let x: Element | null = note ?? (node instanceof Element ? node : node.parentElement)?.closest(HOMES) ?? null;
+    while (!note && x && x !== root && root.contains(x) && !own(flat(x)).includes(quote)) x = x.parentElement?.closest(HOMES) ?? null;
     if (!x || !root.contains(x)) x = root;
     if (parts.has(x)) continue;
     parts.add(x);

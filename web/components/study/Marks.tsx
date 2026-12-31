@@ -296,7 +296,8 @@ export function Marks({ marks: stored, space, host, layer, ink, alter, discard, 
   // With the case shut, a press on marked words opens the mark, unless something else is there to be pressed.
   useEffect(() => {
     const press = (e: MouseEvent) => {
-      if (!now.current.spots.size || !getSelection()?.isCollapsed || (e.target as Element).closest?.("a, button, label, input, textarea, select, summary, [role=button], [data-study]:not([data-ground])")) return;
+      // The words may lie under a sheet, such as the search.
+      if (!now.current.spots.size || !getSelection()?.isCollapsed || !(e.target as Element).closest?.("main") || (e.target as Element).closest?.("a, button, label, input, textarea, select, summary, [role=button], [data-study]:not([data-ground])")) return;
       const m = at(e.clientX, e.clientY);
       if (m) setOpen({ id: m.id, writing: false });
     };

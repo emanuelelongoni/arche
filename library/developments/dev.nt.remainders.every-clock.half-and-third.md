@@ -138,7 +138,7 @@ Together they have a solution only for $c = 0$. But if somebody chooses a modulu
 Let $A$ be a matrix of integers with $m$ rows and $n$ columns, and let $b$ be in $\mathbb{Z}^m$. There is an $x$ in $\mathbb{Z}^n$ with $Ax = b$ if and only if for every $N \ge 1$ there is an $x$ in $\mathbb{Z}^n$ with $Ax \equiv b \pmod N$.
 :::
 
-It has [two proofs of its own](/atom/mod.pid.solve-integers). What we take from it here is the border: for equations of the first degree, one or many, all moduli together know the truth. From the second degree on they may not.
+It has [two proofs of its own](/atom/mod.pid.solve-integers). What we take from it here is the border: for finitely many equations of the first degree with integers on both sides, all moduli together know the truth. From the second degree on they may not.
 
 ::drills systems
 
@@ -166,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - "For every $m$ there is an $x$" is not "there is an $x$ for every $m$". The solutions for different moduli may have nothing to do with each other.
 - Remainders do not see signs, and they do not see denominators that have an inverse.
 - To solve something modulo $m$, write $m$ as a product of powers of different primes. Solve it modulo each of these powers, not only modulo the primes, and paste the results with the Chinese remainder theorem.
-- For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system one asks all moduli.
+- For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system of finitely many such equations one asks all moduli.
 :::
 
 ## Problems

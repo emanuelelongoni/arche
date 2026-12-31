@@ -28,7 +28,7 @@ You never get further than $13$ metres. [The furthest point][^furthest], at $12.
 After $t$ seconds you have turned by $\frac{t^2}2$ degrees in all, since this has the rate of change $t$. In radians this is $\frac a2t^2$ with $a = \frac\pi{180}$. Take the plane as the complex plane. Then your direction at the time $t$ is the number $e^{iat^2/2}$, and your place at the time $T$ is
 $$\int_0^Te^{iat^2/2}\,dt .$$
 
-So every integral $\int e^{i\varphi(t)}\,dt$ is a walk with the speed $1$ in the direction $\varphi(t)$. One calls $\varphi$ the *phase*. The size of the integral is the distance between the start and the end of the walk.
+So for every continuous real function $\varphi$ the integral $\int e^{i\varphi(t)}\,dt$ is a walk with the speed $1$ in the direction $\varphi(t)$. One calls $\varphi$ the *phase*. The size of the integral is the distance between the start and the end of the walk.
 
 :::pause late
 Think of the walk after $200$ seconds. You are turning at $200$ degrees per second. How large is one of your circles, about? Why does the walk after this time hardly change where you end?
@@ -38,11 +38,11 @@ A full turn takes less than two seconds, so the way round is less than two metre
 
 Later you still walk straight ahead for a moment in each turn. But we shall see that all the later steps together bring you less and less far. What remains comes from the first seconds, when you have hardly begun to turn. So here, as in [Laplace's method][^laplace], one place counts more than all others. It is not the place where something is large. *It is the place where the phase stands still.*
 
-[^laplace]: There the integrand is small away from one point, *compared with its size at this point*. Here its size is $1$ everywhere. [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)
+[^laplace]: There the exponential factor is small away from one point, *compared with its size at this point*. Here the factor $e^{i\varphi}$ has the size $1$ everywhere. [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)
 
 ## Where the phase moves, waves cancel
 
-Let the phase be $\lambda\varphi(t)$ with a large number $\lambda$, and put a factor $g(t)$ before the wave. The speed is now $|g(t)|$. Where $g(t) \ne 0$, the direction is $\lambda\varphi(t)$ plus the angle of the complex number $g(t)$. For $g(t) > 0$ this angle is $0$.
+Let the phase be $\lambda\varphi(t)$ with a large number $\lambda$, and put a continuous factor $g(t)$ before the wave. The speed is now $|g(t)|$. Where $g(t) \ne 0$, the direction is $\lambda\varphi(t)$ plus the angle of the complex number $g(t)$. For $g(t) > 0$ this angle is $0$.
 
 :::write cancel proof | One over lambda
 Let $g$ and $\varphi$ be infinitely often differentiable. Let $g = 0$ outside a closed bounded interval, and $\varphi' \ne 0$ on this whole interval. Write
@@ -60,7 +60,7 @@ The proof breaks down where $\varphi' = 0$. There one would divide by $0$. A poi
 
 ## Near a stationary point
 
-Near a stationary point $c$ the phase is about $\varphi(c) + \frac12\varphi''(c)(t - c)^2$. Suppose that $\varphi''(c) \ne 0$, and enlarge: $t - c = \frac u{\sqrt\lambda}$ with $u$ in a bounded interval. Then the error of this approximation, multiplied by $\lambda$, is at most a constant times $\frac1{\sqrt\lambda}$. This suggests that everything comes down to the walk from the beginning, taken in both directions of time. The proof follows below.
+Let the phase $\varphi$ be infinitely often differentiable. Near a stationary point $c$ it is about $\varphi(c) + \frac12\varphi''(c)(t - c)^2$. Suppose that $\varphi''(c) \ne 0$, and enlarge: $t - c = \frac u{\sqrt\lambda}$ with $u$ in a bounded interval. Then the error of this approximation, multiplied by $\lambda$, is at most a constant times $\frac1{\sqrt\lambda}$. This suggests that everything comes down to the walk from the beginning, taken in both directions of time. The proof follows below.
 
 Compare it with the bell. For a real number $A > 0$ we know $\int_{-\infty}^\infty e^{-At^2/2}\,dt = \sqrt{\frac{2\pi}A}$. Our walk has $-ia$ in the place of $A$.
 
@@ -137,9 +137,9 @@ That such a coordinate exists is not hard. By Taylor's formula $\varphi(t) - \va
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- $\int e^{i\varphi}\,dt$ is a walk with speed $1$ in the direction $\varphi$. The size of the integral is the distance from start to end.
-- If $\varphi' \ne 0$ on a whole closed bounded interval, ends included, and $g$ is smooth there, a fast wave cancels itself up to $\frac1\lambda$. The reason is integration by parts.
-- A stationary point $c$ with $\varphi''(c) \ne 0$, inside the interval, leaves $g(c)\,e^{i\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$, turned by an eighth of a turn, and a rest of the size $\frac1\lambda$ at most.
+- For a continuous real $\varphi$ the integral $\int e^{i\varphi}\,dt$ is a walk with speed $1$ in the direction $\varphi$. The size of the integral is the distance from start to end.
+- Let $\varphi$ and $g$ be smooth on a whole closed bounded interval, ends included, and $\varphi' \ne 0$ everywhere on it. Then a fast wave cancels itself up to $\frac1\lambda$. The reason is integration by parts.
+- Let $\varphi$ and $g$ be smooth and $g$ be $0$ far out. A single stationary point $c$ with $\varphi''(c) \ne 0$ leaves $g(c)\,e^{i\lambda\varphi(c)}\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$, turned by an eighth of a turn, and a rest of the size $\frac1\lambda$ at most.
 - The eighth of a turn is the angle of $\sqrt i$: the bell $\sqrt{\frac{2\pi}A}$ with an imaginary $A$.
 :::
 
@@ -162,7 +162,7 @@ Compute it. Which condition on $g$ in the first proof is violated here?
 +++
 The integral is $\frac{e^{i\lambda} - 1}{i\lambda}$, and $|e^{i\lambda} - 1| = 2\bigl|\sin\frac\lambda2\bigr|$. The walk goes round a circle of the radius $\frac1\lambda$ and stops somewhere on it. The factor $g$ is $1$ on the interval and $0$ outside. It jumps at the ends, and integration by parts leaves the end terms. How often are they as small as $\frac1{\lambda^2}$ together? Only if $\bigl|\sin\frac\lambda2\bigr| \le \frac1{2\lambda}$. For $\lambda$ between $2\pi n - \pi$ and $2\pi n + \pi$ this forces $|\lambda - 2\pi n| \le \frac\pi{2\lambda}$, because $|\sin x| \ge \frac2\pi|x|$ for $|x| \le \frac\pi2$. So the share of such $\lambda$ in each period tends to $0$.
 
-Here is a rule. An end where $g \ne 0$ and $\varphi' \ne 0$ counts for $\frac1\lambda$, and a stationary point inside, with $\varphi'' \ne 0$ and $g \ne 0$, for $\frac1{\sqrt\lambda}$. If $\varphi'$ is never $0$ on the closed interval, and $g$ and all its derivatives are $0$ at both ends, the integral is smaller than every power of $\frac1\lambda$. An end with $\varphi' = 0$ needs a calculation of its own.
+Here is a rule for $\varphi$ and $g$ that are smooth on the whole closed interval. An end where $g \ne 0$ and $\varphi' \ne 0$ counts for $\frac1\lambda$, and a stationary point inside, with $\varphi'' \ne 0$ and $g \ne 0$, for $\frac1{\sqrt\lambda}$. If $\varphi'$ is never $0$ on the closed interval, and $g$ and all its derivatives are $0$ at both ends, the integral is smaller than every power of $\frac1\lambda$. An end with $\varphi' = 0$ needs a calculation of its own.
 :::
 
 :::write flatphase proof | Standing still for longer

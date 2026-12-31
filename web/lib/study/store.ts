@@ -11,6 +11,7 @@ import { drawer, reader, WHO, type Reader } from "./reader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isWorth, join, merge, reuse, sameWork, upgrade, VERSION } from "./backup";
 import type { Reply, Sent } from "../account/papers";
+import type { Anchor } from "../anchor";
 /** x, y and pressure. */
 export type Pt = [number, number, number];
 export type Ink = "ink" | "canopy" | "clay";
@@ -62,7 +63,11 @@ export type Thing = Placed & { x: number; y: number } & (
     | { type: "board"; board: string }
     | { type: "link"; href: string; title: string; kind: string }
     | { type: "object"; name: string; state: unknown }
+    // A highlight, a comment, or both. With an anchor it belongs to those words and stands wherever they do; without
+    // one it stands where it was put. Nobody but the reader ever gets it, their assistant included.
+    | ({ type: "mark"; ink: Ink; anchor?: Anchor } & Written)
   );
+export type Mark = Extract<Thing, { type: "mark" }>;
 
 /** What an answer was written for. */
 export interface Ask {
@@ -551,6 +556,8 @@ export async function settle(sent: Sent[], reply: Reply): Promise<void> {
     for (const { id, version, paper: got } of reply.papers) {
       const was = await ask<Synced | undefined>(synced.get(id));
       if (was && was.version >= version) continue;
+      // It may have been kept by an earlier version of the site.
+      if (was?.paper) was.paper = upgrade(was.paper);
       const paper = got && upgrade(got);
       const now = await here(id);
       const mine = !!(await ask(todo.get(id)));

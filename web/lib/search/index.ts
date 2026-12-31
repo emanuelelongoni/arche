@@ -174,7 +174,7 @@ function* entries(): Generator<Entry> {
     const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.length + x.proofs.length, ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
       names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };

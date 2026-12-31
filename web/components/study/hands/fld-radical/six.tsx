@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Grip } from "../kit";
-import { cube, sum3, type C } from "./radical";
+import { cubes, sum3, type C } from "./radical";
 import "../fld-between/between.css";
 
 /** Pixels for one unit on the left: the open point can be as far out as 4 in each direction. */
@@ -20,7 +20,7 @@ export default function Six() {
   const px = (z: C, k = UNIT) => [110 + k * z[0], 110 - k * z[1]].map((t) => Math.round(t * 100) / 100);
   const far = Math.max(1.5, ...values.map((v) => Math.hypot(...v)));
   const set = (i: number, z: C) => put(two.map((w, j) => (j === i ? ([Math.max(-2, Math.min(2, z[0])), Math.max(-2, Math.min(2, z[1]))] as C) : w)));
-  const cubes = [cube(values[0]), cube(values[3])];
+  const { pair, same } = cubes(x);
   const mine = at < 3 ? 0 : 1;
   const next = (step: "round" | "swap") => {
     const o = ORDERS[at];
@@ -62,8 +62,8 @@ export default function Six() {
         <button type="button" onClick={() => next("round")}>All move round</button> <button type="button" onClick={() => next("swap")}>Exchange the last two</button>
       </p>
       <div aria-live="polite">
-        <p className="big"><i>u</i> ≈ {say(values[at], 2)}, and <i>u</i>³ ≈ {say(cubes[mine])}</p>
-        <p>The large point is the value of <i>u</i> for this order. The three orders that arise from it by moving round all give the same third power. For the other three orders it is about {say(cubes[1 - mine])}.</p>
+        <p className="big"><i>u</i> ≈ {say(values[at], 2)}, and <i>u</i>³ ≈ {say(pair[mine])}</p>
+        <p>The large point is the value of <i>u</i> for this order. {same ? "Two roots coincide, so all six orders give the same third power." : <>The three orders that arise from it by moving round all give the same third power. For the other three orders it is about {say(pair[1 - mine])}.</>}</p>
       </div>
     </>
   );

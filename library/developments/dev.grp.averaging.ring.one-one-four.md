@@ -18,7 +18,7 @@ There are other rings of dimension six. Take a number, another number, and a mat
 ::live grp-averaging/own-sum
 
 :::write guess line | Write your guess
-Six coefficients on the left, six numbers on the right. Can one find the coefficients again from the numbers? What would be the sizes of the blocks for a group with eight elements?
+Six coefficients on the left, six numbers on the right. Can one find the coefficients again from the numbers? And if the sums for a group with eight elements are such a product of rings of matrices, too, which sizes could the matrices have?
 :::
 
 ## Two elements
@@ -80,7 +80,7 @@ $$|G| = d_1^2 + \dots + d_r^2 .$$
 [^blocks]: ![blocks]
   The six permutations of three things act on their own algebra. In a good basis each of them is a matrix with the blocks $1$, $1$, $2$, $2$. The two large blocks are equal.
 
-Now the riddle is solved. All the pieces together give a map from $\mathbb C[G]$ to a product of rings of matrices. It loses nothing, and both sides have the same dimension. So it is one-to-one and onto.
+Now the riddle is solved. Choose *one* piece $V_i$ of each kind. In suitable bases pieces of the same kind have the same matrices, so the others would tell nothing new. The chosen pieces together give a map from $\mathbb C[G]$ to a product of $r$ rings of matrices. It loses nothing, and both sides have the dimension $d_1^2 + \dots + d_r^2$. So it is one-to-one and onto.
 
 :::atom grp.chars.group-algebra | A group with sums is a product of matrix rings
 Let $G$ be a finite group, and let $d_1, \dots, d_r$ be the dimensions of its irreducible complex representations, one from each kind. Then
@@ -126,10 +126,10 @@ A group with eight elements that is not abelian has five classes. Why? Which dim
 *The dimensions.* Five squares have the sum $8$. A square is at most $4$, for $9$ is too large. With $k$ times $4$ and $5 - k$ times $1$ one gets $4k + 5 - k = 8$, so $k = 1$. The dimensions are $1, 1, 1, 1, 2$.
 :::
 
-[The turns of a regular tetrahedron](/atom/grp.zoo.a4-tetrahedron) are twelve, in four classes with $1$, $3$, $4$ and $4$ elements. So [$12 = 1 + 1 + 1 + 9$][^squares]. For the permutations of four things there are five classes and $24$ elements. You find the five dimensions in the drills.
+[The turns of a regular tetrahedron](/atom/grp.zoo.a4-tetrahedron) are twelve, in four classes with $1$, $3$, $4$ and $4$ elements. So [$12 = 1 + 1 + 1 + 9$][^squares]. There are $24$ permutations of four things. If one conjugates a permutation, one only renames the things in its cycles. So two of them are in one class exactly if their cycles have the same lengths, and there are [five classes](/atom/grp.permutations.eg-conjugacy-classes-of-s4), for $1 + 1 + 1 + 1$, $2 + 1 + 1$, $2 + 2$, $3 + 1$ and $4$. You find the five dimensions in the drills.
 
 [^squares]: ![squares]
-  Twelve as $1 + 1 + 1 + 9$. There is no other way to write twelve as a sum of four squares other than zero.
+  Twelve as $1 + 1 + 1 + 9$. There is no other way to write twelve as a sum of four squares other than zero. Begin with four ones. Eight is missing. To replace a one by $4$ adds $3$, and by $9$ it adds $8$. Eight is no multiple of $3$, so there must be a nine, and then nothing is missing.
 
 ## What the algebra forgets
 
@@ -139,7 +139,9 @@ The abelian groups with eight elements all have the algebra $\mathbb C \times \d
 
 $$\mathbb C \times \mathbb C \times \mathbb C \times \mathbb C \times M_2(\mathbb C) .$$
 
-*So the complex algebra knows the numbers $d_i$ and nothing else.* It is built from them. And they can be found from it: look at the idempotents $e \ne 0$ that commute with everything and are not a sum of two others of this kind. In the product of matrix rings these are the identities of the single factors, and $e\,\mathbb C[G]$ has the dimension $d_i^2$. What the algebra does not know is which elements of the ring were the group. With real coefficients one sees a little more: the two groups of the last example then have different algebras. We only state this.
+*So the complex algebra knows the numbers $d_i$ and nothing else.* It is built from them. And they can be found from it: look at the idempotents $e \ne 0$ that commute with everything and are not a sum of two others of this kind. In the product of matrix rings these are the identities of the single factors, and $e\,\mathbb C[G]$ has the dimension $d_i^2$. What the algebra does not know is which elements of the ring were the group. With real coefficients one sees a little more: the two groups of the last example then have [different algebras][^real].
+
+[^real]: In both groups let $z$ be the element other than $1$ that commutes with all others. The idempotents $\frac{1 + z}2$ and $\frac{1 - z}2$ cut the real algebra in two parts of dimension four. In the first part $z$ is $1$, and it is the algebra of a group with four elements in which each is its own inverse, so $\mathbb R \times \mathbb R \times \mathbb R \times \mathbb R$. In the second part $z$ is $-1$. For the group of the quaternions the elements $1, i, j, k$ give a basis there, with the products of the quaternions, and each quaternion other than zero has an inverse. So in the whole algebra $x^2 = 0$ only for $x = 0$. For the symmetries of the square let $R$ be the turn by $90^\circ$ and $S$ a mirroring. The matrices $1, R, S, RS$ are linearly independent, so the second part is the ring of all real matrices with two rows and two columns. And there $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ is not zero, but its square is.
 
 ::drills idempotents
 
@@ -160,7 +162,7 @@ So $m_i = d_i$. Each $V_i$ occurs, and each irreducible subspace is isomorphic t
 :::
 
 :::recall guess
-One can find the coefficients again, because a sum that acts as zero on all pieces is zero. For eight elements the squares of the sizes have the sum $8$, and at least one size is $1$: eight blocks of size $1$, or four of size $1$ and one of size $2$. This was your guess:
+One can find the coefficients again, because a sum that acts as zero on all pieces is zero. For eight elements the squares of the sizes have the sum $8$, and at least one size is $1$: eight matrices of size $1$, or four of size $1$ and one of size $2$. (In the picture of the group that acts on its own algebra the block of size $2$ stands twice.) This was your guess:
 :::
 
 ## What to take with you

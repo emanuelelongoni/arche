@@ -1,7 +1,7 @@
 import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
-import { ROOT, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
+import { ROOT, fromPack, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
 import { atomBody, bodyUnderTitle, atomTitle, inline, md, plainText, shape, texText, escapeHtml } from "./render";
 import type { CheckView } from "./check";
 import { drillFigure, noteHtml, pileOf, teachHtml, type Figure } from "./drills";
@@ -62,13 +62,27 @@ export type Block =
 const DIR = "library/developments";
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
 
+const PARTS = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
+/** All readings without their texts, which are most of their weight: what `npm run build` puts into the pack. */
+export const packedReadings = () => [...developments().values()].map(({ source: _, ...d }) => d);
+export const READINGS = "readings.json";
+
 export function developments(): Map<string, Development> {
   if (g.__archeDevs) return g.__archeDevs;
   const out = new Map<string, Development>();
+  const packed = fromPack<Omit<Development, "source">[]>(READINGS);
+  if (packed) {
+    // To read and go through eight hundred texts takes a server that has just started some seconds, and a page needs one or two.
+    for (const d of packed) {
+      let text: string | undefined;
+      out.set(d.id, Object.defineProperty(d, "source", { enumerable: true, get: () => (text ??= PARTS.exec(readFileSync(path.join(ROOT, DIR, `${d.id}.md`), "utf8"))![2]) }) as Development);
+    }
+    return (g.__archeDevs = out);
+  }
   for (const f of listDir(DIR)) {
     if (!f.startsWith("dev.") || !f.endsWith(".md") || !onSite(f)) continue;
     const text = readFileSync(path.join(ROOT, DIR, f), "utf8");
-    const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(text);
+    const m = PARTS.exec(text);
     if (!m) continue;
     const meta = (parse(m[1]) ?? {}) as Partial<Development>;
     const id = meta.id ?? f.slice(0, -3);

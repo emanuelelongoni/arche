@@ -6,7 +6,7 @@ import { hasAtom, loadAtom, readText } from "./repo";
 
 const PIECE = String.raw`(?:\[\[[^\]]*\]\]|\$[^$]*\$|[^.$[])`;
 /** "This is [[…]] with the hypothesis … dropped." The label beside the claim says it already. */
-const ORIGIN = new RegExp(String.raw`\s*(?:This is|This drops|It is (?:part|statement|the)\b)${PIECE}*\[\[[^\]]*\]\]${PIECE}*\.(?=\s|$)`, "g");
+const ORIGIN = new RegExp(String.raw`\s*(?:This is|This drops|It is (?:part\b|statement\b|the\b|(?=\[\[)))${PIECE}*\[\[[^\]]*\]\]${PIECE}*\.(?=\s|$)`, "g");
 const LEAD = /^(?:\*{1,2})?(?:The false claim|The claim is that|It is claimed that|The claim|Claim \(refuted\)|False claim|False statement|Refuted claim|The following(?: claim| assertion| converse| implication)? is false|False(?=[.:]))(?:\s*\((?:\$[^$]*\$|[^)$])*\))?[.:]?(?:\*{1,2})?[.:]?\s*/;
 /** A paragraph after the claim begins with a word or two of its own, or explains. */
 const AFTER = /\n\s*\n\*{1,2}[A-Z][\s\S]*$|\s+\*{1,2}(?:Why|What|Where|Witness|When|The step|No smaller)\b[\s\S]*$/;
@@ -32,8 +32,11 @@ export function claimOf(body: string): string {
   return /[.?!:]["”]?$|\$\$$/.test(s) ? s : `${s}.`;
 }
 
+/** The words for a claim that were written by hand, where there are any. */
+export const byHand = (id: string): string | undefined => (turned(), words[id]);
+
 /** The same by the name of its entry: in words written by hand where there are any. */
-export const claimText = (id: string): string => (turned(), words[id]) ?? claimOf(loadAtom(id)?.body ?? "");
+export const claimText = (id: string): string => byHand(id) ?? claimOf(loadAtom(id)?.body ?? "");
 
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");
 const said = new Map<string, string>();

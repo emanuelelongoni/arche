@@ -1,6 +1,7 @@
 import { developments } from "../../../lib/developments";
 import { inline, plainText } from "../../../lib/render";
 import { kindName } from "../../../lib/repo";
+import { FROM } from "../../../lib/search/index";
 import { type Found, KINDS } from "../../../lib/search/kinds";
 import { answer } from "../../../lib/search/search";
 
@@ -19,5 +20,11 @@ export async function GET(request: Request) {
     return Response.json({ places, instead: [] } satisfies Found);
   }
   const { hits, instead } = await answer(q, { most, typing: true, kinds: KINDS.find((k) => k.key === asked.get("kind"))?.kinds });
-  return Response.json({ places: hits.map(({ doc: d }) => ({ href: d.href, title: d.plain, name: html(d.name), kind: kindName(d.kind), says: html(d.says), where: d.where })), instead } satisfies Found);
+  return Response.json({ places: hits.map(({ doc: d }) => ({ href: d.href, title: d.lead ? `${d.lead} ${d.plain}` : d.plain, name: html(d.name), kind: kindName(d.kind), says: html(d.says), where: d.where, lead: d.lead, ...(d.claim && { claim: html(d.claim), before: d.cut ? FROM : "Not true:" }) })), instead } satisfies Found);
+}
+
+/** Somebody is about to ask: have the index and the model at hand by then. As a POST, so that no cache answers for the server. */
+export async function POST() {
+  await answer("a first question");
+  return new Response(null, { status: 204 });
 }

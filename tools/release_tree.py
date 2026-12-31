@@ -430,26 +430,13 @@ def stood(ref, base):
     return out
 
 
-def three_way(ours, base, live):
-    """The text with the changes of both sides, or None if they touch the same lines."""
-    with tempfile.TemporaryDirectory() as folder:
-        names = [str(Path(folder, n)) for n in ("ours", "base", "live")]
-        for name, text in zip(names, (ours, base, live)):
-            Path(name).write_text(text, encoding="utf-8")
-        made = subprocess.run(["git", "merge-file", "-p", *names], capture_output=True, text=True, encoding="utf-8")
-    return made.stdout if made.returncode == 0 else None
-
-
-def with_certificate(ours, base, live):
-    """Our entry with the certificate that is online, if the certificate is all that changed there; else None."""
+def own_words(ours, base, live):
+    """Whether our entry says something that neither the common ancestor nor the site says."""
     a, b, c = (yaml.safe_load(text) or {} for text in (ours, base, live))
-    block = re.search(r"^lean:\n(?:[ ].*\n|\n)*", live, re.M)
-    if not block or "lean" in a or {**c, "lean": 0} != {**b, "lean": 0}:
-        return None
-    return ours.rstrip("\n") + "\n" + block[0]
+    return any(a.get(k) != b.get(k) and a.get(k) != c.get(k) for k in {*a, *b})
 
 
-def joined(ours, live, base, here=None, there=None):
+def joined(ours, live, base, here=None, there=None, chosen=()):
     """({path: (mode, object)}, notes) of a target that loses nothing that is online: the working branch, file by file, with what
     only the site has. Texts, tools and certificates go online from open pull requests too, so the working branch lacks some of
     them, and a release made from it alone would take them away. `ours`, `live` and `base` are listings; `base` is where the two
@@ -457,13 +444,14 @@ def joined(ours, live, base, here=None, there=None):
 
     A file that only one side changed is taken from that side. Where both did, and what is online once stood on the working
     branch, the working branch went on from it and counts, and the other way round. What is left was changed apart:
-    - an entry gets the changes of both, or our text with the certificate that is online, or stays as it is
-      online if they touch the same lines;
-    - any other text stays as it is online, with its folder and its exercises: it was read and released in that form;
+    - a text stays as it is online, a reading with its folder and its exercises: it was read and released in that form, and a
+      certificate that is online belongs to exactly those words. `look` names the entries where ours has words of its own;
     - a list of Lean imports keeps every line;
-    - all else, such as the site, the plan and the counts, comes from the working branch. A release cuts it to what is online."""
+    - all else, such as the site, the plan and the counts, comes from the working branch. A release cuts it to what is online. `site`
+      names the files of the site among them, whose changes online are lost unless somebody brings them over.
+    `chosen` are paths that somebody compared by hand and takes from the working branch."""
     here, there = here or {}, there or {}
-    out, notes = dict(ours), {"kept": [], "newer": [], "both": [], "online": [], "merged": [], "gone": []}
+    out, notes = dict(ours), {"kept": [], "newer": [], "both": [], "online": [], "look": [], "site": [], "gone": []}
     whole, atoms = set(), {Path(p).stem for p in {*ours, *live} if p.startswith("library/atoms/")}
     unknown = lambda blob: {n for n in re.findall(r"\[\[([\w.-]+)", astra.blob(blob))} - atoms  # noqa: E731
     for path, one in live.items():
@@ -473,7 +461,7 @@ def joined(ours, live, base, here=None, there=None):
             else:
                 out[path] = one
                 notes["kept"].append(path)
-        elif ours[path] == one or one == base.get(path):
+        elif ours[path] == one or one == base.get(path) or path in chosen:
             continue
         elif path.startswith("library/atoms/") and unknown(one[1]) - unknown(ours[path][1]):
             notes["both"].append(path)  # what is online links to an entry that is nowhere, ours does not
@@ -483,13 +471,11 @@ def joined(ours, live, base, here=None, there=None):
         elif one[1] in here.get(path, ()):
             notes["both"].append(path)
         elif WRITTEN.match(path):
-            back = ours[path][1] in there.get(path, ())
-            text = None
-            if path.startswith("library/atoms/") and not back:
-                texts = [astra.blob(o[1]) if o else "" for o in (ours[path], base.get(path), one)]
-                text = three_way(*texts) or with_certificate(*texts)
-            out[path] = (one[0], text) if text and text != astra.blob(one[1]) else one
-            notes["merged" if out[path] != one else "online"].append(path)
+            out[path] = one
+            notes["online"].append(path)
+            if path.startswith("library/atoms/") and ours[path][1] not in there.get(path, ()):
+                if own_words(*(astra.blob(o[1]) if o else "" for o in (ours[path], base.get(path), one))):
+                    notes["look"].append(path)
             if path.startswith("library/developments/"):
                 whole.add(path.split("/")[2].removesuffix(".md"))
         elif IMPORTS.fullmatch(path):
@@ -499,6 +485,8 @@ def joined(ours, live, base, here=None, there=None):
             notes["both"].append(path)
         else:
             notes["both"].append(path)
+            if path.startswith("web/") and ours[path][1] not in there.get(path, ()) and path != REGISTER:
+                notes["site"].append(path)
     for name in whole:
         own = re.compile(rf"library/(?:developments/{re.escape(name)}(?:\.md$|/)|drills/{re.escape(name)}(?:\.yaml$|/))")
         out = {**{p: x for p, x in out.items() if not own.match(p)}, **{p: x for p, x in live.items() if own.match(p)}}
@@ -519,12 +507,20 @@ def register_of_both(ours, live):
     here = entries(ours)
     lost = [text for name, text in entries(live).items() if name not in here]
     words = {w for text in lost for w in re.findall(r"\w+", text)}
-    lines = [line for line in re.findall(r"^import .*from .*;\n", live, re.M)
-             if line not in ours and words & {w for w in re.findall(r"\w+", line) if w[0].isupper()}]
+    has = set(re.findall(r"\w+", " ".join(re.findall(r"^import (.*?) from ", ours, re.M))))
+    lines = []
+    for names, source in re.findall(r"^import \{ (.*) \} from (.*;\n)", live, re.M):
+        if more := [n for n in names.split(", ") if n.split()[-1] in words - has]:
+            lines.append(f"import {{ {', '.join(more)} }} from {source}")
     if not lost:
         return ours
     text = re.sub(r"^import ", lambda m: "".join(lines) + m[0], ours, count=1, flags=re.M)
     return re.sub(r"^\};$", lambda m: "".join(lost) + m[0], text, count=1, flags=re.M)
+
+
+def lost_files(files, before):
+    """Files of the site that are online and that the release would take away, but for the tools (`lost_tools`)."""
+    return sorted(p for p in before if p.startswith(("web/app/", "web/components/", "web/lib/", "web/public/")) and p not in files and p not in lost_tools(files, before))
 
 
 def lost_tools(files, before):

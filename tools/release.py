@@ -202,9 +202,12 @@ def command_log(args):
     wrong += more
     if args.by_hand:
         lines[0]["by_hand"] = args.by_hand
+    import release_tree
+    bare = release_tree.held_atoms(old, new)
     if args.unproved:
-        import release_tree
-        lines[0]["unproved"] = {"why": args.unproved, "atoms": len(release_tree.held_atoms(old, new))}
+        lines[0]["unproved"] = {"why": args.unproved, "atoms": len(bare)}
+    elif bare:
+        wrong.append(f"{len(bare)} atoms say something new and have no certificate, for example {bare[0]}. Only the owner can let them online (--unproved).")
     if wrong:
         sys.exit("release: nothing is written.\n" + "\n".join(wrong))
     if args.dry_run:
@@ -221,9 +224,11 @@ def command_prepare(args):
     site = args.site or release_tree.merged()
     files, held, atoms, faults = release_tree.compose(old, new, yes, site, bool(args.unproved))
     if gone := release_tree.lost_tools(files, release_tree.listing(old.sha)):
-        faults.append(f"{len(gone)} tools that are online would vanish, for example {gone[0]}. Make the target with `release.py target`.")
+        faults.append(f"{len(gone)} tools that are online would vanish, for example {gone[0]}. Make the target with `release.py target` and give the same commit as --site.")
     if faults:
         sys.exit("release: nothing is made.\n" + "\n".join(faults))
+    if gone := release_tree.lost_files(files, release_tree.listing(old.sha)):
+        print(f"{len(gone)} other files of the site that are online are not in the release:\n" + "\n".join(gone), file=sys.stderr)
     made = {}
     read = lambda path: made.get(path) or astra.blob(files[path][1])  # noqa: E731
     linked, lost = release_tree.link(files, read, new.read, new.files, old)
@@ -253,14 +258,15 @@ def command_target(args):
     if astra.git("rev-parse", "--is-shallow-repository").strip() == "true":
         sys.exit("release: this checkout has only part of the history, so nobody can say where the two parted. Run git fetch --unshallow.")
     files, notes = release_tree.joined(*(release_tree.listing(ref) for ref in (args.work, args.online, base)),
-                                       release_tree.stood(args.work, base), release_tree.stood(args.online, base))
+                                       release_tree.stood(args.work, base), release_tree.stood(args.online, base), args.ours)
     written = {p: text for p, (_, text) in files.items() if "\n" in text}
     sha = release_tree.commit(files, written, astra.git("rev-parse", args.work).strip(), "Target of a release: the working branch, with what only the site has")
     print(sha)
     for name, what in (("kept", "files that only the site has, kept"), ("newer", "files newer online, taken from there"), ("online", "texts changed on both sides, as they are online"),
-                       ("merged", "entries with the changes of both sides, to be looked at"), ("both", "files changed on both sides, from the working branch"), ("gone", "files taken away on the working branch")):
+                       ("look", "of these are entries where the working branch has words of its own: compare, and name with --ours what to take from there"),
+                       ("both", "files changed on both sides, from the working branch"), ("site", "of these belong to the site and were changed online by themselves: look at each"), ("gone", "files taken away on the working branch")):
         print(f"{len(notes[name])} {what}")
-        if args.list:
+        if args.list or name in ("look", "site"):
             print("".join(f"    {path}\n" for path in notes[name]), end="")
 
 
@@ -334,6 +340,7 @@ def main():
     p.add_argument("--work", required=True, help="the working branch with main merged")
     p.add_argument("--online", default="origin/online")
     p.add_argument("--list", action="store_true", help="name each file")
+    p.add_argument("--ours", nargs="*", default=[], metavar="PATH", help="files that somebody compared and takes from the working branch")
     p = sub.add_parser("prepare")
     p.add_argument("--online", default="origin/online")
     p.add_argument("--target", required=True, help="the merged and checked commit that the texts are taken from")

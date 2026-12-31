@@ -228,13 +228,20 @@ def test_the_side_that_went_on_from_the_other_counts():
     assert target({path: one}, {path: two}, {path: was})[0] == {path: two}  # apart, on the same line: as it is online
 
 
-def test_a_certificate_that_is_online_is_not_lost():
+def test_a_certificate_that_is_online_stays_with_its_words():
     path, was, new = ATOM.format("a"), ENTRY.format("old"), ENTRY.format("new")
     files, notes = target({path: new}, {path: was + CERT}, {path: was})
-    assert files == {path: new + CERT} and notes["merged"] == [path]
-    # The same when the file was only folded anew beside it, so that the lines do not fit.
-    folded = was.replace("source: here", "source:\n  here") + CERT
-    assert target({path: new.replace("source: here", "source: here ")}, {path: folded}, {path: was})[0][path].endswith("source: here \n" + CERT)
+    assert files == {path: was + CERT} and notes["look"] == [path]
+    sides = [{path: ("100644", t)} for t in (new, was + CERT, was)]
+    assert words(release_tree.joined(*sides, chosen=[path])[0]) == {path: new}
+    assert not target({path: new}, {path: new + CERT}, {path: was})[1]["look"]
+
+
+def test_what_was_changed_online_in_the_site_is_named():
+    path = "web/app/page.tsx"
+    files, notes = target({path: "2"}, {path: "3"}, {path: "1"})
+    assert files == {path: "2"} and notes["site"] == [path]
+    assert release_tree.lost_files({}, {path: "3", "web/components/study/hands/a.tsx": "h"}) == [path]
 
 
 def test_a_reading_stays_as_it_is_online_with_all_that_is_its_own():
@@ -252,7 +259,7 @@ def test_an_entry_that_links_to_nothing_gives_way():
 def test_the_list_of_the_things_that_compute_keeps_those_of_both():
     head, end = 'import { Lamp } from "./Lamp";\n\nexport const OBJECTS = {\n', "};\n"
     lamp, wheel = "  lamp: {\n    view: Lamp,\n  },\n", "  wheel: {\n    view: Wheel,\n  },\n"
-    found = release_tree.register_of_both(head + lamp + end, 'import { Wheel } from "./Wheel";\n' + head + lamp + wheel + end)
+    found = release_tree.register_of_both(head + lamp + end, 'import { Lamp, Wheel } from "./Wheel";\n' + head + lamp + wheel + end)
     assert found == 'import { Wheel } from "./Wheel";\n' + head + lamp + wheel + end
 
 

@@ -132,7 +132,9 @@ Texts, tools and certificates also go online from open pull requests, so the wor
 python3 tools/release.py target --work <the working branch with main merged>    # prints the commit; --list names each file
 ```
 
-It compares both sides with the commit where they parted. What only the site has stays, and what only one side changed comes from that side. Where both changed a file, the side that went on from the other's version counts. If neither did, a text stays as it is online, an entry gets the changes of both if they do not touch, and everything else comes from the working branch. Look at the entries that it lists as joined. `prepare` stops if a tool that is online would vanish.
+It compares both sides with the commit where they parted. What only the site has stays, and what only one side changed comes from that side. Where both changed a file, the side that went on from the other's version counts. If neither did, a text stays as it is online, and everything else comes from the working branch. The command names what deserves a look: entries where the working branch has words of its own (take one with `--ours <path>`), and files of the site that were changed online by themselves. A certificate never moves to other words by itself.
+
+Give the same commit to `groups` and `prepare` twice, as `--target` and as `--site`. `prepare` stops if a tool that is online would vanish, and names every other file of the site that would.
 
 ### Without all certificates
 

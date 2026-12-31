@@ -1350,10 +1350,16 @@ details > summary {
 .mini .lines path {
   transition: opacity 0.2s;
 }
-.mini.shown .lines path:not(.shows) {
+.mini.shown .lines > path {
   opacity: 0.2;
 }
-.mini.shown .lines .shows:not(.has) {
+.mini.shown .dim {
+  opacity: 0.4;
+}
+.mini .over path {
+  animation: none;
+}
+.mini .lit:not(.has) {
   stroke: var(--canopy);
 }
 .mini [data-node-title]:hover :is(.fruit, .leaf) {
@@ -1376,13 +1382,8 @@ details > summary {
   border-radius: 14px;
   overscroll-behavior: contain;
 }
-.pocket .stage {
-  padding: 5px 4px;
-  scroll-margin: 12px;
-}
 .pocket .stage b {
   font-size: 16px;
-  hyphens: auto;
 }
 .pocket .stage.here:not(.now) {
   border: 2px solid var(--canopy);
@@ -1818,41 +1819,45 @@ main > section.view {
   inset: 0;
 }
 .rise-foot {
-  stop-color: color-mix(in oklab, var(--canopy) 68%, var(--air));
+  stop-color: color-mix(in oklab, var(--canopy) 82%, var(--air));
 }
 .rise-top {
-  stop-color: color-mix(in oklab, var(--moss) 62%, var(--air));
+  stop-color: color-mix(in oklab, var(--canopy) 62%, var(--air));
 }
 .ways circle {
-  fill: color-mix(in oklab, var(--moss) 80%, var(--air));
+  fill: color-mix(in oklab, var(--canopy) 72%, var(--air));
+}
+.ways :is(path, circle) {
   transition: opacity 0.2s;
 }
 .ways path {
   fill: var(--rise);
-  transition: opacity 0.2s;
 }
 .ways .gap {
   fill: none;
   stroke: var(--air);
 }
 .ways .has {
-  fill: var(--read);
+  fill: color-mix(in oklab, var(--read), var(--read-edge));
 }
 .ways .far {
   opacity: 0;
 }
-/* With a stage chosen, or under the pointer, only its own way stands out, and all of it is seen. */
-:is(.tree.chosen, .tree.shown) .ways :is(path, circle) {
+/* With a stage chosen, or under the pointer, only its own way stands out, and all of it is seen: showWay in tree.js. */
+:is(.tree.chosen, .tree.shown) .ways > :is(path, circle) {
   opacity: 0.16;
 }
-:is(.tree.chosen, .tree.shown) .ways :is(.far, .gap) {
+:is(.tree.chosen, .tree.shown) .ways > :is(.far, .gap) {
   opacity: 0;
 }
-.tree .ways :is(.lit, .shows):not(.has) {
+.ways .over path {
+  opacity: 1;
+}
+.ways .lit:not(.has) {
   fill: var(--canopy);
 }
-.tree .ways.ways :is(.lit, .shows) {
-  opacity: 1;
+.ways .leads:not(.has) {
+  fill: var(--moss);
 }
 .stage {
   position: absolute;
@@ -1870,13 +1875,11 @@ main > section.view {
   color: var(--ink);
   text-align: center;
   line-height: 1.1;
-  transition: opacity 0.2s, border-color 0.2s, translate 0.2s;
+  transition: opacity 0.2s, border-color 0.2s;
 }
 .stage b {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding-bottom: 1px;
   font-weight: 400;
   font-style: italic;
@@ -1921,9 +1924,26 @@ main > section.view {
 }
 /* A goal hangs at the top as a ripe fruit, in its own colour. */
 .stage.goal {
+  --own: var(--fruit);
+  padding: 8px 14px;
   border: 2px solid var(--own);
   border-radius: 99px;
   background: color-mix(in oklab, var(--own) 17%, var(--air-2));
+}
+.tree--slim .stage:not(.goal) {
+  padding: 8px 5px;
+}
+.tree--slim .stage:not(.goal) b {
+  font-size: 16px;
+}
+.stage.broken b {
+  hyphens: auto;
+}
+.stage.goal--long {
+  border-radius: 24px;
+}
+.stage.goal.has {
+  background: color-mix(in oklab, var(--own) 38%, var(--air-2));
 }
 .stage.goal b {
   font-size: 19px;
@@ -1938,7 +1958,7 @@ main > section.view {
   box-shadow: none;
 }
 .stage.dim > * {
-  opacity: 0.36;
+  opacity: 0.5;
 }
 .cloth {
   transform-box: fill-box;
@@ -2048,10 +2068,6 @@ main > section.view {
 }
 .pocket .stage {
   scroll-margin: 12px;
-}
-.pocket .stage b {
-  font-size: 16px;
-  hyphens: auto;
 }
 #held small {
   display: block;
@@ -2164,5 +2180,11 @@ section.scene--yours {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 56px;
     padding: 44px 28px 8px;
+  }
+}
+
+@media print {
+  .tree {
+    zoom: 0.5;
   }
 }

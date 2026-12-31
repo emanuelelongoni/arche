@@ -12,7 +12,7 @@ const needs = Array.from({ length: 40 }, (_, k) =>
   ].filter((j) => j >= 0),
 );
 const stages = needs.map((_, k) => ({
-  lines: 1 + (k % 3),
+  lines: () => 1 + (k % 3),
   leaves: k % 14,
   more: k % 2,
   done: k < 4,
@@ -42,13 +42,13 @@ for (const width of [320, 390, 768, 1440])
     const P = poset(stages, needs, { width });
     P.at.forEach(([x, y]: number[], i: number) => {
       assert.ok(
-        x - P.cell / 2 >= 0 && x + P.cell / 2 <= width,
+        x - P.wide[i] / 2 >= 0 && x + P.wide[i] / 2 <= width,
         `card ${i} at ${x}`,
       );
       P.at.forEach(([u, v]: number[], j: number) => {
         if (i < j)
           assert.ok(
-            Math.abs(x - u) >= P.cell ||
+            Math.abs(x - u) >= (P.wide[i] + P.wide[j]) / 2 ||
               Math.abs(y - v) >= (P.tall[i] + P.tall[j]) / 2,
             `cards ${i} and ${j}`,
           );
@@ -63,4 +63,18 @@ for (const width of [320, 390, 768, 1440])
       needs.flatMap((l, k) => l.map((j) => `${j}-${k}`)).sort(),
     );
     assert.ok(!P.svg.includes("NaN"));
+    // No line runs behind a card that it does not leave or reach.
+    for (const [, from, to, d] of P.svg.matchAll(
+      /data-e="(\d+)-(\d+)"[^>]* d="([^"]+)"/g,
+    ))
+      for (const [, px, py] of d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g))
+        P.at.forEach(([x, y]: number[], i: number) => {
+          const under =
+            Math.abs(+px - x) < P.wide[i] / 2 &&
+            Math.abs(+py - y) < P.tall[i] / 2;
+          assert.ok(
+            !under || i === +from || i === +to,
+            `line ${from}-${to} runs behind ${i}`,
+          );
+        });
   });

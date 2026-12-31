@@ -1,5 +1,5 @@
 import { Way } from "./way.js";
-import { poset, width } from "./poset.js";
+import { poset } from "./poset.js";
 
 // The landscape previews, the planner and the reader's account use the same
 // stages, layout, colours and progress. Only the space for the drawing differs.
@@ -34,6 +34,8 @@ export function treeTools({ R, topics, S, has }) {
   function tree(o, { small, chosen, room = 390, compact = false } = {}) {
     const nx = next(o),
       kinds = o.stages.map((s) => state(s, nx));
+    // A goal without a text of its own is reached with everything that it rests on.
+    o.stages.forEach((s, k) => s.fruit && !s.read.length && o.needs[k].every((j) => kinds[j] === "has") && (kinds[k] = "has"));
     if (!small) return cards(o, { nx, kinds, chosen, room, compact });
     // In a large poset the lines that pass by lie closer, or it would become wide and flat.
     const L = Way.layout(o.needs, { w: 16, h: 16, gap: 20, row: 38, thin: o.stages.length > 50 ? -14 : 12 });
@@ -47,16 +49,18 @@ export function treeTools({ R, topics, S, has }) {
     const line = L.lines
       .map(
         (e) =>
-          `<path data-e="${e.from}-${e.to}" class="${kinds[e.from] === "has" ? "has" : ""}" style="stroke-width:${1.4 + Math.sqrt(held[e.from]) * 0.35}" d="${Way.curve(e.pts)}"/>`,
+          `<path data-e="${e.from}-${e.to}" class="${kinds[e.from] === "has" && ["has", "now"].includes(kinds[e.to]) ? "has" : ""}" style="stroke-width:${1.4 + Math.sqrt(held[e.from]) * 0.35}" d="${Way.curve(e.pts)}"/>`,
       )
       .join("");
     const p = 14;
+    const first = Math.max(0, kinds.indexOf("now"));
     const buds = o.stages.map((s, k) => {
       const bud = s.fruit
         ? `<circle class="fruit" r="8"${s.for ? ` style="fill:${css(ink(s.for[0]))};stroke:none"` : ""}/>`
         : `<path class="leaf ${kinds[k]}" transform="scale(1.15)" d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/>`;
       const title = nodeTitle(name(s));
-      const control = compact ? `role="button" tabindex="${compact === "page" ? 0 : -1}" data-k="${k}" aria-label="${title}"` : "";
+      const said = { has: ", read", now: ", next", part: ", partly read" }[kinds[k]] ?? "";
+      const control = compact ? `role="button" tabindex="${k === first ? 0 : -1}" data-k="${k}" aria-label="${title}${said}"${kinds[k] === "now" ? ' aria-current="step"' : ""}` : "";
       return `<g transform="translate(${L.at[k]})" data-node-title="${title}" ${control}><circle r="15" fill="transparent"/>${bud}</g>`;
     });
     return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="${compact ? "group" : "img"}" aria-label="${o.stages.length} stages"><g class="lines">${line}</g>${buds.join("")}</svg>`;
@@ -65,9 +69,15 @@ export function treeTools({ R, topics, S, has }) {
   function cards(o, { nx, kinds, chosen, room, compact }) {
     const titles = o.stages.map((s) => nodeTitle(name(s)));
     const W = Math.max(compact ? 240 : 280, Math.floor(room));
+    const broken = [];
     const M = poset(
       o.stages.map((s, k) => ({
-        lines: lines(name(s), width(W) - 22),
+        lines: (w) => {
+          const [n, breaks] = lines(name(s), w - (s.fruit ? 32 : W < 700 ? 16 : 24), s.fruit ? 19 : W < 700 ? 16 : 17);
+          broken[k] = breaks;
+          return n;
+        },
+        goal: s.fruit,
         leaves: s.read.length,
         more: (s.kind ? 1 : 0) + (s.for && !s.fruit ? 1 : 0),
         done: kinds[k] === "has",
@@ -79,29 +89,31 @@ export function treeTools({ R, topics, S, has }) {
     const nodes = o.stages.map((s, k) => {
       const [x, y] = M.at[k];
       const marks = s.for && !s.fruit ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : "";
-      return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${titles[k]}"
+      return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? `goal${M.tall[k] > 90 ? " goal--long" : ""}` : ""}${broken[k] ? " broken" : ""}" data-k="${k}" data-node-title="${titles[k]}"
         ${kinds[k] === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
-        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.tall[k] / 2).toFixed(1)}px;width:${M.cell}px;height:${M.tall[k]}px${s.fruit && s.for ? `;--own:${css(ink(s.for[0]))}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${s.read.length ? leaves(s.read, nx) : ""}${marks}</button>`;
+        style="left:${(x - M.wide[k] / 2).toFixed(1)}px;top:${(y - M.tall[k] / 2).toFixed(1)}px;width:${M.wide[k]}px;height:${M.tall[k]}px${s.fruit && s.for ? `;--own:${css(ink(s.for[0]))}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${s.read.length ? leaves(s.read, nx) : ""}${marks}</button>`;
     });
-    return `<div class="tree" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
+    return `<div class="tree${W < 700 ? " tree--slim" : ""}" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
   }
   /** How many lines a name takes on a card. The names are measured, so that no card is too high or too low. */
   const pen = document.createElement("canvas").getContext("2d");
-  pen.font = `italic 400 17px ${getComputedStyle(document.body).fontFamily}`;
-  const lines = (html, wide) => {
+  const family = getComputedStyle(document.body).fontFamily;
+  const lines = (html, wide, size) => {
+    pen.font = `italic 400 ${size}px ${family}`;
     const box = document.createElement("span");
     box.innerHTML = html;
     box.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
     let n = 1,
-      x = 0;
+      x = 0,
+      breaks = false;
     for (const word of box.textContent.trim().split(/\s+/)) {
       const w = pen.measureText(word).width * 1.02;
       if (x && x + 4 + w > wide) (n++, (x = w));
       else x += (x ? 4 : 0) + w;
-      // A word that is too long is broken by the browser.
-      if (x > wide) (n++, (x -= wide));
+      // Only a word that is too long for the card is broken.
+      if (x > wide) (n++, (x -= wide), (breaks = true));
     }
-    return Math.min(4, n);
+    return [n, breaks];
   };
   const name = (s) => s.h + (s.part ? `, part ${s.part}` : "");
 
@@ -158,13 +170,48 @@ export function nodeTitle(html) {
   return box.textContent.trim().replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
 }
 
-/** Under the pointer or the keyboard, a stage shows everything that it rests on. */
+const waysOf = (tree) => [...tree.querySelectorAll("[data-e]")].map((el) => [el, ...el.dataset.e.split("-")]);
+/** Makes one stage stand out in a tree of cards or a minimal one: everything it rests on, and what rests on it directly.
+ * The lines are drawn once more on top, so that nothing in the picture has to be put back. */
+export function showWay(tree, k, how) {
+  hideWay(tree);
+  const all = waysOf(tree),
+    keep = new Set([String(k)]),
+    below = [],
+    above = all.filter(([, from]) => from === String(k));
+  const down = (j) => {
+    for (const w of all)
+      if (w[2] === j) {
+        below.push(w[0]);
+        if (!keep.has(w[1])) (keep.add(w[1]), down(w[1]));
+      }
+  };
+  down(String(k));
+  const over = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  over.classList.add("over");
+  const put = (el, name) => {
+    const line = el.cloneNode();
+    line.classList.add(name);
+    line.removeAttribute("data-e");
+    over.append(line);
+  };
+  above.forEach(([el, , to]) => (put(el, "leads"), keep.add(to)));
+  below.forEach((el) => put(el, "lit"));
+  all[0]?.[0].parentNode.append(over);
+  tree.querySelectorAll("[data-k]").forEach((el) => el.classList.toggle("dim", !keep.has(el.dataset.k)));
+  tree.classList.add(how);
+}
+export function hideWay(tree) {
+  tree.querySelector(".over")?.remove();
+  tree.querySelectorAll(".dim").forEach((el) => el.classList.remove("dim"));
+  tree.classList.remove("chosen", "shown");
+}
+/** The same for a moment, under the pointer or the keyboard. */
 export function watchWays(root, signal) {
   let on = null;
   const clear = () => {
     const tree = on?.closest(".tree, .mini");
-    tree?.classList.remove("shown");
-    tree?.querySelectorAll(".shows").forEach((el) => el.classList.remove("shows"));
+    if (tree?.classList.contains("shown")) hideWay(tree);
     on = null;
   };
   const over = (e) => {
@@ -174,15 +221,7 @@ export function watchWays(root, signal) {
     const tree = stage?.closest(".tree, .mini");
     if (!tree || tree.classList.contains("chosen")) return;
     on = stage;
-    const ways = [...tree.querySelectorAll("[data-e]")].map((el) => [el, ...el.dataset.e.split("-")]),
-      seen = new Set();
-    const down = (k) => {
-      if (seen.has(k)) return;
-      seen.add(k);
-      for (const [el, from, to] of ways) if (to === k) (el.classList.add("shows"), el.parentNode.append(el), down(from));
-    };
-    down(stage.dataset.k);
-    if (seen.size > 1) tree.classList.add("shown");
+    showWay(tree, stage.dataset.k, "shown");
   };
   root.addEventListener("pointerover", over, { signal });
   root.addEventListener("pointerleave", clear, { signal });

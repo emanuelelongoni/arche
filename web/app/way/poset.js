@@ -59,27 +59,21 @@ const ribbon = (p, a, b) => {
 
 /** How wide a card is in a window of this width. */
 export const width = (W) =>
-  W < 700 ? Math.min(118, Math.floor((W - 28) / 3)) : 152;
+  W < 700 ? Math.min(118, Math.floor((W - 36) / 3)) : 152;
 
 /**
- * stages: [{ lines: how many the name takes, leaves: how many, more: how many other lines the card has, done, now }].
- * In a large poset only the lines between neighbouring rows are always seen. The others have the class far, and a stage
- * that they leave or reach has three dots there; they are seen whole when the stage is chosen.
- * Returns { width, height, svg, at: [[x, middle]], cell, tall: [height] }.
+ * stages: [{ lines: how many the name takes in a card so wide, leaves: how many, more: how many other lines the card has,
+ * goal, done, now }].
+ * A line that passes other rows runs through the spaces between their cards, never behind one. In a large poset such a line
+ * has the class far and is only seen when a stage that it leaves or reaches is chosen; three dots stand for it there.
+ * Returns { width, height, svg, at: [[x, middle]], wide: [width], tall: [height] }.
  */
 export function poset(stages, needs, { width: W, compact = false }) {
   const slim = W < 700,
     pad = compact ? 14 : slim ? 22 : 34,
-    gap = slim ? 6 : 16,
+    gap = slim ? 10 : 16,
     cell = width(W),
-    many = Math.max(1, Math.floor((cell - 20) / 10));
-  const tall = stages.map(
-    (s) =>
-      22 +
-      s.lines * 19 +
-      (s.leaves ? 5 + 13 * Math.ceil(s.leaves / many) : 0) +
-      (s.more ?? 0) * 16,
-  );
+    many = (w) => Math.max(1, Math.floor((w - 20) / 10));
   const large = stages.length > 14 || slim;
   const most = slim
     ? 3
@@ -114,6 +108,23 @@ export function poset(stages, needs, { width: W, compact = false }) {
   }
   const shift = (W - Math.min(...x) - Math.max(...x)) / 2;
   x.forEach((v, i) => (x[i] = v + shift));
+  // A goal that hangs alone has room for a long name.
+  const wide = stages.map((s, i) =>
+    s.goal && rows[L.lv[i]].length === 1 ? Math.min(W - 24, 330) : cell,
+  );
+  stages.forEach(
+    (s, i) =>
+      s.goal &&
+      wide[i] > cell &&
+      (x[i] = Math.min(W - 8 - wide[i] / 2, Math.max(8 + wide[i] / 2, x[i]))),
+  );
+  const tall = stages.map(
+    (s, i) =>
+      22 +
+      s.lines(wide[i]) * (s.goal ? 21 : 19) +
+      (s.leaves ? 5 + 13 * Math.ceil(s.leaves / many(wide[i])) : 0) +
+      (s.more ?? 0) * 16,
+  );
   // Each row is as high as its highest card.
   const high = rows.map((r) => Math.max(40, ...r.map((i) => tall[i]))),
     air = compact ? 34 : slim ? 42 : 56,
@@ -136,24 +147,52 @@ export function poset(stages, needs, { width: W, compact = false }) {
   const thick = (i) =>
     (slim ? 1.5 : 1.7) + Math.sqrt(held[i]) * (slim ? 0.62 : 0.86);
 
-  const ways = L.lines.map(({ from, to, pts }) => {
-    const p = pts.map(([v], i) =>
-      i === 0
-        ? [at[from][0], at[from][1] - tall[from] / 2 + 5]
-        : i === pts.length - 1
-          ? [at[to][0], at[to][1] + tall[to] / 2 - 5]
-          : [X(v) + shift, mid[L.lv[from] + i]],
+  /** The free place in a row that is nearest to x. Lines that share a narrow one run beside one another. */
+  const lanes = new Map();
+  const through = (l, want) => {
+    const m = 4,
+      cards = rows[l],
+      ends = cards.map((i) => [x[i] - wide[i] / 2, x[i] + wide[i] / 2]);
+    const free = [
+      [m, ends[0][0] - m],
+      ...ends.slice(1).map(([a], i) => [ends[i][1] + m, a - m]),
+      [ends.at(-1)[1] + m, W - m],
+    ].filter(([a, b]) => b >= a);
+    const near = ([a, b]) => Math.min(b, Math.max(a, want));
+    const [a, b] = free.reduce((p, q) =>
+      Math.abs(near(q) - want) < Math.abs(near(p) - want) ? q : p,
     );
-    const walked = stages[from].done && (stages[to].done || stages[to].now);
+    if (b - a > 40) return near([a, b]);
+    const key = `${l} ${a}`,
+      c = lanes.get(key) ?? 0,
+      n = Math.floor((b - a) / 3.4) + 1;
+    lanes.set(key, c + 1);
+    return (a + b) / 2 + ((c % n) - (n - 1) / 2) * 3.4;
+  };
+  const ways = L.lines.map(({ from, to }) => {
+    const [lo, hi] = [L.lv[from], L.lv[to]],
+      long = hi - lo > 1,
+      p = [[x[from], at[from][1] - tall[from] / 2 + 5]];
+    let v = x[from];
+    // Beside a much higher neighbour a line goes straight on until it has passed it.
+    if (high[lo] - tall[from] > 20) p.push([v, mid[lo] - high[lo] / 2]);
+    for (let l = lo + 1; l < hi; l++) {
+      v = through(l, v + (x[to] - v) / (hi - l + 1));
+      p.push([v, mid[l] + high[l] / 2 + 2], [v, mid[l] - high[l] / 2 - 2]);
+    }
+    if (high[hi] - tall[to] > 20) p.push([x[to], mid[hi] + high[hi] / 2]);
+    p.push([x[to], at[to][1] + tall[to] / 2 - 5]);
+    const most = long ? (slim ? 3.5 : 5) : 99,
+      a = Math.min(most, thick(from));
     return {
       from,
       to,
-      walked,
-      far: large && pts.length > 2,
-      a: thick(from),
-      b: Math.min(thick(from), thick(to)),
+      walked: stages[from].done && (stages[to].done || stages[to].now),
+      far: large && long,
+      a,
+      b: Math.min(a, thick(to)),
       p: along(p),
-      long: pts.length,
+      long: hi - lo,
     };
   });
   // The long lines lie behind, and those that have been walked in front.
@@ -183,7 +222,7 @@ export function poset(stages, needs, { width: W, compact = false }) {
     const [i, up] = [parseInt(t), t.endsWith("up")],
       s = up ? -1 : 1;
     for (const n of [0, 1, 2])
-      g += `<circle cx="${f(at[i][0] + cell * 0.32)}" cy="${f(at[i][1] + s * (tall[i] / 2 + 5 + n * 5))}" r="${1.7 - n * 0.3}"/>`;
+      g += `<circle cx="${f(at[i][0] + wide[i] / 2 - 24)}" cy="${f(at[i][1] + s * (tall[i] / 2 + 6 + n * 5.5))}" r="${2 - n * 0.3}"/>`;
   }
   const svg = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="${f(H)}" x2="0" y2="0"><stop offset="0" class="rise-foot"/><stop offset="1" class="rise-top"/></linearGradient></defs><g class="ways" style="--rise:url(#${id})">${g}</g>`;
   return {
@@ -191,7 +230,7 @@ export function poset(stages, needs, { width: W, compact = false }) {
     height: Math.round(H),
     svg,
     at,
-    cell,
+    wide,
     tall,
   };
 }

@@ -1,5 +1,5 @@
 import { surface } from "./surface.js";
-import { centreTree, treeTools, watchTitles, watchWays } from "./tree.js";
+import { centreTree, hideWay, showWay, treeTools, watchTitles, watchWays } from "./tree.js";
 
 /** A window on the current journey, without replacing the open text. */
 export function mountPanel(host, D, journey, signal) {
@@ -69,6 +69,8 @@ export function mountPanel(host, D, journey, signal) {
     chosen?.setAttribute("aria-pressed", "false");
     const clearing = chosen === button;
     chosen = clearing ? null : button;
+    if (clearing) hideWay(diagram);
+    else showWay(diagram, button.dataset.k, "chosen");
     tabStop(button);
     if (clearing) {
       details.hidden = true;

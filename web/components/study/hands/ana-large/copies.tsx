@@ -20,7 +20,7 @@ export default function Copies() {
   const high = 1 - dim / 1000;
   const n = 2 ** k;
   const share = needle(k, wide, high);
-  const percent = share > 0.9995 ? "more than 99.9" : share < 0.0005 ? "less than 0.1" : dec(100 * share, 1);
+  const percent = share > 0.9995 ? "more than 99.9" : share < 0.0005 ? "less than 0.1" : share !== 0.5 && dec(100 * share, 1) === dec(50, 1) ? `just ${share > 0.5 ? "over" : "under"} 50` : dec(100 * share, 1);
   const first = curve((t) => 1 / (1 + t * t), n, 0, 8);
   const second = curve((t) => high / (1 + (t / wide) ** 2), n, 58, 50);
   return (

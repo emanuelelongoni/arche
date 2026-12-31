@@ -141,9 +141,9 @@ The change $x = nt$ brought the running top to rest. [It is not always so easy](
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a large power, or in $e^{\lambda\varphi}$, the neighbourhood of a single highest point wins, if everything outside it stays clearly lower and a factor $g$ is not $0$ there. Height beats width.
-- Let this highest point $c$ lie inside the interval, with $\varphi''(c) < 0$. Enlarge by $\sqrt\lambda$. One sees a bell, and the bell has a known area.
-- If also $g$ is continuous and $g(c) \ne 0$, the size is value times height times width: $g(c)$ times $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
+- In a large power, or in $e^{\lambda\varphi}$, the neighbourhood of a single highest point $c$ wins, if everything outside it stays clearly lower. With a factor $g$ this holds if $\varphi$ and $g$ are as in the theorem and $g(c) \ne 0$: then each fixed neighbourhood of $c$ gives, in proportion, nearly the whole integral. Height beats width.
+- Let $c$ lie inside the interval, with $\varphi''(c) < 0$. Put $t = c + \frac u{\sqrt\lambda}$ and divide $e^{\lambda\varphi}$ by its height $e^{\lambda\varphi(c)}$. For each fixed $u$ this tends to $e^{-|\varphi''(c)|u^2/2}$. This is a bell, and its area is known.
+- If also $g$ is continuous and $g(c) \ne 0$, the integral is asymptotic to value times height times width: $g(c)$ times $e^{\lambda\varphi(c)}$ times $\sqrt{\frac{2\pi}{\lambda|\varphi''(c)|}}$.
 - Two things have to be shown: that nothing counts outside, and that inside one bound serves for all $\lambda$.
 :::
 

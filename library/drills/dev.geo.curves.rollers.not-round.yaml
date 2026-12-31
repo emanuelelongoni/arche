@@ -39,7 +39,7 @@ piles:
     - It does, because the width is constant.
     answer: 0
     explanation: The board touches the roller from above, so its height is the width. The axle is a point inside. Its height is the distance to the floor
-      line, and this is constant only if all touching lines have the same distance from it. Then the shape is the disc around this point. Two uses, two conditions, and only
+      line, and this is constant only if all touching lines have the same distance $r$ from it. Then the shape is the disc with the radius $r$ around this point. For no point of it is farther away than $r$, and each touching line touches it at a point that is not farther away than $r$, so at the one where this line touches the circle. So the whole circle belongs to the shape, and with it the disc. Two uses, two conditions, and only
       one shape satisfies both.
     lean:
       status: open
@@ -110,7 +110,7 @@ piles:
 - name: length
   title: The length
   show: 2
-  note: '*Width times $\pi$*, whatever the shape is.'
+  note: '*Constant width times $\pi$*, whatever else the shape is.'
   items:
   - id: dev.geo.curves.rollers.not-round/length-coin
     marks: {purpose: use-barbier, capability: apply, about: [geo.curves.barbier], needs: [], world: a coin with seven arcs, load: 1}
@@ -124,7 +124,7 @@ piles:
     - 28
     - 4
     explanation: 'By Barbier''s theorem the border is $28\pi$ long, so each arc has $4\pi$. One can check it. Each arc has the radius $28$. From the opposite corner one sees a side of the regular polygon
-      under half the angle $\frac{2\pi}7$ at the centre, so the angle of the arc is $\frac\pi7$. No radius of a round coin is needed. The theorem saves the calculation with the corners, which would need the angles of a polygon
+      under half the angle $\frac{2\pi}7$ at the centre, so the angle of the arc is $\frac\pi7$. The shape really has the same width in all directions: on the seven arcs the direction turns by $\pi$ in all, so by symmetry it turns by $\frac\pi7$ at each corner, too. Arcs and corners take turns, so half a turn, seven such steps, leads from an arc to the opposite corner. This is the centre of the arc, and the two touching lines are $28$ apart. No radius of a round coin is needed. The theorem saves the calculation with the corners, which would need the angles of a polygon
       with seven sides.'
     lean:
       status: open
@@ -169,10 +169,10 @@ piles:
     marks: {purpose: count-with-missing-waves, capability: apply, about: [geo.roads.six-vertices], needs: [], world: a slope without slow waves, load: 2}
     form: numbers
     question: A continuous slope with the period $2\pi$ is not $0$ everywhere and lacks the constant and the waves up to the number $n$. Then it changes its sign at least $2n + 2$ times in a round.
-      Take the slope of the radius. How many changes does this promise for every oval that is not a circle, and how many for every roller that is not a circle?
+      Take ovals that are no circles and whose radius has a continuous derivative, the slope. How many changes of its sign does this promise for each of them, and how many if the width is constant?
     rows:
     - oval
-    - roller
+    - oval of constant width
     answer:
     - 4
     - 6
@@ -185,19 +185,19 @@ piles:
   - id: dev.geo.curves.rollers.not-round/six-triangle
     marks: {purpose: read-a-corner, capability: explain, about: [geo.roads.six-vertices], needs: [], world: a Reuleaux triangle, load: 2}
     form: choice
-    question: A Reuleaux triangle of width $1$ has corners. We follow its radius while the direction makes one full turn. How can one find six changes here, too?
+    question: A Reuleaux triangle of width $1$ has three arcs and three corners. While the direction makes one full turn, draw its radius over the direction, with $1$ on an arc and by agreement $0$ for all directions that a corner covers. Which jumps does this graph make in one turn?
     options:
-    - Give each corner the radius $0$ for all directions that it covers. Then the radius jumps six times between $1$ and $0$.
-    - There are only three, one at each corner
-    - There are none, because all arcs have the same radius
-    - The theorem says the opposite for shapes with corners
+    - Three up and three down
+    - Three in all, one at each corner
+    - None, because all arcs have the same radius
+    - One up and one down
     notes:
     - ''
     - At each corner there are two jumps, one down and one up.
-    - The radius is constant on each arc, but it jumps between arc and corner.
-    - It is about smooth shapes and says nothing about this one.
+    - The radius is the same on all arcs, but between two arcs there is a corner with the value $0$.
+    - There are three corners, and between them lie three arcs.
     answer: 0
-    explanation: If one rounds off the corners a little, one gets three large arcs of radius $1 + r$ and three small ones of radius $r$. They alternate.
+    explanation: Three pieces with the value $1$ take turns with three pieces with the value $0$. If one rounds off the corners a little, one gets three large arcs of radius $1 + r$ and three small ones of radius $r$. They alternate.
       So the radius goes up three times and down three times. This is a picture and not a case of the theorem, but it shows where the six places come from.
     lean:
       status: open

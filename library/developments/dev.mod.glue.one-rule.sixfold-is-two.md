@@ -123,7 +123,7 @@ What if there are more new elements, and more rules? And what if one may multipl
 
 On top stands $C=\mathbb Z/6$. It has one generator, so we send $P=\mathbb Z$ onto it. What goes to $0$ are the *relations*, and here they are $K=6\mathbb Z$. Over the generator $1$ we have chosen $x$, so over $k$ we have $w(k)=kx$. In $C$ the relation $6$ is $0$. In $E$ it is $w(6)=6x=a$. *This need not be $0$, but it lies in $A$.*
 
-Now let $R$ be any ring, and let $C$ be a module that is to stand on top of a module $A$. Again [there are two rows][^rows].
+Now let $R$ be any ring, and let $C$ be an $R$-module that is to stand on top of an $R$-module $A$. An extension is now a short exact sequence of $R$-modules, and all its maps are linear. For an equivalence the isomorphism between the modules in the middle has to be linear too: it also respects multiplication by the elements of $R$. Again [there are two rows][^rows].
 
 - *The upper row.* Take a module $P$ [with a basis](/read/dev.mod.free.basis.exactly-one-way), one basis element for each generator of $C$. It is mapped onto $C$. The relations are what goes to $0$. They form a submodule $K$ of $P$.
 - *The way down.* Let $E$ be any extension of $C$ by $A$. For each generator of $C$ choose an element of $E$ over it, a *lift*. As $P$ has a basis, this gives a linear map $w:P\to E$.
@@ -161,10 +161,10 @@ For the second part send $(a,p)$ to $a+w(p)$. Which pairs go to $0$?
 +++
 1. If $(a,0)=(u(k),-k)$, then $k=0$ and $a=0$. So $A\to E_u$, $a\mapsto[(a,0)]$, is injective. The map $[(a,p)]\mapsto$ (class of $p$ in $C$) is well defined, as each $k\in K$ goes to $0$, and it is surjective. If $p$ goes to $0$, then $p\in K$, and $[(a,p)]=[(a+u(p),0)]$ comes from $A$. So $E_u$ is an extension. The lifts $p\mapsto[(0,p)]$ send $k\in K$ to $[(0,k)]=[(u(k),0)]$, that is, to $u(k)$.
 
-2. Let $w:P\to E$ be the lifts. The map $A\oplus P\to E$, $(a,p)\mapsto a+w(p)$, leaves $A$ alone and does not change what an element is over. If $a+w(p)=0$, then $p$ goes to $0$ in $C$, so $p\in K$ and $a=-u(p)$. This says that $(a,p)$ lies in $U$. Conversely each element of $U$ goes to $u(k)-w(k)=0$. So we get an injective map $E_u\to E$. It is surjective: for $e\in E$ choose $p$ over the same element of $C$. Then $e-w(p)$ lies in $A$.
+2. Let $w:P\to E$ be the lifts. The map $A\oplus P\to E$, $(a,p)\mapsto a+w(p)$, leaves $A$ alone and does not change what an element is over. If $a+w(p)=0$, then $p$ goes to $0$ in $C$, so $p\in K$ and $a=-u(p)$. This says that $(a,p)$ lies in $U$. Conversely each element of $U$ goes to $u(k)-w(k)=0$. So we get an injective linear map $E_u\to E$. It is surjective: for $e\in E$ choose $p$ over the same element of $C$. Then $e-w(p)$ lies in $A$.
 :::
 
-The theorem follows. Two extensions with the same $u$ are equivalent. If their maps differ by some $v|_K$, one changes the lifts in one of them, and then the maps are the same. Conversely, an equivalence carries lifts to lifts and does not change $u$. And $u=0$ for some choice of the lifts means that all relations of $C$ hold for the lifts. *Then $C$ itself is there inside $E$.*
+The theorem follows. Two extensions with the same $u$ are equivalent. If their maps differ by some $v|_K$, one changes the lifts in one of them, and then the maps are the same. Conversely, an equivalence carries lifts to lifts and, as it is linear and leaves $A$ alone, it does not change $u$. And $u=0$ for some choice of the lifts means that all relations of $C$ hold for the lifts. *Then $C$ itself is there inside $E$.*
 
 :::pause
 Let $C=\mathbb Z/4\oplus\mathbb Z/6$ and let $A$ be any abelian group. Describe $\operatorname{Ext}(C,A)$. And what comes out if $C$ has a basis?

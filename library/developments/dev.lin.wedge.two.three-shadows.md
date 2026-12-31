@@ -18,7 +18,7 @@ Hold a flat sheet of paper in a room. Light falls on it straight from above, and
 How large is the sheet? Nobody has told you its shape. And how many shadows would one need in a space with four directions? Guess.
 :::
 
-The shape does not matter. If one square centimetre of the sheet has a shadow of half a square centimetre, then so has every other square centimetre of the sheet, for the shadow comes from the plane of the sheet by one linear map. In coordinates this map is a matrix with two rows, and it multiplies the areas of all parallelograms by the absolute value of its determinant, and so those of all triangles. A figure with straight edges is made of triangles, and one with curved edges can be caught between such figures from inside and from outside, as closely as one likes. So let us take the simplest shape, a parallelogram with the sides $v$ and $w$.
+The shape does not matter. If one square centimetre of the sheet has a shadow of half a square centimetre, then so has every other square centimetre of the sheet, for the shadow comes from the plane of the sheet by one linear map, if one takes a point of the sheet and its shadow as the two origins. In each of the two planes choose axes of length $1$ that are perpendicular to each other. In these coordinates the map is a matrix with two rows and two columns, and it multiplies the areas of all parallelograms by the absolute value of its determinant, and so those of all triangles. A figure with straight edges is made of triangles. For a sheet with curved edges we suppose that such figures inside it and around it can be chosen with areas that differ as little as one likes. Then the areas of their shadows differ by the same factor times this, and the shadow of the sheet lies between them. So let us take the simplest shape, a parallelogram with the sides $v$ and $w$.
 
 ## The numbers of a parallelogram
 
@@ -48,7 +48,7 @@ One can also multiply out. On the right $v_i^2w_j^2$ occurs once for each $i\ne 
 :::
 
 :::recall guess
-The sheet has the area $\sqrt{4+9+36}=7$. In four dimensions there are six pairs of directions, so there are *six* shadows, and their squares add up to the square of the area as well.
+The sheet has the area $\sqrt{4+9+36}=7$. In four dimensions there are six pairs of directions, so there are *six* shadows, and their squares add up to the square of the area as well. One needs all six, if the same shadows are to be enough for every sheet: the shadows of the rectangle with the sides $e_i$ and $te_j$, $t>0$, are $0$ on the five planes other than that of $i$ and $j$, whatever its area $t$ is.
 :::
 
 ::live lin-wedge/shadows
@@ -145,7 +145,7 @@ Let $v_1,\dots,v_k$ and $w_1,\dots,w_k$ be vectors in a space of finite dimensio
 
 What else does it remember, if the plane is known? For two vectors $w_1=av+bw$ and $w_2=cv+dw$ the formula says
 $$w_1\wedge w_2=(ad-bc)\,v\wedge w .$$
-So inside the plane only the determinant of the change counts. For real vectors its absolute value says by which factor the area is multiplied, and its sign whether the sense of turning is reversed.
+So inside the plane only the determinant of the change counts. For real vectors its absolute value says by which factor the area is multiplied. If it is positive, the sense of turning stays, and if it is negative, it is reversed. If it is $0$, the new vectors span no plane, and the area is $0$.
 
 :::atom lin.wedge.same-product | When two lists have the same product
 Let $v_1,\dots,v_k$ be independent, and let $w_1,\dots,w_k$ be any vectors. The following say the same.
@@ -190,7 +190,9 @@ No. $v\times w=(0,-1,1)$, and $A$ sends it to $(0,-1,2)$. But $Av\times Aw=(1,0,
 
 The plane goes along with an invertible $A$: $v\wedge w$ becomes $Av\wedge Aw$. The arrow stands perpendicular to the plane, and $A$ need not respect angles.
 
-If $A$ is a rotation, the arrow does go along. For every $u$ the number $Au\cdot(Av\times Aw)$ is the determinant with the rows $Au,Av,Aw$, and this is $\det A$ times $u\cdot(v\times w)$. For a rotation $\det A=1$, and $u\cdot(v\times w)=Au\cdot A(v\times w)$. So $Av\times Aw$ and $A(v\times w)$ have the same inner product with every vector $Au$, and these are all vectors. So they are equal. One needs both: $v\mapsto-v$ and $v\mapsto2v$ keep all angles too, and do not take the arrow along in this way.
+If $A$ is a rotation, the arrow does go along. For every $u$ the number $Au\cdot(Av\times Aw)$ is the determinant with the rows $Au,Av,Aw$, and this is $\det A$ times $u\cdot(v\times w)$. For a rotation $\det A=1$, and $u\cdot(v\times w)=Au\cdot A(v\times w)$. So $Av\times Aw$ and $A(v\times w)$ have the same inner product with every vector $Au$, and these are all vectors. So they are equal. To keep all angles is not enough: $v\mapsto-v$ and $v\mapsto2v$ do so, and do not take the arrow along in this way.
+
+Among the invertible $A$ only the rotations do. For suppose that $Av\times Aw=A(v\times w)$ for all $v,w$. Then $Au\cdot A(v\times w)=\det A\;u\cdot(v\times w)$. As every vector is a multiple of some $v\times w$, this says $A^{\mathsf T}A=(\det A)\,1$. Take determinants: $(\det A)^2=(\det A)^3$. So $\det A=1$ and $A^{\mathsf T}A=1$.
 
 :::pause
 For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vector?
@@ -207,7 +209,7 @@ In four dimensions the vectors that are perpendicular to a plane form a plane ag
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- $v\wedge w$ is linear in each factor, and $v\wedge v=0$. Every product with these two rules comes from it by exactly one linear map. Its coordinates are the determinants with two rows. For real vectors they are the areas of the shadows with a sign.
+- $v\wedge w$ is linear in each factor, and $v\wedge v=0$. Every product with these two rules comes from it by exactly one linear map. Its coordinates are the determinants with two rows. For vectors in $\mathbb R^n$ with the usual lengths and angles they are the areas of the shadows on the coordinate planes, with a sign.
 - The squares of the shadows add up to the square of the area. This holds in every dimension.
 - The product is $0$ exactly if the vectors are dependent. Otherwise, for real vectors, it knows their plane, the area and the sense of turning, and nothing more.
 - Two pairs of independent vectors have the same product exactly if slides lead from one to the other.
@@ -227,7 +229,7 @@ A force $F\in\mathbb R^3$, $F\ne0$, pulls at the point $a\in\mathbb R^3$. Write 
 +++ hint
 For the second part subtract the two products.
 +++
-1. Number the coordinates $0,1,2,3$. Then $p_{0i}=F_i$ and $p_{ij}=a_iF_j-a_jF_i$. The first three are the force, and the others are, up to a sign, the coordinates of $a\times F$. In mechanics this is called the moment of the force.
+1. Number the coordinates $0,1,2,3$. Then $p_{0i}=F_i$ and $p_{ij}=a_iF_j-a_jF_i$. The first three are the force, and the others give $a\times F=(p_{23},-p_{13},p_{12})$. In mechanics this is called the moment of the force.
 
 2. The difference is $(0,b-a)\wedge(0,F)$. It is $0$ exactly if $b-a$ is a multiple of $F$. *So a force may be moved along its line, and nowhere else.*
 

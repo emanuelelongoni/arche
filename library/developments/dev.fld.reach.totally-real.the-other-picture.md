@@ -79,7 +79,7 @@ In the first line the stick lies the other way round in the other picture. That 
 :::pause
 Every move works in both pictures. Why must this be so for the stick, whatever one has drawn before?
 +++
-The stick needs the root of $a^2+b^2$. In the other picture, $a$ and $b$ have become other *real* numbers $a'$ and $b'$. They are not both $0$, because $a$ and $b$ are not both $0$ and only $0$ becomes $0$. So $a'^2+b'^2$ is positive. Its root is real, and one can divide by it. In the other picture the end of the stick has real coordinates again. It may lie in the opposite direction. The stick never asks for the root of a negative number, in neither picture.
+The stick needs the root of $a^2+b^2$. In the other picture, $a$ and $b$ have become *real* numbers $a'$ and $b'$. Each of them may be the old number or a new one: a rational number stays as it is. They are not both $0$, because $a$ and $b$ are not both $0$ and only $0$ becomes $0$. So $a'^2+b'^2$ is positive. Its root is real, and one can divide by it. In the other picture the end of the stick has real coordinates again. It may lie in the opposite direction. The stick never asks for the root of a negative number, in neither picture.
 :::
 
 The compass however asks for $\sqrt{2\sqrt2-2}$. In the first picture this is the root of $0.828\ldots$, and in the other one the root of $-2\sqrt2-2=-4.828\ldots$ So the compass uses that $\sqrt2$ is the *positive* root. The stick is blind to this.

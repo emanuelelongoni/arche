@@ -6,7 +6,7 @@ import { cubic as realCubic, factors, roots } from "../../components/study/hands
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
-import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, beside, bunches, carried, crowds, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, beside, bunches, carried, crowds, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, sum as cornerSum, times as product, touching, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
 import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
@@ -387,8 +387,10 @@ test("the numbers at marks that overlap: each stands free, and its line meets on
   const look = (points: number[][], c: number, least: number, reach: number, name: string) => {
     const far = Math.max(least, ...points.map((p) => Math.hypot(p[0], p[1]))), places = points.map(([x, y]) => [c + (reach * x) / far, c - (reach * y) / far]);
     const labels = crowds(places, c);
+    const overlap = places.some((a, i) => places.some((b, k) => i < k && gap(a, b) < (i ? 5.9 : 7) + 5.9));
+    assert.equal(labels.length > 0, overlap, `${name}: overlap without a number`);
     labels.forEach((l, i) => {
-      const at = [l.x, l.y], own = bunches(places, 11).find((b) => b.includes(l.to))!, others = places.filter((p) => !own.includes(p));
+      const at = [l.x, l.y], own = touching(places).find((b) => b.includes(l.to))!, others = places.filter((p) => !own.includes(p));
       assert.equal(own.length, l.n);
       assert(own.every((p) => gap(p, at) >= 14.9), `${name}: on its own marks`);
       assert(others.every((p) => gap(p, at) >= 14.9 && beside(p, at, l.to) >= 7.9), `${name}: at another mark`);

@@ -28,8 +28,12 @@ const pair = (box, left, right, a, b) => {
   return out;
 };
 const ON = plane(250, 0, 60);
-/** So many decimals that no angle looks like 90 that is not 90. */
-const fine = (s, d) => { while (d < 8 && s.some((x) => x !== 90 && Number(x.toFixed(d)) === 90)) d++; return d; };
+/** So close to a right angle the drawing of the feet stops. */
+const NEAR = 1e-7;
+/** So many decimals that no angle looks like 0, 90 or 180 that is not. */
+const fine = (s, d) => { while (d < 13 && s.some((x) => [0, 90, 180].some((b) => x !== b && Number(x.toFixed(d)) === b))) d++; return d; };
+/** The word before angles that are rounded. */
+const about = (s, d) => (s.some((x) => Math.abs(Number(x.toFixed(d)) - x) > 1e-9) ? "about " : "");
 /** An angle with all its decimals, if there are at most four. */
 const exact = (x) => `${Number(x.toFixed(4))}^\\circ`;
 const land = (parent) => (draw(parent, X.CORNERS.map(ON), "land"), names(parent, ON, X.CORNERS, 1.11));
@@ -115,14 +119,14 @@ export const pieces = {
 
   feet(box) {
     const [left, right] = pair(box, "The triangle, its heights and their feet", "The map with the way of the shape", "The triangle, blown up", "Its places on the map"), says = line();
-    let any = true, twin = false, s = [79.7, 57.4, 42.9], way = [s], t2 = null, gone = -1;
+    let any = true, twin = false, s = [79.7, 57.4, 42.9], way = [s], t2 = null, gone = -1, met = false;
     const gl = S("g", {}, left), gr = S("g", {}, right), at = plane(185);
     const begin = (v) => ((s = v), (way = [v]), (gone = -1), (t2 = twin ? [v[0] + 0.01, v[1] - 0.01, v[2]] : null));
-    const hand = grip(right, { cls: "map__hand", step: 5, label: () => `The first place: ${way[0].map((x) => X.say(x, fine(way[0], 1))).join(", ")} degrees`, at: () => ON(X.place(way[0])), to: (p) => { const v = X.angles(ON.back(p)), w = X.whole(v); begin(any && Math.min(...v) > 0.5 ? v : w); show(); } });
+    const hand = grip(right, { cls: "map__hand", step: 5, label: () => `The first place: ${about(way[0], fine(way[0], 1))}${way[0].map((x) => X.say(x, fine(way[0], 1))).join(", ")} degrees`, at: () => ON(X.place(way[0])), to: (p) => { const v = X.angles(ON.back(p)), w = X.whole(v); begin(any && Math.min(...v) > 0.5 ? v : w); show(); } });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
-      const t = X.inCircle(s), l = X.letter(s), f = X.feetOf(t);
+      const t = X.inCircle(s), l = X.letter(s, NEAR), f = X.feetOf(t);
       dot(gl, [0, 0], 185, "circle");
       if (l !== "O") f.forEach((p, i) => { const [a, b] = [t[(i + 1) % 3], t[(i + 2) % 3]], near = X.len(X.sub(p, a)) < X.len(X.sub(p, b)) ? a : b; seg(gl, at(near), at(p), "help"); });
       t.forEach((p, i) => seg(gl, at(p), at(f[i]), "help"));
@@ -135,9 +139,9 @@ export const pieces = {
       if (t2) dot(gr, ON(X.place(t2)), 8, "skater");
       dot(gr, ON(X.place(s)), 10, "spot--ring");
       hand.draw();
-      say(says, `${way.length === 1 ? "First triangle" : `After ${way.length - 1} ${way.length === 2 ? "step" : "steps"}`}: ${X.tell(s, fine(s, any ? 1 : 0))}. ${l ? `It is ${X.kind(s)}.` : s.includes(90) ? "It has a right angle. Two of the feet fall together, and there is no next triangle." : "One angle is so close to $90^\\circ$ that the drawing stops here."}${way.length > 40 ? " Here the drawing stops, because its own rounding has grown too large." : ""}${t2 ? ` The neighbour began $0.01^\\circ$ away. Now it is $${X.say(Math.max(...s.map((x, k) => Math.abs(x - t2[k]))), 2)}^\\circ$ away.` : gone >= 0 ? ` The neighbour met a right angle after ${gone} ${gone === 1 ? "step" : "steps"} and has no next place.` : ""}`);
+      say(says, `${way.length === 1 ? "First triangle" : `After ${way.length - 1} ${way.length === 2 ? "step" : "steps"}`}: ${about(s, fine(s, any ? 1 : 0))}${X.tell(s, fine(s, any ? 1 : 0))}. ${l ? `It is ${X.kind(s)}.` : s.includes(90) ? "It has a right angle. Two of the feet fall together, and there is no next triangle." : "One angle is not $90^\\circ$, but so close to it that the drawing stops here."}${way.length > 40 ? " The drawing stops after $40$ steps, because rounding errors can grow if the angles are not whole numbers." : ""}${t2 ? ` The neighbour began $0.01^\\circ$ away. Now it is $${X.say(Math.max(...s.map((x, k) => Math.abs(x - t2[k]))), 2)}^\\circ$ away.` : gone >= 0 ? (met ? ` The neighbour met a right angle after ${gone} ${gone === 1 ? "step" : "steps"} and has no next place.` : ` After ${gone} ${gone === 1 ? "step" : "steps"} the neighbour was too close to $90^\\circ$ to go on reliably.`) : ""}`);
     };
-    const step = () => { if (!X.letter(s) || way.length > 40) return; s = X.feet(s); way.push(s); if (t2) X.letter(t2) ? (t2 = X.feet(t2)) : ((gone = way.length - 2), (t2 = null)); };
+    const step = () => { if (!X.letter(s, NEAR) || way.length > 40) return; s = X.feet(s); way.push(s); if (t2) X.letter(t2, NEAR) ? (t2 = X.feet(t2)) : ((met = t2.includes(90)), (gone = way.length - 2), (t2 = null)); };
     box.append(says, buttons([["Take the feet", () => (step(), show())], ["Ten times", () => (X.range(10).forEach(step), show())], ["Begin again", () => (begin(way[0]), show())], ["A close neighbour, on or off", () => ((twin = !twin), begin(way[0]), show())]]), choice([[true, "Any angles"], [false, "Whole degrees"]], true, (v) => ((any = v), begin(v ? way[0] : X.whole(way[0])), show())));
     show();
   },

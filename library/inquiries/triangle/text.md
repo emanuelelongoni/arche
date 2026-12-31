@@ -79,16 +79,16 @@ $$\alpha' = \frac{\beta + \gamma}2 = 90^\circ - \frac\alpha2 .$$
 :::
 
 :::try calm
-What does this step do on the map? A triangle has the angles $170^\circ$, $6^\circ$, $4^\circ$. By how much do its angles still differ from $60^\circ$ after seven steps?
+What does this step do on the map? A triangle has the angles $170^\circ$, $6^\circ$, $4^\circ$. How far are its three angles still from $60^\circ$ after seven steps, and to which side?
 +++ A hint
 Look at the deviation $\alpha - 60$.
 +++ Ours
-$\alpha' - 60 = 30 - \frac\alpha2 = -\frac12(\alpha - 60)$, and the same for the others. So each deviation is halved and changes its sign. On the map *each point jumps through the centre to the other side, half as far away*. After $n$ steps all deviations have been multiplied by $\bigl(-\frac12\bigr)^n$. The largest one here is $110$, so after seven steps no angle differs from $60^\circ$ by as much as one degree: $\frac{110}{128} < 1$.
+$\alpha' - 60 = 30 - \frac\alpha2 = -\frac12(\alpha - 60)$, and the same for the others. So each deviation is halved and changes its sign. On the map *each point jumps through the centre to the other side, half as far away*. After $n$ steps all deviations have been multiplied by $\bigl(-\frac12\bigr)^n$. Here they were $110$, $-54$ and $-56$. After seven steps they are $-\frac{110}{128}$, $\frac{54}{128}$ and $\frac{56}{128}$ of a degree, in this order. None of them is as large as one degree.
 :::
 
 So this construction is calm. It forgets where it began, and it has only one goal. The points $D$, $E$, $F$ where the inner circle touches the sides $BC$, $CA$, $AB$ do the same. The triangle $AEF$ has two equal sides, so its angles at $E$ and $F$ are $90^\circ - \frac\alpha2$. At $D$ the triangles beside it leave $180^\circ - (90^\circ - \frac\beta2) - (90^\circ - \frac\gamma2) = \frac{\beta + \gamma}2$, the same formula.
 
-But look at the triangle itself and not only at its shape. All the triangles lie in the same circle, so they do not become small. They become nearly equilateral. Does the triangle come to rest?
+But go back to the middles of the arcs, and look at the triangle itself and not only at its shape. All these triangles lie in the circle through the corners of the first one, so they do not become small. They become nearly equilateral. Does the triangle come to rest?
 
 :::try rest
 Let $A''$ be the corner in the middle of the new arc after two steps, on the side where $A$ was. Show that $A''$ is $A$, moved along the circle by $\frac{\gamma - \beta}2$, seen from the centre. Conclude: the first, third, fifth triangle and so on tend to a fixed equilateral triangle, and in it the corner $A$ ends turned by $\frac23(\gamma - \beta)$ from its first place, seen from the centre. (Let the letters run counterclockwise, and count angles in this direction.)
@@ -206,7 +206,7 @@ The first letter tells the part of the map. What does the second letter tell abo
 The first letter says in which of four triangles of half the size the place lies. This part is laid on the whole map by an enlargement. So the second letter says in which of the four quarters *of this part* the place is, and so on. After $n$ letters the place is in a triangle that is $2^n$ times smaller than the map. So one knows all angles up to an error of $\frac{180^\circ}{2^n}$. Two shapes with the same endless word lie together in triangles that become as small as one likes. So they are equal.
 :::
 
-The word is therefore an address, like the digits of a number. Instead of cutting a segment into ten parts one cuts a triangle into four. And the step of the heights does to the word what multiplying by ten does to the digits: *it removes the first letter.*
+An endless word is therefore an address, like the digits of a number. (If a right angle ends the word, one must know the last right triangle, too. From it one finds the way back, letter by letter.) Instead of cutting a segment into ten parts one cuts a triangle into four. And the step of the heights does to the word what multiplying by ten does to the digits: *it removes the first letter.*
 
 :::try alternate
 Find a triangle with the word $O\,A\,O\,A\,O\,A\dots$ What does its pair of shapes remind you of?
@@ -230,7 +230,7 @@ Let the names move round, and let the obtuse angle be $\gamma$. Then $2\gamma - 
 The acute case: $180 - 2\alpha = \beta$, $180 - 2\beta = \gamma$, $180 - 2\gamma = \alpha$ gives $\alpha - 60 = -8(\alpha - 60)$, so all angles are $60$. If all three names change place, they move round, so there is no other case. The triangle with the ratio $1 : 2 : 4$ has its corners among the corners of a regular heptagon.
 :::
 
-Some shapes come back. The pair of the pentagon does so after two steps. How many are there? Two steps lead to the number.
+Some shapes come back. The pair of the pentagon does so after two steps. How many are there? Two steps lead to the number. In the next three problems let $n \ge 1$.
 
 :::try one
 Take a word of $n$ letters and the small closed triangle that belongs to it. Show that there is exactly one point in it that is back at its place after these $n$ enlargements.
@@ -267,7 +267,7 @@ There are six ways to exchange the names. For each of them count the points $p$ 
 +++ Another hint
 For each word and each exchange there is again exactly one point. Which of these points lie at the edge?
 +++ Ours
-Let $\sigma$ be one of the six exchanges of names, and look for the points $p$ that go to $\sigma(p)$ in $n$ steps. As before there is exactly one such point for each word: go back from $\sigma(p)$, and this way back shrinks the map into a part of itself. A point inside the map that does this never meets a right angle, since it would go to the edge. So it belongs to one word only. We must take away the words whose point lies at the edge. Remember that a side of the map goes into itself, that each corner stays, and that the middle of a side goes to a corner.
+Let $\sigma$ be one of the six exchanges of names, and look for the points $p$ that go to $\sigma(p)$ in $n$ steps. As before there is exactly one such point for each word: go back from $\sigma(p)$, and this way back shrinks the map into a part of itself. A point inside the map that does this never meets a right angle, since it would go to the edge. So it belongs to one word only. We must take away the words whose point lies at the edge. Remember that each corner of the map stays, and that the middle of a side goes to a corner. So a point at the edge that goes to $\sigma(p)$ and is no corner never meets the middle of a side, because $\sigma(p)$ is no corner either. Hence it stays on its side of the map.
 
 *No exchange.* These are the $3\cdot2^n - 3$ words from above. So $4^n - 3\cdot2^n + 3$ points are left.
 
@@ -317,7 +317,7 @@ Each triangle has a word made of the letters $O$, $A$, $B$ and $C$, endless or n
 # A third of each side
 @ Is there anything between rest and chaos?
 
-The middles of the sides give a triangle of the same shape, as everybody knows: it is the old one, half as large and turned by half a turn. So this step stands still on the map. Now take another point on each side. Walk round the triangle, and on each side go a *third* of the way: from $A$ towards $B$, from $B$ towards $C$, from $C$ towards $A$.
+The middles of the sides give a triangle of the same shape, as everybody knows: it is the old one, half as large and turned by half a turn. If each new corner gets the name of the corner opposite to it, this step stands still on the map. Now take another point on each side. Walk round the triangle, and on each side go a *third* of the way: from $A$ towards $B$, from $B$ towards $C$, from $C$ towards $A$.
 
 :::piece wheel
 :::
@@ -332,23 +332,23 @@ $$\frac{2\cdot\frac{2a + b}3 + \frac{2b + c}3}3 = \frac{4a + 4b + c}9 = \frac{4(
 In the same way the others are $-\frac a3$ and $-\frac b3$. So after two steps there is the *old triangle again*, turned by half a turn and three times smaller. Only the names of the corners have moved on.
 :::
 
-So this step does not settle and does not run wild. If one does not look at the names, it goes to and fro between at most two shapes. And after each two steps the names have moved on, so that with the names everything is back after six steps. What about a quarter of each side? On the map of the angles the points jump about in a way that is hard to read. It is the wrong map for this step. We need one on which going along the sides is simple.
+So this step does not run wild. The equilateral shape stays. If one does not look at the names, every other shape goes to and fro between at most two shapes. With the names it does not settle: after each two steps the names have moved on, and everything is back after six steps and, as we shall see, not earlier. What about a quarter of each side? On the map of the angles the points jump about in a way that is hard to read. It is the wrong map for this step. We need one on which going along the sides is simple.
 
 Every triangle is, up to its place, [the sum of two equilateral ones](R:dev.geo.triangle.parts.two-that-run-round). With $\omega = e^{2\pi i/3}$ and the centroid at $0$
 $$\begin{aligned}a &= Q + P,\\ b &= \omega Q + \omega^2P,\\ c &= \omega^2Q + \omega P .\end{aligned}$$
 One finds them from $3Q = a + \omega^2b + \omega c$ and $3P = a + \omega b + \omega^2c$. In the part $Q$ the letters run counterclockwise, and in the part $P$ clockwise. One of the two parts may be $0$. If one turns and enlarges the triangle, $P$ and $Q$ are multiplied by the same number. So the quotient $q = \frac PQ$ depends only on the shape, for $Q \ne 0$. Here a triangle and its mirror image have different numbers. On the map of the angles they share a place. So for each place of that map we take the triangle whose letters run counterclockwise. We shall see at once that $Q \ne 0$ then.
 
 :::try secondmap
-Where on the map of the numbers $q$ is the equilateral triangle? Which triangles have $|q| = 1$? What happens to $q$ if the corners get the names $b, c, a$ in place of $a, b, c$?
+Where on the map of the numbers $q$ is the equilateral triangle? Which triangles have $|q| = 1$? What happens to $q$ if one takes the same three corners in the order $b, c, a$, so that $b$ stands in the first place, $c$ in the second and $a$ in the third?
 +++ A hint
 For $|q| = 1$ try $q = 1$ and look at $a$, $b$, $c$. The area of the triangle, counted as negative if the letters run clockwise, is a positive multiple of $|Q|^2 - |P|^2$.
 +++ Ours
 If the letters run counterclockwise, the equilateral triangle has $P = 0$, so $q = 0$. [The area with its sign](A:geo.shapes.parts) is a positive multiple of $|Q|^2 - |P|^2$. So $|q| < 1$ holds for the triangles whose letters run counterclockwise, and $|q| = 1$ for three points on one line. For example $q = 1$ gives $b = c$. So this map is a round disc, with the equilateral triangle in the centre. (The other triangles are outside, with $Q = 0$ at infinity. Bend the plane to a sphere, and one has the map of the three darts.)
 
-If the first corner is called $b$, it is $\omega Q + \omega^2P$. So $\omega Q$ takes the place of $Q$ and $\omega^2P$ that of $P$, and $q$ becomes $\omega q$. New names turn the disc by a third of a full turn.
+Now the first corner is $b = \omega Q + \omega^2P$. So $\omega Q$ takes the place of $Q$ and $\omega^2P$ that of $P$, and $q$ becomes $\omega q$. This change of the names turns the disc by a third of a full turn.
 :::
 
-The two maps do not even agree at the edge. A whole side of the map of angles, where $A$ and $B$ have fallen together, is one single point of the disc. And the rest of the circle around the disc, with all kinds of three different points on a line, is squeezed into the three corners of the other map. (If a triangle becomes flat so that two of its corners fall together, its place on the disc has a limit, but its angles need not have one.)
+The two maps do not even agree at the edge. A whole side of the map of angles without its ends, where $A$ and $B$ have fallen together, is one single point of the disc. And the rest of the circle around the disc, three arcs with all kinds of three different points on a line, is squeezed into the three corners of the other map. (These corners can also be approached by triangles in which two corners fall together. If a triangle becomes flat so that two of its corners fall together, its place on the disc has a limit, but its angles need not have one.)
 
 :::try turning
 Let the step go the part $t$ of each side, with $0 < t < 1$. Show that $Q$ becomes $\lambda Q$ and $P$ becomes $\bar\lambda P$ with $\lambda = 1 - t + t\omega$. What does the step do on the disc? Check it for $t = \frac12$ and $t = \frac13$.
@@ -359,7 +359,7 @@ $|\lambda| = |\bar\lambda|$. So what happens to $|q|$?
 +++ Ours
 The new first corner is $(1 - t)(Q + P) + t(\omega Q + \omega^2P) = \lambda Q + \bar\lambda P$, because $\omega^2 = \bar\omega$. The same holds for the second and the third with the factors $\omega$ and $\omega^2$. So $q$ becomes $\frac{\bar\lambda}\lambda q$. The factor has the absolute value $1$. *On this map the step is a turn of the disc around its centre.* If $\lambda$ has the angle $\psi$, it is a turn by $-2\psi$.
 
-For $t = \frac12$ we have $\lambda = \frac{1 + \omega}2$ with the angle $60^\circ$. The disc turns by $-120^\circ$. So the shape stays and the names move on. For $t = \frac13$ we have $\lambda = \frac{2 + \omega}3$, which is $\frac12 + \frac{\sqrt3}6i$ with the angle $30^\circ$. The disc turns by $-60^\circ$, and two steps give again a change of names.
+For $t = \frac12$ we have $\lambda = \frac{1 + \omega}2$ with the angle $60^\circ$. The disc turns by $-120^\circ$. So the shape stays and the names move on. (Here the first new corner lies on the side from $A$ to $B$. Above we gave it the name of $C$, the corner opposite to it, and then nothing moved.) For $t = \frac13$ we have $\lambda = \frac{2 + \omega}3$, which is $\frac12 + \frac{\sqrt3}6i$ with the angle $30^\circ$. The disc turns by $-60^\circ$, and two steps give again a change of names.
 :::
 
 :::piece disc
@@ -450,10 +450,10 @@ $$\int\kappa'\,dt = -\frac12\int_0^{2\pi}(1 - h)\,d\chi ,$$
 and the integral is the area of the part of the sphere between the loop and the top. If the skaters run through the same loop backwards, $\chi'$ changes its sign, and so does the angle.
 :::
 
-So a walk through the shapes leaves behind an area. The speed does not matter, nor how large the triangle was on the way. Only the loop on the map counts. (We have shown it for loops that go once around the top and meet each half circle from the top to the equator once.) Here the map is more than a list of places. It has a geometry, and the skaters feel it.
+So a walk through the shapes leaves behind an area. The speed does not matter, nor how large the triangle was on the way. Only the loop on the map counts. (We have shown it for loops that go once around the top, that meet each quarter circle from the top to the equator once, and whose height is a differentiable function of the direction.) Here the map is more than a list of places. It has a geometry, and the skaters feel it.
 
 :::found
-With angular momentum $0$ a triangle that returns to its shape is in general turned. If $q$ goes once counterclockwise around $0$ and its distance from $0$ is a function of its angle, the triangle is turned by minus half the area between the loop and the equilateral shape on the sphere. The shape alone does not know this.
+With angular momentum $0$ a triangle that returns to its shape is in general turned. If $q$ goes once counterclockwise around $0$ and its distance from $0$ is a differentiable function of its angle, the triangle is turned by minus half the area between the loop and the equilateral shape on the sphere. The shape alone does not know this.
 :::
 
 :::read R:dev.geo.triangle.sphere.three-darts | How many shapes of triangles are there?
@@ -593,7 +593,7 @@ If $c = \frac uv$ in lowest terms, multiply $\mu^n + \mu^{-n}$ by $v^n$ and look
 +++ Ours
 $\lambda = (1 - \frac32t) + \frac{\sqrt3}2t\,i$. So $\mu = \frac{\bar\lambda^2}{|\lambda|^2}$ has a rational real part, and $c$ is rational. Let $c = \frac uv$ in lowest terms with $v > 1$, and let $\ell$ be a prime factor of $v$. The numbers $s_n = v^n(\mu^n + \mu^{-n})$ satisfy $s_0 = 2$, $s_1 = u$ and $s_{n+1} = us_n - v^2s_{n-1}$. So they are whole, and $s_n \equiv u^n$ modulo $\ell$ for $n \ge 1$, which is not $0$. But $\mu^n = 1$ would mean $s_n = 2v^n \equiv 0$. So the triangle does not come back.
 
-If $v = 1$, then $c = 2\cos(2\psi)$ is one of $-2, -1, 0, 1, 2$, where $\psi$ is the angle of $\lambda$. For $0 < t < 1$ it lies between $0^\circ$ and $120^\circ$. So $c \ne 2$, and $\psi$ is one of $30^\circ, 45^\circ, 60^\circ, 90^\circ$. (The value $c = -1$ belongs to $60^\circ$ and $120^\circ$, and $c = 1$ to $30^\circ$ and $150^\circ$.) For $45^\circ$ the real and the imaginary part of $\lambda$ would be equal, and $t = \frac2{3 + \sqrt3}$ is not rational. The others are $t = \frac13$, $t = \frac12$ and $t = \frac23$. Indeed the disc then turns by $60^\circ$, $120^\circ$ and $180^\circ$, and the shape is back after $6$, $3$ and $2$ steps. *These three are the only fractions.*
+If $v = 1$, then $c = 2\cos(2\psi)$ is one of $-2, -1, 0, 1, 2$, where $\psi$ is the angle of $\lambda$. For $0 < t < 1$ it lies between $0^\circ$ and $120^\circ$. So $c \ne 2$, and $\psi$ is one of $30^\circ, 45^\circ, 60^\circ, 90^\circ$. (The value $c = -1$ belongs to $60^\circ$ and $120^\circ$, and $c = 1$ to $30^\circ$ and $150^\circ$.) For $45^\circ$ the real and the imaginary part of $\lambda$ would be equal, and $t = \frac2{3 + \sqrt3}$ is not rational. The others are $t = \frac13$, $t = \frac12$ and $t = \frac23$. Indeed the disc then turns by $-60^\circ$, $-120^\circ$ and $-180^\circ$, and the shape is back after $6$, $3$ and $2$ steps. *These three are the only fractions.*
 :::
 
 ## Still open

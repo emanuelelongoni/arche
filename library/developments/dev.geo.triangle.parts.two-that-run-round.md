@@ -138,7 +138,7 @@ Compute the two numbers.
 For $P$: $u\omega^2 + v\omega = \frac{\omega^2 - \omega^2}{1 - \omega} = 0$. For $Q$: $u\omega + v\omega^2 = \frac{\omega - \omega^3}{1 - \omega} = \frac{\omega - 1}{1 - \omega} = -1$. The centroid stays, because $u + v = 1$.
 :::
 
-So the three centres are $g - Q$, $g - \omega Q$, $g - \omega^2 Q$. *The outer triangle of Napoleon is the larger part, turned by half a turn.* If the triangles are put inside, $Q$ disappears instead, and the smaller part is left. (If $a, b, c$ run with the clock, $Q$ and $P$ change their roles, and so do $\omega$ and $\omega^2$. Then $P$ is the larger part, and the triangles outside leave $P$.) Both parts can be drawn with compass and ruler.
+So the three centres are $g - Q$, $g - \omega Q$, $g - \omega^2 Q$. *The outer triangle of Napoleon is the larger part, turned by half a turn.* Now put each triangle on the other side, that is, on the side of the line on which the third corner lies. (It need not fit into the given triangle.) Then $Q$ disappears instead, and the centres are $g - P$, $g - \omega^2P$, $g - \omega P$. The smaller part is left. (If $a, b, c$ run with the clock, $Q$ and $P$ change their roles, and so do $\omega$ and $\omega^2$. Then $P$ is the larger part, and the triangles outside leave $P$.) Both parts can be drawn with compass and ruler.
 
 The two proofs of the theorem do different things. The turns explain why the triangle in the middle drops out, and they also work for tips with unequal angles. The parts explain what remains, and how large it is.
 
@@ -182,7 +182,7 @@ Let $a = 1$, $b = i$, $c = -1$.
 
 (b) Compute $3Q$ and compare.
 
-(c) Compare the triangle of the outer centres in Napoleon's theorem with that of the inner ones. What is the quotient of their sides, and what is that of their areas?
+(c) Compare the triangle of the outer centres in Napoleon's theorem with that of the inner ones, where each equilateral triangle stands on the side of the third corner. What is the quotient of their sides, and what is that of their areas?
 +++ hint
 (a) The sum and the difference of the two unknowns are known.
 +++
@@ -208,9 +208,9 @@ The two numbers are mirror images of each other.
 
 (b) Both $|Q|^2$ and $|P|^2$ are multiplied by $1 - 3t + 3t^2$, and so is the area. For $t = \frac12$ this is $\frac14$.
 
-(c) For $0 < t < 1$ we have $1 - 3t(1 - t) < 1$. So both parts shrink to $0$ and the triangle shrinks to its centroid. But both are multiplied by the same number $\sqrt{1 - 3t + 3t^2}$, which is at least $\frac12$. So the quotient of the smaller size by the larger one stays the same for ever. (For three equal corners there is no quotient, and nothing changes.) The quotients of the sides may change. But the number
+(c) For $0 < t < 1$ we have $1 - 3t(1 - t) < 1$. So both parts shrink to $0$ and the triangle shrinks to its centroid. The numbers $\kappa$ and $\bar\kappa$ turn the two parts by opposite angles. But both *sizes* are multiplied by the same number $\sqrt{1 - 3t + 3t^2}$, which is at least $\frac12$. So the quotient of the smaller size by the larger one stays the same for ever. (For three equal corners there is no quotient, and nothing changes.) The quotients of the sides may change. But the number
 
 $$\frac{4\sqrt3\,|F|}{|b - c|^2 + |c - a|^2 + |a - b|^2} = \frac{\bigl||Q|^2 - |P|^2\bigr|}{|Q|^2 + |P|^2}$$
 
-does not change, and it is $1$ exactly for equilateral triangles. *So the triangle becomes smaller, but if it was not equilateral, its shape never comes close to an equilateral one.* The construction does not prefer one part, and only a construction that does can make a triangle regular.
+does not change, and it is $1$ exactly for equilateral triangles. If the shapes came closer and closer to an equilateral one, it would have to tend to $1$. But it stays where it is. *So the triangle becomes smaller, but if it was not equilateral, its shapes do not tend to an equilateral one.* This construction treats both sizes alike. To make a triangle more and more regular, a construction of this kind must shrink one part more than the other.
 :::

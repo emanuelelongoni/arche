@@ -26,8 +26,8 @@ export const view = (s: number, mid: P = [0, 0]) => ({
 export type View = ReturnType<typeof view>;
 export const LETTERS = "abcdefghi";
 
-/** A drawing with points that the reader moves, in steps of `step`. */
-export function Field({ v, points, move, names = LETTERS, step = 1, kinds, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; step?: number; kinds?: ("a" | "b")[]; says: string; children?: ReactNode; over?: ReactNode }) {
+/** A drawing with points that the reader moves, in steps of `step`. `marks`: what stands beside the points, if it is not their names. `digits`: the decimals that are read out, if `move` puts the points between the steps. */
+export function Field({ v, points, move, names = LETTERS, marks, step = 1, digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2, kinds, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; marks?: readonly string[]; step?: number; digits?: number; kinds?: ("a" | "b")[]; says: string; children?: ReactNode; over?: ReactNode }) {
   const svg = useRef<SVGSVGElement>(null);
   const [rx, ry] = [(W / 2 - 16) / v.s, (H / 2 - 16) / v.s].map((r) => Math.floor(r / step) * step);
   const put = (i: number, x: number, y: number) => {
@@ -35,7 +35,12 @@ export function Field({ v, points, move, names = LETTERS, step = 1, kinds, says,
     const p: P = [snap(x, v.mid[0], rx), snap(y, v.mid[1], ry)];
     if (p[0] !== points[i][0] || p[1] !== points[i][1]) move(i, p);
   };
-  const digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2;
+  /** One step with the keys changes one coordinate only, so a point between the grid lines comes back when the reader goes back. */
+  const nudged = (i: number, k: 0 | 1, e: number) => {
+    const [now, r] = [points[i][k], [rx, ry][k]];
+    const next = Number(clamp(now + e * step, v.mid[k] - r, v.mid[k] + r).toFixed(12));
+    if (next !== now) move(i, k ? [points[i][0], next] : [next, points[i][1]]);
+  };
   return (
     <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square" role="group" aria-label={says}>
       <svg x={0} y={0} width={W} height={H} viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
@@ -54,13 +59,13 @@ export function Field({ v, points, move, names = LETTERS, step = 1, kinds, says,
           kind={kinds?.[i] ?? "a"}
           label={`The point ${names[i]}`}
           move={(x, y) => put(i, v.mid[0] + (x - W / 2) / v.s, v.mid[1] + (H / 2 - y) / v.s)}
-          nudge={(e, up) => put(i, p[0] + (up ? 0 : e * step), p[1] + (up ? e * step : 0))}
+          nudge={(e, up) => nudged(i, up ? 1 : 0, e)}
         />
       ))}
       <g aria-hidden="true">
         {points.map((p, i) => (
           <text key={i} className="mark" x={v.x(p) + 13} y={v.y(p) - 11}>
-            {names[i]}
+            {marks ? marks[i] : names[i]}
           </text>
         ))}
         {over}

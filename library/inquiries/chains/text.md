@@ -42,22 +42,22 @@ Eight glasses hold any amounts, and you may not even look at them. Give a list o
 +++ A hint
 First make four pairs of equal glasses. What comes next?
 +++ Another hint
-For the second part look at one glass at the end. It must hold an eighth of *every* glass of the beginning. From how many glasses can it hold something after one move, and after two?
+For the second part follow one glass and the water that was in it at the beginning. What part of this water can it lose in one move?
 +++ Ours
 *Twelve moves.* Number the glasses from $0$ to $7$ and write the numbers with three binary digits. First share between any two glasses that differ only in the last digit. These are four moves. Then do it for the middle digit, and then for the first one. After the first round a glass holds the mean of two amounts, after the second one the mean of four, and after the third one the mean of all eight.
 
-*Not with fewer.* The moves are fixed before we see the amounts. So what a glass holds in the end is a sum of the amounts of the beginning with certain weights, and all weights must be $\frac18$. Say that a glass *knows* those glasses of the beginning whose water it holds. Before the first move each glass knows only itself. In a move the two glasses put together what they know, so at best the number doubles. A glass that has taken part in only two moves knows at most four. So each of the eight glasses must take part in at least three moves. This makes at least $8 \cdot 3 = 24$ places in moves, and each move has two places. So there are at least twelve.
+*Not with fewer.* The moves are fixed before we see the amounts. So what a glass holds in the end is a sum of the amounts of the beginning with certain weights, and all weights must be $\frac18$. Follow one glass and the weight of *its own* first amount in it. Before the first move this weight is $1$. In a move the glass keeps half of what it holds and gets something that is not negative. So the weight falls at most to the half, and after $r$ moves of this glass it is at least $\frac1{2^r}$. It must become $\frac18$, so each of the eight glasses must take part in at least three moves. This makes at least $8 \cdot 3 = 24$ places in moves, and each move has two places. So there are at least twelve.
 :::
 
 :::law The law of the glasses
 All beginnings of $n$ glasses can be made exactly equal by finitely many moves if and only if $n$ is a power of two. For $n = 2^m$ glasses $\frac12mn$ moves are enough for all beginnings, and a list of fewer moves is not.
 :::
 
-(Networks of computers use the same trick, and [there the least number of moves was found in 2012](https://arxiv.org/abs/1206.0992).)
+(Networks of computers use the same trick. That no shorter list will do was a conjecture in 2012, and [in 2013 it was proved](https://arxiv.org/abs/1206.0992v3).)
 
-If one looks at the glasses, one can sometimes be faster. From one full glass to eight equal ones seven moves are enough, since each move can fill one more glass. Six are not, because each of the seven empty glasses must get its water at some move, and a move brings water into at most one empty glass.
+If one looks at the glasses, one can sometimes be faster. From one full glass to eight equal ones seven moves are enough. The full glass shares with an empty one, then these two share with one new empty glass each, and then these four do the same. These are $1 + 2 + 4$ moves, and in each round all glasses with water hold the same. Six are not enough, because each of the seven empty glasses must get its water at some move, and a move brings water into at most one empty glass.
 
-So for three glasses the answer is "nearly". But how near can one come?
+So with one full glass among three the answer is "nearly". But how near can one come?
 
 :::try nearly
 To measure how unequal the glasses are, we need one number. Let $m$ be the mean of the $n$ amounts, and let $S$ be the sum of the squares of the differences from $m$. How does $S$ change in a move with the amounts $a$ and $b$? Show: whoever always shares between the fullest and the emptiest glass comes as near to equal as they like.
@@ -72,7 +72,7 @@ Now share between the fullest and the emptiest glass, with the difference $r$. E
 :::
 
 :::found
-Exactly equal is a question of arithmetic: it needs a power of two. Nearly equal can always be done. And there is a quantity that falls in each move, by exactly half of the square of the difference.
+Exactly equal is a question of arithmetic. If it must work from *every* beginning, the number of glasses must be a power of two. (From some beginnings it works with other numbers, too: $0$, $1$, $2$ needs one move.) Nearly equal can always be done. And there is a quantity that never grows: each move takes away exactly half of the square of the difference.
 :::
 
 # What does not come back
@@ -115,7 +115,7 @@ In these examples the staircase was the only obstacle. This is always so.
 From the amounts $y_1, \ldots, y_n$ one can come to $x_1, \ldots, x_n$ by sharing in part if and only if the staircase of $x$ is nowhere higher than that of $y$ and both end at the same height. Then $n - 1$ moves and a change of places are enough.
 :::
 
-One half we have shown. [The other half](A:lin.inequalities.majorisation) is due to Hardy, Littlewood and Pólya. The staircase knows everything about what can still be done.
+One half we have shown. [The other half](A:lin.inequalities.majorisation) is due to Hardy, Littlewood and Pólya. The staircase knows everything about what can still be done. And the staircase of equal glasses is the lowest one of all. *So whoever may share in part can make any number of glasses exactly equal*, for instance $1, 0, 0$ in two moves: first $\frac13, \frac23, 0$ and then $\frac13, \frac13, \frac13$.
 
 There is another way to write this down. After some moves each glass holds a certain share of the water from each other one. Put these shares into a table $D$, with a row for each glass now and a column for each glass of the beginning. For the first half move between glasses $1$ and $2$ of three it is
 $$D = \begin{pmatrix}\frac12 & \frac12 & 0\\[6pt] \frac12 & \frac12 & 0\\[6pt] 0 & 0 & 1\end{pmatrix} .$$
@@ -129,7 +129,7 @@ For the rows, ask what happens if all glasses hold $1$ at the beginning.
 The entries are sums of products of numbers that are at least $0$. The column of a glass says where its water has gone. No water is lost, so the sum is $1$. If all glasses hold $1$ at the beginning, nothing changes in any move. So $D$ sends the column of ones to itself, and this says that each row has the sum $1$. *Water that is equal stays equal, and water that is there stays there.*
 :::
 
-Such tables are called *doubly stochastic*. [Each of them is a mean of tables that only exchange glasses](A:geo.convex.birkhoff), and this is a second way to say why sharing makes nothing larger.
+Such tables are called *doubly stochastic*. [Each of them is a weighted mean of tables that only change the places of the glasses](A:geo.convex.birkhoff). This is a second reason why the staircase never rises. For any $k$ glasses now hold a weighted mean of what certain groups of $k$ glasses held at the beginning, and none of these groups held more than $T_k$. A single glass may well hold more than before.
 
 :::try undo
 Suppose that a doubly stochastic table $D$ can be undone by another one: $ED = I$, and $E$ has no negative entries either. Show that $D$ has only exchanged glasses.
@@ -173,8 +173,8 @@ Do it here with halves, and then try to come even further with thirds.
 :::piece heat
 :::
 
-How far does this go with more parts? Let both litres have $N$ parts. The cold parts come one after the other, and each of them passes all hot parts, always in the same order. Let $t_{ij}$ be the common temperature after the cold part $i$ has met the hot part $j$, measured now with $1$ for $100$ degrees and $0$ for $0$ degrees. The hot part $j$ comes from its meeting with the cold part $i - 1$, and the cold part $i$ comes from the hot part $j - 1$. So
-$$\begin{aligned}t_{ij} &= \tfrac12\bigl(t_{i-1,j} + t_{i,j-1}\bigr),\\ t_{0j} &= 1, \quad t_{i0} = 0 .\end{aligned}$$
+How far does this go with more parts? Divide each litre into $N$ *equal* parts. The cold parts come one after the other, and each of them passes all hot parts, always in the same order. Let $t_{ij}$ be the common temperature after the cold part $i$ has met the hot part $j$, measured now with $1$ for $100$ degrees and $0$ for $0$ degrees. The hot part $j$ comes from its meeting with the cold part $i - 1$, and the cold part $i$ comes from the hot part $j - 1$. So
+$$\begin{aligned}t_{ij} &= \tfrac12\bigl(t_{i-1,j} + t_{i,j-1}\bigr),\\ t_{0j} &= 1, \quad t_{i0} = 0 \qquad (i, j \ge 1) .\end{aligned}$$
 For the halves this gives
 $$\begin{array}{c|cc} & j = 1 & j = 2\\\hline i = 1 & \frac12 & \frac34\\[6pt] i = 2 & \frac14 & \frac12\end{array}$$
 The first cold half has $50$ and then $75$ degrees, the second one $25$ and then $50$. The last line holds what the hot halves have at the end.
@@ -182,13 +182,13 @@ The first cold half has $50$ and then $75$ degrees, the second one $25$ and then
 One can fill the table line by line. But there is something better: *read it backwards.* Where does the warmth of this meeting come from? With equal parts from the one before in this direction and from the one before in that. Toss a coin to decide, go there, and ask again.
 
 :::try backwards
-A walker begins at the place $(i, j)$. In each step they toss a coin. For heads they go to $(i - 1, j)$, for tails to $(i, j - 1)$, until one of the two numbers is $0$. Show that $t_{ij}$ is the chance that $i$ becomes $0$ first. What does this say about the final temperature of the hot part $j$?
+A walker begins at the place $(i, j)$, with $i$ and $j$ at least $1$. In each step they toss a coin. For heads they go to $(i - 1, j)$, for tails to $(i, j - 1)$, until one of the two numbers is $0$. Show that $t_{ij}$ is the chance that $i$ becomes $0$ first. What does this say about the final temperature of the hot part $j$?
 +++ A hint
 Look one step ahead, or rather one step back.
 +++ Another hint
 Let the walker go on tossing, $i + j - 1$ times in all. How many heads are there if $i$ was used up first?
 +++ Ours
-Let $w_{ij}$ be this chance. It is $1$ for $i = 0$ and $0$ for $j = 0$. After one toss the walker is at $(i - 1, j)$ or at $(i, j - 1)$, each with the chance $\frac12$. So $w_{ij} = \frac12(w_{i-1,j} + w_{i,j-1})$. This is the same rule with the same border, so $w = t$.
+Let $w_{ij}$ be this chance. On the border it is $1$ for $i = 0$ and $0$ for $j = 0$, and the walker stops before both can be $0$. After one toss the walker is at $(i - 1, j)$ or at $(i, j - 1)$, each with the chance $\frac12$. So $w_{ij} = \frac12(w_{i-1,j} + w_{i,j-1})$. This is the same rule with the same border, so $w = t$.
 
 At the end the hot part $j$ has met all $N$ cold ones, and its temperature is $t_{Nj}$. Toss $N + j - 1$ times in any case. If there are $N$ heads or more, then there are less than $j$ tails, so $i$ was used up first. If not, there are at least $j$ tails, and $j$ was first. *So the temperature is the chance of at least $N$ heads in $N + j - 1$ tosses.*
 :::
@@ -232,7 +232,7 @@ So $(2N + 2)q_{N+1} = (2N + 1)q_N$, and this is $2Nq_N + q_N$.
 Divide by $2N$, and the temperature is there.
 
 :::law The exchange
-If two equal amounts of water are divided into $N$ parts each, and each cold part passes all hot ones in the same order, the hot water ends with the mean temperature
+If two equal amounts of water are divided into $N$ equal parts each, and each cold part passes all hot ones in the same order, the hot water ends with the mean temperature
 $$\binom{2N}N\,\frac1{4^N} ,$$
 where hot is $1$ and cold is $0$. This is about $\frac1{\sqrt{\pi N}}$, and it tends to $0$.
 :::
@@ -246,13 +246,13 @@ A move can take away height, and this never comes back. But two groups can excha
 :::
 
 :::found
-A line of sharing, read backwards, is a walk by the toss of a coin. What a glass holds now is the chance that this walk ends at a full glass.
+A line of sharing by halves, read backwards, is a walk by the toss of a coin. What a glass holds now is the average of what this walk finds at its end. If all glasses were full or empty at the beginning, it is the chance that the walk ends at a full one.
 :::
 
 # Whoever happens to meet
 @ How fast does it go by itself?
 
-Now nobody plans. There are $n$ people with different amounts of money. In each step two of them meet by chance, each pair equally likely, and share equally.
+Now nobody plans. There are $n$ people with different amounts of money. In each step two of them meet by chance and share equally. Each pair is equally likely, whatever has happened before.
 
 :::try pairs
 Let $S$ be the sum of the squares of the differences from the mean. Show that on average a meeting multiplies $S$ by exactly $1 - \frac1{n - 1}$, whatever the amounts are.
@@ -265,25 +265,25 @@ Let the sum of the $x_i$ be $0$. The sum of $(x_i - x_j)^2$ over all $i$ and $j$
 :::
 
 :::try four_meet
-Four people have any amounts, and in each step a pair meets by chance. Will they ever be *exactly* equal? And three people?
+Four people have any amounts, and in each step a pair meets by chance, as before. Will they ever be *exactly* equal? And three people?
 +++ A hint
 There is a list of four moves that makes four glasses equal. How likely is it that chance just does this?
 +++ Ours
 *Four:* with certainty. There is a list of four moves that makes all beginnings equal. The next four meetings are just this list with the chance $\left(\frac16\right)^4 = \frac1{1296}$. If they are not, the four after them have the same chance again. So the chance that it has not happened after $4k$ meetings is at most $\left(1 - \frac1{1296}\right)^k$, and this tends to $0$. In the same way it goes for each power of two.
 
-*Three:* from most beginnings never, for instance not from one who has everything. Chance cannot do what no order can do.
+*Three:* only if one of the three amounts is the mean of all, and this is rare. For after the first meeting two of them have the same, say $a, a, b$. If $b \ne a$, a meeting of the two equal ones changes nothing, and after any other meeting there are again two equal ones and a different one. So they never become equal later. *Either the first meeting that changes something makes all equal, or none does.* It does so if the third one already had the mean of the other two, which is then the mean of all. From one who has everything they never become equal. And even from $0, 1, 2$ the right two must meet first, with the chance $\frac13$.
 :::
 
 *For the speed it does not matter who is rich.* For a hundred people $454$ meetings make $S$ on average a hundred times smaller.
 
-But most people do not meet everybody. Let there be a network: some pairs are joined by a street, and one can get from everybody to everybody along the streets. In each step one of the $e$ streets is chosen by chance, and the two people at its ends share.
+But most people do not meet everybody. Let there be a network: some pairs are joined by a street, and one can get from everybody to everybody along the streets. In each step one of the $e$ streets is chosen by chance, and the two people at its ends share. Each street is equally likely, whatever has happened before.
 
 For amounts $x$ let $Q(x)$ be the sum of $(x_i - x_j)^2$ over all *streets*. A meeting takes away on average $\frac{Q(x)}{2e}$. So everything depends on how small $Q$ can be if $S$ is given. Let $\lambda$ be the smallest value of $\frac{Q(x)}{S(x)}$ for amounts that are not all equal.
 
 This is an eigenvalue. For $Q(x)$ is $x^{\mathsf T}Lx$ with the symmetric table $L$ that has the number of streets of each person on the diagonal and $-1$ for each street. The amounts that are all equal give $0$. Only they do: if $Q(x) = 0$, both ends of each street are equal, and so all are, because the network is connected. And [among those with the sum $0$ the smallest quotient is the next eigenvalue](A:lin.spectral.courant-fischer).
 
 :::law The slowest difference
-On a connected network with $e$ streets let $\lambda$ be the smallest eigenvalue of $L$ apart from the single $0$. After $k$ meetings the average of $S$ is at most $\left(1 - \frac\lambda{2e}\right)^kS_0$. And if the amounts at the beginning, measured from their mean, are an eigenvector for $\lambda$, it is at least $\left(1 - \frac\lambda{2e}\right)^{2k}S_0$.
+On a connected network with at least two people and $e$ streets let $\lambda$ be the smallest eigenvalue of $L$ apart from the single $0$. After $k$ meetings the average of $S$ is at most $\left(1 - \frac\lambda{2e}\right)^kS_0$. And if the amounts at the beginning, measured from their mean, are an eigenvector for $\lambda$, it is at least $\left(1 - \frac\lambda{2e}\right)^{2k}S_0$.
 :::
 
 :::try slowest
@@ -307,7 +307,7 @@ Give all people in one village the same amount.
 +++ Ours
 Give $1$ to everybody in one village and $-1$ to everybody in the other. Then $S = 2m$. Only the street between the villages has two different ends, so $Q = 2^2 = 4$. So $\lambda \le \frac4{2m} = \frac2m$.
 
-For $m = 10$ there are $e = 2 \cdot 45 + 1 = 91$ streets, and $\frac\lambda{2e} \le \frac{0.2}{182} \approx 0.0011$. After a hundred meetings the average difference that fades most slowly still has at least $\left(1 - 0.0011\right)^{100} \approx 0.9$ of its size, so nine tenths. If all twenty knew each other, a hundred meetings would multiply the average of $S$ by $\left(1 - \frac1{19}\right)^{100} \approx 0.0045$, and the differences would have about $7$ hundredths of their size. *In each village all are soon equal. But the villages remain different.*
+For $m = 10$ there are $e = 2 \cdot 45 + 1 = 91$ streets, and $\frac\lambda{2e} \le \frac{0.2}{182} \approx 0.0011$. After a hundred meetings the average difference that fades most slowly still has at least $\left(1 - 0.0011\right)^{100} \approx 0.9$ of its size, so nine tenths. If all twenty knew each other, then $\frac\lambda{2e} = \frac1{19}$. A hundred meetings would multiply each average difference by $\left(1 - \frac1{19}\right)^{100} \approx 0.0045$, and the average of $S$ by the same number. *Within a village the average amounts are soon nearly equal. Between the villages they remain different for a long time.*
 :::
 
 Here are two small villages, and the colours show the slowest difference. *Build a single new street so that the differences fade as fast as possible.* Between whom?
@@ -315,14 +315,14 @@ Here are two small villages, and the colours show the slowest difference. *Build
 :::piece villages
 :::
 
-The amounts for the slowest eigenvector are positive on one side of the narrow place and negative on the other. So this vector finds the narrow place, even if nobody has drawn the network neatly. Where should a new street go? For the old vector $Q$ grows by the square of the difference between the two ends of the street. So a street between people with nearly the same number helps little. A large difference is a good first guess, but not always the best one.
+Here the amounts for the slowest eigenvector are positive on one side of the narrow place and negative on the other. So this vector finds the narrow place, even if nobody has drawn the network neatly. Where should a new street go? For the old vector $Q$ grows by the square of the difference between the two ends of the street. So a street between people with nearly the same number helps little. A large difference is a good first guess, but not always the best one.
 
 :::read R:dev.prob.chains.slowest.last-memory | What does it forget last?
-The same number decides how long a walker remembers where they began. On a ring the slowest difference can be written down exactly.
+Our average amounts belong to a walk, too: its table is $I - \frac1{2e}L$, and in each step its walker stays where they are with at least the chance $\frac12$. In the reading the walker moves in every step. This is another table, and such a walker can even remember for ever whether they have made an even or an odd number of steps. But again an eigenvalue decides, and on a ring the slowest difference can be written down exactly.
 :::
 
 :::found
-By chance alone the differences fade, and each network has its own rate. It is the smallest eigenvalue apart from the $0$, and a narrow place makes it small.
+By chance alone the differences fade on a connected network, and each network has its own rate. At each meeting the slowest average difference loses the part $\frac\lambda{2e}$, where $\lambda$ is the smallest eigenvalue of $L$ apart from the single $0$. A narrow place can make it very small.
 :::
 
 # A sharp end
@@ -339,7 +339,7 @@ Let the whole be $1$ and let $W$ be the part in the wrong hands, so $W = \frac12
 +++ A hint
 $\left(\sum|d_i|\right)^2 \le n\sum d_i^2$.
 +++ Ours
-With $d_i = x_i - \frac1n$ the inequality in the hint says $(2W)^2 \le nS$. At the beginning $S < 1$, and after $k$ meetings the average of $S$ is less than $\left(1 - \frac1{n-1}\right)^k \le e^{-k/n}$. So the average of $W^2$ is at most $\frac14n\,e^{-k/n}$. For $k = n\ln n + cn$ this is $\frac14e^{-c}$. *So a little more than $n\ln n$ meetings are enough, for a thousand people about $6900$ and some thousands more.*
+With $d_i = x_i - \frac1n$ the inequality in the hint says $(2W)^2 \le nS$. At the beginning $S < 1$, and after $k$ meetings the average of $S$ is less than $\left(1 - \frac1{n-1}\right)^k \le e^{-k/n}$. So the average of $W^2$ is at most $\frac14n\,e^{-k/n}$. If $k$ is at least $n\ln n + cn$, this is at most $\frac14e^{-c}$, and so the average of $W$ is at most $\frac12e^{-c/2}$. *So $n\ln n$ meetings and some multiple of $n$ more are enough.* For a thousand people and $c = 4$ these are about $10\,900$ meetings, and then $W$ is at most $0.07$ on average.
 :::
 
 $S$, $W$ and the staircase belong together. $S$ is the sum of the values of a convex function at the amounts, and so is $W$. [If the staircase sinks, no such sum can grow](A:lin.inequalities.majorisation).
@@ -347,7 +347,7 @@ $S$, $W$ and the staircase belong together. $S$ is the sum of the values of a co
 But is $n\ln n$ the truth? Look at it from the other side, from a single drop. Colour one coin of the rich person, chosen by chance, and follow it. When its owner meets somebody, the owner's wealth is shared, and the coin stays or goes, each with the chance $\frac12$.
 
 :::try drop
-In how many of the first $k$ meetings does the owner of the coin take part, on average? How much does the owner hold at least after $h$ such meetings? Conclude: if $k$ is at most $\theta \cdot \frac12n\log_2n$ with a fixed $\theta < 1$ and $n$ is large, nearly everything is still in the hands of few people.
+In how many of the first $k$ meetings does the owner of the coin take part, on average? How much does the owner hold at least after $h$ such meetings? Conclude: if $k$ is at most $\theta \cdot \frac12n\log_2n$ with a fixed $\theta < 1$ and $n$ is large, then on average nearly everything is still in the hands of few people, and the average of $W$ is near $1$.
 +++ A hint
 In each meeting two of the $n$ people take part. The coin does not know who will be next.
 +++ Another hint
@@ -355,10 +355,12 @@ In a meeting the wealth of the owner falls at most to the half. How many people 
 +++ Ours
 Whoever holds the coin takes part in the next meeting with the chance $\frac2n$, whatever has happened before. So among $k$ meetings there are $\frac{2k}n$ with the owner on average. After sharing each of the two holds at least half of what each of them held before. So after $h$ such meetings the owner of the coin holds at least $2^{-h}$.
 
-Let $k = \theta \cdot \frac12n\log_2n$ with $\theta < 1$. Then the average number of these meetings is $\theta\log_2n$. As each meeting has the chance $\frac2n$, independently of the others, the variance is at most $\theta\log_2n$, too. So the number is hardly ever more than a few times $\sqrt{\log_2n}$ away from its average, and for large $n$ it is in nearly all cases at most $\log_2n - a$, whichever $a$ we have chosen. Then the owner holds at least $\frac{2^a}n$. At most $\frac n{2^a}$ people can hold so much. The coin was chosen by chance, so the chance that it is with somebody is this person's part of the whole. *So nearly the whole wealth is with at most $\frac n{2^a}$ people.* For $a = 4$ this is one in sixteen, and more than nine tenths are in the wrong hands.
+Let $k$ be at most $\theta \cdot \frac12n\log_2n$ with $0 \le \theta < 1$. Then the average number of these meetings is at most $\theta\log_2n$. As each meeting has the chance $\frac2n$, independently of the others, the variance is at most $\theta\log_2n$, too. So the number is hardly ever more than a few times $\sqrt{\log_2n}$ away from its average, and for large $n$ it is at most $\log_2n - a$ with a chance near $1$, whichever $a$ we have chosen. Then the owner holds at least $\frac{2^a}n$. Call people who hold so much *rich*. There are at most $\frac n{2^a}$ of them.
+
+Now suppose that we know all meetings, but not which coin was chosen. Then the chance that the coin is with somebody is this person's part of the whole. This is so at the beginning, and each meeting keeps it so. So the chance that the owner is rich is the average of the part that all rich people hold together. *So on average nearly the whole wealth is with at most $\frac n{2^a}$ people.* If all were equal, these would hold at most the part $\frac1{2^a}$. So the average of $W$ is at least nearly $1 - \frac1{2^a}$. For $a = 4$ this is more than nine tenths. We may choose $a$ as large as we like, so the average of $W$ tends to $1$. And as $W$ is never more than $1$, it is itself near $1$ with a chance that tends to $1$.
 :::
 
-So the number of meetings lies between $\frac12n\log_2n$ and about $n\ln n$. For a thousand people these are $4983$ and $6908$.
+So we have two scales for large $n$. After $\theta \cdot \frac12n\log_2n$ meetings with a fixed $\theta < 1$ nearly everything is still in the wrong hands. After $n\ln n$ meetings and a large multiple of $n$ more it is nearly nothing. In between we know nothing yet. For a thousand people the numbers $\frac12n\log_2n$ and $n\ln n$ are $4983$ and $6908$. They are no strict bounds: in a single evening one half can be reached well before.
 
 Let them meet. The picture counts in rounds, with as many meetings as there are people. What changes if there are more people?
 
@@ -367,7 +369,7 @@ Let them meet. The picture counts in rounds, with as many meetings as there are 
 
 A computer cannot easily decide which of the two is right. The four authors who solved the question tried $n = 10^7$ and could not see it from the numbers. The smaller number is the right one.
 
-[Sourav Chatterjee, Persi Diaconis, Allan Sly and Lingfu Zhang](https://arxiv.org/abs/1911.02756) proved: for every $\theta < 1$ and large $n$ nearly everything is still in the wrong hands after $\theta \cdot \frac12n\log_2n$ meetings, and for $\theta > 1$ nearly nothing. Jean Bourgain had asked the question around 1980. The first half you have just shown with the coin. The second half is the hard one. If one looks only at $S$, a few lucky people who meet nobody for a long time count too much, because their wealth is squared. They hold very little of the whole. *What one asks decides when it is over.*
+[Sourav Chatterjee, Persi Diaconis, Allan Sly and Lingfu Zhang](https://arxiv.org/abs/1911.02756) proved: for every fixed $\theta < 1$ nearly everything is still in the wrong hands after $\theta \cdot \frac12n\log_2n$ meetings, for every fixed $\theta > 1$ nearly nothing, and for $\theta = 1$ about one half. Each time this holds with a chance that tends to $1$ for large $n$. Jean Bourgain had asked the question around 1980. The first half you have just shown with the coin. The second half is the hard one. If one looks only at $S$, a few lucky people who meet nobody for a long time count too much, because their wealth is squared. They hold very little of the whole. *What one asks decides when it is over.*
 
 In the picture nothing looks sudden. In rounds the fall even takes longer if there are more people. It is sharp only compared with the whole time that has passed, and it becomes so very slowly: the fall takes about $\sqrt{\log_2n}$ rounds, and all together there are about $\frac12\log_2n$.
 
@@ -384,7 +386,7 @@ By chance it becomes equal, too. How fast this goes depends on the network, on i
 :::
 
 :::found
-A single coin, followed through all meetings, tells when it is over. Its owner's wealth is at most halved at each of their meetings, and only after about $\log_2n$ of them it is ordinary.
+A single coin, followed through all meetings, tells that it is not over yet. Its owner's wealth falls at most to the half at each of their meetings. So it cannot come down to $\frac1n$ in less than $\log_2n$ of them. That nearly all the wealth is where it should be soon after this is a theorem of its own, and a harder one.
 :::
 
 # Who is listened to
@@ -392,7 +394,7 @@ A single coin, followed through all meetings, tells when it is over. Its owner's
 
 Five people must agree on a number, perhaps on what a house is worth. Each has an own number at first. Every evening each of them asks some of the others and takes the mean of the numbers that they hear, perhaps with their own number among them. They all do this at the same time.
 
-Now nothing is shared. Whoever is asked loses nothing. So the sum of all numbers does not stay the same, and the mean does not either. Do they agree in the end? And on which number?
+Now nothing is shared. Whoever is asked loses nothing. So the sum of all numbers need not stay the same, and neither need the mean. Do they agree in the end? And on which number?
 
 Let some evenings go by. Then change the arrows until they never agree, and then until they all end with Emil's number.
 
@@ -428,9 +430,9 @@ Show that $\pi_1x_1 + \cdots + \pi_nx_n$ does not change from one evening to the
 +++ A hint
 Write the sum as a product $\pi x$.
 +++ Ours
-After an evening it is $\pi(Px) = (\pi P)x = \pi x$. In the end all have the same number $z$, and then the sum is $z$, because the weights have the sum $1$. So $z = \pi x$.
+After an evening it is $\pi(Px) = (\pi P)x = \pi x$. If in the end all have the same number $z$, then the sum is $z$, because the weights have the sum $1$. So $z = \pi x$.
 
-For glasses the columns have the sum $1$ as well. So all $\pi_i = \frac1n$, and the quantity is the mean. *It is the water that is not lost.* Whoever only asks also keeps something, but each person's number counts with its own weight.
+For glasses the columns have the sum $1$ as well. This says that the row in which all $\pi_i$ are $\frac1n$ satisfies $\pi P = \pi$. What it keeps is the mean. *It is the water that is not lost.* Whoever only asks also keeps something, but each person's number counts with its own weight.
 :::
 
 So $\pi_i$ is the voice of the person $i$. It is [the share of time that a walker along the arrows spends with this person](R:dev.prob.chains.share.knight-in-the-corner) if everybody can be reached from everybody and the walk is very long. Written out, $\pi P = \pi$ says: your voice is the sum of the voices of all who ask you, each times the weight that they give you, and you are among them if you count your own number. *So it is not enough that many people ask you. It matters how loud the voices of these people are.*
@@ -445,26 +447,26 @@ For (b) compare $\pi_ip_{ij}$ with $\pi_jp_{ji}$.
 (b) Let $i$ ask $f_i$ people, themselves among them. Then $p_{ij} = \frac1{f_i}$ if $i$ asks $j$. If we put $\pi_i = \frac{f_i}F$ with the sum $F$ of all $f_i$, then $\pi_ip_{ij} = \frac1F = \pi_jp_{ji}$ for all who ask each other. Add this up over $i$: $\sum_i\pi_ip_{ij} = \sum_i\pi_jp_{ji} = \pi_j$. So $\pi P = \pi$. Two walkers can meet, because one can wait with somebody until the other one arrives. So there is only one such row.
 :::
 
-There is a quite different way to agree. *Do not take the mean, but copy.* In each step one person, chosen by chance among $n$, takes over the number of another person, chosen by chance among the others. Nobody ever has a new number. But one after the other the numbers die out.
+There is a quite different way to agree. *Do not take the mean, but copy.* In each step one person, chosen by chance among $n$, takes over the number of another person, chosen by chance among the others. Nobody ever has a new number. But one after the other the old ones die out.
 
 :::try copy
-Show that in the end all have the same number, and that each of the $n$ numbers of the beginning wins with the chance $\frac1n$. How long does it take on average until every number comes from one single person? Look at it backwards again.
+At the beginning each person writes their name on their number, and whoever copies a number copies the name, too. Show that in the end all have the same name on their number, and that each of the $n$ names wins with the chance $\frac1n$. How long does this take on average? Look at it backwards again.
 +++ A hint
 Ask for the ancestors: from whom does each number come, one step earlier? How many different ancestors are there?
 +++ Another hint
 If there are $k$ different ancestors, when does the number of ancestors fall in the next step back?
 +++ Ours
-As long as there are two different numbers, some number has a positive chance to win within $n$ steps. So with certainty all are equal at some time. No person is different from another, so each beginning wins with the same chance.
+As long as there are two different names, some name wins within the next $n$ steps with a chance that is never smaller than a fixed positive number. So with certainty only one name is left at some time. No person is different from another, so each name wins with the same chance. (If two people had the same number at the beginning, this number wins with the chance $\frac2n$. And all numbers can be equal before all names are.)
 
 Now go back in time from a late evening. At first each of the $n$ numbers of this evening is its own ancestor. One step back the person who has copied is replaced by the one from whom they copied. The number of ancestors falls by one if both of them are among the $k$ ancestors. This has the chance $\frac kn \cdot \frac{k - 1}{n - 1}$. So one waits $\frac{n(n - 1)}{k(k - 1)}$ steps on average, and in all
 $$n(n - 1)\sum_{k=2}^n\frac1{k(k - 1)} = n(n - 1)\Bigl(1 - \frac1n\Bigr) = (n - 1)^2 .$$
 The steps are chosen independently and in the same way each time. So $t$ steps read backwards have the same chances as $t$ steps read forwards. The chance that all come from one person after $t$ steps is the same in both directions, and so is the average time.
 :::
 
-On average copying does the same as sharing: the average number of each person changes in the same way as if they had taken the mean. *But the average of many evenings is not what happens on one evening.* Whoever shares ends with the mean. Whoever copies ends with one of the old numbers, and all others are forgotten.
+On average copying does the same as sharing: the average number of each person changes in a step in the same way as if two people chosen by chance had shared. *But the average of many evenings is not what happens on one evening.* Whoever shares ends with the mean. Whoever copies ends with one of the old numbers, and all others are forgotten.
 
 :::found
-If one asks without giving, there is still a quantity that is kept. It says how much each voice counts. And two walkers who go back along the arrows decide whether there will be agreement at all.
+If one asks without giving, there is still a quantity that is kept. It says how much each voice counts. And two walkers who go back along the arrows decide whether there will be agreement from every beginning.
 :::
 
 # Only with my own kind
@@ -570,9 +572,9 @@ There are two different claims here.
 
 ## What is still open
 
-For people who can all meet, the end is known very exactly. For other networks it is not. [Ramis Movassagh, Mario Szegedy and Guanyang Wang](https://arxiv.org/abs/2205.04535) showed in 2022 that no connected network is essentially faster than the one in which all can meet: before about $\frac12n\log_2n$ meetings it is never over if somebody has everything at first. When does it end as suddenly as there? In September 2026 [Dong Yao and Lingfu Zhang](https://arxiv.org/abs/2609.25729) announced a proof for networks that are drawn by chance, with the same number $d \ge 3$ of streets for each person. There it ends suddenly, too, but later than among people who can all meet. They call the general question still open.
+For people who can all meet, the end is known very exactly. For other networks it is not. [Ramis Movassagh, Mario Szegedy and Guanyang Wang](https://arxiv.org/abs/2205.04535) asked in 2022 how many meetings it takes until the part in the wrong hands is small *on average*, from the worst beginning. In the worst beginning a certain person has everything. They showed that on no connected network much less than $\frac12n\log_2n$ meetings are enough for this. (On a single evening it can be faster. If eight people can all meet and one has everything, with luck all are equal after seven meetings.) When does it end as suddenly as among people who can all meet? In September 2026 [Dong Yao and Lingfu Zhang](https://arxiv.org/abs/2609.25729) announced a proof for connected networks that are drawn by chance, where each person has the same number $d \ge 3$ of streets, and $d$ stays fixed while $n$ grows. There it ends suddenly, too, with a chance that tends to $1$, but after more meetings than among people who can all meet. They call the general question still open.
 
-And the smallest eigenvalue does not tell everything. It had been supposed that the time is always about $\frac{e\log n}\lambda$, up to a fixed factor. [Nikash Gupta](https://arxiv.org/abs/2609.21215) announced in the same month that this is false. The example is simple: everybody knows everybody, except one person who knows only one of them. There the slowest difference sits with this single person, and the logarithm is not needed.
+And the smallest eigenvalue does not tell everything. Now let the amounts at the beginning be any numbers, also negative ones, whose squares have the sum $1$. Movassagh, Szegedy and Wang had supposed that from the worst of *these* beginnings the time is always about $\frac{e\log n}\lambda$, up to a fixed factor. (For the beginnings above they had supposed something else.) [Nikash Gupta](https://arxiv.org/abs/2609.21215) announced in the same month that this is false. The example is simple: everybody knows everybody, except one person who knows only one of them. There $\lambda = 1$, the slowest difference is by far the largest at this single person, and the time is about $\frac e\lambda$, without the logarithm.
 
 For those who listen only to their own kind one asks how long $n$ people on a line need until they come to rest. [Never more than about $n^3$ steps](https://arxiv.org/abs/1211.1909), and [there are lines that need about $n^2$](https://arxiv.org/abs/1406.0769). We have found nothing that says which of the two is right.
 
@@ -583,9 +585,9 @@ For those who listen only to their own kind one asks how long $n$ people on a li
 :::ours
 Sharing never makes anything more unequal: no step of the staircase ever rises, and what has been lost does not come back.
 
-It can make all *exactly* equal, whatever the beginning, only if the number of glasses is a power of two. Then a good order does it, and if any two can meet, chance finds such an order one day, too. With another number all become *nearly* equal. How fast this goes depends on the network and on what one calls equal. A narrow place makes it slow.
+If two glasses always share by halves, all can be made *exactly* equal from every beginning only if the number of glasses is a power of two. Then a good order does it, and if any two can meet, chance finds such an order one day, too. With every other number a good order still makes them as *nearly* equal as one likes. Chance does this, too, if the network is connected. How fast it goes depends on the network and on what one calls equal. A narrow place can make it slow.
 
-If one asks without giving, all become equal exactly if two walkers who go back along the arrows can meet. Then they agree on a mean in which each voice has its own weight, and this mean is the same from the first day on.
+If one asks without giving, all agree from every beginning exactly if from any two people two walkers who go back along the arrows can meet. Then they agree on a mean in which each voice has its own weight, and this mean is the same from the first day on.
 
-And if everybody only shares with those who are near to them, groups can remain that never hear of each other again. *It is not enough to be willing to share. For sharing there must be a way from each to each, and it must stay open.*
+And if everybody only shares with those who are near to them, groups can remain that never hear of each other again. *It is not enough to be willing to share. What is different can become equal only where there is still a way between.*
 :::

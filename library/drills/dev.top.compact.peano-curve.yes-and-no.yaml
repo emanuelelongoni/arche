@@ -113,17 +113,20 @@ piles:
     explanation: A number has two lists exactly if it lies strictly between $0$ and $1$ and is a fraction whose denominator
       is a power of two. For let two lists of the same number differ for the first time in the place $n$. This place makes
       a difference of $2^{-n}$, and the later places can make up for it only if they are all $1$ in the list with the $0$
-      and all $0$ in the other. One such coordinate is enough. For $(\frac34, \frac58)$ there are even four lists.
+      and all $0$ in the other. Conversely, such a fraction has a list that ends with zeros. Change its last $1$ to $0$ and
+      all zeros after it to $1$. The sum stays the same, since the new ones together give just what was lost. So there are
+      exactly two lists. One such coordinate is enough. For $(\frac34, \frac58)$ there are even four lists.
     lean:
       status: open
       scope: To be written.
 - name: lists-and-pieces
   title: Lists and pieces
   show: 2
-  place: after the proof that everything compact comes from lists
-  note: '*Cut into finitely many small closed pieces, and name each by a few answers. Cut each piece again, with diameters
-    that tend to $0$.* In a nonempty compact space with a distance an endless list then names one point. A point on a common
-    edge has several names.'
+  place: after the proof that every nonempty compact space with a distance is a continuous image of the space of lists
+  note: '*Cut into finitely many small closed pieces, none of them empty. Fix a number of answers, let each list of so many
+    answers name one piece, and use every piece. Cut each piece again in this way, with diameters that tend to $0$.* In a
+    nonempty compact space with a distance each endless list then names exactly one point. A point on a common edge has several
+    names.'
   items:
   - id: dev.top.compact.peano-curve.yes-and-no/images-of-lists
     marks:

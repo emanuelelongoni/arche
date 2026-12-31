@@ -10,7 +10,7 @@ const clip = (v, a, b) => Math.min(b, Math.max(a, v));
 
 /** Three villages and a well. With `arrows` the ways are measured along the arrows that prove the best place. */
 const village = (box, arrows) => {
-  const svg = picture(box, "0 0 700 480", "Three villages and a well"), words = line(), U = 80;
+  const svg = picture(box, "0 0 700 480", "Three villages and a well"), words = line(), U = 80, LONGEST = 3 * Math.hypot(650, 390); // three pipes across the whole field
   let A = [[90, 380], [360, 60], [620, 330]], P = [520, 200];
   const back = S("g", {}, svg), front = S("g", { class: "towns__front" }, svg), stay = ([x, y]) => [clip(x, 25, 675), clip(y, 25, 415)];
   const homes = A.map((_, i) => grip(svg, { label: () => `Village ${i + 1}`, cls: "towns__home", step: 10, at: () => A[i], to: (p) => ((A[i] = stay(p)), draw()) }));
@@ -19,7 +19,7 @@ const village = (box, arrows) => {
     back.replaceChildren(), front.replaceChildren();
     const e = arrows ? X.best(A).arrows : null;
     for (const a of A) S("path", { d: path([P, a]), class: "towns__pipe" }, back);
-    const bar = (y, l, cls) => S("path", { d: `M20 ${y}H${20 + 660 * Math.min(1, l / 1700)}`, class: cls }, back);
+    const bar = (y, l, cls) => S("path", { d: `M20 ${y}H${20 + 660 * Math.min(1, l / LONGEST)}`, class: cls }, back);
     bar(448, X.total(P, A), "towns__sum");
     if (e) {
       bar(468, X.along(P, A, e), "towns__sum towns__sum--arrows");
@@ -98,7 +98,7 @@ export const pieces = {
 
   fingers(box) {
     const svg = picture(box, "0 0 640 230", "What you won or lost in the last rounds"), words = line(), SHOWN = 24;
-    let moves, wins, sum, n, last, k = 50;
+    let moves, wins, sum, n, last, k = 30;
     const play = (mine, other) => ((last = [mine, other]), (n += 1), (sum += X.WIN[mine][other]), wins.push(X.WIN[mine][other]), moves.push(mine), wins.length > SHOWN && wins.shift());
     const draw = () => {
       svg.replaceChildren();
@@ -108,13 +108,13 @@ export const pieces = {
     };
     const own = (m) => () => (play(m, X.answer(X.habit(moves.slice(-60)))), draw());
     const lot = (r) => () => {
-      for (let i = 0; i < r; i++) play(Math.random() * 100 < k ? 0 : 1, X.answer(k / 100));
+      for (let i = 0; i < r; i++) play(Math.random() * 60 < k ? 0 : 1, X.answer(k / 60));
       draw();
     };
     const start = () => ((moves = []), (wins = []), (sum = 0), (n = 0), (last = null));
-    const tell = quiet(""), say = () => says(tell, `The lot says "one" in $${k}$ of $100$ cases.`);
+    const tell = quiet(""), say = () => says(tell, `The lot says "one" in $${k}$ of $60$ cases.`);
     say();
-    box.append(words, quiet("The columns are your last rounds: up what you won, down what you lost. You show"), buttons([["one finger", own(0)], ["two fingers", own(1)]]), slider("How often the lot says one finger:", 0, 100, 1, 50, (v) => ((k = v), say())), tell, quiet("Let the lot play"), buttons([["one round", lot(1)], ["$100$ rounds", lot(100)], ["$10\\,000$ rounds", lot(10000)], ["Begin again", () => (start(), draw())]]));
+    box.append(words, quiet("The columns are your last rounds: up what you won, down what you lost. You show"), buttons([["one finger", own(0)], ["two fingers", own(1)]]), slider("How often the lot says one finger:", 0, 60, 1, 30, (v) => ((k = v), say())), tell, quiet("Let the lot play"), buttons([["one round", lot(1)], ["$100$ rounds", lot(100)], ["$10\\,000$ rounds", lot(10000)], ["Begin again", () => (start(), draw())]]));
     start(), draw();
   },
 
@@ -165,11 +165,11 @@ export const pieces = {
       S("path", { d: road(all), class: "tree__road" }, svg);
       const set = away ? X.moved(s, DEPTH) : X.branch(s, DEPTH);
       S("path", { d: road(set), class: "tree__chosen" }, svg);
+      S("circle", { cx: 320, cy: 320, r: 13, class: "tree__start" }, svg);
       for (const w of set) if (w.length < 5) { const [x, y] = at(w); S("circle", { cx: x, cy: y, r: 8 - 1.4 * w.length, class: "tree__dot" }, svg); }
-      S("circle", { cx: 320, cy: 320, r: 11, class: "tree__start" }, svg);
       says(words, X.treeWords(s, away));
     };
-    const where = choice([[false, "where it is"], [true, "moved by one step"]], false, (v) => ((away = v), draw()));
+    const where = choice([[false, "where it is"], [true, "multiplied by one letter"]], false, (v) => ((away = v), draw()));
     box.append(words, quiet("The branch:"), choice([["A", "left"], ["a", "right"], ["b", "upper"], ["B", "lower"]], "A", (v) => ((s = v), (away = false), where.set(false, true), draw())), where);
     draw();
   },

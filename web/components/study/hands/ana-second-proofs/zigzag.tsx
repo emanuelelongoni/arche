@@ -21,7 +21,7 @@ export default function Zigzag() {
   const w = r / 100;
   const need = Math.floor((100 * (most + n)) / r + 1e-9) + 1;
   const enough = K >= need;
-  // The least absolute slope of the sum on a straight piece of the zigzag, and the numbers that are shown. They are rounded to the
+  // A lower bound for the absolute slope of every chord of the sum within one straight piece of the zigzag, which says something only when it is positive, and the numbers that are shown. They are rounded to the
   // safe side, with as many places as it takes to see that the bound is more than n, or more than 0.
   const bound = (r * K) / 100 - most;
   const shown = (places: number) => {
@@ -43,7 +43,7 @@ export default function Zigzag() {
     <>
       <p>
         Your curve lies in a ribbon of the half width <Scrub value={r} min={2} max={20} px={12} label="The half width of the ribbon in hundredths" show={(v) => dec(v / 100)} on={setR} />. Lay a zigzag with <i>K</i> ={" "}
-        <Scrub value={K} min={1} max={3180} step={K < 60 ? 1 : K < 400 ? 5 : 20} px={6} label="How fine the zigzag is" on={setK} /> teeth over it. It is to be steeper than <i>n</i> = <Scrub value={n} min={1} max={60} px={10} label="The slope that the function must exceed" on={setN} /> near every point.
+        <Scrub value={K} min={1} max={3180} step={K < 60 ? 1 : K < 400 ? 5 : 20} px={6} label="How fine the zigzag is" on={setK} /> teeth over it. It is to be steeper than <i>n</i> = <Scrub value={n} min={1} max={60} px={10} label="The absolute slope that short chords from every point must exceed" on={setN} /> near every point.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 460 360" className="art art--square" role="group" aria-label="A smooth curve, the ribbon around it, and the sum of the curve and the zigzag">

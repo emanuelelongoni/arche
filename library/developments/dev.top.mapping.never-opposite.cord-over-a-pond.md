@@ -93,7 +93,7 @@ Let $K$ be a compact metric space and $n \ge 0$. The continuous maps from $K$ to
 The kinds of walks can be put in an endless list, or in a finite one. We know this without any idea of what distinguishes them. For the circle the list is infinite: the walks that go round $0$, $1$, $-1$, $2$, $-2$, $\dots$ times are all of different kinds, and there are no others.
 :::
 
-In [the grid with ten columns](/read/dev.top.mapping.ascoli.notes-in-a-grid) all functions had a common margin, and one number of columns served for all. Here a common margin need not exist. For the circle the powers $z, z^2, z^3, \dots$ have none, and each map may need a grid of its own. *But for each grid there are countably many lists of fractions, and there are countably many grids.*
+In [the grid with ten columns](/read/dev.top.mapping.ascoli.notes-in-a-grid) all functions had a common margin, and one number of columns served for all. Here a common margin need not exist. For the circle the powers $z, z^2, z^3, \dots$ have none: the points $1$ and $e^{i\pi/j}$ come as close as we like when $j$ grows, but their $j$th powers are $1$ and $-1$. So no single grid serves for all maps. *But for each grid there are countably many lists of fractions, and there are countably many grids.*
 
 ## What was special about the sphere?
 
@@ -166,7 +166,7 @@ Let $U$ be an open subset of $\mathbb R^n$, and let $K$ be a nonempty compact me
 +++ hint
 In (a), how far is $f(K)$ from the points outside of $U$?
 +++ hint
-In (b) the table needs one more entry, since $\varepsilon$ depends on $f$.
+The number $\varepsilon$ in (a) may depend on $f$. For (b), try to note one more positive integer $k$ with $\frac1k \le \varepsilon$ in the table.
 +++
 (a) If $U = \mathbb R^n$, every $\varepsilon$ will do. Otherwise the distance of $f(x)$ from the closed set outside of $U$ is a continuous and positive function of $x$, so it has a least value $\varepsilon > 0$ on the compact space $K$. If $|f(x) - g(x)| < \varepsilon$, then all points $(1 - t) f(x) + t g(x)$ have a distance less than $\varepsilon$ from $f(x)$, so they lie in $U$. This is a homotopy.
 

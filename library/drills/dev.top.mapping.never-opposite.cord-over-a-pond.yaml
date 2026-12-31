@@ -214,9 +214,10 @@ piles:
     - Even exact values are not enough.
     - For each finite set of noted points there are only countably many lists of fractions.
     answer: 1
-    explanation: $z$ and $z^{101}$ agree at all the hundredth roots of unity. So the values alone can miss whole rounds. The
-      number $m$ in the table promises that the map moves by at most $\frac13$ on every distance less than $\frac1m$. For
-      $z^{101}$ this needs a much greater $m$ than for $z$.
+    explanation: '$z$ and $z^{101}$ agree at all the hundredth roots of unity. So the values alone can miss whole rounds.
+      The number $m$ in the table promises that the map moves by at most $\frac13$ on every distance less than $\frac1m$.
+      For $z$ we can take $m = 3$. For $z^{101}$ even $m = 32$ is too small: the points $1$ and $e^{i\pi/101}$ have a distance
+      less than $\frac1{32}$, and their values are the opposite points $1$ and $-1$.'
     lean:
       status: open
       scope: To be written.

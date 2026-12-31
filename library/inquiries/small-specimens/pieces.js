@@ -33,7 +33,7 @@ const toggle = (words, act) => {
 
 export const pieces = {
   box(box) {
-    const svg = picture(box, "0 0 470 470", "Eight letters, and for each two of them how often their product must be repeated until it is nothing"), sheet = picture(box, "-110 -330 440 440", "The sheet of paper, still empty"), says = line();
+    const svg = picture(box, "0 0 470 470", "Eight letters, and for each two of them how often their product must be repeated until it is nothing"), sheet = picture(box, "-110 -330 440 440", "The sheet of paper"), says = line();
     const n = X.box.length, table = X.boxTable(), guess = X.box.map(() => ""), at = (i) => 52 + i * 52;
     let shown = false;
     const draw = () => {
@@ -54,6 +54,7 @@ export const pieces = {
       if (f) svg.querySelector(`[data-at="${f}"]`)?.focus({ preventScroll: true });
       const open = guess.filter((g) => !g).length, wrong = guess.filter((g, i) => g && g !== X.box[i].kind).length;
       sheet.replaceChildren();
+      sheet.setAttribute("aria-label", "The sheet on which the points and lines appear when the letters are sorted rightly and the paper is shown");
       S("rect", { x: -108, y: -328, width: 436, height: 436, class: "sheet" }, sheet);
       if (shown && !open && !wrong) {
         const to = ([x, y]) => [x * 110, -y * 110];
@@ -61,6 +62,7 @@ export const pieces = {
         X.box.forEach((m) => {
           if (m.kind === "point") spot(sheet, to(m.at), 19, "spot"), text(sheet, [to(m.at)[0], to(m.at)[1] + 8], "spot__name", m.letter);
         });
+        sheet.setAttribute("aria-label", "The lines p and z are parallel. The line t meets p in s and z in m. The line k goes through s, r and x, and x lies on z.");
         for (const [l, p] of [["k", [2.55, 2.75]], ["p", [-0.22, 2.7]], ["t", [2.75, -0.3]], ["z", [1.78, 2.7]]]) text(sheet, to(p), "mirror__name", l);
       } else text(sheet, [110, -104], "sheet__ask", "?");
       says.textContent = shown && !open && !wrong ? "This is the paper, up to its place and its size. Only r is not fixed by these numbers: it could stand elsewhere on k. The large table knows more, for example x = rsr, so r is in the middle between s and x." : shown && open ? `Decide for all letters first. ${open === 1 ? "One is" : `${open} are`} still open.` : shown ? "Something does not fit yet. Which products can two half turns have, and which two reflections?" : "Press a letter at the left: once for a point, twice for a line.";
@@ -70,7 +72,7 @@ export const pieces = {
   },
 
   detour(box) {
-    const svg = picture(box, "0 0 760 440", "A flag, two lines a and b, and the way back, over and forward"), says = line();
+    const svg = picture(box, "0 0 760 440", "Two lines a and b, and a flag. Each step adds the next place of the flag"), says = line();
     const Z = [300, 300], u = [Math.cos((50 * Math.PI) / 180), -Math.sin((50 * Math.PI) / 180)], shift = ([x, y]) => [[1, 0], [0, 1], [x, y]];
     const about = (deg) => X.after(shift(Z), X.after(X.turn(deg), shift([-Z[0], -Z[1]]))), a = X.mirror(Z, [1, 0]);
     const flag = [[215, 28], [215, 104], [262, 86], [215, 68]].map(([t, n]) => [Z[0] + t * u[0] + n * u[1], Z[1] + t * u[1] - n * u[0]]);
@@ -94,7 +96,7 @@ export const pieces = {
   },
 
   bisectors(box) {
-    const svg = picture(box, "0 0 720 440", "A triangle and the three lines in the middle between two corners"), under = S("g", {}, svg), says = line();
+    const svg = picture(box, "0 0 720 440", "A triangle with the folds u of P and Q and v of Q and R. The fold w of P and R can be added"), under = S("g", {}, svg), says = line();
     const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [];
     let third = false, way = false;
     const draw = () => {
@@ -179,7 +181,7 @@ export const pieces = {
   },
 
   caught(box) {
-    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint, and below it the half that was chosen, enlarged"), says = line();
+    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint. After a right choice the chosen half stands below it, enlarged"), says = line();
     let list = [[3, 4]], no = false;
     const put = (x) => num(x, 6).replace(/\.?0+$/, ""), draw = () => {
       svg.replaceChildren();
@@ -286,7 +288,7 @@ export const pieces = {
   },
 
   star(box) {
-    const svg = picture(box, "0 0 760 390", "A regular polygon on the left, and on the right the images of its corners, joined in the same order"), says = line();
+    const svg = picture(box, "0 0 760 390", "The corners of a regular polygon on the left, and on the right their images. The sides that are drawn so far join them in the same order"), says = line();
     let n = 5, k = 2, seen = 5;
     const names = { 5: "pentagon", 7: "polygon with seven corners", 9: "polygon with nine corners" };
     const draw = () => {

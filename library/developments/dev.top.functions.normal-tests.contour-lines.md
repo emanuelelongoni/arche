@@ -38,7 +38,7 @@ The distance from $A$ is continuous, since [it changes by at most $d(x, y)$][^li
 :::pause
 Let $A$ be the horizontal axis in the plane, and $B$ the curve $y = \frac1x$ for $x > 0$. The two come as near to each other as one likes. Is the formula still good?
 +++
-Yes. No *point* has the distance $0$ from both sets. Far to the right the mountain becomes steeper and steeper, since the height climbs from $0$ to $1$ on a shorter and shorter way. But it is continuous at each point.
+Yes. The set $B$ is closed in the plane, for it consists of the points with $xy = 1$ and $x \ge 0$, and both conditions give closed sets. It has no point on the axis. So no *point* has the distance $0$ from both sets. Far to the right the mountain becomes steeper and steeper, since the height climbs from $0$ to $1$ on a shorter and shorter way. But it is continuous at each point.
 :::
 
 Now take the distance away. There are only open sets. What is left of the formula?
@@ -58,7 +58,7 @@ And the height of a point $x$ can be read off from these sets. It is the greates
 "If the open sets $U(r)$ are nested, the height is continuous."
 :::
 
-What went wrong? The lines lie on top of each other, or, said with open sets, there are $r < s$ and a point $x$ that touches $U(r)$ without belonging to $U(s)$. Then the height always jumps at $x$. For $x$ has at least the height $s$, and in every open set around it there are points of $U(r)$, whose heights are at most $r$. So we must ask for more: *no two lines touch.* The set $U(r)$ together with all the points that touch it, its closure $\overline{U(r)}$, must lie in the open set $U(s)$ for all $r < s$. Such a family of open sets is called a *scale*.
+What went wrong? The lines lie on top of each other, or, said with open sets, there are $r < s$ and a point $x$ that touches $U(r)$ without belonging to $U(s)$. Then the height is not continuous at $x$. For $x$ has at least the height $s$, and in every open set around it there are points of $U(r)$, whose heights are at most $r$. So we must ask for more: *no two lines touch.* The set $U(r)$ together with all the points that touch it, its closure $\overline{U(r)}$, must lie in the open set $U(s)$ for all $r < s$. Such a family of open sets is called a *scale*.
 
 :::pause
 In the tool, let each new line lie very near to the left end of its gap, but not at the end. Is there a cliff?
@@ -113,7 +113,7 @@ The equivalence of 1 and 3 is a small wonder. *The first speaks of two open sets
 :::pause no
 Must the function be different from $0$ outside of $A$?
 +++
-No. The theorem says nothing about the other points. All of $U(0)$ gets the height $0$, and this set is open and contains $A$. When one can have $f = 0$ *only* on $A$ is the first problem below.
+No. On $B$ the value must be $1$, but elsewhere outside of $A$ there can be more zeros. All of $U(0)$ gets the height $0$, and this set is open and contains $A$. For example, let $A = \lbrace 0 \rbrace$ and $B = \lbrace 1 \rbrace$ on the line. Every open set around $0$ contains other points too, and at those in $U(0)$ our function is $0$. When one can have $f = 0$ *only* on $A$ is the first problem below.
 :::
 
 ## Where there is room, and where there is none

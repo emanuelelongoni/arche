@@ -96,7 +96,7 @@ $f = (x - a)g$. Differentiate.
 $f' = g + (x - a)g'$. So $f'(a) = g(a)$. This is $0$ exactly if $x - a$ divides $g$, that is, if $(x-a)^2$ divides $f$.
 :::
 
-So a multiple root is a common root of $f$ and $f'$. And one need not know the root to find out whether there is one, in any larger field: [divide $f$ and $f'$ by one another as with whole numbers](R:dev.ring.multiple.remove.nobody-looked) until the greatest common divisor is found, and see whether it is constant.
+So a multiple root is a common root of $f$ and $f'$. And one need not know the root to find out whether there is one in *some* larger field: [divide $f$ and $f'$ by one another as with whole numbers](R:dev.ring.multiple.remove.nobody-looked) until the greatest common divisor is found. There is one exactly if this divisor is not constant. (It need not lie in the larger field that one has in mind: $(x^2+1)^2$ has multiple roots, but no real ones.)
 
 How often does it happen? Take all polynomials $x^3 + bx + c$ modulo a prime. There are $p^2$ of them, and they fit on a board.
 
@@ -312,7 +312,7 @@ Two examples, with $p$ ones equal to $0$ and $D$ the usual derivative of $\mathb
 
 The case in which one can choose freely is the most interesting. Let everything in $M$ stand still, $D = 0$ on $M$. Can $a$ move nevertheless?
 
-If $f' \ne 0$, then $Da = 0$. The number $a$ is held fast by its equation. If the degree of $f$ is larger than $1$, it has other places, the other roots of $f$, and to them one can *jump*. But it cannot move a little.
+If $f' \ne 0$, then $Da = 0$. The number $a$ is held fast by its equation. If the degree of $f$ is larger than $1$, there are other places, the other roots of $f$ in an [algebraically closed field](A:fld.galois.closure) around $M(a)$. To each of them one can *jump*: there is a map of $M(a)$ into that field that keeps sums, products and the elements of $M$ and sends $a$ there. The new place need not lie in $M(a)$. But $a$ cannot move a little.
 
 If $f' = 0$, then $Da$ can be anything. What does that mean? Take a new sign $\varepsilon$ with $\varepsilon^2 = 0$, though $\varepsilon$ is not $0$: a step so small that its square no longer counts. A derivation is a way to move all numbers by such a step without disturbing sums and products. For if each $u$ goes to $u + Du\,\varepsilon$, then
 $$(u + Du\,\varepsilon)(v + Dv\,\varepsilon) = uv + (u\,Dv + v\,Du)\,\varepsilon ,$$
@@ -331,7 +331,7 @@ Begin with a root $c$ of $x^m - s$, where $s^{p^d} = t$.
 Let $s$ be the element of a larger field with $s^{p^d} = t$. Then $x^n - t = (x^m)^{p^d} - s^{p^d} = (x^m - s)^{p^d}$. The polynomial $x^m - s$ has the derivative $mx^{m-1}$. As $m \ne 0$ and $s \ne 0$, the two have no common root. So $x^m - s$ has $m$ different roots.
 :::
 
-[Every finite extension consists of two floors](R:dev.fld.layers.two-layers.the-hidden-half): below one that is seen completely by jumping, and above it one where there is no other place to go. If the upper floor is more than nothing, [something at its top can glide](R:dev.fld.layers.no-derivations.a-step-without-length). If it is missing, nothing can.
+[Every finite extension consists of two floors](R:dev.fld.layers.two-layers.the-hidden-half): below one that is seen completely by jumping, and above it one without a choice: as soon as one has said where the lower floor goes, there is exactly one place for each number of the upper one. If the upper floor is more than nothing, [something at its top can glide](R:dev.fld.layers.no-derivations.a-step-without-length). If it is missing, nothing can.
 
 :::answer 2
 **What does it mean that a derivative is zero?** There were functions, roots and now numbers that can or cannot move. Say it in one sentence that fits all three.
@@ -340,7 +340,7 @@ Let $s$ be the element of a larger field with $s^{p^d} = t$. Then $x^n - t = (x^
 # An equation for growth
 @ Which functions are their own derivative?
 
-$y' = y$ describes what grows just as fast as it is large. Over the real numbers it has the solutions $ce^x$. None of them except $0$ is a fraction of polynomials, but that needs a thought. Modulo $p$ one sees it at once.
+$y' = y$ describes what grows just as fast as it is large. Over the real numbers it has the solutions $ce^x$. None of them except $0$ is a fraction of polynomials. For let $y = \frac uv \ne 0$ with real polynomials $u$ and $v$. Then $y' = y$ says $u'v - uv' = uv$. But the right side has the degree $\deg u + \deg v$, and the left side is $0$ or has a smaller one. Modulo $p$ there is a shorter way.
 
 :::try growth
 Show that $y' = y$ has no solution other than $0$ in $K(x)$, if $p$ ones are $0$ in $K$.
@@ -541,7 +541,7 @@ Let $u \ne v$ be in $K$, and let $K(b + uc) = K(b + vc)$. This field contains th
 
 For a finite extension $L$ of $K$ in which something can glide while $K$ stands still, [the number of elements that one needs is the number of independent directions](R:dev.fld.layers.generators.one-number-for-two) in which it can do so.
 
-*Nearly everywhere is not everywhere.* On the real line there is a continuous function that has the slope $0$ at nearly every point and still climbs from $0$ to $1$: [the staircase of Cantor](A:ana.lebesgue.false-staircase.witness). It climbs in the few places where nobody looks. So also on the real line one must not be content with nearly every point.
+*Nearly everywhere is not everywhere.* On the real line there is a continuous function that has the slope $0$ at every point outside a set of length $0$ and still climbs from $0$ to $1$: [the staircase of Cantor](A:ana.lebesgue.false-staircase.witness). It climbs in the few places where nobody looks. This set has infinitely many points. With finitely many exceptions it could not happen: a continuous function that has the slope $0$ everywhere else is constant between them, and so everywhere. So also on the real line one must say what "nearly" means.
 
 ## Your own choice
 
@@ -554,7 +554,7 @@ Let $f$ have at least the degree of $g$, $n = \deg f$. At how many points does $
 +++ Another hint
 Points at which $f$ takes the value $0$ or $1$ more than once are roots of $f'$.
 +++ Ours
-Let $n = \deg f \ge \deg g$. The roots of $f$ and those of $f - 1$, counted with multiplicity, are $2n$ together. A root with the multiplicity $e$ is a root of $f'$ with the multiplicity $e - 1$, since $f' = (f-1)'$. As $f' \ne 0$ has the degree $n - 1$, the $e - 1$ add up to at most $n - 1$. So there are at least $2n - (n-1) = n + 1$ *different* points. At all of them $f - g$ vanishes. But its degree is at most $n$. So $f - g = 0$.
+Let $n = \deg f \ge \deg g$. The roots of $f$ and those of $f - 1$, counted with multiplicity, are $2n$ together. Let $r$ be a root with the multiplicity $e$ of one of them, say $F = (x-r)^eu$ with $u(r) \ne 0$. Both have the derivative $f'$. So $f' = (x-r)^{e-1}\bigl(eu + (x-r)u'\bigr)$, and the bracket has the value $e\,u(r) \ne 0$ at $r$. So $(x-r)$ occurs exactly $e - 1$ times in $f'$, and not at all if $e = 1$. As $f' \ne 0$ has the degree $n - 1$, the $e - 1$ add up to at most $n - 1$. So there are at least $2n - (n-1) = n + 1$ *different* points. At all of them $f - g$ vanishes. But its degree is at most $n$. So $f - g = 0$.
 
 Modulo $p$ it is false: $x$ and $x^p$ both vanish only at $0$, and both take the value $1$ only at $1$, for $x^p - 1 = (x-1)^p$. The derivative of $x^p$ is $0$, and this is where the proof breaks.
 :::
@@ -564,7 +564,7 @@ Modulo $p$ it is false: $x$ and $x^p$ both vanish only at $0$, and both take the
 +++ A hint
 How often is each root of $f$ in $f'$? What is the degree of the quotient?
 +++ Ours
-Let $f = f' \cdot k$. The degree of $k$ is $1$. A root of $f$ with the multiplicity $e$ has the multiplicity $e - 1$ in $f'$, so $1$ in $k$. So $f$ has only one root, and $f = c(x - r)^n$. All these are divisible by their derivative.
+Let $f = f' \cdot k$. The degree of $k$ is $1$. If $x - r$ occurs $e \ge 1$ times in $f$, it occurs exactly $e - 1$ times in $f'$, as we have calculated for the two polynomials with the same marks. So it occurs once in $k$. So $f$ has only one root, and $f = c(x - r)^n$. All these are divisible by their derivative.
 
 Modulo $p$ we can take $x^p - x$. Its derivative is $-1$, and this divides everything. It has the $p$ different roots $0, 1, \dots, p-1$.
 :::
@@ -596,7 +596,7 @@ has the value $r_i^k$ at each $r_i$, and its degree is at most $n - 1$. The same
 Take a system $Y' = AY$ for $n$ unknown functions, where the entries of the square matrix $A$ are fractions in $x$ with rational coefficients. A *full set* of solutions consists of $n$ solutions whose determinant is not $0$. Suppose that modulo nearly all primes there is a full set among the fractions. Is there then a full set of algebraic solutions? One solution other than $0$ would not be enough: $u' = 0$, $v' = v$ has the solution $(1, 0)$ modulo each prime, but no full set of algebraic solutions. Nicholas Katz proved it in 1972 for the equations that come from geometry, and it has been proved for many other families since. On 29 December 2026 [a proof of all cases was announced](https://en.wikipedia.org/wiki/Grothendieck%E2%80%93Katz_p-curvature_conjecture), with a version for the computer.
 
 :::answer 3
-**What does it mean that a derivative is zero?** Say what it means for a function, for a root, for a number that is adjoined to a field, and what they have in common.
+**What does it mean that a derivative is zero?** Say what it means for a function, for a root, for a number that is adjoined to a field as a root of a polynomial, and what they have in common.
 :::
 
 :::ours
@@ -606,7 +606,7 @@ For a function on an interval of the real line it is the same, and so it is for 
 
 At a root it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
 
-For a number $a$ that is adjoined to a field $M$, the derivative of its *minimal polynomial over $M$* decides how $a$ can move in $M(a)$. If it is not $0$, the equation holds $a$ fast: its slope is determined by the slopes in $M$, and if $M$ stands still, $a$ can only jump to another root, if there is one. If it is $0$, there are fewer places than the degree promises. Then either the slopes in $M$ allow no slope for $a$ at all, or $a$ can have any slope. If $M$ stands still, the second is true, and $a$ can glide freely.
+Let a number $a$ be adjoined to a field $M$, and let $f$ be its *minimal polynomial over $M$*. The slopes $w$ in $M(a)$ that $a$ can have are the solutions of $f'(a)\,w = -f^D(a)$, where $D$ tells the slopes in $M$. If $f'$ is not $0$, the equation holds $a$ fast: there is exactly one slope, and if $M$ stands still, it is $0$. Then $a$ can only jump to another root, if there is one, and this may lie outside $M(a)$. If $f'$ is $0$, there are fewer places than the degree promises. Then the slopes in $M$ decide: if $f^D$ is not $0$, $a$ can have no slope at all, and if it is $0$, $a$ can have any. If $M$ stands still, the second is true, and $a$ can glide freely.
 
 And to see what the derivative does not see, one looks at the higher powers of the step. A polynomial that stands still for all these eyes is constant.
 :::

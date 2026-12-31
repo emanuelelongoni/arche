@@ -1,9 +1,10 @@
-/* Real polynomials X^4 + p X^2 + q X + r with whole p, q, r: their real factors of degree 2, and their roots. */
+/* Polynomials X^4 + p X^2 + q X + r with integers p, q, r from -12 to 12: their real factors of degree 2, and their roots.
+   This is made for the ranges of the controls, not for all integers: with large coefficients rounding would spoil the cases. All results are rounded numbers. */
 export type C = [number, number];
 
-/** The different real roots of z^3 + a z^2 + b z + c, for whole a, b, c. */
+/** The different real roots of z^3 + a z^2 + b z + c, approximately, for the cubics that belong to the quartics above, and for a = 0 with integers b, c from -13 to 13. */
 export function cubic(a: number, b: number, c: number): number[] {
-  // D is 27 times the discriminant, a whole number, so the cases can be told apart exactly.
+  // D is 27 times the discriminant. In these ranges it is calculated with integers below 2^53, so it is exact and the cases can be told apart.
   const P = a * a - 3 * b;
   const R = 2 * a ** 3 - 9 * a * b + 27 * c;
   const D = 4 * P ** 3 - R * R;
@@ -18,7 +19,7 @@ export function cubic(a: number, b: number, c: number): number[] {
   return [0, 1, 2].map((k) => (-a + 2 * Math.sqrt(P) * Math.cos(w + (2 * Math.PI * k) / 3)) / 3);
 }
 
-/** All ways to write the polynomial as (X^2 - yX + u)(X^2 + yX + v) with real y >= 0. */
+/** All ways to write the polynomial as (X^2 - yX + u)(X^2 + yX + v) with real y >= 0, up to the order, with approximate y, u, v. */
 export function factors(p: number, q: number, r: number): { y: number; u: number; v: number }[] {
   const out: { y: number; u: number; v: number }[] = [];
   for (const z of cubic(2 * p, p * p - 4 * r, -q * q))

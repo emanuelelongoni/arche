@@ -10,11 +10,11 @@ const [S, BASE, STEP, LEFT, SHOWN] = [150, 252, 98, 92, 6];
 const Y = (t: number) => BASE - S * t;
 const small = (v: number) => (v >= 0.001 ? dec(v, 4) : v.toExponential(1).replace("e-", " · 10⁻").replace(/⁻(\d+)$/, (_, d: string) => `⁻${[...d].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")}`));
 
-/** Beside the whole number at (x, y) the places and moments with a temperature above 1/2: |t − √2/n| < |u|(1 − 4|u|). */
+/** Along the string one unit is STEP, and upwards it is S. Beside the whole number at (x, y) the places and moments with a temperature above 1/2: |t − √2/n| < |u|(1 − 4|u|). */
 const warm = (x: number, y: number) =>
   [-1, 1]
     .map((side) => {
-      const edge = Array.from({ length: 21 }, (_, i) => (i / 20) * 0.25).map((u) => [x + side * S * u, S * u * (1 - 4 * u)]);
+      const edge = Array.from({ length: 21 }, (_, i) => (i / 20) * 0.25).map((u) => [x + side * STEP * u, S * u * (1 - 4 * u)]);
       return `M${edge.map(([a, b]) => `${a.toFixed(1)} ${(y - b).toFixed(1)}`).join("L")}L${edge.reverse().map(([a, b]) => `${a.toFixed(1)} ${(y + b).toFixed(1)}`).join("L")}Z`;
     })
     .join("");
@@ -48,14 +48,14 @@ export default function Nail() {
         <text x={18} y={20}>t</text>
         {Array.from({ length: SHOWN }, (_, i) => first + i).map((n, i) => {
           const [x, y] = [LEFT + STEP * i, Y(Math.SQRT2 / n)];
-          const w = Math.max(1.5, S * width(n));
+          const w = Math.max(1.5, STEP * width(n));
           return (
             <g key={n}>
               <rect className="wash" x={x - w} y={Y(r)} width={2 * w} height={S * r + Math.min(S * r, 18)} />
               <path className="thin" d={`M${x} ${BASE + 18}V12`} />
               <path className="wash wash--other deep" d={warm(x, y)} />
               <circle className="hole" cx={x} cy={y} r="4" />
-              {asked && n === a.n && <circle className="pt pt--other" cx={x + S * a.u} cy={Y(a.t)} r="5" />}
+              {asked && n === a.n && <circle className="pt pt--other" cx={x + STEP * a.u} cy={Y(a.t)} r="5" />}
               <text x={x} y={BASE + 42}>{n}</text>
             </g>
           );
@@ -71,10 +71,10 @@ export default function Nail() {
         {asked ? (
           <>
             <p className="big">
-              Near the number {a.n}, at the place {a.n} + {small(a.u)} and at the moment {a.t.toFixed(a.digits)}, the temperature is about {dec(a.value)}.
+              Near the number {a.n}, at the place {a.n} + <i>u</i> and at the moment {a.t.toFixed(a.digits)}, the temperature is about {dec(a.value)}. Here <i>u</i> is half of your width, about {small(a.u)}.
             </p>
             <p>
-              The place lies within your width {small(width(a.n))}, and the moment is a fraction less than {dec(r)}. The missing moment is √2/{a.n}, about {(Math.SQRT2 / a.n).toFixed(a.digits + 2)}.
+              The place lies within your width, which is about {small(width(a.n))}, and the moment is a fraction less than {dec(r)}. The missing moment is √2/{a.n}, about {(Math.SQRT2 / a.n).toFixed(a.digits + 2)}.
             </p>
           </>
         ) : (

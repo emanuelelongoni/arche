@@ -54,7 +54,7 @@ export default function Arcs() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.2em" } as React.CSSProperties}>
         <p className="big">Largest distance found from the beginning of a piece: {dec(far)}</p>
-        <p>{far + 91 / (400 * n) < 1 ? "No piece reaches the point opposite to its beginning. So each piece can be deformed into its arc." : "Some piece may move farther than 1 from its beginning. Cut the loop into more pieces, to be sure that none reaches the opposite point."}</p>
+        <p>{far + 91 / (400 * n) < 1 ? "No piece reaches the point opposite to its beginning. So each piece can be deformed into its arc." : "Some piece moves farther than 1 from its beginning. The distance stays below 2, so here too each piece misses the opposite point. With more pieces one gets the bound 1 that the proof uses."}</p>
       </div>
     </>
   );

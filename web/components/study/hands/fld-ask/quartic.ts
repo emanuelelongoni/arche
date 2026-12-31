@@ -1,6 +1,7 @@
 /** What the theorems on the group of an equation give for x⁴ + px² + qx + r with whole coefficients. */
 import { cubic, wholeRoots } from "../fld-draw/draw.ts";
 import { type C, roots as solve } from "../fld-adjoin/quartic-roots.ts";
+import { bunches } from "../fld-between/between.ts";
 import { GROUPS, PERMUTATIONS, pairing } from "./ask.ts";
 
 export type Own = { p: number; q: number; r: number };
@@ -54,6 +55,49 @@ export const size = (g: number) => PERMUTATIONS.filter(GROUPS[g].has).length;
 
 const near = (a: C, b: C) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const roots = ({ p, q, r }: Own): C[] => solve(p, q, r);
+
+const words = (list: number[]) => list.map((k) => k + 1).join(", ").replace(/, (\d+)$/, " and $1");
+
+/** Which roots are equal, in words. The roots are found by approximation, so whether two are equal at all is asked of the discriminant. */
+export function equal(f: Own, at: C[]): string[] {
+  if (discriminant(f)) return [];
+  const left = [0, 1, 2, 3], out: string[] = [];
+  while (left.length) {
+    const [k] = left, all = left.filter((i) => near(at[i], at[k]) < 1e-3);
+    for (const i of all) left.splice(left.indexOf(i), 1);
+    if (all.length > 1) out.push(`The roots ${words(all)} are equal.`);
+  }
+  return out;
+}
+
+const label = (b: number[][], axis: number, points: number[][]) => {
+  const list = [...b].sort((u, v) => Math.round(u[0] - v[0]) || points.indexOf(u) - points.indexOf(v));
+  const ys = b.map((p) => p[1]), below = ys.reduce((s, y) => s + y, 0) / b.length > axis + 0.5;
+  return { b, text: list.map((p) => points.indexOf(p) + 1).join(", "), x: b.reduce((s, p) => s + p[0], 0) / b.length, y: below ? Math.max(...ys) + 21 : Math.min(...ys) - 11 };
+};
+/** Half of the width of a label, a little more than it takes in the browser. */
+export const half = (text: string) => 11 * text.split(", ").length - 5;
+
+/** The numbers of the roots beside their points in the picture, from left to right. Points that touch get one place with all their numbers, and so do labels that would touch. */
+export function numbers(points: number[][], axis: number) {
+  let all = bunches(points, 14).map((b) => label(b, axis, points));
+  for (;;) {
+    const a = all.find((a) => all.some((b) => a !== b && Math.abs(a.y - b.y) < 17 && Math.abs(a.x - b.x) < half(a.text) + half(b.text)));
+    if (!a) return all.map(({ text, x, y }) => ({ text, x, y }));
+    const c = all.find((b) => a !== b && Math.abs(a.y - b.y) < 17 && Math.abs(a.x - b.x) < half(a.text) + half(b.text))!;
+    all = [...all.filter((b) => b !== a && b !== c), label([...a.b, ...c.b], axis, points)];
+  }
+}
+
+const three = (x: number) => Math.abs(x).toFixed(3);
+/** A root with three decimals, such as 0.577 + 0.021i. */
+export const decimals = ([x, y]: C) => {
+  const re = `${x <= -0.0005 ? "−" : ""}${three(x)}`;
+  return Math.abs(y) < 0.0005 ? re : `${re} ${y < 0 ? "−" : "+"} ${three(y)}i`;
+};
+/** The roots whose numbers stand together at one place of the picture, each with its value. */
+export const together = (labels: { text: string }[], at: C[]) =>
+  labels.filter(({ text }) => text.includes(",")).flatMap(({ text }) => text.split(", ").map((n) => ({ n: +n, value: decimals(at[+n - 1]) })));
 
 /** The permutations s of the four roots in the group: the symmetry carries the root i to the root s[i]. */
 export function symmetries(f: Own, at: C[]) {

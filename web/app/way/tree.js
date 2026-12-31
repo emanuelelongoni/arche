@@ -1,4 +1,5 @@
 import { Way } from "./way.js";
+import { climb } from "./climb.js";
 
 // The landscape previews, the planner and the reader's account use the same
 // stages, layout, colours and progress. Only the space for the drawing differs.
@@ -30,13 +31,11 @@ export function treeTools({ R, topics, S, has }) {
     s.fruit && !s.read.length ? "" : s.read.every(has) ? "has" : s.read.includes(nx) ? "now" : s.read.some(has) ? "part" : "";
 
   // ── The picture ────────────────────────────────────────────────────────
-  function tree(o, { small, chosen, room, compact = false } = {}) {
-    const wide = Math.max(...levels(o)),
-      W = compact ? 130 : Math.max(118, Math.min(172, room ? room / Math.max(wide, 3) - 18 : 160)),
-      H = compact ? 70 : 66;
-    const L = Way.layout(o.needs, small ? { w: 16, h: 16, gap: 20, row: 38 } : { w: W, h: H, gap: compact ? 12 : 16, row: compact ? 104 : 116 });
+  function tree(o, { small, chosen, room = 390, compact = false } = {}) {
     const nx = next(o),
-      done = o.stages.map((s) => state(s, nx) === "has");
+      kinds = o.stages.map((s) => state(s, nx));
+    if (!small) return mountain(o, { nx, kinds, chosen, room, compact });
+    const L = Way.layout(o.needs, { w: 16, h: 16, gap: 20, row: 38 });
     const held = o.stages.map((_, k) => {
       let c = 0;
       const seen = new Set();
@@ -47,42 +46,45 @@ export function treeTools({ R, topics, S, has }) {
     const line = L.lines
       .map(
         (e) =>
-          `<path data-e="${e.from}-${e.to}" class="${done[e.from] ? "has" : ""}" style="stroke-width:${(small ? 1.4 : 1.6) + Math.sqrt(held[e.from]) * (small ? 0.35 : 0.6)}" d="${Way.curve(e.pts, small ? 0 : H)}"/>`,
+          `<path data-e="${e.from}-${e.to}" class="${kinds[e.from] === "has" ? "has" : ""}" style="stroke-width:${1.4 + Math.sqrt(held[e.from]) * 0.35}" d="${Way.curve(e.pts)}"/>`,
       )
       .join("");
-    if (small) {
-      const p = 14;
-      const buds = o.stages.map((s, k) => {
-        const bud = s.fruit
-          ? '<circle class="fruit" r="8"/>'
-          : `<path class="leaf ${state(s, nx)}" transform="scale(1.15)" d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/>`;
-        const title = nodeTitle(name(s));
-        const control = compact ? `role="button" tabindex="-1" data-k="${k}" aria-label="${title}"` : "";
-        return `<g transform="translate(${L.at[k]})" data-node-title="${title}" ${control}><circle r="15" fill="transparent"/>${bud}</g>`;
-      });
-      return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="${compact ? "group" : "img"}" aria-label="${o.stages.length} stages"><g class="lines">${line}</g>${buds.join("")}</svg>`;
-    }
-    const fit = compact ? 0.9 : room && room > 300 ? Math.max(0.88, Math.min(1, room / (L.width + 8))) : 1;
-    const nodes = o.stages.map((s, k) => {
-      const kind = state(s, nx);
-      const colour = s.fruit && s.for ? `background:${css(ink(s.for[0]))};border-color:${css(ink(s.for[0]))};color:#fff;` : "";
-      const [x, y] = L.at[k];
-      const marks = s.kind ? `<small>${s.kind}</small>` : s.fruit ? "" : s.for ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : leaves(s.read, nx);
-      return `<button type="button" class="stage ${kind} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${nodeTitle(name(s))}"
-        ${kind === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
-        style="${colour}left:${x - W / 2}px;top:${y - H / 2}px;width:${W}px;min-height:${H}px"><b>${name(s)}</b>${marks}</button>`;
+    const p = 14;
+    const buds = o.stages.map((s, k) => {
+      const bud = s.fruit
+        ? '<circle class="fruit" r="8"/>'
+        : `<path class="leaf ${kinds[k]}" transform="scale(1.15)" d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/>`;
+      const title = nodeTitle(name(s));
+      const control = compact ? `role="button" tabindex="-1" data-k="${k}" aria-label="${title}"` : "";
+      return `<g transform="translate(${L.at[k]})" data-node-title="${title}" ${control}><circle r="15" fill="transparent"/>${bud}</g>`;
     });
-    return `<div class="tree" style="zoom:${fit.toFixed(3)};width:${L.width}px;height:${L.height}px"><svg class="lines" width="${L.width}" height="${L.height}" aria-hidden="true">${line}</svg>${nodes.join("")}</div>`;
+    return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="${compact ? "group" : "img"}" aria-label="${o.stages.length} stages"><g class="lines">${line}</g>${buds.join("")}</svg>`;
   }
-  const levels = (o) => {
-    const lv = [],
-      c = {};
-    o.needs.forEach((l, k) => {
-      lv[k] = l.length ? 1 + Math.max(...l.map((j) => lv[j])) : 0;
-      c[lv[k]] = (c[lv[k]] ?? 0) + 1;
+  /** The stages as chapters on a mountain. Each is a button over its tree and its name. */
+  function mountain(o, { nx, kinds, chosen, room, compact }) {
+    const colour = (s) => (s.for ? css(ink(s.for[0])) : "#1b3a2b");
+    const titles = o.stages.map((s) => nodeTitle(name(s)));
+    const M = climb(
+      o.stages.map((s, k) => ({
+        leaves: s.read.map((i) => (has(i) ? "has" : i === nx ? "now" : "")),
+        done: kinds[k] === "has",
+        now: kinds[k] === "now",
+        size: titles[k].length,
+        goal: s.fruit ? colour(s) : null,
+      })),
+      o.needs,
+      { width: Math.max(280, Math.round(room)), compact, summit: !o.stages.some((s) => s.fruit) },
+    );
+    const nodes = o.stages.map((s, k) => {
+      const [x, y] = M.at[k];
+      const marks = s.for && !s.fruit ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : "";
+      const said = s.read.length ? `<span class="sr">, ${s.read.filter(has).length} of ${s.read.length} read</span>` : "";
+      return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? "goal" : ""}" data-k="${k}" data-node-title="${titles[k]}"
+        ${kinds[k] === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
+        style="left:${(x - M.cell / 2).toFixed(1)}px;top:${(y - M.over).toFixed(1)}px;width:${M.cell.toFixed(1)}px;padding-top:${M.over + 5}px${s.fruit && s.for ? `;color:${colour(s)}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${said}${marks}</button>`;
     });
-    return Object.values(c);
-  };
+    return `<div class="tree" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
+  }
   const name = (s) => s.h + (s.part ? `, part ${s.part}` : "");
 
   /** All goals in one tree: each stage once, with the colours of the goals that it serves. */

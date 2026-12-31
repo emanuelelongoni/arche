@@ -17,7 +17,9 @@ export function makeJourney(D, placement) {
   R.forEach((r) => (r.m = minutes.get(r.id) ?? r.m));
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const S = { have: {}, goals: [], rest: [], one: false, inks: {} };
-  let saved;
+  let saved,
+    unknown = [],
+    asleep = [];
   // Reference texts use the very same steps, progress marks and navigation.
   // Materialise only the entries on requested paths. The index supplies a
   // reading where one exists, otherwise the individual prerequisites.
@@ -88,6 +90,9 @@ export function makeJourney(D, placement) {
     const valid = (id) => typeof id === "string" && /^[a-z0-9._:/#-]+$/i.test(id) && goal(local(id));
     const goals = [s.goal, ...(s.also ?? [])].filter(valid);
     S.goals = [...new Set(goals.map(local))];
+    // A goal that this build does not know may be back in the next one. It is kept beside the others, unseen.
+    unknown = [...new Set([s.goal, ...(s.also ?? [])].filter((id) => typeof id === "string" && !valid(id)))];
+    asleep = (s.rest ?? []).filter((id) => unknown.includes(id));
     const resting = new Set((s.rest ?? []).filter(valid).map(local));
     S.rest = S.goals.length > 1 ? S.goals.filter((x) => resting.has(x)) : [];
     S.one = s.turns === "one";
@@ -106,8 +111,8 @@ export function makeJourney(D, placement) {
       const [first, ...also] = S.goals.map(permanent);
       s.goal = first ?? null;
       s.journey = s.goal;
-      s.also = also;
-      s.rest = S.rest.map(permanent);
+      s.also = [...also, ...unknown];
+      s.rest = [...S.rest.map(permanent), ...asleep];
       s.turns = S.one ? "one" : null;
     });
   const has = (i) => !!S.have[R[i].id];

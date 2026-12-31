@@ -145,7 +145,32 @@ export function plant(D) {
   return { trees, where, list, lands: {} };
 }
 
-export class Grove {
+/** Lines around the coast, each further out: where the sea grows deep. */
+function shoals(L) {
+  const pad = 46,
+    gx = L.gx + 2 * pad,
+    gy = L.gy + 2 * pad,
+    d = new Float32Array(gx * gy).fill(1e3);
+  for (let r = 0; r < L.gy; r++) for (let c = 0; c < L.gx; c++) if (L.Z[r * L.gx + c] > 0.03) d[(r + pad) * gx + c + pad] = 0;
+  const pass = (from, to, by) => {
+    for (let i = from; i !== to; i += by)
+      for (const [n, w] of [[-by, 1], [-by * gx, 1], [-by * (gx + 1), 1.414], [-by * (gx - 1), 1.414]]) {
+        const v = d[i + n] + w;
+        if (v < d[i]) d[i] = v;
+      }
+  };
+  pass(gx + 1, gx * gy, 1);
+  pass(gx * gy - gx - 2, 0, -1);
+  let z = d.map((v) => -v);
+  for (let t = 0; t < 16; t++) {
+    const n = z.slice();
+    for (let i = gx + 1; i < gx * gy - gx - 1; i++) n[i] = (z[i] * 4 + (z[i - 1] + z[i + 1] + z[i - gx] + z[i + gx]) * 2 + z[i - gx - 1] + z[i - gx + 1] + z[i + gx - 1] + z[i + gx + 1]) / 16;
+    z = n;
+  }
+  return [-23, -15, -8.5, -3.6].map((v) => Land.rings(z, gx, gy, v).map((l) => l.map(([u, w]) => [L.x0 + (u - pad) * L.step, L.y0 + (w - pad) * L.step])));
+}
+
+export class Terrain {
   static style = {
     ground: [226, 236, 212],
     line: [168, 190, 146],
@@ -154,15 +179,25 @@ export class Grove {
     soft: "#50675a",
     bark: [92, 84, 58],
     halo: "#f6faef",
+    // From the shore over meadows and high pasture to bare rock and snow.
     land: [
-      [0, [226, 236, 208]],
-      [0.16, [208, 224, 180]],
-      [0.34, [190, 208, 156]],
-      [0.52, [212, 207, 160]],
-      [0.7, [218, 205, 178]],
-      [0.86, [231, 226, 214]],
-      [1.1, [252, 251, 247]],
+      [0, [244, 236, 204]],
+      [0.05, [224, 230, 178]],
+      [0.16, [190, 212, 142]],
+      [0.32, [158, 190, 116]],
+      [0.46, [178, 186, 112]],
+      [0.58, [214, 190, 128]],
+      [0.72, [221, 178, 140]],
+      [0.86, [232, 208, 190]],
+      [1.02, [253, 250, 244]],
     ],
+  };
+  /** The light of four hours. wash is laid over the finished picture like a glass, names and lamps are not under it. */
+  static hours = {
+    morning: { sky: [253, 243, 226], far: [226, 236, 224], sea: [150, 201, 200], shoal: [214, 235, 217], wash: [255, 246, 232], ink: [24, 46, 36], halo: "#fbf9ec", shade: 0.17, cloud: [255, 252, 245] },
+    day: { sky: [246, 250, 243], far: [214, 234, 226], sea: [134, 192, 189], shoal: [212, 236, 215], wash: null, ink: [16, 34, 26], halo: "#f8fbf0", shade: 0.17, cloud: [255, 255, 252] },
+    evening: { sky: [255, 226, 196], far: [250, 214, 196], sea: [186, 200, 226], shoal: [246, 232, 214], wash: [255, 218, 196], ink: [58, 30, 40], halo: "#fff1e0", shade: 0.24, cloud: [255, 232, 214] },
+    night: { sky: [20, 38, 58], far: [30, 58, 78], sea: [150, 190, 204], shoal: [190, 220, 222], wash: [92, 126, 160], ink: [250, 243, 218], halo: "rgb(14 34 48 / .78)", shade: 0.3, cloud: [92, 122, 152], lamps: true },
   };
   constructor(canvas, D, F, hooks) {
     Object.assign(this, {
@@ -170,17 +205,21 @@ export class Grove {
       D,
       F,
       hooks,
-      cx: canvas.getContext("2d"),
+      screen: canvas.getContext("2d"),
+      sheet: document.createElement("canvas"),
+      over2: document.createElement("canvas"),
+      hour: hooks.hour ?? "day",
       hands: new Map(),
       frame: 0,
       over: null,
       lit: null,
       rise: 1,
-      yaw: Grove.last?.yaw ?? 0,
-      path: Grove.last?.path ?? [],
-      deep: Grove.last?.path.length ?? 0,
+      yaw: Terrain.last?.yaw ?? 0,
+      path: Terrain.last?.path ?? [],
+      deep: Terrain.last?.path.length ?? 0,
       turn: 0,
     });
+    this.cx = this.sheet.getContext("2d");
     this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.gone = new AbortController();
     this.see = new ResizeObserver(() => this.size());
@@ -191,35 +230,45 @@ export class Grove {
         this.stir();
       }
     });
-    if (!Grove.last && !this.still) {
+    if (!Terrain.last && !this.still) {
       this.rise = 0;
       this.run("rise", 1, 1500);
     }
     this.listen(this.gone.signal);
+    this.eye = new IntersectionObserver(([e]) => {
+      this.seen = e.isIntersecting;
+      this.air();
+    });
+    this.eye.observe(canvas);
     this.size();
   }
   destroy() {
     this.gone.abort();
     this.see.disconnect();
+    this.eye.disconnect();
+    clearTimeout(this.breath);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.rest);
-    Grove.last = { yaw: this.yaw, path: this.path.slice(0, Math.round(this.deep)) };
+    Terrain.last = { yaw: this.yaw, path: this.path.slice(0, Math.round(this.deep)) };
   }
   /** The land for the shape of the window, wide or tall, and how large it is in it. */
   arrange() {
     const { w: W, h: H, F, D } = this,
       slim = W < 560,
-      wide = slim ? 0.62 : W / H < 1.45 ? 1.2 : 1.75;
+      inn = (this.inn = this.hooks.room?.(W, H) ?? { l: 0, r: 0, t: 0, b: 0 }),
+      wide = slim ? 0.62 : (W - inn.l - inn.r) / (H - inn.t - inn.b) < 1.45 ? 1.2 : 1.75;
     const L = (this.L = F.lands[wide] ??= Land.restore(D.lands[wide]));
     this.tilt = 0.6;
-    this.lift = slim ? 0.56 : 0.46;
+    this.lift = slim ? 0.6 : 0.52;
     if (!L.sheets) {
       L.sheets = [];
-      for (let i = 0; i < 15; i++) {
-        const z = 0.03 + i * 0.075,
+      const step = 0.052;
+      for (let i = 0; i < 21; i++) {
+        const z = 0.03 + i * step,
           r = L.rings(z);
-        if (r.length) L.sheets.push({ z, r });
+        if (r.length) L.sheets.push({ z, r, step });
       }
+      L.shoals = shoals(L);
     }
     F.list.forEach((x, i) => {
       x.at = L.at[i];
@@ -251,18 +300,21 @@ export class Grove {
       y1 = Math.max(y1, g[1]);
     });
     const low = slim ? 62 : 70,
-      u = Math.min((W - (slim ? 14 : 28)) / (x1 - x0), (H - low - 14) / (y1 - y0));
+      u = Math.min((W - inn.l - inn.r - (slim ? 18 : 40)) / (x1 - x0), (H - inn.t - inn.b - low - 14) / (y1 - y0));
     this.unit = u;
-    this.base = { x: ((x0 + x1) / 2) * u, y: ((y0 + y1) / 2) * u + (low - 14) / 2 };
+    this.base = { x: ((x0 + x1) / 2) * u - (inn.l - inn.r) / 2, y: ((y0 + y1) / 2) * u + (low - 14 - inn.t + inn.b) / 2 };
   }
   size() {
     const d = Math.min(2, devicePixelRatio || 1),
       c = this.canvas;
     this.w = c.clientWidth;
     this.h = c.clientHeight;
-    c.width = this.w * d;
-    c.height = this.h * d;
-    this.cx.setTransform(d, 0, 0, d, 0, 0);
+    for (const x of [c, this.sheet, this.over2]) {
+      x.width = this.w * d;
+      x.height = this.h * d;
+      x.getContext("2d").setTransform(d, 0, 0, d, 0, 0);
+    }
+    this.dense = d;
     cancelAnimationFrame(this.frame);
     if (this.w) this.arrange();
     this.draw();
@@ -457,8 +509,11 @@ export class Grove {
       if (t < 1) this.stir();
       else delete this.going[k];
     }
+    this.quick = !!(this.hands.size || Object.keys(this.going ?? {}).length);
+    clearTimeout(this.fine);
+    if (this.quick) this.fine = setTimeout(() => this.stir(), 160);
     const { cx, F, w: W, h: H } = this,
-      st = Grove.style;
+      st = Terrain.style;
     const v = this.view(),
       c = Math.cos(v.roll),
       s = Math.sin(v.roll);
@@ -471,6 +526,9 @@ export class Grove {
     this.k = v.k;
     this.spots = [];
     cx.clearRect(0, 0, W, H);
+    this.lamps = [];
+    this.flag = null;
+    this.water(1 - smooth(clampTo(this.deep - 1, 0, 1) * 1.5));
     const [t0, b0, w0] = this.path,
       d1 = clampTo(this.deep - 1, 0, 1);
     this.land(1 - smooth(d1 * 1.5));
@@ -488,16 +546,186 @@ export class Grove {
           (this.over && this.level === 1 && mine && this.over[1] !== j ? 0.4 : 1);
       if (o > 0.01) this.tree(F.trees[k], b, k, j, g, o, own, w0);
     }
+    this.light();
     // Measure the caption after the breadcrumb has its new contents.
     this.hooks.moved?.(this.path.slice(0, this.level));
+    this.cx = this.over2.getContext("2d");
+    this.cx.clearRect(0, 0, W, H);
     this.words();
+    this.cx = this.sheet.getContext("2d");
+    this.show2();
   }
-  /** The land, cut from paper: a sheet for every step of height. */
+  setHour(h) {
+    this.hour = h;
+    this.stir();
+  }
+  /** What moves over the country: clouds, their shadows, the pennant. The country itself is not drawn again for it. */
+  show2() {
+    const { screen: s, w: W, h: H } = this;
+    s.clearRect(0, 0, W, H);
+    s.drawImage(this.sheet, 0, 0, W, H);
+    this.clouds(s);
+    this.pennant(s);
+    s.drawImage(this.over2, 0, 0, W, H);
+  }
+  air() {
+    clearTimeout(this.breath);
+    if (this.still || !this.seen || document.hidden) return;
+    this.breath = setTimeout(() => {
+      if (!this.frame && this.deep < 1.2) requestAnimationFrame(() => this.gone.signal.aborted || this.show2());
+      this.air();
+    }, 50);
+  }
+  clouds(s) {
+    const h = Terrain.hours[this.hour],
+      o = (1 - smooth(this.deep * 1.4)) * smooth(this.rise * 2 - 1),
+      { w: W, h: H, unit: u, inn } = this;
+    if (o < 0.02) return;
+    const t = this.still ? 0 : performance.now() / 1000,
+      slim = W < 560;
+    for (const [x, y, k, v] of slim ? [[0.12, 0.05, 0.5, 5], [0.72, 0.6, 0.42, 4]] : [[0.02, 0.1, 0.62, 5], [0.45, 0.02, 0.5, 6.5], [0.8, 0.72, 0.72, 4], [0.3, 0.86, 0.5, 5.5]]) {
+      const w = u * 0.34 * k,
+        X = ((x * (W + 4 * w) + t * v) % (W + 4 * w)) - 2 * w,
+        Y = inn.t * 0.9 + y * (H - inn.t);
+      const shape = (dx, dy, f) => {
+        s.fillStyle = f;
+        s.beginPath();
+        s.roundRect(X + dx - w, Y + dy, w * 2, w * 0.26, w * 0.13);
+        s.roundRect(X + dx - w * 0.62, Y + dy - w * 0.2, w * 1.05, w * 0.4, w * 0.2);
+        s.roundRect(X + dx - w * 0.1, Y + dy - w * 0.34, w * 0.62, w * 0.5, w * 0.25);
+        s.roundRect(X + dx - w * 0.4, Y + dy + w * 0.13, w * 1.7, w * 0.22, w * 0.11);
+        s.fill();
+      };
+      shape(w * 0.55, w * 1.15, rgb([22, 60, 58], 0.075 * o));
+      shape(0, 0, rgb(h.cloud, 0.8 * o));
+    }
+  }
+  /** Where the reader is: a pennant on the tree of the next reading. */
+  pennant(s) {
+    const f = this.flag;
+    if (!f || this.deep > 0.6) return;
+    const o = 1 - smooth(this.deep * 2),
+      t = this.still ? 1 : performance.now() / 420,
+      L = clampTo(this.unit * 0.085, 24, 44),
+      [x, y] = f;
+    s.globalAlpha = o * smooth(this.rise * 3 - 2);
+    s.strokeStyle = "#fffdf4";
+    s.lineCap = "round";
+    s.lineWidth = 4.4;
+    const pole = () => (s.beginPath(), s.moveTo(x, y), s.lineTo(x, y - L), s.stroke());
+    pole();
+    s.strokeStyle = "#3b2a1c";
+    s.lineWidth = 1.8;
+    pole();
+    s.fillStyle = "#e07a1f";
+    s.beginPath();
+    s.moveTo(x, y - L);
+    const wv = Math.sin(t) * L * 0.05;
+    s.quadraticCurveTo(x + L * 0.32, y - L * 1.02 + wv, x + L * 0.72, y - L * 0.76 - wv);
+    s.quadraticCurveTo(x + L * 0.3, y - L * 0.68 - wv, x, y - L * 0.5);
+    s.fill();
+    s.lineWidth = 1.6;
+    s.strokeStyle = "#fffdf4";
+    s.stroke();
+    s.globalAlpha = 1;
+  }
+  light() {
+    const { cx, w: W, h: H } = this,
+      h = Terrain.hours[this.hour];
+    if (h.wash) {
+      cx.globalCompositeOperation = "multiply";
+      cx.fillStyle = rgb(h.wash);
+      cx.fillRect(0, 0, W, H);
+      cx.globalCompositeOperation = "source-over";
+    }
+    if (!h.lamps) return;
+    // the ways shine too
+    const by = this.F.chapter,
+      o = 1 - smooth(clampTo(this.deep - 1, 0, 1) * 1.7);
+    if (by && o > 0.02) this.ways?.forEach(({ from, to }) => {
+      const a = by.get(from), b = by.get(to), lit = this.walked?.(from) && this.walked?.(to);
+      if (a && b) this.stroke(this.way(a, b), "#ffb657", 2.2, o * 0.9, lit ? [] : [0.1, 6]);
+    });
+    // At night what has been read is lit.
+    cx.globalCompositeOperation = "lighter";
+    for (const [x, y, r] of this.lamps) {
+      const g = cx.createRadialGradient(x, y, 0, x, y, r * 3.4);
+      g.addColorStop(0, "rgb(255 190 90 / .5)");
+      g.addColorStop(1, "rgb(255 170 60 / 0)");
+      cx.fillStyle = g;
+      cx.fillRect(x - r * 4, y - r * 4, r * 8, r * 8);
+    }
+    cx.globalCompositeOperation = "source-over";
+    cx.fillStyle = "#ffe9a8";
+    for (const [x, y, r] of this.lamps) (cx.beginPath(), cx.arc(x, y, Math.max(1.3, r * 0.3), 0, TAU), cx.fill());
+  }
+  /** The sea that the country lies in: far off it is mist, near the shore it grows light. */
+  water(o) {
+    const { cx, w: W, h: H, L, inn } = this,
+      h = Terrain.hours[this.hour],
+      un = (c) => (h.lamps ? c : c);
+    const g = cx.createLinearGradient(0, 0, 0, H),
+      e = clampTo((inn.t + 40) / H, 0.06, 0.4);
+    // the wash comes later, so the sky is given as it would be without it
+    const raw = (c) => (h.wash ? c.map((v, i) => Math.min(255, (v * 255) / h.wash[i])) : c);
+    g.addColorStop(0, rgb(raw(h.sky)));
+    g.addColorStop(e, rgb(raw(h.far)));
+    g.addColorStop(Math.min(1, e + 0.3), rgb(tint(raw(h.far), un(h.sea), 0.62)));
+    g.addColorStop(1, rgb(tint(raw(h.far), un(h.sea), 0.92)));
+    cx.fillStyle = g;
+    cx.fillRect(0, 0, W, H);
+    if (o < 1) {
+      cx.globalAlpha = 1 - o;
+      const near = cx.createLinearGradient(0, 0, 0, H);
+      near.addColorStop(0, "rgb(240 247 236)");
+      near.addColorStop(1, "rgb(222 234 204)");
+      cx.fillStyle = h.lamps ? "rgb(206 220 214)" : near;
+      cx.fillRect(0, 0, W, H);
+      cx.globalAlpha = 1;
+    }
+    if (o <= 0.01) return;
+    const rise = clampTo(this.rise * 2, 0, 1);
+    L.shoals.forEach((r, i, l) => {
+      const P = this.outline(r, 0);
+      cx.globalAlpha = o * 0.42 * rise;
+      cx.fillStyle = rgb(tint(h.sea, h.shoal, (i + 1) / l.length));
+      cx.fill(P, "evenodd");
+      cx.globalAlpha = o * 0.5 * rise;
+      cx.strokeStyle = "#ffffff";
+      cx.lineWidth = i === l.length - 1 ? 1.3 : 0.7;
+      cx.stroke(P);
+    });
+    cx.globalAlpha = 1;
+  }
+  outline(rings, z, dx = 0, dy = 0) {
+    const P = new Path2D();
+    for (const l of rings) {
+      // through the middles of the segments, so that the paper has no corners
+      const p = l.map(([x, y]) => {
+        const g = this.ground(x, y, z);
+        return this.to(g[0] + dx, g[1] + dy);
+      });
+      const n = p.length,
+        m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const s = m(p[n - 1], p[0]);
+      P.moveTo(s[0], s[1]);
+      for (let i = 0; i < n; i++) {
+        const e = m(p[i], p[(i + 1) % n]);
+        P.quadraticCurveTo(p[i][0], p[i][1], e[0], e[1]);
+      }
+      P.closePath();
+    }
+    return P;
+  }
+  /** The land, cut from paper: a sheet for every step of height, in a low sun from the left. */
   land(o) {
     if (o <= 0.01) return;
-    const { cx, L, k: K } = this,
-      st = Grove.style,
-      thick = 0.075 * this.lift * this.unit * K * clampTo(this.rise * 1.7, 0, 1),
+    const { cx, L, k: K, w: W } = this,
+      st = Terrain.style,
+      h = Terrain.hours[this.hour],
+      up = clampTo(this.rise * 1.7, 0, 1),
+      quick = this.quick,
+      thick = L.sheets[0].step * this.lift * this.unit * K * up,
       colour = (z) => {
         const l = st.land,
           i = Math.max(
@@ -508,38 +736,41 @@ export class Grove {
           [b, B] = l[i];
         return tint(A, B, clampTo((z - a) / (b - a), 0, 1));
       };
-    const fade = 0.5 * smooth(this.deep);
+    const fade = 0.34 * smooth(this.deep);
     cx.globalAlpha = o;
     cx.lineJoin = "round";
-    for (const { z, r } of L.sheets) {
+    // the light falls across the whole country, not across each sheet
+    const left = this.to(...this.ground(L.x0, 0, 0, 1))[0],
+      right = this.to(...this.ground(L.x0 + L.gx * L.step, 0, 0, 1))[0];
+    L.sheets.forEach(({ z, r }, i) => {
       const c = tint(colour(z), st.air, fade),
-        P = new Path2D();
-      for (const l of r) {
-        l.forEach(([x, y], i) => {
-          const g = this.ground(x, y, z),
-            p = this.to(g[0], g[1]);
-          i ? P.lineTo(p[0], p[1]) : P.moveTo(p[0], p[1]);
-        });
-        P.closePath();
-      }
-      const under = rgb(tint(c, [92, 98, 66], mixed(0.24, 0.1, smooth(this.deep))));
-      cx.fillStyle = under;
-      cx.save();
-      cx.translate(0, thick);
-      cx.fill(P, "evenodd");
-      cx.restore();
-      if (thick > 3) {
+        P = this.outline(r, z);
+      // its shadow on what lies lower
+      cx.fillStyle = `rgb(38 62 58 / ${i ? h.shade * 0.62 : h.shade * 0.5})`;
+      for (const f of quick ? [2] : i ? [2.6, 1.5] : [3.4, 2]) {
         cx.save();
-        cx.translate(0, thick * 0.5);
+        cx.translate(thick * f * 0.95, thick * (f * 0.42 + 0.9));
         cx.fill(P, "evenodd");
         cx.restore();
       }
-      cx.fillStyle = rgb(c);
+      const wall = tint(c, z < 0.5 ? [84, 104, 58] : [138, 84, 62], 0.42);
+      cx.fillStyle = rgb(wall);
+      for (let d = thick; d > 0; d -= quick ? thick : Math.max(2, thick / 2)) {
+        cx.save();
+        cx.translate(0, d);
+        cx.fill(P, "evenodd");
+        cx.restore();
+      }
+      const g = cx.createLinearGradient(left, 0, right, 0);
+      g.addColorStop(0, rgb(tint(c, [255, 252, 226], 0.34)));
+      g.addColorStop(0.55, rgb(c));
+      g.addColorStop(1, rgb(tint(c, [70, 112, 108], 0.2)));
+      cx.fillStyle = g;
       cx.fill(P, "evenodd");
-      cx.strokeStyle = rgb(tint(c, [255, 255, 250], 0.6));
-      cx.lineWidth = 0.9;
+      cx.strokeStyle = rgb(tint(c, [255, 255, 242], 0.72));
+      cx.lineWidth = clampTo(thick * 0.16, 0.8, 2.4);
       cx.stroke(P);
-    }
+    });
     cx.globalAlpha = 1;
   }
   /** A way over the land from one chapter to one that rests on it. */
@@ -580,13 +811,32 @@ export class Grove {
     const by = (q) => (this.F.chapter ??= new Map(this.F.list.flatMap((x) => (x.q === undefined ? [] : [[x.q, x.b]])))).get(q),
       size = clampTo(this.unit * this.L.reach * 0.055, 2, 4) * (1 + 0.5 * smooth(this.deep));
     const quiet = this.over && this.level === 0 ? 0.25 : 1;
+    // What rests on what: a footpath from every chapter to those that it needs, always there, and never loud.
+    const thin = clampTo(this.unit * this.L.reach * 0.024, 1.25, 2.4);
+    const net = new Path2D();
+    this.L.ridges.forEach(({ a, b }) => this.way(this.F.list[b].b, this.F.list[a].b).forEach((p, i) => (i ? net.lineTo(p[0], p[1]) : net.moveTo(p[0], p[1]))));
+    const { cx } = this;
+    cx.lineWidth = thin;
+    cx.lineCap = cx.lineJoin = "round";
+    cx.globalAlpha = o * quiet * 0.4;
+    cx.strokeStyle = "#4d5a30";
+    cx.save();
+    cx.translate(0.8, 1.3);
+    if (!this.quick) cx.stroke(net);
+    cx.restore();
+    cx.globalAlpha = o * quiet * 0.95;
+    cx.strokeStyle = "#fffbe6";
+    cx.stroke(net);
+    cx.globalAlpha = 1;
     this.ways?.forEach(({ from, to, inks }) => {
       const a = by(from),
         b = by(to);
       if (!a || !b) return;
       const l = inks.map((c, i) => [this.way(a, b, (i - (inks.length - 1) / 2) * size * 1.15), c]);
-      l.forEach(([p]) => this.stroke(p, "#fdfdf8", size + 2.6, o * quiet * 0.9));
-      l.forEach(([p, c]) => this.stroke(p, rgb(c), size, o * quiet));
+      const been = this.walked?.(from) && this.walked?.(to);
+      l.forEach(([p]) => this.stroke(p.map(([x, y]) => [x + 1.4, y + 2.6]), "#2c4030", size + 2.4, o * quiet * 0.22));
+      l.forEach(([p]) => this.stroke(p, "#fffdf2", size + 2.8, o * quiet));
+      l.forEach(([p, c]) => this.stroke(p, rgb(c), size, o * quiet, been ? [] : [0.1, size * 2.1]));
     });
     if (this.level === 0 && this.over) {
       const t = this.F.trees[this.over[0]].s;
@@ -691,7 +941,7 @@ export class Grove {
   }
   tree(t, b, k, j, [gx, gy], o, own, w0) {
     const { cx } = this,
-      st = Grove.style,
+      st = Terrain.style,
       grown = this.rise >= 1 ? 1 : smooth(this.rise * 2.4 - 1 - 0.4 * (b.at[1] / this.L.deep + 0.5));
     if (!grown) return;
     const S = b.S * this.unit * grown,
@@ -709,12 +959,8 @@ export class Grove {
       },
       bark = rgb(tint(t.green, st.bark, 0.6));
     if (d1 < 1) {
-      cx.globalAlpha = 0.17 * o * (1 - d1);
-      cx.fillStyle = "#234030";
-      cx.beginPath();
-      cx.ellipse(foot[0], foot[1], px * (b.fern ? 0.34 : 0.26), px * 0.07, 0, 0, TAU);
-      cx.fill();
-      cx.globalAlpha = 1;
+      const dusk = Terrain.hours[this.hour].shade * o * (1 - d1);
+      this.blade(foot[0], foot[1], 1.86, px * (b.fern ? 0.62 : 0.86), 0.15, "#1f3a34", "#1f3a34", dusk);
     }
     const wood = o * (own ? 1 - smooth(d2 * 1.6) : 1);
     this.line(P, px * mixed(b.fern ? 0.02 : 0.05, 0.012, open), px * 0.005, bark, wood, 0.98);
@@ -746,9 +992,11 @@ export class Grove {
         had = w.reading !== undefined && this.had?.(w.reading),
         next = this.next?.get(w.reading),
         off = this.lit && !inks;
-      const pair = inks ? (had ? inks.map((c) => tint(c, [40, 62, 44], 0.45)) : inks) : null;
-      let L = pair ? pair[0] : off ? tint(hi, st.air, 0.62) : hi,
-        D2 = pair ? (pair[1] ?? tint(pair[0], [60, 40, 20], 0.16)) : off ? tint(base, st.air, 0.56) : base;
+      if (had) this.lamps.push([e[0], e[1], Math.max(3, len * 0.3)]);
+      const found = inks && this.lit.get(`${k}/${j}/${i}`);
+      const turned = had && (!this.lit || inks) ? [[236, 164, 62], [210, 122, 30]] : found ? [inks[0], tint(inks[0], [60, 40, 20], 0.16)] : null;
+      let L = turned ? turned[0] : off ? tint(hi, [208, 222, 176], 0.5) : inks ? tint(hi, [60, 130, 70], 0.25) : hi,
+        D2 = turned ? turned[1] : off ? tint(base, [188, 208, 160], 0.5) : inks ? tint(base, [16, 74, 48], 0.35) : base;
       const hot = this.over && this.level === 2 && own && this.over[2] === i,
         fade = this.over && this.level === 2 && own && !hot ? 0.5 : 1,
         oo = so * fade;
@@ -789,7 +1037,8 @@ export class Grove {
             });
         }
       }
-      if (next) {
+      if (next && this.deep < 0.6) this.flag = [foot[0], foot[1] - px * 0.02];
+      if (next && this.deep >= 0.6) {
         cx.globalAlpha = so;
         cx.fillStyle = rgb(next);
         cx.strokeStyle = "#fff";
@@ -829,7 +1078,7 @@ export class Grove {
       return { x, y: y - 0.55 * h, r: h * 0.34, k };
     });
     const row = size * 1.15 + 4;
-    const bound = (a, x, y) => [clampTo(x, a.w + 6, W - a.w - 6), clampTo(y, size, bottom)];
+    const bound = (a, x, y) => [clampTo(x, a.w + 6 + this.inn.l * 0.9, W - a.w - 6), clampTo(y, size + this.inn.t, bottom)];
     const placed = [];
     // Put the widest names down first and prefer clear ground to foliage.
     for (const a of [...labels].sort((a, b) => b.w - a.w)) {
@@ -881,7 +1130,7 @@ export class Grove {
 
   words() {
     const { cx, D, F, w: W, h: H, level } = this,
-      st = Grove.style,
+      st = Terrain.style,
       phone = W < 520,
       face = getComputedStyle(this.canvas).fontFamily,
       still = 1 - Math.min(1, Math.abs(this.deep - level) * 5),
@@ -890,13 +1139,15 @@ export class Grove {
     if (still <= 0) return;
     cx.lineJoin = "round";
     cx.globalAlpha = still;
-    const put = (l, x, y, size, ink, side, halo = 5) =>
+    const hr = Terrain.hours[this.hour],
+      night = !!hr.lamps;
+    const put = (l, x, y, size, ink, side, halo = 5, round = st.halo) =>
       l.forEach((t, i) => {
         cx.textAlign = side;
         const Y = y + (i - (l.length - 1) / 2) * size * 1.13 + size * 0.32;
         if (halo) {
           cx.lineWidth = halo;
-          cx.strokeStyle = st.halo;
+          cx.strokeStyle = round;
           cx.strokeText(t, x, Y);
         }
         cx.fillStyle = ink;
@@ -932,7 +1183,7 @@ export class Grove {
           up = on?.has(k);
         this.named.push([[X - w, Y - size * 0.55, X + w, Y + size * 0.55], [k]]);
         cx.globalAlpha = still * (this.over && !hot && !up ? 0.5 : 1) * smooth(this.rise * 3 - 2);
-        put([t.text], X, Y, size, up ? "#8a4f0c" : rgb(tint(t.green, [16, 34, 26], 0.62)), "center", 6);
+        put([t.text], X, Y, size, up ? (night ? "#ffc56b" : "#8a4f0c") : rgb(night ? hr.ink : tint(t.green, hr.ink, 0.72)), "center", 5.5, hr.halo);
       }
       cx.globalAlpha = 1;
       return;
@@ -1012,7 +1263,7 @@ export class Grove {
         cx.stroke();
         cx.globalAlpha = o;
         cx.font = x.font;
-        put(x.lines, X + side * 10, x.y, x.size, x.pale ? st.soft : st.ink, side < 0 ? "right" : "left", 3);
+        put(x.lines, X + side * 10, x.y, x.size, x.pale ? st.soft : st.ink, side < 0 ? "right" : "left", 5);
         this.named.push([
           side < 0 ? [X - 10 - wd, x.y - x.hh / 2, X - 6, x.y + x.hh / 2] : [X + 6, x.y - x.hh / 2, X + 10 + wd, x.y + x.hh / 2],
           x.path,
@@ -1168,6 +1419,9 @@ export class Grove {
       (e) => {
         const p = local(e),
           d = clampTo(-e.deltaY * (e.deltaMode ? 16 : 1), -120, 120) * (e.ctrlKey ? 0.012 : 0.0028);
+        // The land fills the window, so the wheel first belongs to the page: it comes nearer only from the page's top.
+        const now = performance.now();
+        if (d > 0 && !e.ctrlKey && this.deep <= 0 && (scrollY > 4 || now - (this.passed ?? -1e4) < 350)) return void (this.passed = now);
         if (this.near(d, p.x, p.y)) e.preventDefault();
       },
       { signal, passive: false },

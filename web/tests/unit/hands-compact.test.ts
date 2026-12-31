@@ -121,3 +121,8 @@ test("the walk is where its digits say, and it does not jump", () => {
   // Times nearer than 1/9 ** n have places that are nearer than twice the side of a square of stage n, in each coordinate.
   for (let i = 0; i < 6561; i++) at(i, 6561).place.forEach((v, k) => assert.ok(Math.abs(v - at(i + 1, 6561).place[k]) <= 2 ** -3));
 });
+
+test("a row of numbers goes as far as it is asked to", () => {
+  assert.deepEqual(rows([], 1001).map((r) => r.ns.length), [1001]);
+  assert.deepEqual(rows([], 700).map((r) => r.ns.length), [700]);
+});

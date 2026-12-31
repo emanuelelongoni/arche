@@ -98,8 +98,9 @@ piles:
   title: Between the smallest and the largest
   show: 2
   place: after the theorem on the smallest and the largest space
-  note: '*A map between two such spaces can glue new points. It cannot split them.* If two sets of numbers have no common
-    point behind them in the space to which one goes, they have none in the space from which one comes.'
+  note: '*A map between two such spaces can glue new points. It cannot split them.* Let a continuous map between two such
+    spaces fix every number. If two sets of numbers have disjoint closures in the space to which one goes, they have disjoint
+    closures in the space from which one comes.'
   items:
   - id: dev.top.finite.standing-still.every-question-answered/which-arrows
     marks:
@@ -114,7 +115,8 @@ piles:
     form: choice
     many: true
     question: Let $R_m$ be the numbers $1, 2, 3, \dots$ with $m$ new points, one behind each class of numbers with the same
-      remainder modulo $m$. Between which spaces is there a continuous map that fixes all numbers?
+      remainder modulo $m$. A set is open in $R_m$ if, for each new point in it, it contains all numbers of the class of this
+      point from some place on. Between which spaces is there a continuous map that fixes all numbers?
     options:
     - from $R_4$ to $R_2$
     - from $R_2$ to $R_4$
@@ -131,12 +133,14 @@ piles:
     - 0
     - 3
     - 4
-    explanation: There is a map from $R_m$ to $R_k$ exactly if the remainder modulo $m$ determines the remainder modulo $k$,
-      that is, if $k$ divides $m$. If it does, send each new point to the one behind the class that contains its class. This
-      is continuous, because late numbers of the one class are late numbers of the other. If it does not, some class modulo
-      $m$ contains infinitely many numbers of two different classes modulo $k$. These numbers tend to one new point of $R_m$,
-      but in $R_k$ they come near to two different ones. It is not enough that $R_m$ has more new points. From $\beta \mathbb
-      N$ there is a map to each of these spaces.
+    explanation: Each class with its new point is a compact Hausdorff space, and $R_m$ consists of $m$ such parts, which are
+      open and have no common points. So $R_m$ is a compact Hausdorff space too, and the numbers are dense in it. There is
+      a map from $R_m$ to $R_k$ exactly if the remainder modulo $m$ determines the remainder modulo $k$, that is, if $k$ divides
+      $m$. If it does, send each new point to the one behind the class that contains its class. This is continuous, because
+      late numbers of the one class are late numbers of the other. If it does not, some class modulo $m$ contains infinitely
+      many numbers of two different classes modulo $k$. These numbers tend to one new point of $R_m$, but in $R_k$ they come
+      near to two different ones. It is not enough that $R_m$ has more new points. From $\beta \mathbb N$ there is a map to
+      each of these spaces, because they are compact Hausdorff spaces.
     lean:
       status: open
       scope: To be written.

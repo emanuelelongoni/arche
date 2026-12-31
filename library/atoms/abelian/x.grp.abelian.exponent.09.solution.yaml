@@ -20,9 +20,14 @@ references:
 - grp.abelian.maximal-order-and-exponent
 annotations:
   technique_note:
-  - None from the registry. Part (a) combines [[grp.abelian.exponent]] with the divisibility $\exp(G)
-    \mid |G|$; part (b) is a witness.
+  - None from the registry. Part (a) combines [[grp.abelian.exponent]] with the divisibility $\exp(G) \mid |G|$;
+    part (b) is a witness.
   related_uses:
   - The exponent proof of [[grp.abelian.finite-subgroup-of-field-cyclic]] is this criterion, with $|G| \le \exp(G)$
-    supplied by the root count. In the lesson on invariant factors, $\exp(G)$ is the largest invariant
-    factor, and the criterion says that there is only one.
+    supplied by the root count. In the lesson on invariant factors, $\exp(G)$ is the largest invariant factor, and
+    the criterion says that there is only one.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CyclicByExponent.lean
+  declaration: Arche.Lessons.EasyPieces.CyclicByExponent.main
+  scope: 'Both parts: a finite abelian group is cyclic exactly if its exponent is its order, with the steps of the
+    text; and S3 has order and exponent 6, is not commutative, not cyclic and has no element of order 6.'

@@ -48,7 +48,7 @@ This is how one usually sees that a space is connected. The plane is connected, 
 
 ## More routes than holes
 
-Let $D$ be the set of holes, and let $p$ and $q$ be two different points outside $D$. If $D$ lies thinly, one might hope to walk along and go around each hole when it comes. But $D$ may be [*dense*][^dense], which means that each disc contains a hole. Then each disc around a hole contains further holes, so around none of them is there any room. And a way that somebody proposes need not have a first hole.
+Let $D$ be the set of holes, and let $p$ and $q$ be two different points outside $D$. If $D$ lies thinly, one might hope to walk along and go around each hole when it comes. But $D$ may be [*dense*][^dense], which means that each disc contains a hole. Then each disc around a hole contains further holes, so around none of them is there any room. And a way that somebody proposes need not have a first hole. Let the holes be the points with two fractional coordinates, and walk straight from $(-\sqrt 2, 0)$ to $(\sqrt 2, 0)$. Before each hole on this way there is another one, since there is a fraction between $-\sqrt 2$ and its first coordinate.
 
 [^dense]: The points with fractional coordinates are dense in the plane, for every disc contains a square, and in every interval with more than one point there is a fraction. But they are *countable*: one can write them in a list, first, second, third and so on, which reaches each of them. The fractions have such a list $r_1, r_2, r_3, \dots$ So list the points $(r_i, r_j)$ by the size of $i + j$, since there are only finitely many for each sum.
 
@@ -124,12 +124,14 @@ No, because $0$ is the least value and does not lie strictly between two values.
 
 ## Walls
 
-What if the holes are not countable? To stop the walker they have to spoil all our routes, and each spoils at most one. So there must be at least as many holes as points on a line. If there are that many, it depends on where they are. [A circle around $p$][^walls] stops the walker. The distance from $p$ is a continuous function on the path. If $q$ lies outside the circle, this distance has to take the value of the radius. A single segment with its two ends [stops nobody][^beside], if $p$ and $q$ do not lie on it, though it has as many points as the circle.
+What if the holes are not countable? To stop the walker they have to spoil all our routes, and each spoils at most one. So there must be at least as many holes as points on a line. If there are that many, it depends on where they are. [A circle around $p$][^walls] stops the walker. The distance from $p$ is a continuous function on the path. If $q$ lies outside the circle, this distance has to take the value of the radius. A single segment with its two ends [stops nobody][^beside], if $p$ and $q$ do not lie on it, though it has [as many points as the circle][^many], if it is not a single point.
 
 [^walls]: ![walls]
   Both obstacles are uncountable. One of them lies around $p$.
 
 [^beside]: Put a closed rectangle around the segment, so narrow that $p$ and $q$ stay outside. Walk straight from $p$ to $q$. If this way meets the rectangle, leave it at the first point of the rectangle, go along the rim to the last one, and then go on.
+
+[^many]: Go along the segment with a number $t$ from $0$ to $1$, and round the circle by the angle $2 \pi t$. On the circle $t = 1$ is left out, since one is back at the start. Now send $1$ to $\frac12$, $\frac12$ to $\frac14$, $\frac14$ to $\frac18$ and so on, and every other $t$ to itself. This pairs the points of the segment with those of the circle.
 
 So counting tells us that a set with fewer points than a line is harmless, and every countable set is of this kind. About the others it is silent.
 
@@ -144,7 +146,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To show that a space with a point is in one piece, it is enough to walk from any point to any other. To show that it is not, paint it with both colours, without a border.
 - When obstacles are in the way, do not go around them one by one. Offer more routes than there are obstacles, so that each obstacle spoils at most one.
-- For this it is enough to know that there are uncountably many routes and that no two of them meet except at the ends.
+- Against countably many holes, none of them at an end, uncountably many routes are enough, if no two of them meet except at the ends.
 - Dense and numerous are different things. Countably many points can be in every disc.
 - A continuous real function on the plane takes every value strictly between two of its values uncountably often.
 :::

@@ -131,7 +131,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In a connected net choose a tree that reaches all knots. Each wire that is left gives one loop, and these loops generate all others.
 - Between these loops there is no relation. The reason is that the net unfolds to a tree.
-- Their number is wires less knots plus one, for a finite connected net.
+- Their number is wires less knots plus one, for a finite connected net with at least one knot.
 - A cube of wire has five independent loops. The walks around any five faces are enough, if one goes to them in a suitable tree, and four walks never are.
 - A subgroup of a free group moves the same tree. So it is the group of loops of a net, and it is free.
 :::
@@ -155,6 +155,8 @@ For (c), take the face that was not chosen as the top.
 :::
 
 :::write commuting-nets proof | Nets whose loops commute
+Every net in this problem has at least one knot.
+
 (a) Find all finite connected nets whose group of loops is commutative, by a condition on the numbers of wires and knots. Describe what they look like.
 
 (b) A finite connected net has the group of loops $\mathbb Z$. Show that it contains exactly one ring, that is, one closed walk that is not empty, never turns back at once and passes no knot twice, except that it ends where it begins. Walks that differ only in beginning and direction count as one.

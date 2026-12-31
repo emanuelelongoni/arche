@@ -138,7 +138,7 @@ A *mark* on the cube gives a subgroup: the turns that keep the mark. This is a g
 | $12$ | $1$ | those that keep a tetrahedron |
 | $24$ | $1$ | all |
 
-The tetrahedron has its corners at four corners of the cube, of which no two are joined by an edge. The other four corners form a second one. If the corners are $(\pm1,\pm1,\pm1)$, then on one of them $xyz = 1$ and on the other $xyz = -1$. A turn keeps both or exchanges them, and the quarter turn $(x,y,z) \mapsto (-y,x,z)$ exchanges them. So the turns that keep one of them are half of all turns. The group of the cube has a half, while [the group of the tetrahedron has none](/read/dev.grp.zoo.a4-tetrahedron.half-a-group).
+The tetrahedron has its corners at four corners of the cube, of which no two are joined by an edge. The other four corners form a second one. Let the corners of the cube be $(\pm1,\pm1,\pm1)$. The four with $xyz = 1$ are the corners of one tetrahedron, and the four with $xyz = -1$ those of the other. A turn permutes the coordinates and changes some signs, so it multiplies $xyz$ by the same sign at all eight corners. So it keeps both tetrahedra or exchanges them, and the quarter turn $(x,y,z) \mapsto (-y,x,z)$ exchanges them. So the turns that keep one of them are half of all turns. The group of the cube has a half, while [the group of the tetrahedron has none](/read/dev.grp.zoo.a4-tetrahedron.half-a-group).
 
 :::atom grp.zoo.s4-subgroups | The thirty subgroups
 $S_4$ has exactly $30$ subgroups. There are $1, 9, 4, 7, 4, 3, 1, 1$ with $1, 2, 3, 4, 6, 8, 12, 24$ elements.
@@ -149,7 +149,7 @@ The list hides a trap. In two of its lines there are groups that consist of the 
 :::pause no
 In each of these groups any two half turns commute, and the product of two different ones is the third. As groups they are isomorphic. So $V$ is normal, and the others are normal as well?
 +++
-No. Take the axis through the middles of two opposite edges. The turns that keep it are the identity, the half turn about it, the half turn about another such axis at a right angle to it, and one half turn about an axis through two faces. As permutations of the diagonals these are $e, (1\,2), (3\,4), (1\,2)(3\,4)$. A turn that carries the marked axis to that of $(1\,3)$ carries this group to $\lbrace e, (1\,3), (2\,4), (1\,3)(2\,4) \rbrace$, and that is another group. $V$ contains *all* half turns of the first kind, and so every turn keeps it. Being normal depends on how a subgroup lies in the group and not only on its own table.
+No. Take the axis through $(0,1,1)$ and $(0,-1,-1)$, the middles of two opposite edges. The half turn about it is $(x,y,z) \mapsto (-x,z,y)$. It exchanges the diagonals $1$ and $2$ and keeps the other two. The turns that keep it are the identity, the half turn about it, the half turn about another such axis at a right angle to it, and one half turn about an axis through two faces. As permutations of the diagonals these are $e, (1\,2), (3\,4), (1\,2)(3\,4)$. A turn that carries the marked axis to that of $(1\,3)$ carries this group to $\lbrace e, (1\,3), (2\,4), (1\,3)(2\,4) \rbrace$, and that is another group. $V$ contains *all* half turns of the first kind, and so every turn keeps it. Being normal depends on how a subgroup lies in the group and not only on its own table.
 :::
 
 The normal subgroups are few.

@@ -84,7 +84,7 @@ Finish the proof. Let a turn about $0$ by the angle $t$ carry a lattice of the p
 In the usual basis the trace is $2\cos t$. In a basis of the lattice it is a whole number. So $2\cos t$ is a whole number between $-2$ and $2$. The five values $-2, -1, 0, 1, 2$ give $\cos t = -1, -\frac12, 0, \frac12, 1$. Up to full turns $t$ is $180°$, $\pm120°$, $\pm90°$, $\pm60°$ and $0°$. The orders are $2$, $3$, $4$, $6$ and $1$.
 :::
 
-The proof is shorter than the first one, and it goes further. *In space* every rotation about $0$ has an axis, and in a suitable basis it is a turn by $t$ beside a $1$. So the trace is $1 + 2\cos t$. This must be a whole number again, so it is $-1$, $0$, $1$, $2$ or $3$. For $\cos t$ the same five values remain.
+The proof is shorter than the first one, and it goes further. *In space* every rotation about $0$ has an axis, and in a suitable basis it is a turn by $t$ beside a $1$. So the trace is $1 + 2\cos t$. If the rotation carries a lattice of space to itself, this is a whole number again, so it is $-1$, $0$, $1$, $2$ or $3$. For $\cos t$ the same five values remain.
 
 :::atom grp.linear.crystallographic-restriction | The same in space
 Let a rotation of the plane or of space carry a lattice to itself. Then its order is $1$, $2$, $3$, $4$ or $6$.
@@ -99,7 +99,7 @@ The first proof sees *where it fails*. It shows the shorter arrow. The second on
 Do the two proofs still work in dimension four?
 
 :::pause no
-A turn of the space with four dimensions can turn two planes at the same time that are perpendicular to each other, by the angles $s$ and $t$. "Then $2\cos s$ and $2\cos t$ must be whole numbers, so five is impossible there, too." Is this right?
+A turn of the space with four dimensions can turn two planes at the same time that are perpendicular to each other, by the angles $s$ and $t$. Suppose that it carries a lattice of this space to itself. "Then $2\cos s$ and $2\cos t$ must be whole numbers, so five is impossible there, too." Is this right?
 +++
 No. The trace of this turn tells us only that the *sum* $2\cos s + 2\cos t$ is whole. For $s = 72°$ and $t = 144°$ the two terms are about $0.62$ and $-1.62$. Neither is whole, but the sum is exactly $-1$. For take five arrows of length $1$ in the plane, each turned by $72°$ from the one before. The turn does not change their sum, so the sum is $0$. Their parts along the first arrow give $1 + 2\cos 72° + 2\cos 144° = 0$. So this trace does not forbid a rotation of order five.
 
@@ -111,7 +111,7 @@ That a proof fails does not yet say that there is such a lattice. You will find 
 There is a third way, and it speaks about all dimensions at once. Take the whole-number matrix and keep only [the remainders of its entries modulo $3$](/read/dev.grp.linear.count.coin-tosses). One could think that much is lost.
 
 :::atom grp.linear.finite-subgroups-of-integer-matrices | Remainders modulo three are enough
-Let $G$ be a finite group of $n$ by $n$ matrices with whole entries. If two matrices in $G$ have the same remainders modulo $3$, they are equal. So the number of elements of $G$ divides the number of invertible $n$ by $n$ matrices over $\mathbb{F}_3$.
+Let $G$ be a finite subgroup of $GL_n(\mathbb Z)$. That is, the elements of $G$ are $n$ by $n$ matrices with whole entries, they are multiplied as matrices, and the neutral element is the usual identity matrix. If two matrices in $G$ have the same remainders modulo $3$, they are equal. So the number of elements of $G$ divides the number of invertible $n$ by $n$ matrices over $\mathbb{F}_3$.
 :::
 
 For $n = 2$ this number is $(9 - 1)(9 - 3) = 48$. It is not divisible by $5$. So here is a third proof that no lattice in the plane has a fifth of a turn.
@@ -140,7 +140,7 @@ The sum has about $0.62$ times the length of the arrows. So it leads to a point 
 
 ## What to take with you
 
-- A lattice has a shortest arrow. In the plane a turn by less than $60°$ that is not $0°$, or by a fifth, makes a shorter one out of the turned arrows.
+- A lattice has a shortest arrow. Now turn it in the plane. If the smaller angle between the arrow and its image lies strictly between $0°$ and $60°$, their difference is shorter and not zero. For a turn by a fifth one adds two images that are not neighbours.
 - In a basis of the lattice a turn about $0$ that keeps the lattice is a matrix of whole numbers. The trace does not depend on the basis.
 - Two proofs of the same sentence can see different things. The picture shows the reason, the trace reaches further.
 - Where a proof stops, an example may begin. It may also not.

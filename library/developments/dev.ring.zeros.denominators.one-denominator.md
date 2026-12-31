@@ -94,7 +94,7 @@ Let $K$ be algebraically closed. Why is $L=K$? And what is then the ideal $\math
 +++
 Each $a_i$ is a root of an irreducible polynomial over $K$. Such a polynomial has degree $1$. So $a_i\in K$, and $L=K$.
 
-$X_i-a_i$ lies in $\mathfrak m$ for each $i$. The ideal $(X_1-a_1,\dots,X_n-a_n)$ consists of all polynomials that are $0$ at the point $(a_1,\dots,a_n)$. It is maximal, so it is equal to $\mathfrak m$.
+$X_i-a_i$ lies in $\mathfrak m$ for each $i$. Modulo the ideal $(X_1-a_1,\dots,X_n-a_n)$ each $X_i$ is equal to $a_i$, so each polynomial $h$ is equal to the number $h(a_1,\dots,a_n)$. So this ideal consists of all polynomials that are $0$ at the point $(a_1,\dots,a_n)$, and the quotient is the field $K$. So the ideal is maximal, and it is equal to $\mathfrak m$.
 :::
 
 So over an algebraically closed field, *if there is no reason, there is a solution in $K^n$.* This is Hilbert's theorem on zeros, the Nullstellensatz. And points and maximal ideals are the same thing.
@@ -235,7 +235,7 @@ The quotient is a field that is generated as a ring by finitely many elements.
 +++
 1. The quotient is a field that is generated as a ring by the classes of the $X_i$. So it is finite. In a finite field $p\cdot1=0$ for a prime number $p$, so $p\in\mathfrak m$.
 
-2. $(2,X)$, $(2,X+1)$ and $(2,X^2+X+1)$. The quotients have $2$, $2$ and $4$ elements.
+2. $(2,X)$, $(2,X+1)$ and $(2,X^2+X+1)$. The first two quotients are the field with $2$ elements. $X^2+X+1$ has the value $1$ at $0$ and at $1$ modulo $2$. So it has no root there, and as its degree is $2$, it is irreducible. The third quotient is a field with $4$ elements.
 
-3. No, by the first part: the quotient is $\mathbb Z[i]$, and there $p\cdot1\ne0$ for every prime number $p$. The second one is maximal, for $X^2+1$ has no root modulo $3$, and the quotient is a field with $9$ elements.
+3. No, by the first part: the quotient is $\mathbb Z[i]$, and there $p\cdot1\ne0$ for every prime number $p$. The second one is maximal, for $X^2+1$ has no root modulo $3$, so it is irreducible there, and the quotient is a field with $9$ elements.
 :::

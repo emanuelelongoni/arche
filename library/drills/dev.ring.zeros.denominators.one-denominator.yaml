@@ -168,7 +168,7 @@ piles:
     - ''
     - The powers of $t$ are independent.
     - A space of finite dimension over $\mathbb Q$ can be written in a list, and $\mathbb R$ cannot.
-    - It contains a root of $x^n-2$ for each $n$, and this polynomial is irreducible.
+    - For each $n\ge1$ it contains a root of $x^n-2$. This polynomial is irreducible by Eisenstein's criterion for the prime number $2$, so the root has degree $n$.
     answer:
     - 0
     explanation: By Zariski's lemma such a field has finite dimension over $\mathbb Q$. Conversely the elements of a finite basis
@@ -259,7 +259,7 @@ piles:
     - ''
     - This field is algebraically closed.
     answer: 1
-    explanation: Then the number of the fractions is no contradiction. Zariski's lemma holds over every field $K$, and $L=K$ follows from it over every algebraically closed one,
+    explanation: The polynomials with integer coefficients can be written in a list. Each one except $0$ has finitely many roots, and every algebraic number is one of these. So there are only as many fractions as can be written in a list, and this is no contradiction. Zariski's lemma holds over every field $K$, and $L=K$ follows from it over every algebraically closed one,
       so also over the field of the algebraic numbers.
     lean:
       scope: To be written.
@@ -315,7 +315,7 @@ piles:
     - 7
     - 7
     - 5
-    explanation: At a solution $10-3=0$, then $9-2=0$, then $2\cdot3-1=0$. So $p$ divides $7$, $7$ and $5$.
+    explanation: Each row demands $x=3$. The other equation then says $3=10$, $9=2$ and $6=1$. This holds exactly if $7=0$, $7=0$ and $5=0$. So $x=3$ is a solution in the characteristics $7$, $7$ and $5$, and in no other one.
     lean:
       scope: To be written.
       status: open
@@ -345,7 +345,7 @@ piles:
     - 2
     explanation: 'The third line is the theorem that $f(x)=c$ has a root. For maps of a finite set into itself injective and
       surjective mean the same, but the proof carries only one direction over. Over an algebraically closed field a system without a solution has a
-      reason. "Injective" and "$c$ is not hit" say that certain systems have no solution. "Every $c$ is hit" is not of this kind.'
+      reason. "Injective" and "$c$ is not hit" say that certain systems have no solution. From "every $c$ is hit" over an algebraically closed field it does not follow that every $c$ in a finite field is hit from inside this field. Modulo $3$ the map $x\mapsto x^2$ hits every value over an algebraic closure, but no $x$ among $0,1,2$ has the square $2$.'
     lean:
       scope: To be written.
       status: open

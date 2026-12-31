@@ -33,7 +33,7 @@ export default function RingRoads() {
   const home = at.length === 0;
   return (
     <>
-      <p>Walk on two ring roads that touch at the crossing. One round is a or b, forwards or backwards. The picture is the map: every way to the crossing has its own place.</p>
+      <p>Walk on two ring roads that touch at the crossing. One round is a or b, forwards or backwards. The picture is a part of the map, up to five rounds from the beginning. Every word in which nothing can be cancelled has its own crossing. At the edge of the picture you can only go back.</p>
       <div className="choose" role="group" aria-label="Walk one round">
         {STEPS.map((l) => (
           <button key={l} type="button" disabled={at.length >= MOST && at[at.length - 1] !== -l} onClick={() => setWalk([...walk, l])}>

@@ -1,0 +1,70 @@
+id: geo.eight.equality.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: Two inequalities with nothing to spare
+gist: The bound for a lattice is a chain of two inequalities, and in each of them only terms of one sign are left
+  out.
+body: |-
+  *The idea*
+
+  For a lattice the proof of the bound consists of one line. If its ends are equal, nothing was lost on the way.
+
+  *The argument*
+
+  *Step 1.* We have
+  $$f(0)\ge\sum_{x\in\Lambda}f(x)=\frac1D\sum_{y\in\Lambda^*}\hat f(y)\ge\frac{\hat f(0)}D.$$
+  The equation is [[ana.transform.poisson-lattice]] for $v=0$. In the first sum the terms with $x\ne0$ are at most $0$, because $|x|\ge r$. In the second sum no term is negative. As $\hat f(0)>0$, we get $f(0)>0$ and $D\ge\frac{\hat f(0)}{f(0)}$.
+
+  *Step 2.* If $D=\frac{\hat f(0)}{f(0)}$, both inequalities are equations. So the sum of the numbers $f(x)\le0$ with $x\ne0$ in $\Lambda$ is $0$, and each of them is $0$. In the same way each of the numbers $\hat f(y)\ge0$ with $y\ne0$ in $\Lambda^*$ is $0$. $\blacksquare$
+
+  *Remarks*
+
+  Suppose that $f$ also has a continuous derivative. At a vector $x\in\Lambda$ with $|x|>r$ the function $f$ is $0$ and nowhere positive nearby. So there its derivative is $0$ too. At a vector with $|x|=r$ this need not be so, since $f$ may be positive on the shorter side.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.equality
+requires:
+- atom: ana.transform.poisson-lattice
+  capability: apply
+  reason: Compare the sums over the two lattices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: One line
+  output: We have $f(0)\ge\sum_{x\in\Lambda}f(x)=\frac1D\sum_{y\in\Lambda^*}\hat f(y)\ge\frac{\hat f(0)}D$.
+- id: s2
+  title: Equality
+  output: If $D=\frac{\hat f(0)}{f(0)}$, then $f$ is $0$ on $\Lambda$ and $\hat f$ is $0$ on $\Lambda^*$, except
+    at $0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The conditions on $f$ in the bound
+  used_in:
+  - s1
+  - s2
+- hypothesis: The vectors of $\Lambda$ other than $0$ have at least the length $r$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.squeeze-a-sum
+  citation: The two ends of the line are equal, so each of the terms that were dropped, all of one sign, is $0$.
+  span:
+  - s1
+  - s2
+  distance: 1
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Equality.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Equality.certificate
+  scope: For every nonsingular real matrix the determinant bound and positivity follow from lattice Poisson. Equality
+    forces all nonzero terms on the lattice and inverse-transpose dual to vanish. The real function g records the
+    Fourier transform.

@@ -1,0 +1,35 @@
+id: nt.modforms.level-two
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Three forms that S and T exchange
+gist: Three series with divisor sums as coefficients are exchanged by the two basic maps, and the Eisenstein series
+  are polynomials in them.
+body: |-
+  For $z\in\mathbb H$ let $p=e^{\pi iz}$, let $\sigma_1(n)$ be the sum of the divisors of $n$, and let $r_4(n)$ be the number of $(a,b,c,d)\in\mathbb Z^4$ with $a^2+b^2+c^2+d^2=n$. Let
+  $$U=16\sum_{n\text{ odd}}\sigma_1(n)p^n,\qquad V=1+\sum_{n\ge1}r_4(n)p^n,\qquad W=1+\sum_{n\ge1}(-1)^nr_4(n)p^n,$$
+  where $n\ge1$ in the first sum too.
+
+  (a) $V=U+W$.
+
+  (b) The map $z\mapsto z+1$ takes $U,V,W$ to $-U,W,V$. And
+  $$U\Bigl(-\frac1z\Bigr)=-z^2W(z),\qquad V\Bigl(-\frac1z\Bigr)=-z^2V(z),\qquad W\Bigl(-\frac1z\Bigr)=-z^2U(z).$$
+
+  (c) $E_4=U^2+UW+W^2$, $\quad E_6=\frac12(U+V)(V+W)(W-U)$, $\quad\Delta=\frac1{256}(UVW)^2$.
+
+  (d) The functions $U$, $V$, $W$ have no zeros in $\mathbb H$, and $U(it)$, $V(it)$, $W(it)$ are positive for all $t>0$.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.four-squares
+  capability: read
+  reason: Know the numbers of sums of four squares.
+- atom: nt.modforms.structure
+  capability: read
+  reason: Know $E_4$, $E_6$ and $\Delta$ and the spaces of modular forms.
+relations:
+- relation: uses
+  target: nt.modforms.eisenstein-two
+  reason: All three functions are combinations of values of this series.

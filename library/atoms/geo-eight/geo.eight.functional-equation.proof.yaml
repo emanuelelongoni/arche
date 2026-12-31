@@ -1,0 +1,119 @@
+id: geo.eight.functional-equation.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: The transform permutes the four paths
+gist: The transform of a complex Gaussian function is again one, so on the paths the transform acts as the map that
+  takes z to minus one over z.
+body: |-
+  *The idea*
+
+  For each $z\in\mathbb H$ the function $e_x(z)$ of $x$ is a Gaussian function, and its transform is $z^{-4}e_y(-\frac1z)$. So the transform of $f$ comes from the substitution $w=-\frac1z$ in the integrals. This map exchanges $-1$ and $1$, and $0$ and $i\infty$, and it leaves $i$ where it is. The two symmetries say that the functions under the integrals go along with this.
+
+  *The argument*
+
+  *Step 1.* The integrals converge absolutely, $f$ is continuous, and $|f(x)|\le C'e^{-\sqrt2\pi|x|}$. On the four paths we use $|e_x(z)|=e^{-\pi|x|^2\operatorname{Im}z}$. On the path from $-1$ to $i$ write $z+1=(1+i)a$ with $0<a\le1$. Then $-\frac1{z+1}$ has the imaginary part $\frac1{2a}\ge\frac12$, so
+  $$|\Phi(z+1)e_x(z)|\le2a^2Ce^{-\frac{\pi}{2a}-\pi|x|^2a}\le2Ce^{-\sqrt2\pi|x|},$$
+  because $\frac1{2a}+|x|^2a\ge2\sqrt{\frac{|x|^2}2}=\sqrt2|x|$. The path from $1$ to $i$ is treated in the same way with $z-1=(-1+i)a$. For $z=ia$ with $0<a\le1$ we get $|\Phi(z)e_x(z)|\le a^2Ce^{-\frac\pi a-\pi|x|^2a}\le Ce^{-2\pi|x|}$. And for $z=it$ with $t\ge1$ we have $|\varrho(z)e_x(z)|\le Ce^{-\pi t(1+|x|^2)}$. The integral of this is at most $Ce^{-\pi(1+|x|^2)}\le Ce^{-2\pi|x|}$. The bounds also show that $f$ is continuous, by [[ana.measure.dominated]], since the functions under the integrals have integrable bounds that do not depend on $x$.
+
+  *Step 2.* For $z\in\mathbb H$ and $y\in\mathbb R^8$ we have $\int_{\mathbb R^8}e_x(z)e^{-2\pi i\langle x,y\rangle}\,dx=z^{-4}e_y\bigl(-\frac1z\bigr)$. For $z=it$ this is a product of eight integrals in one variable, each of which is $t^{-1/2}e^{-\pi y_j^2/t}$ by the first step of [[ana.gamma.theta.proof]]. The product is $t^{-4}e^{-\pi|y|^2/t}$, and $t^{-4}=(it)^{-4}$. Both sides are holomorphic in $z$, so they are equal on $\mathbb H$ by [[ana.complex.identity]].
+
+  *Step 3.* We have $w^2\Phi\bigl(-\frac1w\bigr)=\varepsilon\varrho(w)$, $\ w^2\varrho\bigl(-\frac1w\bigr)=\varepsilon\Phi(w)$, $\ w^2\Phi\bigl(1-\frac1w\bigr)=\varepsilon\Phi(w-1)$ and $w^2\Phi\bigl(-1-\frac1w\bigr)=\varepsilon\Phi(w+1)$ for $w\in\mathbb H$. The first two equations are the definition of $\Phi$. For the third one we compute
+  $$\Phi\Bigl(\frac{w-1}w\Bigr)=\varepsilon\frac{(w-1)^2}{w^2}\varrho\Bigl(-1-\frac1{w-1}\Bigr)=\frac{(w-1)^2}{w^2}\varrho\Bigl(-\frac1{w-1}\Bigr)=\frac{\varepsilon}{w^2}\Phi(w-1).$$
+  Here we used $\varrho(z-1)=\varepsilon\varrho(z)$ and $\varepsilon^2=1$. The fourth one is the same with $1$ in place of $-1$.
+
+  *Step 4.* Let $\gamma$ be a path from $1$ to $i$ that lies in the disc $K=\{w:|w-1-i|\le1\}$ and meets the real line only at its beginning. Then $\int_\gamma\Phi(w-1)e_x(w)\,dw$ is equal to the integral along the segment. For $w\in K$ with $w\ne1$ the number $w-1=\zeta$ satisfies $|\zeta|^2\le2\operatorname{Im}\zeta$. So $-\frac1\zeta$ has the imaginary part $\frac{\operatorname{Im}\zeta}{|\zeta|^2}\ge\frac12$, and $|\Phi(w-1)|\le C|w-1|^2$. Cut off from both paths their first parts, up to the last points with the distance $\delta$ from $1$, and join the two ends by a segment. It lies in $K$. The new closed path lies in $\mathbb H$, in an open disc contained in $\mathbb H$. So the integral along it is $0$ by [[ana.complex.goursat]] and [[ana.complex.primitive]]. For $\delta\to0$ the integral along the short segment tends to $0$, since its length is at most $2\delta$ and the function is bounded on it. The integrals along the parts cut off tend to $0$ too, because $\gamma$ has finite length. The same holds for paths from $-1$ to $i$ in the disc $|w+1-i|\le1$ and the function $\Phi(w+1)e_x(w)$.
+
+  *Step 5.* We have $\hat f=\varepsilon f$. By the second step and [[ana.measure.fubini]]
+  $$\hat f(y)=i\Bigl(\int_{-1}^i\Phi(z+1)z^{-4}e_y\bigl(-\tfrac1z\bigr)dz+\cdots+2\int_i^{i\infty}\varrho(z)z^{-4}e_y\bigl(-\tfrac1z\bigr)dz\Bigr).$$
+  The order of the integrals may be exchanged, because $\int_{\mathbb R^8}|e_x(z)|\,dx=(\operatorname{Im}z)^{-4}$, and with this factor the bounds of the first step at $x=0$ still have a finite integral. Substitute $w=-\frac1z$. Then $dz=w^{-2}dw$ and $z^{-4}=w^4$. So the function $\Phi(z+1)$ becomes $w^2\Phi\bigl(1-\frac1w\bigr)=\varepsilon\Phi(w-1)$, by the third step, and the others change in the same way.
+
+  The segment from $-1$ to $i$ becomes a circular arc from $1$ to $i$. Its points lie in $K$: for $z=-1+(1+i)a$ and $w=-\frac1z$ we have $-\frac1{w-1}=\frac z{z+1}=1-\frac{1-i}{2a}$, with the imaginary part $\frac1{2a}\ge\frac12$. So by the fourth step the first integral becomes $\varepsilon\int_1^i\Phi(w-1)e_y(w)\,dw$. This is $\varepsilon$ times the second integral in $f(y)$. In the same way the second one becomes $\varepsilon$ times the first. The third integral becomes
+  $$-2\int_{i\infty}^i\varepsilon\varrho(w)e_y(w)\,dw=2\varepsilon\int_i^{i\infty}\varrho(w)e_y(w)\,dw,$$
+  and the fourth one becomes $2\int_i^0\varepsilon\Phi(w)e_y(w)\,dw=-2\varepsilon\int_0^i\Phi(w)e_y(w)\,dw$. The sum is $\varepsilon f(y)$. $\blacksquare$
+
+  *Remarks*
+
+  The equation $\Phi(z+1)-2\Phi(z)+\Phi(z-1)=2\varrho(z)$ was not used. The proof works without it. It is needed to see where $f$ is $0$, in [[geo.eight.double-zeros]].
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.functional-equation
+requires:
+- atom: ana.gamma.theta.proof
+  capability: apply
+  reason: Know the transform of a Gaussian function in one variable.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Pass from the imaginary axis to the half-plane.
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Know that the integral around a triangle is zero.
+- atom: ana.complex.primitive
+  capability: apply
+  reason: Move a path inside a disc.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the integral along a path with the transform.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Show that the function is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The bounds
+  output: The integrals converge absolutely, $f$ is continuous, and $|f(x)|\le C'e^{-\sqrt2\pi|x|}$.
+- id: s2
+  title: Complex Gaussian functions
+  output: For $z\in\mathbb H$ the transform of $x\mapsto e_x(z)$ is $y\mapsto z^{-4}e_y\bigl(-\frac1z\bigr)$.
+- id: s3
+  title: The symmetries
+  output: The map $w\mapsto-\frac1w$ exchanges $\Phi$ with $\varrho$, and $\Phi(\cdot+1)$ with $\Phi(\cdot-1)$,
+    up to the factors $\varepsilon$ and $w^2$.
+- id: s4
+  title: Moving a path near its end
+  output: The integral of $\Phi(w-1)e_x(w)$ from $1$ to $i$ is the same for all paths in $K$ that meet the real
+    line only at $1$.
+- id: s5
+  title: The transform
+  output: We have $\hat f=\varepsilon f$.
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\varrho$ is holomorphic
+  used_in:
+  - s4
+- hypothesis: $\varrho(z+1)=\varepsilon\varrho(z)$
+  used_in:
+  - s3
+- hypothesis: $\Phi(z+1)-2\Phi(z)+\Phi(z-1)=2\varrho(z)$
+  used_in: []
+  note: Not used here. It gives the zeros of the function.
+- hypothesis: The bound for $\varrho$
+  used_in:
+  - s1
+  - s4
+  - s5
+techniques:
+- atom: tech.deform-and-watch
+  citation: The arc is moved into the segment. The integral does not change, because the function is holomorphic
+    in between and small near the common end on the real line.
+  span:
+  - s4
+  distance: 2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/Functional.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.Functional.certificate
+  scope: For both signs and all holomorphic data satisfying the stated conditions proves absolute convergence, continuity,
+    exponential decay and the Fourier equation. Uses the Gaussian identity, Fubini, inversion and primitive estimates
+    on the tangent discs. C is taken nonnegative as forced by its bound.

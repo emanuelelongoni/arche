@@ -1,0 +1,22 @@
+id: geo.eight.equality
+kind: statement
+cluster: geo-eight
+status: draft
+title: What a perfect function must do
+gist: If the bound is reached by a lattice, the function is zero at all vectors of the lattice, and its transform
+  at all vectors of the dual one.
+body: |-
+  Let $f$ and $r$ be as in [[geo.eight.linear-bound]]. Let $\Lambda=A\mathbb Z^n$ be a lattice whose vectors other than $0$ have at least the length $r$, and let $D=|\det A|$. Then $f(0)>0$ and $D\ge\frac{\hat f(0)}{f(0)}$.
+
+  If $D=\frac{\hat f(0)}{f(0)}$, then $f(x)=0$ for all $x\in\Lambda$ with $x\ne0$, and $\hat f(y)=0$ for all $y\in\Lambda^*$ with $y\ne0$.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.linear-bound
+  capability: read
+  reason: Know the conditions on the function.
+- atom: ana.transform.poisson-lattice
+  capability: read
+  reason: Know the dual lattice.

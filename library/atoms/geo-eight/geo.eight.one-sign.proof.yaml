@@ -1,0 +1,63 @@
+id: geo.eight.one-sign.proof
+kind: proof
+cluster: geo-eight
+status: draft
+title: It would vanish outside of a ball
+gist: For the sign plus the function would live in a ball and so would its transform, and for the sign minus the
+  bound would be a negative number.
+body: |-
+  *The idea*
+
+  If $\hat f=f$, the two conditions on signs concern the same function. Together they leave no room for it outside of a ball.
+
+  *The argument*
+
+  *Step 1.* The case $\varepsilon=1$ is impossible. Suppose that $f$ satisfies the conditions for $r$. For $|x|\ge r$ we have $f(x)\le0$ and $f(x)=\hat f(x)\ge0$, so $f(x)=0$. Let $e$ be a vector of length $1$. Then for real $s$
+  $$f(se)=\hat f(se)=\int_{|x|\le r}f(x)e^{-2\pi is\langle x,e\rangle}\,dx.$$
+  The integral makes sense for every complex $s$. As $f$ is $0$ outside of a ball, one may insert the power series of the exponential function and integrate member by member. So the integral is a power series in $s$ that converges for all $s\in\mathbb C$. It is $0$ for all real $s\ge r$. By [[ana.complex.identity]] it is $0$ for all $s$. For $s=0$ we get $\hat f(0)=0$, which contradicts $\hat f(0)>0$.
+
+  *Step 2.* The case $\varepsilon=-1$ is impossible. Suppose that $f$ satisfies the conditions for $r$. Then $\frac{f(0)}{\hat f(0)}=-1$. By [[geo.eight.linear-bound]] every packing of unit balls has a negative upper density. But the lattice $2\mathbb Z^n$ is a packing with the density $V_n2^{-n}>0$. $\blacksquare$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+proves: geo.eight.one-sign
+requires:
+- atom: ana.complex.identity
+  capability: apply
+  reason: Show that a transform which is zero on a half-line is zero.
+- atom: geo.eight.linear-bound
+  capability: apply
+  reason: Get an impossible bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The sign plus
+  output: The case $\varepsilon=1$ is impossible.
+- id: s2
+  title: The sign minus
+  output: The case $\varepsilon=-1$ is impossible.
+hypotheses:
+- hypothesis: $\hat f=\varepsilon f$
+  used_in:
+  - s1
+  - s2
+- hypothesis: The function $f$ is continuous and has the bound.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.put-in-the-case-that-tells-all
+  citation: The packing $2\mathbb Z^n$ alone refutes a negative bound.
+  span:
+  - s2
+  distance: 2
+lean:
+  path: lean/Arche/Lessons/Astra/GeoEight1/OneSign.lean
+  declaration: Arche.Lessons.Astra.GeoEight1.OneSign.certificate
+  scope: In every positive dimension the positive eigenvalue is excluded by an entire Fourier transform on a complex
+    ray, and the negative eigenvalue by applying the packing bound to twice the integer lattice.

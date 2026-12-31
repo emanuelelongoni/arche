@@ -109,6 +109,7 @@ import Arche.Lessons.Astra.AnaRates1.Travel
 import Arche.Lessons.Astra.AnaRates2.Bucket
 import Arche.Lessons.Astra.AnaRates3.Doses
 import Arche.Lessons.Astra.AnaRates3.Taps
+import Arche.Lessons.Astra.AnaTransform1.Lattice
 import Arche.Lessons.Astra.CatModelLTopologyCategories1.Quillen
 import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Runs
 import Arche.Lessons.Astra.ClaimsAQuestionOfYourOwn1.Twos
@@ -453,6 +454,32 @@ import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody2.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Clock
 import Arche.Lessons.Astra.ClaimsDevGeoAffineAverageAskEverybody3.Loaf
 import Arche.Lessons.Astra.ClaimsDevGeoAffineLinesWhereDidItGo1.Affine
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Arcs
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Balls
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice1.Tent
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Fault
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Overlaps
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Scaling
+import Arche.Lessons.Astra.ClaimsDevGeoEightBoundCountedTwice2.Waves
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI1.Algebra
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI1.Gaussian
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI1.Inversion
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI1.Mixture
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI2.Changes
+import Arche.Lessons.Astra.ClaimsDevGeoEightPathsFourWaysToI2.Limit
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Mean
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Shell
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Sparse
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Split
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost1.Tent
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Bell
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Equality
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Shapes
+import Arche.Lessons.Astra.ClaimsDevGeoEightPerfectNothingLost2.Tents
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Exponential
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Ratio
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls1.Shell
+import Arche.Lessons.Astra.ClaimsDevGeoEightSignItOnlyFalls2.Sign
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Affine
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Plane
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet1.Relations
@@ -1141,6 +1168,21 @@ import Arche.Lessons.Astra.GeoCauchyNMissingGeometry1.Rigidity
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Arm
 import Arche.Lessons.Astra.GeoCauchySecondLaneTwo1.Complete
 import Arche.Lessons.Astra.GeoConvexBodiesKSeventhSelection1.JohnBound
+import Arche.Lessons.Astra.GeoEight1.Double
+import Arche.Lessons.Astra.GeoEight1.Equality
+import Arche.Lessons.Astra.GeoEight1.Functional
+import Arche.Lessons.Astra.GeoEight1.Inequality
+import Arche.Lessons.Astra.GeoEight1.Linear
+import Arche.Lessons.Astra.GeoEight1.Magic
+import Arche.Lessons.Astra.GeoEight1.OneSign
+import Arche.Lessons.Astra.GeoEight1.Periodic
+import Arche.Lessons.Astra.GeoEight2.Concrete
+import Arche.Lessons.Astra.GeoEight2.Optimal
+import Arche.Lessons.Astra.GeoEight2.Packing
+import Arche.Lessons.Astra.GeoEight2.Solutions
+import Arche.Lessons.Astra.GeoEight3.Witness
+import Arche.Lessons.Astra.GeoEight4.Line
+import Arche.Lessons.Astra.GeoEight4.Zeros
 import Arche.Lessons.Astra.GeoManifoldsLTopologyCategories1.DeRham
 import Arche.Lessons.Astra.GeoRiemannRochNMissingGeometry1.Euler
 import Arche.Lessons.Astra.IntervalsAreConnected.Intervals
@@ -1238,6 +1280,8 @@ import Arche.Lessons.Astra.NilpotentStabilityGroups1.Bottom
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Coprime
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Nilpotence
 import Arche.Lessons.Astra.NilpotentStabilityGroups1.Two
+import Arche.Lessons.Astra.NtModularForms1.Derivatives
+import Arche.Lessons.Astra.NtModularForms1.Level
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Congruences
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.FourthRoot
 import Arche.Lessons.Astra.PagesFieldsAndRemainders.Quantifiers
@@ -1623,4 +1667,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

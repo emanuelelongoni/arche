@@ -1,0 +1,31 @@
+id: geo.eight.linear-bound
+kind: statement
+cluster: geo-eight
+status: draft
+title: A function that bounds every packing
+gist: One function with the right signs, together with its Fourier transform, bounds the density of all packings of
+  balls in its dimension.
+body: |-
+  (Cohn and Elkies) Let $f:\mathbb R^n\to\mathbb R$ be continuous, and suppose that there is a number $C$ with $|f(x)|\le C(1+|x|)^{-n-1}$ and $|\hat f(x)|\le C(1+|x|)^{-n-1}$ for all $x$. Let $r>0$. Suppose that
+
+  - $f(x)\le0$ for all $x$ with $|x|\ge r$,
+  - $\hat f(y)$ is real and $\hat f(y)\ge0$ for all $y$, and $\hat f(0)>0$.
+
+  Then every packing of unit balls in $\mathbb R^n$ has at most the upper density
+  $$V_n\Bigl(\frac r2\Bigr)^n\frac{f(0)}{\hat f(0)}.$$
+  Here $V_n$ is the volume of the unit ball.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.packing.density
+  capability: read
+  reason: Know packings and their upper density.
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the Fourier transform in several variables.
+relations:
+- relation: same-idea-as
+  target: geo.packing.delsarte
+  reason: There the points lie on a sphere, and the polynomials $P_k$ take the place of the waves.

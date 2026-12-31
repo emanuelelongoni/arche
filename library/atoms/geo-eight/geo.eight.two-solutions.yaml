@@ -1,0 +1,33 @@
+id: geo.eight.two-solutions
+kind: statement
+cluster: geo-eight
+status: draft
+title: Two solutions, one for each sign
+gist: A quotient of Eisenstein series solves the functional equation with the sign plus, and a combination of three
+  theta functions solves it with the sign minus.
+body: |-
+  Let $U$, $V$, $W$ be the functions in [[nt.modforms.level-two]]. For $z\in\mathbb H$ let
+  $$\varphi=\frac{(E_2E_4-E_6)^2}\Delta,\qquad\psi=128\Bigl(\frac{U+V}{W^2}+\frac{U-W}{V^2}\Bigr).$$
+
+  (a) The function $\varrho=\varphi$ satisfies all conditions in [[geo.eight.functional-equation]] with $\varepsilon=1$, and $\varrho=\psi$ satisfies them with $\varepsilon=-1$.
+
+  (b) The functions $\Phi$ that belong to them are
+  $$\Phi_+(z)=z^2\varphi\Bigl(-\frac1z\Bigr),\qquad\Phi_-(z)=-z^2\psi\Bigl(-\frac1z\Bigr)=128\Bigl(\frac{V+W}{U^2}+\frac{W-U}{V^2}\Bigr).$$
+  Both satisfy the additional bound in [[geo.eight.double-zeros]] (b).
+
+  (c) There is a number $C$ such that for all $t\ge1$
+  $$\Bigl|\Phi_+(it)+\frac{36}{\pi^2}e^{2\pi t}-\frac{8640}\pi t+\frac{18144}{\pi^2}\Bigr|\le Ce^{-\pi t},\qquad\bigl|\Phi_-(it)-e^{2\pi t}-144\bigr|\le Ce^{-\pi t}.$$
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: geo.eight.functional-equation
+  capability: read
+  reason: Know the conditions.
+- atom: nt.modforms.level-two
+  capability: read
+  reason: Know the three functions.
+- atom: nt.modforms.eisenstein-two
+  capability: read
+  reason: Know the function $E_2$.

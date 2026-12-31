@@ -1,0 +1,29 @@
+id: ana.transform.poisson-lattice
+kind: statement
+cluster: ana-transform
+status: draft
+title: Poisson's formula for a lattice
+gist: The sum of a function over a lattice is a sum of its transform over the dual lattice, divided by the covolume.
+body: |-
+  Let $L=A\mathbb Z^n$ with an invertible real $n\times n$ matrix $A$, let $D=|\det A|$, and let
+  $$L^*=\{y\in\mathbb R^n:\langle x,y\rangle\in\mathbb Z\text{ for all }x\in L\}$$
+  be the *dual lattice*. Let $f:\mathbb R^n\to\mathbb C$ be continuous, and suppose that there is a number $C$ with
+  $$|f(x)|\le\frac C{(1+|x|)^{n+1}},\qquad|\hat f(x)|\le\frac C{(1+|x|)^{n+1}}\qquad(x\in\mathbb R^n).$$
+  Then $L^*=(A^{\mathsf T})^{-1}\mathbb Z^n$, and for every $v\in\mathbb R^n$
+  $$\sum_{x\in L}f(x+v)=\frac1D\sum_{y\in L^*}\hat f(y)e^{2\pi i\langle y,v\rangle}.$$
+  Both sums converge absolutely.
+source:
+  path: docs/commissions/packing-eight/README.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the Fourier transform in several variables.
+- atom: geo.lattice.discrete
+  capability: read
+  reason: Know lattices.
+relations:
+- relation: generalises
+  target: ana.transform.poisson
+  reason: That is the lattice of the integers on the line.

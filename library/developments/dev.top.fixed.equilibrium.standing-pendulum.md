@@ -12,7 +12,9 @@ mathematics-changed: yes
 
 A pendulum with a little friction obeys the law
 $$\theta'' = -\sin\theta - \tfrac12\theta' ,$$
-where $\theta$ is the angle from the lowest position. Let it hang and push it a little: the swings die out. Stand it upright, exactly on its head, and push it a little: it falls.
+where $\theta$ is the angle from the lowest position. Let it hang and push it a little: the swings die out. Stand it upright, exactly on its head, and push it a little: [it falls][^falls].
+
+[^falls]: Let $z = \theta - \pi$ be the angle from the upright position. Then $z'' = \sin z - \frac12z'$, that is, $(e^{t/2}z')' = e^{t/2}\sin z$. The solutions exist for all times, because the right side of the law has bounded derivatives. Let $z(0) = 0$ and $z'(0) > 0$. (The other direction is symmetric.) As long as $0 \le z \le \frac\pi2$, the product $e^{t/2}z'$ does not fall, so $z' > 0$ and $z$ increases. Suppose that $z$ never reaches $\frac\pi2$. Then from the time $1$ on $\sin z \ge c$ with $c = \sin z(1) > 0$, and so $e^{t/2}z' \ge 2c\,(e^{t/2} - e^{1/2})$. Hence $z'$ is larger than $c$ from some time on, and $z$ cannot stay below $\frac\pi2$.
 
 The same law holds in both places. Where does it contain that the motions are so different?
 
@@ -95,7 +97,7 @@ Let $f$ be continuously differentiable near $0 \in \mathbb R^n$ with $f(0) = 0$,
 This was your guess about where to look. Compare:
 :::
 
-In the derivative of the right side at the resting point, in the signs of the real parts of its eigenvalues. Hanging: both are $-\frac14$. In the linear law the angle is $e^{-t/4}$ times a sum of a cosine and a sine of $\frac{\sqrt{15}}4t$. For the pendulum itself the last theorem says that small swings die out at least as fast as some $Ce^{-\beta t}$. Standing: one eigenvalue is positive, $-\frac14 + \frac{\sqrt{17}}4 \approx 0.78$, and the other one is negative. In the linear law a deviation has two parts, and the part that belongs to the positive one grows like $e^{0.78\,t}$. The friction has not disappeared, it only cannot win.
+In the derivative of the right side at the resting point, in the signs of the real parts of its eigenvalues. Hanging: both are $-\frac14$. In the linear law the angle is $e^{-t/4}$ times a sum of a cosine and a sine of $\frac{\sqrt{15}}4t$. For the pendulum itself the last theorem says that small swings die out at least as fast as some $Ce^{-\beta t}$. Standing: one eigenvalue is positive, $-\frac14 + \frac{\sqrt{17}}4 \approx 0.78$, and the other one is negative. In the linear law a deviation has two parts, and the part that belongs to the positive one is multiplied by $e^{\lambda t}$ with $\lambda = \frac{\sqrt{17} - 1}4$. If it is not $0$ at the start, it grows beyond every bound. The friction has not disappeared, it only cannot win.
 
 If the largest real part is $0$, the matrix need not decide. For a pendulum *without* friction the eigenvalues at the bottom are $\pm i$. Does it attract, hold, or let go? This has to be found out [in another way](/read/dev.top.fixed.watching.water-in-a-bowl).
 
@@ -138,23 +140,23 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write stick proof | How long does it stand?
-A pendulum stands on its head and is off by the angle $\varepsilon > 0$. Let it start in the growing direction of the linear law, with the angular velocity $0.78\,\varepsilon$, and reckon with the deviation $\varepsilon\,e^{0.78\,t}$ as long as it is small. After what time is it off by $\frac1{10}$ in this model, if $\varepsilon = 10^{-3}$, $10^{-6}$ or $10^{-12}$? What do you learn about balancing by careful placing?
+A pendulum stands on its head and is off by the angle $\varepsilon > 0$. Let it start in the growing direction of the linear law, with the angular velocity $\lambda\varepsilon$, where $\lambda = \frac{\sqrt{17} - 1}4$ is the positive eigenvalue. Round $\lambda$ to $0.78$ and reckon with the deviation $\varepsilon\,e^{0.78\,t}$ as long as it is small. After what time is it off by $\frac1{10}$ in this model, if $\varepsilon = 10^{-3}$, $10^{-6}$ or $10^{-12}$? What do you learn about balancing by careful placing?
 +++ hint
 Solve $\varepsilon\,e^{0.78\,t} = \frac1{10}$.
 +++
-$t = \frac{\ln\frac1{10\varepsilon}}{0.78}$. This is about $5.9$, $14.8$ and $32.5$ units of time. Placing it a thousand million times as carefully gives only five and a half times the time. The time grows like the logarithm of the accuracy. Each further unit of time asks for a start that is about $2.2$ times as accurate. So careful placing can make the pendulum stand for any time that is given in advance, but it does not protect it against small disturbances later. Whoever wants to balance for long has to correct again and again, and in this way changes the law.
+$t = \frac{\ln\frac1{10\varepsilon}}{0.78}$. This is about $5.9$, $14.8$ and $32.5$ units of time. Placing it a thousand million times as carefully gives only five and a half times the time. The time grows like the logarithm of the accuracy. Each further unit of time asks for a start that is about $2.2$ times as accurate. So in this model, where nothing disturbs the pendulum later, careful placing alone is enough for any time that is given in advance. But it is no guarantee for ever: a later push, however small, can put a part into the growing direction again.
 :::
 
 :::write rabbits proof | Two that live on the same grass
-Two kinds of animals follow the law $x' = x(3 - x - 2y)$, $y' = y(2 - x - y)$. Find all equilibria with $x, y \ge 0$, and decide each one by its eigenvalues. Can both kinds live together for ever? And will they, if they start near such a state?
+Two kinds of animals follow the law $x' = x(3 - x - 2y)$, $y' = y(2 - x - y)$. Find all equilibria with $x, y \ge 0$, and decide each one by its eigenvalues. Can both kinds live together for ever? If they start near such a state, is it certain that neither of the two numbers tends to $0$?
 +++ hint
-There are four. The derivative is $\begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}$.
+There are four. The derivative is $\begin{pmatrix} 3 - 2x - 2y & -2x \\ -y & 2 - x - 2y \end{pmatrix}$. For the last question start at $(1 + h, 1 - h)$ and look at $\ln\frac xy$.
 +++
 A product is $0$ if a factor is. This gives $(0, 0)$, $(3, 0)$, $(0, 2)$, and with $x + 2y = 3$, $x + y = 2$ the point $(1, 1)$.
 
-At $(0, 0)$ the matrix has $3$ and $2$ on the diagonal and $0$ beside it: not stable. Every start near it other than $(0, 0)$ itself leaves a small neighbourhood, since there at least one kind multiplies. At $(3, 0)$ it is $\begin{pmatrix} -3 & -6 \\ 0 & -1 \end{pmatrix}$, with $-3$ and $-1$: asymptotically stable. At $(0, 2)$ it is $\begin{pmatrix} -1 & 0 \\ -2 & -2 \end{pmatrix}$, with $-1$ and $-2$: asymptotically stable. At $(1, 1)$ it is $\begin{pmatrix} -1 & -2 \\ -1 & -1 \end{pmatrix}$, with the determinant $1 - 2 = -1$: a saddle, so not stable.
+At $(0, 0)$ the matrix has $3$ and $2$ on the diagonal and $0$ beside it: not stable. Every start near it other than $(0, 0)$ itself leaves the square $0 \le x, y \le \frac12$: there both factors $3 - x - 2y$ and $2 - x - y$ are at least $1$, so $(x + y)' \ge x + y$, and $x + y$ would exceed $1$ after some time. At $(3, 0)$ it is $\begin{pmatrix} -3 & -6 \\ 0 & -1 \end{pmatrix}$, with $-3$ and $-1$: asymptotically stable. At $(0, 2)$ it is $\begin{pmatrix} -1 & 0 \\ -2 & -2 \end{pmatrix}$, with $-1$ and $-2$: asymptotically stable. At $(1, 1)$ it is $\begin{pmatrix} -1 & -2 \\ -1 & -1 \end{pmatrix}$, with the determinant $1 - 2 = -1$: a saddle, so not stable.
 
-Both kinds can live together for ever, in the state $(1, 1)$. Whoever starts near enough to it stays near it for any time that is given in advance. But this state is not stable: there are arbitrarily small disturbances that lead away from it. Near $(3, 0)$ the number $y$ tends to $0$, and near $(0, 2)$ the number $x$ does. So it depends on the start which kind is left over.
+Both kinds can live together for ever, in the state $(1, 1)$. Whoever starts near enough to it stays near it for any time that is given in advance. But nothing is certain for ever, however near one starts. Let $0 < h < 1$ and start at $(1 + h, 1 - h)$. Both numbers stay positive, and they stay bounded, since $x$ falls where $x > 3$ and $y$ falls where $y > 2$. The motion cannot leave the region $x \ge 1 + h$, $0 < y \le 1 - h$: on the edge $x = 1 + h$ we have $3 - x - 2y \ge h$, and on the edge $y = 1 - h$ we have $2 - x - y \le 0$. In this region $\bigl(\ln\frac xy\bigr)' = (3 - x - 2y) - (2 - x - y) = 1 - y \ge h$. So $\frac xy$ grows beyond every bound, and as $x$ is bounded, $y \to 0$. From $(1 - h, 1 + h)$ all these inequalities are reversed, and $x \to 0$. So arbitrarily near to $(1, 1)$ there are starts after which the one kind dies out, and starts after which the other one does.
 :::
 
 :::write unit proof | Which second?

@@ -122,9 +122,9 @@ Joseph-Louis Lagrange proved the theorem in $1770$. Older proofs often treat eve
 Every natural number is a sum of three squares of integers.
 :::
 
-This is false. The squares up to $7$ are $0, 1, 4$, and no three of them add up to $7$. The squares modulo $8$ are $0, 1, 4$ too, and three of them never give $7$ modulo $8$. So $15$, $23$ and $31$ fail as well. And if three squares had the sum $28$, all three would be even, because odd squares are $1$ modulo $4$. Halving would give three squares with the sum $7$. [Which numbers need the fourth square?](/read/dev.nt.squares.three.a-line-through-a-sphere)
+This is false. The squares up to $7$ are $0, 1, 4$, and no three of them add up to $7$. The squares modulo $8$ are $0, 1, 4$ too, and three of them never give $7$ modulo $8$. So $15$, $23$ and $31$ fail as well. And if $x^2 + y^2 + z^2 = 28$, then $x$, $y$ and $z$ are all even, because the squares of odd numbers are $1$ modulo $4$ and those of even numbers $0$. So $\left(\frac x2\right)^2 + \left(\frac y2\right)^2 + \left(\frac z2\right)^2 = 7$, and this cannot be. [Which numbers need the fourth square?](/read/dev.nt.squares.three.a-line-through-a-sphere)
 
-And why four, and not three, in the rule for products? We want a rule for $n$ squares like the one above: each $z_j$ is a sum of products $a_ib_k$ with fixed real numbers before them. [Such rules exist only for $n = 1, 2, 4$ and $8$](/atom/geo.quaternions.composition). This is a much deeper theorem.
+And why four, and not three, in the rule for products? We want a rule for $n \ge 1$ squares like the one above, for all real numbers $a_i$ and $b_k$: each $z_j$ is a sum of products $a_ib_k$ with fixed real numbers before them. [Among the integers $n \ge 1$ such rules exist only for $n = 1, 2, 4$ and $8$](/atom/geo.quaternions.composition). This is a much deeper theorem.
 
 ## What to take with you
 

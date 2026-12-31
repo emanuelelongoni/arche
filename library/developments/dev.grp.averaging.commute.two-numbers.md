@@ -34,15 +34,15 @@ $$T = \begin{pmatrix} a & b & b \\ b & a & b \\ b & b & a \end{pmatrix}$$
 [^bands]: ![bands]
   Six towns. On the left all renamings are allowed, on the right only the six turns of a circle on which they stand at equal distances. Equal shades are equal numbers.
 
-This settles the question, and yet it explains nothing. *Why two?* On [the page before](/read/dev.grp.averaging.split.centre-of-six) the lists fell into two pieces, the constant ones and those with the sum zero. From now on let there be $n \ge 2$ towns, and let the numbers be complex. Then this is always so: subtract the average from a list.
+This settles the question, and yet it explains nothing. *Why two?* Let us go back to all renamings and to the rule with $a$ on the diagonal and $b$ everywhere else. From now on let there be $n \ge 2$ towns, and let the numbers be complex. As on [the page before](/read/dev.grp.averaging.split.centre-of-six), each list is a constant one plus one with the sum zero: subtract the average. So the space of the lists is the direct sum of two kept subspaces, the constant lists $L$ and the lists with the sum zero $S$.
 
 :::pause
 What does $T$ do to a constant list, and what to a list with the sum zero?
 +++
-A constant list $(c, \dots, c)$ goes to $(a + (n - 1)b)$ times itself. For a list $x$ with the sum zero the new number of the town $i$ is $ax_i + b(0 - x_i) = (a - b)x_i$. So $T$ multiplies by $a + (n - 1)b$ on the first piece and by $a - b$ on the second one.
+A constant list $(c, \dots, c)$ goes to $(a + (n - 1)b)$ times itself. For a list $x$ with the sum zero the new number of the town $i$ is $ax_i + b(0 - x_i) = (a - b)x_i$. So $T$ multiplies by $a + (n - 1)b$ on $L$ and by $a - b$ on $S$.
 :::
 
-*One number for each piece.* Is this an accident of the towns, or is it always so?
+*One number for each of the two parts.* We shall see that under all renamings $S$ cannot be split any further. Is it an accident of the towns that a part of this kind gets one number, or is it always so?
 
 ## Zero or perfect
 
@@ -151,7 +151,7 @@ By $2 + i^m + i^{-m}$, so by $4, 2, 0, 2$. The list $v_2 = (1, -1, 1, -1)$ is wi
 
 Two of the four numbers were equal. The same happens in chemistry. A molecule vibrates a little about its position of rest. For small vibrations one takes the forces as linear, and then the frequencies are found from a matrix: its eigenvalues are their squares, up to a factor. If the molecule has a symmetry, this matrix commutes with the group.
 
-Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. So it is a sum of pieces. *If a piece of dimension two occurs, two of these frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
+Each eigenspace of such a matrix $T$ is kept by the group, for it is the kernel of $T - \lambda\,\mathrm{id}$. For a finite group it is then a sum of pieces, by Maschke's theorem. (This also holds if the molecule has infinitely many symmetries. They keep all lengths, if one measures each displacement with the root of the mass as a factor, so with a subspace they also keep the vectors at right angles to it.) *If a piece of dimension two occurs, two of these frequencies are equal*, and no change of the masses or springs that respects the symmetry can separate them. If one sees *these* two frequencies move apart, the symmetry is broken.
 
 A molecule of methane has a carbon atom in the middle of four hydrogen atoms, with the symmetry of a tetrahedron. For small vibrations it can vibrate in nine independent ways, but it has at most four different frequencies. They belong to pieces of the dimensions $1$, $2$, $3$ and $3$, whatever the forces are, as long as they respect the symmetry. (One way to find these four pieces uses the [traces of the symmetries](/atom/grp.extensions.character-orthogonality). We only state the result.)
 

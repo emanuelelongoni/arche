@@ -44,7 +44,7 @@ This was your guess:
 
 If you tried only eight lamps, you may have thought that each tick loses something. With six lamps something is lost [only at the first two ticks][^six]. From the second tick on the patterns go round in a circle, and each one is back six ticks later. For some patterns this circle is only the dark one, but not for a single lit lamp.
 
-[^six]: At a tick each lamp takes part in two comparisons. So after it the number of lit lamps is even. The pattern in which every second lamp is on has an odd number of them, so it cannot occur after a tick. At the second tick all lamps on and all lamps off, two patterns with an even number, both become dark. So something is lost once more. But eight ticks compare over eight places, and among six lamps these are two places. So eight ticks do the same as two ticks, and each pattern after the second tick is there again after the eighth. So from then on nothing is lost.
+[^six]: At a tick each lamp takes part in two comparisons. So after it the number of lit lamps is even. The pattern in which every second lamp is on has an odd number of them, so it cannot occur after a tick. Now begin with every second lamp on, or with all lamps off. After one tick the first pattern has all lamps on, and the second is dark. After two ticks both are dark. So the second tick makes two patterns equal that can both occur after the first, and something is lost once more. But eight ticks compare over eight places, and among six lamps these are two places. So eight ticks do the same as two ticks, and each pattern after the second tick is there again after the eighth. So from then on nothing is lost.
 
 :::pause
 Eight ticks are enough for eight lamps. Are fewer enough for every pattern?

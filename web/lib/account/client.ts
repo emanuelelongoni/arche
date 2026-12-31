@@ -30,6 +30,10 @@ export async function enterCode(email: string, otp: string) {
   await call("sign-in/email-otp", { email, otp });
   const { reader: r } = (await fetch("/api/account").then((x) => x.json())) as { reader?: Reader | null };
   if (!r) throw new Refused("The code was right, but this browser did not keep you signed in. Does it refuse cookies?");
+  // Whether this is an editor is asked anew (lib/editorialClient.ts), since a sign-in that ran out was answered with no.
+  try {
+    localStorage.removeItem(`arche-editor.${r.id}`);
+  } catch {}
   await become(r);
 }
 

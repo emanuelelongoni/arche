@@ -15,3 +15,13 @@ references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - grp.zoo.f20
 - grp.zoo.s4
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: apply
+  reason: '$\Phi(S_4)$ is shown to be trivial by intersecting maximal subgroups of $S_4$.'
+- atom: grp.nilpotent.eg-s4-maximal-subgroup-of-index-four
+  capability: apply
+  reason: It shows that each point stabiliser, a copy of $S_3$ of index $4$, is a maximal subgroup of $S_4$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Generation of $\Phi(D)$ by squares and commutators gives $\Phi(D) = \lbrace e, (1\,3)(2\,4) \rbrace$ for the dihedral subgroup $D$ of order $8$.

@@ -16,6 +16,19 @@ source:
   last: 175
 references:
 - grp.classification.false-four-times-odd-index-two
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 asserts that the subgroup $K$ is normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $K$ asserted to exist has index $2$ in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts 2 and 3 describe $K$ as the set of elements of odd order and say that every other element has even order.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 2 says that every automorphism of $G$ maps $K$ onto itself.
 relations:
 - relation: contrasts-with
   target: grp.classification.false-four-times-odd-index-two

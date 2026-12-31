@@ -17,3 +17,13 @@ source:
 references:
 - grp.foundations.even-order-has-involution
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: All the orders are computed in the group of residues modulo $12$ under addition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table lists for each residue $x$ the least $m \ge 1$ with $mx \equiv 0 \pmod{12}$, which is its order.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Writing each residue as $k \cdot 1$ gives its order as $12 / \gcd(12, k)$.

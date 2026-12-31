@@ -24,3 +24,10 @@ references:
 - grp.abelian.rank-well-defined.proof-count-f-mod-2f
 - grp.abelian.subgroups-of-free-abelian.proof-project-and-split
 - grp.order.zorn
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The rank is attached to a free abelian group with a finite basis, so you need to know what a basis of such a group is.
+- atom: grp.abelian.rank-well-defined
+  capability: state
+  reason: The rank is the number of elements of a basis, which makes sense only because any two bases of $F$ have equally many elements.

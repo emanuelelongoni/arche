@@ -19,6 +19,16 @@ source:
   first: 179
   last: 191
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The theorem joins a subnormal series of $G/N$ to one of $N$ and speaks of its length, factors and normality.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: 'The upper terms $M_i = \pi^{-1}(Q_i)$ are preimages under the quotient map $\pi : G \to G/N$.'
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The statement identifies each upper factor by an isomorphism $M_i / M_{i+1} \cong Q_i / Q_{i+1}$.
 relations:
 - relation: uses
   target: grp.homs.correspondence

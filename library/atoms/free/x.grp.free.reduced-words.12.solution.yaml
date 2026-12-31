@@ -19,6 +19,13 @@ techniques: []
 references:
 - grp.free.free-product-normal-form
 - grp.free.ping-pong
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The argument works letter by letter in words over the symbols $x$ and $x^{-1}$.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Both directions test whether two neighbouring letters form an inverse pair, which is what decides whether the word is reduced.
 annotations:
   technique_note:
   - None from the registry. The proof cuts the word at the places where the symbol changes and reads off

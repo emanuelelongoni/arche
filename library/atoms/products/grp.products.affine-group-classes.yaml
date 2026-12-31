@@ -17,6 +17,22 @@ source:
   last: 296
 references:
 - grp.products.false-affine-fixed-point-over-rings
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The theorem is about the maps $f_{a,b}$ of $\operatorname{Aff}(F)$, with their multipliers and translations.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part 2 determines the conjugacy classes of $\operatorname{Aff}(F)$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Part 3 writes out the class equation $q(q-1) = 1 + (q-1) + (q-2)q$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 4 gives the order of each map $f_{a,b}$.
+- atom: ring.characteristic
+  capability: read
+  reason: The order of a translation in part 4 depends on the characteristic of $F$.
 relations:
 - relation: contrasts-with
   target: grp.products.false-affine-fixed-point-over-rings

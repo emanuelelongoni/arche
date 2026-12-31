@@ -19,3 +19,19 @@ source:
 references:
 - grp.free.metacyclic-by-generators
 - grp.sylow.conjugacy
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: A metacyclic group has a cyclic normal subgroup with cyclic quotient, and a Z-group has cyclic Sylow subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The cyclic subgroup $N$ in the definition of a metacyclic group has to be normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second condition on a metacyclic group is that the quotient $G/N$ is cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Z-group is defined by the condition that all its Sylow subgroups are cyclic.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: It shows that the pairs in $G(m, n, r)$ with the twisted product form a group of order $mn$.

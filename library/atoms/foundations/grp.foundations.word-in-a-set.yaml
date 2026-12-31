@@ -16,3 +16,10 @@ source:
   last: 140
 references:
 - grp.foundations.generalised-associativity
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Letters take their values $x$ and $x^{-1}$ in a group $G$, and the empty word has the value $e$.
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: It shows that the product of the values of the letters needs no brackets, so that every word has one value.

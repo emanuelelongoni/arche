@@ -31,6 +31,22 @@ references:
 - grp.zoo.a5-icosahedron
 - grp.zoo.s4-cube
 - x.grp.free.presentations-of-standard-groups.05
+requires:
+- atom: grp.free.triangle-presentation
+  capability: read
+  reason: The group $P_n$ is the triangle presentation $T(2, 3, n)$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The first four statements are isomorphisms from $P_n$ to permutation groups, given on the generators.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $P_2$ and $P_4$ are identified with $S_3$ and $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups $P_3$ and $P_5$ are identified with $A_4$ and $A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The images of $a$ and $b$ are written in cycle notation, such as $(1\,2)(3\,4)$.
 relations:
 - relation: equivalent-to
   target: grp.zoo.a4-generators-and-presentation

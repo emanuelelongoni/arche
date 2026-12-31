@@ -12,3 +12,16 @@ source:
   last: 419
 references:
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example shows that $\zeta_n$ has order $n$, which is different from its modulus.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $\zeta_n$ has order $n$, the subgroup $\langle \zeta_n \rangle$ has exactly $n$ different elements.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial of degree $n$ has at most $n$ roots, so $\mu_n$ contains nothing beyond the powers of $\zeta_n$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It identifies the subgroup of $\mu_n$ of order $d$ as the set of elements with $z^d = 1$, which gives $\mu_d \subseteq \mu_{d'}$ exactly when $d \mid d'$.

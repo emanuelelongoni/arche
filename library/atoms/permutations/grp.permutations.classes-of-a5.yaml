@@ -13,3 +13,13 @@ source:
   first: 175
   last: 181
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The classes listed are those of the group $A_5$ of even permutations.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: A conjugacy class of $A_5$ collects the elements $g x g^{-1}$ with $g \in A_5$, so conjugacy in $A_5$ is finer than in $S_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The classes are described as double transpositions, $3$-cycles and $5$-cycles.

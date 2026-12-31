@@ -11,6 +11,13 @@ source:
   first: 178
   last: 182
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The theorem says that the group $A_n$ of even permutations is the one subgroup of $S_n$ with this property.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim is about subgroups of index $2$ in $S_n$, that is, subgroups with exactly two left cosets.
 relations:
 - relation: uses
   target: grp.permutations.an-generated-by-3-cycles

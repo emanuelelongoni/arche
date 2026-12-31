@@ -19,3 +19,19 @@ source:
   last: 204
 references:
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.pgroups.block-code
+  capability: read
+  reason: Codewords, the distance of two words and the minimum distance come from block codes, here over the alphabet $\mathbb{F}_2$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: A linear code is defined to be a subgroup of $\mathbb{F}_2^n$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It shows that the subgroups of $\mathbb{F}_2^n$ are its subspaces, so a linear code has $2^k$ codewords.
+- atom: lin.systems.rank
+  capability: read
+  reason: The number $k$ in $2^k$ is the dimension of the code as a vector space.
+- atom: lin.bases.matrix-laws
+  capability: read
+  reason: The syndrome $M_r v$ is the product of the check matrix with a column vector.

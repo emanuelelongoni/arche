@@ -17,3 +17,19 @@ source:
   last: 185
 references:
 - grp.cosets.normal-closure
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: All four statements concern a free product $(P, j_G, j_H)$ and what its universal property gives.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statements are about homomorphisms $r_G$ and $\pi$ out of $P$, their kernels and whether they are injective.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The kernel of $r_G$ is said to be the normal closure of $j_H(H)$ in $P$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third statement identifies the quotient of $P$ by that normal closure with $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The fourth statement compares $P$ with the direct product $G \times H$ through the map $\pi$.

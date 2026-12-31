@@ -20,3 +20,25 @@ source:
   first: 195
   last: 208
 references: []
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The maps $f_{c,k}$, with their product, form the affine group of the line over $\mathbb{F}_p$, which the theorem studies.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The theorem computes in the field $\mathbb{F}_p$, using $\mathbb{F}_p^\times$ and inverses such as $(1 - c)^{-1}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The multiplier map $f_{c,k} \mapsto c$ is claimed to be a surjective homomorphism whose kernel is the group of translations.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second part asserts that $\mathrm{Aff}(\mathbb{F}_p)/T \cong \mathbb{F}_p^\times$ for the normal subgroup $T$ of translations.
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The third part says that $G_U$ is the internal semidirect product of the translations $T$ by the multiplications $M_U$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem claims that $T$ and $\mathbb{F}_p^\times$ are cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The last part states that $f_{c,k}$ with $c \ne 1$ has the same order as $c$ in $\mathbb{F}_p^\times$.

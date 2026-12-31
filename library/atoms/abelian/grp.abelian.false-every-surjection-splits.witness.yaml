@@ -13,3 +13,10 @@ source:
 refutes: grp.abelian.false-every-surjection-splits
 references:
 - grp.abelian.surjection-onto-free-splits.proof-lift-a-basis
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: 'A homomorphism $s : \mathbb{Z}/2 \to \mathbb{Z}$ must respect sums, which forces $2s(\bar 1) = 0$.'
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The target of the quotient map is the group $\mathbb{Z}/2$, in which $\bar 1 + \bar 1 = \bar 0$.

@@ -14,3 +14,22 @@ source:
   first: 231
   last: 238
 references: []
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: Part 1 is about the direct product $\prod_{i \in I} G_i$ of a family of groups.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: Part 2 is about the direct sum $\bigoplus_{i \in I} G_i$.
+- atom: set.size.same-size
+  capability: read
+  reason: Countable and uncountable compare the size of a set with that of $\mathbb{N}$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The direct sum is countable because it is made of countably many countable sets.
+- atom: set.choice.dependent
+  capability: read
+  reason: Both parts make countably many choices, which is what countable choice allows.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the direct sum and the direct product are not isomorphic.

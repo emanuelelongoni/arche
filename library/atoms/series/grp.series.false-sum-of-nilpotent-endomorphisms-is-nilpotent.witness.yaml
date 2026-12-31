@@ -19,3 +19,13 @@ source:
 refutes: grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
 references:
 - grp.products.endomorphisms-as-matrices
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The counterexample lives in the Klein four-group $V_4 = \langle a \rangle \times \langle b \rangle$, whose two generators of order $2$ the two maps move around.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: One must check that $f$ and $g$ are normal endomorphisms of $V_4$ with $f \circ f = 0$ and $g \circ g = 0$, so that both are nilpotent.
+- atom: grp.series.sum-of-endomorphisms
+  capability: apply
+  reason: The map $f + g$, given by $x \mapsto f(x)\,g(x)$, has to be a defined endomorphism of $V_4$ before one can ask whether it is nilpotent.

@@ -15,6 +15,13 @@ source:
   first: 143
   last: 151
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part 1 multiplies the indices $[G_i : G_{i+1}]$ along a chain, and these indices may be infinite.'
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 2 is about a subnormal series of $G$ and the orders of its factors $G_i / G_{i+1}$.
 relations:
 - relation: uses
   target: grp.cosets.index-multiplicative

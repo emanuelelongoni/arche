@@ -22,6 +22,16 @@ references:
 - grp.series.false-fitting-for-arbitrary-endomorphisms
 - grp.series.false-fitting-without-chain-conditions
 - grp.series.indecomposable-group
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The group $G$ in the theorem is assumed to be indecomposable.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Besides indecomposability, $G$ is assumed to satisfy Max-n and Min-n.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The alternative is stated for a normal endomorphism $f$, which is either nilpotent or an automorphism.
 relations:
 - relation: uses
   target: grp.series.fitting-lemma

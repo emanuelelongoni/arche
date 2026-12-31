@@ -13,6 +13,16 @@ source:
   first: 141
   last: 147
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts 1 and 3 are about the cyclic group $C_{p^2}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 2 counts in the direct product $C_p \times C_p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts 1 and 2 count the elements of order $p$.
 relations:
 - relation: specialises
   target: grp.pgroups.elementary-abelian-subgroup-count

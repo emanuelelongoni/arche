@@ -13,3 +13,10 @@ source:
 refutes: grp.extensions.false-commutator-of-lifts-without-centrality
 references:
 - grp.extensions.commutator-pairing.proof-change-lifts-by-central-elements
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The counterexample lives in $D_4$, where the relation $s r s^{-1} = r^{-1}$ gives the value of $[s, r]$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The two commutators $[s, e] = e$ and $[s, r] = r^2$ are computed from the definition to show that they differ.

@@ -15,6 +15,31 @@ source:
   first: 142
   last: 148
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The set $\mathrm{Syl}_p(G)$ of Sylow $p$-subgroups, with $k = n_p(G)$ elements, is what $G$ permutes.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: recognise
+  reason: Conjugation is an action of $G$ on its subgroups, here restricted to the Sylow $p$-subgroups.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'The permutations give a homomorphism $\psi : G \to S_k$ whose kernel is $K$.'
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The target of $\psi$ is the group $S_k$ of all permutations of $k$ points.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The image of $\psi$ is transitive on the $k$ points, which is why $\psi$ is not trivial.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: '$K$ is the intersection of the normalisers $N_G(P)$ of the Sylow $p$-subgroups.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: '$K$ is claimed to be a normal subgroup of $G$ different from $G$.'
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is that $G$ is not simple when $|G| \nmid k!$.
 relations:
 - relation: specialises
   target: grp.actions.n-factorial

@@ -17,3 +17,16 @@ source:
   last: 274
 references:
 - grp.series.false-equal-centralisers-means-g-isomorphic
+requires:
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: state
+  reason: Every part is a property of the subgroup $C=C_G(H/K)$, and part 3 is about central chief factors.
+- atom: grp.series.chief-series
+  capability: state
+  reason: Parts 2 to 4 concern chief factors, the action of $G$ on them and the relation $H/K\cong_G H'/K'$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 1 gives a homomorphism from $G$ into $\operatorname{Aut}(H/K)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 1 works in $G/K$ and embeds $G/C$ into $\operatorname{Aut}(H/K)$.

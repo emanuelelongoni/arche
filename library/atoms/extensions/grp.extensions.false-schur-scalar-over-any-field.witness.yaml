@@ -15,3 +15,16 @@ source:
 refutes: grp.extensions.false-schur-scalar-over-any-field
 references:
 - grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: One must check that $c \mapsto M$ is an irreducible representation of $C_3$ on $\mathbb{R}^2$ and that $T = M$ is a homomorphism from it to itself.
+- atom: grp.extensions.eg-invariant-inner-product-for-an-element-of-order-three
+  capability: read
+  reason: It supplies the matrix $M$ of order $3$ by which the generator of $C_3$ acts.
+- atom: lin.turn.eigen
+  capability: read
+  reason: An invariant line of $\mathbb{R}^2$ is spanned by an eigenvector of $M$, so irreducibility amounts to having no real eigenvalue.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Since $x^2 + x + 1$ has no real root, $M$ has no real eigenvalue.

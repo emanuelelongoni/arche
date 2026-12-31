@@ -15,4 +15,12 @@ source:
   first: 200
   last: 208
 references:
+- grp.series.minimal-normal-subgroup
 - grp.series.false-every-group-has-a-minimal-normal-subgroup
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part 2 says that an automorphism $\alpha$ of $G$ carries a minimal normal subgroup to another one.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part 3 says that the conjugates of any $x \ne e$ in $M$ generate $M$.

@@ -19,6 +19,13 @@ source:
   last: 242
 references:
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.chief-series
+  capability: state
+  reason: The theorem compares two chief series through the relation of $G$-equivalence and uses the chief length.
+- atom: grp.series.refinement
+  capability: read
+  reason: Part 2 says that every normal series without repeated terms has a refinement that is a chief series.
 relations:
 - relation: specialises
   target: grp.series.operator-jordan-holder

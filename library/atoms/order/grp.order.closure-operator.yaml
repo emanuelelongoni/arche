@@ -26,3 +26,16 @@ source:
   last: 195
 references:
 - grp.order.poset
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: A closure operator is a map on a poset, and the interior operator is defined on the dual poset $P^{\mathrm{op}}$.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: An interior operator is required to be order-preserving.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: Parts 1 to 3 match closure operators on $X$ with intersection-closed families of subsets.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: Parts 4 and 5 take joins and infima in complete lattices such as $\mathcal{F}_c$ and $L$.

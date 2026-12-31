@@ -18,3 +18,10 @@ source:
   first: 161
   last: 172
 references: []
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The theorem speaks of the unimodular groups $GL_m(\mathbb{Z})$ and of a Smith normal form $D$ with diagonal entries $d_1 \mid \cdots \mid d_r$, and these are defined there.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The numbers $\Delta_k(A)$ are built from the $k \times k$ minors of $A$, which are determinants of integer matrices.

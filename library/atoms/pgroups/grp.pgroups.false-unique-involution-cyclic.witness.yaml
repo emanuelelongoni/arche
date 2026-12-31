@@ -14,3 +14,10 @@ refutes: grp.pgroups.false-unique-involution-cyclic
 references:
 - grp.abelian.false-unique-subgroup-of-order-p-nonabelian
 - grp.classification.false-unique-involution-cyclic
+requires:
+- atom: grp.zoo.q8
+  capability: apply
+  reason: In $Q_8$ one reads off that $-1$ is the only element of order $2$, that no element has order $8$ and that the group is not abelian.
+- atom: grp.foundations.involution
+  capability: recognise
+  reason: You must count the involutions of $Q_8$, and see that $V_4$ has three of them.

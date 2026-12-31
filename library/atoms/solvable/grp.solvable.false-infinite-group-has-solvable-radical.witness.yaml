@@ -14,3 +14,16 @@ source:
   last: 398
 refutes: grp.solvable.false-infinite-group-has-solvable-radical
 references: []
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group $D$ consists of the sequences with only finitely many non-identity entries.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The argument compares derived lengths, $\operatorname{dl}(D_m) \ge m$.
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: Each $D_m \cong P_1 \times \dots \times P_m$ is solvable as a finite product of solvable groups.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: A subgroup of a solvable group has no larger derived length, so a radical would have derived length at least every $m$.

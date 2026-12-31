@@ -19,6 +19,13 @@ references:
 - grp.abelian.product-of-all-elements-sharp
 - grp.foundations.eg-product-in-s3-depends-on-the-order
 - x.grp.foundations.binary-operations.15
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The group is assumed abelian, so that the product $P$ of all its elements does not depend on the order of the factors.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The value of $P$ depends on how many elements of order $2$ the group has.
 relations:
 - relation: same-idea-as
   target: grp.abelian.product-of-all-elements-sharp

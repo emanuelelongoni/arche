@@ -16,3 +16,16 @@ refutes: grp.extensions.false-cyclic-derived-and-quotient-suffice
 references:
 - grp.classification.order-12
 - grp.pgroups.cyclic-iff-one-maximal
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample is the direct product $C_3 \times S_3$ of order $18$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The derived subgroup of $S_3$ is $A_3$, which is needed to find $G'$.
+- atom: tech.read-invariants-of-a-product-factorwise
+  capability: apply
+  reason: The derived subgroup of $C_3 \times S_3$ is the product of those of the factors, so it is $\lbrace e \rbrace \times A_3$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The subgroup $C_3 \times A_3$ of order $9$ is a Sylow $3$-subgroup that is not cyclic.

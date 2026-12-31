@@ -23,6 +23,19 @@ references:
 - grp.foundations.cyclic-group
 - grp.foundations.powers-of-a-power
 - lesson.grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The set $\langle a \rangle$ consists of the powers $a^k$ for all integers $k$, negative ones included.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The theorem asserts that these powers form a subgroup and that every subgroup containing $a$ contains them.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 1 asserts that the subgroup $\langle a \rangle$ is abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 says that the number of different powers of $a$ is governed by the order $|a|$, finite or infinite.
 relations:
 - relation: specialises
   target: grp.foundations.generated-subgroup

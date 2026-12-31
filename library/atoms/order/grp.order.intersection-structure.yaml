@@ -23,6 +23,10 @@ source:
 references:
 - grp.order.false-closure-of-union
 - grp.order.false-finite-index-intersections
+requires:
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The first claim is that an intersection-closed family, ordered by inclusion, is a complete lattice.
 relations:
 - relation: uses
   target: grp.order.complete-lattice

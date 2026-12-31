@@ -18,3 +18,13 @@ source:
 references:
 - grp.abelian.finite-structure
 - grp.products.crt
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors $Z_i$ of a primary cyclic decomposition are cyclic subgroups.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The group $G$ must be the internal direct product of the subgroups $Z_1,\ldots,Z_s$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The type of $G$ is defined when $G$ is a $p$-group of order $p^n$.

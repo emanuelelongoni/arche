@@ -13,6 +13,19 @@ source:
   first: 125
   last: 131
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the two groups in the list is the cyclic group $C_{p^2}$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The other group in the list is the direct product $C_p \times C_p$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem says that each group of order $p^2$ is isomorphic to exactly one of the two.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The two cases are recognised by counting elements of order $p$ and of order $p^2$.
 relations:
 - relation: specialises
   target: grp.abelian.finite-structure

@@ -11,6 +11,19 @@ source:
   first: 191
   last: 195
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The theorem is about $C_p^n$, an elementary abelian $p$-group regarded as $\mathbb{F}_p^n$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim describes the group $\operatorname{Aut}(C_p^n)$ of all automorphisms under composition.
+- atom: lin.maps.linear
+  capability: read
+  reason: The automorphisms are claimed to be exactly the invertible maps that are $\mathbb{F}_p$-linear.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The automorphism group is identified with $GL_n(\mathbb{F}_p)$, the group of invertible matrices.
 relations:
 - relation: uses
   target: grp.linear.order-of-gl

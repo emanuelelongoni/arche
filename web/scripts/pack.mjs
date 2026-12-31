@@ -33,3 +33,5 @@ try {
 }
 const { catalogue } = await import("../app/way/catalogue.js");
 writeFileSync("public/way-data.json", JSON.stringify(catalogue()));
+const { writeFaces } = await import("./faces.mjs");
+console.log(writeFaces());

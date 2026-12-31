@@ -45,7 +45,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     await expect(page.locator(".stage h1")).toBeVisible();
-    await expect(page.locator(".welcome")).toBeVisible();
+    await expect(page.locator(".face")).toBeVisible();
     await openAccount(page);
     await expect(page.getByLabel("Your email address")).toBeVisible();
     await signIn(page, `home${width}`);
@@ -73,7 +73,7 @@ for (const width of [390, 1280]) {
     await expect(page.getByLabel("Your email address")).toBeVisible();
     await page.getByRole("link", { name: "Archē, to the front page" }).click();
     await expect(page.locator(".stage h1")).toBeVisible();
-    await expect(page.locator(".welcome")).toBeVisible();
+    await expect(page.locator(".face")).toBeVisible();
     await expect(page.locator("#main")).toHaveCount(0);
   });
 }
@@ -83,25 +83,22 @@ test("a stale account cookie still opens the guest homepage", async ({ page, bas
   expect((await page.context().cookies(baseURL)).map((c) => c.name)).toContain(NEON_AUTH_SESSION_COOKIE_NAME);
   await page.goto("/");
   await expect(page.locator(".stage h1")).toBeVisible();
-  await expect(page.locator(".welcome")).toBeVisible();
+  await expect(page.locator(".face")).toBeVisible();
 });
 
-test("a visitor is told what this place is, and can try a question", async ({ page }) => {
+test("a visitor finds Reference under the page of the day, and no advertisement", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "A free place to study seriously, for a lifetime." })).toBeVisible();
-  await expect(page.locator(".yours")).toHaveCount(0);
-  await expect(page.getByText(/All of them are drafts written by AI/)).toBeVisible();
+  await expect(page.locator(".yours, .welcome, .hello, .day-ways")).toHaveCount(0);
+  await expect(page.locator(".face").getByRole("heading", { name: "Reference" }).getByRole("link")).toHaveAttribute("href", "/library");
+  await expect(page.getByText(/Drafts, written by AI/)).toBeVisible();
+  await page.getByRole("link", { name: "About Archē" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A free place to study seriously, for a lifetime.");
   const card = page.locator(".welcome__card");
   await card.scrollIntoViewIfNeeded();
-  // The question changes with the day. One of them asks for numbers, and its button waits until they are written.
-  for (const field of await card.getByRole("textbox").all()) await field.fill("1");
   await card.getByRole("button").first().click();
   await expect(card.locator(".drill__after")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Find where to begin" })).toBeVisible();
   // To try the question is not to begin.
   expect(await page.evaluate(() => localStorage.getItem("arche-drills"))).toBeNull();
-  await page.goto("/about");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("A free place to study seriously, for a lifetime.");
 });
 test("somebody who studies here has their next step and their way, and no advertisement", async ({ page }) => {
   const data = (await (await page.request.get("/next/data")).json()) as { readings: { inquiry: string; questions: { id: string }[] }[] };
@@ -129,7 +126,7 @@ test("somebody who studies here has their next step and their way, and no advert
   await expect(page.locator(".stage")).toBeVisible();
   await page.reload();
   await expect(page.locator(".stage")).toBeVisible();
-  await expect(page.locator(".welcome")).toHaveCount(0);
+  await expect(page.locator(".face")).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });

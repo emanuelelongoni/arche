@@ -1,0 +1,89 @@
+import { expect, test, type Page } from "@playwright/test";
+import { FACE_PLAN, FIRST_FACE, type FaceId } from "../../lib/faces/faces";
+import { plus } from "../../lib/days/days";
+
+test.use({ timezoneId: "Europe/Rome", viewport: { width: 1280, height: 800 } });
+
+/** Opens the front page on the day of a face and waits until it is there. */
+async function open(page: Page, id: FaceId) {
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, FACE_PLAN.indexOf(id))}T12:00:00+01:00`));
+  await page.goto("/");
+  const face = page.locator(`.face[data-face="${id}"]`);
+  await face.scrollIntoViewIfNeeded();
+  await expect(face.locator(".face__body > :not(.face__say)")).toBeVisible();
+  return face;
+}
+
+test("every face is there on its day, as wide as a phone, and leads into the library", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors: string[] = [];
+  // Counted from when the face stands: before that the page changes from the server's date to this one.
+  let stands = false;
+  page.on("pageerror", (e) => stands && errors.push(e.message));
+  for (const id of new Set(FACE_PLAN)) {
+    stands = false;
+    const face = await open(page, id);
+    stands = true;
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);
+    const links = face.locator('.face__body a[href^="/atom/"], .face__body a[href^="/read/"]');
+    if ((await links.count()) > 0) expect((await page.request.get((await links.first().getAttribute("href"))!)).status(), id).toBe(200);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("the glass moves over the film and opens a title, by hand and by keyboard", async ({ page }) => {
+  const face = await open(page, "film");
+  const glass = face.locator(".film__glass");
+  const before = (await glass.boundingBox())!;
+  const [x, y] = [before.x + before.width / 2, before.y + before.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x - 120, y + 30, { steps: 4 });
+  await page.mouse.up();
+  const after = (await glass.boundingBox())!;
+  expect(Math.round(after.x - before.x)).toBe(-120);
+  await expect(face.locator(".face__card")).toHaveCount(0);
+  const film = page.getByRole("application");
+  await film.focus();
+  await page.keyboard.press("ArrowDown");
+  const under = await face.locator(".film__under").innerText();
+  await page.keyboard.press("Enter");
+  await expect(face.locator(".face__card b")).toHaveText(under);
+  const way = face.locator(".face__card").getByRole("link", { name: "Open" });
+  await expect(way).toBeFocused();
+  expect((await page.request.get((await way.getAttribute("href"))!)).status()).toBe(200);
+  await page.keyboard.press("Escape");
+  await expect(film).toBeFocused();
+});
+
+test("in the descent an entry lights what it rests on", async ({ page }) => {
+  const face = await open(page, "descent");
+  await face.getByRole("button", { name: "The law of quadratic reciprocity" }).click();
+  const top = face.locator('[data-i="0"]');
+  await expect(top).toHaveText("The law of quadratic reciprocity");
+  const all = await face.locator("[data-i]").count();
+  await top.focus();
+  await page.keyboard.press("Enter");
+  await expect(face.locator(".band .is-on")).toHaveCount(all);
+  await expect(face.locator(".face__card b")).toHaveText("The law of quadratic reciprocity");
+  await page.keyboard.press("Escape");
+  await expect(top).toBeFocused();
+  await expect(face.locator(".band .is-on")).toHaveCount(0);
+});
+
+test("false sentences are struck out as one reads on, and at once for whoever wants no movement", async ({ page }) => {
+  const struck = (n: number) => page.locator(".struck a").nth(n).evaluate((a) => Number(a.style.getPropertyValue("--struck")));
+  await open(page, "struck");
+  expect(await struck(10)).toBe(0);
+  await page.locator(".struck a").nth(1).evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY));
+  await expect.poll(() => struck(1)).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(() => struck(10)).toBe(1);
+});
+
+test("the page of a date has the face of that date, and one from before the first face has none", async ({ page }) => {
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, 3)}T12:00:00+01:00`));
+  await page.goto("/day/2026-12-26");
+  await expect(page.locator(".stage")).toBeVisible();
+  await expect(page.locator(".face")).toHaveCount(0);
+});

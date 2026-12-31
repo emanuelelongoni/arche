@@ -8,7 +8,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 |---|---|
 | `/` | Signed out, the page of the day or the reader's own work as they chose. Signed in, Find your way. |
 | `/way` | Choose a goal or continue a saved journey. Open to everyone, including visitors. |
-| `/about` | What Archē is, the same for everybody: what a visitor finds under the page of the day. |
+| `/about` | What Archē is, for whoever asks. The front page does not say it. |
 | `/day`, `/day/<date>` | Today's picture and story, or the page of a particular day. |
 | `/map` | The crown: all of mathematics in the plan as one plant seen from above, from the atlas down to a single reading. |
 | `/views/<view>` | The whole catalogue in one order, five times: what rests on what, what throws light on what, what is a case of what, what is made of what, and what is proved by what. |
@@ -68,10 +68,30 @@ One thing to do, large, that opens a reading. A new one comes at midnight where 
 The picture of the day is the same for both. Below it the page answers a different question: "what is this?" or "what do I do now?".
 
 - **Who has begun.** Somebody who has said something at `/next` or answered a question, or who has read three pages in this browser (`begun` in `lib/study/trail.ts`). A line in the head of the page decides before anything is drawn (`FIRST_LOOK`), so nothing jumps.
-- **A visitor sees the present**, not a promise (`components/Welcome.tsx`). One sentence on what this is and what the name means; then what can be used today, each shown by the thing itself: a question to answer on the spot, one theorem with its proofs side by side, what finds out where one stands, the desk. Subjects still to come have half a sentence. The numbers are counted at each build (`lib/welcome.ts`) and never written by hand. The page says that the texts are drafts written by AI (the owner, 25 December 2026). No praise from others, no pictures of people, no request to sign up before something has been read.
+- **A visitor finds Reference**, the catalogue, right under the page of the day, and no sentence that speaks for Archē (asked for on 31 December 2026): the library shows itself, so that nobody takes the site for a magazine. How it looks changes each day; see below. The one line at the foot says that the texts are drafts written by AI. What Archē is stands at `/about` (`components/Welcome.tsx`), where the numbers are counted at each build (`lib/welcome.ts`). No praise from others, no pictures of people, no request to sign up.
 - **Somebody who has begun** sees no advertisement (`components/days/Yours.tsx`): where they were reading, one next step with its reason and its time, and the way to what they chose, as a line of stations that ends in a golden fruit. The step is the one that `/next` proposes, never another. The picture is lower on a large screen, so that the step is seen without scrolling. Whoever has not said what they want is asked that, once, in this place.
 - **The way** is the path of `/next/path` (`lib/study/path.ts`), drawn from top to bottom, since the name of a station is often a whole question. Of its stations the front page shows the last one behind, where one is with its reason, the next two and the goal (`lib/study/near.ts`). Without a goal three are offered here, and one press chooses.
 - The choice of what Archē opens with (above, "Focus") is offered from the first page read.
+
+## A new face of Reference each day
+
+Under the page of the day stands the whole catalogue, or something very large cut out of it, with another design each day (`lib/faces/faces.ts`, `components/faces/`). `/day/<date>` shows the face of that date, from `FIRST_FACE` on.
+
+- **Shown, not told.** Its only heading is the word Reference. There is no sentence about the library, no count and no invitation. What one sees is the library's own: titles, formulas, figures, claims, and what rests on what, taken from it at each build (`lib/faces/make/`). A maker leaves out what a library does not have, because a release may hold texts back. Nothing is written by hand for a face, so nothing in it needs a review of its own; the choice of entries does need a look.
+- **Each is a design from the ground up**: its own colour, scale, type and movement. Two that follow each other share none of these. `look` in `FACES` says what each one is, so that the next one can be something else. Ask of a new one: would somebody who cares nothing for mathematics stop at it, and would a mathematician stay?
+- **Everything leads somewhere.** Whatever one can press opens its entry or its reading. The word Reference opens `/library`.
+- **It works on a phone, from the keyboard and without movement.** Nothing moves by itself. Look at each at 390 and at 1440 pixels.
+- **It is light.** Only the face that is shown is fetched, code, style and data, and only once it is near. The first data stays under 200 kB as sent; more comes when somebody asks for it (the film fetches the sentences of 400 entries at a time).
+- **Chosen in advance**, like the days: `FACE_PLAN` has one for each day from `FIRST_FACE`. New ones go to the end; a day that is over is never changed. After the last one they come round again.
+- **A new face** needs an entry in `FACES`, a component and a style sheet of the same name in `components/faces/`, a maker in `lib/faces/make/` (listed in `all.ts`) and a line in `FACE_PLAN`. `node scripts/faces.mjs <face>` writes its data for `npm run dev`; `tests/unit/faces.test.ts` and `tests/browser/faces.spec.ts` check it.
+
+| Face | What one sees |
+|---|---|
+| `film` | White on ultramarine: every title in tiny print, and a glass to read it with. |
+| `descent` | Strata from sky to black earth: one theorem and what it rests on, along one proof, down to the ground. |
+| `quilt` | Squares in nine strong colours: figures of the readings without their words. |
+| `formulas` | Black on yellow: nothing but formulas, each row as wide as the sheet. |
+| `struck` | Black and red on white: false sentences, struck out as one reads on. |
 
 ## The crown
 

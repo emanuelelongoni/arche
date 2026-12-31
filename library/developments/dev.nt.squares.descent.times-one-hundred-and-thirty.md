@@ -90,7 +90,7 @@ The multiples were [$130, 25, 5, 1$][^stairs]. Why does the new one always becom
 
 $$u^2 + v^2 \le \frac{m^2}4 + \frac{m^2}4 = m \cdot \frac m2 .$$
 
-This sum is $m'$ times $m$, so *$m' \le \frac m2$*. In each step the multiple becomes at most half as large. We shall see that it never becomes $0$, if one begins with $m < p$. So for a prime with a hundred digits a few hundred steps are enough.
+This sum is $m'$ times $m$, so *$m' \le \frac m2$*. In each step the multiple becomes at most half as large. We shall see that it never becomes $0$, if one begins with $1 \le m < p$ and stops at $1$. So for a prime with a hundred digits a few hundred steps are enough.
 
 [^stairs]: ![stairs]
   The way down for $773$. Each multiple is at most half of the one before. The lengths are drawn on a logarithmic scale: a halving always takes away the same piece.
@@ -113,7 +113,7 @@ Let $x^2 + y^2 = mp$ with $1 < m < p$. Show that $m$ does not divide both $x$ an
 If it did, $m^2$ would divide $x^2 + y^2 = mp$, and so $m$ would divide $p$. A prime $p$ has only the positive divisors $1$ and $p$. As $1 < m < p$, this cannot be. For $m = p$ it could: $p^2 + 0^2 = p \cdot p$.
 :::
 
-So $m$ never divides both numbers, as long as $1 < m < p$. For $m = 1$ we have arrived. *So if the first multiple of $p$ is $mp$ with $m < p$, the descent cannot fail.* (With a larger $m$ it may fail or not: $18^2 + 1^2 = 25 \cdot 13$ leads to $5^2 + 1^2 = 2 \cdot 13$ and then to $3^2 + 2^2 = 13$.) This is easily arranged. Let $p$ be odd and $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $m < p$.
+So $m$ never divides both numbers, as long as $1 < m < p$. For $m = 1$ we have arrived. *So if the first multiple of $p$ is $mp$ with $1 \le m < p$, the descent cannot fail.* (With a larger $m$ it may fail or not: $18^2 + 1^2 = 25 \cdot 13$ leads to $5^2 + 1^2 = 2 \cdot 13$ and then to $3^2 + 2^2 = 13$.) This is easily arranged. Let $p$ be odd and $x^2 \equiv -1$ modulo $p$. One may choose $x$ with $|x| < \frac p2$. Then $0 < x^2 + 1 < \frac{p^2}4 + 1 < p^2$, so $x^2 + 1 = mp$ with $1 \le m < p$.
 
 :::atom ring.gauss.fermat | Fermat's theorem on two squares
 An odd prime $p$ is a sum of two squares of integers exactly if $p \equiv 1 \pmod 4$.
@@ -121,7 +121,7 @@ An odd prime $p$ is a sum of two squares of integers exactly if $p \equiv 1 \pmo
 
 One direction [is seen modulo $4$](/read/dev.nt.division.linear-congruence.what-remainders-keep): squares are $0$ or $1$ there, so a sum of two is never $3$. For the other direction one needs a beginning, a number whose square is $-1$ modulo $p$. [For each prime that is $1$ modulo $4$ there is one](/read/dev.nt.whole.gaussian-table.when-i-is-admitted). Then the steps lead down to the multiple $1$. For $773$ one finds the beginning by a power: [$2$ is not a square modulo $773$][^found], and $2^{193} \equiv 317$, where $193 = \frac{773 - 1}4$.
 
-[^found]: If $c$ is not a square modulo $p$, then $c^{(p-1)/2} \equiv -1$ modulo $p$. This is [Euler's criterion](/atom/nt.reciprocity.euler-criterion). So for $p \equiv 1$ modulo $4$ the square of $c^{(p-1)/4}$ is $-1$ modulo $p$. How does one find such a $c$? Exactly half of the numbers $1, \dots, p - 1$ are not squares, because $a$ and $-a$ have the same square. So choose $c$ at random. On average one needs two attempts. A high power is calculated by squaring and multiplying again and again, always modulo $p$, so this is quick for large primes too.
+[^found]: If $c$ is not a square modulo $p$, then $c^{(p-1)/2} \equiv -1$ modulo $p$. This is [Euler's criterion](/atom/nt.reciprocity.euler-criterion). So for $p \equiv 1$ modulo $4$ the square of $c^{(p-1)/4}$ is $-1$ modulo $p$. How does one find such a $c$? Exactly half of the numbers $1, \dots, p - 1$ are not squares modulo $p$. For $a$ and $-a$ are different there and have the same square, and no other number has this square: if $b^2 \equiv a^2$, then $p$ divides $(b - a)(b + a)$, so $b \equiv a$ or $b \equiv -a$. So choose $c$ at random among $1, \dots, p - 1$, each number with the same chance, and again and again independently of the attempts before. The chance is $\frac12$ each time, so on average one needs two attempts. A high power is calculated by squaring and multiplying again and again, always modulo $p$, so this is quick for large primes too.
 
 Pierre de Fermat stated the theorem in $1640$, and wrote later that he had proved it by a descent. Leonhard Euler published the first complete proof about a hundred years later, also with a descent.
 
@@ -131,7 +131,7 @@ Euclid's algorithm knows a still shorter way. Divide $773$ by $317$, then $317$ 
 
 $$139,\ 39,\ 22,\ 17,\ 5,\ 2,\ 1 .$$
 
-Look at $317$ and then at these remainders. Stop at the first number whose square is less than $773$. This is $22$, and the next one is $17$. *Their squares add up to $773$.* (For $p = 5$ and $x = 2$ one stops at once, at $2$. The next number is the remainder $1$, and $2^2 + 1^2 = 5$.) [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it. There one stops in the middle of the list of digits. For a beginning below $\frac p2$, like $317$, this is the same place: if $x > y$ are the two numbers there, the number before them is at least $x + y$, and $(x + y)^2 > x^2 + y^2 = p$. If one begins with a number $n$ between $\frac p2$ and $p$, the first remainder is $p - n$. This is below $\frac p2$, its square is $-1$ modulo $p$ too, and from there on the remainders are the same as if one had begun with $p - n$.
+Look at $317$ and then at these remainders. Stop at the first number whose square is less than $773$. This is $22$, and the next one is $17$. *Their squares add up to $773$.* (For $p = 5$ and $x = 2$ one stops at once, at $2$. The next number is the remainder $1$, and $2^2 + 1^2 = 5$.) [Why does this always work?](/treatise/squares) If one cuts a rectangle with the sides $773$ and $317$ into squares, one can see it. There one stops in the middle of the list of digits. For a beginning $n$ with $0 < n < \frac p2$, like $317$, this is the same place: if $x > y$ are the two numbers there, the number before them is at least $x + y$, and $(x + y)^2 > x^2 + y^2 = p$. If one begins with a number $n$ between $\frac p2$ and $p$, the first remainder is $p - n$. This is below $\frac p2$, its square is $-1$ modulo $p$ too, and from there on the remainders are the same as if one had begun with $p - n$.
 
 ::drills start
 
@@ -177,9 +177,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Sums of two squares can be multiplied, and the product is one again.
 - To remove a factor $m$, multiply by a pair with the same remainders modulo $m$. Then $m^2$ can be cancelled.
 - The smallest remainders make the multiple at most half as large.
-- If the first multiple is $mp$ with $1 \le m < p$, the multiple never becomes $0$, and the descent reaches $m = 1$. Without this condition it can fail.
+- If the first multiple is $mp$ with $1 \le m < p$, the descent reaches $m = 1$ and never comes to $0$ before. Without this condition it can fail.
 - For $x^2 + 5y^2$ the same step can lead up.
-- Euclid's algorithm for $p$ and a square root of $-1$ below $\frac p2$, stopped in the middle, finds the two squares at once.
+- Euclid's algorithm for $p$ and the square root $n$ of $-1$ modulo $p$ with $0 < n < \frac p2$, stopped in the middle, finds the two squares at once.
 :::
 
 *What comes next?* The rule for products carries the theorem from primes to other numbers. [Which numbers does one reach, and which prime spoils everything?](/read/dev.nt.squares.which.three-comes-twice)

@@ -142,7 +142,7 @@ Let $V$ be a set of $n \ge 2$ points, and let $\mathcal{L}$ be a set of subsets 
 
 ## How many lines with two points?
 
-Back to the real plane. One line with exactly two points is certain, if the points are not all on one line. How many are there really? In 2013 Ben Green and Terence Tao proved that [$n$ points of the real plane have at least $\frac n2$ such lines][^green-tao], if they are not all on one line and $n$ is large enough. For even $n$ this cannot be improved. Their proof is long, and we only quote it.
+Back to the real plane. For finitely many points that do not all lie on one line, one line with exactly two of them is certain. How many are there really? In 2013 Ben Green and Terence Tao proved that [$n$ points of the real plane have at least $\frac n2$ such lines][^green-tao], if they are not all on one line and $n$ is large enough. For even $n$ this cannot be improved. Their proof is long, and we only quote it.
 
 [^green-tao]: B. Green and T. Tao, [*On sets defining few ordinary lines*](https://arxiv.org/abs/1208.4714), Discrete & Computational Geometry 50 (2013).
 

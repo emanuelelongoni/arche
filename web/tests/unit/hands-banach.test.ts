@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { LAMPS, against, arrive, diagonal, drive, entry, honest, left, near, piled, put, sums, trades, white, whole, windows } from "../../components/study/hands/ana-banach/near.ts";
+import { LAMPS, MOST, against, arrive, beyond, diagonal, drive, entry, honest, left, near, piled, put, sums, trades, white, whole, windows } from "../../components/study/hands/ana-banach/near.ts";
 
 const close = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} is not ${b}`);
 
@@ -27,7 +27,7 @@ test("the cart arrives exactly after the correction, and never with less than fo
     const plan = arrive(start);
     assert.ok(drive(plan).there);
     assert.ok(plan.n.some((w) => (w < 0n ? -w : w) >= 4n * plan.d));
-    // the forces as ordinary numbers, second by second
+    // the forces as ordinary numbers, one tenth of a second after the other
     let [x, v] = [0, 0];
     for (const w of plan.n) (x += v / 10 + near(w, plan.d) / 200), (v += near(w, plan.d) / 10);
     close(x, 1), close(v, 0);
@@ -44,6 +44,22 @@ test("a plan very near to that of the text is not taken for it", () => {
   assert.ok(Math.abs(near(plan.n[1], plan.d) - 4) < 1e-9);
   assert.ok(!drive(plan).there);
   assert.ok(drive(arrive(plan)).there);
+});
+
+test("the plan stops growing before the picture's numbers fail", () => {
+  let plan = whole([9, -9, -9, -9, -9, -9, -9, 9, 9, 9]);
+  let presses = 0;
+  for (; presses < 200 && !beyond(arrive(plan)); presses++) {
+    plan = arrive(plan);
+    const top = Math.max(9, ...plan.n.map((w) => Math.abs(near(w, plan.d))));
+    assert.ok(top <= MOST);
+    const half = Math.floor(2 * top);
+    for (let i = 1; i < 10; i++) {
+      plan = put(plan, i, i < 7 ? -half : half);
+      assert.equal(near(plan.n[i], plan.d), (i < 7 ? -half : half) / 2);
+    }
+  }
+  assert.ok(presses > 0 && presses < 200);
 });
 
 test("windows on the lamps", () => {

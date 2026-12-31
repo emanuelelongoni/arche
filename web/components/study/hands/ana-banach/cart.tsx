@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Grip } from "../kit";
 import { Act, Said, round } from "../ana-shared/plot";
 import { clamp, dec } from "../numbers";
-import { type Plan, arrive, drive, near, put, whole } from "./near";
+import { MOST, type Plan, arrive, beyond as tooMuch, drive, near, put, whole } from "./near";
 
 const N = 10;
 const X = (t: number) => 20 + 420 * t;
@@ -23,7 +23,9 @@ export default function Cart() {
   const most = exact.n.map(size).reduce((a, b) => (a > b ? a : b));
   const close = !there && Math.abs(x - 1) < 0.0005 && Math.abs(v) < 0.005;
   const best = exact.n.every((w, i) => w === (i < N / 2 ? 4n : -4n) * exact.d);
-  // The button can ask for more than 9 newton. Then the scale grows with the plan.
+  // The button can ask for more than 9 newton. Then the scale grows with the plan, but not without end.
+  const next = arrive(exact);
+  const full = tooMuch(next);
   const top = Math.max(9, near(most, exact.d));
   const Y = (w: number) => 130 - (117 * w) / top;
   const cart = 20 + 340 * x;
@@ -57,9 +59,9 @@ export default function Cart() {
           <p>
             After one second it is {there ? "" : "about "}{dec(x, 3)} metres further on, and its velocity is {there ? "" : "about "}{dec(v, 2)} metres per second. It should be 1 and 0. {beyond ? "The arrow says that the cart is outside the picture." : ""}
           </p>
-          <p>The dashed lines are at 4 newton. {there ? (best ? "This is the plan from the text." : "Can you arrive and stay between the lines all the time?") : "The button finds a plan that arrives. Among all of them it takes the one with the smallest sum of the squares of the ten changes."}</p>
+          <p>The dashed lines are at 4 newton. {there ? (best ? "This is the plan from the text." : "Can you arrive and stay between the lines all the time?") : full ? `The button would need a force of more than ${MOST} newton here, too much for this picture. Pull the points back, or start again.` : "The button finds a plan that arrives. Among all of them it takes the one with the smallest sum of the squares of the ten changes."}</p>
           <p className="hands__acts">
-            <Act on={() => setPlan(arrive(exact))} off={there}>
+            <Act on={() => setPlan(next)} off={there || full}>
               Make it arrive
             </Act>
             <Act on={() => setPlan(START)}>Start again</Act>

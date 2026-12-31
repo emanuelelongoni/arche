@@ -54,7 +54,7 @@ export default function Order() {
           {done ? "At the end: " : used.length ? "So far: " : "Begin with any element. "}
           {used.length > 0 && name(now)}
         </p>
-        {used.length > 0 && <p>Carried out, the first one on the left: {used.map((i) => name(all[i])).join(", ")}.</p>}
+        {used.length > 0 && <p>Carried out one after the other: {used.map((i) => name(all[i])).join(", ")}. Each new one is multiplied from the left{g === 1 && ", so i and then j give ji = −k"}.</p>}
         {Object.keys(seen).length > 0 && (
           <p>
             Results so far:{" "}

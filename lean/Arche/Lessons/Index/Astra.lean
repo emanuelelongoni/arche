@@ -891,6 +891,11 @@ import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Scales
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay1.Sheets
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Averages
 import Arche.Lessons.Astra.ClaimsDevTopSheavesPartitionEverybodyGivesWay2.Numbers
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects1.Decision
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects1.Presentations
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Exercises
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Programs
+import Arche.Lessons.Astra.ClaimsDevTopSurgeryNoProcedureTheSuspects2.Relators
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Check
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Reach
 import Arche.Lessons.Astra.ClaimsGrpFoundationsGeneratedSubgroup1.Smallest
@@ -1484,6 +1489,8 @@ import Arche.Lessons.Astra.TopCircle3.Names
 import Arche.Lessons.Astra.TopCircle3.Steep
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.LinkMoves
 import Arche.Lessons.Astra.TopKnotsGThirdSelection1.Winding
+import Arche.Lessons.Astra.TopSurgeryFourDimensions1.MoveCurves
+import Arche.Lessons.Astra.TopSurgeryFourDimensions1.SpunPlane
 import Arche.Lessons.Astra.TopSymbols1.Itinerary
 import Arche.Lessons.Astra.TopSymbols2.Blocks
 import Arche.Lessons.Astra.TopSymbols2.MissingPair
@@ -1623,4 +1630,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

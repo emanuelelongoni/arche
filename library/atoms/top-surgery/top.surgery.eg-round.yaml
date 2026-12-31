@@ -1,0 +1,39 @@
+id: top.surgery.eg-round
+kind: example
+cluster: top-surgery
+status: draft
+title: Three surgeries
+gist: Surgery makes a product of two spheres from the round sphere, and the round sphere from a product with a circle.
+body: |-
+  *A circle in the sphere*
+
+  The sphere $S^4\subseteq\mathbb C\times\mathbb R^3$ consists of the $(z,w)$ with $|z|^2+|w|^2=1$. It is the union of $\{|w|^2\le\frac12\}\cong S^1\times K$ and $\{|z|^2\le\frac12\}\cong\Delta\times S^2$, where $K$ is the closed unit ball in $\mathbb R^3$ and $\Delta$ the closed unit disc. Do surgery along the circle $w=0$, with a tube that is slightly larger than the first set. By (b) of [[top.surgery.basic]] the set $S^1\times K$ is removed and $\Delta\times S^2$ is put in its place. So the result is $\Delta\times S^2$ glued to $\Delta\times S^2$ along the identity of $S^1\times S^2$, which is $S^2\times S^2$.
+
+  *Back to the sphere*
+
+  Let $Y=S^1\times S^3$. The sphere $S^3$ is the union of two balls $K$ and $K'$ with a common border. Do surgery along the tube $S^1\times K$. What remains is $S^1\times K'$, and $\Delta\times S^2$ is glued to it. This is the description of $S^4$ from the first example. So the loop $S^1$ is killed, as $\pi_1(S^1\times S^3)\cong\mathbb Z$ and $\pi_1(S^4)=1$ demand.
+
+  *A finite group*
+
+  Let $k\ge2$, and take in $S^1\times S^3$ a tube whose core runs $k$ times around $S^1$ without meeting itself. For example let it be $s\mapsto(s^k,(s,0))$ with $S^3\subseteq\mathbb C^2$. It is the core of the tube
+  $$(s,v)\mapsto\Bigl(s^ke^{i\varepsilon v_1},\ \tfrac{(s,\ \varepsilon(v_2+iv_3))}{\sqrt{1+\varepsilon^2(v_2^2+v_3^2)}}\Bigr)$$
+  for a small $\varepsilon>0$, in which the second entry determines $s$, $v_2$ and $v_3$, and then the first one determines $v_1$. By (c) of [[top.surgery.basic]] surgery gives a closed space of dimension four whose fundamental group is $\mathbb Z/k$.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: top.surgery.basic
+  reason: Three cases in which the pieces can be named.
+requires:
+- atom: top.surgery.basic
+  capability: apply
+  reason: Cut out a tube, glue in the other piece, and read off the group.
+parts:
+- id: a-circle-in-the-sphere
+  title: A circle in the sphere
+- id: back-to-the-sphere
+  title: Back to the sphere
+- id: a-finite-group
+  title: A finite group

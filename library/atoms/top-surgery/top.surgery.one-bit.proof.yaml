@@ -1,0 +1,94 @@
+id: top.surgery.one-bit.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: Only the first derivative is felt
+gist: After a motion the two tubes have the same core, and then they differ by a closed path of matrices, of which there
+  are only two kinds.
+body: |-
+  *The argument*
+
+  *Step 1.* We may assume that $\varphi$ and $\psi$ have the same core. By [[top.surgery.move-curves]] there is a diffeomorphism $H$ of $Y$ with $H(\varphi(s,0))=\psi(s,0)$ for all $s$. By (e) of [[top.surgery.basic]] $Y_\varphi\cong Y_{H\circ\varphi}$, and $H\circ\varphi$ is a smooth tube.
+
+  *Step 2.* There is a smooth map $A:S^1\to\mathrm{GL}_3(\mathbb R)$ with $Y_\varphi\cong Y_{\psi_A}$, where $\psi_A(s,v)=\psi(s,\varepsilon A(s)v)$ with a small $\varepsilon>0$. Near $S^1\times\{0\}$ write $\psi^{-1}\varphi(s,v)=(a(s,v),b(s,v))$. Then $a(s,0)=s$ and $b(s,0)=0$. Let $A(s)$ be the derivative of $v\mapsto b(s,v)$ at $0$. The derivative of $\psi^{-1}\varphi$ at $(s,0)$ is invertible, it sends the direction of $S^1$ to itself, and it induces $A(s)$ on the quotient $\mathbb R^3$. So $A(s)$ is invertible. By Taylor's formula and compactness $a(s,v)\to s$ and $b(s,v)=A(s)v+O(|v|^2)$ for $v\to0$, uniformly in $s$.
+
+  We compare $\varphi$ with $\psi_A$ by (d) of [[top.surgery.basic]]. If $\varphi(s,v)=\psi_A(s',v')$, then $s'=a(s,v)$ and
+  $$\varepsilon v'=A(s')^{-1}b(s,v)=v+\bigl(A(s')^{-1}A(s)-1\bigr)v+O(|v|^2).$$
+  For $v\to0$ we have $A(s')^{-1}A(s)\to1$ uniformly. So $\varepsilon v'/|v|-v/|v|\to0$, and the directions of $v$ and $v'$ have the same limit.
+
+  *Step 3.* If $A_0,A_1:S^1\to\mathrm{GL}_3(\mathbb R)$ are homotopic, then $Y_{\psi_{A_0}}\cong Y_{\psi_{A_1}}$. A homotopy is uniformly continuous. So one can go from $A_0$ to $A_1$ by finitely many steps in each of which $A$ is replaced by $A'$ such that $|(A'(s)A(s)^{-1}-1)w|\le\frac14|w|$ for all $s$ and $w$. We consider one such step. Let $N(s)=A'(s)A(s)^{-1}-1$, let $\tau(r)=1$ for $r\le e^{-1}$, $\tau(r)=-\log r$ for $e^{-1}\le r\le1$, and $\tau(r)=0$ for $r\ge1$. For $r\in[e^{-1},1]$ the derivative of $\tau$ has the absolute value $1/r$. For fixed $s$ let $g(w)=\tau(|w|)N(s)w$. For $|w'|\le|w|$ we have
+  $$|g(w)-g(w')|\le\tau(|w|)\,|N(s)(w-w')|+\bigl|\tau(|w|)-\tau(|w'|)\bigr|\,|N(s)w'|\le\tfrac14|w-w'|+\tfrac14|w-w'|,$$
+  since $|\tau(|w|)-\tau(|w'|)|\,|w'|\le|w|-|w'|$ by the mean value theorem. So for each $y\in\mathbb R^3$ the map $w\mapsto y-g(w)$ is a contraction, and by [[ana.contract.banach]] the equation $w+g(w)=y$ has exactly one solution. Hence $w\mapsto w+g(w)$ is a bijection of $\mathbb R^3$. It is the identity for $|w|\ge1$, so it maps the closed unit ball to itself. The map $(s,w)\mapsto(s,w+\tau(|w|)N(s)w)$ is therefore a continuous bijection of $S^1\times\{|w|\le1\}$, and so a homeomorphism, that is the identity on the border. Transported by $\psi$ and continued by the identity it is a homeomorphism $h$ of $Y$. For small $w$ it sends $(s,w)$ to $(s,A'(s)A(s)^{-1}w)$. So $h\circ\psi_A=\psi_{A'}$ near the core, and with thinner tubes and (e) of [[top.surgery.basic]] the claim follows.
+
+  *Step 4.* Each continuous map $A:S^1\to\mathrm{GL}_3(\mathbb R)$ is homotopic to $1$, to $R$, or to one of these multiplied by $-1$. The sign of $\det A(s)$ is constant. After multiplication by $-1$ it is positive. The Gram–Schmidt process writes $A(s)=O(s)U(s)$ with $O(s)\in\mathrm{SO}(3)$ and a triangular matrix $U(s)$ with positive entries on the diagonal, both continuous. The matrices $O(s)((1-t)U(s)+t)$ give a homotopy from $A$ to $O$. As $\mathrm{SO}(3)$ is path connected (each rotation has an axis, and its angle can be lowered to $0$), a homotopy $C_tO(s)$ with $C_0=1$ and $C_1=O(1)^{-1}$ leads to a loop at $1$. By [[top.fibrations.rotation-groups]] there are two classes of such loops, and $R$ represents the one that is not trivial.
+
+  *Step 5.* The theorem holds. By the steps 2 to 4 $Y_\varphi\cong Y_{\psi_A}$ where $A$ is one of $1,R,-1,-R$. The tube $\psi_{-A}$ is $\psi_A$ after $v\mapsto-v$. So the identity on $Y$ without the core, together with $\omega\mapsto-\omega$ on the new sphere, is a homeomorphism from $Y_{\psi_A}$ to $Y_{\psi_{-A}}$. And $\psi_1$ and $\psi_R$ are thinner versions of $\psi$ and $\psi\circ R$. $\blacksquare$
+
+  *Remarks*
+
+  The two results can differ or agree; the theorem does not decide this.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.one-bit
+requires:
+- atom: top.surgery.move-curves
+  capability: apply
+  reason: Move one core to the other.
+- atom: top.surgery.basic
+  capability: apply
+  reason: Tubes with the same directions give the same result, and homeomorphisms carry surgeries along.
+- atom: top.fibrations.rotation-groups
+  capability: apply
+  reason: There are only two kinds of closed paths of rotations.
+- atom: ana.contract.banach
+  capability: apply
+  reason: A small Lipschitz change of the identity is a bijection.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: The same core
+  output: We may assume that $\varphi$ and $\psi$ have the same core.
+- id: s2
+  title: The first derivative
+  output: There is a smooth map $A:S^1\to\mathrm{GL}_3(\mathbb R)$ with $Y_\varphi\cong Y_{\psi_A}$, where $\psi_A(s,v)=\psi(s,\varepsilon
+    A(s)v)$ with a small $\varepsilon>0$.
+  after:
+  - s1
+- id: s3
+  title: Homotopic matrices
+  output: If $A_0,A_1:S^1\to\mathrm{GL}_3(\mathbb R)$ are homotopic, then $Y_{\psi_{A_0}}\cong Y_{\psi_{A_1}}$.
+- id: s4
+  title: Closed paths of matrices
+  output: Each continuous map $A:S^1\to\mathrm{GL}_3(\mathbb R)$ is homotopic to $1$, to $R$, or to one of these multiplied
+    by $-1$.
+- id: s5
+  title: Two possibilities
+  output: The theorem holds.
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: Y is a compact connected smooth manifold of dimension 4
+  used_in:
+  - s1
+- hypothesis: The tubes are smooth
+  used_in:
+  - s1
+  - s2
+- hypothesis: The cores are homotopic
+  used_in:
+  - s1
+techniques:
+- atom: tech.reduce-to-finitely-many
+  citation: Infinitely many tubes around a curve are sorted into two kinds.
+  distance: 2
+  span:
+  - s2
+  - s5

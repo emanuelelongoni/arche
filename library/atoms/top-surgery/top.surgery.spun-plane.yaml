@@ -1,0 +1,32 @@
+id: top.surgery.spun-plane
+kind: statement
+cluster: top-surgery
+status: draft
+title: A plane figure with holes, spun into four dimensions
+gist: Over each point of a rectangle with holes stands a sphere that shrinks to a point at the border, and the loops
+  of this space are the loops of the figure.
+body: |-
+  Let $n\ge0$, let $z_i=(i-\frac12,\frac12)$ for $1\le i\le n$, and for $q=(x,y)\in\mathbb R^2$ let
+  $$\rho_0(q)=\max\Bigl(\frac{|x-\frac n2|}{\frac n2+1},\ \frac{|y-\frac12|}{\frac32}\Bigr),\qquad\rho_i(q)=\max\bigl(|x-i+\tfrac12|,|y-\tfrac12|\bigr).$$
+  Let $P$ be the set of all $q$ with $\rho_0(q)\le2$ and $\rho_i(q)\ge\frac18$ for $1\le i\le n$. This is a rectangle with $n$ square holes in a row. Let $P_1\subseteq P$ be the smaller set given by $\rho_0(q)\le1$ and $\rho_i(q)\ge\frac16$, and $P_1^\circ$ its interior. Let $C=[-1,1]^3$, and let
+  $$X_n=(P\times\partial C)\cup(\partial P\times C)\subseteq\mathbb R^5$$
+  be the border of $P\times C$.
+
+  (a) $X_n$ carries the structure of a compact connected smooth manifold of dimension $4$ for which
+  $$P_1^\circ\times(-1,1)^2\to X_n,\qquad(q,u,v)\mapsto(q,(u,v,1))$$
+  is a diffeomorphism onto an open subset.
+
+  (b) Let $b=(0,-\frac12)$, and for $1\le i\le n$ let $\lambda_i$ be the closed polygon in $P_1$ with the corners
+  $$b,\quad(i-\tfrac56,-\tfrac14),\quad(i-\tfrac56,\tfrac56),\quad(i-\tfrac16,\tfrac56),\quad(i-\tfrac16,-\tfrac14),\quad b,$$
+  which runs once around the hole number $i$. Let $e=(0,0,1)\in\partial C$. Then $\pi_1(X_n,(b,e))$ is a free group, and the classes $x_i$ of the loops $(\lambda_i,e)$ with $1\le i\le n$ are a basis.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know smooth manifolds.
+- atom: top.loops.group
+  capability: read
+  reason: Know the fundamental group.

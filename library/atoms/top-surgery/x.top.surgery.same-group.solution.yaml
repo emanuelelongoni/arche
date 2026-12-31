@@ -1,0 +1,60 @@
+id: x.top.surgery.same-group.solution
+kind: solution
+cluster: top-surgery
+status: draft
+title: Each surgery adds two
+gist: 'Cut out and glue in: a tube around a curve counts nothing, and what replaces it counts two.'
+body: |-
+  *The answer*
+
+  (a) $\chi(X_n)=2-2n$ and $\chi(X_n(w_1,\ldots,w_k))=2-2n+2k$.
+
+  (b) Add $0,1,2,\ldots$ empty words to a list of relations of $G$.
+
+  (c) Such a program must sometimes give a wrong answer. It cannot tell two copies of one space from two different spaces of (b).
+
+  *The argument*
+
+  *Step 1.* If a space is divided into finitely many cells and is the union of two parts $A$ and $B$ that consist of cells, then $\chi(A\cup B)=\chi(A)+\chi(B)-\chi(A\cap B)$, where $\chi$ is the number of the cells of even dimension minus the number of the others. This is clear, since the cells of $A\cap B$ are counted twice in $\chi(A)+\chi(B)$. That $\chi$ is the Euler characteristic, and so depends only on the space, follows from [[top.cells.homology]], just as for simplicial complexes. For products we have $\chi(A\times B)=\chi(A)\chi(B)$, because the cells of a product are the products of the cells, and the dimensions are added.
+
+  *Step 2.* Part (a) holds. We have $\chi(S^1)=0$, $\chi(S^2)=2$, and a ball of any dimension has $\chi=1$. The rectangle with $n$ holes has $\chi(P)=1-n$: it becomes a rectangle if $n$ squares are added, each with $\chi=1$ and with a border with $\chi=0$. Its border consists of closed polygons, so $\chi(\partial P)=0$. As $X_n=(P\times\partial C)\cup(\partial P\times C)$ with the intersection $\partial P\times\partial C$,
+  $$\chi(X_n)=2(1-n)+0-0=2-2n.$$
+  A surgery takes out $S^1\times K$ and glues in $\Delta\times\partial K$, both along $S^1\times\partial K$. The first set and the common border have $\chi=0$, and $\chi(\Delta\times\partial K)=1\cdot2=2$. So each surgery adds $2$.
+
+  *Step 3.* Parts (b) and (c) hold. Let $G=\langle x_1,\ldots,x_n\mid w_1,\ldots,w_k\rangle$. With $l$ empty words more the group remains $G$ by [[top.surgery.every-group]], and the Euler characteristic is $2-2n+2k+2l$. For different $l$ these numbers are different, so the spaces are not homeomorphic. A program that knows only the fundamental groups has the same information about all these spaces as about two copies of one of them. So it gives the same answer in both cases, and one of the answers is wrong. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+solves: x.top.surgery.same-group
+requires:
+- atom: top.surgery.basic
+  capability: apply
+  reason: Know what is taken out and what is put in.
+- atom: top.surgery.every-group
+  capability: apply
+  reason: Empty words do not change the group.
+- atom: top.cells.homology
+  capability: apply
+  reason: The alternating number of cells is an invariant of the space.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Counting cells
+  output: If a space is divided into finitely many cells and is the union of two parts $A$ and $B$ that consist of cells,
+    then $\chi(A\cup B)=\chi(A)+\chi(B)-\chi(A\cap B)$, where $\chi$ is the number of the cells of even dimension minus
+    the number of the others.
+- id: s2
+  title: Two for each surgery
+  output: Part (a) holds.
+  after:
+  - s1
+- id: s3
+  title: The same loops, different spaces
+  output: Parts (b) and (c) hold.
+  after:
+  - s2

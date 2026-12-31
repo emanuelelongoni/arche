@@ -1,0 +1,93 @@
+.plate :is(.duo__say, .stake, .choose) sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+.holed__ground {
+  fill: var(--air-2);
+}
+.holed__hole {
+  fill: var(--field);
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+}
+.holed text {
+  font-size: 22px;
+  font-style: italic;
+  fill: var(--ink-3);
+}
+.holed__thread {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.holed__walk {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 3.5;
+  stroke-linejoin: round;
+}
+.holed__gap {
+  fill: none;
+  stroke: var(--air-2);
+  stroke-width: 12;
+}
+.holed__over {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 4.5;
+  stroke-linecap: round;
+}
+.holed__head {
+  fill: none;
+  stroke: var(--canopy-deep);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.stakes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+@media (max-width: 720px) {
+  .stakes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.stake {
+  padding: 8px 8px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.stake:is(:hover, :focus-visible) {
+  border-color: var(--moss);
+}
+.stake--new {
+  border-color: var(--canopy);
+}
+.stake--no {
+  border-color: var(--other);
+}
+.stake svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stake .holed__walk {
+  stroke-width: 7;
+}
+.stake__law {
+  display: block;
+  margin-top: 8px;
+}
+@media (max-width: 720px) {
+  .stakes + .duo__say {
+    min-height: 19em;
+  }
+}

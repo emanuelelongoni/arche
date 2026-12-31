@@ -1,0 +1,27 @@
+id: top.surgery.every-group
+kind: statement
+cluster: top-surgery
+status: draft
+title: Every finite list of laws is a closed space of dimension four
+gist: A procedure turns generators and relations into finitely many vertices, edges, triangles and so on, whose space
+  is closed, has dimension four and has the given fundamental group.
+body: |-
+  Let $w_1,\ldots,w_k$ be words in $x_1,\ldots,x_n$ and their inverses, and let $X_n(w_1,\ldots,w_k)$ be the space of [[top.surgery.drawing]].
+
+  (a) $X_n(w_1,\ldots,w_k)$ is compact, connected and Hausdorff, each point has a neighbourhood homeomorphic to an open ball in $\mathbb R^4$, and
+  $$\pi_1\bigl(X_n(w_1,\ldots,w_k)\bigr)\cong\langle x_1,\ldots,x_n\mid w_1,\ldots,w_k\rangle.$$
+
+  (b) There is a program that computes from $n$ and $w_1,\ldots,w_k$ a finite simplicial complex whose space is homeomorphic to $X_n(w_1,\ldots,w_k)$.
+
+  So every finitely presented group is the fundamental group of a closed space of dimension four.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+requires:
+- atom: top.surgery.drawing
+  capability: read
+  reason: Know how words are drawn and what the space of a list of words is.
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know finite simplicial complexes and their spaces.

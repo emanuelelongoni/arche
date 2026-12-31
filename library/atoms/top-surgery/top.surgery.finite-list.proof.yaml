@@ -1,0 +1,98 @@
+id: top.surgery.finite-list.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: Exchange one curve after the other
+gist: In a space without loops every closed curve can be exchanged for every other one, so the unknown curves are replaced
+  by known ones, one at a time.
+body: |-
+  *The idea*
+
+  The curves of the words $r_j$ can be very complicated. But they are only $m$ curves, and in a space with a trivial fundamental group a complicated curve is as good as a small circle. The $n$ empty words are the price for the exchange. They are first exchanged for the curves $x_1,\ldots,x_n$, which make the group trivial by themselves, and then the $r_j$ are not needed any more.
+
+  *The argument*
+
+  *Step 1.* All tubes can be made smooth at once, those of the list and fixed ones for the letters and for $m$ empty words. In detail, there are pairwise disjoint smooth tubes $\rho_1,\ldots,\rho_m$, $\tau_1,\ldots,\tau_n$, $\xi_1,\ldots,\xi_n$, $\zeta_1,\ldots,\zeta_m$ in $X_n$ with the following properties. The $\xi_i$ and the $\zeta_j$ do not depend on the list $r_1,\ldots,r_m$. The space $X_n(r_1,\ldots,r_m,\varnothing,\ldots,\varnothing)$ is homeomorphic to the result of the surgeries along all $\rho_j$ and $\tau_i$. The class of the core of $\xi_i$ is conjugate to $x_i$ in $\pi_1(X_n)$. For $\xi_i$ and $\zeta_j$ draw the words $x_i$ and $\varnothing$ at $n+m$ further levels, which are chosen once and for all, different from the $n+m$ levels that are used for the list. Also once and for all, let these tubes be so thin that they are disjoint and lie in small slabs around their levels that do not contain a level of the list. Then make the tubes of the list so thin that they avoid the slabs; by (d) of [[top.surgery.basic]] this does not change the results of the surgeries. Now use [[top.surgery.corners]] twice. For the fixed tubes, with $\mathcal B$ inside the slabs, it gives a homeomorphism $g_1$ that does not depend on the list. For the tubes of the list, with $\mathcal B$ outside the slabs, it gives $g_2$. Let $g=g_1\circ g_2$. On the slabs $g=g_1$, and outside them $g=g_2$. The tubes composed with $g$, and made thinner once more, are $\rho_j,\tau_i,\xi_i,\zeta_j$. By (e) of [[top.surgery.basic]] the results of the surgeries do not change up to homeomorphism. As $g$ moves points only in small balls around the corners, the class of a core does not change either.
+
+  *Step 2.* In a space without loops one unused tube can be exchanged for another one, up to a twist. More exactly, for a list of some of these smooth tubes, each of them perhaps twisted, let $[\ldots]$ be the result of the surgeries on $X_n$ along them. If $Y$ is such a space with $\pi_1(Y)=1$, and $\varphi$ and $\psi$ are two of the tubes that were not used for $Y$, then $Y_\varphi$ is homeomorphic to $Y_\psi$ or to $Y_{\psi\circ R}$. The space $Y$ is a compact connected smooth manifold of dimension $4$ by (a) of [[top.surgery.basic]], and $\varphi$ and $\psi$ are smooth tubes in $Y$. In a path connected space with a trivial fundamental group all closed curves are homotopic by [[top.turns.free-homotopy]]. So [[top.surgery.one-bit]] applies.
+
+  *Step 3.* The empty words can be exchanged for the letters if the $r_j$ define the trivial group. We claim that $[\rho_1,\ldots,\rho_m,\tau_1,\ldots,\tau_n]\cong[\rho_1,\ldots,\rho_m,\xi_1',\ldots,\xi_n']$, where each $\xi_i'$ is $\xi_i$ or $\xi_i\circ R$. We exchange $\tau_i$ for $\xi_i'$ in the order $i=1,\ldots,n$. Before the exchange number $i$ we have the space $Y_{\tau_i}$ with
+  $$Y=[\rho_1,\ldots,\rho_m,\xi_1',\ldots,\xi_{i-1}',\tau_{i+1},\ldots,\tau_n].$$
+  By (c) of [[top.surgery.basic]] $\pi_1(Y)$ is a quotient of $\langle x_1,\ldots,x_n\mid r_1,\ldots,r_m\rangle$, so it is trivial. By the second step $Y_{\tau_i}$ is homeomorphic to $Y_{\xi_i'}$ for one of the two choices of $\xi_i'$.
+
+  *Step 4.* Moreover $[\rho_1,\ldots,\rho_m,\xi_1',\ldots,\xi_n']\cong[\zeta_1',\ldots,\zeta_m',\xi_1',\ldots,\xi_n']$, where each $\zeta_j'$ is $\zeta_j$ or $\zeta_j\circ R$. Now exchange $\rho_j$ for $\zeta_j'$ in the order $j=1,\ldots,m$. The space in which this happens is always a result of surgeries along all $\xi_i'$ and some other tubes. A twist does not change the core. So its fundamental group is a quotient of $\langle x_1,\ldots,x_n\mid x_1,\ldots,x_n\rangle=1$, and the second step applies again.
+
+  *Step 5.* The statement holds. The tubes $\xi_i$ and $\zeta_j$ do not depend on the words $r_j$. So there are at most $2^{n+m}$ spaces $[\zeta_1',\ldots,\zeta_m',\xi_1',\ldots,\xi_n']$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say which of the $2^{n+m}$ spaces belongs to a list of words, nor which of them are homeomorphic to each other. For many purposes it is enough that they are finitely many.
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.finite-list
+requires:
+- atom: top.surgery.corners
+  capability: apply
+  reason: Make all tubes smooth at once.
+- atom: top.surgery.one-bit
+  capability: apply
+  reason: Exchange a curve for a homotopic one.
+- atom: top.surgery.basic
+  capability: apply
+  reason: Compute the fundamental groups and carry surgeries along.
+- atom: top.surgery.every-group
+  capability: apply
+  reason: The classes of the cores are the words.
+- atom: top.turns.free-homotopy
+  capability: apply
+  reason: Without loops all closed curves are homotopic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: All tubes at once
+  output: All tubes can be made smooth at once, those of the list and fixed ones for the letters and for $m$ empty words.
+- id: s2
+  title: One exchange
+  output: In a space without loops one unused tube can be exchanged for another one, up to a twist.
+  after:
+  - s1
+- id: s3
+  title: The empty words become letters
+  output: The empty words can be exchanged for the letters if the $r_j$ define the trivial group.
+  after:
+  - s2
+- id: s4
+  title: The relations become empty words
+  output: Moreover $[\rho_1,\ldots,\rho_m,\xi_1',\ldots,\xi_n']\cong[\zeta_1',\ldots,\zeta_m',\xi_1',\ldots,\xi_n']$,
+    where each $\zeta_j'$ is $\zeta_j$ or $\zeta_j\circ R$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Counting
+  output: The statement holds.
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The words r define the trivial group
+  used_in:
+  - s3
+- hypothesis: There are as many empty words as letters
+  used_in:
+  - s3
+techniques:
+- atom: tech.exchange-one-factor-at-a-time
+  citation: The unknown curves are replaced by known ones one at a time, and at each moment the space has no loops.
+  distance: 2
+  span:
+  - s3
+  - s4

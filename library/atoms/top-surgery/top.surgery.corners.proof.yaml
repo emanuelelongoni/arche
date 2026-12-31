@@ -1,0 +1,81 @@
+id: top.surgery.corners.proof
+kind: proof
+cluster: top-surgery
+status: draft
+title: A bend is an absolute value
+gist: Near a corner the tube is a straight one, bent by an absolute value, and near zero the absolute value can be replaced
+  by a smooth function.
+body: |-
+  *The argument*
+
+  All of this takes place in $W\subseteq\mathbb R^4$, where the smooth structure of $X_n$ is the usual one.
+
+  *Step 1.* Near a corner $p$ the tube is $\varphi(s,w)=\mathcal A(s,w)+|s|a$, where $a\in\mathbb R^4$ is a vector, $\mathcal A-p$ is an invertible linear map and $s$ is counted from the corner. Let $e_-$ and $e_+$ be the edges before and after $p$ as vectors, and let
+  $$\mathcal A(s,w)=p+Lw+\tfrac s2(e_++e_-),\qquad a=\tfrac12(e_+-e_-).$$ For small $s\ge0$ the formula of the tube gives $\varphi(s,w)=p+Lw+se_+$, since $\beta=0$ near $0$. For small $s\le0$ let $t=1+s$ on the edge before the corner. There $\beta=1$, and
+  $$\varphi=p'+L'w+(1+s+\mu x)e_-=p+Lw+se_-,$$
+  where $p'=p-e_-$ is the corner before $p$ and $L'w+\mu x\,e_-=Lw$. Both cases together are the claimed formula.
+
+  The image of $L$ is spanned by $(m,0,0)$ and the directions of the height and the level. Let $\sigma$ be a linear function on $\mathbb R^4$ whose kernel is this image. The numbers $\sigma(e_-)$ and $\sigma(e_+)$ are not $0$ and have the same sign. This depends only on the plane parts $d_-$ and $d_+$ of the edges and on the line spanned by $m$. The normal $\nu$ of an edge arises from its direction $d$ by a positive factor and a quarter turn to the left, and $m\cdot\nu>0$ says that $m$ lies to the left of $d$. As this holds for $d_-$ and $d_+$, both lie to the right of $m$, on the same side of the line. So we can multiply $\sigma$ by a number such that $\sigma(e_++e_-)=2$. Then $\mathcal A-p$ is invertible, and $\sigma(e_\pm)=1\pm\kappa$ with $\kappa=\sigma(a)$. As both are positive, $|\kappa|<1$. Moreover $a\ne0$: at a corner of the plane polygon the two edges are not parallel, and at a new corner only one of them is sloping.
+
+  *Step 2.* The map $\zeta\mapsto\mathcal A(\zeta)+G(\zeta)a$ is a homeomorphism of $\mathbb R^4$ if $G:\mathbb R^4\to\mathbb R$ is continuous and grows slowly in the direction $\zeta_0$ with $(\mathcal A-p)\zeta_0=a$. By this we mean that there is $\theta<1$ with
+  $$|G(\zeta+\tau\zeta_0)-G(\zeta)|\le\theta|\tau|\quad\text{for all }\zeta\in\mathbb R^4,\ \tau\in\mathbb R.$$ On the line $\zeta+\mathbb R\zeta_0$ the map is
+  $$\zeta+\tau\zeta_0\mapsto\mathcal A(\zeta)+\bigl(\tau+G(\zeta+\tau\zeta_0)\bigr)a.$$
+  The factor of $a$ is a continuous function of $\tau$ that grows at least as fast as $(1-\theta)\tau$. So it takes each value exactly once, and the map sends each line in the direction $\zeta_0$ bijectively to the line in the direction $a$ to which $\mathcal A$ sends it. The map is bijective and continuous. Choose a linear complement $\Lambda$ of the line $\mathbb R\zeta_0$. If the images of the points $\zeta+\tau\zeta_0$ with $\zeta\in\Lambda$ are bounded, then $\zeta$ is bounded, so $G(\zeta)$ is, and so $\tau$ is, because $(1-\theta)|\tau|\le|\tau+G(\zeta+\tau\zeta_0)-G(\zeta)|$. So preimages of compact sets are compact, and the inverse is continuous too.
+
+  *Step 3.* There is a function $G$ as in the second step with $G(s,w)=|s|$ outside a given small ball around $0$ such that $\widetilde\varphi(s,w)=\mathcal A(s,w)+G(s,w)a$ is smooth near all points $(s,0)$, with an invertible derivative. The first coordinate of $\zeta_0$ is $\sigma(a)=\kappa$. So $|s|$ satisfies the condition with $\theta=|\kappa|$. Let $\chi$ be a smooth function on $\mathbb R^4$ with values in $[0,1]$ that is $1$ near $0$ and has its support in the given ball. For $\varepsilon>0$ let $\eta_\varepsilon:\mathbb R\to\mathbb R$ be smooth with $\eta_\varepsilon(s)=|s|$ for $|s|\ge\varepsilon$, $|\eta_\varepsilon'|\le1$ and $\bigl|\eta_\varepsilon(s)-|s|\bigr|\le\varepsilon$. Let
+  $$G(s,w)=(1-\chi(s,w))\,|s|+\chi(s,w)\,\eta_\varepsilon(s).$$
+  Where $s\ne0$ its derivative in the direction $\zeta_0$ is
+  $$\kappa\bigl((1-\chi)\operatorname{sgn}s+\chi\eta_\varepsilon'(s)\bigr)+\bigl(\eta_\varepsilon(s)-|s|\bigr)\,\partial_{\zeta_0}\chi,$$
+  with an absolute value of at most $|\kappa|+\varepsilon\max|\partial_{\zeta_0}\chi|$. For small $\varepsilon$ this is at most $\theta=\frac12(1+|\kappa|)<1$. A line in the direction $\zeta_0$ that does not lie in $\{s=0\}$ meets this set at most once, and $G$ is continuous. So the condition holds on this line. If the line lies in $\{s=0\}$, it holds by continuity, because it holds on the parallel lines nearby. Near $0$ we have $\chi=1$ and $G=\eta_\varepsilon(s)$, which is smooth. Near $(s,0)$ with $s\ne0$ all parts are smooth. The derivative of $\widetilde\varphi$ is invertible at these points, because a vector in its kernel is a multiple $\tau\zeta_0$ with $\tau(1+\partial_{\zeta_0}G)=0$, and $|\partial_{\zeta_0}G|\le\theta<1$ gives $\tau=0$.
+
+  *Step 4.* The statement holds. Let $\mathcal F(s,w)=\mathcal A(s,w)+|s|a$ and $\widetilde{\mathcal F}(s,w)=\mathcal A(s,w)+G(s,w)a$ on $\mathbb R^4$, for one corner. By the second step both are homeomorphisms, and $g_p=\widetilde{\mathcal F}\circ\mathcal F^{-1}$ is the identity outside the image under $\mathcal F$ of the given ball. If the ball is small, this image is a small neighbourhood of $p$. So it lies in $\mathcal B$ and is disjoint from the images that belong to the other corners, from the other tubes, and from the part of the same tube at which the formula of the first step does not hold, because $p$ has a positive distance from all these sets. Let $g$ be the composite of all $g_p$, continued by the identity. Near the corner $g\circ\varphi_j=\widetilde{\mathcal F}$, which is smooth near the core. On the edges between the corners $\varphi_j$ is smooth by its formula, with an invertible derivative near the core, since $\partial_t\bigl(t+\mu x\beta(t)\bigr)>0$. A map that is injective, continuous and a local diffeomorphism near the core is, on a thin tube, a diffeomorphism onto an open set. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: top.surgery.corners
+requires:
+- atom: top.surgery.drawing
+  capability: apply
+  reason: The formula of the tube near a corner.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The formula at a corner
+  output: Near a corner $p$ the tube is $\varphi(s,w)=\mathcal A(s,w)+|s|a$, where $a\in\mathbb R^4$ is a vector, $\mathcal
+    A-p$ is an invertible linear map and $s$ is counted from the corner.
+- id: s2
+  title: Moving along parallel lines
+  output: The map $\zeta\mapsto\mathcal A(\zeta)+G(\zeta)a$ is a homeomorphism of $\mathbb R^4$ if $G:\mathbb R^4\to\mathbb
+    R$ is continuous and grows slowly in the direction $\zeta_0$ with $(\mathcal A-p)\zeta_0=a$.
+  after:
+  - s1
+- id: s3
+  title: A smooth bend
+  output: There is a function $G$ as in the second step with $G(s,w)=|s|$ outside a given small ball around $0$ such
+    that $\widetilde\varphi(s,w)=\mathcal A(s,w)+G(s,w)a$ is smooth near all points $(s,0)$, with an invertible derivative.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: All corners
+  output: The statement holds.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Neighbouring edges are not parallel in the plane, except at the ends of bridges
+  used_in:
+  - s1
+- hypothesis: The tubes are disjoint
+  used_in:
+  - s4
+techniques:
+- atom: tech.choose-coordinates-that-fit
+  citation: In the coordinates along and across the tube the bend is the absolute value of one coordinate.
+  distance: 2
+  span:
+  - s1
+  - s3

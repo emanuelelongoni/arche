@@ -1,0 +1,46 @@
+id: grp.undecidable.fixed-size.proof
+kind: proof
+cluster: grp-undecidable
+status: draft
+title: Only the length of one relation grows
+gist: In the construction of Adian and Rabin the word enters in a single relation, so only the length of this relation
+  grows.
+body: |-
+  *The argument*
+
+  *Step 1.* The group $D_w$ constructed in [[grp.undecidable.adian-rabin.proof]] has $l+3$ generators and $k+l+3$ relations if the group $C$ has $l$ generators and $k$ relations. Here $w$ is a word in the generators of $C$, and we take for $C$ a group with an undecidable word problem. Such a group exists by [[grp.undecidable.novikov-boone]]. The generators of $D_w$ are those of $C$ and three new ones. The relations are those of $C$, three more, and one for each generator of $C$. The word $w$ occurs only in one of them. Each relation $U=V$ is written as the word $UV^{-1}$. So a program can write down the list for $D_w$, and only the length of one word in it depends on $w$.
+
+  *Step 2.* We have $D_w=1$ if and only if $w=1$ in $C$. If $w=1$ in $C$, then $D_w$ is trivial by the fourth step of that proof. If $w\ne1$ in $C$, then $C$ is isomorphic to a subgroup of $D_w$ by the third step. As $C$ contains $w\ne1$, the group $D_w$ is not trivial.
+
+  *Step 3.* The statement holds with $n=l+3$ and $m=k+l+3$. If a program decided for each $w$ whether $D_w=1$, it would decide the word problem of $C$. $\blacksquare$
+source:
+  path: docs/commissions/trust-2026-12/18-four-dimensions.md
+  original: true
+references: []
+proves: grp.undecidable.fixed-size
+requires:
+- atom: grp.undecidable.adian-rabin.proof
+  capability: apply
+  reason: Use the group that collapses exactly if a word is trivial.
+- atom: grp.undecidable.novikov-boone
+  capability: apply
+  reason: Start from a group with an undecidable word problem.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Counting letters and laws
+  output: The group $D_w$ constructed in [[grp.undecidable.adian-rabin.proof]] has $l+3$ generators and $k+l+3$ relations
+    if the group $C$ has $l$ generators and $k$ relations.
+- id: s2
+  title: When the group is trivial
+  output: We have $D_w=1$ if and only if $w=1$ in $C$.
+  after:
+  - s1
+- id: s3
+  title: The numbers are fixed
+  output: The statement holds with $n=l+3$ and $m=k+l+3$.
+  after:
+  - s1
+  - s2

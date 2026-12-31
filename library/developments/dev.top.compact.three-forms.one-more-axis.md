@@ -34,7 +34,7 @@ The set of the centres is closed all the same. If a sequence of centres converge
 "In a complete metric space every closed and bounded subset is compact." The centres form a closed and bounded set in the space of sequences, and it is not compact.
 :::
 
-What *bounded* says is too weak. It says that the set lies in one large ball. It does not say how much room there is inside for points that stay apart.
+What *bounded* says is too weak. It says that one finite bound holds for all distances between points of the set. If the set is not empty, this means that it lies in one large ball. It does not say how much room there is inside for points that stay apart.
 
 :::pause
 Let $\varepsilon > 0$, and suppose that a set $X$ is a union of finitely many open balls of radius $\varepsilon$, say of $k$ balls. How many points can one choose in $X$ such that any two of them have a distance of at least $2 \varepsilon$?
@@ -79,10 +79,10 @@ Where do they go? The centres of $B_n$ and $B_{n+1}$ are closer than $2^{-n} + 2
 :::pause
 Where did we use that the space is totally bounded, and where that it is complete? Which of the two would you miss for the fractions between $0$ and $1$?
 +++
-Finitely many balls of each radius are needed in order that one of them is bad. Completeness gives the point to which the bad balls shrink. For the fractions the bad balls may shrink to $\frac1{\sqrt2}$, and there is no such point.
+Finitely many balls of each radius are needed in order that one of them is bad. Completeness gives the point to which the bad balls shrink. For the fractions this point can be missing. Let $a = \frac1{\sqrt2}$, and let $U_j$ consist of all fractions in the interval that are farther than $\frac1j$ from $a$. The sets $U_1, U_2, U_3, \dots$ are open and cover the fractions, since $a$ is not a fraction. Finitely many of them always leave out all fractions very near to $a$. So a ball is bad for this covering as soon as it contains fractions as near to $a$ as one likes. For each $n$ take a fraction closer than $2^{-n-1}$ to $a$ as the centre of a ball of radius $2^{-n}$. These balls are bad, each meets the one before, and their centres tend to $a$, which is not in the space.
 :::
 
-**In $\mathbb R^n$.** A bounded set in $\mathbb R^n$ lies in a cube, and a cube is a union of finitely many cubes with edges as short as one likes. Let the edges be shorter than $\frac{\varepsilon}{\sqrt n}$, so that two points of the same small cube are closer than $\varepsilon$. Choose one point of the set in each small cube that contains one. The balls of radius $\varepsilon$ around these points cover the set. So bounded sets are totally bounded there. Conversely, a union of finitely many balls of radius $1$ is bounded. A subset of $\mathbb R^n$ is complete [exactly if it is closed](/read/dev.ana.near.nested.nowhere-to-meet). So the rule from school holds in every finite dimension: *a subset of $\mathbb R^n$ is compact if and only if it is closed and bounded.*
+**In $\mathbb R^n$.** For $n = 0$ the space has one point only, and all its subsets are compact, closed and bounded. Let $n \ge 1$. A bounded set in $\mathbb R^n$ lies in a cube, and a cube is a union of finitely many cubes with edges as short as one likes. Let the edges be shorter than $\frac{\varepsilon}{\sqrt n}$, so that two points of the same small cube are closer than $\varepsilon$. Choose one point of the set in each small cube that contains one. The balls of radius $\varepsilon$ around these points cover the set. So bounded sets are totally bounded there. Conversely, a union of finitely many balls of radius $1$ is bounded. A subset of $\mathbb R^n$ is complete [exactly if it is closed](/read/dev.ana.near.nested.nowhere-to-meet). So the rule from school holds in every finite dimension: *a subset of $\mathbb R^n$ is compact if and only if it is closed and bounded.*
 
 ::drills compact-or-not
 
@@ -136,7 +136,7 @@ For (a) recall that in finite dimension [all lengths have the same limits](/read
 :::pause
 Three centres are given for the unit ball of the plane, and balls of radius $\frac12$ around them are said to cover it. What does the argument say about this? And can it be true?
 +++
-Nothing against it: three vectors may span the plane. But it cannot be true. Three discs of radius $\frac12$ have together at most $\frac34$ of the area of the unit disc. In dimension $n$ one needs at least $2^n$ such balls. This makes it plausible that no finite number is enough in infinite dimension.
+Nothing against it: three vectors may span the plane. But it cannot be true. Three discs of radius $\frac12$ have together at most $\frac34$ of the area of the unit disc. In dimension $n$ one needs at least $2^n$ such balls. For in coordinates the closed unit ball contains a small ball of the usual kind and lies in a large one, since all lengths have the same limits. So its volume $V$ is positive and finite. A ball of radius $\frac12$ has at most the volume $2^{-n} V$. If $k$ of them cover the unit ball, then $V \le k \, 2^{-n} V$, and so $k \ge 2^n$. This makes it plausible that no finite number is enough in infinite dimension.
 :::
 
 :::recall guess
@@ -164,7 +164,7 @@ Prove that a complete and totally bounded metric space is compact. Then say what
 +++ hint
 Suppose that a covering by open sets has no finite part that covers. On which small balls is this still true?
 +++
-Let a family of open sets cover $X$, and suppose that no finite part covers $X$. Call a set bad if no finite part covers it. $X$ is a union of finitely many balls of radius $1$, so one of them is bad: $B_0$. If $B_n$ is a bad ball of radius $2^{-n}$, then the finitely many balls of radius $2^{-n-1}$ that cover $X$ and meet $B_n$ cover $B_n$, and so one of them is bad: $B_{n+1}$. Here total boundedness is used. The centres have distances less than $2^{-n} + 2^{-n-1}$, so they form a Cauchy sequence, and it has a limit $x$. Here completeness is used. Some $U$ of the family contains a ball around $x$, and so it contains $B_n$ for a large $n$. Then $B_n$ is not bad.
+Let a family of open sets cover $X$, and suppose that no finite part covers $X$. Call a set bad if no finite part covers it. $X$ is a union of finitely many balls of radius $1$, so one of them is bad: $B_0$. If $B_n$ is a bad ball of radius $2^{-n}$, choose finitely many balls of radius $2^{-n-1}$ that cover $X$, and keep those that meet $B_n$. They cover $B_n$, so one of them is bad: $B_{n+1}$. Here total boundedness is used. The centres have distances less than $2^{-n} + 2^{-n-1}$, so they form a Cauchy sequence, and it has a limit $x$. Here completeness is used. Some $U$ of the family contains a ball around $x$, and so it contains $B_n$ for a large $n$. Then $B_n$ is not bad.
 :::
 
 :::write isometry proof | A copy of the space inside itself

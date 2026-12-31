@@ -6,7 +6,7 @@ import type { Counted } from "../../lib/faces/data";
 import { useData } from "./parts";
 import "./numbers.css";
 
-/** It opens at seventeen, which has a polygon, a plane and a party to its name. */
+/** It opens at seventeen, which has a polygon and a tiling to its name. */
 const FIRST = 17;
 
 /** One numeral as large as the sheet, the titles that speak of it, and all the others to go to. */

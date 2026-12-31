@@ -20,7 +20,7 @@ const SHOWS: Record<FaceId, ComponentType> = {
   stripes: dynamic(() => import("./Stripes"), { ssr: false }),
 };
 
-/** Reference as it looks on one day, and the ways from here. It stands under the page of the day and is fetched once that is there. `touch`: somebody is busy with it. */
+/** Reference as it looks on one day, without a word above it (its name is there for whoever hears the page), and the ways from here. It stands under the page of the day and is fetched once that is there. `touch`: somebody is busy with it. */
 export function Face({ date, touch }: { date: string; touch?: () => void }) {
   const { id } = faceOn(date);
   const box = useRef<HTMLElement>(null);
@@ -33,11 +33,7 @@ export function Face({ date, touch }: { date: string; touch?: () => void }) {
   const Show = SHOWS[id];
   return (
     <section ref={box} className="face" data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
-      <h2 id="reference">
-        <Link href="/library" prefetch={false}>
-          Reference
-        </Link>
-      </h2>
+      <h2 id="reference">Reference</h2>
       <div className="face__body">{near && <Show key={id} />}</div>
       <footer>
         <nav aria-label="From here">

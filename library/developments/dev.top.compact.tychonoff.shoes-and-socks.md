@@ -117,7 +117,7 @@ Every product of compact spaces is compact, however many factors there are.
 The axiom of choice was used in two places: for a covering that is as large as possible, and for a point $x_i$ in each factor. There is another proof, with [limits of ultrafilters](/read/dev.top.filters.compact-tests.every-set-decided). It is as short as the proof with subsequences for two compact metric spaces, and it uses the axiom in the same two places: for the ultrafilters, and for a limit in each factor.
 
 :::note
-*What if one called more sets open?* Take infinitely many factors $\lbrace 0, 1 \rbrace$ with all subsets open. If conditions on infinitely many coordinates at once were allowed, every single point of the product would be an open set. These sets cover the product, and no finite part of them does. So the product would not be compact.
+*What if one called more sets open?* Take infinitely many factors $\lbrace 0, 1 \rbrace$ with all subsets open. If every product of open sets of the factors were called open, with conditions on all coordinates at once, then every single point of the product would form an open set, the product of the sets $\lbrace x_i \rbrace$. These sets cover the product, and no finite part of them does. So the product would not be compact.
 :::
 
 ## Rays
@@ -131,7 +131,7 @@ A nonempty set with a total order is compact if and only if every subset has a l
 "Every subset" includes the empty one. Its least upper bound is the smallest element of all. So $[a, b]$ with $a \le b$ is compact, and here is the reason: *every nonempty set of real numbers that is bounded above has a least upper bound.* For a nonempty subset of $[a, b]$ it lies in $[a, b]$, and for the empty subset one takes $a$. The fractions from $0$ to $1$ are not compact, for the set of those with $x^2 < \frac12$ has no least upper bound among the fractions. The proof is the last problem below, and [two rays][^rays] are all one needs.
 
 [^rays]: ![rays]
-  The rays $x < a$ reach up to $s$ and leave $s$ out. Some ray $x > b$ contains $s$, and then $b < a$ for one of the $a$. These two rays cover everything, also if no element lies between $b$ and $a$.
+  Only some of the rays $x < a$ are drawn. The least upper bound of all their ends $a$ is $s$, so none of them contains $s$. Some ray $x > b$ contains $s$, and then $b < a$ for one of the $a$. These two rays cover everything, also if no element lies between $b$ and $a$.
 
 ::drills orders
 

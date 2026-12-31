@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Think of the earth as a ball. On every great circle, that is, every circle on the surface whose centre is the centre of the earth, some two opposite places are equally warm, if the temperature changes continuously from place to place. For let $d$ be the temperature here minus the temperature at the opposite place. When you have walked half round, $d$ has changed its sign. So it was $0$ on the way.
+Think of the earth as a ball. On every great circle, that is, every circle on the surface whose centre is the centre of the earth, some two opposite places are equally warm, if the temperature changes continuously from place to place. For let $d$ be the temperature here minus the temperature at the opposite place. When you have walked half round, $d$ is the negative of what it was at the start. If it was $0$ at the start, you began at such a pair. Otherwise the two values have opposite signs, and $d$ was $0$ on the way.
 
 Now somebody asks for more: two opposite places with the same temperature *and* the same pressure. We assume that at every moment both depend continuously on the place.
 
@@ -19,7 +19,7 @@ One circle will hardly do. Must there be such a place somewhere on the earth, at
 
 ## Using the walk twice
 
-Here is an idea. On each circle through both poles there is a pair of opposite places that are equally warm. Turn the circle slowly about the axis, by half a turn. Then it lies on itself again, and the pair has changed its ends. So the difference of the *pressures* at this pair has changed its sign. Hence it was $0$ on the way, and at that moment both agree.
+Here is an idea. On each circle through both poles there is a pair of opposite places that are equally warm. Turn the circle slowly about the axis, by half a turn. Then it lies on itself again, and the pair has changed its ends. So the difference of the *pressures* at this pair has turned into its negative. Hence it was $0$ at some moment, at the start or on the way, and at that moment both agree.
 
 :::pause
 Where does the argument break?

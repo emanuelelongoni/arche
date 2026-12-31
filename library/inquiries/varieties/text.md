@@ -8,7 +8,7 @@ form: chapters
 # Three solutions
 @ Can one make a new solution from old ones?
 
-Six lamps stand in a row, and beside them lies a pile of cards. Each card speaks of one, two or three lamps and wants something: that $a$ or $b$ burns, that $c$ and $d$ differ, that of $a, b, c$ an even number burn. We switch the lamps on and off until every card is content. Then we have a **solution** of the puzzle. (A card that no row can please would spoil every puzzle, so there are no such cards.)
+Six lamps stand in a row, and beside them lies a pile of cards. Each card speaks of one, two or three lamps and wants something: that $a$ or $b$ burns, that $c$ and $d$ differ, that of $a, b, c$ an even number burn. We switch the lamps on and off until every card is content. Then we have a **solution** of the puzzle. (A card that no row can please would spoil every puzzle. So there are no such cards, as long as a card names different lamps.)
 
 Somebody has done the work already and shows us three solutions. Can we make a fourth one from them, without looking at the cards?
 
@@ -53,7 +53,7 @@ A row gives each lamp one of the values $0$ and $1$. A **rule** with $k$ places,
 If a rule keeps every card of a puzzle, it makes a solution from any solutions of the puzzle.
 :::
 
-There is nothing to prove, but there is something to win. The rule does not know the puzzle. It only knows which *kinds* of cards occur in it. Two cards are of the same kind if they say the same about different lamps, such as "$a$ or $b$ burns" and "$c$ or $d$ burns". A **box** holds certain kinds, and each of its cards may be used as often as one likes, for any lamps. So test the rule on one card of each kind that names different lamps, one for each place. If the rule keeps these, it keeps every card of these kinds, also one that names a lamp twice. For from equal columns the rule makes equal values. Then it works for every puzzle from the box, with six lamps or with a million.
+There is nothing to prove, but there is something to win. The rule does not know the puzzle. It only knows which *kinds* of cards occur in it. Two cards are of the same kind if they say the same about different lamps, such as "$a$ or $b$ burns" and "$c$ or $d$ burns". A **box** holds certain kinds, and each of its cards may be used as often as one likes, for any lamps. A card may also name a lamp twice, and then it can happen that no row pleases it any more, as with "$a$ and $a$ differ". So test the rule on one card of each kind that names different lamps, one for each place. If the rule keeps these, it keeps every card of these kinds, also one that names a lamp twice. For from equal columns the rule makes equal values. Then it works for every puzzle from the box, with six lamps or with a million.
 
 Now let some of the lamps stand behind a curtain. We see only the others. Which rows can one see when all cards are content? This is a condition on the lamps in front, and it may be one that stands on no card. We say that it can be **made** from the kinds of cards that were used. For example, take the lamps $a$, $x$, $b$, with $x$ behind the curtain, and the cards "$a$ and $x$ differ" and "$x$ and $b$ differ". In front one sees: $a$ and $b$ are alike.
 
@@ -72,7 +72,7 @@ Look for a rule that keeps all cards of the box, but not the condition.
 +++ Another hint
 Two rows are enough: $10$ and $01$.
 +++ Ours
-No. Take the rule with two places by which a lamp burns only if it burns in *both* rows. It keeps "if $x$ burns, then $y$": if $x$ burns in the new row, it burned in both rows, so $y$ burned in both, and burns in the new one. By the last task it keeps everything that can be made from such cards. But from $10$ and $01$, which please the condition, it makes $00$, and there neither $a$ nor $b$ burns.
+No. Take the rule with two places by which a lamp burns in the new row if it burns in *both* rows, and is off otherwise. It keeps "if $x$ burns, then $y$": if $x$ burns in the new row, it burned in both rows, so $y$ burned in both, and burns in the new one. By the last task it keeps everything that can be made from such cards. But from $10$ and $01$, which please the condition, it makes $00$, and there neither $a$ nor $b$ burns.
 :::
 
 One rule and two rows show that something is impossible, for *any* number of hidden lamps. We did not have to go through any attempts, and we did not have to know how many hidden lamps might be needed.
@@ -84,7 +84,7 @@ One rule and two rows show that something is impossible, for *any* number of hid
 # The lamps that must burn
 @ What if one may always choose the darker way?
 
-Let us keep to one rule at a time. The first one is the rule **both**: from two rows it makes a new one, and a lamp burns if it burns in both. Some cards that are kept by it:
+Let us keep to one rule at a time. The first one is the rule **both**: from two rows it makes a new one, and there a lamp burns if it burns in both rows, and is off otherwise. Some cards that are kept by it:
 
 - $a$ burns.
 - If $a$ and $b$ burn, then $c$ burns too. (There may be any number of lamps before the "then", also only one.)
@@ -146,7 +146,7 @@ Let $r$ be a row that does not please the card, and let $A$ be the set of the la
 
 *Second case.* There are such rows. The rule makes from them a darkest one $s$, and $s$ pleases the card. In $s$ all lamps of $A$ burn. As $s$ is not $r$, another lamp $b$ burns in $s$, and it burns in all these rows. So "if all lamps of $A$ burn, then $b$ burns" excludes no row that pleased the old card. It does exclude $r$, for $b$ is not in $A$.
 
-Take these new cards for all rows $r$ that do not please the old card. Together they say the same as it does. (If $A$ is empty, the first form says that $b$ burns. The second one does not occur with an empty $A$, for some row pleases the card.)
+Take these new cards for all rows $r$ that do not please the old card. Together they say the same as it does. (If $A$ is empty, the first form says that $b$ burns. The second one does not occur with an empty $A$, for some row pleases the card. This is meant for a card that names different lamps. If a card names a lamp twice, take the card of the same kind with different lamps, find the new cards for it, and then put the names in.)
 :::
 
 And "both" does keep these two forms. If all lamps of $A$ burn in the new row, they burn in both old ones, so $b$ burns in both, or it cannot happen. So the rule knows its cards: "both" keeps exactly those that draw conclusions. And there is a mirror image. If one exchanges on and off everywhere, "both" becomes the rule **either**: a lamp burns if it burns in at least one of the two rows. Then one begins with all lamps on, and switches off what must be off.
@@ -156,7 +156,7 @@ And "both" does keep these two forms. If all lamps of $A$ burn in the new row, t
 
 Five friends want to phone each other on Saturday, each at a certain hour. There are wishes: Ben at least $2$ hours after Ada, Cleo at most $5$ hours after Ben (or before him), and so on. Each wish speaks of two people. It says that the difference of their hours is not smaller than some number, or not larger, or both.
 
-Now there are not two values but many. If all three hours are different, none of them has a majority. But one can take the *middle* one of three hours. If two are equal, it is the one that occurs twice.
+Now there are not two values but many. If all three hours are different, none of them has a majority. But one can take the *middle* one of three hours. If at least two of them are equal, it is their common value.
 
 :::try median
 Let $a_1 - b_1 \le d$, $a_2 - b_2 \le d$ and $a_3 - b_3 \le d$. Show that the middle one of $a_1, a_2, a_3$ minus the middle one of $b_1, b_2, b_3$ is at most $d$ too. What follows for the wishes?
@@ -272,7 +272,7 @@ For begin with a list of one solution. As long as some solution is not an odd su
 So a puzzle with $1000$ lamps may have more solutions than there are atoms in the world, and yet at most $1001$ of them tell the whole story. How does one find such a list if one has only the cards?
 
 :::try card
-All cards say that among certain lamps an even or an odd number burn. You have a list of solutions for the cards up to now, and its odd sums are all solutions. Now one more card is added. Make from the old list one for the longer pile.
+All cards say that among certain lamps an even or an odd number burn. You have a list of solutions for the cards up to now, at least one, and every solution for these cards is an odd sum of the list. Now one more card is added. Make from the old list one for the longer pile.
 +++ A hint
 Sort the list: the rows $p_1, \dots, p_s$ please the new card, and the rows $q_1, \dots, q_t$ do not. When does an odd sum please it?
 +++ Another hint
@@ -287,7 +287,7 @@ Otherwise the new list is $p_1, \dots, p_s$ together with the rows $p_1 + q_1 + 
 
 At the beginning, without cards, all $2^n$ rows are solutions. For them a list with $n + 1$ rows is enough: the one with all lamps off, and those in which a single lamp burns. With each card the list becomes shorter by one, or it remains, or everything is over. So this too is a fast method. It does not guess, and it takes nothing back.
 
-You know it perhaps in another dress: these cards are linear equations modulo $2$. Every card that is kept by $x + y + z$ [can be replaced by such equations](A:alg.corners.eg-two-values).
+You know it perhaps in another dress: these cards are linear equations modulo $2$. Every card that is kept by $x + y + z$ can be replaced by such equations. For a card about at least two lamps that some row pleases, [this is a known law](A:alg.corners.eg-two-values). A card about one lamp says that it burns, or that it is off, or nothing. And if no row pleases a card, one takes the two equations "$a$ burns" and "$a$ is off".
 
 The rule has a relative in every group: $p(x, y, z) = xy^{-1}z$. For it $p(x, y, y) = x$ and $p(x, x, y) = y$, so the one that stands alone wins if it stands at an end. (In the middle it need not: on the clock $3$ with addition, $1 - 0 + 1 = 2$.)
 
@@ -296,7 +296,7 @@ What the two laws $p(x, y, y) = x$ and $p(x, x, y) = y$ mean for a whole class o
 :::
 
 :::answer 1
-"Both" finds the lamps that must burn. A vote saves one from regret. The rule $x + y + z$ makes a short list. Each time one rule gave a fast method for the puzzles from each box that it keeps, if the box has finitely many kinds of cards. **What does a puzzle betray when one mixes its solutions?**
+"Both" finds the lamps that must burn. A vote saves one from regret. The rule $x + y + z$ makes a short list, or shows that there is no solution. Each time one rule gave a fast method for the puzzles from each box that it keeps, if the box has finitely many kinds of cards. **What does a puzzle betray when one mixes its solutions?**
 :::
 
 # The puzzle of the rules
@@ -528,9 +528,9 @@ Let swapping keep a box of the second kind, as with "not all alike". Then one ca
 +++ A hint
 Invent one more lamp $s$. It says how the others are to be read.
 +++ Ours
-For each card of the puzzle let $R$ be what it wants of its lamps. Some row pleases it, as always. Invent the condition $R^*$ on these lamps and $s$: if $s$ is off, the row is to please $R$, and if $s$ burns, the swapped row is to please $R$. If one swaps all lamps, also $s$, then $R^*$ is pleased as before. So every rule that keeps the box keeps $R^*$, and some row pleases it. By the law "Made or prevented" one can make $R^*$ from the box.
+For each card of the puzzle let $R$ be what its kind wants of different lamps. Some row pleases it, as always. Invent the condition $R^*$ on these lamps and $s$: if $s$ is off, the row is to please $R$, and if $s$ burns, the swapped row is to please $R$. If one swaps all lamps, also $s$, then $R^*$ is pleased as before. So every rule that keeps the box keeps $R^*$, and some row pleases it. By the law "Made or prevented" one can make $R^*$ from the box.
 
-Replace each card $R$ of a puzzle by $R^*$, always with the same lamp $s$. If the old puzzle has a solution, take it and leave $s$ off. If the new one has a solution in which $s$ is off, the other lamps show a solution of the old one. If $s$ burns, swap all lamps. So the one has a solution exactly if the other has.
+Replace each card of a puzzle by $R^*$ with the lamps that the card names, also if it names one twice, and always with the same lamp $s$. If the old puzzle has a solution, take it and leave $s$ off. If the new one has a solution in which $s$ is off, the other lamps show a solution of the old one. If $s$ burns, swap all lamps. So the one has a solution exactly if the other has.
 :::
 
 :::law Easy, or everything
@@ -611,7 +611,7 @@ For lamps this is only another way to say what we know. But the sentence makes s
 
 Look at what decides. No picture, no size, no clever trick for the single case, but the question whether certain equations have a solution, and the unknown is an operation. *Equations divide the boxes: on the one side each box has a fast method, and on the other side a fast method for a single box would give one for every question for which a "yes" has a short text that can be checked quickly.* [These questions](A:logic.complexity.np-facts) are called NP.
 
-Two things the rules do not know. They speak of a box and not of a single puzzle. A map can be easy to colour, although the card "different" with three colours is kept by no impartial rule at all. And they need finitely many values. With the whole numbers and the cards "$x + y = z$", "$xy = z$" and "$x = 1$" one can write down every equation between whole numbers, and [for these there is no method at all](A:logic.diagonal.mrdp), neither a fast one nor a slow one.
+Two things the rules do not know. They speak of a box and not of a single puzzle. A map can be easy to colour, although the card "different" with three colours is kept by no impartial rule at all. And the border that was described here is for finitely many values. With infinitely many one can still mix solutions, but there are boxes with finitely many kinds of cards for which there is no method at all. With the whole numbers and the cards "$x + y = z$", "$xy = z$" and "$x = 1$" one can write down every equation between polynomials with whole coefficients whose solutions are to be whole numbers, and [for these there is no method](A:logic.diagonal.mrdp), neither a fast one nor a slow one.
 
 :::read R:dev.alg.laws.derivation.rock-scissors-paper | Does whatever holds everywhere follow by calculation?
 The same game as a table that shows that a law cannot be derived.
@@ -637,7 +637,7 @@ The vote lets you look at two lamps at a time. Which sets of pairs are kept by $
 +++ Ours
 As the vote keeps the card, it can be replaced by conditions on two lamps each: that at these two lamps one sees a pair that occurs in some row of the card. These sets of pairs are kept by $x + y + z$ too. So each has $1$, $2$ or $4$ elements. With $4$ there is no condition. With $1$ both lamps are fixed. A set with two pairs is $\{00, 01\}$, $\{10, 11\}$, $\{00, 10\}$, $\{01, 11\}$, where one lamp is fixed, or $\{00, 11\}$, where they are alike, or $\{01, 10\}$, where they differ. (If the card speaks of one lamp only, it fixes it or says nothing.)
 
-So the lamps fall into groups that are tied together by "alike" and "differ". In a group one lamp determines all others. If there is a solution, the number of solutions is $2^g$, where $g$ is the number of groups in which no lamp is fixed.
+So the lamps fall into groups that are tied together by "alike" and "differ". In a group one lamp determines all others. If there is a solution, the number of solutions is $2^g$, where $g$ is the number of groups in which no lamp is fixed. For there are at most two possibilities in such a group and one in each other group. And all of them occur: begin with one solution, and swap all lamps in any of the $g$ groups. Then "alike" and "differ" remain fulfilled, and no fixed lamp changes.
 :::
 
 :::try line
@@ -681,7 +681,7 @@ So nobody's vote counts for anything, and still the votes decide. Such rules exi
 :::ours
 **Our answer.** If a mix of solutions is no solution, the rule does not keep some card. If every mix is a solution again, the rule keeps the set of all solutions, though perhaps not each single card. So for a box one tests the rules on each kind of card by itself, and the rules know everything that can be made from the box. If neither "always off" nor "always on" keeps it, one can make a puzzle without a solution. If a condition that some row pleases cannot be made from the cards, a rule shows it, with a few rows. If no rule shows it, one can make it, by the puzzle whose solutions are the rules themselves.
 
-Rules are also methods. If "both" keeps the cards, one switches on what must burn. If a vote does, one never regrets anything. If $x + y + z$ does, a short list knows all solutions. For lamps, if any rule helps, then one of these does, or the mirror image of "both", or one of the two that ask nobody. Otherwise each rule that keeps the box gives back the value of a single place, or this value swapped. Then every puzzle whose cards speak of at most three lamps can be translated into one from this box, and nobody knows a fast method.
+Rules are also methods. If "both" keeps the cards, one switches on what must burn. If a vote does, one never regrets anything. If $x + y + z$ does, one sees that there is no solution, or gets a short list whose odd sums are exactly the solutions. For lamps, if any rule helps, then one of these does, or the mirror image of "both", or one of the two that ask nobody. Otherwise each rule that keeps the box gives back the value of a single place, or this value swapped. Then every puzzle whose cards speak of at most three lamps can be translated into one from this box, and nobody knows a fast method.
 
 The proof that a rule for the country with our three demands only follows one voter, and the proof that mixing does not help with "exactly one of three", are the same proof: divide the voters into three groups, and exactly one of them is strong.
 :::

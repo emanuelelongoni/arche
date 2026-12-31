@@ -6,7 +6,7 @@ Written by Opus 5.6, 30 December 2026. GPT-6.3 Astra has reviewed it since 30 De
 
 The five readings `dev.alg.corners.*` ask what one term does for a whole class of algebras: $p(x, y, y) = x$ and $p(x, x, y) = y$, or a majority. This page asks what one operation does for a puzzle. Operations that preserve the constraints (polymorphisms) decide which conditions can be made from others. They also divide the boxes into those with a proved polynomial method and those that are NP-hard. New beside the readings: closure under the minimum, the method that never takes back, the short list of solutions, the puzzle whose solutions are the operations, Arrow's theorem as a sentence about one relation, the theorem of Schaefer with a complete proof of the algebraic part, and the statement for finitely many values.
 
-Beside other long pages: `hard` in pull request 2177 has cards with two and three wishes, arrows for two wishes, translations between problems and NP. Its task `horn` has the method of switching on what must burn, for the cards "if … then". Here the same method is shown for every card that the rule "both" keeps, and that these are the same cards is proved. The other proofs of `hard` are not repeated. The page takes from there only the fact that the problem for all cards about lamps is hard, by a link to an atom. `helly` in the same pull request lets a vote find a common point; here this is one link to an atom. The library has Arrow's theorem with two proofs, `comb.choices.arrow.proof-by-decisive-sets` and `.proof-by-a-pivotal-voter`. The proof here goes through strong sets as well, but with rows of three answers, and it is used again for the card "exactly one" and for the two kinds of boxes.
+Beside other long pages: `hard` in pull request 2177 has cards with two and three wishes, arrows for two wishes, translations between problems and NP. Its task `horn` has the method of switching on what must burn, for the cards "if … then". Here the same method is shown for every card that the rule "both" keeps, and that these are the same cards is proved. The other proofs of `hard` are not repeated. The page takes from there only the fact that the problem for all cards about lamps is hard, by a link to an atom. `helly` in the same pull request lets a vote find a common point; here this is one link to an atom. The library has Arrow's theorem with three proofs, `comb.choices.arrow.proof-by-decisive-sets`, `.proof-by-a-pivotal-voter` and `.proof-by-fourier-analysis`. The proof here goes through strong sets as well, but with rows of three answers, and it is used again for the card "exactly one" and for the two kinds of boxes.
 
 ## Sources
 
@@ -28,7 +28,7 @@ Opened on 30 December 2026.
 |---|---|---|
 | If any two meet, all meet | `alg.corners.common-point` | the same |
 | Cards with a vote are cards about two | `alg.corners.pairs`, `alg.corners.eg-two-values` | the first for a variety; the operation $m$ on a finite set gives the algebra |
-| Cards kept by $x + y + z$ are linear equations | `alg.corners.eg-two-values` | the same |
+| Cards kept by $x + y + z$ are linear equations | `alg.corners.eg-two-values` | the atom is for relations that are not empty, with at least two places; the text treats one lamp and the empty relation itself |
 | Arrow for more than three | `comb.choices.arrow` | the atom has any number of alternatives from three on |
 | 3-SAT is NP-complete | `logic.complexity.three-sat` | cited |
 | No method for equations in whole numbers | `logic.diagonal.mrdp` | cited |

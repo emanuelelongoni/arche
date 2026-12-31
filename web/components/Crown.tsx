@@ -1,5 +1,6 @@
 "use client";
 
+import { onLight } from "../lib/light";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -132,7 +133,10 @@ export function Crown({ data, children }: { data: CrownIn; children: ReactNode }
     start();
     still.addEventListener("change", start);
     upright.addEventListener("change", start);
+    const light = new AbortController();
+    onLight(() => engine.current?.dress(), light.signal);
     return () => {
+      light.abort();
       still.removeEventListener("change", start);
       upright.removeEventListener("change", start);
       stop();

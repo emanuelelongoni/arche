@@ -21,7 +21,7 @@ export default async function ViewPage({ params }: Props) {
   return (
     <>
       <Header />
-      <main className="view" data-view={view}>
+      <main className="view light-day" data-view={view}>
         <div className="page-tools">
           <ViewBar here={`/views/${view}`} />
         </div>

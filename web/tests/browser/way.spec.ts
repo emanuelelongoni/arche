@@ -22,7 +22,7 @@ test("Look around has today's page and every library view, on desktop and phone"
     if (width === 390) await signIn(page, "pictures");
     const path = width === 390 ? "/" : "/way";
     await page.goto(path);
-    await expect(page.locator("#main canvas")).toBeVisible();
+    await expect(page.locator("#main canvas[role]")).toBeVisible();
     await expect(page.locator("#top nav, #tabs")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Look around" })).toBeVisible();
     await page.getByRole("link", { name: "Look around" }).click();
@@ -58,7 +58,7 @@ test("the landscape, reference and paths lead to real pages", async ({ page }) =
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/way");
-  await expect(page.locator("#main canvas")).toBeVisible();
+  await expect(page.locator("#main canvas[role]")).toBeVisible();
   await page.getByRole("link", { name: "Find a journey" }).click();
   await expect(page.locator(".shelf h1")).toHaveText("Reference");
   await expect(page.locator("#q")).toBeFocused();
@@ -107,7 +107,7 @@ test("two subjects share progress and keep their order and rest after reload", a
 test("a narrow screen offers a journey by chapter", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/way");
-  await expect(page.locator("#main canvas")).toBeVisible();
+  await expect(page.locator("#main canvas[role]")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Or start a subject from the beginning" })).toBeVisible();
   await page.locator('.tiles a[href="#subject-groups"]').click();
   await page.locator('[data-go="subject-groups"]').first().click();
@@ -180,7 +180,7 @@ test("Close Reference returns to the opener, including from the alphabetical ind
   await page.goto("/way#reference");
   await page.locator("#q").fill("Sylow");
   await page.keyboard.press("Escape");
-  await expect(page.locator("#main canvas")).toBeVisible();
+  await expect(page.locator("#main canvas[role]")).toBeVisible();
   await expect(page).toHaveURL("/way");
 });
 
@@ -235,14 +235,30 @@ test("node titles appear over a preview and the full tree without selecting a st
   await expect(stage).toBeFocused();
 });
 
-test("the light that was chosen stays, and the land is walked with the keyboard", async ({ page }) => {
+test("the land has the light of the reader's hour and no buttons for it", async ({ page }) => {
+  // The sea in the corner at the bottom left, from dark to light.
+  const bright = () =>
+    page.locator("#demo .ground").evaluate((c: HTMLCanvasElement) => {
+      const d = c.getContext("2d")!.getImageData(0, c.height - 20, 40, 10).data;
+      return d[0] + d[1] + d[2];
+    });
+  await page.clock.install({ time: new Date(2026, 11, 31, 20, 59, 30) });
   await page.goto("/way");
-  const night = page.getByRole("group", { name: "Light" }).getByRole("button", { name: "Night" });
-  await night.click();
-  await expect(night).toHaveAttribute("aria-pressed", "true");
-  await page.reload();
-  await expect(night).toHaveAttribute("aria-pressed", "true");
-  await page.locator("#demo canvas").focus();
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-light", "evening");
+  await expect(page.locator("#demo .ground")).toBeVisible();
+  await expect(page.getByRole("group", { name: "Light" })).toHaveCount(0);
+  await page.clock.runFor(3000);
+  const evening = await bright();
+  await page.clock.runFor(60_000);
+  await expect(html).toHaveAttribute("data-light", "night");
+  await page.clock.runFor(3000);
+  expect(await bright()).toBeLessThan(evening * 0.8);
+});
+
+test("the land is walked with the keyboard", async ({ page }) => {
+  await page.goto("/way");
+  await page.locator("#demo canvas[role]").focus();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   await expect(page.locator(".where .crumb b")).not.toBeEmpty();

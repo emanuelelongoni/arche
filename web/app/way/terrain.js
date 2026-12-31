@@ -207,10 +207,10 @@ export class Terrain {
       D,
       F,
       hooks,
-      screen: canvas.getContext("2d"),
+      top: canvas.getContext("2d"),
       sheet: document.createElement("canvas"),
-      over2: document.createElement("canvas"),
       hour: hooks.hour ?? "day",
+      laid: 0,
       hands: new Map(),
       frame: 0,
       over: null,
@@ -221,6 +221,10 @@ export class Terrain {
       deep: Terrain.last?.path.length ?? 0,
       turn: 0,
     });
+    // The land is one picture and what is laid on it another. Clouds drift between the two.
+    this.sheet.className = "ground";
+    this.sheet.setAttribute("aria-hidden", "true");
+    canvas.after(this.sheet);
     this.cx = this.sheet.getContext("2d");
     this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     this.gone = new AbortController();
@@ -244,22 +248,16 @@ export class Terrain {
       this.run("rise", 1, 1500);
     }
     this.listen(this.gone.signal);
-    this.eye = new IntersectionObserver(([e]) => {
-      this.seen = e.isIntersecting;
-      this.air();
-    });
-    this.eye.observe(canvas);
-    document.addEventListener("visibilitychange", () => this.air(), { signal: this.gone.signal });
     this.size(true);
   }
   destroy() {
     this.gone.abort();
     this.see.disconnect();
-    this.eye.disconnect();
-    clearTimeout(this.breath);
     clearTimeout(this.fine);
     cancelAnimationFrame(this.frame);
+    cancelAnimationFrame(this.laid);
     clearTimeout(this.rest);
+    this.sheet.remove();
     Terrain.last = { yaw: this.yaw, path: this.path.slice(0, Math.round(this.deep)) };
   }
   /** The land for the shape of the window, wide or tall, and how large it is in it. */
@@ -293,6 +291,7 @@ export class Terrain {
       t.at = [0, 1].map((k) => l.reduce((a, b) => a + b.at[k], 0) / l.length);
     });
     this.unit = 1;
+    this.stamps = null;
     this.nameLayout = null;
     let x0 = 9,
       x1 = -9,
@@ -322,7 +321,7 @@ export class Terrain {
       c = this.canvas;
     this.w = c.clientWidth;
     this.h = c.clientHeight;
-    for (const x of [c, this.sheet, this.over2]) {
+    for (const x of [c, this.sheet]) {
       x.width = this.w * d;
       x.height = this.h * d;
       x.getContext("2d").setTransform(d, 0, 0, d, 0, 0);
@@ -340,8 +339,10 @@ export class Terrain {
       this.slow = mixed(this.slow ?? 16, now - this.moving, 0.3);
       if (this.slow > 30) this.weak = true;
     }
+    // A large window has more points than anybody sees while the land turns.
+    const most = Math.sqrt(2.6e6 / (this.w * this.h));
     this.moving = this.quick ? now : 0;
-    const d = this.quick && this.weak ? this.dense * 0.55 : this.dense;
+    const d = this.quick ? Math.min(this.dense, most) * (this.weak ? 0.7 : 1) : this.dense;
     if (this.grain === d) return;
     this.grain = d;
     this.sheet.width = this.w * d;
@@ -364,7 +365,7 @@ export class Terrain {
     return Math.round(this.deep);
   }
   /** goals: [{ want, ink }], found: names of entries and readings that a search met. */
-  show({ goals = [], found = null, had = null, next = [] } = {}) {
+  show({ goals = [], found = null, had = null, next = [], order = [] } = {}) {
     const lit = new Map(),
       leaves = new Map(),
       put = (m, k, c) => m.set(k, [...(m.get(k) ?? []), c]);
@@ -378,14 +379,23 @@ export class Terrain {
       if (!lit.has(t.mark)) lit.set(t.mark, [FOUND]);
     });
     Object.assign(this, { lit: goals.length || found?.length > 1 ? lit : null, leaves, had, next: new Map(next.map((n) => [n.i, n.ink])) });
+    // Every way between two chapters of the journeys once, however many of them it serves.
     const ways = new Map();
-    goals.forEach((g) =>
-      Land.trail(this.D, g.want).forEach(([to, from]) => {
-        const k = `${from}-${to}`;
-        ways.has(k) ? ways.get(k).inks.push(g.ink) : ways.set(k, { from, to, inks: [g.ink] });
-      }),
-    );
+    goals.forEach((g) => Land.trail(this.D, g.want).forEach(([to, from]) => ways.set(`${from}-${to}`, { from, to })));
     this.ways = [...ways.values()];
+    // From where the reader is, the next two stretches: always on to the chapter that comes first in their order.
+    const rank = new Map();
+    order.forEach((q) => rank.has(q) || rank.set(q, rank.size));
+    this.ahead = [];
+    for (let q = next.length ? this.D.readings[next[0].i]?.q : undefined; q !== undefined && this.ahead.length < 2; ) {
+      const to = this.ways.filter((w) => w.from === q && rank.has(w.to)).sort((a, b) => rank.get(a.to) - rank.get(b.to))[0];
+      if (to) this.ahead.push(to);
+      q = to?.to;
+    }
+    // A subject that is a goal of its own has the colour of that goal beside its name.
+    this.marks = goals.length > 1 ? new Map(goals.filter((g) => g.subject !== undefined).map((g) => [g.subject, g.ink])) : new Map();
+    this.nameLayout = null;
+    this.stamps = null;
     this.stir();
   }
   face(a, long = 900) {
@@ -564,7 +574,8 @@ export class Terrain {
       d1 = clampTo(this.deep - 1, 0, 1);
     this.land(1 - smooth(d1 * 1.5));
     if (this.deep < 1.6) this.trails(1 - smooth(d1 * 1.7));
-    const on = this.level === 0 && this.over ? new Set([this.over[0], ...F.trees[this.over[0]].on.map(([j]) => j)]) : null;
+    // While the land only turns, its trees stay as they are and are laid on it like cut paper.
+    const still = this.quick && !this.deep && this.rise >= 1;
     const order = F.list.map((x) => ({ ...x, g: this.ground(...x.b.at, x.b.z) })).sort((a, b) => a.g[1] - b.g[1]);
     for (const { b, k, j, g } of order) {
       const mine = k === t0,
@@ -572,94 +583,72 @@ export class Terrain {
       const o = own
         ? 1
         : (1 - smooth(d1 * 1.6)) *
-          (mine || this.deep < 0.01 ? 1 : mixed(1, 0.13, smooth(this.deep))) *
-          (on && !on.has(k) ? 0.3 : 1) *
-          (this.over && this.level === 1 && mine && this.over[1] !== j ? 0.4 : 1);
-      if (o > 0.01) this.tree(F.trees[k], b, k, j, g, o, own, w0);
+          (mine || this.deep < 0.01 ? 1 : mixed(1, 0.13, smooth(this.deep)));
+      if (o > 0.01) (still ? this.stamp : this.tree).call(this, F.trees[k], b, k, j, g, o, own, w0);
     }
     this.light();
     // Measure the caption after the breadcrumb has its new contents.
-    this.hooks.moved?.(this.path.slice(0, this.level));
-    this.cx = this.over2.getContext("2d");
-    this.cx.clearRect(0, 0, W, H);
-    this.words();
-    this.cx = this.sheet.getContext("2d");
-    this.show2();
+    this.hooks.moved?.(this.path.slice(0, this.level), this.flagAt());
+    this.lay();
   }
   setHour(h) {
+    if (h === this.hour) return;
     this.hour = h;
+    this.stamps = null;
     this.stir();
   }
-  /** What moves over the country: clouds, their shadows, the pennant. The country itself is not drawn again for it. */
-  show2() {
-    const { screen: s, w: W, h: H } = this;
-    s.clearRect(0, 0, W, H);
-    s.drawImage(this.sheet, 0, 0, W, H);
-    this.clouds(s);
-    this.pennant(s);
-    s.drawImage(this.over2, 0, 0, W, H);
+  /** Points at something. The land stays as it is drawn: only what is laid on it changes. */
+  point(p) {
+    this.over = p;
+    if (!this.frame) this.laid ||= requestAnimationFrame(() => this.gone.signal.aborted || this.lay());
   }
-  air() {
-    clearTimeout(this.breath);
-    if (this.still || !this.seen || document.hidden) return;
-    this.breath = setTimeout(() => {
-      // Under the open search nothing needs to move, and drawing all of it would hold up the typing.
-      if (!this.frame && this.deep < 1.2 && !document.querySelector(".going-veil")) requestAnimationFrame(() => this.gone.signal.aborted || this.show2());
-      this.air();
-    }, 50);
+  /** What is laid on the land: the names, and the ways to what is pointed at. */
+  lay() {
+    this.laid = 0;
+    this.cx = this.top;
+    this.cx.clearRect(0, 0, this.w, this.h);
+    this.words();
+    this.cx = this.sheet.getContext("2d");
   }
-  clouds(s) {
-    const h = Terrain.hours[this.hour],
-      o = (1 - smooth(this.deep * 1.4)) * smooth(this.rise * 2 - 1),
-      { w: W, h: H, unit: u, inn } = this;
-    if (o < 0.02 || u <= 0) return;
-    const t = this.still ? 0 : performance.now() / 1000,
-      slim = W < 560;
-    for (const [x, y, k, v] of slim ? [[0.12, 0.05, 0.5, 5], [0.72, 0.6, 0.42, 4]] : [[0.02, 0.1, 0.62, 5], [0.45, 0.02, 0.5, 6.5], [0.8, 0.72, 0.72, 4], [0.3, 0.86, 0.5, 5.5]]) {
-      const w = u * 0.34 * k,
-        X = ((x * (W + 4 * w) + t * v) % (W + 4 * w)) - 2 * w,
-        Y = inn.t * 0.9 + y * (H - inn.t);
-      const shape = (dx, dy, f) => {
-        s.fillStyle = f;
-        s.beginPath();
-        s.roundRect(X + dx - w, Y + dy, w * 2, w * 0.26, w * 0.13);
-        s.roundRect(X + dx - w * 0.62, Y + dy - w * 0.2, w * 1.05, w * 0.4, w * 0.2);
-        s.roundRect(X + dx - w * 0.1, Y + dy - w * 0.34, w * 0.62, w * 0.5, w * 0.25);
-        s.roundRect(X + dx - w * 0.4, Y + dy + w * 0.13, w * 1.7, w * 0.22, w * 0.11);
-        s.fill();
-      };
-      shape(w * 0.55, w * 1.15, rgb([22, 60, 58], 0.075 * o));
-      shape(0, 0, rgb(h.cloud, 0.8 * o));
+  /** Where the pennant stands, on the tree of the next reading, or nothing if it is not in sight. */
+  flagAt() {
+    return this.flag && this.deep < 0.3 && this.rise >= 1 ? { x: this.flag[0], y: this.flag[1], size: clampTo(this.unit * 0.085, 24, 44) } : null;
+  }
+  /** A tree drawn once for as long as the land only turns. */
+  stamp(t, b, k, j, g, o, own, w0) {
+    const S = b.S * this.unit,
+      d = this.grain,
+      [x, y] = this.to(...g),
+      key = `${k}/${j}`,
+      box = [S * 0.8, S * 1.3, S * 1.9, S * 1.75];
+    let c = (this.stamps ??= new Map()).get(key);
+    if (!c || c.grain !== d) {
+      c = document.createElement("canvas");
+      c.grain = d;
+      c.width = Math.ceil(box[2] * d);
+      c.height = Math.ceil(box[3] * d);
+      const [cx, to, lamps, flag] = [this.cx, this.to, this.lamps, this.flag];
+      this.cx = c.getContext("2d");
+      this.cx.setTransform(d, 0, 0, d, 0, 0);
+      this.to = (X, Y) => [X - g[0] + box[0], Y - g[1] + box[1]];
+      this.lamps = [];
+      this.flag = null;
+      const spots = this.spots;
+      this.spots = [];
+      this.tree(t, b, k, j, g, 1, own, w0);
+      c.spots = this.spots.map((s) => ({ ...s, x: s.x - box[0], y: s.y - box[1], foot: [s.foot[0] - box[0], s.foot[1] - box[1]] }));
+      this.spots = spots;
+      c.lamps = this.lamps.map(([X, Y, R]) => [X - box[0], Y - box[1], R]);
+      c.flag = this.flag && [this.flag[0] - box[0], this.flag[1] - box[1]];
+      [this.cx, this.to, this.lamps, this.flag] = [cx, to, lamps, flag];
+      this.stamps.set(key, c);
     }
-  }
-  /** Where the reader is: a pennant on the tree of the next reading. */
-  pennant(s) {
-    const f = this.flag;
-    if (!f || this.deep > 0.6) return;
-    const o = 1 - smooth(this.deep * 2),
-      t = this.still ? 1 : performance.now() / 420,
-      L = clampTo(this.unit * 0.085, 24, 44),
-      [x, y] = f;
-    s.globalAlpha = o * smooth(this.rise * 3 - 2);
-    s.strokeStyle = "#fffdf4";
-    s.lineCap = "round";
-    s.lineWidth = 4.4;
-    const pole = () => (s.beginPath(), s.moveTo(x, y), s.lineTo(x, y - L), s.stroke());
-    pole();
-    s.strokeStyle = "#3b2a1c";
-    s.lineWidth = 1.8;
-    pole();
-    s.fillStyle = "#e07a1f";
-    s.beginPath();
-    s.moveTo(x, y - L);
-    const wv = Math.sin(t) * L * 0.05;
-    s.quadraticCurveTo(x + L * 0.32, y - L * 1.02 + wv, x + L * 0.72, y - L * 0.76 - wv);
-    s.quadraticCurveTo(x + L * 0.3, y - L * 0.68 - wv, x, y - L * 0.5);
-    s.fill();
-    s.lineWidth = 1.6;
-    s.strokeStyle = "#fffdf4";
-    s.stroke();
-    s.globalAlpha = 1;
+    this.cx.globalAlpha = o;
+    this.cx.drawImage(c, x - box[0], y - box[1], c.width / d, c.height / d);
+    this.cx.globalAlpha = 1;
+    c.lamps.forEach(([X, Y, R]) => this.lamps.push([X + x, Y + y, R]));
+    c.spots.forEach((s) => this.spots.push({ ...s, x: s.x + x, y: s.y + y, foot: [s.foot[0] + x, s.foot[1] + y] }));
+    if (c.flag) this.flag = [c.flag[0] + x, c.flag[1] + y];
   }
   light() {
     const { cx, w: W, h: H } = this,
@@ -671,13 +660,17 @@ export class Terrain {
       cx.globalCompositeOperation = "source-over";
     }
     if (!h.lamps) return;
-    // the ways shine too
-    const by = this.F.chapter,
-      o = 1 - smooth(clampTo(this.deep - 1, 0, 1) * 1.7);
-    if (by && o > 0.02) this.ways?.forEach(({ from, to }) => {
-      const a = by.get(from), b = by.get(to), lit = this.walked?.(from) && this.walked?.(to);
-      if (a && b) this.stroke(this.way(a, b), "#ffb657", 2.2, o * 0.9, lit ? [] : [0.1, 6]);
-    });
+    // The ways that were walked shine too, and the one ahead.
+    const o = 1 - smooth(clampTo(this.deep - 1, 0, 1) * 1.7);
+    if (o > 0.02) {
+      const pair = ({ from, to }) => [this.chapter(from), this.chapter(to)];
+      cx.lineCap = cx.lineJoin = "round";
+      cx.globalAlpha = o * 0.9;
+      cx.strokeStyle = "#ffb657";
+      cx.lineWidth = 2.2;
+      cx.stroke(this.net([...(this.ways ?? []).filter((w) => this.walked?.(w.from) && this.walked?.(w.to)), ...(this.ahead ?? [])].map(pair)));
+      cx.globalAlpha = 1;
+    }
     // At night what has been read is lit.
     cx.globalCompositeOperation = "lighter";
     for (const [x, y, r] of this.lamps) {
@@ -838,46 +831,45 @@ export class Terrain {
     cx.setLineDash([]);
     cx.globalAlpha = 1;
   }
-  /** The journeys as trails up the land, and for the subject under the pointer the ways from what it rests on. */
+  chapter(q) {
+    return (this.F.chapter ??= new Map(this.F.list.flatMap((x) => (x.q === undefined ? [] : [[x.q, x.b]])))).get(q);
+  }
+  /** Many ways as one line, so that where they cross nothing adds up. */
+  net(ways) {
+    const P = new Path2D();
+    for (const [a, b] of ways) if (a && b) this.way(a, b).forEach((p, i) => (i ? P.lineTo(p[0], p[1]) : P.moveTo(p[0], p[1])));
+    return P;
+  }
+  /** What rests on what, as footpaths. They are quiet, and the same for one journey or for ten: those between chapters of
+   * the journeys are a little clearer, those already walked are gold, and the next two stretches ahead of the reader stand out. */
   trails(o) {
-    const by = (q) => (this.F.chapter ??= new Map(this.F.list.flatMap((x) => (x.q === undefined ? [] : [[x.q, x.b]])))).get(q),
-      size = clampTo(this.unit * this.L.reach * 0.055, 2, 4) * (1 + 0.5 * smooth(this.deep));
-    const quiet = this.over && this.level === 0 ? 0.25 : 1;
-    // What rests on what: a footpath from every chapter to those that it needs, always there, and never loud.
-    const thin = clampTo(this.unit * this.L.reach * 0.024, 1.25, 2.4);
-    const net = new Path2D();
-    this.L.ridges.forEach(({ a, b }) => this.way(this.F.list[b].b, this.F.list[a].b).forEach((p, i) => (i ? net.lineTo(p[0], p[1]) : net.moveTo(p[0], p[1]))));
-    const { cx } = this;
-    cx.lineWidth = thin;
+    const { cx } = this,
+      wide = clampTo(this.unit * this.L.reach * 0.02, 1, 2) * (1 + 0.5 * smooth(this.deep)),
+      own = new Set(this.ways?.map((w) => `${w.from}-${w.to}`)),
+      pair = ({ from, to }) => [this.chapter(from), this.chapter(to)],
+      list = this.F.list,
+      // Several journeys together touch most of the land. Then their ways are only a hint, and the land stays the land.
+      many = own.size > this.L.ridges.length * 0.25,
+      [mine, rest] = [[], []];
+    this.L.ridges.forEach(({ a, b }) => (own.has(`${list[b].q}-${list[a].q}`) ? mine : rest).push([list[b].b, list[a].b]));
+    const line = (P, colour, w, alpha) => {
+      cx.globalAlpha = o * alpha;
+      cx.strokeStyle = colour;
+      cx.lineWidth = w;
+      cx.stroke(P);
+    };
     cx.lineCap = cx.lineJoin = "round";
-    cx.globalAlpha = o * quiet * 0.4;
-    cx.strokeStyle = "#4d5a30";
-    cx.save();
-    cx.translate(0.8, 1.3);
-    if (!this.quick) cx.stroke(net);
-    cx.restore();
-    cx.globalAlpha = o * quiet * 0.95;
-    cx.strokeStyle = "#fffbe6";
-    cx.stroke(net);
+    line(this.net(rest), "#fffbe6", wide, own.size ? 0.22 : 0.6);
+    if (!own.size) return void (cx.globalAlpha = 1);
+    line(this.net(mine), "#fffbe6", wide * (many ? 1 : 1.3), many ? 0.42 : 0.85);
+    const walked = this.net((this.ways ?? []).filter((w) => this.walked?.(w.from) && this.walked?.(w.to)).map(pair));
+    line(walked, "#fffdf2", wide * 3, 0.9);
+    line(walked, "#dd8420", wide * 1.7, 1);
+    const ahead = this.net(this.ahead.map(pair));
+    line(ahead, "#2c4030", wide * 5.6, 0.16);
+    line(ahead, "#fffdf2", wide * 4.4, 1);
+    line(ahead, "#c4570f", wide * 2.2, 1);
     cx.globalAlpha = 1;
-    this.ways?.forEach(({ from, to, inks }) => {
-      const a = by(from),
-        b = by(to);
-      if (!a || !b) return;
-      const l = inks.map((c, i) => [this.way(a, b, (i - (inks.length - 1) / 2) * size * 1.15), c]);
-      const been = this.walked?.(from) && this.walked?.(to);
-      l.forEach(([p]) => this.stroke(p.map(([x, y]) => [x + 1.4, y + 2.6]), "#2c4030", size + 2.4, o * quiet * 0.22));
-      l.forEach(([p]) => this.stroke(p, "#fffdf2", size + 2.8, o * quiet));
-      l.forEach(([p, c]) => this.stroke(p, rgb(c), size, o * quiet, been ? [] : [0.1, size * 2.1]));
-    });
-    if (this.level === 0 && this.over) {
-      const t = this.F.trees[this.over[0]].s;
-      this.L.ridges.forEach(({ a, b }) => {
-        const A = this.F.list[a],
-          B = this.F.list[b];
-        if (A.s === t && B.s !== t) this.stroke(this.way(B.b, A.b), "#c8742a", size * 0.8, o);
-      });
-    }
   }
   blade(x, y, a, L, wide, left, right, o, outline) {
     const { cx } = this,
@@ -1029,9 +1021,7 @@ export class Terrain {
       const turned = had && (!this.lit || inks) ? [[236, 164, 62], [210, 122, 30]] : found ? [inks[0], tint(inks[0], [60, 40, 20], 0.16)] : null;
       let L = turned ? turned[0] : off ? tint(hi, [208, 222, 176], 0.5) : inks ? tint(hi, [60, 130, 70], 0.25) : hi,
         D2 = turned ? turned[1] : off ? tint(base, [188, 208, 160], 0.5) : inks ? tint(base, [16, 74, 48], 0.35) : base;
-      const hot = this.over && this.level === 2 && own && this.over[2] === i,
-        fade = this.over && this.level === 2 && own && !hot ? 0.5 : 1,
-        oo = so * fade;
+      const oo = so;
       const leafy = smooth((len - 16) / 9),
         an = Math.atan2(e[0] - a[0], a[1] - e[1]);
       if (leafy < 1) this.blade(a[0], a[1], an, Math.max(len * 1.12, inks ? 9 : 0), b.fern ? 0.2 : 0.3, rgb(L), rgb(D2), oo * (1 - leafy));
@@ -1048,8 +1038,6 @@ export class Terrain {
             entry = w.leaves[l],
             isDef = entry !== undefined && this.D.entries[entry][2] === "definition",
             x = entry !== undefined && this.leaves?.get(`e${entry}`);
-          const hit = this.level === 3 && this.over?.[3] === l,
-            dim = this.level === 3 && this.over && !hit ? 0.55 : 1;
           const [A, B] = x
             ? [
                 tint(FOUND, [255, 236, 214], 0.36),
@@ -1058,7 +1046,7 @@ export class Terrain {
             : isDef && ll > 7
               ? [tint(L, [250, 250, 232], 0.66), tint(D2, [250, 250, 232], 0.56)]
               : [L, D2];
-          this.blade(p[0], p[1], an2, ll, 0.27, rgb(A), rgb(B), oo * leafy * dim, isDef ? rgb(D2) : undefined);
+          this.blade(p[0], p[1], an2, ll, 0.27, rgb(A), rgb(B), oo * leafy, isDef ? rgb(D2) : undefined);
           if (mine && this.level === 3)
             this.spots.push({
               path: [k, j, i, l],
@@ -1208,6 +1196,25 @@ export class Terrain {
       if (this.nameLayout?.bottom !== bottom) this.nameLayout = this.namePositions(size, bottom);
       const pos = STEPS * (1 + clampTo(this.yaw / MAX_YAW, -1, 1));
       const i = Math.min(STEPS * 2 - 1, Math.floor(pos));
+      // Whoever points at a subject sees what it rests on: a thread from each of those names to this one.
+      const place = ({ at }) => [0, 1].map((d) => mixed(at[i][d], at[i + 1][d], pos - i)),
+        to = on && this.nameLayout.labels.find((l) => l.k === this.over[0]);
+      if (to) {
+        const [x1, y1] = place(to),
+          P = new Path2D();
+        for (const l of this.nameLayout.labels) {
+          if (!on.has(l.k) || l === to) continue;
+          const [x0, y0] = place(l);
+          P.moveTo(x0, y0);
+          P.quadraticCurveTo((x0 + x1) / 2, Math.min(y0, y1) - Math.hypot(x1 - x0, y1 - y0) * 0.22, x1, y1);
+        }
+        cx.lineCap = "round";
+        for (const [colour, w] of [[hr.halo, 5], [night ? "#ffc56b" : "#8a4f0c", 1.7]]) {
+          cx.strokeStyle = colour;
+          cx.lineWidth = w;
+          cx.stroke(P);
+        }
+      }
       for (const { t, k, at, w } of this.nameLayout.labels) {
         const X = mixed(at[i][0], at[i + 1][0], pos - i),
           Y = mixed(at[i][1], at[i + 1][1], pos - i),
@@ -1216,6 +1223,15 @@ export class Terrain {
         this.named.push([[X - w, Y - size * 0.55, X + w, Y + size * 0.55], [k]]);
         cx.globalAlpha = still * (this.over && !hot && !up ? 0.5 : 1) * smooth(this.rise * 3 - 2);
         put([t.text], X, Y, size, up ? (night ? "#ffc56b" : "#8a4f0c") : rgb(night ? hr.ink : tint(t.green, hr.ink, 0.72)), "center", 5.5, hr.halo);
+        const mark = this.marks?.get(F.trees[k].s);
+        if (!mark) continue;
+        cx.beginPath();
+        cx.arc(X - w - size * 0.36, Y + size * 0.02, size * 0.27, 0, TAU);
+        cx.fillStyle = rgb(mark);
+        cx.lineWidth = 4;
+        cx.strokeStyle = hr.halo;
+        cx.stroke();
+        cx.fill();
       }
       cx.globalAlpha = 1;
       return;
@@ -1295,7 +1311,7 @@ export class Terrain {
         cx.stroke();
         cx.globalAlpha = o;
         cx.font = x.font;
-        put(x.lines, X + side * 10, x.y, x.size, x.pale ? st.soft : st.ink, side < 0 ? "right" : "left", 5);
+        put(x.lines, X + side * 10, x.y, x.size, night ? (x.pale ? "#b9cbd0" : rgb(hr.ink)) : x.pale ? st.soft : st.ink, side < 0 ? "right" : "left", 5, hr.halo);
         this.named.push([
           side < 0 ? [X - 10 - wd, x.y - x.hh / 2, X - 6, x.y + x.hh / 2] : [X + 6, x.y - x.hh / 2, X + 10 + wd, x.y + x.hh / 2],
           x.path,
@@ -1400,8 +1416,7 @@ export class Terrain {
           const p = this.pick(now.x, now.y);
           canvas.style.cursor = p ? "pointer" : this.level < 2 ? "grab" : "default";
           if (String(p) !== String(this.over)) {
-            this.over = p;
-            this.stir();
+            this.point(p);
             // The painted names have to fit in their columns. A long name
             // that has been cut short is still available in full on hover.
             const tree = p && this.F.trees[p[0]];
@@ -1442,7 +1457,7 @@ export class Terrain {
       "pointerleave",
       () => {
         this.hooks.hover?.(null);
-        if (this.over) ((this.over = null), this.stir());
+        if (this.over) this.point(null);
       },
       o,
     );
@@ -1465,7 +1480,7 @@ export class Terrain {
         const l = [...(this.named ?? [])].sort((a, b) => (this.level ? a[0][1] - b[0][1] : a[0][0] - b[0][0])),
           i = l.findIndex(([, p]) => String(p) === String(this.over));
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-          if (l.length) ((this.over = l[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + l.length) % l.length][1]), this.stir());
+          if (l.length) this.point(l[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + l.length) % l.length][1]);
         } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") this.beside(e.key === "ArrowRight" ? 1 : -1);
         else if (e.key === "Enter" || e.key === "+" || e.key === "=") {
           const p = this.over ?? this.middle();

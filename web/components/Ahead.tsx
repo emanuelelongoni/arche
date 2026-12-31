@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { besides } from "./Sheet";
 
 /** Pages that only show something. Nothing else may be asked for before it is wanted. */
-const SHOWS = /^\/(?:atom|read|inquiry|family|treatise|subject|arc|atlas|library|techniques|map|way|guide)(?:\/|$)/;
+const SHOWS = /^\/(?:atom|read|inquiry|family|treatise|subject|arc|atlas|library|techniques|false|map|way|guide)(?:\/|$)/;
 /** Long enough for a pointer that only passes over a link. */
 const MEANT = 70;
 

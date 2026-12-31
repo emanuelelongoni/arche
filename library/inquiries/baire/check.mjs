@@ -70,9 +70,11 @@ assert.equal(X.followed("last", [1, 2, 2, 1, 2, 1, 2]).filter((x) => x === "yes"
 assert.deepEqual(X.followed("all", [1, 2, 1, 2]), ["no", "yes", "no", "open"]);
 for (const p in X.plans) for (let g = 0; g < 200; g++) {
   // a row that comes out of a game with the plan goes on as the plan says at each of my turns
-  let d = [], turns = 0;
-  while (d.length < 14) d.push(...range(1 + int(2)).map(() => int(10))), d.push(...X.plans[p].says(d)), turns++;
-  assert(X.followed(p, d).filter((x) => x === "yes").length >= turns);
+  let d = [];
+  const mine = []; // how long the row was before each of my turns
+  while (d.length < 14) d.push(...range(1 + int(2)).map(() => int(10))), mine.push(d.length), d.push(...X.plans[p].says(d));
+  const f = X.followed(p, d);
+  assert(mine.every((j) => f[j - 1] === "yes"));
   words(X.planWords(p, d.slice(0, 14))), words(X.planWords(p, d.slice(0, int(3))));
 }
 
@@ -156,6 +158,7 @@ console.log(`   partners: ${none} of 60 games met a partner above the bound`);
     const f = at.map(X.curve(Array(5).fill(h))), r = X.follow(at, wt, s, f, m, X.EPS, X.MOST);
     if (!r) { out.push("not found"); break; }
     assert(at[0] === 0 && at.at(-1) === 1 && Math.abs(r.sum.at(-1) - h) <= X.EPS && r.sum[0] === 0);
+    assert(r.sum.every((v, i) => Math.abs(v - f[i]) <= X.EPS));
     out.push(r.m), (s = r.sum), (m = r.m);
   }
   console.log(`   the last powers for curves that jump: ${out.join(", ")}`);

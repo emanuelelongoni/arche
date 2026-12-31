@@ -8,7 +8,7 @@ export const fractions = (n) => {
   for (let q = 2; out.length < n; q++) for (let p = 1; p < q; p++) if (gcd(p, q) === 1) out.push([p, q]);
   return out.slice(0, n);
 };
-/** All rows of digits of a fraction, as functions of the place 0, 1, 2, … */
+/** All rows of digits of a reduced fraction p/q with 0 <= p <= q and q > 0, as functions of the place 0, 1, 2, … */
 export const rowsOf = ([p, q]) => {
   if (p === q) return [() => 9];
   const known = [];

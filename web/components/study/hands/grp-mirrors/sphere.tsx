@@ -23,7 +23,7 @@ export function Sphere({ g, centre, radius = R, half = false, label, press, chil
         const key = [a, b].map((v) => v.map((x) => (Math.round(x * 1e4) + 0).toString()).join()).sort().join("|");
         if (seen.has(key)) continue;
         seen.add(key);
-        // The point opposite to the centre has no place on the paper. A wall that ends there goes on without end.
+        // The point opposite to the centre has no place on the paper. A wall that ends there runs out of the picture.
         d += line(way(a, b, 24).filter((q) => 1 + dot(q, centre ?? g.centre) > 1e-4).map(at).filter(([x, y]) => Math.hypot(x, y) < (half ? 1.001 : 40) * K));
       }
       return d;

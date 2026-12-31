@@ -36,7 +36,7 @@ export default function Opposite() {
       <Choose names={SOLIDS.map((s) => s.name)} at={n} on={(i) => (go(i), turn(0))} label="Which mirrors" />
       <Choose names={["The product of mirrors", <>The map <i>x</i> ↦ −<i>x</i></>, "The product of all three walls"]} at={how} on={(i) => (by(i), turn(0))} label="What to see" />
       <div className="duo">
-        <Sphere g={g} centre={how === 2 ? AXES[n][c] : SIDES[n]} radius={2.7} label="The rooms on the sphere, the first room and the opposite one">
+        <Sphere g={g} centre={how === 2 ? AXES[n][c] : SIDES[n]} radius={2.7} label={how < 2 ? "The rooms on the sphere, the first room and the opposite one" : "The rooms on the sphere, the first room and its images under the powers of the product of the three walls, as far as you have gone"}>
           {(at) => {
             const put = (x: V, t: string, key: string) => <Mark key={key} at={at} x={x} size={0.11} most={0.34}>{t}</Mark>;
             return (

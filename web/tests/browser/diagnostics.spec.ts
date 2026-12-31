@@ -294,8 +294,13 @@ test("initial placement failure is counted even when the optional observers load
     await page.goto("/next", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
     await expect.poll(() => delayed).toBe(true);
-  } finally { release(); }
-  await waitFor(page, "placement", "failed");
+    await waitFor(page, "placement", "failed");
+  } finally {
+    release();
+    // Let the gated script load before removing interception. Other chunks can still be in flight.
+    await page.waitForLoadState("load");
+    await page.unrouteAll({ behavior: "wait" });
+  }
   expect(seen(await snapshot(page), "placement", "start")).toBe(1);
 });
 

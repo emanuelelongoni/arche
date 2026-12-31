@@ -52,8 +52,8 @@ interface Model {
   points: (texts: string[]) => Promise<Float32Array[]>;
 }
 export async function load(folder: string, threads: number): Promise<Model> {
-  // The local stdio SDK starts a child with a filtered environment. Opt out before native initialisation.
-  if (!process.env.VERCEL) process.env.ORT_DISABLE_TELEMETRY = "1";
+  // The library would otherwise tell its maker about each start, also from the site. It reads this when it is loaded.
+  process.env.ORT_DISABLE_TELEMETRY = "1";
   const { InferenceSession, Tensor } = await import("onnxruntime-node");
   const known = new Map(Object.entries((JSON.parse(readFileSync(path.join(/*turbopackIgnore: true*/ folder, MODEL.words), "utf8")) as { model: { vocab: Record<string, number> } }).model.vocab));
   const session: InferenceSession = await InferenceSession.create(path.join(/*turbopackIgnore: true*/ folder, MODEL.program), { intraOpNumThreads: threads, interOpNumThreads: 1 });

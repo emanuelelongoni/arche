@@ -31,10 +31,10 @@ export interface Point {
   network?: typeof networks[number];
 }
 
-const times = [10, 50, 100, 200, 500, 1000, 2500, 4000, 8000, 15000, 30000, 60000, 300000, 3600000];
+export const times = [10, 50, 100, 200, 500, 1000, 2500, 4000, 8000, 15000, 30000, 60000, 300000, 3600000];
 const sizes = [0, 1, 5, 10, 50, 100, 200];
-const shifts = [0, 0.1, 0.25];
-function bucket(n: number | undefined, limits: number[], unit = "") {
+export const shifts = [0, 0.1, 0.25];
+export function bucket(n: number | undefined, limits: number[], unit = "") {
   if (n === undefined || !Number.isFinite(n) || n < 0) return "unknown";
   const upper = limits.find((limit) => n <= limit);
   return upper === undefined ? ">" + limits.at(-1) + unit : "<=" + upper + unit;

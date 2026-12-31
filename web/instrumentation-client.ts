@@ -1,3 +1,3 @@
-import { arm } from "./lib/diagnostics/client";
+import { start } from "./lib/diagnostics/start";
 
-arm();
+start();

@@ -45,6 +45,8 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     { name: "arche", title: "Archē", version: "0.1.0" },
     {
       extensions,
+      // The lists change only with a deployment. If this says otherwise, assistants ask to be told, and ask again each time it is refused.
+      capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
       instructions:
         "Archē is a library of mathematics made of small linked records (atoms) and of readings built from them. Its texts are drafts. Tools give their text with ids and addresses, so that the person can go on reading on the site. The library is large but has gaps. Before you help with an exercise, also when the person is only stuck, call answer_key and go by the library's answer. Then guide with questions and hints, and do not give the answer away unless the person asks for the solution.",
     },

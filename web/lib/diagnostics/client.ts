@@ -1,18 +1,11 @@
 import { aggregate, type Outcome, type Point, type Route, type Snapshot } from "./aggregate";
 import { attach, count } from "./probe";
+import { route, type Early } from "./start";
 
 declare global {
   interface Window {
     __archeDiagnostics?: { snapshot(): Snapshot; finish(): Snapshot };
   }
-}
-
-// Nothing in a URL can enable this. Never persist observations or read an account.
-export const loopback = () => typeof window !== "undefined" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-
-function route(): Route {
-  const path = location.pathname;
-  return path === "/" ? "home" : path === "/way" ? "way" : path === "/next" ? "next" : /^\/read\/[^/]+$/.test(path) ? "reading" : "other";
 }
 
 function network(): Point["network"] {
@@ -25,27 +18,25 @@ function network(): Point["network"] {
   return "unknown";
 }
 
-let mounted: (() => void) | undefined;
-export const onMount = () => { try { mounted?.(); } catch {} };
-
 export interface View { at: Route; since: number; hydrated: boolean }
 
-export function arm() {
+/** Counts in this tab alone, for whoever works on the site. start.ts has already seen that the tab asked for it. */
+export function arm(early: Early) {
   let stop: (() => void) | undefined;
   let events: AbortController | undefined;
   const detach = () => {
-    mounted = undefined;
+    early.mounted = undefined;
+    early.threw = () => {};
     stop?.();
     try { events?.abort(); } catch {}
   };
   try {
-    if (!loopback() || sessionStorage.getItem("arche:diagnostics") !== "local") return;
     const local = aggregate(process.env.NODE_ENV === "production" ? "built" : "dev");
     const initial = route();
-    const view: View = { at: initial, since: 0, hydrated: false };
+    const view: View = { at: initial, since: 0, hydrated: early.hydrated };
     const device = innerWidth < 768 ? "small" : "large";
     let closed = false, failed = false, usable = false;
-    // Attach before hydration so even a fast placement failure or an initial sync is counted.
+    // What came before, such as a fast placement failure or an initial sync, was held and is counted now.
     stop = attach(({ operation, outcome, ms, size, route: startedOn }) => {
       if (outcome === "failed" && ["javascript", "rejection", "boundary"].includes(operation)) failed = true;
       if (operation === "controls" && outcome === "ok") usable = true;
@@ -56,8 +47,8 @@ export function arm() {
     const { signal } = events;
     const listen = (name: string, f: () => void) => addEventListener(name, f, { signal });
     count("session", "start");
-    listen("error", () => count("javascript", "failed"));
-    listen("unhandledrejection", () => count("rejection", "failed"));
+    early.threw = (_, promised) => count(promised ? "rejection" : "javascript", "failed");
+    for (const [what, promised] of early.thrown.splice(0)) early.threw(what, promised);
     listen("offline", () => count("connection", "offline"));
     listen("online", () => count("connection", "recovered"));
 
@@ -70,7 +61,7 @@ export function arm() {
         count("controls", why);
       }
     };
-    mounted = () => {
+    early.mounted = () => {
       if (view.hydrated) {
         endView("cancelled");
         view.at = route();

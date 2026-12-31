@@ -8,9 +8,26 @@ type Local = Options & { sink: Sink };
 // The Node preload and Next route can be in separate bundles. Browser probes stay module-local.
 const state: { __archeObserver?: Local } = typeof window === "undefined" ? globalThis as typeof state : {};
 
+/** What happens before the observer has loaded. A few samples are enough: more would mean that it never came. */
+const MOST = 64;
+let held: Sample[] | undefined;
+export function hold(route: () => Route) {
+  const kept: Sample[] = (held = []);
+  state.__archeObserver = { sink: (s) => { if (kept.length < MOST) kept.push(s); }, route };
+}
+/** Nothing will come for what was held. */
+export function drop() {
+  if (held) delete state.__archeObserver;
+  held = undefined;
+}
+
 export function attach(sink: Sink, options: Options = {}) {
-  const local = { sink, ...options };
+  const early = held;
+  held = undefined;
+  // The same object as before, so that what began while it was held can still end.
+  const local: Local = early && state.__archeObserver ? Object.assign(state.__archeObserver, { sink }, options) : { sink, ...options };
   state.__archeObserver = local;
+  for (const s of early ?? []) try { sink(s)?.catch(() => {}); } catch {}
   return () => { if (state.__archeObserver === local) delete state.__archeObserver; };
 }
 

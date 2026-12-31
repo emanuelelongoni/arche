@@ -16,11 +16,17 @@ let skills: ReturnType<typeof loadSkills> | undefined;
 const LONGEST = 64 * 1024;
 /** Stands in the list of tools before anybody has signed in, so that an assistant knows what it could ask for. */
 const closed: Desk = { study: () => Promise.reject(new Error("Nobody is signed in.")) };
+/**
+ * What was wrong with a request, in our own words, for the log. The message itself can quote what was asked, so it is not
+ * written down. Whatever is not in this list is taken for a fault of ours.
+ */
+const amiss = (message: string) =>
+  ([[/^subscriptions\/listen refused/, "asks to be told of changes"], [/^Unsupported Media Type|^Not Acceptable/, "not the right form"], [/^Rejected inbound request|^Unsupported protocol version/i, "against the protocol"], [/^Parse error|^Invalid Request/, "not readable"]] as const).find(([is]) => is.test(message))?.[1];
 const handler = createMcpHandler(async ({ authInfo }) => archeServer(authInfo ? { study: () => studyOf(authInfo.extra!.reader as string) } : door() ? closed : null, [await (skills ??= loadSkills(path.join(/*turbopackIgnore: true*/ process.cwd(), "lib", "mcp", "skills")))]), {
   maxRequestBodySize: LONGEST,
   // Nothing here changes while somebody listens.
   maxSubscriptions: 0,
-  onerror: (e) => console.error("mcp", e.name),
+  onerror: (e) => (amiss(e.message) ? console.warn("mcp", amiss(e.message)) : console.error("mcp", e.name)),
 });
 
 /**

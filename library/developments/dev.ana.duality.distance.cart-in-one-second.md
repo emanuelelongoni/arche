@@ -22,13 +22,13 @@ Can a cleverer driver do it with a weaker motor, say with $3.9$ newton? One may 
 
 ## One line against all plans
 
-Let $w(t)$ be the force at the time $t$, for $0 \le t \le 1$. As the mass is $1$, this is also the acceleration. We allow every force that is bounded and has an integral. The motor must have the strength $M = \sup_t|w(t)|$. At the end the velocity has to be $0$, and the cart has to be $1$ metre further on:
+Let $w(t)$ be the force at the time $t$, for $0 \le t \le 1$. As the mass is $1$, the velocity at the time $s$ is $v(s) = \int_0^sw(t)\,dt$. We allow every force that is bounded and has an integral. The motor must have the strength $M = \sup_t|w(t)|$. At the end the velocity has to be $0$, and the cart has to be $1$ metre further on:
 
 $$\int_0^1 w(t)\,dt = 0, \qquad \int_0^1 (1 - t)\,w(t)\,dt = 1 .$$
 
 [The second formula][^late] says that a force counts the more the earlier it acts.
 
-[^late]: The velocity at the time $s$ is $v(s) = \int_0^sw(t)\,dt$, and the way is $\int_0^1v(s)\,ds$, counted negative backwards. What the force adds to the velocity at the time $t$ stays for the rest of the time, $1 - t$. So the way is $\int_0^1(1 - t)\,w(t)\,dt$.
+[^late]: The way is $\int_0^1v(s)\,ds$, counted negative backwards. What the force adds to the velocity at the time $t$ stays for the rest of the time, $1 - t$. In a formula, one changes the order of the two integrals over $0 \le t \le s \le 1$, and gets $\int_0^1v(s)\,ds = \int_0^1(1 - t)\,w(t)\,dt$.
 
 :::pause combine
 Subtract half of the first equation from the second. What do you get, and what does it say about the strength $M$?
@@ -45,7 +45,7 @@ This was your guess. If you wrote that one must look through all plans in a clev
 
 The line also tells how the best plan looks. If $|w| \le 4$ everywhere, then $4\,\bigl|\frac12 - t\bigr| - \bigl(\frac12 - t\bigr)w(t)$ is never negative, and for a plan that arrives its integral is $1 - 1 = 0$. So it is $0$ for almost all $t$: the force is $+4$ in the first half and $-4$ in the second, except perhaps on a set of times of the length $0$, which changes nothing in the motion. [Full strength forwards, then full strength backwards.][^bang]
 
-[^bang]: Engineers call such a plan *bang-bang control*. It feels wrong to the passenger, but a ride with a continuous force needs a stronger motor, since such a force cannot jump from $4$ to $-4$. With $w(t) = 2\pi\sin 2\pi t$ one needs $2\pi$ newton, a little more than $6.28$.
+[^bang]: Engineers call such a plan *bang-bang control*. It feels wrong to the passenger, but a ride with a continuous force needs a stronger motor, since such a force cannot jump from $4$ to $-4$. For example, $w(t) = 2\pi\sin 2\pi t$ gives the velocity $v(s) = 1 - \cos 2\pi s$. It is $0$ at the end and $1$ on average, so the cart arrives. The greatest force is $2\pi$ newton, a little more than $6.28$, at the time $\frac14$.
 
 ## The blind measurement
 
@@ -71,7 +71,7 @@ So here are two problems, and the solution of each is a proof for the other. *Th
 From here on all spaces, functions and sequences are real. Let $X$ be a normed space and $U$ a subspace: the things that one may use freely. How far is $x$ from $U$? [The distance][^free] is
 $$d = \inf_{u \in U}\|x - u\| .$$
 
-[^free]: It is the length of $x$ if the vectors of $U$ count as zero. [What is the length of a vector if a subspace counts as zero?](/read/dev.ana.operators.quotient.free-rides)
+[^free]: It is the length of $x$ if the vectors of $U$ and all their limits count as zero. For $d = 0$ says that $x$ is a limit of vectors of $U$, and $x$ need not lie in $U$. [What is the length of a vector if a subspace counts as zero?](/read/dev.ana.operators.quotient.free-rides)
 
 Every $u$ in $U$ gives an upper bound for $d$. A lower bound comes from any linear $f$ with $\|f\| \le 1$ that is *blind* to $U$, that is, $f(u) = 0$ for all $u$ in $U$. For then $f(x) = f(x - u) \le \|x - u\|$ for every $u$. Is there always a blind measurement that shows the full distance?
 
@@ -138,8 +138,8 @@ Try to do this by hand, by a combination of the $v_k$ that comes near to $(0, 1,
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- To prove that nothing is better, do not look at the attempts. Look for one measurement that is blind to everything free and shows much at the target.
-- The best such measurement shows exactly the distance, and it always exists.
+- To prove that nothing is better, do not look at the attempts. Look for one linear measurement of norm at most $1$ that is blind to everything free and shows much at the target.
+- The best measurement of this kind shows exactly the distance, and it always exists.
 - A subspace comes near to every vector if and only if only the zero measurement is blind to it.
 - A vector $u$ of the subspace gives an upper bound for the distance, a blind measurement of norm at most $1$ a lower one. If the two numbers are equal, each proves that the other is best. The best measurement always exists, a nearest vector need not.
 :::
@@ -153,7 +153,7 @@ In the second part let the time run from $0$ to $2$. Which factor takes the plac
 +++
 Let $M = \sup|w|$. Without the condition on the velocity there is nothing to subtract: $1 \le M\int_0^1(1 - t)\,dt = \frac12M$. So $2$ newton are needed, and they are enough, if one pushes forwards all the time.
 
-With two seconds the way is $\int_0^2(2 - t)w\,dt = 1$ and the velocity at the end $\int_0^2w\,dt = 0$. So $1 = \int_0^2(1 - t)w\,dt \le M\int_0^2|1 - t|\,dt = M$. One newton is enough: push for one second forwards and for one second backwards. Twice the time needs only a quarter of the force, because the way grows with the square of the time.
+With two seconds the way is $\int_0^2(2 - t)w\,dt = 1$ and the velocity at the end $\int_0^2w\,dt = 0$. So $1 = \int_0^2(1 - t)w\,dt \le M\int_0^2|1 - t|\,dt = M$. One newton is enough: push for one second forwards and for one second backwards. In the same way, for a ride of $T$ seconds from rest to rest one gets $1 = \int_0^T(\frac T2 - t)w\,dt \le \frac{T^2}4M$, and the full push forwards and then backwards, $\frac T2$ seconds each, reaches the bound. So twice the time needs only a quarter of the force.
 :::
 
 :::write moments proof | A function without moments
@@ -163,7 +163,7 @@ Which measurement is blind to all polynomials here? Apply it to $h$ itself.
 +++
 The measurement $f(g) = \int_0^1h(x)g(x)\,dx$ satisfies $|f(g)| \le \int|h| \cdot \max|g|$, so it is bounded for the length $\max|g|$. It is blind to all powers, and so to all polynomials. These come near to every continuous function. So $f$ is $0$ on all of them, in particular $f(h) = \int_0^1h^2 = 0$. As $h$ is continuous, $h = 0$.
 
-This is the easy direction of the theorem: if a subspace comes near to everything, only $0$ is blind to it. The other direction would turn the argument round. Suppose that one could show without Weierstrass's theorem that *every* bounded measurement that is blind to all powers is $0$. Then his theorem would follow. Our calculation does not show this. It treats only the measurements that come from a continuous $h$, and it uses his theorem. The value at $0$, for example, is a measurement that does not come from such an $h$.
+This is the easy direction of the theorem: if a subspace comes near to everything, only $0$ is blind to it. The other direction would turn the argument round. Suppose that one could show without Weierstrass's theorem that *every* bounded measurement that is blind to all powers is $0$. Then his theorem would follow. Our calculation does not show this. It treats only the measurements that come from a continuous $h$, and it uses his theorem. The value at $0$, for example, does not come from such an $h$. For if $g(0) = \int_0^1hg\,dx$ for all continuous $g$, take $g(x) = (1 - x)^n$. Then $1 \le \frac{\max|h|}{n + 1}$ for every $n$, and this is false for large $n$.
 :::
 
 :::write gap proof | A sequence that keeps its distance

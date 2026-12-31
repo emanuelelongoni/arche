@@ -39,11 +39,11 @@ For the others no atom was found by a search through names and words.
 
 ## Neighbours
 
-"A map from a table" asks which tables are distances and how many places know a new one; here distances occur only in the bag of the kite and in the continuation from stations. "No draw" has five points and convex quadrilaterals; the photograph of the five towns does not use them. "Corners, walls and water" uses the curve $(t, t^2, t^3)$ for polytopes, here it joins the towns of a network. The six readings on functions build them from open sets, from weights and by correction; they are linked, and none of their problems is repeated, except that the comparison of opposite places on a circle returns in one task about a field.
+"A map from a table" asks which tables are distances and how many places know a new one; here the kite uses a bag of distances without names, and the stations use distances to bound the possible readings. Besides these there are the distance along the surface of a ball, the distance of two bags, and a distance made from a list of readings. "No draw" has five points and convex quadrilaterals; the photograph of the five towns does not use them. "Corners, walls and water" uses the curve $(t, t^2, t^3)$ for polytopes, here it joins the towns of a network. The six readings on functions build them from open sets, from weights and by correction; they are linked, and none of their problems is repeated, except that the comparison of opposite places on a circle returns in one task about a field.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from a grid of directions, slightly offset, the two shapes, the stations, three of five sheets, two refinements in the manner of the five functions with one vote for the function $xy$ (at sampled points, and without keeping to the reserve that the proof prescribes), the table of sums, the hexagon, the clock. None of this proves the general statements.
+`check.mjs` tests by numbers: at least two places for sampled readings strictly between the extremes, two constant stretches, the second reading, the photographs from a grid of directions, slightly offset, the two shapes, the stations, three of five sheets, two refinements in the manner of the five functions with one vote for the function $xy$ (at sampled points, and without keeping to the reserve that the proof prescribes), the table of sums, the hexagon, the clock. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
 

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { anchorOf, find, type Anchor } from "../../lib/anchor";
 import { isWritten } from "../../lib/study/backup";
+import { lightNow } from "../../lib/light";
 import { INK } from "../../lib/study/ink";
 import { barsOf, between, pathOf, wordAt, type Bar } from "../../lib/study/lines";
 import type { Space } from "../../lib/study/space";
@@ -30,6 +31,8 @@ type Alter = (f: (m: { strokes: Stroke[]; things: Thing[] }) => { strokes?: Stro
 /** Where the words of a mark stand on the layer, and where its sign does. */
 interface Spot {
   bars: Bar[];
+  /** At night the words may stand on a sheet that stays light, and need the ink of the day. */
+  light: boolean;
   x: number;
   y: number;
 }
@@ -96,6 +99,7 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
     const some = now.current.marks.filter((m) => m.anchor);
     const turn = space.turn?.() ?? 0;
     const known = new Map();
+    const night = lightNow() === "night";
     const next = new Map<string, Spot>();
     const taken: { x: number; y: number }[] = [];
     const main = host.querySelector("main") ?? host;
@@ -122,7 +126,7 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
         while (taken.some((o) => Math.abs(o.y - y) < SIGN && Math.abs(o.x - right) < SIGN)) y += 6;
         taken.push({ x: right, y });
       }
-      next.set(m.id, { bars, x: right, y });
+      next.set(m.id, { bars, light: night && !!holder.closest(".plate, .fig, .light-day"), x: right, y });
     }
     setSpots((was) => (JSON.stringify([...was]) === JSON.stringify([...next]) ? was : next));
   }, [host, onLayer, space]);
@@ -316,7 +320,7 @@ export function Marks({ marks, space, host, layer, ink, alter, discard, hold, re
       <svg className="layer__marks" aria-hidden="true">
         {marks.map((m) => {
           const s = spots.get(m.id);
-          return s && <path key={m.id} className="layer__mark" data-open={open?.id === m.id || undefined} d={pathOf(s.bars)} style={{ fill: INK[m.ink] }} />;
+          return s && <path key={m.id} className={`layer__mark ${s.light ? "light-day" : ""}`} data-open={open?.id === m.id || undefined} d={pathOf(s.bars)} style={{ fill: INK[m.ink] }} />;
         })}
         <path ref={wet} className="layer__mark" />
       </svg>

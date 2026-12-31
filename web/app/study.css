@@ -714,6 +714,12 @@ body:has(.crown) .case:not(.case--shut) {
   text-align: left;
   cursor: pointer;
 }
+.card__board > span:last-child,
+.card__gone {
+  padding: 1px 6px;
+  border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--air) 82%, transparent);
+}
 .card__board > span:last-child {
   display: block;
   margin-top: 5px;
@@ -1667,7 +1673,7 @@ ul.finder {
   overflow: hidden;
   touch-action: none;
   overscroll-behavior: none;
-  background: var(--air-2) radial-gradient(circle, rgba(33, 51, 40, 0.2) 0.8px, transparent 1.1px);
+  background: var(--air-2) radial-gradient(circle, var(--rule-strong) 0.8px, transparent 1.1px);
 }
 .board__title {
   min-width: 0;

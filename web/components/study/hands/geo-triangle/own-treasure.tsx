@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Field } from "../geo-helly/field";
 import { Choose } from "../kit";
-import { clamp } from "../numbers";
 import { mid, sub, turned, type P } from "./plane";
 import { seen } from "./seen";
 import "../geo-helly/helly.css";
@@ -32,9 +31,7 @@ export default function OwnTreasure() {
       : old.length
         ? "Now the middle runs about with the gallows. Only the arrow from S to T always stays the same."
         : "With a right turn at both trees. Pull the gallows, and watch the middle.";
-  const move = (to: P) => {
-    const p: P = [clamp(to[0], LEFT, RIGHT), clamp(to[1], LOW, HIGH)];
-    if (p[0] === g[0] && p[1] === g[1]) return;
+  const move = (p: P) => {
     if (!old.some((q) => q[0] === g[0] && q[1] === g[1])) keep([...old.slice(-7), g]);
     put(p);
   };
@@ -43,7 +40,7 @@ export default function OwnTreasure() {
     <>
       <Choose names={["right at the oak, left at the pine", "right at both trees"]} at={k} on={(i) => { choose(i); keep([]); }} label="What the letter says" />
       <div className="duo duo--even">
-        <Field v={v} points={[g]} names="G" step={0.5} move={(_, p) => move(p)} says="An island with two trees. The gallows can be moved.">
+        <Field v={v} points={[g]} names="G" step={0.5} reach={[(RIGHT - LEFT) / 2, (HIGH - LOW) / 2]} move={(_, p) => move(p)} says="An island with two trees. The gallows can be moved.">
           <path className="hair hair--dash" style={{ opacity: 0.4 }} d={v.d([[LEFT, LOW], [RIGHT, LOW], [RIGHT, HIGH], [LEFT, HIGH]])} />
           <path className="hair" d={v.d([g, OAK, s], false)} />
           <path className="hair" d={v.d([g, PINE, t], false)} />

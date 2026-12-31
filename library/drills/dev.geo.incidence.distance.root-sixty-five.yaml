@@ -3,7 +3,7 @@ piles:
 - name: arrows
   title: Arrows in a grid
   show: 2
-  note: '*An arrow $(a, b)$ with $|a|, |b| \le k$ fits $(k - |a|)(k - |b|)$ times* into a square of $k$ by $k$ crossings. A longer step does not fit. And an arrow and its opposite give the same pairs.'
+  note: '*An arrow $(a, b)$ with $|a|, |b| < k$ fits $(k - |a|)(k - |b|)$ times* into a square of $k$ by $k$ crossings. If $|a| \ge k$ or $|b| \ge k$, it does not fit. And an arrow and its opposite give the same pairs.'
   items:
   - id: dev.geo.incidence.distance.root-sixty-five/fit-in-ten
     marks: {purpose: count-the-room, capability: apply, about: [geo.incidence.grid-distances.proof], needs: [], world: a grid of ten by ten, load: 1}

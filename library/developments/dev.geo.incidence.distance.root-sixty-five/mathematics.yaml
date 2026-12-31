@@ -21,7 +21,7 @@
     scope: To be written.
 - id: independent
   place: '"What is left of the lines"'
-  claim: The number of pairs of edges without a common end that meet, in the drawing with arcs of the unit circles around n points, is less than n^2.
+  claim: For n >= 1 points, at most n(n-1) < n^2 unordered pairs of edges without a common end meet in the drawing with arcs of the unit circles around the points.
   lean:
     status: open
     scope: To be written.
@@ -35,13 +35,14 @@
 - id: better-numbers
   place: '"How good is the grid?", the note'
   claim: Let j >= 0 be an integer, m = 65^j, and k >= 4 sqrt(m) an integer. In the grid of the n = k^2 points (x, y) with whole numbers 1 <= x, y <= k at
-    least 9 (j+1)^2 n / 8 pairs have the distance sqrt(m).
+    least 9 (j+1)^2 n / 8 pairs have the distance sqrt(m). So for all large n there are n points of the plane, a rescaled grid and some further points, with more than (n log_2 n)/2
+    pairs at the distance 1.
   lean:
     status: open
     scope: To be written.
 - id: cube-shadow
   place: The problem "The shadow of a cube"
-  claim: For each k there are k vectors of length 1 in the plane whose 2^k partial sums are different, and among these n = 2^k points at least (n log_2
+  claim: For each integer k >= 0 there are k vectors of length 1 in the plane such that the sums over the 2^k subsets of their indices, the empty one included, are different, and among these n = 2^k points at least (n log_2
     n)/2 pairs have the distance 1.
   lean:
     status: open

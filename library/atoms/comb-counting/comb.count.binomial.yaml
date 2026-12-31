@@ -14,3 +14,10 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: It counts the lists of $k$ different elements, which gives the numerator of the formula.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Each subset belongs to the same number of lists, so the number of lists is divided by that number.

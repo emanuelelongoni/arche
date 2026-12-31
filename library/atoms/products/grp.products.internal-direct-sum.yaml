@@ -29,6 +29,19 @@ source:
 references:
 - grp.products.independent-family
 - grp.products.internal-product-of-many
+requires:
+- atom: grp.products.independent-family
+  capability: read
+  reason: One of the three conditions is that the family is independent.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Every member of the family has to be normal.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The family has to generate the whole group.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The group is a copy of the direct sum of the family, by the map in part (c).
 relations:
 - relation: generalises
   target: grp.products.internal-product-of-many

@@ -59,7 +59,7 @@ The map $Y\mapsto AY-YB$ goes from the space of all $m\times n$ matrices to itse
 :::pause
 Prove the second claim. Then find out how many dimensions of corners there are for $A=B=1$, the unit matrix with $n$ rows.
 +++
-For a linear map from a space of finite dimension to itself, the dimension of the kernel and that of the image have the sum $mn$. What is not reached has the dimension $mn$ minus that of the image. So it is the dimension of the kernel, and this is the space of all $Y$ with $AY=YB$.
+Let $V$ be the space of all $m\times n$ matrices, and $L(Y)=AY-YB$. The dimensions of the kernel and of the image of $L$ have the sum $\dim V=mn$. The classes of corners form the space $V/L(V)$. It has the dimension $mn-\dim L(V)$, and this is the dimension of the kernel. The kernel is the space of all $Y$ with $AY=YB$.
 
 For $A=B=1$ we have $AY-YB=0$ for every $Y$. So no corner except $0$ can be cleared, and there are $n^2$ dimensions.
 :::
@@ -196,7 +196,7 @@ Try combinations of $AX$ and $XB$.
 
 3. Now $A^2=1$, $B^2=1$, and the corner of $M^2$ says $AX+XB=0$. Let $Y=\frac12AX$. Then $AY=\frac12X$ and $YB=\frac12AXB=-\frac12XB^2=-\frac12X$. So $AY-YB=X$. (Here $AX=-XB$ was used.)
 
-4. No. $A=B=(1)$ and $X=(1)$ give $M^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}=1$. But $AY-YB=0$ for all $Y$. One could not divide by $2$. The same step decides [when a mean can be taken over a group](/read/dev.grp.averaging.mean.no-order-to-divide-by).
+4. No. $A=B=(1)$ and $X=(1)$ give $M^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}=1$. But $AY-YB=0$ for all $Y$. One could not divide by $2$. In a mean over a finite group $G$ one takes the sum over all elements and divides by $|G|$. This is possible exactly if $|G|\ne0$ in the field. ([For the rotations of the circle](/read/dev.grp.averaging.mean.no-order-to-divide-by) there is no order to divide by, and one needs another idea.)
 :::
 
 :::write clear-all proof | The strongest test

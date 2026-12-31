@@ -117,11 +117,12 @@ export const pieces = {
     [0, 5, 10, 15, 20].forEach((k) => text(svg, [at(k, 0)[0], 306], "cones__name", k));
     const hands = st.map((_, i) => grip(svg, { label: () => `Station ${i + 1}`, cls: "cones__hand", step: 14, at: () => at(...st[i]), to: ([u, v]) => ((st[i] = [clamp(Math.round((u - 30) / 14.5) / 2, 0, 20), clamp(Math.round((170 - v) / 5.5) / 2, -9, 12)]), draw()) }));
     const draw = () => {
-      const xs = Array.from({ length: 201 }, (_, k) => k / 10), ok = X.fits(st);
+      // The stations stand at half units, so the bounds are straight between the quarters of a kilometre. Nothing is rounded.
+      const xs = Array.from({ length: 81 }, (_, k) => k / 4), ok = X.fits(st), exact = (list, close = "") => `M${list.map((p) => p.join(" ")).join("L")}${close}`;
       const up = xs.map((v) => at(v, X.highest(st, v))), down = xs.map((v) => at(v, X.lowest(st, v)));
-      area.setAttribute("d", ok ? join([...up, ...down.reverse()], "Z") : "");
-      high.setAttribute("d", ok ? join(up) : "");
-      low.setAttribute("d", ok ? join(xs.map((v) => at(v, X.lowest(st, v)))) : "");
+      area.setAttribute("d", ok ? exact([...up, ...down.toReversed()], "Z") : "");
+      high.setAttribute("d", ok ? exact(up) : "");
+      low.setAttribute("d", ok ? exact(down) : "");
       rays.replaceChildren();
       for (const [a, f] of st) for (const s of [1, -1]) for (const w of [1, -1]) {
         const far = Math.min(w > 0 ? 20 - a : a, s > 0 ? 14.5 - f : f + 11.5);

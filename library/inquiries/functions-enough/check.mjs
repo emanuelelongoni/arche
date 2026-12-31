@@ -21,7 +21,8 @@ for (let k = 0; k < 500; k++) {
   close((u * Math.cos(a) - v) / Math.sin(a), Math.sin(t), 1e-7);
 }
 
-// the photographs: no crossing is never seen, and the number is always odd; in space the bridges are apart
+// the photographs from the sampled, slightly offset directions: the number of crossing pairs is odd. From some exceptional
+// directions towns or bridges fall together instead, and the number can be 0. In space the bridges are apart
 for (const N of Object.values(X.networks)) {
   for (let a = 0; a < 360; a += 3) for (let b = -90; b <= 90; b += 5) {
     const n = X.crossings(X.photograph(N.towns, (a * Math.PI) / 180 + 1e-4, (b * Math.PI) / 180 + 1e-4), N.bridges).length;

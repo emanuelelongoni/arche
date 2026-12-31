@@ -127,8 +127,7 @@ piles:
     form: yesno
     question: Does the *set of all $f$ with $\|f\| = 1$* always survive weak-star limits, as the set with $\|f\| \le 1$ does?
     answer: false
-    explanation: On $c_0$ the measurements $x \mapsto x_n$ have the norm $1$ and tend to $0$ at every $x$. The inequality $|f(x)| \le \|x\|$ is a condition
-      for each single $x$, and such conditions survive. That $\|f\| = 1$ says more, namely that the supremum of $|f(x)|$ over the unit ball is $1$. The vectors that show nearly $1$ may be different for each $f_n$, as the $e_n$ are here, and in the limit none of them is left. (The supremum need not be reached at any vector.)
+    explanation: On $c_0$ the measurements $x \mapsto x_n$ have the norm $1$ and tend to $0$ at every $x$. The condition $\|f\| \le 1$ survives, because for each fixed $x$ all numbers $f_n(x)$ lie in the closed interval from $-\|x\|$ to $\|x\|$, so their limit lies in it too. That $\|f\| = 1$ says more, namely that the supremum of $|f(x)|$ over the unit ball is $1$. The vectors that show nearly $1$ may be different for each $f_n$, as the $e_n$ are here, and in the limit none of them is left. (The supremum need not be reached at any vector.)
     lean:
       status: open
       scope: To be written.

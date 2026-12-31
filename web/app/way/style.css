@@ -1822,7 +1822,7 @@ main > section.view {
   stop-color: color-mix(in oklab, var(--canopy) 82%, var(--air));
 }
 .rise-top {
-  stop-color: color-mix(in oklab, var(--canopy) 62%, var(--air));
+  stop-color: color-mix(in oklab, var(--canopy) 70%, var(--air));
 }
 .ways circle {
   fill: color-mix(in oklab, var(--canopy) 72%, var(--air));
@@ -1838,7 +1838,7 @@ main > section.view {
   stroke: var(--air);
 }
 .ways .has {
-  fill: color-mix(in oklab, var(--read), var(--read-edge));
+  fill: color-mix(in oklab, var(--read) 20%, var(--read-edge));
 }
 .ways .far {
   opacity: 0;
@@ -1929,6 +1929,9 @@ main > section.view {
   border: 2px solid var(--own);
   border-radius: 99px;
   background: color-mix(in oklab, var(--own) 17%, var(--air-2));
+}
+.tree--slim .stage[aria-pressed="true"] {
+  outline-offset: 1px;
 }
 .tree--slim .stage:not(.goal) {
   padding: 8px 5px;

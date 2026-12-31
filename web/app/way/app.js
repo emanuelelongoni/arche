@@ -39,7 +39,7 @@ export function mountWay(root) {
     placement,
     from = null;
   let S, topics, has, keep, restore, goal, planOf, plan;
-  let left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
+  let rests, left, next, css, ink, dot, LEAF, leaves, state, tree, name, united;
   const titles = watchTitles(root, signal);
   watchWays(root, signal);
   function mark(indices, value) {
@@ -304,10 +304,8 @@ export function mountWay(root) {
       ? `<a class="inquiry" href="/inquiry/${q.id}">Read the inquiry</a>` : "";
     const list = s.read.map((i) => `<li class="${has(i) ? "has" : i === nx ? "now" : ""}">${LEAF(has(i) ? "has" : i === nx ? "now" : "")}${linkTo(i)}<span>${duration(i)}</span></li>`);
     const all = s.read.every(has);
-    const on = o.needs[k].map((j) => `<i>${name(o.stages[j])}</i>`);
-    const rests = on.length ? `<p class="quiet">Rests on ${on.length > 1 ? `${on.slice(0, -1).join(", ")} and ${on.at(-1)}` : on[0]}.</p>` : "";
     return `<div class="about"><small>${info(s.read[0])}</small><h2>${name(s)}</h2>${question && question !== s.h ? `<p>${question}</p>` : ""}${topic}<ul class="reads">${list.join("")}</ul>
-      <button type="button" class="link" data-stage="${s.read.join()}">${all ? "Mark stage incomplete" : "Mark stage complete"}</button>${rests}</div>`;
+      <button type="button" class="link" data-stage="${s.read.join()}">${all ? "Mark stage incomplete" : "Mark stage complete"}</button>${rests(o, k)}</div>`;
   }
   /** The next reading of a plan with several goals, for whom it is, and what comes next for each of the others. */
   function turn(p) {
@@ -839,7 +837,7 @@ export function mountWay(root) {
       if (signal.aborted) return;
       const journey = makeJourney(D, placement);
       ({ S, R, topics, has, keep, restore, goal, planOf, plan } = journey);
-      ({ left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
+      ({ rests, left, next, css, ink, dot, LEAF, leaves, state, tree, name, united } = treeTools(journey));
       Ref.made = Ref.sizes = null;
       clear();
       const e = (w) => D.entries.findIndex((x) => x[4] && w.test(x[1]));

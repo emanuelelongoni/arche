@@ -184,7 +184,7 @@ test("the tree shows a long line only for the stage that is pointed at or chosen
 });
 
 test("every name fits on its card, also a long one of a goal, and a goal has a frame", async ({ page }) => {
-  for (const [width, goal] of [[1440, "subject-groups"], [320, "subject-groups"], [1440, "reading-108"], [320, "reading-108"], [390, "reading-0"], [390, "question-sylow"]] as const) {
+  for (const [width, goal] of [[1440, "subject-groups"], [320, "subject-groups"], [1440, "reading-108"], [320, "reading-108"], [390, "reading-0"], [1440, "reading-294"], [320, "reading-294"], [390, "question-sylow"]] as const) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto(`/way#to-${goal}`);
     await expect(page.locator(".tree .stage").first()).toBeVisible();

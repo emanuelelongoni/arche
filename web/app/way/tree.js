@@ -100,6 +100,8 @@ export function treeTools({ R, topics, S, has }) {
   const family = getComputedStyle(document.body).fontFamily;
   const lines = (html, wide, size) => {
     pen.font = `italic 400 ${size}px ${family}`;
+    // A formula is set wider than its letters are.
+    const more = html.includes("katex") ? 1.25 : 1.02;
     const box = document.createElement("span");
     box.innerHTML = html;
     box.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
@@ -107,7 +109,7 @@ export function treeTools({ R, topics, S, has }) {
       x = 0,
       breaks = false;
     for (const word of box.textContent.trim().split(/\s+/)) {
-      const w = pen.measureText(word).width * 1.02;
+      const w = pen.measureText(word).width * more;
       if (x && x + 4 + w > wide) (n++, (x = w));
       else x += (x ? 4 : 0) + w;
       // Only a word that is too long for the card is broken.
@@ -147,7 +149,13 @@ export function treeTools({ R, topics, S, has }) {
     return { id: "all", next: p.order[0], aims, want, stages: st, needs: Way.edges(R, st), order: st.flatMap((s) => s.read) };
   }
 
-  return { left, next, css, ink, dot, LEAF, leaves, state, tree, name, united };
+  /** What a stage rests on directly, in words. */
+  const rests = (o, k) => {
+    const on = o.needs[k].map((j) => `<i>${name(o.stages[j])}</i>`);
+    return on.length ? `<p class="quiet">Rests on ${on.length > 1 ? `${on.slice(0, -1).join(", ")} and ${on.at(-1)}` : on[0]}.</p>` : "";
+  };
+
+  return { rests, left, next, css, ink, dot, LEAF, leaves, state, tree, name, united };
 }
 
 export function centreTree(pane) {

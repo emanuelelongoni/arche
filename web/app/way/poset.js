@@ -1,5 +1,6 @@
 // The way to a goal as a poset: a card for every stage, what rests on nothing at the foot, and a line from each stage
-// to those that rest on it. A line is as thick at each end as much rests on that end, so the lines join to stems.
+// to those that rest on it. A line is as thick at each end as much rests on that end, so the lines join to stems. Only
+// a line that runs on between other cards is thin all the way.
 // Only the drawing: tree.js knows the reader, and style.css has the colours.
 import { Way } from "./way.js";
 
@@ -71,7 +72,7 @@ export const width = (W) =>
 export function poset(stages, needs, { width: W, compact = false }) {
   const slim = W < 700,
     pad = compact ? 14 : slim ? 22 : 34,
-    gap = slim ? 10 : 16,
+    gap = slim ? 10 : 22,
     cell = width(W),
     many = (w) => Math.max(1, Math.floor((w - 20) / 10));
   const large = stages.length > 14 || slim;
@@ -147,12 +148,14 @@ export function poset(stages, needs, { width: W, compact = false }) {
   const thick = (i) =>
     (slim ? 1.5 : 1.7) + Math.sqrt(held[i]) * (slim ? 0.62 : 0.86);
 
-  /** The free place in a row that is nearest to x. Lines that share a narrow one run beside one another. */
+  /** How thick a line may be that runs between cards. */
+  const slip = slim ? 2.2 : 3;
+  /** The free place in a row that is nearest to x. Lines that share a narrow one run beside one another, and only lines
+   * from the same stage run as one, or it would seem that something rests on what it does not. */
   const lanes = new Map();
-  const through = (l, want) => {
-    const m = 4,
-      cards = rows[l],
-      ends = cards.map((i) => [x[i] - wide[i] / 2, x[i] + wide[i] / 2]);
+  const through = (l, want, from, to) => {
+    const m = slim ? 2 : 3,
+      ends = rows[l].map((i) => [x[i] - wide[i] / 2, x[i] + wide[i] / 2]);
     const free = [
       [m, ends[0][0] - m],
       ...ends.slice(1).map(([a], i) => [ends[i][1] + m, a - m]),
@@ -162,12 +165,28 @@ export function poset(stages, needs, { width: W, compact = false }) {
     const [a, b] = free.reduce((p, q) =>
       Math.abs(near(q) - want) < Math.abs(near(p) - want) ? q : p,
     );
-    if (b - a > 40) return near([a, b]);
-    const key = `${l} ${a}`,
-      c = lanes.get(key) ?? 0,
-      n = Math.floor((b - a) / 3.4) + 1;
-    lanes.set(key, c + 1);
-    return (a + b) / 2 + ((c % n) - (n - 1) / 2) * 3.4;
+    const step = slip + 1.2,
+      n = Math.floor((b - a) / step) + 1,
+      key = `${l} ${a}`;
+    if (!lanes.has(key))
+      lanes.set(
+        key,
+        Array.from({ length: n }, () => []),
+      );
+    const all = lanes.get(key),
+      place = (c) => (a + b) / 2 + (c - (n - 1) / 2) * step,
+      cost = (c) => {
+        const others = all[c].filter((w) => w.from !== from);
+        return (
+          others.filter((w) => w.to !== to).length * 1e4 +
+          others.length * 1e3 +
+          Math.abs(place(c) - want)
+        );
+      };
+    let c = 0;
+    for (let i = 1; i < n; i++) if (cost(i) < cost(c)) c = i;
+    all[c].push({ from, to });
+    return place(c);
   };
   const ways = L.lines.map(({ from, to }) => {
     const [lo, hi] = [L.lv[from], L.lv[to]],
@@ -177,12 +196,12 @@ export function poset(stages, needs, { width: W, compact = false }) {
     // Beside a much higher neighbour a line goes straight on until it has passed it.
     if (high[lo] - tall[from] > 20) p.push([v, mid[lo] - high[lo] / 2]);
     for (let l = lo + 1; l < hi; l++) {
-      v = through(l, v + (x[to] - v) / (hi - l + 1));
+      v = through(l, v + (x[to] - v) / (hi - l + 1), from, to);
       p.push([v, mid[l] + high[l] / 2 + 2], [v, mid[l] - high[l] / 2 - 2]);
     }
     if (high[hi] - tall[to] > 20) p.push([x[to], mid[hi] + high[hi] / 2]);
     p.push([x[to], at[to][1] + tall[to] / 2 - 5]);
-    const most = long ? (slim ? 3.5 : 5) : 99,
+    const most = long ? slip : 99,
       a = Math.min(most, thick(from));
     return {
       from,

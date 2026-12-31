@@ -128,7 +128,7 @@ Check that $a$ and $a^{-1}$ carry positive numbers to negative ones, and that $a
 If $z > 0$, then $-\frac1{z+1} < 0$. Solving $w = -\frac{1}{z+1}$ for $z$ gives $a^{-1}(w) = -\frac{1+w}{w}$, and this is negative for $w > 0$. Next $a(a(z)) = -\frac{1}{1 - \frac1{z+1}} = -\frac{z+1}{z}$, and this is $a^{-1}(z)$. So $a^2 = a^{-1}$ and $a^3$ is the identity.
 :::
 
-Here $a\,a$ still carries $B$ into $A$, but $a\,a\,a$ does not. In general the four conditions do not say where a point of $B$ is after $a\,a$. It can be in $A$, in $B$ or in neither of them.
+Here $a\,a$ still carries $B$ into $A$, but $a\,a\,a$ does not. In general the four conditions do not say where a point of $B$ is after $a\,a$. It can be in $A$, as here. It can be in $B$: let $a = b$ exchange the only point of $A$ with the only point of $B$. And it can be in neither of them. For example, let $a(m) = m + 1$ on $\mathbb Z$, let $B$ consist of the multiples of $4$ and $A$ of the odd numbers, and let $b$ exchange $4k$ with $2k + 1$ for each integer $k$ and leave the other integers alone. Then $a$ and $a^{-1}$ carry $B$ into $A$, and $b = b^{-1}$ carries $A$ to $B$. But $a\,a$ carries $4k$ to $4k + 2$, which is in neither set.
 
 ::drills play
 

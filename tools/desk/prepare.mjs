@@ -143,10 +143,10 @@ export const made = async (site) => createHash("sha256").update((await run("git"
 /** The site hand-off needs the same import resolution as the preview. */
 export function mergeOptions(attributes, preview = false) {
   // Of two lines that fit one file, git takes the later one.
-  writeFileSync(attributes, (preview ? "web/**/*.ts merge=imports\nweb/**/*.tsx merge=imports\n" : "") + "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
+  writeFileSync(attributes, (preview ? ["ts", "tsx", "js"].map((e) => `web/**/*.${e} merge=imports\n`).join("") : "") + "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
   const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
   const driver = (name) => `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, name))} %O %A %B`;
-  return ["-c", `core.attributesFile=${attributes}`, "-c", `merge.rules.driver=${driver("rules.mjs")}`, "-c", `merge.imports.driver=${driver("imports.mjs")}`, "-c", `merge.views.driver=${driver("views.mjs")}`];
+  return ["-c", `core.attributesFile=${attributes}`, "-c", `merge.rules.driver=${driver("rules.mjs")}`, "-c", `merge.imports.driver=${driver("imports.mjs")} %P`, "-c", `merge.views.driver=${driver("views.mjs")}`];
 }
 
 const LIST = "web/components/study/objects.tsx";

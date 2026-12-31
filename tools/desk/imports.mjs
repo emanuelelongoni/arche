@@ -1,7 +1,12 @@
-// Joins two versions of a module, for git: `node imports.mjs <base> <ours> <theirs>`; the result replaces <ours>. Where
-// both change the same lines the newer side counts, as everywhere at the desk. Imports often stand together at the top,
-// so the newer side may throw out an import that the rest of the file still needs. Such an import is put back. And where
-// both added one function at different places, git keeps it twice; the desk keeps it once.
+// Joins two versions of a module, for git: `node imports.mjs <base> <ours> <theirs> <path>`; the result replaces <ours>.
+//
+// Where both change the same lines, one side counts. For what belongs to one text that is the newer pull request, as
+// everywhere at the desk. For the code that the whole site shares it is what is merged already: many pull requests are
+// older than that, and their old lines would break the site for all texts. A text that needs its own change of the shared
+// code then fails to build, and only its pull request waits outside (`blamed` in prepare.mjs).
+//
+// Imports often stand together at the top, so one side may throw out an import that the rest of the file still needs. Such
+// an import is put back. And where both added one function at different places, git keeps it twice; the desk keeps it once.
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -35,6 +40,9 @@ export function whole(text, sides) {
   return text.slice(0, start) + put.join("") + text.slice(start);
 }
 
+/** Whether a file belongs to the site as a whole, and not to one text or to a list that every text adds to. */
+export const shared = (path) => /^web\/(app|lib|inquiry|scripts|components)\//.test(path) && !/^web\/components\/(days|study\/(hands\/|objects\.tsx$))|^web\/lib\/days\//.test(path);
+
 const MADE = /^(?:\/\*\*(?:(?!\*\/)[^])*\*\/\n)?(?:export )?(?:async )?(?:function\*? (\w+)[^]*?^\}|(?:const|type) (\w+)\b[^\n]*;)\n+/gm;
 
 /** The text with each function, constant and type of the module made once: as in `newer` if the two differ. */
@@ -49,8 +57,8 @@ export function once(text, newer) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  const [base, ours, theirs] = process.argv.slice(2), sides = [theirs, ours].map((f) => readFileSync(f, "utf8"));
+  const [base, ours, theirs, path = ""] = process.argv.slice(2), mine = shared(path), sides = (mine ? [ours, theirs] : [theirs, ours]).map((f) => readFileSync(f, "utf8"));
   // Not a text, or git cannot join it: git takes the failure for a conflict, and the desk then takes the newer side.
-  if (spawnSync("git", ["merge-file", "--theirs", ours, base, theirs]).status !== 0) process.exit(1);
+  if (spawnSync("git", ["merge-file", mine ? "--ours" : "--theirs", ours, base, theirs]).status !== 0) process.exit(1);
   writeFileSync(ours, whole(once(readFileSync(ours, "utf8"), sides[0]), sides));
 }

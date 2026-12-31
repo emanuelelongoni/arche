@@ -5,8 +5,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
-import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead } from "./prepare.mjs";
-import { once, whole } from "./imports.mjs";
+import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead, together } from "./prepare.mjs";
+import { dated, numbers, register } from "./gaps.mjs";
+import { once, shared, whole } from "./imports.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -327,4 +328,57 @@ test("a function that two branches add at different places stands there once, as
   // Overloads of a type and a function of the same name inside others are left alone.
   const inner = "function a() {\n  const b = 1;\n  return b;\n}\n\nfunction c() {\n  const b = 2;\n  return b;\n}\n";
   assert.equal(once(inner, inner), inner);
+});
+
+test("what is still to verify: matters, faults that are not online, and what the next release mends", (t) => {
+  const s = desk(t), row = (more) => ({ id: "reading:dev.a.b", title: "A", subject: "Groups", path: "/read/dev.a.b", astra: "settled", open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0, ...more });
+  const see = (more, then) => register({ texts: [{ ...row(more), ...(then && { then: { ...row(then) } }) }], entries: [] }, s.read()).texts[0];
+  assert.deepEqual([see({}).gaps, see({}).state], [[], "clear"]);
+  assert.deepEqual([see({ open: 2, bare: ["x.y"] }).words, see({ open: 2 }).state], [["2 claims without a proof in Lean", "1 library entry without a proof in Lean"], "proofs"]);
+  const half = see({ astra: "known", open: 1 }, { astra: "talk", open: 0 });
+  assert.deepEqual([half.gaps, half.mends, half.left], [["known", "open"], ["known", "open"], 1]);
+  assert.equal(see({ astra: "never" }, { astra: "settled" }).left, 0);
+  s.put("matters", "preprint", { texts: [text.id], say: "Reports a preprint." });
+  s.put("matters", "tools", { texts: [text.id], elsewhere: true });
+  assert.deepEqual([see({ astra: "known" }).gaps, see({}).state], [["matter"], "proofs"]);
+  s.put("wishes", "matter.preprint", { wish: "settled", title: "A", at });
+  assert.deepEqual(see({ astra: "known" }).gaps, []);
+  s.put("wishes", text.id, { wish: "first", title: "A", at });
+  assert.equal(see({ open: 1 }).wish.wish, "first");
+  const { words, names } = handing(s.read(), []);
+  assert.match(words, /## To verify first[^]*reading:dev\.a\.b[^]*## Matters I have settled[^]*`preprint`/);
+  assert.deepEqual(names.wishes.sort(), ["matter.preprint", text.id]);
+  assert.deepEqual(numbers({ texts: [see({}), see({ astra: "never" })], entries: [1] }), { texts: 2, clear: 1, proofs: 0, again: 0, never: 1, known: 0, entries: 1 });
+  assert.deepEqual(dated([{ day: "a", clear: 1 }, { day: "b", clear: 2 }], { clear: 3 }, "b"), [{ day: "a", clear: 1 }, { day: "b", clear: 3 }]);
+});
+
+test("branches are merged among git's objects as in a checkout, and only what is new is merged again", async (t) => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-"));
+  t.after(() => rmSync(repo, { recursive: true }));
+  const git = (...args) => execFileSync("git", ["-C", repo, "-c", "user.name=t", "-c", "user.email=t@localhost", "-c", "commit.gpgsign=false", ...args], { encoding: "utf8" }).trim();
+  const put = (branch, from, files) => {
+    git("checkout", "-q", ...(from ? ["-B", branch, from] : ["--orphan", branch]));
+    for (const [name, words] of Object.entries(files)) words === null ? git("rm", "-q", name) : (writeFileSync(join(repo, name), words), git("add", name));
+    git("commit", "-qm", branch);
+  };
+  git("init", "-q");
+  put("base", null, { a: "1\n2\n3\n", b: "b\n", "with space": "x\n" });
+  put("one", "base", { a: "one\n2\n3\n", "with space": null });
+  put("two", "base", { a: "two\n2\n3\n", "with space": "two\n", new: "2\n" });
+  put("three", "base", { b: null });
+  const known = join(repo, ".git", "merges.json"), seen = [];
+  const merge = (branches) => { seen.length = 0; return together(repo, "base", branches, [], { known, tell: (i) => seen.push(i) }); };
+  const head = await merge(["base", "one", "two"]), show = (name, at = head) => git("show", `${at}:${name}`);
+  assert.deepEqual([show("a"), show("with space"), show("new"), seen], ["two\n2\n3", "two", "2", [2, 3]]);
+  assert.equal(git("rev-list", "--first-parent", "--count", `base..${head}`), "2");
+  const more = await merge(["base", "one", "two", "three"]);
+  assert.deepEqual([seen, git("rev-parse", `${more}^1`)], [[4], head]);
+  assert.throws(() => git("cat-file", "-e", `${more}:b`));
+  writeFileSync(known, "{"); // half written: everything is merged again
+  assert.equal(git("rev-parse", `${await merge(["base", "one", "two"])}^{tree}`), git("rev-parse", `${head}^{tree}`));
+});
+
+test("what the whole site shares counts as it is merged, what belongs to a text as its pull request has it", () => {
+  for (const path of ["web/lib/treatises.ts", "web/app/way/works.js", "web/components/Moving.tsx", "web/components/study/Board.tsx"]) assert.equal(shared(path), true, path);
+  for (const path of ["web/components/study/hands/a/b.tsx", "web/components/study/objects.tsx", "web/components/days/stories/Pair.tsx", "web/lib/days/days.ts", "web/scenes/index.js"]) assert.equal(shared(path), false, path);
 });

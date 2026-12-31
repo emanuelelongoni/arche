@@ -67,8 +67,8 @@ const triangle = (box, more) => {
     if (way.length > 1000) return says(words, "A thousand years have gone by. Begin again.");
     for (let i = 0; i < k; i++) {
       const next = X.year(way.at(-1), w, h);
-      // below this a share is too small for the numbers of the computer
-      if (Math.min(...next) < 1e-300) return draw(), says(words, `Year ${way.length - 1}. Next year a share would be too small for this computer. In the model it is still more than $0$.`);
+      // a border chosen well above the smallest number of the computer
+      if (Math.min(...next) < 1e-300) return draw(), says(words, `Year ${way.length - 1}. Next year a share would be smaller than one divided by a one with $300$ zeros. Here this picture stops. In the model the share is still more than $0$.`);
       way.push(next);
     }
     draw();
@@ -108,7 +108,7 @@ export const pieces = {
     const start = () => ((n = 0), draw());
     const draw = () => {
       const all = X.ladder(first, n), from = Math.max(0, all.length - 9), last = all.at(-1);
-      list.innerHTML = '<li class="ladder__head"><span>step</span><span>number</span><span>error</span><span>factor</span></li>' + all.slice(from).map((r, i) => `<li><span>${from + i}</span><span>${X.show(r.x, 7)}</span><span>${X.show(r.x - X.PHI, 7)}</span><span>${r.factor === null ? "" : X.show(r.factor)}</span></li>`).join("");
+      list.innerHTML = '<li class="ladder__head"><span>step</span><span>number</span><span>error</span><span>factor</span></li>' + all.slice(from).map((r, i) => `<li><span>${from + i}</span><span>${X.show(r.x, 7)}</span><span>${X.errorWords(r.x - X.PHI)}</span><span>${r.factor === null ? "" : X.show(r.factor)}</span></li>`).join("");
       says(words, last.x === 0 ? `After ${all.length === 2 ? "one step" : `${all.length - 1} steps`} the number is $0$, and one over $0$ does not exist. The walk ends here.` : n ? `After ${n === 1 ? "one step" : `${n} steps`} the number is $${X.show(last.x, 7)}$.` : `The beginning is $${X.show(first, 2)}$.`);
     };
     const go = (k) => {
@@ -185,7 +185,7 @@ export const pieces = {
     let digits = 8, n = 3, all;
     const draw = () => {
       const some = all.slice(0, n), from = Math.max(0, n - 10);
-      list.innerHTML = '<li class="machine__head"><span>number</span><span>with digits</span><span>exact, 8 places shown</span></li>' + some.slice(from).map(([a, b], i) => `<li><span>${from + i}</span><span class="machine__a">${X.decimal(a, 8)}</span><span>${X.decimal(b, 8)}</span></li>`).join("");
+      list.innerHTML = '<li class="machine__head"><span>number</span><span>with digits</span><span>exact fractions</span></li>' + some.slice(from).map(([a, b], i) => `<li><span>${from + i}</span><span class="machine__a">${X.decimal(a, 8)}</span><span>${X.decimal(b, 8)}</span></li>`).join("");
       says(words, X.machineWords(some, digits));
     };
     const start = () => ((n = 3), (all = X.rows(digits, 61)), draw());

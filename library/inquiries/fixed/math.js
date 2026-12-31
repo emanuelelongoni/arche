@@ -17,11 +17,15 @@ export function rowOf(p, n) {
 }
 export function stripWords(way, p, n) {
   const e = way.map((x) => Math.abs(x - p / n)), k = way.length - 1;
-  if (!k) return `The mark is at $${way[0].toFixed(5)}$. From $\\frac{${p}}{${n}}$ it is $${e[0].toFixed(5)}$ away.`;
-  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is at $${way[k].toFixed(5)}$. From $\\frac{${p}}{${n}}$ it is $${e[k].toFixed(5)}$ away.`;
+  // a distance of less than 5e-16 is an exact hit, up to the rounding of the computer
+  const far = (d) => (d < 5e-16 || d >= 5e-6 ? `it is $${d.toFixed(5)}$ away` : "it is less than $0.00001$ away");
+  if (!k) return `The mark is at $${way[0].toFixed(5)}$. From $\\frac{${p}}{${n}}$ ${far(e[0])}.`;
+  return `After ${k === 1 ? "one fold" : `${k} folds`} the mark is at $${way[k].toFixed(5)}$. From $\\frac{${p}}{${n}}$ ${far(e[k])}.`;
 }
 
 // ladder: x → 1 + 1/x
+/** The error is never 0, since every number of the table is a fraction. */
+export const errorWords = (e) => (Math.abs(e) < 5e-8 ? "≈ 0" : show(e, 7));
 export const step = (x) => 1 + 1 / x;
 export function ladder(x, n) {
   const rows = [{ x, factor: null }];
@@ -65,18 +69,20 @@ export function split(P) {
   return { A: Q.map((q, k) => [0, 1].map((c) => (PHI * q[c] + N(k, c)) / r)), B: Q.map((q, k) => [0, 1].map((c) => (q[c] / PHI - N(k, c)) / r)) };
 }
 export const size = (P) => Math.sqrt(P.reduce((s, p) => s + p[0] ** 2 + p[1] ** 2, 0));
+/** A quotient of two sizes, with a bound in place of a row of zeros. */
+const times = (q) => (q < 0.00005 ? "less than $0.0001$ times" : `$${q.toFixed(4)}$ times`);
 const signals = (n) => (n === 1 ? "one signal" : `${n} signals`);
 const spread = (P) => { const c = middle(P); return size(P.map((p) => [p[0] - c[0], p[1] - c[1]])); };
 export function fieldWords(first, P, n) {
   if (!n) return "Pull the friends about, and then give the signal.";
   const a = spread(first), b = spread(P);
-  return a < 1e-9 ? "One cannot tell the five places apart here." : `After ${signals(n)} the form is $${(b / a).toFixed(4)}$ times as large as at the beginning.`;
+  return a < 1e-9 ? "One cannot tell the five places apart here." : `After ${signals(n)} the form is ${times(b / a)} as large as at the beginning.`;
 }
 export function partWords(P, n) {
   const { A, B } = split(P), [a, b] = [size(A), size(B)], w = n ? `After ${signals(n)}` : "At the beginning";
   if (a + b < 1e-9) return "One cannot tell the five places apart here.";
   if (a < 1e-4 * b) return `${w} the form looks like a slanted star. The pentagon is too small to be seen.`;
-  return `${w} the star is $${(b / a).toFixed(4)}$ times as large as the pentagon.${b < 0.01 * a ? " One hardly sees it any more." : ""}`;
+  return `${w} the star is ${times(b / a)} as large as the pentagon.${b < 0.01 * a ? " One hardly sees it any more." : ""}`;
 }
 
 // machine: decimals with a fixed number of digits, and exact fractions, both with whole numbers of any size
@@ -129,8 +135,8 @@ export const product = ([x, y, z]) => x * y * z;
 export const near = (w, h) => { const k = h / (3 + h * (w - 1)); return 1 - k * (w - 1) + k * k * (w * w + w + 1); };
 export function gameWords(way, more) {
   const n = way.length - 1, p = way[n], v = 27 * product(p), low = Math.min(...p), names = ["rock", "paper", "scissors"];
-  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} $${x.toFixed(3)}$`).join(", ")}.`;
-  const t = more ? ` The product is $${v < 0.0005 ? "0.000\\dots" : v.toFixed(4)}$ times its largest value.` : "";
+  const s = `Year ${n}: ${p.map((x, i) => `${names[i]} ${x < 0.0005 ? "less than $0.001$" : `$${x.toFixed(3)}$`}`).join(", ")}.`;
+  const t = more ? ` The product is ${v < 0.0005 ? "less than $0.0005$" : `$${v.toFixed(4)}$`} times its largest value.` : "";
   return s + t + (more && v > 0.99995 ? " As far as one can see, the population is in balance." : low < 0.0005 ? ` There is hardly any ${names[p.indexOf(low)]} left.` : "");
 }
 

@@ -88,14 +88,14 @@ That a point stays put does not yet tell what its neighbours do. Look at the err
 # One and one over
 @ What if the factor is different at each place?
 
-The fold multiplies the error by the same number wherever the mark is. Most steps are not so kind. Here is one that needs only a calculator with a key for $\frac1x$: *take one over the number, and add one.*
+The two folds together multiply the error by the same number wherever the mark is. Most steps are not so kind. Here is one that needs only a calculator with a key for $\frac1x$: *take one over the number, and add one.*
 $$x \;\mapsto\; 1 + \frac1x$$
 Begin with $1$, in fractions: $1$, $2$, $\frac32$, $\frac53$, $\frac85$, $\frac{13}8$, $\frac{21}{13}$, $\dots$ Each numerator is the sum of the two before it. These are the Fibonacci numbers.
 
 :::piece ladder
 :::
 
-*Choose a beginning, and take the step. The third column is the error, the number minus* $\varphi = 1.6180\dots$*. The last one says by which number the error was multiplied.*
+*Choose a beginning, and take the step. The third column is the error, the number minus* $\varphi = 1.6180\dots$*. The last one says by which number the error was multiplied. All are rounded, and* $\approx 0$ *means an error that is too small for this table, but not* $0$*.*
 
 :::try walk
 Begin with $1$, with $100$, with $0.01$ and with $-0.62$. Where does it end? And what does the last column do?
@@ -181,7 +181,7 @@ $$-\frac1{\varphi^2}\cdot\frac{x - \varphi}{x + \frac1\varphi} = -\frac1{\varphi
 Exactly, for every $x$ except $0$ and $-\frac1\varphi$.
 :::
 
-In the new names the step is a multiplication, nothing else. And with this we see at once what we have only observed. The names $\left(-\frac1{\varphi^2}\right)^n u$ tend to $0$, whatever $u$ is. And one can go back from the names to the numbers: solving for $x$ gives $x - \varphi = \sqrt5\,\frac u{1 - u}$, and this tends to $0$ if $u$ does. *So every walk comes in to $\varphi$, from however far away*, with two exceptions. One is the walk that begins at $-\frac1\varphi$ and stays there. The others are the walks that meet the number $x = 0$, where the calculator refuses. Where do they begin? The only number that goes to $y$ is $\frac1{y - 1}$. So go backwards from $0$: before it comes $-1$, then $-\frac12$, $-\frac23$, $-\frac35$ and so on. These are $0$ and the quotients of neighbouring Fibonacci numbers with a minus sign, because $\frac1{-\frac ab - 1} = -\frac b{a + b}$.
+In the new names the step is a multiplication, nothing else. And with this we see at once what we have only observed. The names $\left(-\frac1{\varphi^2}\right)^n u$ tend to $0$, whatever $u$ is. And one can go back from the names to the numbers: solving for $x$ gives $x - \varphi = \sqrt5\,\frac u{1 - u}$, and this tends to $0$ if $u$ does. *So every walk comes in to $\varphi$, from however far away*, with two exceptions. One is the walk that begins at $-\frac1\varphi$ and stays there. The others are the walks that meet the number $x = 0$, where the calculator refuses. Where do they begin? For $y \ne 1$ the only number that goes to $y$ is $\frac1{y - 1}$, and no number goes to $1$. So go backwards from $0$: before it comes $-1$, then $-\frac12$, $-\frac23$, $-\frac35$ and so on. This never ends, since all of them are negative. These are $0$ and the quotients of neighbouring Fibonacci numbers with a minus sign, because $\frac1{-\frac ab - 1} = -\frac b{a + b}$.
 
 :::try fibonacci
 The names know the Fibonacci numbers. Let $F_1 = F_2 = 1$ and let each one be the sum of the two before it. Show that
@@ -249,7 +249,7 @@ Write $\frac{11}9 = 1 + \frac29$, and the others in the same way. What do you se
 +++ Ours
 Let $t = \frac1{x - 1}$. The new error is $1 - \frac1x = \frac{x - 1}x$, and one over it is $\frac x{x - 1} = 1 + \frac1{x - 1}$. So $t$ goes to $t + 1$. *The step is a shift.*
 
-If $x$ is a little above $1$, then $t$ is large and positive, and becomes larger. So $x$ comes in to $1$, and slowly: after $n$ steps the distance is $\frac1{t + n}$. For ten times the accuracy one needs about ten times as many steps.
+If $x$ is a little above $1$, then $t$ is large and positive, and becomes larger. So $x$ comes in to $1$, and slowly: after $n$ steps the distance is $\frac1{t + n}$. For a tenth of the distance at the step $n$ one needs $10n + 9t$ steps in all. In the long run this is about ten times as many.
 
 If $x$ is a little below $1$, then $t$ is a large negative number, for example $-100$. For a hundred steps it goes up to $0$, and the distance to $1$ grows. The walk passes through $0$ and $\infty$ or jumps over them, and comes in to $1$ from the other side.
 :::
@@ -321,10 +321,10 @@ The friend $k$ gets from $N(N(P))$ the sum of $N_{k - 1} = P_{k - 2} + P_k$ and 
 $$P_{k - 2} + P_{k - 1} + 2P_k + P_{k + 1} + P_{k + 2} .$$
 All five occur here, and $P_k$ once more. As the sum of all five is zero, $P_k$ is left.
 
-If the friends do not all stand in one point and $N$ multiplies their form by a number $t$, then $t^2 + t = 1$. This is the equation of the golden ratio again: the solutions are $t = \frac1\varphi$ and $t = -\varphi$.
+If the friends do not all stand in one point and $N$ multiplies their form by a number $t$, then $t^2 + t = 1$. With $x = -t$ this is $x^2 = x + 1$, the equation of the golden ratio. So $x = -\frac1\varphi$ or $x = \varphi$, that is, $t = \frac1\varphi$ or $t = -\varphi$.
 :::
 
-So $N$ can multiply a form only by $\frac1\varphi$ or by $-\varphi$. Are there enough forms of these two kinds?
+So if the friends do not all stand in the centre, $N$ can multiply their form only by $\frac1\varphi$ or by $-\varphi$. Are there enough forms of these two kinds?
 
 :::try split
 Show that every form $P$ with the centre $0$ is a sum $P = A + B$ of two forms with $N(A) = \frac1\varphi A$ and $N(B) = -\varphi B$.
@@ -356,17 +356,17 @@ What does the signal do to a regular pentagon, and what to a regular star? How d
 +++ A hint
 The middle of a side of the regular pentagon is seen from the centre at an angle of $36°$ to the corner. How far away is it?
 +++ Ours
-The middles of the sides of a regular pentagon form a regular pentagon again, turned by $36°$, and the distance from the centre is multiplied by $\cos 36° = \frac\varphi2 = 0.809\dots$ In the star two friends who follow each other are seen at an angle of $144°$ from the centre. The middle between them is seen at $72°$ from each of the two and has the distance $\cos 72° = \frac1{2\varphi} = 0.309\dots$ So the middles form a regular star again, turned by $72°$. 
+The middles of the sides of a regular pentagon form a regular pentagon again, turned by $36°$, and the distance from the centre is multiplied by $\cos 36° = \frac\varphi2 = 0.809\dots$ In the star two friends who follow each other are seen at an angle of $144°$ from the centre. The middle between them is seen at $72°$ from each of the two, and its distance from the centre is $\cos 72° = \frac1{2\varphi} = 0.309\dots$ times theirs. So the middles form a regular star again, turned by $72°$. 
 
 For the slanted forms, first take the middles and then slant, since a linear map carries middles to middles. One must not turn the slanted form itself. But a turn by $36°$ is three corners further and then half a turn, since $3\cdot72 - 180 = 36$. And in the star a turn by $72°$ is three friends further, since $3\cdot144 - 360 = 72$. So for the slanted forms the signal gives
 $$A_k \mapsto -\cos 36°\cdot A_{k + 3} , \qquad B_k \mapsto \cos 72°\cdot B_{k + 3} .$$
 
-Both parts go to $0$, so all friends come as near to the centre as you like. But the star is faster. If $A$ is not $0$, then in each step the size of $B$, divided by the size of $A$, is multiplied by exactly
+Both parts go to $0$, so all friends come as near to the centre as you like. But the star is faster. Let the *size* of a form be the square root of the sum of the squares of its five distances from the centre. It does not depend on the numbers of the friends. If $A$ is not $0$, then in each step the size of $B$, divided by the size of $A$, is multiplied by exactly
 $$\frac{\cos 72°}{\cos 36°} = \frac1{2\varphi}\cdot\frac2\varphi = \frac1{\varphi^2} \approx 0.38197 .$$
 So if the pentagon $A$ was there at all, one sees only $A$ after a while in the enlarged picture. The star never vanishes quite, if it was there, but it becomes too small to be seen.
 :::
 
-At each signal the star shrinks more than the pentagon, by the factor $\frac1{\varphi^2}$. This is the number from the calculator! In its good names the step $1 + \frac1x$ comes near to the golden ratio exactly as fast as a tangle of five friends comes near to a slanted pentagon.
+At each signal the star shrinks more than the pentagon, by the factor $\frac1{\varphi^2}$. This is the number from the calculator! In its good names the step $1 + \frac1x$ makes the distance from the name of the golden ratio smaller by exactly the same factor as a signal makes the star, compared with the pentagon (if the pentagon is there at all).
 
 Here is the same field once more, with the two parts drawn in the enlarged picture. The line under it says how large the star is, compared with the pentagon.
 
@@ -398,7 +398,7 @@ And then? Two signals carry the friend $k$ to $\frac{P_k + 2P_{k + 1} + P_{k + 2
 :::
 
 :::read R:dev.top.fixed.eigenvalues.beyond-a-million | What do the eigenvalues promise, and what do they not promise?
-A step with small eigenvalues that first goes beyond a million, and the ruler in which every step is a gain.
+A step whose eigenvalues at $0$ are small and which leads from $(0, 1)$ beyond a million all the same. And another ruler, in which its linear part makes every vector shorter, so that everything near enough comes in.
 :::
 
 :::found
@@ -415,7 +415,7 @@ The French computer scientist Jean-Michel Muller [presented this rule](https://w
 :::piece machine
 :::
 
-*On the left the computer keeps so many digits after each step. On the right it calculates with exact fractions, and shows eight places after the point.*
+*On the left the computer keeps so many digits after each step. On the right it calculates with exact fractions. Both are shown rounded to eight places after the point, so* $100.00000000$ *can still differ a little from* $100$*.*
 
 :::try wrong
 Take $8$ digits, then $16$, then $30$. Where does the calculation with digits end, and where does the exact one? Does it help to take more digits?
@@ -460,7 +460,7 @@ In our row the part with $100^n$ is missing altogether, $\alpha = 0$. Suppose th
 
 The computer rounds in every step, and each time $\alpha$ changes a little. So this explains why the row is so sensitive, but it does not prove where the computer ends. For our three cases the calculation itself shows it. With $8$, $16$ and $30$ digits the numbers $19$ and $20$, $31$ and $32$, $55$ and $56$ are exactly $100$, and after two numbers $100$ the rule gives $100$ for ever.
 
-Compared with the part with $6^n$ this part grows in each step by the factor $\frac{100}6 \approx 16.7$. One more digit in the machine makes the first $\alpha$ about ten times smaller. So we expect that it delays the end by less than one step on average, by about $\frac{\log 10}{\log(100/6)} \approx 0.8$. How it is in a single case depends on the rounding.
+Compared with the part with $6^n$ this part grows in each step by the factor $\frac{100}6 \approx 16.7$. One more digit in the machine makes the first $\alpha$ about ten times smaller. So we expect that the two rows part visibly less than one step later on average, by about $\frac{\log 10}{\log(100/6)} \approx 0.8$. How it is in a single case depends on the rounding. The two numbers that are exactly $100$ come later still, since the row has to come near to $100$ up to its last digit.
 :::
 
 What lies near the number $6$, then? If the last number and the one before are both $6$, everything stays. Let one be a little wrong. The error of the quotients has a part that comes from $5^n$ and one that comes from $100^n$. In each step the first is multiplied by nearly $\frac56$, and the second by nearly $\frac{100}6$, as long as the error is small. *One direction pulls, and the other one pushes.* Such a point is called a *saddle*, after the seat on a horse: a ball on it comes back from the front and the back, and falls off to the sides.
@@ -480,19 +480,19 @@ Suppose that $\alpha = 0$. The numbers $5$ and $6$ satisfy $t^2 = 11t - 30$. So 
 $$\text{new} = 11 - \frac{30}{\text{last}} .$$
 So $v = 11 - \frac{30}u$, and the same holds for each following pair. Conversely let $v = 11 - \frac{30}u$. With $w_0 = 1$, $w_1 = u$ and $w_2 = uv = 11u - 30$ there are $\beta$ and $\gamma$ with $\beta + \gamma = 1$ and $6\beta + 5\gamma = u$, and $\beta\,6^n + \gamma\,5^n$ has the right three first members. So $\alpha = 0$.
 
-If $\beta \ne 0$, that is $u \ne 5$, the quotients tend to $6$. (We leave out the beginnings for which some $w_n$ is $0$.) If $\alpha \ne 0$, they tend to $100$. Our beginning lies on the curve, since $11 - \frac{30}2 = -4$.
+On this curve $\alpha = 0$ and $\beta = u - 5$. So for $u \ne 5$ the quotients tend to $6$, and for $u = 5$ they are all $5$. Outside the curve $\alpha \ne 0$, and they tend to $100$. (We leave out the beginnings for which some $w_n$ is $0$.) Our beginning lies on the curve, since $11 - \frac{30}2 = -4$.
 :::
 
 A curve has room for infinitely many points, and yet nobody hits it by chance. A dart whose place in the plane has a probability density misses it with probability $1$, because the curve has the area $0$. And if one stands on it, one rounded digit is in general enough to leave it. It is a path along a mountain ridge.
 
 :::law Who comes in to a saddle
-Let $F$ be continuously differentiable near $p$, and let $F(p) = p$. If no eigenvalue at $p$ has the absolute value $0$ or $1$, then one can measure lengths so that for every small enough ball round $p$ the following holds. The points whose whole way stays in the ball form [a piece of a space with continuous first derivatives](A:top.hyperbolic-dynamics.stable) through $p$. It has as many dimensions as there are eigenvalues smaller than $1$ in absolute value, each counted as often as it occurs: with one it is a curve, with two a surface, with none only the point $p$, and if all are smaller than $1$, it is the whole ball. All its points tend to $p$. All other points of the ball leave the ball at some time. (They may come back later.)
+Let $F$ be a step in the space $\mathbb R^d$, for example in the plane, let $F$ be continuously differentiable near $p$, and let $F(p) = p$. If no eigenvalue at $p$ has the absolute value $0$ or $1$, then one can measure lengths so that for every small enough ball round $p$ the following holds. The points whose whole way stays in the ball form [a piece of a space with continuous first derivatives](A:top.hyperbolic-dynamics.stable) through $p$. It has as many dimensions as there are eigenvalues smaller than $1$ in absolute value, each counted as often as it occurs: with one it is a curve, with two a surface, with none only the point $p$, and if all are smaller than $1$, it is the whole ball. All its points tend to $p$. All other points of the ball leave the ball at some time. (They may come back later.)
 :::
 
 :::try cure
 Find a way to calculate the row $2, -4, \dots$ on the same computer such that it comes in to $6$ or very near to it. Why does it work now?
 +++ Ours
-Use the curve: calculate $\text{new} = 11 - \frac{30}{\text{last}}$. This step is of the kind that we know. The points that stay put are $5$ and $6$, and the derivative $\frac{30}{x^2}$ is $\frac{30}{36} = \frac56$ at $6$. So $6$ pulls. Near $6$ the slope is smaller than some $s < 1$. If each rounding makes an error of at most $\epsilon$, then an error $e$ becomes at most $s|e| + \epsilon$ in the next step, so in the end it is not much more than $\frac\epsilon{1 - s}$. This is a few times the error of one rounding. (With $8$ digits this row stops at $6.0000002$.) The direction that pushes does not occur in a step with only one number.
+Use the curve: calculate $\text{new} = 11 - \frac{30}{\text{last}}$. This step is of the kind that we know. The points that stay put are $5$ and $6$, and the derivative $\frac{30}{x^2}$ is $\frac{30}{36} = \frac56$ at $6$. So $6$ pulls. From $-4$ the next number is exactly $18.5$. For $x$ from $6$ to $18.5$ the new number lies between $6$ and $10$, and rounding keeps it in this range. There $\left(11 - \frac{30}x\right) - 6 = \frac5x\,(x - 6)$, and $\frac5x \le \frac56$. If each rounding makes an error of at most $\epsilon$, then the distance $e$ from $6$ becomes at most $\frac56e + \epsilon$. So $j$ steps after $18.5$ it is at most $\left(\frac56\right)^j \cdot 12.5 + 6\epsilon$, in the end hardly more than six times the error of one rounding. (With $8$ digits this row stops at $6.0000002$.) The direction that pushes does not occur in a step with only one number.
 :::
 
 Two calculations with the same exact result. In one of them each error of rounding fades away, while new small ones come, and in the other they take over the government. *It is not enough that a formula is true. One has to ask what happens near it.*
@@ -598,7 +598,7 @@ $(xyz)' = xyz\,\bigl((z - y) + (x - z) + (y - x)\bigr) = 0$. The product does no
 Let the constant lie between $0$ and $\frac1{27}$. On a straight way from the centre to the border the shares are $\frac13 + td_1$, $\frac13 + td_2$, $\frac13 + td_3$ with $d_1 + d_2 + d_3 = 0$. The logarithm of the product has the derivative $\sum\frac{d_i}{\frac13 + td_i}$ in $t$. This is $3(d_1 + d_2 + d_3) = 0$ at the centre, and its own derivative $-\sum\frac{d_i^2}{(\frac13 + td_i)^2}$ is negative. So on each of these ways the product falls all the time, from $\frac1{27}$ to $0$, and takes the value exactly once, with a slope that is not $0$. So the points with this value form one smooth closed curve of finite length round the centre. One comes neither to the balance nor to the border. Nothing rests on the curve, since only the centre rests inside the triangle. So the speed is never smaller than some positive number, and one cannot turn back without resting. So one runs round the curve in a finite time and comes back, again and again.
 :::
 
-Neither in nor out! For a motion $x' = f(x)$, where $f$ has continuous derivatives, the *real parts* of the eigenvalues of the derivative of $f$ take the place of the absolute values, and $0$ takes the place of $1$. For the linear part this is clear, since $e^{\lambda t}$ has the absolute value $e^{t\,\text{Re}\,\lambda}$. That it [holds for the true motion near the point](A:ana.ode.linearise) if all real parts are negative, needs a proof. Here the linear part carries $(d_1, d_2, d_3)$ to $\frac13(d_3 - d_2,\ d_1 - d_3,\ d_2 - d_1)$. For $d_1 + d_2 + d_3 = 0$, twice this is $-\frac13$ times the beginning. So the eigenvalues at the balance are $\pm\frac i{\sqrt3}$, and both real parts are $0$. The linear part says nothing, and it has a good reason: it cannot know whether the product stays the same or falls by a hair's breadth in each round. The height knows.
+Neither in nor out! For a motion $x' = f(x)$, where $f$ has continuous derivatives, the *real parts* of the eigenvalues of the derivative of $f$ take the place of the absolute values, and $0$ takes the place of $1$. For if one looks at the linear part once in each unit of time, one sees a step with the eigenvalues $e^\lambda$, and their absolute values are $e^{\text{Re}\,\lambda}$. For the true motion near the point this needs a proof. If all real parts are negative, [everything near comes in](A:ana.ode.linearise). If one is positive, [the point is not stable](A:top.fixed.equilibrium): some points as near as you like get at least a certain distance away. Here the linear part carries $(d_1, d_2, d_3)$ to $\frac13(d_3 - d_2,\ d_1 - d_3,\ d_2 - d_1)$. For $d_1 + d_2 + d_3 = 0$, twice this is $-\frac13$ times the beginning. So the eigenvalues at the balance are $\pm\frac i{\sqrt3}$, and both real parts are $0$. The linear part says nothing, and it has a good reason: it cannot know whether the product stays the same or falls by a hair's breadth in each round. The height knows.
 
 :::law A height that cannot rise
 In the space $\mathbb R^d$, for example in the plane, let $p$ be a point that stays put under a continuous step or a flow, and let $V$ be a continuous function near $p$ that is $0$ at $p$ and positive at all other points near $p$. If $V$ never becomes larger along the motion, then [everything that starts near enough to $p$ stays near $p$](A:top.fixed.watching). If moreover $V$ becomes smaller at each step, except at $p$, then everything near enough to $p$ tends to $p$. (For a flow $x' = f(x)$ let $f$ and $V$ have continuous derivatives. The second part then asks that its [derivative along the motion](A:ana.plane-flows.lyapunov) is negative except at $p$.)
@@ -629,7 +629,7 @@ $\frac x2 + Kx^2 = x$ gives $x = 0$ or $x = \frac1{2K}$. For $0 < x < \frac1{2K}
 So $0$ pulls every positive start below $\frac1{2K}$. For $K = 1$ this is one half, and for $K = 1000$ it is one two-thousandth. The multiplier is $\frac12$ in all cases.
 :::
 
-The number at the point does not know its reach. And here, among the positive starts, the border of the reach is itself a point that stays put, one that pushes, with the multiplier $\frac32$. The number does not know either whether one who has been pushed away will come back: in the step $2 - \frac1x$ those who started below $1$ went away, all round the circle, and came in from the other side.
+The number at the point does not know its reach. And here, among the positive starts, the border of the reach is itself a point that stays put, one that pushes, with the multiplier $\frac32$. The number does not know either whether one who has been pushed away will come back: in the step $2 - \frac1x$ those who start a little below $1$ first go away from it, all round the circle, and in the end come in from the other side.
 
 And good names? Near a point whose multiplier is not $0$ and lies inside or outside of the circle of radius $1$ they exist, for every function that is differentiable in the complex sense. *On* the circle a question arises that has occupied mathematics for more than a century.
 
@@ -645,7 +645,7 @@ Without the square it would be a turn round $0$, by an angle $\alpha$ that we me
 :::try petals
 Take $\alpha = \frac13$, then $\alpha = 0.618\dots$ What do you see?
 +++ Ours
-With a third of a turn one leaps between three arms. Some starts come in to $0$ along the arms, very slowly, and others go out between them. Near $0$ each step still turns by about a third, but the places do not lie on closed curves round $0$.
+With a third of a turn one leaps between three arms. From the distance $0.20$ the arms seem to lead towards $0$, very slowly: after $300$ steps one is about $0.0975$ away, and after $2000$ steps still about $0.048$. From $0.41$ one is more than $2$ away after $17$ steps. (What happens in the end the picture does not prove.) Near $0$ each step still turns by about a third, but the places do not lie on closed curves round $0$.
 
 With the golden number the places of a walk lie on a closed curve around $0$, for each start that is not too far out. Close to $0$ it is nearly a circle, and farther out it becomes more and more ragged. It looks as if one had bent the circles of a turn.
 :::
@@ -676,7 +676,7 @@ Since $\varphi - \frac1\varphi = 1$, the product is $p^2 - pq - q^2$, a whole nu
 Suppose $|p - q\varphi| < 1$. Then $0 < p < q\varphi + 1$, and so $0 < p + \frac q\varphi < q\left(\varphi + \frac1\varphi\right) + 1 = q\sqrt5 + 1 < 4q$. Hence $|p - q\varphi| \ge \frac1{4q}$.
 :::
 
-The golden number, to which the calculator came in and by which the tangle of friends was untied, is the same one that guards the turning here. If $\alpha$ is irrational and the step is a turn in better names near $0$, then there is a largest region round $0$ without holes in which this is so. It is called a *Siegel disc*.
+The golden number, to which the calculator came in and by which the tangle of friends was untied, is the same one that guards the turning here. Here the good names and the way back $H$ are to be differentiable in the complex sense. If $\alpha$ is irrational and there are such names, one can choose them with $H'(0) = 1$. Then $H$ is determined, since the comparison of the powers of $z$ gives one coefficient after the other. Take the largest open disc round $0$ in which $H$ exists and is one-to-one. The places $H(z)$ for the $z$ in this disc form a region round $0$ in which the step is a turn. It is called a *Siegel disc*.
 
 Is Siegel's condition the exact border? No. Alexander Brjuno and Helmut Rüssmann found a weaker one in the 1960s, which is enough too. In the early 1990s Jean-Christophe Yoccoz proved that for the steps $\lambda z + z^2$ one cannot do with less: if the angle does not satisfy Brjuno's condition, there is no disc. Adrien Douady had conjectured in the 1980s that this is so for all polynomials of degree at least $2$. In October 2026 [Dzmitry Dudko, Yusheng Luo and Runze Zhang](https://arxiv.org/abs/2610.37468) announced a proof, together with work by [Xavier Buff, Arnaud Chéritat and Pascale Roesch](https://arxiv.org/abs/2606.24833).
 
@@ -734,15 +734,15 @@ The part of the error that pushes when one goes forwards pulls when one goes bac
 :::try means
 From two positive numbers $x \ge y$ make two new ones, their mean $\frac{x + y}2$ and the root $\sqrt{xy}$, and go on with them. Which pairs stay put? What happens near such a pair, and how fast?
 +++ A hint
-There is a whole line of pairs that stay put. So none of them can pull everything near it. What does the difference of the two numbers do?
+There is a whole ray of pairs that stay put. So none of them can pull everything near it. What does the difference of the two numbers do?
 +++ Ours
 All pairs $(m, m)$ with $m > 0$ stay put, and no others: $\frac{x + y}2 = x$ already gives $x = y$. So near each such pair there are others that do not move at all.
 
 The new difference is
 $$\frac{x + y}2 - \sqrt{xy} = \frac{(\sqrt x - \sqrt y)^2}2 = \frac{(x - y)^2}{2\,(\sqrt x + \sqrt y)^2} .$$
-The denominator is at least $8y$, since $x \ge y$. And $y$ only grows, because $\sqrt{xy} \ge y$. So the difference $d$ becomes at most $\frac{d^2}{8y_0}$ with the first $y_0$, and also at most $\frac d2$, since $\frac{x + y}2 - \sqrt{xy} \le \frac{x + y}2 - y$. It is nearly squared in each step, and the number of right digits is about doubled. As $x$ falls and $y$ grows, both tend to one number between them, the *arithmetic-geometric mean*.
+The denominator is at least $8y$, since $x \ge y$. And $y$ only grows, because $\sqrt{xy} \ge y$. So the difference $d$ becomes at most $\frac{d^2}{8y_0}$ with the first $y_0$, and also at most $\frac d2$, since $\frac{x + y}2 - \sqrt{xy} \le \frac{x + y}2 - y$. As $x$ falls and $y$ grows, both tend to one number $m$ between them, the *arithmetic-geometric mean*. So in the end the new difference is nearly $\frac{d^2}{8m}$, and the number of right digits is about doubled in each step.
 
-So along the line of the pairs that stay put the factor is $1$, and across it is $0$. One comes in to the line very fast. To *which* of its points one comes, the factors do not say.
+So along the ray of the pairs that stay put the factor is $1$, and across it is $0$. One comes in to the ray very fast. To *which* of its points one comes, the factors do not say.
 :::
 
 ## What nobody knows
@@ -758,7 +758,7 @@ A last time. **What happens near a point that stays put?**
 :::ours
 Look at the error, not at the place. Near a point that stays put, a step that has a derivative treats a small error nearly like a linear map does. So one splits the error, where this is possible, into parts that only shrink or grow and turn, and each part has its factor, which no change of names with a derivative that can be undone can alter.
 
-If all factors are smaller than $1$ in absolute value, everything near comes in, and in the end it shows the face of the slowest part, if this was there at all: the tangle of friends becomes a slanted pentagon. If all are larger, everything near except the point itself has to leave. If the step has continuous derivatives, some factors are smaller and some larger, and none is $0$ or on the border, then those whose whole way stays near form a curve or a surface, or something like it in more dimensions, and they come in. A computer that rounds can easily lose them, unless one keeps to a step in which the part that grows does not occur, or calculates backwards.
+If all factors are smaller than $1$ in absolute value, everything near comes in. If the step is linear and splits exactly into its parts, as the walk of the friends does, one sees in the end the face of the slowest part, if it was there at all: the tangle becomes a slanted pentagon. If all are larger, everything near except the point itself has to leave. If the step has continuous derivatives, some factors are smaller and some larger, and none is $0$ or on the border, then those whose whole way stays near form a curve or a surface, or something like it in more dimensions, and they come in. A computer that rounds can easily lose them, unless one finds a step in which the part that grows does not occur, as in Muller's row. Calculating backwards helps where the error that matters becomes smaller in this direction, as with the integrals.
 
 If the largest factor has exactly the absolute value $1$, the linear part is silent. Then one needs something else: names in which the step becomes a shift or a turn, a height that never rises, or the kind of number that the angle is.
 

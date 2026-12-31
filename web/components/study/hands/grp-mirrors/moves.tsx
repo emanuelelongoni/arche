@@ -42,8 +42,8 @@ export default function Moves() {
         <button type="button" disabled={road.length < 2} onClick={() => set(road.slice(0, -1))}>Take the last move back</button>
         <button type="button" disabled={road.length < 2} onClick={() => set([from])}>Begin again</button>
       </div>
-      <div className="duo__say" aria-live="polite" style={{ "--say": "4em" } as React.CSSProperties}>
-        <p>{road.length - 1} {road.length === 2 ? "move" : "moves"} so far. {n === 3 ? <>Here 1 and 2 have order 3, 2 and 3 have order <b>4</b>, and 1 and 3 have order 2.</> : <>1 and 2 have order 3, 2 and 3 have order 3, and 1 and 3 have order 2.</>}</p>
+      <div className="duo__say" aria-live="polite" style={{ "--say": "5.5em" } as React.CSSProperties}>
+        <p>{road.length - 1} {road.length === 2 ? "move" : "moves"} so far. {n === 3 ? <>Here the product of 1 and 2 has order 3, that of 2 and 3 has order <b>4</b>, and that of 1 and 3 has order 2.</> : <>The product of 1 and 2 has order 3, that of 2 and 3 has order 3, and that of 1 and 3 has order 2.</>}</p>
         {there ? (
           to ? <p>You have turned the first list into the second.</p> : <p>{word.length} letters are left. No word with this value is shorter.</p>
         ) : to ? null : <p>This word is not yet shortest. If no pair goes away, make a move that keeps the number of letters.</p>}

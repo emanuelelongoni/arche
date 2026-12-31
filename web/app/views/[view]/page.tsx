@@ -19,11 +19,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ViewPage({ params }: Props) {
   const view = (await params).view as ViewName;
   return (
-    <main className="view" data-view={view}>
-      <Header>
-        <ViewBar here={`/views/${view}`} />
-      </Header>
-      {view === "is-proved-by" ? <Cloth /> : <View key={view} view={view} />}
-    </main>
+    <>
+      <Header />
+      <main className="view" data-view={view}>
+        <div className="page-tools">
+          <ViewBar here={`/views/${view}`} />
+        </div>
+        {view === "is-proved-by" ? <Cloth /> : <View key={view} view={view} />}
+      </main>
+    </>
   );
 }

@@ -14,8 +14,7 @@ export const dynamic = "force-static";
 export const generateStaticParams = () => [];
 
 /**
- * The front page: what was chosen for this day, and under it, for a visitor what this place is, and for a reader their own day.
- * It stands at "/": proxy.ts chooses the date, and lets nobody ask for one here.
+ * The signed-out home. The proxy chooses the date for guests and serves /way for signed-in readers.
  */
 export default async function Home({ params }: Props) {
   const { date } = await params;

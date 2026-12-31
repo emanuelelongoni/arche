@@ -108,8 +108,8 @@ export class CrownEngine {
   private wood: { c: Cubic; w0: number; w1: number; stem: boolean }[] = [];
   private twig: Cubic[] = [];
   private leaves: Leaf[][] = [];
-  private hue: Rgb[];
-  private pale: Rgb[];
+  private hue!: Rgb[];
+  private pale!: Rgb[];
   private seeds: number[];
   private needy: Set<number>;
   private raf = 0;
@@ -134,23 +134,11 @@ export class CrownEngine {
   private leaf = leafPath();
   private shade = shadePath();
   private veins = new Path2D(VEINS);
-  private c: Record<"air" | "white" | "ink" | "ink3" | "ink4" | "ink5" | "moss" | "sage" | "canopy" | "deep" | "tint" | "sun", Rgb>;
+  private c!: Record<"air" | "white" | "ink" | "ink3" | "ink4" | "ink5" | "moss" | "sage" | "canopy" | "deep" | "tint" | "sun", Rgb>;
 
-  constructor(
-    private canvas: HTMLCanvasElement,
-    readonly data: CrownIn,
-    private still: boolean,
-    private on: Hooks,
-    tall: boolean,
-    grow: boolean,
-  ) {
-    this.ctx = canvas.getContext("2d")!;
-    this.n = data.inquiries.length;
-    this.ties = tiesOf(data);
-    this.tall = tall;
-    this.first = this.crown = tall ? data.tall : data.home;
-    const style = getComputedStyle(canvas);
-    this.family = style.fontFamily;
+  /** Takes the colours of the page, again when its light has changed. */
+  dress() {
+    const style = getComputedStyle(this.canvas);
     const get = (name: string): Rgb => {
       const hex = style.getPropertyValue(name).trim().slice(1);
       const v = parseInt(hex.length === 3 ? [...hex].map((d) => d + d).join("") : hex, 16);
@@ -164,6 +152,24 @@ export class CrownEngine {
       return side < 0.5 ? mix(olive, this.c.canopy, side * 2) : mix(this.c.canopy, teal, side * 2 - 1);
     });
     this.pale = this.hue.map((h) => mix(h, this.c.tint, 0.62));
+    this.kept = this.growing = null;
+    this.settled && this.wake();
+  }
+  constructor(
+    private canvas: HTMLCanvasElement,
+    readonly data: CrownIn,
+    private still: boolean,
+    private on: Hooks,
+    tall: boolean,
+    grow: boolean,
+  ) {
+    this.ctx = canvas.getContext("2d")!;
+    this.n = data.inquiries.length;
+    this.ties = tiesOf(data);
+    this.tall = tall;
+    this.first = this.crown = tall ? data.tall : data.home;
+    this.family = getComputedStyle(canvas).fontFamily;
+    this.dress();
     this.seeds = data.inquiries.map((q) => chance(q.id)());
     const sizes = data.inquiries.map((q) => 1.1 + q.size * 0.55);
     const total = sizes.reduce((s, a) => s + a, 0);

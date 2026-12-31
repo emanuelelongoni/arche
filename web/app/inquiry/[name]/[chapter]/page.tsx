@@ -99,7 +99,7 @@ export default async function ChapterPage({ params }: Props) {
   const home = `/inquiry/${name}`;
   const next = q.chapters[n];
   return (
-    <div className="inq" style={{ "--you": q.colour } as CSSProperties}>
+    <div className="inq light-day" style={{ "--you": q.colour } as CSSProperties}>
       <Header immersive />
       <main className="inq__page" key={n}>
         <header className="inq__head">

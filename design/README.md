@@ -7,6 +7,7 @@ A starting point for Archē's visual language, imported from the Algebra B study
 | Path | What it is |
 |---|---|
 | `tokens.css` | Custom properties: surfaces (`--air*`), ink, greens, subject keys (`--k-*`), rules, mastery and outcome colours, glass, type scale, geometry, spacing, motion. |
+| `lights.css` | The four lights of the day: other values for the same tokens in the morning, in the evening and at night. How they are used is in [web/DESIGN.md](../web/DESIGN.md#four-lights). |
 | `base.css` | Document defaults, type utilities (`.t-eyebrow`, `.t-h1`…), `.pane`, `.btn`, `.pill`, `.chip-ok/-miss`, `.input`, `.contour-bg`, `.md-body` tables. Needs `tokens.css` first. |
 | `demo.html` | Static specimen of the above. Open it in a browser. |
 | `brand/` | The mark in its versions, the name with it (`wordmark.svg`), and `make.mjs`, which draws the mark. Drawn for Archē on 25 December 2026. What they mean is in [web/DESIGN.md](../web/DESIGN.md#the-mark). |

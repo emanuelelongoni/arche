@@ -35,6 +35,10 @@ Is there really a continuous temperature for which no choice is possible? On the
 At opposite places this temperature has opposite values, so it is equal at both exactly if it is $0$. At the poles it is not. So on the circle with the angle $t$, from $0$ to $\pi$, each pair has one end on the half circle with the longitude $t$. There $x = \sqrt{1 - z^2} \cos t$, and the height $z$ of this end satisfies
 $$4z^3 - z = \sqrt{1 - z^2} \, \cos t.$$
 For $|z| \le \frac12$ the left side is between $-\frac12$ and $\frac12$, and $\sqrt{1 - z^2}$ is at least $\frac{\sqrt3}2$. So for $t = 0$ we need $z > \frac12$, and for $t = \pi$ we need $z < -\frac12$. A height that changes continuously would be $\frac14$ at some time and $-\frac14$ at a later one. But for $z = \frac14$ the left side is negative, so $t > \frac\pi2$, and for $z = -\frac14$ it is positive, so $t < \frac\pi2$. This is a contradiction.
+
+Near each single $t$ there is a choice, and one can also see how pairs vanish. Divide by the root. The function
+$$h(z) = \frac{4z^3 - z}{\sqrt{1 - z^2}} \quad \text{has the derivative} \quad \frac{12 z^2 - 8 z^4 - 1}{(1 - z^2)^{3/2}},$$
+and we need $h(z) = \cos t$. From $z = \frac12$ to $z = 1$ the function $h$ grows from $0$ without bound, and its derivative is positive also at $\frac12$. So for $\cos t \ge 0$ there is one solution $z \ge \frac12$, and it moves continuously. For $\cos t \le 0$ take the opposite height, since $h(-z) = -h(z)$. And at $z = \frac12 \sqrt{3 - \sqrt7}$, about $0.30$, the function $h$ has a local minimum, about $-0.20$. When $\cos t$ falls below this value, two solutions meet there and vanish.
 :::
 
 [^jump]: ![pairs]
@@ -65,7 +69,7 @@ Let $f$ be a continuous map from the surface of a ball to the plane. There is a 
 So at every moment there are two opposite places on the earth with the same temperature and the same pressure. That they change continuously does not tell us where. This depends on the two quantities. (Opposite points of a sphere are also called *antipodal*. The theorem is named after Karol Borsuk and Stanisław Ulam.)
 
 :::recall guess
-There is such a place at every moment, if both quantities depend continuously on the place. One circle is enough for one quantity. For two quantities one needs the whole sphere, because the hemisphere is what makes the turns on the equator impossible.
+There is such a place at every moment, if both quantities depend continuously on the place. One circle is enough for one quantity. For two quantities the proof needs a hemisphere, and no part of the globe that leaves out a place $p$ is sure to contain both places. Take as the two quantities the coordinates of the foot of the perpendicular from $x$ to the plane through the centre at right angles to $p$. They agree at two opposite places only if these are $p$ and $-p$.
 :::
 
 ## No map without a mistake
@@ -99,7 +103,7 @@ Suppose that the wind is never $0$. Make all arrows of length $1$. We draw [two 
 [^two]: ![wind]
   The wind at eight places of the equator, blowing north everywhere. On the left the northern picture, where north is inwards. On the right the southern picture, seen from the north through the earth. There north is outwards.
 
-*The pictures are continuous, also at the pole $p$.* For $x \ne p$ in the closed hemisphere, the shortest rotation has the axis $x \times p$ and the angle between $x$ and $p$, and both depend continuously on $x$. Near $p$ the axis can be anything, but the angle tends to $0$, so the rotation tends to the one that moves nothing.
+*The pictures are continuous, also at the pole $p$.* For $x \ne p$ in the closed hemisphere, the shortest rotation has the axis $x \times p$ and the angle between $x$ and $p$, and both depend continuously on $x$. When $x$ tends to $p$, the axis has no single limit, for each side from which $x$ comes gives another one. But the angle tends to $0$. So the rotation tends to the one that moves nothing, whatever the axis is.
 
 In each picture the arrows are never $0$ on the whole disc. So their direction [makes no turns](/read/dev.top.turns.zero-inside.five-rounds) along the rim. Both rims show the same places, the equator, and the same wind. How do the two pictures differ there?
 
@@ -146,7 +150,7 @@ For the four sets put a regular tetrahedron into the ball, with its centre at th
 :::
 
 :::write memory proof | From memory
-Let $f$ be a continuous map from the surface of a ball to the plane. Prove that $f(x) = f(-x)$ for some $x$. You may use that a map from the circle to itself that extends to a map from the disc to the circle makes no turns.
+Let $f$ be a continuous map from the surface of a ball to the plane. Prove that $f(x) = f(-x)$ for some $x$. You may use that a continuous map from the circle to itself makes no turns if it extends to a continuous map from the closed disc to the circle.
 +++ hint
 Suppose not, and look at the direction from $f(-x)$ to $f(x)$ along the equator.
 +++

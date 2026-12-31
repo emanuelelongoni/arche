@@ -72,7 +72,7 @@ export const pieces = {
       if (k) shape(g, z, at, "si-old");
       shape(g, k ? film[k] : z, at, "si-land");
       grips.forEach((h) => (h.draw(), (h.style.visibility = k ? "hidden" : "visible")));
-      say(says, X.sayPull(k ? film[k] : z, k ? (X.area(z) - X.area(film[k])) / X.TAU : 0));
+      say(says, X.sayPull(k ? film[k] : z, k ? (X.area(z) - X.area(film[k])) / X.TAU : 0, r.every((x) => x === r[0]) ? r[0] : 0));
     };
     box.append(says, time, buttons([["As at the beginning", () => ((r = [...START]), (film = null), (k = 0), (time.querySelector("input").value = 0), show())], ["A disc", () => ((r = r.map(() => 1.2)), (film = null), (k = 0), (time.querySelector("input").value = 0), show())]]));
     show();

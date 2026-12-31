@@ -30,8 +30,7 @@ piles:
     - All roots are real here.
     - Only square roots occur, and $-1$ is rational.
     answer: 1
-    explanation: The image of $\sqrt{2+\sqrt3}$ is $\sqrt{2-\sqrt3}$. But $\sqrt{2+\sqrt3}\cdot\sqrt{2-\sqrt3}=\sqrt{4-3}=1$.
-      So it is already there.
+    explanation: Let $u=\sqrt{2+\sqrt3}$. Its possible images are $\pm u$ and $\pm\sqrt{2-\sqrt3}$. But $u\cdot\sqrt{2-\sqrt3}=\sqrt{4-3}=1$. So they are $\pm u$ and $\pm\frac1u$, and all of them are already there.
     lean:
       scope: To be written.
       status: open
@@ -54,8 +53,8 @@ piles:
     - $\sigma(a)$ lies in $K_1(a)$.
     notes:
     - ''
-    - This holds only if $\sigma$ fixes $K_1$.
-    - For $\sqrt{1+\sqrt2}$ it does not.
+    - This holds exactly if $\sigma$ fixes $a^n$, and it need not.
+    - Not always. Take $K_1=\mathbb Q(\sqrt2)$, $a=\sqrt{1+\sqrt2}$ and a $\sigma$ with $\sigma(\sqrt2)=-\sqrt2$. Then $\sigma(a)$ is not real.
     answer: 0
     explanation: $\sigma(a)^n=\sigma(a^n)$, and this lies in $\sigma(K_1)$. All images of the generators of $K_1$ have been
       adjoined before.
@@ -123,7 +122,7 @@ piles:
     - 0
     - 1
     - 2
-    explanation: Commutative groups have one layer. A group whose order is a power of a prime has a chain. The $24$ permutations
+    explanation: Commutative groups have one layer. In a group with $32=2^5$ elements the size of each conjugacy class divides $32$. So each class with more than one element has an even size, and the number of the elements that commute with all others is even too. As $e$ is one of them, there is another one, $z$. A power of $z$ has order $2$. Divide by the subgroup that it generates. The quotient has $16$ elements, and one goes on in the same way. This gives a chain with quotients of order $2$. The $24$ permutations
       of four things have the chain $24,12,4,1$. The $60$ even permutations of five things have none.
     lean:
       scope: To be written.
@@ -139,7 +138,7 @@ piles:
       load: 2
       belief: The first step has degree $n$ for an $n$th root of $1$.
     form: numbers
-    question: 'The field of all roots of $x^7-2$ is reached from $\mathbb Q$ in two steps: first a seventh root of $1$, then
+    question: 'The field of all roots of $x^7-2$ is reached from $\mathbb Q$ in two steps: first a seventh root of $1$ other than $1$, then
       $\sqrt[7]2$. Give the degrees of the first step, of the second, and of the whole field.'
     rows:
     - first step
@@ -149,8 +148,7 @@ piles:
     - 6
     - 7
     - 42
-    explanation: The six roots of $1$ of order $7$ are the roots of one irreducible equation of degree $6$. $\sqrt[7]2$ has
-      degree $7$ over $\mathbb Q$, and $6$ and $7$ are coprime, so it keeps this degree.
+    explanation: The six roots of $1$ of order $7$ are the roots of $1+x+\dots+x^6$, which is irreducible, as Eisenstein's criterion shows after one has put $x+1$ for $x$, with the prime $7$. $\sqrt[7]2$ has degree $7$ over $\mathbb Q$, by the same criterion for $x^7-2$ and the prime $2$. The degrees $6$ and $7$ are coprime, so it keeps this degree.
     lean:
       scope: To be written.
       status: open

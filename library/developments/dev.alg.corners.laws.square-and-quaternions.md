@@ -52,14 +52,14 @@ $T$ is isomorphic to the part $\{1, i, -1, -i\}$ of $Q$. So all laws of $Q$ hold
 
 The way back is the same trick. In $D$ let $\rho$ be a quarter turn and $\sigma$ a reflection. A reflection has the square $1$. Give $D$ an element $t$ that commutes with everything and satisfies $t^2 = \rho^2$. Then $(\sigma t)^2 = \rho^2$ and $(\sigma t)\rho(\sigma t)^{-1} = \rho^{-1}$, and $\sigma t$ and $\rho$ generate a copy of $Q$. So the laws of $D$ hold in $Q$.
 
-*A law speaks about all values. It cannot say how many of them solve an equation.*
+*Even all laws of a group together need not tell how many solutions an equation has.* Here $x^2 = e$ has six solutions in $D$ and two in $Q$.
 
 And which laws are these? Beside the laws of groups two are enough: $x^4 = e$ and $x^2 y = y x^2$. Both hold in $D$ and in $Q$, since every square there is $e$ or the one element of order $2$ that commutes with everything.
 
 :::pause
 Let squares commute with everything, and let $x^4 = e$ always hold. Write $[x, y] = x y x^{-1} y^{-1}$. Check that $[x, y] = x^2 (x^{-1} y)^2 y^{-2}$. Show that $[x, y]$ commutes with everything and that $[x, y]^2 = e$. To what form can one bring every term in $x$ and $y$?
 +++
-$[x, y]$ is a product of squares, so it commutes with everything. We have $x y x^{-1} = [x, y]\, y$. Square both sides: $x y^2 x^{-1} = [x, y]^2 y^2$. But $y^2$ commutes with $x$, so $[x, y]^2 = e$. Hence $yx = xy\,[x, y]$. So one can sort the letters, and every term becomes $x^a y^b [x, y]^c$ with $a, b$ from $0$ to $3$ and $c$ from $0$ to $1$.
+We have $x^2 (x^{-1} y)^2 y^{-2} = x^2 x^{-1} y x^{-1} y y^{-2} = x y x^{-1} y^{-1} = [x, y]$. So $[x, y]$ is a product of squares, and it commutes with everything. We have $x y x^{-1} = [x, y]\, y$. Square both sides: $x y^2 x^{-1} = [x, y]^2 y^2$. But $y^2$ commutes with $x$, so $[x, y]^2 = e$. Hence $yx = xy\,[x, y]$. So one can sort the letters, and every term becomes $x^a y^b [x, y]^c$ with $a, b$ from $0$ to $3$ and $c$ from $0$ to $1$.
 :::
 
 A law $t = t'$ says the same as $t\,t'^{-1} = e$. So let $x^a y^b [x, y]^c = e$ be a law of $D$. With $y = e$ it says $x^a = e$, and a quarter turn gives $a = 0$. In the same way $b = 0$. For a quarter turn and a reflection $[x, y]$ is the half turn, so $c = 0$. In $Q$ the same test works with $i$ and $j$, where $[i, j] = -1$. With more letters there is one such factor for each pair of letters, and one puts $e$ for all letters but two.
@@ -84,16 +84,16 @@ So two finite groups that cannot be taken apart can have the same laws and be di
 
 ## With a vote they do
 
-For lattices it is otherwise. The reason is a term. Lattices have a [*majority term*][^majority] $m$, and groups have none.
+For lattices it is otherwise. The reason is a term. Lattices have a [*majority term*][^majority] $m$, and a group with more than one element has none.
 
 [^majority]: A term with $m(x, x, y) = m(x, y, x) = m(y, x, x) = x$. For lattices $(x \wedge y) \vee (y \wedge z) \vee (z \wedge x)$ does it. [When is it enough to check two at a time?](/read/dev.alg.corners.vote.middle-one)
 
 :::atom alg.corners.small-pieces | With a majority the laws know the small pieces
 Let $A$ be a finite algebra with a majority term.
 
-(a) Let $B$ be an irreducible algebra in which all laws of $A$ hold. Then $B$ is an image of a part of $A$. In particular $B$ has at most as many elements as $A$.
+(a) Let $B$ be an irreducible algebra with the same operations as $A$, in which all laws of $A$ hold. Then $B$ is an image of a part of $A$. In particular $B$ has at most as many elements as $A$.
 
-(b) If $A$ and $B$ are both finite and irreducible and obey the same laws, then they are isomorphic.
+(b) If $A$ and $B$ have the same operations, are both finite and irreducible and obey the same laws, then they are isomorphic.
 :::
 
 Part (a) was found by Bjarni Jónsson in $1967$. Compare it with what [Birkhoff's theorem](/read/dev.alg.closure.models-laws.two-lists) says of any algebra $B$ with the laws of $A$: it is an image of a part of a *product* of copies of $A$. Now $B$ is irreducible, and *the product has disappeared*.
@@ -106,7 +106,7 @@ $B$ satisfies the laws of $A$, so it has a majority term as well, the same one. 
 
 ## Which places decide?
 
-Why does the product disappear? Let first $B$ be finite. By Birkhoff $B$ is an image of a part $C$ of $A \times A \times \cdots \times A$, and since $A$ and $B$ are finite, [finitely many factors are enough][^finitely]. So the elements of $C$ are rows with entries in $A$. Some rows become equal in $B$. Write $\theta$ for this congruence on $C$.
+Why does the product disappear? Let first $B$ be finite. By Birkhoff $B$ is an image of a part $C$ of $A \times A \times \cdots \times A$, and since $A$ and $B$ are finite, [finitely many factors are enough][^finitely]. So the elements of $C$ are rows with entries in $A$. Two rows may become equal in $B$. Write $\theta$ for the congruence on $C$ that relates two rows exactly when this happens. It may relate each row only to itself.
 
 [^finitely]: Take one letter for each element of $B$, and one place for each way to give values in $A$ to these letters. There are finitely many ways. The rows are the values of the terms in the letters.
 
@@ -137,13 +137,13 @@ So of two sets that decide together one decides alone. Now cut. All places toget
 
 If the place $i$ decides, then a row becomes in $B$ what its entry at the place $i$ says. So $B$ is an image of the set of all entries that occur at the place $i$, and this is a part of $A$. $\blacksquare$
 
-*The places vote, and in an irreducible algebra one of them has the only voice.*
+*The places vote. If there are finitely many of them, there is one that decides alone. There can be more than one such place. If a second place always has the same entry as one that decides, it decides too.*
 
 ## If there are infinitely many places
 
 For an infinite $B$ there may be infinitely many places, and dividing need not come to an end. Then one does not look for one place, but for a system of large sets.
 
-Choose a family $U$ of sets of places with these properties: all of them decide; with two sets also their intersection belongs to $U$; with a set also each larger one does. Among all such families take one that cannot be enlarged. [Zorn's lemma gives it](/atom/alg.corners.small-pieces.proof).
+Choose a family $U$ of sets of places with these properties: all of them decide; with two sets also their intersection belongs to $U$; with a set also each larger one does. There is such a family, for example the one that contains only the set of all places. If any two of some families of this kind are comparable, that is one contains the other, their union is again such a family, because any two of its sets lie together in one of them. So [Zorn's lemma](/atom/alg.corners.small-pieces.proof) gives a family that cannot be enlarged. Take it.
 
 :::pause
 Let $J$ be any set of places. Then $J$ or its complement belongs to $U$. Why? Show first: if neither did, there would be sets $V$ and $W$ in $U$ such that neither $V \cap J$ nor $W \setminus J$ decides.
@@ -176,7 +176,9 @@ Yes, in both directions, and one need not find them. If all laws of the pentagon
 
 For the first direction there is a famous one, the *modular law*
 $$x \wedge \bigl( y \vee (x \wedge z) \bigr) = (x \wedge y) \vee (x \wedge z) .$$
-[It holds for the normal subgroups of every group](/atom/grp.cosets.normal-lattice-modular), and the diamond consists of the subgroups of $\{0, 1\} \times \{0, 1\}$. In the pentagon put $x = c$, $y = b$, $z = a$. Then the left side is $c$ and the right side is $a$. For the other direction somebody has to search. *The theorem says that the search will succeed.*
+[It holds for the normal subgroups of every group](/atom/grp.cosets.normal-lattice-modular), and the diamond consists of the subgroups of $\{0, 1\} \times \{0, 1\}$. In the pentagon put $x = c$, $y = b$, $z = a$. Then the left side is $c$ and the right side is $a$. For the other direction one can take
+$$x \vee \Bigl( y \wedge \bigl( x \vee (z \wedge (x \vee y)) \bigr) \Bigr) = x \vee (y \wedge z) .$$
+It holds in the pentagon, as one sees by trying all values. In the diamond let $x, y, z$ be the three middle elements. Then the left side is the largest element, and the right side is $x$. *The theorem says that both laws exist before anybody has written one down.*
 
 The smallest example is the lattice $\{0, 1\}$. An irreducible lattice with all its laws is an image of a part of it. So it has two elements. [Every lattice that satisfies the laws of $\{0, 1\}$ is therefore made of copies of $\{0, 1\}$](/read/dev.alg.structures.distributive.eight-cases).
 
@@ -208,10 +210,10 @@ Did it hold in both groups? Then it follows from the laws of groups together wit
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The symmetries of a square and the quaternions obey the same laws, because each can be built from the other by products, images and parts.
-- A law is a sentence about all values. It does not count solutions.
-- If a finite algebra has a majority term, every irreducible algebra with its laws is an image of one of its parts. The product is not needed.
+- A law is a sentence about all values. Even all laws together need not tell how many solutions an equation has.
+- If a finite algebra has a majority term, every irreducible algebra with the same operations and with its laws is an image of one of its parts. The product is not needed.
 - The reason: if two sets of places decide together, one of them decides alone.
-- So two finite irreducible algebras with a majority term and the same laws are isomorphic. For groups this fails.
+- So two finite irreducible algebras with the same operations, a majority term and the same laws are isomorphic. Without the majority term this can fail, as the two groups show.
 :::
 
 ## Problems

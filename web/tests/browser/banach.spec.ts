@@ -21,16 +21,16 @@ test("the button makes the cart arrive", async ({ page }) => {
   const plate = await plateOf(page, "duality.distance.cart-in-one-second");
   await expect(plate).toContainText("It does not arrive yet.");
   await plate.getByRole("button", { name: "Make it arrive" }).click();
-  await expect(plate).toContainText("It arrives, with at most");
-  await expect(plate).toContainText("gone 1.000 metres");
+  await expect(plate).toContainText("It arrives. The greatest force is about 5.21 newton.");
+  await expect(plate).toContainText("After one second it is 1.000 metres further on, and its velocity is 0.00");
 });
 
 test("a long window does not help with the second lamp", async ({ page }) => {
   const plate = await plateOf(page, "duality.banach-limit.never-settles");
   await plate.getByRole("button", { name: "Twice as long" }).click();
-  await expect(plate).toContainText("at least 0.0 and at most 100.0 per cent");
+  await expect(plate).toContainText("at least 0 and at most 16 of 16 seconds. This is 0.0 and 100.0 per cent.");
   await plate.getByRole("button", { name: "every other second" }).click();
-  await expect(plate).toContainText("at least 50.0 and at most 50.0 per cent");
+  await expect(plate).toContainText("This is 50.0 and 50.0 per cent.");
 });
 
 test("only the weights 0 leave no list", async ({ page }) => {
@@ -45,7 +45,7 @@ test("only the weights 0 leave no list", async ({ page }) => {
 test("the average of nine walls is nearer to grey than any wall", async ({ page }) => {
   const plate = await plateOf(page, "duality.mazur.fine-stripes");
   await press(page, plate.getByRole("slider", { name: "The day" }), "ArrowRight", 7);
-  await expect(plate).toContainText("has the distance 0.167");
+  await expect(plate).toContainText("has the distance 1 / (2√9), about 0.167");
 });
 
 test("two of 64 rows are left after five steps", async ({ page }) => {

@@ -62,7 +62,7 @@ Count. How many different embeddings of $M$ into $L$ do the elements of $G$ give
 $\sigma$ and $\tau$ agree on $M$ exactly if $\tau^{-1}\sigma\in H$, so if $\sigma H=\tau H$. So there are $[G:H]$ different restrictions. And there are at most $[M:K]$ embeddings of $M$ over $K$. By the correspondence these two numbers are equal. So *every* embedding of $M$ into $L$ over $K$ is a restriction.
 :::
 
-An automorphism of $M$ is also an embedding of $M$ into $L$. So it comes from some $\sigma\in G$, and this $\sigma$ lies in $N$. There are no private symmetries.
+An automorphism of $M$ *over $K$* is also an embedding of $M$ into $L$ over $K$. So it comes from some $\sigma\in G$, and this $\sigma$ lies in $N$. There are no private symmetries over $K$.
 
 :::atom fld.between.middle-symmetries | Symmetries times copies
 Let $L$ be a finite Galois extension of $K$ with the group $G$. Let $M=L^H$, and let $N$ be the normaliser of $H$ in $G$.
@@ -92,7 +92,7 @@ If $\tau^{-1}\sigma$ carries $M$ to itself, so if $\sigma N=\tau N$. So there ar
 
 ## Four equals four times one, two times two, one times four
 
-A field of degree $4$ can divide its degree into symmetries and copies in three ways, and all three occur.
+Let $M$ have the degree $4$ over $\mathbb{Q}$, and let $L$ be a finite Galois extension of $\mathbb{Q}$ that contains $M$. Then there are three ways to divide the $4$ into symmetries and copies, and all three occur.
 
 | Field | Symmetries | Copies |
 |---|---|---|
@@ -100,7 +100,9 @@ A field of degree $4$ can divide its degree into symmetries and copies in three 
 | $\mathbb{Q}(\sqrt[4]2)$ | $2$ | $2$ |
 | $\mathbb{Q}(a)$ with $a^4-2a-2=0$ | $1$ | $4$ |
 
-The first field contains with one fifth root of $1$ all the others. The second contains two of the four roots, $c$ and $-c$.
+Let $\zeta=e^{2\pi i/5}$. The first field contains with $\zeta$ all roots of $X^5-1$, since these are the powers of $\zeta$. So it is Galois. [It has the degree $4$.][^five] The second contains two of the four roots of $X^4-2$, namely $c$ and $-c$.
+
+[^five]: $\zeta$ is a root of $f=X^4+X^3+X^2+X+1$. Here $f(X+1)=\frac{(X+1)^5-1}X=X^4+5X^3+10X^2+10X+5$, and this is irreducible by Eisenstein's criterion with $5$. So $f$ is irreducible as well.
 
 :::pause
 Why has the third field no symmetry except the identity? You know that it contains no field of degree $2$ over $\mathbb{Q}$.
@@ -108,11 +110,11 @@ Why has the third field no symmetry except the identity? You know that it contai
 The number of the symmetries divides $4$. If it were $2$ or $4$, there would be a symmetry $\sigma\ne1$ with $\sigma^2=1$. By the theorem of Artin the field that it fixes lies two steps below $\mathbb{Q}(a)$, so it has the degree $2$ over $\mathbb{Q}$. There is no such field.
 :::
 
-So the four roots of $X^4-2X-2$ lead to four different fields. There is no way to say which one is "the" field.
+So the four roots of $X^4-2X-2$ lead to four different fields. As sets of complex numbers one can tell them apart. But all four are isomorphic over $\mathbb{Q}$, so no property that is stated with sums, products and rational numbers alone distinguishes one from another.
 
 ## When there is only one copy
 
-The extreme case is that $M$ has only one copy. Then every symmetry of $L$ carries $M$ to itself. In the group this says that $H$ is *normal* in $G$. Then $N=G$, and $M$ has $[G:H]=[M:K]$ automorphisms, as many as its degree. So $M$ is Galois over $K$. And conversely: if $M$ is Galois over $K$, it has $[M:K]$ automorphisms, so by (d) only one copy.
+The extreme case is that $M$ has only one copy over $K$. This says that every $\sigma\in G$ carries $M$ to itself. In the group it says that $H$ is *normal* in $G$. Then $N=G$, and $\operatorname{Aut}(M/K)$ has $[G:H]=[M:K]$ elements, as many as the degree. So $M$ is Galois over $K$. And conversely: if $M$ is Galois over $K$, then $\operatorname{Aut}(M/K)$ has $[M:K]$ elements, so by (d) $M$ has only one copy.
 
 :::atom fld.galois.normal-subgroups | Normal subgroups and Galois extensions
 Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$.
@@ -122,7 +124,7 @@ Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$.
 (b) $M$ is Galois over $K$ if and only if $H$ is normal in $G$. Then $\operatorname{Aut}(M/K)\cong G/H$.
 :::
 
-So the word "normal" that one knows from groups finds its meaning here: *a normal subgroup is the group of a field that no symmetry moves*. Historically it was this way round. Galois met the normal subgroups in equations.
+So the word "normal" that one knows from groups finds its meaning here: *a normal subgroup of $G$ is the group of a field that no $\sigma\in G$ moves*. Historically it was this way round. Galois met the normal subgroups in equations.
 
 :::pause no
 "If $M$ is Galois over $K$ and $L$ is Galois over $M$, then $L$ is Galois over $K$." Try $\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt[4]2)$, and think of the fact about groups that lies behind it. Is the sentence right?
@@ -157,10 +159,10 @@ For "onto", count the embeddings that come from $G$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- A symmetry carries a field in between to another one, and its group is conjugated.
-- A field in between has the symmetries $N/H$, and none that do not come from above.
-- The degree is the number of symmetries times the number of copies. The group shows both.
-- Only one copy means: normal subgroup, Galois extension.
+- Let $L$ be finite and Galois over $K$ with the group $G$. Each $\sigma\in G$, so each symmetry of $L$ that fixes $K$, carries a field in between with the group $H$ to a field in between with the group $\sigma H\sigma^{-1}$. This may be the same field.
+- A field in between has over $K$ the symmetries $N/H$, and each of them comes from above.
+- Its degree over $K$ is the number of its symmetries over $K$ times the number of its copies in $L$. The group shows both.
+- Only one copy over $K$ means: the subgroup is normal in $G$, and the field is Galois over $K$.
 - Galois over Galois need not be Galois, because normal in normal need not be normal.
 :::
 
@@ -175,7 +177,7 @@ Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$ 
 
 (b) Let $M$ have the degree $n$ over $K$. Show that the degree of this field over $K$ divides $n!$.
 
-(c) What is this field for $\mathbb{Q}(\sqrt[4]2)$, and what is its degree?
+(c) Let $K=\mathbb{Q}$, $M=\mathbb{Q}(\sqrt[4]2)$ and $L=\mathbb{Q}(\sqrt[4]2,i)$. What is this field, and what is its degree over $\mathbb{Q}$?
 +++ hint
 For (b), let $G$ act on the $n$ cosets of $H$.
 +++
@@ -183,7 +185,7 @@ For (b), let $G$ act on the $n$ cosets of $H$.
 
 (b) $G$ acts on the $n$ cosets of $H$ by multiplication. An element $\tau$ fixes the coset $\sigma H$ exactly if $\tau\in\sigma H\sigma^{-1}$. So the kernel of the action is $C$, and $G/C$ is isomorphic to a subgroup of $S_n$. The degree is $[G:C]$, and it divides $n!$.
 
-(c) The copies are $\mathbb{Q}(c)$ and $\mathbb{Q}(ic)$. Together they contain $i=\frac{ic}c$, so they generate $\mathbb{Q}(c,i)$, of degree $8$.
+(c) Let $c=\sqrt[4]2$. The copies are $\mathbb{Q}(c)$ and $\mathbb{Q}(ic)$. Together they contain $i=\frac{ic}c$, so they generate $\mathbb{Q}(c,i)$, of degree $8$.
 :::
 
 :::write no-symmetry proof | Fields without any symmetry

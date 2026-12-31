@@ -2,7 +2,8 @@
 - id: m1
   place: The opening
   claim: In l^2 the points sqrt(2) e_n have pairwise distance 2, and the closed balls of radius 1 around them lie in the open
-    ball of radius 2.5 around 0. In R^3 at most 15 balls of radius 1 without common inner points lie in a ball of radius 2.5.
+    ball of radius 2.5 around 0. In R^3 at most 15 balls of radius 1, any two of which have no common inner point, lie in
+    a ball of radius 2.5.
   lean:
     scope: To be written.
     status: open
@@ -27,15 +28,22 @@
     status: open
 - id: m5
   place: '"A largest value gives an eigenvector"'
-  claim: Let A be a real symmetric n x n matrix, n >= 1, and v a unit vector at which x.Ax is largest among unit vectors,
-    with the value lambda. Then Av = lambda v. For the map x -> (n/(n+1) x_n) on l^2 the function x.Ax has no largest value
-    on the unit vectors.
+  claim: Let A be a real symmetric n x n matrix, n >= 1, and v a vector of Euclidean length 1 at which x.Ax is largest among
+    all vectors of Euclidean length 1, with the value lambda. Then Av = lambda v. For the map x -> (n/(n+1) x_n) on l^2 the
+    function x.Ax has no largest value on the unit vectors.
   lean:
     scope: To be written.
     status: open
 - id: m6
   place: '"Compact or not?"'
   claim: The box in l^2 with the edges n^(-s), s > 0, is compact if and only if s > 1/2.
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: The pause after the three implications
+  claim: 'Let a = 1/sqrt(2) and U_j = {q rational in [0,1] : |q - a| > 1/j}, j >= 1. These open sets cover the rational numbers
+    in [0,1], and no finite union of them contains a ball of radius 2^(-n) whose centre is closer than 2^(-n-1) to a.'
   lean:
     scope: To be written.
     status: open

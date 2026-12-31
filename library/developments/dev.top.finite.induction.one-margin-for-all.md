@@ -13,7 +13,7 @@ Every number $x$ with $0 < x \le 1$ gets a set of its own: all numbers of $[0, 1
 
 How much room has a number in its own set? The number $\frac1{1000}$ has room for $\frac1{1000}$ to each side, and not more, for then $0$ would have to belong to the set. The number $\frac1{1000000}$ has room for $\frac1{1000000}$. So there seems to be no margin above zero that all numbers have.
 
-But choose any number you like, say $\frac1{1000}$, and take everything in $[0, 1]$ that is closer to it than $\frac1{20}$. It all lies in *one* of the given sets, namely [in the set of $0$][^rescue]. And so it is for every number of $[0, 1]$. The number $0$ with its small interval has rescued all small numbers.
+But choose any number you like, say $\frac1{1000}$, and take everything in $[0, 1]$ that is closer to it than $\frac1{20}$. It all lies in *one* of the given sets, namely [in the set of $0$][^rescue]. Something like this works for every number $y$ of $[0, 1]$. If $y \le \frac1{20}$, everything closer to $y$ than $\frac1{20}$ lies in the set of $0$. If $y \ge \frac1{20}$, it lies in the set of $1$, which contains everything but $0$. The number $0$ with its small interval has rescued all small numbers.
 
 [^rescue]: ![triangle]
   Each horizontal line is the set of one number. The short thick line at the bottom belongs to $0$. A stretch of length $\frac1{10}$ without its ends, wherever one puts it, lies above some line.
@@ -26,7 +26,7 @@ Somebody covers $[0, 1]$ by open sets of any kind. Is there always one margin th
 
 Let a space with a distance be covered by a family of open sets. We say that the point $x$ has the *margin* $r > 0$ if the ball $B(x, r)$ lies in some set of the family. Every point has some margin, because it lies in one of the sets, and this set is open. We look for one number that is a margin for all points.
 
-*First attempt.* Take the least of all the margins. But there are infinitely many points. Infinitely many positive numbers need not have a least one, and in the opening the own margins $x$ come as near to $0$ as one likes.
+*First attempt.* Choose one margin for each point, and take the least of the chosen numbers. In a space with finitely many points, but at least one, this works. (In the empty space every positive number is a margin for all points.) But infinitely many positive numbers need not have a least one. In the opening the margin $x$ that each $x > 0$ has in its own set comes as near to $0$ as one likes.
 
 *Second attempt.* The interval $[0, 1]$ is compact. This means:
 
@@ -44,7 +44,7 @@ Is $\frac1{10}$ a margin for the number $\frac1{20}$?
 No. Everything closer to $\frac1{20}$ than $\frac1{10}$ contains $0$, so only the set of $0$ could contain it. But it also contains $\frac{12}{100}$, and this number is not in the set of $0$.
 :::
 
-The point $\frac1{20}$ is covered, but it lies near the end of the set that covers it. *Being covered is not the same as having room.* From finitely many sets we get no margin at all, if we look only at finitely many points.
+The point $\frac1{20}$ is covered, but it lies near the end of the set that covers it. *Whoever is covered has some room, but not always as much as one wants.* A number that is a margin for a few points need not be a margin for the points in between.
 
 ## Half the room
 
@@ -59,7 +59,7 @@ So around every point there is an open set all of whose points have a common mar
 - The empty set is good, and every subset of a good set is good.
 - If $A$ and $B$ are good, so is $A \cup B$. Take the smaller of the two margins.
 
-Choose for each point a good open set around it. Since the space is compact, finitely many of these sets cover it. Unite them one after another, and at every step the smaller of two numbers remains. So the whole space is good.
+Suppose now that the space is compact. Choose for each point a good open set around it. Finitely many of these sets cover the space. Unite them one after another, and at every step the smaller of two numbers remains. So the whole space is good.
 
 :::atom top.compact.lebesgue-number | One margin for all
 Let a compact space with a distance be covered by a family of open sets. Then there is a number $\delta > 0$ such that for every point $x$ the ball $B(x, \delta)$ lies in some set of the family.
@@ -68,18 +68,20 @@ Let a compact space with a distance be covered by a family of open sets. Then th
 Such a number is called a *Lebesgue number* of the covering.
 
 :::recall guess
-For $[0, 1]$ there always is one. If your reason was that every point has some margin, it is not enough yet: this holds for the numbers strictly between $0$ and $1$ too, and there the open sets $\frac x2 < y < 2x$ have no common margin.
+For $[0, 1]$ there always is one. If your reason was that every point has some margin, it is not enough yet: this holds for the numbers strictly between $0$ and $1$ too, and there the open sets $\frac x2 < y < 2x$ have no common margin, because every margin of $y$ is less than $y$.
 :::
 
-In the tool you can see how much room each point has. The height of the curve above a point is its *best* margin, taken over all sets of the family.
+In the tool you can examine the points up to $0.4$ and, in a second view, those up to $0.04$. In the space without $0$ the marked point can be pulled down to $0.002$ in the first view and to $0.0002$ in the second. The height of the curve above a point is the least upper bound of all its margins, for all sets of the family. Where the curve leaves the window, the words below still tell this number.
 
 ::live top-compact/margins
 
 :::pause
 Take $0$ away from the space, and with it the set of $0$. Then the space $(0, 1]$ is no longer compact. Does the family of the opening still have a common margin?
 +++
-Yes, every number up to $1$ and beyond is one, for the set of the number $1$ is now the whole space. Without compactness a common margin is not forbidden. It is only no longer promised. With the thinner sets, for $x$ all numbers between $\frac x2$ and $2x$, there is none.
+Yes, every number up to $1$ and beyond is one, for the set of the number $1$ is now the whole space. Without compactness a common margin is not forbidden. It is only no longer promised. With the thinner sets, for $x$ all numbers between $\frac x2$ and $2x$, [there is none][^thin].
 :::
+
+[^thin]: Everything closer to $y$ than $y$ comes as near to $0$ as one likes, and the set of $x$ contains nothing below $\frac x2$. So every margin of $y$ is less than $y$. More exactly, let $y$ lie in the set of $x$. If $x > \frac12$, this set goes as far as $1$, and $y$ has the room $y - \frac x2$, which is less than $y - \frac14$. If $x \le \frac12$, it has the smaller of the two rooms $y - \frac x2$ to the left and $2x - y$ to the right. This is at most $\frac35 y$, as one sees from the second number for $x \le \frac45 y$ and from the first for $x > \frac45 y$. For $y \le \frac58$ the choice $x = \frac45 y$ gives exactly $\frac35 y$, and $y - \frac14$ is not more. So this is the best. For $y > \frac58$ a set with $x \le \frac12$ gives at most $1 - y$, which is less than $y - \frac14$, and the sets with $x > \frac12$ come as near to $y - \frac14$ as one likes. Now add $0$ and its set. For $y < \frac1{10}$ it gives the room $\frac1{10} - y$. The numbers $\frac35 y$ and $\frac1{10} - y$ are equal at $y = \frac1{16}$, and there the room is least, $\frac3{80}$. For $y > \frac58$ it is more than $\frac38$.
 
 ::drills margins
 
@@ -89,13 +91,13 @@ Look back at the proof. What did it use about margins? Only the three points in 
 
 > Suppose that the empty set is good, that subsets of good sets are good, and that the union of two good sets is good. If every point of a compact space lies in a good open set, then the whole space is good.
 
-"Good" may be anything that one can say about subsets. This is like a proof by induction. There one shows that a thing holds for $1$, and that it passes from $n$ to $n + 1$. Here one shows that it holds [near every point][^near], and that it passes to unions of two sets.
+"Good" may be anything that one can say about subsets. This is like a proof by induction. There one shows that a thing holds for $1$, and that it passes from $n$ to $n + 1$. Here one shows that it holds for the empty set and [near every point][^near], and that it passes to subsets and to unions of two sets.
 
 [^near]: Mind the word *open*. It is not enough that every point lies in some good set. The set $\lbrace x \rbrace$ contains $x$, and usually it is good for trivial reasons.
 
 A family of subsets that contains the empty set, all subsets of its members, and the union of any two members, is called [an *ideal* of subsets][^ideal].
 
-[^ideal]: The name comes from algebra. The subsets of a set form a ring, with the symmetric difference as sum and the intersection as product. The ideals of this ring are exactly these families.
+[^ideal]: The name comes from algebra. The subsets of a set form a ring, with the symmetric difference as sum and the intersection as product. To see this, replace each subset by the function that is $1$ on it and $0$ elsewhere, and calculate modulo $2$. Then sum and product are those of the values. Each subset is its own negative, since $1 + 1 = 0$. The ideals of this ring are exactly these families. For an ideal of the ring contains with $A$ every product $A \cap B$, so every subset of $A$. With $A$ and $B$ it contains $A \cup B$, which is the sum of $A$, $B$ and $A \cap B$. Conversely, if a family has the three properties, it contains with $A$ and $B$ their symmetric difference, a subset of $A \cup B$, and with $A$ every $A \cap C$.
 
 :::pause
 One often thinks of the members of an ideal as the small sets. Does one of the three rules say that they are small? And may the whole space be a member?
@@ -109,7 +111,7 @@ Does this induction hold in other spaces too? Suppose that a space has it, and l
 A space $X$ is compact if and only if the following holds. Every ideal of subsets of $X$ that contains an open set around each point contains $X$.
 :::
 
-So compact spaces are *exactly* those in which what is true near each point, and passes to unions of two sets, is true for the whole. No distance is needed for this.
+So compact spaces are *exactly* those in which this induction is allowed: what is true for the empty set and near each point, and passes to subsets and to unions of two sets, is true for the whole. No distance is needed for this.
 
 :::pause
 Let $f$ be a real function on a compact space, not necessarily continuous. Suppose that every point has an open set around it on which $f$ is bounded. Is $f$ bounded?
@@ -121,18 +123,18 @@ Yes. Call a set good if $f$ is bounded on it. The three rules hold: on a union o
 
 ## One $\delta$ for all points
 
-A function $f$ is continuous at $x$ if for each $\varepsilon > 0$ there is a $\delta > 0$ such that all points closer to $x$ than $\delta$ have values closer to $f(x)$ than $\varepsilon$. The number $\delta$ may depend on $x$. For $f(x) = \frac1x$ on the numbers $x > 0$ it has to: the nearer $x$ is to $0$, [the smaller $\delta$ must be][^steep].
+A function $f$ is continuous at $x$ if for each $\varepsilon > 0$ there is a $\delta > 0$ such that all points closer to $x$ than $\delta$ have values closer to $f(x)$ than $\varepsilon$. The number $\delta$ may depend on $x$. For $f(x) = \frac1x$ on the numbers $x > 0$ it has to. For a given $\varepsilon$ the numbers $\delta$ that serve at $x$ [are all less than $\varepsilon x^2$][^steep], so they come near to $0$ with $x$.
 
 [^steep]: ![steep]
-  Two pairs of points with the same distance. On the left the values lie far apart.
+  Two pairs of points with the same distance. On the left the values lie far apart. If $\delta$ serves at $x$, then it is at most the distance from $x$ to the point on the left where the value is $\frac1x + \varepsilon$. This point is $\frac{x}{1 + \varepsilon x}$, and the distance is $\frac{\varepsilon x^2}{1 + \varepsilon x}$.
 
-When can one take the same $\delta$ for all $x$? This is a question on margins. Let $\varepsilon$ be given. Cover the space by all open sets on which any two values of $f$ differ by less than $\varepsilon$. They do cover it: around $x$ take the points whose values are closer to $f(x)$ than $\frac\varepsilon2$. If the space is compact, there is a common margin $\delta$. If now $d(x, x') < \delta$, then $x$ and $x'$ lie in the same set of the covering, so their values differ by less than $\varepsilon$. That is all.
+When can one take the same $\delta$ for all $x$? This is a question on margins. Let $f$ be a continuous map from one space with a distance to another, and let $\varepsilon > 0$ be given. Take all open sets on which any two values of $f$ have a distance less than $\varepsilon$. They cover the space. For the points whose values are closer to $f(x)$ than $\frac\varepsilon2$ form an open set around $x$, because $f$ is continuous. If the space is compact, there is a common margin $\delta$. If now $d(x, x') < \delta$, then $x$ and $x'$ lie in the same set of the covering, so their values have a distance less than $\varepsilon$. That is all.
 
 :::atom top.compact.heine-cantor | Continuous means uniformly continuous
 Let $f$ be a continuous map from a compact metric space $X$ to a metric space $Y$. Then for every $\varepsilon > 0$ there is a $\delta > 0$ such that $d(f(x), f(x')) < \varepsilon$ for *all* $x, x' \in X$ with $d(x, x') < \delta$.
 :::
 
-This is the theorem of Heine and Cantor. One says that $f$ is *uniformly* continuous. This small gain is used all the time. For instance, one wants to find the area under the curve of a continuous function on $[0, 1]$ by thin strips. If $f$ varies by less than $\varepsilon$ in *every* strip of width less than $\delta$, then [the error is less than $\varepsilon$](/read/dev.ana.integral.fundamental-one.broken-milometer), whatever the function looks like.
+This is the theorem of Heine and Cantor. One says that $f$ is *uniformly* continuous. This small gain is used all the time. For instance, one wants to find the area under the curve of a continuous function on $[0, 1]$ by thin strips. Cut $[0, 1]$ into strips narrower than $\delta$, and give each strip the height that $f$ has at some point of it. If $f$ varies by less than $\varepsilon$ in *every* such strip, then [the error is less than $\varepsilon$](/read/dev.ana.integral.fundamental-one.broken-milometer), whatever the function looks like.
 
 :::pause
 The function $\sqrt x$ on $[0, 1]$ has at $0$ a vertical tangent. It gets steeper and steeper there. Is it uniformly continuous?
@@ -149,7 +151,7 @@ Sometimes the theorem helps although the space is not compact. Let $f$ be contin
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a covering of a compact space with a distance one margin is good for all points. It is not the least of all the own margins, and finitely many sets do not give it at once.
+- If open sets cover a compact space with a distance, one margin is good for all points. A margin that serves for a few points need not be such a one.
 - Use only half of the room that a point has. Then its neighbours have the other half.
 - On a compact space one can argue by induction: true for the empty set, for subsets, for unions of two sets, and near each point. Then it is true for the whole. Only compact spaces have this.
 - A continuous map on a compact metric space is uniformly continuous.
@@ -177,7 +179,7 @@ The point need not belong to $S$. In $[0, 1]$ the numbers $1, \frac12, \frac13, 
 :::
 
 :::write best proof | The best margin
-Let a compact metric space with at least one point be covered by open sets, none of which is the whole space. Let $m(x)$ be the least upper bound of all margins of $x$. Show that $m(x) \le m(y) + d(x, y)$ for all points $x$ and $y$. Conclude that $m$ is continuous and has a smallest value, and that this value is greater than $0$. You may use that a continuous real function on a compact space with at least one point has a smallest value. This gives a second proof of the theorem on margins. Compare it with the first.
+Let a compact metric space with at least one point be covered by open sets, none of which is the whole space. Let $m(x)$ be the least upper bound of all margins of $x$. Show that $m(x) \le m(y) + d(x, y)$ for all points $x$ and $y$. Conclude that $m$ is continuous and has a smallest value, and that this value is greater than $0$. You may use that a continuous real function on a compact space with at least one point has a smallest value. This gives a second proof of the theorem on margins, for in the cases that we left out every positive number is a margin for all points. Compare it with the first.
 +++ hint
 If $B(x, r) \subseteq U$ and $s = d(x, y) < r$, which ball around $y$ lies in $U$?
 +++
@@ -185,7 +187,7 @@ First, $m(x)$ is a number: the space is covered by finitely many balls of radius
 
 Let $r$ be a margin of $x$, so $B(x, r) \subseteq U$ for some $U$, and let $s = d(x, y)$. If $r > s$, then $B(y, r - s) \subseteq B(x, r) \subseteq U$, so $r - s$ is a margin of $y$ and $r \le m(y) + s$. If $r \le s$, this holds too. So $m(x) \le m(y) + d(x, y)$. The same is true with $x$ and $y$ exchanged. So $|m(x) - m(y)| \le d(x, y)$, and $m$ is continuous. It has a smallest value $m(x_0)$, and $m(x_0) > 0$, since $x_0$ has some margin. Every $\delta$ with $0 < \delta < m(x_0)$ is a margin for all points.
 
-Here the finite choice from a covering is hidden in the theorem on smallest values. The proof tells more: how the room changes from point to point. The first proof needs no function and shows what was used.
+Here compactness is used twice, for the finitely many balls of radius $1$ and in the theorem on smallest values. The proof tells more: how the room changes from point to point. The first proof needs no function and shows what was used.
 :::
 
 :::write separate proof | A point outside

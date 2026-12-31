@@ -12,7 +12,8 @@ export function arc(p: P3, q: P3, u: number): P3 {
   if (w < 1e-9) return p;
   return p.map((c, i) => (Math.sin((1 - u) * w) * c + Math.sin(u * w) * q[i]) / Math.sin(w)) as P3;
 }
-/** The largest distance of a point from the beginning of its piece, if the loop is cut into n equal pieces. */
+/** The largest distance found from the beginning of a piece, if the time is cut into n equal parts and 200 points of each are tried.
+ * The loop has speed below 91 (the vector in wild has length at least 0.45 and speed below 2π·6.5), so the true value is less than 91 / (400 n) larger. */
 export function reach(n: number): number {
   let most = 0;
   for (let k = 0; k < n; k++) for (let j = 1; j <= 200; j++) most = Math.max(most, 2 - 2 * dot(wild(k / n), wild((k + j / 200) / n)));

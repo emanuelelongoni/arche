@@ -1,14 +1,15 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
-- part: A prime has one way
-  ask: Why does a prime have only one way?
+- part: A prime has at most one way
+  ask: Why does a prime have at most one way, up to order and signs?
   say: From two ways $p$ divides $(ad-bc)(ad+bc) = p(a^2-c^2)$, so one of the factors. Then the rule for products leaves only $0$ or $\pm p$ for it, and
     the two ways are the same up to order and signs.
 - part: A factor from two ways
-  ask: How does one find a factor from two different ways?
-  say: Let the odd squares stand first and calculate the largest common divisor of $n$ and $ad - bc$. Euclid does it with a few divisions.
+  ask: A number $n = a^2 + b^2 = c^2 + d^2$ has two ways that differ in more than order and signs. How does one find a factor?
+  say: Calculate the largest common divisor of $n$ and $ad - bc$. Euclid does it with a few divisions. It is neither $1$ nor $n$, because $n$ divides $(ad
+    - bc)(ad + bc)$, but neither of the two factors.
 - part: Twenty-four
   ask: Why has $325$ exactly $24$ ways?
-  say: $z\bar z = 5^2 \cdot 13$. There are three choices for the factors of $5$, two for $13$ and four quarter turns.
+  say: $z\bar z = 5^2 \cdot 13$. There are three choices for the factors of $5$, two for $13$ and four for the factor $1, i, -1$ or $-i$.
 - part: The formula
   ask: What do divisors have to do with it?
   say: The number of ways is $4(d_1 - d_3)$. The sum of the signs of the divisors falls into factors, $a+1$ for a prime $1$ modulo $4$, and $1$ or $0$ for

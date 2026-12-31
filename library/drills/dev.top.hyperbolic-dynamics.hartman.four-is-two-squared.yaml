@@ -48,7 +48,7 @@ piles:
       load: 1
       belief: Negative eigenvalues belong to the stable space.
     form: numbers
-    question: A hyperbolic matrix has the eigenvalues $3$, $\frac12$, $-\frac13$ and $-5$. Which dimensions have $E^s$ and $E^u$?
+    question: A real $4 \times 4$ matrix has the four eigenvalues $3$, $\frac12$, $-\frac13$ and $-5$. Which dimensions have $E^s$ and $E^u$?
     rows:
     - $E^s$
     - $E^u$
@@ -72,8 +72,7 @@ piles:
     form: yesno
     question: Let $F(x) = 2x + 100x^2$ on the line. Is there a neighbourhood of $0$ in which $F$ is conjugate to $x \mapsto 2x$?
     answer: true
-    explanation: The multiplier $2$ is neither $0$ nor $\pm1$, so the theorem applies. The size of the coefficient $100$ only says that the neighbourhood
-      is small. The second fixed point $-\frac1{100}$ cannot lie in it.
+    explanation: The multiplier $2$ is neither $0$ nor $\pm1$, so the theorem applies. The coefficient $100$ does not matter for this. The second fixed point $-\frac1{100}$ cannot lie in the neighbourhood, so an interval with the middle $0$ has to be small. To the right there is no bound, for on $x > -\frac1{100}$ the function $\ln(1 + 100x)$ is a dictionary, since $1 + 100F(x) = (1 + 100x)^2$.
     lean:
       status: open
       scope: To be written.
@@ -94,7 +93,7 @@ piles:
     - The theorem speaks only about a neighbourhood of $0$.
     - One fixed point must be counted twice.
     notes:
-    - The boundedness is arranged inside the proof.
+    - It needs only a continuous derivative near $0$. In the proof the difference to $2x$ is made bounded, not the map.
     - ''
     - ''
     answer: 1
@@ -182,8 +181,7 @@ piles:
   title: Which terms keep step?
   show: 2
   place: after the ladder of names
-  note: '*Compare factors.* A term $x^ay^b$ is multiplied by $\lambda^a\mu^b$ in the linear step. It cannot be removed from the first line if this is $\lambda$,
-    nor from the second if it is $\mu$.'
+  note: '*Compare factors.* Let the step be given by polynomials, keep $0$ and have the linear part $(\lambda x, \mu y)$. This linear part multiplies a term $x^ay^b$ with $a + b \ge 2$ by $\lambda^a\mu^b$. If one adds $c\,x^ay^b$ to the coordinate $y$, the coefficient of this term in the second line changes by $c(\lambda^a\mu^b - \mu)$. If the term keeps step with $y$, this is $0$. The same holds for $x$ and the first line with $\lambda$.'
   items:
   - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/find-c
     marks:
@@ -218,20 +216,19 @@ piles:
       load: 2
       belief: Quadratic terms are always the bad ones.
     form: choice
-    question: The linear part is $(2x, 8y)$. Which of these terms in the *second* line cannot be removed by a polynomial change of coordinates of the kind
-      above?
+    question: For each of these terms $M$ take the step $(2x, 8y + M)$ by itself. One puts $v = y + cM$, and terms of a higher degree than $M$ may remain. For which $M$ does no $c$ remove $M$ itself?
     options:
     - $x^2$
     - $x^3$
     - $xy$
     - $y^2$
     notes:
-    - It is multiplied by $4$.
+    - The linear part multiplies it by $4$.
     - ''
-    - It is multiplied by $16$.
-    - It is multiplied by $64$.
+    - The linear part multiplies it by $16$.
+    - The linear part multiplies it by $64$.
     answer: 1
-    explanation: $x^2$ is multiplied by $4$, $x^3$ by $8$, $xy$ by $16$, $y^2$ by $64$. Only $x^3$ keeps step with $y$, which is multiplied by $8$.
+    explanation: The linear part multiplies $x^2$ by $4$, $x^3$ by $8$, $xy$ by $16$ and $y^2$ by $64$. Only $x^3$ keeps step with $y$, which is multiplied by $8$.
     lean:
       status: open
       scope: To be written.
@@ -249,7 +246,7 @@ piles:
     form: yesno
     question: The step $(2x,\ 8y + x^3)$ has a resonance. Is it, near $(0, 0)$, conjugate to $(2x, 8y)$ by a homeomorphism?
     answer: true
-    explanation: The matrix is hyperbolic, so the theorem of Hartman and Grobman applies. A resonance spoils only the smoothness of the names.
+    explanation: The matrix is hyperbolic, so the theorem of Hartman and Grobman applies. A resonance can spoil the smoothness of the names, but not the existence of continuous ones.
     lean:
       status: open
       scope: To be written.

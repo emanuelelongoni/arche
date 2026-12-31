@@ -57,8 +57,8 @@ piles:
     - $[M(y):M]$ divides $[M(x):M]$, if this is finite.
     - So $M(y)=M(x)$, and $x\in M(y)$.
     answer: 2
-    explanation: For $M=\mathbb{Q}$, $x=\sqrt[4]2$ and $y=\sqrt2$ this is false. One needs that the degree $[M(x):M]$ is a prime number. Under the hypothesis
-      of the theorem it is $p$.
+    explanation: For $M=\mathbb{Q}$, $x=\sqrt[4]2$ and $y=\sqrt2$ this is false. The divisor may be smaller. If $[M(x):M]$ is a prime number, the line does follow, and under the hypothesis
+      of the theorem this degree is $p$.
     lean:
       status: open
   - id: dev.fld.layers.generators.one-number-for-two/rank-count
@@ -86,7 +86,7 @@ piles:
   title: How many are necessary?
   show: 2
   place: after the three cube roots
-  note: '*Calculate $[L:KL^p]=p^n$.* The answer is $n$, and at least $1$. The separable part does not count.'
+  note: '*Calculate $[L:KL^p]=p^n$.* For $L\ne K$ the answer is $\max(1,n)$: it is $n$ if $n\ge1$, and $1$ if $n=0$. If $n\ge1$, the separable part costs nothing more.'
   items:
   - id: dev.fld.layers.generators.one-number-for-two/mixed-field
     marks:
@@ -108,7 +108,8 @@ piles:
     - 1
     - 2
     - 1
-    explanation: 'Count the hidden directions: one, two and none. For the third the field is separable, and the theorem on one element gives $1$.'
+    explanation: 'Count the hidden directions: one, two and none. For $r^2=d$ we have $r^5=d^2r$, and the fifth powers of the fifth roots lie in $K$. So $KL^5$ is the field of the square roots. Its degree over $K$ is a power of $2$. The fifth roots alone
+      give the degrees $5$, $25$ and $1$, because $s$ and $t$ are independent variables. These are prime to $2$, so they are the degrees over $KL^5$ too. The third field is separable and larger than $K$, as $s$ is not a square, and the theorem on one element gives $1$.'
     lean:
       status: open
   - id: dev.fld.layers.generators.one-number-for-two/tower-of-roots
@@ -162,10 +163,10 @@ piles:
     - $L$ is not separable over $K$.
     - $x\notin K(y)$ and $y\notin K(x)$.
     notes:
-    - For $x^p=s$ and $y^{p^2}=t$ it fails.
+    - Take $K=\mathbb{F}_p(s,t)$, $x^p=s$ and $y^{p^2}=t$. Then $L$ has the degree $p^3$, but $(x+cy)^{p^2}$ lies in $K$ for each $c\in K$.
     - ''
     - This is the case where it can fail.
-    - For two $p$th roots of independent variables this is true, and it fails.
+    - Take $K=\mathbb{F}_p(s,t)$, $x^p=s$ and $y^p=t$. This is true there, and $L$ has the degree $p^2$. But $(x+cy)^p$ lies in $K$ for each $c\in K$.
     answer: 1
     explanation: It is enough that one of the two is separable. The other may be anything algebraic.
     lean:

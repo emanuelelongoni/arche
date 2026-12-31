@@ -1,13 +1,15 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: Add up the differences
-  ask: How do countably many functions give a distance, and why has it the right open sets?
-  say: Add the differences with the weights $\frac12, \frac14, \frac18, \dots$ The sum is continuous in $y$, so balls are
-    open. The identity map is then a continuous bijection from a compact space to a Hausdorff space.
+  ask: On a compact space countably many continuous functions to $[0, 1]$ tell any two points apart. How do they give a distance,
+    and why has it the right open sets?
+  say: Add the absolute differences $|f_n(x) - f_n(y)|$ with the weights $\frac12, \frac14, \frac18, \dots$ The sum is continuous
+    in $y$, so balls are open. The identity map is then a continuous bijection from a compact space to a Hausdorff space.
 - part: Too many digits
   ask: Why is there no distance on the lists with a digit for every real number?
   say: The distance from a point $x$ would be a continuous function that is $0$ only at $x$. But a continuous function on
     this space depends, near the value at $x$, on countably many places only. A change at another place is not noticed.
 - part: Without compactness
   ask: What replaces compactness in Urysohn's theorem?
-  say: A countable base, together with regularity. For each pair of sets of the base, one inside the other with its closure,
-    choose a function. These are countably many functions, and they tell points from closed sets.
+  say: A countable base, together with regularity, in a Hausdorff space. For each pair $U$, $V$ of sets of the base with $\overline
+    U \subseteq V$ choose a continuous function to $[0, 1]$ that is $1$ on $\overline U$ and $0$ outside $V$. These are countably
+    many functions, and they tell points from closed sets.

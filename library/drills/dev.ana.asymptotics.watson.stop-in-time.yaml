@@ -37,13 +37,13 @@ piles:
       load: 2
       belief: An asymptotic series converges slowly.
     form: choice
-    question: Which sentence says that $F(\lambda) \sim \sum c_k\lambda^{-k}$?
+    question: Which sentence means exactly the same as $F(\lambda) \sim \sum c_k\lambda^{-k}$ and asks for nothing more?
     options:
     - For each large $\lambda$ the partial sums tend to $F(\lambda)$.
     - For each $N$ the error after the terms $k < N$ is at most $C_N\lambda^{-N}$ for all large $\lambda$.
     - There is one $C$ such that for all $N$ and all large $\lambda$ the error is at most $C\lambda^{-N}$.
     notes:
-    - This is convergence. Which of $N$ and $\lambda$ is fixed first?
+    - This is convergence, and it is more than the definition asks. Which of $N$ and $\lambda$ is fixed first in the definition?
     - ''
     - Here $C$ does not depend on $N$. That is more than the definition asks.
     answer: 1
@@ -65,8 +65,7 @@ piles:
     question: The series $\sum_{k \ge 1}\frac{2^k}{\lambda^k}$ converges for $\lambda > 2$, to $\frac2{\lambda - 2}$. Is it also an asymptotic expansion
       of this function for $\lambda \to \infty$?
     answer: true
-    explanation: The error after the powers below $N$ is $\frac{2^N}{\lambda^N}\cdot\frac{\lambda}{\lambda - 2}$, at most a constant times $\lambda^{-N}$.
-      Every convergent series in powers of $\frac1\lambda$ is asymptotic. The converse fails.
+    explanation: For $N \ge 1$ the error after the powers below $N$ is $\frac{2^N}{\lambda^N}\cdot\frac{\lambda}{\lambda - 2}$, at most a constant times $\lambda^{-N}$ for $\lambda \ge 3$. For $N = 0$ it is the function itself, and this is bounded there. In general let $\sum c_k\lambda^{-k}$ converge at some $\lambda_0 > 0$. Then $|c_k| \le M\lambda_0^k$ with some $M$, and for $\lambda \ge 2\lambda_0$ the terms from $N$ on add up to at most $2M\bigl(\frac{\lambda_0}\lambda\bigr)^N$. So every such series is asymptotic to its sum. The converse fails.
     lean:
       status: open
       scope: To be written.
@@ -86,14 +85,13 @@ piles:
     options:
     - Right. More terms are better.
     - Thirty terms are not enough. Take a hundred.
-    - After four or five terms the sums only get worse.
+    - After four terms the sums only get worse.
     notes:
     - By which factor does the size change from $k$ to $k + 1$?
     - What do the terms do for large $k$?
     - ''
     answer: 2
-    explanation: The terms are smallest for $k = 3$ and $k = 4$ and then grow without bound. After thirty terms the sum is far away. The best that this
-      series gives here is an error of about $0.01$.
+    explanation: The terms are smallest for $k = 3$ and $k = 4$ and then grow without bound. The best partial sum is the one with four terms, with an error of about $0.01$. After thirty terms the sum is about $-7 \cdot 10^{12}$.
     lean:
       status: open
       scope: To be written.
@@ -142,7 +140,7 @@ piles:
       belief: The share is always one half.
     form: numbers
     question: The remainder of another function is $\int_0^\infty\frac1{1 + 2t}(te^{-t})^N\,dt$ for $\lambda = N$, and the first term left out is the same
-      integral without the fraction. Which share of this term is the error, for large $N$?
+      integral without the fraction. To which limit does the share of this term that the error makes up tend, as $N$ grows?
     answer: 1/3
     explanation: The place that wins is $t = 1$, and there the fraction is $\frac13$.
     lean:
@@ -169,7 +167,7 @@ piles:
     - A quarter of the error would be the law $\frac1{\lambda^2}$.
     - ''
     answer: 2
-    explanation: The best error is about $e^{-\lambda}$, up to a slowly changing factor. If $\lambda$ doubles, the number of good digits doubles.
+    explanation: The first term left out after twenty terms is $\frac{20!}{20^{21}} \approx 1.2 \cdot 10^{-9}$, and the error is smaller. For large whole $\lambda$ the best error is about $\sqrt{\frac\pi{2\lambda}}\,e^{-\lambda}$. So the number of good digits grows nearly in proportion to $\lambda$.
     lean:
       status: open
       scope: To be written.

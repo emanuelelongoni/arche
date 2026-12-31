@@ -17,7 +17,7 @@ piles:
       load: 2
       belief: Each new switch doubles the length.
     form: numbers
-    question: How many steps has the list that one gets by joining halves?
+    question: Take the smallest power of two that is at least the number of switches, make a plan for so many switches by joining equal halves, and begin with one step for one switch. How many steps has the list?
     rows:
     - two switches
     - eight switches
@@ -26,7 +26,7 @@ piles:
     - 4
     - 64
     - 64
-    explanation: $2^k$ switches need $4^k$ steps. For five or six switches one takes the plan for eight.
+    explanation: For $2^k$ switches this gives $4^k$ steps. For five or six switches one takes the plan for eight. There are shorter lists.
     lean:
       scope: To be written.
       status: open
@@ -44,9 +44,9 @@ piles:
     question: The list is $P, Q, P^{-1}, Q^{-1}$, with $P$ for the switches $1, 2$ and $Q$ for $3, 4$. Only switch $3$ is
       off. Why are the books back?
     options:
-    - $Q$ and $Q^{-1}$ do nothing, and $P^{-1}$ undoes $P$.
+    - $Q$ and $Q^{-1}$ each give $e$ as a whole, and $P$ and $P^{-1}$ undo each other.
     - All four parts do nothing.
-    - $P$ and $P^{-1}$ do nothing, and $Q^{-1}$ undoes $Q$.
+    - $P$ and $P^{-1}$ each give $e$ as a whole, and $Q$ and $Q^{-1}$ undo each other.
     notes:
     - ''
     - The switches $1$ and $2$ are on, so $P$ moves the books.
@@ -121,7 +121,7 @@ piles:
   title: If everything commutes
   show: 1
   place: before "How much can one do in this way?"
-  note: '*Four results, one equation.* Put "back" and "moved" into it.'
+  note: '*Four results, one equation.* Put $0$ for "back" and a number of places that is no full turn for "moved". It need not be the same number each time.'
   items:
   - id: dev.grp.solvable.five-objects.four-switches/commuting-questions
     marks:

@@ -57,4 +57,8 @@
     Let t > 0 with t^12 = 2 and z = exp(2 pi i/24). The field Q(t,z) has degree 48 over Q, and its automorphisms are exactly the maps with t to z^{2a} t and z to z^b, where b is prime
     to 24, a is taken modulo 12, and a is even exactly if z^{3b}+z^{-3b} = sqrt 2. The nine polynomials X^2-2, X^2+3, X^3-2, X^3-4, X^4+1, X^4-2, X^4+2, X^6-2, X^6+108 are irreducible over Q and split
     over this field. Two pairs of roots of two of them satisfy the same rational equations exactly if an automorphism carries one to the other.
+    Reason: F = Q(z) = Q(i, sqrt 2, sqrt 3) has degree 8. Its real subfield Q(sqrt 2, sqrt 3) has an automorphism with sqrt 2 to -sqrt 2, which is negative, so sqrt 2 is no square there, and the real number
+    t^3, whose square is sqrt 2, is not in F. So [F(t^3):Q] = 16. The field Q(t,z) = F(t^3)(t) has degree at most 3 over F(t^3), and it contains t^4 with (t^4)^3 = 2 of degree 3 over Q. So its degree is 48.
+    It is the splitting field of (X^12-2)(X^24-1), so it has 48 automorphisms. Each is one of the 48 maps with the condition on a, so all of these are automorphisms. Two pairs with the same equations give an
+    isomorphism of the fields that they generate, and it extends to an automorphism of the splitting field.
   lean: {status: open, scope: To be written.}

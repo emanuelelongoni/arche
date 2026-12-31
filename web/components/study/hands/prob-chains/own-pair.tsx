@@ -15,14 +15,14 @@ export default function OwnPair() {
   const [t, wait] = useState(1);
   const [a, first] = useState(0);
   const [b, second] = useState(1);
-  const next = NETS[k][1], p = walk(next), u = after(p, point(4, a), t), v = after(p, point(4, b), t);
+  const next = NETS[k][1], p = walk(next), d = (x: number) => (x === 0 ? "0" : x < 0.00005 ? "positive, but less than 0.00005" : `about ${dec(x, 4)}`), u = after(p, point(4, a), t), v = after(p, point(4, b), t);
   let meet = 0;
   while (meet < 40 && !after(p, point(4, a), meet).some((x, i) => x > 0 && after(p, point(4, b), meet)[i] > 0)) meet++;
   return (
     <>
       <Choose names={NETS.map((n) => n[0])} at={k} on={net} label="Net" />
       <div className="duo duo--even">
-        <svg viewBox="0 0 310 260" className="art" role="img" aria-label={`After ${t} steps the chances at A, B, C, D are ${u.map((x) => dec(x, 3)).join(", ")} for the green walker and ${v.map((x) => dec(x, 3)).join(", ")} for the brown one.`}>
+        <svg viewBox="0 0 310 260" className="art" role="img" aria-label={`After ${t} steps the chances at A, B, C, D are about ${u.map((x) => dec(x, 3)).join(", ")} for the green walker and ${v.map((x) => dec(x, 3)).join(", ")} for the brown one.`}>
           {next.flatMap((to, x) => to.map((y) => {
             const [p, q] = [AT[x], AT[y]];
             if (x === y) return <path key={`${x}${y}`} className="ch-axis" d={`M${p[0] - 8} ${p[1] - 20}c-12 -34 28 -34 16 0`} />;
@@ -47,7 +47,7 @@ export default function OwnPair() {
         </div>
       </div>
       <Dial id="ch-pair-t" label={`After ${t} ${t === 1 ? "step" : "steps"}.`} value={t} min={0} max={30} on={wait} says={`${t} steps`} />
-      <p aria-live="polite">The bars show how likely each walker is to be at each place. The largest difference that a set of places can have between the two chances is {dec(distance(u, v), 4)}. {meet === 40 ? "These two can never be at one place at the same time." : meet ? `They can be at one place at the same time after ${meet} ${meet === 1 ? "step" : "steps"} at the earliest.` : "They begin at the same place."}</p>
+      <p aria-live="polite">The bars show how likely each walker is to be at each place. The largest difference that a set of places can have between the two chances is {d(distance(u, v))}. {meet === 40 ? "These two can never be at one place at the same time." : meet ? `They can be at one place at the same time after ${meet} ${meet === 1 ? "step" : "steps"} at the earliest.` : "They begin at the same place."}</p>
     </>
   );
 }

@@ -40,9 +40,9 @@ $010$ is $g(001)$. So $h(010) = hg(001) = gh(001)$: apply the tick to what you k
 
 Every pattern with some light is $g^k(001)$ for some $k$. So $h$ is known completely from the one value $h(001)$. This value is not $000$, since $h$ can be undone. *So there are at most seven such rules.*
 
-And seven are easy to find. Let the clock tick once, twice, up to six times, or not at all. The rules $1, g, g^2, \dots, g^6$ commute with $g$. They are different, because they send $001$ to different patterns. So these are all. *The only rules for which the order does not matter are the ticks themselves.*
+And seven are easy to find. Let the clock tick once, twice, up to six times, or not at all. The rules $1, g, g^2, \dots, g^6$ commute with $g$. They are different, because they send $001$ to different patterns. So these are all. *Among the rules that can be undone, the only ones for which the order does not matter are the ticks themselves.*
 
-What made this work? One vector, moved again and again by $g$, reached everything.
+What made this work? One vector, moved again and again by $g$, reached every vector except $0$. And $h$ sends $0$ to $0$ in any case.
 
 ## A vector that carries the whole space
 
@@ -68,21 +68,23 @@ So if $F$ is finite, as many invertible matrices commute with $g$ as $g$ has cyc
 
 This is [the pattern of the ordered bases](/read/dev.grp.linear.count.coin-tosses) once more: a group that moves some things to each other, each to each in exactly one way. The group has as many elements as there are things. *To count matrices, count vectors.*
 
+The tool also tells when a starting pattern $v$ is not enough. Here is the reason. The pattern $001$ and its next two images begin with $001$, with $01$ and with $1$, whatever the rule $g$ is, so they are independent. If $v, gv, g^2v$ do not span everything, some sum of one or more of them is $0$. The same sum of $1, g, g^2$ is a matrix that commutes with $g$ and sends $v$ to $0$. It is not the zero matrix, because it does not send $001$ to $0$.
+
 ::live grp-linear/own-lamps
 
 ## Only its powers?
 
-In the case of the lamps only the powers of $g$ commuted with $g$. That is tempting. But take $g = \operatorname{diag}(1, 2)$ over the field with $5$ elements.
+Back to the tick of the beginning, $g(a, b, c) = (b, c, a + b)$. Every invertible matrix that commutes with it is a power of it. It is tempting to expect this of every matrix. But take $g = \operatorname{diag}(1, 2)$ over the field with $5$ elements.
 
 :::pause
 How many powers has $g$? How many invertible matrices commute with it? Count cyclic vectors.
 +++
 $2, 4, 3, 1$ are the powers of $2$ modulo $5$, so $g$ has $4$ different powers.
 
-The vectors $(x, y)$ and $g(x, y) = (x, 2y)$ are independent exactly if $xy \ne 0$. So there are $4 \cdot 4 = 16$ cyclic vectors, and $16$ commuting matrices. They are the invertible diagonal matrices.
+The vectors $(x, y)$ and $g(x, y) = (x, 2y)$ are independent exactly if $xy \ne 0$. So there are $4 \cdot 4 = 16$ cyclic vectors, and $16$ invertible matrices that commute with $g$. They are the invertible diagonal matrices.
 :::
 
-So the powers are always among the commuting matrices, and in general they are not all. What is true, if there is a cyclic vector, is the statement with *polynomials* in $g$. The lamps are special, because there $g$ moves one vector through *all* vectors but $0$. Then every cyclic vector is some $g^kv$, and so every commuting invertible matrix is a power.
+So the powers are always among the commuting matrices, and in general they are not all. What is true, if there is a cyclic vector, is the statement with *polynomials* in $g$. The tick of the beginning is special, because it moves one vector through *all* vectors but $0$. (Other rules for the lamps need not do this.) Then every cyclic vector is some $g^kv$, and so every commuting invertible matrix is a power.
 
 ::drills commute
 
@@ -90,21 +92,21 @@ So the powers are always among the commuting matrices, and in general they are n
 
 Now we can complete a table. The invertible $2 \times 2$ matrices over a field with $q$ elements fall into [$q^2 - 1$ conjugacy classes](/read/dev.grp.linear.normal-form.moved-off-its-line). How large are they? [The size of the class of $g$ is the number of all invertible matrices, divided by the number of those that commute with $g$.](/read/dev.grp.actions.orbit-counting.conjugates)
 
-Let $g$ not be scalar. In the plane a vector $v$ is cyclic exactly if $gv$ is not a multiple of $v$. In other words, *$v$ does not lie on a line that $g$ maps into itself.* Such a $v$ exists.
+Let $g$ not be scalar. In the plane a vector $v$ is cyclic exactly if $gv$ is not a multiple of $v$. In other words, *$v$ is not $0$ and does not lie on a line that $g$ maps into itself.* Such a $v$ exists.
 
 :::pause
 Let $g$ keep $r$ lines. How many cyclic vectors are there? Which values can $r$ have?
 +++
 Each kept line has $q - 1$ vectors other than $0$, and two lines share only $0$. So there are $q^2 - 1 - r(q - 1)$ cyclic vectors.
 
-[A matrix that keeps three lines of the plane is scalar.](/read/dev.grp.linear.lines.fourth-line) So $r$ is $0$, $1$ or $2$.
+[A matrix that keeps three lines of the plane is scalar.](/read/dev.grp.linear.lines.fourth-line) So $r$ is at most $2$. [The table of the classes](/read/dev.grp.linear.normal-form.moved-off-its-line) shows which values occur. There are always classes with $r = 0$ and with $r = 1$, and there are $\frac{(q - 1)(q - 2)}2$ with $r = 2$. So $r = 2$ occurs exactly if $q > 2$. For $q = 2$ each line has only one vector other than $0$. An invertible matrix that keeps two lines then fixes a basis, and it is the identity.
 :::
 
-| lines that $g$ keeps | commuting matrices | size of the class |
+| lines that $g$ keeps | invertible commuting matrices | size of the class |
 |---|---|---|
 | $r = 0$ | $q^2 - 1$ | $q(q - 1)$ |
 | $r = 1$ | $q^2 - q$ | $q^2 - 1$ |
-| $r = 2$ | $(q - 1)^2$ | $q(q + 1)$ |
+| $r = 2$ (only for $q > 2$) | $(q - 1)^2$ | $q(q + 1)$ |
 
 The last column is the number $(q^2 - 1)(q^2 - q)$ of all invertible matrices, divided by the middle one. For $q = 3$ there are $2$ scalar matrices, and $2$, $1$ and $3$ classes with $r = 1, 2, 0$. Test it: $2 \cdot 1 + 2 \cdot 8 + 1 \cdot 12 + 3 \cdot 6 = 48$.
 
@@ -120,7 +122,7 @@ Let $h$ be in $K$ and not $0$. Why can $h$ be inverted? Look at the vectors $x$ 
 If $hx = 0$, then $h(gx) = g(hx) = 0$. So $g$ maps the set of these $x$ into itself. This set is $\lbrace 0 \rbrace$, a line, or the whole plane. It is not a line, because $g$ keeps none. It is not the whole plane, because $h \ne 0$. So it is $\lbrace 0 \rbrace$, and $h$ is invertible. Its inverse commutes with $g$, too.
 :::
 
-One can add, multiply and divide in $K$, and the order of a product does not matter. *$K$ is a field, made of matrices.*
+One can add and multiply in $K$ and divide by everything except $0$, and the order of a product does not matter. *$K$ is a field, made of matrices.*
 
 :::atom grp.linear.nonsplit-torus-of-gl2 | What commutes with a matrix that keeps no line
 Let $F$ be a field, and let $g$ be a $2 \times 2$ matrix over $F$ that maps no line through $0$ into itself. The matrices that commute with $g$ are the matrices $\alpha + \beta g$ with $\alpha, \beta \in F$. With matrix sums and products they form a field. It contains the multiples of the identity as a copy of $F$.
@@ -128,12 +130,12 @@ Let $F$ be a field, and let $g$ be a $2 \times 2$ matrix over $F$ that maps no l
 If $F$ has $q$ elements, this field has $q^2$ elements. Its elements other than $0$ are the powers of one of them, and they move every vector other than $0$ to every other one in exactly one way.
 :::
 
-For the real numbers take the quarter turn $g$. It keeps no line, and $g^2 = -1$. The matrices $\alpha + \beta g$ are [the turns of the plane, combined with stretching](/read/dev.lin.invariant.lines.ten-times), and the field is the field of complex numbers. *So the complex numbers are what commutes with a quarter turn.*
+For the real numbers take the quarter turn $g$. It keeps no line, and $g^2 = -1$. The matrix $\alpha + \beta g$ sends $(x, y)$ to $(\alpha x - \beta y, \beta x + \alpha y)$, if $g$ turns to the left. This is what the multiplication by $\alpha + i\beta$ does with $x + iy$. So if $\alpha$ and $\beta$ are not both $0$, it is a turn of the plane, combined with stretching by $\sqrt{\alpha^2 + \beta^2}$, and the field is the field of complex numbers. *So the complex numbers are what commutes with a quarter turn.*
 
 The seven ticks fit in here. With the zero matrix they are a field with $8$ elements, inside the $3 \times 3$ matrices over the field with two elements.
 
 :::note
-*In every dimension.* For every $n$ there is an $n \times n$ matrix over a field with $q$ elements whose powers move one vector through all $q^n - 1$ vectors other than $0$. It is called a [*Singer cycle*](/atom/grp.linear.singer-cycle). It rests on the fact that there is a field with $q^n$ elements.
+*In every dimension.* For every $n \ge 1$ and every field with $q$ elements there is an invertible $n \times n$ matrix over this field whose powers move one vector through all $q^n - 1$ vectors other than $0$. It is called a [*Singer cycle*](/atom/grp.linear.singer-cycle). It rests on the fact that there is a field with $q^n$ elements.
 :::
 
 :::write whole-proof proof | The lamps in general
@@ -157,8 +159,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the images of one vector $v$ under $g$ span the space, a matrix that commutes with $g$ is known from what it does to $v$. It is a polynomial in $g$, and it may send $v$ anywhere.
 - The invertible ones carry cyclic vectors to cyclic vectors, each to each in exactly one way. So over a finite field one counts them by counting vectors.
-- That only the powers of $g$ commute with $g$ is a special case.
-- For a $2 \times 2$ matrix that is not scalar the lines that it keeps decide how many matrices commute with it, and so how large its class is.
+- It is a special case that every invertible matrix which commutes with $g$ is a power of $g$.
+- Over a finite field, take an invertible $2 \times 2$ matrix that is not scalar. The number of lines that it keeps decides how many invertible matrices commute with it, and so how large its class is.
 - If a matrix of size two keeps no line, what commutes with it is a field.
 :::
 
@@ -181,5 +183,5 @@ Let $F$ be a field with $q$ elements, $q > 2$, and let $a \ne 1$ be another elem
 
 (b) If $h$ commutes with $g$, it maps the vectors with $gx = x$ to such vectors, and those with $gx = ax$ too. These are the plane of the first two axes and the third axis. So $h$ consists of a $2 \times 2$ block and one number, and all such matrices commute with $g$. There are $(q^2 - 1)(q^2 - q)(q - 1)$ invertible ones.
 
-(c) With a cyclic vector every commuting matrix is a polynomial in $g$, and polynomials in $g$ commute with one another. The $h$ with $hg = gh$ correspond to the vectors $w = hv$, and $w$ may be any vector. So there are exactly $q^n$ of them, for $n = 3$ that is $q^3$. In (b) there are $q^4 \cdot q = q^5$. *Here no single vector carries the space. More matrices commute with $g$, and they do not all commute with one another.*
+(c) With a cyclic vector every commuting matrix is a polynomial in $g$, and polynomials in $g$ commute with one another. The $h$ with $hg = gh$ correspond to the vectors $w = hv$, and $w$ may be any vector. So there are exactly $q^n$ of them, for $n = 3$ that is $q^3$. In (b) there are $q^4 \cdot q = q^5$. *Here no single vector carries the space. More matrices commute with $g$, and they do not all commute with one another.* For example, let $E_{12}$ and $E_{21}$ have a single $1$, in the first row and second column and in the second row and first column. Both commute with $g$, but $E_{12}E_{21} = \operatorname{diag}(1, 0, 0)$ and $E_{21}E_{12} = \operatorname{diag}(0, 1, 0)$.
 :::

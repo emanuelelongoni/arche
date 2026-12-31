@@ -1,8 +1,8 @@
 # The mathematics that the reading states in its own prose and that no atom holds (R16).
 - id: m1
   place: The opening
-  claim: 'The rows 7 + 10k and 4 + 15k (k >= 0) have no common element. If gcd(e, 30) = 1, then {30 + ke : k >= 0} meets both.
-    For e = 7 the first common elements are 37 and 79.'
+  claim: 'The rows 7 + 10k and 4 + 15k (k >= 0) have no common element. If e is a positive integer with gcd(e, 30) = 1, then
+    {30 + ke : k >= 0} meets both. For e = 7 the first common elements are 37 and 79.'
   lean:
     scope: To be written.
     status: open
@@ -26,7 +26,7 @@
     scope: To be written.
     status: open
 - id: m5
-  place: '"Images of a space without functions"'
+  place: '"Continuous images of such a space"'
   claim: 'Let X be a space in which the closures of any two nonempty open sets have a common point, and g: X -> Y continuous
     and surjective. Then Y has the same property.'
   lean:
@@ -34,8 +34,17 @@
     status: open
 - id: m6
   place: The tool rows
-  claim: 'Let gcd(a,b) = gcd(c,d) = 1 and m = lcm(b,d). If gcd(m,e) = 1, then {m + ke : k >= 0} contains an element of B(a,b)
-    and an element of B(c,d). The rows B(a,b) and B(c,d) have a common element if and only if gcd(b,d) divides a - c.'
+  claim: 'Let a, b, c, d, e be positive integers with gcd(a,b) = gcd(c,d) = 1, and let m = lcm(b,d). If gcd(m,e) = 1, then
+    {m + ke : k >= 0} contains an element of B(a,b) and an element of B(c,d). The rows B(a,b) and B(c,d) have a common element
+    if and only if gcd(b,d) divides a - c.'
+  lean:
+    scope: To be written.
+    status: open
+- id: m7
+  place: The note on spaces in between
+  claim: Let S be uncountable and X = S with one more point p, where each point of S is open and the neighbourhoods of p are
+    the sets that contain p and all but finitely many points of S. Then any two points of X have different values under some
+    continuous real function, and no metric gives the topology of X.
   lean:
     scope: To be written.
     status: open

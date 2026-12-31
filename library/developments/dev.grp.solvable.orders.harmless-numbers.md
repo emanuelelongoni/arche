@@ -17,7 +17,7 @@ A half, a tenth, a hundredth? You know one with $60$ elements, the group $A_5$ o
 
 There are only $6$, [counted with a computer][^six]. So among a thousand small groups one meets about one that is not solvable. And they have only four different orders: $60$, $120$, $168$ and $180$. All other orders up to $200$ seem to be harmless: whatever group one takes with so many elements, it is solvable. *How can one see from a number alone that it is harmless?*
 
-[^six]: One with $60$ elements, three with $120$, one with $168$ and one with $180$.
+[^six]: One with $60$ elements, three with $120$, one with $168$ and one with $180$. The program GAP has a list of all small groups. There `AllSmallGroups(Size, [1..200])` gives the $6065$ groups, and one asks each of them with `IsSolvableGroup`.
 
 ## What stands in the way
 
@@ -32,7 +32,7 @@ Where does this end? And what do you know about the number of elements of the gr
 The groups get smaller, so it ends. At the end stands a group that is not solvable and has no normal subgroup except $\{e\}$ and itself. So it is a simple group, and it is not commutative. The number of its elements divides $|G|$, because in each step $|N|$ and $|G/N|$ divide the number of elements before.
 :::
 
-*A group that is not solvable contains a simple group that is not commutative, in [one of its layers](/read/dev.grp.series.jordan-holder.two-routes-down).* So if no such simple group has an order that divides $n$, every group with $n$ elements is solvable. And the other way round?
+*A finite group that is not solvable contains a simple group that is not commutative, in [one of its layers](/read/dev.grp.series.jordan-holder.two-routes-down).* So if no such simple group has an order that divides $n$, every group with $n$ elements is solvable. And the other way round?
 
 :::pause
 Let $S$ be a simple group that is not commutative, and let $|S|$ divide $n$. Find a group with $n$ elements that is not solvable.
@@ -57,7 +57,7 @@ This is false for $n = 120$. [No simple group has $120$ elements][^onetwenty], b
 So one can go through whole sets of orders at once. Let $D$ be a set of numbers that contains with each number all its divisors. If no simple group that is not commutative has its order in $D$, then [all groups with an order in $D$ are solvable](/atom/grp.solvable.solvable-orders-reduce-to-simple).
 
 :::pause
-Which of these sets contain with each number all its divisors: the odd numbers, the numbers below $60$, the numbers $2^a \cdot 3^b$, the multiples of $6$?
+Which of these sets contain with each number all its divisors: the odd numbers, the numbers below $60$, the numbers $2^a \cdot 3^b$ with whole $a, b \ge 0$, the multiples of $6$?
 +++
 The first three. The multiples of $6$ do not, since $3$ divides $6$ and is not a multiple of $6$.
 :::
@@ -89,7 +89,7 @@ Up to $1000$ there are [only five orders of simple groups that are not commutati
 :::pause
 Three of the five numbers are multiples of $60$. Which one is left over apart from $168$? How many numbers up to $1000$ are marked?
 +++
-$504 = 3 \cdot 168$. So $360$ and $660$ are multiples of $60$, and $504$ is one of $168$. Hence the marked numbers are the multiples of $60$ and of $168$. There are $16$ and $5$ of them up to $1000$, and $840$ is a multiple of both. So $16 + 5 - 1 = 20$ numbers are marked.
+$504 = 3 \cdot 168$. So $360$ and $660$ are multiples of $60$, and $504$ is one of $168$. Hence the marked numbers are the multiples of $60$ and of $168$. There are $16$ and $5$ of them up to $1000$. The multiples of both are the multiples of $60 \cdot 168 / 12 = 840$, because $12$ is the greatest common divisor of $60$ and $168$. Up to $1000$ this is only $840$ itself. So $16 + 5 - 1 = 20$ numbers are marked.
 :::
 
 ::live grp-solvable/orders
@@ -105,12 +105,12 @@ There are theorems that declare infinitely many numbers harmless.
 - If the prime factors of $n$ are at most two different ones, every group with $n$ elements is solvable. This is [Burnside's theorem](/read/dev.grp.extensions.prime-power-class.two-primes). It was proved in $1904$ with traces of matrices.
 - If $n$ is odd, every group with $n$ elements is solvable. [Walter Feit and John Thompson](/atom/grp.solvable.feit-thompson) proved this in $1963$. The proof fills $255$ pages, and [nobody knows a short one][^ft]. We only quote it.
 
-[^ft]: William Burnside had suspected it more than fifty years before. A computer has checked the proof line by line, which was finished in $2012$.
+[^ft]: William Burnside had suspected it more than fifty years before. In $2012$ Georges Gonthier and others finished a proof that a computer has checked in every step. It follows later, revised versions of the original proof.
 
 :::pause
 What does the theorem of Feit and Thompson say about simple groups?
 +++
-The odd numbers contain with each number all its divisors. So it says the same as this: no simple group that is not commutative has an odd number of elements. By [Cauchy's theorem](/read/dev.grp.actions.cauchy.rotating-tuples) one can also say that every such group contains an element $x \ne e$ with $x^2 = e$.
+The odd numbers contain with each number all its divisors. So it says the same as this: no finite simple group that is not commutative has an odd number of elements. By the theorems of [Cauchy](/read/dev.grp.actions.cauchy.rotating-tuples) and Lagrange one can also say that every *finite* simple group that is not commutative contains an element $x \ne e$ with $x^2 = e$.
 :::
 
 :::write whole-proof proof | The theorem, with nothing in front of you
@@ -136,7 +136,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - All groups with $n$ elements are solvable exactly if no simple group that is not commutative has an order that divides $n$.
 - Ask the divisors, not only $n$ itself.
-- The proof takes a smallest counterexample. It has to be simple.
+- The proof takes a counterexample with the fewest elements. It has to be simple.
 - The smallest group that is not solvable is $A_5$ with $60$ elements.
 - Up to $1000$ only the multiples of $60$ and of $168$ allow a group that is not solvable.
 :::

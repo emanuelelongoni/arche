@@ -6,17 +6,20 @@
   ask: How does one measure the error of an attempt?
   say: 'By the integral equation: the greatest difference between $x_k(t)$ and $x_0 + \int_{t_0}^t F(s, x_k(s)) \, ds$.'
 - part: Do not compare, choose
-  ask: Why does a subsequence of the attempts converge, and what is its limit?
+  ask: Attempts for a continuous law lie in one closed ball of $\mathbb R^n$, and their errors tend to $0$. Why does a subsequence
+    converge uniformly, and what is its limit?
   say: The speed is bounded, which gives common margins, and the values lie in a compact ball. In the limit the errors disappear,
     so the limit satisfies the integral equation.
 - part: If there is only one place to go
-  ask: Why do all attempts converge if there is only one solution?
+  ask: The same attempts, and only one solution. Why does the whole sequence converge to it?
   say: If infinitely many stayed away from it, a part of them would converge to another solution.
 - part: A law that is only continuous
   ask: Which attempts prove Peano's theorem?
-  say: Motions that use at the time $t$ the speed of the time $t - \frac1k$. They can be computed step by step, and their
-    errors are at most $\frac Mk$.
+  say: Motions that stand still at the start until the time $t_0 + \frac1k$, or until the end if that comes earlier. After
+    that they use at the time $t$ the speed of the time $t - \frac1k$. They can be computed step by step, and their errors
+    are at most $\frac Mk$, since a piece of length at most $\frac1k$ is missing in the integral.
 - part: Infinitely many buckets
   ask: Which step fails in infinite dimension?
-  say: The values of the attempts lie in a closed ball, but it is not compact. In the example the $n$th bucket is at least
-    $\frac{t^2}4$ high at the time $t$, for every $n$, and such a list does not tend to $0$.
+  say: The values of the attempts lie in a closed ball, but it is not compact. In the example suppose that at a time $t >
+    0$ a part of the states converged to a list. Look at the $n$th bucket alone. By the theorem for the line the $n$th entry
+    of the list would be at least $\frac{t^2}4$. This holds for every $n$, so the list would not tend to $0$.

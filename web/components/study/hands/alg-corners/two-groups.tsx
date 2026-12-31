@@ -34,7 +34,7 @@ export default function TwoGroups() {
         <input value={text} maxLength={60} autoComplete="off" autoCapitalize="none" spellCheck={false} onChange={(e) => set(e.target.value)} />
       </label>
       <p>
-        Letters <i>x</i>, <i>y</i>, <i>z</i>, the neutral element <i>e</i>, products without a sign, powers like x^3, and x&apos; for the inverse.
+        Letters <i>x</i>, <i>y</i>, <i>z</i>, the neutral element <i>e</i>, products like x y or x·y, powers like x^3 with at most three digits, and x&apos; for the inverse.
       </p>
       <div className="gs-list" role="group" aria-label="Laws to begin with">
         {TRY.map((t) => (

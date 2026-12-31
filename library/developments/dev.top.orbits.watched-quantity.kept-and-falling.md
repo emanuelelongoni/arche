@@ -32,13 +32,13 @@ An older example. Take two positive whole numbers and replace the larger one by 
 The common divisors of the pair are kept: what divides $a$ and $b$ divides $a - b$ and $b$, and conversely. The larger of the two numbers falls or stays, and the sum falls at each step. A sum of positive whole numbers cannot fall for ever, so the steps come to an end, with two equal numbers. They are their own greatest common divisor, and this is the one of the first pair. This is Euclid's way to find it.
 :::
 
-In both examples two things are at work. *A quantity that is kept says which end is possible. A quantity that falls says that an end is reached.* A quantity of the first kind is called an *invariant*, one of the second kind a *Lyapunov function*. For whole numbers the second part is easy. For real numbers something might fall for ever and not reach what one hopes for.
+In both examples two things are at work. *A quantity that is kept can narrow down the possible ends. A quantity that falls can help to prove that an end is reached.* What is kept holds every point of the orbit on the level of the start. If the quantity is also continuous, every limit point of the orbit lies on this level, too. A quantity of the first kind is called an *invariant*, one of the second kind a *Lyapunov function*. For the positive whole numbers the second part is easy, since they cannot fall for ever. For real numbers something might fall for ever and not reach what one hopes for.
 
 ## Something that falls
 
 In our example the difference falls. A short calculation gives
 $$\frac{u + v}2 - \frac{2uv}{u + v} = \frac{(u - v)^2}{2(u + v)} .$$
-As $|u - v| < u + v$ for positive numbers, the new difference is less than half of the old one. So it tends to $0$.
+As $|u - v| < u + v$ for positive numbers, the new difference is at most half as large as the old one, and less than half if the two numbers were different. So it tends to $0$.
 
 :::pause two-means
 Finish the proof that both sequences converge to $\sqrt2$.
@@ -46,10 +46,10 @@ Finish the proof that both sequences converge to $\sqrt2$.
 Both numbers are positive and their product is $2$. So $\sqrt2$ lies between them, for if both were larger than $\sqrt2$, or both smaller, the product would not be $2$. Hence each of them is at most as far from $\sqrt2$ as they are from each other, and this distance tends to $0$.
 :::
 
-[The pairs run along a curve][^hyperbola], the curve $uv = 2$. On this curve there is only one point with $u = v$.
+[The pairs run along a curve][^hyperbola], the curve $uv = 2$ with positive $u$ and $v$. On this curve there is only one point with $u = v$.
 
 [^hyperbola]: ![hyperbola]
-  The curve $uv = 2$ and the pairs on it. The step cannot leave the curve, and it can rest only on the diagonal.
+  The curve $uv = 2$ for positive $u$ and $v$, and the pairs on it. The step cannot leave the curve, and it can rest only on the diagonal.
 
 ::live top-orbits/means
 
@@ -57,13 +57,13 @@ Both numbers are positive and their product is $2$. So $\sqrt2$ lies between the
 Let $a_0, b_0 > 0$, and let $a_{n+1} = \frac{a_n + b_n}2$ and $b_{n+1} = \frac{2a_nb_n}{a_n + b_n}$. Then $a_nb_n$ does not change, and both sequences converge to $\sqrt{a_0b_0}$. The new difference is at most $\frac{(a_n - b_n)^2}{4\sqrt{a_0b_0}}$.
 :::
 
-The last line says how fast. In our example, when the difference is a thousandth, the next one is less than a millionth. Roughly speaking, the number of correct digits at least doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
+The last line says how fast. In our example, when the difference is a thousandth, the next one is less than a millionth. If the difference is at most $10^{-k}$, the next one is less than $10^{-2k}$. So the number of correct digits roughly doubles. As $b_n = \frac2{a_n}$, the first number of the pair follows the rule $a \mapsto \frac12\bigl(a + \frac2a\bigr)$. This is [Newton's way](/read/dev.ana.deriv.newton.what-was-dropped) to $\sqrt2$.
 
 ::drills means
 
 ## When no factor is in sight
 
-Here we were lucky: the difference was halved at each step, so of course it tends to $0$. Often one knows only that a quantity falls, but not by how much. It might fall less and less and stop somewhere above.
+Here we were lucky: the difference became at most half as large at each step, so of course it tends to $0$. Often one knows only that a quantity falls, but not by how much. It might fall less and less and stop somewhere above.
 
 So let $T : X \to X$ be a continuous step on a metric space, and let $V : X \to \mathbb R$ be a continuous function with $V(T(y)) \le V(y)$ for every $y$. Along an orbit the values $V(T^n(x))$ fall, or at least do not rise. What does this say about [the limit set](/read/dev.top.orbits.limit-set.short-steps-for-ever), the set of the places that the orbit approaches again and again?
 
@@ -100,28 +100,30 @@ The height $s$ becomes $\frac s{1 + s}$. So it falls at every point that moves, 
 :::pause restrict
 Use the theorem for the two means, with $V(u, v) = (u - v)^2$. On which space? What goes wrong if one takes all pairs of numbers from $1$ to $2$?
 +++
-Among all pairs, each $(c, c)$ is a fixed point, and all of them have $V = 0$. These are infinitely many on one level, and the theorem says nothing. So one uses first what is kept. On the set of all pairs of numbers from $1$ to $2$ with $uv = 2$ there is only one fixed point. This set is closed and bounded, so it is compact, and the step maps it to itself, because both means lie between the two numbers.
+Among all pairs, each $(c, c)$ is a fixed point, and all of them have $V = 0$. These are infinitely many on one level. So the theorem says only that all limit points lie on the diagonal, and not that the orbit converges. So one uses first what is kept. On the set of all pairs of numbers from $1$ to $2$ with $uv = 2$ there is only one fixed point. This set is closed and bounded, so it is compact, and the step maps it to itself, because both means lie between the two numbers and the product is kept. For another start $a, b$ one takes the numbers between $a$ and $b$, with the ends, and the pairs with $uv = ab$.
 :::
 
 That is the right order in general. *First what is kept, to make the space small. Then what falls.*
 
 ## A quantity that stands still too early
 
-It is needed, too, that the quantity *really falls* at every point that moves. Take the step $T(x, y) = (-x, \frac y2)$ in the plane and $V(x, y) = x^2 + y^2$. This never rises.
+The theorem also asks that the quantity *really falls* at every point that moves. One cannot simply leave this out. Take the square of all $(x, y)$ with $x$ and $y$ from $-1$ to $1$, which is compact, the step $T(x, y) = (-x, \frac y2)$ and $V(x, y) = x^2 + y^2$. This never rises, and the only fixed point is $(0, 0)$.
 
 :::pause stands-still
 Where does $V$ stand still? What is the limit set of $(1, 1)$? What does the first half of the theorem still tell you?
 +++
-$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places. The orbit of $(1, 1)$ is $(-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that a step does not change $V$ on the limit set, so this set lies on the line $y = 0$. It also says that $V$ has only one value there. Along the orbit $V$ tends to $1$, so only $(1, 0)$ and $(-1, 0)$ are left. But $V$ cannot show that the orbit comes to rest, and it does not.
+$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places if $x \ne 0$. The orbit of $(1, 1)$ is $(1, 1), (-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that a step does not change $V$ on the limit set, so this set lies on the line $y = 0$. It also says that $V$ has only one value there. Along the orbit $V$ tends to $1$, so only $(1, 0)$ and $(-1, 0)$ are left. But $V$ cannot show that the orbit comes to rest, and it does not.
 :::
 
-So a quantity that never rises tells *where* the end lies. That the orbit comes to rest there is a second question.
+So a continuous quantity that never rises can tell *where* the end lies. That the orbit comes to rest there is a second question.
 
 The tool shows a meeting of six people at a round table. Each has a number, and at each step everybody replaces it by a mean, all at the same moment. In one version they take the mean of their own number and that of the right neighbour. In the other they forget their own number and take the mean of their two neighbours.
 
 ::live top-orbits/table
 
-In both versions the sum of all numbers is kept, and the sum of the squares never rises. But the two versions do not end in the same way. You will find out why in the last problem.
+In both versions the sum of all numbers is kept, and the sum of the squares never rises. But the two versions can end differently. From the numbers $9, 1, 8, 2, 7, 3$ with which the tool begins, all numbers tend to $5$ in the first version. In the second [the numbers come closer and closer to $8$ and $2$][^parity], which change places at each step. The last problem asks for an example with four people.
+
+[^parity]: Look at every second person, with the numbers $x, y, z$ and their mean $m$. After two steps the first of them has $\frac x2 + \frac y4 + \frac z4 = m + \frac{x - m}4$. So every two steps the mean of these three is kept, and the distance from it is divided by $4$. The means of the two groups are $8$ and $2$, and at each single step the groups exchange them.
 
 ::drills watch
 
@@ -129,7 +131,7 @@ In both versions the sum of all numbers is kept, and the sum of the squares neve
 This was your guess about the two means. Compare:
 :::
 
-The number is $\sqrt2$, and one can know it from the product of the first two numbers. Would you have looked for a product? There is no rule for finding what is kept. One tries sums, products, squares, common divisors, and one looks at a few steps with this question in mind.
+The number is $\sqrt2$, and one can know it from the product of the first two numbers. Would you have looked for a product? It may take some searching to find what is kept. One tries sums, products, squares, common divisors, and one looks at a few steps with this question in mind.
 
 :::write whole-proof proof | The theorem, with nothing in front of you
 Let $X$ be a compact metric space, $T : X \to X$ and $V : X \to \mathbb R$ continuous. Suppose that $V(T(y)) < V(y)$ for each $y$ with $T(y) \ne y$, and that $T$ has exactly one fixed point $q$. Prove that every orbit converges to $q$.
@@ -141,23 +143,23 @@ Suppose that $T^n(x)$ does not converge to $q$. Then there is $\varepsilon > 0$ 
 The numbers $V(T^n(x))$ never rise, since at a fixed point $V$ does not change and at all others it falls. By continuity $V(T^{n_k}(x)) \to V(p)$, so the whole sequence $V(T^n(x))$ converges to $V(p)$. Also by continuity $T^{n_k + 1}(x) \to T(p)$, so $V(T^{n_k + 1}(x)) \to V(T(p))$. This is a subsequence of the same sequence, so $V(T(p)) = V(p)$, a contradiction.
 :::
 
-For a pendulum with friction the energy falls as time passes, and nothing happens in steps. How to go from steps to a time that flows, and back, is told in [What changes when time does not come in steps?](/read/dev.top.orbits.flow.three-photographs)
+For a pendulum with friction the energy never rises as time passes, and nothing happens in steps. How to go from steps to a time that flows, and back, is told in [What changes when time does not come in steps?](/read/dev.top.orbits.flow.three-photographs)
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look for a quantity that is kept. It chooses the end.
-- Look for a quantity that falls. It shows where the orbit can end.
-- In a compact space, if it falls wherever something still moves, the orbit can only approach resting points. If there are only finitely many of these on each level, it converges to one. How much the quantity falls does not matter.
-- If it stands still at a point that moves, the orbit may go round for ever at this level.
+- Look for a quantity that is kept. The orbit stays on one of its levels, and if the quantity is continuous, so do all limit points. This can narrow down the possible ends, sometimes to a single one.
+- Look for a quantity that falls. Let the step and the quantity be continuous, and let the quantity never rise. Then it is constant on each limit set.
+- If it even falls wherever something still moves, all limit points are resting points. If the space is also compact and there are only finitely many resting points on each level, every orbit converges to one. How much the quantity falls does not matter.
+- If it stands still at a point that moves, an orbit may move for ever and never come to rest.
 :::
 
 ## Problems
 
 :::write opinions proof | Opinions of neighbours
-In a village everybody has the opinion *yes* or *no* on some question, and everybody has some friends, always in both directions. Each day at most one person changes the opinion, and only if more of the friends think otherwise than think the same. Show that after some day nobody changes the opinion any more. Is this also true if on each day *all* people change at the same moment whose friends mostly think otherwise?
+In a village with finitely many people everybody has the opinion *yes* or *no* on some question, and everybody has some friends, always in both directions. Each day at most one person changes the opinion, and only if more of the friends think otherwise than think the same. Show that after some day nobody changes the opinion any more. Is this also true if on each day *all* people change at the same moment whose friends mostly think otherwise?
 +++ hint
 Count the pairs of friends who disagree.
 +++

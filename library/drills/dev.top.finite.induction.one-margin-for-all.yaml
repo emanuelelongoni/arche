@@ -4,8 +4,9 @@ piles:
   title: How much room?
   show: 2
   place: after the pause on the space without zero
-  note: '*The worst place.* A common margin has to serve the point with the least room. It often lies in the middle of the
-    stretch where two sets overlap, and seldom at a point that somebody has named.'
+  note: '*The worst place.* A common margin has to serve also where the room is smallest. In the intervals below look at the
+    middle of each stretch where two sets overlap, if both sets are needed there. It may be a point that is also the end of
+    a third set.'
   items:
   - id: dev.top.finite.induction.one-margin-for-all/best-common-margin
     marks:
@@ -72,9 +73,10 @@ piles:
     form: yesno
     question: The line is covered by finitely many open sets. Must there be a common margin?
     answer: false
-    explanation: Take two sets. The first consists of all $x$ that are not whole. The second contains around each whole number
-      $n \ne 0$ the numbers closer to it than $\frac1{|n|}$, and around $0$ those closer than $1$. Near the number $n$ there
-      are points with less room than $\frac1{|n|}$ in both sets.
+    explanation: Take two sets. The first consists of all $x$ that are not integers. The second consists of the numbers closer
+      to $0$ than $1$ and, for each integer $n \ne 0$, the numbers closer to $n$ than $\frac1{|n|}$. For $n \ge 3$ the interval
+      around $n$ does not meet the others. So the number $n + \frac1{2n}$ has the room $\frac1{2n}$ in each of the two sets,
+      and not more. For large $n$ this room $\frac1{2n}$ is as near to $0$ as one likes.
     lean:
       status: open
       scope: To be written.
@@ -159,7 +161,7 @@ piles:
     options:
     - The set is countable or finite.
     - The set is path connected or empty.
-    - The set is covered by countably many sets of a given family.
+    - The set can be covered by at most countably many sets of a given family. (Finitely many or none are allowed.)
     - Any two points of the set are at a distance less than $1$ (in a metric space).
     - On the set a given sequence of functions converges to $0$ uniformly.
     notes:
@@ -173,8 +175,9 @@ piles:
     - 2
     - 4
     explanation: In these three cases the sets with the property form an ideal. For the last one take the larger of the two
-      places from which on the functions are small. Being path connected passes neither to subsets nor to unions, and being
-      short does not pass to unions.
+      places from which on the functions are small. For the other two take a space with only two points, at the distance $1$.
+      It is compact, and each point is an open set by itself, path connected and with no two points far apart. But the whole
+      space is not path connected, and its two points are not at a distance less than $1$.
     lean:
       status: open
       scope: To be written.
@@ -193,14 +196,17 @@ piles:
       value. A set is called good if it is empty or $f$ has a largest value on it. Which is the first line that does not follow?
     lines:
     - The empty set is good.
-    - 'If $A$ and $B$ are good, so is $A \cup B$: take the larger of the two largest values.'
+    - 'If $A$ and $B$ are good, so is $A \cup B$: if one of them is empty, the union is the other, and if not, take the larger
+      of the two largest values.'
     - If $A$ is good, so is every subset of $A$.
     - Every point has a good open set around it.
     - So the whole space is good.
     answer: 2
     explanation: The function $f(x) = x$ has a largest value on $[0, 1]$ and none on $[0, 1)$. The statement is true, but
       another property is needed. Suppose that there is no largest value, and call $A$ good if some value $f(z)$ is greater
-      than all values on $A$.
+      than all values on $A$. This passes to subsets, and for a union one takes the larger of the two values. For each $x$
+      there is a $z$ with $f(z) > f(x)$, and the points $y$ with $f(y) < f(z)$ form a good open set around $x$. So the whole
+      space is good, and some $f(z)$ is greater than itself. This is impossible.
     lean:
       status: open
       scope: To be written.
@@ -226,8 +232,8 @@ piles:
   title: One delta for all
   show: 2
   place: after the pause on the square root
-  note: '*Where might it fail?* On a compact space nowhere. On other spaces look at the places that are missing, and at the
-    far ends. There the values may change faster and faster.'
+  note: '*Where might it fail?* For a continuous map on a compact metric space nowhere. On other spaces look at the places
+    that are missing, and at the far ends. There the values may change faster and faster.'
   items:
   - id: dev.top.finite.induction.one-margin-for-all/which-uniform
     marks:
@@ -287,7 +293,9 @@ piles:
     - 1/38
     explanation: 'The worst place decides. For $3x$ all places are alike. The square root is worst at $0$: the value $\frac1{10}$
       is taken at $\frac1{100}$. The function $\frac1x$ falls fastest at $\frac12$. From $2$ it falls to $\frac{19}{10}$,
-      the value at $\frac{10}{19}$, and $\frac{10}{19} - \frac12 = \frac1{38}$.'
+      the value at $\frac{10}{19}$, and $\frac{10}{19} - \frac12 = \frac1{38}$. So no larger $\delta$ will do. And $\frac1{38}$
+      serves everywhere. For $x \ge \frac12$ and $0 < h < \frac1{38}$ the fall from $x$ to $x + h$ is $\frac{h}{x(x + h)}$.
+      This is at most $\frac{h}{\frac12(\frac12 + h)}$, which is less than $\frac1{10}$.'
     lean:
       status: open
       scope: To be written.
@@ -302,12 +310,13 @@ piles:
       load: 3
       belief: Uniform continuity says nothing about points that are missing.
     form: yesno
-    question: Let $f$ be uniformly continuous on the numbers $x > 0$, and let $x_1, x_2, \dots$ tend to $0$, all $x_n > 0$.
-      Must the values $f(x_n)$ converge?
+    question: Let $f$ be a uniformly continuous real function on the numbers $x > 0$, and let $x_1, x_2, \dots$ tend to $0$,
+      all $x_n > 0$. Must the values $f(x_n)$ converge?
     answer: true
     explanation: The points $x_n$ come close to each other, so with one $\delta$ for all of them the values come close to
-      each other too. So they form a Cauchy sequence of real numbers and converge. For a function that is only continuous
-      this fails, as $\sin \frac1x$ shows.
+      each other too. So they form a Cauchy sequence of real numbers and converge. If $f$ is only known to be continuous,
+      the values need not converge. For $f(x) = \sin \frac1x$ take $x_n = \frac1{\pi / 2 + n \pi}$. Then $x_n$ tends to $0$,
+      and $f(x_n) = (-1)^n$.
     lean:
       status: open
       scope: To be written.

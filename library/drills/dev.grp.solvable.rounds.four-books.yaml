@@ -28,8 +28,7 @@ piles:
     - 2
     - 3
     - 2
-    explanation: A commutative group needs one. For the pentagon the rotations form a commutative normal subgroup, and the
-      quotient has two elements. $S_4$ needs three, since $S_4' = A_4$, $A_4' = V$ and $V' = \{e\}$.
+    explanation: A commutative group needs one, if it has more than one element. For the pentagon the rotations form a commutative normal subgroup, and the quotient has two elements, so two are enough. One is not enough, because a reflection and a rotation by a fifth of a turn do not commute. $S_4$ needs three, since $S_4' = A_4$, $A_4' = V$ and $V' = \{e\}$.
     lean:
       scope: To be written.
       status: open
@@ -45,8 +44,7 @@ piles:
       belief: Each term must be normal in the whole group.
     form: choice
     many: true
-    question: Let $V$ be the normal subgroup of $A_4$ with four elements, and $C = \{e, (1\,2)(3\,4)\}$. Which chains show
-      that $S_4$ is solvable?
+    question: Let $V$ be the normal subgroup of $A_4$ with four elements, and $C = \{e, (1\,2)(3\,4)\}$. In which chains is each term normal in the one before, with commutative quotient?
     options:
     - $S_4 \supset A_4 \supset V \supset \{e\}$
     - $S_4 \supset A_4 \supset V \supset C \supset \{e\}$
@@ -55,13 +53,13 @@ piles:
     notes:
     - ''
     - ''
-    - $S_4/V$ is not commutative.
+    - $[(1\,2), (1\,3)] = (1\,2\,3)$ does not lie in $V$, so $S_4/V$ is not commutative.
     - $C$ is not normal in $A_4$.
     answer:
     - 0
     - 1
     explanation: Each term must be normal in the one before, with commutative quotient. $C$ is not normal in $S_4$, but it
-      is in $V$, and this is enough. $S_4/V$ has six elements and is not commutative.
+      is in $V$, and this is enough. The first two chains show at once that $S_4$ is solvable. For the third one would have to look into $S_4/V$ too.
     lean:
       scope: To be written.
       status: open
@@ -69,7 +67,7 @@ piles:
   title: From the parts to the whole
   show: 2
   place: before "The fifth book"
-  note: '*One normal subgroup is enough.* Then look at the two smaller groups.'
+  note: '*Look at both parts,* the normal subgroup and the quotient.'
   items:
   - id: dev.grp.solvable.rounds.four-books/which-conclusion
     marks:
@@ -113,11 +111,11 @@ piles:
       load: 3
       belief: Derived lengths add up.
     form: choice
-    question: $N$ has the derived length $2$ and $G/N$ has $3$. What can the derived length of $G$ be?
+    question: $N$ has the derived length $2$ and $G/N$ has $3$. What do you know about the derived length of $G$?
     options:
-    - any number from $3$ to $5$, and no other
-    - only $5$
-    - any number up to $5$
+    - It lies from $3$ to $5$, and for some such $G$ it is $3$.
+    - It is always $5$.
+    - It is at most $5$, and for some such $G$ it is smaller than $3$.
     notes:
     - ''
     - For a direct product it is $3$.
@@ -149,7 +147,7 @@ piles:
     - 2
     - 2
     explanation: In a product one plays in both places at the same time. So one waits for the slower one, and the larger number
-      counts. $S_4$ needs $3$ rounds, $S_3$ and $A_4$ need $2$, and a commutative group needs $1$.
+      counts. $S_4$ needs $3$ rounds, $S_3$ and $A_4$ need $2$, and $C_5$ needs $1$.
     lean:
       scope: To be written.
       status: open
@@ -213,7 +211,7 @@ piles:
     notes:
     - ''
     - Where does $1$ go?
-    - This happens with only four letters.
+    - 'This is $[(1\,2\,3), (1\,2\,4)]$, whose cycles share two letters. The two cycles here share only the letter $1$.'
     - The two cycles do not commute.
     answer: 0
     explanation: 'By the rule with $a, b, c, d, e = 1, 2, 3, 4, 5$ it is $(1\,2\,3)$. Check one letter: $1 \to 5 \to 5 \to

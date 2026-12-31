@@ -125,12 +125,12 @@ export const pieces = {
       },
     });
     const draw = () => {
-      const c = X.near(a) ? [0, 0] : X.left(a), n = Math.hypot(...c), [x, y] = [O[0] + a[0] * U, O[1] - a[1] * U];
+      const root = X.near(a), c = X.left(a), n = Math.hypot(...c), [x, y] = [O[0] + a[0] * U, O[1] - a[1] * U];
       Object.entries({ cx: x, cy: y, r: Math.min(n * 40, 600) }).forEach(([k, v]) => disc.setAttribute(k, v));
-      g.classList.toggle("open", n === 0);
+      g.classList.toggle("open", !!root);
       g.draw();
-      const z = ([u, v]) => `${num(u, 2)} ${v < 0 ? "-" : "+"} ${num(Math.abs(v), 2)}\\,i`.replace(/−/g, "-");
-      say(says, n === 0 ? `Very near to your point lies $a = \\frac{1 ${a[1] > 0 ? "+" : "-"} i\\sqrt3}2$. Exactly there $a^2 - a + 1 = 0$, and there is no reason.` : `$a = ${z(a)}$. A sum of multiples of the three polynomials is the number $a^2 - a + 1 \\approx ${z(c)}$. The smaller the disc, the nearer it is to $0$. One divides by it, and there is a reason. The factors in it contain $\\frac1{a^2-a+1}$, which has about the size $${num(1 / n, 1)}$.`);
+      const z = ([u, v], k = 2) => `${num(u, k)} ${v < 0 ? "-" : "+"} ${num(Math.abs(v), k)}\\,i`.replace(/−/g, "-");
+      say(says, root ? `$a = ${z(a)}$, and $a^2 - a + 1 \\approx ${z(c, 4)}$. There is still a reason, with numbers of about the size $${num(1 / n, 0)}$. But very near to your point lies $\\frac{1 ${a[1] > 0 ? "+" : "-"} i\\sqrt3}2$. Exactly there $a^2 - a + 1 = 0$, and there is no reason.` : `$a = ${z(a)}$. A sum of multiples of the three polynomials is the number $a^2 - a + 1 \\approx ${z(c)}$. The smaller the disc, the nearer it is to $0$. One divides by it, and there is a reason. The factors in it contain $\\frac1{a^2-a+1}$, which has about the size $${num(1 / n, 1)}$.`);
     };
     box.append(says);
     draw();
@@ -173,7 +173,7 @@ export const pieces = {
     const svg = picture(box, "0 0 420 400", "Seven people in a circle"), says = line(), v = X.OFFER.map((l) => l.at(-1)), controls = el('<div class="controls"></div>');
     let s = 0;
     const at = (i) => [210 + 150 * Math.sin((i * 2 * Math.PI) / 7), 200 - 150 * Math.cos((i * 2 * Math.PI) / 7)];
-    const names = ["was one named pair there", "were two named pairs there together", "were three named pairs there together"];
+    const names = ["was one named pair there", "were two named pairs there together, with four different people", "were three named pairs there together, with six different people"];
     controls.append(el("<p>How many pairs are given?</p>"), choice([[0, "none"], [1, "one"], [2, "two"], [3, "three"]], 0, (x) => ((s = x), draw())));
     names.forEach((n, i) => controls.append(el(`<p>How often ${n}?</p>`), choice(X.OFFER[i].map((d) => [d, `$\\frac1{${d}}$`]), v[i], (d) => ((v[i] = d), draw()))));
     const draw = () => {
@@ -183,7 +183,7 @@ export const pieces = {
       X.range(6 - 2 * s).forEach((k) => lines(2 * s, 2 * s + 1 + k, "maybe"));
       X.range(7).forEach((i) => S("circle", { cx: at(i)[0], cy: at(i)[1], r: 19, class: i < 2 * s ? "body-in" : i === 2 * s ? "body-now" : "body-out" }, svg));
       const ok = X.agrees(v, s), good = [0, 1, 2].filter((k) => X.agrees(v, k)).length, want = s ? `\\frac1{${v[s - 1]}}` : "1";
-      const part = s === 3 ? "Three pairs are given. For the person who is left there is no partner, so the chances of the partners add up to $0$." : `${["Nobody is paired yet", "One pair is given", "Two pairs are given"][s]}. The marked person has ${6 - 2 * s} possible partners, and their chances add up to $${6 - 2 * s} \\cdot \\frac1{${v[s]}}$.`;
+      const part = s === 3 ? "Three pairs are given. For the person who is left there is no partner, so the sum over the partners is $0$." : `${["Nobody is paired yet", "One pair is given", "Two pairs are given"][s]}. The marked person has ${6 - 2 * s} possible partners. For each of them take the chance that this new pair was there${s ? " together with the given ones" : ""}. The sum is $${6 - 2 * s} \\cdot \\frac1{${v[s]}}$.`;
       say(says, `${part} This should be $${want}$, and it ${ok ? "is" : "is not"}. With at most two given pairs the rumour agrees with itself in ${good} of 3 cases.`);
     };
     box.append(controls, says);
@@ -231,7 +231,7 @@ export const pieces = {
       S("polyline", { points: curve(X.f), class: "whole" }, g);
       const low = X.lowest(t);
       S("polyline", { points: curve((x) => X.rest(t, x)), class: low >= 0 ? "rest good" : "rest" }, g);
-      const c = num(3.2 - t * t, 3).replace("−", "-");
+      const c = num(3.2 - t * t, 4).replace("−", "-");
       say(says, `$t = ${num(t, 2)}$. The rest is $${num(2 * t, 2)}\\,x^2 - 4x ${c.startsWith("-") ? c : `+ ${c}`}$. ${low >= 0 ? `It is nowhere negative. Its smallest value is about $${num(low, 3)}$.` : "Somewhere it is negative."}`);
     };
     box.append(slider("$t$", 0.1, 2, 0.01, t, (x) => ((t = x), draw())), says);

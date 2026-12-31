@@ -29,18 +29,18 @@ export default function Returns() {
       <p>
         seconds. Add and take away the second time at most <Scrub value={N} min={0} max={60} px={6} label="How often the second time is used" on={setN} /> times, and whole seconds as you like.
       </p>
-      <svg viewBox="0 0 460 120" className="art" role="img" aria-label={`${t.length} times of return from 0 to 1`}>
+      <svg viewBox="0 0 460 120" className="art" role="img" aria-label={`These sums give ${t.length} marks from 0 to 1`}>
         <path className="axis" d={`M${X(0)} 70H${X(1)}`} />
         <path className="rl-b" d={t.map((v) => `M${round(X(v))} 34V70`).join("")} style={t.length > 40 ? { strokeWidth: 1 } : undefined} />
         <text x={X(0)} y={98} textAnchor="middle" style={{ fontSize: 13 }}>0</text>
         <text x={X(1)} y={98} textAnchor="middle" style={{ fontSize: 13 }}>1</text>
       </svg>
       <Said tall="10em">
-        <p className="big">{t.length} times of return within the first second.</p>
+        <p className="big">These sums give {t.length} different marks from 0 to 1.</p>
         <p>
-          The shortest wait between two of them is {dec(gap, 4)}, the longest {dec(wide, 4)}.
+          Between neighbouring marks the shortest gap is about {dec(gap, 4)}, the longest about {dec(wide, 4)}.
         </p>
-        <p>{least ? (Math.abs(gap - wide) < 1e-6 && t.length === returns(b, N + 1).length + 1 ? `No more will come. All of them are multiples of ${least}.` : "Go on until nothing new comes.") : N < 5 ? "Go on. Does this come to an end?" : `The longest wait becomes as short as one likes. With ${name} the marks come near every moment.`}</p>
+        <p>{least ? (Math.abs(gap - wide) < 1e-6 && t.length === returns(b, N + 1).length + 1 ? `Larger numbers add no new marks. The marks are all multiples of ${least} from 0 to 1. The lamp may be back more often than that.` : "Go on until nothing new comes.") : N < 5 ? "Go on. Does this come to an end?" : `The longest gap becomes as short as one likes. With ${name} the marks come near every moment.`}</p>
       </Said>
     </>
   );

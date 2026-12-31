@@ -6,11 +6,12 @@
 - part: Averages
   ask: What distinguishes the corridor from the square roots?
   say: The heights that are allowed at a point form a convex set. An average of allowed heights is allowed. The average of
-    two roots is not a root.
+    two different roots is not a root.
 - part: A hat for each set
   ask: How does one find weights that end before the border?
-  say: Take the distance from the outside of each set, at most $1$. Keep only what exceeds half of the greatest of them, and
-    divide by the sum.
+  say: If only finitely many sets come near each point, take the distance from the outside of each set, at most $1$. (For
+    the whole space take $1$.) Keep only what exceeds half of the greatest of them, and divide by the sum. For other coverings
+    first choose smaller open sets with this property, and unite those that belong to the same set.
 - part: Now walk all the way round
   ask: How do weights and local choices give a choice on the whole space?
   say: Multiply each local choice by its weight, with $0$ outside its set, and add. Near each point only finitely many terms

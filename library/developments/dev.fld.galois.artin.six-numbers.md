@@ -20,7 +20,7 @@ and nothing else. Their sum is $3$, and their product is $1$. Start with $5$ ins
 
 $$5,\quad-4,\quad\tfrac15,\quad-\tfrac14,\quad\tfrac45,\quad\tfrac54 .$$
 
-The sum is $3$ again, and the product is $1$ again. If you start with $2$, you find only $2,-1,\frac12$, but each of them in two ways. Counted twice, they have the sum $3$ and the product $1$ as well.
+The sum is $3$ again, and the product is $1$ again. In both rows the numbers come from the start $x$ by the same six rules: $x$, $1-x$, $\frac1x$, $\frac1{1-x}$, $\frac{x-1}x$ and $\frac x{x-1}$, in some order. If you start with $2$, the six rules give only $2,-1,\frac12$, and each of them twice. Counted twice, they have the sum $3$ and the product $1$ as well.
 
 :::write guess line
 Now add the *squares* of the six numbers. Is this result also the same for every start? Guess first, and then calculate it for $3$ and roughly for $5$.
@@ -34,6 +34,8 @@ To see this clearly we pass from numbers to functions. Let $L=\mathbb{Q}(x)$ be 
 
 $$x,\quad1-x,\quad\frac1x,\quad\frac1{1-x},\quad\frac{x-1}x,\quad\frac x{x-1} .$$
 
+For these six functions are different, each arises by the two substitutions, and if one replaces $x$ by $1-x$ or by $\frac1x$ in one of them, one gets one of the six again.
+
 :::pause
 Let $s(x)$ be the sum of the squares of these six functions. Why does every automorphism in $G$ leave $s$ as it is?
 +++
@@ -46,7 +48,7 @@ $$L^G=\{a\in L:\sigma(a)=a\text{ for all }\sigma\in G\}$$
 
 and call it [the fixed field][^sum] of $G$. In our example, which functions lie in it? The constants, $s$, and all that one can calculate from $s$. Is there more?
 
-[^sum]: The sum of the six functions themselves is fixed too. It happens to be the constant $3$. Such a sum may say nothing, although it is always fixed.
+[^sum]: The sum of the six functions themselves is fixed too. It happens to be the constant $3$. Such a sum may be a mere constant, although it is always fixed.
 
 Instead of $s$ we take a function that is a little simpler:
 
@@ -59,7 +61,7 @@ One finds $s=2j-3$. For $x=3$ we have $j=\frac{343}{36}$, and $2\cdot\frac{343}{
 [A horizontal line above the height $\frac{27}4$][^graph] meets the graph of $j$ six times. These are the six numbers.
 
 [^graph]: ![six-points]
-  The graph of $j$ over the real numbers. At the height $\frac{27}4$ the line touches it at $-1$, $\frac12$ and $2$. These are the three numbers of the start $2$, each counted twice.
+  The graph of $j$ over the real numbers. At the height $\frac{27}4$ the line touches it at $-1$, $\frac12$ and $2$. These are the three numbers of the start $2$, each counted twice. Why six points above this height? To the right of $2$ the graph is continuous and climbs from $\frac{27}4$ beyond every bound. So the line meets it at some $t>2$. The six rules turn $t$ into numbers with the same $j$, and these lie one each in the intervals $x<-1$, $-1<x<0$, $0<x<\frac12$, $\frac12<x<1$, $1<x<2$ and $x>2$. There are no more than six, since $j(x)=c$ is an equation of degree $6$ for $x$.
 
 ## How far down is the fixed field?
 
@@ -83,7 +85,7 @@ So we need a statement that says how large the degree over a fixed field is, *wi
 Let $G$ be a finite group of automorphisms of a field $L$, and let $K=L^G$. Then $[L:K]=|G|$, and every automorphism of $L$ that fixes all elements of $K$ lies in $G$.
 :::
 
-Nothing is assumed about the field $L$. And no roots and no polynomials occur. The group has six elements, so the field is six steps higher. That is all.
+Nothing is assumed about the field $L$. And no roots and no polynomials occur. The group has six elements, so $L$ has the degree $6$ over its fixed field. That is all.
 
 ::drills degree
 
@@ -93,15 +95,17 @@ One half is known: a finite extension has at most as many automorphisms over $K$
 
 [^bound]: [When are there as many symmetries as the degree?](/read/dev.fld.symmetry.torsor.as-many-as-the-degree)
 
-Let $a\in L$. The images $\sigma(a)$ with $\sigma\in G$ are at most $|G|$ elements. Let $f$ be the polynomial that has the different ones among them as simple roots. The group only exchanges the roots, so it fixes the coefficients. So $f$ has coefficients in $K$ and the root $a$. Therefore each $a\in L$ has at most the degree $|G|$ over $K$.
+Let $a\in L$. The images $\sigma(a)$ with $\sigma\in G$ are at most $|G|$ elements. Let $f$ be the product of the factors $T-b$, one for each *different* image $b$. The group only exchanges these factors, so it fixes the coefficients of $f$. So $f$ has coefficients in $K$ and the root $a$. Therefore each $a\in L$ has at most the degree $|G|$ over $K$.
 
 :::pause no
 "Each element has at most the degree $n$. So the extension has at most the degree $n$." Is this step allowed?
 +++
-No. Over the rational functions in two variables modulo $p$ adjoin a $p$th root of each variable. Then each element has at most the degree $p$, but the extension has the degree $p^2$. [When is one element enough to generate an extension?](/read/dev.fld.galois.primitive.three-digits)
+No. Let $K$ be the field of the rational functions in $r$ variables modulo $p$, and adjoin a $p$th root $b_i$ of each variable. The $p$th power of each element of the extension lies in $K$, so each element has at most the degree $p$. But the extension has the degree $p^r$. For the $p^r$ products of powers $b_i^{k_i}$ with $0\le k_i<p$ span it. And [they are independent][^powers]. Already for $r=2$ the step fails, and for large $r$ the degree is as large as one likes. [When is one element enough to generate an extension?](/read/dev.fld.galois.primitive.three-digits)
 :::
 
-In our case the step can be repaired: the polynomial $f$ has simple roots only (one says that the elements are *separable*), and then one element generates every finite part of $L$. But there is a direct way, and it explains more.
+[^powers]: Let the variables be $s_i=b_i^p$. In a relation one can take polynomials $P_k$ in the variables as coefficients: $\sum_kP_k(s)\,b_1^{k_1}\cdots b_r^{k_r}=0$. Its $p$th power is $\sum_kP_k(s)^p\,s_1^{k_1}\cdots s_r^{k_r}=0$, and this is an equation between polynomials in the $s_i$. All exponents in $P_k(s)^p$ are multiples of $p$. So in the summand of $k$ the exponents are $k_1,\dots,k_r$ modulo $p$. Different summands have no monomial in common, so nothing cancels, and all $P_k$ are $0$.
+
+In our case the step can be repaired: the polynomial $f$ has simple roots only (one says that the elements are *separable*), and then each finite extension of $K$ inside $L$ is generated by an element of its own. So it has at most the degree $n$. Any $n+1$ elements of $L$ lie in such a finite extension, since each of them satisfies an equation over $K$. So they are linearly dependent over $K$. But there is a direct way, and it explains more.
 
 ## The shortest solution
 
@@ -141,7 +145,7 @@ How does one find fixed elements, if nobody hands one a $j$? One adds up over th
 
 $$T(a)=\sum_{\sigma\in G}\sigma(a) .$$
 
-This *orbit sum* is always fixed. If several $\sigma$ give the same number, it is added as many times. For the extension of $K$ the sum is also called the *trace* of $a$. In the opening we saw that it may be boring, since $T(x)=3$. Could it be that all orbit sums together are boring?
+This *orbit sum* is always fixed. If several $\sigma$ give the same number, it is added as many times. For the extension of $K$ the sum is also called the *trace* of $a$. In the opening we saw that it may be a constant, since $T(x)=3$. Could it even happen that *all* orbit sums are $0$?
 
 :::pause no
 The field with four elements $\{0,1,\omega,\omega+1\}$ has the automorphism $a\mapsto a^2$. The group has two elements. Calculate $T(1)$. Are all orbit sums $0$?
@@ -165,7 +169,7 @@ Let $G$ be a finite group of automorphisms of $L$ and $K=L^G$.
 (b) Let $k$ be a subfield of $K$, and let $B$ span $L$ as a vector space over $k$. Then the orbit sums $T(b)$ with $b\in B$ span $K$ over $k$.
 :::
 
-Part (b) is a recipe. For finite extensions one needs only the orbit sums of a basis, a finite list. In characteristic $0$ the proof is shorter: there $T(k)=|G|\,k$ for $k\in K$. But for $a\in\mathbb{F}_4$ above this short way is closed, as $|G|=2$ is $0$ there.
+Part (b) is a recipe. If $L$ has a finite degree over $k$, one needs only the orbit sums of a basis of $L$ over $k$, a finite list. In characteristic $0$ the proof is shorter: there $T(k)=|G|\,k$ for $k\in K$. But for $a\in\mathbb{F}_4$ above this short way is closed, as $|G|=2$ is $0$ there.
 
 ::drills sums
 
@@ -175,14 +179,14 @@ What is the orbit sum of $x^2$ for the group of six? And that of $\frac1{x^2}$? 
 
 ## Four points on a line
 
-Why these six functions? Take four different points on a line and a photograph of the line. [The cross-ratio][^cross] $\lambda$ of the four points is the same in each photograph. But it depends on the order in which one names the points. If one names the same four points in another order, one gets one of the six values $\lambda,1-\lambda,\frac1\lambda,\frac1{1-\lambda},\frac{\lambda-1}\lambda,\frac\lambda{\lambda-1}$.
+Why these six functions? Take four different points on a line and a photograph of the line. Here *photograph* means the image under any projective map of the line, also one that no camera could take because it sends a point between the four to infinity. [The cross-ratio][^cross] $\lambda$ of the four points is the same in each photograph. But it can change with the order in which one names the points. If one names the same four points in another order, one gets one of the six values $\lambda,1-\lambda,\frac1\lambda,\frac1{1-\lambda},\frac{\lambda-1}\lambda,\frac\lambda{\lambda-1}$.
 
 [^cross]: A projective map is $x\mapsto\frac{ax+b}{cx+d}$ with $ad-bc\ne0$. It may send a point to $\infty$, the point that is added to the line. If one carries the first three points to $\infty$, $0$ and $1$ by such a map, the fourth one goes to $\lambda$.
 
 :::pause
-You see two sets of four points, without names. When is one a photograph of the other? Which number would you calculate?
+You see two sets of four points, without names. When is one a photograph of the other in this sense? Which number would you calculate?
 +++
-Not $\lambda$, since it depends on the names. A number that is the same for all six values is needed: $j(\lambda)$. It is enough, because $j(\lambda)=j(\mu)$ only if $\mu$ is one of the six values of $\lambda$. For the polynomial $(T^2-T+1)^3-j(\lambda)\,T^2(T-1)^2$ is the product of the six factors $T-\lambda'$, where $\lambda'$ runs through the six values, each counted as often as it occurs. So it has no other roots.
+Not $\lambda$, since it can change with the names. A number that is the same for all six values is needed: $j(\lambda)$. It is enough, because $j(\lambda)=j(\mu)$ only if $\mu$ is one of the six values of $\lambda$. For the polynomial $(T^2-T+1)^3-j(\lambda)\,T^2(T-1)^2$ is the product of the six factors $T-\lambda'$, where $\lambda'$ runs through the six values, each counted as often as it occurs. So it has no other roots.
 :::
 
 :::atom fld.between.four-points | When can four points be carried to four points?
@@ -200,7 +204,7 @@ Let $G$ be a group of $n$ automorphisms of a field $L$, and let $K=L^G$. Prove t
 +++ hint
 Take $n+1$ elements and a homogeneous system with one equation for each $\sigma\in G$.
 +++ hint
-Choose a solution with as few entries other than $0$ as possible, and make one entry $1$.
+Among the solutions other than $0$ choose one with as few entries other than $0$ as possible, and make one of these entries $1$.
 +++
 Suppose $u_1,\dots,u_{n+1}\in L$ are linearly independent over $K$. The system $\sum_j\sigma(u_j)x_j=0$, with one equation for each $\sigma\in G$, has $n$ equations and $n+1$ unknowns. So it has a solution in $L$ other than $0$. Among these let $(x_j)$ be one with the smallest number of entries other than $0$. By multiplying with an element of $L$ we may assume that $x_k=1$ for some $k$.
 
@@ -214,11 +218,11 @@ The equation for $\sigma=1$ is $\sum_ju_jx_j=0$ with $x_j\in K$ and $x_k=1$. Thi
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- What a group of automorphisms fixes is a field. For a finite group it lies exactly $|G|$ steps below.
-- To show that a guessed function generates the fixed field, compare degrees: at most from an equation, at least from the group.
-- Fixed elements are found by adding up over the group. Some of these sums say nothing, but never all of them.
-- A shortest solution of a system that the group preserves is preserved itself.
-- Bounded degrees of the elements do not bound the degree of the extension.
+- What a group of automorphisms of $L$ fixes is a field. If the group is finite, $L$ has exactly the degree $|G|$ over it.
+- To show that a guessed function generates the fixed field, check first that it is fixed. Then compare degrees: at most from an equation, at least from the group.
+- Fixed elements are found by adding up over a finite group. The sums may all be constants, but they are never all $0$, and every fixed element is such a sum.
+- Let a group of automorphisms of a field act on the coefficients of a homogeneous linear system, and suppose that it only permutes the equations. Let it act on a solution entry by entry, each entry in its own place. Among the solutions other than $0$, one with as few entries other than $0$ as possible is fixed, if one of its entries is $1$.
+- A bound for the degrees of the elements need not be a bound for the degree of the extension.
 :::
 
 ## Problems

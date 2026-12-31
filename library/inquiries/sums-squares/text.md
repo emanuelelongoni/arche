@@ -18,7 +18,7 @@ Take a sheet of dotted paper, on which the neighbouring dots are one unit apart.
 You only move one corner, and still all four are on dots, every time.
 
 :::try corners
-Start in a corner of the square and walk along a side: $a$ to the right and $b$ up, where $a$ and $b$ are whole numbers, perhaps negative or $0$. How does one walk along the next side? Why does one arrive at a dot again?
+Start in a corner of the square and walk along a side: $a$ to the right and $b$ up, where $a$ and $b$ are whole numbers, perhaps negative or $0$, but not both $0$. How does one walk along the next side? Why does one arrive at a dot again?
 +++ Ours
 A quarter turn to the left carries the step "$a$ to the right, $b$ up" to "$a$ up, $b$ to the left". So the next side is $-b$ to the right and $a$ up. These are whole numbers again. The other two sides are the same steps backwards. So if one side leads from a dot to a dot, all corners are dots.
 :::
@@ -33,7 +33,7 @@ $$(a + b)^2 - 4 \cdot \frac{ab}2 = a^2 + b^2 .$$
 If $a$ or $b$ is negative, the picture is the same after a turn or in a mirror. If one of them is $0$, the square is not askew, and the formula holds too.
 :::
 
-So an area occurs exactly if it is a **sum of two squares** of whole numbers, where $0$ counts as a square. Up to $20$ these are $1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20$. The areas $3, 6, 7, 11, 12, 14, 15, 19$ are missing.
+So the areas are exactly the numbers $1, 2, 3, \dots$ that are a **sum of two squares** of whole numbers, where $0$ counts as a square. Up to $20$ these are $1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20$. The areas $3, 6, 7, 11, 12, 14, 15, 19$ are missing.
 
 *Do you see a rule in this list?*
 
@@ -72,7 +72,7 @@ A square on the dots has the area $a^2 + b^2$. The factor $3$ occurs in such an 
 # A pattern that turns
 @ What makes a prime number an area?
 
-Put many askew squares of area $5$ side by side, so that they cover the sheet. Their corners form a pattern, a *lattice*, and it contains one dot in five: each square may keep one of its corners, and it has the space of five dots.
+Put many askew squares of area $5$ side by side, so that they cover the sheet. Their corners form a pattern, a *lattice*, and it contains one dot in five. If the side is $(2, 1)$, for example, every fifth dot in each column is a corner.
 
 Now go the other way round. Do not begin with squares, but with a pattern, and look for the squares in it.
 
@@ -114,7 +114,9 @@ If $p$ divides $y - nx$ and $y' - nx'$, it divides the sum and the difference. S
 
 Let $u$ be any coloured dot. It lies in one of these squares, perhaps on the edge. The nearest corner of this square is at most half a diagonal away, that is, at most $\frac{s}{\sqrt2} < s$. The difference between $u$ and this corner is a coloured dot nearer to $(0, 0)$ than $v$. So it is $(0, 0)$, and $u$ is a corner.
 
-Now the area. In a very large disc the number of all dots is about its area, and one in $p$ of them is coloured. The number of the squares is about the area of the disc divided by $s^2$, and there are as many corners as squares, if each square keeps one. So $s^2 = p$. If $v = (a, b)$, then $p = s^2 = a^2 + b^2$.
+Now the area. We know two ways to write the coloured dots. They are the dots $kv + lw$ with whole numbers $k, l$. By the rule $y = nx + pt$ they are also the dots $x\,(1, n) + t\,(0, p)$ with whole numbers $x, t$. So each of the pairs $v, w$ and $(1, n), (0, p)$ can be written with whole numbers by the other one. Write this with two tables $M$ and $N$ of whole numbers: the one leads from the first pair to the second, and the other leads back. As $v$ and $w$ are perpendicular and not $0$, the product $NM$ can only be the unit table, with $1$ in the diagonal and $0$ elsewhere. So $\det N \cdot \det M = 1$. Both determinants are whole numbers, so they are $1$ or $-1$.
+
+So the determinants of the two pairs are equal up to the sign. With $v = (a, b)$ and $w = (-b, a)$ the first one is $a \cdot a - b \cdot (-b) = a^2 + b^2 = s^2$. The second one is $1 \cdot p - n \cdot 0 = p$. So $p = s^2 = a^2 + b^2$.
 :::
 
 For $p = 13$ the piece finds $n = 5$, since $26 = 5^2 + 1$, and in the pattern lies the square with the side $(3, 2)$. We did not have to look for the two squares. One multiple of $13$ that is a square plus $1$ was enough. [Euclid's algorithm for $13$ and $5$](R:dev.nt.squares.descent.times-one-hundred-and-thirty) finds them too.
@@ -229,7 +231,7 @@ Then look at $n\,(u_i^2 + v_i^2) = n^2 - w_i^2$.
 +++ Ours
 By the equation $n$ divides $w_i^2$. So $p$ occurs in $w_i^2$ at least $2e + 1$ times, and as the number of times is even, at least $2e + 2$ times (or $w_i = 0$). It occurs $4e + 2 \ge 2e + 2$ times in $n^2$. So $p^{2e+2}$ divides $n^2 - w_i^2 = n\,(u_i^2 + v_i^2)$. As $n$ contains only $2e + 1$ factors $p$, the prime $p$ divides $u_i^2 + v_i^2$. By what we know from the paper, it divides $u_i$ and $v_i$. This holds for $i = 1, 2, 3$.
 
-So one can divide $u$ and $v$ by $p$. The result is a square on the dots with the area $\frac n{p^2}$, in which $p$ occurs $2e - 1$ times. Repeat this. In the end $p$ occurs once in the area. One more step shows that $p^2$ divides the area, a contradiction.
+So $p^2$ divides $n = u_1^2 + u_2^2 + u_3^2$. If $e = 0$, this is a contradiction, because then $p$ occurs only once in $n$. If $e \ge 1$, divide $u$ and $v$ by $p$. The result is a square on the dots with the area $\frac n{p^2}$, in which $p$ occurs $2(e - 1) + 1$ times. Repeat this. After $e$ steps $p$ occurs once in the area, and we have just seen that this is impossible.
 
 So in $n$ all such primes occur an even number of times, and $n$ is an area on the paper. The other direction is clear: the paper lies in the space.
 :::
@@ -263,7 +265,7 @@ Let $x^2 + y^2 + z^2$ be divisible by $4$. What about $x$, $y$ and $z$?
 A square leaves $0$ or $1$ on division by $4$. So if $4$ divides $x^2 + y^2 + z^2$, all three squares leave $0$, and $x, y, z$ are even. Let $(x, y, z)$ be an edge of the length $2^k$ with $k \ge 1$. Then all coordinates are even. Halve them, and repeat this until the length is $1$. A step of the length $1$ with whole coordinates is $(\pm1, 0, 0)$, $(0, \pm1, 0)$ or $(0, 0, \pm1)$. So the edge was $2^k$ times such a step.
 :::
 
-*For all other lengths there is an askew cube.* Why? In space itself it is not easy to see.
+*For every other whole number $m \ge 1$ there is an askew cube with the edge $m$.* Why? In space itself it is not easy to see.
 
 ## Two crystals
 
@@ -272,7 +274,7 @@ What is an askew cube good for? Lay a second dotted sheet on the first, and turn
 :::piece turned
 :::
 
-*Two whole numbers $p$ and $q$ fix the turn: the point $(1, 0)$ goes to $(a, b)$ divided by $c$, where $a = q^2 - p^2$, $b = 2pq$ and $c = p^2 + q^2$. If $a, b, c$ have a common factor, divide by it first. The dots that meet are gold. Find a turn for which one dot in $13$ meets another one, and one with one in $25$. Can it be one in two, or one in three?*
+*Two whole numbers $p$ and $q$, not both $0$, fix the turn: the point $(1, 0)$ goes to $(a, b)$ divided by $c$, where $a = q^2 - p^2$, $b = 2pq$ and $c = p^2 + q^2$. If $a, b, c$ have a common factor, divide by it first. The dots that meet are gold. Find a turn for which one dot in $13$ meets another one, and one with one in $25$. Can it be one in two, or one in three?*
 
 If a turn around the dot $(0, 0)$ carries another dot $(x, y)$ to a dot $(x', y')$, its cosine and its sine are the fractions
 $$\frac{xx' + yy'}{x^2 + y^2} \quad\text{and}\quad \frac{xy' - yx'}{x^2 + y^2} .$$
@@ -313,7 +315,19 @@ A dot does not move if $x + 2y + 2z = 3x$, that is, $x = y + z$. Then the other 
 If one also sends each dot $(x, y, z)$ to $(-x, -y, -z)$, which carries the dots to themselves, the mirror becomes a turn: the half turn around the line through $(0, 0, 0)$ and $(1, -1, -1)$. For it too, one dot in three comes to lie on a dot.
 :::
 
-In a metal such as copper the atoms sit at the corners and in the middles of the faces of cubes, and two crystals can lie in just this way to each other, mirrored in a common plane. They are called *twins*. For this pattern of atoms the share is [one in three](https://en.wikipedia.org/wiki/Grain_boundary) as well. The dots that meet are called a *coincidence site lattice*.
+In a metal such as copper the atoms sit at the corners and in the middles of the faces of cubes, and two crystals can lie in just this way to each other, mirrored in a common plane. They are called *twins*. [Copper with very many thin twins](https://doi.org/10.1126/science.1092905) is much stronger than ordinary copper.
+
+:::try copper
+Give the cubes the edge $2$. Then the atoms are the dots for which $x + y + z$ is even. Show that also of these dots exactly one in three comes to lie on such a dot.
++++ A hint
+Let $(x', y', z')$ be the image, and suppose that it is a dot. Compare $3x' = x + 2y + 2z$ with $x$: are both even or both odd?
++++ Ours
+Suppose that the image $(x', y', z')$ of an atom is a dot. As $3x' = x + 2y + 2z$, the numbers $x'$ and $x$ are both even or both odd. The same holds for $y'$ and $y$, because $3y' = 2x + y - 2z$, and for $z'$ and $z$, because $3z' = 2x - 2y + z$. So with $x + y + z$ also $x' + y' + z'$ is even, and the image is an atom.
+
+So an atom comes to lie on an atom exactly if $3$ divides $x - y - z$. The step $(2, 0, 0)$ leads from atoms to atoms, and it changes $x - y - z$ by $2$. So in each row of atoms in this direction the remainders $0, 2, 1$ on division by $3$ come in turn, and every third atom is right.
+:::
+
+The dots that meet are called a [*coincidence site lattice*](https://en.wikipedia.org/wiki/Grain_boundary).
 
 :::found
 In space no new areas of squares appear. The edge of a cube is a whole number, and still the cube may stand askew. If one divides an askew cube by its edge, one gets a way to lay the dots on themselves so that some of them meet.
@@ -335,18 +349,18 @@ The third direction did not help, and the fourth one does. How far does it help?
 :::piece signs
 :::
 
-*In each row stand the same four numbers $a, b, c, d$. So all four rows have the same length. Press an entry to change its sign, until any two rows are perpendicular, whatever the numbers are.*
+*In each row stand the same four numbers $a, b, c, d$, not all $0$. So all four rows have the same length. Press an entry to change its sign, until any two rows are perpendicular, whatever the numbers are.*
 
 One solution is
 $$\begin{pmatrix} a & b & c & d \\ -b & a & -d & c \\ -c & d & a & -b \\ -d & -c & b & a \end{pmatrix} .$$
-In the upper left corner stands the square on the paper with the side $(a, b)$ and the next side $(-b, a)$.
+If $a$ and $b$ are not both $0$, the square on the paper with the side $(a, b)$ and the next side $(-b, a)$ stands in the upper left corner.
 
-So whenever $n = a^2 + b^2 + c^2 + d^2$, there is a four-dimensional cube with the edge $\sqrt n$ on the dots. For $n = 3$ it has the edges $(1, 1, 1, 0)$, $(-1, 1, 0, 1)$, $(-1, 0, 1, -1)$, $(0, -1, 1, 1)$. *Which numbers are sums of four squares?*
+So whenever a whole number $n \ge 1$ is a sum $a^2 + b^2 + c^2 + d^2$ of four squares of whole numbers, there is a four-dimensional cube with the edge $\sqrt n$ on the dots. For $n = 3$ it has the edges $(1, 1, 1, 0)$, $(-1, 1, 0, 1)$, $(-1, 0, 1, -1)$, $(0, -1, 1, 1)$. *Which numbers are sums of four squares?*
 
 ## Nesting again
 
 :::try product
-Let $m$ and $n$ be sums of four squares. Show that $mn$ is one, by putting one cube on the corners of the other.
+Let $m, n \ge 1$ be sums of four squares of whole numbers. Show that $mn$ is one, by putting one cube on the corners of the other.
 +++ A hint
 Write the edges of a cube as the rows of a table $A$. What is $A\,A^{\mathsf T}$?
 +++ Ours
@@ -382,22 +396,30 @@ Modulo $p$ we have
 $$z^2 + w^2 = (ax + by)^2 + (bx - ay)^2 = (a^2 + b^2)(x^2 + y^2) = -(x^2 + y^2) .$$
 :::
 
-So each coloured dot other than $(0, 0, 0, 0)$ has one of the distances $\sqrt p, \sqrt{2p}, \sqrt{3p}, \dots$ from $(0, 0, 0, 0)$. We need one with the first of these distances. To find it, count space. Suppose that all coloured dots except $(0, 0, 0, 0)$ were at least $\sqrt{2p}$ away from it. Then any two coloured dots are at least $\sqrt{2p}$ apart, since their difference is a coloured dot. *Put a ball with the radius $\tfrac12\sqrt{2p}$ around each of them.* The balls do not overlap.
+So each coloured dot other than $(0, 0, 0, 0)$ has one of the distances $\sqrt p, \sqrt{2p}, \sqrt{3p}, \dots$ from $(0, 0, 0, 0)$. We need one with the first of these distances. To find it, count space. Suppose that all coloured dots except $(0, 0, 0, 0)$ were at least $\sqrt{2p}$ away from it. Then any two coloured dots are at least $\sqrt{2p}$ apart, since their difference is a coloured dot. *Put a ball with the radius $\tfrac12\sqrt{2p}$ around each of them.* The balls do not overlap. Two of them may touch in one point, but no more.
 
 :::try disc
 Try it first on the paper, with the dots for which $p$ divides $y - nx$, where $p$ divides $n^2 + 1$. There one dot in $p$ is coloured, and for each coloured dot $p$ divides $x^2 + y^2$. Why can the discs with the radius $\tfrac12\sqrt{2p}$ not lie side by side without overlapping?
++++ A hint
+Look at all coloured dots with $0 \le x < Mp$ and $0 \le y < Mp$, where $M$ is a large whole number. How many are there? In which square do all their discs lie?
 +++ Ours
-Modulo $p$ we have $x^2 + y^2 = x^2 + n^2x^2 = 0$. So the distances from $(0, 0)$ are $\sqrt p, \sqrt{2p}$ and so on. If $\sqrt p$ did not occur, the discs would not overlap. Each of them has the area $\pi \cdot \frac{2p}4 = \frac\pi2\,p > p$. But there is one coloured dot for each piece of the paper with the area $p$. The discs would need more paper than there is.
+Modulo $p$ we have $x^2 + y^2 = x^2 + n^2x^2 = 0$. So the distances from $(0, 0)$ are $\sqrt p, \sqrt{2p}$ and so on. If $\sqrt p$ did not occur, the discs would not overlap. Each of them has the area $\pi \cdot \frac{2p}4 = \frac\pi2\,p$.
+
+Take a whole number $M \ge 1$. In each of the $Mp$ columns with $0 \le x < Mp$ there are $M$ coloured dots with $0 \le y < Mp$. So these are $M^2p$ dots. Their discs, with the radius $r = \frac12\sqrt{2p}$, all lie in a square with the side $Mp + 2r$. If they did not overlap,
+$$M^2p \cdot \frac\pi2\,p \le (Mp + 2r)^2, \quad\text{that is,}\quad \frac\pi2 \le \Bigl(1 + \frac{2r}{Mp}\Bigr)^2 .$$
+This would hold for every $M$. But for large $M$ the right side comes as near to $1$ as one likes, and $\frac\pi2 > 1$. The discs would need more paper than there is.
 :::
 
 :::try ball
-The ball with the radius $r$ in four dimensions has the volume $\frac{\pi^2}2 r^4$. Finish the proof for a prime $p$. If you want, derive the volume too: over each point $(x, y)$ of a disc stands a disc.
+The ball with the radius $r$ in four dimensions has the volume $\frac{\pi^2}2 r^4$. Finish the proof for an odd prime $p$. If you want, derive the volume too: over each point $(x, y)$ of a disc stands a disc.
 +++ A hint
-How much space is there for each coloured dot?
+Count the coloured dots whose four coordinates are at least $0$ and smaller than $Mp$, as on the paper.
 +++ Ours
-There is one coloured dot for each piece of space with the volume $p^2$. A ball with the radius $\frac12\sqrt{2p}$ has the volume
-$$\frac{\pi^2}2 \cdot \Bigl(\frac{2p}4\Bigr)^2 = \frac{\pi^2}8\,p^2 > p^2 ,$$
-since $\pi^2 > 9$. So the balls overlap, and there is a coloured dot with $x^2 + y^2 + z^2 + w^2 = p$.
+A ball with the radius $r = \frac12\sqrt{2p}$ has the volume
+$$\frac{\pi^2}2 \cdot \Bigl(\frac{2p}4\Bigr)^2 = \frac{\pi^2}8\,p^2 .$$
+Take a whole number $M \ge 1$ and all coloured dots whose four coordinates are at least $0$ and smaller than $Mp$. For each of the $(Mp)^2$ choices of $x$ and $y$ there are $M$ right values of $z$ and $M$ of $w$. So these are $M^4p^2$ dots, and their balls lie in a four-dimensional box with the edge $Mp + 2r$. If the balls did not overlap,
+$$M^4p^2 \cdot \frac{\pi^2}8\,p^2 \le (Mp + 2r)^4, \quad\text{that is,}\quad \frac{\pi^2}8 \le \Bigl(1 + \frac{2r}{Mp}\Bigr)^4 .$$
+This would hold for every $M$. But for large $M$ the right side comes as near to $1$ as one likes, and $\frac{\pi^2}8 > 1$, since $\pi^2 > 9$. So two balls overlap. The difference of their centres is a coloured dot other than $(0, 0, 0, 0)$ that is nearer to it than $\sqrt{2p}$. So its distance is $\sqrt p$, and $x^2 + y^2 + z^2 + w^2 = p$.
 
 *The volume.* Over the point $(x, y)$ with the distance $s$ from the centre stands the disc $z^2 + w^2 \le r^2 - s^2$ with the area $\pi(r^2 - s^2)$. The points with a distance between $s$ and $s + ds$ fill a ring with the area $2\pi s\,ds$. So the volume is
 $$\int_0^r \pi(r^2 - s^2)\,2\pi s\,ds = 2\pi^2\Bigl(\frac{r^4}2 - \frac{r^4}4\Bigr) = \frac{\pi^2}2\,r^4 .$$
@@ -415,7 +437,7 @@ And now the askew cubes in space. For four numbers there are two different table
 $$B = \begin{pmatrix} a & b & c & d \\ -b & a & d & -c \\ -c & -d & a & b \\ -d & c & -b & a \end{pmatrix} .$$
 
 :::try tilt
-Let $m = a^2 + b^2 + c^2 + d^2$. (1) What stands in the first row and in the first column of $A\,B^{\mathsf T}$? (2) Why does this give a cube with the edge $m$ in space?
+Let $m = a^2 + b^2 + c^2 + d^2$ with whole numbers $a, b, c, d$ that are not all $0$. (1) What stands in the first row and in the first column of $A\,B^{\mathsf T}$? (2) Why does this give a cube with the edge $m$ in space?
 +++ A hint
 $A$ and $B$ have the same first row, and the rows of $B$ are perpendicular to each other.
 +++ Ours
@@ -430,10 +452,10 @@ $$\begin{aligned}
 &(2(bc + ad),\ a^2 - b^2 + c^2 - d^2,\ 2(cd - ab)) ,\\
 &(2(bd - ac),\ 2(cd + ab),\ a^2 - b^2 - c^2 + d^2) .
 \end{aligned}$$
-For $a = b = c = 1$, $d = 0$ this is $(1, 2, 2)$, $(2, 1, -2)$, $(-2, 2, -1)$, up to a sign in the last row the cube that we have seen. The formulas are those by which [quaternions turn space](A:geo.quaternions.rotation).
+For $a = b = c = 1$, $d = 0$ this is $(1, 2, 2)$, $(2, 1, -2)$, $(-2, 2, -1)$, up to a sign in the last row the cube that we have seen. These three rows, divided by $m$, are the table of a turn of the space: it sends the three unit steps to the *columns* of this table. It is the turn that [belongs to the quaternion](A:geo.quaternions.rotation) $\frac1{\sqrt m}(a + bi + cj + dk)$, which has the length $1$.
 
 :::try askew
-Show: there is an askew cube with the edge $m$ on the dots of space for each $m$ that is not one of $1, 2, 4, 8, \dots$
+Show: there is an askew cube with the edge $m$ on the dots of space for each whole number $m \ge 1$ that is not one of $1, 2, 4, 8, \dots$
 +++ A hint
 If $p$ divides $m$, one can enlarge a cube with the edge $p$. So it is enough to consider odd primes. When does the cube above lie straight?
 +++ Another hint
@@ -449,22 +471,22 @@ Write $p = a^2 + b^2 + c^2 + d^2$. As $p$ is no square, at least two of the four
 :::
 
 :::found
-In four directions each length $\sqrt n$ is the edge of a cube on the dots. The proof counts space: balls around the dots of a pattern would need more than there is. Two of these cubes together give the askew cubes in space.
+In four directions each of the lengths $\sqrt1, \sqrt2, \sqrt3, \dots$ is the edge of a cube on the dots. The proof counts space: balls around the dots of a pattern would need more than there is. Two of these cubes together give the askew cubes in space.
 :::
 
 # Counting directions
 @ What happens with five, six, seven?
 
-In general, let $k$ be the number of directions. Write the edges of a cube as the rows of a table $A$ with $k$ rows and $k$ columns, a *matrix*. Let $A^{\mathsf T}$ be the same table with rows and columns exchanged. Then the entry of $A\,A^{\mathsf T}$ in the row $i$ and the column $j$ is the product of the edges $i$ and $j$. So $A$ is a *cube with $k$ edges* of the length $\sqrt n$ exactly if
+In general, let $k \ge 1$ be the number of directions, and let $n \ge 1$ be a whole number. Write the edges of a cube as the rows of a table $A$ with $k$ rows and $k$ columns, a *matrix*. Let $A^{\mathsf T}$ be the same table with rows and columns exchanged. Then the entry of $A\,A^{\mathsf T}$ in the row $i$ and the column $j$ is the product of the edges $i$ and $j$. So $A$ is a *cube with $k$ edges* of the length $\sqrt n$ exactly if
 $$A\,A^{\mathsf T} = n\,I ,$$
 where $I$ has the entry $1$ in the diagonal and $0$ elsewhere. We consider only tables of whole numbers. We ask for which $k$ and $n$ there is one.
 
-Two cubes can be set side by side: a table for $k$ directions and one for $l$ directions, along the diagonal of a larger table with zeros elsewhere, are a table for $k + l$ directions.
+Two cubes with edges of the *same* length $\sqrt n$ can be set side by side: a table for $k$ directions and one for $l$ directions, along the diagonal of a larger table with zeros elsewhere, are a table for $k + l$ directions and the same $n$.
 
 :::try blocks
 What do you get in this way for $4, 5, 6, 7, 8$ directions from what we know?
 +++ Ours
-For $8$ take two cubes for four directions: each $n$ is possible. In the same way for $12, 16, \dots$
+For $8$ take the same cube for four directions twice: each $n \ge 1$ is possible. In the same way for $12, 16, \dots$
 
 For $6 = 4 + 2$ or $2 + 2 + 2$ each $n$ that is a sum of two squares is possible. For $5 = 4 + 1$ and $7 = 4 + 3$ each square $n$ is possible. But for these numbers the cube $\sqrt n \cdot I$ would do as well.
 :::
@@ -492,19 +514,19 @@ Show that $y_1^2 + \dots + y_6^2 = n\,(x_1^2 + \dots + x_6^2)$.
 The row $y = (y_1, \dots, y_6)$ is $x_1$ times the first edge plus $x_2$ times the second, and so on. The edges are perpendicular and have the length $\sqrt n$. So the square of the length of $y$ is $x_1^2 n + \dots + x_6^2 n$.
 :::
 
-The same can be done with the cube for *four* directions, which exists for every $n$. With its table $H$ one gets from $x_1, \dots, x_4$ four sums $z_1, \dots, z_4$ with
+The same can be done with the cube for *four* directions, which exists for every whole number $n \ge 1$. With its table $H$ one gets from $x_1, \dots, x_4$ four sums $z_1, \dots, z_4$ with
 $$z_1^2 + z_2^2 + z_3^2 + z_4^2 = n\,(x_1^2 + x_2^2 + x_3^2 + x_4^2) .$$
 Put this in:
 $$y_1^2 + y_2^2 + y_3^2 + y_4^2 + y_5^2 + y_6^2 = z_1^2 + z_2^2 + z_3^2 + z_4^2 + n x_5^2 + n x_6^2 .$$
-Here $x_1, \dots, x_4$ can be calculated from $z_1, \dots, z_4$. So we may turn this round: we choose $z_1, \dots, z_4, x_5, x_6$ as we like, all of them fractions. They determine $x_1, \dots, x_4$, and all the $x_i$ together determine the $y_j$. For the cube with $n = 5$ that begins with the row $(0, 1, 1, 1, 1, 1)$, for example, and the table $H$ with $(a, b, c, d) = (2, 1, 0, 0)$ one gets
+Here $x_1, \dots, x_4$ can be calculated from $z_1, \dots, z_4$. So we may turn this round: we choose $z_1, \dots, z_4, x_5, x_6$ as we like, all of them fractions. They determine $x_1, \dots, x_4$, and all the $x_i$ together determine the $y_j$. Take the cube with $n = 5$ that stands first in the piece below, for example. Its first *column* is $(0, 1, 1, 1, 1, 1)$, so $y_1 = x_2 + x_3 + x_4 + x_5 + x_6$. With the table $H$ for $(a, b, c, d) = (2, 1, 0, 0)$ this is
 $$y_1 = -\tfrac15z_1 + \tfrac25z_2 + \tfrac35z_3 + \tfrac15z_4 + x_5 + x_6 .$$ *Now choose them so cleverly that nearly everything cancels.*
 
 :::try cancel
 Show that one can choose the numbers so that $y_1^2 = z_1^2$, $y_2^2 = z_2^2$, $y_3^2 = z_3^2$, $y_4^2 = z_4^2$, while $x_5$ and $x_6$ remain free.
 +++ A hint
-$y_1$ is a sum $c\,z_1 + \dots$ of multiples of the six free numbers. When can $y_1 = z_1$ be solved for $z_1$? And what does one do if it cannot be solved?
+$y_1$ is a sum $c\,z_1 + \dots$ of multiples of the six free numbers. When does the equation $y_1 = z_1$ determine $z_1$ from the other five? And what does one do if it does not?
 +++ Ours
-Write $y_1 = c z_1 + R$, where $R$ contains only the other five numbers. If $c \ne 1$, the equation $y_1 = z_1$ has the solution $z_1 = \frac R{1 - c}$. If $c = 1$, take $y_1 = -z_1$ instead, with the solution $z_1 = -\frac R2$. In both cases $y_1^2 = z_1^2$, and $z_1$ has become a sum of multiples of the other five numbers. Put it in everywhere.
+Write $y_1 = c z_1 + R$, where $R$ contains only the other five numbers. If $c \ne 1$, the equation $y_1 = z_1$ has the solution $z_1 = \frac R{1 - c}$. If $c = 1$, the equation $y_1 = z_1$ says only $R = 0$, and it does not determine $z_1$. Then take $y_1 = -z_1$ instead, with the solution $z_1 = -\frac R2$. In both cases $y_1^2 = z_1^2$, and $z_1$ has become a sum of multiples of the other five numbers. Put it in everywhere.
 
 Now $y_2$ depends on $z_2, z_3, z_4, x_5, x_6$ only. Do the same with $y_2$ and $z_2$, and so on. After four steps only $x_5$ and $x_6$ are free, and everything depends on them.
 :::
@@ -519,7 +541,7 @@ Put $x_5 = 1$ and $x_6 = 0$. Then $n = y_5^2 + y_6^2$ *with two fractions*. So i
 *Here are cubes with six edges. Below the squares stands the next $y$, written with the numbers that are still free. Cancel one square after another. You choose the sign each time, if both are possible. At the end stands the number $n$ as a sum of two squares. Different signs can lead to different sums.*
 
 :::try fractions
-Suppose that $n = y^2 + y'^2$ with two fractions. Show that $n$ is then also a sum of two squares of whole numbers.
+Let $n \ge 1$ be a whole number, and suppose that $n = y^2 + y'^2$ with two fractions. Show that $n$ is then also a sum of two squares of whole numbers.
 +++ A hint
 What does the law on areas say about $nr^2$, if $r$ is a common denominator?
 +++ Ours
@@ -531,7 +553,7 @@ This shows that the two whole numbers exist. [A line through a circle](R:dev.nt.
 So $\sqrt3$ is not possible for six edges, and neither is any $\sqrt n$ that is not possible for two. If $k = 4m + 2$, the same proof works with $m$ tables $H$: they take care of $4m$ directions, and after $4m$ exchanges two squares are left.
 
 :::law What counts is the remainder on division by four
-Let $k \ge 1$ and $n \ge 1$. In the $k$-dimensional space there is a cube with $k$ edges of the length $\sqrt n$ and all corners on the dots
+Let $k \ge 1$ and $n \ge 1$ be whole numbers. In the $k$-dimensional space there is a cube with $k$ edges of the length $\sqrt n$ and all corners on the dots
 
 for $k = 1, 3, 5, 7, \dots$ if and only if $n$ is a square,
 
@@ -549,7 +571,7 @@ A cube with $k$ edges uses up its directions four at a time. What is left over d
 # Weighing together
 @ Why should one weigh four things at once?
 
-You want to know the weights of four things. You have a balance with two pans that shows the difference between left and right, and each reading is wrong by a small random error. The errors have the mean $0$, the same variance, and do not influence each other. There is time for four weighings.
+You want to know the weights of four things. You have a balance with two pans that shows the difference between left and right, and each reading is wrong by a small random error. The errors have the mean $0$ and the same variance, which is not $0$, and they are independent of each other. There is time for four weighings.
 
 One may weigh each thing alone. *One can do better with the same balance and the same number of weighings.*
 
@@ -561,30 +583,50 @@ One may weigh each thing alone. *One can do better with the same balance and the
 If the thing $j$ lies in the weighing $i$ on the left, write $1$, on the right $-1$, beside the balance $0$. This is a table $A$ with $k$ rows and $k$ columns. The readings are $A$ times the weights, plus the errors.
 
 :::try bound
-Suppose that the weight of the first thing is calculated from the readings as $c_1 r_1 + \dots + c_k r_k$, with fixed numbers $c_i$, and that this gives the right weight whenever the readings have no errors. Show that the variance is at least $\frac1k$ of that of one reading. When is it equal?
+Suppose that the weight of the first thing is calculated from the readings as $c_1 r_1 + \dots + c_k r_k$, with fixed numbers $c_i$, and that this gives the right weight whenever the readings have no errors, whatever the $k$ weights are. Show that its variance is at least $\frac1k$ times that of one reading. When is it equal?
 +++ A hint
-The variance is $c_1^2 + \dots + c_k^2$ times that of one reading. Put only the first thing on the balance, with the weight $1$. What do you get for $c$?
+Show first that the variance is $c_1^2 + \dots + c_k^2$ times that of one reading. Then put only the first thing on the balance, with the weight $1$. What do you get for $c$?
 +++ Another hint
 Use the inequality of Cauchy and Schwarz.
 +++ Ours
+Let $e_1, \dots, e_k$ be the errors and $\sigma^2$ the variance of each. The calculated weight has the error $c_1e_1 + \dots + c_ke_k$. Its mean is $0$, so its variance is the mean of its square. If one multiplies out, one finds $c_i^2e_i^2$ with the mean $c_i^2\sigma^2$, and $2c_ic_je_ie_j$ with the mean $0$, because the errors are independent. So the variance is $(c_1^2 + \dots + c_k^2)\,\sigma^2$.
+
 Let $a = (a_1, \dots, a_k)$ be the first column of $A$. If the first thing has the weight $1$ and all others $0$, the exact readings are $a_1, \dots, a_k$. So $c_1a_1 + \dots + c_ka_k = 1$. By the inequality of Cauchy and Schwarz
 $$1 \le (c_1^2 + \dots + c_k^2)(a_1^2 + \dots + a_k^2) \le (c_1^2 + \dots + c_k^2) \cdot k ,$$
-since each $a_i$ is $0$ or $\pm1$. So $c_1^2 + \dots + c_k^2 \ge \frac1k$. It is equal only if all $a_i$ are $\pm1$ and $c$ is a multiple of $a$, that is $c = \frac1k\,a$.
+since each $a_i$ is $0$ or $\pm1$. So $c_1^2 + \dots + c_k^2 \ge \frac1k$. It is equal exactly if all $a_i$ are $\pm1$ and $c$ is a multiple of $a$, that is $c = \frac1k\,a$.
 :::
 
 :::try perfect
-Show: all $k$ weights reach the smallest possible variance $\frac1k$ exactly if each entry of $A$ is $1$ or $-1$ and $A^{\mathsf T}A = k\,I$.
+Show: all $k$ weights can be calculated with the smallest possible variance, $\frac1k$ times that of one reading, exactly if each entry of $A$ is $1$ or $-1$ and $A^{\mathsf T}A = k\,I$.
 +++ A hint
 The rule for the first thing must give $0$ if only the second thing lies on the balance.
 +++ Ours
 Suppose that all reach it. Then all entries are $\pm1$, and the rule for the thing $j$ is $\frac1k$ times the column $j$. If only another thing $l$ lies on the balance, this rule must give $0$. So the columns $j$ and $l$ are perpendicular. This is $A^{\mathsf T}A = kI$.
 
-Conversely, if $A^{\mathsf T}A = kI$ and all entries are $\pm1$, the rule $\frac1k A^{\mathsf T}$ gives the right weights for exact readings, and each has the variance $k \cdot \frac1{k^2} = \frac1k$.
+Conversely, if $A^{\mathsf T}A = kI$ and all entries are $\pm1$, the rule $\frac1k A^{\mathsf T}$ gives the right weights for exact readings, and each has the variance $k \cdot \frac1{k^2} = \frac1k$ times that of one reading.
 :::
 
-So a perfect plan for $k$ things is a cube on the dots with $k$ edges of the length $\sqrt k$. (From $A^{\mathsf T}A = kI$ follows $A\,A^{\mathsf T} = kI$.) *And no coordinate of an edge may be $0$.* By the law on the remainder there is no such plan for $3, 5, 6$ or $7$ things. For $6$ the reason is that $6$ is no sum of two squares. (For three things the largest of the three variances is never smaller than $\frac12$.)
+So a perfect plan for $k$ things is a cube on the dots with $k$ edges of the length $\sqrt k$. (From $A^{\mathsf T}A = kI$ follows $A\,A^{\mathsf T} = kI$.) *And no coordinate of an edge may be $0$.* By the law on the remainder there is no such plan for $3, 5, 6$ or $7$ things.
 
-But $10 = 9 + 1$ is one. There is a cube with ten edges of the length $\sqrt{10}$ on the dots. Is there also one with $\pm1$ only?
+So what is best for three things? One has to say what one wants. If only the first thing counts, the rows $(1, 1, 1)$, $(1, -1, 0)$, $(1, 0, -1)$ give it $\frac13$ of the variance of a reading, and the two others $\frac23$. Now let us make the *largest* of the three variances as small as possible.
+
+:::try largest
+Show that with three things and three weighings the largest of the three variances is at least $\frac12$ times that of one reading. Find a plan for which each of the three is exactly half of that of one reading.
++++ A hint
+If a thing lies beside the balance at least once, look again at the proof of the bound for this thing.
++++ Another hint
+Otherwise all nine entries are $\pm1$. Subtract the first row from the two others. What does this say about the determinant? The rules for the three weights are the rows of the table $A^{-1}$.
++++ Ours
+Suppose that all three weights can be calculated. The numbers $c$ of the three rules are the rows of a table $C$, and $C\,A$ is the unit table, since the rules are right for all weights. So $C = A^{-1}$, and $\det A \ne 0$.
+
+*A thing lies beside the balance at least once.* Then its column $a$ contains at most two numbers $\pm1$, and the inequality of Cauchy and Schwarz gives $1 \le (c_1^2 + c_2^2 + c_3^2) \cdot 2$. So already this thing has at least $\frac12$.
+
+*All entries are $\pm1$.* If one subtracts the first row from the two others, the determinant stays the same, and two rows now have only the entries $0$ and $\pm2$. So $4$ divides $\det A$. On the other hand $|\det A|$ is the volume of a box, perhaps a slanting one, whose three edges have the length $\sqrt3$. So it is at most $3\sqrt3 < 8$. Hence $\det A = \pm4$. Each entry of $A^{-1}$ is, up to the sign, a determinant $\pm1 \pm 1$ of two rows and two columns, divided by $\det A$. So it is $0$ or $\pm\frac12$, and $c_1^2 + c_2^2 + c_3^2$ is a multiple of $\frac14$. By the bound it is at least $\frac13$, and so at least $\frac12$.
+
+*A plan.* Take the rows $(1, 1, 1)$, $(1, -1, 1)$, $(1, 1, -1)$. Half the sum of the last two readings is the first weight. Half the difference of the first and the second reading is the second weight, and half the difference of the first and the third is the third one. Each has $\frac14 + \frac14 = \frac12$.
+:::
+
+Back to the perfect plans. For $6$ things there is none, because $6$ is no sum of two squares. But $10 = 9 + 1$ is one. There is a cube with ten edges of the length $\sqrt{10}$ on the dots. Is there also one with $\pm1$ only?
 
 :::try signs
 Let $k \ge 3$, and let $r, s, t$ be three rows of a table with entries $\pm1$, each two of them perpendicular. Show that $4$ divides $k$.
@@ -601,13 +643,15 @@ for $2k$ things. [Finite fields give more of them](A:comb.algebraic.hadamard), f
 *Is there one for every multiple of $4$?* Nobody knows. For a long time $668$ was the smallest open case. In August 2026 L. Alpöge, P. Voinov and S. Reynolds-Haertle announced tables for it and for the eleven other open sizes below $2000$. [A paper whose third version is of 13 December 2026](https://arxiv.org/abs/2610.27175) has checked them and counts $61$ sizes up to $10\,000$ for which no table is known.
 
 :::found
-The best way to weigh $k$ things in $k$ weighings is a cube on the dots whose edges have only the coordinates $\pm1$. The law on cubes excludes some $k$, and a simple look at three rows excludes more.
+With $k$ weighings no weight gets a smaller variance than $\frac1k$ of that of a reading. All $k$ weights reach this together exactly if the plan is a cube on the dots whose edges have only the coordinates $\pm1$. The law on cubes excludes some $k$, and a simple look at three rows excludes more.
 :::
 
 # What the dots do not tell
 @ What does it mean if the test says nothing?
 
 There is a card game in which any two cards have exactly one picture in common. Suppose that there is more than one card, that each card shows $n + 1$ pictures with $n \ge 2$, and that, the other way round, any two pictures are together on exactly one card. Then [there are $n^2 + n + 1$ cards and as many pictures, and each picture is on $n + 1$ cards](R:dev.geo.projective.order.one-picture-in-common). Such a pack is also called a *projective plane of the order $n$*. With $3$ pictures on each card one has $7$ cards, with $8$ pictures $57$.
+
+(The reading behind this link begins with four pictures, no three of them on one card. Here one can find them: take two cards, and on each of them two pictures that are not on the other. If three of the four were on one card, two of these three would come from the same one of our two cards. Only this card has both, but the third picture is not on it.)
 
 :::piece pack
 :::
@@ -645,22 +689,24 @@ with fractions $x_{44}$ and $w$. So $x_{44} \ne 0$, and $6 = \bigl(\frac1{x_{44}
 
 This is [the theorem of Bruck and Ryser](A:geo.projective.bruck-ryser): if $n$ leaves $1$ or $2$ on division by $4$ and there is a pack with $n + 1$ pictures on each card, then $n$ is the area of a square on dotted paper.
 
-For $n = 10$ the test says nothing, since $10 = 9 + 1$. That is not the same as "there is one". Clement Lam, Larry Thiel and Stanley Swiercz [reported in 1989](https://doi.org/10.4153/CJM-1989-049-4) that a long search by computer had found no pack with $11$ pictures on each card. So it does not exist. And for $n = 12$, with $157$ cards, nobody knows.
+For $n = 10$ the test says nothing, since $10 = 9 + 1$. That is not the same as "there is one". Clement Lam, Larry Thiel and Stanley Swiercz [reported in 1989](https://doi.org/10.4153/CJM-1989-049-4) that computers had gone through all cases that were left after much mathematics, and that there is no pack with $11$ pictures on each card. Nobody can check such a calculation by hand, and Lam himself called it [an experimental result](https://lawrencecpaulson.github.io/papers/Lam_finite_Proj_plane_order_10.pdf). In 2020 Curtis Bright and four others [repeated the hardest part of the search](https://arxiv.org/abs/2012.04715) in another way. Their numbers of cases differ from the earlier ones, but the answer is the same. Their programs also wrote down reasons that other programs can check. So this answer rests on computers, and we have not checked it here. And for $n = 12$, with $157$ cards, nobody knows.
 
 ## Why the test is complete for cubes and not for cards
 
 An exchange calculates with fractions. So it can only notice what already goes wrong with fractions.
 
 :::try enough
-Suppose that there is a table $A$ with six rows and columns, filled with *fractions*, and $A\,A^{\mathsf T} = nI$, $n$ a whole number. Show that there is also one with whole numbers.
+Suppose that there is a table $A$ with six rows and columns, filled with *fractions*, and $A\,A^{\mathsf T} = nI$ with a whole number $n \ge 1$. Show that there is also one with whole numbers.
 +++ Ours
-In the exchange it was never used that the entries of $A$ are whole numbers. So $n$ is a sum of two squares of fractions, and therefore of whole numbers, $n = a^2 + b^2$. Then three blocks with the rows $(a, b)$ and $(-b, a)$ along the diagonal are a cube of whole numbers.
+In the exchange it was never used that the entries of $A$ are whole numbers. Only $n$ has to be a whole number, for the table $H$. So $n$ is a sum of two squares of fractions, and therefore of whole numbers, $n = a^2 + b^2$. Then three blocks with the rows $(a, b)$ and $(-b, a)$ along the diagonal are a cube of whole numbers.
 :::
 
-So it is with cubes: if one is possible with fractions, one with the same edge is possible with whole numbers, perhaps in another position. For the ten things on the balance and for the cards one asks for more. All entries must be $\pm1$, or all must be $0$ or $1$. Of this the exchange knows nothing, and so it stays silent about ten things to weigh, although there is no perfect plan for them.
+So it is with cubes in every number $k$ of directions, if the edge is $\sqrt n$ with a whole number $n \ge 1$: *if one is possible with fractions, one with the same edge is possible with whole numbers,* perhaps in another position. For $k = 4m + 2$ the proof is the same. For $k = 4m$ there is always one. If $k$ is odd, $(\det A)^2 = n^k$ shows that $\sqrt n$ is $|\det A|$ divided by $n^{(k-1)/2}$, a fraction, so it is a whole number, and there is the straight cube. (For the edge $\frac12$ there is a cube with fractions, but surely none on the dots. There $n = \frac14$ is not a whole number.)
+
+For the ten things on the balance and for the cards one asks for more. All entries must be $\pm1$, or all must be $0$ or $1$. Of this the exchange knows nothing, and so it stays silent about ten things to weigh, although there is no perfect plan for them.
 
 :::found
-"The test finds no obstacle" does not mean "it exists". For cubes on the dots the test is complete. For packs of cards and for perfect plans it is not.
+"The test finds no obstacle" does not mean "it exists". For cubes with the edge $\sqrt n$, $n$ a whole number, the test is complete. For packs of cards and for perfect plans it is not.
 :::
 
 # Your turn
@@ -733,9 +779,9 @@ So one cannot get further than the four rows with which we began.
 :::
 
 :::ours
-*Squares.* On paper a square has the area $a^2 + b^2$, and these are the numbers in which each prime that leaves $3$ on division by $4$ occurs an even number of times. In space there are no others. From four directions on there is a square for every area.
+*Squares.* On paper a square has the area $a^2 + b^2$, and these are the whole numbers $n \ge 1$ in which each prime that leaves $3$ on division by $4$ occurs an even number of times. In space there are no others. From four directions on there is a square for every whole number $n \ge 1$ as area.
 
-*Cubes.* What counts is the number of directions, and of this only the remainder on division by $4$. With $4, 8, 12, \dots$ directions every length $\sqrt n$ is possible. If two directions are left over, $n$ must be the area of a square on the paper. If one or three are left over, the edge must be a whole number.
+*Cubes.* What counts is the number of directions, and of this only the remainder on division by $4$. With $4, 8, 12, \dots$ directions every length $\sqrt n$ with a whole number $n \ge 1$ is possible. If two directions are left over, $n$ must be the area of a square on the paper. If one or three are left over, the edge must be a whole number.
 
 *The reason.* Three things hold it together. A square on the dots makes new paper, so everything can be nested and multiplied. For four directions there is always a cube, because the balls around the dots of a pattern would otherwise not find room. And with this cube $n$ times four squares becomes four squares, which can be cancelled one by one. So directions disappear four at a time, and the last ones decide.
 

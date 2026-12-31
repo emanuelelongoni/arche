@@ -25,21 +25,23 @@ export default function Cord() {
   const slid = (v: number) => A(v) + part * shorter(A(v), B(v));
   const at = (w: number) => ({ cx: Math.round((CX + R * Math.cos(w)) * 10) / 10, cy: Math.round((CY - R * Math.sin(w)) * 10) / 10 });
   const [p, q, m] = [at(A(t)), at(B(t)), at(slid(t))];
-  const opposite = Array.from({ length: 4 * N + 1 }, (_, k) => k / (4 * N)).some((v, k, all) => k > 0 && Math.abs(shorter(A(v), B(v)) - shorter(A(all[k - 1]), B(all[k - 1]))) > 3);
+  // The slid walk is drawn in pieces: a new one begins where the shorter arc changes its side.
+  const jumps = (v: number, before: number) => Math.abs(shorter(A(v), B(v)) - shorter(A(before), B(before))) > 3;
+  const opposite = Array.from({ length: 4 * N + 1 }, (_, k) => k / (4 * N)).some((v, k, all) => k > 0 && jumps(v, all[k - 1]));
   // Unrolled: the angle of each walk as a height, from −90° to twice round.
   const y = (w: number) => BASE - 28 - ((H - 28) * w) / (2 * TURN);
-  const graph = (f: (v: number) => number) => {
-    let [d, last] = ["", NaN];
+  const graph = (f: (v: number) => number, pieces = false) => {
+    let d = "";
     for (let k = 0; k <= N; k++) {
       const w = f(k / N);
-      d += `${Math.abs(w - last) < 1 ? "L" : "M"}${(L + (W * k) / N).toFixed(1)} ${y(w).toFixed(1)}`;
-      last = w;
+      d += `${k === 0 || (pieces && jumps(k / N, (k - 1) / N)) ? "M" : "L"}${(L + (W * k) / N).toFixed(1)} ${y(w).toFixed(1)}`;
     }
     return d;
   };
   const time = (v: number) => setU(clamp(Math.round(v), 0, N));
   const slide = (v: number) => setS(clamp(Math.round(v), 0, 20));
   const long = cord(A(t), B(t));
+  const tie = long > 2 - 1e-12;
   return (
     <>
       <p>The first friend walks evenly once round. Choose how the second one walks. Then slide the first walk towards the second.</p>
@@ -54,7 +56,7 @@ export default function Cord() {
         <path className="frame" d={`M${L} ${BASE - H}V${BASE}M${L} ${y(0)}H${L + W}M${L} ${y(TURN)}H${L + W}M${L} ${y(2 * TURN)}H${L + W}`} />
         <path className="line" style={{ stroke: "var(--canopy)" }} d={graph(A)} />
         <path className="line" style={{ stroke: "var(--other)" }} d={graph(B)} />
-        {s > 0 && <path className="line dash" d={graph(s === 20 ? B : slid)} />}
+        {s > 0 && <path className="line dash" d={s === 20 ? graph(B) : graph(slid, true)} />}
         <path className="thin dash" d={`M${L + W * t} ${BASE - H}V${BASE}`} />
         <text x={L - 16} y={y(0) + 5}>0</text>
         <text x={L - 16} y={y(TURN) + 5}>1</text>
@@ -62,12 +64,12 @@ export default function Cord() {
         <path className="frame" d={`M${TL} ${TY}H${TL + TW}M${TL} ${SY}H${TL + TW}`} />
         <text x={72} y={TY + 5}>time</text>
         <text x={72} y={SY + 5}>slide</text>
-        <Grip svg={svg} x={TL + TW * t} y={TY} now={u} min={0} max={N} says={`${dec(t)} of the time`} kind="b" label="The time" move={(z) => time(((z - TL) / TW) * N)} nudge={(d) => time(u + 2 * d)} />
-        <Grip svg={svg} x={TL + TW * part} y={SY} now={part} min={0} max={1} says={`${dec(part)} of the arc`} kind="a" label="The part of the shorter arc" move={(z) => slide(((z - TL) / TW) * 20)} nudge={(d) => slide(s + d)} />
+        <Grip svg={svg} x={TL + TW * t} y={TY} now={u} min={0} max={N} says={`step ${u} of ${N}`} kind="b" label="The time" move={(z) => time(((z - TL) / TW) * N)} nudge={(d) => time(u + d)} />
+        <Grip svg={svg} x={TL + TW * part} y={SY} now={part} min={0} max={1} says={`${dec(part)} of the arc`} kind="a" label={tie ? "The part of the chosen half of the shore" : "The part of the shorter arc"} move={(z) => slide(((z - TL) / TW) * 20)} nudge={(d) => slide(s + d)} />
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>
-        <p className="big">The cord now has the length {dec(long)}.</p>
-        <p>{opposite ? (s === 20 ? "The first friend has slid the whole arc. This is the second walk, and it is unbroken. But on the way to it the slid walks jump." : s ? "At some time the friends are opposite, and there the slid walk jumps from one side to the other." : "At some time during this walk the friends are at opposite points.") : s ? "The slid walk is unbroken, and it comes back to its start." : "During the whole walk the friends are never opposite."}</p>
+        <p className="big">{tie ? `The cord now has the length 2. The friends are at opposite points.${s ? ` Both arcs are equally long here. The drawing takes the one that goes ${shorter(A(t), B(t)) > 0 ? "counterclockwise" : "clockwise"} from the first friend.` : ""}` : long < 1e-12 ? "The friends are at the same point. The cord has the length 0." : dec(long) === dec(0) ? "The cord is now shorter than 0.005, but not 0." : dec(long) === "2.00" ? "The cord is now just under 2." : `The cord now has the length ${dec(long)}.`}</p>
+        <p>{opposite ? (s === 20 ? "The first friend has slid the whole arc. This is the second walk, and it is unbroken. But on the way to it the slid walks jump." : s ? "At some time the friends are opposite, and there the slid walk jumps. Both arcs are then equally long, and just before and just after it is not the same one that is shorter." : "At some time during this walk the friends are at opposite points.") : s ? "The slid walk is unbroken, and it comes back to its start." : "During the whole walk the friends are never opposite."}</p>
       </div>
     </>
   );

@@ -11,7 +11,7 @@ assumes: []
 
 Choose a point $b$ of a space $X$. A *loop* at $b$ is a walk that begins and ends at $b$ and takes the time $1$. Two loops can be joined: go through the first one and then through the second, each at double speed, so that everything again takes the time $1$.
 
-Now join three loops $\alpha$, $\beta$, $\gamma$. In $(\alpha \cdot \beta) \cdot \gamma$ one has finished $\alpha$ and $\beta$ after half of the time. In $\alpha \cdot (\beta \cdot \gamma)$ one has finished only $\alpha$. *These are two different walks.* If one joins a loop and standing still, the result is again a different walk. And if one goes back, this does not undo that one has gone.
+Now join three loops $\alpha$, $\beta$, $\gamma$. In $(\alpha \cdot \beta) \cdot \gamma$ one has finished $\alpha$ and $\beta$ after half of the time. In $\alpha \cdot (\beta \cdot \gamma)$ one has finished only $\alpha$. *These can be two different walks.* On the circle let $\alpha$ go round once evenly, and let $\beta$ and $\gamma$ stand still. After a quarter of the time the first walk is home, and the second one is opposite. Now let any loop follow after this $\alpha$. After half of the time the joined walk is home, and $\alpha$ alone is opposite. So no loop changes nothing when it is joined, not even standing still. And after a quarter of the time the joined walk is opposite. So no loop that follows, not even the way back, turns the whole into standing still.
 
 So as a rule none of the laws of [a group][^group] holds for loops.
 
@@ -25,7 +25,7 @@ If loops count as the same when one can be deformed into the other, all these la
 
 Think of the loop as a string. It lies in $X$, and both ends are at $b$. Pull it in: at the time $t$ of the deformation let only the part of the walk up to the place $1 - t$ be left,
 $$\text{the walk } s \mapsto \alpha((1 - t) s).$$
-At $t = 0$ this is $\alpha$, and at $t = 1$ nobody moves. So *every* walk can be deformed into standing still. If this is allowed, nothing is remembered.
+At $t = 0$ this is $\alpha$, and at $t = 1$ nobody moves. So *every* walk can be deformed into standing still at its beginning. If this is allowed, all loops at $b$ count as the same.
 
 :::pause
 What happens during this deformation to the ends of the string?
@@ -40,6 +40,8 @@ A *path* from $a$ to $b$ in $X$ is a continuous map $\alpha$ from $[0, 1]$ to $X
 
 The classes $[\alpha]$ of homotopic loops at $b$ form the set $\pi_1(X, b)$.
 :::
+
+One may speak of classes, for every path is homotopic to itself, by a deformation in which nothing happens. A deformation can be run backwards. And two deformations, from $\alpha$ to $\beta$ and from $\beta$ to $\gamma$, can be run one after the other, each at double speed. They agree in the middle, and the ends stay where they are.
 
 [^fixed]: When we [counted turns](/read/dev.top.loops.degree-homotopy.four-bearings), the beginning of a loop was allowed to move, together with its end. Here it is not. What difference this makes we shall see at the end.
 
@@ -74,7 +76,7 @@ For homotopic $\alpha \simeq \alpha'$ and $\beta \simeq \beta'$ also $\alpha \cd
 
 It is called the *fundamental group* of $X$ at $b$. [A continuous map][^maps] $f$ from $X$ to $Y$ sends loops to loops and homotopies to homotopies. So it gives a homomorphism $f_*$ from $\pi_1(X, b)$ to $\pi_1(Y, f(b))$, with $f_*[\alpha] = [f \circ \alpha]$.
 
-[^maps]: Paths between different points can be joined too, if the one begins where the other ends. The laws are the same. With all paths one gets a [groupoid](/atom/cat.maps.groupoid) in place of a group.
+[^maps]: Paths between different points can be joined too, if the one begins where the other ends. The laws hold for their classes. With the points as objects and the classes of paths with fixed ends as arrows one gets a [groupoid](/atom/cat.maps.groupoid) in place of a group.
 
 ::drills which-law
 
@@ -116,7 +118,7 @@ A loop $\alpha$ at $a$ can be deformed into a loop $\beta$ at $b$ with a moving 
 On the circle the group is commutative, and conjugate elements are equal. So there it made no difference. [In other spaces it does.](/read/dev.top.turns.two-nails.picture-on-two-nails)
 
 :::recall guess
-Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that the ends move? Otherwise every walk could be pulled in to its beginning, and nothing would be remembered.
+Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that one end moves alone? Otherwise every walk could be pulled in to its beginning, and all loops at $b$ would be the same. If both ends move together, so that every stage is a loop, something is remembered, for example the number of turns on the circle.
 :::
 
 ::drills move-the-base
@@ -128,9 +130,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Loops at a point form a group if one counts loops as equal that can be deformed into each other with fixed ends.
 - Two walks along the same route with different timetables are homotopic. One averages the timetables, and this works in every space.
-- A way out and the same way back can be pulled in. If an end were free, every path could be pulled in, and nothing would be remembered.
+- A way out and the same way back can be pulled in. If the end were free to move while the beginning stays, every path could be pulled in to its beginning, and all loops at the same point would count as equal.
 - For the circle the group is the group of the whole numbers.
-- Another base point gives an isomorphic group. The isomorphism depends on the way, up to conjugation.
+- A path to another base point gives an isomorphism of the two groups. Two such paths give isomorphisms that differ by a conjugation in the second group.
 :::
 
 ## Problems
@@ -152,9 +154,9 @@ For (b), how long does a product last?
 
 (b) Only this one. If $wv$ is the walk of duration $0$, the durations of $w$ and $v$ add up to $0$, and neither is negative. So both are $0$, and there is only one walk of this duration.
 
-(c) If $r + q = 0$, all classes are neutral. Otherwise let $\sigma$ be the loop on $[0, 1]$ that belongs to the product $wv$ of $w = (r, \alpha)$ and $v = (q, \beta)$. It reaches the end of $\alpha$ at the time $\frac r{r + q}$. The product of the loops of $w$ and $v$ follows the same route, but it is there at the time $\frac12$. So it is $\sigma \circ \varphi$ with the timetable that is linear from $0$ to $\frac12$ and from $\frac12$ to $1$, with $\varphi(\frac12) = \frac r{r + q}$. Hence both are homotopic. Each loop on $[0, 1]$ is a walk with $r = 1$, so all classes occur.
+(c) If $r + q = 0$, both walks have the duration $0$, and $\Phi(w)$, $\Phi(v)$ and $\Phi(wv)$ are all neutral. Otherwise let $\sigma$ be the loop on $[0, 1]$ that belongs to the product $wv$ of $w = (r, \alpha)$ and $v = (q, \beta)$. It reaches the end of $\alpha$ at the time $\frac r{r + q}$. The product of the loops of $w$ and $v$ follows the same route, but it is there at the time $\frac12$. So it is $\sigma \circ \varphi$ with the timetable that is linear from $0$ to $\frac12$ and from $\frac12$ to $1$, with $\varphi(\frac12) = \frac r{r + q}$. Hence both are homotopic. Each loop on $[0, 1]$ is a walk with $r = 1$, so all classes occur.
 
-(d) The first two laws hold without any deformation. The third does not, for time is never given back. For inverses one needs homotopies.
+(d) The first two laws hold without any deformation. The third does not: a walk of positive duration has no inverse, for time is never given back. One gets inverses by passing to classes, as $\Phi$ does. There the way back is an inverse, because a way out and back can be pulled in with fixed ends.
 :::
 
 :::write memory proof | From memory
@@ -184,13 +186,13 @@ Let $X$ have at least one point, and let any two points of $X$ be joined by a pa
 +++ hint
 From two paths with the same ends one can make a loop.
 +++ hint
-For (iii), a map on the disc gives a deformation of the rim to the centre, during which the beginning moves.
+For (iii), a map on the disc gives a deformation of the rim to the centre, during which the beginning may move.
 +++
 *From (i) to (ii).* Take $a = b$. Every loop is homotopic to the constant one.
 
 *From (ii) to (i).* The groups at all points are isomorphic to that at $b$, so all have one element. Let $\alpha$ and $\beta$ lead from $a$ to $b'$. Then $\alpha \cdot \overline\beta$ is homotopic to standing still at $a$, so $[\alpha] = [\alpha \cdot \overline\beta \cdot \beta] = [\beta]$.
 
-*From (ii) to (iii).* Let $f$ be a map from the circle, and $\alpha(s) = f(e(s))$, a loop at $a = f(1)$. It is homotopic to a constant loop, by a map $H$ with $H(0, t) = H(1, t) = a$ and $H(s, 1) = a$. So $F(r \, e(s)) = H(s, 1 - r)$ is well defined on the disc, also at the centre. It is continuous, because the map $(s, r) \mapsto r \, e(s)$ from the square to the disc sends closed sets to closed sets. And $F = f$ on the rim.
+*From (ii) to (iii).* Let $f$ be a map from the circle, and $\alpha(s) = f(e(s))$, a loop at $a = f(1)$. It is homotopic to a constant loop, by a map $H$ with $H(0, t) = H(1, t) = a$ and $H(s, 1) = a$. So $F(r \, e(s)) = H(s, 1 - r)$ is well defined on the disc, also at the centre. It is continuous. For let $q(s, r) = r \, e(s)$, a map from the square onto the disc. The square is compact, so $q$ sends closed sets to compact sets, and these are closed in the disc. If $C$ is a closed subset of $X$, then $(F \circ q)^{-1}(C)$ is closed in the square, since $F \circ q$ is the continuous map $(s, r) \mapsto H(s, 1 - r)$. And $F^{-1}(C)$ is its image under $q$, since $q$ reaches every point. So $F^{-1}(C)$ is closed. And $F = f$ on the rim.
 
 *From (iii) to (ii).* Let $\alpha$ be a loop at $b$, and let $f$ be the map of the circle with $f(e(s)) = \alpha(s)$. If $F$ extends it to the disc, then $(s, t) \mapsto F((1 - t) e(s))$ deforms $\alpha$ into a constant loop with a moving beginning. So $[\alpha]$ is $T$ of a neutral element for some isomorphism $T$ that belongs to a path. Hence it is neutral.
 :::

@@ -3,7 +3,7 @@ piles:
 - name: order
   title: Which order?
   show: 2
-  note: '*Ask which instruction is obeyed last.* It decides what a further toss can change.'
+  note: '*Ask at which end the new instruction comes.* And ask whether the old list already sends everybody to one room.'
   items:
   - id: dev.prob.chains.past.two-rooms/tosses
     marks: {purpose: calculate-both-orders, capability: apply, about: [prob.mixing.from-the-past], needs: [], world: two rooms, load: 1}
@@ -39,8 +39,8 @@ piles:
     - This is a statement about chances. The room stays the same in each single trial.
     answer: 0
     explanation: The old instructions together are a map that sends every room to one room. If one does anything else before, the result is still this room.
-      If one does something after it, the room is moved on. So everything depends on the end at which the new instruction is added. In the usual order the
-      walk goes on for ever. In the other order the answer is found once and for all.
+      If one does something after it, the room can change. So everything depends on the end at which the new instruction is added. In the usual order the
+      walkers go on together. In the other order the answer is found once and for all.
     lean:
       status: open
       scope: To be written.
@@ -51,15 +51,16 @@ piles:
       room $1$?
     answer: true
     explanation: 'The seven tosses are independent and all of the same kind. If one reads the list backwards, every list has the same chance as before.
-      So for each fixed number both orders give the same chances. The difference appears only if one stops at a moment that depends on the tosses. This
-      is the point of the whole reading: right at each fixed time, and wrong at a time that depends on chance.'
+      So for each fixed number both orders give the same chances. The difference appears only if one stops at a moment that depends on the tosses. At
+      the first heads the usual order gives the first room with certainty, and the other order gives it with the chance $\frac23$. (At a fixed time the
+      chance is not exactly $\frac23$, for seven tosses it is $\frac{85}{128}$.)'
     lean:
       status: open
       scope: To be written.
 - name: past
   title: From the past
   show: 2
-  note: '*The value belongs to a walk without a beginning.* So it has exactly the right chances.'
+  note: '*Compare the value with a walker who started from the stationary distribution.* As soon as all starts agree, the two are the same.'
   items:
   - id: dev.prob.chains.past.two-rooms/three
     marks: {purpose: calculate-from-the-past, capability: apply, about: [prob.mixing.from-the-past], needs: [], world: two rooms with another coin, load: 2}
@@ -88,27 +89,28 @@ piles:
     - With certainty some list leads all starts to one room.
     - So the room at the end has the stationary distribution, as with the old tosses.
     answer: 3
-    explanation: With new tosses the value at $k + 1$ need not be the one that was found at $k$. So it is not the present place of one single walk from
-      the past. One now prefers rooms that come out of short lists. With one toss only the first room can come out. The second room then has a chance of
-      only about $0.16$ instead of $\frac13$. The first three lines are right.
+    explanation: With new tosses the value at $k + 1$ need not be the one that was found at $k$. So the proof does not work any more. Here one prefers
+      rooms that come out of short lists. With one toss only the first room can come out. The second room comes if the first heads
+      of a list is at an even toss, and one comes to a list only if all lists before were tails only. So the lists with $2$, $3$ and $4$ tosses give
+      $\frac12 \cdot \frac14 + \frac18 \cdot \frac14 + \frac1{64} \cdot \frac5{16} = \frac{165}{1024}$, and all later ones together at most $\frac1{1024}$. This is about $0.16$ instead of $\frac13$. The first three lines are right.
     lean:
       status: open
       scope: To be written.
   - id: dev.prob.chains.past.two-rooms/condition
     marks: {purpose: check-the-condition, capability: explain, about: [prob.mixing.from-the-past], needs: [], world: maps on two rooms, load: 2}
     form: choice
-    question: For the instructions "stay" and "change", each with the chance $\frac12$, two walkers in two rooms never meet. What can one do in order to
-      draw exactly from this chain?
+    question: For the instructions "stay" and "change", each with the chance $\frac12$, two walkers in two rooms never meet. Which change keeps the chances of the chain
+      for a single walker and makes the method from the past work, so that all starts lead to one common room?
     options:
     - Choose other instructions with the same chances, for example "go to room $1$" and "go to room $2$".
     - Wait longer.
-    - Nothing, because the chain does not forget its start.
+    - None, because the chain does not forget its start.
     - Stop after a fixed large number of tosses with walkers in both rooms.
     notes:
     - ''
     - Both instructions keep the two walkers apart, however often they come.
     - 'It forgets everything in one step: from each room one comes to each room with the chance $\frac12$.'
-    - They would still be in different rooms.
+    - They would still be in different rooms. (Each of them alone has the right chances after one toss, but there is no common room.)
     answer: 0
     explanation: The chances of a chain do not determine the instructions. "Stay or change" and "first room or second room" give the same chain for a single
       walker. But in the first case two walkers are always apart, and in the second they meet at the first toss. So a method that uses common instructions

@@ -158,7 +158,7 @@ Let $v_1,\dots,v_k$ be independent, and let $w_1,\dots,w_k$ be any vectors. The 
 :::pause
 Why do slides suffice? And how do slides lead from $v,w$ to $w,-v$?
 +++
-[Every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square). A shear is a matrix that adds a multiple of one row to another one. For the coefficients this is a slide of the vectors.
+If the lists have at most one vector, a matrix with the determinant $1$ changes nothing, and no slide is needed. From two rows on, [every matrix with the determinant $1$ is a product of shears](/read/dev.grp.linear.slides.turned-square). A shear is a matrix that adds a multiple of one row to another one. For the coefficients this is a slide of the vectors.
 
 $(v,w)\to(v+w,w)\to(v+w,-v)\to(w,-v)$.
 :::
@@ -192,7 +192,7 @@ The plane goes along with an invertible $A$: $v\wedge w$ becomes $Av\wedge Aw$. 
 
 If $A$ is a rotation, the arrow does go along. For every $u$ the number $Au\cdot(Av\times Aw)$ is the determinant with the rows $Au,Av,Aw$, and this is $\det A$ times $u\cdot(v\times w)$. For a rotation $\det A=1$, and $u\cdot(v\times w)=Au\cdot A(v\times w)$. So $Av\times Aw$ and $A(v\times w)$ have the same inner product with every vector $Au$, and these are all vectors. So they are equal. To keep all angles is not enough: $v\mapsto-v$ and $v\mapsto2v$ do so, and do not take the arrow along in this way.
 
-Among the invertible $A$ only the rotations do. For suppose that $Av\times Aw=A(v\times w)$ for all $v,w$. Then $Au\cdot A(v\times w)=\det A\;u\cdot(v\times w)$. As every vector is a multiple of some $v\times w$, this says $A^{\mathsf T}A=(\det A)\,1$. Take determinants: $(\det A)^2=(\det A)^3$. So $\det A=1$ and $A^{\mathsf T}A=1$.
+Among the invertible $A$ only the rotations do. For suppose that $Av\times Aw=A(v\times w)$ for all $v,w$. Then $Au\cdot A(v\times w)=\det A\;u\cdot(v\times w)$. The products $e_2\times e_3$, $e_3\times e_1$ and $e_1\times e_2$ are $e_1$, $e_2$ and $e_3$. Both sides are linear in $v\times w$, so any vector may stand in its place. This says $A^{\mathsf T}A=(\det A)\,1$. Take determinants: $(\det A)^2=(\det A)^3$. So $\det A=1$ and $A^{\mathsf T}A=1$.
 
 :::pause
 For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vector?
@@ -200,7 +200,7 @@ For which dimensions $n\ge1$ does $v\wedge w$ have as many coordinates as a vect
 $\binom n2=\frac{n(n-1)}2=n$ holds only for $n=3$. In the plane one number is enough, and in four dimensions one needs six.
 :::
 
-In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product $v\wedge w$ exists in every dimension. That the space of all products is as large as the space of the vectors, so that an arrow can carry everything that $v\wedge w$ knows, is an accident of dimension three.*
+In four dimensions the vectors that are perpendicular to a plane form a plane again. No arrow is distinguished. *The product $v\wedge w$ exists in every dimension. That the space $\Lambda^2V$ of all sums of such products has the same dimension as $V$, so that an arrow can carry everything that $v\wedge w$ knows, is an accident of dimension three.*
 
 ::drills arrow
 

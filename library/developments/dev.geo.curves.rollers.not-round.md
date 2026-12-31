@@ -99,7 +99,9 @@ The Reuleaux triangle is not smooth, but it has three arcs, each a sixth of a ci
 A bounded convex region with interior points contains its border, and this border is a closed curve of finitely many pieces with continuous derivatives. Then the border has the length $\int_0^\pi w(\theta)\,d\theta$. If the region has constant width $w$, this is $\pi w$.
 :::
 
-We have proved this for smooth rollers. With corners one needs another idea: the length is counted with the lines that meet the shape, and [the proof](/atom/geo.curves.barbier.proof) does this.
+We have proved this for smooth rollers. With corners one needs another idea: the length is counted with the lines that meet the shape, and [the proof](/atom/geo.curves.barbier.proof) does this for borders of finitely many smooth pieces. [From polygons one gets it for every shape.][^every]
+
+[^every]: The length of the border is the least upper bound of the lengths of the polygons with corners on it, in order. For a convex polygon we have the theorem. *Not more:* such a polygon lies in the shape, so its width is nowhere larger, and its length is at most $\int_0^\pi w\,d\theta$. *Not less:* let $\varepsilon > 0$. Choose finitely many points of the border, not all on one line, so that each point of the border has one of them within $\varepsilon$. In each direction the convex polygon spanned by them loses at most $\varepsilon$ on each side. So its length is at least $\int_0^\pi w\,d\theta - 2\pi\varepsilon$.
 
 :::pause
 Does a roller of width $1$ always have the area $\frac\pi4 \approx 0.785$ of the circle?
@@ -156,7 +158,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Ask what a use really needs. The board needs a constant width, and the axle a point with the same distance from all touching lines. These are different conditions.
 - If only sums of opposite values matter, everything that changes its sign from one side to the other is free.
 - A vector may hold a quantity and its derivative. Look at both parts together.
-- A test that a round shape passes does not show that a shape is round. Ask which others pass it.
+- That a round shape passes a test need not mean that only round shapes pass it. The width is such a test, and the distance of all touching lines from one point is not. Ask which others pass.
 :::
 
 ## Problems
@@ -202,7 +204,7 @@ A shape has the width $w$ in every direction.
 +++ hint
 In (a) look at the width in the direction from one point to the other. In (b) think of the triangle with the same corners.
 +++
-(a) Let two points have the distance $a$. Between the two touching lines perpendicular to their connection lie both points. So the width in this direction is at least $a$, and $a \le w$.
+(a) Let two points have the distance $a$. If they are the same point, $a = 0 \le w$. Otherwise take the direction from one to the other. Both points lie between the two touching lines perpendicular to it. So the width in this direction is at least $a$, and $a \le w$.
 
 (b) The hole contains the three corners. Suppose that they lie in a circle of radius $R$ with the centre $z$. Two of the three directions from $z$ to the corners include an angle of at most $120^\circ$, so these corners have a distance of at most $\sqrt3R$. (If $z$ is a corner, $R \ge 1$ anyway.) So $1 \le \sqrt3R$, and the diameter is at least $\frac2{\sqrt3} \approx 1.155$. This is enough. Take the point of the shape that is farthest from the middle, at the distance $d$. The line through it perpendicular to the way from the middle touches the shape, because all points beyond it are farther away. So $d$ is the distance of the middle from a touching line, and we have seen that this is at most $\frac1{\sqrt3}$. So it can even turn in this hole. *A hole of diameter $1$ is too small, although the shape is nowhere wider than $1$.*
 :::

@@ -9,13 +9,14 @@ import { fixed } from "../review/fixed";
 import { atomTitle } from "../render";
 import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
 import { answer } from "../search/search";
+import { onSite } from "../subjectKeys";
 import { acrossSubjects, isSentence, occurrences } from "../techniques";
 
 export const SITE = "https://www.arche.academy";
 const DRAFT = "Status: draft. The owner of Archē has not accepted it yet.";
 
 /** Links that lead out of a conversation too. */
-const afar = (s: string) => s.replace(/\]\(\/(?=[a-z])/g, `](${SITE}/`);
+const afar = (s: string) => s.replace(/\[([^\]]*)\]\(\/read\/([\w.-]+)[^)]*\)/g, (whole, words: string, id: string) => (onSite(id) ? whole : words)).replace(/\]\(\/(?=[a-z])/g, `](${SITE}/`);
 const REF = /\[\[([\w.-]+)(?:\|([^\]]+))?\]\]/g;
 /** What an atom is called: its title, or its first words. */
 export function nameOf(id: string): string {
@@ -121,7 +122,7 @@ function teaching(id: string): string {
   const entry = ({ atom, name, says, how, more }: RawEntry) => `- ${name}${atom ? ` (${atom})` : ""}: ${[says, how && `(In what sense it is the same: ${how}.)`, more && `More about it: ${more}`].filter(Boolean).join(" ")}`;
   const neighbours = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).flatMap((k) => {
     const g = front.neighbours?.[k];
-    return g ? [[`${GROUPS[k]}:`, ...(g.note ? [g.note.replace(/^!\[[^\]]*\]\s*$/gm, "").trim()] : []), ...g.items.map(entry)].join("\n")] : [];
+    return g ? [[`${GROUPS[k]}:`, ...(g.note ? [g.note.replace(/^!\[[^\]]*\]\s*$/gm, "").trim()] : []), ...g.items.filter((i) => !i.atom || onSite(i.atom)).map(entry)].join("\n")] : [];
   });
   const lists = {
     techniques: front.techniques?.length ? front.techniques.map(entry).join("\n") : "",

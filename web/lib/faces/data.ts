@@ -39,3 +39,15 @@ export interface FalseClaim {
   html: string;
   why: string;
 }
+/** A number, and entries whose titles speak of it. */
+export interface Counted {
+  n: number;
+  of: { id: string; title: string }[];
+}
+export interface Line {
+  theorem: { id: string; title: string };
+  proof: { id: string; title: string };
+  html: string;
+}
+export type Question = [id: string, title: string, kind: string, gist: string];
+export type Stripes = { title: string; families: { name: string; title: string; many: number }[] }[];

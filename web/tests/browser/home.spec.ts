@@ -89,7 +89,10 @@ test("a stale account cookie still opens the guest homepage", async ({ page, bas
 test("a visitor finds Reference under the page of the day, and no advertisement", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".yours, .welcome, .hello, .day-ways")).toHaveCount(0);
-  await expect(page.locator(".face").getByRole("heading", { name: "Reference" }).getByRole("link")).toHaveAttribute("href", "/library");
+  // Its name is there for whoever hears the page, and nobody sees it.
+  const name = page.locator(".face").getByRole("heading", { name: "Reference" });
+  expect((await name.boundingBox())!.height).toBeLessThanOrEqual(1);
+  await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toHaveAttribute("href", "/library");
   await expect(page.getByText(/Drafts, written by AI/)).toBeVisible();
   await page.getByRole("link", { name: "About Archē" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("A free place to study seriously, for a lifetime.");

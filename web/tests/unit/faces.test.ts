@@ -9,7 +9,10 @@ const { FACE_PLAN, faceOn, FACES, FIRST_FACE } = await import("../../lib/faces/f
 const chosen = (await import("../../lib/faces/make/formulas.json")).default as string[][];
 const { MAKERS } = await import("../../lib/faces/make/all.ts");
 const { CLAIMS } = await import("../../lib/faces/make/claims.ts");
+const { says, words } = await import("../../lib/faces/make/numbers.ts");
 const { TOPS, under } = await import("../../lib/faces/make/descent.ts");
+const counted = (await import("../../lib/faces/make/numbers.json")).default as [number, string[]][];
+const { listed } = await import("../../lib/subjectKeys.ts");
 const { hasAtom, hasReading } = await import("../../lib/repo.ts");
 const made = <T>(id: keyof typeof MAKERS) => MAKERS[id]() as T;
 
@@ -57,4 +60,36 @@ test("figures, formulas and false claims come from the library, and few of those
   const { struck } = made<{ struck: { id: string; html: string; why: string }[] }>("struck");
   assert.equal(struck.length, CLAIMS.length);
   for (const c of struck) assert.ok(c.html && c.why && !/<a\b/.test(c.html), c.id);
+});
+test("a title is under a number only if it speaks of it", () => {
+  assert.deepEqual([0, 17, 27, 100, 133, 1009].map(words), ["zero", "seventeen", "twenty-seven", "one hundred", "one hundred and thirty-three", "one thousand and nine"]);
+  assert.ok(says("A thousand heads", 1000) && says("At most 84(g − 1) symmetries", 84));
+  assert.ok(!says("Sixty-one points", 60) && !says("Twenty-seven lines", 7) && !says("The group of order 168", 16));
+  const { numbers } = made<{ numbers: { n: number; of: { id: string }[] }[] }>("numbers");
+  assert.deepEqual(numbers.map((c) => [c.n, c.of.map((e) => e.id)]), counted);
+  numbers.forEach((c, i) => assert.ok(i === 0 || c.n > numbers[i - 1].n, String(c.n)));
+});
+test("prints, the proof, the questions and the stripes are whole", () => {
+  const { overprint } = made<{ overprint: { reading: string }[][] }>("overprint");
+  assert.equal(overprint.length, 8);
+  for (const p of overprint) assert.ok(p.length === 3 && p.every((f) => hasReading(f.reading)));
+  const { line } = made<{ line: { theorem: { id: string }; proof: { id: string }; html: string } }>("line");
+  assert.ok(hasAtom(line.theorem.id) && hasAtom(line.proof.id) && line.html.includes("■") && !/katex-error|<p>|\[\[/.test(line.html));
+  const { spiral } = made<{ spiral: [string, string][] }>("spiral");
+  assert.ok(spiral.length > 500 && new Set(spiral.map(([id]) => id)).size === spiral.length);
+  for (const [id, title] of spiral) assert.ok(title.endsWith("?"), id);
+  const { stripes } = made<{ stripes: { families: { name: string; many: number }[] }[] }>("stripes");
+  assert.ok(stripes.length > 10);
+  for (const f of stripes.flatMap((s) => s.families)) assert.ok(f.many > 0, f.name);
+});
+test("nothing comes from a subject that is withdrawn", () => {
+  const ids = (x: unknown): string[] =>
+    typeof x === "string" ? [...x.matchAll(/\/atom\/([a-z0-9.-]+)/g)].map((m) => m[1]).concat(/^(?:dev\.)?[a-z]+(?:\.[a-z0-9-]+)+$/.test(x) ? [x] : []) : x && typeof x === "object" ? Object.values(x).flatMap(ids) : [];
+  for (const id of Object.keys(MAKERS) as (keyof typeof MAKERS)[]) {
+    const all = ids(MAKERS[id]());
+    // A family is named after its subject: grp-sylow.
+    if (id === "stripes") all.push(...made<{ stripes: { families: { name: string }[] }[] }>(id).stripes.flatMap((s) => s.families.map((f) => f.name.replace("-", "."))));
+    assert.ok(all.length > 0, id);
+    assert.deepEqual(all.filter((a) => !listed(a.replace(/^dev\./, "").split(".")[0])), [], id);
+  }
 });

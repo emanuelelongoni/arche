@@ -166,7 +166,7 @@ for (const mode of ["no JavaScript", "a failed catalogue request"]) {
       await page.goto("/library#ana");
       await expect(page.locator("main h1")).toHaveText("Reference");
       await expect(page.locator("main .draft")).toBeVisible();
-      await expect(page.locator('a[href^="/family/chem-"]')).toHaveCount(0);
+      await expect(page.locator('a[href^="/family/chem-"], a[href^="/family/phys-"]')).toHaveCount(0);
       await page.locator('[data-subject="ana"] summary').click();
       const link = page.locator('[data-subject="ana"] a[href^="/family/ana-"]').first();
       const href = await link.getAttribute("href");

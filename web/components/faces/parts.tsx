@@ -15,7 +15,7 @@ export function data<T>(file: string): Promise<T> {
   }
   return got as Promise<T>;
 }
-/** What a face shows, or null until it is there. Without it the name of the catalogue still leads there. */
+/** What a face shows, or null until it is there. Without it the links under the face still lead to the catalogue. */
 export function useData<T>(file: string): T | null {
   const [got, set] = useState<T | null>(null);
   useEffect(() => {
@@ -33,6 +33,18 @@ export function onWidth(of: HTMLElement, f: () => void) {
     if (of.clientWidth === was) return;
     was = of.clientWidth;
     f();
+  });
+  eye.observe(of);
+  return () => eye.disconnect();
+}
+
+/** The same for a face that is laid out by its height too. */
+export function onSize(of: HTMLElement, f: () => void) {
+  let was = "";
+  const eye = new ResizeObserver(() => {
+    const now = `${of.clientWidth} ${of.clientHeight}`;
+    if (was && now !== was) f();
+    was = now;
   });
   eye.observe(of);
   return () => eye.disconnect();

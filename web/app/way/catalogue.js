@@ -3,7 +3,7 @@ import { plan } from "../../lib/inquiries";
 import { subjectNames } from "../../lib/treatises";
 import { courses } from "../../lib/placed";
 import { familyIds, home, incoming, loadAtom, ROOT } from "../../lib/repo";
-import { courseFor, listed } from "../../lib/subjectKeys";
+import { courseFor } from "../../lib/subjectKeys";
 import { familyTitle, subjectOf } from "../../lib/subjects";
 import { plainTitle, plainText, inline } from "../../lib/render";
 import fields from "./themes.json";
@@ -114,11 +114,6 @@ export function catalogue() {
       continue;
     }
     const key = subjectOf(catalog.get(name)[0]).key;
-    // A withdrawn family keeps its entry numbers for existing bookmarks.
-    if (!listed(key)) {
-      file(name, null);
-      continue;
-    }
     const id = courseFor.get(key) ?? "other";
     let t = subjects.findIndex((x) => x.id === id);
     if (t < 0) t = subjects.push({ id, title: "Other subjects", n: 0 }) - 1;
@@ -155,7 +150,7 @@ export function catalogue() {
   const data = { subjects, readings, inquiries: chapters, ideas, entries, families, themes, lands: {} };
   Object.assign(data, worksOf(data));
   const planted = plant(data);
-  if (planted.where.size !== entries.filter((e) => families[e[7]][1] !== null && families[e[7]][1] >= 0).length + readings.length) throw Error("Missing leaves in the library");
+  if (planted.where.size !== entries.filter((e) => families[e[7]][1] >= 0).length + readings.length) throw Error("Missing leaves in the library");
   for (const wide of [0.62, 1.2, 1.75]) data.lands[wide] = Land.make(data, planted.list, wide);
   return data;
 }

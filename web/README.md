@@ -51,6 +51,8 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 
 **A path.** `/next/path` is where one chooses a goal ([how it is made](../docs/proposals/next/paths.md)). `lib/study/way.ts` finds the way to a goal, the same for everybody; `lib/study/path.ts` makes stations of it for one reader (`pathOf`) and proposes goals (`suggest`). Both need no page. `node scripts/simulate-paths.mjs <file with /next/data> 60` lets invented readers walk; it takes a quarter of an hour.
 
+**Subjects that are not on the site.** `lib/subjectKeys.ts` names what the repository holds and the site does not show: physics and chemistry with their tree of the plan, and the family on descriptions, which is philosophy (the owner, 31 December 2026). The loaders leave it out, so it is in no list, has no page, and neither the search nor an assistant finds it. A link to it keeps its words. To bring a subject back, take it out of the list there.
+
 ## Checks
 
 ```sh

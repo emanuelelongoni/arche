@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, w
 import path from "node:path";
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { parse } from "yaml";
+import { onSite } from "./subjectKeys.ts";
 
 /** The checkout this app stands in. Set ARCHE_ROOT when `web/` is run from elsewhere. */
 export const ROOT = process.env.ARCHE_ROOT ?? path.join(/*turbopackIgnore: true*/ process.cwd(), "..");
@@ -171,7 +172,7 @@ function atomPaths(): Map<string, string> {
   if (!store.paths) {
     store.paths = new Map();
     for (const cluster of readdirSync(ATOMS, { withFileTypes: true })) {
-      if (!cluster.isDirectory()) continue;
+      if (!cluster.isDirectory() || !onSite(cluster.name)) continue;
       for (const f of readdirSync(path.join(ATOMS, cluster.name))) {
         if (f.endsWith(".yaml")) store.paths.set(f.slice(0, -5), path.join(ATOMS, cluster.name, f));
       }
@@ -198,7 +199,7 @@ export const hasAtom = (id: string) => (pack()?.places ?? atomPaths()).has(id);
 const readings = new Map<string, boolean>();
 /** Whether a reading is in this checkout. */
 export function hasReading(id: string): boolean {
-  if (!readings.has(id)) readings.set(id, existsSync(path.join(ROOT, "library", "developments", `${id}.md`)));
+  if (!readings.has(id)) readings.set(id, onSite(id) && existsSync(path.join(ROOT, "library", "developments", `${id}.md`)));
   return readings.get(id)!;
 }
 

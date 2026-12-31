@@ -1,4 +1,4 @@
-import { courseFor } from "../../lib/subjectKeys";
+import { courseFor, onSite } from "../../lib/subjectKeys";
 import { Way } from "./way.js";
 import { Plan } from "./plan.js";
 import { EVERYTHING, wayOf } from "../../lib/study/way";
@@ -85,6 +85,7 @@ export function makeJourney(D, placement) {
     for (const [href, x] of Object.entries(s.places ?? {})) {
       if (href.startsWith("/library#") || href === "/library" || canonical("page:" + href) !== "page:" + href) continue;
       if (!/^\/[a-z][\w./-]*(?:#[\w.-]+)?$/.test(href) || href.includes("..") || R.some((r) => r.href === href)) continue;
+      if (!onSite(href.split(/[/#]/)[2] ?? "")) continue;
       if (typeof x?.title !== "string" || typeof x.kind !== "string") continue;
       append({ id: href.startsWith("/atom/") ? href.slice(6) : "page:" + href, href, h: esc(x.title), p: x.title,
         kind: esc(x.kind.toLowerCase()), t: -1, about: "", n: [], m: 0 });

@@ -79,9 +79,9 @@ The picture of the day is the same for both. Below it the page answers a differe
 
 Under the page of the day stands the whole catalogue, or something very large cut out of it, with another design each day (`lib/faces/faces.ts`, `components/faces/`). `/day/<date>` shows the face of that date, from `FIRST_FACE` on.
 
-- **Shown, not told.** Its only heading is the word Reference. There is no sentence about the library, no count and no invitation. What one sees is the library's own: titles, formulas, figures, claims, and what rests on what, taken from it at each build (`lib/faces/make/`). A maker leaves out what a library does not have, because a release may hold texts back. Nothing is written by hand for a face, so nothing in it needs a review of its own; the choice of entries does need a look.
+- **Shown, not told.** No word stands above it, not even its name: the design begins at the edge of the page (the owner, 31 December 2026). The heading "Reference" is there for whoever hears the page. There is no sentence about the library, no count and no invitation. What one sees is the library's own: titles, formulas, figures, claims, and what rests on what, taken from it at each build (`lib/faces/make/`). A maker leaves out what a library does not have, because a release may hold texts back. Nothing may come from a subject that is withdrawn (`listed` in `lib/subjectKeys.ts`): the makers that read the whole catalogue ask for it, and a unit test holds the chosen entries of the others to it. Nothing is written by hand for a face, so nothing in it needs a review of its own; the choice of entries does need a look.
 - **Each is a design from the ground up**: its own colour, scale, type and movement. Two that follow each other share none of these. `look` in `FACES` says what each one is, so that the next one can be something else. Ask of a new one: would somebody who cares nothing for mathematics stop at it, and would a mathematician stay?
-- **Everything leads somewhere.** Whatever one can press opens its entry or its reading. The word Reference opens `/library`.
+- **Everything leads somewhere.** Whatever one can press opens its entry or its reading. The first link under it, Reference, opens `/library`.
 - **It works on a phone, from the keyboard and without movement.** Nothing moves by itself. Look at each at 390 and at 1440 pixels.
 - **It is light.** Only the face that is shown is fetched, code, style and data, and only once it is near. The first data stays under 200 kB as sent; more comes when somebody asks for it (the film fetches the sentences of 400 entries at a time).
 - **Chosen in advance**, like the days: `FACE_PLAN` has one for each day from `FIRST_FACE`. New ones go to the end; a day that is over is never changed. After the last one they come round again.
@@ -94,6 +94,11 @@ Under the page of the day stands the whole catalogue, or something very large cu
 | `quilt` | Squares in nine strong colours: figures of the readings without their words. |
 | `formulas` | Black on yellow: nothing but formulas, each row as wide as the sheet. |
 | `struck` | Black and red on white: false sentences, struck out as one reads on. |
+| `numbers` | Lilac on dark green: one numeral as large as the sheet, counted by hand, and the titles that speak of it. |
+| `overprint` | Pink, yellow and blue ink on paper: three figures printed over each other, to be pulled apart. |
+| `line` | White and orange on black: a whole proof in one line of letters as high as the screen, and the same proof small, which shows where one is. |
+| `spiral` | Crimson on pink: every question of the catalogue on one spiral, which winds as the page is scrolled. |
+| `stripes` | Upright stripes in nine soft colours: a row for each subject, a stripe for each family, one open in each row. |
 
 ## The crown
 

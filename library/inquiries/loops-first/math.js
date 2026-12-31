@@ -67,6 +67,14 @@ export const level = (pts, y) => {
   return cuts.slice(0, -1).map(([x, s], i) => ((n -= s), [x, cuts[i + 1][0], n]));
 };
 
+/** The distance from the dot a to the straight piece from p to q. */
+const gap = (a, p, q) => {
+  const v = [q[0] - p[0], q[1] - p[1]], l = v[0] ** 2 + v[1] ** 2;
+  const u = l ? Math.max(0, Math.min(1, ((a[0] - p[0]) * v[0] + (a[1] - p[1]) * v[1]) / l)) : 0;
+  return Math.hypot(p[0] + u * v[0] - a[0], p[1] + u * v[1] - a[1]);
+};
+/** The distance from the dot a to the closed line. */
+const away = (pts, a) => Math.min(...pts.map((p, i) => gap(a, p, pts[(i + 1) % pts.length])));
 const bend = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
 /** Do the straight pieces from a to b and from c to d have a point in common? */
 const touch = (a, b, c, d) =>
@@ -80,7 +88,7 @@ export const labels = (pts, size = 48, deep = 0.035) => {
     for (let i = 0; i < size; i++) {
       const x = at(i), hit = row.find(([a, b]) => a < x && x <= b);
       num.push(hit ? hit[2] : 0);
-      room.push(Math.min(...pts.map((p) => Math.hypot(p[0] - x, p[1] - at(j)))));
+      room.push(away(pts, [x, at(j)]));
     }
   }
   const seen = new Set(), out = [];
@@ -208,20 +216,18 @@ export const short = (w) => {
   return out.join("");
 };
 export const show = (w) => (w ? [...w].map((c) => (c === c.toLowerCase() ? c : `${c.toLowerCase()}⁻¹`)).join(" ") : "empty");
-/** Why a line has no word: it runs into a nail, or it begins on a cut. */
+/** Why a line has no word here: it runs into a nail or too close to it, or it begins on a cut. */
 export const noWord = (pts) => {
-  const hit = nails.some((a) => pts.some((p, i) => {
-    const q = pts[(i + 1) % pts.length], v = [q[0] - p[0], q[1] - p[1]], l = v[0] ** 2 + v[1] ** 2;
-    const u = l ? Math.max(0, Math.min(1, ((a[0] - p[0]) * v[0] + (a[1] - p[1]) * v[1]) / l)) : 0;
-    return Math.hypot(p[0] + u * v[0] - a[0], p[1] + u * v[1] - a[1]) < 0.002;
-  }));
-  if (hit) return "The line runs into a nail. Draw it round the nail.";
+  const room = Math.min(...nails.map((a) => away(pts, a)));
+  if (room < 1e-9) return "The line runs into a nail. Draw it round the nail.";
+  if (room < 0.002) return "The line is too close to a nail for this drawing. Draw it farther away.";
   return nails.some(([x, y]) => pts[0][1] < y && Math.abs(pts[0][0] - x) < 1e-6) ? "The line begins on a cut. Begin at another place." : "";
 };
 export const wordWords = (pts) => {
   if (noWord(pts)) return noWord(pts);
-  const w = word(pts), s = short(w);
-  return `Word: ${show(w)}. ${w === s ? (w ? "Nothing can be crossed out." : "The line never crosses a cut.") : `Short word: ${show(s)}.`}`;
+  // word() counts a corner on a cut as lying on its left side
+  const w = word(pts), s = short(w), on = nails.some(([x, y]) => pts.some((p) => p[0] === x && p[1] < y));
+  return `${on ? "Corners on a cut are first moved a little to the left. " : ""}Word: ${show(w)}. ${w === s ? (w ? "Nothing can be crossed out." : "The line never crosses a cut.") : `Short word: ${show(s)}.`}`;
 };
 const through = (corners) => even(corners.flatMap((p, i) => {
   // a soft line through the corners

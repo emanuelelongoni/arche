@@ -37,6 +37,12 @@ for (let k = 0; k < 12; k++) {
   const stroke = X.fromFinger(range(61).map((i) => [0.1 + (0.8 * i) / 60, 0.52])).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4));
   assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).startsWith("Here the direction is not clear"));
   assert(X.noWord(stroke).startsWith("The line runs into a nail"));
+  // no number stands on a line that is drawn there and back
+  const paper = (p) => p.map((q) => q.map((v) => Math.round(v * 1e4) / 1e4));
+  assert.deepEqual(X.labels(paper(X.fromFinger(range(24).map((i) => (i % 2 ? [0.98, 0.98] : [0.02, 0.02]))))), []);
+  // close to a nail is not into it, and corners on a cut are moved first
+  for (const y of [0.519, 0.521]) assert(X.noWord(paper(X.fromFinger(X.even([[0.1, 0.85], [0.1, y], [0.5, y], [0.5, 0.85]], 80)))).startsWith("The line is too close to a nail"));
+  assert(X.wordWords(paper(X.fromFinger(X.even([[0.52, 0.1], [0.52, 0.45], [0.34, 0.45], [0.34, 0.1]], 80)))).startsWith("Corners on a cut are first moved a little to the left. Word:"));
   for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert.equal(X.unclear(l.points), Infinity);
   for (const l of Object.values(X.cords)) assert.equal(X.noWord(l.points), "");
   assert(X.noWord([[0.34, 0.2], [0.5, 0.9], [0.1, 0.9]]).startsWith("The line begins on a cut"));

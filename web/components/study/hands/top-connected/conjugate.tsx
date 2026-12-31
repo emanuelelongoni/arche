@@ -61,7 +61,7 @@ export default function Conjugate() {
       </p>
       <Choose names={TILTS.map((t) => t.name)} at={tilt} on={lean} label="The axis of n" />
       <div className="duo">
-        <svg viewBox="60 -10 520 360" className="art globe" role="img" aria-label="A sphere with the axis of n and the axis of g n g inverse">
+        <svg viewBox="60 -10 520 360" className="art globe" role="img" aria-label={still ? "A sphere. Both rotations do nothing, and no axis is singled out." : line ? "A sphere with one axis, on which both n and g n g inverse turn" : "A sphere with the axis of n and the axis of g n g inverse"}>
           <circle className="ball" cx={CX} cy={CY} r={R} />
           <path className="thin" d={ring((t) => unit(0, t), true)} />
           <path className="thin thin--back" d={ring((t) => unit(0, t), false)} />

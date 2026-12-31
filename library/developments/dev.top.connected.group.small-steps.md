@@ -16,11 +16,11 @@ The rotations that carry a cube to itself form a group of [$24$ elements][^count
 [^normal]: A subgroup $N$ of $G$ is *normal* if $g n g^{-1}$ is in $N$ for all $n$ in $N$ and all $g$ in $G$. We read products from right to left: $g n g^{-1}$ means first $g^{-1}$, then $n$, then $g$. [How few checks are enough?](/read/dev.grp.cosets.normality-on-generators.few-checks)
 
 [^cube]: ![cube]
-  Every rotation of the cube permutes these three axes. The four rotations are exactly those that carry each of the axes to itself: they turn round none of the axes or two of them. So they form a subgroup. It is normal, for if $n$ carries each axis to itself, then $g n g^{-1}$ does so too.
+  Every rotation of the cube permutes these three axes. The four rotations are exactly those that carry each of the axes to itself. For such a rotation keeps the direction of each axis or reverses it. The number of reversed axes is even, since the determinant is $1$. If it is $0$, nothing moves, and if it is $2$, we have the half turn about the third axis. So the four form a subgroup. It is normal, for if $n$ carries each axis to itself, then $g n g^{-1}$ does so too.
 
 Now take *all* rotations of space around one point. Is there a finite normal subgroup here too, with more than one element?
 
-One could look for a suitable solid, and then for another, and one would never be sure. There are many solids. But the question can be decided without any solid. The main reason will be a property that says nothing about rotations: this group is in one piece. Besides this we shall need only that no rotation of space commutes with all the others, except the one that does nothing.
+One could look for a suitable solid, and then for another, and one would never be sure. There are many solids. But the question can be decided without any solid. The main reason will be a property that says nothing about rotations: this group is in one piece. Besides this we shall need two facts. In a finite set of rotations each one stands apart from the others. And no rotation of space commutes with all the others, except the one that does nothing.
 
 :::write guess line | A finite normal subgroup?
 Is there one with more than one element among all rotations around a point? Guess, and say in one line what your guess rests on.
@@ -79,7 +79,7 @@ So $gu$ stays in place too. But $gu$ can be any unit vector, as we have seen. So
 :::pause
 The rotations of the *plane* around a point are in one piece too. For each positive integer $k$ the rotations through multiples of $\frac{360}k$ degrees form a finite normal subgroup with $k$ elements. Why is this no contradiction?
 +++
-The theorem does not say that $N$ is small. It says that its elements commute with all others. Rotations of the plane around one point all commute with each other. In space we needed a second step, and there we used that a rotation can carry each direction to each other one.
+The theorem does not say that $N$ is small. It says that its elements commute with all others. Rotations of the plane around one point all commute with each other. In space we needed a second step. There every rotation leaves some direction in place, and if it commutes with all others, it leaves every direction in place. In the plane a rotation that does something leaves no direction in place, so the second step cannot begin.
 :::
 
 ::drills standing-still
@@ -106,7 +106,7 @@ A rotation through $170$ degrees is a product of $170$ rotations through one deg
 :::pause no
 Turn it round. In a topological group, let every neighbourhood of $1$ generate the whole group. Is the group in one piece?
 +++
-No. Take the fractions with addition. A neighbourhood of $0$ contains all fractions between $- \frac1k$ and $\frac1k$ for some $k$, and every fraction is a sum of such small ones. But the fractions fall apart at $\sqrt 2$.
+No. Take the fractions with addition. A neighbourhood of $0$ contains all fractions between $- \frac1k$ and $\frac1k$ for some positive integer $k$. Every fraction $q$ is a sum of such small ones. For take a positive integer $m > k|q|$. Then $\frac qm$ lies between $-\frac1k$ and $\frac1k$, and $m$ copies of it have the sum $q$. But the fractions fall apart at $\sqrt 2$.
 :::
 
 Now we can prove the theorem on normal subgroups [a second time][^second]. Let $N$ be normal with its points apart, and $n$ in $N$. The elements $g$ with $g n g^{-1} = n$ form a subgroup $H$. The element $n$ has a neighbourhood that contains no other element of $N$. For $g$ near $1$ the element $g n g^{-1}$ lies in this neighbourhood, and in $N$. So it is $n$. Hence $H$ contains a neighbourhood of $1$, and with it one of each of its elements. So $H$ is open, and it is everything.
@@ -119,7 +119,7 @@ Now we can prove the theorem on normal subgroups [a second time][^second]. Let $
 
 ## What each word is for
 
-*In one piece.* Take the plane, and all rotations around a point together with [all reflections][^o2] in the lines through it. The rotations through $0$, $120$ and $240$ degrees form a finite normal subgroup. Let $r$ be the rotation through $120$ degrees and $s$ a reflection. Then $s r s^{-1}$ is the rotation through $240$ degrees. So $r$ does not commute with $s$. This group is in two pieces, the rotations and the reflections. The rotations form a circle, which is connected, and multiplication by $s$ carries it onto the reflections. The determinant is continuous, and it is $1$ on the one circle and $-1$ on the other. While $g$ moves among the rotations, $g r g^{-1}$ stands still at $r$. If $g$ is a reflection, it stands still at the other place.
+*In one piece.* Take the plane, and all rotations around a point together with [all reflections][^o2] in the lines through it. The rotations through $0$, $120$ and $240$ degrees form a finite normal subgroup. Let $s$ be the reflection in the line at the angle $a$, and $r$ the rotation through the angle $b$. In the plane $s$ sends the direction $t$ to $2a - t$, and it is its own inverse. So $s r s^{-1}$ sends $t$ to $2a - (2a - t + b) = t - b$. It is the rotation through $-b$. If $r$ is the rotation through $120$ degrees, then $s r s^{-1}$ is the one through $240$ degrees. So $r$ does not commute with $s$. This group is in two pieces, the rotations and the reflections. The rotations form a circle, which is connected, and multiplication by $s$ carries it onto the reflections. The determinant is continuous, and it is $1$ on the one circle and $-1$ on the other. While $g$ moves among the rotations, $g r g^{-1}$ stands still at $r$. If $g$ is a reflection, it stands still at the other place.
 
 [^o2]: ![o2]
   Two circles, the rotations and the reflections. The three marked rotations form a normal subgroup. Conjugation by any reflection exchanges the last two.
@@ -175,7 +175,7 @@ Every element of $G$ is a product of elements of $V$ and their inverses.
 
 (b) The elements $x$ with $f(x) = g(x)$ form a subgroup that contains $V$. So it is $G$.
 
-(c) The rotations form a neighbourhood of $1$, since they are the part where the determinant is greater than $0$. Any two of them commute. But a reflection $s$ and the rotation $r$ through $90$ degrees do not, for $s r s^{-1} = r^{-1} \ne r$. For (b) take the determinant, and the homomorphism that is $1$ everywhere. They agree on the rotations and differ on the reflections.
+(c) The rotations form a neighbourhood of $1$, since they are the part where the determinant is greater than $0$. Any two of them commute. But a reflection $s$ and the rotation $r$ through $90$ degrees do not. For $s r s^{-1} = r^{-1}$, as we saw under "What each word is for", and this is not $r$. For (b) take the determinant, and the homomorphism that is $1$ everywhere. They agree on the rotations and differ on the reflections.
 
 (d) The image of $G$ is a connected part of a space in which every subset is open. So it is a single point. It contains the neutral element.
 :::

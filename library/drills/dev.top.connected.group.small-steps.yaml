@@ -4,8 +4,9 @@ piles:
   title: What cannot jump stands still
   show: 2
   place: after the pause on the rotations of the plane
-  note: '*Two halves.* That $gng^{-1}$ moves gradually comes from the group. That it cannot move at all comes from the set
-    in which it has to stay. Name both before you conclude.'
+  note: '*What gives what?* That $gng^{-1}$ moves gradually comes from the group. That it stays in $N$ comes from the word
+    *normal*. That it cannot move at all needs two things: the group is in one piece, and the points of $N$ stand apart. Name
+    them all before you conclude.'
   items:
   - id: dev.top.connected.group.small-steps/axis-carried
     marks:
@@ -121,7 +122,7 @@ piles:
     - $x$ commutes with a fixed element $a$.
     - $f(x) = 1$, where $f$ is a homomorphism from $G$ to some group.
     - $x$ is a square, $x = y^2$ for some $y$ in $G$.
-    - $x$ leaves a point $p$ in place, where $G$ acts on a set that contains $p$.
+    - $xp = p$, where $G$ acts on a set and $p$ is one chosen point of it, the same for all $x$.
     - $d(x, 1) < 5$, where $d$ is a distance that belongs to the topology.
     notes:
     - ''
@@ -185,7 +186,9 @@ piles:
     answer: false
     explanation: The real numbers without $0$ are in two pieces, the positive and the negative ones. In a connected group
       an open subgroup has to be everything, but this group is not connected. (There are also groups that are not connected
-      and have no other open subgroup than the whole. The fractions with addition are one.)
+      and have no other open subgroup than the whole. The fractions with addition are one. An open subgroup contains all fractions
+      between $-\frac1k$ and $\frac1k$ for some positive integer $k$. A fraction $q$ is the sum of $m$ copies of $\frac qm$,
+      and for $m > k|q|$ these copies lie there.)
     lean:
       status: open
       scope: To be written.
@@ -209,11 +212,13 @@ piles:
     - So $H = G$, since $G$ is connected.
     - Hence there is a number $k$ such that every element is a product of at most $k$ such factors.
     answer: 4
-    explanation: Each element needs finitely many factors, but the number may grow without a bound. In the real numbers with
-      $|x| < 1$ for $V$ the number $1000$ needs more than $1000$ of them. For the rotations of space around a point one number
-      does serve for all. If $A$ turns through the angle $t$, the squares of the entries of $A - I$ have the sum $6 - 2 \operatorname{tr}
-      A = 8 \sin^2 \frac t2$. So $V$ contains all rotations through sufficiently small angles, about every axis. Choose $m$
-      so that $\frac{180}m$ degrees are small enough. Then every rotation is a product of $m$ equal steps in $V$.
+    explanation: Each element needs finitely many factors, but the number may grow without a bound. Take the real numbers
+      with addition, and let $V$ consist of all $x$ with $|x| < 1$. For every positive integer $k$ a sum of at most $k$ numbers
+      from $V$ has an absolute value less than $k$. So it is not $k$, and no number $k$ of factors is enough for all. For
+      the rotations of space around a point one number does serve for all. If $A$ turns through the angle $t$, the squares
+      of the entries of $A - I$ have the sum $6 - 2 \operatorname{tr} A = 8 \sin^2 \frac t2$. So $V$ contains all rotations
+      through sufficiently small angles, about every axis. Choose $m$ so that $\frac{180}m$ degrees are small enough. Then
+      every rotation is a product of $m$ equal steps in $V$.
     lean:
       status: open
       scope: To be written.
@@ -252,7 +257,8 @@ piles:
     answer: 0
     explanation: The determinant is a continuous function with the values $1$ and $-1$ only, and it takes both. So the group
       is not connected. Let $r$ be one of the two. Then $g r g^{-1}$ is $r$ for each rotation $g$ and $r^{-1}$ for each reflection
-      $g$.
+      $g$. For a reflection in the line at the angle $a$ sends the direction $t$ to $2a - t$. If $r$ turns through $b$, then
+      $g r g^{-1}$ sends $t$ to $2a - (2a - t + b) = t - b$.
     lean:
       status: open
       scope: To be written.

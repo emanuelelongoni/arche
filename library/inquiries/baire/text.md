@@ -51,7 +51,7 @@ The plan did not use anything about fractions except that they fit on a list. Ta
 :::try alone
 Suppose that you always write a single $5$. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
 +++ Ours
-Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. It begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
+Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given: it has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. Your digits are given, and my digits follow from a rule. At my first four turns the first fractions that can still come out are $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
 
 So the plan is more than a proof that there are numbers which are not fractions. It is a recipe for one, although the number will never have a name of its own.
 :::
@@ -202,7 +202,7 @@ $0.12121212\dots$ never repeats a digit at once. $0.1221212\dots$ does so once, 
 For the second plan it is enough to change a digit. After $1$ it says $1$, so go on with $2$. After $12$ it says $12$, so go on with a digit that is not $1$. At each place there is only one digit to avoid.
 :::
 
-A row that never goes on as the plan says can never come out of a game with this plan. That is clear. There are also rows that do so once, or five times, and then never again. They cannot come out either, for I have infinitely many turns.
+A row that never goes on as the plan says can never come out of a game with this plan. That is clear. There can also be rows that do so a few times and then never again. For the plan "the last digit once more", for instance, some do it exactly once, and some exactly five times. Whatever the plan is, such rows cannot come out either, for I have infinitely many turns.
 
 So let us collect the rows that go on as the plan says only finitely often. For each of them there is a beginning after which it never does so again, and then every longer beginning is of this kind too. For a beginning $p$, the empty one included, let $M_p$ be the set of all rows $x$ that begin with $p$ and that miss the plan ever after: for no beginning $q$ of $x$ that is longer than $p$ does $x$ begin with $q^*$. The same row can lie in many of these sets.
 
@@ -299,7 +299,7 @@ Walk round a ring of the length $nk$ in steps of $k$. What do you see?
 +++ Ours
 In steps of $k$ a ring of the length $nk$ falls apart into $k$ rings of the length $n$. Read this backwards. Take $k$ rings of the length $n$,
 $$a_1 \to a_2 \to \dots \to a_n, \quad b_1 \to b_2 \to \dots \to b_n, \quad \dots$$
-and make one ring of them: first all the numbers with the index $1$, one from each ring, then in the same order all those with the index $2$, and so on. In this ring $k$ steps lead from $a_1$ to $a_2$, from $b_1$ to $b_2$, and from $a_n$ back to $a_1$. For each $n$ there are infinitely many rings of the length $n$, so they can be divided into groups of $k$, and nobody is left over.
+and make one ring of them: first all the numbers with the index $1$, one from each ring, then in the same order all those with the index $2$, and so on. In this ring $k$ steps lead from each number to the next one in its old ring, and from the last one, with the index $n$, back to the first. (For $n = 1$ they lead from each number to itself.) For each $n$ there are infinitely many rings of the length $n$, so they can be divided into groups of $k$, and nobody is left over.
 :::
 
 ## Lines at will
@@ -328,7 +328,7 @@ So again all our games lead to the same drawing, and it does not matter in the l
 :::piece same
 :::
 
-*Press a point on either side. It gets a partner on the other side, so that lines go with lines.*
+*Press a point on either side. The picture looks for a partner on the other side, so that lines go with lines. It has room for seven pairs, and it looks no further than $400\,000$. If it finds no partner there, a larger one exists all the same, as the next task shows.*
 
 :::try digits
 Show that the drawing with the digits is obliging.
@@ -386,7 +386,7 @@ There is a row of real numbers $a_1, a_2, \dots$ with this property: for each co
 
 Michael Fekete found such a series, and [Julius Pál reported it in 1914](https://en.wikipedia.org/wiki/Universal_Taylor_series). Many "universal" things of this kind have been found since.
 
-The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because a wish that is fulfilled roughly has room around it.
+The trick for the list is worth keeping. There were too many wishes. But each of them was near to one of the wishes on a list, and near was enough, because the error can be shared. For the error $\varepsilon$ take $k$ with $\frac2k < \varepsilon$. A polynomial on the list is within $\frac1k$ of the curve, and a sum of the series is within $\frac1k$ of the polynomial.
 
 :::read R:dev.top.most.one-bound.hair-wide-targets | Targets as narrow as a hair stand on an endless road. Can equal strides hit infinitely many of them?
 Here a small change of the stride is the room. Many strides hit one target far away, and some of these hit the next one.
@@ -408,7 +408,7 @@ Play against nobody. When you write $a_n$, you have also written $b_n$.
 Let $c_1, c_2, \dots$ be the given coefficients. Write the numbers $a_n$ in blocks, and always put $b_n = c_n - a_n$. In the first block choose the $a_n$ so that a sum of the first series fulfils the first demand on the list. In the second block choose the $b_n$ so that a sum of the *second* series fulfils the first demand, and take $a_n = c_n - b_n$. In the third block it is the turn of the first series again, with the second demand, and so on. By the first task each block can be found, whatever stands there before. So both series fulfil all demands.
 :::
 
-Here the two writers have become one person who plays both parts, and both have won. So each series, however tame, is made of two that know every curve.
+Here the two writers have become one person who plays both parts, and both have won. So each series, however tame, is made of two that come near to every continuous curve on $[0, 1]$ which begins at $0$.
 
 :::read R:dev.ana.second-proofs.nowhere.one-more-wish | Can a continuous function have no derivative anywhere?
 Another thing that nobody can draw and that is easy to force: a curve that has no direction at any point. There a turn adds a zigzag that is finer than all before.
@@ -509,7 +509,7 @@ A rule is understood when one knows where it ends. This one ends in four places.
 
 ## Chance is another writer
 
-Let the digits be thrown with a fair die that has ten sides. Then with probability $1$ [each digit has its fair share](A:prob.limits.normal-numbers): among the first $n$ digits about $\frac n{10}$ are sevens, and the share tends to $\frac1{10}$ as $n$ grows.
+Let the digits be thrown with a fair die that has ten sides, each throw independent of the others. A given beginning of $n$ digits then comes with the probability $\frac1{10^n}$, and this is the length of its interval. So to throw the digits is to choose a number between $0$ and $1$ evenly. (The numbers with two rows do not matter, for they have the probability $0$.) With probability $1$ [each digit has its fair share](A:prob.limits.normal-numbers): among the first $n$ digits about $\frac n{10}$ are sevens, and the share tends to $\frac1{10}$ as $n$ grows.
 
 :::try share
 Now let this be your wish: "the share of the sevens tends to $\frac1{10}$". Show that I can spoil it. What does this say about the word *small*?
@@ -571,7 +571,7 @@ Take for each row $x$ the set that contains only $x$. It is thin, and together t
 
 And between the two? Are there collections of thin sets that are larger than a list and smaller than the collection of all rows, and can such a collection fill everything? This question has a strange fate. The usual axioms of mathematics, if they do not contradict themselves, do not decide whether there is any size in between. Kurt Gödel showed that [one may assume that there is none](A:logic.sets.constructible-gch), and Paul Cohen that [one may assume that there is one](A:logic.forcing.not-ch). Cohen's method of 1963 is a relative of our game: a new object is written in finite steps, and each demand is dealt with at one of them.
 
-If there is no size in between, the question has no object: a smaller collection is a list, and it does not fill everything. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size](A:logic.forcing.baire), made of closed sets without an interval, fills the line. So under each of these two assumptions the smaller collections fail. We have not shown that this must be so under others.
+If there is no size in between, the question has no object: a smaller collection is a list, and it does not fill everything. One can also assume that there are sizes in between, together with an axiom named after Donald Martin. Then [no collection of such a size](A:logic.forcing.baire), made of closed sets without an interval, fills the line, and not even a piece of it. The same is then true for thin sets of rows. For add to the numbers of a thin set all numbers that have some of them as near as you like. This gives a closed set, and it contains no interval: in each interval there is that of a beginning, and in this one that of a longer beginning $p$ with which no row of the thin set begins. Inside the interval of $p$, its ends left out, all rows of a number begin with $p$, so there is no number of the thin set. Now some number between $0$ and $1$ lies in none of these closed sets, and its rows lie in none of the thin sets. So under each of these two assumptions the smaller collections fail. We have not shown that this must be so under others.
 
 ## A given number
 
@@ -640,7 +640,7 @@ At the same turn I see to it that the number $n$ has a red and a blue arrow that
 
 ## Still open
 
-**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For most numbers that one meets](https://arxiv.org/abs/2403.16761) this is not known for a single digit. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
+**The digits of $\pi$.** Nobody knows whether the digit $7$ occurs infinitely often among the digits of $\pi$, or of $\sqrt2$. [For most numbers that one meets](https://arxiv.org/abs/2403.16761) this is not known for any digit that one names. Whoever writes a number in turns can force every finite row of digits, and of $\pi$ one cannot even show that the sevens never stop.
 
 **How many are too many?** Can a collection of thin sets that is smaller than the collection of all rows fill everything? This is left open here, not by mathematics as a whole. We have seen two assumptions under which the answer is no. What other axioms say about it is studied in set theory. And whether one *should* add one of these axioms to the usual ones is a question that no proof from the usual axioms can settle.
 
@@ -663,7 +663,7 @@ One learns in this way that things exist, and often how to calculate one. About 
 - What thin and small mean, and why no list of thin sets contains everything
 - Why every plan, however cunning, can be replaced by a list
 - A shuffle and a drawing that one player can force up to the names
-- One series that comes near to every curve, again and again
+- One series whose sums come near to every continuous curve on $[0, 1]$ that begins at $0$, again and again
 - Why a stick cannot be cut into a list of closed pieces, and a floor not covered with round tiles that nowhere touch
 - That small is not the same as rare, and that some wishes are in nobody's hand
 :::

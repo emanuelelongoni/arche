@@ -5,7 +5,7 @@
   lean: { status: open, scope: To be written. }
 - id: speeds
   place: 'Try speeds'
-  claim: 'With $S = \sum_{j=1}^n j^m$, the share $n^m/S$ tends to $0$ for fixed $m$, to $1 - e^{-c}$ for $m = cn$ with $c > 0$, and to $1$ for $m = n^2$.'
+  claim: 'With $S = \sum_{j=1}^n j^m$, the share $n^m/S$ tends to $0$ for each fixed real $m$, to $1 - e^{-c}$ for $m = cn$ with $c > 0$, and to $1$ for $m = n^2$.'
   lean: { status: open, scope: To be written. }
 - id: moser
   place: 'Try moser'
@@ -27,6 +27,10 @@
   place: 'Try again'
   claim: 'Let $r$ people throw fair coins independently. With probability $1$ all have the same number of heads after infinitely many rounds if $r \le 3$, and after only finitely many if $r = 4$.'
   lean: { status: open, scope: To be written. }
+- id: four-friends
+  place: 'Text after try again'
+  claim: 'The chances that four people have the same number of heads after round $n$, summed over all $n \ge 1$, have a sum between $0.487$ and $0.495$.'
+  lean: { status: open, scope: To be written. }
 - id: ruin
   place: 'Try typical'
   claim: 'Let $M_n$ be the product of $n$ independent factors, each $1.5$ or $0.6$ with chance $\frac12$. Then $P(M_n < 0.95^n) \to 1$, while $E(M_n) = 1.05^n$.'
@@ -38,6 +42,14 @@
 - id: quarter
   place: 'Try quarter'
   claim: '$(1 + \frac x2)(1 - \frac{2x}5)$ is largest on $[0,1]$ at $x = \frac14$, with the value $1.0125$, and smaller than $1$ for $\frac12 < x \le 1$.'
+  lean: { status: open, scope: To be written. }
+- id: crowd
+  place: 'Try crowd'
+  claim: 'If $8 \cdot 10^9$ people play $1000$ independent rounds, their average is smaller than $10^{-7} \cdot 1.05^{1000}$ with a probability of more than $0.998$.'
+  lean: { status: open, scope: To be written. }
+- id: quarter-growth
+  place: 'Try quarter'
+  claim: 'With the part $x$ in the game the money $M_n$ satisfies $M_n^{1/n} \to \sqrt{(1 + \frac x2)(1 - \frac{2x}5)}$ almost surely, for $0 \le x \le 1$.'
   lean: { status: open, scope: To be written. }
 - id: disc
   place: 'Try circle'
@@ -67,6 +79,10 @@
   place: 'Try two'
   claim: 'For $0 < \beta < \frac\pi2$ the equation $\tan\beta = \frac u{1+2u^2}$ has two real solutions $u$, one or none according to whether $\sin\beta$ is smaller than $\frac13$, equal to it or larger.'
   lean: { status: open, scope: To be written. }
+- id: double-standstill
+  place: 'Try third'
+  claim: 'For $X, Y > 0$ the function $(X - Yu)\sqrt{1 + u^2}$ has the derivative $\frac{Xu - Y(1 + 2u^2)}{\sqrt{1 + u^2}}$. If $X^2 = 8Y^2$, this is $\frac{-2Y(u - 1/\sqrt2)^2}{\sqrt{1 + u^2}}$.'
+  lean: { status: open, scope: To be written. }
 - id: edges
   place: 'Try edges'
   claim: 'For $\lambda > 0$: $\int_{-1}^1e^{i\lambda x}dx = \frac{2\sin\lambda}\lambda$ and $\int_{-1}^1(1-|x|)e^{i\lambda x}dx = \frac{2(1-\cos\lambda)}{\lambda^2}$.'
@@ -74,6 +90,10 @@
 - id: smooth
   place: 'Try smooth'
   claim: 'If $f$ is $m$ times continuously differentiable on the line and $0$ outside $[-1,1]$, then $|F(\lambda)| \le \lambda^{-m}\int|f^{(m)}|$ for $\lambda > 0$.'
+  lean: { status: open, scope: To be written. }
+- id: endless
+  place: 'Text after try smooth, try flat'
+  claim: 'The functions that are $e^{-1/(1-x^2)}$ for $|x| < 1$ and $0$ elsewhere, and $e^{-1/t^2}$ for $t \ne 0$ and $0$ at $0$, have derivatives of every order on the line.'
   lean: { status: open, scope: To be written. }
 - id: too-good
   place: 'Law "No opening is too good", try back, try taylor, try walk'

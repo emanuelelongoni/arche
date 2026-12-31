@@ -106,6 +106,8 @@ for (let a = 5; a <= 180; a += 5) for (let b = 5; b <= 180; b += 5) for (let c =
   if (from > 0) assert(list.slice(from).every((r) => r.nothing && r.angle === 0)), near(X.angle(X.fourTurns(X.turn([0, 0, 1], a), X.turn(list[from - 1].axis, list[from - 1].angle))), 0, 1e-4);
   if (words.startsWith("Now")) assert(c === 0 || (c === 90 && (a === 180 || b === 180)) || a === 180 || b === 180, `${a} ${b} ${c}`);
 }
+// an axis that is missing in the picture is spoken of, and only then
+for (const [a, b, c, some] of [[5, 5, 1, true], [5, 5, 0.001, true], [25, 25, 90, false], [25, 25, 0, false], [180, 180, 45, false], [5, 180, 90, false]]) assert.equal(X.sayMissing(X.shrink(a, b, c, 5)) !== "", some, `${a} ${b} ${c}`);
 assert(X.shrink(61, 1, 90, 1)[1].angle > 1);
 { const l = X.shrink(180, 72, 90, 2); assert(l[1].angle > 1); }
 // two uses in the hotel without end, seen on the rooms from -10 to 30: the numbers 0 and 1 stand on the rooms 2 and 3

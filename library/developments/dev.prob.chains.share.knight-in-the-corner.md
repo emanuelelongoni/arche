@@ -29,7 +29,7 @@ Suppose that the round trips in this list take $m$ moves on average. Which share
 Each piece contains the corner once, at its beginning, and has $m$ entries on average. So with $k$ pieces there are $km$ entries, and $k$ of them are the corner. *The share is $\frac1m$.*
 :::
 
-So we have two questions, and the answer to one is the reciprocal of the answer to the other. How long does one wait for the way back? And how often is the knight there? In a single list both numbers depend on chance. We expect the same connection between the mean time of the way back and the share in the long run, and we shall prove it. *The second one is easier*, because it can be answered for all squares at once.
+So we have two questions, and the answer to one is the reciprocal of the answer to the other. How long does one wait for the way back? And how often is the knight there? In a single list both numbers depend on chance. We expect the same connection between the mean time of the way back and the *mean* share in the long run, the average over all walks, and we shall prove it. *The second one is easier*, because it can be answered for all squares at once.
 
 ## What does not change
 
@@ -47,10 +47,10 @@ From a square with $d$ moves $d$ knights go away, one along each line. Along eac
 The number of moves from each square. Their sum is 336.
 :::
 
-This works on every network of streets.
+This works on every connected network with finitely many streets, at least one, if each street joins two different places and no two streets join the same two.
 
 :::atom lin.positive.graph-walk | A walk on a graph
-Let a walker on a finite connected graph go in each step to one of the $d(x)$ neighbours of the place $x$, each with the same chance. If the graph has $e \ge 1$ edges, then $\pi_x = \frac{d(x)}{2e}$ is stationary, and no other distribution is.
+Let a finite connected graph have no loops and no double edges. A walker goes in each step to one of the $d(x)$ neighbours of the place $x$, each with the same chance. If the graph has $e \ge 1$ edges, then $\pi_x = \frac{d(x)}{2e}$ is stationary, and no other distribution is.
 :::
 
 The sum of all the numbers of moves on the chessboard is $336$. So the share of a corner is $\frac2{336} = \frac1{168}$, and the share of a square in the middle is $\frac8{336} = \frac1{42}$. If our thought about the long list is right, then *the way back takes $168$ moves on average for the corner, and $42$ in the middle*.
@@ -122,7 +122,7 @@ This says nothing yet about the share in one single walk, which can by chance be
 :::pause
 Suppose that we have a row $v$ with $\delta - \pi = v - vP$. Add up $(\delta - \pi)P^k$ for $k = 0, \ldots, n - 1$. What remains?
 +++
-$(v - vP) + (vP - vP^2) + \cdots + (vP^{n-1} - vP^n) = v - vP^n$. The entries of $P^n$ are not negative and each of its rows has the sum $1$. So the sum of the absolute values of $vP^n$ is at most that of $v$, and for $v - vP^n$ it is at most twice as large, *however large $n$ is*. On the other side stands the sum of the chances after $0, \ldots, n - 1$ steps minus $n\pi$. Divide by $n$. For each start there is one such $v$. As there are finitely many starts, the largest of these bounds serves as $C$ for all.
+$(v - vP) + (vP - vP^2) + \cdots + (vP^{n-1} - vP^n) = v - vP^n$. The entries of $P^n$ are not negative and each of its rows has the sum $1$. So the sum of the absolute values of $vP^n$ is at most that of $v$, and for $v - vP^n$ it is at most twice as large, *however large $n$ is*. On the other side stands the sum of the chances after $0, \ldots, n - 1$ steps minus $n\pi$. Divide by $n$. For each start there are such rows $v$, and we choose one of them. As there are finitely many starts, the largest of the bounds for the chosen rows serves as $C$ for all.
 :::
 
 And there is such a row $v$. The rows $v - vP$ all have the sum $0$. They form a space whose dimension is smaller by one than the number of states, because $P - I$ has this rank. The rows with the sum $0$ form a space of the same dimension. So the two spaces are equal, and $\delta - \pi$ lies in them.
@@ -152,7 +152,7 @@ The shares stay as they are. Does this mean that nothing flows any more? This is
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The share in the long run and the mean time until one is back: these are one number and its reciprocal.
+- If one can get from everywhere to everywhere in a finite chain, the mean share in the long run and the mean time until one is back are one number and its reciprocal.
 - On a finite connected network, if each street at a place is taken with the same chance, the mean share of a place in the long run is proportional to the number of its streets. Nothing else counts, not even whether it lies in the middle or at the edge.
 - To see that something stays, shift the time by one and look at what comes in and what goes out.
 - The chances at the time $t$ need not settle, and the mean shares of the time settle all the same.
@@ -177,7 +177,7 @@ Before, the time was $\frac{2e}{d(x)}$, and now it is $\frac{2(e - 1)}{d(x)}$, b
 :::
 
 :::write die proof | The die that is read
-A walker goes along an endless row of independent fair dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is [the chance that the die at $n$ is read](/atom/x.prob.mixing.die-is-read), nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
+A walker chooses one of the first six places, before the dice are thrown. Then they go along an endless row of independent fair dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is [the chance that the die at $n$ is read](/atom/x.prob.mixing.die-is-read), nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
 +++ hint
 From the state $r \ge 1$ one goes to $r - 1$. Where does one go from $0$?
 +++

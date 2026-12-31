@@ -12,7 +12,7 @@ mathematics-changed: yes
 
 Take the number $0.5$, square it and subtract the result from $1$. Do the same with what you get, again and again. Rounded to four decimals, this gives
 $$0.5,\ 0.75,\ 0.4375,\ 0.8086,\ 0.3462,\ \dots$$
-The numbers do not repeat, and they do not seem to settle either. Start with $2$ instead, and [they run away][^away]: $2, -3, -8, -63, \dots$
+The exact numbers never repeat, although their rounded values do in the end. And they do not seem to settle either. Start with $2$ instead, and [they run away][^away]: $2, -3, -8, -63, \dots$
 
 [^away]: If $|t| \ge 2$, then $t^2 - 1 \ge |t| + 1$, since $t^2 - |t| - 2 = (|t| - 2)(|t| + 1) \ge 0$. So the size grows by at least $1$ at each step.
 
@@ -24,7 +24,7 @@ What will become of the numbers that began with $0.5$? And if numbers cannot run
 
 ## Every second number
 
-Let $T(x) = 1 - x^2$. Look only at every second number, again rounded: $0.5,\ 0.4375,\ 0.3462,\ 0.2253,\ \dots$ They fall.
+Let $T(x) = 1 - x^2$. Look only at every second number, again rounded: $0.5,\ 0.4375,\ 0.3462,\ 0.2253,\ \dots$ The exact numbers get smaller each time.
 
 :::pause second
 Two steps together are $T(T(x)) = 1 - (1 - x^2)^2 = 2x^2 - x^4$. Show that this is smaller than $x$ and positive for $0 < x \le \frac12$. What follows for the orbit of $0.5$?

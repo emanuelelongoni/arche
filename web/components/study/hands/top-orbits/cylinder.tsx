@@ -36,7 +36,8 @@ export default function Cylinder() {
           <p>
             The point is at the height {n < 1000 ? dec(1 / (n + 1), 3) : (1 / (n + 1)).toFixed(6)}. It has been carried round {dec(h, 2)} times.
           </p>
-          <p>{h < 4 ? "Will it come round again? Go on." : h < 9 ? "How many steps does each new round cost? Compare the last rounds." : "The seventh, the eighth and the ninth round took 389, 1,058 and 2,876 steps, each about 2.72 times as many as the one before. But no round is the last."}</p>
+          <p>{h < 4 ? "Will it come round again? Go on." : h < 9 ? "How many steps does each new round cost? Compare the last rounds." : "The seventh, the eighth and the ninth round took 389, 1,058 and 2,876 steps. The ratios 1,058/389 and 2,876/1,058 both round to 2.72. But no round is the last."}</p>
+          <p>All heights and parts of a turn shown here are rounded.</p>
           <p className="hands__acts">
             <Act on={() => setI(STEPS.length - 1)}>Jump far ahead</Act>
           </p>

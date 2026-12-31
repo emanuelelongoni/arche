@@ -15,8 +15,8 @@ piles:
     answer:
     - 1
     - 2
-    explanation: $z(z + 1) = 4z - 2$ is $z^2 - 3z + 2 = 0$ with the solutions $1$ and $2$. The point $\infty$ goes to $4$, so it is not fixed. A fractional
-      linear map other than the identity has at most two fixed points, since the equation has the degree two or less.
+    explanation: $z(z + 1) = 4z - 2$ is $z^2 - 3z + 2 = 0$ with the solutions $1$ and $2$. The point $\infty$ goes to $4$, so it is not fixed. No fractional
+      linear map other than the identity has more than two fixed points. If $c \ne 0$, the equation has the degree two, and $\infty$ is not fixed. If $c = 0$, then $\infty$ is fixed, and at most one other point is.
     lean:
       status: open
       scope: To be written.
@@ -157,7 +157,7 @@ piles:
     - 2
     explanation: $2, 1, -1, -2, -1, 1, 2$. These are $2\cos(60^\circ j)$. With $c_6 = 2$ we have $\kappa^6 = 1$, and the values $c_1, \dots, c_5$ are
       not $2$. So the map is home after six steps and not before. If $c$ is whole, all $c_j$ are whole, and if $c = \frac uv$ in lowest
-      terms with $v > 1$, then $c_j$ has the denominator $v^j$ in lowest terms, because $c_j$ is $c^j$ plus terms with lower powers of $c$.
+      terms with $v > 1$, then $c_j$ has the denominator $v^j$ in lowest terms, because for $j \ge 1$ it is $c^j$ plus whole multiples of lower powers of $c$. (For $j = 0$ this denominator is $1$, too.)
     lean:
       status: open
       scope: To be written.

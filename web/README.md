@@ -21,7 +21,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 
 | Read | By | When |
 |---|---|---|
-| `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
+| `library/developments/*.md` and their sidecars | `lib/developments.ts`, which reads the marks in them with `lib/form.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | The treatises and subjects, `library/treatises/*.md` and `library/subjects/*.md`, the first with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |

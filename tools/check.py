@@ -130,6 +130,7 @@ def content(report, fork, full):
         "atoms": py("tools/validate_atoms.py"),
         "drills": py("tools/drills.py"),
         "mistakes": py("tools/mistakes.py"),
+        "form of readings": py("tools/form.py"),
         "pages": py("tools/pages.py"),
         "what a reader takes in hand": py("tools/hands.py"),
         "levels": py("tools/levels.py"),
@@ -199,8 +200,8 @@ def lean(report, fork, full):
 
 
 def web(report, fork, full):
-    if not full and not any(path.startswith(("web/", "library/inquiries/")) for path in changed_paths(fork)):
-        print("     nothing in web/ or library/inquiries/ has changed")
+    if not full and not any(path.startswith(("web/", "library/inquiries/", "tests/fixtures/form/")) for path in changed_paths(fork)):
+        print("     nothing in web/ or library/inquiries/ has changed, and no example of the form of readings")
         return
     folder = ROOT / "web"
     if not (folder / "node_modules").exists() and not report.add("npm ci", run(["npm", "ci"], folder)):

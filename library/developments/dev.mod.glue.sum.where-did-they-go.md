@@ -105,13 +105,13 @@ If $e$ is over $c$ and $e_1$ over $c_1$, then $e+e_1$ is over $c+c_1$, and $[e,e
 
 ## Change the bottom, change the top
 
-There are two more things that one can do to an extension. One can replace $A$ below by another module, along a map $h:A\to A'$. Then every relation that has become $a$ becomes $h(a)$. Or one can replace $C$ on top, along a map $k:C'\to C$: over $c'$ one puts the elements that were over $k(c')$.
+There are two more things that one can do to an extension. One can replace $A$ below by another module, along a linear map $h:A\to A'$. Then every relation that has become $a$ becomes $h(a)$. Or one can replace $C$ on top, along a linear map $k:C'\to C$: over $c'$ one puts the elements that were over $k(c')$.
 
 :::atom mod.glue.move | Change the bottom or the top
-Let $E$ be an extension of $C$ by $A$, with the projection $p:E\to C$.
+Let $E$ be an extension of $C$ by $A$, with the projection $p:E\to C$. Let $h:A\to A'$ and $k:C'\to C$ be linear maps of modules over the same ring.
 
-- For $h:A\to A'$ let $hE$ consist of the pairs $(a',e)$ in $A'\oplus E$, modulo all $(h(a),-a)$. It is an extension of $C$ by $A'$. If $u$ describes $E$, then $hu$ describes $hE$.
-- For $k:C'\to C$ let $Ek$ consist of the pairs $(e,c')$ in $E\oplus C'$ with $p(e)=k(c')$. It is an extension of $C'$ by $A$.
+- For $h$ let $hE$ consist of the pairs $(a',e)$ in $A'\oplus E$, modulo all $(h(a),-a)$. It is an extension of $C$ by $A'$. If $u$ describes $E$, then $hu$ describes $hE$.
+- For $k$ let $Ek$ consist of the pairs $(e,c')$ in $E\oplus C'$ with $p(e)=k(c')$. It is an extension of $C'$ by $A$.
 - $hE$ splits exactly if $h$ can be extended to a linear map $E\to A'$.
 - $Ek$ splits exactly if $k$ can be lifted to a linear map $C'\to E$.
 - Over a commutative ring let $r$ be a scalar. If one multiplies by $r$ below, or if one multiplies by $r$ on top, one gets $r$ times the class of $E$.
@@ -130,7 +130,7 @@ Show: $Ek$ splits exactly if there is a linear map $g:C'\to E$ with $pg=k$. And 
 +++ hint
 For the first claim, write a section in the form $c'\mapsto(g(c'),c')$.
 +++ hint
-For the second claim use a retraction $hE\to A'$. Restrict it to the pairs $(0,e)$.
+For the second claim use a retraction $hE\to A'$. Put the map $E\to hE$, $e\mapsto[0,e]$, before it. Where does $a\in A$ go?
 +++
 A section $C'\to Ek$ sends $c'$ to a pair with the second entry $c'$. So it has the form $c'\mapsto(g(c'),c')$, and $g$ is linear. The pair lies in $Ek$ exactly if $p(g(c'))=k(c')$. So the sections of $Ek$ are the lifts of $k$.
 

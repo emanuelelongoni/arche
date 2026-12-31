@@ -22,7 +22,7 @@ The proof of the theorem on five sums follows a known line: five shifted pattern
 
 ## On trust
 
-That the network of five towns and that of three houses and three wells cannot be drawn without crossings, the theorem of Menger and Nöbeling, that the surface of a ball needs three numbers (proved in the reading that is linked), that $n$ numbers between $0$ and $1$ cannot be told by fewer than $n$, the theorem of Kirszbraun, the theorem of Takens, the theorem on $n$ numbers with $2n + 1$ sums, the results of Vitushkin, and that every continuous function on a closed set can be continued (proved in the reading that is linked). "Still open" reports without proof.
+That the network of five towns and that of three houses and three wells cannot be drawn without crossings, the theorem of Menger and Nöbeling, that the surface of a ball needs three numbers (proved in the reading that is linked), that $n$ numbers between $0$ and $1$ cannot be told by fewer than $n$, the theorem of Kirszbraun, the theorem of Takens, the theorem on $n$ numbers with $2n + 1$ sums, the results of Vitushkin, and that every continuous real function on a closed subset of a normal space can be continued to the whole space (proved in the reading that is linked). "Still open" reports without proof.
 
 ## Theorems
 
@@ -33,7 +33,7 @@ These atoms say something near to a claim of the text. Their certificates were n
 | Networks that cannot be drawn | `comb.graphs.k5` for the count, `comb.minors.planar`, Remarks, for the step from a drawing to the count (quoted there, not proved) |
 | $2m + 1$ numbers | `top.dimension.embedding` |
 | Enough is enough for everything | `top.functions.compact-coordinates` |
-| Every continuous function on a closed set extends | `top.compact.tietze` |
+| Every continuous real function on a closed subset of a normal space extends to the space | `top.compact.tietze` |
 
 For the others no atom was found by a search through names and words.
 
@@ -43,7 +43,7 @@ For the others no atom was found by a search through names and words.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from all sides, the two shapes, the stations, three of five sheets, two refinements in the manner of the five functions with one vote for the function $xy$ (at sampled points, and without keeping to the reserve that the proof prescribes), the table of sums, the hexagon, the clock. None of this proves the general statements.
+`check.mjs` tests by numbers: two places for each reading, the second reading, the photographs from a grid of directions, slightly offset, the two shapes, the stations, three of five sheets, two refinements in the manner of the five functions with one vote for the function $xy$ (at sampled points, and without keeping to the reserve that the proof prescribes), the table of sums, the hexagon, the clock. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
 

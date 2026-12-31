@@ -109,7 +109,7 @@ The art is to see *what* the attempts are. Here is a second example. Each person
 
 [^hall]: This is Hall's theorem. The condition is clearly necessary. That it is enough is quoted here. [Three proofs](/atom/comb.order.hall)
 
-What are the attempts? An attempt gives every person one candidate *from the own list*, and two persons may get the same. The factors are the lists, and they are finite. The wishes are "these two persons get different candidates", one for each pair. Each wish looks at two places. Finitely many wishes speak of finitely many persons, and these can be satisfied by the theorem for finite companies. Every other person gets any candidate from the own list. (By the condition for $m = 1$ no list is empty. To choose one from each needs the axiom of choice, which [Tychonoff's theorem costs anyway](/read/dev.top.compact.tychonoff.shoes-and-socks).) If there is at most one person, there are no wishes, and any attempt will do.
+What are the attempts? An attempt gives every person one candidate *from the own list*, and two persons may get the same. The factors are the lists, and they are finite. The wishes are "these two persons get different candidates", one for each pair. Each wish looks at two places. Finitely many wishes speak of finitely many persons, and these can be satisfied by the theorem for finite companies. Every other person gets any candidate from the own list. (By the condition for $m = 1$ no list is empty. We use the axiom of choice to fix one candidate from each list. It [follows from Tychonoff's theorem](/read/dev.top.compact.tychonoff.shoes-and-socks) in its general form, which we use here.) If there is at most one person, there are no wishes, and any attempt will do.
 
 :::atom comb.order.hall-infinite | Partners for an infinite company
 If every person has a finite list, and any $m$ persons together have at least $m$ different candidates, for each $m \ge 1$, then all can get different candidates from their lists.
@@ -134,7 +134,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If any finitely many closed wishes can be granted in a compact space, all can be granted by one point.
 - Look at the space of all attempts, right or wrong. It is compact if at each place there are only finitely many possibilities.
-- If there are only finitely many possibilities at each place, a wish that looks at finitely many places is a closed set.
+- Let there be finitely many possibilities at each place, and call every set of them open. Then a wish that looks at finitely many places only is a closed set, and an open one too. With other compact factors one has to check whether it is closed.
 - Read backwards: if something of this kind is impossible, a finite part is already impossible. The theorem does not say which.
 - With infinitely many possibilities at one place all this may be false.
 :::

@@ -48,7 +48,7 @@ export default function OwnGlobe() {
       <Choose names={AXES.map((x) => x[0])} at={i} on={choose} label="The axis" />
       <Dial id="globe-turn" label={<>Turned by {deg}°</>} value={deg} min={0} max={360} step={5} on={turn} says={`${deg} degrees`} />
       <div className="duo duo--even">
-        <Sheet says="A globe that is cut by the plane in its equator, a point on it and the ray from the north pole through the point">
+        <Sheet says={`A globe that is cut by the plane in its equator, and a point on it. ${reach ? "The ray from the north pole through the point meets the plane in the shadow." : "The shadow lies too far away to be drawn here."}`}>
           <path className="ball" d={g.d(plane.map(eye))} />
           <circle className="rim rim--far" cx={g.x([0, 0])} cy={g.y([0, 0])} r={105} />
           <path className="hair" d={path(equator)} />

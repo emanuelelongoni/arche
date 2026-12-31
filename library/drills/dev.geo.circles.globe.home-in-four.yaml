@@ -106,11 +106,12 @@ piles:
   - id: dev.geo.circles.globe.home-in-four/circles-middle
     marks: {purpose: avoid-the-trap, capability: recognise, about: [geo.inversion.stereographic], needs: [], world: a circle and its middle, load: 2}
     form: yesno
-    question: A small circle on the globe has a middle, the point of the globe with the same distance from all its points. Is the shadow of this middle
-      always the centre of the shadow?
+    question: A small circle on the globe does not go through the north pole. It cuts a small cap out of the globe, and the cap has a middle point. Is the
+      shadow of this middle point always the centre of the shadow of the circle?
     answer: false
-    explanation: 'The part of the circle that is closer to the lamp is enlarged more. So the shadow of the middle does not lie in the centre, unless the
-      middle is the south pole or the north pole. It is the same trap as for inversions: circles go to circles, but centres do not go to centres.'
+    explanation: 'The part of the circle that is closer to the lamp is enlarged more. Take the circle in the plane $x = \frac35$. The middle of its
+      cap is $(1, 0, 0)$ with the shadow $1$. The shadow of the circle has the equation $\frac{2\operatorname{Re}z}{1 + |z|^2} = \frac35$. This is the circle with the
+      radius $\frac43$ around $\frac53$, and not around $1$. It is the same trap as for inversions: circles go to circles, but centres do not go to centres.'
     lean:
       status: open
       scope: To be written.
@@ -150,8 +151,8 @@ piles:
     - The fixed points $0$ and $\infty$ belong to an axis.
     - One can divide the matrix by $\sqrt2$.
     answer: 0
-    explanation: In every step $|z|$ is doubled, so each point comes closer to the pole that belongs to $\infty$. A turn leaves the distance from the pole
-      as it is. So opposite fixed points are necessary, but they are not enough. The multiplier must have the absolute value $1$.
+    explanation: In every step $|z|$ is doubled, so each point other than the two poles comes closer to the north pole. A turn that leaves the poles
+      in their places also leaves the distance from them as it is. So opposite fixed points are necessary, but they are not enough. The multiplier must have the absolute value $1$.
     lean:
       status: open
       scope: To be written.
@@ -171,7 +172,7 @@ piles:
     - It has only one fixed point.
     answer: 0
     explanation: The rows must have the form $(a, b)$ and $(-\bar b, \bar a)$, up to a common factor. With $a = 1$ and $b = 2$ this gives $(1, 2)$ and $(-2,
-      1)$. Dividing by $\sqrt5$ makes $|a|^2 + |b|^2 = 1$. In the second map only one sign is different, and it pushes everything towards one end.
+      1)$. Dividing by $\sqrt5$ makes $|a|^2 + |b|^2 = 1$. In the second map only one sign is different, and it pushes all points except $-1$ towards $1$.
     lean:
       status: open
       scope: To be written.

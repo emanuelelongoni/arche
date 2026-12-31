@@ -660,7 +660,7 @@ Why is this so? Compare a point where $x^2 + xy + y^2$ is smallest with its neig
 
 As $H$ is symmetric about $0$, this is the area of the common part of $H$ and $H$ shifted by $(u, v)$, added up over all $(u, v)$ in $H$ and divided by $3 \cdot 3 = 9$. The map $(u, v) \mapsto (u - v, u)$ sends $H$ to itself. If one applies it again and again, it leads through six equal parts of $H$, and one of them is $0 \le v \le u \le 1$. There the two squares have a rectangle with the sides $2 - u$ and $2 - v$ in common, and two triangles with legs $1 - v$ are cut off from it. This gives the integral. The inner one is $3u - 2u^2 + \frac{u^3}6$, the outer one $\frac78$, and $\frac69 \cdot \frac78 = \frac7{12}$.
 
-Because this contradicts a conjecture in print, we had a computer check the proof step by step, with the definitions of that paper. In December 2026 we found no earlier example of this kind.
+Because this contradicts a conjecture in print, we had a computer check a proof of the share $\frac7{12}$ step by step, with the definitions of that paper. It differs from the proof here in two places: how one sees which points are chosen, and the order of integration. In December 2026 we found no earlier example of this kind.
 
 Is there something better than the hexagon? There is not much room: as the same paper reports, Shao has shown that for large $b$ the share cannot be larger than about $0.59$, and $\frac7{12}$ is about $0.583$.
 

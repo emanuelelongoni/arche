@@ -257,6 +257,9 @@ def command_target(args):
     base = astra.git("merge-base", args.work, args.online).strip()
     if astra.git("rev-parse", "--is-shallow-repository").strip() == "true":
         sys.exit("release: this checkout has only part of the history, so nobody can say where the two parted. Run git fetch --unshallow.")
+    known = release_tree.listing(args.work)
+    if wrong := [p for p in args.ours if p not in known or p.startswith(("library/developments/", "library/drills/"))]:
+        sys.exit("release: --ours takes files of the working branch, and no part of a reading, which goes as a whole: " + ", ".join(wrong))
     files, notes = release_tree.joined(*(release_tree.listing(ref) for ref in (args.work, args.online, base)),
                                        release_tree.stood(args.work, base), release_tree.stood(args.online, base), args.ours)
     written = {p: text for p, (_, text) in files.items() if "\n" in text}
@@ -264,7 +267,7 @@ def command_target(args):
     print(sha)
     for name, what in (("kept", "files that only the site has, kept"), ("newer", "files newer online, taken from there"), ("online", "texts changed on both sides, as they are online"),
                        ("look", "of these are entries where the working branch has words of its own: compare, and name with --ours what to take from there"),
-                       ("both", "files changed on both sides, from the working branch"), ("site", "of these belong to the site and were changed online by themselves: look at each"), ("gone", "files taken away on the working branch")):
+                       ("both", "files changed on both sides, from the working branch"), ("site", "files of the site changed on both sides: look at each. One that a release only cut comes whole with --ours"), ("gone", "files taken away on the working branch")):
         print(f"{len(notes[name])} {what}")
         if args.list or name in ("look", "site"):
             print("".join(f"    {path}\n" for path in notes[name]), end="")

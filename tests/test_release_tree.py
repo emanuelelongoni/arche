@@ -228,6 +228,13 @@ def test_the_side_that_went_on_from_the_other_counts():
     assert target({path: one}, {path: two}, {path: was})[0] == {path: two}  # apart, on the same line: as it is online
 
 
+def test_the_site_goes_on_from_the_later_version():
+    path = "web/app/next/page.tsx"
+    files, notes = target({path: "2"}, {path: "3"}, {path: "1"}, there={path: {"2"}})
+    assert files == {path: "3"} and notes["site"] == [path]
+    assert target({path: "3"}, {path: "2"}, {path: "1"}, here={path: {"2"}})[0] == {path: "3"}
+
+
 def test_a_certificate_that_is_online_stays_with_its_words():
     path, was, new = ATOM.format("a"), ENTRY.format("old"), ENTRY.format("new")
     files, notes = target({path: new}, {path: was + CERT}, {path: was})

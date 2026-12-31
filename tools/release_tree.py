@@ -470,6 +470,11 @@ def joined(ours, live, base, here=None, there=None, chosen=()):
             notes["newer"].append(path)
         elif one[1] in here.get(path, ()):
             notes["both"].append(path)
+        elif ours[path][1] in there.get(path, ()) and not WRITTEN.match(path):
+            out[path] = one
+            notes["newer"].append(path)
+            if path.startswith("web/"):
+                notes["site"].append(path)  # it went on, or a release cut it to what was online
         elif WRITTEN.match(path):
             out[path] = one
             notes["online"].append(path)
@@ -485,7 +490,7 @@ def joined(ours, live, base, here=None, there=None, chosen=()):
             notes["both"].append(path)
         else:
             notes["both"].append(path)
-            if path.startswith("web/") and ours[path][1] not in there.get(path, ()) and path != REGISTER:
+            if path.startswith("web/") and path != REGISTER:
                 notes["site"].append(path)
     for name in whole:
         own = re.compile(rf"library/(?:developments/{re.escape(name)}(?:\.md$|/)|drills/{re.escape(name)}(?:\.yaml$|/))")
@@ -493,7 +498,7 @@ def joined(ours, live, base, here=None, there=None, chosen=()):
     for path in [p for p in out if re.fullmatch(r"library/\w+/certificates/[\w-]+\.json", p)]:  # the certificates of a text belong to its version
         text = path.replace("/certificates/", "/").removesuffix(".json") + ".md"
         side = live if out.get(text) == live.get(text) else ours
-        if text in out and path in side:
+        if text in out and path in side and ours.get(text) != live.get(text):
             out[path] = side[path]
     text_of = lambda files: lambda p: files[p][1] if "\n" in files[p][1] else astra.blob(files[p][1])  # noqa: E731
     for path, text in placed(out, text_of(out), live, text_of(live)).items():

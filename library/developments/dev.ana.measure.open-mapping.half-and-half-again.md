@@ -149,7 +149,7 @@ That partial sums can be so large is the reason why [some Fourier series diverge
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - If one can solve up to an error of one half at a bounded price, one can solve exactly at twice the price. One asks again about the error. This needs a complete space of solutions.
-- If a continuous linear map between complete spaces reaches everything, there is one $C$ such that the price of every $y$ is at most $C\|y\|$. Baire's theorem finds one ball that can be solved at a common price up to small errors, linearity moves it to $0$, and halving makes the solutions exact.
+- If a continuous linear map between complete spaces reaches everything, there is one $C$ such that the price of every $y$ is at most $C\|y\|$. Baire's theorem finds one ball that can be solved up to small errors, with a common bound for the prices, linearity moves it to $0$, and halving makes the solutions exact.
 - Two complete norms of which one bounds the other are equivalent.
 - Let a continuous linear map between complete spaces be given. If there is no bound for the prices of the right sides of length $1$ that can be solved, then some other right side cannot be solved.
 :::

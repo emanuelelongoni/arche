@@ -34,7 +34,7 @@ export default function Fold() {
     <>
       <Choose names={CASES.map((k) => k.name)} at={i} on={(k) => (setI(k), setT(0.5))} label="A cubic equation" />
       <p>
-        Turn the crease to a slope near <Scrub value={t} min={-2.5} max={2.5} step={0.05} px={6} label="The slope of the crease" show={(v) => signed(Math.round(v * 100) / 100)} on={setT} />. If a solution is very near, the crease goes there. It always brings P onto the lower line.
+        Turn the crease to a slope near <Scrub value={t} min={-2.5} max={2.5} step={0.05} px={6} label="Slope to try, before the crease goes to a solution very near" show={(v) => signed(Math.round(v * 100) / 100)} on={setT} />. If a solution is very near, the crease goes there. It always brings P onto the lower line.
       </p>
       <div className="duo">
         <svg viewBox={`0 0 ${W} ${H}`} className="art drw__clip" role="img" aria-label={hit === undefined ? "Q does not meet its line" : "Both points meet their lines"}>
@@ -57,7 +57,7 @@ export default function Fold() {
         <div className="duo__say" aria-live="polite" style={{ "--say": "13em" } as React.CSSProperties}>
           <p className="big">{hit === undefined ? "Only P is on its line." : "Both points are on their lines."}</p>
           <p>{hit === undefined ? `The slope is ${signed(Math.round(t * 100) / 100)}. Q comes to lie at the distance ${off.toFixed(2)} from its line.` : `The slope is ${digits(hit, 5)}, a solution of ${eq}.`}</p>
-          <p>{good.length === 1 ? "There is one such crease." : `There are ${good.length} such creases.`}</p>
+          <p>{good.length === 1 ? "One crease puts both points on their lines." : `${good.length} creases put both points on their lines.`}</p>
         </div>
       </div>
     </>

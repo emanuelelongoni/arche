@@ -123,7 +123,7 @@ Let $P,Q,g,h$ be given by numbers of a field $F\subseteq\mathbb{R}$, and suppose
 Yes. For $P=Q$ and $g=h$ there is only one condition, and a whole family of creases is left. Or let $P$ lie on $g$ and $Q$ on $h$, where $g$ and $h$ are parallel. Then every crease that is perpendicular to them does both. In such cases one could choose a crease freely, and a free choice does not determine a new number. So the rule allows a fold only if it is one of finitely many.
 :::
 
-So behind each drawing with folds there is a tower of real fields again, now with steps of degree $2$ or $3$. A number that can be reached has a degree of the form $2^a3^b$.
+So behind each drawing with folds there is a tower of real fields again, now with steps of degree $2$ or $3$. A number that can be reached has a degree of the form $2^a3^b$ with integers $a,b\ge0$.
 
 For $11$ corners the number $2\cos\frac{360°}{11}$ has the degree $5$. So this polygon remains out of reach, however many folds one makes. For $13$ corners the degree is $6$, and there is no objection. But is $6$ *enough*? From the ladders we know that one must be careful here.
 
@@ -135,7 +135,7 @@ The field $\mathbb{Q}(\zeta)$ of all $n$th roots of unity has as its symmetries 
 
 [^commute]: $(\zeta^m)^k=\zeta^{mk}=(\zeta^k)^m$. That there are really $\varphi(n)$ symmetries for every $n$ is a theorem on its own. [Fields of roots of unity](/atom/fld.galois.cyclotomic)
 
-A finite commutative group has a subgroup whose index is a prime number, unless it has only one element. Apply this to the group of $M$. In the subgroup there is one again, and so on. So one gets a chain of fields from $\mathbb{Q}$ to $M$, and the degree of each step is a prime. If $\varphi(n)=2^a3^b$, these primes are $2$ and $3$.
+A finite commutative group has a subgroup whose index is a prime number, unless it has only one element. Apply this to the group of $M$. In the subgroup there is one again, and so on. So one gets a chain of fields from $\mathbb{Q}$ to $M$, and the degree of each step is a prime. If $\varphi(n)=2^a3^b$ with integers $a,b\ge0$, only the primes $2$ and $3$ can occur.
 
 :::pause
 Finish the proof: why can one now reach $c$ with folds? Which equation belongs to a step of degree $3$, and why does it have a real solution that helps?
@@ -144,7 +144,7 @@ All fields of the chain lie in $M$, so they are real. A step of degree $2$ is on
 :::
 
 :::atom fld.reach.fold-polygons | The polygons for folds
-Let $n\ge3$. The regular polygon with $n$ corners can be drawn with ruler, compass and folds if and only if $\varphi(n)=2^a3^b$.
+Let $n\ge3$. The regular polygon with $n$ corners can be drawn with ruler, compass and folds if and only if $\varphi(n)=2^a3^b$ for some integers $a,b\ge0$.
 :::
 
 So $7$, $9$, $13$ and $19$ corners can be drawn. The first number that is missing is $11$.
@@ -175,7 +175,7 @@ So both conditions together hold exactly if $u=-at-t^2$ and $t^3+at^2+bt+c=0$.
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A fold is a reflection. The new thing is that one finds the crease by two conditions at once.
-- A line has two parameters. If the first point is not on its line, the first condition leaves a family that touches a parabola. With the two perpendicular lines of our position the second one leaves a cubic equation. In any position with only finitely many creases the degree of the slope is at most $3$.
+- A line has two parameters. If the first point is not on its line, the first condition leaves a family that touches a parabola. With the two perpendicular lines of our position the second one leaves a cubic equation. In any position with only finitely many creases, a vertical crease $x=m$ has its $m$ in the field $F$ of the marks, and the slope of every other one has a degree of at most $3$ over $F$.
 - One fold gives $\sqrt[3]2$, a third of an angle, or the heptagon.
 - A fold costs a step of degree at most $3$. So with $11$ corners it is over.
 - For regular polygons the degree is also enough, because the symmetries of the field of the cosine commute.
@@ -194,7 +194,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++ hint
 In (b), where can the image of $P$ be, if $R$ stays where it is?
 +++
-(a) Only the crease that is the perpendicular through the middle of $PP'$. A line $g$ comes onto itself if one folds along $g$, or along a perpendicular to $g$.
+(a) Only the crease that is the perpendicular through the middle of $PP'$. A line $g$ comes onto itself exactly if one folds along $g$ or along a perpendicular to $g$. That these two do it is clear. Conversely, let the crease be different from $g$, and take a point of $g$ that is not on the crease. Its image is another point of $g$. The crease is the perpendicular through the middle of the two points, so it is perpendicular to $g$.
 
 (b) The point $R$ stays in its place, so the image $P'$ has the same distance from $R$ as $P$. So $P'$ is a common point of $g$ and the circle around $R$ through $P$. As $P\notin g$, we have $P'\ne P$, and the crease is the perpendicular through the middle of $PP'$. It passes through $R$, since $R$ has the same distance from both. So there are as many creases as common points: $0$, $1$ or $2$. All this is done with ruler and compass.
 

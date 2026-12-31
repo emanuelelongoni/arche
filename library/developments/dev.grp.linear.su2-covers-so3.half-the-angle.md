@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Lay a book in front of you. Give it a half turn about the upright axis, and then a half turn about the axis that points towards you. Both axes go through the middle of the book, and they stay where they are while the book moves. Compare with the beginning: the result is a half turn about the third axis, the one from left to right. Now do the two turns in the other order. The result is *the same* half turn.
+Lay a book in front of you. Think of two axes through the middle of the book, one upright and one horizontal, which points towards you. They stay where they are while the book moves. Give the book a half turn about the upright axis, and then a half turn about the horizontal one. Compare with the beginning: the result is a half turn about the third axis, the one from left to right. Now do the two turns in the other order. The result is *the same* half turn.
 
 The quaternions $i$, $j$, $k$ [behave almost like this][^rules]. The product of two different ones is the third, up to a sign. But $ij = k$ and $ji = -k$.
 

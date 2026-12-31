@@ -13,7 +13,7 @@ Sketch the curve $y=x^7-7x+1$. It meets the axis three times. The polynomial is 
 
 For the degree five there was [another reason](/read/dev.fld.radical.fifth.three-neighbours): if only two roots are not real, conjugation exchanges just these two. Here it moves four roots, in two pairs. This reason is gone. And yet the same sketch works for $x^{11}-11x+1$, for $x^{13}-13x+1$, and so on.
 
-If an irreducible equation of such a degree has *one* real root, or if all are real, the number of real roots does not decide whether there is a formula.
+If an irreducible equation of such a degree has *one* real root, or if all are real, the test of this page gives no answer.
 
 :::write guess line
 Why should three be a forbidden number, while one and seven are allowed? (Two, four and six do not occur, since the roots that are not real come in pairs.) What could be special about three and five?
@@ -216,7 +216,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write what-the-sketch-says proof | What a sketch can say
-For each of these polynomials find the number of its real roots. Is it solvable by radicals over $\mathbb Q$? Say each time whether the number of real roots decides.
+For each of these polynomials find the number of its real roots. Is it solvable by radicals over $\mathbb Q$? Say each time whether Kronecker's test gives an answer.
 
 (a) $x^7-14x+2$
 
@@ -230,9 +230,9 @@ All three are irreducible by Eisenstein's criterion with the prime $2$.
 
 (a) The slope $7x^6-14$ is $0$ at $\pm s$ with $s=\sqrt[6]2$. The heights there are $\pm s(14-2)+2=\pm12s+2$, with the plus sign at $-s$. So one is positive and the other negative, and there are exactly three real roots. The degree $7$ is a prime. So the sketch decides: there is no formula.
 
-(b) The slope is never negative, so there is one real root. The sketch does not decide. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula.
+(b) The slope is never negative, so there is one real root. The test gives no answer. But $\sqrt[7]2$ and the seventh roots of $1$ give a formula. One real root does not always mean this: $x^7+2x+2$ has one real root too, since its slope is always positive, and it is irreducible by Eisenstein's criterion with the prime $2$. Modulo $3$ it is $(x^2+x-1)(x^5-x^4-x^3-x+1)$ with irreducible factors. So [there is a symmetry](/read/dev.fld.equation.prime-shows-element.two-discs) that moves two roots in a cycle and the five others in a cycle. It has the order $10$. A solvable group would have at most $42$ elements, and their number would divide $42$. So here there is no formula.
 
-(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Between one and all lies two, and the sketch decides nothing. This is no contradiction, since $6$ is not a prime.
+(c) $x^3=2\pm\sqrt2$, and both numbers are positive. So there are exactly two real roots, $\sqrt[3]{2+\sqrt2}$ and $\sqrt[3]{2-\sqrt2}$, and there is a formula for all six. Two lies between one and all. This is no contradiction: $6$ is not a prime, so the test does not apply.
 :::
 
 :::write memory proof | The wheel from memory

@@ -52,7 +52,7 @@ piles:
     - 'It is, in absolute value: in $Px = \lambda x$ each coordinate of $\lambda x$ is an average of the $x_j$.'
     answer: 0
     explanation: 'The matrix has a kept column and a kept row for the same eigenvalue. The column is known from the start. The row is what we want to find.
-      It is the same pair as in the growth theorem: here the "value" of every reader is $1$, wherever they are, and the shares are the ranking.'
+      If some power of $P$ has only positive entries, it is the pair of the growth theorem for the transposed matrix: here the "value" of every reader is $1$, wherever they are, and the shares are the ranking. In general a kept row still exists, but some of its weights can be $0$, or there can be several such rows.'
     lean: *id001
   - id: dev.lin.positive.links.thousand-pages/equation-dead
     marks:
@@ -122,7 +122,7 @@ piles:
     notes:
     - ''
     - No link leads from one group to the other.
-    - Without bored readers two separate groups would never forget how many readers each of them has.
+    - Without bored readers two groups that nobody leaves would never forget how many readers each of them has.
     - Popular pages alone do not guarantee this. Each group could have its own.
     answer: 0
     explanation: The readers who follow links may keep their difference completely. Those who leave do not carry any trace of where they came from.
@@ -148,7 +148,7 @@ piles:
 - name: gain
   title: What a group can gain
   show: 2
-  note: '*If no other page sends readers, a group gets at most its share among the pages that bored readers open.*'
+  note: '*If no other page sends readers, a group gets at most the chance that a bored reader opens one of its pages.*'
   items:
   - id: dev.lin.positive.links.thousand-pages/gain-bound
     marks:
@@ -160,7 +160,7 @@ piles:
       world: a farm of pages
       load: 1
     form: numbers
-    question: A net has $10\,000$ pages. Every page outside of a group of $200$ pages has links, but none of them leads into the group. How much weight
+    question: A net has $10\,000$ pages, and bored readers open each of them with the same chance. Every page outside of a group of $200$ pages has links, but none of them leads into the group. How much weight
       can the whole group have at most? How much has it if every page of the group has links, all of them lead out of the group, and $c = 0.8$?
     rows:
     - at most

@@ -40,7 +40,7 @@ Now let $p_{ij}$ be the part of its weight that the page $i$ gives to the page $
 Take finitely many pages, at least one. A square matrix $P$ with one row and one column for each page is called *stochastic* if it has no negative entry and all rows have the sum $1$. A row $r$ without negative entries and with the sum $1$ is a *distribution*. It is *stationary* if $rP = r$.
 :::
 
-There is a picture for this. Imagine very many readers. In each step every reader follows one of the links on their page, each with the same chance. On a page without links they open any page of the net, each with the same chance. If $r$ says which shares of the readers are on the pages, then $rP$ says which shares we expect after one step. So the weights are a crowd that moves all the time and looks the same all the time.
+There is a picture for this. Imagine very many readers. In each step every reader follows one of the links on their page, each with the same chance. On a page without links they open any page of the net, each with the same chance. If $r$ says which shares of the readers are on the pages, then $rP$ says which shares we expect after one step. So the weights are chances that stay the same, although every reader moves on.
 
 And with this picture there is a way to calculate them: *let the readers walk and wait.*
 
@@ -62,7 +62,7 @@ Try "two groups", "a trap" and "a round", with $100$ percent of the readers foll
 
 So this is false: "For every finite net the readers settle down in the end." [The smallest example](/atom/lin.positive.false-convergence.witness) has two pages that link to each other.
 
-[^trap]: From each page outside of the trap choose a way into it. Let $L$ be the length of the longest of these ways and $p > 0$ the least chance that a reader follows the chosen way. In $L$ steps at least the part $p$ of the readers outside gets into the trap, and nobody comes out. So after $jL$ steps at most the part $(1 - p)^j$ is still outside.
+[^trap]: If every page belongs to the trap, there is nothing to show. Otherwise choose from each page outside of the trap a way into it. Let $L$ be the length of the longest of these ways and $p > 0$ the least chance that a reader follows the chosen way. A reader outside gets into the trap within $L$ steps with a chance of at least $p$, and never comes out. So the chance to be outside after $jL$ steps is at most $(1 - p)^j$. (Shares are here the shares that we expect.)
 
 If for some $k$ one can come from every page to every page in exactly $k$ steps, everything is fine.
 
@@ -82,7 +82,7 @@ Now every page can be reached from every page in one step. All entries of the ne
 :::pause
 How large is $\|F(r) - F(s)\|$, compared with $\|r - s\|$?
 +++
-The part $(1 - c)\left(\frac1n, \ldots\right)$ is the same for both, so it cancels: $F(r) - F(s) = c\,(r - s)P$. And $P$ never makes such a sum larger: the difference $r_i - s_i$ is only divided up among other pages, and there parts with different signs may cancel. So $\|F(r) - F(s)\| \le c\,\|r - s\|$.
+The part $(1 - c)\left(\frac1n, \ldots\right)$ is the same for both, so it cancels: $F(r) - F(s) = c\,(r - s)P$. And $P$ never makes such a sum larger: the difference $r_i - s_i$ is only divided up among the pages, in the parts $(r_i - s_i)p_{ij}$, where $j = i$ is possible. The absolute values of these parts have the sum $|r_i - s_i|$, and where they arrive, parts with different signs may cancel. So $\|F(r) - F(s)\| \le c\,\|r - s\|$.
 :::
 
 :::atom lin.positive.damped | Ranking with restarts
@@ -97,7 +97,7 @@ With $c = 0.85$ the bound promises an error below one millionth after $90$ steps
 :::pause
 And for a net with a billion pages?
 +++
-Also $90$. *The number of pages does not occur in the bound.* One may think that one has to solve a system with a billion unknowns. But one only has to pass on all the weights $90$ times along the links, and most pages have only a few.
+Also $90$. *The number of pages does not occur in the bound.* One may think that one has to solve a system with a billion unknowns. But one only has to do the full step $90$ times: pass on the part $c$ of each weight along the links, spread this part evenly if the page has no links, and add $\frac{1 - c}n$ to every page. And most pages have only a few links.
 :::
 
 Sergey Brin and Lawrence Page published this ranking in 1998 under the name PageRank, and they usually took $c = 0.85$.
@@ -112,10 +112,10 @@ $$r = (1 - c)\left(\nu + c\,\nu P + c^2\nu P^2 + \cdots\right) .$$
 :::pause
 A reader opens any page and follows links until they get bored. What is the chance that this journey has exactly $k$ steps? What does the formula say?
 +++
-The chance is $c^k(1 - c)$: $k$ times go on, then stop. After $k$ steps the readers are spread like $\nu P^k$. So *$r_i$ is the chance that a journey ends on the page $i$.*
+The chance is $c^k(1 - c)$: $k$ times go on, then stop. Think of the walk as drawn in advance, and of the moment of stopping as chosen independently of it. After $k$ steps the walk is on the page $i$ with the chance $(\nu P^k)_i$. So the journey has exactly $k$ steps and ends on $i$ with the chance $c^k(1 - c)(\nu P^k)_i$, and *$r_i$ is the chance that a journey ends on the page $i$.*
 :::
 
-A journey has a step number $j$ with the chance $c^j$. So on average it has $c + c^2 + c^3 + \cdots = \frac c{1 - c}$ steps. For $c = 0.85$ this is less than $6$. So the ranking of the whole net is made of short walks.
+A journey has a step number $j$ with the chance $c^j$. So on average it has $c + c^2 + c^3 + \cdots = \frac c{1 - c}$ steps. For $c = 0.85$ this is less than $6$. So the ranking of the whole net is made of walks that are short on average, though a walk may have any length. (About $38$ percent of them have six steps or more.)
 
 This also shows what $c$ does. If $c$ is small, journeys are short, and the weights differ little: as $r_i = c\,(rP)_i + \frac{1 - c}n$, two of them differ by at most $c$. If $c$ is near $1$, long journeys count more. But then the traps become dangerous again, and the bound $2c^k$ falls slowly.
 
@@ -134,9 +134,9 @@ $$r(S) \le \frac{|S|}n .$$
 A shop with its new pages. Weight comes in only through readers who are bored. The links inside only move it to and fro. (Bored readers open the shop itself, too. This arrow is not drawn.)
 :::
 
-*However cunningly the pages link to each other, together they get at most the share that they have among all pages.* Links inside a group only move the weight about. So one can collect it on one page, but one cannot make any.
+*However cunningly the pages link to each other, together they get at most the share that they have among all pages.* Links inside a group only move the weight about. So one can collect a part of it on one page, but one cannot lift the group above its bound.
 
-Is this enough? If the thousand pages link to the shop, they do help it a little, because each of them gets some readers by chance. In a net of a billion pages the shop and its new pages have together at most $1001$ billionths, about a millionth. To take this away as well, change the readers who are bored: let them not open any page, but only *pages that one trusts*. The theorem holds with any distribution $\nu$ in place of $\left(\frac1n, \ldots\right)$, and in the same way as before one gets $r(S) \le \nu(S)$. If no page of $S$ is trusted, neither the shop nor one of the new pages, all of $S$ gets nothing.
+Is this enough? If $c > 0$ and the thousand pages link to the shop, they send it some of their weight, because each of them gets some readers by chance. (Whether the shop has more than before it wrote them also depends on how much larger the net has become.) In a net of a billion pages the shop and its new pages have together at most $1001$ billionths, about a millionth. To take this away as well, change the readers who are bored: let them not open any page, but only *pages that one trusts*. The theorem holds with any distribution $\nu$ in place of $\left(\frac1n, \ldots\right)$, and in the same way as before one gets $r(S) \le \nu(S)$. If no page of $S$ is trusted, neither the shop nor one of the new pages, all of $S$ gets nothing.
 
 ::drills gain
 
@@ -155,7 +155,7 @@ If $F(r) = r$ and $F(s) = s$, then $\|r - s\| = \|F(r) - F(s)\| \le c\|r - s\|$.
 :::
 
 :::recall guess
-The circle leads somewhere. "Important is what important pages point to" is an equation $r = rP$. It can have many solutions, and repeating need not come to rest. With readers who sometimes leave, the equation is $r = c\,rP + (1 - c)\nu$. It has one solution, and one finds it by beginning with any guess and repeating. In each step the error becomes at most $c$ times what it was. If no other page sends readers to the shop and its thousand pages, they get together at most their share among all pages. They get nothing at all if bored readers open only pages that one trusts and none of these belongs to the shop. This was your guess:
+The circle leads somewhere. "Important is what important pages point to" is an equation $r = rP$. It can have many solutions, and repeating need not come to rest. With readers who sometimes leave, the equation is $r = c\,rP + (1 - c)\nu$. It has one solution, and one finds it by beginning with any guess and repeating. In each step the error becomes at most $c$ times what it was. If no other page sends readers to the shop and its thousand pages, they get together at most the chance $\nu(S)$ that a bored reader opens one of them. If bored readers open all pages with the same chance, this is their share among all pages. If bored readers open only pages that one trusts and none of these belongs to the shop, it is $0$. This was your guess:
 :::
 
 ## What to take with you
@@ -190,9 +190,9 @@ In a net of $n$ pages every page has a link, but no other page links to the shop
 
 (a) Show that $t = \dfrac{1 + cm}{(1 + c)\,n}$.
 
-(b) Compare this with a shop without new pages, in another net of $n$ pages, that links only to itself and gets no other links.
+(b) Compare this with a shop without new pages, in another net of $n$ pages in which every page has a link, if this shop links only to itself and gets no other links.
 
-(c) Is this the best that $T$ can get from its $m$ new pages, if it may choose its own links?
+(c) Let $c > 0$. Is this the best that $T$ can get from its $m$ new pages, if it may choose its own links?
 +++ hint
 Let $w$ be the weight of all new pages together. Write down two equations.
 +++
@@ -200,15 +200,15 @@ Let $w$ be the weight of all new pages together. Write down two equations.
 
 (b) Alone it has $t = c\,t + (1 - c)\frac1n$, so $t = \frac1n$, the average weight. For $c = 0.85$ and $m = 1000$ it has $\frac{851}{1.85\,n} \approx \frac{460}n$. So the shop with its farm weighs as much as $460$ average pages. This is a lot for a shop, and little if $n$ is a billion. All pages of the farm together have exactly $\frac{m + 1}n$, and the shop has collected almost half of it.
 
-(c) No. Let $T$ link only to itself. Then $t = c\,t + c\,(1 - c)\frac mn + (1 - c)\frac1n$, so $t = \frac{1 + cm}n$. More is not possible: the farm has at most $\frac{m + 1}n$ together, and each new page keeps at least $\frac{1 - c}n$.
+(c) No. Let $T$ link only to itself. Then $t = c\,t + c\,(1 - c)\frac mn + (1 - c)\frac1n$, so $t = \frac{1 + cm}n$. More is not possible: the farm has at most $\frac{m + 1}n$ together, and each new page keeps at least $\frac{1 - c}n$. (For $c = 0$ links do not matter, and every page has $\frac1n$.)
 :::
 
 :::write visits proof | Counting visits
 A journey begins on a page that is chosen by $\nu$. After each page the reader goes on with the chance $c$. Show that $r_i$ is $1 - c$ times the average number of times that a journey is on the page $i$ (the first page counts as well).
 +++ hint
-What is the chance that the journey has a step number $k$ and is on the page $i$ then?
+Draw the walk and the moment of stopping independently. What is the chance that the journey has a step number $k$ and is on the page $i$ then?
 +++
-The journey still goes on at step $k$ with the chance $c^k$. Then it is on the page $i$ with the chance $(\nu P^k)_i$. An average number of visits is the sum of the chances of a visit at the times $k = 0, 1, 2, \ldots$ So it is $\sum_k c^k(\nu P^k)_i = \frac{r_i}{1 - c}$.
+The journey reaches the step $k$ with the chance $c^k$, and independently of this the walk is on the page $i$ after $k$ steps with the chance $(\nu P^k)_i$. So both happen with the chance $c^k(\nu P^k)_i$. An average number of visits is the sum of the chances of a visit at the times $k = 0, 1, 2, \ldots$ So it is $\sum_k c^k(\nu P^k)_i = \frac{r_i}{1 - c}$.
 
 *This is the series of [the economy that feeds itself](/read/dev.lin.positive.economy.steel-for-steel), with $cP$ in place of the table of needs.*
 :::

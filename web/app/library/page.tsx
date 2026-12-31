@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "../../components/Mark";
 import { LibraryReference } from "../../components/study/Reference";
 import { subjects } from "../../lib/subjects";
@@ -24,6 +25,10 @@ export default function LibraryPage() {
             ))}
           </nav>
         </LibraryReference>
+        <nav className="reference-also" aria-label="Across the subjects">
+          <Link href="/techniques">Techniques, by what one sees</Link>
+          <Link href="/false">False claims, by the theorem they come from</Link>
+        </nav>
         <p className="draft">These texts are drafts.</p>
       </main>
     </>

@@ -11,12 +11,15 @@ import { Reading } from "../../../components/Reading";
 import { Veil } from "../../../components/Veil";
 import { ReadingBar } from "../../../components/study/ReadingBar";
 import { Header, TextTools } from "../../../components/Mark";
+import { NoIdea } from "../../../components/NoIdea";
 import { Sheet } from "../../../components/Sheet";
+import { Turns } from "../../../components/Turns";
 import { Answer } from "../../../components/study/Answer";
 import { Ready, Routes } from "../../../components/study/Routes";
 import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
+import { cameFrom, turnName, turnsOf } from "../../../lib/false";
 import { againOf, STATEMENT } from "../../../lib/hands";
 import { gathered } from "../../../lib/inquiries";
 import { restsOn } from "../../../lib/next";
@@ -38,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   return { title: hasAtom(id) ? plainTitle(id) : "Not found" };
 }
+
+/** Above what becomes false when the theorem is turned round or loses an assumption. */
+const NOT_TRUE = "What is not true";
 
 const gistOf = (id: string) => {
   const g = loadAtom(id)?.gist;
@@ -158,6 +164,9 @@ export default async function AtomPage({ params, searchParams }: Props) {
     near.falseClaims = near.falseClaims.filter((x) => !page.named.has(x));
     for (const side of Object.keys(ties) as (keyof typeof ties)[]) ties[side] = ties[side].filter((t) => !page.named.has(t.id));
   }
+  const turns = turnsOf(id).filter((t) => !page?.named.has(t.claim));
+  near.falseClaims = near.falseClaims.filter((x) => !turns.some((t) => t.claim === x));
+  const origins = a.kind === "refuted-claim" ? cameFrom(id) : [];
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
   const compared = comparisons.map((c) => ({ id: c, ...splitReach(loadAtom(c)?.body ?? "") }));
@@ -173,6 +182,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const again = page ? againOf(id, true) : new Map();
   const recall = again.get(STATEMENT);
 
+  // What the solution does, under names that serve elsewhere. It stands behind the solution, since it would give it away.
+  const used = [...new Set(near.solutions.flatMap((s) => (loadAtom(s)?.techniques ?? []).flatMap((t) => (t && hasAtom(t.atom) ? [t.atom] : []))))].slice(0, 4);
   const technique = a.kind === "technique";
   const situation = technique ? situations().find((s) => s.techniques.includes(id)) : undefined;
   const smaller = (a.components ?? []).filter(hasAtom);
@@ -193,7 +204,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
     reach.length && { id: "reach", html: REACH },
     ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
-    near.falseClaims.length && { id: "false", html: "False claims nearby" },
+    turns.length + near.falseClaims.length && { id: "false", html: turns.length ? NOT_TRUE : "False claims nearby" },
     problems.length && { id: "exercises", html: page ? "More exercises" : "Exercises" },
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
@@ -261,6 +272,13 @@ export default async function AtomPage({ params, searchParams }: Props) {
               For when <Link href={`/techniques#${situation.id}`}>{situation.title[0].toLowerCase() + situation.title.slice(1)}</Link>
             </p>
           )}
+          {origins.map(({ theorem, turn }) => (
+            <p className="assumes" key={theorem}>
+              {turn.converse && "The converse of "}
+              <Link href={`/atom/${theorem}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(theorem) }} />
+              {turn.change && <span dangerouslySetInnerHTML={{ __html: `, ${inline(turn.change)}` }} />}
+            </p>
+          ))}
           {parent && hasAtom(parent) && (
             <p className="assumes">
               {a.proves ? "A proof of " : a.refutes ? "It shows to be false: " : "A solution of "}
@@ -277,12 +295,19 @@ export default async function AtomPage({ params, searchParams }: Props) {
           </p>
         )}
         {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
+        {a.kind === "problem" && <NoIdea />}
         {near.solutions.length > 0 && (
           <details className="solution">
             <summary>Show a solution</summary>
             {near.solutions.map((s) => (
               <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
             ))}
+            {used.length > 0 && (
+              <>
+                <h4>{used.length > 1 ? "Techniques" : "Technique"}</h4>
+                <AtomRows ids={used} gist={gistOf} />
+              </>
+            )}
           </details>
         )}
         {near.witnesses.map((w) => (
@@ -339,10 +364,12 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <List ids={near.examples} />
           </section>
         )}
-        {near.falseClaims.length > 0 && (
+        {turns.length + near.falseClaims.length > 0 && (
           <section className="folio__part" id="false">
-            <h2>False claims nearby</h2>
-            <List ids={near.falseClaims} />
+            <h2>{turns.length ? NOT_TRUE : "False claims nearby"}</h2>
+            {turns.length > 0 && <Turns turns={turns} />}
+            {turns.length > 0 && near.falseClaims.length > 0 && <h3>False claims nearby</h3>}
+            {near.falseClaims.length > 0 && <List ids={near.falseClaims} />}
           </section>
         )}
         {problems.length > 0 && (

@@ -22,6 +22,8 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
 | `/techniques` | The techniques that serve in every subject, by what one wants to do. What one sees stands on the left, the name on the right, since a reader comes with the first. |
 | `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
+| `/false` | False claims by the theorem they come from: its converse, or the theorem without one of its assumptions. A few well-known ones, then a page for each subject. |
+| `/false/<name>` | The false claims of a subject, or of a family where a subject has too many for one page: first those paired with a theorem, then the rest. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
 | `/editorial` | For editors only: what they have said on the pages of the site, and who they are. |
@@ -248,6 +250,14 @@ The description is a YAML file of rooms and struts; the body is computed when th
 The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ, which is folded; how far the idea of a proof reaches and where it stops, which is not folded, because it is for everybody (`lib/reach.ts`); its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
 
 Before each proof stands what one needs to follow it, beyond what the statement itself needs. Everybody sees that. Where a theorem has several proofs, somebody who is signed in and of whom enough is known gets them in the order in which they can follow them (`components/study/Routes.tsx`, `arrange` in `lib/study/next.ts`). Enough is an assessment at `/next`, or eight answers about four of its readings from working in Archē (`knows`). First come the proofs of which the reader probably has everything, and these say so ("You seem to have what it needs"); then the fewer things are probably lacking, the earlier. Visitors, readers of whom little is known, and whoever follows a link to one proof see the proofs as they are listed. Nobody is asked anything on the page.
+
+**False claims.** Which claim is the converse of which theorem, or a theorem with an assumption changed, stands in [library/false-claims.yaml](../library/false-claims.yaml), and every page takes it from there (`lib/false.ts`). A theorem's page shows them under *What is not true*, each below the word for what was changed, unless its teaching page has explained them already (*Easily confused with it*); the claim's page names the theorem. A false claim is never shown without a word or a heading that says it is false.
+
+**A Lean certificate** (`components/Certificate.tsx`) stays folded. Opened, it says in words what was checked, shows the formal statement or definition, where it is found, below the lines on universes and variables in force where it stands, with a sentence on which variables and assumptions count, links to the file in the public repository, and says that comparing the two is the reader's task. The statement is fetched when the fold is opened (`/api/lean`), and is cut out of the files when the site is built (`lib/lean-pack.ts`). In inquiries nothing of this is shown.
+
+**An exercise** offers the techniques by what is wanted (*No idea how to begin?*), and never says there which one its solution uses. Those stand behind the solution.
+
+**The first question of an assessment** of one subject, or of all, comes from a subject in which the reader says they have come somewhere, first one they want to study, and is about something they probably have. Where they have begun nothing, and in other assessments, the question that tells most comes first.
 
 An atom that much rests on has a page that teaches, written in [library/pages](../library/pages/README.md) (`lib/pages.ts`). It is set as a reading, with drills, notes and pictures in the margin, and its neighbours are listed by kind, each with a word on how far the likeness goes. What the library lists stands below it, without what the page has named already.
 

@@ -2,6 +2,7 @@
 import { turned, type Turn } from "./false";
 import { loadAtom } from "./repo";
 import { membersOf, subjects, type Subject } from "./subjects";
+import { inOrder } from "./themes";
 
 /** So many claims fit on one page. */
 const MANY = 250;
@@ -36,7 +37,7 @@ export function claimPages(): Map<string, ClaimPage> {
     theorems.set(cluster, [...(theorems.get(cluster) ?? []), id]);
   }
   const familiesOf = (s: Subject): FamilyOfClaims[] =>
-    s.families.flatMap(({ name, title }) => {
+    inOrder(s.families).flatMap(({ name, title }) => {
       const { main, falseClaims } = membersOf(name);
       const own = new Set(theorems.get(name));
       const f = { name, title, theorems: main.filter((id) => own.has(id)).map((id) => ({ id, turns: turned().get(id)! })), others: falseClaims.filter((id) => !come.has(id)) };

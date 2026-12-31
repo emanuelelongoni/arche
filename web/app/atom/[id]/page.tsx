@@ -153,7 +153,8 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const inCrown = devs[0]?.id ?? plans[0]?.id;
   const crown = inCrown ? `/map?at=${inCrown}` : "/map";
   const reading = from ? developments().get(from) : undefined;
-  const places = entriesOf(id);
+  // The front matter of a book says nothing about a theorem that it names.
+  const places = entriesOf(id).filter(({ chapter }) => !chapter.title.startsWith("Front matter"));
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
   // Some atoms have a page that teaches; what the library lists about them stands below it.

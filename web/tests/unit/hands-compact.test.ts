@@ -17,12 +17,18 @@ test("the room of a point is the best margin that some set gives it", () => {
       const k = { zero, thin };
       const margin = (y: number, c: number) => {
         const [lo, hi] = ofPoint(k, c);
+        // Without 0 a set from 0 to beyond 1 is the whole space, and then every number is a margin.
+        if (!zero && lo === 0 && hi > 1) return Infinity;
         return y > lo && (hi > 1 || y < hi) ? Math.min(y - lo, hi > 1 ? Infinity : hi - y) : 0;
       };
       for (let i = zero ? 0 : 1; i <= 100; i++) {
         const y = i / 100;
         let best = zero ? margin(y, 0) : 0;
         for (let j = 1; j <= 2000; j++) best = Math.max(best, margin(y, j / 2000));
+        if (best === Infinity) {
+          assert.equal(room(k, y), Infinity);
+          continue;
+        }
         assert.ok(best <= room(k, y) + 1e-9 && best >= room(k, y) - 2e-3, `${JSON.stringify(k)} ${y}`);
         if (helper(k, y)) near(margin(y, helper(k, y)), Math.min(room(k, y), margin(y, helper(k, y))));
       }

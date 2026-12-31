@@ -38,7 +38,7 @@ export default function Ruler() {
   return (
     <>
       <Choose names={["The table", "A photograph of it"]} at={seen} on={setSeen} label="What you look at" />
-      <p>{seen ? "Every line is a line, and the same lines meet in the same points." : "The line above is parallel to AB. Drag the free point S, or move it with the arrow keys."}</p>
+      <p>{seen ? "Every line is still a line. Where two lines met on the table, their pictures meet in the picture of that point. Parallel lines may meet now." : "The line above is parallel to AB. Drag the free point S, or move it with the arrow keys."}</p>
       <div className="duo">
         <svg ref={svg} viewBox="0 0 360 290" className="art" role="group" aria-label="A segment, a second line and five lines of a ruler">
           <path d={d(A, B)} className="drw__crease" />

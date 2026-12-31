@@ -9,9 +9,9 @@ mathematics-changed: yes
 assumes: [dev.geo.conics.cone.same-at-both-ends]
 ---
 
-Cut out a disc of paper with the radius $8$. Mark a point at the distance $2\sqrt7 \approx 5.29$ from its centre. Now fold the edge over so that some point of it lands on the mark, make a sharp crease, and open the paper again. Do this forty times, with other points of the edge.
+Cut out a disc of paper with the radius $8$. Mark a point at the distance $2\sqrt7 \approx 5.29$ from its centre. Now fold the edge over so that some point of it lands on the mark, make a sharp crease, and open the paper again. Do this forty times, with forty points spaced equally round the edge.
 
-No one has drawn a curve. *And yet there is one.* No crease enters a certain region in the middle, which is $8$ long and $6$ wide. Forty creases still leave a little more free, with many small corners. But think of *all* possible creases. Then exactly this region stays free.
+No one has drawn a curve. *And yet there is one.* No crease enters a certain region in the middle, which is $8$ long and $6$ wide. These forty creases still leave a little more free, with many small corners. (If the points were crowded together at one place, the creases could leave much more.) But think of *all* possible creases. Then exactly this region stays free.
 
 ::live geo-conics/own-folds
 
@@ -38,7 +38,7 @@ So each crease has *one* point $P$ with the sum of distances $8$, and all its ot
 
 *A line that has one point in common with an ellipse and otherwise runs outside is the tangent at this point.* [Any other line through $P$ goes into the ellipse and comes out again.][^other] So all creases are tangents, and no derivative was needed.
 
-[^other]: Divide the first coordinate by $a$ and the second by $b$. Then the ellipse becomes the circle of radius $1$, and lines stay lines. A line $U + tv$ through a point $U$ of this circle meets it a second time, unless $v$ is perpendicular to $U$. Between the two points it is inside. And why has a point outside the circle a sum larger than $2a$, and a point inside a smaller one? On a half line from the centre the sum begins with $2c < 2a$, grows beyond all bounds and is $2a$ only once. So it is smaller before this point and larger after it.
+[^other]: Divide the first coordinate by $a$ and the second by $b$. Then the ellipse becomes the circle of radius $1$, and lines stay lines. A line $U + tv$ through a point $U$ of this circle meets it a second time, unless $v$ is perpendicular to $U$. Between the two points it is inside. Now go back to the plane with the ellipse itself. Why is the sum of the distances from the foci larger than $2a$ outside the ellipse, and smaller inside? On a half line from its centre the sum changes without a jump. It begins with $2c < 2a$, grows beyond all bounds and is $2a$ only once, since the half line meets the ellipse only once. So it is smaller before this point and larger after it.
 
 :::pause
 Does every point $X$ on the ellipse or outside it lie on a crease? How large can $|X - G|$ be if $G$ runs round the edge?
@@ -190,6 +190,8 @@ The crease is perpendicular to $F_1G$. When is it parallel to $F_2G$?
 +++
 (a) For $X$ on the crease $\bigl||X - F_1| - |X - F_2|\bigr| = \bigl||X - G| - |X - F_2|\bigr| \le |G - F_2| = 2a$. There is equality exactly if $X$ lies on the line through $F_2$ and $G$, but not strictly between the two points. So on the crease only $P$ can be on the hyperbola. And $P$ is not strictly between them: $F_2$ is nearer to $G$ than to $F_1$, because $2a < 2c$. So $F_2$ and $G$ lie on the same side of the crease, strictly, and the crease does not meet the segment between them. So $P$ is on the hyperbola.
 
+*Which points lie on no crease?* A point $X$ with the distances $r_1$ from $F_1$ and $r_2$ from $F_2$ is on a crease exactly if $r_1$ lies between $|r_2 - 2a|$ and $r_2 + 2a$, ends included. Now $r_1 + r_2 \ge 2c > 2a$, so what is left is $|r_1 - r_2| \le 2a$. So all creases together leave two regions free, $r_1 - r_2 > 2a$ and $r_2 - r_1 > 2a$. The first contains $F_2$, the second $F_1$. And each is in one piece: if $X$ is in the first one and goes straight to $F_2$ by a way $s$, then $r_2$ becomes smaller by $s$ and $r_1$ by at most $s$. So $r_1 - r_2$ does not become smaller. The other region is the same with exchanged foci.
+
 All other points of the crease have a smaller difference. *The crease touches the hyperbola at $P$ and otherwise runs between its two branches.*
 
 (b) There is no $P$ exactly if the crease is parallel to $F_2G$. (It is not equal to this line, since $G$ is not on it.) The crease is perpendicular to $F_1G$. So the condition is that $F_1G$ and $F_2G$ are perpendicular, which means that $F_1G$ is a tangent of the circle. There are two such points $G$.
@@ -198,13 +200,13 @@ All other points of the crease have a smaller difference. *The crease touches th
 :::
 
 :::write two-tangents proof | Two tangents from one point
-From a point $T$ outside an ellipse with the foci $F_1 \ne F_2$ the two tangents touch it at $P$ and $Q$. Show that the angle between $TF_1$ and $TP$ is equal to the angle between $TF_2$ and $TQ$.
+From a point $T$ outside an ellipse with the foci $F_1 \ne F_2$ the two tangents touch it at $P$ and $Q$. We measure angles between *lines* through $T$, as turns to the left, and do not distinguish angles that differ by $180^\circ$. Show that the angle from $TF_1$ to $TP$ is equal to the angle from $TQ$ to $TF_2$.
 +++ hint
 Let $G$ and $G'$ be the mirror images of $F_1$ in the two tangents. Which points have the same distance from $G$ and $G'$?
 +++ hint
 Two reflections in lines through $T$, one after the other, are a turn about $T$ by twice the angle between the lines.
 +++
-We measure angles between *lines* through $T$, as turns to the left, and do not distinguish angles that differ by $180^\circ$. Let $p$ be the angle from $TF_1$ to $TP$ and $q$ the angle from $TF_1$ to $TQ$.
+Let $p$ be the angle from $TF_1$ to $TP$ and $q$ the angle from $TF_1$ to $TQ$.
 
 Let $G$ and $G'$ be the mirror images of $F_1$ in $TP$ and $TQ$. Then $|T - G| = |T - F_1| = |T - G'|$. And both have the distance $2a$ from $F_2$. The tangents are different, so $G \ne G'$. So $T$ and $F_2$ lie on the line of the points with equal distance from $G$ and $G'$. (They are different points, since $F_2$ is inside the ellipse.) *So the line $TF_2$ is the mirror line of $G$ and $G'$.*
 

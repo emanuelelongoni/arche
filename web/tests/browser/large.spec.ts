@@ -54,7 +54,7 @@ test("without a standstill the walk comes back", async ({ page }) => {
   await expect(plate).toContainText("The leading part of the formula has the size 0.886.");
   await plate.getByRole("button", { name: "t", exact: true }).click();
   await press(page, plate.getByRole("slider", { name: "The large number" }), "ArrowRight", 46);
-  await expect(plate).toContainText("From start to end: 0.000");
+  await expect(plate).toContainText("From start to end: 2.00 · 10⁻⁷");
 });
 
 test("who turns by the compass escapes", async ({ page }) => {

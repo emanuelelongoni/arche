@@ -114,7 +114,7 @@ So the four roots of $X^4-2X-2$ lead to four different fields. As sets of comple
 
 ## When there is only one copy
 
-The extreme case is that $M$ has only one copy. Then every symmetry of $L$ carries $M$ to itself. In the group this says that $H$ is *normal* in $G$. Then $N=G$, and $M$ has $[G:H]=[M:K]$ automorphisms, as many as its degree. So $M$ is Galois over $K$. And conversely: if $M$ is Galois over $K$, it has $[M:K]$ automorphisms, so by (d) only one copy.
+The extreme case is that $M$ has only one copy over $K$. This says that every $\sigma\in G$ carries $M$ to itself. In the group it says that $H$ is *normal* in $G$. Then $N=G$, and $\operatorname{Aut}(M/K)$ has $[G:H]=[M:K]$ elements, as many as the degree. So $M$ is Galois over $K$. And conversely: if $M$ is Galois over $K$, then $\operatorname{Aut}(M/K)$ has $[M:K]$ elements, so by (d) $M$ has only one copy.
 
 :::atom fld.galois.normal-subgroups | Normal subgroups and Galois extensions
 Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$.
@@ -124,7 +124,7 @@ Let $L$ be a finite Galois extension of $K$ with the group $G$, and let $M=L^H$.
 (b) $M$ is Galois over $K$ if and only if $H$ is normal in $G$. Then $\operatorname{Aut}(M/K)\cong G/H$.
 :::
 
-So the word "normal" that one knows from groups finds its meaning here: *a normal subgroup is the group of a field that no symmetry moves*. Historically it was this way round. Galois met the normal subgroups in equations.
+So the word "normal" that one knows from groups finds its meaning here: *a normal subgroup of $G$ is the group of a field that no $\sigma\in G$ moves*. Historically it was this way round. Galois met the normal subgroups in equations.
 
 :::pause no
 "If $M$ is Galois over $K$ and $L$ is Galois over $M$, then $L$ is Galois over $K$." Try $\mathbb{Q}\subset\mathbb{Q}(\sqrt2)\subset\mathbb{Q}(\sqrt[4]2)$, and think of the fact about groups that lies behind it. Is the sentence right?
@@ -159,10 +159,10 @@ For "onto", count the embeddings that come from $G$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Let $L$ be finite and Galois over $K$. A symmetry $\sigma$ of $L$ carries a field in between with the group $H$ to a field in between with the group $\sigma H\sigma^{-1}$. This may be the same field.
+- Let $L$ be finite and Galois over $K$ with the group $G$. Each $\sigma\in G$, so each symmetry of $L$ that fixes $K$, carries a field in between with the group $H$ to a field in between with the group $\sigma H\sigma^{-1}$. This may be the same field.
 - A field in between has over $K$ the symmetries $N/H$, and each of them comes from above.
 - Its degree over $K$ is the number of its symmetries over $K$ times the number of its copies in $L$. The group shows both.
-- Only one copy means: normal subgroup, Galois extension.
+- Only one copy over $K$ means: the subgroup is normal in $G$, and the field is Galois over $K$.
 - Galois over Galois need not be Galois, because normal in normal need not be normal.
 :::
 

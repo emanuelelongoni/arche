@@ -58,7 +58,7 @@ $$p^n=-q\,(a_1p^{n-1}+\dots+a_nq^{n-1}) .$$
 A prime factor of $q$ would divide $p^n$, and so $p$. But $\frac pq$ is in lowest terms. So $q$ has no prime factor. It is a unit, and $\frac pq\in A$.
 :::
 
-So $\mathbb Z$ and $K[X]$ are integrally closed, and also $K[X,Y]$ with two free letters $X$ and $Y$, for [with a ring $A$ the ring $A[Y]$ has unique factorisation too](/atom/ring.content.inheritance), and here $A=K[X]$. The ring $K[s^2,s^3]$ of our curve is not. Then it has no unique factorisation either. This one can see: $x\cdot x\cdot x=y\cdot y$. And neither $x=s^2$ nor $y=s^3$ is a product of two elements without an inverse. For each such element other than $0$ has at least the degree $2$ in $s$, and so a product of two has at least the degree $4$. Also $x$ and $y$ do not differ only by a unit.
+So $\mathbb Z$ and $K[X]$ are integrally closed, for both have unique factorisation. The same holds for $K[X,Y]$ with two free letters $X$ and $Y$. For [if a ring $A$ has unique factorisation, then $A[Y]$ has it too](/atom/ring.content.inheritance), and here $A=K[X]$. The ring $K[s^2,s^3]$ of our curve is not. Then it has no unique factorisation either. This one can see: $x\cdot x\cdot x=y\cdot y$. And neither $x=s^2$ nor $y=s^3$ is a product of two elements without an inverse. For each such element other than $0$ has at least the degree $2$ in $s$, and so a product of two has at least the degree $4$. Also $x$ and $y$ do not differ only by a unit.
 
 ::drills slope
 
@@ -143,7 +143,7 @@ A negative number cannot be paid. So every $n>c$ can be paid, for $c-n<0$ cannot
 There are integers $u,v$ with $ua+vb=1$. So $s=(s^a)^u(s^b)^v$. One of the exponents may be negative, and then this is a fraction.
 :::
 
-For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. Each of these curves has only one bad point. *How many independent linear conditions must a polynomial in the parameter satisfy?* For the tip it is the one condition $p'(0)=0$, and for the double point $p(1)-p(-1)=0$. This number measures how bad the point is. It is the dimension of $K[s]$ modulo the ring of the curve, as a vector space over $K$. Here $K[s]$ must be the integral closure of this ring. If a curve of this kind has several bad points, the dimension is a sum with one part for each of them. We do not prove this here.
+For $a=2$ and $b=3$ one power is missing, and for the double point one condition $p(1)=p(-1)$ is needed. Each of these curves has only one bad point. *How many independent linear conditions must a polynomial in the parameter satisfy?* For the tip it is the one condition $p'(0)=0$, and for the double point $p(1)-p(-1)=0$. This number measures how bad the point is. It is the dimension of $K[s]$ modulo the ring of the curve, as a vector space over $K$. Here $K[s]$ must be the integral closure of this ring. If a curve of this kind has several bad points, the dimension is a sum with one part for each of them. One must then also count the bad points whose coordinates lie only in an algebraically closed field around $K$. We do not prove this here.
 
 ::drills coins
 

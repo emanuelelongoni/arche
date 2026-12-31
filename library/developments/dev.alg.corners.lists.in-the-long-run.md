@@ -149,7 +149,7 @@ In the monoid $\{0, 1\}$ all of these laws hold. In the group with two elements 
 
 So this list describes the finite monoids [in which the powers of an element never go round a cycle with more than one member](/atom/alg.corners.eg-lists). What does this say about languages? In $1965$ Schützenberger found an answer. A language that a machine recognises can be built from single letters and the empty word with "or", "not" and "followed by", *without the word "repeat"*, exactly if its monoid is one of these. We quote this theorem and do not prove it. For the words of even length it says that one cannot do without "repeat".
 
-In the next tool the letters move a machine between three states. Each word gives a map of the three states, and these maps form a monoid too. It is the monoid of the language if every state can be reached from the first one, and any two states can be told apart by what the machine says after some further word. In general these maps can distinguish more words than the language does.
+In the next tool the letters move a machine between three states. Each word $u$ gives a map $T_u$ of the three states. Multiply two maps by applying the left one first. Then $T_uT_v=T_{uv}$, and these maps form a monoid too. It is the monoid of the language if every state can be reached from the first one, and any two states can be told apart by what the machine says after some further word. In general these maps can distinguish more words than the language does.
 
 ::live alg-corners/machine
 

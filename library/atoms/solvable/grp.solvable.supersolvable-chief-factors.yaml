@@ -14,6 +14,16 @@ references:
 - grp.solvable.false-minimal-normal-prime-order-implies-supersolvable
 - grp.solvable.supersolvable-closure
 - grp.solvable.supersolvable-group
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: state
+  reason: The four formulations (a) to (d) whose equivalence is claimed are stated in the definition of a supersolvable group.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Formulations (c) and (d) require the chief factors of chief series of $G$ to have prime order.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The theorem concludes that every minimal normal subgroup of a finite supersolvable group has prime order.
 relations:
 - relation: uses
   target: grp.series.chief-jordan-holder

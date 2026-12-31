@@ -16,3 +16,10 @@ source:
   first: 121
   last: 130
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: A step deletes two neighbouring letters of a word and joins the rest.
+- atom: grp.free.word
+  capability: read
+  reason: An inverse pair is a symbol next to its formal inverse, in either order.

@@ -19,6 +19,13 @@ references:
 - grp.nilpotent.false-frattini-supplement-infinite
 - grp.order.maximal-subgroup-exists
 - grp.series.chain-conditions
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Both parts are about $\Phi(G)$, the intersection of the maximal subgroups of $G$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The hypotheses $G = \Phi(G) H$ and $G = NH$ are equalities with a product of two subsets.
 relations:
 - relation: contrasts-with
   target: grp.sylow.frattini-argument

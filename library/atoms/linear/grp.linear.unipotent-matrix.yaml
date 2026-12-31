@@ -16,3 +16,25 @@ source:
   last: 216
 references:
 - grp.linear.superdiagonal-filtration
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Part 2 is about the upper unitriangular group $U_n(F)$.
+- atom: grp.linear.superdiagonal-filtration
+  capability: apply
+  reason: Its rule for multiplying levels gives $(g - I)^n \in \mathcal{N}_n = 0$ for $g \in U_n(F)$.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The proof of $(g - I)^n = 0$ follows the increasing chain of subspaces $\ker N^j$.
+- atom: lin.systems.rank
+  capability: apply
+  reason: Each strict step in the chain of kernels raises the dimension, so the chain reaches $F^n$ within $n$ steps.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Part 3 characterises unipotent matrices by the characteristic polynomial $(t - 1)^n$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: It turns the characteristic polynomial $(t-1)^n$ into the equation $(g - I)^n = 0$.
+- atom: lin.turn.extension
+  capability: read
+  reason: The converse takes an eigenvalue and eigenvector of $N = g - I$ in an extension field of $F$.

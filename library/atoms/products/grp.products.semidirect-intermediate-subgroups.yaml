@@ -17,6 +17,19 @@ source:
   last: 245
 references:
 - x.grp.products.internal-semidirect-product.06
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: The notation $G=N\rtimes H$, a normal subgroup $N$ with a complement $H$, is the hypothesis and also the form of both conclusions.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The inverse of $K\mapsto K\cap H$ sends $L$ to the product set $NL$, and part 2 uses $HM$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 describes $G/M$ with its subgroups $N/M$ and $HM/M$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 states that $h\mapsto hM$ is an isomorphism from $H$ to $HM/M$.
 relations:
 - relation: equivalent-to
   target: grp.products.complements-in-intermediate-and-quotient

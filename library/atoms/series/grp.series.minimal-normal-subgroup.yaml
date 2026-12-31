@@ -19,6 +19,16 @@ references:
 - grp.series.operator-group
 - grp.series.special-cases-of-operators
 - grp.solvable.false-infinite-abelian-minimal-normal-is-elementary
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition compares the normal subgroups of $G$ that are contained in $N$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The structure theorem says that a finite minimal normal subgroup is built from copies of a simple group $S$.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Part 2 states that $N$ is the internal direct product of $k$ conjugates of $S$.
 relations:
 - relation: uses
   target: grp.series.minimal-normal-subgroups-commute

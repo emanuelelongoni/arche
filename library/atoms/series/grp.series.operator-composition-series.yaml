@@ -20,3 +20,16 @@ references:
 - grp.series.false-isomorphic-operator-groups-are-operator-isomorphic
 - grp.series.operator-isomorphism-theorems
 - grp.series.refinement
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: All the notions defined here are for a $W$-group, its $W$-subgroups and the $W$-isomorphisms between factors.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: A $W$-series is a subnormal series whose terms are all $W$-subgroups, and its factors are what gets compared.
+- atom: grp.series.refinement
+  capability: read
+  reason: A $W$-refinement is a refinement of a $W$-series that is itself a $W$-series.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: read
+  reason: The operators act on each factor by $w(x G_{i+1}) = w(x)\, G_{i+1}$ because a quotient by a normal $W$-subgroup is again a $W$-group.

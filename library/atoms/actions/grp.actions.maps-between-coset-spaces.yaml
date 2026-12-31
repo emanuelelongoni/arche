@@ -13,3 +13,19 @@ source:
   first: 209
   last: 215
 references: []
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The sets $G/H$ and $G/K$ are regarded as sets on which $G$ acts by left multiplication of cosets.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The theorem describes all equivariant maps out of $G/H$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The maps correspond to the points of $X^H$, those fixed by every element of $H$.
+- atom: grp.order.well-defined-map
+  capability: recognise
+  reason: The rule $gH \mapsto g \cdot x$ is stated through a representative $g$, and part 1 claims that it is well defined.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part 3 decides when a coset is fixed by the condition $a^{-1}Ha \le K$ on a conjugate subgroup.

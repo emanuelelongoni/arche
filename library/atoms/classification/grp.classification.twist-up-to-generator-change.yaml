@@ -16,6 +16,19 @@ source:
   last: 172
 references:
 - grp.classification.twist-determines-the-group
+requires:
+- atom: grp.classification.twist-determines-the-group
+  capability: state
+  reason: The letters $G$, $a$, $b$, $m$, $n$, $t$ and their exact hypotheses are taken from that theorem, and part 1 says that $a$ and $b^k$ satisfy them again.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 says that $b^k$ has order $n$, and part 3 takes elements of orders $q$ and $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 3 assumes that $a$ and $a'$ generate normal subgroups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Parts 2 and 3 conclude that $G \cong G'$.
 relations:
 - relation: specialises
   target: grp.products.semidirect-isomorphism-criterion

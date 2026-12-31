@@ -13,6 +13,16 @@ source:
   first: 178
   last: 184
 references: []
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The theorem is about $\mathbb{Q}/\mathbb{Z}$, its classes $\overline{x}$, the Prüfer group $\mathbb{Z}(p^\infty)$ and the layers $L_n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 1 computes the order of $\overline{a/b}$ in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The solutions of $nx = 0$ are claimed to form a cyclic group of order $n$, and every finite subgroup to be cyclic.
 relations:
 - relation: illuminates
   target: grp.abelian.primary-decomposition

@@ -20,6 +20,13 @@ source:
 references:
 - grp.order.axiom-of-choice
 - grp.order.one-sided-inverses
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: Statement (a) is the axiom of choice, to which the other three are declared equivalent.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Statement (d) asks for a set meeting each class of an equivalence relation exactly once.
 relations:
 - relation: uses
   target: grp.order.transversal

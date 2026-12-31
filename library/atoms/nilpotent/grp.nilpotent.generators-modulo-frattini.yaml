@@ -17,6 +17,19 @@ source:
 references:
 - grp.nilpotent.false-minimal-generating-sets-same-size
 - grp.pgroups.burnside-basis
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The theorem compares $G$ with $G/\Phi(G)$, so you need to know the subgroup $\Phi(G)$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: 'The map $\pi : G \to G/\Phi(G)$ sends each element to its coset, and part 1 is about the image $\pi(S)$.'
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Parts 1 and 2 are about subsets that generate $G$ or $G/\Phi(G)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 says that $G$ is cyclic exactly when $G/\Phi(G)$ is.
 relations:
 - relation: generalises
   target: grp.pgroups.burnside-basis

@@ -15,6 +15,16 @@ references:
 - grp.classification.eg-affine-model
 - grp.sylow.counting
 - grp.sylow.order-pq
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the two possible groups is the cyclic group $C_{2p}$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The other possible group is the dihedral group $D_p$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The theorem classifies the groups of order $2p$ up to isomorphism.
 relations:
 - relation: specialises
   target: grp.sylow.order-pq

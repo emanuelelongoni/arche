@@ -15,3 +15,16 @@ source:
   last: 143
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The definition distinguishes whether the conjugating permutation $g$ is even or odd.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Conjugacy by even permutations is conjugacy in $A_n$, and the $A_n$-class is taken inside that group.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The $S_n$-class and the $A_n$-class of $x$ are conjugacy classes, sets of elements $g x g^{-1}$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Commuting with an odd permutation is restated as $C_{S_n}(x) \not\le A_n$.

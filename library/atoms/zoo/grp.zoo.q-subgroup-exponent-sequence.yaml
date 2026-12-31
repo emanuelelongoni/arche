@@ -18,3 +18,13 @@ source:
   last: 140
 references:
 - grp.zoo.q-subgroup-invariants
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The maximal prime exponent sequence $M_S$ is read off from the set $D_S$ of denominators of $S$.
+- atom: nt.division.exponent
+  capability: read
+  reason: The set $D_M$ is defined by the condition $v_p(d) \le m_p$ on the exponent of each prime $p$ in $d$.
+- atom: grp.zoo.q-subgroup-invariants
+  capability: apply
+  reason: Because $D_S$ is closed under divisors, the exponents $k$ with $p^k \in D_S$ form an initial range, so $m_p$ is well defined.

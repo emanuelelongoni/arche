@@ -18,6 +18,16 @@ source:
 references:
 - grp.products.false-homs-out-are-pairs
 - grp.products.product-universal-property
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The source is the direct product of two groups.
+- atom: grp.products.factors-in-product
+  capability: read
+  reason: A map is restricted to the two factors by the embeddings $\iota_1$ and $\iota_2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The theorem describes all homomorphisms from the product to a group.
 relations:
 - relation: contrasts-with
   target: grp.products.product-universal-property

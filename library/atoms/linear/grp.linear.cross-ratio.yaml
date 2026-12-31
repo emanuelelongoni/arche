@@ -19,3 +19,16 @@ source:
   last: 178
 references:
 - grp.linear.pgl2-sharply-three-transitive
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The four points lie on $P^1(F)$, written with $\infty$, and are moved by Möbius maps.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: The definition takes the only $g \in PGL_2(F)$ with $g \cdot (z_1, z_2, z_3) = (\infty, 0, 1)$ and uses its formula.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Parts 2 and 4 describe the orbits of $PGL_2(F)$ on ordered quadruples.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: Part 4 decides when $PGL_2(\mathbb{F}_q)$ is $4$-transitive.

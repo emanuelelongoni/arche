@@ -43,3 +43,22 @@ source:
   last: 165
 references:
 - grp.products.eg-subgroups-of-c2-times-c4
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The grids picture subsets of $\mathbb{Z}/2 \times \mathbb{Z}/2$ and $\mathbb{Z}/2 \times \mathbb{Z}/4$, added componentwise.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Rows and columns are labelled by residue classes, which are added modulo $2$ or $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem limits the subgroups of $\mathbb{Z}/2 \times \mathbb{Z}/2$ to orders $1$, $2$ and $4$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The prompt asks what each subgroup does with the cosets of $B_0$ in $B$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: What the cases share is stated as a pairing between the quotients $A/A_0$ and $B/B_0$.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The pairing of cosets is observed to be an isomorphism.

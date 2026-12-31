@@ -12,3 +12,19 @@ source:
   last: 476
 refutes: grp.pgroups.false-cyclic-iff-one-maximal-in-general
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: recognise
+  reason: The two tests are that $C_6$ is cyclic while $S_3$ is not.
+- atom: grp.foundations.maximal-subgroup
+  capability: recognise
+  reason: You must see that $\lbrace 0, 2, 4 \rbrace$ and $\lbrace 0, 3 \rbrace$ are two different maximal subgroups of $C_6$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The list of all subgroups of $C_6$ shows that nothing lies strictly between either of these two and $C_6$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives $S_3' = A_3$, the fact from which the quotient $S_3/S_3'$ is computed.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: 'The quotient $S_3/A_3$ has order $[S_3 : A_3] = 2$.'

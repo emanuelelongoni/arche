@@ -26,3 +26,25 @@ source:
 references:
 - grp.classification.dic3-two-presentations
 - grp.cosets.lagrange
+requires:
+- atom: grp.classification.dic3-two-presentations
+  capability: apply
+  reason: It gives the twelve distinct elements $a^i b^j$ of $\mathrm{Dic}_3$ on which every computation here is made.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The example lists the order of every element and uses these orders to find the subgroups.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It limits the possible subgroup orders of $\mathrm{Dic}_3$ to the divisors of $12$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The example decides which of the eight subgroups are unchanged by conjugation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $\langle a^3 \rangle$ is identified as the centre $Z$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The structure of $\mathrm{Dic}_3 / Z$ is computed from the images of $a$ and $b$.
+- atom: grp.classification.order-6
+  capability: apply
+  reason: It identifies the non-abelian quotient of order $6$ as $S_3$.

@@ -11,3 +11,10 @@ source:
   first: 144
   last: 146
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The theorem counts the conjugacy classes of $S_n$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Each class is sent to the cycle type of its elements, which is a partition of $n$.

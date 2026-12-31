@@ -17,6 +17,13 @@ source:
   first: 109
   last: 117
 references: []
+requires:
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The map $\bar f$ is defined on the set of classes $X/{\sim}$ and is compared with $f$ through the projection $\pi(x) = [x]$.
+- atom: grp.order.kernel-of-a-map
+  capability: read
+  reason: Statement 3 says that $\bar f$ is injective exactly when $\sim$ is the kernel of $f$, the relation $f(x) = f(y)$.
 relations:
 - relation: uses
   target: grp.order.kernel-of-a-map

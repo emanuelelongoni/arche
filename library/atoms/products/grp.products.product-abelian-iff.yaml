@@ -15,3 +15,13 @@ source:
 references:
 - grp.products.false-product-of-cyclic-is-cyclic
 - grp.products.product-of-cyclics-cyclic-iff
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: All three statements are about $G \times H$ with its componentwise multiplication.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part 1 says when $G \times H$ is abelian in terms of the factors.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts 2 and 3 compare cyclicity of $G \times H$ with that of $G$ and of $H$.

@@ -15,6 +15,28 @@ source:
   first: 197
   last: 205
 references: []
+requires:
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The theorem describes the action of matrices on complete flags and the standard flag $\mathcal{V}$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Part 1 claims that $SL_n(F)$ is already transitive on flags.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part 1 says that any complete flag can be carried to any other.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part 2 identifies the stabiliser of the flag $g \cdot \mathcal{V}$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: '$B$ is the group of invertible upper triangular matrices.'
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part 2 matches the left cosets $gB$ with the complete flags.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Part 3 counts flags as the index $[GL_n(\mathbb{F}_q) : B]$.'
 relations:
 - relation: specialises
   target: grp.actions.transitive-is-coset-action

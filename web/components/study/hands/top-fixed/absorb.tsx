@@ -23,7 +23,7 @@ export default function Absorb() {
   return (
     <>
       <p>
-        The step takes (<i>x</i>, <i>y</i>) to (2<i>x</i>, <Scrub value={at} min={0} max={FACTORS.length - 1} px={24} label="The second factor" show={(v) => dec(FACTORS[v], 1)} on={setAt} /><i>y</i> + <i>x</i>²). Try the coordinate <i>v</i> = <i>y</i> + <Scrub value={c} min={-200} max={200} px={3} label="The multiple of the square, in hundredths" show={(v) => dec(v / 100)} on={setC} /> <i>x</i>².
+        The step takes (<i>x</i>, <i>y</i>) to (2<i>x</i>, <Scrub value={at} min={0} max={FACTORS.length - 1} px={24} label="The second factor" show={(v) => dec(FACTORS[v], 1)} on={setAt} /><i>y</i> + <i>x</i>²). Try the coordinate <i>v</i> = <i>y</i> + <Scrub value={c} min={-200} max={200} px={3} label="The multiple of the square" show={(v) => dec(v / 100)} on={setC} /> <i>x</i>².
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={same ? "The curve and its image agree" : "The curve on which v is zero, and its image"}>

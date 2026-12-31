@@ -1,0 +1,192 @@
+owner: dev.fld.equation.symmetric.whole-sums
+piles:
+- name: write
+  title: Up and down the stairs
+  show: 2
+  place: after the uniqueness
+  note: '*Read the columns, write the rows.* The leading term tells the product that has to be subtracted. All polynomials here have coefficients in $\mathbb{Z}$.'
+  items:
+  - id: dev.fld.equation.symmetric.whole-sums/read-rows
+    marks:
+      purpose: leading-term-to-product
+      capability: apply
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: symmetric polynomials
+      load: 1
+      belief: The exponents of the letters are the exponents of the elementary symmetric polynomials.
+    form: choice
+    question: A symmetric polynomial in three letters over $\mathbb{Z}$ has the leading term $5\,t_1^4t_2^3t_3$. What does one subtract first?
+    options:
+    - $5\,s_1^4s_2^3s_3$
+    - $5\,s_1s_2^2s_3$
+    - $5\,s_1s_2^3s_3$
+    notes:
+    - Its leading term is $5\,t_1^8t_2^4t_3$.
+    - ''
+    - Its leading term is $5\,t_1^5t_2^4t_3$.
+    answer: 1
+    explanation: The columns have the heights $4,3,1$. The rows have the lengths $3,2,2,1$.
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/products-of-squares
+    marks:
+      purpose: carry-out-reduction
+      capability: apply
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: three letters
+      load: 2
+      belief: The square of the elementary symmetric polynomial is the sum of the squares.
+    form: numbers
+    question: For three letters and coefficients in $\mathbb{Z}$ write $t_1^2t_2^2+t_1^2t_3^2+t_2^2t_3^2=s_2^2+u\,s_1s_3$. What is $u$?
+    rows:
+    - $u$
+    answer:
+    - -2
+    explanation: In $s_2^2$ the mixed product of $t_1t_2$ and $t_1t_3$ is $t_1^2t_2t_3$, and it occurs twice. There are three different products of this kind, and their sum is $s_1s_3$. As each occurs twice, together
+      they contribute $2s_1s_3$, and this must be taken away.
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/mixed-square
+    marks:
+      purpose: carry-out-reduction
+      capability: apply
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: three letters
+      load: 2
+      belief: A symmetric polynomial has as many terms as its expression.
+    form: numbers
+    question: For three letters and coefficients in $\mathbb{Z}$ the sum of the six terms $t_i^2t_j$ with $i\ne j$ is $s_1s_2+u\,s_3$. What is $u$?
+    rows:
+    - $u$
+    answer:
+    - -3
+    explanation: '$s_1s_2$ contains $t_1t_2t_3$ three times: once for each letter that is taken from $s_1$. It is tempting to write $u=0$, since $s_1s_2$
+      contains all the six terms. But it contains something more, and this must be taken away.'
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/why-ends
+    marks:
+      purpose: termination
+      capability: explain
+      about:
+      - fld.equation.symmetric
+      needs: []
+      world: exponents
+      load: 3
+      belief: Each step makes the degree smaller.
+    form: choice
+    question: Begin with a symmetric polynomial over $\mathbb{Z}$, and always subtract the product with the same leading term. Why does this end after finitely many steps?
+    options:
+    - The degree of the rest falls in each step.
+    - The number of terms falls in each step.
+    - The leading exponents are all different, and their entries stay below a fixed bound.
+    notes:
+    - For $t_1^3+t_2^3+t_3^3$ the rest after one step still has the degree $3$.
+    - After the first step for $t_1^2+t_2^2+t_3^2$ there are again three terms.
+    - ''
+    answer: 2
+    explanation: In the dictionary order alone there could be infinitely many exponents below a given one, for example $t_1$ comes before all powers of
+      $t_2$. The bound on the entries excludes this.
+    lean:
+      status: open
+- name: values
+  title: What the equation knows
+  show: 2
+  place: after the pause on a rational value
+  note: '*First ask what the permutations of the letters do to a polynomial.* The equations here have the leading coefficient $1$, and the roots are complex, each listed as often as it comes. If the permutations leave it alone, its value at the roots is known. If they only change the order of
+    a list of polynomials, one knows an equation for the values, with one factor for each entry of the list. A quotient needs one more look: the value of its denominator must not be $0$.'
+  items:
+  - id: dev.fld.equation.symmetric.whole-sums/reciprocals
+    marks:
+      purpose: value-from-coefficients
+      capability: apply
+      about:
+      - fld.equation.values
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: One needs the roots to add their reciprocals.
+    form: numbers
+    question: Let $a,b,c$ be the complex roots of $x^3-4x^2+6x-2$. What are $\frac1a+\frac1b+\frac1c$ and $a^2+b^2+c^2$?
+    rows:
+    - $\frac1a+\frac1b+\frac1c$
+    - $a^2+b^2+c^2$
+    answer:
+    - 3
+    - 4
+    explanation: '$s_1=4$, $s_2=6$, $s_3=2$. As $abc=2$, no root is $0$. The first sum is $\frac{s_2}{s_3}$, and the second $s_1^2-2s_2=16-12$. One could look for the three roots first,
+      but none of them is rational: only $\pm1$ and $\pm2$ could be, and the values there are $1$, $-13$, $2$ and $-38$. The sums do not need them: $\frac1a+\frac1b+\frac1c=\frac{bc+ac+ab}{abc}$.'
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/sums-of-pairs
+    marks:
+      purpose: equation-for-values
+      capability: apply
+      about:
+      - fld.equation.values
+      needs: []
+      world: roots of a cubic
+      load: 2
+      belief: The equation of new values has the same coefficients.
+    form: choice
+    question: For complex $p$ and $q$ let $x^3+px+q=(x-a)(x-b)(x-c)$. Which formula gives the product $(y-a-b)(y-a-c)(y-b-c)$ for all $p$ and $q$?
+    options:
+    - $y^3+py+q$
+    - $y^3+py-q$
+    - $y^3-py+q$
+    notes:
+    - The new roots are $-c$, $-b$, $-a$. So this is right only for $q=0$.
+    - ''
+    - Take $p=-1$ and $q=0$. The new roots are $0,1,-1$ again.
+    answer: 1
+    explanation: As $a+b+c=0$, the new roots are the old ones with the opposite sign. If $x=-y$, then $x^3+px+q=-(y^3+py-q)$.
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/how-many-values
+    marks:
+      purpose: count-the-expressions
+      capability: recognise
+      about:
+      - fld.equation.values
+      needs: []
+      world: four letters
+      load: 2
+      belief: The equation for a value has the degree of the original equation.
+    form: numbers
+    question: Let $f=(x-\alpha_1)(x-\alpha_2)(x-\alpha_3)(x-\alpha_4)$ with complex numbers $\alpha_i$. Let $g$ be the product of all $y-\alpha_i\alpha_j$ with $i<j$. Its
+      coefficients can be calculated from those of $f$. Which degree has $g$?
+    rows:
+    - degree
+    answer:
+    - 6
+    explanation: There are $\binom42=6$ pairs of indices, and each gives one factor, even if some of the products $\alpha_i\alpha_j$ are equal. It is tempting to answer $4$, the degree of $f$. But
+      the permutations exchange the six pairs, so all six belong to one list.
+    lean:
+      status: open
+  - id: dev.fld.equation.symmetric.whole-sums/whole-needed
+    marks:
+      purpose: integrality-is-the-point
+      capability: explain
+      about:
+      - fld.equation.prime-powers
+      needs: []
+      world: power sums
+      load: 3
+      belief: A multiple of p by a number that is not known to be whole shows divisibility.
+    form: fault
+    question: Let $a,b$ be the complex roots of $x^2-x-1$. Somebody wants to show that $5$ divides $a^4+b^4-(a+b)^4$ in $\mathbb{Z}$. Which line contains the mistake?
+    lines:
+    - $a^4+b^4-(a+b)^4=-(4a^3b+6a^2b^2+4ab^3)$
+    - This is $5\cdot g$ with $g=-\frac15(4a^3b+6a^2b^2+4ab^3)$.
+    - So $5$ divides the whole number $a^4+b^4-(a+b)^4$.
+    answer: 2
+    explanation: One does not know that $g$ is whole. In fact $a^4+b^4=7$ and $(a+b)^4=1$, so the difference is $6$. For the exponent $5$ the coefficients
+      $5,10,10,5$ would all be divisible by $5$.
+    lean:
+      status: open

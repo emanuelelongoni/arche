@@ -19,3 +19,5 @@ export interface SearchJourney {
   toggle(place: Place, remove: boolean): void;
 }
 export function searchJourney(): Promise<SearchJourney>;
+/** The catalogue, fetched once for a page. */
+export function library(progress?: (kilobytes: number) => void): Promise<unknown>;

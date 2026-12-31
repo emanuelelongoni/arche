@@ -37,6 +37,9 @@ const ASKED: [RegExp, string[]][] = [
   [/^(?:what (?:is|are)|define|definition of|meaning of)\b|\bdefinition$/, ["definition", "object"]],
   [/\breadings? (?:about|on|of)\b/, ["reading"]],
 ];
+/** Whoever asks whether something holds may be answered by a false claim. Whoever asks why it holds is only confused by one. */
+const WHETHER = /^(?:is|are|was|does|do|can|could|must|has|have|will|should)\b|\bconverse\b|\bwithout\b|\bfails?\b|\b(?:false|wrong|true)\b|\bcounter-?examples?\b/;
+const WHY = /^(?:why|how|prove|proof|show)\b/;
 const SAME = Object.entries(other.same as Record<string, string>)
   .sort((a, b) => b[0].length - a[0].length)
   .map(([from, to]) => [new RegExp(`(?<![\\w-])${from.replace(/[ -]/g, "[ -]?")}(?![\\w-])`, "g"), to] as const);
@@ -217,6 +220,33 @@ function nearest(of: Float32Array, most: number, fits: (i: number) => boolean): 
   return some.sort((a, b) => of[b] - of[a]).slice(0, most);
 }
 
+/** How many words two rows share in the same order: "normal in characteristic" is not "characteristic in normal". */
+function inOrder(a: string[], b: string[]): number {
+  let row = new Array<number>(b.length + 1).fill(0);
+  for (const w of a) {
+    const next = [0];
+    b.forEach((v, j) => next.push(v === w ? row[j] + 1 : Math.max(row[j + 1], next[j])));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** The first `most`, with one of several false claims that say nearly the same. */
+function apart<H extends Hit>(hits: H[], most: number): H[] {
+  const out: H[] = [];
+  const said: string[][] = [];
+  for (const h of hits) {
+    if (out.length === most) break;
+    if (h.doc.kind === "refuted-claim") {
+      const mine = h.doc.called[0]?.split(" ") ?? [];
+      if (said.some((s) => inOrder(s, mine) >= 0.75 * Math.max(s.length, mine.length))) continue;
+      said.push(mine);
+    }
+    out.push(h);
+  }
+  return out;
+}
+
 export function search(asked: string, { most = 20, kinds, typing = false, near: close }: Options = {}): Answer {
   const x = index();
   const instead: Answer["instead"] = [];
@@ -225,6 +255,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
   let plain = fold(text).replace(/[?!.,;:]+(?=\s|$)/g, " ").replace(/\s+$/, /\s$/.test(asked) ? " " : "");
   const whole = [words(`${text} ${formulas.join(" ")}`, false).join(" ")];
 
+  const whether = WHETHER.test(plain.trim());
+  const why = WHY.test(plain.trim()) && !whether;
   const wanted = new Set<string>();
   for (const [how, k] of ASKED) {
     const m = how.exec(plain.trim());
@@ -271,7 +303,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     for (const f of wantedFormulas) gather(x, [...f.parts].map(([p, rare]) => ({ as: new Map([[p, 1]]), rare })), score, share / f.all / wantedFormulas.length);
   }
 
-  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : d.kind === "problem" ? 3 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
+  const doubt = whether || wanted.has("refuted-claim") || !!kinds?.has("refuted-claim");
+  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (d.kind === "refuted-claim" ? (why ? 0.8 : whether ? 1.15 : 1) : 1) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : d.kind === "problem" ? 3 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
   const first: number[] = [];
   score.forEach((s, i) => s > 0.02 && (!kinds || kinds.has(x.docs[i].kind)) && first.push(i));
   const rough = new Float32Array(score.length);
@@ -296,7 +329,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     const asks = ways[0].length;
     const much = share > 0.9 ? 0 : asks > 3 ? 1 : asks > 2 ? 0.6 : 0.3;
     const top = Math.max(0.3, ...hits.map((h) => h.score));
-    for (const h of hits) h.score = h.score / top + much * Math.max(0, (close[h.at] - 0.3) / 0.7);
+    // The model for meaning takes a false claim for the theorem that it is nearly.
+    for (const h of hits) h.score = h.score / top + much * (h.doc.kind === "refuted-claim" && !doubt ? 0.3 : 1) * Math.max(0, (close[h.at] - 0.3) / 0.7);
   }
-  return { hits: hits.sort((a, b) => b.score - a.score).slice(0, most).map(({ doc, score }) => ({ doc, score })), instead };
+  return { hits: apart(hits.sort((a, b) => b.score - a.score), most).map(({ doc, score }) => ({ doc, score })), instead };
 }

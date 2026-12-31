@@ -29,7 +29,8 @@ export function Header({ children, map, way, immersive }: { children?: ReactNode
       <header className={immersive ? "top masthead immersive" : "top masthead"}>
         {way ? <a href="#start" className="top__home" aria-label="Archē, to the start">{logo}</a> :
           <Link href="/" prefetch={false} className="top__home" aria-label="Archē, to the front page">{logo}</Link>}
-        {!immersive && <><GoTo map={map ?? "/map"} way={way} /><AccountAccess /></>}
+        <GoTo map={map ?? "/map"} way={way} bare={immersive} />
+        {!immersive && <AccountAccess />}
       </header>
       {!immersive && children && (
         <div className="page-tools">

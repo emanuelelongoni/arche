@@ -120,6 +120,8 @@ function grow(spec: ProofMapSpec, name: "wide" | "narrow", figure: (name: string
       // An oval with some shoulder, so that words fit: the distance to it is good to first order.
       const u = Math.abs(x - r.x) / (r.w / 2);
       const v = Math.abs(y - r.y) / (r.h / 2);
+      // Most points are far from most rooms, and the powers below are what takes long.
+      if (u > 4 || v > 4) continue;
       const k = (u ** SQUARE + v ** SQUARE) ** (1 / SQUARE);
       if (k > 4) continue;
       const slope = k < 1e-6 ? 1 : Math.hypot((u / k) ** (SQUARE - 1) / (r.w / 2), (v / k) ** (SQUARE - 1) / (r.h / 2));

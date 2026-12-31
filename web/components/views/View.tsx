@@ -119,7 +119,7 @@ function Shown({ view, data }: { view: SceneName; data: OrderIn }) {
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (e.key !== "Escape" || document.querySelector("dialog[open], .going-veil, .sheet-veil")) return;
       if (typed) setTyped("");
       else setAt(null);
     };

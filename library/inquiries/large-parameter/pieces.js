@@ -118,10 +118,17 @@ export const pieces = {
     const hand = grip(svg, { label: () => "Your place on the lake", cls: "duck__grip", step: 8, at: () => place, to: ([x, y]) => {
       (place = [Math.min(690, Math.max(20, x)), Math.min(405, Math.max(15, y))]), draw();
     } });
+    // Very near to the middle line or to the border the place itself jumps onto the line.
+    const near = ([x, y]) => {
+      const seen = Math.atan2(Math.abs(y - D[1]), D[0] - x);
+      return seen < 0.004 ? 0 : Math.abs(seen - X.EDGE) < 0.004 ? X.EDGE : seen;
+    };
+    const onto = ([x, y]) => [x, D[1] + (y < D[1] ? -1 : 1) * (D[0] - x) * Math.tan(near([x, y]))];
     const draw = () => {
       circles.replaceChildren(), back.replaceChildren();
       if (rings) for (let d = 100; d <= 900; d += 100) S("circle", { cx: D[0] - 0.75 * d, cy: D[1], r: d / 4, class: "duck__circle" }, circles);
-      const [x, y] = place, seen = Math.atan2(Math.abs(y - D[1]), D[0] - x), beta = seen < 0.004 ? 0 : Math.abs(seen - X.EDGE) < 0.004 ? X.EDGE : seen, side = y < D[1] ? -1 : 1;
+      place = onto(place);
+      const [x, y] = place, beta = near(place), side = y < D[1] ? -1 : 1;
       for (const th of X.waves(beta)) {
         const a = Math.PI / 2 - th, dx = 46 * Math.cos(a), dy = 46 * Math.sin(a) * -side;
         S("path", { d: `M${x - dx} ${y - dy}L${x + dx} ${y + dy}`, class: "duck__here" }, back);
@@ -159,7 +166,7 @@ export const pieces = {
     let n = 2, all = [];
     const draw = () => {
       svg.replaceChildren();
-      const end = Math.max(5, Math.sqrt(n) + 5), x = (r) => 40 + (680 * r) / end, W = Array.from({ length: 341 }, (_, i) => [(end * i) / 340, X.weight(n, (end * i) / 340)]), top = Math.max(...W.map((w) => w[1]));
+      const end = Math.max(5, Math.sqrt(n) + 5, ...all), x = (r) => 40 + (680 * r) / end, W = Array.from({ length: 341 }, (_, i) => [(end * i) / 340, X.weight(n, (end * i) / 340)]), top = Math.max(...W.map((w) => w[1]));
       S("path", { d: `M40 200${path(W.map(([r, w]) => [x(r), 200 - (165 * w) / top])).replace("M", "L")}L720 200Z`, class: "shell__hill" }, svg);
       if (all.length) S("path", { d: all.map((r) => `M${x(Math.min(r, end)).toFixed(1)} 206v20`).join(""), class: "shell__points" }, svg);
       S("path", { d: "M40 200H720", class: "shell__floor" }, svg), S("circle", { cx: 40, cy: 200, r: 7, class: "shell__middle" }, svg);

@@ -23,7 +23,7 @@ function paints(many: number, row: number) {
 function Row({ of: { title, families }, colours, first }: { of: Rows[number]; colours: number[]; first: number }) {
   const last = families.length - 1;
   const [open, set] = useState(first);
-  const held = useRef<{ x: number; y: number; from: number; moved: boolean } | null>(null);
+  const held = useRef<{ id: number; x: number; y: number; from: number; moved: boolean } | null>(null);
   const go = (i: number) => set(Math.max(0, Math.min(last, i)));
   const key = (e: KeyboardEvent) => {
     const to = { ArrowRight: open + 1, ArrowUp: open + 1, ArrowLeft: open - 1, ArrowDown: open - 1, Home: 0, End: last }[e.key];
@@ -37,11 +37,13 @@ function Row({ of: { title, families }, colours, first }: { of: Rows[number]; co
       className="stripes__row"
       onPointerDown={(e) => {
         const s = stripe(e);
-        if (s) held.current = { x: e.clientX, y: e.clientY, from: Number(s.dataset.i), moved: false };
+        if (s && e.button === 0) held.current = { id: e.pointerId, x: e.clientX, y: e.clientY, from: Number(s.dataset.i), moved: false };
       }}
       onPointerMove={(e) => {
         const h = held.current;
-        if (!h) return;
+        if (e.pointerId !== h?.id) return;
+        // Let go somewhere else.
+        if (!e.buttons) return void (held.current = null);
         if (!h.moved && Math.abs(e.clientX - h.x) > 6) {
           h.moved = true;
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -49,9 +51,11 @@ function Row({ of: { title, families }, colours, first }: { of: Rows[number]; co
         // A finger that moves on goes through the stripes one by one, however thin they are.
         if (h.moved) go(h.from + Math.round((e.clientX - h.x) / Math.max(7, e.currentTarget.clientWidth / families.length)));
       }}
-      onPointerUp={() => {
-        if (held.current && !held.current.moved) go(held.current.from);
+      // Not when the finger is lifted: the click that comes after that would meet the link of the stripe that has just opened.
+      onClick={() => {
+        const h = held.current;
         held.current = null;
+        if (h && !h.moved) go(h.from);
       }}
       onPointerCancel={() => (held.current = null)}
     >

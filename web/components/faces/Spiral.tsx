@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Entry, Question } from "../../lib/faces/data";
-import { Card, onWidth, useData } from "./parts";
+import { Card, onSize, useData } from "./parts";
 import "./spiral.css";
 
 const FONT = '500 100px "Newsreader Cut", "Newsreader Fallback", Georgia, serif';
-const INKS = ["#8a0022", "#d1003c"];
+const INKS = ["#8a0022", "#b30038"];
 /** A letter is this much of its distance from the middle, and each turn lies this much further in. */
 const SIZE = 0.17;
 const IN = 0.036;
@@ -109,17 +109,19 @@ export default function Spiral() {
         const [id, title, kind, gist] = all[q];
         setCard({ entry: { id, title, kind, gist }, keys });
       };
-      let held: { x: number; y: number; angle: number; moved: boolean } | null = null;
+      let held: { id: number; x: number; y: number; angle: number; moved: boolean } | null = null;
       const angleAt = (e: PointerEvent) => {
         const at = canvas.getBoundingClientRect();
         return Math.atan2(e.clientY - at.top - H / 2, e.clientX - at.left - W / 2);
       };
       canvas.onpointerdown = (e) => {
-        held = { x: e.clientX, y: e.clientY, angle: angleAt(e), moved: false };
+        // A second finger ends the pull.
+        if (held || e.button !== 0) return void (held = null);
+        held = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: angleAt(e), moved: false };
         canvas.setPointerCapture(e.pointerId);
       };
       canvas.onpointermove = (e) => {
-        if (!held) return;
+        if (e.pointerId !== held?.id) return;
         held.moved ||= Math.hypot(e.clientX - held.x, e.clientY - held.y) > 5;
         const angle = angleAt(e);
         if (held.moved) {
@@ -129,7 +131,8 @@ export default function Spiral() {
         held.angle = angle;
       };
       canvas.onpointerup = (e) => {
-        if (held && !held.moved) {
+        if (e.pointerId !== held?.id) return;
+        if (!held.moved) {
           const at = canvas.getBoundingClientRect();
           open(find(e.clientX - at.left, e.clientY - at.top), false);
         }
@@ -163,7 +166,7 @@ export default function Spiral() {
         draw();
       };
       addEventListener("scroll", wind, { passive: true });
-      const unwatch = onWidth(room, lay);
+      const unwatch = onSize(room, lay);
       leave = () => {
         unwatch();
         cancelAnimationFrame(asked);
@@ -182,7 +185,7 @@ export default function Spiral() {
 
   return (
     <>
-      {all && (
+      {!!all?.length && (
         <div ref={box} className="spiral" tabIndex={0} role="application" aria-label="The questions of the catalogue on a spiral. The arrow keys go from one to the next, Enter opens it.">
           <canvas ref={sheet} />
           <p className="spiral__under" role="status">

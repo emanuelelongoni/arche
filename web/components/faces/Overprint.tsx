@@ -21,7 +21,7 @@ export default function Overprint() {
   const prints = useData<Plate[][]>("overprint");
   const [i, turn] = useState(0);
   const [off, pull] = useState(START);
-  const held = useRef<{ x: number; y: number; off: [number, number]; moved: boolean } | null>(null);
+  const held = useRef<{ id: number; x: number; y: number; off: [number, number]; moved: boolean } | null>(null);
   if (!prints?.length) return null;
   const next = () => {
     turn((i + 1) % prints.length);
@@ -34,12 +34,13 @@ export default function Overprint() {
         className="overprint__sheet"
         aria-label={`${prints[i].map((p) => p.title).join("; ")}. The arrow keys pull the three figures apart, Enter prints the next three.`}
         onPointerDown={(e) => {
-          held.current = { x: e.clientX, y: e.clientY, off, moved: false };
+          if (held.current || e.button !== 0) return;
+          held.current = { id: e.pointerId, x: e.clientX, y: e.clientY, off, moved: false };
           e.currentTarget.setPointerCapture(e.pointerId);
         }}
         onPointerMove={(e) => {
           const h = held.current;
-          if (!h) return;
+          if (e.pointerId !== h?.id) return;
           const [dx, dy] = [e.clientX - h.x, e.clientY - h.y];
           h.moved ||= Math.hypot(dx, dy) > 5;
           const side = e.currentTarget.clientHeight / 100;

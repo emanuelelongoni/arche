@@ -23,7 +23,9 @@ test("every face is there on its day, as wide as a phone, and leads into the lib
     const face = await open(page, id);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);
     const links = face.locator('.face__body a[href^="/atom/"], .face__body a[href^="/read/"], .face__body a[href^="/family/"]');
-    if ((await links.count()) > 0) expect((await page.request.get((await links.first().getAttribute("href"))!)).status(), id).toBe(200);
+    // On the film and the spiral a card has the link, and it comes when a title is opened.
+    if (["film", "descent", "spiral"].includes(id)) expect(await links.count(), id).toBe(0);
+    else expect((await page.request.get((await links.first().getAttribute("href"))!)).status(), id).toBe(200);
   }
   expect(errors).toEqual([]);
 });
@@ -149,9 +151,12 @@ test("a pull takes the print apart, a press prints the next three", async ({ pag
   expect(await face.locator("li").allInnerTexts()).toEqual(names);
   await sheet.click();
   await expect(face.locator("li")).not.toHaveText(names);
+  const second = await face.locator("li").allInnerTexts();
+  const at = (await pink.boundingBox())!.x;
   await page.keyboard.press("ArrowRight");
+  await expect.poll(async () => (await pink.boundingBox())!.x).toBeGreaterThan(at);
   await page.keyboard.press("Enter");
-  expect(await face.locator("li").allInnerTexts()).not.toEqual(names);
+  await expect(face.locator("li")).not.toHaveText(second);
 });
 
 test("the proof in one line is drawn along, and the small one leads to a place in it", async ({ page }) => {
@@ -218,4 +223,48 @@ test("a stripe opens by hand and by keyboard and leads to its family", async ({ 
   await expect(row.locator("[data-open]")).toHaveAttribute("data-i", "21");
   await expect(row.locator("a")).not.toHaveAttribute("href", name!);
   expect((await page.request.get((await row.locator("a").getAttribute("href"))!)).status()).toBe(200);
+});
+
+test("on a phone a tap opens a stripe and stays on the page, and a finger goes through them", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome" });
+  const page = await context.newPage();
+  const face = await open(page, "stripes");
+  const row = face.locator(".stripes__row").first();
+  await row.evaluate((e) => scrollBy(0, e.getBoundingClientRect().top - 200));
+  // A stripe is only a few pixels wide.
+  const thin = (await row.locator("[data-i]").nth(40).boundingBox())!;
+  await page.touchscreen.tap(thin.x + thin.width / 2, thin.y + 60);
+  await expect(row.locator("[data-open]")).not.toHaveAttribute("data-i", "3");
+  const tapped = (await row.locator("[data-open]").getAttribute("data-i"))!;
+  expect(Math.abs(Number(tapped) - 40)).toBeLessThanOrEqual(1);
+  // A click that came late would have gone to the family by now.
+  await page.waitForTimeout(400);
+  await expect(page).toHaveURL(/\/$/);
+  const box = (await row.boundingBox())!;
+  const touch = await context.newCDPSession(page);
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", x?: number) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: x === undefined ? [] : [{ x, y: box.y + 60 }] });
+  await send("touchStart", 100);
+  for (const x of [130, 160, 190]) await send("touchMove", x);
+  await send("touchEnd");
+  await expect(row.locator("[data-open]")).not.toHaveAttribute("data-i", tapped);
+  await expect(page).toHaveURL(/\/$/);
+  await context.close();
+});
+
+test("the spiral and the line fit a window that becomes lower, and the right button does nothing", async ({ page }) => {
+  let face = await open(page, "spiral");
+  await expect(face.locator(".spiral[data-ready]")).toBeVisible();
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  const canvas = face.locator("canvas");
+  await expect.poll(() => canvas.evaluate((c: HTMLCanvasElement) => Math.abs(c.width / c.height - c.clientWidth / c.clientHeight) < 0.01)).toBe(true);
+  await canvas.click({ button: "right" });
+  await expect(face.locator(".face__card")).toHaveCount(0);
+  face = await open(page, "line");
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await expect(async () => {
+    await face.locator('.line__small [data-w="40"]').click();
+    const left = await face.locator('.line__large [data-w="40"]').evaluate((e) => e.getBoundingClientRect().left);
+    expect(left).toBeGreaterThan(0);
+    expect(left).toBeLessThan(200);
+  }).toPass();
 });

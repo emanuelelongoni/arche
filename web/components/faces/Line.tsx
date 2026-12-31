@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 import type { Line as Proof } from "../../lib/faces/data";
-import { onWidth, useData } from "./parts";
+import { onSize, useData } from "./parts";
 import "./line.css";
 
 /** The same proof twice, with each word and each formula in a span of its own: large with its links, and small without them. */
@@ -71,7 +71,7 @@ export default function Line() {
     };
     measure();
     void document.fonts.ready.then(measure);
-    const leave = onWidth(room, measure);
+    const leave = onSize(room, measure);
     room.onscroll = () => (asked ||= requestAnimationFrame(show));
     room.onkeydown = (e) => {
       const by = { ArrowLeft: -0.5, ArrowRight: 0.5 }[e.key];

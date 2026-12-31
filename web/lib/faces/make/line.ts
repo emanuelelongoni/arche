@@ -13,7 +13,8 @@ export function line() {
   const out: Line = {
     theorem: { id: theorem.id, title: plainText(theorem.title ?? "") },
     proof: { id: proof.id, title: plainText(proof.title ?? "") },
-    html: inline(argument.replace(/\s*\n\s*/g, " ")),
+    // An entry is cited by its title, which stands within the sentence.
+    html: inline(argument.replace(/\s*\n\s*/g, " ")).replace(/<a [^>]*>.*?<\/a>/g, "“$&”"),
   };
   return { line: out };
 }

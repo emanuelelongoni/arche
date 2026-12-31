@@ -70,7 +70,9 @@ $w_j = \dfrac{\zeta^l - \zeta^k}{1 - \zeta^k}\,z_j$. The part $e_l$ is only mult
 
 And now look at the numerator. If $l = k$, it is $0$.
 
-*The round with the number $k$ deletes the part with the number $k$.* It leaves the mean alone, because $\lambda_{k,0} = 1$. The other parts it turns and stretches, but it does not mix them.
+*The round with the number $k$ deletes the part with the number $k$.* It leaves the mean alone, because $\lambda_{k,0} = 1$. The other parts it turns and stretches, but it does not mix them. [This is no accident.][^shift]
+
+[^shift]: If one begins to count one corner later, $e_l$ is multiplied by $\zeta^l$. The numbers $\zeta^l$ are different, so only the multiples of $e_l$ are multiplied by $\zeta^l$ in this way. Take a rule that respects sums and complex multiples and does the same at each corner. It carries $e_l$ to a list that is again multiplied by $\zeta^l$, so to a multiple of $e_l$. For complex multiples this is needed: the mirror $z \mapsto \bar z$ respects sums and treats all corners alike, and it carries $e_1$ to $e_{n-1}$.
 
 :::pause
 Which rounds are enough, whatever the polygon is, so that only the mean and the part $e_1$ remain? Does their order matter?
@@ -129,7 +131,7 @@ For five corners there are three rounds, with isosceles triangles on the sides. 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a rule is linear and treats all corners alike, take the object apart into pieces that the rule only multiplies by a number.
+- If a rule respects sums and complex multiples and treats all corners alike, take the polygon apart into pieces that the rule only multiplies by a number.
 - A step that makes one of these numbers $0$ deletes a piece. To get what one wants, delete everything else.
 - Steps that only multiply the pieces may be done in any order.
 - Do not expect that each step brings one nearer to the aim. After the first round the quadrilateral does not look more regular.
@@ -158,7 +160,7 @@ $|1 + e^{i\theta}| = 2|\cos\frac\theta2|$.
 
 (c) $|\cos\frac{\pi l}5|$ is $\cos 36^\circ \approx 0.81$ for $l = 1$ and $l = 4$, and $\cos 72^\circ \approx 0.31$ for $l = 2$ and $l = 3$. So the parts $e_1$ and $e_4$ shrink most slowly. Let $r = \cos36^\circ$ and $t = \cos72^\circ$. Subtract the mean and divide by $r^s$ after $s$ steps.
 
-If $c_1$ and $c_4$ are not both $0$, the enlarged pentagon is a sum $c_1'e_1 + c_4'e_4$ with $|c_1'| = |c_1|$ and $|c_4'| = |c_4|$, up to an error of at most $(|c_2| + |c_3|)\bigl(\frac tr\bigr)^s$ at each corner. The corners of the sum are $Qz + P\bar z$ for the fifth roots of unity $z$. So the sum is an affine image of a regular pentagon, with its corners on an ellipse (or on a segment, if both parts are equally large). The enlarged pentagon comes as close to such pentagons as one likes.
+If $c_1$ and $c_4$ are not both $0$, the enlarged pentagon is a sum $c_1'e_1 + c_4'e_4$ with $|c_1'| = |c_1|$ and $|c_4'| = |c_4|$, up to an error of at most $(|c_2| + |c_3|)\bigl(\frac tr\bigr)^s$ at each corner. The corners of the sum are $Qz + P\bar z$ for the fifth roots of unity $z$. So the sum is an affine image of a regular pentagon, with its corners on an ellipse, or on a segment if both parts are equally large. To see this, write $Q = Ae^{i\sigma}$ and $P = Be^{i\tau}$ with $A, B \ge 0$, and $z = e^{i\theta}$. With $u = \theta + \frac{\sigma - \tau}2$ we get $Qz + P\bar z = e^{i(\sigma + \tau)/2}\bigl((A + B)\cos u + i(A - B)\sin u\bigr)$. The enlarged pentagon comes as close to such pentagons as one likes.
 
-If $c_1 = c_4 = 0$, only $e_2$ and $e_3$ are there, and one divides by $t^s$. Then the corners are exactly $c_2'z^2 + c_3'\bar z^2$. This is an affine image of the star with five points, or a flat one if both parts are equally large. If $c_2$ and $c_3$ are $0$, too, the pentagon was one point from the beginning.
+If $c_1 = c_4 = 0$, only $e_2$ and $e_3$ are there, and one divides by $t^s$. Then the corners are exactly $c_2'z^2 + c_3'\bar z^2$. This is an affine image of the star with five points, or a flat one if both parts are equally large, by the same formula with $z^2$ in the place of $z$. If $c_2$ and $c_3$ are $0$, too, the pentagon was one point from the beginning.
 :::

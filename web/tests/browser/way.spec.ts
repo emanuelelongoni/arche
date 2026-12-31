@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { loseList } from "./gap";
 import { viewNames } from "../../lib/views/types";
 import { signIn } from "./account";
 
@@ -116,17 +117,15 @@ test("a narrow screen offers a journey by chapter", async ({ page }) => {
 });
 
 test("an entry outside the readings can be a goal and keeps its own progress", async ({ page }) => {
-  const response = await page.request.get("/way-data.json");
-  const catalogue = await response.json();
-  const entry = catalogue.entries.find((e: unknown[]) => !(e[5] as number[]).length && !(e[6] as number[]).length && e[9]);
-  expect(entry).toBeTruthy();
-  await page.goto("/way#atom-" + entry[0]);
+  const entry = "grp.foundations.mixed-group";
+  await loseList(page, entry);
+  await page.goto("/way#atom-" + entry);
   await expect(page.getByText(/Some prerequisites are missing/).first()).toBeVisible();
   await page.locator("[data-go]").first().click();
   await expect(page).toHaveURL(/#journey$/);
-  await expect(page.locator(".next a.btn")).toHaveAttribute("href", "/atom/" + entry[0]);
+  await expect(page.locator(".next a.btn")).toHaveAttribute("href", "/atom/" + entry);
   await page.locator(".next a.btn").click();
-  await expect(page).toHaveURL("/atom/" + entry[0]);
+  await expect(page).toHaveURL("/atom/" + entry);
   const bar = page.getByRole("navigation", { name: "Reading controls" });
   await expect(bar).toBeAttached();
   await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));

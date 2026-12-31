@@ -77,6 +77,7 @@ test("a pointer on the land before it is first drawn breaks nothing", async ({ p
   const move = () => canvas.dispatchEvent("pointermove", { pointerType: "mouse", pointerId: 7, clientX: 300, clientY: 300, bubbles: true });
   await move();
   await page.evaluate(() => (window as any).drawNow());
+  await page.evaluate(() => new Promise((go) => requestAnimationFrame(() => requestAnimationFrame(go))));
   await move();
   expect(thrown).toEqual([]);
 });

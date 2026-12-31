@@ -93,9 +93,9 @@ And $1,2,3,4$? Their sum also has images under the symmetries. But no multiplica
 
 [^eight]: The numbers $c_1,\dots,c_8$ are linearly independent over $\mathbb{Q}$. A relation between them would be a polynomial equation for $\zeta$ of degree at most $16$ without a constant term. Divided by $\zeta$ it would have degree at most $15$. So different families have different sums.
 
-How large is the degree in general? Let $p$ be an odd prime, $c_k=2\cos\frac{k\cdot360°}p$ and $j\ne0$ a corner. Multiply $j$ again and again by a number $m$ that is not a multiple of $p$, until you are back at $j$ or at its mirror image. Say that you have visited $d$ mirror pairs. Their $2d$ numbers are the products $jh$, where $h$ runs through the group $H$ that $m$ and $-1$ generate among the $p-1$ numbers other than $0$. A symmetry multiplies all numbers by some $u$ and makes the family $ujH$ out of $jH$. These families are the cosets of $H$. Two different ones have no number in common, and there are $\frac{p-1}{2d}$ of them. As for $17$, [different families have different sums][^any-prime]. So the sum has $\frac{p-1}{2d}$ different images, and this is its degree.
+How large is the degree in general? In this paragraph let $p$ be an odd prime, $\zeta_p=\cos\frac{360°}p+i\sin\frac{360°}p$, $c_k=\zeta_p^k+\zeta_p^{-k}=2\cos\frac{k\cdot360°}p$ and $j\ne0$ one of the $p$ corners. Multiply $j$ again and again by a number $m$ that is not a multiple of $p$, until you are back at $j$ or at its mirror image. Say that you have visited $d$ mirror pairs. Their $2d$ numbers are the products $jh$, where $h$ runs through the group $H$ that $m$ and $-1$ generate among the $p-1$ numbers other than $0$. A symmetry multiplies all numbers by some $u$ and makes the family $ujH$ out of $jH$. These families are the cosets of $H$. Two different ones have no number in common, and there are $\frac{p-1}{2d}$ of them. As for $17$, [different families have different sums][^any-prime]. So the sum has $\frac{p-1}{2d}$ different images, and this is its degree.
 
-[^any-prime]: The polynomial $X^{p-1}+\dots+X+1$ is irreducible for each prime $p$, by the same proof. So $\zeta$ has degree $p-1$, and a relation between $c_1,\dots,c_{(p-1)/2}$ would again give an equation for $\zeta$ of a degree that is at most $p-2$.
+[^any-prime]: The polynomial $X^{p-1}+\dots+X+1$ is irreducible for each prime $p$, by the same proof. So $\zeta_p$ has degree $p-1$, and a relation between $c_1,\dots,c_{(p-1)/2}$ would again give an equation for $\zeta_p$ of a degree that is at most $p-2$.
 
 ::drills families
 
@@ -192,7 +192,7 @@ So $A$ and $B$ are the roots of $x^2+x-h$, that is, $\frac{-1\pm\sqrt{1+4h}}2=\f
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The symmetries that decide are not the rotations. They multiply the numbers of the corners.
-- Corners belong together if a multiplication leads round among them. Let $p$ be an odd prime. If the way from a corner other than $0$ leads through $d$ mirror pairs until it is back, their sum has the degree $\frac{p-1}{2d}$. The longer the way, the smaller the degree.
+- Corners belong together if a multiplication leads round among them. Let $p$ be an odd prime, and multiply again and again by a number that is not a multiple of $p$. If the way from a corner other than $0$ leads through $d$ mirror pairs until it is back at the first pair, the sum of their numbers $c_k$ has the degree $\frac{p-1}{2d}$. The longer the way, the smaller the degree.
 - For $17$ corners one halves the $16$ symmetries three times. Each time costs one square root. The drawing has four circles, because the second step takes two.
 - For $n\ge3$ the regular polygon with $n$ corners can be drawn exactly if $n$ is a power of $2$ times different primes of the form $2^{2^k}+1$. There may be no such prime, and the power may be $1$.
 - To find a product of two such sums, do not multiply. Count, and use the symmetry.

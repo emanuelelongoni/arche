@@ -4,7 +4,7 @@ piles:
   title: Find the ruler
   show: 2
   place: after the theorem on slow arrival
-  note: '*Read off $q$ and $c$.* What is lost in one step is about $c\,x^{q+1}$. Then $u = x^{-q}$ grows by about $qc$.'
+  note: '*Read off $q$ and $c$.* What is lost in one step is about $c\,x^{q+1}$. Then what a step adds to $u = x^{-q}$ tends to $qc$ along an orbit that tends to $0$ from the right.'
   items:
   - id: dev.top.fixed.slow.hundred-times-as-many/constants
     marks:
@@ -25,7 +25,7 @@ piles:
     answer:
     - 1/2
     - 1/4
-    explanation: For $f$ we have $q = 1$, $c = 2$, and $\frac1x$ grows by nearly $2$. For $g$ we have $q = 2$, $c = 2$, and $\frac1{x^2}$ grows by nearly
+    explanation: For $f$ we have $q = 1$, $c = 2$, and what a step adds to $\frac1x$ tends to $2$. For $g$ we have $q = 2$, $c = 2$, and what a step adds to $\frac1{x^2}$ tends to
       $4$.
     lean:
       status: open
@@ -79,7 +79,7 @@ piles:
     - What does $0.9^n$ do against $\frac1n$?
     - ''
     answer: 2
-    explanation: The first two are about $\frac1n$ and $\bigl(\frac1{3n}\bigr)^{1/3}$ in the long run, and the third is exactly $0.9^n$ times its start. In the long run $0.9^n$ is smaller than each fixed multiple of these powers of $n$. A step
+    explanation: The first two are about $\frac1n$ and $\bigl(\frac1{3n}\bigr)^{1/3}$ in the long run, and the third is exactly $0.9^n$ times its start. For every fixed $A > 0$ the number $0.9^n$ is smaller than $\frac An$ and than $A\bigl(\frac1{3n}\bigr)^{1/3}$ from some $n$ on. A step
       that takes away less, like $x^4$, is slower.
     lean:
       status: open

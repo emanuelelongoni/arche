@@ -58,11 +58,11 @@ Compute the derivative of $u = x^{-q}$ with respect to time.
 By the chain rule $u' = -q\,x^{-q-1}x' = -q\,x^{-q-1}\cdot(-c\,x^{q+1}) = qc$. It is constant. So $u = x^{-q}$ is the ruler, and it grows by $qc$ in each unit of time.
 :::
 
-For the sine $q = 2$ and $c = \frac16$. So we expect that $u = \frac1{x^2}$ grows by about $2 \cdot \frac16 = \frac13$ in each press. After $n$ presses it would be about $\frac n3$, and $x_n$ about $\sqrt{\frac3n}$. For $n = 100\,000$ this is $0.005477$. From $0.5$ and from $1.5$ the display showed just this, and from $3$ nearly this.
+For the sine $q = 2$ and $c = \frac16$. So we expect that $u = \frac1{x^2}$ grows by about $2 \cdot \frac16 = \frac13$ in each press, as soon as $x$ is small. After $n$ presses it would be about $\frac n3$, and $x_n$ about $\sqrt{\frac3n}$. For $n = 100\,000$ this is $0.005477$. From $0.5$ and from $1.5$ the display showed just this, and from $3$ nearly this.
 
 It remains to show that steps do not spoil what is true without steps.
 
-:::write evenly proof | Each step adds nearly the same
+:::write evenly proof | In the long run each step adds nearly the same
 Let $x_n > 0$ with $x_n \to 0$, and suppose that $\frac{x_n - x_{n+1}}{x_n^{q+1}} \to c$ for some $q, c > 0$. Let $u_n = x_n^{-q}$. Show that $u_{n+1} - u_n \to qc$.
 +++ hint
 Write $x_{n+1} = x_n(1 - t_n)$. What is $t_n$, and what is the limit of $t_nu_n$?
@@ -72,9 +72,9 @@ $$\begin{aligned} u_{n+1} - u_n &= u_n\bigl((1 - t_n)^{-q} - 1\bigr) \\ &= u_nt_
 The first factor $u_nt_n$ tends to $c$. The last quotient tends to the slope of $(1 - t)^{-q}$ at $t = 0$, and this is $q$.
 :::
 
-So $u_n$ grows by *nearly* $qc$ in each step. Then $\frac{u_n}n$, the mean of the increases up to the term $\frac{u_0}n$, which tends to $0$, tends to $qc$ too. This is a [theorem of Stolz and Cesàro](/atom/ana.series.stolz): if the increases of a sequence tend to a number, so does the sequence divided by $n$.
+So what one step adds to $u_n$ *tends* to $qc$. The first steps may add much more or much less. Then $\frac{u_n}n$, the mean of the increases up to the term $\frac{u_0}n$, which tends to $0$, tends to $qc$ too. This is a [theorem of Stolz and Cesàro](/atom/ana.series.stolz): if the increases of a sequence tend to a number, so does the sequence divided by $n$.
 
-And now one sees where the start has gone. $u_n$ is $u_0$ and the sum of the first $n$ increases. The increases, too, depend on the start, above all the first ones. But they tend to the same number $qc$ for every start, and so does their mean. *And $u_0$ disappears when one divides by $n$.*
+And now one sees where the start has gone. $u_n$ is $u_0$ and the sum of the first $n$ increases. The increases, too, can depend on the start, above all the first ones. But they tend to the same number $qc$ for every start whose orbit tends to $0$ from the right, and so does their mean. *And $u_0$ disappears when one divides by $n$.*
 
 :::atom top.fixed.slow | How slowly it arrives
 Let $c, q > 0$ and let $f$ be a function on $(0, r]$ with positive values and
@@ -92,7 +92,7 @@ The theorem speaks about one side of the point. On the other side the same step 
 
 ## What it costs
 
-For the sine $x_n \approx \sqrt{\frac3n}$. To make the error ten times smaller, one needs [in the long run about a hundred times as many steps][^price]. At the cosine key one more digit costs about six more presses as soon as one is near the resting point, however many digits one has already. At the sine key each new digit costs in the long run about a hundred times as much as all before it together.
+For the sine $x_n \approx \sqrt{\frac3n}$. To make the error ten times smaller, one needs [in the long run about a hundred times as many steps][^price]. At the cosine key one more digit costs about six more presses as soon as one is near the resting point, however many digits one has already. At the sine key one more digit makes the number of all presses about a hundred times as large in the long run. So the new digit alone costs about $99$ times as much as all before it together.
 
 [^price]: Let $N$ be the first number with $x_N < \eta$, for a small $\eta > 0$. Then $x_N < \eta \le x_{N - 1}$, so $N x_N^2 < N\eta^2 \le N x_{N - 1}^2$. By the theorem both ends tend to $3$ as $\eta \to 0$. So $N$ is about $\frac3{\eta^2}$, and this becomes a hundred times as large if $\eta$ becomes ten times smaller.
 
@@ -124,9 +124,9 @@ And there is a riddle in it. Halving is fast and the sine is slow. But one can a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - With the slope one the first term that is lost near the goal decides the speed. If this term is $cx^{q+1}$ with $c, q > 0$, every positive orbit that tends to $0$ falls like $(qcn)^{-1/q}$.
-- Do not watch $x$. Watch $u = x^{-q}$, to which each step adds nearly the same amount.
+- Do not watch $x$. Watch $u = x^{-q}$. What a step adds to it tends to $qc$.
 - One finds the ruler by imagining the law without steps.
-- The start changes $u_0$ and the increases of $u$. But the increases tend to the same number for every start, and the mean forgets the rest.
+- The start changes $u_0$ and can change the increases of $u$. But for every positive orbit that tends to $0$ the increases tend to the same number, and so does their mean.
 :::
 
 ## Problems
@@ -150,11 +150,11 @@ $x_n - \sin x_n = x_n - x_{n+1}$. So the sum of the first $N$ terms is $x_0 - x_
 :::
 
 :::write two-sided proof | The ruler for the power three halves
-Let $f(x) = x - x^{3/2}$ for $0 \le x \le \frac14$, and start at $x_0 = \frac14$. Which ruler grows nearly evenly, and how large is $x_n$ after a million steps, about?
+Let $f(x) = x - x^{3/2}$ for $0 \le x \le \frac14$, and start at $x_0 = \frac14$. Which ruler grows nearly evenly in the long run, and how large is $x_n$ after a million steps, about?
 +++ hint
 Here $q + 1 = \frac32$.
 +++
-$q = \frac12$ and $c = 1$, so $u = x^{-1/2} = \frac1{\sqrt x}$ grows by nearly $\frac12$ in each step. The orbit tends to $0$, because $0 < f(x) < x$ for $0 < x \le \frac14$ and $f$ is continuous. By the theorem $n^2x_n \to \bigl(\frac12\bigr)^{-2} = 4$. So after a million steps we expect about $4 \cdot 10^{-12}$.
+$q = \frac12$ and $c = 1$, so the ruler is $u = x^{-1/2} = \frac1{\sqrt x}$. The orbit tends to $0$, because $0 < f(x) < x$ for $0 < x \le \frac14$ and $f$ is continuous. So what a step adds to $u$ tends to $\frac12$. By the theorem $n^2x_n \to \bigl(\frac12\bigr)^{-2} = 4$. So after a million steps we expect about $4 \cdot 10^{-12}$.
 
 A limit alone does not say whether a million steps are enough. Here one can see it. With $s = \sqrt{1 - \frac1u}$ one step adds $\frac1{s(1 + s)}$ to $u$. This is more than $\frac12$ and less than $\frac1{2s^2} = \frac12 + \frac1{2(u - 1)}$. From $u_0 = 2$ we get $u_n \ge 2 + \frac n2$. So the step number $n + 1$ adds at most $\frac12 + \frac1{n + 2}$, and the terms $\frac1{n + 2}$ add up to less than $14$ in a million steps. So $u$ lies between $500\,002$ and $500\,016$ then, and $x = \frac1{u^2}$ is indeed about $4 \cdot 10^{-12}$.
 

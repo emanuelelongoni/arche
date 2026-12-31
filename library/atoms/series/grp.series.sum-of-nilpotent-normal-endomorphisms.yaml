@@ -16,3 +16,16 @@ references:
 - grp.series.false-sum-of-nilpotent-endomorphisms-is-nilpotent
 - grp.series.indecomposable-normal-endomorphisms
 - grp.series.krull-remak-schmidt
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: '$f$ and $g$ are assumed to be normal and nilpotent endomorphisms, and $f + g$ is claimed to be nilpotent.'
+- atom: grp.series.sum-of-endomorphisms
+  capability: read
+  reason: The theorem assumes that the sum $f + g$ is defined, which has a precise meaning for endomorphisms.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The group $G$ is assumed to be indecomposable, and the claim fails without this.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: '$G$ is assumed to satisfy the chain conditions Max-n and Min-n on normal subgroups.'

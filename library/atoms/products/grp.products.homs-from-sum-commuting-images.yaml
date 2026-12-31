@@ -20,6 +20,16 @@ source:
 references:
 - grp.products.false-sum-is-coproduct-of-groups
 - grp.products.homs-out-of-product
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: One homomorphism from each group is given, and one from the direct sum is wanted.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The common source is the direct sum with its embeddings.
+- atom: grp.products.support
+  capability: read
+  reason: The formula multiplies over the support of an element, which is finite.
 relations:
 - relation: generalises
   target: grp.products.homs-out-of-product

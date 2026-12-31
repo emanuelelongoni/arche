@@ -13,3 +13,10 @@ source:
 refutes: grp.pgroups.false-elements-of-order-p-form-subgroup
 references:
 - grp.products.wreath-product
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In $D_4$ one counts the solutions of $x^2 = e$ and checks that $s \cdot rs = r^3$ has order $4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of six elements cannot be a subgroup of a group of order $8$, because $6$ does not divide $8$.

@@ -17,3 +17,16 @@ source:
 references:
 - grp.foundations.invertible-element
 - grp.foundations.monoid
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The proposition is about concatenation, length $\ell$, the empty word and formal inverses of words.
+- atom: grp.foundations.monoid
+  capability: recognise
+  reason: Part 1 says that $A^\ast$ with concatenation is a monoid.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part 3 says that $\epsilon$ is the only invertible element of this monoid.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Part 2 says that concatenation is not commutative when there are two letters.

@@ -28,3 +28,28 @@ references:
 - grp.abelian.finite-structure
 - grp.free.metacyclic-by-generators
 - grp.pgroups.order-16-list.proof-by-largest-element-order
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: It gives the five abelian groups of order $16$, one for each way of writing $4$ as a sum.
+- atom: grp.products.direct-product
+  capability: read
+  reason: One family consists of the direct products $C_2 \times D_4$ and $C_2 \times Q_8$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The dihedral groups $D_4$ and $D_8$ appear in the list.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group $Q_8$ is a factor of one of the groups listed.
+- atom: grp.free.presentation
+  capability: read
+  reason: The non-abelian groups with a cyclic subgroup of index $2$ are described by generators and relations.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $C_4 \rtimes C_4$ and $(C_4 \times C_2) \rtimes C_2$ are semidirect products.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The central product $C_4 \circ D_4$ is realised by invertible $2 \times 2$ complex matrices.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: It shows that the metacyclic presentations in the list define groups of order $16$.

@@ -20,6 +20,19 @@ source:
   first: 196
   last: 209
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The lemma gives conditions for $G$ to be the dihedral group $D_n$, with its rotation and reflection.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypotheses prescribe the orders of $\rho$, $\sigma$, $\alpha$, $\beta$ and $\alpha\beta$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part 1 concludes that $\sigma$ does not lie in the subgroup $\langle \rho \rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is an isomorphism $G \cong D_n$ sending chosen elements to chosen elements.
 relations:
 - relation: illuminates
   target: grp.classification.order-2p

@@ -23,6 +23,19 @@ references:
 - grp.pgroups.false-centre-of-order-p-extraspecial
 - grp.pgroups.false-derived-of-order-p-extraspecial
 - grp.pgroups.frattini-of-p-group
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: An extraspecial group is first of all a finite $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The defining condition involves the centre $Z(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The definition requires $G'$ to equal the centre.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The definition also requires the Frattini subgroup $\Phi(G)$ to be that same subgroup of order $p$.
 relations:
 - relation: uses
   target: grp.pgroups.frattini-of-p-group

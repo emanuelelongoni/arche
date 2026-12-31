@@ -30,3 +30,13 @@ references:
 - grp.order.eg-pentagon-and-diamond
 - grp.order.eg-power-set-lattice
 - grp.order.false-abelian-subgroup-lattice-distributive
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: Distributivity is a law between the meet $\wedge$ and the join $\vee$ of a lattice.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: Statement 2 says that every distributive lattice is modular.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Statement 3 says that every sublattice of a distributive lattice is distributive.

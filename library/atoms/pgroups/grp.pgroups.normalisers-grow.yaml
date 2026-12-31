@@ -13,6 +13,16 @@ source:
 references:
 - grp.pgroups.false-normalisers-grow-in-general
 - grp.pgroups.false-normalisers-grow-in-infinite-p-groups
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The theorem is about a finite $p$-group $G$, and its conclusion on powers of $p$ depends on what that means.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The claim is that $H$ is a proper subgroup of $N_G(H)$, the normaliser of $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The theorem says that the index $[N_G(H) : H]$ is a power of $p$ greater than $1$.'
 relations:
 - relation: uses
   target: grp.actions.p-subgroup-normaliser-congruence

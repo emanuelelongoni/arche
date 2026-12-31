@@ -14,3 +14,16 @@ refutes: grp.abelian.false-extension-from-subgroup-of-nonabelian-group
 references:
 - grp.abelian.extend-by-one-element
 - tech.abelianise
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $c = (1\,2\,3)$ and $t = (1\,2)$ of $S_3$ are given and multiplied in cycle notation.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The homomorphism $f$ takes its values $\overline{k/3}$ in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: 'One has to see that no homomorphism $g : S_3 \to \mathbb{Q}/\mathbb{Z}$ agrees with $f$ on $A_3$.'
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An extension $g$ sends $t^{-1}$ to $-g(t)$ and $c^3$ to $3g(c)$.

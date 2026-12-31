@@ -42,6 +42,13 @@ references:
 - grp.extensions.permutation-character
 - grp.homs.kernel-normal
 - grp.homs.simple-group
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The hypothesis is that some conjugacy class of $G$ has $p^k$ elements.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion is that such a group $G$ is not simple.
 relations:
 - relation: uses
   target: grp.extensions.character-values

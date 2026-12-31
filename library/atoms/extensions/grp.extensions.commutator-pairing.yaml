@@ -22,6 +22,25 @@ source:
   last: 174
 references:
 - grp.extensions.false-commutator-of-lifts-without-centrality
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The triple $E = (G, \iota, \pi)$ is an extension, and part 5 speaks of equivalent extensions.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The pairing is defined for a central extension, where $\iota(A)$ lies in the centre of $G$.
+- atom: grp.extensions.section
+  capability: read
+  reason: The factor set in parts 4 and 6 comes from a normalised section $s$.
+- atom: grp.extensions.factor-set
+  capability: read
+  reason: Parts 4 and 6 express the pairing and commutativity of $G$ through the factor set $f_s$.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: Part 5 maps the classes of normalised $2$-cocycles in $H^2(Q, A)$ to alternating bilinear maps.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The pairing is read off from the commutator $[g, h]$ of two elements of $G$.
 relations:
 - relation: generalises
   target: grp.pgroups.class-two-commutator-pairing

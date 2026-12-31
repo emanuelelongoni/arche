@@ -29,6 +29,16 @@ references:
 - grp.products.product-commutative-associative
 - grp.products.product-universal-property-family
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Lists are multiplied entry by entry to check that the assembled map preserves products.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The defining equation is checked for the assembled map and used for the given ones.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It makes $p_1 \circ q$ and $p_2 \circ q$ homomorphisms, so that part (a) applies to them.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]].'

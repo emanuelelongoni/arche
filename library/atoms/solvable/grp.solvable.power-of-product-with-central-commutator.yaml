@@ -11,6 +11,16 @@ source:
   first: 163
   last: 167
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis and the formula are stated with the commutators $[x,y]$ and $[y,x]$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis is that $[x,y]$ commutes with $x$ and with $y$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The formula holds for every integer $n$, so negative powers of $xy$, $x$ and $y$ must be understood.
 relations:
 - relation: uses
   target: grp.solvable.central-commutator-powers

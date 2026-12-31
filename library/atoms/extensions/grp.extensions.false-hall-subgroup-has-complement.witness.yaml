@@ -17,3 +17,19 @@ references:
 - grp.permutations.an-simple
 - grp.solvable.hall-existence
 - grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: The subgroup of order $4$ in $A_5$ has index $15$, coprime to its order, which is what makes it a Hall subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $H$ of $A_5$ that has no complement is chosen as a Sylow $2$-subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Counting $|HK| = |H||K| / |H \cap K|$ shows that a complement $K$ would have order $15$ and index $4$.
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The action on the four cosets of $K$ gives a homomorphism $A_5 \to S_4$ whose kernel lies in $K$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: Simplicity of $A_5$ forces the kernel of $A_5 \to S_4$ to be trivial, which is impossible as $60 > 24$.

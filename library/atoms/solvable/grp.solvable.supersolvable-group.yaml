@@ -31,6 +31,16 @@ references:
 - grp.solvable.p-groups-supersolvable
 - grp.solvable.solvable-group
 - grp.solvable.supersolvable-chief-factors
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Every term $G_i$ of the series must be normal in the whole group $G$, not only in $G_{i-1}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The condition is placed on the factors $G_i/G_{i+1}$, which are quotient groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each factor of the series is required to be cyclic.
 relations:
 - relation: specialises
   target: grp.solvable.solvable-group

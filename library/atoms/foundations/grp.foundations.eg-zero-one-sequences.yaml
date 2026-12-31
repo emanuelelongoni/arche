@@ -15,3 +15,13 @@ source:
   first: 332
   last: 334
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: recognise
+  reason: The sequences of $0$s and $1$s with termwise addition modulo $2$ are checked to form a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Since $x + x = 0$, every non-zero sequence has order $2$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: The conclusion is that $G$ is an infinite torsion group.

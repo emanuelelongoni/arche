@@ -13,6 +13,13 @@ source:
   first: 158
   last: 164
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The theorem is about finite-dimensional representations $V$ of $G$ and their irreducible invariant subspaces.
+- atom: lin.maps.direct
+  capability: read
+  reason: Complete reducibility means that $V = U_1 \oplus \dots \oplus U_k$ is a direct sum of subspaces.
 relations:
 - relation: uses
   target: grp.extensions.maschke

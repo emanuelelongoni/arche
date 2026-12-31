@@ -19,6 +19,31 @@ source:
   first: 297
   last: 309
 references: []
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Part 1 needs an element $t$ of $S_n$ that is an odd permutation.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The theorem splits $S_n$ over the alternating group $A_n$ and also decomposes $A_4$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $V$ and the generator $(1\,2\,3)$ are written in cycle notation.
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: Statements such as $S_n=A_n\rtimes\langle t\rangle$ and $S_4=V\rtimes P$ are internal semidirect products.
+- atom: grp.products.complement
+  capability: read
+  reason: Part 2 says that no complement of $A_n$ in $S_n$ is normal.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 2 denies that $S_n$ is isomorphic to the direct product $A_n\times C_2$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 3 identifies the quotient groups $S_4/V$ and $A_4/V$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The theorem says which of these groups are or are not isomorphic, for instance $S_4/V\cong S_3$.
 relations:
 - relation: illuminates
   target: grp.zoo.s4

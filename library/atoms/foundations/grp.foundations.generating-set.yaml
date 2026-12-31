@@ -18,6 +18,10 @@ references:
 - grp.foundations.check-on-generators
 - grp.foundations.cyclic-group
 - grp.foundations.generated-subgroup
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: A set generates the group when the subgroup it generates is the whole group.
 relations:
 - relation: illuminates
   target: grp.free.finitely-generated-group

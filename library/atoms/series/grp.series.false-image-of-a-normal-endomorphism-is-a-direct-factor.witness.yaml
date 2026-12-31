@@ -12,3 +12,16 @@ source:
   last: 582
 refutes: grp.series.false-image-of-a-normal-endomorphism-is-a-direct-factor
 references: []
+requires:
+- atom: grp.series.normal-endomorphism
+  capability: recognise
+  reason: You must see that $x \mapsto x^2$ on the abelian group $C_4$ is a normal endomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The witness computes the image and the kernel of $f$ and finds that they coincide.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: A direct factor needs a complement, and you check that $\langle g^2 \rangle$ has none.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that $C_4$ has only the three subgroups $1$, $\langle g^2 \rangle$ and $C_4$.

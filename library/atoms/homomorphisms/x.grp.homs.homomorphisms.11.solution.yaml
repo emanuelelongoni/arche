@@ -27,6 +27,25 @@ references:
 - grp.homs.hom-preserves-structure
 - grp.homs.kernel-image-subgroups
 - tech.check-on-generators
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The identity $f(ab) = f(a) f(b)$ is used directly to push products and to show that the set $P$ is closed.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Both proofs rest on the two descriptions of $\langle S \rangle$, as the set of all words in $S$ and as the smallest subgroup containing $S$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: It gives $f(s^{\epsilon}) = f(s)^{\epsilon}$ and $f(e) = e$, so that $f$ carries words in $S$ to words in $f(S)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The second proof needs $f(\langle S \rangle)$ to be a subgroup of $H$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set $P$ is shown to be a subgroup by checking that it contains $e$ and is closed under products and inverses.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) concludes that $\operatorname{im} f = \langle f(g) \rangle$ is cyclic.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], in the second proof: the elements sent into $\langle f(S) \rangle$

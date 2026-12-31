@@ -21,6 +21,16 @@ source:
   last: 184
 references:
 - grp.free.false-any-generator-in-a-relator-can-be-eliminated
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem compares groups $\langle X \mid R \rangle$ given by presentations and uses the notion of a consequence of relators.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Statements 2 and 4 say that the change of presentation is made by Tietze moves and their move isomorphisms.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The main claim is that $\sigma$ is an isomorphism between the two presented groups.
 relations:
 - relation: specialises
   target: grp.free.tietze

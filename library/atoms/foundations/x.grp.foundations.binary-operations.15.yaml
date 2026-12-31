@@ -18,3 +18,10 @@ task:
   form: prove
 references:
 - grp.foundations.generalised-associativity
+requires:
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The problem assumes that the operation of $S$ is commutative, so you need to know that this means $ab = ba$ for all elements.
+- atom: grp.foundations.generalised-associativity
+  capability: read
+  reason: Both products $a_1 \cdots a_n$ and $a_{\sigma(1)} \cdots a_{\sigma(n)}$ are written without brackets, and this theorem says why that names one element.

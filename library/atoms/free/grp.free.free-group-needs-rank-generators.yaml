@@ -12,3 +12,16 @@ source:
   first: 170
   last: 175
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The theorem is about the free group $F_n$ and the homomorphisms from it onto a group $G$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: You need the meaning of $d(G)$, the least size of a generating set, to read $d(F_n) = n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: One of the equivalent conditions asks for a surjective homomorphism $F_n \to G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: One of the equivalent conditions writes $G$ as a quotient $F_n / N$ by a normal subgroup $N$.

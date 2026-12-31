@@ -1,5 +1,8 @@
 # Reconcile prerequisite work
 
+What belongs in a list is decided by [the rule](../../../library/PREREQUISITES.md). The proposals on
+the four lanes were written before it, so check each against it.
+
 Before a mapping batch, check the coordinator’s pause status. Fetch the working branch and all
 four proposal branches. Use `python3 tools/map_lanes.py groups` (or `other`, `practice-a`,
 `practice-b`) for candidates. Check existing proposals and prior answers before starting.

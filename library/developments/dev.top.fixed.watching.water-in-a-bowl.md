@@ -33,6 +33,8 @@ So look at the steps themselves. The first one is $(1 - s)\,(-y, x)$: a quarter 
 
 [^last]: Let $L$ be a Lipschitz constant and $R \ge 1$. If a solution is no further than $R$ from $(0, 0)$ at some time, the speed is at most $2LR$ in the ball of the radius $R$ round this place. So the theorem gives a further piece of the length $\frac1{2L}$, which does not depend on $R$.
 
+[^future]: Let $T$ be continuous, let $K$ be a compact set that contains a ball around the fixed point $p$, and let the distance of $T^n(x)$ from $p$ tend to $0$ uniformly for $x \in K$. Let $a_j(x)$ be the greatest distance from $p$ among the points $T^n(x)$ with $n \ge j$. By the uniform convergence $a_j$ is a uniform limit of greatest values of finitely many continuous functions, so it is continuous. Then $V = \sum_{j \ge 0}2^{-j-1}a_j$ converges uniformly, since $a_j \le a_0$ and $a_0$ is bounded on $K$. It is $0$ only at $p$. If $x \ne p$ and $T(x) \in K$, then $a_j(T(x)) = a_{j+1}(x) \le a_j(x)$. Equality for all $j$ is impossible, because the $a_j(x)$ tend to $0$ and $a_0(x) > 0$. So $V(T(x)) < V(x)$.
+
 [^limits]: Let $r_n$ be the distance after $n$ steps. For the first step the $r_n$ fall, so they tend to some $L \ge 0$. From $r_{n+1} = r_n(1 - r_n^2)$ we get $L = L(1 - L^2)$, so $L = 0$. For the second step $r_n \ge 0.1$ always, so each step multiplies by at least $1.01$, and $r_n \ge 0.1 \cdot 1.01^n$.
 
 :::recall guess
@@ -129,7 +131,7 @@ If a height never rises, must the motion come to rest at the bottom? No. The ste
 
 What can one still say? Take an orbit that stays in the compact bowl $K$. Its heights never rise, so they tend to some limit $c$. By continuity [all points of the limit set have the same height $c$](/read/dev.top.orbits.watched-quantity.kept-and-falling), and the step keeps the limit set. So the orbit comes nearer and nearer to a part of $K$ where the height stands still *for ever*, not only for a moment. This is often a small set, and then one knows the end. The closing problem is of this kind.
 
-And how does one find a height? One can build a height from the whole future of each point, but this is of little use as long as one does not know the orbits. So one tries what has a meaning: a distance, an energy, a total amount. If the eigenvalues lie inside the unit circle, [the ruler that fits the matrix](/read/dev.top.fixed.eigenvalues.beyond-a-million) is a height near the point. It pays to look for one just where the eigenvalues are silent.
+And how does one find a height? If all orbits near $p$ tend to $p$ uniformly, [one can build a height from the whole future of each point][^future]. But this is of little use as long as one does not know the orbits. So one tries what has a meaning: a distance, an energy, a total amount. If the eigenvalues lie inside the unit circle, [the ruler that fits the matrix](/read/dev.top.fixed.eigenvalues.beyond-a-million) is a height near the point. It pays to look for one just where the eigenvalues are silent.
 
 ## What to take with you
 
@@ -137,7 +139,7 @@ And how does one find a height? One can build a height from the whole future of 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - One number that never rises can replace the knowledge of all orbits.
-- The bowl: the rim is compact, so its lowest point is above the bottom. Whoever starts lower cannot get out.
+- The bowl: if the compact rim is not empty, its lowest point is above the bottom. Whoever starts lower and inside the rim cannot get out. If the rim is empty, nobody can be on it, and every height above the bottom will do.
 - A step could jump over the rim. Continuity at the resting point forbids it, if one makes the rim broad enough.
 - If each step from another point really lowers the height, the point even attracts. If the height may stand still for a moment or for one step, look at a longer step.
 :::

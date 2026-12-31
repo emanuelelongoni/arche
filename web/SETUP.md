@@ -44,7 +44,7 @@ They take effect with the next deployment. The morning after, the store should h
 **Editors, who comment on the live site.** The code is written and waits for one setting:
 
 1. In Vercel under **Settings → Environment Variables** add `EDITORS`: the email address of the first editor, the one they sign in with, marked Sensitive, for Production. Several addresses stand with commas between them. It takes effect with the next deployment. Do not write an address of an editor into this repository, which is public.
-2. That editor signs in and finds a green button, *Comment*, at the bottom left of every page. Under *All comments* (`/editorial`) they can tag further editors by address, at once and without a deployment.
+2. That editor signs in and finds a green button at the bottom left of every page. Under *All comments* (`/editorial`) they can tag further editors by address, at once and without a deployment.
 
 **Assistants that see a reader's study.** The code is written and waits for you ("The connector" in [README.md](README.md)). Do it in this order, once the release with it is online:
 

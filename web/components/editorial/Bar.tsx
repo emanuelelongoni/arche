@@ -265,11 +265,10 @@ export function Bar({ off }: { off: () => void }) {
             <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
               <path d="M5 5.5h14v10h-7.5L7.5 19v-3.5H5zM12 8v5M9.5 10.5h5" />
             </svg>
-            <span>Comment</span>
           </button>
           {comments.length > 0 && (
-            <button type="button" aria-expanded={open} aria-label={`Comments, ${waiting} open`} onClick={() => (setDraft(null), setOpen(!open))}>
-              <span>Comments</span> <i>{waiting || "✓"}</i>
+            <button type="button" aria-expanded={open} title="Comments on this page" aria-label={`Comments, ${waiting} open`} onClick={() => (setDraft(null), setOpen(!open))}>
+              <i>{waiting || "✓"}</i>
             </button>
           )}
         </div>

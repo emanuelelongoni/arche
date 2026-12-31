@@ -127,7 +127,7 @@ test("an editor can comment on an entry that lies open beside the text", async (
   await signIn(page, "chief");
   await page.goto(READING);
   await expect(comment(page)).toBeVisible();
-  await page.locator('main a[href^="/atom/"]').first().click();
+  await page.locator('main p a[href^="/atom/"]:not([data-leave])').first().click();
   const sheet = page.locator(".sheet");
   await expect(sheet.locator(".sheet__body p").first()).toBeVisible();
   await comment(page).click();

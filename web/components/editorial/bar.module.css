@@ -2,6 +2,8 @@
 .over {
   position: fixed;
   inset: 0 auto auto 0;
+  --left: 18px;
+  --up: max(18px, env(safe-area-inset-bottom));
   z-index: 1001;
   display: block;
   width: 0;
@@ -24,24 +26,24 @@
   position: fixed;
   display: flex;
   align-items: center;
-  border-radius: 999px;
+  border-radius: 27px;
   background: #1b3a2b;
   color: #fafcf7;
   box-shadow: 0 18px 44px -16px rgb(21 36 27 / 54%), 0 0 0 1px rgb(250 252 247 / 8%);
 }
 .bar {
-  left: 18px;
-  bottom: max(18px, env(safe-area-inset-bottom));
+  left: var(--left);
+  bottom: var(--up);
+  flex-direction: column;
   padding: 4px;
 }
 .bar button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   min-width: 44px;
   height: 44px;
-  padding: 0 14px;
+  padding: 0;
   border: 0;
   border-radius: 999px;
   background: none;
@@ -82,10 +84,10 @@
 }
 .panel {
   position: fixed;
-  left: 18px;
-  bottom: calc(max(18px, env(safe-area-inset-bottom)) + 64px);
+  left: var(--left);
+  bottom: calc(var(--up) + 108px);
   width: min(390px, calc(100vw - 36px));
-  max-height: min(72vh, 720px);
+  max-height: min(calc(100dvh - var(--up) - 130px), 640px);
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
@@ -144,6 +146,10 @@
   font-size: 15px;
   text-align: left;
   overflow-wrap: anywhere;
+}
+/* A quotation runs on in its line. */
+.spot :is(p, div) {
+  display: inline;
 }
 button.spot {
   cursor: pointer;
@@ -270,27 +276,20 @@ button.spot {
 .pins button[hidden] {
   display: none;
 }
+/* The way between texts has the middle of the bottom edge. The pencil case takes all of it on a narrow window, and the
+   levels of the crown do. */
 @media (max-width: 760px) {
-  .bar {
-    left: 10px;
-  }
-  .bar span {
-    display: none;
-  }
-  .bar button {
-    padding: 0 10px;
+  .over {
+    --left: 10px;
   }
   .panel {
-    left: 10px;
     width: calc(100vw - 20px);
   }
-  /* The pencil case takes the bottom edge while it is open, and the way between texts its middle. */
-  .bar {
-    flex-direction: column;
-    border-radius: 27px;
+  :global(body:has(.crown)) .over {
+    --up: 68px;
   }
-  :global(body:has(.case:not(.case--shut))) .bar {
-    bottom: 128px;
+  :global(body:has(.case:not(.case--shut))) .over {
+    --up: 140px;
   }
 }
 @media print {

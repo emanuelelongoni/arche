@@ -35,7 +35,7 @@ $$\begin{aligned} E &= 1, 0, 1, 1, 2, 3, 5, 8, 13, 21, \dots \\ F &= 0, 1, 1, 2,
 Let $x$ and $y$ be any numbers. The list $xE + yF$ is good, and it starts with $x, y$. But the first two terms of a good list decide all the others. So $xE + yF$ is *the* good list that starts with $x, y$, and [every good list is of this form][^stack].
 
 [^stack]: ![stack]
-  The good list that starts with $1, 2$. Dark: its part $1E$. Light: its part $2F$.
+  The good list that starts with $1, 2$. Each bar is its part $1E$, with its part $2F$ on top.
 
 Now the trick. The first ten terms of $E$ add up to $55$, and its seventh term is $5$. Those of $F$ add up to $88$, and its seventh term is $8$. So it works for $E$ and for $F$. For $xE + yF$ the sum of ten terms is $55x + 88y$, and the seventh term is $5x + 8y$. Since $55x + 88y = 11(5x + 8y)$, it works for all.
 
@@ -87,7 +87,10 @@ Must one check eight rules for each new example? Rarely. Look at $r(f + g) = rf 
 Let $X$ be any set and $V$ a vector space over $K$. Add and scale functions $X \to V$ place by place: $(f + g)(x) = f(x) + g(x)$ and $(rf)(x) = r\,f(x)$. Then the functions $X \to V$ form a vector space over $K$. Its zero is the function with the value $0$ everywhere.
 :::
 
-With this one sentence we have most of the examples. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
+With this one sentence we have [most of the examples][^places]. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
+
+[^places]: ![places]
+  A column, an endless list and a temperature. Each is a function: over every place stands one value.
 
 :::pause
 What if $X$ is empty?
@@ -163,7 +166,14 @@ Whatever the field is, it contains $1 + 1$, and we call this $2$. Then $v + v = 
 For every commutative group there are a field and a scaling that make it a vector space.
 :::
 
-So the addition alone can rule out scalars, and sometimes it rules out all of them.
+What is wrong with this clock? Let $r$ be a scalar of a vector space. If $r = 0$, it sends every vector to $0$. If $r \neq 0$, one can divide: each $w$ is $rv$ for $v = r^{-1}w$, and for no other $v$. So a scalar either sends everything to $0$, or it [hits every vector exactly once][^once].
+
+[^once]: ![once]
+  Doubling, read from left to right. With four hours two arrows end at $0$, and none at $1$. With three hours exactly one arrow ends at each.
+
+We do not know how the scalars of an unknown field would act. But twice $v$ is always $v + v$, and three times $v$ is always $v + v + v$. So we know enough to test a group: doubling must send everything to $0$, or hit every element exactly once, and the same holds for taking three times, four times, and so on. On the clock with four hours doubling does neither. It does not send $1$ to $0$, and it never hits the hour $1$.
+
+One such failure shows that no field scales the group. To show that a group *can* be scaled, name a field and say how it scales.
 
 ::drills groups
 

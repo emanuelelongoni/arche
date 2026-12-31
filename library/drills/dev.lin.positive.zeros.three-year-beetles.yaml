@@ -72,7 +72,7 @@ piles:
 - name: one-direction
   title: One kept direction
   show: 2
-  note: '*Allow a rest, and everything becomes positive.*'
+  note: '*Allow a rest in each of $n - 1$ steps: for an irreducible $A$ all entries of $(I + A)^{n-1}$ are positive.*'
   items:
   - id: dev.lin.positive.zeros.three-year-beetles/one-direction-leslie
     marks:
@@ -185,11 +185,11 @@ piles:
     - ''
     - This gives one kept direction. For forgetting one needs in addition that the period is $1$.
     - All of them have an even length.
-    - On the long average the knight visits them less often, but this does not keep the start alive.
+    - In the distribution that a jump leaves as it is, these squares have smaller chances. This does not keep the start alive.
     answer: 0
     explanation: After an even number of jumps the knight is on the colour of its first square. So all round trips have even lengths. A jump and
       the same jump back make a round trip of the length $2$, so the period is $2$. The board is a clock with two hours, white and black. The eigenvalue $-1$
-      belongs to it. Its eigenvector has at each square the number of jumps from there, with a plus on one colour and a minus on the other. If the knight also
+      belongs to it. For let $d_i$ be the number of jumps from the square $i$. The numbers $d_i$ are kept by a jump, because each neighbour $j$ of $i$ sends $\frac{d_j}{d_j} = 1$ to $i$, and there are $d_i$ neighbours. With a plus on one colour and a minus on the other, each neighbour sends the opposite sign, and $d_i$ becomes $-d_i$. If the knight also
       rests in each step with a fixed chance between $0$ and $1$, the start is forgotten.
     lean: *id001
   - id: dev.lin.positive.zeros.three-year-beetles/clock-wait
@@ -202,8 +202,8 @@ piles:
       world: a matrix with five rows
       load: 2
     form: numbers
-    question: For matrices with five rows and columns and without negative entries, what is the least $k$ such that one look at the zeros of $A^k$ always decides
-      whether $A$ is primitive? If for some $A$ that power has a zero, how many of the powers $A, A^2, A^3, \ldots$ have only positive entries?
+    question: What is the least whole number $k \ge 1$ with the following property? Every matrix $A$ with five rows and columns and without negative entries is primitive
+      exactly if $A^k$ has no zero. And if this power $A^k$ of some $A$ has a zero, how many of the powers $A, A^2, A^3, \ldots$ have only positive entries?
     rows:
     - power
     - powers without zeros
@@ -211,6 +211,6 @@ piles:
     - 17
     - 0
     explanation: 'By the theorem of Wielandt all powers from $(5 - 1)^2 + 1 = 17$ on are positive if the matrix is primitive. So if $A^{17}$ has a zero,
-      the matrix is not primitive, and no power is positive. A smaller $k$ is not enough: the ring with one short cut is primitive, but its powers up to the
-      sixteenth have a zero. One need not calculate seventeen products: $A^2, A^4, A^8, A^{16}, A^{17}$ are five.'
+      the matrix is not primitive, and no power is positive. A smaller $k$ is not enough: the ring with one short cut is primitive, but its sixteenth
+      power has a zero, and so have all before it. One need not calculate seventeen products: $A^2, A^4, A^8, A^{16}, A^{17}$ are five.'
     lean: *id001

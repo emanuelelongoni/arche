@@ -77,7 +77,7 @@ An inversion whose centre lies on neither circle turns $g$ into $-g$ if its cent
 ::live geo-circles/own-number
 
 :::pause
-Take a coin in a ring and let the centre of the inversion walk into the coin. What happens to the figure when it crosses the edge of the coin, and to the number?
+Take a coin that lies in a ring and does not touch it. Let the centre of the inversion walk from the gap into the coin. What happens to the figure when it crosses the edge of the coin, and to the number?
 +++
 In the gap the centre is inside the ring and outside the coin. The two image circles lie beside each other, and their number is $-g$. On the edge of the coin the image of the coin is a line, and the formula has no meaning. Inside the coin the centre is inside both circles. The image of the coin is now a circle that surrounds the image of the ring, and the number jumps from $-g$ to $g$. (If one comes from outside of the ring, there is a first jump from $g$ to $-g$ at its edge.) *The sign says on which side of a circle the other one lies, and an inversion can change this. The size says how they lie to each other.*
 :::
@@ -138,7 +138,7 @@ This factor is $1$ or $-1$. It is $-1$ exactly if $p$ and $p'$ have different si
 The number $\frac{s^2 + s'^2 - \delta^2}{2ss'}$ is $\frac53$ for both. For two circles with one centre it is made of the quotient of the radii, for two that cross it is the cosine of an angle, and an inversion changes at most its sign. This was your guess:
 :::
 
-For a triangle between two circles there is also [one equation between $R$, $r$ and $\delta$](/read/dev.geo.triangle.arcs.ring-and-coin), $\delta^2 = R^2 - 2Rr$. But it is not an equation for $g$. An inversion would bend the sides of the triangle.
+For a triangle between two circles there is also [one equation between $R$, $r$ and $\delta$](/read/dev.geo.triangle.arcs.ring-and-coin), $\delta^2 = R^2 - 2Rr$. It says $g = 1 + \frac r{2R}$, so $g$ alone does not decide it. For example $R, r, \delta = 2, 1, 0$ and $16, 5, 9$ both have $g = \frac54$. The first pair satisfies the equation, and an equilateral triangle fits. The second does not, since $9^2 = 81$ and $16^2 - 2 \cdot 16 \cdot 5 = 96$. An inversion keeps $g$ up to its sign, but it bends the sides of a triangle.
 
 If one of the circles is a line, it has no radius and no centre, and $g$ says nothing. Still an inversion may turn it into a circle, and then there is a number. [One needs a formula that does not know the difference](/read/dev.geo.circles.vectors.circle-and-line).
 

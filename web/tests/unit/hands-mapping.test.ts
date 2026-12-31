@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { FAMILIES, lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
+import { FAMILIES, lateLoop, warmth, WIDTHS, apart, back, cord, covers, fading, FILMS, form, granted, grants, margin, note, off, polygon, ridge, runsOut, SAME, SECOND, shorter, strip } from "../../components/study/hands/top-mapping/maps.ts";
 
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, `${a} and ${b}`);
 
@@ -55,6 +55,39 @@ test("the times that grant a wish are found for the settings of the tool", () =>
   }
 });
 
+test("the wave is judged rightly far from 0 too", () => {
+  const wish = (a: number, b: number, c: number, d: number) => ({ a, b, c, d, line: false });
+  assert.ok(!grants(1, -1, wish(-8.5, -7.5, -1, 0.9)));
+  const w = wish(24, 24, -2, 0.9);
+  const { runs } = granted(1, w);
+  assert.ok(!runs.some(([p, q]) => p < 0.9 && 0.9 < q));
+  for (const b of [w, wish(-8.5, -7.5, -1.5, 0.9), wish(-31, -30.2, -0.7, 1.2), wish(100, 101, -0.5, 1.5)]) {
+    const { runs } = granted(1, b);
+    for (let j = -500; j < 500; j++) {
+      const t = j / 500 + 0.000123;
+      if (runs.some(([p, q]) => Math.abs(p - t) < 1e-6 || Math.abs(q - t) < 1e-6)) continue;
+      // Against a fine list of places.
+      const seen = Array.from({ length: 401 }, (_, k) => Math.sin(b.a + ((b.b - b.a) * k) / 400 + 3 * t));
+      if (seen.some((v) => Math.abs(v - b.c) < 1e-5 || Math.abs(v - b.d) < 1e-5)) continue;
+      const good = seen.every((v) => b.c < v && v < b.d);
+      assert.equal(grants(1, t, b), good, JSON.stringify([t, b]));
+      assert.equal(runs.some(([p, q]) => p < t && t < q), good, JSON.stringify([t, b]));
+    }
+  }
+});
+
+test("at the settings of the tool a value at an end is equal to a height or clearly different from it", () => {
+  FILMS.forEach(({ at }, i) => {
+    for (let j = -200; j <= 200; j++)
+      for (let p = -40; p <= 40; p++) {
+        const v = at(j / 200)(p / 10);
+        const c = Math.round(10 * v) / 10;
+        const d = Math.abs(v - c);
+        assert.ok(Math.abs(c) > 3 || d < 1e-15 || d > 1e-7, `${i} ${j} ${p} ${d}`);
+      }
+  });
+});
+
 test("a height that is met exactly does not grant the wish", () => {
   const wish = (a: number, b: number, c: number, d: number) => ({ a, b, c, d, line: false });
   assert.ok(!grants(0, 0.7, wish(1, 3, -1, 2.1)));
@@ -94,6 +127,14 @@ test("the greatest radius is found for the settings of the tool", () => {
   near(margin(0, 1, 0, 0.5), 0.5);
   near(margin(2, 9, 0, 0.1), Math.asin(0.1) / (256 * Math.PI));
   assert.equal(margin(1, 1, 0.5, 0.9), Infinity);
+  // An error that is reached at an end, and one that is larger by 2⁻⁴² and is not reached.
+  const more = 2 ** -42;
+  near(margin(0, 1, 0.5, 0.5), 0.5);
+  assert.equal(margin(0, 1, 0.5, 0.5 + more), Infinity);
+  for (const [i, change, at] of [[1, Math.sin(1), 1], [2, 1, 0.5], [3, Math.SQRT2 - 1, 1]]) {
+    near(margin(i, 1, 0, change), at);
+    assert.equal(margin(i, 1, 0, change + more), Infinity);
+  }
   // Against a search on a grid: closer places serve, and some place at the radius does not.
   for (let i = 0; i < 4; i++)
     for (const n of [1, 3, 9])
@@ -110,6 +151,23 @@ test("the greatest radius is found for the settings of the tool", () => {
             assert.ok(reached, `${i} ${n} ${p} ${e} ${r}`);
           }
         }
+});
+
+test("equal heights and different heights are told apart at every setting of the tool", () => {
+  FAMILIES.forEach(({ f, most }, i) => {
+    for (let k = 1; k <= most; k++) {
+      const top = i === 1 ? 1 / k : 1;
+      const ends = [f(k, 0), f(k, 1), ...(i === 1 || i === 2 ? [top, -top] : [])];
+      for (let q = 0; q <= 100; q++)
+        for (let e = -9; e <= 9; e++) {
+          if (!e) continue;
+          for (const c of ends) {
+            const d = Math.abs(f(k, q / 100) + e / 10 - c);
+            assert.ok(d < SAME / 100 || d > 1e-7, `${i} ${k} ${q} ${e} ${d}`);
+          }
+        }
+    }
+  });
 });
 
 test("the polygons come to the bucket that runs out", () => {

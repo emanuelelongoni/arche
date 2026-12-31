@@ -1,0 +1,155 @@
+owner: dev.grp.nilpotent.test.two-elements
+piles:
+- name: smallest
+  title: Which are smallest?
+  show: 2
+  place: before "Now let the machine run"
+  note: '*Look for a smaller subgroup* that is not nilpotent.'
+  items:
+  - id: dev.grp.nilpotent.test.two-elements/which-minimal
+    marks:
+      purpose: recognise-minimal-non-nilpotent-groups
+      capability: recognise
+      about:
+      - grp.nilpotent.schmidt-minimal-non-nilpotent
+      needs: []
+      world: small groups
+      load: 2
+      belief: Every small group that is not nilpotent is minimal.
+    form: choice
+    many: true
+    question: Which groups are not nilpotent, while all their other subgroups are?
+    options:
+    - the group of the $10$ symmetries of a regular pentagon
+    - the group of the $12$ symmetries of a regular hexagon
+    - $A_4$
+    - $S_4$
+    - the group of the $18$ symmetries of a regular polygon with $9$ corners
+    notes:
+    - ''
+    - Every second corner makes a triangle, so $S_3$ is a subgroup.
+    - ''
+    - It contains $S_3$, and also $A_4$.
+    - Every third corner makes a triangle, so $S_3$ is a subgroup.
+    answer:
+    - 0
+    - 2
+    explanation: In a finite nilpotent group elements commute if their orders have no common prime. In the pentagon group a reflection does not commute with
+      a turn of order $5$, and in $A_4$ the cycle $(1\,2\,3)$ does not commute with $(1\,2)(3\,4)$. So neither group is nilpotent. In the pentagon group the
+      other subgroups have at most five elements and are cyclic. In $A_4$ they are commutative too. The remaining three
+      contain $S_3$. In Schmidt's shape for the polygon with $9$ corners everything seems right, with $Q$ cyclic of order $9$. But a reflection moves already
+      the turns of order $3$. So look for smaller subgroups, and not only at the shape.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.test.two-elements/shape
+    marks:
+      purpose: use-the-shape
+      capability: apply
+      about:
+      - grp.nilpotent.schmidt-minimal-non-nilpotent
+      needs: []
+      world: orders
+      load: 2
+      belief: A minimal non-nilpotent group can have three primes.
+    form: choice
+    question: A finite group with $60$ elements is not nilpotent. What follows from Schmidt's theorem?
+    options:
+    - It has a smaller subgroup that is not nilpotent.
+    - It has a normal Sylow subgroup with more than one element.
+    - It is solvable.
+    - All its smaller subgroups are nilpotent.
+    notes:
+    - ''
+    - $A_5$ has $60$ elements, and its only normal subgroups are $\{e\}$ and $A_5$.
+    - $A_5$ is not solvable.
+    - Then its number of elements would have only two primes.
+    answer: 0
+    explanation: $60 = 2^2 \cdot 3 \cdot 5$ has three primes. If all smaller subgroups were nilpotent, there would be only two. The second and the third option are true for some groups with $60$ elements that
+      are not nilpotent, for example for $S_3 \times C_{10}$. It is solvable, and its Sylow subgroup for $5$ is normal. But they are false for $A_5$.
+    lean:
+      status: open
+- name: run
+  title: Let it run
+  show: 2
+  place: before "Without an end"
+  note: '*Where does the first commutator lie?* Often it is in a commutative subgroup.'
+  items:
+  - id: dev.grp.nilpotent.test.two-elements/rounds
+    marks:
+      purpose: count-the-rounds
+      capability: apply
+      about:
+      - grp.quiet.one-element-test
+      needs: []
+      world: symmetries of polygons
+      load: 2
+      belief: The number of rounds is the order of y.
+    form: numbers
+    question: Let $x$ be a reflection of a regular polygon and $y$ the turn by one corner. After how many rounds is the machine at $e$ for the first time?
+      Write $0$ if it never stops.
+    rows:
+    - $4$ corners
+    - $8$ corners
+    - $16$ corners
+    - $6$ corners
+    answer:
+    - 2
+    - 3
+    - 4
+    - 0
+    explanation: For a turn $y$ one has $[y, x] = y^2$. So in each round the angle is doubled. After $k$ rounds one has the turn by $2^k$ corners. This
+      is a full turn only if the number of corners divides $2^k$. For $6$ corners one gets $1, 2, 4, 2, 4, \dots$ The order of $y$ is $4$, $8$, $16$ and
+      $6$, so it is not the number of rounds.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.test.two-elements/which-line
+    marks:
+      purpose: minimal-counterexample
+      capability: explain
+      about:
+      - grp.nilpotent.false-proper-subgroups-nilpotent
+      needs: []
+      world: finite groups
+      load: 3
+      belief: A smallest counterexample is always a contradiction.
+    form: fault
+    question: Somebody proves that every finite group is nilpotent. Which is the first line that does not follow?
+    lines:
+    - Suppose not, and let $G$ be a finite group that is not nilpotent with as few elements as possible.
+    - Then all subgroups of $G$ except $G$ are nilpotent.
+    - So any two elements of $G$ lie in a nilpotent subgroup.
+    - So every two elements generate a nilpotent subgroup, and $G$ is nilpotent. This is a contradiction.
+    answer: 2
+    explanation: Two elements may generate all of $G$, and then they lie in no smaller subgroup. This happens in $S_3$ with a reflection and a turn. A smallest
+      counterexample gives information about the smaller subgroups. About $G$ itself one has to find out something more.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.test.two-elements/powers
+    marks:
+      purpose: conjugate-again-and-again
+      capability: apply
+      about:
+      - grp.quiet.one-element-test
+      needs: []
+      world: any group
+      load: 2
+      belief: Conjugating k times multiplies the displacement by itself only once.
+    form: choice
+    question: Let $xvx^{-1} = cv$, where $c$ commutes with $x$, and let $x$ have order $6$. What follows for $c$?
+    options:
+    - $c^6 = e$
+    - $c = e$
+    - $c$ has order $6$.
+    - $c$ commutes with $v$.
+    notes:
+    - ''
+    - Take the group of the square times $C_3$, and let $x$ be a reflection together with a generator of $C_3$. It has order $6$, and it moves a quarter
+      turn $v$ by the half turn $c \ne e$.
+    - The order divides $6$. It can be $1$.
+    - Take $S_3 \times C_2$, and let $t$ generate $C_2$. For $x = ((1\,2\,3), t)$ and $v = ((1\,2), e)$ one gets $c = ((1\,3\,2), e)$. It commutes with $x$,
+      which has order $6$, but not with $v$.
+    answer: 0
+    explanation: $x^kvx^{-k} = c^kv$, since $x$ does not move $c$. For $k = 6$ the left side is $v$. In the reading the order of $c$ had no common prime
+      with the order of $x$, and this gave $c = e$. Without that, one only learns that the order of $c$ divides that of $x$.
+    lean:
+      status: open

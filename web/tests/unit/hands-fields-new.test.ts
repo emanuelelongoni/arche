@@ -2,18 +2,18 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GROUP, POLYNOMIALS, colours, move, pieces } from "../../components/study/hands/fld-adjoin/colours.ts";
 import { lineOf, missed, on } from "../../components/study/hands/fld-adjoin/cover-lines.ts";
-import { factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
+import { cubic as realCubic, factors, roots } from "../../components/study/hands/fld-adjoin/quartic-roots.ts";
 import { EXAMPLES, islands } from "../../components/study/hands/fld-adjoin/numberings.ts";
 import { TARGETS, cubic, digits, family, mirror, pair, realRoots, sum, wholeRoots } from "../../components/study/hands/fld-draw/draw.ts";
 import { ELEMENTS, POLYNOMIALS as SEVERAL, afterPowers, derivative, different, images, packed, parts, repeated } from "../../components/study/hands/fld-layers/layers.ts";
-import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, carried, fieldOf, images as moved, j, move as shift, no, order, plus, q, same, six, sum as cornerSum, times as product, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
+import { FIELDS as TEN, LINES, SUBSTITUTIONS, SYMMETRIES, after, apply, beside, bunches, carried, crowds, fieldOf, images as moved, j, move as shift, no, orbit as imagesOf, order, plus, point, q, same, six, spots, sum as cornerSum, times as product, touching, undo, value, type Num } from "../../components/study/hands/fld-between/between.ts";
 import { DIRECTIONS, own, total, type Mono } from "../../components/study/hands/fld-layers/lines.ts";
 import { FIELDS, gap, gcd, mul as times, orbits, polynomial, power, powers, size, solutions } from "../../components/study/hands/fld-finite/gf.ts";
 import { bits, factorsOf, polynomialOf, run } from "../../components/study/hands/fld-finite/rules.ts";
 import { common, left, sizes } from "../../components/study/hands/fld-finite/sizes.ts";
 import { coordinates, exponentDigits, fromCoordinates, fromExponentDigits, normalExponent } from "../../components/study/hands/fld-finite/words.ts";
 import { ELEMENTARY, EQUATIONS as ASKED, EXPRESSIONS, GROUPS, PERMUTATIONS, ask, even, heads, orbit, others, pattern, reduction, shadow } from "../../components/study/hands/fld-ask/ask.ts";
-import { type Own, discriminant, factors as ownFactors, roots as ownRoots, sums, symmetries, which } from "../../components/study/hands/fld-ask/quartic.ts";
+import { type Own, decimals, discriminant, equal, away, half, numbers, factors as ownFactors, roots as ownRoots, sums, symmetries, together, which } from "../../components/study/hands/fld-ask/quartic.ts";
 
 type C = [number, number];
 const mul = ([a, b]: C, [c, d]: C): C => [a * c - b * d, a * d + b * c];
@@ -252,8 +252,9 @@ test("ten fields: symmetries form a group, fields match subgroups, and copies ma
   assert.equal(fieldOf([0, 1, 2, 3]), 7);
 });
 
-test("corners: two images exactly for the squares, and the sums are the two roots", () => {
-  assert.equal(moved(7, [1, 2, 4]).length, 2);
+test("corners: modulo 7 two images exactly for the squares and for the other three exponents, and the sums are the two roots", () => {
+  const two = Array.from({ length: 63 }, (_, m) => [1, 2, 3, 4, 5, 6].filter((k) => ((m + 1) >> (k - 1)) & 1)).filter((s) => moved(7, s).length === 2);
+  assert.deepEqual(two, [[1, 2, 4], [3, 5, 6]]);
   assert.equal(moved(7, [1, 2, 3]).length, 6);
   const [x, y] = cornerSum(7, [1, 2, 4]);
   assert.ok(Math.abs(x + 0.5) < 1e-9 && Math.abs(y - Math.sqrt(7) / 2) < 1e-9);
@@ -297,6 +298,16 @@ test("cubics: with a square discriminant the formula gives the other two roots",
     for (const x of roots) assert.ok(Math.abs(x ** 3 + p * x + r) < 1e-6);
     assert.ok(Math.abs(roots[0] + roots[1] + roots[2]) < 1e-6 && Math.abs(roots[1] - roots[2]) > 0.1);
   }
+  // The arrows of the tool: the first formula leads from the smallest root to the largest, then to the middle one.
+  let seen = 0;
+  for (let p = -13; p <= 6; p++) for (let q = -13; q <= 13; q++) {
+    const { square, b } = others(p, q);
+    if (!square || wholeRoots([q, p, 0, 1]).length) continue;
+    const x = realCubic(0, p, q).sort((u, v) => u - v);
+    [[0, 2], [2, 1], [1, 0]].forEach(([i, k]) => assert.ok(Math.abs(b[0].reduce((v, [n, d]) => v * x[i] + n / d, 0) - x[k]) < 1e-5));
+    seen++;
+  }
+  assert.equal(seen, 10);
 });
 
 test("four roots: groups, their shadows on the pairings, and the values of expressions", () => {
@@ -342,4 +353,75 @@ test("an equation of the reader's own: its group, its powers and its table", () 
   assert.equal(discriminant({ p: 0, q: 8, r: 12 }), 576 ** 2);
   const P = sums({ p: 2, q: -3, r: 5 }, 13);
   for (const p of [2, 3, 5, 7, 11, 13]) assert.equal(Math.abs(P[p] % p), 0);
+});
+
+test("an equation of one's own: roots that are equal or touch in the picture keep their numbers", () => {
+  assert.deepEqual(equal({ p: 0, q: 0, r: 0 }, ownRoots({ p: 0, q: 0, r: 0 })), ["The roots 1, 2, 3 and 4 are equal."]);
+  assert.equal(equal({ p: -2, q: 0, r: 1 }, ownRoots({ p: -2, q: 0, r: 1 })).length, 2);
+  assert.deepEqual(equal({ p: 0, q: -1, r: -1 }, ownRoots({ p: 0, q: -1, r: -1 })), []);
+  for (let p = -12; p <= 12; p++) for (let q = -12; q <= 12; q++) for (let r = -12; r <= 12; r++) {
+    const at = ownRoots({ p, q, r }), far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
+    const points = at.map(([x, y]) => [170 + (62 * x) / far, 80 - (62 * y) / far]), all = numbers(points, 80, 170);
+    for (const l of all) {
+      // A label stands inside the picture, clear of all marks, and nearest to its own.
+      const own = l.text.split(", ").map((n) => points[+n - 1]), least = Math.min(...own.map((p) => away(p, l)));
+      assert(l.y >= 12 && l.y <= 158 && l.x - half(l.text) >= 0 && l.x + half(l.text) <= 340 && points.every((o) => away(o, l) >= 7.5), `${p} ${q} ${r}: ${JSON.stringify(l)}`);
+      assert(points.every((o) => own.includes(o) || away(o, l) > least), `${p} ${q} ${r}: ${JSON.stringify(l)} at another mark`);
+    }
+    assert.deepEqual(all.flatMap((a) => a.text.split(", ")).sort(), ["1", "2", "3", "4"]);
+    assert.equal(equal({ p, q, r }, at).length > 0, discriminant({ p, q, r }) === 0);
+    if (discriminant({ p, q, r })) assert.equal(new Set(at.map(decimals)).size, 4, `${p} ${q} ${r}`);
+    assert.equal(together(all, at).length, all.filter((a) => a.text.length > 1).reduce((n, a) => n + a.text.split(", ").length, 0));
+    all.forEach((a, i) => all.slice(i + 1).forEach((b) => assert(Math.abs(a.y - b.y) >= 17 || Math.abs(a.x - b.x) >= half(a.text) + half(b.text), `${p} ${q} ${r}: ${JSON.stringify([a, b])}`)));
+  }
+});
+
+test("the images of a number: as many as its degree, and marks that overlap are counted together", () => {
+  const terms = [[1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [0, 1]];
+  for (let m = 0; m < 128; m++) {
+    const z: Num = [[0, 0], [0, 0], [0, 0], [0, 0]];
+    terms.forEach(([a, b], k) => { if ((m >> k) & 1) z[a][b] = 1; });
+    const all = imagesOf(z), fix = SYMMETRIES.filter((s) => same(shift(s, z), z)).length;
+    assert.equal(all.length * fix, 8);
+    const places = all.map(point), groups = bunches(places, 0.3);
+    assert.equal(groups.flat().length, all.length);
+    groups.forEach((g, i) => groups.slice(i + 1).forEach((h) => g.forEach((a) => h.forEach((b) => assert(Math.hypot(a[0] - b[0], a[1] - b[1]) >= 0.3)))));
+  }
+});
+
+test("the numbers at marks that overlap: each stands free, and its line meets only its own marks", () => {
+  const gap = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  // The marks that one reaches from the mark k by steps between marks that touch or overlap.
+  const groupOf = (places: number[][], k: number) => {
+    const seen = new Set([k]);
+    for (const a of seen) places.forEach((q, b) => { if (gap(places[a], q) <= (a && b ? 11.8 : 12.9) + 1e-9) seen.add(b); });
+    return seen;
+  };
+  const look = (points: number[][], c: number, least: number, reach: number, name: string) => {
+    const places = spots(points, c, least, reach), far = Math.max(least, ...points.map((p) => Math.hypot(p[0], p[1])));
+    // The marks stand where the components draw them, and this is the right place up to the rounding.
+    points.forEach(([x, y], k) => assert(gap(places[k], [c + (reach * x) / far, c - (reach * y) / far]) < 0.008));
+    const labels = crowds(places, c);
+    const overlap = places.some((a, i) => places.some((b, k) => i < k && gap(a, b) < (i ? 5.9 : 7) + 5.9 + 1e-9));
+    assert.equal(labels.length > 0, overlap, `${name}: overlap without a number`);
+    labels.forEach((l, i) => {
+      const at = [l.x, l.y], own = touching(places).find((b) => b.includes(l.to))!, others = places.filter((p) => !own.includes(p));
+      assert.equal(own.length, l.n);
+      assert.equal(groupOf(places, places.indexOf(l.to)).size, l.n, `${name}: another number of marks in the group`);
+      assert(own.every((p) => gap(p, at) >= 14.9), `${name}: on its own marks`);
+      assert(others.every((p) => gap(p, at) >= 14.9 && beside(p, at, l.to) >= 7.9), `${name}: at another mark`);
+      assert(Math.max(Math.abs(l.x - c), Math.abs(l.y - c)) <= c - 8.9, `${name}: outside`);
+      labels.slice(i + 1).forEach((m) => assert(gap([m.x, m.y], at) >= 15.9, `${name}: two numbers`));
+    });
+  };
+  const terms = [[1, 0], [1, 1], [2, 0], [2, 1], [3, 0], [3, 1], [0, 1]];
+  for (let m = 0; m < 128; m++) {
+    const z: Num = [[0, 0], [0, 0], [0, 0], [0, 0]];
+    terms.forEach(([a, b], k) => { if ((m >> k) & 1) z[a][b] = 1; });
+    look(imagesOf(z).map(point), 100, 1.2, 76, `terms ${m}`);
+  }
+  for (const p of [5, 7, 11, 13]) for (let m = 1; m < 2 ** (p - 1); m++) {
+    const s = Array.from({ length: p - 1 }, (_, k) => k + 1).filter((k) => (m >> (k - 1)) & 1);
+    look(moved(p, s).map((t) => cornerSum(p, t)), 110, 1.4, 84, `${p} corners ${s}`);
+  }
 });

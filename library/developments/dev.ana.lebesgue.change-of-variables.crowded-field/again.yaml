@@ -1,0 +1,30 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Carry a measure along a map'
+  ask: 'A map carries a mass from one space to another. When does a derivative come in, and when not?'
+  say: 'Not as long as one only carries: a measurable set gets the mass of all points that land in it. A derivative
+    comes in when one compares the image with a measure that is already there. A stretch by $2$ on the line doubles
+    lengths, so the image of the length has the density $\frac12$.'
+- part: 'One small cube'
+  ask: 'Let $\varphi$ be a bijective map between two open sets of $\mathbb R^n$, with continuous partial derivatives
+    in both directions. Why is the volume of the image of a closed cube $Q$ at most $\int_Q|\det D\varphi(x)|\,dx$?
+    And why does one stop at an upper bound?'
+  say: 'On each of many small cubes the map is almost linear, and after undoing the linear part the image lies in a
+    cube that is only slightly too large. That it also contains a slightly smaller cube is harder to show. One need
+    not do it: the inverse map satisfies the same kind of upper bound.'
+- part: 'The same inequality, backwards'
+  ask: 'How do two upper bounds give an equation?'
+  say: 'Use the bound for $\varphi$ and then for $\varphi^{-1}$, where both are bijective between open sets and have
+    continuous partial derivatives. The two determinants at points that belong together have the product $1$. So one
+    comes back to the integral one began with, and both inequalities are equations. The absolute value is there
+    because a set has no direction.'
+- part: 'Back to the field'
+  ask: 'The distance is chosen evenly between $0$ and $1$ and the direction evenly and independently. Why is the field
+    crowded in the middle, and how does one repair it?'
+  say: 'The map from $(r, \theta)$ to the field multiplies small areas by $r$, so the density on the unit disc is
+    $\frac1{2\pi r}$. For an even field the distance needs the density $2r$. One gets it by choosing $s$ evenly in
+    $[0, 1]$ and taking the distance $\sqrt s$.'
+- part: 'An area that a map respects'
+  ask: 'How does one find a measure on the upper half plane that $z \mapsto 2z$ and $z \mapsto -\frac1z$ leave as it
+    is?'
+  say: 'Compare how a map changes small areas and how it changes the height $y$. For both maps the area changes by the
+    square of the factor by which the height changes. So $\frac{dx\,dy}{y^2}$ stays as it is.'

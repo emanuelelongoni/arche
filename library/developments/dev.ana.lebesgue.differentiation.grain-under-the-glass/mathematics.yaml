@@ -1,0 +1,64 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '''Close is not close enough'''
+  claim: Let h be 1000 on an interval of length 1/1000000 and 0 elsewhere. Its integral is 1/1000, and at an end of the
+    interval there is a centred interval whose average of h is at least 250.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Grain.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Grain.spike
+    scope: "Integral 1/1000 and average at least 250 at each endpoint, for every choice of endpoint inclusion."
+- id: m2
+  place: '''Disjoint balls cannot hold more than there is'', the pause on the block'
+  claim: Let h be 1 on [-1/2, 1/2] and 0 elsewhere. For x > 1/2 some interval with the middle x has an average of h of at
+    least 1/(2x + 1), so the least upper bound of the averages around x is not an integrable function of x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Block.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Block.certificate
+    scope: "The centred block averages attain the lower bound at radius x+1/2. Their supremum dominates the same tail and is not integrable."
+- id: m3
+  place: '''The theorem in five lines'', the end'
+  claim: For the dust F of length 1/2 in [0,1], which contains 0, the part of (-r, r) that belongs to F is at most 1/2 for
+    every r > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Grain.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Grain.dust
+    scope: "The density ratio at zero is at most one half at every positive radius for any subset of the unit interval, including the specified dust."
+- id: m4
+  place: '''What one can do with it'''
+  claim: There is no Borel set A in [0,1] such that for every interval I in [0,1] the length of the part of A in I is half
+    the length of I.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Grain.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Grain.half
+    scope: "No Borel subset of the unit interval has half the length in every subinterval, by the indicator density limit."
+- id: m5
+  place: '''Three points at equal distances'''
+  claim: Every Borel set of real numbers with positive length contains points x, x + t, x + 2t with t > 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Triple.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Triple.certificate
+    scope: "Every Borel set of positive measure contains a three-term progression with positive step by density and a union bound."
+- id: m6
+  place: Drill 'mixed-everywhere'
+  claim: There is a Borel set A in [0,1] such that for every interval I of positive length in [0,1] both the part of A in
+    I and the part of the complement in I have positive length.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1/Mixed.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass1.Mixed.certificate
+    scope: "A Borel subset of the unit interval and its complement each occupy positive measure in every subinterval of positive length."
+- id: m7
+  place: The tool with the glass over a grain
+  claim: From [0, 1] remove in step n >= 1 the open middle interval of length a^n from each of the 2^(n-1) intervals that are left, with
+    a = 1/4 or a = 1/8, and let A be what remains. Its length is 1/2 for a = 1/4 and 5/6 for a = 1/8. The part of (x - r, x + r)
+    that belongs to A tends to 1/2 as r tends to 0, for x = 0 and also for x = (1 - a)/2, the left end of the largest gap.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass3/Endpoints.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaLebesgueDifferentiationGrainUnderTheGlass3.Endpoints.certificate
+    scope: "Both recursive middle-gap sets with the stated Lebesgue lengths. The open centred interval proportion tends to one half at zero and the left endpoint of the first gap for each ratio, through arbitrary positive radii."

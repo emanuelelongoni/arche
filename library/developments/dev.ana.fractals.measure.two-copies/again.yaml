@@ -1,0 +1,31 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'The calculation proves too much'
+  ask: 'Three times the Cantor set gives two copies. Why does this alone not prove that its dimension is
+    $\frac{\ln2}{\ln3}$?'
+  say: 'It assumes a size that grows by the factor $3^s$ and is neither $0$ nor infinite for this set, for one divides
+    by it. The same trick gives the dimension $1$ to the numbers with finitely many decimal digits, and these form a
+    countable set.'
+- part: 'Another price for small pieces'
+  ask: 'How is the $s$-dimensional Hausdorff measure made, and why does each set have one place at which it falls from
+    infinity to $0$?'
+  say: 'A piece costs its diameter to the power $s$, only pieces with diameters of at most $\delta$ are allowed, and
+    $\delta$ goes to $0$. If the result is finite for $s$, then for $t > s$ each small piece is cheaper by a factor of
+    at most $\delta^{t - s}$, so the result for $t$ is $0$. The place is the dimension.'
+- part: 'One cover is not all covers'
+  ask: 'For an upper bound on the dimension one good cover for each fineness is enough. What speaks about all covers
+    at once?'
+  say: 'A mass. If the set carries a positive finite mass and each closed set $U$ of small diameter carries at most
+    $c\,|U|^s$ of it, then every cover by small pieces costs at least the mass divided by $c$. So the dimension is at
+    least $s$. For the Cantor set throw a fair coin at each step.'
+- part: 'Sets made of smaller copies'
+  ask: 'A closed and bounded set that is not empty consists of copies of itself with ratios $r_1, \dots, r_m < 1$.
+    Which equation gives its dimension, and under which condition?'
+  say: '$r_1^s + \cdots + r_m^s = 1$, for $m \ge 2$. The copies must not get in each others way: there is a bounded
+    open set, not empty, whose images under the maps lie in it and have no common points. If copies lie on top of each
+    other, the equation counts them twice.'
+- part: 'Is it a measure?'
+  ask: 'Hausdorff measure adds up for two sets with a positive distance. Why is this enough to make it a measure on
+    the Borel sets?'
+  say: 'Look at a closed set and cut the space outside it into rings that get narrower. Every second ring has a
+    positive distance from the next one like it, so their sizes add up. For a set of finite size the last rings are
+    together as small as you like. So a closed set cuts every set without loss.'

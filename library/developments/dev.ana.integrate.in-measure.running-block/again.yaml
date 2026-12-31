@@ -1,0 +1,34 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Three ways to become small'
+  ask: 'In which three senses can functions tend to $0$? What does the running block do in each of them?'
+  say: 'At almost every point, in the mean, and in measure. The block tends to $0$ in the mean and in measure, and at
+    no point. The mean always gives measure. On a space of finite size, almost every point gives measure too. No other
+    arrow holds without a further condition.'
+- part: 'Jump from round to round'
+  ask: 'Functions tend to $f$ in measure. How do you find a part of the sequence that tends to $f$ at almost every
+    point?'
+  say: 'Choose the $k$-th step so late that the error is larger than $\frac1{2^k}$ only on a set of size less than
+    $\frac1{2^k}$. These sizes have a finite sum, so almost every point lies in only finitely many of the bad sets.'
+- part: 'Gaps'
+  ask: 'Continuous functions on $[0, 1]$ come closer and closer to each other in the mean. Why may no continuous
+    function be their limit?'
+  say: 'Steeper and steeper ramps tend in the mean to a function that jumps, and no continuous function has the
+    distance $0$ from it. To fill such gaps one takes all measurable functions $f$ for which $\int|f|$ is finite, and
+    counts two as one if they differ only on a set of size $0$.'
+- part: 'No gap is left'
+  ask: 'Why has $L^p$, for $1 \le p < \infty$, no gaps, although the values at a point need not settle?'
+  say: 'Take a part of the sequence that hurries, with distances of at most $\frac1{2^n}$. Then almost every point has
+    a walk of finite length, so its values arrive somewhere. One integrable function lies over all errors, so the
+    limit is one in the norm too. The rest of the sequence is close to this part.'
+- part: 'Have we taken too much?'
+  ask: 'How do we know that $L^p$ on $[0, 1]$, for $1 \le p < \infty$, contains nothing superfluous?'
+  say: 'Each of its elements is a limit of continuous functions in the norm. For the function that is $1$ on a Borel
+    set and $0$ elsewhere, take a closed set inside and an open set around it with little between them, and a
+    continuous function that rises from $0$ to $1$ in between.'
+- part: 'Exactly when'
+  ask: 'On a space of finite size integrable functions $f_n$ tend to $f$ in measure. What else is needed for the mean,
+    and why?'
+  say: 'That the large values carry little, for all functions at once: for each $\varepsilon > 0$ there is a height
+    $M$ such that the part of $|f_n|$ over the points with $|f_n| > M$ has an integral less than $\varepsilon$, for
+    every $n$. Below the height $M$ convergence in measure is enough, for there an error costs at most $2M$ on a small
+    set. The condition is also necessary.'

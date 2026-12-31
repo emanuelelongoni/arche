@@ -1,0 +1,75 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: The opening
+  claim: Every number in [0,2] is a sum of two elements of the Cantor set.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Cantor.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Cantor.sum
+    scope: "All numbers in the closed interval, including both endpoints. Applies CantorSums.by_digits to split the ternary digits of half the target between two zero-two expansions."
+- id: m2
+  place: '''Energy'', the first pause'
+  claim: Let mu be a finite measure on the plane with mu(U) <= c |U|^s for all Borel sets U and 0 < t < s. Then the integral
+    of |x - y|^(-t) for mu in y is bounded by a number that does not depend on x.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Energy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Energy.uniform
+    scope: "Uniform finite bound for all centres in the Euclidean plane under the stated Borel diameter estimate. Uses the dyadic ring estimate in Projections.potential with infinite kernel on the diagonal."
+- id: m3
+  place: '''Energy'', the second pause'
+  claim: If a finite measure mu > 0 lives on a Borel set F in R^d and its energy I_t(mu) is finite for a t > 0, then the
+    dimension of F is at least t.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Energy.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Energy.dimension
+    scope: "All finite Euclidean dimensions and positive exponents. Uses Projections.dim_of_energy and needs only positive mass on the Borel set, allowing mass elsewhere too."
+- id: m4
+  place: '''The average over all directions'''
+  claim: The integral of |cos|^(-t) from 0 to pi is finite exactly for t < 1 (t > 0). For 0 < t < 1 and a finite measure
+    mu on the plane with finite energy I_t, the integral of the energies of the images under p_theta over theta from 0 to
+    pi is this number times I_t(mu).
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Projection.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Projection.certificate
+    scope: "Sharp finiteness threshold for the cosine integral for all positive exponents, and the projected energy identity including finiteness under the stated hypotheses. Uses the existing angle average and compares the shifted singularity with a power integral."
+- id: m5
+  place: '''Sums of dusts'''
+  claim: For closed, bounded, nonempty sets A, B of real numbers and almost every t, dim(A + tB) is the minimum of dim(A
+    x B) and 1.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Sums.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Sums.certificate
+    scope: "For all closed bounded real sets, including empty ones. Applies Projections.marstrand on the Euclidean plane and transfers its exceptional null set to slopes via tangent off the vertical direction. The continuous linear changes of coordinates and scale preserve Hausdorff dimension."
+- id: m6
+  place: '''One list of points'''
+  claim: The set of 0 and all 1/n has the box dimension 1/2 and the Hausdorff dimension 0.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight1/Box.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight1.Box.certificate
+    scope: "For zero and the reciprocals of all positive integers proves Hausdorff dimension zero and convergence of the logarithmic covering ratio to one half, hence both box dimensions. Uses arbitrary diameter bounded covering pieces."
+- id: m7
+  place: The tool with the light that one turns, in the opening
+  claim: Let C be the middle-thirds Cantor set and t > 0. If 1/3 <= t <= 3, then C + tC is the whole interval [0, 1 + t].
+    If 3^-(k+1) <= t < 3^-k for a natural number k, then C + tC is the union of exactly 2^k closed intervals of positive length
+    without common points, and the same holds for 3^k < t <= 3^(k+1). (For C x C this is the orthogonal shadow on a line of
+    slope t, up to the scale.)
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight3/Dust.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight3.Dust.certificate
+    scope: "Proves the full interval throughout the closed middle range, exactly 2^k pairwise disjoint nondegenerate closed intervals for both outer slope ranges, and the explicit rescaling to perpendicular feet on the slope-t line. Uses the Mathlib ternary Cantor set."
+- id: m8
+  place: The tool with the light that one turns, in the opening
+  claim: Let C_n be the set of 2^n closed intervals of length 3^-n that remains of [0, 1] after n steps. For t > 0 with
+    3^-(k+1) <= t < 3^-k the set C_n + t C_n consists of exactly 2^min(n, k) closed intervals without common points, and for
+    1/3 <= t <= 3 it is [0, 1 + t].
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevAnaFractalsProjectionsDustInTheLight3/Stages.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevAnaFractalsProjectionsDustInTheLight3.Stages.certificate
+    scope: "For every finite middle-thirds stage including zero proves the exact count 2^min(n,k) of pairwise disjoint nondegenerate closed intervals and the full interval for slopes from 1/3 to 3 inclusive."

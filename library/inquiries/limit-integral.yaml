@@ -1,0 +1,67 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: own-lemma
+  title: Your own theorem on limits
+  question: |-
+    When may one take a limit under the integral? Find a condition of your own and compare it with those that you know.
+
+    1. Collect the ways in which a block of area $1$ can get lost. Give for each of them a sequence of measurable functions whose limit is $0$ at every point while every integral is $1$.
+    2. Which of these ways does the condition $|f_n| \le g$ with an integrable $g$ exclude, and how? Find a sequence with $\int|f_n| \to 0$ and $f_n \to 0$ at every point for which there is *no* such $g$.
+    3. So the condition asks for too much. State a condition that forbids exactly what gets lost, without a single $g$ for all $n$. Begin with functions on $[0, 1]$.
+    4. Prove that on $[0, 1]$ your condition is enough, for functions that converge at almost every point. Is it needed too?
+    5. What must be added on the whole line? Test it on your examples from the first part.
+  good:
+    - "The examples in the first part are really different, and it is said in what the difference consists."
+    - "In the second part it is proved that no integrable $g$ exists, by calculating what the smallest one would be."
+    - "The condition is stated with quantifiers, and it says which size is fixed first."
+    - "The proof splits the space or the values and gives a bound for each part."
+    - "It is said clearly for which direction there is a proof."
+  note: |-
+    For the second part put blocks side by side in $(0, 1]$, the $n$-th over $\left(\frac1{n + 1}, \frac1n\right]$. The smallest possible $g$ is the sum of all blocks. Choose the heights such that this sum has an infinite integral and each block a small one.
+
+    For the third part look at the area that $|f_n|$ has above the height $M$. What should happen to it when $M$ grows, and for which $n$?
+  why: |-
+    *Which part of the hypothesis works?* A theorem with a comfortable condition is good for use. To understand it, look for the condition that says neither too much nor too little.
+- id: tomography
+  title: A body seen in slices
+  question: |-
+    A machine in a hospital measures how much of a ray is lost on its way through a body. Each ray gives one number, the integral of the density along a line. What can one find out about the density from these numbers?
+
+    1. Let $f$ be a density in the plane, measurable, never negative, and $0$ outside a disc. All vertical rays together give the function $p(x) = \int f(x, y)\,dy$. Which quantities can you calculate from $p$ alone? Find two different densities with the same $p$.
+    2. Now add the horizontal rays. Find two different sets in a square, each made of small squares, that no vertical and no horizontal ray can tell apart.
+    3. Suppose that you know the integrals along the lines of *all* directions. Which integrals $\int f(x, y)\,g(x, y)\,dx\,dy$ can you calculate now? Try $g(x, y) = h(ax + by)$ first.
+    4. Which part did integrating in either order play in this? What must be true about $f$ if its values may have both signs?
+    5. Does it matter for the machine if $f$ is changed on a set of area $0$? And if it is changed on one single line? Say what "to know $f$" can mean here.
+  good:
+    - "It is proved that the total mass and the centre in one direction can be calculated from $p$."
+    - "The two sets in the second part are drawn, and all rays are checked."
+    - "In the third part a large class of functions $g$ is found, with a proof for each step."
+    - "Each change of the order of integration comes with its hypothesis."
+    - "In the last part the difference between one line and almost every line is made clear."
+  note: |-
+    For the second part a square with two rows and two columns is enough.
+
+    For the third part turn the plane such that $ax + by$ becomes a coordinate, up to a factor. Then try $h(t) = t^k$, and the waves $h(t) = \cos t$ and $h(t) = \sin t$.
+  why: |-
+    *Slices give the whole.* The theorem says how to get the volume from slices in one direction. The machine asks the opposite question: how many directions determine what lies inside? This joins measure, geometry and waves.
+- id: complete-spaces
+  title: One recipe for filling gaps
+  question: |-
+    The real numbers fill the gaps between the fractions. The functions with an integrable absolute value fill the gaps between the continuous functions. Is this the same construction?
+
+    1. Write down in words what a gap is in both cases. Which distances do you use?
+    2. Take any set with a distance. Its new points should be sequences whose members come arbitrarily close to each other. When do two sequences describe the same new point? Define the distance of two new points and check that it does not depend on the sequences.
+    3. Show that the new space has no gaps, and that the old points come arbitrarily close to each new one.
+    4. For the continuous functions on $[0, 1]$ with the distance $\int_0^1|f - g|\,dx$ this gives a space whose points are classes of sequences. What did the measure add? Say what one can do with a function that one cannot do with such a class.
+    5. Let $E$ and $F$ be such spaces without gaps, and let $T$ be a map from the old points of $E$ into $F$ that never makes a distance larger. Show that $T$ has exactly one continuous extension to $E$. Use this to define the integral without any measure.
+  good:
+    - "The proof in the second part uses only the properties of a distance."
+    - "In the third part a sequence of new points is treated, that is, a sequence of sequences."
+    - "The fourth part names something definite, for example the size of the set on which a function is larger than $1$."
+    - "In the last part existence and uniqueness are proved separately."
+    - "The comparison at the end says what is gained and what is lost."
+  note: |-
+    For the third part choose from the $n$-th sequence a member after which all others are closer than $\frac1n$.
+
+    The map in the last part is $f \mapsto \int_0^1f\,dx$, from the continuous functions into the numbers.
+  why: |-
+    *Existence by completing.* The same recipe makes numbers, functions and other worlds. A recipe that works everywhere says little about each case. The work begins when one asks what the new points are.

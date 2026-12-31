@@ -17,7 +17,7 @@ The proof with the twin of $\sqrt2$ for sheets of paper is the usual one with a 
 
 ## On trust
 
-In the main line only the full price $120$ of $x^5 - x - 1$, which the linked atom proves. For $x^4 - x - 1$ the linked readings contain the tests by a cubic. The text gives the cubic, its discriminant and the proof that the quartic is irreducible. The theorem of Artin and Schreier is only reported. The complete answer for all ratios of rectangles and the section "Still open" are reports without proof.
+In the main line only the full price $120$ of $x^5 - x - 1$, which the linked atom proves. For $x^4 - x - 1$ the linked readings contain the tests by a cubic. The text gives the cubic, the price of its roots and the proof that the quartic is irreducible. The theorem of Artin and Schreier is only reported. The complete answer for all ratios of rectangles and the section "Still open" are reports without proof.
 
 ## Theorems
 

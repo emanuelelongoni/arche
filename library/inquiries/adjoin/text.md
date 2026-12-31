@@ -35,8 +35,10 @@ Let $\sqrt3 = p + q\sqrt2$. Then $3 = p^2 + 2q^2 + 2pq\sqrt2$. As $\sqrt2$ is no
 
 So the new key does not bring all numbers, but it brings more than one. With $\sqrt2$ one also gets $\sqrt8$ and $\sqrt{50}$. One even gets $\sqrt{3 + 2\sqrt2}$, which looks like a root of a root and is only $1 + \sqrt2$. All these numbers together are described by *two* fractions, $p$ and $q$.
 
-Take another key, $c = \sqrt[3]2$. Now two fractions are not enough. We meet $c$ and $c^2$, and $c^3 = 2$ is nothing new. So the sums and products are the numbers
-$$p + qc + rc^2 .$$
+Now replace the key $\times \sqrt2$ by a key $\times c$ with $c = \sqrt[3]2$, and begin again with the fractions. Now two of them are not enough. We meet $c$ and $c^2$, and $c^3 = 2$ is nothing new. So the sums and products are the numbers
+$$p + qc + rc^2$$
+with three fractions $p$, $q$, $r$. (None of the three can be saved: $x^3 - 2$ has no rational root, so it does not fall apart, and the law below says that a number has only one such form.)
+
 And what if one divides?
 
 :::try turnover
@@ -278,10 +280,10 @@ Somebody has bought $a$ at the price $m$ and now wants $b$ as well. The second r
 If $a$ has the price $m$ over $K$ and $b$ the price $n'$ over $K(a)$, then both together have the price $mn'$: the numbers $a^ib^j$ with $i < m$ and $j < n'$ are a basis of $K(a, b)$ over $K$. The order in which one buys makes no difference to the total.
 :::
 
-The library has this law [for all fields](A:fld.tower.degree).
+The library has this law [for all fields](A:fld.tower.degree). From here on we calculate prices over $\mathbb{Q}$, unless another field is named.
 
 :::try twosteps
-Prove it. Then find the price of $\sqrt2$ and $\sqrt[3]2$ together, without any calculation.
+Prove the law, for any field $K$. Then find the price of $\sqrt2$ and $\sqrt[3]2$ together over $\mathbb{Q}$, without any calculation.
 +++ A hint
 Each number of $K(a, b)$ has coordinates in $K(a)$, and each of these has coordinates in $K$.
 +++ Another hint
@@ -329,9 +331,9 @@ The same is true for the columns, with $d$ cells. Each colour occurs in each row
 
 So help is mutual, but not in the way in which one would say it first. "If $c$ comes from $a$, then $a$ comes from $c$" is false. True is: *if one polynomial falls apart, so does the other, into as many pieces.* For $x^3 - 2$ over $\mathbb{Q}(a)$ there are three factors of degree $1$. So $x^6 + 108$ has three factors over $\mathbb{Q}(c)$, each of degree $2$. Here they are:
 $$(x^2 + 3c^2)(x^2 + 3cx + 3c^2)(x^2 - 3cx + 3c^2) .$$
-Who would have looked for that? [For all fields](A:fld.adjoin.reciprocity) it is proved with one ring that is read in two ways.
+Who would have looked for that? [For all fields](A:fld.adjoin.reciprocity) it is proved with one ring that is read in two ways. There a factor may occur several times, and the matching one then occurs as many times.
 
-The equation $me = nd$ says more. Let $t$ be the greatest common divisor of $m$ and $n$. Then $e$ is a multiple of $\frac nt$. The degrees $e$ of all pieces add up to $n$. So *the common divisor $t$ is written as a sum, with one summand for each piece.* For $6$ and $3$ it is $3 = 1 + 1 + 1$. If $t = 1$, there is only one summand, and nothing falls apart. For $x^2 - 2$ and $x^2 - 3$ we have $2 = 2$, and for $x^2 - 2$ and $x^2 - 8$ we have $2 = 1 + 1$.
+The equation $me = nd$ says more. Let $t$ be the greatest common divisor of $m$ and $n$. Then $e$ is a multiple of $\frac nt$. Over $\mathbb{Q}$ the $n$ roots of $g$ are different, and each belongs to one piece, so the degrees $e$ of all pieces add up to $n$. So *the common divisor $t$ is written as a sum, with one summand for each piece.* For $6$ and $3$ it is $3 = 1 + 1 + 1$. If $t = 1$, there is only one summand, and nothing falls apart. For $x^2 - 2$ and $x^2 - 3$ we have $2 = 2$, and for $x^2 - 2$ and $x^2 - 8$ we have $2 = 1 + 1$.
 
 And because help is mutual, one may ask the easier of two questions.
 
@@ -461,9 +463,9 @@ Begin with the real numbers instead of the rational ones. Then much is free alre
 
 Then there is $x^4 + 1$. Is it time to pay again? And there are infinitely many equations of degree $6$, $8$, $10$. It is a strange fact that not a single one costs anything more. *With one root of $x^2 + 1$ all real equations have all their roots.*
 
-One can see it for small degrees. Every complex number has a square root: for $z = r(\cos\alpha + i\sin\alpha)$ take $\sqrt r\,(\cos\frac\alpha2 + i\sin\frac\alpha2)$. So every quadratic equation is settled, also with complex coefficients. A real polynomial of degree $6$ is harder. We do not even know that it has any roots.
+One can see it for small degrees. Every complex number has a square root: for $z = r(\cos\alpha + i\sin\alpha)$ take $\sqrt r\,(\cos\frac\alpha2 + i\sin\frac\alpha2)$. So every quadratic equation is settled, also with complex coefficients. A real polynomial of degree $6$ is harder. We do not know yet that even one of its roots is a complex number.
 
-But we can make some to order. For roots can be made to order, and so there is a field that contains $\mathbb{C}$ and in which our $f$ is a real number times the product of the factors $x - a_1, \dots, x - a_6$. The $a_i$ are made of letters. They have no place in the plane, not yet. Still one can calculate with them. There are $15$ sums $a_i + a_j$ with $i < j$, if we count one for each pair, and $15$ is *odd*.
+But roots can be made to order, and so there is a field that contains $\mathbb{C}$ and in which our $f$ is a real number times the product of the factors $x - a_1, \dots, x - a_6$. The $a_i$ are made of letters. They have no place in the plane, not yet. Still one can calculate with them. There are $15$ sums $a_i + a_j$ with $i < j$, if we count one for each pair, and $15$ is *odd*.
 
 :::try fifteen
 Take the product of the $15$ factors $x - (a_i + a_j)$, one for each pair $i < j$, even if some of the sums are equal. Show that this polynomial has real coefficients. So what do we know about one of these sums?
@@ -602,7 +604,7 @@ Let $b$ be a complex root of such a polynomial. Its coefficients can be bought o
 If one buys one root of each rational polynomial that is not constant, whichever one gets, then one has all roots of all these polynomials, and also of all polynomials with the new coefficients that are not constant.
 :::
 
-Everybody who goes round will bring home the same thing: all numbers with a price, and no others. It is called the field of algebraic numbers. [Over every field](A:fld.adjoin.one-root-each) the same is true, although one key is not always enough there. *The infinite bill is paid with one coin for each equation.*
+Everybody who goes round will bring home the same thing: all numbers with a price, and no others. It is called the field of algebraic numbers. [Over every field](A:fld.adjoin.one-root-each) the same is true, although one key is not always enough there. (Take the field with two elements, two letters $u$ and $v$, and for $K$ all fractions of polynomials in $u^2$ and $v^2$. The roots of $(x^2 - u^2)(x^2 - v^2)$ are $u$ and $v$. Together they cost $4$, for $1, u, v, uv$ are independent over $K$: after multiplying by a common denominator, the four terms differ in whether the exponents of $u$ and of $v$ are even or odd. But the square of every number in $K(u, v)$ lies in $K$. So one key costs at most $2$.) *The infinite bill is paid with one coin for each equation.*
 
 # What the bill does not say
 @ What does one not learn from the price?
@@ -611,11 +613,11 @@ Everybody who goes round will bring home the same thing: all numbers with a pric
 $$\sqrt{10} + \sqrt{11} \quad\text{and}\quad \sqrt5 + \sqrt{18} .$$
 That they are different one knows at once, without any decimals: $\sqrt{10}$, $\sqrt{11}$, $\sqrt5$ and $3\sqrt2$ are independent. Which one is larger? The decimals are $6.4789\dots$ and $6.4787\dots$. One can also square, since all these numbers are positive. Then the first sum is larger exactly if $\sqrt{110} > 1 + \sqrt{90}$, that is, if $19 > 2\sqrt{90}$, that is, if $361 > 360$. For the first question equations are enough. For the second one must also know which numbers are positive.
 
-*Not whether a number can be drawn.* Begin with rational points. Each step with ruler and compass solves equations of degree $1$ or $2$. So all coordinates that one reaches lie in a field of price $2^k$, and the price of each of them divides $2^k$. But a price $2^k$ is not enough. The largest root of $x^4 - x - 1$ has the price $4$ and cannot be drawn. [A cubic polynomial tells it](R:dev.fld.reach.quartic-test.two-ladders), here $y^3 + 4y - 1$. It has no rational root, for $1$ and $-1$ are none.
+*Not whether a number can be drawn.* Begin with rational points. Each step with ruler and compass solves equations of degree $1$ or $2$. So for each drawing all its coordinates lie together in one field whose price is $2^k$ for some $k$, and the price of each of them divides $2^k$. But a price $2^k$ is not enough. The largest root of $x^4 - x - 1$ has the price $4$ and cannot be drawn. [A cubic polynomial tells it](R:dev.fld.reach.quartic-test.two-ladders), here $y^3 + 4y - 1$. It has no rational root, for $1$ and $-1$ are none.
 
 Why is the price $4$? A rational root of $x^4 - x - 1$ could only be $1$ or $-1$, and these are none. If the polynomial were $(x^2 - sx + u)(x^2 + sx + v)$ with rational numbers, then $u + v = s^2$, $s(v - u) = 1$ and $uv = -1$. For $y = u + v$ this gives $y^2 + 4 = (v - u)^2 = \frac1y$, so $y$ would be a rational root of the cubic.
 
-What counts is the price of all roots together. The cubic is irreducible, and its discriminant $-4 \cdot 4^3 - 27 = -283$ is no square, so all its roots cost $6$. From this one finds that all roots of $x^4 - x - 1$ [cost $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
+What counts is the price of all roots of the irreducible polynomial together. A real number with a price can be drawn [exactly if this price is a power of $2$](A:fld.reach.galois-criterion). The cubic is irreducible, so one root costs $3$. For real $y$ the values of $y^3 + 4y - 1$ grow all the time. So there is only one real root. Buy it, and all numbers are still real, so the two other roots cost $2$ more. So all roots of the cubic cost $6$. From this one finds that all roots of $x^4 - x - 1$ [cost $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
 
 *Not much, if one cannot divide.* Modulo $8$ the equation $x^2 = 1$ has the four roots $1, 3, 5, 7$.
 

@@ -30,6 +30,12 @@ export const digits = ([p, q], n = 8) => {
   const x = floor(q[0] < 0n ? A - r - 1n : A + r, 2n * D), s = `${x < 0n ? -x : x}`.padStart(n + 1, "0");
   return `${x < 0n ? "−" : ""}${s.slice(0, -n)}.${s.slice(-n)}`;
 };
+const FINE = 160n, R2 = isqrt(2n * 10n ** (2n * FINE)), R3 = isqrt(3n * 10n ** (2n * FINE));
+/** The distance of p + q√2 from √3, in units of 10^-160. The parts have at most 9 digits. So the distance differs from each multiple of 10^-8 / 2 by more than 10^-137: this difference and its conjugates
+    multiply to a rational number other than 0 with a denominator below 10^106, and the conjugates are below 10^10. The error here is below 10^-150, so the rounding and the comparison with 10^-8 are right. */
+export const gap = ([p, q]) => { const d = (p[0] * q[1] * 10n ** FINE + q[0] * p[1] * R2) / (p[1] * q[1]) - R3; return d < 0n ? -d : d; };
+/** Such a distance in words, with 8 decimals. */
+export const gapWords = (d) => { const u = 10n ** (FINE - 8n), s = `${(d + u / 2n) / u}`.padStart(9, "0"); return d < u ? "less than 0.00000001" : `${s.slice(0, -8)}.${s.slice(-8)}`; };
 const say = ([a, b]) => { const s = `${a < 0n ? -a : a}`; return b === 1n ? s : `\\frac{${s}}{${b}}`; };
 export const exact = ([p, q]) => {
   if (!q[0]) return `${p[0] < 0n ? "-" : ""}${say(p)}`;
@@ -113,12 +119,14 @@ export const bills = [
   { name: "eleven parts", roots: cos(11, [1, 2, 4, 3, 5]), gens: [[1, 2, 3, 4, 0]], view: 2.2 },
   { name: "$x^3 - 2$", roots: fan(3, c3), gens: [[1, 2, 0], [0, 2, 1]], view: 1.6 },
   { name: "$x^5 - x - 1$", roots: null, poly: [-1, -1, 0, 0, 0, 1], gens: [[1, 2, 3, 4, 0], [1, 0, 2, 3, 4]], view: 1.5 },
-  { name: "$(x^2 - 3)(x^3 - 2)(x^2 + x + 1)$", roots: [[Math.sqrt(3), 0], [-Math.sqrt(3), 0], ...fan(3, c3), [-0.5, w], [-0.5, -w]], gens: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 3, 4, 2, 5, 6], [0, 1, 2, 4, 3, 6, 5]], view: 1.75 },
+  { name: "$(x^2 - 3)(x^3 - 2)(x^2 + x + 1)$", roots: [[Math.sqrt(3), 0], [-Math.sqrt(3), 0], ...fan(3, c3), [-0.5, w], [-0.5, -w]], gens: [[1, 0, 2, 3, 4, 5, 6], [0, 1, 3, 4, 2, 5, 6], [0, 1, 2, 4, 3, 6, 5]], view: 1.65 },
 ];
-/** How large the marks of the roots may be, at K units for 1, so that no two places to press overlap: [place to press, circle]. */
-export const marks = (roots, K) => {
-  const half = Math.min(...roots.flatMap(([x, y], i) => roots.slice(0, i).map(([a, b]) => (K * Math.hypot(x - a, y - b)) / 2)));
-  return [Math.min(24, half), Math.min(15, half - 1)];
+/** Where a root is drawn, at K units for 1, with one decimal as in the picture. */
+export const place = ([x, y], K) => [x * K, -y * K].map((v) => Number(v.toFixed(1)));
+/** How large the marks at these places may be, so that no two places to press overlap, nor two circles with their widest edge (3 beyond the circle): [place to press, circle]. */
+export const marks = (places) => {
+  const half = Math.min(...places.flatMap(([x, y], i) => places.slice(0, i).map(([a, b]) => Math.hypot(x - a, y - b) / 2)));
+  return [Math.min(24, half), Math.min(15, half - 3)];
 };
 export function group(gens) {
   const n = gens[0].length, id = Array.from({ length: n }, (_, i) => i), seen = new Map([[id.join(), id]]), todo = [id];

@@ -8,6 +8,11 @@ export const teeth = (n, h, p) => [[0, 0], ...range(n).flatMap((i) => [[(i + 0.5
 /** Content up to the first bound and furious from the second one on. The tolerance is for the rounding of the machine. */
 const mood = (v, good, bad) => (v <= good + 1e-9 ? 0 : v >= bad - 1e-9 ? 2 : 1);
 export const moods = ({ gap, area, length }) => [mood(gap, 0.05, 0.5), mood(area, 0.05, 0.25), mood(length, 1.1, 2)];
+/** The three numbers for the cards, with so many decimals that each stands on the right side of its bounds. */
+export const judgeNumbers = ({ gap, area, length }) => [[gap, 2, 0.05, 0.5], [area, 3, 0.05, 0.25], [length, 2, 1.1, 2]].map(([v, d, good, bad]) => {
+  while (d < 12 && mood(+v.toFixed(d), good, bad) !== mood(v, good, bad)) d++;
+  return v.toFixed(d);
+});
 export const judgeWords = (m) => (m.includes(0) && m.includes(2) ? "One judge is content, and another one is furious." : m.every((x) => x === 0) ? "All three are content." : m.includes(0) ? "One at least is content. Nobody is furious." : m.includes(2) ? "Nobody is content." : "Nobody is content, and nobody is furious.");
 
 // ---- the leash
@@ -44,7 +49,7 @@ const corners = (P) => {
   return d.slice(0, -1).map((_, i) => d.slice(0, i + 1).reduce((x, y) => x + y, 0) / all);
 };
 const bends = { person: corners(lines.person), dog: corners(lines.dog) };
-/** Whether the leash is long enough on the whole straight step. Between two corners the gap is a convex function of the time, so the corners and the end decide. */
+/** Whether the leash is long enough on the whole straight step, if it is long enough at its start. Between two corners the gap is a convex function of the time, so the corners and the end decide. */
 export function allows([s, t], [x, y], leash) {
   const cuts = [1, ...bends.person.map((c) => (c - s) / (x - s)), ...bends.dog.map((c) => (c - t) / (y - t))].filter((u) => u > 0 && u <= 1);
   return cuts.every((u) => apart(s + (x - s) * u, t + (y - t) * u) <= leash);
@@ -53,8 +58,8 @@ export function allows([s, t], [x, y], leash) {
 export function pull([s, t], [a, b], leash, way = []) {
   const goal = [Math.min(1, Math.max(s, a)), Math.min(1, Math.max(t, b))], h = 0.004;
   for (let k = 0; k < 600; k++) {
-    const ds = Math.min(h, goal[0] - s), dt = Math.min(h, goal[1] - t);
-    const next = [[s + ds, t + dt], [s + ds, t], [s, t + dt]].find(([x, y]) => (x > s || y > t) && allows([s, t], [x, y], leash));
+    const S = goal[0] - s <= h ? goal[0] : s + h, T = goal[1] - t <= h ? goal[1] : t + h;
+    const next = [[S, T], [S, t], [s, T]].find(([x, y]) => (x > s || y > t) && allows([s, t], [x, y], leash));
     if (!next) break;
     way.push(([s, t] = next));
   }
@@ -62,7 +67,7 @@ export function pull([s, t], [a, b], leash, way = []) {
 }
 export const leashWords = ([s, t], leash) => {
   const now = `The two are ${apart(s, t).toFixed(2)} apart, and the leash is ${leash.toFixed(2)} long.`;
-  if (s > 1 - 1e-9 && t > 1 - 1e-9) return `${now} Both have arrived. Does a shorter leash do as well?`;
+  if (s === 1 && t === 1) return `${now} Both have arrived. Does a shorter leash do as well?`;
   const S = Math.min(1, s + 0.004), T = Math.min(1, t + 0.004), free = [[S, t], [s, T], [S, T]].some(([a, b]) => (a > s || b > t) && allows([s, t], [a, b], leash));
   return free ? now : `${now} A whole small step is too much for both. Pull more finely, begin again, or take a longer leash.`;
 };
@@ -116,7 +121,7 @@ export function fewest(c) {
 export const tackWords = (c, k, turns, dir) => {
   const way = `${turns} ${turns === 1 ? "turn" : "turns"} so far, ${((Math.SQRT2 * k) / M).toFixed(2)} miles sailed, ${(k / M).toFixed(2)} miles to the north.`;
   if (k < M) return `${way} You are sailing to the ${dir > 0 ? "north-east" : "north-west"}.`;
-  return `You have arrived with ${turns} ${turns === 1 ? "turn" : "turns"}, after 1.41 miles. ${turns > fewest(c) ? "It can be done with fewer turns." : "Nobody can do it with fewer turns."}`;
+  return `You have arrived with ${turns} ${turns === 1 ? "turn" : "turns"}, after 1.41 miles. ${turns > fewest(c) ? "It can be done with fewer turns." : "In such steps nobody can do it with fewer turns."}`;
 };
 
 // ---- the forest: a walk with five points
@@ -134,7 +139,7 @@ export function narrowest(P) {
 export const needed = (P) => lengthOf(P) / narrowest(P).width;
 export const forestWords = (P) => {
   const w = narrowest(P).width;
-  if (w < 1e-9) return "All five points lie on one line. In one direction this walk has no width at all, and it fits into every strip, however long it is.";
+  if (w < 1e-9) return "This walk is too narrow for the picture to measure. If all five points lie on one line, it has no width at all in one direction, and it fits into every strip, however long it is.";
   const n = needed(P), size = n.toFixed(3);
   if (w < 0.02) return `This walk is very narrow. Made larger until it is 1 mile wide in its narrowest direction, it is ${size} miles long.`;
   return `Made larger or smaller until it is 1 mile wide in its narrowest direction, this walk is ${size} miles long. ${n < 2.285 ? "That is very close to the best walk." : n < 2.309 ? "That is better than two sides of the triangle." : "Can you make it shorter?"}`;
@@ -165,19 +170,28 @@ export function skate({ start, sign }, delay) {
   return out;
 }
 export const greatestGap = (P, Q) => Math.max(...P.map((p, k) => hyp(p[0] - Q[k][0], p[1] - Q[k][1])));
-export const lateWords = (delay, gap) => `She is ${delay.toFixed(2)} late. The greatest gap between her and somebody who obeys at once is ${gap.toFixed(2)}.`;
+export const lateWords = (delay, gap) => `She is ${delay.toFixed(2)} late. The greatest gap between her and somebody who obeys at once is about ${gap.toFixed(2)}.`;
 
 // ---- two clocks: slow by r seconds a day, watched for T days, hands of the length 1
 export const lagAngle = (r, T) => (2 * Math.PI * r * T) / 43200;
 export const clockGap = (r, T) => 2 * Math.sin(Math.min(Math.PI, lagAngle(r, T)) / 2);
-const count = (v, one, many) => ((n) => `${n} ${n === 1 ? one : many}`)(+v.toFixed(v < 9.95 ? 1 : 0));
-export const daysWords = (T) => ((v, unit) => `${v} ${unit}${v === 1 ? "" : "s"}`)(+(T < 365.25 ? T : T / 365.25).toPrecision(3), T < 365.25 ? "day" : "year");
-export const rateWords = (r) => (r >= 0.95 ? count(r, "second", "seconds") : `${+r.toPrecision(2)} of a second`);
+/** The error and the time in words, and the numbers that are said, with d digits. */
+const saidRate = (r, d) => +r.toPrecision(d), saidTime = (T, d) => +(T < 365.25 ? T : T / 365.25).toPrecision(d + 1);
+export const rateWords = (r, d = 2) => ((n) => (n < 1 ? `${n} of a second` : `${n} ${n === 1 ? "second" : "seconds"}`))(saidRate(r, d));
+export const daysWords = (T, d = 2) => ((v, unit) => `${v} ${unit}${v === 1 ? "" : "s"}`)(saidTime(T, d), T < 365.25 ? "day" : "year");
+/** So many digits that the numbers that are said lead to the same verdict. */
+export const clockDigits = (r, T, allowed) => {
+  const ok = clockGap(r, T) <= allowed;
+  let d = 2;
+  while (d < 15 && clockGap(saidRate(r, d), saidTime(T, d) * (T < 365.25 ? 1 : 365.25)) <= allowed !== ok) d++;
+  return d;
+};
 export const clockWords = (r, T, allowed) => {
   const g = clockGap(r, T), ok = g <= allowed;
+  const n = clockDigits(r, T, allowed);
   let d = 3;
   while (!ok && +g.toFixed(d) <= allowed) d++;
-  return `Slow by ${rateWords(r)} a day. During about ${daysWords(T)} the greatest gap between the tips is ${g < 0.001 ? "less than 0.001" : g.toFixed(d)}, measured in hands. ${ok ? `That is as close as you ask, ${allowed.toFixed(2)} at most.${T < 36000 ? " Now look ten times as long." : ""}` : g > 1.9999 ? "The hands have been opposite. No gap can be larger." : `You allow only ${allowed.toFixed(2)}. Make the clock better.`}`;
+  return `Slow by about ${rateWords(r, n)} a day. During about ${daysWords(T, n)} the greatest gap between the tips is ${g < 0.001 ? "less than 0.001" : g.toFixed(d)}, measured in hands. ${ok ? `That is as close as you ask, ${allowed.toFixed(2)} at most.${T < 36000 ? " Now look ten times as long." : ""}` : g > 1.9999 ? "The hands have been opposite. No gap can be larger." : `You allow only ${allowed.toFixed(2)}. Make the clock better.`}`;
 };
 
 // ---- the screw: the gap between the movement for z and the movement for 0, at the time t
@@ -185,5 +199,6 @@ export const families = {
   clock: { name: "the slow clock", gap: (z, t) => 2 * Math.abs(Math.sin((z * t) / 2)), upTo: (z, T) => 2 * Math.sin(Math.min(Math.PI, z * T) / 2), ever: () => 2 },
   outing: { name: "the short outing", gap: (z, t) => Math.max(0, 1 - Math.abs(t - z) / z), upTo: (z, T) => (T >= z ? 1 : T / z), ever: () => 1 },
 };
-export const screwAt = (v) => 10 ** -v;
-export const gapWords = (g) => (g === 0 ? "0" : g < 0.001 ? "below 0.001" : g.toFixed(3));
+/** The place of the screw, rounded as it is said. */
+export const screwAt = (v) => +(10 ** -v).toPrecision(2);
+export const gapWords = (g) => (g < 1e-12 ? "0" : g < 0.001 ? "below 0.001" : g.toFixed(3));

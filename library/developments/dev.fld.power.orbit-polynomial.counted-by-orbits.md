@@ -107,7 +107,7 @@ Check the last one. Which rings are to be taken away from the $4096$ elements?
 The divisors of $12$ are $1,2,3,4,6,12$. The rings with the smaller lengths have $1\cdot2+2\cdot1+3\cdot2+4\cdot3+6\cdot9=76$ elements. So $4096-76=4020$ remain, and $\frac{4020}{12}=335$.
 :::
 
-There is also a formula that gives $N_n$ at once. One takes away the elements of the largest fields between $F$ and $K$ that are smaller than $K$, puts back what has been taken away twice, and so on:
+There is also a formula that gives $N_n$ at once. Look at the fields with $q^{n/r}$ elements in $K$, one for each prime divisor $r$ of $n$. They contain $F$, and every field that contains $F$ and is smaller than $K$ lies in one of them. One takes away the elements of all of these, puts back what has been taken away twice, and so on. For $q=2$ and $n=12$ they have $2^6$ and $2^4$ elements, and $2^2$ are in both:
 
 $$N_{12}=\frac{2^{12}-2^6-2^4+2^2}{12}=335 .$$
 
@@ -147,7 +147,9 @@ For $n-1$ it says $(n-1)q^{n-1}=\sum_{m=1}^{n-1}q^{n-1-m}S_m$. Multiplied by $q$
 
 ::proofs rings-or-products
 
-This proof has a gift for us. It shows that $N_n\ge1$ for every $n$, because $S_n=q^n$ is more than [all the smaller degrees can give][^smaller]. It does not use that a field with $q^n$ elements exists. So it *produces* such a field: divide $F[X]$ by an irreducible polynomial of degree $n$. The $q^n$ remainders are its elements. This is the way that we could not go before, when we had no polynomial of degree $100$ in our hands. But that two such polynomials give the same field still needs the equation $x^{q^n}=x$.
+This proof has a gift for us. It shows that $N_n\ge1$ for every $n$, because $S_n=q^n$ is more than [all the smaller degrees can give][^smaller]. It does not use that a field with $q^n$ elements exists. So it *produces* such a field: divide $F[X]$ by an irreducible polynomial of degree $n$. The $q^n$ remainders are its elements. This is the way that we could not go before, when we had no polynomial of degree $100$ in our hands. And [the same count shows][^same] that two such polynomials give the same field, up to isomorphism.
+
+[^same]: Let $K=F[X]/(P)$ with an irreducible $P$ of degree $n$. The minimal polynomial of each element of $K$ over $F$ is monic and irreducible, and its degree $d$ divides $n$, [because degrees multiply](/read/dev.fld.extensions.finite-domain.room-to-divide). There are $N_d$ such polynomials of degree $d$, and each has at most $d$ roots in $K$. So all together they have at most $\sum_{d\mid n}dN_d=q^n$ roots in $K$. But every one of the $q^n$ elements is a root of one of them. So none has fewer roots in $K$ than its degree. In particular every other monic irreducible $Q$ of degree $n$ has a root $u$ in $K$. The map $F[X]/(Q)\to K$ with $X\mapsto u$ is injective, and both fields have $q^n$ elements. So it is an isomorphism.
 
 [^smaller]: For each $d$ we have $dN_d\le S_d=q^d$. So the divisors $d<n$ of $n$ give together at most $q+q^2+\dots+q^{n-1}$, and this is less than $q^n$. For $n=1$ there are none.
 
@@ -173,7 +175,7 @@ To see it, take [a field $K'$ with $(q^m)^n$ elements that contains $F'$][^above
 
 [^above]: By the last section there is an irreducible polynomial of degree $n$ over $F'$. Divide $F'[X]$ by it.
 
-So for an irreducible polynomial over a finite field the degrees alone decide how it falls apart over a larger one. For the rational numbers this was not so: there a common divisor of the degrees [made help possible, and nothing more][^mutual]. Over a finite field all the help that is possible is really given.
+So for an irreducible polynomial over a finite field the degrees alone decide how it falls apart over a larger one. For the rational numbers this was not so. There, over a field of degree $m$, the degree of each factor is a multiple of $\frac ng$. So a common divisor $g>1$ is needed if $f$ is to fall apart, [but it does not promise it][^mutual]. Over a finite field all the help that the degrees allow is really given.
 
 [^mutual]: $X^2-3$ stays irreducible over $\mathbb{Q}(\sqrt2)$. [Does a root of one equation help with another?](/read/dev.fld.adjoin.reciprocity.three-and-three)
 

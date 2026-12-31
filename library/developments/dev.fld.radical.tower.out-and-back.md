@@ -107,7 +107,7 @@ So the group of $N$ over $K$ has [a chain with commutative quotients](/read/dev.
 
 In the last case [the $60$ even permutations stay for ever][^stay].
 
-[^stay]: *Why.* Let $\delta$ be the product of the ten differences of the roots of $x^5-5x+1$. Its square is $-4^4\cdot5^5+5^5=-51\cdot125^2$, so $\delta=\pm125\sqrt{-51}$. An odd permutation changes the sign of $\delta$, and an even one does not. So over $F=\mathbb Q(\sqrt{-51})$ exactly the even permutations are left. Now take any tower over $F$, and let $N$ be its repaired tower. The group of $L\cap N$ over $F$ is a quotient of the group of $N$, so it is solvable. It is also a quotient of the group of the $60$ even permutations. This one [has only itself and the trivial group as quotients](/atom/grp.permutations.an-simple), and it is not solvable. So $L\cap N=F$, and over $N$ all $60$ are still there.
+[^stay]: *Why.* Let $\delta$ be the product of the ten differences of the roots of $f=x^5-5x+1$. For a root $r$ the product of the four numbers $r-s$, with the other roots $s$, is $f'(r)$. Multiply over all five $r$. Each difference occurs twice, with opposite signs, and as there are ten pairs, this gives $\delta^2$. From $r^5=5r-1$ one gets $f'(r)=5r^4-5=5\,(4-\frac1r)$. The product of the roots is $-1$, and the product of the five numbers $4r-1$ is $-4^5f(\frac14)$. So $\delta^2=5^5\cdot4^5f(\frac14)=5^5(1-4^4)=-51\cdot125^2$, and $\delta=\pm125\sqrt{-51}$. An odd permutation changes the sign of $\delta$, and an even one does not. So over $F=\mathbb Q(\sqrt{-51})$ exactly the even permutations are left. Now take any tower over $F$, and let $N$ be its repaired tower. The group of $L\cap N$ over $F$ is a quotient of the group of $N$, so it is solvable. It is also a quotient of the group of the $60$ even permutations. This one [has only itself and the trivial group as quotients](/atom/grp.permutations.an-simple), and it is not solvable. So $L\cap N=F$, and over $N$ all $60$ are still there.
 
 ::drills repair
 
@@ -139,7 +139,7 @@ The two directions fit like [two ladders][^ladders]. One climbs up the fields an
 :::pause
 The group of $x^5-2$ over $\mathbb Q$ has $20$ elements. The field of the roots is $\mathbb Q(\zeta,\sqrt[5]2)$ with a fifth root of unity $\zeta$. Draw the two ladders, with the degrees of the fields and the numbers of the symmetries.
 +++
-Fields: $\mathbb Q$, $\mathbb Q(\zeta)$, $\mathbb Q(\zeta,\sqrt[5]2)$, with the degrees $1$, $4$, $20$. ($\sqrt[5]2$ has degree $5$ over $\mathbb Q$ and $\zeta$ has degree $4$. Both numbers divide the degree of the field, and it is at most $20$.) Groups: $20$, $5$, $1$ elements. The first quotient has four elements, $\zeta\mapsto\zeta^k$ with $k=1,2,3,4$. The second has five, $\sqrt[5]2\mapsto\zeta^j\sqrt[5]2$.
+Let $\zeta\ne1$. Fields: $\mathbb Q$, $\mathbb Q(\zeta)$, $\mathbb Q(\zeta,\sqrt[5]2)$, with the degrees $1$, $4$, $20$. ($\sqrt[5]2$ has degree $5$ over $\mathbb Q$, for $x^5-2$ is irreducible by Eisenstein's criterion for the prime $2$. And [$\zeta$ has degree $4$](/atom/fld.galois.cyclotomic). Both numbers divide the degree of the field, and it is at most $20$.) Groups: $20$, $5$, $1$ elements. The first quotient has four elements, $\zeta\mapsto\zeta^k$ with $k=1,2,3,4$. The second has five, $\sqrt[5]2\mapsto\zeta^j\sqrt[5]2$.
 :::
 
 ::drills chain
@@ -151,10 +151,10 @@ If the roots of $1$ are at hand, a layer with $p$ elements means a $p$th root. S
 :::pause no
 "The group of an irreducible cubic has a number of elements that is divisible by three. So each tower that contains a root must contain a cube root somewhere, a step whose exponent is divisible by three." The number $2\cos\frac{360°}7$ has degree $3$ over $\mathbb Q$. Is the sentence right for it?
 +++
-No. $2\cos\frac{360°}7=\zeta+\zeta^{-1}$ with $\zeta^7=1$. One step with the exponent $7$ is enough, and there is no cube root.
+No. $2\cos\frac{360°}7=\zeta+\zeta^{-1}$ with $\zeta^7=1$ and $\zeta\ne1$. One step with the exponent $7$ is enough, and there is no cube root.
 :::
 
-The number $2\cos\frac{360°}7$ is $\zeta+\zeta^{-1}$ with $\zeta^7=1$. So the one sign $\sqrt[7]1$ reaches it. The step from $\mathbb Q$ to $\mathbb Q(\zeta)$ has degree $6$, and [the three is hidden in it][^seven]. A strange sign: it hides an equation of degree six behind two characters. Is it honest to allow it?
+The number $2\cos\frac{360°}7$ is $\zeta+\zeta^{-1}$ with $\zeta^7=1$. So the one sign $\sqrt[7]1$ reaches it. The step from $\mathbb Q$ to $\mathbb Q(\zeta)$ has degree $6$, as [for each prime $p$ it has the degree $p-1$](/atom/fld.galois.cyclotomic), and [the three is hidden in it][^seven]. A strange sign: it hides an equation of degree six behind two characters. Is it honest to allow it?
 
 [^seven]: Let $t=\zeta+\zeta^{-1}$. Then $\zeta$ is a root of $x^2-tx+1$, and it is not real, while $\mathbb Q(t)$ is. So $\mathbb Q(\zeta)$ has degree $2$ over $\mathbb Q(t)$, and $t$ has degree $3$ over $\mathbb Q$. Its equation comes from $1+\zeta+\cdots+\zeta^6=0$: divide by $\zeta^3$. This gives $t^3+t^2-2t-1=0$.
 
@@ -170,7 +170,7 @@ Let the claim hold for all primes $q<p$. Put the towers for them one after the o
 
 So nothing is hidden for good. The same holds for a number $n=ab$ with $a,b>1$: if $\zeta$ has the order $n$, then $\zeta^a$ is a root of $1$ of order $b$, and $\zeta$ is an $a$th root of it, which one can take in steps with prime exponents. So for every $n$ the $n$th roots of $1$ can be reached with prime exponents smaller than $n$.
 
-For $p=17$ all exponents that one needs over $\mathbb Q$ are $2$, since the group has $16$ elements and $-1$ is rational. Can one draw the regular polygon with $17$ corners? [Ruler and compass take square roots](/read/dev.fld.draw.criterion.what-a-stroke-solves), but the fields have to be real. So look at the numbers in $\mathbb Q(\zeta)$ that the complex conjugation fixes. They form a real field that contains $2\cos\frac{360°}{17}$. The group is commutative, so this field is Galois over $\mathbb Q$, and its group has $16:2=8$ elements. A chain for it gives three steps of degree $2$ through real fields. So the polygon can be drawn. [How to find these square roots](/read/dev.geo.constructions.seventeen.which-corners-belong-together) one after the other is a story of its own.
+For $p=17$ all exponents that one needs over $\mathbb Q$ are $2$, since [the group has $16$ elements](/atom/fld.galois.cyclotomic) and $-1$ is rational. Can one draw the regular polygon with $17$ corners? [Ruler and compass take square roots](/read/dev.fld.draw.criterion.what-a-stroke-solves), but the fields have to be real. So look at the numbers in $\mathbb Q(\zeta)$ that the complex conjugation fixes. They form a real field that contains $2\cos\frac{360°}{17}$. The group is commutative, so this field is Galois over $\mathbb Q$, and its group has $16:2=8$ elements. A chain for it gives three steps of degree $2$ through real fields. So the polygon can be drawn. [How to find these square roots](/read/dev.geo.constructions.seventeen.which-corners-belong-together) one after the other is a story of its own.
 
 :::recall guess
 Yes, a detour can reach more: with root signs inside $L$, or in any real field, one does not get to $2\cos40°$. But it never reaches *all* roots of an equation whose group is not solvable. A tower that contains the roots can be repaired so that the group of the roots is a quotient of its group.

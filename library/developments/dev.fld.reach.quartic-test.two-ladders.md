@@ -140,7 +140,7 @@ In this case there is a tower of steps of degree $2$ from $\mathbb{Q}$ to $\math
 
 One direction resembles what we know. If $z$ can be drawn, it lies in a tower with square roots. One makes the tower larger, floor by floor, so that each floor $P$ contains with every number [all the other roots][^larger] of its minimal polynomial. If the old tower goes on with $\sqrt a$, one adjoins to $P$ the square roots of all the images of $a$ under the symmetries of $P$. These are square roots again, so the degree stays a power of $2$. And at the end the field contains with $z$ all other roots, so it contains $N$.
 
-[^larger]: One begins with $P=\mathbb{Q}$. Let $P$ have this property, and let $P'$ be the field after one floor. A map of $P'$ into $\mathbb{C}$ that respects sums and products sends $P$ to itself. So it permutes the images of $a$, and each of their square roots goes to a square root of an image. So it sends $P'$ to itself, and $P'$ has the property too. [The proof in full](/atom/fld.reach.galois-criterion.proof)
+[^larger]: One begins with $P=\mathbb{Q}$. Let $P$ have this property, and let $P'$ be the field after one floor. Take a map of $P'$ into $\mathbb{C}$ that respects sums and products and keeps $1$. It sends $P$ to itself, so on $P$ it is a symmetry. So it permutes the images of $a$, and each of their square roots goes to a square root of an image. So it sends $P'$ to itself, and $P'$ has the property too. [The proof in full](/atom/fld.reach.galois-criterion.proof)
 
 The other direction is the beautiful one. Let the order of $G$ be a power of $2$. We need a tower of *real* fields.
 
@@ -150,7 +150,7 @@ The first idea: choose a chain of subgroups from $G$ down to the trivial group, 
 The field $N$ need not be real. For $\sqrt[4]2$ it contains $i$. In such a chain a field like $\mathbb{Q}(i)$ may be the first step. Then one has a tower to $z$ that is not a tower of real fields, and the criterion for drawings does not speak about it.
 :::
 
-The repair is as short as it is clever. One does not go down to the trivial group but only to $H$. In a group whose order is a power of $2$, each subgroup $H\ne G$ lies [in a subgroup of index $2$][^pgroup]. Call it $G_1$. If $H\ne G_1$, then the same holds in $G_1$, and so on:
+The repair is as short as it is clever. One goes down only as far as $H$, and stops there. (If $z$ is rational, then $H=G$ and there is nothing to do. For $z=\sqrt2$ the group $H$ is itself the trivial one.) In a group whose order is a power of $2$, each subgroup $H\ne G$ lies [in a subgroup of index $2$][^pgroup]. Call it $G_1$. If $H\ne G_1$, then the same holds in $G_1$, and so on:
 
 $$G\supset G_1\supset G_2\supset\dots\supset H .$$
 

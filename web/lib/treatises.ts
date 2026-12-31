@@ -73,8 +73,11 @@ export function arcs(): Map<string, Treatise> {
 export function turns(): Map<string, Treatise> {
   return (g.__archeTurns ??= new Map(turnNames().map((n) => [n, read(ATLAS, n)])));
 }
-/** The written treatise of a treatise of the plan. */
-export const written = (planned: string): Treatise | undefined => [...treatises().values()].find((t) => t.plan === planned);
+/** The written text of a treatise, an arc or a turn of the plan. Its address has the name of its file, which may differ. */
+const by = (all: () => Map<string, Treatise>) => (planned: string): Treatise | undefined => [...all().values()].find((t) => t.plan === planned);
+export const written = by(treatises);
+export const writtenArc = by(arcs);
+export const writtenTurn = by(turns);
 
 function read(dir: string, name: string): Treatise {
   const [, head, text] = /^---\n([^]*?)\n---\n([^]*)$/.exec(readFileSync(path.join(dir, `${name}.md`), "utf8"))!;

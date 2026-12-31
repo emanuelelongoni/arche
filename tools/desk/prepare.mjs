@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { shared } from "./imports.mjs";
 
 const exec = promisify(execFile);
 export const run = async (command, args, options = {}) => (await exec(command, args, { maxBuffer: 1 << 28, ...options })).stdout.trim();
@@ -85,7 +86,7 @@ export function fromGit(last, refs) {
   const known = last.pulls.filter((p) => !forReading(p.base)).flatMap((p) => { const sha = at.get(`refs/heads/${p.branch}`); return sha ? [{ ...p, sha }] : []; });
   const newer = [...at].flatMap(([ref, sha]) => {
     const n = Number(ref.match(/^refs\/pull\/(\d+)\/head$/)?.[1]), branch = branches.get(sha);
-    return n > last.newest && branch && ![BASE, "main", "online"].includes(branch) && !branch.startsWith("codex/") && !known.some((p) => p.branch === branch) ? [{ n, branch, base: BASE, sha, draft: false, title: `Pull request ${n}` }] : [];
+    return n > last.newest && branch && !forReading(branch) && ![BASE, "main", "online"].includes(branch) && !branch.startsWith("codex/") && !known.some((p) => p.branch === branch) ? [{ n, branch, base: BASE, sha, draft: false, title: `Pull request ${n}` }] : [];
   });
   return [...known, ...newer.sort((a, b) => a.n - b.n)];
 }
@@ -106,7 +107,7 @@ export async function open(repo, last) {
  * A pull request for a reviewer only: it shows one text that is in the working branch already, and is closed when the text
  * is settled. Corrections come through another one. To merge it here would lay an old state over a newer one.
  */
-export const forReading = (base) => base.startsWith("claude/review-");
+export const forReading = (branch) => branch.startsWith("claude/review-"); // its base, and its own name if git alone is asked
 
 const signed = (heads, pulls) => createHash("sha256").update(JSON.stringify([heads.sort(), pulls.map((p) => [p.n, p.sha, p.draft])])).digest("hex");
 
@@ -143,7 +144,7 @@ export const made = async (site) => createHash("sha256").update((await run("git"
 /** The site hand-off needs the same import resolution as the preview. */
 export function mergeOptions(attributes, preview = false) {
   // Of two lines that fit one file, git takes the later one.
-  writeFileSync(attributes, (preview ? ["ts", "tsx", "js"].map((e) => `web/**/*.${e} merge=imports\n`).join("") : "") + "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
+  writeFileSync(attributes, (preview ? ["ts", "tsx", "js", "mjs"].map((e) => `web/**/*.${e} merge=imports\n`).join("") : "") + "web/lib/views/data.ts merge=views\n" + (preview ? "*.css merge=rules\nweb/scripts/check-pages.mjs merge=union\nweb/scenes/index.js merge=union\n" : ""));
   const quoted = (path) => `'${path.replaceAll("'", "'\\''")}'`;
   const driver = (name) => `${quoted(process.execPath)} ${quoted(join(import.meta.dirname, name))} %O %A %B`;
   return ["-c", `core.attributesFile=${attributes}`, "-c", `merge.rules.driver=${driver("rules.mjs")}`, "-c", `merge.imports.driver=${driver("imports.mjs")} %P`, "-c", `merge.views.driver=${driver("views.mjs")}`];
@@ -159,12 +160,18 @@ const inObjects = (repo) => run("git", ["-C", repo, "merge-tree", "--write-tree"
  * Merges the branches among git's objects, without touching a file, and returns the last commit. With three hundred
  * branches that takes seconds where a checkout takes minutes. Style sheets, lists of checks and the list of scenes grow
  * by whole entries: `options` keeps both sides. `known` is a file that remembers each merge of the last time, so that
- * only what comes after the first new branch is merged again.
+ * only what comes after the first new branch is merged again. `lost(branch, files)` hears where lines of a branch in the
+ * site's shared code gave way to the working branch.
  */
-export async function together(repo, first, branches, options, { known = null, tell = () => {} } = {}) {
+export async function together(repo, first, branches, options, { known = null, tell = () => {}, lost = () => {} } = {}) {
   const git = (args, more) => run("git", ["-C", repo, ...args], more);
   const who = { GIT_AUTHOR_NAME: "The editor's desk", GIT_AUTHOR_EMAIL: "desk@localhost", GIT_COMMITTER_NAME: "The editor's desk", GIT_COMMITTER_EMAIL: "desk@localhost" };
-  const folder = mkdtempSync(join(tmpdir(), "desk-merge-"));
+  const folder = mkdtempSync(join(tmpdir(), "desk-merge-")), gone = join(folder, "lost");
+  // Another way of joining gives another result, so it begins anew.
+  const rules = createHash("sha256").update(options.filter((o) => !o.startsWith("core.attributesFile=")).join("\n"));
+  for (const o of options) if (o.startsWith("core.attributesFile=")) rules.update(readFileSync(o.slice(20)));
+  for (const name of ["prepare.mjs", "imports.mjs", "rules.mjs", "views.mjs"]) rules.update(readFileSync(join(import.meta.dirname, name)));
+  const way = rules.digest("hex");
   /** The tree with some files exchanged: `[mode, blob, path]`, and no blob for a file that goes. */
   const exchange = async (tree, files) => {
     const env = { ...process.env, GIT_INDEX_FILE: join(folder, "index") };
@@ -174,24 +181,31 @@ export async function together(repo, first, branches, options, { known = null, t
   };
   try {
     let [head, ...heads] = (await git(["rev-parse", ...[first, ...branches].map((b) => `${b}^{commit}`)])).split("\n");
-    const fresh = new Set((await git(["rev-list", ...heads, "--not", head])).split("\n")), before = remembered(known), now = {}, start = head;
+    const fresh = new Set((await git(["rev-list", ...heads, "--not", head])).split("\n")), kept = remembered(known), before = kept.way === way ? kept.merges : {}, now = {}, start = head;
     let done = 0;
     for (; done < heads.length; done++) {
       const step = `${head} ${heads[done]}`;
-      if (fresh.has(heads[done])) { if (!before[step]) break; head = now[step] = before[step]; }
+      if (fresh.has(heads[done])) { if (!before[step]) break; now[step] = before[step]; head = now[step].commit; }
     }
     // Nothing points to these commits, so git may have thrown them away by now.
     if (!(await git(["cat-file", "-e", `${head}^{commit}`]).then(() => true, () => false))) { head = start; done = 0; }
+    for (const [step, m] of Object.entries(now).slice(0, done ? undefined : 0)) if (m.lost.length) lost(branches[heads.indexOf(step.split(" ")[1])], m.lost);
     for (const [i, theirs] of heads.entries()) {
       if (i < done || !fresh.has(theirs)) continue; // merged last time, or in the first commit already
       const step = `${head} ${theirs}`;
       tell(i + 1);
-      const merged = await exec("git", ["-C", repo, ...options, "merge-tree", "--write-tree", "-z", "--no-messages", "-X", "theirs", head, theirs], { maxBuffer: 1 << 28 }).catch((e) => { if (e.code !== 1) throw e; return e; });
+      writeFileSync(gone, "");
+      const merged = await exec("git", ["-C", repo, ...options, "merge-tree", "--write-tree", "-z", "--no-messages", "-X", "theirs", head, theirs], { maxBuffer: 1 << 28, env: { ...process.env, DESK_FIRST: start, DESK_LOST: gone } }).catch((e) => { if (e.code !== 1) throw e; return e; });
       const [found, ...left] = merged.stdout.split("\0").filter(Boolean);
       let tree = found;
-      // What is left is a file deleted on one side or added on both: the newer side counts.
-      const files = new Map();
-      for (const row of left) { const [, mode, blob, stage, path] = row.match(/^(\d+) (\w+) (\d)\t([^]*)$/); if (stage === "3") files.set(path, [mode, blob, path]); else if (!files.has(path)) files.set(path, [null, null, path]); }
+      // What is left is a file deleted on one side or added on both. The newer side counts, but of what the site shares, the one that is there.
+      const files = new Map(), stages = new Map(), less = new Set(readFileSync(gone, "utf8").split("\n").filter(Boolean));
+      for (const row of left) { const [, mode, blob, stage, path] = row.match(/^(\d+) (\w+) (\d)\t([^]*)$/); stages.set(path, { ...stages.get(path), [stage]: [mode, blob, path] }); }
+      for (const [path, at] of stages) {
+        const stays = shared(path) && at[1] && !(at[2] && at[3]);
+        if (stays) less.add(path);
+        files.set(path, at[stays ? 2 : 3] ?? [null, null, path]);
+      }
       if (files.size) tree = await exchange(tree, [...files.values()]);
       const blob = (of) => git(["rev-parse", "-q", "--verify", `${of}:${LIST}`]).catch(() => null), [was, is] = await Promise.all([blob(head), blob(tree)]);
       if (was && is && was !== is) {
@@ -202,9 +216,11 @@ export async function together(repo, first, branches, options, { known = null, t
           tree = await exchange(tree, [["100644", await git(["hash-object", "-w", "--no-filters", join(folder, "list")]), LIST]]);
         }
       }
-      head = now[step] = await git(["commit-tree", tree, "-p", head, "-p", theirs, "-m", `Merge ${branches[i]}`], { env: { ...process.env, ...who } });
+      head = await git(["commit-tree", tree, "-p", head, "-p", theirs, "-m", `Merge ${branches[i]}`], { env: { ...process.env, ...who } });
+      now[step] = { commit: head, lost: [...less].sort() };
+      if (less.size) lost(branches[i], now[step].lost);
     }
-    if (known) writeFileSync(known, JSON.stringify(now));
+    if (known) writeFileSync(known, JSON.stringify({ way, merges: now }));
     return head;
   } finally {
     rmSync(folder, { recursive: true, force: true });
@@ -233,7 +249,7 @@ async function oneByOne(site, there, branches, options, tell) {
   }
 }
 
-/** The checkout, brought up to date with these pull requests. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
+/** The checkout, brought up to date with these pull requests. It returns those that lost lines in the site's shared code, with the files. `tell(step, detail)` is called as it goes. `made` asks for an earlier state instead: the commit to begin with and the heads that were merged into it, in their order. */
 export async function gather(repo, site, pulls, tell, made = null) {
   const git = (...args) => run("git", ["-C", repo, ...args]);
   const there = (...args) => run("git", ["-C", site, "-c", "user.name=The editor's desk", "-c", "user.email=desk@localhost", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", ...args]);
@@ -246,9 +262,10 @@ export async function gather(repo, site, pulls, tell, made = null) {
     await git("worktree", "prune");
     await git("worktree", "add", "-q", "--detach", site, first);
   }
-  const options = mergeOptions(join(site, "..", "unions"), true);
+  const options = mergeOptions(join(site, "..", "unions"), true), less = [];
   if (await inObjects(repo)) {
-    const joinedUp = await together(site, first, branches, options, { known: join(site, "..", "merges.json"), tell: (i) => tell("Putting the branches together", `${i} of ${branches.length}`) });
+    const joinedUp = await together(site, first, branches, options, { known: join(site, "..", "merges.json"), tell: (i) => tell("Putting the branches together", `${i} of ${branches.length}`),
+      lost: (branch, files) => { const p = pulls.find((x) => `origin/${x.branch}` === branch); if (p) less.push({ n: p.n, title: p.title, files }); } });
     tell("Putting the files in place");
     // Only what is new is written. A file that stays as it is keeps its date, so that the next build can take it over.
     await there("checkout", "-q", "--detach", "-f", joinedUp);
@@ -263,6 +280,7 @@ export async function gather(repo, site, pulls, tell, made = null) {
     const file = join(readings, name), text = readFileSync(file, "utf8"), whole = oneHead(text);
     if (whole !== text) writeFileSync(file, whole);
   }
+  return less;
 }
 
 /** The site, built in the checkout, after everything else the computer has to do (`nice`). The packages are installed again only when their list has changed. */

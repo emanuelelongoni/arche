@@ -37,14 +37,14 @@ export const state = (row, found = gaps(row)) => (!found.length ? "clear" : row.
  */
 export function register(found, kept) {
   const about = new Map();
-  const elsewhere = new Set();
+  const elsewhere = new Set(); // reviews whose faults are in something that is not online
   for (const [name, m] of Object.entries(kept.matters ?? {})) for (const id of m.texts ?? []) {
-    if (m.elsewhere) elsewhere.add(id); // the faults are in something that is not online
+    if (m.elsewhere && m.reviews?.[id]) elsewhere.add(`${id} ${m.reviews[id]}`); // a later review counts again
     if (m.say && kept.wishes?.[`matter.${name}`]?.wish !== "settled") about.set(id, [...(about.get(id) ?? []), { name, say: m.say }]);
   }
-  const judged = (row, id) => ({ ...row, matters: about.get(id) ?? [], astra: row.astra === "known" && elsewhere.has(id) ? "settled" : row.astra });
+  const judged = (row, id, own) => ({ ...row, matters: about.get(id) ?? [], astra: row.astra === "known" && elsewhere.has(`${id} ${row.said ?? own}`) ? "settled" : row.astra });
   const texts = found.texts.map(({ then, ...own }) => {
-    const row = judged(own, own.id), has = gaps(row), left = then ? gaps(judged({ ...then }, own.id)) : has;
+    const row = judged(own, own.id), has = gaps(row), left = then ? gaps(judged({ ...then }, own.id, own.said)) : has;
     return { ...row, gaps: has, words: has.map((k) => KINDS[k][2](row)), state: state(row, has), mends: has.filter((k) => !left.includes(k)), left: left.length, wish: kept.wishes?.[own.id]?.wish === "first" ? kept.wishes[own.id] : null };
   }).sort((a, b) => weight(b) - weight(a) || a.title.localeCompare(b.title));
   return { ...found, texts };

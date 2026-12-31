@@ -199,6 +199,7 @@ export function handing(kept, texts) {
   }
   const wished = (wish) => wishes.filter(([, w]) => w.wish === wish);
   if (wished("first").length) lines.push("## To verify first", "These are online and not fully verified. Do them before the others:", ...wished("first").map(([id, w]) => `- ${w.title} (\`${id}\`)${w.words ? `: ${w.words}` : ""}`), "");
+  if (wished("dropped").length) lines.push("## No longer first", "I take this back; they come in their turn:", ...wished("dropped").map(([id, w]) => `- ${w.title} (\`${id}\`)`), "");
   if (wished("settled").length) lines.push("## Matters I have settled", ...wished("settled").map(([id, w]) => `- \`${id.replace(/^matter\./, "")}\`: ${w.title}`), "");
   if (notes.length) {
     lines.push("## Comments");

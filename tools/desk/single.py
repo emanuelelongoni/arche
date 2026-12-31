@@ -6,12 +6,13 @@ never merged, and the ledger (issue 1242) knows nothing of it: the review stands
 """
 import json
 import re
+import sys
 
 import astra
 
 FIRST = "2026-12-30T20:00:00Z"  # no text had a pull request of its own before that
 TEXT = re.compile(r"^- Text: `library/([^`]+)`", re.M)
-REVIEW = re.compile(r"GPT-6\.3 Astra review of `?([0-9a-f]{7,40})`?: *(settled|\d+ finding)")
+REVIEW = re.compile(r"[#*\s]*GPT-6\.3 Astra review of `?([0-9a-f]{7,40})`?: *(settled|\d+ finding)")
 
 
 def unit_of(path):
@@ -39,7 +40,8 @@ def pulls(known):
 def tree(sha, unit):
     """The files of one text at one commit: a whole tree for each of some hundred reviews would take minutes."""
     whole, name = astra.git, unit.partition(":")[2]
-    paths = [f"library/{p}" for p in (f"developments/{name}", f"developments/{name}.md", f"drills/{name}.yaml", f"inquiries/{name}", f"pages/{name}.md", f"pages/{name}.mathematics.yaml", f"pages/{name}.bench.yaml", f"pages/{name}.again.yaml")]
+    ends = ("", ".md", ".tsx", ".yaml", ".mathematics.yaml", ".bench.yaml", ".again.yaml")
+    paths = [f"{place}/{name}{end}" for place in astra.KINDS.values() for end in ends] + [f"{place}/certificates/{name}.json" for place in astra.KINDS.values()]
     astra.git = lambda *a, **k: whole(*a[:a.index("--") + 1], *paths) if a[0] == "ls-tree" else whole(*a, **k)
     try:
         return astra.Tree(sha)
@@ -59,7 +61,8 @@ def reviews(kept):
         some = astra.gh(f"issues/comments?since={FIRST}&sort=created&direction=asc&per_page=100&page={page}")
         for c in some:
             number = int(c["issue_url"].rpartition("/")[2])
-            if number in of and astra.ours(c) and (said := REVIEW.search(c["body"][:300])):
+            if number in of and astra.ours(c) and (said := REVIEW.match(c["body"])):
+                last.pop(number, None)  # the newest review stands last
                 last[number] = (said[1], said[2] == "settled", c["html_url"])
         if len(some) < 100:
             break
@@ -73,9 +76,13 @@ def reviews(kept):
         unit, tools = of[n]
         key = f"{n} {sha}"
         if marks[key] is None:
-            at = tree(sha, unit)
-            marks[key] = {u: at.fingerprint(u) for u in (unit, f"drills:{unit.partition(':')[2]}") if at.has(u)}
-        out[unit] = {"settled": settled, "marks": marks[key], "url": url, "sha": sha, "tools": tools}
+            try:
+                at = tree(sha, unit)
+                marks[key] = {u: at.fingerprint(u) for u in (unit, f"drills:{unit.partition(':')[2]}") if at.has(u)}
+            except SystemExit as gone:  # the commit was thrown away: nobody can say which wording was read
+                print(f"Pull request {n}: {gone}", file=sys.stderr)
+        out.pop(unit, None)
+        out[unit] = {"settled": settled and marks[key] is not None, "marks": marks[key] or {}, "url": url, "sha": sha, "tools": tools}
     kept.parent.mkdir(parents=True, exist_ok=True)
     kept.write_text(json.dumps({"pulls": of, "marks": marks}))
     return out

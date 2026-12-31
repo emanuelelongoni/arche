@@ -145,6 +145,9 @@ function review() {
     h("p.lead", {}, STANDS[picked][2]),
     S.job.limited && h("p.small", { style: "margin-top:14px" }, "GitHub's hourly limit is reached. The texts here are new all the same; what Astra said, and which work is finished, may be up to an hour old."),
     S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
+    S.job.less?.length > 0 && h("details.less", {}, h("summary.plain", {}, `${many(S.job.less.length, "pull request")} ${S.job.less.length === 1 ? "looks" : "look"} a little different here`),
+      h("p.small", {}, "Each changes code that the whole site shares, and the working branch has changed the same lines since. Here the working branch counts, so a page may lack something that its pull request adds."),
+      h("ul.small", {}, S.job.less.map((p) => h("li", {}, `${p.title} (${p.n}): ${p.files.map((f) => f.replace(/^web\//, "")).join(", ")}`)))),
     h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; most = 80; wanted = ""; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length + (key === "passing" ? groupsLeft().length : 0)))))),
     whole.length > 12 && h("div.tools", {}, h("input.seek", { type: "search", placeholder: "Find a title or a name", "aria-label": "Find a text in this list", value: wanted, oninput(e) { wanted = e.target.value; most = 80; draw(); } })),
     some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),
@@ -200,6 +203,7 @@ function changed(t) {
   box.near = async () => {
     if (!asks.length) setTimeout(async () => {
       const some = asks.splice(0), got = await get(`changes?of=${encodeURIComponent(some.map((x) => x.t.id).join(","))}`);
+      if (!got) for (const x of some) x.box.replaceChildren(h("p.small", {}, "The changes could not be fetched. ", h("button.plain", { onclick: () => { x.box.replaceChildren(); x.box.near(); } }, "Try again")));
       for (const x of got ? some : []) { changes.set(x.key, got[x.t.id]); x.box.style.minHeight = ""; x.show(); }
     }, 30);
     asks.push({ t, key, box, show });

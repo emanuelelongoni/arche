@@ -25,7 +25,7 @@ import astra_work  # noqa: E402
 import open_questions  # noqa: E402
 import single  # noqa: E402
 
-FORM = 1  # one more whenever `facts` gives something else, so that no old facts are taken for new ones
+FORM = 2  # one more whenever `facts` gives something else, so that no old facts are taken for new ones
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 CLAIMS = ("statement", "refuted-claim", "proof", "solution", "witness", "example")  # as in tools/release_tree.py
 TEXTS = ("reading", "inquiry", "page", "treatise", "subject", "arc", "atlas", "guide", "story")
@@ -37,7 +37,11 @@ FIRST_DAY = datetime.date(2026, 12, 25)
 
 
 def certificates(path, text):
-    """(claims with a proof in Lean, claims without) of one file. An entry of mathematics.yaml without `lean` has none."""
+    """(claims with a proof in Lean, claims without) of one file. An entry of mathematics.yaml without `lean` has none. What a
+    treatise takes on trust (T1, T2, …) stands in its certificates too, and is counted as that."""
+    if path.endswith(".json"):
+        proved = [bool(c.get("theorems")) for c in json.loads(text) if not re.fullmatch(r"T\d*", c["mark"])]
+        return sum(proved), len(proved) - sum(proved)
     good = bad = 0
     todo = [yaml.load(text, LOADER)]
     while todo:
@@ -135,7 +139,7 @@ def facts(ref):
             files += [f for n in ("mathematics.yaml", "notes.md") if (f := f"library/inquiries/{name}/{n}") in tree.files]
         files += [f for f in (f"{astra.KINDS[k]}/certificates/{name}.json",) if f in tree.files]
         said = {f: tree.read(f) for f in dict.fromkeys(files) if not f.endswith(".svg")}
-        counts = {f: certificates(f, t) for f, t in said.items() if f.endswith(".yaml")}
+        counts = {f: certificates(f, t) for f, t in said.items() if f.endswith(".yaml") or "/certificates/" in f}
         drill = [f for f in counts if "/drills/" in f or "/checks/" in f]
         used = {w for t in said.values() for w in re.findall(r"[a-z][\w-]*(?:\.[\w-]+)+", t)} & ids
         trust = [" ".join(t[max(0, m.start() - 80):m.end() + 160].split())[:260] for f, t in said.items() if f.endswith((".md", ".tsx", ".yaml")) for m in TRUST.finditer(t)
@@ -150,7 +154,7 @@ def facts(ref):
                      "story": f"/day/{FIRST_DAY + datetime.timedelta(plan.index(name.lower()))}" if name.lower() in plan else None}.get(k, f"/{k}/{name}"),
             "marks": {u: tree.fingerprint(u) for u in [unit, *also]},
             "open": sum(bad for f, (_, bad) in counts.items() if f not in drill), "drills": sum(counts[f][1] for f in drill),
-            "nolist": unit in chapters and f"library/inquiries/{name}/mathematics.yaml" not in tree.files or k in ("reading", "page") and not any(f.endswith("mathematics.yaml") for f in files),
+            "nolist": unit in chapters and f"library/inquiries/{name}/mathematics.yaml" not in tree.files or k not in ("inquiry", "drills", "family") and not any(f.endswith("mathematics.yaml") or "/certificates/" in f for f in files),
             "bare": sorted(used - sure), "trust": trust, "papers": sorted({p for t in said.values() for p in PAPER.findall(t)}),
             "asks": sum(asks[u] for u in [unit, *also]),
         }
@@ -159,16 +163,28 @@ def facts(ref):
             "subjects": {f: field(n) for n, f in family.items()}, "atoms": {f"atom:{n}": tree.fingerprint(f"atom:{n}") for n in body}}
 
 
+def when(url):
+    """The number of a comment on GitHub. A later comment has a higher one."""
+    found = re.search(r"issuecomment-(\d+)", url or "")
+    return int(found[1]) if found else 0
+
+
 def judge(rows, sha, seen, done, ever, latest):
     """Where Astra's review of each text stands. settled: this wording. known: Astra found faults in this very wording. talk:
-    there are corrections that Astra has not seen. older: an earlier wording was read. never: no record."""
+    there are corrections that Astra has not seen. older: an earlier wording was read. never: no record. A text may have been
+    reviewed on a pull request of its own (`seen`) and in the ledger (`done`, `latest`): of one wording, the last word counts."""
     def one(unit, mark, whole):
-        if own := seen.get(whole):
+        claim, fresh = latest.get(unit), (unit, mark) in done
+        own = seen.get(whole)
+        if own and fresh and when(done[unit, mark]) > when(own["url"]):
+            own = None
+        if own and claim and fresh and claim.get("turn") != astra_work.CLOSED and claim["state"] == "done" and when(claim.get("said")) > when(own["url"]):
+            own = None
+        if own:
             same = own["marks"].get(unit) == mark
             if not own["settled"]:  # the correction may be in the tools on the page
                 return ("known" if same and not (own["tools"] and astra.git("diff", "--no-renames", "--name-only", own["sha"], sha, "--", *own["tools"]).strip()) else "talk"), own["url"]
             return ("settled" if same or (unit, mark) in done else "older"), own["url"]
-        claim, fresh = latest.get(unit), (unit, mark) in done
         if claim and claim.get("turn") != astra_work.CLOSED and (claim["state"] == "done" or fresh):
             return "known" if fresh else "talk", claim.get("said") or claim["url"]
         if fresh:
@@ -176,7 +192,7 @@ def judge(rows, sha, seen, done, ever, latest):
         if unit in ever or claim and claim["state"] == "done":
             return "older", ever.get(unit) or claim.get("said")
         return "never", None
-    order = ("never", "talk", "known", "older", "settled")
+    order = ("known", "never", "talk", "older", "settled")  # a known fault is never hidden behind another gap
     for unit, row in rows.items():
         states = [one(u, mark, unit) for u, mark in row["marks"].items()]
         worst = min(states, key=lambda s: order.index(s[0]))
@@ -211,7 +227,7 @@ def main(out, online="origin/online", then=astra.AHEAD):
     now, later = (have[sha] for sha in shas)
 
     read, _, _ = astra.ledger()
-    done, ever = {(r["unit"], r["text"]) for r in read}, {r["unit"]: r["url"] for r in read}
+    done, ever = {(r["unit"], r["text"]): r["url"] for r in read}, {r["unit"]: r["url"] for r in read}
     latest = {u: c for c in astra_work.board() if c["kind"] == "review" for u in c["units"]}
     seen = single.reviews(out.parent / "single.json")
     judge(now["rows"], now["sha"], seen, done, ever, latest)
@@ -222,11 +238,12 @@ def main(out, online="origin/online", then=astra.AHEAD):
         after, marks = later["rows"].get(unit), row.pop("marks")
         texts.append({"id": unit, **row})
         if after and after.get("marks", marks) != marks or after and after is not row and any(after[k] != row[k] for k in ("astra", "open", "drills", "nolist", "bare", "trust", "papers")):
-            texts[-1]["then"] = {k: after[k] for k in ("astra", "open", "drills", "nolist", "bare", "trust", "papers")}
-    still = {e["id"] for e in later["entries"]} | (now["atoms"].keys() - later["atoms"].keys())
+            texts[-1]["then"] = {k: after[k] for k in ("astra", "said", "open", "drills", "nolist", "bare", "trust", "papers")}
+    still = {e["id"] for e in later["entries"]} | {a.removeprefix("atom:") for a in now["atoms"].keys() - later["atoms"].keys()}
     lacking = collections.Counter(e["family"] for e in now["entries"])
     soon = collections.Counter(e["family"] for e in now["entries"] if e["id"] not in still)
-    out.write_text(json.dumps({
+    ready = out.with_suffix(".new")
+    ready.write_text(json.dumps({
         "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"), "online": now["sha"], "next": later["sha"],
         "texts": texts,
         "families": [{"family": f, "subject": now["subjects"][f], "bare": n, "of": now["claims"][f], "soon": soon[f]} for f, n in lacking.most_common()],
@@ -234,6 +251,7 @@ def main(out, online="origin/online", then=astra.AHEAD):
         "sentences": now["opens"], "narrow": now["narrow"], "claims": sum(now["claims"].values()),
         "read": sum((u, mark) in done for u, mark in now["atoms"].items()), "atoms": len(now["atoms"]),
     }, ensure_ascii=False))
+    ready.replace(out)  # the desk never reads half a file
     print(len(texts), collections.Counter(t["astra"] for t in texts), "entries", len(now["entries"]), "of", sum(now["claims"].values()), "soon", sum(soon.values()))
 
 

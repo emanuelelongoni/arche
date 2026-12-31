@@ -41,7 +41,7 @@ const empty = { at: null, texts: [], beside: [], batches: [], names: {}, levels:
 let online = null; // what is online and still to verify, as verify.py found it
 const load = () => {
   list = existsSync(LIST) ? JSON.parse(readFileSync(LIST, "utf8")) : empty;
-  online = existsSync(VERIFY) ? JSON.parse(readFileSync(VERIFY, "utf8")) : null;
+  try { online = JSON.parse(readFileSync(VERIFY, "utf8")); } catch { online = null; } // it is counted again after the next fetching
 };
 load();
 const trim = (path) => decodeURIComponent(path).replace(/(.)\/$/, "$1");
@@ -75,7 +75,7 @@ const job = { step: null, detail: null, failed: null, limited: false }; // limit
 const servers = new Map(); // port: {child, up, ready}
 const listeners = new Set();
 const tell = (what) => { for (const res of listeners) res.write(`event: ${what}\ndata: ${JSON.stringify(what === "job" ? shown() : {})}\n\n`); };
-const shown = () => ({ ...job, verifying, up: !!servers.get(port(live.copy, NOW))?.up, at: live.at, out: live.out, auto: !existsSync(BY_HAND) });
+const shown = () => ({ ...job, verifying, up: !!servers.get(port(live.copy, NOW))?.up, at: live.at, out: live.out, less: live.less ?? [], unverified, auto: !existsSync(BY_HAND) });
 
 const answers = (at) => new Promise((done) => http.get({ host: "127.0.0.1", port: at, path: "/robots.txt" }, (r) => { r.resume(); done(true); }).on("error", () => done(false)));
 
@@ -133,11 +133,11 @@ async function refresh() {
     tried = sign;
     await stop(copy);
     for (let round = 1; ; round++) {
-      await gather(REPO, site, pulls, say);
+      const less = await gather(REPO, site, pulls, say);
       const now = await made(site);
       if (now === live.made && built()) {
         await count(TOOLS, site, `${LIST}.new`, say);
-        live = { ...live, sign, out, at: new Date().toISOString() };
+        live = { ...live, sign, out, less, at: new Date().toISOString() };
         break;
       }
       // The model that reads each text for the search by meaning takes minutes. What it read for the other copy is taken over.
@@ -151,7 +151,7 @@ async function refresh() {
       if (!failed) {
         say("Opening the new site");
         if (!(await start(copy, NOW))) throw new Error("The new site was built, but did not start.");
-        live = { copy, sign, made: now, out, at: new Date().toISOString() };
+        live = { copy, sign, made: now, out, less, at: new Date().toISOString() };
         break;
       }
       // Work that is half done may not build. It waits outside, so that it does not hold up the rest.
@@ -177,12 +177,13 @@ async function refresh() {
   tell("job");
 }
 
-let verifying = false;
+let verifying = false, unverified = null; // why the last count of what is still to verify failed
 
 /** Looks through what is online for what is still to verify. It works beside everything else, after the texts are there. */
 async function verify() {
   if (verifying) return;
   verifying = true;
+  unverified = null;
   tell("job");
   try {
     await run("nice", [await python(FOLDER), join(TOOLS, "verify.py"), VERIFY], { cwd: REPO, env: { ...process.env, ARCHE_GITHUB_STALE: "1" } });
@@ -191,6 +192,7 @@ async function verify() {
     writeFileSync(DAYS, JSON.stringify(dated(days(), numbers(register(online, store.read())), today)));
   } catch (e) {
     console.error(`Could not count what is still to verify: ${e.message}`);
+    unverified = String(e.stderr || e.message).trim().split("\n").at(-1).slice(0, 300);
   }
   verifying = false;
   tell("job");
@@ -326,7 +328,7 @@ const deeds = {
   /** What is still to verify: these texts first, or this matter is settled. `wish: null` takes it back. */
   wish({ items, wish, words = "" }) {
     if (![null, "first", "settled"].includes(wish)) throw new Refused("There is no such wish.");
-    for (const { id, title } of items) wish === null ? store.drop("wishes", id) : store.put("wishes", id, { wish, title: String(title), words: String(words).trim(), at: stamp() });
+    for (const { id, title } of items) wish === null && !store.all("wishes")[id]?.handed ? store.drop("wishes", id) : store.put("wishes", id, { wish: wish ?? "dropped", title: String(title), words: String(words).trim(), at: stamp() });
   },
   answer({ id, words = "", choice = null, done = false }) {
     if (!store.all("tasks")[id]) throw new Refused("This assignment is not at the desk any more.");
@@ -344,6 +346,8 @@ const deeds = {
     const some = ["tasks", "replies", "board", "matters"].flatMap((kind) => Object.entries(sent[kind] ?? {}).map(([id, value]) => [kind, id, value]));
     if (!some.length) throw new Refused("There are no assignments, replies, dates or matters in this file.");
     if (!some.every(([kind, id]) => sane(kind, id))) throw new Refused("This file holds names the desk cannot keep.");
+    // A matter that says something new is open again, also where one of that name was settled.
+    for (const [kind, id, value] of some) if (kind === "matters" && value?.say !== store.all(kind)[id]?.say) store.drop("wishes", `matter.${id}`);
     for (const [kind, id, value] of some) value === null ? store.drop(kind, id) : store.put(kind, id, value);
     return { brought: some.length };
   },

@@ -24,7 +24,7 @@ const change = (what, draw) => { Object.assign(at, { most: 60 }, what); draw(); 
 export function verify({ S, draw, send, say, ago }) {
   if (!asked) { asked = true; get("verify").then((r) => { R = r; draw(); }); }
   const head = h("h1", {}, "Still to verify");
-  if (!R) return [head, h("p.lead", {}, S.job.verifying || !S.register ? "The desk is looking through everything that is online. The first time takes two or three minutes; you can go on working." : "One moment.")];
+  if (!R) return [head, h("p.lead", {}, S.job.unverified && !S.job.verifying ? `The desk could not look through what is online: ${S.job.unverified} It tries again after the next fetching.` : S.job.verifying || !S.register ? "The desk is looking through everything that is online. The first time takes two or three minutes; you can go on working." : "One moment.")];
 
   const all = R.texts, count = Object.fromEntries(STATES.map(([s]) => [s, all.filter((t) => t.state === s).length]));
   const mended = all.filter((t) => t.mends.length).length, left = all.length - count.clear;
@@ -37,7 +37,7 @@ export function verify({ S, draw, send, say, ago }) {
     h("div.pick", { role: "group", "aria-label": "Lists" }, Object.entries(PARTS).map(([key, [name]]) => h("button", { "aria-pressed": String(at.part === key), onclick: () => change({ part: key, subject: "" }, draw) }, name, h("i", {}, n(key === "texts" ? left : R[key]))))),
     PARTS[at.part][1] && h("p.small.about", {}, PARTS[at.part][1]),
   ];
-  const foot = h("p.small.foot", {}, S.job.verifying ? "The desk is counting again now." : `Counted ${ago(R.at)} from the repository and Astra's comments on GitHub. Online: ${R.online.slice(0, 9)}, working branch: ${R.next.slice(0, 9)}. A proof in Lean or a finished review does not say that you have read a text.`);
+  const foot = h("p.small.foot", {}, S.job.verifying ? "The desk is counting again now." : `${S.job.unverified ? `The last count failed: ${S.job.unverified} ` : ""}Counted ${ago(R.at)} from the repository and Astra's comments on GitHub. Online: ${R.online.slice(0, 9)}, working branch: ${R.next.slice(0, 9)}. A proof in Lean or a finished review does not say that you have read a text.`);
   return [...top, at.part === "texts" ? texts({ draw, send, say }) : others({ draw }), foot];
 }
 

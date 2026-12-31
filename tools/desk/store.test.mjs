@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
 import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead, together } from "./prepare.mjs";
@@ -331,7 +331,7 @@ test("a function that two branches add at different places stands there once, as
 });
 
 test("what is still to verify: matters, faults that are not online, and what the next release mends", (t) => {
-  const s = desk(t), row = (more) => ({ id: "reading:dev.a.b", title: "A", subject: "Groups", path: "/read/dev.a.b", astra: "settled", open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0, ...more });
+  const s = desk(t), row = (more) => ({ id: "reading:dev.a.b", title: "A", subject: "Groups", path: "/read/dev.a.b", astra: "settled", open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0, said: "one", ...more });
   const see = (more, then) => register({ texts: [{ ...row(more), ...(then && { then: { ...row(then) } }) }], entries: [] }, s.read()).texts[0];
   assert.deepEqual([see({}).gaps, see({}).state], [[], "clear"]);
   assert.deepEqual([see({ open: 2, bare: ["x.y"] }).words, see({ open: 2 }).state], [["2 claims without a proof in Lean", "1 library entry without a proof in Lean"], "proofs"]);
@@ -339,7 +339,7 @@ test("what is still to verify: matters, faults that are not online, and what the
   assert.deepEqual([half.gaps, half.mends, half.left], [["known", "open"], ["known", "open"], 1]);
   assert.equal(see({ astra: "never" }, { astra: "settled" }).left, 0);
   s.put("matters", "preprint", { texts: [text.id], say: "Reports a preprint." });
-  s.put("matters", "tools", { texts: [text.id], elsewhere: true });
+  s.put("matters", "tools", { texts: [text.id], elsewhere: true, reviews: { [text.id]: "one" } });
   assert.deepEqual([see({ astra: "known" }).gaps, see({}).state], [["matter"], "proofs"]);
   s.put("wishes", "matter.preprint", { wish: "settled", title: "A", at });
   assert.deepEqual(see({ astra: "known" }).gaps, []);
@@ -381,4 +381,41 @@ test("branches are merged among git's objects as in a checkout, and only what is
 test("what the whole site shares counts as it is merged, what belongs to a text as its pull request has it", () => {
   for (const path of ["web/lib/treatises.ts", "web/app/way/works.js", "web/components/Moving.tsx", "web/components/study/Board.tsx"]) assert.equal(shared(path), true, path);
   for (const path of ["web/components/study/hands/a/b.tsx", "web/components/study/objects.tsx", "web/components/days/stories/Pair.tsx", "web/lib/days/days.ts", "web/scenes/index.js"]) assert.equal(shared(path), false, path);
+});
+
+test("a copy that a side has itself stays, and so does a type that shares a name with a value", () => {
+  const flush = "class A {\nloop() {\nconst P = 1;\n}\nladder() {\nconst P = 2;\n}\n}\n";
+  assert.equal(once(flush, flush, flush), flush);
+  const both = "export const Kind = 1;\nexport type Kind = string;\n";
+  assert.equal(once(both, both, "export const Kind = 1;\n"), both);
+});
+
+test("in shared code the working branch counts, then the newest pull request; what gave way is named", async () => {
+  const repo = mkdtempSync(join(tmpdir(), "desk-shared-")), git = (...a) => execFileSync("git", ["-C", repo, "-c", "user.name=x", "-c", "user.email=x@y", ...a], { encoding: "utf8" }).trim();
+  const put = (f, t) => { mkdirSync(dirname(join(repo, f)), { recursive: true }); writeFileSync(join(repo, f), t); git("add", "-A"); };
+  const rows = (a, b) => `const a = ${a};\n\n\n\n\nconst b = ${b};\n`;
+  git("init", "-q", "-b", "base");
+  put("web/lib/a.ts", rows(0, 0)); put("web/lib/gone.ts", "const x = 0;\n"); put("web/lib/kept.ts", "const y = 0;\n"); git("commit", "-qm", "0");
+  const branch = (name, ...files) => { git("checkout", "-q", "-b", name, git("rev-list", "--max-parents=0", "base")); for (const [f, t] of files) t === null ? git("rm", "-q", f) : put(f, t); git("commit", "-qm", name); git("checkout", "-q", "base"); };
+  branch("draft", ["web/lib/a.ts", rows(1, 1)]);
+  branch("later", ["web/lib/a.ts", rows(2, 2)], ["web/lib/gone.ts", "const x = 9;\n"], ["web/lib/kept.ts", null]);
+  put("web/lib/a.ts", rows("merged", 0)); git("rm", "-q", "web/lib/gone.ts"); put("web/lib/kept.ts", "const y = 1;\n"); git("commit", "-qm", "1");
+  const lost = [], known = join(repo, ".git", "known"), options = mergeOptions(join(repo, ".git", "unions"), true);
+  const join2 = () => together(repo, "base", ["draft", "later"], options, { known, lost: (b, files) => lost.push([b, files]) });
+  const head = await join2(), show = (f) => git("show", `${head}:${f}`);
+  assert.equal(show("web/lib/a.ts"), rows("merged", 2).trim());
+  assert.equal(show("web/lib/kept.ts"), "const y = 1;");
+  assert.throws(() => execFileSync("git", ["-C", repo, "cat-file", "-e", `${head}:web/lib/gone.ts`], { stdio: "pipe" }));
+  const told = [["draft", ["web/lib/a.ts"]], ["later", ["web/lib/a.ts", "web/lib/gone.ts", "web/lib/kept.ts"]]];
+  assert.deepEqual(lost, told);
+  lost.length = 0;
+  assert.equal(await join2(), head);
+  assert.deepEqual(lost, told, "also when the merges are remembered");
+});
+
+test("faults that are elsewhere are forgiven for the review that was looked at, and for no later one", () => {
+  const row = (said) => ({ texts: [{ id: "reading:x", title: "x", astra: "known", said, open: 0, drills: 0, nolist: false, bare: [], trust: [], papers: [], asks: 0 }], entries: [] });
+  const kept = { matters: { m: { texts: ["reading:x"], elsewhere: true, reviews: { "reading:x": "one" } } }, wishes: {} };
+  assert.equal(register(row("one"), kept).texts[0].state, "clear");
+  assert.equal(register(row("two"), kept).texts[0].state, "known");
 });

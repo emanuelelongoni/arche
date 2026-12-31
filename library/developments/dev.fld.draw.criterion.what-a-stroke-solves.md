@@ -62,7 +62,9 @@ At the beginning two points are marked, $(0,0)$ and $(1,0)$. Then one may
 After finitely many moves one stops. A real number $z$ *can be drawn* if the point $(z,0)$ can be marked.
 :::
 
-The usual word for such a number is *constructible*. The ruler [has no scale][^scale], and one may not guess or slide. A point becomes two numbers, and one can always draw the [perpendiculars][^perpendicular] to the axes. So a point can be marked exactly if both its coordinates can be drawn.
+The usual word for such a number is *constructible*. The ruler [has no scale][^scale], and one may not guess or slide. A point becomes two numbers, and one can always draw the [perpendiculars][^perpendicular] to the axes. A circle around $(0,0)$ [carries a number][^carry] from one axis to the other. So a point can be marked exactly if both its coordinates can be drawn.
+
+[^carry]: The circle around $(0,0)$ through $(0,y)$ meets the horizontal axis at $(y,0)$ and $(-y,0)$, and the one through $(y,0)$ meets the vertical axis at $(0,y)$ and $(0,-y)$. For $y=0$ there is nothing to do. If $(x,y)$ is marked, the perpendiculars to the axes give $(x,0)$ and $(0,y)$, and then $(y,0)$. Conversely, if $(x,0)$ and $(y,0)$ are marked, one gets $(0,y)$, and the perpendiculars to the axes at $(x,0)$ and $(0,y)$ meet in $(x,y)$.
 
 [^scale]: If only one length were marked on it, how much could one still draw, even without a compass? [Can a stick of length one replace the compass?](/read/dev.fld.reach.totally-real.the-other-picture)
 
@@ -90,7 +92,7 @@ Now the other direction. What can one *not* get? Let us look at a drawing in the
 Something new can appear only when a *common point* is marked.
 
 - Two lines. One solves two linear equations. This needs only the four operations, so the point has its coordinates in $F$.
-- A line and a circle. One solves the equation of the line for one coordinate and inserts it into that of the circle. A quadratic equation is left. Its solution needs $\sqrt d$ for *one* number $d\in F$.
+- A line and a circle. One solves the equation of the line for one coordinate and inserts it into that of the circle. A quadratic equation is left. With $\sqrt d$ for *one* number $d\in F$ one gets both coordinates. If $d$ is the square of a number in $F$, nothing new is needed.
 
 :::pause no
 Two circles. Now there are two equations of degree $2$ with two unknowns. Two such equations can lead to an equation of degree $4$. The parabolas $y=x^2$ and $y^2=2x$ meet at $x=\sqrt[3]2$. Can two circles do something like this?
@@ -106,10 +108,12 @@ Two different circles with a common point have different centres. So $a-a'$ and 
 So the compass has no secret. All circles have the same beginning $x^2+y^2$, and that is their weakness.
 
 :::atom fld.reach.one-root | One stroke, one square root
-Let $F$ be a field of real numbers. Let two different figures be given, lines or circles, with coefficients in $F$, and let $p$ be a common point of the two. Then there is a $d\in F$ with $d\ge0$ such that both coordinates of $p$ lie in
+Let $F$ be a field of real numbers. Let two different figures be given, lines or circles with a radius greater than $0$, with coefficients in $F$, and let $p$ be a common point of the two. Then there is a $d\in F$ with $d\ge0$ such that both coordinates of $p$ lie in
 $$F(\sqrt d)=\{u+v\sqrt d:u,v\in F\} .$$
 For two lines $F$ itself is enough.
 :::
+
+If a circle has the radius $0$, its only point is its centre $\left(-\frac a2,-\frac b2\right)$, and this has its coordinates in $F$ already.
 
 ::drills stroke
 
@@ -192,7 +196,7 @@ Let $f_1,f_2,f_3$ be the left sides of the three equations. What is $(f_1-f_2)+(
 +++
 (a) Let $f_i=x^2+y^2+a_ix+b_iy+c_i$. The lines are $f_1-f_2=0$, $f_2-f_3=0$ and $f_3-f_1=0$. The coefficients of $x$ and $y$ are not both $0$, as the centres are different. If a point lies on two of the lines, for example $f_1=f_2$ and $f_2=f_3$ there, then also $f_3=f_1$, so it lies on the third. So if two of the lines meet in exactly one point, all three go through it. If no two of them meet in exactly one point, any two are parallel or equal. If two are equal, each of their points lies on the third one, so all three are equal. Otherwise all three are different and parallel.
 
-(b) The circle with the centre $m$ and the radius $r$ has the equation $f(z)=|z-m|^2-r^2=0$, and this $f$ begins with $x^2+y^2$. So $f_1-f_2=0$ says that both values are equal. The value is the square of the length of a tangent from $z$, if $z$ lies outside.
+(b) The circle with the centre $m$ and the radius $r$ has the equation $f(z)=|z-m|^2-r^2=0$, and this $f$ begins with $x^2+y^2$. So $f_1-f_2=0$ says that both values are equal. If $r>0$ and $z$ lies outside the circle, the value is the square of the length of a tangent from $z$. For the tangent touches the circle at a point $T$, and the angle at $T$ between $Tm$ and $Tz$ is a right one. So $|z-T|^2=|z-m|^2-r^2$ by Pythagoras. For $r=0$ the value is just $|z-m|^2$.
 
 (c) Let the centres be $m_1,m_2$. Let $A$ be a point in which the line $m_1m_2$ meets the first circle, and $B$ one in which it meets the second. As the circles do not meet, $A\ne B$. Let $C$ be a common point of the circles around $A$ through $B$ and around $B$ through $A$. It is not on the line $m_1m_2$, and $CA=CB$. So the circle around $C$ through $A$ also goes through $B$. This is the third circle. Its line with the first circle goes through $A$, and its line with the second goes through $B$. They are perpendicular to $m_1C$ and to $m_2C$, so one can draw them, and they are not parallel. They meet in a point, and by (a) this lies on the line that we look for. The latter is perpendicular to the line through the two centres. So it can be drawn through the point.
 :::

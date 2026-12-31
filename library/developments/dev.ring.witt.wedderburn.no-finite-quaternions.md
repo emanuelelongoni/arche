@@ -179,7 +179,7 @@ The number $\Phi_n(q)$ divides the left side and each term of the sum. So it div
 :::pause
 Let $n\ge2$. Show that $\Phi_n(q)$ has an absolute value larger than $q-1$. Look at the point $q$ and at the unit circle.
 +++
-$|\Phi_n(q)|$ is the product of the distances $|q-\zeta|$, where $\zeta$ runs through the numbers of order $n$. There is at least one, the first corner after $1$: its powers go round through all $n$ corners. None of them is $1$, as $n\ge2$. The point of the unit circle that is nearest to $q$ is $1$, at the distance $q-1$. All others are farther away. So each distance is larger than $q-1$, and $q-1\ge1$. So the product is larger than $q-1$ too.
+$|\Phi_n(q)|$ is the product of the distances $|q-\zeta|$, where $\zeta$ runs through the numbers of order $n$. There is at least one, the first corner after $1$: its powers go round through all $n$ corners. And $1$ is not of order $n$, as it has the order $1$ and $n\ge2$. The point of the unit circle that is nearest to $q$ is $1$, at the distance $q-1$. All others are farther away. So each distance is larger than $q-1$, and $q-1\ge1$. So the product is larger than $q-1$ too.
 :::
 
 A whole number whose absolute value is larger than $q-1$ does not divide $q-1$, because $q-1$ is not $0$. So $n\ge2$ is impossible. We have $n=1$ and $D=Z$.
@@ -211,7 +211,7 @@ Let $D$ be a finite division ring with the centre $Z$, let $Z$ have $q$ elements
 
 You may use: for $x\notin Z$ the elements that commute with $x$ are $q^d$ many, where $d$ divides $n$ and $d<n$. The polynomials $\Phi_e$ have whole coefficients, and $X^m-1=\prod_{e\mid m}\Phi_e$ for every $m\ge1$.
 +++ hint
-Count the nonzero elements by conjugacy classes. Which number divides every summand?
+Count the nonzero elements by conjugacy classes, and keep the $q-1$ in the centre apart. Which factor of $q^n-1$ divides the size of every other class?
 +++ hint
 How far is $q$ from a point of the unit circle?
 +++
@@ -229,7 +229,7 @@ But $|\Phi_n(q)|=\prod|q-\zeta|$ over the complex numbers $\zeta$ of order $n$. 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a finite ring one can divide by everything except $0$ only if $ab=ba$ for all elements. There are finite rings of quaternions, but one cannot divide in them.
+- In a finite ring one can divide by everything except $0$ only if $ab=ba$ for all elements. There are finite rings of quaternions, but in each of them some elements other than $0$ have no inverse.
 - The centre of a finite division ring is a field, say with $q$ elements. The whole ring, and the ring of the elements that commute with a given one, are vector spaces over it. So their sizes are powers of $q$. This turns the structure into arithmetic.
 - $\Phi_n$ is the part of $X^n-1$ that no $X^d-1$ with a smaller $d$ contains. So $\Phi_n(q)$ divides the size of each class that has more than one element.
 - To exclude an equation of whole numbers, look for a number that divides all terms but one, if that one is not $0$ and has a smaller absolute value.

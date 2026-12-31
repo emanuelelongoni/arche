@@ -39,7 +39,7 @@ export default function Stairs() {
       <p>Translate into halving the step</p>
       <Choose names={KINDS.map(([k]) => k)} at={i} on={setI} label="The step" />
       <p>
-        The middle of the first stair gets the name <Scrub value={v} min={52} max={98} px={6} label="The name of the middle of the first stair, in hundredths" show={(k) => dec(k / 100)} on={setV} />, and two straight lines join it to the two ends. Carry the names down over <Scrub value={n} min={1} max={12} px={16} label="The number of stairs" on={setN} /> {n === 1 ? "stair" : "stairs"}.
+        The middle of the first stair gets the name <Scrub value={v} min={52} max={98} px={6} label="The name of the middle of the first stair" show={(k) => dec(k / 100)} on={setV} />, and two straight lines join it to the two ends. Carry the names down over <Scrub value={n} min={1} max={12} px={16} label="The number of stairs" on={setN} /> {n === 1 ? "stair" : "stairs"}.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 440" className="art art--square" role="img" aria-label={`The dictionary over the first ${n} stairs`}>

@@ -50,3 +50,49 @@ test("says what it took a word for, what is not there, and never runs what someb
   expect(await page.evaluate(() => "ran" in window)).toBe(false);
   expect(await page.locator(".search img").count()).toBe(0);
 });
+
+test("Control K opens the search on every kind of page, keeps the focus in it and gives it back", async ({ page }) => {
+  for (const at of ["/treatise/bells", "/inquiry/polytopes/1", "/atom/grp.cosets.lagrange", "/map"]) {
+    await page.goto(at);
+    const sheet = page.getByRole("dialog", { name: "Go to" });
+    // The page may still be waking up.
+    await expect(async () => {
+      if (!(await sheet.count())) await page.keyboard.press("Control+k");
+      await expect(sheet.getByRole("searchbox")).toBeFocused({ timeout: 500 });
+    }).toPass();
+    await page.keyboard.press("Shift+Tab");
+    expect(await sheet.evaluate((el) => el.contains(document.activeElement)), at).toBe(true);
+    await page.keyboard.press("Tab");
+    expect(await sheet.evaluate((el) => el.contains(document.activeElement)), at).toBe(true);
+    await page.keyboard.press("Control+k");
+    await expect(sheet).toHaveCount(0);
+  }
+  const bar = page.getByRole("link", { name: "Find anything" });
+  await expect(bar.locator("kbd")).toHaveText("Ctrl K");
+  await bar.click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(bar).toBeFocused();
+});
+
+test("the page behind the search stays where it is, and a press beside the sheet closes it", async ({ page }) => {
+  await page.goto("/atom/grp.cosets.lagrange");
+  await page.evaluate(() => scrollTo(0, 600));
+  await page.keyboard.press("Control+k");
+  await expect(page.getByRole("dialog", { name: "Go to" })).toBeVisible();
+  await page.mouse.move(8, 700);
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(200);
+  expect(await page.evaluate(() => scrollY)).toBe(600);
+  await page.mouse.click(8, 700);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("says of a false claim that it is not true, before one reads it", async ({ page }) => {
+  await page.goto("/find?q=is+every+abelian+group+cyclic");
+  await expect(page.locator(".search__name", { hasText: /^Not true: Every abelian group is cyclic/ })).toBeVisible();
+  await page.goto("/find?q=not+every+extension+splits");
+  const split = answers(page).filter({ hasText: "Not every extension splits" }).first();
+  await expect(split).toContainText("A false claim");
+  await expect(split.locator(".search__name")).not.toContainText("Not true");
+});

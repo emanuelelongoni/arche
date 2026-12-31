@@ -13,6 +13,7 @@ import "./hands.css";
 import "./goto.css";
 import "./viewbar.css";
 import { first } from "../lib/letters";
+import { Ahead } from "../components/Ahead";
 import Counted from "../components/Counted";
 import { Editorial } from "../components/editorial/Editorial";
 import { Foot } from "../components/foot/Foot";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Foot />
         <Study />
         <Editorial />
+        <Ahead />
         <Counted />
         <Keeper />
       </body>

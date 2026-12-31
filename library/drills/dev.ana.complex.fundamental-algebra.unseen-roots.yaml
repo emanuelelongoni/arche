@@ -82,7 +82,7 @@ piles:
       load: 2
       belief: A larger degree is always a harder case.
     form: numbers
-    question: A polynomial of degree $d$ has a list of $d$ roots, each as often as it occurs. From $d$ one passes to the number $\frac{d(d-1)}2$ of pairs of places in the list, and again, until the number is odd. How many steps does this take?
+    question: A polynomial of positive degree $d$ has a list of $d$ roots in a splitting field, each as often as it occurs. As long as $d$ is even, replace it by the number $\frac{d(d-1)}2$ of pairs of places in such a list. How many steps does it take until the number is odd?
     rows:
     - from $d=12$
     - from $d=16$
@@ -91,7 +91,7 @@ piles:
     - 2
     - 4
     - 1
-    explanation: If $d$ is even, each step takes away exactly one factor $2$. We have $12=4\cdot3$, $16=2^4$ and $98=2\cdot49$. So it takes $2$, $4$ and
+    explanation: If $d$ is even and positive, a step takes away exactly one factor $2$. We have $12=4\cdot3$, $16=2^4$ and $98=2\cdot49$. So it takes $2$, $4$ and
       $1$ steps. From $12$ one comes to $66$ and to $2145$.
     lean:
       status: open
@@ -105,19 +105,19 @@ piles:
       load: 3
       belief: Any symmetric combination of roots would do.
     form: choice
-    question: Instead of pairs, somebody takes sums of three roots of a polynomial of degree $4$ or $6$. Roots are listed as often as they occur, and a triple is a choice of three different places in the list. There are $4$ triples among $4$ roots, and $20$
+    question: Take a real polynomial of degree $4$ or $6$. Instead of pairs of its roots, somebody takes triples, and forms the monic polynomial whose roots are the sums of all triples. Roots are listed as often as they occur, and a triple is a choice of three different places in the list. There are $4$ triples among $4$ roots, and $20$
       triples among $6$ roots. Why does the proof not work with triples?
     options:
-    - The polynomial with these roots is not real.
+    - The new polynomial need not be real.
     - The number of triples need not contain fewer factors $2$ than the degree.
     - There are more triples than pairs.
     notes:
-    - It is still fixed when the roots are permuted.
+    - Each automorphism of the splitting field over $\mathbb{R}$ permutes the roots, and so the triples. It fixes the coefficients, so they are real.
     - ''
     - From $4$ roots there are fewer triples than pairs, and size does not matter anyway.
     answer: 1
     explanation: $4$ contains the factor $2$ twice, and so does the number $4$ of triples. $6$ contains it once, and $20$ twice. So nothing need become
-      smaller. For pairs $\frac{d(d-1)}2$ always loses one factor $2$, if $d$ is even.
+      smaller. For pairs $\frac{d(d-1)}2$ always loses one factor $2$, if $d$ is even and positive.
     lean:
       status: open
 - name: needs
@@ -146,7 +146,7 @@ piles:
     - So $x_j+x_k$ is in $\mathbb{C}$, and $x_j$ is a root of a polynomial of degree $2$ over $\mathbb{C}$.
     answer: 1
     explanation: The two pairs were chosen separately and may be different. For $X(X-1)(X+1)$, for example, every pair would do for each $t$. If one uses
-      more values of $t$ than there are pairs, some pair serves two of them. Then the rest of the argument is right for this pair.
+      more values of $t$ than there are pairs, some pair serves two of them, say $t$ and $t'$. For this pair subtract the two mixtures and divide by $t-t'$. This gives the product, and then the sum.
     lean:
       status: open
   - id: dev.ana.complex.fundamental-algebra.unseen-roots/field-of-all-square-roots

@@ -20,7 +20,9 @@ Suppose nevertheless that there are four roots *somewhere*, and nobody tells you
 
 $$y^6-4y^2-1=0 .$$
 
-For $y=0$ the left side is $-1$, and for $y=2$ it is $47$. So this equation has a *real* solution between $0$ and $2$. It is about $1.4543$.
+For $y=0$ the left side is $-1$, and for $y=2$ it is $47$. So this equation has a *real* solution between $0$ and $2$. It is [the only positive one][^one], and it is about $1.4543$.
+
+[^one]: The equation says $y^2(y^2-2)(y^2+2)=1$. For $0<y\le\sqrt2$ the left side is not positive. For $y>\sqrt2$ all three factors are positive and grow with $y$, so the value $1$ is taken only once. At $y=1.454272$ the left side is still smaller than $1$, and at $y=1.454273$ it is larger.
 
 So two roots that nobody has ever seen could have a sum that you know. Is this enough to catch them?
 
@@ -156,7 +158,7 @@ Let $p$ be a polynomial over $\mathbb{C}$, and let $\bar p$ be the polynomial wi
 Every nonconstant polynomial with complex coefficients has a complex root.
 :::
 
-Let $w$ be a root of $p$, so $w=z$ or $w=\bar z$. Split off the factor $X-w$, and go on with what is left as long as it is not constant. So every nonconstant complex polynomial is a product of factors of degree $1$ over $\mathbb{C}$. So all nonconstant real polynomials split over one field of degree $2$ over $\mathbb{R}$. In this sense their roots cost $2$ together.
+Take $w=z$ if $p(z)=0$, and $w=\bar z$ otherwise. Then $p(w)=0$, as we have just seen. Split off the factor $X-w$, and go on with what is left as long as it is not constant. So every nonconstant complex polynomial is a product of factors of degree $1$ over $\mathbb{C}$. So all nonconstant real polynomials split over one field of degree $2$ over $\mathbb{R}$. In this sense their roots cost $2$ together.
 
 :::note
 *Several proofs.* Most proofs of this theorem come from analysis: they look for the place where $|p(z)|$ is smallest, or count how often a curve goes around $0$. The one told here goes back to Laplace. It uses as little about the real numbers as possible. [All proofs](/atom/ana.complex.fundamental-algebra)

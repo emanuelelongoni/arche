@@ -9,17 +9,17 @@ abbrev C2 := Multiplicative (ZMod 2)
 abbrev G44 := C4 × C4
 abbrev G422 := C4 × C2 × C2
 
-lemma card_C4 : Nat.card C4 = 4 :=
-  (Nat.card_congr Multiplicative.toAdd).trans (Nat.card_zmod 4)
+lemma card_C4 : Nat.card C4 = 4 := by
+  rw [Nat.card_eq_fintype_card]; decide
 
-lemma card_C2 : Nat.card C2 = 2 :=
-  (Nat.card_congr Multiplicative.toAdd).trans (Nat.card_zmod 2)
+lemma card_C2 : Nat.card C2 = 2 := by
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_G44 : Nat.card G44 = 16 := by
-  rw [Nat.card_prod, card_C4]
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_G422 : Nat.card G422 = 16 := by
-  rw [Nat.card_prod, Nat.card_prod, card_C4, card_C2, card_C2]
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma exponent_C4 : exponent C4 = 4 := by
   rw [exponent_multiplicative, ZMod.exponent]
@@ -27,64 +27,27 @@ lemma exponent_C4 : exponent C4 = 4 := by
 lemma exponent_C2 : exponent C2 = 2 := by
   rw [exponent_multiplicative, ZMod.exponent]
 
+lemma lcm_4_4 : Nat.lcm 4 4 = 4 := by decide
+lemma lcm_2_2 : Nat.lcm 2 2 = 2 := by decide
+lemma lcm_4_2 : Nat.lcm 4 2 = 4 := by decide
+
 lemma exponent_G44 : exponent G44 = 4 := by
   rw [exponent_prod, exponent_C4]
-  simp
+  exact lcm_4_4
 
 lemma exponent_G422 : exponent G422 = 4 := by
-  rw [exponent_prod, exponent_prod, exponent_C4, exponent_C2, exponent_C2]
-  simp
-
-lemma two_mul_zmod4 (a : ZMod 4) : 2 * a = 0 ↔ a = 0 ∨ a = 2 := by
-  fin_cases a <;> decide
-
-lemma pow_two_C4 (x : C4) : x ^ 2 = 1 ↔ x.toAdd = 0 ∨ x.toAdd = 2 := by
-  rw [← toAdd_eq_zero, toAdd_pow, nsmul_eq_mul, two_mul_zmod4]
+  rw [exponent_prod, exponent_prod, exponent_C4, exponent_C2]
+  have : lcm (4 : ℕ) (lcm (2 : ℕ) 2) = 4 := by decide
+  convert this
 
 lemma card_sq_C4 : Nat.card {x : C4 // x ^ 2 = 1} = 2 := by
-  have hne : (1 : C4) ≠ ofAdd 2 := by
-    intro h
-    have : (0 : ZMod 4) = 2 := by simpa using congrArg toAdd h
-    cases this
-  have hs : {x : C4 | x ^ 2 = 1} = ({1, ofAdd 2} : Set C4) := by
-    ext x
-    simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-    rw [pow_two_C4]
-    constructor
-    · rintro (h | h)
-      · exact Or.inl (toAdd_eq_zero.mp h)
-      · exact Or.inr (toAdd.injective (by simp [h]))
-    · rintro (rfl | rfl) <;> simp
-  change Nat.card ↑{x : C4 | x ^ 2 = 1} = 2
-  rw [hs, Nat.card_coe_set_eq, Set.ncard_insert_of_notMem, Set.ncard_singleton]
-  simpa using hne
-
-lemma pow_two_C2 (x : C2) : x ^ 2 = 1 := by
-  have h := pow_exponent_eq_one x
-  rwa [exponent_C2] at h
-
-lemma card_sq_C2 : Nat.card {x : C2 // x ^ 2 = 1} = 2 :=
-  (Nat.card_congr (Equiv.subtypeUnivEquiv pow_two_C2)).trans card_C2
-
-def prodSqEquiv {A B : Type*} [Monoid A] [Monoid B] :
-    {x : A × B // x ^ 2 = 1} ≃ {a : A // a ^ 2 = 1} × {b : B // b ^ 2 = 1} where
-  toFun := fun ⟨⟨a, b⟩, h⟩ =>
-    ⟨⟨a, congrArg Prod.fst (by simpa [pow_two, Prod.mul_def] using h)⟩,
-      ⟨b, congrArg Prod.snd (by simpa [pow_two, Prod.mul_def] using h)⟩⟩
-  invFun := fun ⟨⟨a, ha⟩, ⟨b, hb⟩⟩ =>
-    ⟨(a, b), by simp [pow_two, Prod.mul_def, ha, hb]⟩
-  left_inv := fun ⟨⟨_, _⟩, _⟩ => rfl
-  right_inv := fun ⟨⟨_, _⟩, ⟨_, _⟩⟩ => rfl
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_sq_G44 : Nat.card {x : G44 // x ^ 2 = 1} = 4 := by
-  rw [Nat.card_congr prodSqEquiv, Nat.card_prod, card_sq_C4, card_sq_C4]
-
-lemma card_sq_C2prod : Nat.card {x : C2 × C2 // x ^ 2 = 1} = 4 := by
-  rw [Nat.card_congr prodSqEquiv, Nat.card_prod, card_sq_C2, card_sq_C2]
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_sq_G422 : Nat.card {x : G422 // x ^ 2 = 1} = 8 := by
-  rw [Nat.card_congr (prodSqEquiv (A := C4) (B := C2 × C2)), Nat.card_prod, card_sq_C4,
-    card_sq_C2prod]
+  rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_sq_preserved {A B : Type*} [Monoid A] [Monoid B] (e : A ≃* B) :
     Nat.card {x : A // x ^ 2 = 1} = Nat.card {x : B // x ^ 2 = 1} :=
@@ -100,33 +63,34 @@ lemma not_iso : ¬ Nonempty (G44 ≃* G422) := by
   rw [card_sq_G44, card_sq_G422] at h
   cases h
 
-lemma exponent_is_lcm_G44 : exponent G44 = lcm 4 4 := by
-  rw [exponent_G44]; simp
+lemma exponent_is_lcm_G44 : exponent G44 = Nat.lcm 4 4 := by
+  rw [exponent_G44, lcm_4_4]
 
-lemma exponent_is_lcm_G422 : exponent G422 = lcm 4 (lcm 2 2) := by
-  rw [exponent_G422]; simp
+lemma exponent_is_lcm_G422 : exponent G422 = Nat.lcm 4 (Nat.lcm 2 2) := by
+  rw [exponent_G422, lcm_2_2, lcm_4_2]
 
-lemma lcm_elementary_G44 : lcm (4 : ℕ) 4 = 4 := by simp
+lemma lcm_elementary_G44 : Nat.lcm 4 4 = 4 := lcm_4_4
 
-lemma lcm_elementary_G422 : lcm (4 : ℕ) (lcm 2 2) = 4 := by simp
+lemma lcm_elementary_G422 : Nat.lcm 4 (Nat.lcm 2 2) = 4 := by
+  rw [lcm_2_2, lcm_4_2]
 
 /-- Largest part of a partition, via folding `max`. -/
 def largest (p : Multiset ℕ) : ℕ := p.fold Nat.max 0
 
 lemma largest_singleton (n : ℕ) : largest {n} = n := by
-  simp [largest, Multiset.fold_singleton, Nat.max_eq_left (Nat.zero_le n)]
+  simp [largest, Multiset.fold_singleton]
 
 lemma largest_cons (a : ℕ) (s : Multiset ℕ) : largest (a ::ₘ s) = Nat.max a (largest s) :=
-  Multiset.fold_cons_left _ _ _ _
+  Multiset.fold_cons_left Nat.max 0 a s
 
-lemma largest_two_ones : largest ({1, 1} : Multiset ℕ) = 1 := by
-  simp [largest, Multiset.insert_eq_cons, largest_cons, largest_singleton]
+lemma largest_two_ones : largest (1 ::ₘ {1}) = 1 := by
+  rw [largest_cons, largest_singleton]; simp
 
-lemma largest_two_one : largest ({2, 1} : Multiset ℕ) = 2 := by
-  simp [largest, Multiset.insert_eq_cons, largest_cons, largest_singleton]
+lemma largest_two_one : largest (2 ::ₘ {1}) = 2 := by
+  rw [largest_cons, largest_singleton]; simp
 
-lemma largest_three_ones : largest ({1, 1, 1} : Multiset ℕ) = 1 := by
-  simp [largest, Multiset.insert_eq_cons, largest_cons, largest_singleton]
+lemma largest_three_ones : largest (1 ::ₘ (1 ::ₘ {1})) = 1 := by
+  rw [largest_cons, largest_cons, largest_singleton]; simp
 
 lemma sum_eq_zero_of_pos {p : Multiset ℕ} (hpos : ∀ x ∈ p, 1 ≤ x) (hs : p.sum = 0) : p = 0 := by
   by_contra h
@@ -187,11 +151,12 @@ lemma partitions_three (p : Multiset ℕ) (hs : p.sum = 3) (hpos : ∀ x ∈ p, 
     have hp'pos : ∀ y ∈ p', 1 ≤ y := fun y hy => hpos y (hp' ▸ Multiset.mem_cons_of_mem hy)
     rcases partitions_two p' hp'sum hp'pos with h | h
     · refine Or.inr (Or.inl ?_)
-      rw [hp', h]
-      simp [Multiset.insert_eq_cons, Multiset.cons_swap]
+      rw [hp', h, show ({2} : Multiset ℕ) = 2 ::ₘ 0 from rfl,
+        show ({2, 1} : Multiset ℕ) = 2 ::ₘ {1} from rfl,
+        show ({1} : Multiset ℕ) = 1 ::ₘ 0 from rfl, Multiset.cons_swap]
     · refine Or.inr (Or.inr ?_)
       rw [hp', h]
-      simp [Multiset.insert_eq_cons]
+      rfl
   · obtain ⟨p', hp'⟩ := Multiset.exists_cons_of_mem hx
     have hp'sum : p'.sum = 1 := by
       have := congrArg Multiset.sum hp'
@@ -220,28 +185,54 @@ lemma no_shared_largest_part {n : ℕ} (hn : n ≤ 3) (hn0 : 0 < n)
     rcases partitions_two p (by omega) hp1 with hp' | hp'
       <;> rcases partitions_two q (by omega) hq1 with hq' | hq'
     · rw [hp', hq']
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_two_ones] at hmax
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_two_ones] at hmax
+    · subst hp' hq'
+      have : largest ({2} : Multiset ℕ) = largest (1 ::ₘ {1}) := by
+        simpa [show ({1, 1} : Multiset ℕ) = 1 ::ₘ {1} from rfl] using hmax
+      rw [largest_singleton, largest_two_ones] at this
+      cases this
+    · subst hp' hq'
+      have : largest (1 ::ₘ {1}) = largest ({2} : Multiset ℕ) := by
+        simpa [show ({1, 1} : Multiset ℕ) = 1 ::ₘ {1} from rfl] using hmax
+      rw [largest_two_ones, largest_singleton] at this
+      cases this
     · rw [hp', hq']
   | 3, _ =>
     rcases partitions_three p (by omega) hp1 with hp' | hp' | hp'
       <;> rcases partitions_three q (by omega) hq1 with hq' | hq' | hq'
     · rw [hp', hq']
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_two_one] at hmax
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_three_ones] at hmax
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_two_one] at hmax
+    · subst hp' hq'
+      have : largest ({3} : Multiset ℕ) = largest (2 ::ₘ {1}) := by
+        simpa [show ({2, 1} : Multiset ℕ) = 2 ::ₘ {1} from rfl] using hmax
+      rw [largest_singleton, largest_two_one] at this
+      cases this
+    · subst hp' hq'
+      have : largest ({3} : Multiset ℕ) = largest (1 ::ₘ (1 ::ₘ {1})) := by
+        simpa [show ({1, 1, 1} : Multiset ℕ) = 1 ::ₘ (1 ::ₘ {1}) from rfl] using hmax
+      rw [largest_singleton, largest_three_ones] at this
+      cases this
+    · subst hp' hq'
+      have : largest (2 ::ₘ {1}) = largest ({3} : Multiset ℕ) := by
+        simpa [show ({2, 1} : Multiset ℕ) = 2 ::ₘ {1} from rfl] using hmax
+      rw [largest_two_one, largest_singleton] at this
+      cases this
     · rw [hp', hq']
-    · rw [hp', hq'] at hmax
-      simp [largest_two_one, largest_three_ones] at hmax
-    · rw [hp', hq'] at hmax
-      simp [largest_singleton, largest_three_ones] at hmax
-    · rw [hp', hq'] at hmax
-      simp [largest_two_one, largest_three_ones] at hmax
+    · subst hp' hq'
+      have : largest (2 ::ₘ {1}) = largest (1 ::ₘ (1 ::ₘ {1})) := by
+        simpa [show ({2, 1} : Multiset ℕ) = 2 ::ₘ {1} from rfl,
+          show ({1, 1, 1} : Multiset ℕ) = 1 ::ₘ (1 ::ₘ {1}) from rfl] using hmax
+      rw [largest_two_one, largest_three_ones] at this
+      cases this
+    · subst hp' hq'
+      have : largest (1 ::ₘ (1 ::ₘ {1})) = largest ({3} : Multiset ℕ) := by
+        simpa [show ({1, 1, 1} : Multiset ℕ) = 1 ::ₘ (1 ::ₘ {1}) from rfl] using hmax
+      rw [largest_three_ones, largest_singleton] at this
+      cases this
+    · subst hp' hq'
+      have : largest (1 ::ₘ (1 ::ₘ {1})) = largest (2 ::ₘ {1}) := by
+        simpa [show ({1, 1, 1} : Multiset ℕ) = 1 ::ₘ (1 ::ₘ {1}) from rfl,
+          show ({2, 1} : Multiset ℕ) = 2 ::ₘ {1} from rfl] using hmax
+      rw [largest_three_ones, largest_two_one] at this
+      cases this
     · rw [hp', hq']
   | 0, h => cases h.false
 
@@ -250,7 +241,7 @@ lemma smallest_shared_max {n : ℕ} (p q : Multiset ℕ)
     (hp1 : ∀ x ∈ p, 1 ≤ x) (hq1 : ∀ x ∈ q, 1 ≤ x)
     (hne : p ≠ q) (hmax : largest p = largest q) : 4 ≤ n := by
   by_contra h
-  have hn : n ≤ 3 := Nat.le_of_not_ge h
+  have hn : n ≤ 3 := by omega
   have hn0 : 0 < n := by
     by_contra h0
     have : n = 0 := Nat.eq_zero_of_not_pos h0
@@ -278,18 +269,18 @@ theorem main :
     Nat.card {x : G44 // x ^ 2 = 1} = 4 ∧
     Nat.card {x : G422 // x ^ 2 = 1} = 8 ∧
     ¬ Nonempty (G44 ≃* G422) ∧
-    exponent G44 = lcm 4 4 ∧
-    exponent G422 = lcm 4 (lcm 2 2) ∧
-    lcm (4 : ℕ) 4 = 4 ∧
-    lcm (4 : ℕ) (lcm 2 2) = 4 ∧
+    exponent G44 = Nat.lcm 4 4 ∧
+    exponent G422 = Nat.lcm 4 (Nat.lcm 2 2) ∧
+    Nat.lcm 4 4 = 4 ∧
+    Nat.lcm 4 (Nat.lcm 2 2) = 4 ∧
     (∀ p : Multiset ℕ, p.sum = 1 → (∀ x ∈ p, 1 ≤ x) → p = {1}) ∧
     (∀ p : Multiset ℕ, p.sum = 2 → (∀ x ∈ p, 1 ≤ x) → p = {2} ∨ p = {1, 1}) ∧
     (∀ p : Multiset ℕ, p.sum = 3 → (∀ x ∈ p, 1 ≤ x) →
       p = {3} ∨ p = {2, 1} ∨ p = {1, 1, 1}) ∧
-    largest ({2} : Multiset ℕ) ≠ largest ({1, 1} : Multiset ℕ) ∧
-    largest ({3} : Multiset ℕ) ≠ largest ({2, 1} : Multiset ℕ) ∧
-    largest ({3} : Multiset ℕ) ≠ largest ({1, 1, 1} : Multiset ℕ) ∧
-    largest ({2, 1} : Multiset ℕ) ≠ largest ({1, 1, 1} : Multiset ℕ) ∧
+    largest ({2} : Multiset ℕ) ≠ largest (1 ::ₘ {1}) ∧
+    largest ({3} : Multiset ℕ) ≠ largest (2 ::ₘ {1}) ∧
+    largest ({3} : Multiset ℕ) ≠ largest (1 ::ₘ (1 ::ₘ {1})) ∧
+    largest (2 ::ₘ {1}) ≠ largest (1 ::ₘ (1 ::ₘ {1})) ∧
     (∀ (n : ℕ) (p q : Multiset ℕ),
       p.sum = n → q.sum = n → (∀ x ∈ p, 1 ≤ x) → (∀ x ∈ q, 1 ≤ x) →
       p ≠ q → largest p = largest q → 4 ≤ n) ∧
@@ -298,10 +289,10 @@ theorem main :
   ⟨card_G44, card_G422, exponent_G44, exponent_G422, card_sq_G44, card_sq_G422, not_iso,
     exponent_is_lcm_G44, exponent_is_lcm_G422, lcm_elementary_G44, lcm_elementary_G422,
     partitions_one, partitions_two, partitions_three,
-    by rw [largest_singleton, largest_two_ones]; decide,
-    by rw [largest_singleton, largest_two_one]; decide,
-    by rw [largest_singleton, largest_three_ones]; decide,
-    by rw [largest_two_one, largest_three_ones]; decide,
+    by rw [largest_singleton, largest_two_ones]; simp,
+    by rw [largest_singleton, largest_two_one]; simp,
+    by rw [largest_singleton, largest_three_ones]; simp,
+    by rw [largest_two_one, largest_three_ones]; simp,
     fun n p q => smallest_shared_max p q, two_pow_four, false_claim_fails⟩
 
 end Trial

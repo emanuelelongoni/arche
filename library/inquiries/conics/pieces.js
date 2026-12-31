@@ -126,16 +126,16 @@ export const pieces = {
     const left = picture(row.children[0], "-300 -300 600 600", "The point z and its path"), right = picture(row.children[1], "-300 -300 600 600", "The square of z and its path");
     row.children[0].append(el("<p>The point $z$</p>".replace(/\$(.)\$/, (_, x) => inline(`$${x}$`))));
     row.children[1].append(el(`<p>Its square ${inline("$w = z^2$")}</p>`));
-    const at = plane(88), near = plane(46, -40), wide = plane(30, -40), far = plane(17, -40);
+    const at = plane(88), SCALE = { 1: 46, 0: 30, "-1": 17 };
     let k = 1, B = [0.4, 1.1], u = 0; // u runs from 0 to 1 over the interval that is drawn
     const A = [1.9, 0], gl = S("g", {}, left), gr = S("g", {}, right);
-    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), (B = X.snap(A, [Math.min(1.2, B[0]), B[1]])), show()) });
+    const kick = grip(left, { cls: "square__b", step: 5, label: () => "The tip of the first velocity", at: () => at(X.add(A, B)), to: (p) => ((B = clip(2.6, X.sub(at.back(p), A))), (B = X.snap(A, [Math.min(1.2, B[0]), B[1]])), k < 0 && Math.abs(X.len(B) - X.len(A)) < 0.03 && (B = X.by(X.len(A) / X.len(B), B)), show()) });
     const show = () => {
       gl.replaceChildren();
       gr.replaceChildren();
-      const to = k > 0 ? near : k ? far : wide;
-      const [from, end] = k > 0 ? [0, TAU] : k < 0 ? [-1.6, 1.6] : [-3.5, 3.5], turn = k > 0 ? Math.PI : end;
+      const [from, end] = k > 0 ? [0, TAU] : X.visible(k, A, B, ...(k ? [-1.6, 1.6] : [-3.5, 3.5]), 3.2), turn = k > 0 ? Math.PI : end;
       const pts = X.range(241).map((i) => X.place(k, A, B, from + ((end - from) * i) / 240));
+      const to = plane(Math.min(SCALE[k], 245 / Math.max(...pts.flatMap((z) => X.square(z).map(Math.abs)))), -40);
       draw(gl, pts.map(at), "trace");
       draw(gr, pts.map((z) => to(X.square(z))), "trace");
       for (const i of X.range(24)) dot(gl, at(X.place(k, A, B, from + ((end - from) * i) / 24)), 4, "tick");
@@ -175,24 +175,24 @@ export const pieces = {
       for (const d of all) {
         const now = d === deg, a = d * RAD;
         if (sun) draw(g, X.orbit(X.sunFocus(a), X.SUN.a).map(at), now ? "trace" : "old");
-        else if (d === 90) seg(g, at([0, -1.25]), at([0, 1]), now ? "trace" : "old");
-        else draw(g, X.range(81).map((i) => ((i / 80) * 2.3) * Math.sign(Math.cos(a))).map((x) => [x, X.flat(a, x)]).filter(([, y]) => y > -1.25).map(at), now ? "trace" : "old");
+        else if (Math.abs(d) === 90) seg(g, at([0, -1.25]), at([0, d > 0 ? 1 : 0]), now ? "trace" : "old");
+        else draw(g, X.thrown(a, 1.25, 2.3).map(at), now ? "trace" : "old");
       }
       if (sun) dot(g, at([0, 0]), 15, "sun");
       if (foci) for (const d of all) {
         const now = d === deg, look = now ? "ring ring--now" : "ring", F = at(sun ? X.sunFocus(d * RAD) : X.flatFocus(d * RAD));
-        if (d !== 90) dot(g, F, now ? 9 : 6, look);
+        if (Math.abs(d) !== 90) dot(g, F, now ? 9 : 6, look);
         else if (sun) dot(g, F, 22, `${look} ring--open`); // the circle: this focus is in the Sun, so its ring goes around the Sun
-        else seg(g, X.add(F, [-14, 0]), X.add(F, [14, 0]), "limit"); // no parabola and no focus, only a top
+        else if (d > 0) seg(g, X.add(F, [-14, 0]), X.add(F, [14, 0]), "limit"); // no parabola and no focus, only a top
       }
       dot(g, at(here), 11, "ball");
       arrow(g, at(here), X.add(at(here), X.by(80, [Math.cos(deg * RAD), -Math.sin(deg * RAD)])), "shaft--you");
-      say(says, X.throwWords(all.length, sun, foci, all.includes(90)));
+      say(says, X.throwWords(all.length, sun, foci, all.includes(90), all.includes(-90)));
     };
     const place = el("<div></div>");
-    const make = () => place.replaceChildren(slider("Direction of the throw", sun ? 10 : 6, sun ? 170 : 174, 4, deg, (v) => ((deg = v), all.includes(v) || all.push(v), show())));
+    const make = () => place.replaceChildren(slider("Direction of the throw", sun ? 10 : -178, sun ? 170 : 178, 4, deg, (v) => ((deg = v), all.includes(v) || all.push(v), show())));
     const begin = () => ((deg = 70), (all = [70]), make(), show());
-    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in all directions", () => ((all = X.range(sun ? 41 : 43).map((i) => (sun ? 10 : 6) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Foci on or off", () => ((foci = !foci), show())], ["Begin again", begin]]), says));
+    box.append(side(choice([[false, "On Earth"], [true, "Around a Sun"]], false, (v) => ((sun = v), begin())), place, buttons([["Throw in many directions", () => ((all = X.range(sun ? 41 : 90).map((i) => (sun ? 10 : -178) + 4 * i)), all.includes(deg) || all.push(deg), show())], ["Foci on or off", () => ((foci = !foci), show())], ["Begin again", begin]]), says));
     make();
     show();
   },
@@ -204,15 +204,16 @@ export const pieces = {
     row.children[0].append(el("<p>The disc</p>"));
     row.children[1].append(el("<p>The velocities from one point</p>"));
     const at = plane(28), to = plane(250, 0, -30);
-    let g0 = 2, all = [2];
+    const ANGLE = Math.PI / 36; // the point of the edge moves by steps of 5 degrees, counted from 0 to 71
+    let g0 = 23, all = [23];
     const gl = S("g", {}, left), gr = S("g", {}, right);
     const hand = grip(left, {
-      cls: "folds__g", step: 12, label: () => "The point of the edge that is folded onto the mark",
-      at: () => at(X.fold(g0).G),
+      cls: "folds__g", step: 18, label: () => "The point of the edge that is folded onto the mark",
+      at: () => at(X.fold(g0 * ANGLE).G),
       to: (p) => {
         const [x, y] = at.back(p);
-        g0 = Math.round((Math.atan2(y, x) * 36) / Math.PI) * (Math.PI / 36);
-        all.some((g) => Math.abs(g - g0) < 1e-6) || all.push(g0);
+        g0 = (Math.round(Math.atan2(y, x) / ANGLE) + 72) % 72;
+        all.includes(g0) || all.push(g0);
         show();
       },
     });
@@ -221,11 +222,11 @@ export const pieces = {
       gr.replaceChildren();
       dot(gl, [0, 0], 280, "paper");
       for (const g of all) {
-        const f = X.fold(g), [p, q] = X.crease(f), now = g === g0;
+        const f = X.fold(g * ANGLE), [p, q] = X.crease(f), now = g === g0;
         seg(gl, at(p), at(q), now ? "crease crease--now" : "crease");
         if (!now) dot(gr, to(f.v), 6, "tick"), seg(gr, to([0, 0]), to(f.v), "old");
       }
-      const f = X.fold(g0);
+      const f = X.fold(g0 * ANGLE);
       seg(gl, at(f.F), at(f.G), "thread");
       seg(gl, at([0, 0]), at(f.G), "radius");
       arrow(gl, at(f.P), at(X.add(f.P, X.by(3.4, f.v))), "shaft--ink");
@@ -237,7 +238,7 @@ export const pieces = {
       hand.draw();
       say(says, X.foldWords(f, all.length));
     };
-    box.append(side(says, buttons([["Fold all around", () => ((all = [...X.range(36).map((i) => (i * Math.PI) / 18), g0]), show())], ["A new disc", () => ((all = [g0]), show())]])));
+    box.append(side(says, buttons([["Fold all around", () => ((all = [...new Set([...X.range(36).map((i) => 2 * i), g0])]), show())], ["A new disc", () => ((all = [g0]), show())]])));
     show();
   },
 

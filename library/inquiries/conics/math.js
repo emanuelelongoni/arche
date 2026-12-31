@@ -67,6 +67,12 @@ export const clock = (k, A, B, from, to, n = 200) => {
   const h = (to - from) / n, f = (t) => { const z = place(k, A, B, t); return dot(z, z); };
   return range(n).reduce((s, i) => s + (h / 6) * (f(from + i * h) + 4 * f(from + (i + 0.5) * h) + f(from + (i + 1) * h)), 0);
 };
+/** The part of the time from `from` to `end` around 0 in which the point stays within the square of half side r. */
+export const visible = (k, A, B, from, end, r) => {
+  const out = (t) => Math.max(...place(k, A, B, t).map(Math.abs)) > r;
+  const edge = (to) => { for (let i = 1; i <= 400; i++) if (out((to * i) / 400)) return (to * (i - 1)) / 400; return to; };
+  return [edge(from), edge(end)];
+};
 /** The times t at which the clock s has gone on by equal steps, from `from` to `to`. */
 export const ticks = (k, A, B, from, to, m) => {
   const n = 1200, h = (to - from) / n, all = clock(k, A, B, from, to, n), out = [from];
@@ -86,12 +92,17 @@ export const squareWords = (k, A, B) => {
     return `Left the ellipse has the half axes $${say(a, 2)}$ and $${say(b, 2)}$, and the pull comes from its centre. Right they are $${say((a * a + b * b) / 2, 2)}$ and $${say(a * b, 2)}$, and the Sun is $${say((a * a - b * b) / 2, 2)}$ away from the centre.`;
   }
   if (!k) return "Left nothing pulls, and the point goes on evenly on a line. Right it bends around the Sun and is pulled.";
-  const m = dot(B, B) - dot(A, A);
-  return `Left the point is pushed away from the centre. The first distance is $${say(len(A), 2)}$ and the first speed is $${say(len(B), 2)}$. ${m > 0.06 ? "Right it bends around the Sun and is pulled." : m < -0.06 ? "Right it is pushed away by the Sun and bends the other way. No planet does this." : "Right it runs nearly on a straight line. The Sun has nearly no strength."}`;
+  const m = dot(B, B) - dot(A, A), a = say(len(A), 2), b = say(len(B), 2), none = Math.abs(m) < 1e-9;
+  return `Left the point is pushed away from the centre. The first distance is $${a}$ and the first speed is ${none ? "the same number" : a === b ? `a little ${m > 0 ? "greater" : "less"}` : `$${b}$`}. ${none ? "Right the Sun has no strength, and the point runs evenly on a straight line." : m > 0 ? "Right it bends around the Sun and is pulled." : "Right it is pushed away by the Sun and bends the other way. No planet does this."}`;
 };
 
 /* The fountain. On Earth H = 1. Around the Sun at 0 the thrower is at (2, 0), and all orbits have a = 2, μ = 1. */
 export const flat = (angle, x) => { const [p, q] = dir(angle); return (q / p) * x - (x * x) / (4 * p * p); };
+/** The curve of a throw on Earth, as points, until it is `low` under the start or `wide` beside it. Its time s runs so that the height is 2s sin − s². */
+export const thrown = (angle, low, wide, n = 100) => {
+  const [p, q] = dir(angle), end = q + Math.sqrt(q * q + low);
+  return range(n + 1).map((i) => (end * i) / n).map((s) => [2 * p * s, 2 * q * s - s * s]).filter(([x]) => Math.abs(x) <= wide);
+};
 export const flatFocus = (angle) => [Math.sin(2 * angle), -Math.cos(2 * angle)];
 export const SUN = { r: 2, a: 2 };
 /** The other focus for a throw from (r, 0) in the direction `angle`: mirror the direction from the Sun to the thrower in the line of the throw, and go 2a − r in the mirrored direction. */
@@ -101,12 +112,13 @@ export const orbit = (f, a, n = 180) => range(n + 1).map((i) => {
   const u = dir((TAU * i) / n), q = (4 * a * a - dot(f, f)) / (4 * a);
   return by(q / (1 - dot(f, u) / (2 * a)), u);
 });
-/** `up`: is the throw at 90° among them? On Earth it has no parabola, and around the Sun it gives the circle. */
-const fociWords = (n, sun, up) => {
+/** `up`, `down`: is the throw at 90° or at −90° among them? On Earth they have no parabola, and around the Sun the throw at 90° gives the circle. */
+const fociWords = (n, sun, up, down) => {
+  if (n < 2 && down) return " This throw has no parabola and no focus.";
   if (n < 2) return !up ? " The small ring is a focus of its curve." : sun ? " Its curve is a circle, and both foci are in the Sun." : " This throw has no parabola and no focus. The short line marks its top. Near it lie the foci of the throws that are nearly vertical.";
-  return ` Each small ring is a focus.${!up ? "" : sun ? " The ring around the Sun belongs to the circle." : " The short line marks the top of the vertical throw, which has no focus."}`;
+  return ` Each small ring is a focus.${!up ? "" : sun ? " The ring around the Sun belongs to the circle." : down ? " The throws straight up and straight down have none. The short line marks the top of the first." : " The short line marks the top of the throw straight up, which has no focus."}`;
 };
-export const throwWords = (n, sun, foci, up) => `${n < 2 ? "One throw" : `${n} throws`}${sun ? " around the Sun" : ""}${n < 2 ? "" : ", all with the same speed"}.${foci ? fociWords(n, sun, up) : ""}`;
+export const throwWords = (n, sun, foci, up, down) => `${n < 2 ? "One throw" : `${n} throws`}${sun ? " around the Sun" : ""}${n < 2 ? "" : ", all with the same speed"}.${sun && n > 1 ? " The opposite throws run through the same curves backwards." : ""}${foci ? fociWords(n, sun, up, down) : ""}`;
 
 /* The disc of paper: the Sun in the centre, the edge at 2a = 10, the mark at (8, 0). */
 export const DISC = { a: 5, c: 4, b: 3 };

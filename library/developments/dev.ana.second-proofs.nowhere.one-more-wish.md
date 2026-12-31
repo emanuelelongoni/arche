@@ -137,7 +137,7 @@ We have now proved in two ways that there is a continuous function without slope
 ::proofs named-or-most
 
 :::note
-*Nothing is shown to you.* The first proof puts a function on the table. The second does not point at any, and yet says more: whoever picks a function without looking has to be very unlucky to find a slope. But unlucky in which sense? Not in the sense of a chance, for no chance was defined here.
+*Nothing is shown to you.* The first proof puts a function on the table. The second does not point at any, and yet says more: whoever picks a function without looking has to be very unlucky to find a slope. But unlucky in which sense? Not in the sense of a chance, for no chance was defined here. There is also a proof by chance: with probability $1$ [a random path](/atom/prob.brownian.rough), the path of a Brownian motion, has a slope at no time.
 :::
 
 ::drills few

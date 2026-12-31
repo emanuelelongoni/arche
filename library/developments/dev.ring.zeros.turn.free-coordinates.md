@@ -13,7 +13,7 @@ Three complex numbers satisfy the one equation
 $$xy+yz+zx=1 .$$
 Can one choose two of them freely? If $x$ and $y$ are given, then $z\,(x+y)=1-xy$. For $x+y\ne0$ there is exactly one $z$. For $x+y=0$ there is none, or, if also $xy=1$, every $z$ will do.
 
-So $x$ and $y$ are free, but not completely. Some pairs are missing, and over some pairs there are infinitely many points.
+So no equation holds between $x$ and $y$ alone. But some pairs $(x,y)$ are missing, and over some pairs there are infinitely many points.
 
 :::write guess line
 Can one measure something else, two numbers $u$ and $v$ calculated from $x,y,z$, such that *every* pair $(u,v)$ occurs, and each only finitely often? Guess. If you think yes, try to find them.
@@ -43,27 +43,27 @@ Is $F(X_1,\dots,X_{n-1},1)$ the zero polynomial? And can a polynomial that is no
 +++
 Different terms of degree $m$ stay different if one inserts $X_n=1$, because the exponent of $X_n$ can be found again from the others. So $F(X_1,\dots,X_{n-1},1)$ is a polynomial other than $0$.
 
-Such a polynomial is not $0$ at every point of $K^{n-1}$. For one unknown this holds because it has only finitely many roots. For more unknowns sort by powers of the last one. Some coefficient is not the zero polynomial, and by induction it is not $0$ for a suitable choice of the first unknowns. Then only finitely many values of the last one are forbidden.
+For $n=1$ it is a constant other than $0$, and we are done. For $n\ge2$ there is at least one point of $K^{n-1}$ at which it is not $0$. For one unknown this holds because it has only finitely many roots. For more unknowns sort by powers of the last one. Some coefficient is not the zero polynomial, and by induction it is not $0$ for a suitable choice of the first unknowns. Then only finitely many values of the last one are forbidden.
 :::
 
 ::drills turning
 
 ## One equation after the other
 
-Now let there be many equations, or a ring that is generated over $K$ by finitely many elements $x_1,\dots,x_n$. We look for elements $y_1,\dots,y_d$ that are free, so that no equation holds between them, and over which everything is integral.
+Now let there be many equations. Or, in the language of rings, let $A\ne0$ be a commutative ring that contains the field $K$ and is generated over $K$ by finitely many elements $x_1,\dots,x_n$. For now let $K$ be infinite. We look for elements $y_1,\dots,y_d$ that are free, so that no equation holds between them, and over which everything is integral.
 
 :::pause
 What should one do if no equation holds between $x_1,\dots,x_n$? And if there is one, $f(x_1,\dots,x_n)=0$?
 +++
-In the first case take the $x_i$ themselves. In the second case turn: with $u_i=x_i-c_ix_n$ for $i<n$ and good $c_i$, the element $x_n$ is integral over $K[u_1,\dots,u_{n-1}]$. Now there are only $n-1$ generators. Ask the same question about them.
+In the first case take the $x_i$ themselves. In the second case turn: with $u_i=x_i-c_ix_n$ for $i<n$ and good $c_i$, the element $x_n$ is integral over $K[u_1,\dots,u_{n-1}]$. So $A=B[x_n]$ is integral over the ring $B=K[u_1,\dots,u_{n-1}]$ inside it. Perhaps $B=A$, but the list of generators has become shorter: it has $n-1$ members. Ask the same question about $B$ and this list.
 :::
 
 After at most $n$ rounds this ends. Let us do it once by hand.
 
 :::write rounds proof | Two rounds
-Take the two equations $xy=z$ and $xz=y$ in three unknowns.
+Take the two equations $xy=z$ and $xz=y$ for three complex numbers.
 
-1. Put $x=u+y$. Which monic equation for $y$ over $K[u,z]$ do you get?
+1. Put $x=u+y$. Which monic equation for $y$ over $\mathbb C[u,z]$ do you get?
 2. Now find an equation between $u$ and $z$ alone. Is it monic in $z$?
 3. How many coordinates are free? Find all solutions, and see how many points lie over a number $u$.
 +++ hint
@@ -73,12 +73,12 @@ The second equation becomes $(z-1)\,y=-uz$. Multiply the first one by $(z-1)^2$.
 
 2. The hint gives $u^2z^2-u^2z(z-1)-z(z-1)^2=0$, and this is
 $$z\,\big((z-1)^2-u^2\big)=0 .$$
-It is monic in $z$ of degree $3$. So $z$ is integral over $K[u]$, and then so are $y$ and $x=u+y$.
+It is monic in $z$ of degree $3$. So $z$ is integral over $\mathbb C[u]$, and then so are $y$ and $x=u+y$.
 
-3. One, namely $u=x-y$. From $z=0$, $z=1-u$ and $z=1+u$ one gets three lines: the points $(u,0,0)$, the points $(1,\,1-u,\,1-u)$ and the points $(-1,\,-1-u,\,1+u)$. Over each $u$ lies one point of each line. For $x$ itself this would be wrong: over $x=1$ lies a whole line.
+3. One, namely $u=x-y$. From $z=0$, $z=1-u$ and $z=1+u$ one gets three lines: the points $(u,0,0)$, the points $(1,\,1-u,\,1-u)$ and the points $(-1,\,-1-u,\,1+u)$. These are all solutions, for $x\cdot xy=y$ means $(x^2-1)\,y=0$. Over each $u$ lies one point of each line. These are three different points, except for $u=1$ and $u=-1$. There two of them are equal, and two points are left. For $x$ itself this would be wrong: over $x=1$ lies a whole line.
 :::
 
-In general one goes on in the same way with fewer generators. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
+In general one goes on in the same way with $B$ and the shorter list. [Integral over integral is integral](/atom/ring.comm.integral-closure), so in the end everything is integral over the last ring.
 
 :::atom ring.comm.normalisation | Noether's normalisation lemma
 Let $K$ be a field, and let the commutative ring $A\ne0$ contain $K$ and be generated over $K$ by $x_1,\dots,x_n$. Then there are $d\le n$ and elements $y_1,\dots,y_d\in A$ that satisfy no polynomial equation with coefficients in $K$ except the trivial one, such that $A$ is integral over $K[y_1,\dots,y_d]$.
@@ -87,9 +87,9 @@ Let $K$ be a field, and let the commutative ring $A\ne0$ contain $K$ and be gene
 For an infinite field [the $y_i$ can be linear combinations of the $x_i$](/atom/ring.comm.normalisation-linear). The name honours Emmy Noether, who proved it in 1926.
 
 :::pause
-What are $d$ and $y_1,\dots,y_d$ for the circle $x^2+y^2=1$, for the two lines $xy=0$, for the three axes in space, and for finitely many points?
+Let $A$ be the ring of the polynomial functions on a set of complex points. What are $d$ and $y_1,\dots,y_d$ for the circle $x^2+y^2=1$, for the two lines $xy=0$, for the three axes in space, and for finitely many points, at least one?
 +++
-For the circle $d=1$ and $y_1=x$. For $xy=0$ take $y_1=x-y$: then $x=y_1+y$ gives $y^2+y_1y=0$. For the axes take $y_1=x+y+z$. Each of the coordinates satisfies $X(X-y_1)=0$, for on each axis at most one coordinate is not $0$, and it is then $y_1$. For finitely many points $d=0$.
+For the circle $d=1$ and $y_1=x$. For $xy=0$ take $y_1=x-y$: then $x=y_1+y$ gives $y^2+y_1y=0$. For the axes take $y_1=x+y+z$. Each of the coordinates satisfies $X(X-y_1)=0$, for on each axis at most one coordinate is not $0$, and it is then $y_1$. For finitely many points $d=0$. For a coordinate has only finitely many values $a$ there, and it satisfies the monic equation $\prod_a(X-a)=0$ with constant coefficients.
 :::
 
 *The number $d$ says how many coordinates are free.* It does not depend on the choices: [it is the dimension of $A$](/atom/ring.comm.dimension), the length of the longest chains of prime ideals.
@@ -112,7 +112,7 @@ One has to be cleverer: [use a curve instead of a straight ray][^bent]. Put $u=x
   Instead of parallel lines one takes the parallel curves $x=u+y^2$. Here are some of them for the hyperbola $xy=1$. The far ends of its arms no longer come to rest.
 
 :::write digits proof | Every term gets its own exponent
-Let $e$ be larger than all exponents that occur in $f$. Show that the numbers $ei+j$ are different for different terms $x^iy^j$ of $f$. Conclude that $f(u+y^e,y)$ has a constant other than $0$ as its first coefficient in $y$.
+Let $f\ne0$ be a polynomial in $x$ and $y$, and let $e\ge2$ be larger than all exponents that occur in $f$. Show that the numbers $ei+j$ are different for different terms $x^iy^j$ of $f$. Conclude that $f(u+y^e,y)$ has a constant other than $0$ as its first coefficient in $y$.
 +++ hint
 Think of numbers with two digits.
 +++
@@ -123,7 +123,7 @@ So among the highest powers that the terms bring there is one that is the larges
 
 ::live ring-zeros/weights
 
-With more unknowns one takes $u_i=x_i-x_n^{e^i}$, and numbers with $n$ digits. This works over every field. The price is a higher degree, so there may be more points above each point.
+With more unknowns one takes $u_i=x_i-x_n^{e^i}$, and numbers with $n$ digits. This works over every field. But the degree in $x_n$ can become higher than after a turn, and then the bound for the number of points above a point is higher too.
 
 :::pause
 Do it for $xy(x+y)=1$ over $\mathbb F_2$. Is $e=2$ enough, although the exponent $2$ occurs? Which equation do you get for $y$?
@@ -158,7 +158,7 @@ Let $V\subseteq\mathbb C^n$ be the set of the common zeros of some polynomials. 
 :::pause
 Find complex points of the circle $x^2+y^2=1$ that are as far away as you like.
 +++
-For $x=1000$ take $y$ with $y^2=1-1000000$, so $y=\pm i\sqrt{999999}$.
+For every real $t>1$ take $x=t$ and $y=i\sqrt{t^2-1}$. Then $x^2+y^2=t^2-(t^2-1)=1$, and the distance from the origin is at least $t$.
 :::
 
 ::drills box
@@ -168,11 +168,11 @@ For $x=1000$ take $y$ with $y^2=1-1000000$, so $y=\pm i\sqrt{999999}$.
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- After a suitable turn one equation becomes monic in one unknown. Bad are only the directions in which the top terms are $0$.
-- Repeating this, one finds $d$ free elements over which everything is integral. Every choice of their values occurs, over an algebraically closed field, and only finitely often.
+- Over an infinite field a polynomial that is not constant becomes monic in one unknown after a suitable turn, if one also divides by a constant. Bad are only the directions in which the top terms are $0$.
+- Repeating this, one finds $d$ free elements over which everything is integral. This holds for every commutative ring $A\ne0$ that contains a field and is generated over it by finitely many elements. For a system with solutions over an algebraically closed field, every choice of values of the free elements occurs, and only finitely often.
 - The number $d$ is the dimension.
 - Over a finite field all directions can be bad. Then one uses $x-y^e$ with a large $e$, and each term gets its own exponent like a number with digits.
-- An infinite set of complex solutions is never bounded.
+- The set of *all* complex solutions of a system of polynomial equations is finite or unbounded.
 :::
 
 ## Problems
@@ -186,7 +186,7 @@ Let $n\ge2$, and let $f$ be a complex polynomial in $n$ unknowns that is not con
 2. Let $g$ be another polynomial that is $0$ at no solution of $f=0$. Show that $g$ is a unit in $\mathbb C[X_1,\dots,X_n]/(f)$. Give an example in which $g$ is not constant on $f=0$.
 3. Find a real polynomial in two unknowns with exactly one real zero. What goes wrong in the first part?
 +++ hint
-For the first part turn so that $f$ is monic in $x_n$. For the second one use a reason.
+For the first part turn, and divide by a constant, so that $f$ is monic in $x_n$. For the second one use a reason.
 +++
 1. After a turn $f$ is, up to a constant factor, monic in $x_n$ with a degree of at least $1$. For all values of the $n-1\ge1$ other coordinates there is an $x_n$. These are infinitely many points.
 

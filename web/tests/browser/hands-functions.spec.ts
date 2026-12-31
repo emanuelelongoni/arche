@@ -9,7 +9,7 @@ test("contour lines that touch make a cliff", async ({ page }) => {
   await expect(plate).toContainText("The heights are known up to 1/4.");
   await plate.getByRole("slider", { name: "Where a new line lies in its gap" }).focus();
   for (let i = 0; i < 10; i++) await page.keyboard.press("ArrowLeft");
-  await expect(plate).toContainText("The lines touch. There is a cliff.");
+  await expect(plate).toContainText("The lines touch. There is a cliff: at one point the height is 1, and just to its left it is 0.");
 });
 
 test("two functions that do not tell two points apart", async ({ page }) => {
@@ -21,25 +21,25 @@ test("two functions that do not tell two points apart", async ({ page }) => {
   for (let i = 0; i < 50; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("The images are near, and the points are far from each other.");
   await plate.getByRole("button", { name: "cos ½t and sin ½t" }).click();
-  await expect(plate).toContainText("Here the two values tell the point from 0 clearly.");
+  await expect(plate).toContainText("it never gets there. The two values tell the point from 0 clearly.");
 });
 
 test("a digit adds its weight", async ({ page }) => {
   await open(page, read("functions.countable-distance.half-of-the-half"));
   const plate = page.locator(".plate").first();
-  await expect(plate).toContainText("The first 10 places give 0.124.");
+  await expect(plate).toContainText("The first 10 places give about 0.124.");
   await plate.getByRole("button", { name: "Digit at place 1: 0" }).click();
-  await expect(plate).toContainText("The first 10 places give 0.624.");
+  await expect(plate).toContainText("The first 10 places give about 0.624.");
   await plate.getByRole("button", { name: "1, 1, 1, …" }).click();
-  await expect(plate).toContainText("Two lists that differ everywhere have no distance.");
+  await expect(plate).toContainText("For two lists that differ everywhere the sum is infinite, so these weights give no distance.");
 });
 
 test("more rounds make the error smaller", async ({ page }) => {
   await open(page, read("compact.tietze.two-thirds"));
   const plate = page.locator(".plate").first();
-  await expect(plate).toContainText("allowed 0.667");
+  await expect(plate).toContainText("≈ 0.66667.");
   await plate.getByRole("button", { name: "12 rounds" }).click();
-  await expect(plate).toContainText("allowed 0.008");
+  await expect(plate).toContainText("≈ 0.00771.");
 });
 
 test("weights that are cut off end before the border", async ({ page }) => {

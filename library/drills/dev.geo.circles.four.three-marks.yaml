@@ -37,8 +37,8 @@ piles:
     - The number also decides about circles.
     - If one order gives a number that is not real, all orders do.
     answer: 0
-    explanation: For four points on a circle *or* on a line the number is real, and only for these. So one calculation answers both questions. The number
-      itself depends on the order, but $1 - \lambda$ and $\frac1\lambda$ are real exactly if $\lambda$ is, so the answer does not depend on it.
+    explanation: For four points on a circle *or* on a line the number is real, and only for these. So one calculation answers the question whether they lie on one circle or line. It
+      does not say on which of the two. The number itself can depend on the order, but $1 - \lambda$ and $\frac1\lambda$ are real exactly if $\lambda$ is, so the answer does not depend on it.
     lean:
       status: open
       scope: To be written.
@@ -87,7 +87,7 @@ piles:
   - id: dev.geo.circles.four.three-marks/cube-infinity
     marks: {purpose: see-the-cube, capability: recognise, about: [geo.inversion.miquel], needs: [], world: the figure with three marks, load: 1}
     form: choice
-    question: In the figure of a triangle with three marks and three circles there are eight points and six circles or lines. Which of the six go through
+    question: A triangle has a mark on each side line, and no mark is a corner. The common point of the three circles is different from the three marks. Which of the three side lines and the three circles go through
       the point $\infty$?
     options:
     - The three side lines
@@ -97,8 +97,8 @@ piles:
     notes:
     - ''
     - A circle does not contain $\infty$.
-    - In a cube each corner lies on three sides only.
-    - Then one would have only seven points.
+    - Each of the three circles goes through three points that are not on one line. Can it contain $\infty$?
+    - What does every line contain?
     answer: 0
     explanation: 'Each line contains $\infty$, and no circle does. In a cube three sides meet in each corner, and this fits: the three side lines have $\infty$
       in common. If one forgets this point, one sees seven points and wonders why a cube should help.'
@@ -118,10 +118,10 @@ piles:
     - ''
     - The question is about the fourth.
     - The figure is flat, and no angle is added in the proof.
-    - A point lies on only three of the six.
+    - For this all six would have to go through the centre of the inversion, and nothing says that they have a common point. The three side lines of a triangle, for example, have none in the plane.
     answer: 0
-    explanation: In the product of the four walls the upright edges occur once above and once below, so they cancel. What remains is the floor times the
-      lid. Walls and floor are real and not $0$, so the lid is real. With angles one would need several cases, since angles are added in one figure and
+    explanation: Multiply the cross ratios of the first and the third wall and divide by those of the second and the fourth. Then the upright edges occur once above and once below,
+      up to signs that cancel. What remains is the floor times the lid. Walls and floor are real and not $0$, so the lid is real. With angles without signs one would need several cases, since angles are added in one figure and
       subtracted in another.
     lean:
       status: open

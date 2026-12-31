@@ -4,8 +4,9 @@ piles:
   title: Walk or paint
   show: 1
   place: after the statement that a space one can walk across is connected
-  note: '*Two tools, two directions.* A walk proves that a space is in one piece. A painting proves that it is not. Decide
-    first which answer you expect, and then take the tool that can prove it.'
+  note: '*Two tools, two directions.* A walk between any two points proves that a space is in one piece, if it has a point.
+    A painting without a border that uses both colours proves that it is not. Decide first which answer you expect, and then
+    take the tool that can prove it.'
   items:
   - id: dev.top.connected.countable-holes.more-routes-than-holes/which-can-be-crossed
     marks:
@@ -37,9 +38,10 @@ piles:
     - 1
     - 3
     explanation: 'In the second set one can go through $(0, 0)$, which belongs to it. In the fourth one can go along lines
-      $x = a$ and $y = b$ with fractions $a$ and $b$: from any point one reaches such a line, and all these lines cross each
-      other. In the first the distance from the centre skips the value $1$, and in the third $x$ skips $0$. In the last, the
-      first coordinate of a path takes only fractions as values, so it is constant, and so is the second.'
+      $x = a$ and $y = b$ with fractions $a$ and $b$: from any point one reaches such a line. Each upright line of this kind
+      crosses each level one, so one gets from any of them to any other, if need be over a third. In the first the distance
+      from the centre skips the value $1$, and in the third $x$ skips $0$. In the last, the first coordinate of a path takes
+      only fractions as values, so it is constant, and so is the second.'
     lean:
       status: open
       scope: To be written.
@@ -83,12 +85,16 @@ piles:
     answer: 2
     explanation: This line needs that one can walk between a point and all points near it, inside $X$. In an open part of
       the plane this is so, for there is a disc around each point. In a general space there may be no path at all between
-      points that are near.
+      points that are near, even if the space is connected. Take the curve $y = \sin \frac1x$ for $0 < x \le 1$ and the segment
+      of all $(0, y)$ with $-1 \le y \le 1$. Every point of the segment has points of the curve in each of its neighbourhoods,
+      so in a painting without a border it has the colour of the curve, and the space is connected. But a path that leaves
+      the segment would have to reach the heights $1$ and $-1$ again and again just after its last moment there, and so it
+      would not be continuous.
     lean:
       status: open
       scope: To be written.
 - name: routes
-  title: Each obstacle spoils one route
+  title: Each hole spoils at most one route of the fan
   show: 2
   place: after the proof for countably many holes
   note: '*What does the proof know?* It knows nothing about the places of the holes. So change the question a little, and
@@ -139,7 +145,7 @@ piles:
       none at $p$ or $q$, cannot stop a walker?
     options:
     - the graphs of $t \cdot x (1 - x)$ for all real $t$
-    - the graphs of $n \cdot x(1 - x)$ for all whole numbers $n$
+    - the graphs of $n \cdot x(1 - x)$ for all $n = 1, 2, 3, \dots$
     - for each real $t \ge 1$ the way from $p$ along the axis to $(\tfrac12, 0)$, then up to $(\tfrac12, t)$, and then straight
       to $q$
     - for each real $t > 0$ the way up to $(0, t)$, across to $(1, t)$, and down to $q$
@@ -150,10 +156,11 @@ piles:
     - ''
     answer:
     - 0
-    explanation: One needs uncountably many routes, any two of which meet only in $p$ and $q$. The second family is countable,
-      so countably many holes could spoil all of it. In the third all routes begin alike. In the last all routes run along
-      the line $x = 0$ at the beginning, so the hole $(0, \frac1n)$ spoils every route with $t \ge \frac1n$, and all holes
-      of this kind together spoil them all.
+    explanation: It is enough that there are uncountably many routes and that each hole spoils at most countably many of them.
+      In the first family a hole $(x, y)$ with $0 < x < 1$ lies only on the graph with $t = \frac{y}{x(1 - x)}$, and any other
+      hole on none. The second family is countable, so countably many holes could spoil all of it. In the third all routes
+      begin alike. In the last all routes run along the line $x = 0$ at the beginning, so the hole $(0, \frac1n)$ spoils every
+      route with $t \ge \frac1n$, and all holes of this kind together spoil them all.
     lean:
       status: open
       scope: To be written.
@@ -239,14 +246,14 @@ piles:
     options:
     - $f$ is $0$ at exactly one point.
     - $f$ is $0$ at exactly one point, and $f$ has positive and negative values.
-    - $f$ is $0$ exactly at the points with whole coordinates.
+    - $f$ is $0$ exactly at the points whose two coordinates are integers, negative ones included.
     - $f$ takes every real value, and each one exactly once.
     - $f$ takes every real value, and each one uncountably often.
     notes:
     - ''
     - Is $0$ strictly between two values?
     - ''
-    - The plane is not the line.
+    - If it takes every value, how often must it take the value $0$?
     - ''
     answer:
     - 0
@@ -292,8 +299,9 @@ piles:
       the theorem on the values of continuous functions on the plane?
     answer: false
     explanation: The theorem speaks of functions whose values are real numbers. The values of $z^2 - 1$ are complex numbers,
-      and among these there is no between. The real part and the imaginary part of $f$ are real functions, and each of them
-      is $0$ at uncountably many points.
+      and a path of complex numbers can lead from $-1$ to $1$ around $0$. So the proof, which needs that a path cannot get
+      past a value in between, does not apply. The real part and the imaginary part of $f$ are real functions, and each of
+      them is $0$ at uncountably many points.
     lean:
       status: open
       scope: To be written.

@@ -9,12 +9,12 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-Take the pairs $(m, n)$ of whole numbers with $m \le n$. If you add two of them, you get another one. The pairs $(0, 0)$, $(0, 1)$ and $(1, 1)$ are [three corners of a square][^stair]. The fourth corner is $(1, 0)$, and it is missing.
+Take the pairs $(m, n)$ of integers with $m \le n$. If you add two of them, you get another one. The pairs $(0, 0)$, $(0, 1)$ and $(1, 1)$ are [three corners of a square][^stair]. The fourth corner is $(1, 0)$, and it is missing.
 
 [^stair]: ![stair]
   Some of the pairs with $m \le n$. The hollow corner is missing.
 
-Now take a set of pairs of whole numbers that is closed under *subtraction* as well. Then the fourth corner is never missing. For
+Now take a set of pairs of integers that is closed under addition *and* under subtraction. Then the fourth corner is never missing. For
 
 $$(a, c) - (b, c) + (b, d) = (a, d) .$$
 
@@ -61,7 +61,7 @@ $(x / y) y = x$ is one of the laws. So $p(x, y, y) = x$ holds.
 In the example $(x / y) z = -(-x - y) - z = x + y - z$. So $p(x, x, y) = 2x - y$. For $x = 0$ and $y = 1$ this is $2$, and not $1$. The second rule fails.
 :::
 
-With the other bracket it is the other way round. For $x (y \backslash z)$ the rule $p(x, x, y) = y$ holds, and the first one fails. Each of the two is half right.
+In a group one can also begin with $x (y^{-1} z)$, and this is $x (y \backslash z)$. Here it is the other way round. The rule $p(x, x, y) = y$ is the first law. But in the example $0 \cdot (1 \backslash 1) = 0 \cdot 1 = 2$ and not $0$, so $p(x, y, y) = x$ fails. Each of the two is half right.
 
 *Repair it.* Take $x (y \backslash z)$, which does the second rule. For the first rule it gives $x (y \backslash y)$, and this need not be $x$. So put something in the place of $x$ that becomes $x$ after multiplying by $y \backslash y$:
 
@@ -75,7 +75,7 @@ $p(x, y, y) = \bigl( x / (y \backslash y) \bigr) (y \backslash y) = x$ by the th
 For $p(x, x, y)$ note that $x (x \backslash x) = x$ by the first law. So $x / (x \backslash x) = x$ by the fourth law. Hence $p(x, x, y) = x (x \backslash y) = y$.
 :::
 
-So [in Latin squares three corners force the fourth](/atom/alg.corners.eg-latin), without a neutral element and without a law about brackets. But we had to be clever. Must one always be so lucky?
+So [in Latin squares with the multiplication and both divisions as operations three corners force the fourth](/atom/alg.corners.eg-latin), without a neutral element and without a law about brackets. But we had to be clever. Must one always be so lucky?
 
 ::drills terms
 
@@ -83,7 +83,7 @@ So [in Latin squares three corners force the fourth](/atom/alg.corners.eg-latin)
 
 Now let a class be described by laws, and suppose only that in it three corners always force the fourth. We look for a term, and we have no idea what it looks like.
 
-The trick is to choose the corners so that they know nothing. Take [the free algebra $F$ on two letters $x$ and $y$](/read/dev.alg.laws.free-unique.nothing-equal-without-reason). Its elements are the terms in $x$ and $y$, and two of them are equal only if this is a law of the class. Take the three pairs
+The trick is to choose the corners so that they know nothing. Take [the free algebra $F$ on two letters $x$ and $y$](/read/dev.alg.laws.free-unique.nothing-equal-without-reason). Its elements are the terms in $x$ and $y$, where two terms count as the same element exactly if their equality is a law of the class. Take the three pairs
 
 $$(x, x), \quad (x, y), \quad (y, y),$$
 
@@ -116,7 +116,7 @@ For a class of algebras that is described by laws the following are equivalent.
 (d) For any two congruences $\alpha$ and $\beta$ on a member $\alpha \circ \beta = \beta \circ \alpha$.
 :::
 
-A [*congruence*](/read/dev.alg.structures.quotient.what-one-may-forget) is an equivalence relation that is an algebra of pairs. For the relations $\alpha$ and $\beta$, $\alpha \circ \beta$ means a step of $\alpha$ and then one of $\beta$. That (a) and (d) are equivalent [was found by Anatoly Maltsev](/atom/alg.universal.malcev) in $1954$, and a term as in (a) bears his name.
+A [*congruence*](/read/dev.alg.structures.quotient.what-one-may-forget) is an equivalence relation that is an algebra of pairs. For the relations $\alpha$ and $\beta$, $\alpha \circ \beta$ means a step of $\alpha$ and then one of $\beta$. That (a) and (d) are equivalent is known as [Mal'cev's condition](/atom/alg.universal.malcev), and a term as in (a) is called a Mal'cev term.
 
 :::pause
 [Two congruences make a table](/read/dev.alg.structures.two-factors.three-corners) with rows and columns, and in a group $a b^{-1} c$ stands in the fourth corner. Let now $p$ be a term as in (a). Let $a$ be related to $b$ by $\alpha$, and $b$ to $c$ by $\beta$. Where does $p(a, b, c)$ stand?
@@ -138,11 +138,11 @@ This is useful for a "no". *One single relation shows that there is no formula.*
 
 ::drills relations
 
-[^back]: *The way back to (a).* Let (c) hold. For congruences $\alpha$ and $\beta$ the pairs of $\alpha \circ \beta$ are an algebra that contains all pairs $(a, a)$. So it is a congruence, and therefore symmetric. Read backwards it is $\beta \circ \alpha$. That is (d). Now let (d) hold, and take the free algebra on $x, y, z$. Let $\alpha$ belong to the map that makes $y$ equal to $x$, and $\beta$ to the one that makes $z$ equal to $y$. By $\alpha$ and then $\beta$ one gets from $x$ over $y$ to $z$. So one gets there by $\beta$ and then $\alpha$ too, over some $p(x, y, z)$. Now $\beta$ says $p(x, y, y) = x$, and $\alpha$ says $p(x, x, z) = z$.
+[^back]: *The way back to (a).* Let (c) hold. For congruences $\alpha$ and $\beta$ the pairs of $\alpha \circ \beta$ contain all pairs $(a, a)$. They are closed under the operations: apply the operation also to the elements in the middle. So it is a congruence, and therefore symmetric. Read backwards it is $\beta \circ \alpha$. That is (d). Now let (d) hold, and take the free algebra on $x, y, z$. Let $G$ be the free algebra on $u, v$. Let $\alpha$ relate the elements that have the same image under the homomorphism to $G$ with $x \mapsto u$, $y \mapsto u$, $z \mapsto v$, and $\beta$ those with the same image under $x \mapsto u$, $y \mapsto v$, $z \mapsto v$. By $\alpha$ and then $\beta$ one gets from $x$ over $y$ to $z$. So one gets there by $\beta$ and then $\alpha$ too, over some $p(x, y, z)$. Now $\beta$ relates $x$ and $p(x, y, z)$, so $u = p(u, v, v)$ in $G$. And $\alpha$ relates $p(x, y, z)$ and $z$, so $p(u, u, v) = v$ in $G$. Equations between the letters of $G$ are laws of the class.
 
 ## Did we use the laws?
 
-Where did the proof use that the class is described by laws? It used that the free algebra *belongs* to the class. If not, nothing is known about its corners.
+Where did the proof use that the class is described by laws? For every class one can take the terms and count two as one if they agree in all members of the class. If laws describe the class, this algebra of terms belongs to the class, and it is the free algebra. If it lies outside the class, the assumption about corners says nothing about it.
 
 Here is a class where this fails. Take the *finite* Latin squares, with the multiplication as the only operation. A set $R$ of pairs that is closed under multiplication is then closed under both divisions as well, because [in a finite set one gets back by going on][^finite]. So three corners force the fourth.
 
@@ -171,7 +171,7 @@ Let $R$ be a set of pairs in which three corners force the fourth. The *row* of 
 Let $c$ be in the row of $a$ and in the row of $b$. Let $d$ be in the row of $b$. Then $(a, c)$, $(b, c)$, $(b, d)$ are in $R$, so $(a, d)$ is. So the row of $b$ is contained in that of $a$, and in the same way the other way round.
 :::
 
-So the rows fall into classes, the columns too, and one sees blocks. For algebras the classes can even calculate.
+So the rows fall into classes, the columns too, and one sees blocks. Now let $R$ be an algebra of pairs, and look only at the rows and columns that are not empty. Then one can even calculate with the classes.
 
 :::atom alg.corners.fibre-product | Blocks along a common quotient
 Let a class of algebras be described by laws and have the properties above. Let $A$ and $B$ be members, and let $R$ be an algebra of pairs in $A \times B$ such that each element of $A$ and each element of $B$ occurs. Then there are an algebra $C$ and homomorphisms $f : A \to C$ and $g : B \to C$, both onto, such that
@@ -188,7 +188,7 @@ Let $f(a)$ be the class of any $b$ with $(a, b)$ in $R$. There is one, and any t
 Let $f(a) = g(b)$. Then there is a $b'$ in the row of $a$ that is related to $b$. So $b'$ and $b$ lie in the row of some $a'$. The rows of $a$ and $a'$ have $b'$ in common, so they are equal. So $b$ is in the row of $a$.
 :::
 
-For the clocks $C$ is the clock with two hours: a number modulo $4$ and one modulo $6$ belong together if both are even or both are odd. For groups this is [Goursat's description of the subgroups of a product](/atom/grp.products.goursat).
+For the clocks $C$ is the clock with two hours: a number modulo $4$ and one modulo $6$ belong together if both are even or both are odd. For groups this is [Goursat's description of the subgroups of a product](/atom/grp.products.goursat). For a subgroup in which not every element of the two groups occurs, one takes for $A$ and $B$ the elements that do.
 
 ::drills blocks
 
@@ -216,7 +216,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A term with $p(x, y, y) = x$ and $p(x, x, y) = y$ computes the fourth corner. In groups it is $x y^{-1} z$.
 - In a class that is described by laws there is such a term as soon as three corners always force the fourth.
 - To find a term, ask the free algebra whether a generated part must contain an element.
-- To show that there is no term, find one relation that contains all pairs $(a, a)$, is closed under the operations and is not symmetric.
+- To show that there is no term, it is enough to find one relation on a member that contains all pairs $(a, a)$, is closed under the operations and is not symmetric.
 - If no corner is missing, an algebra of pairs consists of blocks along a common quotient, provided every element of both sides occurs.
 :::
 
@@ -225,7 +225,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.alg.corners.fourth
 
 :::write only-formula proof | How many formulas are there?
-1. Show that for commutative groups, written with addition, $x - y + z$ is the only formula: every term $p$ with $p(x, y, y) = x$ and $p(x, x, y) = y$ in all commutative groups has the same values.
+1. Show that for commutative groups, written with addition, $x - y + z$ is the only formula up to its form: every term $p$ with $p(x, y, y) = x$ and $p(x, x, y) = y$ in all commutative groups has the same values as $x - y + z$.
 2. Find two such terms for groups that do not always have the same value.
 3. Find a formula for the algebras of subsets of a set, with the operations $\cap$, $\cup$ and complement.
 +++ hint

@@ -19,23 +19,23 @@ They are back where they were. This does not depend on your choice. Now put a fi
 With five books it does not always work after three rounds. Is there a number of rounds after which all books are back, whatever one has chosen? What do you think?
 :::
 
-If one lets chance choose, five books are back after three rounds [in about $33$ of $100$ cases][^chance]. After five rounds it is $83$, and after seven rounds more than $999$ in $1000$. So trying suggests that ten rounds are enough.
+If one lets chance choose, five books are back after three rounds [in about $33$ of $100$ cases][^chance]. After five rounds, with $32$ choices at the beginning, it is about $83$ of $100$, and after seven rounds, with $128$ choices, more than $999$ in $1000$. So trying suggests that ten rounds are enough.
 
-[^chance]: Counted exactly, by a computer. With four books it is $52$ of $100$ after two rounds, and all after three.
+[^chance]: All choices are independent, and each rearrangement has the same chance. A computer can count exactly. Let $c_r(g)$ be the number of choices of $2^r$ rearrangements that lead to $g$ after $r$ rounds. Then $c_0(g) = 1$, and $c_{r+1}(g)$ is the sum of $c_r(a)c_r(b)$ over all pairs with $[a, b] = g$, because the two halves of the choices are independent. With four books the chance to be back is $\frac{25}{48}$ after two rounds, about $52$ of $100$, and $1$ after three.
 
 ## Each round has less to play with
 
-Why are four books back? A commutator $aba^{-1}b^{-1}$ of two rearrangements is even, since it contains $a$ and $b$ twice each. So after the first round one plays only in the group $A_4$ of the $12$ even rearrangements. In this group let $V$ consist of $e$ and the three rearrangements that exchange books in two pairs. [It is a normal subgroup][^vier], and $A_4/V$ has three elements, so it is commutative. Hence [all commutators of elements of $A_4$ lie in $V$](/read/dev.grp.solvable.commutators.order-of-factors). After the second round one plays in $V$. And $V$ is commutative. So the third round gives $e$.
+Why are four books back? A commutator $aba^{-1}b^{-1}$ of two rearrangements is even. For write $a$ and $b$ as products of exchanges. Then $a^{-1}$ and $b^{-1}$ are the same products backwards, and all four together have an even number of exchanges. So after the first round one plays only in the group $A_4$ of the $12$ even rearrangements. In this group let $V$ consist of $e$ and the three rearrangements that exchange books in two pairs. [It is a normal subgroup][^vier], and $A_4/V$ has three elements, so it is commutative. Hence [all commutators of elements of $A_4$ lie in $V$](/read/dev.grp.solvable.commutators.order-of-factors). After the second round one plays in $V$. And $V$ is commutative. So the third round gives $e$.
 
-[^vier]: Conjugating by $g$ gives the books other names. Two pairs become two pairs.
+[^vier]: Each of the three has the square $e$, and the product of two different ones is the third, in both orders. So $V$ is a commutative subgroup. And conjugating by $g$ gives the books other names. Two pairs become two pairs.
 
 This works for every group. For a group $G$ let $G'$ be the subgroup that its commutators generate, let $G''$ be the same for $G'$, and so on. Write $G^{(0)} = G$ and $G^{(i+1)}$ for the derived subgroup of $G^{(i)}$. This is the *derived series*
 
 $$G = G^{(0)} \supseteq G^{(1)} \supseteq G^{(2)} \supseteq \cdots .$$
 
-After $n$ rounds one is in $G^{(n)}$. If some $G^{(n)}$ is $\{e\}$, the group is called [*solvable*][^word]. For the four books the numbers of elements are [$24, 12, 4, 1$][^stairs].
+After $n$ rounds one is in $G^{(n)}$. If some $G^{(n)}$ is $\{e\}$, the group is called [*solvable*][^word]. For the four books the numbers of elements are [$24, 12, 4, 1$][^stairs]. So far we know that $S_4' \subseteq A_4$ and $A_4' \subseteq V$. And nothing is missing: $[(a\,b), (a\,c)] = (a\,b\,c)$ gives all cycles of three, and they generate $A_4$. In $A_4$ the commutators $[(a\,b\,d), (a\,c\,d)] = (a\,d)(b\,c)$, for all ways to give the four books the names $a, b, c, d$, are the three elements of $V$ other than $e$. So $A_4' = V$.
 
-[^word]: Or *soluble*. The word comes from equations: a group belongs to each polynomial, and it is solvable exactly if the roots can be written with $\sqrt[n]{\phantom{x}}$ and the four operations, for polynomials with rational coefficients.
+[^word]: Or *soluble*. The word comes from equations: [a group belongs to each polynomial](/atom/fld.galois.radicals) with rational coefficients that is not constant. It is solvable exactly if one gets all roots from rational numbers by the four operations and by taking roots $\sqrt[n]{\phantom{x}}$, also of complex numbers.
 
 [^stairs]: ![stairs]
   The derived series for four books and for five. On the right the way down ends after the first step.
@@ -92,7 +92,7 @@ For (a) note that who plays in a subgroup plays in $G$. And [each element of $G/
 
 [^lift]: Choose for each of the first elements one in its coset. All commutators are then pictures of commutators.
 
-*This is the tool that one uses most.* To see that a group is solvable, look for one normal subgroup, and go on with the two smaller groups. But one cannot simply add the derived lengths.
+*This is the tool that one uses most.* To see that a group is solvable, look for a normal subgroup $N$, and show that $N$ and $G/N$ are solvable. If $G$ is finite and $N$ is neither $\{e\}$ nor $G$, both have fewer elements than $G$. But one cannot simply add the derived lengths.
 
 :::atom grp.solvable.false-derived-length-is-additive | Do the numbers of rounds add up?
 Let $N$ be a normal subgroup of a solvable group $G$. Then the derived length of $G$ is the sum of those of $N$ and of $G/N$.
@@ -111,7 +111,7 @@ With five books look at a cycle $(a\,b\,c)$ of three of them. Two books, $d$ and
 [^spare]: Here $e$ is a book and not the neutral element.
 
 :::pause
-Compute $(a\,b\,d)(a\,c\,e)(a\,b\,d)^{-1}(a\,c\,e)^{-1}$. The factor on the right acts first. Follow each of the five books.
+Compute $(a\,b\,d)(a\,c\,e)(a\,b\,d)^{-1}(a\,c\,e)^{-1}$. The factor on the right acts first. Follow each of the five letters.
 +++
 - $a \to e \to e \to a \to b$
 - $b \to b \to a \to c \to c$
@@ -128,11 +128,13 @@ So the result is $(a\,b\,c)$.
 Let $n \ge 5$. Every cycle of three letters is a commutator of two such cycles. So the group $A_n$ of the even permutations is equal to its derived subgroup, and $S_n$ and $A_n$ are not solvable.
 :::
 
-For [the cycles of three letters generate $A_n$][^gen]. A group with $G' = G$ is called *perfect*. The derived series of $S_5$ has $120, 60, 60, 60, \dots$ elements. And $60$ is the smallest number at which this can happen: [every group with fewer elements is solvable](/read/dev.grp.solvable.orders.harmless-numbers).
+For [the cycles of three letters generate $A_n$][^gen]. A group with $G' = G$ is called *perfect*. The derived series of $S_5$ has $120, 60, 60, 60, \dots$ elements. The group $\{e\}$ is perfect too. Every other perfect group has at least $60$ elements, as $A_5$ has, for [every group with fewer elements is solvable](/read/dev.grp.solvable.orders.harmless-numbers).
+
+[^rare]: Let $q_r$ be the chance that the books are not back after $r$ rounds, for independent uniform choices. A commutator can differ from $e$ only if both of its elements do, and these come from independent halves. So $q_{r+1} \le q_r^2$. From $q_7 < \frac1{1000}$ one gets $q_8 < 10^{-6}$, $q_9 < 10^{-12}$, and so on.
 
 [^gen]: *Why.* An even permutation is a product of an even number of exchanges. Two exchanges in a row give $e$, a cycle $(a\,b)(a\,c) = (a\,c\,b)$, or $(a\,b)(c\,d) = (a\,b)(a\,c) \cdot (a\,c)(c\,d)$.
 
-And chance? It is a bad adviser here. The cleverly chosen cycles are rare, and chance does not find them. *That something happens in $999$ of $1000$ cases does not make it a law.*
+And chance? It is a bad adviser here. For every number of rounds there are choices after which the books are not back. But if the number is large, [they are so rare][^rare] that a few trials will hardly find one. *That something happens in $999$ of $1000$ cases does not make it a law.*
 
 :::atom grp.solvable.false-three-cycle-argument-with-four-points | The same with four?
 Every cycle of three letters is a commutator of two such cycles. So $A_4$ is perfect too.
@@ -166,7 +168,7 @@ There is no such number of rounds. With four books there was one. *Look at your 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A group is solvable if nested commutators come to an end after a fixed number of rounds, whatever one begins with.
-- It is the same to have a chain with commutative quotients. The derived series is the fastest one.
+- It is the same to have a finite chain from the group down to $\{e\}$ in which each term is normal in the one before, with commutative quotients. The derived series is the fastest such chain.
 - If a normal subgroup and the quotient are solvable, so is the group. The numbers of rounds add up to a bound.
 - From five letters on every cycle of three letters is a commutator of two such cycles. So $S_n$ is not solvable for $n \ge 5$.
 - To show that a group is not solvable, find in it a subgroup other than $\{e\}$ that is equal to its derived subgroup.

@@ -27,7 +27,7 @@ Pull the gallows about, and the treasure stays where it is. The stakes move. Why
 
 One can put coordinates on the island and calculate, and the gallows cancel. Then one knows *that* it is so. We want a reason that also tells us which other letters would work.
 
-Do not look at the figure, look at what is done to a point. From the gallows $G$ one walks to the oak $E$ and then as far again to the right. Seen from the oak, the gallows and the stake $S$ are equally far away and at a right angle. So a quarter turn about $E$ carries $G$ to $S$.
+Do not look at the figure, look at what is done to a point. From the gallows $G$ one walks to the oak $E$ and then as far again to the right. Seen from the oak, the gallows and the stake $S$ are equally far away and at a right angle. So a quarter turn about $E$ carries $G$ to $S$. (If the gallows stand at a tree, both walks for this tree have the length $0$, and the stake is at the tree. A turn about the tree leaves it there, so this fits, too.)
 
 :::pause
 In which direction does it turn? Draw it once. And which turn carries the second stake $T$ to the gallows?
@@ -96,7 +96,7 @@ Let the product be the identity and $p \ne q$. Show that $r$ is the third corner
 As $\alpha + \beta < 180^\circ$, there is a point $r'$ such that $p, q, r'$ are, against the clock, the corners of a triangle with the angles $\alpha$ and $\beta$ at $p$ and $q$. Its third angle is $\gamma$. By the calculation with the mirrors the turn about $r'$ by $2\gamma$ is the inverse of $\rho_p \circ \rho_q$. By assumption the turn about $r$ by $2\gamma$ is this inverse, too. So the two turns are equal, and so are the points that they leave in their places: $r = r'$.
 :::
 
-If $p = q$, then $\rho_p \circ \rho_q$ is a turn about $p$ and not the identity, and its inverse has the same centre. So $r = p$. This is the first case.
+If $p = q$, then $\rho_p \circ \rho_q$ is a turn about $p$ and not the identity, and its inverse has the same centre. So $r = p$. This is the first case. Conversely, if $p = q = r$, all three turns leave this point in its place, and their angles add up to $360^\circ$. So the product is the identity.
 
 *Now dig.* The product $\rho_M \circ \rho_E \circ \rho_K$ is the identity, with the half angles $90^\circ$, $45^\circ$, $45^\circ$. The oak and the pine are different. So $M$, $E$, $K$ are, against the clock, the corners of a triangle with a right angle at the treasure and two equal sides. Stand in the middle between the trees, look from the oak towards the pine, turn left, and walk half the distance of the trees.
 
@@ -104,12 +104,14 @@ If $p = q$, then $\rho_p \circ \rho_q$ is a turn about $p$ and not the identity,
 
 ## Triangles on the sides of a triangle
 
-The gallows, the first and the second stake form a triangle, and it may be any triangle. On two of its sides stand isosceles triangles with their tips at the trees, and the treasure is the middle of the third side. This has a generalisation.
+If the gallows and the two stakes are not on one line, they form a triangle. On two of its sides stand isosceles triangles with a right angle at the trees, and the treasure is the middle of the third side. Every triangle occurs in this way, if one may also [choose the trees][^trees]. This has a generalisation.
+
+[^trees]: Call the corners $G, T, S$, against the clock. Take the centre of the square outside on $GS$ as the oak $E$ and that of the square outside on $GT$ as the pine $K$. The quarter turns against the clock about them carry $G$ to $S$ and $T$ to $G$. The trees are at different places: with one common centre the points $T, G, S$ would follow each other against the clock on a circle, a quarter turn apart, and this is the other order.
 
 :::pause
-Let $A, B, C$ be any triangle, with its corners against the clock. Put an isosceles triangle on each side, with the tips $P$ over $BC$, $Q$ over $CA$, $R$ over $AB$, such that the turn about $P$ by $2\alpha$ carries $C$ to $B$, the turn about $Q$ by $2\beta$ carries $A$ to $C$, and the turn about $R$ by $2\gamma$ carries $B$ to $A$. What must be true of the angles so that something cancels?
+Let $A, B, C$ be any triangle, with its corners against the clock, and let $\alpha, \beta, \gamma$ be between $0^\circ$ and $180^\circ$. Let $P, Q, R$ be the points such that the turn about $P$ by $2\alpha$ carries $C$ to $B$, the turn about $Q$ by $2\beta$ carries $A$ to $C$, and the turn about $R$ by $2\gamma$ carries $B$ to $A$, all against the clock. (If $2\alpha < 180^\circ$, then $P$ is the tip of an isosceles triangle that stands outside on $BC$. If $2\alpha = 180^\circ$, it is the middle of $BC$. If $2\alpha > 180^\circ$, it is on the same side of $BC$ as $A$.) What must be true of the angles so that something cancels?
 +++
-Follow $B$: it goes to $A$, to $C$ and back to $B$. If $2\alpha + 2\beta + 2\gamma = 360^\circ$, the product is a shift with a fixed point, and so it is the identity.
+Follow $B$: it goes to $A$, to $C$ and back to $B$. If $2\alpha + 2\beta + 2\gamma$ is a multiple of $360^\circ$, the product is a shift with a fixed point, and so it is the identity. Otherwise it is a turn about $B$ and not the identity. We use the case of one full turn, $2\alpha + 2\beta + 2\gamma = 360^\circ$.
 :::
 
 :::atom geo.shapes.on-the-sides | Isosceles triangles on the sides
@@ -121,7 +123,7 @@ Let $\alpha + \beta + \gamma = 180^\circ$, all positive, and let $P, Q, R$ be th
 
 What remains is that the three tips are not all one point. If they were, $A, B, C$ would lie on a circle around it, and one would come from $C$ to $B$, from $B$ to $A$ and from $A$ to $C$ in one full turn against the clock. Then $C, B, A$ would be the order against the clock. But we have assumed the other order.
 
-*The triangle in the middle does not occur in the result.* It may be as crooked as it likes. [The angles of $PQR$][^sides] are half the angles at the tips.
+*The triangle in the middle does not occur in the result.* It may be as crooked as it likes. [The angles of $PQR$][^sides] are half the angles of the turns.
 
 ## Napoleon
 
@@ -134,12 +136,12 @@ This is called **Napoleon's theorem**. That Napoleon Bonaparte found it is only 
 :::pause
 Somebody tries squares on all three sides and hopes for a beautiful triangle of the three centres. What do the turns say?
 +++
-The angles at the tips are $90^\circ$, and three quarter turns make $270^\circ$. The product carries $B$ home, but it is no shift. It is a turn about $B$. *Nothing cancels, and nothing is promised.* With squares on two sides one needs the angle $180^\circ$ at the third one, and this is its middle. That is the treasure.
+The angles at the tips are $90^\circ$, and three quarter turns make $270^\circ$. The product carries $B$ home, but it is no shift. It is a turn about $B$. *Nothing cancels, and our proof promises nothing.* And one example shows that nothing of the kind is true: for $A = (0, 0)$, $B = (2, 0)$, $C = (0, 2)$ the centres of the squares outside are $(2, 2)$, $(-1, 1)$ and $(1, -1)$, and the squares of their distances are $10$, $10$ and $8$. With squares on two sides one needs the angle $180^\circ$ at the third one, and this is its middle. That is the treasure.
 :::
 
 ::drills tips
 
-What did the proof use? Only reflections in three lines, and that a product of turns with the full sum is a shift. For the calculation with six mirrors one does not even need to know that the angles of a triangle add up to $180^\circ$. This calculation holds in the same words on a sphere. Napoleon's theorem does not: for there a product of turns with the full sum may be a proper turn.
+What did the proof use? The reflections in the sides show that the turns about the corners of a triangle with the right angles cancel. For the three tips the full sum gives a shift, and this shift leaves one corner in its place. The order of the corners excludes that all tips are one point. And a turn has only one centre, so the third tip is the third corner of the triangle that we compare with. For the calculation with six mirrors one does not even need to know that the angles of a triangle add up to $180^\circ$. This calculation holds in the same words on a sphere, with reflections in great circles. But our proof of Napoleon's theorem does not carry over. On the sphere a product of turns with the full sum may be a proper turn: two half turns about axes at a right angle make a half turn about the third axis at right angles to both.
 
 :::write whole-proof proof | Napoleon, from memory
 Let $A, B, C$ be, against the clock, the corners of a triangle, and let $P, Q, R$ be the centres of the equilateral triangles put outside on $BC$, $CA$, $AB$. Show without looking back that the triangle $PQR$ is equilateral. You may use that the turns by $2\alpha, 2\beta, 2\gamma$ about the corners of a triangle with the angles $\alpha, \beta, \gamma$ cancel in the right order.
@@ -156,7 +158,7 @@ Let $R'$ be the point such that $P, Q, R'$ are, against the clock, the corners o
 :::
 
 :::recall guess
-The whole way around is two quarter turns and a half turn. The angles add up to a full turn, so the way is a shift, and it does not depend on where one begins. This was your guess about the treasure:
+The whole way around is two quarter turns and a half turn. The angles add up to a full turn, so the way is a shift. It brings one point home, so it moves nothing. So the half turn undoes the two quarter turns, and its centre depends only on the trees. This was your guess about the treasure:
 :::
 
 Turns that cancel also show [where three towns should dig one well](/read/dev.geo.triangle.well.where-it-was), and why the [thirds of the angles of any triangle](/read/dev.geo.triangle.thirds.seven-pieces) make an equilateral one.
@@ -169,7 +171,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - If a construction carries a point from place to place, forget the figure and compose the moves.
 - A product of turns turns each arrow by the sum of the angles. If the sum is a full turn and one point comes home, all points are at home.
 - Write a turn with two mirrors, and choose them so that equal ones meet.
-- If an unknown point goes through a closed chain of moves, it drops out. This tells which problems can be solved without knowing it.
+- If a chain of known moves and one unknown move is the identity, the known moves determine the unknown one. The point with which one began does not matter then.
 :::
 
 ## Problems
@@ -183,7 +185,7 @@ The gallows are gone, and other letters turn up. All angles are measured as in t
 +++ hint
 Someone who walks to a tree, turns right by $\delta$ and walks as far again has been carried by a turn about the tree by $180^\circ - \delta$.
 +++
-(a) If one walks to $E$, turns right by $60^\circ$ and walks as far again, the angle between the arrows from $E$ to $G$ and from $E$ to $S$ is $180^\circ - 60^\circ = 120^\circ$. So $S$ is the image of $G$ under the turn by $120^\circ$ against the clock about $E$, and the turn by $120^\circ$ about $K$ carries $T$ to $G$. A third turn by $120^\circ$ closes the chain: let $M$ be the point such that the turn by $120^\circ$ about $M$ against the clock carries $S$ to $T$. It is the tip of an isosceles triangle on $ST$ with the angle $120^\circ$. Then $\rho_M \circ \rho_E \circ \rho_K$ is a shift that leaves $T$ in its place, so it is the identity, and $M, E, K$ are, against the clock, the corners of an equilateral triangle. *So the letter should say: the treasure is at the tip of the triangle with $120^\circ$ over the stakes, on the proper side.*
+(a) If one walks to $E$, turns right by $60^\circ$ and walks as far again, then $S - E$ is the arrow $E - G$, turned by $60^\circ$ with the clock. And $E - G$ is $G - E$, turned by $180^\circ$. So $S - E$ is $G - E$, turned by $180^\circ - 60^\circ = 120^\circ$ against the clock. (This is true for $G = E$, too, where both arrows are $0$.) So $S$ is the image of $G$ under the turn by $120^\circ$ against the clock about $E$. In the same way $T$ is the image of $G$ under the turn by $120^\circ$ with the clock about $K$, and so the turn by $120^\circ$ against the clock about $K$ carries $T$ to $G$. A third turn by $120^\circ$ closes the chain: let $M$ be the point such that the turn by $120^\circ$ about $M$ against the clock carries $S$ to $T$. If $S = T$, this is $M = S$. Otherwise it is the tip of an isosceles triangle on $ST$ with the angle $120^\circ$, to the left if one looks from $S$ to $T$. Then $\rho_M \circ \rho_E \circ \rho_K$ is a shift that leaves $T$ in its place, so it is the identity, and $M, E, K$ are, against the clock, the corners of an equilateral triangle. *So the letter should say: the treasure is at the tip of the triangle with $120^\circ$ over the stakes, to the left if one looks from the first stake to the second. If the stakes are at the same place, it is there.*
 
 (b) Now $S = \rho_E(G)$ and $T = \rho_K(G)$ with quarter turns against the clock. So $T = \rho_K\rho_E^{-1}(S)$, and $\rho_K \circ \rho_E^{-1}$ turns by $90^\circ - 90^\circ = 0$. It is a shift, and the arrow from $S$ to $T$ is always the same. If the gallows move by an arrow $v$, both stakes move by the arrow $v$, turned by $90^\circ$, and so does their middle.
 :::

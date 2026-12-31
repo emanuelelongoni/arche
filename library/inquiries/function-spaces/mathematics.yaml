@@ -5,7 +5,7 @@
   lean: { status: open, scope: To be written. }
 - id: turning-dog
   place: 'Try pace'
-  claim: 'Let $a$ go from $0$ to $3$ monotonically and $b$ from $0$ to $2$, to $1$ and to $3$. The least upper bound of $|a(\sigma(u)) - b(\tau(u))|$ over all $u$, for nondecreasing continuous surjections $\sigma, \tau$ of $[0,1]$, is at least $\frac12$, and $\frac12$ occurs.'
+  claim: 'Let $a, b : [0,1] \to \mathbb R$ be continuous, $a$ nondecreasing from $0$ to $3$, and $b$ monotone on each of three successive stretches, from $0$ to $2$, from $2$ to $1$ and from $1$ to $3$. The least upper bound of $|a(\sigma(u)) - b(\tau(u))|$ over all $u$, for nondecreasing continuous surjections $\sigma, \tau$ of $[0,1]$, is at least $\frac12$, and $\frac12$ occurs.'
   lean: { status: open, scope: To be written. }
 - id: leash-table
   place: 'Try table'
@@ -13,7 +13,7 @@
   lean: { status: open, scope: To be written. }
 - id: number-of-reports
   place: 'Law: One answer fewer than parts'
-  claim: 'For $n \ge 1$ the least number of functions $r$ on $[0,1]$ such that each $f$ with $f(0) = 0$ and $|f(s) - f(t)| \le |s - t|$ has $|f - r| \le \frac1n$ for one of them is $2^{n-1}$.'
+  claim: 'For each integer $n \ge 1$ the least number of functions $r$ on $[0,1]$ such that each $f$ with $f(0) = 0$ and $|f(s) - f(t)| \le |s - t|$ has $|f - r| \le \frac1n$ for one of them is $2^{n-1}$.'
   lean: { status: open, scope: To be written. }
 - id: walkers-crowd
   place: 'Law: Walkers crowd together'
@@ -78,4 +78,28 @@
 - id: shortest-in-lake
   place: 'Try harbour'
   claim: 'Let $K \subseteq \mathbb R^2$ be compact and let $a, b \in K$ be joined by a curve of finite length in $K$. Then there is a shortest one.'
+  lean: { status: open, scope: To be written. }
+- id: walk-evenly
+  place: 'Try evenly'
+  claim: 'Let $w : [0,1] \to \mathbb R^2$ be continuous with finite length $\ell$. The length $s(t)$ of $w$ on $[0,t]$ is continuous, and there is a map $v$ on $[0,\ell]$ with the Lipschitz constant $1$ and $v(s(t)) = w(t)$ for all $t$.'
+  lean: { status: open, scope: To be written. }
+- id: flag
+  place: 'Law: Walkers crowd together, after it'
+  claim: 'For $k = 1, 2, 4, 8, \dots$ any two of the functions $\frac12(1 - \cos 2\pi k t)$ on $[0,1]$ have the greatest distance $1$.'
+  lean: { status: open, scope: To be written. }
+- id: bounded-disobedience
+  place: 'Law: Somebody can always obey, after it'
+  claim: 'On the space of real sequences that tend to $0$, with the norm $\sup_n |x_n|$, the law $F(x)_n = \min(2, \sqrt{|x_n|} + \frac1n)$ is continuous and bounded, and for no $h > 0$ has it a solution on $[0,h]$ with the start $0$.'
+  lean: { status: open, scope: To be written. }
+- id: several-imitations
+  place: 'Try imitate'
+  claim: 'For $h(x) = \max(0, \frac15 - 4|x - \frac12|)$ on $[0,1]$ the least uniform distance to a function with the Lipschitz constant $1$ is $\frac3{40}$, and $x \mapsto \max(c, \frac18 - |x - \frac12|)$ attains it for each $|c| \le \frac3{40}$.'
+  lean: { status: open, scope: To be written. }
+- id: all-come-back
+  place: 'Assignment Nearly home'
+  claim: 'Let $X$ be a nonempty compact metric space and $\varepsilon > 0$. There is an $N$ such that for each distance-preserving $g : X \to X$ there is a $k$ with $1 \le k \le N$ and $d(g^k(x), x) \le \varepsilon$ for all $x$.'
+  lean: { status: open, scope: To be written. }
+- id: even-staircase
+  place: 'Try stairs'
+  claim: 'The staircase with $n$ equal steps and the diagonal of the unit square, both walked evenly in the time $1$, have the greatest distance $\frac{\sqrt2}{2n}$.'
   lean: { status: open, scope: To be written. }

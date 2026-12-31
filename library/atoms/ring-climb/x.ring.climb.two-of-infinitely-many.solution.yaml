@@ -4,7 +4,7 @@ cluster: ring-climb
 status: draft
 title: Two, two, and three
 gist: Sum and product of two numbers decide all sums of powers, the only pair in the second system is (1,1), and
-  the ideal needs three generators because a quotient of it is a space of dimension three.
+  the ideal $J$ needs three generators because it has eight classes modulo $MJ$ with $M=(2,X)$, and two generators would give at most four.
 body: |-
   *The answer*
 
@@ -18,16 +18,13 @@ body: |-
 
   *Step 3.* In (c) $J$ is an ideal with $J=(4,2X,X^2)$. Sums of elements of $J$ are in $J$. If $f\in J$ has the coefficients $c_i$ and $p$ has the coefficients $p_i$, then $pf$ begins with $p_0c_0+(p_0c_1+p_1c_0)X$, and these coefficients are divisible by $4$ and by $2$. The three elements lie in $J$. Conversely $f\in J$ is $\frac{c_0}4\cdot4+\frac{c_1}2\cdot2X+X^2(c_2+c_3X+\cdots)$.
 
-  *Step 4.* No two elements generate $J$. Let $M=(2,X)$. The quotient $\mathbb Z[X]/M$ has two elements and is a field, and $J/MJ$ is a vector space over it. If two elements generated $J$, the dimension of $J/MJ$ would be at most $2$. We have $MJ=(8,4X,2X^2,X^3)$, since $2\cdot J=(8,4X,2X^2)$ and $X\cdot J=(4X,2X^2,X^3)$. An element $4u+2vX+wX^2$ with $u,v,w\in\{0,1\}$ lies in $MJ$ only if $u=v=w=0$, because in $MJ$ the first three coefficients are divisible by $8$, $4$ and $2$. So $J/MJ$ has at least $8$ elements and its dimension is at least $3$. $\blacksquare$
+  *Step 4.* No two elements generate $J$. Let $M=(2,X)$. Every polynomial is $0$ or $1$ plus a member of $M$. Suppose that $f$ and $g$ generate $J$. Every element of $J$ is $pf+qg$, and if $p$ or $q$ changes by a member of $M$, the element changes by a member of $MJ$. So modulo $MJ$ there are at most the four classes of $0$, $f$, $g$ and $f+g$. We have $MJ=(8,4X,2X^2,X^3)$, since $2\cdot J=(8,4X,2X^2)$ and $X\cdot J=(4X,2X^2,X^3)$. The eight elements $4u+2vX+wX^2$ with $u,v,w\in\{0,1\}$ lie in $J$, and no two of them differ by a member of $MJ$, because in $MJ$ the first three coefficients are divisible by $8$, $4$ and $2$. So there are at least eight classes, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
 solves: x.ring.climb.two-of-infinitely-many
-requires:
-- atom: ring.maximal.field
-  capability: apply
-  reason: Modulo a maximal ideal one counts dimensions.
+requires: []
 parts:
 - id: answer
   title: The answer
@@ -51,7 +48,5 @@ steps:
 lean:
   path: lean/Arche/Lessons/Next/N9Climb/ShortLists.lean
   declaration: Arche.Lessons.Next.N9Climb.ShortLists.solution
-  scope: 'All three parts. In (b) it is also proved that for no n the single equation x^n+y^n=2 is enough. In (c)
-    the dimension of J/MJ is replaced by the count behind it: Z[X]/M has the classes 0 and 1, so two generators
-    would give at most four classes of J modulo MJ, while the eight elements 4u+2vX+wX^2 lie in different classes;
-    the vector space J/MJ itself is not formalised.'
+  scope: 'All three parts. In (b) it is also proved that for no n the single equation x^n+y^n=2 is enough. In (c) the classes of J modulo MJ are counted as in the text: Z[X]/M has the classes 0 and 1, so two generators
+    would give at most four classes of J modulo MJ, while the eight elements 4u+2vX+wX^2 lie in different classes.'

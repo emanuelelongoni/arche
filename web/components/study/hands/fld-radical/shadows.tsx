@@ -39,9 +39,9 @@ export default function Shadows() {
           <Grip svg={svg} x={at(deg)[0]} y={at(deg)[1]} now={deg} min={0} max={359} says={`${deg} degrees`} kind="a" label="The angle of the number" move={(x, y) => set(mod(Math.round((Math.atan2(118 - y, x - 130) * 180) / Math.PI), 360))} nudge={(d) => set(mod(deg + d, 360))} />
         </svg>
         <div className="duo__say" aria-live="polite">
-          <p className="big">{deg}° divided by three is {signed(Math.round((deg / 3) * 100) / 100)}°.</p>
+          <p className="big">{deg}° divided by three is {deg % 3 ? "about " : ""}{signed(Math.round((deg / 3) * 100) / 100)}°.</p>
           <p>
-            <i>x</i>³ − 3<i>x</i> {Math.abs(c) < 5e-4 ? "" : c > 0 ? `− ${f(c)} ` : `+ ${f(-c)} `}= 0 has the roots {roots.map((d) => f(2 * turn(d)[0])).join(", ")}.
+            <i>x</i>³ − 3<i>x</i> − 2 cos {deg}° = 0 has the roots {roots.map((d) => f(2 * turn(d)[0])).join(", ")}, rounded to three places. Here 2 cos {deg}° {Number.isInteger(+c.toFixed(9)) ? "=" : "≈"} {f(c)}.
           </p>
           <p>{flat ? "Here two roots are equal." : deg === 120 || deg === 240 ? "This is the equation of the opening." : "Each is twice the shadow of a dark point, seen from the middle."}</p>
         </div>

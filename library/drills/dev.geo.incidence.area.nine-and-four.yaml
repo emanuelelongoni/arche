@@ -24,7 +24,7 @@ piles:
     marks: {purpose: count-by-angles, capability: apply, about: [geo.incidence.triangles], needs: [], world: points of a square, load: 2, belief: A point
         on a side counts like a corner of the hull or like an inner point.}
     form: choice
-    question: The four corners of a square and one more point are given. How does the number of triangles depend on where the fifth point lies?
+    question: The four corners of a square and one more point of the square are given. It lies inside or on a side. How does the number of triangles depend on where the fifth point lies?
     options:
     - It is $4$ if the point lies inside, and $3$ if it lies on a side.
     - It is always $4$.
@@ -44,8 +44,8 @@ piles:
     marks: {purpose: count-by-angles, capability: recognise, about: [geo.incidence.triangles], needs: [], world: any points, load: 2, belief: More points
         at the edge mean more triangles.}
     form: choice
-    question: Ten points, not all on one line, are cut into triangles as in the theorem. Which is the largest number of triangles that can occur, for all
-      positions of the points?
+    question: You may choose ten points, not all on one line, and their hull is cut into triangles as in the theorem. Which is the largest number of
+      triangles that you can get?
     options:
     - $15$
     - $8$
@@ -57,7 +57,7 @@ piles:
     - How many points must lie at the edge at least?
     - This is a number of segments.
     answer: 0
-    explanation: $2 \cdot 10 - h - 2 = 18 - h$, and $h \ge 3$. With $h = 3$ there are $15$.
+    explanation: $2 \cdot 10 - h - 2 = 18 - h$, and $h \ge 3$. With seven points inside a triangle one has $h = 3$, and there are $15$.
     lean:
       status: open
       scope: To be written.
@@ -76,14 +76,16 @@ piles:
     - The angles need not be whole either.
     - They need not be, and it does not matter.
     answer: 0
-    explanation: For a count in two ways both sums must be independent of what one does not know. The sum of the lengths depends on the cuts.
+    explanation: The first sum is $180^\circ t$ with the unknown number $t$, and the second one is known from the points alone. This gives $t$. The three
+      sides of a triangle have no fixed sum, and the sum of all lengths can depend on the cuts.
     lean:
       status: open
       scope: To be written.
 - name: pick
   title: Area by counting
   show: 2
-  note: '*Points on a side:* a step $(a, b)$ from corner to corner passes through $\gcd(a, b) - 1$ further lattice points.'
+  note: '*Points on a side:* let $(a, b)$ be the step from corner to corner, and $g = \gcd(a, b)$. The step $u = \left(\frac
+    ag, \frac bg\right)$ has two coordinates without a common divisor greater than $1$. If $tu$ has integer coordinates, $t$ is a fraction whose denominator in lowest terms divides both of them, so $t$ is an integer. The points between are $u, 2u, \dots, (g - 1)u$, counted from one corner. So there are $g - 1$ lattice points between the corners.'
   items:
   - id: dev.geo.incidence.area.nine-and-four/right-triangle
     marks: {purpose: area-by-counting, capability: apply, about: [geo.incidence.lattice-triangles], needs: [], world: a lattice triangle, load: 2}
@@ -95,7 +97,8 @@ piles:
     answer:
     - 12
     - 7
-    explanation: The sides with the steps $(6, 0)$, $(-6, 4)$ and $(0, -4)$ have $6 + 2 + 4 = 12$ lattice points. From $12 = I + 6 - 1$ one gets $I = 7$.
+    explanation: Count each side with its first corner and without its last one. The sides with the steps $(6, 0)$, $(-6, 4)$ and $(0, -4)$ then have $6 +
+      2 + 4 = 12$ lattice points. From $12 = I + 6 - 1$ one gets $I = 7$.
     lean:
       status: open
       scope: To be written.
@@ -150,8 +153,8 @@ piles:
       step of the proof for triangles does not carry over?
     options:
     - that the box spanned by the three edges at a corner contains no lattice points but its corners
-    - that three edges with this property reach every lattice point with whole steps
-    - that a matrix with whole entries and an inverse with whole entries has the determinant $\pm1$
+    - that three edges with this property reach every lattice point with integer steps
+    - that a matrix with integer entries and an inverse with integer entries has the determinant $\pm1$
     - that the tetrahedron has a sixth of the volume of the box
     notes:
     - ''
@@ -160,8 +163,9 @@ piles:
     - This is right.
     answer: 0
     explanation: Two empty triangles fill a parallelogram, and the second is a copy of the first. The box in space consists of the tetrahedron,
-      its reflected copy at the opposite corner, and a piece between them with two thirds of the volume. This piece is not made of copies,
-      and it can contain lattice points.
+      its reflected copy at the opposite corner, and a piece between them with two thirds of the volume. That the two
+      copies are empty does not exclude further lattice points inside this piece. For the edges $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 2)$ half of their sum is
+      $(1, 1, 1)$. This is the centre of the box, and it lies inside the piece between.
     lean:
       status: open
       scope: To be written.

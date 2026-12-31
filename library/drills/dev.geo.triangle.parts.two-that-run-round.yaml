@@ -42,7 +42,7 @@ piles:
     form: choice
     question: Why does $a + \omega^2b + \omega c$ contain nothing of the part $(P, \omega^2P, \omega P)$?
     options:
-    - Its corners get the factors $1$, $\omega^4$, $\omega^2$, and their sum is $1 + \omega + \omega^2 = 0$.
+    - One gets $P + \omega^4P + \omega^2P$, and $1 + \omega^4 + \omega^2 = 1 + \omega + \omega^2 = 0$.
     - The part $P$ is always smaller than the part $Q$.
     - $P$ is the mirror image of $Q$.
     - $\omega^2 P$ and $\omega P$ cancel each other.
@@ -101,7 +101,7 @@ piles:
     form: yesno
     question: Is there a triangle with the area $10$ whose sides have squares with the sum $60$?
     answer: false
-    explanation: The sum of the squares is at least $4\sqrt3$ times the area, and $40\sqrt3 \approx 69.3$. With the sum $69.3$ there is exactly one shape,
+    explanation: The sum of the squares is at least $4\sqrt3$ times the area, and $40\sqrt3 \approx 69.3$. With the sum exactly $40\sqrt3$ there is only one shape,
       the equilateral triangle. The number $60$ looks harmless, since one side after another could be chosen. But a small sum of squares leaves no room
       for the area.
     lean:
@@ -110,7 +110,7 @@ piles:
 - name: effects
   title: What survives?
   show: 2
-  note: '*Try it on the two pure triangles.* A construction that does the same at each side can only multiply them.'
+  note: '*Try it on the two pure triangles.* A construction $ub + vc$, with the same $u$, $v$ at each side, multiplies each of them by a number.'
   items:
   - id: dev.geo.triangle.parts.two-that-run-round/midpoints-effect
     marks: {purpose: test-on-pure-parts, capability: apply, about: [geo.shapes.parts], needs: [], world: middles of the sides, load: 2}
@@ -123,20 +123,20 @@ piles:
     - Both stay as they are.
     notes:
     - ''
-    - Then the middles would always form an equilateral triangle.
+    - Then the middles would always form an equilateral triangle or a single point.
     - A construction of this kind cannot mix them.
     - The new triangle is smaller.
     answer: 0
     explanation: $\frac{\omega + \omega^2}2 = -\frac12$ is the factor for both. The triangle of the middles is similar to the first one. The minus sign
-      says that the small triangle stands on its head. If one part disappeared, the triangle of the middles would always be equilateral. This happens for
-      tips with $120^\circ$, not for middles.
+      says that the small triangle stands on its head. If one part always disappeared, the middles would always form an equilateral triangle or a single point. But the middles
+      of a triangle with three different sides form a triangle with three different sides again.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.triangle.parts.two-that-run-round/inner-napoleon
     marks: {purpose: name-what-is-left, capability: explain, about: [geo.plane.napoleon], needs: [], world: equilateral triangles on the sides, load: 2}
     form: choice
-    question: The corners of a triangle run against the clock. One puts the equilateral triangles on its sides *inwards* and joins their centres. What comes
+    question: The corners of a triangle run against the clock. One puts the equilateral triangles on its sides *inwards*, each on the side of the line on which the third corner lies, and joins their centres. What comes
       out?
     options:
     - The smaller of the two parts, turned by half a turn, or one point if the triangle is equilateral.

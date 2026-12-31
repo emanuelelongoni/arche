@@ -23,7 +23,7 @@ export default function Stakes() {
       <p>In {all} rounds I play {x.map((v, i) => <span key={i}>{["", ", ", " and "][i]}<Scrub value={v} min={0} max={9} label={`How often I play ${MOVES[i]}`} on={put(x, mix, i)} /> times {MOVES[i]}</span>)}.</p>
       <div aria-live="polite">
         <p>An opponent who always plays {MOVES.map((m, i) => <span key={m}>{["", ", ", ", "][i]}{m} gains {signed(gain[i])}</span>)}.</p>
-        <p className="big">{fair ? "Nobody gains against this." : all ? "Not every reply gains 0." : "Choose a mixture."}</p>
+        <p className="big">{fair ? "Each constant reply gains 0 in total." : all ? "Not every constant reply gains 0." : "Choose a mixture."}</p>
       </div>
       <p>Pull the numbers of rounds until all three gains are 0. Then change the stakes.</p>
     </>

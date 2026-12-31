@@ -2,11 +2,17 @@
 
 import { useState } from "react";
 import { Choose, Scrub } from "../kit";
-import { dec } from "../numbers";
+import { dec, gcd } from "../numbers";
 import { ABOVE, roots } from "./over";
 import "./over.css";
 
 const S = 100, T = 14, TOP = 8;
+const near = (v: number, n: number) => `${Math.abs(Number(v.toFixed(n)) - v) < 1e-9 ? "=" : "≈"} ${dec(v, n)}`;
+/** x = (k/12)³ as a fraction, with a decimal beside it if it has no short one. */
+const exact = (k: number) => {
+  const g = gcd(k ** 3, 1728), [p, q] = [k ** 3 / g, 1728 / g];
+  return q === 1 ? dec(p, 0) : `${p < 0 ? "−" : ""}${Math.abs(p)}/${q} ${near(p / q, 4)}`;
+};
 /** The points of a curve over one x. Near 0 some of them leave the picture. */
 export default function Runaway() {
   const [i, choose] = useState(1);
@@ -28,16 +34,16 @@ export default function Runaway() {
     <>
       <Choose names={ABOVE.map((c) => c.name)} at={i} on={choose} label="The curve" />
       <div className="duo">
-        <svg viewBox="-112 -122 224 244" className="ro" role="img" aria-label={`${ABOVE[i].name}, with the points over x = ${dec(x, 4)}`}>
+        <svg viewBox="-112 -122 224 244" className="ro" role="img" aria-label={`${ABOVE[i].name}, with the points over x = ${exact(k)}`}>
           <path className="g" d="M-108 0H108M0 -118V118" />
           <path className="l" style={{ strokeLinecap: "round" }} d={dots.join("")} />
           <path className="o" d={`M${x * S} -118V118`} />
           {real.map((y, j) => (Math.abs(y) <= TOP ? <circle key={j} className="b" cx={x * S} cy={-y * T} r={5} /> : <path key={j} className="b" style={{ fill: "var(--other)" }} d={y > 0 ? `M${x * S - 7} -108h14l-7 -12z` : `M${x * S - 7} 108h14l-7 12z`} />))}
         </svg>
         <div className="duo__say">
-          <p><i>x</i> = <Scrub value={k} min={-12} max={12} label="x" show={() => dec(x, 4)} on={move} /></p>
+          <p><i>x</i> = <Scrub value={k} min={-12} max={12} label="x" show={() => exact(k)} on={move} /></p>
           <div aria-live="polite">
-            {real.length > 0 && <p><i>y</i> = {real.map((y) => dec(y, 2)).join(" and ")}</p>}
+            {real.length > 0 && <p>{real.map((y, j) => <span key={j}>{j > 0 && " and "}<i>y</i> {near(y, 2)}</span>)}</p>}
             {ys.length > real.length && <p>{real.length ? "" : "Two points that are not real."}</p>}
             {ys.length === 0 && <p className="big">There is no point.</p>}
             <p>Only real points are drawn. {real.some((y) => Math.abs(y) > TOP) ? "An arrow marks a point that has left the picture." : "Bring x nearer to 0, from both sides."}</p>

@@ -19,7 +19,7 @@ export default function OwnRule() {
   return (
     <>
       <Dial id="towns" label={`${n} towns`} value={n} min={3} max={8} on={(x) => (size(x), press(null))} />
-      <p>Which renamings leave the rule as it is?</p>
+      <p>Which renamings leave the rule as it is? For turns and flips think of the towns as the corners of a regular polygon.</p>
       <Choose names={[...RENAMINGS]} at={k} on={(i) => (choose(i), press(null))} label="Renamings that leave the rule as it is" />
       <div className="duo duo--even" style={{ marginTop: 20 }}>
         <div className="table" role="group" aria-label="The table of the rule" style={{ "--n": n } as CSSProperties}>

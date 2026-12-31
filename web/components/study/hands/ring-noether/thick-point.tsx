@@ -55,7 +55,7 @@ export default function ThickPoint() {
           </div>
         </div>
       </div>
-      <p className="rn-under">The dark points are the zeros of f. The light band is the line x = 0.</p>
+      <p className="rn-under">Here the numbers are real. The dark shading shows the real zeros of f approximately. The light band is the line x = 0.</p>
     </>
   );
 }

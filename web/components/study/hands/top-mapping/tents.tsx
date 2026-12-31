@@ -33,7 +33,7 @@ export default function Tents() {
         <rect className="wash" x={X(-R)} y={Y(1)} width={2 * U * R} height={H} />
         <path className="frame" d={`M12 ${BASE}H628`} />
         <path className="thin dash" d={`M12 ${Y(1)}H628`} />
-        <path className={top >= 1 ? "walk" : "mine"} d={`M12 ${BASE}H${Math.max(12, X(a - 2 / n))}L${X(Math.max(a - 2 / n, -308 / U))} ${Y(Math.max(0, 2 - n * Math.min(2 / n, a + 308 / U)))}L${X(a)} ${Y(2)}L${X(Math.min(a + 2 / n, 308 / U))} ${Y(Math.max(0, 2 - n * Math.min(2 / n, 308 / U - a)))}H628`} />
+        <path className={top >= 1 ? "walk" : "mine"} d={`M12 ${Y(Math.max(0, 2 - n * (a + 308 / U)))}H${Math.max(12, X(a - 2 / n))}L${X(Math.max(a - 2 / n, -308 / U))} ${Y(Math.max(0, 2 - n * Math.min(2 / n, a + 308 / U)))}L${X(a)} ${Y(2)}L${X(Math.min(a + 2 / n, 308 / U))} ${Y(Math.max(0, 2 - n * Math.min(2 / n, 308 / U - a)))}H628`} />
         <circle className="hole" cx={X(a)} cy={BASE} r="6" />
         <circle className="pt" cx={X(0)} cy={BASE} r="5" />
         <text x={X(0)} y={BASE + 34}>0</text>
@@ -46,9 +46,9 @@ export default function Tents() {
         </p>
         <p>
           {first
-            ? "You name the neighbourhood, and then the missing number is chosen inside it. However narrow the tents become, they stay high there."
+            ? "You name the neighbourhood, the fractions of a real interval, and then a missing number of this interval is chosen. However narrow the tents become, they stay high there."
             : inside
-              ? "The missing number is known. So you can take a smaller neighbourhood that avoids it."
+              ? "The missing number is known. So you can take a smaller neighbourhood that keeps a distance from it."
               : `From the tent number ${enough} on, all tents stay below 1 on this neighbourhood.`}
         </p>
       </div>

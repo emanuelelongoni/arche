@@ -34,7 +34,7 @@ Think of a map that is not a similarity and carries circles and lines to circles
 $z \mapsto \frac1z$, for example. It is [an inversion followed by a mirror](/read/dev.geo.circles.keeps.chain-of-coins). It carries $\infty$ to $0$. *A similarity leaves $\infty$ in its place.*
 :::
 
-The wrong list tells us what is special about similarities: they leave $\infty$ where it is. And this thought is also the cure. *If a map moves $\infty$, we bring it home first.* [For every three points there is a fractional linear map that carries them to $0$, $1$ and $\infty$.](/read/dev.geo.circles.four.three-marks) It keeps circles, too.
+The wrong list tells us what is special about similarities: they leave $\infty$ where it is. And this thought is also the cure. *If a map moves $\infty$, we bring it home first.* [For every three different points there is a fractional linear map that carries them to $0$, $1$ and $\infty$.](/read/dev.geo.circles.four.three-marks) It keeps circles, too.
 
 So let $f$ be any bijection that keeps circles and lines. Let $g$ be the fractional linear map that carries $f(0), f(1), f(\infty)$ to $0, 1, \infty$. Then $h = g \circ f$ keeps circles and lines, and it leaves $0$, $1$ and $\infty$ in their places. This is the riddle of the beginning.
 
@@ -53,7 +53,7 @@ This is a large step. [A bijection of the plane that carries lines to lines is a
 :::pause
 Why is this surprising, if one looks at the numbers on one line only?
 +++
-A bijection of a line can mix its points as it likes. Only the many lines of the plane together force order. The addition and the multiplication can be constructed with lines alone, so $h$ respects both on the real line, and [the only map of $\mathbb R$ that does this and is not $0$ is the identity](/read/dev.geo.affine.lines.where-did-it-go).
+A bijection of a line can mix its points as it likes. Only the many lines of the plane together force order. The real line goes to a line through $0$ and $1$, so to itself. The addition and the multiplication can be constructed with lines alone, so $h$ respects both on the real line, and [the only bijection of $\mathbb R$ that does this is the identity](/read/dev.geo.affine.lines.where-did-it-go).
 :::
 
 ## Step two: one circle
@@ -66,7 +66,7 @@ Use only the unit circle. Its image is a circle and contains $h(1), h(-1), h(i),
 $h(-1) = -1$ and $h(-i) = -w$, because $h$ is linear. With each point $p$ the image contains $-p$. So its centre is $0$: the centre is at the same distance from $p$ and $-p$, for two different directions $1$ and $w$. As $1$ lies on it, the radius is $1$, and $|w| = 1$.
 :::
 
-One more point is needed, because $|w| = 1$ is not enough.
+The equation $|w| = 1$ alone leaves many numbers $w$. We test one more point.
 
 :::pause
 Which point of the unit circle do you try? Write $w = c + si$ with $c^2 + s^2 = 1$.
@@ -96,7 +96,9 @@ For $c = 0$ the map is a multiplication and a shift. For $c \ne 0$ it is made fr
 - To multiply by $e = r(\cos\varphi + i\sin\varphi)$ is a stretching and a turn. The turn comes from two mirrors in lines through $0$ with the angle $\frac\varphi2$. The stretching by $r$ comes from the inversions in the circles around $0$ with the radii $1$ and $\sqrt r$.
 :::
 
-So everything comes from inversions, each time from an even number of them. If $z \mapsto \bar z$ stands before, it is one more. [An even number of inversions gives a fractional linear map, and an odd number gives one after the mirror.][^net]
+So everything comes from inversions, each time from an even number of them. If $z \mapsto \bar z$ stands before, it is one more. [An even number of inversions gives a fractional linear map, and an odd number gives one after the mirror.][^parity] [The picture shows $\frac1z$, which comes from two.][^net]
+
+[^parity]: Every inversion, mirrors in lines included, has the form $z \mapsto g(\bar z)$ with a fractional linear $g$. If one does $z \mapsto g(z)$ first and then the mirror, one gets $\overline{g(z)} = g^*(\bar z)$, where $g^*$ has the conjugate coefficients. So in a product one can bring all mirrors to the front, and two of them cancel. An even number of inversions leaves none, and an odd number leaves one. No map is of both kinds: if $g(z) = g'(\bar z)$ for all $z$, then $\bar z$ would be a fractional linear map that fixes $0$, $1$ and $\infty$. So it would be the identity, but $\bar i \ne i$.
 
 [^net]: ![net]
   A net of squares and its image under $\frac1z$. The two lines through $0$ are lines again. All others have become circles through $0$, and the right angles are still there.
@@ -106,14 +108,14 @@ So everything comes from inversions, each time from an even number of them. If $
 ## Three points and a side
 
 :::pause
-Suppose that two such maps agree in three points. How much can they differ?
+Suppose that two such maps agree in three different points. How much can they differ?
 +++
-Let $f$ and $f'$ agree in $p$, $q$ and $r$. Then $f^{-1} \circ f'$ leaves the three in their places. Bring them to $0$, $1$, $\infty$. By the riddle the map is the identity or the mirror in the real line. Bring them back. *It is the identity or the inversion in the circle or line through $p$, $q$ and $r$.*
+Let $f$ and $f'$ agree in $p$, $q$ and $r$. Then $f^{-1} \circ f'$ leaves the three in their places. Bring them to $0$, $1$, $\infty$. By the riddle the map is the identity or the mirror in the real line. So besides the identity there is only one map of our kind that leaves $p$, $q$ and $r$ in their places. The inversion in the circle or line through the three is such a map. *So $f^{-1} \circ f'$ is the identity or this inversion.*
 :::
 
-So a map that keeps circles is known from three points and one more word: whether the plane has been turned over. One further point that does not lie on the circle through the three tells this.
+So a map that keeps circles is known from its values at three different points and one more word: whether the plane has been turned over. One further point that does not lie on the circle or line through the three tells this.
 
-This is the same count as for [three points of an affine map](/read/dev.geo.affine.determined.three-points) and [four points of a photo](/read/dev.geo.infinity.frames.boat-in-the-painting). Each kind of geometry has its own number of points that one may choose.
+Compare this with other maps. [An affine map is known from three points](/read/dev.geo.affine.determined.three-points) that do not lie on one line, and [a photo of a plane from four points](/read/dev.geo.infinity.frames.boat-in-the-painting) of which no three lie on one line. Here any three different points will do, but two maps are left.
 
 :::write whole-proof proof | The answer to the riddle
 Prove without looking back: a bijection $h$ of the plane with $\infty$ that carries circles and lines to circles and lines, and that leaves $0$, $1$ and $\infty$ in their places, is $z \mapsto z$ or $z \mapsto \bar z$. You may use that a bijection of the plane which carries lines to lines is affine.
@@ -126,10 +128,10 @@ The image of the unit circle is a circle $K$. With every $p$ it contains $-p$, b
 :::
 
 :::recall guess
-First find out what the point $\infty$ is good for: it tells lines from circles. A map that carries lines to lines is already affine, and then one circle leaves only two possibilities. This was your guess:
+First find out what the point $\infty$ is good for: it tells lines from circles. A bijection of the plane that carries lines to lines is already affine, and if $0$ and $1$ stay in their places, one circle leaves only two possibilities. This was your guess:
 :::
 
-Among all these maps there are some that keep more. Those that carry a half-plane to itself [keep the distances of another geometry](/atom/geo.hyperbolic.half-plane). And some of them are [turns of a globe](/read/dev.geo.circles.globe.home-in-four).
+Among all these maps there are some that keep more. The maps $\frac{az + b}{cz + d}$ with real numbers and $ad - bc = 1$, alone or after the mirror $z \mapsto -\bar z$, carry the upper half-plane to itself and [keep the distances of another geometry](/atom/geo.hyperbolic.half-plane). And some of them are [turns of a globe](/read/dev.geo.circles.globe.home-in-four).
 
 ## What to take with you
 
@@ -145,7 +147,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ## Problems
 
 :::write find-it proof | Find the map
-A map keeps circles and lines. It carries $0$ to $1$, $1$ to $\infty$, $\infty$ to $-1$, and $i$ to $-i$.
+A bijection of the plane with $\infty$ carries circles and lines to circles and lines. It carries $0$ to $1$, $1$ to $\infty$, $\infty$ to $-1$, and $i$ to $-i$.
 
 (a) Find it.
 
@@ -167,7 +169,7 @@ Let $a(z) = -\frac1{\bar z}$ with $a(0) = \infty$ and $a(\infty) = 0$.
 +++ hint
 (a) Which points does an inversion leave in their places? (b) Odd or even?
 +++
-(a) $a$ is the inversion in the unit circle, followed by $z \mapsto -z$, which is a half-turn. So it keeps circles and lines. A fixed point would satisfy $z\bar z = -1$, which is impossible, and $0$ and $\infty$ are exchanged. So $a$ has no fixed point. An inversion fixes every point of its circle.
+(a) $a$ is the inversion in the unit circle, followed by $z \mapsto -z$, which is a half-turn. So it keeps circles and lines. A fixed point would satisfy $z\bar z = -1$, which is impossible, and $0$ and $\infty$ are exchanged. So $a$ has no fixed point. An inversion fixes every point of its circle or line.
 
 (b) Three. The half-turn is the product of the mirrors in the two axes, so three are enough. One is not enough by (a). And two are not possible: a product of two inversions is a fractional linear map $\frac{pz + q}{rz + s}$, and such a map has a fixed point, because $rz^2 + (s - p)z - q = 0$ has a solution or $r = 0$ and $\infty$ is fixed.
 :::
@@ -175,9 +177,9 @@ Let $a(z) = -\frac1{\bar z}$ with $a(0) = \infty$ and $a(\infty) = 0$.
 :::write only-circles proof | If only circles are kept
 A bijection $f$ of the plane (without $\infty$) carries every circle to a circle. Nothing is said about lines. Show that $f$ is a similarity.
 +++ hint
-Three points lie on one line exactly if no circle goes through them. You need the same for $f^{-1}$, but only in one direction.
+Three different points lie on one line exactly if no circle goes through them. You need the same for $f^{-1}$, but only in one direction.
 +++
-Let $p, q, r$ be three points that do not lie on one line. Then there is a circle through them, its image is a circle through $f(p), f(q), f(r)$, and so these do not lie on one line. In other words: if $f(p), f(q), f(r)$ lie on one line, then so do $p, q, r$. So the map $f^{-1}$ carries points on one line to points on one line.
+Let $p, q, r$ be three different points that do not lie on one line. Then there is a circle through them, its image is a circle through $f(p), f(q), f(r)$, and so these do not lie on one line. In other words: if $f(p), f(q), f(r)$ lie on one line, then so do $p, q, r$. So the map $f^{-1}$ carries points on one line to points on one line.
 
 So for a line $\ell$ the points $f^{-1}(\ell)$ lie on one line $\ell'$. We show that they are all of $\ell'$. Suppose that a point $x \in \ell'$ has $f(x) \notin \ell$. Then every point $y$ of the plane lies on $\ell'$ after going back: a point $y'$ that lies neither on $\ell$ nor on the parallel to $\ell$ through $f(x)$ is on a line through $f(x)$ that meets $\ell$ in a point other than $f(x)$. Two of its points go back to $\ell'$, and they are different. So $y'$ goes back to $\ell'$. A point of the parallel lies on a line through two points of which we know this already. So $f^{-1}$ would carry the whole plane into $\ell'$, and it is a bijection. This is impossible.
 

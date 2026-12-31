@@ -1,15 +1,12 @@
 - part: From points to subgroups
   ask: What does a maximal subgroup have to do with sets of friends?
-  say: The points are the cosets of a stabiliser $M$. The sets that contain the point $x$ and are permuted as wholes belong
-    to the subgroups between $M$ and $G$. There are only the trivial ones exactly if $M$ is maximal.
+  say: Let $G$ bring each of at least two points to every other one. The points are the cosets of a stabiliser $M$. The sets that contain the point $x$ and are permuted as wholes belong to the subgroups between $M$ and $G$. There are only the trivial ones exactly if $M$ is maximal.
 - part: Only what is normal in the whole group
   ask: What does a minimal normal subgroup of a finite solvable group look like, and why?
-  say: A vector space over the field with $p$ elements. $N'$ is normal in $G$ and smaller than $N$, so it is $\{e\}$. The
-    $x$ with $x^p = e$ form a normal subgroup that is not $\{e\}$, so it is $N$.
+  say: A vector space over the field with $p$ elements. $N'$ is normal in $G$ and smaller than $N$, so it is $\{e\}$. Choose a prime $p$ that divides $|N|$. The $x$ in $N$ with $x^p = e$ form a subgroup that is normal in $G$, and by Cauchy's theorem it is not $\{e\}$, so it is $N$.
 - part: Who misses a layer
   ask: Why is the index of a maximal subgroup $M$ of a finite solvable group a power of a prime?
-  say: Divide by the largest normal subgroup in $M$. Then $M$ misses a minimal normal subgroup $N$, $G = MN$, and $M \cap
-    N$ is normal, so it is $\{e\}$. The index is $|N|$.
+  say: Divide by the largest subgroup of $M$ that is normal in $G$. Then $M$ does not contain any minimal normal subgroup $N$. Each $N$ is commutative, because $G$ is solvable. So $G = MN$, and $M \cap N$ is normal in $G$, so it is $\{e\}$. The index is $|N|$, a power of a prime.
 - part: The other way round
   ask: Do prime powers as indices prove that a group is solvable?
   say: No. In the simple group with $168$ elements all maximal subgroups have the index $7$ or $8$.

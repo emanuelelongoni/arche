@@ -23,7 +23,7 @@ export default function Six() {
       <div className="duo__say" aria-live="polite">
         <p>The determinant is</p>
         <p className="big">{d} = {Math.round(Math.sqrt(d))}²</p>
-        <p>Pull the six numbers above the diagonal. Put many of them to 0, and look at one product at a time.</p>
+        <p>The root is shown without its sign. Pull the six numbers above the diagonal. Put many of them to 0, and look at one product at a time.</p>
         <p><button type="button" className="btn" onClick={() => put([0, 0, 0, 0, 0, 0])}>All 0</button></p>
       </div>
     </div>

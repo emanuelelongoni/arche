@@ -27,7 +27,7 @@ Why does it suit everybody?
 Each person is free at two of the three times. The middle time is one of these two or lies between them. And whoever is free at two times is free at all times between, since the stretch is unbroken.
 :::
 
-So there is a *rule*: from three times it makes one, and this lies in every stretch that contains [two of the three][^middle]. Where such a rule exists, one never has to look at more than two sets at a time.
+So there is a *rule*: from three times it makes one, and this lies in every stretch that contains [two of the three][^middle]. Where such a rule exists for finitely many sets, at least two, it is enough to look at two of them at a time.
 
 [^middle]: ![middle]
   Three stretches. Each one contains at least two of the three points, and so the middle one.
@@ -44,7 +44,7 @@ Let there be $n \ge 4$ sets, and suppose that any $n - 1$ of them have a common 
 Leave out the first set, and take a point $p_1$ in all others. Leave out the second, and take $p_2$ in all others. Do the same with the third, and get $p_3$. Each of the three points misses at most one set, and they do not miss the same one. So each set contains at least two of them. Hence $m(p_1, p_2, p_3)$ belongs to every set.
 :::
 
-*Three candidates, and each has at most one fault. A vote repairs them all at once.*
+*Three candidates, and each set is missed by at most one of them. So their vote lies in every set.*
 
 And the lamps? There are four states, $00$, $01$, $10$, $11$. The three sentences allow $\{00, 01\}$, $\{00, 10\}$ and $\{01, 10\}$. For the states $00, 01, 10$ a rule would have to name a state that lies in all three sets. There is none. *So for the lamps no rule can exist, however clever.*
 
@@ -64,7 +64,7 @@ Try it with three places. Which three rows of $R$ do you get, and what is their 
 One row agrees with $a$ in the places $1$ and $2$, one in $1$ and $3$, one in $2$ and $3$. In each place two of the three rows have the value of $a$. So their vote is $a$, and $a$ belongs to $R$.
 :::
 
-So such a set is known completely from its *shadows* on two places each. With $x + y + z = 0$ modulo $2$ it is otherwise. The rows are $000$, $011$, $101$, $110$. On any two places [all four pairs occur][^cube], as if there were no condition. But $111$ is missing.
+So such a set is known completely from its *shadows* on two places each. (The rows have finitely many places, and at least two.) With $x + y + z = 0$ modulo $2$ it is otherwise. The rows are $000$, $011$, $101$, $110$. On any two places [all four pairs occur][^cube], as if there were no condition. But $111$ is missing.
 
 [^cube]: ![cube]
   The four rows with an even sum are four corners of the cube. On each of the three faces that one sees, the shadow is full.
@@ -77,9 +77,9 @@ $011$, $101$ and $110$. Their vote is $111$.
 
 ::live alg-corners/cube
 
-A set of rows of zeros and ones is given by conditions on two places each [exactly if it is closed under the vote](/atom/alg.corners.eg-two-values). [Conditions of this kind are easy to solve together][^twosat].
+A set of rows of zeros and ones, all of the same finite length $n \ge 2$, is given by conditions on two places each [exactly if it is closed under the vote](/atom/alg.corners.eg-two-values). [Conditions of this kind are easy to solve together][^twosat].
 
-[^twosat]: For conditions on two places with the values $0$ and $1$ there is a quick procedure. For conditions on three places nobody knows one, and most people believe that there is none. [Problems of this kind](/atom/logic.complexity.three-sat).
+[^twosat]: Write a condition on the places $i$ and $j$ as a list of the pairs $(a, b)$ that it forbids. To forbid $(a, b)$ means "$x_i \ne a$ or $x_j \ne b$". So one gets at most four such sentences for each condition, and for these [there is a quick procedure](/atom/x.logic.complexity.two-sat). For conditions on three places nobody knows one, and most people believe that there is none. [Problems of this kind](/atom/logic.complexity.three-sat).
 
 ## When does a class have a vote?
 
@@ -104,7 +104,7 @@ For three numbers it gives the middle one. So the vote of the people with their 
 :::pause
 Does the vote always pick one of the three? For the numbers $1, 2, 3, \dots$ let $\wedge$ be the greatest common divisor and $\vee$ the least common multiple. Calculate $m(6, 10, 15)$. Then look at the exponents of $2$, $3$ and $5$.
 +++
-The greatest common divisors are $2$, $5$ and $3$, and their least common multiple is $30$. This is none of the three numbers. But the exponents of $2$ in them are $1, 1, 0$, those of $3$ are $1, 0, 1$, those of $5$ are $0, 1, 1$. For each prime the middle one wins, and each time this is $1$. So it is a vote in each place, as with the rows. [Zeros and ones decide such equations](/read/dev.alg.structures.distributive.eight-cases).
+The greatest common divisors are $2$, $5$ and $3$, and their least common multiple is $30$. This is none of the three numbers. But the exponents of $2$ in them are $1, 1, 0$, those of $3$ are $1, 0, 1$, those of $5$ are $0, 1, 1$. For each prime the middle one wins. For $2$, $3$ and $5$ this is $1$, and for all other primes it is $0$. So it is a vote in each place, as with the rows. [Zeros and ones decide such equations](/read/dev.alg.structures.distributive.eight-cases).
 :::
 
 :::atom alg.corners.pairs | When two places at a time are enough
@@ -132,7 +132,7 @@ Put the two questions side by side. Write what stands in one place as a row.
 | the fourth corner | $xxy$, $\ xyy$ | $y$, $\ x$ |
 | two at a time | $xxy$, $\ xyx$, $\ yxx$ | $x$, $\ x$, $\ x$ |
 
-In the first case the one that stands alone wins. In the second the majority does. *The two rules contradict each other at $xxy$, and yet a class can have both*, with two different terms. In the algebras of subsets of a set $x + y + z$ does the one and the vote does the other. Here $x + y$ consists of the elements that lie in exactly one of the two sets.
+In the first case the one that stands alone wins, if the two equal ones are neighbours. For $xyx$ nothing is asked. In the second case the majority wins. *For $x \ne y$ the two rules contradict each other at $xxy$, and yet a class can have both*, with two different terms. Take the subsets of a set with the operations $\cap$, $\cup$ and complement. Let $x + y$ consist of the elements that lie in $x \cup y$ and not in $x \cap y$. This is a term. So $x + y + z$ does the one, and the vote does the other.
 
 ::drills terms
 
@@ -146,7 +146,7 @@ Let $G$ be a commutative group with an element $g \ne 0$. Look at the triples $(
 The triples form a subgroup $R$ of $G \times G \times G$. In the first two places $(g, 0, 0)$ agrees with $(g, 0, -g)$, in the first and third with $(g, -g, 0)$, in the last two with $(0, 0, 0)$. All these are in $R$, but $(g, 0, 0)$ is not. So (b) fails, and *no class of groups that is described by laws has a majority term*, unless all its members have one element. For if a member has an element $g \ne e$, the powers of $g$ are a commutative group in the class.
 :::
 
-And yet sometimes two at a time are enough for groups too. If one asks for a whole number with finitely many given remainders, it suffices that [any two of the conditions can be satisfied together][^crt]. There is no term behind this. *A term is a reason that works for all members and all parts at once. Single cases may have other reasons.*
+And yet sometimes two at a time are enough for groups too. If one asks for a whole number with finitely many given remainders, it suffices that [any two of the conditions can be satisfied together][^crt]. No majority term is behind this, for groups have none. (For given moduli there can be a formula, but its coefficients depend on the moduli. For example $3a - 2b$ has the remainder of $a$ modulo $2$ and that of $b$ modulo $3$.) *A term is a reason that works for all members and all parts at once. Single cases may have other reasons.*
 
 [^crt]: Split each condition modulo $m$ into conditions modulo the powers of primes in $m$. Look at one prime at a time. Any two conditions agree, so the one with the highest power implies the others. What is left are conditions for coprime moduli, and [these can always be satisfied together](/read/dev.nt.division.linear-congruence.what-remainders-keep).
 
@@ -197,10 +197,10 @@ The stretches have a vote: from any three points a rule makes one that lies wher
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If a rule finds for any three points one that lies in each of the given sets that contains two of them, then finitely many of these sets have a common point as soon as any two do.
+- If a rule finds for any three points one that lies in each of the given sets that contains two of them, then finitely many of these sets, at least two, have a common point as soon as any two do.
 - For intervals the rule is "the one in the middle". For lattices it is a term.
-- A class that is described by laws has a majority term exactly if, in finite products, every part is known from its shadows on two places.
-- Groups have no majority term. The triples with sum $0$ show it.
+- A class that is described by laws has a majority term exactly if, in products of finitely many members, at least two, every part is known from its shadows on two places.
+- A group with more than one element has no majority term. The triples with sum $0$ in a commutative part show it.
 - With a majority term the congruences on an algebra form a distributive lattice.
 :::
 
@@ -228,6 +228,6 @@ For the second part follow the path from $c$ to $a$ until it meets the path from
 +++ hint
 For the first part look at the terms of degree one.
 +++
-1. No. An equation between polynomials that holds for all integers holds for the coefficients. Let $\alpha x + \beta y + \gamma z$ be the part of degree one of $m$. In $m(x, x, y)$ the part of degree one is $(\alpha + \beta) x + \gamma y$, and this must be $x$. So $\alpha + \beta = 1$ and $\gamma = 0$. In the same way $m(x, y, x) = x$ gives $\alpha + \gamma = 1$ and $\beta = 0$, and $m(y, x, x) = x$ gives $\beta + \gamma = 1$ and $\alpha = 0$. Then $\alpha + \beta = 0$, a contradiction.
+1. No. If two polynomials with integer coefficients have the same values for all integers, [they have the same coefficients](/atom/ring.poly.identity), since there are infinitely many integers. We use this for the unknowns $x$ and $y$. Let $\alpha x + \beta y + \gamma z$ be the part of degree one of $m$. In $m(x, x, y)$ the part of degree one is $(\alpha + \beta) x + \gamma y$, and this must be $x$. So $\alpha + \beta = 1$ and $\gamma = 0$. In the same way $m(x, y, x) = x$ gives $\alpha + \gamma = 1$ and $\beta = 0$, and $m(y, x, x) = x$ gives $\beta + \gamma = 1$ and $\alpha = 0$. Then $\alpha + \beta = 0$, a contradiction.
 2. Yes, $xy + yz + zx$. If two of the three are $1$, or all three, then it is $1$ or $3$, so $1$ modulo $2$. If at most one is $1$, all products are $0$.
 :::

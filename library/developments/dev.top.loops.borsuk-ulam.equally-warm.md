@@ -9,9 +9,9 @@ mathematics-changed: yes
 assumes: []
 ---
 
-On every circle around the earth some two opposite places are equally warm, if the temperature changes continuously. For let $d$ be the temperature here minus the temperature at the opposite place. When you have walked half round, $d$ has changed its sign. So it was $0$ on the way.
+Think of the earth as a ball. On every great circle, that is, every circle on the surface whose centre is the centre of the earth, some two opposite places are equally warm, if the temperature changes continuously from place to place. For let $d$ be the temperature here minus the temperature at the opposite place. When you have walked half round, $d$ is the negative of what it was at the start. If it was $0$ at the start, you began at such a pair. Otherwise the two values have opposite signs, and $d$ was $0$ on the way.
 
-Now somebody asks for more: two opposite places with the same temperature *and* the same pressure.
+Now somebody asks for more: two opposite places with the same temperature *and* the same pressure. We assume that at every moment both depend continuously on the place.
 
 :::write guess line | Must there be such a place?
 One circle will hardly do. Must there be such a place somewhere on the earth, at every moment?
@@ -19,16 +19,30 @@ One circle will hardly do. Must there be such a place somewhere on the earth, at
 
 ## Using the walk twice
 
-Here is an idea. On each circle through both poles there is a pair of opposite places that are equally warm. Turn the circle slowly about the axis, by half a turn. Then it lies on itself again, and the pair has changed its ends. So the difference of the *pressures* at this pair has changed its sign. Hence it was $0$ on the way, and at that moment both agree.
+Here is an idea. On each circle through both poles there is a pair of opposite places that are equally warm. Turn the circle slowly about the axis, by half a turn. Then it lies on itself again, and the pair has changed its ends. So the difference of the *pressures* at this pair has turned into its negative. Hence it was $0$ at some moment, at the start or on the way, and at that moment both agree.
 
 :::pause
 Where does the argument break?
 +++
 At the little words "this pair". On a circle [there may be many such pairs][^jump]. When the circle turns, a pair may meet another one and vanish. In general one cannot choose one pair on each circle such that it moves without a jump. So one cannot speak of the pressure "at this pair" as a continuous function.
+
+There is a second gap. Even a pair that can be followed need not have changed its ends. If the temperature is $x$, the two poles are such a pair on each circle, and after half a turn each pole is where it was.
+:::
+
+:::pause
+Is there really a continuous temperature for which no choice is possible? On the unit sphere let it be $4z^3 - z - x$. Which pairs are equally warm on the circle with the angle $t$, and how does the height of one end depend on $t$?
++++
+At opposite places this temperature has opposite values, so it is equal at both exactly if it is $0$. At the poles it is not. So on the circle with the angle $t$, from $0$ to $\pi$, each pair has one end on the half circle with the longitude $t$. There $x = \sqrt{1 - z^2} \cos t$, and the height $z$ of this end satisfies
+$$4z^3 - z = \sqrt{1 - z^2} \, \cos t.$$
+For $|z| \le \frac12$ the left side is between $-\frac12$ and $\frac12$, and $\sqrt{1 - z^2}$ is at least $\frac{\sqrt3}2$. So for $t = 0$ we need $z > \frac12$, and for $t = \pi$ we need $z < -\frac12$. A height that changes continuously would be $\frac14$ at some time and $-\frac14$ at a later one. But for $z = \frac14$ the left side is negative, so $t > \frac\pi2$, and for $z = -\frac14$ it is positive, so $t < \frac\pi2$. This is a contradiction.
+
+Near each single $t$ there is a choice, and one can also see how pairs vanish. Divide by the root. The function
+$$h(z) = \frac{4z^3 - z}{\sqrt{1 - z^2}} \quad \text{has the derivative} \quad \frac{12 z^2 - 8 z^4 - 1}{(1 - z^2)^{3/2}},$$
+and we need $h(z) = \cos t$. From $z = \frac12$ to $z = 1$ the function $h$ grows from $0$ without bound, and its derivative is positive also at $\frac12$. So for $\cos t \ge 0$ there is one solution $z \ge \frac12$, and it moves continuously. For $\cos t \le 0$ take the opposite height, since $h(-z) = -h(z)$. And at $z = \frac12 \sqrt{3 - \sqrt7}$, about $0.30$, the function $h$ has a local minimum, about $-0.20$. When $\cos t$ falls below this value, two solutions meet there and vanish.
 :::
 
 [^jump]: ![pairs]
-  The angle of the circle to the right, the place on it upwards. The line shows where opposite places are equally warm. It bends back, and a pair that follows it to the right must jump.
+  The angle $t$ of the circle to the right, from $0$ to $\pi$, and upwards the latitude of that end of the pair which has the longitude $t$, for the temperature $4z^3 - z - x$. The line shows where opposite places are equally warm. It bends back, and a pair that follows it to the right must jump.
 
 *Two wishes, one after the other, are not enough.* We must take both at once. (If you have solved [the problem on two places with the same weather](/read/dev.ana.complex.winding.never-a-half), you know the next step. Try to say it before you read on.)
 
@@ -52,10 +66,10 @@ If a continuous map of the circle to itself sends opposite points to opposite po
 Let $f$ be a continuous map from the surface of a ball to the plane. There is a point $x$ with $f(x) = f(-x)$.
 :::
 
-So at every moment there are two opposite places on the earth with the same temperature and the same pressure. Nobody can say where. (Opposite points of a sphere are also called *antipodal*. The theorem is named after Karol Borsuk and Stanisław Ulam.)
+So at every moment there are two opposite places on the earth with the same temperature and the same pressure. That they change continuously does not tell us where. This depends on the two quantities. (Opposite points of a sphere are also called *antipodal*. The theorem is named after Karol Borsuk and Stanisław Ulam.)
 
 :::recall guess
-There is such a place at every moment. One circle is enough for one quantity. For two quantities one needs the whole sphere, because the hemisphere is what makes the turns on the equator impossible.
+There is such a place at every moment, if both quantities depend continuously on the place. One circle is enough for one quantity. For two quantities the proof needs a hemisphere, and no part of the globe that leaves out a place $p$ is sure to contain both places. Take as the two quantities the coordinates of the foot of the perpendicular from $x$ to the plane through the centre at right angles to $p$. They agree at two opposite places only if these are $p$ and $-p$.
 :::
 
 ## No map without a mistake
@@ -72,7 +86,7 @@ The two coordinates on the sheet are two quantities that depend continuously on 
 There is no continuous map from the surface of a ball to the plane that sends different points to different points. And for $n \ge 3$ no nonempty open set of $\mathbb R^n$ can be mapped to the plane in this way. So space and the plane are not homeomorphic.
 :::
 
-"But latitude and longitude are two numbers for each place!" The longitude has no value at the poles, and it jumps [at some line between them][^date]. With *three* numbers it is easy. The coordinates $x$, $y$, $z$ in space are different for any two opposite places.
+"But latitude and longitude are two numbers for each place!" The longitude has no value at the poles, and it jumps [at some line between them][^date]. With *three* numbers it is easy. For two opposite places the triples $(x, y, z)$ and $(-x, -y, -z)$ are different, for at least one of the coordinates is not $0$.
 
 [^date]: From $180^\circ$ west to $180^\circ$ east. A map that is cut open there shows some places twice, or it tears the neighbours apart.
 
@@ -88,6 +102,8 @@ Suppose that the wind is never $0$. Make all arrows of length $1$. We draw [two 
 
 [^two]: ![wind]
   The wind at eight places of the equator, blowing north everywhere. On the left the northern picture, where north is inwards. On the right the southern picture, seen from the north through the earth. There north is outwards.
+
+*The pictures are continuous, also at the pole $p$.* For $x \ne p$ in the closed hemisphere, the shortest rotation has the axis $x \times p$ and the angle between $x$ and $p$, and both depend continuously on $x$. When $x$ tends to $p$, the axis has no single limit, for each side from which $x$ comes gives another one. But the angle tends to $0$. So the rotation tends to the one that moves nothing, whatever the axis is.
 
 In each picture the arrows are never $0$ on the whole disc. So their direction [makes no turns](/read/dev.top.turns.zero-inside.five-rounds) along the rim. Both rims show the same places, the equator, and the same wind. How do the two pictures differ there?
 
@@ -115,9 +131,9 @@ On the surface of a ball there is no continuous field of arrows that touch the s
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Two continuous quantities on the globe agree at some pair of opposite places. Three need not.
-- A map of the circle that sends opposite points to opposite points makes an odd number of turns. On the equator, as the rim of a hemisphere, it would have to make none.
+- A map of the circle that sends opposite points to opposite points makes an odd number of turns, if it is continuous. If it could be extended continuously to a hemisphere, with values still on the circle, it would make none.
 - So no flat map shows the whole earth without a tear and without a double point.
-- A wind along the ground is $0$ somewhere. In two flat pictures of the hemispheres it would make $1 + k$ and $1 - k$ turns on the equator, and both would have to be $0$.
+- A continuous wind along the ground is $0$ somewhere. If it were nowhere $0$, it would make $1 + k$ and $1 - k$ turns on the equator in two flat pictures of the hemispheres, and both numbers would have to be $0$.
 - To solve two conditions one after the other often fails, because the first solution cannot be followed.
 :::
 
@@ -130,11 +146,11 @@ Find two continuous quantities that say something about $A_1$ and $A_2$.
 +++
 If $A_1$ or $A_2$ is empty, use the constant $1$ in place of the distance from it. Let $f(x)$ consist of the distances of $x$ from $A_1$ and from $A_2$. This is continuous, so there is $x$ with $f(x) = f(-x)$. If the distance from $A_1$ is $0$ at both points, both belong to $A_1$, for this set is closed. In the same way for $A_2$. Otherwise neither $x$ nor $-x$ belongs to $A_1$ or $A_2$. So both belong to $A_3$.
 
-For the four sets put a regular tetrahedron into the ball, with its centre at the centre of the ball. Project its four closed faces from the centre to the surface. They cover it. Each face lies in a half space that does not contain the centre, on one side of a plane through the centre. So with a point the opposite one is not in the same set.
+For the four sets put a regular tetrahedron into the ball, with its centre at the centre of the ball. Project its four closed faces from the centre to the surface. They cover it. Each face is compact and does not contain the centre, so its projection is a continuous image of a compact set, and it is closed. Each face lies in a half space that does not contain the centre, on one side of a plane through the centre. So with a point the opposite one is not in the same set.
 :::
 
 :::write memory proof | From memory
-Let $f$ be a continuous map from the surface of a ball to the plane. Prove that $f(x) = f(-x)$ for some $x$. You may use that a map from the circle to itself that extends to a map from the disc to the circle makes no turns.
+Let $f$ be a continuous map from the surface of a ball to the plane. Prove that $f(x) = f(-x)$ for some $x$. You may use that a continuous map from the circle to itself makes no turns if it extends to a continuous map from the closed disc to the circle.
 +++ hint
 Suppose not, and look at the direction from $f(-x)$ to $f(x)$ along the equator.
 +++

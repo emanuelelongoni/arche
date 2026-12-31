@@ -4,8 +4,9 @@ piles:
   title: Attempts and wishes
   show: 2
   place: after the remark on numbers larger than n
-  note: '*Two checks.* How many possibilities are there at one place? There must be finitely many, or a compact set of them.
-    And how many places does one wish look at? Finitely many make it closed.'
+  note: '*Two checks.* How many possibilities are there at one place? There must be finitely many, or a compact space of them.
+    And how many places does one wish look at? If there are finitely many possibilities at each place, and every set of them
+    is open, a wish on finitely many places is closed. In other compact spaces one has to check this.'
   items:
   - id: dev.top.finite.plane-colouring.seven-points/closed-wishes
     marks:
@@ -54,7 +55,8 @@ piles:
       belief: What is right at the beginning remains right.
     form: yesno
     question: A graph with infinitely many points can be coloured with three colours. Somebody has coloured ten of its points
-      correctly. Can this always be continued to a colouring of the whole?
+      correctly with these three colours. Can the other points always be coloured with the same three colours, so that the
+      whole is coloured correctly?
     answer: false
     explanation: 'The ten points may be coloured in a way that leaves no colour for some other point: three of them, all joined
       to that point, may have three different colours. The theorem promises some colouring, and not one that continues a given
@@ -75,16 +77,17 @@ piles:
     form: numbers
     question: What is the smallest number of colours with which one can colour the graph?
     rows:
-    - the whole numbers, where $m$ and $n$ are joined if they differ by exactly $1$
-    - the whole numbers, where $m$ and $n$ are joined if they differ by $1$ or $2$
+    - the integers, where $m$ and $n$ are joined if they differ by exactly $1$
+    - the integers, where $m$ and $n$ are joined if they differ by $1$ or $2$
     - the points of the line, where $x$ and $y$ are joined if $|x - y| = 1$
     answer:
     - '2'
     - '3'
     - '2'
-    explanation: Odd and even is enough for the first. In the second $0, 1, 2$ are joined with each other, and the remainders
-      after division by $3$ do it. On the line paint $x$ according to whether the greatest whole number that is not greater
-      than $x$ is even or odd.
+    explanation: In the first and the third $0$ and $1$ are joined, so one colour is not enough. Odd and even is enough for
+      the first. In the second $0, 1, 2$ are joined with each other, and the remainders after division by $3$ do it. On the
+      line paint $x$ according to whether the greatest integer that is not greater than $x$ is even or odd. For $x + 1$ this
+      integer is larger by $1$.
     lean:
       status: open
       scope: To be written.
@@ -117,8 +120,9 @@ piles:
   title: Finite reasons
   show: 2
   place: after the note on König's lemma
-  note: '*Backwards.* If the whole is impossible, some finite part is. This holds only if each place has finitely many possibilities.
-    Look for the place that has infinitely many.'
+  note: '*Backwards.* If the whole is impossible, some finite part is. We know this if each place has finitely many possibilities
+    and each wish looks at finitely many places. With infinitely many possibilities at some place it may fail. So look for
+    such a place.'
   items:
   - id: dev.top.finite.plane-colouring.seven-points/which-companies
     marks:
@@ -184,15 +188,20 @@ piles:
       load: 1
       belief: Three colours are enough for a small figure.
     form: numbers
-    question: In the figure of seven points each of the two pairs of triangles has the long diagonal $AD$ of length $\sqrt3$.
+    question: In the figure of seven points the two pairs of triangles have the long diagonals $AD$ and $AD'$, both of length
+      $\sqrt3$.
     rows:
     - How many pairs of points have the distance $1$?
     - With four colours, how many colours must at least occur among the seven points in a correct colouring?
     answer:
     - '11'
     - '4'
-    explanation: Each pair of triangles has five sides, and there is the segment $DD'$. With three colours $D$ and $D'$ would
-      both have the colour of $A$. So a correct colouring needs a fourth.
+    explanation: 'Each pair of triangles has five sides, and there is the segment $DD''$. There are no others. Only $B$ and
+      $C$ have the distance $1$ from both $A$ and $D$, so $D$ does not have it from $B''$ or $C''$, and in the same way $D''$
+      does not have it from $B$ or $C$. The second pair is turned by an angle $\theta$ between $0^\circ$ and $60^\circ$. So
+      from $A$ one sees $B$ or $C$ and $B''$ or $C''$ at the angle $\theta$, $60^\circ - \theta$ or $60^\circ + \theta$, and
+      never at $60^\circ$. With three colours $D$ and $D''$ would both have the colour of $A$. So a correct colouring needs
+      a fourth. Four are enough: one for $A$ and $D$, one for $B$ and $B''$, one for $C$ and $C''$, and one for $D''$.'
     lean:
       status: open
       scope: To be written.

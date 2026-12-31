@@ -21,8 +21,8 @@ piles:
     - Every triangle has one.
     - Draw a triangle with an obtuse angle at $B$.
     answer: 0
-    explanation: If the angle at $B$ or at $C$ is obtuse, the foot is outside, and one has a difference in the place of the sum. The formula for the area
-      is true in both cases, but the proof needs both.
+    explanation: If the angle at $B$ or at $C$ is obtuse, the foot is outside, and one has a difference in the place of the sum, for $|BC|$ and for the
+      area. 'Base times height divided by two' is true in both cases, but a proof of it must treat both.
     lean:
       status: open
       scope: To be written.
@@ -30,7 +30,7 @@ piles:
     marks: {purpose: test-with-numbers, capability: apply, about: [geo.triangles.false-isosceles.witness], needs: [], world: a triangle, load: 2, belief: In
         a false proof the mistake is where the work is.}
     form: fault
-    question: In a triangle with $|AB| = 5$ and $|AC| = 3$ let $K$ be the common point of the bisector at $A$ and the perpendicular in the middle of $BC$,
+    question: In a triangle with $|AB| = 5$ and $|AC| = 3$ let $K$ be the common point of the ray that halves the angle at $A$ and the perpendicular in the middle of $BC$,
       and $E$, $F$ its feet on the lines $AB$, $AC$. Which is the first line that is false?
     lines:
     - $|AE| = |AF|$, because $K$ is on the bisector.
@@ -50,7 +50,7 @@ piles:
     question: In a triangle $ABC$ the point $K$ on the bisector at $A$ has the same distance from $B$ and $C$. The feet of the perpendiculars from $K$ to
       the lines $AB$ and $AC$ both lie on the sides $AB$ and $AC$. Can one conclude that $|AB| = |AC|$?
     answer: true
-    explanation: 'Then both sides are the sum of the same two lengths. The false proof is a correct proof under this additional assumption. So one need
+    explanation: 'Then both sides are the sum of the same two lengths. The distances from $A$ to the feet are equal, and by Pythagoras $|EB|^2 = |KB|^2 - |KE|^2 = |KC|^2 - |KF|^2 = |FC|^2$, even if a foot is a corner. So the sums of the false proof are correct under this additional assumption. So one need
       not throw the argument away. It shows exactly this: if the sides are different, one of the feet lies outside.'
     lean:
       status: open
@@ -69,8 +69,8 @@ piles:
     answer:
     - 18
     explanation: '$w_A^2 = bc - \frac{a^2bc}{(b + c)^2} = 24 - \frac{25 \cdot 24}{100} = 18$. The number under the bracket is $b + c = 10$, not the perimeter.
-      For comparison: the median from $A$ has the square $\frac{2 \cdot 16 + 2 \cdot 36 - 25}4 = 19.75$. The bisector is a little shorter, as it must be
-      for $b \ne c$.'
+      For comparison: the median from $A$ has the square $\frac{2 \cdot 16 + 2 \cdot 36 - 25}4 = 19.75$. The bisector is a little shorter. It is so whenever
+      $b \ne c$, because $m_A^2 - w_A^2 = \frac{(b - c)^2(2(b + c)^2 - a^2)}{4(b + c)^2}$ and $a < b + c$.'
     lean:
       status: open
       scope: To be written.
@@ -91,8 +91,8 @@ piles:
     - Then all sides would be equal.
     answer: 0
     explanation: 'The longer side has the shorter bisector. So the shortest side has the longest one. One thinks that a long side needs a long line. But
-      the bisector to the longest side starts at the largest angle, and there the triangle is flat. Think of a very flat triangle: the bisector from the
-      wide angle is tiny.'
+      the bisector to the longest side starts at the largest angle. An extreme case shows what this does: keep $a$ and $b$ and let $c$ grow towards $a + b$. Then
+      $w_C^2 = ab\bigl(1 - \frac{c^2}{(a + b)^2}\bigr)$ goes to $0$.'
     lean:
       status: open
       scope: To be written.
@@ -103,18 +103,19 @@ piles:
     question: A proof shows by identities alone, without any sign or inequality, that a statement holds for the sides $a, b, c$ of every triangle. What
       else has it shown?
     options:
-    - The statement for all numbers $a, b, c$ for which the expressions have a meaning.
+    - The statement for all numbers $a, b, c$ for which all expressions in the proof have a meaning, the quotients in between, too.
     - Nothing else, because only triangles were considered.
     - The converse of the statement.
     - The statement for triangles in space only.
     notes:
     - ''
     - An identity does not know where its letters come from.
-    - An identity has no direction.
+    - 'From $a = b$ follows $(a - c)^2 = (b - c)^2$. Does the converse hold for $a = 3$, $b = 5$, $c = 4$?'
     - Each triangle in space lies in a plane.
     answer: 0
-    explanation: So if the statement is false for $a, b, -c$, for example, there can be no such proof. One thinks only of the case that one wanted. But
-      an identity does not ask whether the numbers are sides. So each such proof proves too much, and this is a test for the plan of a proof before one
+    explanation: So if the statement is false for some $a, b, -c$, each such proof must contain an expression that has no meaning there, for example a division by
+      $0$. One thinks only of the case that one wanted. But
+      an identity does not ask whether the numbers are sides. So such a proof often proves too much, and this is a test for the plan of a proof before one
       has worked it out.
     lean:
       status: open

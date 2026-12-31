@@ -29,7 +29,7 @@ export default function Rounds() {
   return (
     <>
       <Choose names={["Four books", "Five books"]} at={n - 4} on={(i) => start(i + 4, eight(i + 4))} label="How many books" />
-      <p>Eight rearrangements. Press one to exchange it for another.</p>
+      <p>Eight rearrangements. Press one to draw it again at random. The same one can come again.</p>
       <div className="gs-list" role="group" aria-label="The eight rearrangements">
         {g.map((a, i) => (
           <button key={i} type="button" onClick={() => set(g.map((b, j) => (j === i ? any(n) : b)))}>
@@ -49,6 +49,7 @@ export default function Rounds() {
           </div>
         ))}
         <Shelf turned={end} />
+        <p>The numbers in a cycle are the names of the books. (1 2 3) puts 2 where 1 stands, 3 where 2 stands, and 1 where 3 stands.</p>
         <p className="big">{same(end, one(n)) ? "All books are back." : "The books are not back."}</p>
         {tries !== null && <p>In {tries} of 1000 random choices they were back.</p>}
       </div>

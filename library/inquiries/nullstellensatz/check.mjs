@@ -54,7 +54,7 @@ assert.equal(X.degree([8]), null);
 const best = (n, m = {}) => (n < 2 ? 2 : (m[n] ??= 1 + Math.min(...range(n - 1).map((i) => Math.max(best(i + 1, m), best(n - 1 - i, m))))));
 assert.equal(best(16), 6);
 
-// the ghost of seven people, and of five: every condition, for products of three pairs in all
+// the ghost of seven people, and of five: the sums over all partners, and that two pairs with one common person give 0, each multiplied by products of pairs, up to k pairs in all
 for (const n of [5, 7]) {
   const k = (n - 1) / 2, E = range(n).flatMap((i) => range(n).filter((j) => j > i).map((j) => [i, j])), v = [1];
   range(k).forEach((s) => v.push(v[s] / (2 * k - 2 * s)));
@@ -66,6 +66,7 @@ for (const n of [5, 7]) {
   let ms = [[]];
   for (const d of range(k)) {
     for (const m of ms) for (const i of range(n)) near(range(n).filter((j) => j !== i).reduce((s, j) => s + L([...m, id(i, j)]), 0), L(m));
+    if (d < k - 1) for (const m of ms) for (const e of range(E.length)) for (const f of range(e)) if (E[e].some((i) => E[f].includes(i))) near(L([...m, e, f]), 0);
     if (d < k - 1) ms = ms.flatMap((m) => range(E.length).map((e) => [...m, e]));
   }
   if (n === 7) near(v[1] - 1 / 6), near(v[2] - 1 / 24), near(v[3] - 1 / 48);

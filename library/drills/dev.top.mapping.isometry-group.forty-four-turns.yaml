@@ -47,8 +47,12 @@ piles:
       one changes every digit. Are all lists back at their places after two repetitions of each?
     answer: true
     explanation: To change a digit twice changes nothing. So both come back exactly. There are symmetries that never come
-      back exactly. For example read a list as a number whose first digit counts ones, the second twos, the third fours, and
-      add $1$ with carrying. After $2^n$ repetitions the first $n$ digits are as before, and not earlier.
+      back exactly. For example read the first $k$ digits as a number, with the ones first, then the twos, then the fours,
+      and add $1$. If all $k$ digits are $1$, let them all become $0$. This is adding $1$ modulo $2^k$. For different $k$
+      the results fit together, so they define one map of the endless lists, and the list of ones goes to the list of zeros.
+      For each $k$ the beginnings of length $k$ are permuted, so the first place at which two lists differ stays the same,
+      and the map is a symmetry. The first $k$ digits are as before exactly after the multiples of $2^k$, so no list ever
+      comes back exactly.
     lean:
       status: open
       scope: To be written.
@@ -72,9 +76,9 @@ piles:
     - After $n_1 n_2 \cdots n_m$ repetitions all points are nearly at their places.
     answer: 3
     explanation: The time $n_1$ is good for the first neighbourhood, but a multiple of it need not be. After $n_1$ repetitions
-      a point is off by a little, and after many times $n_1$ repetitions the small errors add up. For the disc by the angle
-      $1$, $44$ turns are off by one degree, and $90 \cdot 44$ turns by about $91$. Compactness gave finitely many times,
-      and this is not yet a common one.
+      a point is off by a little, and after many times $n_1$ repetitions the small errors can add up. For the disc turned
+      by the angle $1$, it is off by a little more than one degree after $44$ turns, about $1.0143$ degrees, and after $90
+      \cdot 44$ turns by about $91.3$. Compactness gave finitely many times, and this is not yet a common one.
     lean:
       status: open
       scope: To be written.
@@ -115,7 +119,9 @@ piles:
     - 3
     explanation: 'The sphere and the square are compact and the maps keep all distances. The third space is bounded but not
       compact: no subsequence of $1, 2, 3, \dots$ converges. There the shift keeps the distances, since different numbers
-      stay different, and it never returns. Bounded is not enough.'
+      stay different, and it never returns. Bounded is not enough. On the line the point $0$ is at $n \sqrt2$ after $n$ steps,
+      which is never less than $\sqrt2$ away. And under $x \mapsto \frac x2$ the point $1$ is always at least $\frac12$ away
+      from its start.'
     lean:
       status: open
       scope: To be written.
@@ -132,22 +138,27 @@ piles:
       belief: A group can only keep a distance if it kept the one we began with.
     form: choice
     many: true
-    question: Which groups of homeomorphisms of a compact metric space keep some distance that gives the same open sets?
+    question: For which kinds of groups of homeomorphisms of a nonempty compact metric space is it certain that the group
+      keeps some distance that gives the same open sets?
     options:
     - every finite group
     - every group with one generator
     - every group that is compact for the greatest distance $D$
-    - no group but those that keep the given distance
+    - only the groups that keep the given distance
     notes:
     - ''
     - Think of $x \mapsto x^2$ on $[0, 1]$.
     - ''
-    - Take the greatest value of $d(g(x), g(y))$ over the group.
+    - For a finite group take the greatest value of $d(g(x), g(y))$ over the group.
     answer:
     - 0
     - 2
     explanation: What counts is a common margin at each point. Finitely many continuous maps always have one, and by the theorem
-      on compact sets of maps every compact group has one too. The powers of $x \mapsto x^2$ have none at $1$.
+      on compact sets of maps every compact group has one too. Then the least upper bound of all $d(g(x), g(y))$ is such a
+      distance, as in the problem “A hidden distance”. The powers of $x \mapsto x^2$ have no common margin at $1$. For the
+      last choice let $u(x) = \sqrt{1 - x^2}$ on $[0, 1]$. Applied twice it changes nothing. It does not keep the usual distance,
+      for $0$ and $\frac12$ go to $1$ and $\frac{\sqrt3}2$. But the group of $\mathrm{id}$ and $u$ keeps the greater one of
+      $d(x, y)$ and $d(u(x), u(y))$.
     lean:
       status: open
       scope: To be written.

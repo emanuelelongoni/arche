@@ -15,8 +15,14 @@
     scope: To be written.
 - id: longest
   place: '"Building the timetable"'
-  claim: If all round trips have a sum of at most 0 and one through s has the sum 0, the greatest sums x_i of the ways from s to i satisfy max_j (b_ij +
-    x_j) = x_i.
+  claim: Let there be finitely many stations, and let every station be reached from s. If all round trips have a sum of at most 0 and one through s has the
+    sum 0, the greatest sums x_i of the ways from s to i, with the empty way at s, satisfy max_j (b_ij + x_j) = x_i.
+  lean:
+    status: open
+    scope: To be written.
+- id: pace
+  place: '"What remains, and what is lost", the footnote'
+  claim: Under the hypotheses of the eigenvalue theorem, let T(x)_i = max_j (b_ij + x_j). For every real start x and every station i the i-th coordinate of T^k(x), divided by k, tends to mu. If T(x) > x in every coordinate, then T^(k+1)(x) > T^k(x) for all k.
   lean:
     status: open
     scope: To be written.
@@ -28,13 +34,15 @@
     scope: To be written.
 - id: bounds
   place: The problem "The two bounds"
-  claim: For all departures x the greatest mean of a round trip lies between the least and the greatest of the numbers max_j (b_ij + x_j) - x_i.
+  claim: Let there be finitely many stations, at least one, and a way of at least one trip from each to each, also to itself. For all real x_i the greatest
+    mean of a round trip lies between the least and the greatest of the numbers max_j (b_ij + x_j) - x_i.
   lean:
     status: open
     scope: To be written.
 - id: trains
   place: The problem "More trains"
-  claim: With n_ij trains on the trip from j to i the time P between departures is at least the total time of each round divided by the number of its trains.
+  claim: With n_ij trains on the trip from j to i and departures x_i + kP for all integers k a common constant time P between departures at all stations is at least the total time of each round
+    divided by the sum of the n_ij over its trips, each trip counted as often as it is used.
     In the example with a second train from B to A the best value is 3.
   lean:
     status: open

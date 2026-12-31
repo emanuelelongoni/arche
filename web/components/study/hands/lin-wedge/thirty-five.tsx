@@ -31,7 +31,7 @@ export default function ThirtyFive() {
         <div className="duo__say" aria-live="polite">
           <p>{terms.length ? terms.map((n, i) => <span key={n}>{i > 0 && " + "}<i>e</i><sub>{n[0]}</sub> ∧ <i>e</i><sub>{n[1]}</sub></span>) : "0"}</p>
           <p className="big">{!terms.length ? "Zero" : three ? "A plane" : "No plane"}</p>
-          <p>{!terms.length ? "Choose some of the six products." : three ? `Its three vectors are ${three.join(", ")}, each written with its four coordinates.` : "No two vectors have this product."}</p>
+          <p>{!terms.length ? "Choose some of the six products." : three ? `Its three vectors other than 0 are ${three.join(", ")}, each written with its four coordinates.` : "No two vectors have this product."}</p>
           <p><button type="button" className="btn" aria-pressed={show} onClick={() => setShow(!show)}>Show all planes</button></p>
         </div>
       </div>

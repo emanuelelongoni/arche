@@ -7,10 +7,14 @@
   say: Select terms with the same first answer, from these terms with the same second answer, and so on. The $n$-th term of
     the $n$-th selection, for $n = 1, 2, 3, \dots$, gives a sequence in which every place finally stands still.
 - part: Short gaps, short walks
-  ask: Why does the path not jump at a time between which and the next times there are many gaps?
-  say: Near times with digits $0$ and $2$ have near places. A gap that lies near such a time has both ends near to it. So
-    the places of both ends lie in a small disc, and the disc contains the whole segment between them.
+  ask: Let $t < 1$ be a time with digits $0$ and $2$ at which no gap begins. Why does the path not jump just after $t$?
+  say: Near times with digits $0$ and $2$ have near places. Choose such a time $t'$ after $t$, so near to $t$ that all these
+    times from $t$ to $t'$, both included, have their places in a small disc around the place of $t$. A gap that meets the
+    times between $t$ and $t'$ ends at $t'$ or before, and it begins after $t$. So the places of both ends lie in the disc,
+    and the disc contains the whole segment between them.
 - part: Any shape will do
-  ask: How does one name the points of a compact space with a distance by yes and no?
-  say: It consists of finitely many closed pieces of small diameter. Name them by a few answers. Cut each piece again, and
-    so on. The pieces that an endless list names have exactly one common point.
+  ask: How does one name the points of a nonempty compact space with a distance by yes and no?
+  say: It consists of finitely many nonempty closed pieces of small diameter. Fix a number of answers that is large enough,
+    and let each list of so many answers name one piece, so that every piece is used at least once. Cut each piece again in
+    this way, with diameters that tend to $0$ from step to step. The pieces that an endless list names have a common point,
+    because the space is compact, and only one, because their diameters tend to $0$.

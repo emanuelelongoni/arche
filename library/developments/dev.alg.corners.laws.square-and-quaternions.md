@@ -106,7 +106,7 @@ $B$ satisfies the laws of $A$, so it has a majority term as well, the same one. 
 
 ## Which places decide?
 
-Why does the product disappear? Let first $B$ be finite. By Birkhoff $B$ is an image of a part $C$ of $A \times A \times \cdots \times A$, and since $A$ and $B$ are finite, [finitely many factors are enough][^finitely]. So the elements of $C$ are rows with entries in $A$. Some rows become equal in $B$. Write $\theta$ for this congruence on $C$.
+Why does the product disappear? Let first $B$ be finite. By Birkhoff $B$ is an image of a part $C$ of $A \times A \times \cdots \times A$, and since $A$ and $B$ are finite, [finitely many factors are enough][^finitely]. So the elements of $C$ are rows with entries in $A$. Two rows may become equal in $B$. Write $\theta$ for the congruence on $C$ that relates two rows exactly when this happens. It may relate each row only to itself.
 
 [^finitely]: Take one letter for each element of $B$, and one place for each way to give values in $A$ to these letters. There are finitely many ways. The rows are the values of the terms in the letters.
 

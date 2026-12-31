@@ -20,11 +20,11 @@ for (const _ of range(50)) {
   zero(dot(row(add(c, w, 1.7), d), turn));
   zero(dot(row(a, w), turn));
   zero(dot(row(a, d), turn) - det([d, w, add(a, c, -1)]));
-  // every motion is a screw about its axis
+  // every motion with w other than 0 is a screw about its axis
   const h = X.pitch(m), g = X.axis(m);
   zero(size(add(velocity(m, add(g, m.slice(0, 3), any())), times(h, m.slice(0, 3)), -1)));
 }
-// two turns: the sum is a turn or a shift exactly if the lines meet
+// two turns: the sum is a turn, a shift or 0 exactly if the lines meet or are parallel; here they do not
 const sum = add([1, 0, 0, 0, 0, 0], [0, 1, 0, ...cross([0, 0, 1], [0, 1, 0])]);
 assert.deepEqual(sum.map((x) => x + 0), [1, 1, 0, -1, 0, 0]);
 assert.equal(X.pitch(sum), -0.5);
@@ -137,6 +137,14 @@ const legs = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, y]) => row([x, y, 0], [0,
 assert(range(6).every((i) => legs[0][i] - legs[1][i] + legs[2][i] - legs[3][i] === 0));
 assert.equal(solve(legs).rank, 3);
 
+// at the quarter turn: a turn to the left and a sinking with the speed rs / 2h
+for (const [r, h] of [[0.7, 1], [1.6, 0.4], [1, 3]]) X.rodsOf(X.platform(90, r, h)).forEach(([p, q]) => zero(dot(row(q, add(p, q, -1)), [0, 0, 1, 0, 0, -r / (2 * h)])));
+// a weight on four legs, with positive shares
+for (const [x, y] of [[0.5, 0.5], [0.4, 0.7]]) {
+  const f = [(1 - x) * (1 - y), x * (1 - y), x * y, (1 - x) * y], sum = legs.reduce((s, l, i) => add(s, l, f[i]), Array(6).fill(0));
+  assert(f.every((q) => q > 0));
+  zero(size(add(sum, row([x, y, 0], [0, 0, 1]), -1)));
+}
 // the platform: the determinant and the four planes vanish together, for any triangles
 for (const _ of range(60)) {
   const p = { A: range(3).map(vec), B: range(3).map(vec) }, q = X.loose(p), e = X.criterion(X.table(p));

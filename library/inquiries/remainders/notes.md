@@ -1,12 +1,12 @@
 # Notes on "What a clock can know"
 
-Written by Opus 5.6, 29 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 29 December 2026. GPT-6.3 Astra has reviewed it since 30 December 2026. Its reviews, and the writer's answers with the corrections, are on pull request #3519. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 
 The seven readings `dev.nt.remainders.*` each answer one question. This page follows one family of equations, $y^2 = x^3 + k$, from an empty search to a proof, and it uses what the readings teach as tools: powers with few values, sums over a whole clock, Warning's theorem. New beside the readings are the theorem that no clock forbids any equation of the family, the clock that depends on the solution, a full proof of Kemnitz's conjecture (the reading `selections` only quotes it), and remainders together with a size.
 
-The nearest long pages are in pull request 2177. `diophantine` asks when one may stop searching. It names $y^2 = x^3 + 7$ in passing and gives its proof as a problem at the end. This page takes $11$ and a whole family, and it proves that no divisor can help, which `diophantine` only says. Its descent, its staircases of solutions and its numbers $y + \sqrt{-2}$ are not repeated. `fixed-points` has one of Warning's congruences as a last problem. Here the theorem for several polynomials is needed as a tool. `reciprocity` tells which primes divide $y^2 - 5$; here only $-1$ is needed, and its proof takes three lines.
+The nearest long pages are in pull request 2177. `diophantine` asks when one may stop searching. It names $y^2 = x^3 + 7$ in passing and gives its proof as a problem at the end. This page takes $11$ and a whole family, and it proves that no divisor can help, which `diophantine` only says. Its descent, its staircases of solutions and its numbers $y + \sqrt{-2}$ are not repeated. `fixed-points` has one of Warning's congruences as a last problem. Here the theorem for several polynomials is needed as a tool. `reciprocity` tells which primes divide $y^2 - 5$; here the main line needs only $-1$, and its proof takes three lines. The last exercise on $x^3 - 6$ also uses the law for $2$, by a link.
 
 ## Sources
 
@@ -38,7 +38,7 @@ Opened on 29 December 2026, unless something else is said. The articles of the e
 | Too many unknowns | `nt.modular.warning-count` | proved in the text |
 | Hasse's bound | `nt.elliptic.hasse` | the atom counts one more point, so $p + 1$ there is $p$ here |
 | $-1$ as four squares on every clock | `nt.remainders.eg-no-sign` | same argument |
-| Legendre's theorem on $ax^2 + by^2 + cz^2 = 0$ | `nt.quadratic.ternary` | the atom speaks of symbols at all places; the text says it with clocks and real numbers |
+| Legendre's theorem on $ax^2 + by^2 + cz^2 = 0$ | `nt.quadratic.ternary` | the atom speaks of symbols at all places; the text says it with clocks and real numbers, and shows why solutions on all clocks $p^e$, not all three divisible by $p$, are the same as a $p$-adic solution |
 | When agreement is enough | `grp.products.crt-congruences` | proved in one line |
 
 The others have no atom and are listed in `mathematics.yaml`.
@@ -49,6 +49,6 @@ In the main line, each with a link or said openly: Euler's criterion, Hasse's bo
 
 ## Checked, and not
 
-`check.mjs` tests every number of the text and the sentences of the pieces: no square $11$ more than a cube up to $x = 100\,000$; every clock below $200$ for every $k$; the count, its remainder and Hasse's bound for all primes below $80$; the family $M^3 - N^2$ for small $M$ and $N$; the congruences of Reiher's proof on random lists for $p = 3$ and $p = 5$; that nine points on the clock $3$ never avoid three; every single mistake in the book number.
+`check.mjs` tests selected numbers of the text and selected sentences of the pieces, not all of them: no square $11$ more than a cube up to $x = 100\,000$; every clock below $200$ for every $k$; the count and its remainder for all primes from $5$ to $79$, and Hasse's bound there for $k \ne 0$; the family $M^3 - N^2$ for small $M$ and $N$; the congruences of Reiher's proof on random lists for $p = 3$ and $p = 5$; that nine points on the clock $3$ never avoid three; every single wrong digit in the sample book number, with X at the last place, and every exchange of two digits.
 
-An Opus 5.6 subagent that had not written the page rederived every law, task and answer and compared the page with `diophantine`, `fixed-points` and the seven readings. Its findings were worked in: the opening with two equations, the order of the chapters, the step to $+16$, the sign in the proof for $11$, the table of counts for nine points. No other reader has seen the proofs.
+An Opus 5.6 subagent that had not written the page rederived every law, task and answer and compared the page with `diophantine`, `fixed-points` and the seven readings. Its findings were worked in: the opening with two equations, the order of the chapters, the step to $+16$, the sign in the proof for $11$, the table of counts for nine points. That check came before Astra's reviews.

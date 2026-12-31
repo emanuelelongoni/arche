@@ -28,7 +28,7 @@ piles:
     - 4
     - 5
     - 2
-    explanation: In $S_4$ and $A_4$ it is $V$. In the symmetries of a pentagon it is the group of the rotations. In the quaternion
+    explanation: In $S_4$ and $A_4$ every normal subgroup except $\{e\}$ contains $V$. In the symmetries of a pentagon the rotations form a normal subgroup of prime order. A normal subgroup with a reflection contains all five, because they are conjugate, and so their products, the rotations. In the quaternion
       group every subgroup except $\{1\}$ contains $-1$.
     lean:
       scope: To be written.
@@ -45,7 +45,7 @@ piles:
       belief: A minimal normal subgroup of a solvable group is cyclic.
     form: choice
     many: true
-    question: $G$ is a finite solvable group. Which groups can be minimal normal subgroups of $G$?
+    question: Which groups occur as a minimal normal subgroup of some finite solvable group $G$?
     options:
     - $C_3 \times C_3$
     - $C_4$
@@ -57,12 +57,11 @@ piles:
     - The elements with $x^2 = e$ form a smaller one.
     - ''
     - It is not commutative.
-    - It contains one with three elements.
+    - Its only subgroup with three elements is carried to itself by conjugating, so it is a smaller one.
     answer:
     - 0
     - 2
-    explanation: It has to be commutative with $x^p = e$ for one prime $p$. $C_4$ contains the normal subgroup of the $x$
-      with $x^2 = e$, and conjugating carries it to itself.
+    explanation: It has to be commutative with $x^p = e$ for one prime $p$. In $C_4$ the $x$ with $x^2 = e$ form a smaller subgroup, and conjugating carries it to itself. The two others occur. $C_7$ is minimal normal in $C_7$. And $C_3 \times C_3$ is minimal normal in the group of the maps $v \mapsto A^kv + w$ on the pairs modulo $3$, where $A$ is a quarter turn, because $A$ carries no line to itself.
     lean:
       scope: To be written.
       status: open
@@ -70,7 +69,7 @@ piles:
   title: Which index?
   show: 2
   place: before "The other way round"
-  note: '*Contain it or miss it.* If $M$ misses a commutative minimal normal subgroup, its index is the size of this subgroup.'
+  note: '*Contain it or miss it.* If a maximal subgroup $M$ does not contain a commutative minimal normal subgroup, its index is the size of this subgroup.'
   items:
   - id: dev.grp.solvable.maximal.friends-and-layers/index-of-missing
     marks:
@@ -83,7 +82,7 @@ piles:
       load: 2
       belief: The index of a maximal subgroup is the number of layers it contains.
     form: numbers
-    question: $G$ is solvable, and the maximal subgroup $M$ does not contain the minimal normal subgroup $N$. What is the
+    question: $G$ is finite and solvable, and the maximal subgroup $M$ does not contain the minimal normal subgroup $N$. What is the
       index of $M$?
     rows:
     - $|G| = 24$, $|N| = 4$
@@ -109,7 +108,7 @@ piles:
       belief: Every divisor of the order can be the index of a maximal subgroup.
     form: choice
     many: true
-    question: A solvable group has $72$ elements. Which numbers can not be the index of a maximal subgroup of it?
+    question: For which of these numbers is there no solvable group with $72$ elements that has a maximal subgroup of this index?
     options:
     - $6$
     - $2$
@@ -119,8 +118,7 @@ piles:
     notes:
     - ''
     - A solvable group with $72$ elements has a normal subgroup of prime index, and $C_{72}$ has one of index $2$.
-    - Nine points, moved by the maps $v \mapsto Av + w$ modulo $3$, with $A$ in a suitable group with eight elements, give
-      one.
+    - The $9 \cdot 8$ maps $x \mapsto ax + b$ with $a \ne 0$ over the field with nine elements form one. They bring every pair of different points to every other pair, so the stabiliser of $0$ is maximal.
     - ''
     - ''
     answer:
@@ -162,8 +160,7 @@ piles:
     - 2
     - 4
     explanation: 'The number of points is the index of a maximal subgroup, so it is a power of a prime. And for each power
-      $q$ of a prime the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with $q$ elements do it: they bring every pair
-      of different points to every other pair.'
+      $q$ of a prime the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with $q$ elements do it. They form a solvable group, because $a$ gives a homomorphism to a commutative group, and its kernel, the translations, is commutative. And they bring every pair of different points to every other pair, so a set of friends with two points contains all points.'
     lean:
       scope: To be written.
       status: open

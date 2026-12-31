@@ -5,11 +5,13 @@ import { Choose, Scrub, kept } from "../kit";
 import { span, sumOf, values } from "./classes";
 import { Pow } from "./parts";
 
-const own = kept({ p: 7, f: [2, 1, 4, 3, 0] });
+/** Each of the two places on the page keeps its own polynomial: the first one shows no fourth power and fewer moduli. */
+const stores = { values: kept({ p: 7, f: [2, 1, 4, 3, 0] }), sums: kept({ p: 7, f: [2, 1, 4, 3, 0] }) };
 const PRIMES = [5, 7, 11, 13];
 
 /** A polynomial of the reader's own modulo a prime. At first its values, later the sums of their powers. */
 export default function Shuffle({ show }: { show: "values" | "sums" }) {
+  const own = stores[show];
   const { p, f } = own.use();
   const top = show === "sums" ? 4 : 3;
   const v = values(f, p);
@@ -44,7 +46,7 @@ export default function Shuffle({ show }: { show: "values" | "sums" }) {
       {show === "values" ? (
         <div className="duo__say" aria-live="polite" style={{ "--say": "4.5em" } as CSSProperties}>
           <p className="big">{twice.length ? `Some value is repeated, for example ${twice[0]}.` : `Every class modulo ${p} is taken once. The remainders are shuffled.`}</p>
-          <p>{degree === 3 ? (p === 7 ? "Look for a polynomial of degree 3 for which no value is repeated." : "Modulo 5 some polynomials of degree 3 shuffle, and others do not.") : `This polynomial has the degree ${degree}.`}</p>
+          <p>{degree === 3 ? (p === 7 ? "Look for a polynomial of degree 3 for which no value is repeated." : "Modulo 5 some polynomials of degree 3 shuffle, and others do not.") : f.some((a) => a) ? `This polynomial has the degree ${degree}.` : "This is the polynomial 0. It has only the value 0."}</p>
         </div>
       ) : (
         <div className="duo__say" aria-live="polite" style={{ "--say": "11.5em" } as CSSProperties}>

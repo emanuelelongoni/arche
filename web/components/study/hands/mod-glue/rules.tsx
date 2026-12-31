@@ -34,10 +34,10 @@ export default function Rules() {
         </svg>
         <div className="duo__say" aria-live="polite">
           <p>Both full dots are 0.</p>
-          <p>{on.length ? `On the way: ${on.map(([n, k]) => term(n, k)).join(", ")}. ${g} times each of them is 0.` : "No other point lies on the way. Only 0 becomes 0 if one multiplies it."}</p>
+          <p>{on.length ? `On the way: ${on.map(([n, k]) => term(n, k)).join(", ")}. ${g} times each of them is 0.` : "No other point lies on the way. No element other than 0 becomes 0 if one multiplies it by 1, 2, 3, …"}</p>
           <p className="big">{groupName(g)}</p>
           <p>
-            With another name: {m} · (<i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} />) = {signed(a + m * c)}. The group is the same. Only another element has got the name.
+            With another name: {m} · (<i>x</i> + <Scrub value={c} min={-3} max={3} label="What is added to x" on={setC} />) = {signed(a + m * c)}. {c ? "The group is the same. Only another element has got the name." : "Nothing is added yet, so this is the rule itself."}
           </p>
         </div>
       </div>

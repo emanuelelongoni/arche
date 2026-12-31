@@ -1,14 +1,14 @@
 # The mathematics that the reading and its tools state in their own words and that no atom holds (R16).
 - id: m1
   place: The opening
-  claim: The pairs (m, n) of whole numbers with m ≤ n are closed under addition and contain (0,0), (0,1), (1,1), but not (1,0).
+  claim: The pairs (m, n) of integers with m ≤ n are closed under addition and contain (0,0), (0,1), (1,1), but not (1,0).
   lean:
     scope: To be written.
     status: open
 - id: m2
   place: Without inverses
   claim: For x·y = −x − y modulo 3 one has (0·0)·1 = 2 and 0·(0·1) = 1, u\b = b/u = −u − b and (x/y)z = x + y − z. In every
-    Latin square (x/y)y = x and x(x\y) = y.
+    Latin square (x/y)y = x and x(x\y) = y. In the example 0·(1\1) = 2.
   lean:
     scope: To be written.
     status: open
@@ -28,8 +28,8 @@
     status: open
 - id: m5
   place: Problem "How many formulas are there?"
-  claim: In commutative groups x − y + z is the only term with p(x,y,y) = x and p(x,x,y) = y. In groups xy⁻¹z and zy⁻¹x are
-    two such terms with different values. For subsets the symmetric difference of three sets is such a term.
+  claim: In commutative groups each term with p(x,y,y) = x and p(x,x,y) = y has the same values as x − y + z. In groups xy⁻¹z and zy⁻¹x are
+    two such terms, and they have different values for y = e and xz ≠ zx. For subsets the symmetric difference of three sets is such a term.
   lean:
     scope: To be written.
     status: open
@@ -40,6 +40,14 @@
   lean:
     scope: To be written.
     status: open
+- id: m8
+  place: Drill "the common quotient of two clocks"
+  claim: For integers a, b and m, n ≥ 1 there is an integer that is a modulo m and b modulo n exactly if gcd(m, n) divides
+    b − a.
+- id: m9
+  place: Drill "the size of an algebra of pairs"
+  claim: For c = 6, 3, 2 the pairs in ℤ/12 × ℤ/18 that agree modulo c form a subgroup with 36, 72 and 108 elements in
+    which every element of both sides occurs.
 - id: m7
   place: Drill "the fourth corner in a Latin square"
   claim: For x·y = 2x + 3y modulo 5 one has u\b = 2b + u, b/u = 3b + u and p(x,y,z) = x − y + z.

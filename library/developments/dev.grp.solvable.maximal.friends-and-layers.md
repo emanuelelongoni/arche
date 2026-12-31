@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-A group acts on $m$ points and can bring every point to every other one. The points shall not fall into groups of friends that stay together. More exactly, the only ways to divide the points into sets that the group [permutes as wholes][^blocks] are the two trivial ones: each point alone, or all in one set. For $m = 4$ the group $S_4$ does this. For $m = 5$ the $20$ maps $x \mapsto ax + b$ with $a \ne 0$ do it, on the numbers modulo $5$. *Both groups are solvable.*
+A group acts on finitely many points, let us say $m \ge 2$, and can bring every point to every other one. The points shall not fall into groups of friends that stay together. More exactly, the only ways to divide the points into sets that the group [permutes as wholes][^blocks] are the two trivial ones: each point alone, or all in one set. For $m = 4$ the group $S_4$ does this. For $m = 5$ the $20$ maps $x \mapsto ax + b$ with $a \ne 0$ do it, on the numbers modulo $5$. *Both groups are solvable.*
 
 [^blocks]: ![blocks]
   The symmetries of a hexagon do not do it. They keep opposite corners together.
@@ -18,7 +18,7 @@ A group acts on $m$ points and can bring every point to every other one. The poi
 Look for a solvable group that does this with $6$ points. If you do not find one, try $7, 8, 9$ and $10$. The points may also be pairs or triples of numbers. Which numbers work, do you think?
 :::
 
-For $7$ take the maps $x \mapsto ax + b$ modulo $7$. For $9$ take pairs of numbers modulo $3$, moved by translations and by quarter turns $(x, y) \mapsto (-y, x)$. For $8$ one needs triples of numbers modulo $2$. With $6$ and $10$ one does not succeed. So a guess is that $m$ has to be a power of a prime.
+For $7$ take the maps $x \mapsto ax + b$ with $a \ne 0$ modulo $7$, as for $5$. For $9$ take pairs of numbers modulo $3$, moved by translations and by quarter turns $(x, y) \mapsto (-y, x)$. For $8$ take the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with $8$ elements. One can write these elements as triples of numbers modulo $2$. With $6$ and $10$ one does not succeed. So a guess is that $m$ has to be a power of a prime.
 
 ## From points to subgroups
 
@@ -48,7 +48,7 @@ A subgroup strictly between them would have a number of elements that is a multi
 Every maximal subgroup of a finite solvable group has prime index.
 :::
 
-This is false. The chain with prime quotients gives *one* maximal subgroup of prime index, and it is normal. [Others need not be][^others].
+This is false. If the group has more than one element, the chain with prime quotients gives *one* maximal subgroup of prime index, and it is normal. [Others need not be][^others].
 
 [^others]: In $A_4$ the normal subgroup $V$ with four elements has the index $3$. It is maximal too.
 
@@ -92,22 +92,22 @@ $MN$ is a subgroup, because $N$ is normal. It contains $M$ and is larger. So $MN
 
 Conjugating with an element of $M$ carries $M$ and $N$ to themselves, so also $M \cap N$. Conjugating with an element of $N$ does not move the elements of $M \cap N$ at all, because $N$ is commutative. As $G = MN$, the subgroup $M \cap N$ is normal in $G$. It is not $N$. So it is $\{e\}$.
 
-Hence $|G| = |M| \cdot |N|$, and the index of $M$ is $|N|$.
+Now let $n$ run through $N$. As $G = NM$, the cosets $nM$ are all cosets of $M$. And $nM = n'M$ means that $n^{-1}n'$ lies in $M \cap N$, so $n = n'$. Hence there are $|N|$ cosets, and the index of $M$ is $|N|$.
 :::
 
-[^product]: [The product of two subgroups](/read/dev.grp.cosets.product-formula.size) has $|M| \cdot |N| / |M \cap N|$ elements.
+[^product]: For finite groups one can also count: [the product of two subgroups](/read/dev.grp.cosets.product-formula.size) has $|M| \cdot |N| / |M \cap N|$ elements.
 
 :::atom grp.solvable.maximal-subgroup-complements-minimal-normal | A maximal subgroup misses all or nothing
 Let $N$ be a commutative minimal normal subgroup of a group $G$, and let $M$ be a maximal subgroup that does not contain $N$. Then $G = MN$ and $M \cap N = \{e\}$. If $G$ is finite, the index of $M$ is $|N|$.
 :::
 
-What if $M$ contains $N$? Then divide by $N$. The subgroup $M/N$ of $G/N$ is again maximal and [has the same index](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient). It is faster to divide at once by the largest normal subgroup $K$ of $G$ that lies in $M$. It is the intersection of all conjugates of $M$. In $G/K$ the image of $M$ contains no normal subgroup except $\{e\}$. So it misses every minimal normal subgroup, and its index is the size of each of them.
+What if $M$ contains $N$? Then divide by $N$. The subgroup $M/N$ of $G/N$ is again maximal and [has the same index](/read/dev.grp.homs.correspondence.subgroups-of-a-quotient). It is faster to divide at once by the largest normal subgroup $K$ of $G$ that lies in $M$. It is the intersection of all conjugates of $M$. In $G/K$ the image of $M$ contains no normal subgroup except $\{e\}$. Now let $G$ be finite and solvable. Then every minimal normal subgroup $L/K$ of $G/K$ is commutative, and $M/K$ does not contain it. So the index of $M$ is the size of $L/K$. And this is a layer of $G$: no normal subgroup of $G$ lies strictly between $K$ and $L$, so one can refine the chain $G \supseteq L \supset K \supseteq \{e\}$ to a chief series in which $L/K$ is a layer.
 
 :::atom grp.solvable.maximal-subgroup-prime-power-index | The index is the size of a layer
 Let $G$ be a finite solvable group and $M$ a maximal subgroup. Then the index of $M$ is a power of a prime. It is the number of elements of a layer of a chief series of $G$.
 :::
 
-*So a solvable group can do what the opening asks only if the number of points is a power of a prime.* For $6$ and $10$ points there is none.
+*So a solvable group can do what the opening asks only if the number of points is a power of a prime.* (If the group is infinite, look at the permutations of the $m$ points that it gives. They form a finite quotient of it, which is solvable too.) For $6$ and $10$ points there is none.
 
 ::live grp-solvable/layers
 
@@ -120,7 +120,7 @@ The group $S_4$ shows it all. Its layers have $2$, $3$ and $4$ elements, and [it
 
 ## The other way round
 
-If all maximal subgroups have an index that is a power of a prime, is the group solvable? For $A_5$ the test works, since it has maximal subgroups with the indices $5$, $6$ and $10$.
+If all maximal subgroups have an index that is a power of a prime, is the group solvable? For $A_5$ the test works. [Its maximal subgroups](/atom/grp.solvable.eg-maximal-subgroups-of-a5) are those that fix a letter, those that carry a subgroup with five elements to itself, and those that carry a pair of letters to itself. They have the indices $5$, $6$ and $10$.
 
 :::atom grp.solvable.false-prime-power-indices-imply-solvable | Do the indices prove it?
 Let $G$ be a finite group in which the index of every maximal subgroup is a power of a prime. Then $G$ is solvable.
@@ -144,7 +144,9 @@ Let $D = M \cap N$. For $m$ in $M$ we have $mDm^{-1} = D$, since $m$ carries $M$
 These were your numbers:
 :::
 
-Only powers of primes are possible, so $6$ and $10$ drop out. And each of them occurs: take the maps $x \mapsto ax + b$ with $a \ne 0$ over the field with so many elements. For $8$ and $9$ its elements are the triples modulo $2$ and the pairs modulo $3$.
+Only powers of primes are possible, so $6$ and $10$ drop out. And each power $q > 1$ of a prime occurs: take the maps $x \mapsto ax + b$ with $a \ne 0$ over a field with $q$ elements. (There is one for each such $q$.) They form a solvable group. For sending such a map to $a$ is a homomorphism to a commutative group, and its kernel consists of the translations, which commute. And the points have no friends. For $x \ne y$ and $u \ne v$ the map with $a = \frac{v - u}{y - x}$ and $b = u - ax$ sends $x$ to $u$ and $y$ to $v$. So if a set of friends contains $x$ and $y$, one can hold $x$ fixed and bring $y$ to any other point, and all points are friends.
+
+For $8$ and $9$ the elements of the field can be written as the triples modulo $2$ and the pairs modulo $3$.
 
 ## What to take with you
 
@@ -152,7 +154,7 @@ Only powers of primes are possible, so $6$ and $10$ drop out. And each of them o
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Let a group bring each of at least two points to every other one. It keeps no sets of friends exactly if the stabiliser of a point is maximal.
-- For statements on all maximal subgroups divide only by subgroups that are normal in the whole group.
+- For statements on all maximal subgroups of a group divide only by subgroups that are normal in the whole group.
 - A minimal normal subgroup of a finite solvable group is a vector space over a field with $p$ elements. It can have more than one dimension.
 - A maximal subgroup contains a commutative minimal normal subgroup, or it meets it only in $e$. In the second case its index is the size of this layer.
 - So in a finite solvable group the index of a maximal subgroup is a power of a prime. The converse is false.

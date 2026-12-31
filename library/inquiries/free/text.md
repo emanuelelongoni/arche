@@ -134,7 +134,7 @@ Find two different bricks for which a text can be read in two ways. Find a few m
 For example $a$ and $aa$, or $ab$ and $abab$, or $abab$ and $ababab$. In each pair both bricks are repetitions of one and the same word.
 :::
 
-If $u$ and $v$ are repetitions of one word, of course they forget: then $uv$ and $vu$ are the same text. The surprise is that nothing else can happen.
+If two *different* bricks $u$ and $v$ are repetitions of one word, of course they forget: then $u|v$ and $v|u$ are two readings of the same text. The surprise is that nothing else can happen.
 
 :::law Two bricks
 Let $u$ and $v$ be two words that are not empty. If some text can be put together from the bricks $u$ and $v$ in two different ways, then $u$ and $v$ are repetitions of one word.
@@ -434,7 +434,7 @@ The machines $D \colon x \mapsto \lambda x$ and $T \colon x \mapsto \mu x + 1$ m
 So the machines that divide by two remember each way forward. They forget when one may also go back. *It is not the overlap that is guilty here, and no bad choice of numbers.* It is a law that all such maps obey.
 
 :::try halvesback
-For the machines $D \colon x \mapsto \frac x2$ and $T \colon x \mapsto \frac x2 + 1$ find a shorter word in $D$, $T$ and their opposites that changes nothing.
+For the machines $D \colon x \mapsto \frac x2$ and $T \colon x \mapsto \frac x2 + 1$ find a word in $D$, $T$ and their opposites that changes nothing. It should have at least one letter and at most thirteen, and no letter should stand beside its opposite.
 +++ A hint
 What does it do to run $D$ backwards and then $T$ forwards? And $T$ forwards and then $D$ backwards?
 +++ Ours
@@ -707,7 +707,7 @@ For the last one calculate $2 - m^2$, and use $\cos 36^\circ = \frac{1 + \sqrt5}
 +++ Ours
 The twins are $-\sqrt3 - 1 = -2.73\dots$, $-\sqrt5 - 1 = -3.23\dots$ and $\frac{-\sqrt5 - 1}{2} = -1.61\dots$ The proof of the law on the twin works for $\sqrt3$ and $\sqrt5$ as for $\sqrt2$, since these are no fractions either. So the first two steps remember.
 
-For the third one the twin is short as well, and this proves nothing. We calculate $m^2 = \frac{3 - \sqrt5}{2}$ and $2 - m^2 = \frac{1 + \sqrt5}{2} = 2\cos 36^\circ$. So $\theta = 36^\circ$, and after $10$ rounds every pair is back. (Indeed $m = 2\sin 18^\circ$.) This step forgets.
+For the third one the twin is short as well, and this proves nothing. We calculate $m^2 = \frac{3 - \sqrt5}{2}$ and $2 - m^2 = \frac{1 + \sqrt5}{2} = 2\cos 36^\circ$. So we can take $\theta = 36^\circ$. Since $m > 0$ and $m^2 = 2 - 2\cos 36^\circ = 4\sin^2 18^\circ$, we have $m = 2\sin 18^\circ$, and after $10$ rounds every pair is back. This step forgets.
 :::
 
 ## Still open
@@ -721,11 +721,11 @@ For the third one the twin is short as well, and this proves nothing. We calcula
 :::
 
 :::ours
-The end knows the way if and only if the steps obey no rule of their own: no two histories have the same effect. (If steps can be taken back, a step and its opposite cancel. That does not count, and it is the only rule.) Such steps are called *free*.
+If the end means the whole map, it knows the way if and only if the steps obey no rule of their own: no two histories have the same map. (If steps can be taken back, a step and its opposite cancel. That does not count, and it is the only rule.) Such steps are called *free*. If one sees only where *one* chosen point ends, even free steps can bring it to the same place by two different histories, as in the task with the ring.
 
 To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the line, the jump out of one part of the plane into another. If the last step always shows, if it can be undone, and if one sees when to stop, everything shows. If you see no such place, a remainder may help, or the steps may have a twin where the last step can be seen.
 
-To *disprove* it, two different histories with the same effect are enough. If steps can be taken back, one word is enough that brings everything back and does not become empty when the detours are cut out. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. It may be hidden until the twenty-seventh step.
+To *disprove* it, two different histories with the same map are enough. If steps can be taken back, one word is enough that brings everything back and does not become empty when the detours are cut out. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. It may be hidden until the twenty-seventh step.
 
 Is there a method that always decides it? For bricks there is one, and for two bricks one line is enough: they remember everything, or they are repetitions of one word. For the two machines nobody knows a method. For all finite lists of steps with three numbers there is none.
 :::

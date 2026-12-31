@@ -53,7 +53,7 @@ export default function Correct() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">
-          Largest error at the calculated points {dec(worst, 3)}, bound {dec(band, 3)}
+          Largest error at the calculated points ≈ {dec(worst, 5)}. The error is at most (2/3)<sup>{n}</sup> ≈ {dec(band, 5)}.
         </p>
         <p>{n === 0 ? "Nothing is done yet. All values lie between −1 and 1." : `The pale band shows the bound after ${n === 1 ? "one round" : `${n} rounds`}. Each round makes the bound smaller by one third. The picture cuts the band off at 1.15 and −1.15.`}</p>
       </div>

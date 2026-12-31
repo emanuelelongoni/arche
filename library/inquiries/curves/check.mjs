@@ -107,7 +107,15 @@ for (const l of [2, 10, 48, 100, 1000]) {
 }
 // The problems: rectangle and disc; the time of the ball.
 near(0.81 / 2, (0.81 * PI) / TAU);
-assert(Math.abs(200 / TAU - 31.8) < 0.05);
+assert(200 / TAU < 31.84 && 200 / TAU > 31.83);
+near((50 ** 2 + 1 ** 2) / 2, 1250.5);
+// The two nearest places of polygons, a ring that touches, the difference of the loops, and the limit in the paperclip.
+near(X.nearest([[0, 0], [4, 0], [4, 1], [0, 1]], [[2, 1.5], [3, 3], [1, 3]])[0], 0.5);
+assert.deepEqual(X.nearest([[2, 1.5], [3, 3], [1, 3]], [[0, 0], [4, 0], [4, 1], [0, 1]])[2], [2, 1]);
+assert.equal(X.hits(X.SHAPES[2][1], [0, 0], 0.7), 2);
+{ const [a, b] = X.loops(X.EIGHT).map((p) => Math.abs(area(p))); near(Math.abs(a - b), 1.5 * 1.2435 * 0.32 * PI, 1e-3); }
+for (const [t, z] of X.crossedLife(X.EIGHT)) assert(/It is about 1\.9\./.test(X.sayLoop("eight", [t, z])));
+for (const T of [1, 5]) for (const x of [0, 1, 1.5, 1.57]) { const g = Math.acosh(Math.max(1, Math.exp(T) * Math.cos(x))) - T; assert(g <= Math.LN2 + 1e-12 && g >= Math.log(Math.cos(x)) - 1e-12); }
 
 // Every sentence that a piece can say.
 for (const f of [0, 0.3, 0.98]) words.push(X.sayIslands(f, X.STAR));

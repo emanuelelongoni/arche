@@ -183,7 +183,8 @@ piles:
   show: 2
   place: before "Fewer scalars"
   note: '*Follow one multiple.* Twice $v$ is $v + v$ and three times $v$ is $v + v + v$, whatever the field. Follow one of
-    these through the whole group. Does it send everything to $0$? If not, does it hit every element exactly once?'
+    these through the group. Does it send everything to $0$, or hit every element exactly once? If so, try the next. One
+    failure is enough to say no.'
   items:
   - id: dev.lin.spaces.laws.adding-and-scaling/which-can-be-scaled
     marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: finite
@@ -218,7 +219,9 @@ piles:
       path: lean/Arche/Drills/Items/AddingAndScaling.lean
       declaration: Arche.Drills.Items.AddingAndScaling.which_can_be_scaled
       scope: A field and a scaling exist for the remainders by 5 and for the pairs of remainders by 3. For the remainders
-        by 6 and by 9 no field and no scaling exist, whatever the field, by the steps of the explanation.
+        by 6 and by 9 no field and no scaling exist, whatever the field. The proof goes another way than the explanation. By 6, 2 times 3 is 0, so 2 = 0
+        in the field, against 1 + 1 not being 0, and by 9 the same with 3. That a scalar is 0 or hits every vector exactly
+        once, and that doubling by 9 does so, is not part of this theorem.
   - id: dev.lin.spaces.laws.adding-and-scaling/scale-the-integers
     marks: {purpose: scale-a-group, capability: explain, about: [lin.spaces.false-every-group], needs: [], world: integers,
       load: 2, belief: The whole numbers are the simplest vector space.}

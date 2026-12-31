@@ -90,7 +90,7 @@ Let $X$ be any set and $V$ a vector space over $K$. Add and scale functions $X \
 With this one sentence we have [most of the examples][^places]. A column with $n$ entries is a function on $\{1, \dots, n\}$. These columns form the space $K^n$. An endless list is a function on the places $1, 2, 3, \dots$. The temperature of a day is a function on the hours. To read off the value at one place is a linear map.
 
 [^places]: ![places]
-  A column, an endless list and a temperature. Each is a function: over every place stands one value.
+  A column, an endless list and a temperature. Each is a function: it has one value at every place.
 
 :::pause
 What if $X$ is empty?

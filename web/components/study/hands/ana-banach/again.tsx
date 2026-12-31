@@ -38,7 +38,7 @@ export default function Again() {
           <p className="big">
             The sum is {show(now)}.
           </p>
-          <p>Three times this, and {show(missing)} is still missing to 1. This is the next question.{scale < 299 && " The picture is made smaller, so that all points fit into it."}</p>
+          <p>Three times this, and {show(missing)} is still missing to 1. This is the next question.{scale < 300 && " The picture is made smaller, so that all points fit into it."}</p>
           <p>
             {c === 0 ? "This machine always answers 0, and nothing happens." : Math.abs(factor) < 1e-9 ? "" : `Each question multiplies what is missing by ${dec(factor, 2)}.`} {Math.abs(factor) >= 1 ? "Will the sum ever come near to one third?" : "Make the machine worse. How bad may it be?"}
           </p>

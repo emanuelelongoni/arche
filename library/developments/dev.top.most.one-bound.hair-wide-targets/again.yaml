@@ -2,7 +2,7 @@
 - part: A small change, far away
   ask: Why can a target far away be hit by a tiny change of the stride, however narrow it is?
   say: The strides between $a$ and $b$ cover after $n$ steps the places from $na$ to $nb$. For $n > \frac a{b-a}$ these pieces overlap, so together they
-    reach everything far away. If the targets are open, the hit survives a still smaller change. So for each $N$ the strides that hit after the first $N$ steps form an open dense set, and Baire’s theorem gives strides that lie in all these sets.
+    reach everything far away. If the target is open, the hit survives a still smaller change. Now let the targets be open and their union not bounded. Then between any $a$ and $b$ some stride hits after the first $N$ steps, because there is a target beyond $Nb$ and beyond the place where the covering begins. So for each $N$ these strides form an open dense set in the positive numbers. Add the negative numbers to each set, and Baire’s theorem on the line gives strides in every interval $(a, b)$ that lie in all these sets.
 - part: Fading along every stride
   ask: A continuous $f$ fades along each stride. Which sets of strides does one look at, and why are they closed?
   say: For fixed $\varepsilon$ and $N$, all $x$ in $[1, 2]$ with $|f(nx)| \le \varepsilon$ for *all* $n \ge N$. For each $n$ this is a closed condition,

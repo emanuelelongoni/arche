@@ -42,7 +42,7 @@ Say it with sets. Let $U$ be the union of all targets, and let $G_N$ be the set 
 
 [^line]: The strides $x > 0$ alone are not a complete space, for $1, \frac12, \frac13, \dots$ converges to $0$. So add to each $G_N$ all negative numbers. This gives an open dense set of the whole line, and the line is complete. The strides that miss some $G_N$ form a meagre set.
 
-Of the targets we have used only two things, that they are open and that they go on without end.
+For infinitely many *hits* we have used only two things: the targets are open, and together they go on without end. For infinitely many *different* targets we have used one thing more, that no single target goes on without end.
 
 :::atom top.most.strides | Some stride hits infinitely often
 Let $U$ be an open set of positive numbers that is not bounded. For most strides $x > 0$ there are infinitely many $n$ for which $nx$ lies in $U$. There is such a stride in every interval $(a, b)$ with $0 \le a < b$.

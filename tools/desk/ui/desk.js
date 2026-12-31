@@ -1,31 +1,9 @@
 // The desk itself: today's assignments, the texts to review, the whole project, and what may go online.
+import { fits, fold, get, h, many, n, rich, upper, web } from "./parts.js";
+import { forget, verify } from "./verify.js";
+
 const $ = (id) => document.getElementById(id);
 let S = null; // the state, as desk.mjs gives it
-
-/** An element: h("a.button", {href, onclick}, ...children). Text is always set as text. */
-function h(what, props = {}, ...children) {
-  const [tag, ...classes] = what.split(".");
-  const el = document.createElement(tag);
-  if (classes.length) el.className = classes.join(" ");
-  for (const [k, v] of Object.entries(props)) {
-    if (v === undefined || v === null || v === false) continue;
-    if (k in el && k !== "list") el[k] = v;
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  el.append(...children.flat(9).filter((c) => c !== null && c !== undefined && c !== false));
-  return el;
-}
-/** Words with formulas between dollar signs. */
-const rich = (words) => words.split(/(\$[^$]+\$)/).map((part) => {
-  if (!/^\$[^$]+\$$/.test(part)) return part;
-  const span = h("span");
-  katex.render(part.slice(1, -1), span, { throwOnError: false });
-  return span;
-});
-const n = (x) => x.toLocaleString("en-GB");
-const many = (x, one, more = `${one}s`) => `${n(x)} ${x === 1 ? one : more}`;
-const upper = (s) => s[0].toUpperCase() + s.slice(1);
-const web = (url) => (/^(https:\/\/|\/(?!\/))/.test(url) ? url : undefined);
 
 function say(words, act) {
   $("said").replaceChildren(words, ...(act ? [act] : []));
@@ -87,11 +65,23 @@ function today() {
     h("h1", {}, new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })),
     h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : later.length ? "Nothing is asked of you now." : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
     h("div.today", {},
-      h("div", {}, h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the texts have been reworked: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
+      h("div", {}, !left.length && standsAt(read.length), h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the texts have been reworked: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
       h("aside.aside", {},
         first && h("section.next", {}, tree(), h("p", {}, `${many(read.length, "text")} to read. Next:`), h("h2", {}, rich(first.title)), h("a.button", { href: first.path }, "Begin")),
+        left.length > 0 && standsAt(read.length),
         S.board.dates?.length > 0 && facts("Coming up", S.board.dates.map((d) => [d.day, d.what])))),
   ];
+}
+/** The whole desk in a few lines, each a way in. */
+function standsAt(read) {
+  const r = S.register, unfinished = those("waiting").length;
+  const rows = [
+    read > 0 && ["#review", "To read and approve", n(read)],
+    unfinished > 0 && ["#review", "Written, not finished", n(unfinished)],
+    r?.known > 0 && ["#verify", "Online with a known fault", n(r.known)],
+    r && ["#verify", "Online, still to verify", `${n(r.left)} of ${n(r.texts)}`],
+  ].filter(Boolean);
+  return rows.length > 0 && h("section.stands", {}, h("h3", {}, "Where things stand"), h("ul", {}, rows.map(([href, name, much]) => h("li", {}, h("a", { href }, h("span", {}, name), h("b", {}, much))))));
 }
 const facts = (title, rows) => h("section", {}, h("h3", {}, title), h("dl", {}, rows.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))));
 
@@ -132,7 +122,7 @@ function stand(t) {
 
 // ---- review ----
 
-let picked = "ready";
+let picked = "ready", wanted = "", most = 80; // which texts, the words that were typed, and how many are drawn
 const chosen = new Set(); // the texts that are ticked, by name
 let asking = false; // whether the bar asks what to do with the unfinished ones among them
 
@@ -147,19 +137,25 @@ const tick = (some, words) => {
 };
 
 function review() {
-  const some = those(picked), groups = Map.groupBy(some, (t) => t.subject);
+  const whole = those(picked), found = fits(wanted), some = wanted ? whole.filter((t) => found(fold(`${t.title} ${t.id} ${t.subject} ${t.group ?? ""}`))) : whole;
+  const groups = Map.groupBy(some.slice(0, most), (t) => t.subject), of = Map.groupBy(some, (t) => t.subject);
   for (const id of chosen) if (!some.some((t) => t.id === id)) chosen.delete(id);
   return [
     h("h1", {}, "Review"),
     h("p.lead", {}, STANDS[picked][2]),
     S.job.limited && h("p.small", { style: "margin-top:14px" }, "GitHub's hourly limit is reached. The texts here are new all the same; what Astra said, and which work is finished, may be up to an hour old."),
     S.job.out?.length > 0 && h("p.small", { style: "margin-top:14px" }, `Left out for now, because the site does not build with it: ${S.job.out.map((p) => p.title).join("; ")}.`),
-    h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length + (key === "passing" ? groupsLeft().length : 0)))))),
+    S.job.less?.length > 0 && h("details.less", {}, h("summary.plain", {}, `${many(S.job.less.length, "pull request")} ${S.job.less.length === 1 ? "looks" : "look"} a little different here`),
+      h("p.small", {}, "Each changes code that the whole site shares, and the working branch may have changed the same lines since. Here the working branch counts, so a page may lack something that its pull request adds."),
+      h("ul.small", {}, S.job.less.map((p) => h("li", {}, `${p.title} (${p.n}): ${p.files.map((f) => f.replace(/^web\//, "")).join(", ")}`)))),
+    h("div.pick", { role: "group", "aria-label": "Which texts" }, Object.entries(STANDS).map(([key, [name]]) => h("button", { "aria-pressed": String(key === picked), onclick() { picked = key; most = 80; wanted = ""; chosen.clear(); asking = false; draw(); } }, name, h("i", {}, n(those(key).length + (key === "passing" ? groupsLeft().length : 0)))))),
+    whole.length > 12 && h("div.tools", {}, h("input.seek", { type: "search", placeholder: "Find a title or a name", "aria-label": "Find a text in this list", value: wanted, oninput(e) { wanted = e.target.value; most = 80; draw(); } })),
     some.length > 1 && h("label.all", {}, tick(some, "Choose all"), `Choose all ${n(some.length)}`),
-    some.length ? [...groups].map(([subject, texts]) => (texts[0].changes ? fixes(subject, texts) : h("section.group", {},
-      h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(texts, `Choose all in ${subject}`), many(texts.length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
+    some.length ? [...groups].map(([subject, texts]) => (texts[0].changed !== undefined ? fixes(texts, some) : h("section.group", {},
+      h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(of.get(subject), `Choose all in ${subject}`), many(of.get(subject).length, "text")), picked === "ready" && h("a.button", { href: texts[0].path }, "Begin here")),
       h("div", {}, [...Map.groupBy(texts, (t) => t.group)].map(([group, own]) => [group && group !== subject && h("p.under", {}, group), own.map((t) => h("div.text", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), h("span.small", { title: t.rests ?? (t.again ? "You judged it or commented on it before." : t.why) }, stand(t) || KIND[t.kind]), signs(t)))])))))
-      : h("p.nothing", {}, { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", trust: "Nothing is taken on trust.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+      : h("p.nothing", {}, wanted ? "No text fits." : { ready: "Nothing waits for you.", passing: "Nothing passes without you now.", waiting: "Everything is finished.", trust: "Nothing is taken on trust.", rework: "Nothing is being reworked.", writing: "No thread has unfinished texts here.", back: "Nothing is sent back.", approved: "Nothing is approved yet.", rejected: "Nothing is rejected." }[picked]),
+    some.length > most && h("button.button", { style: "margin-top:24px", onclick() { most += 160; draw(); } }, `Show more of the ${n(some.length - most)} left`),
     picked === "passing" && besides(),
     chosen.size > 0 && together(some.filter((t) => chosen.has(t.id))),
   ];
@@ -192,18 +188,44 @@ function together(some) {
 
 const paragraph = (p) => h("p.change", {}, p.map(([how, words]) => (how === "=" ? h("span", {}, rich(words)) : h(how === "+" ? "ins" : "del", {}, rich(words)))));
 
-/** Corrections to what is online already. They are short, so they can be judged here, one by one or many at once. */
-function fixes(title, texts) {
+const changes = new Map(); // what changed in a text, by its version, once it was asked for
+let asks = [];
+/** The changes of one text. They are heavy, so they are fetched when the text comes near the screen, some at a time. */
+function changed(t) {
+  const key = `${t.id} ${t.mark}`, box = h("div.fix__what");
+  const show = () => {
+    const all = changes.get(key);
+    box.replaceChildren(...(all.length ? all.slice(0, 6).map(paragraph) : [h("p.small", {}, "Only links or marks changed, no words.")]),
+      ...(all.length > 6 ? [h("details", { ontoggle(e) { if (e.target.children.length === 1) e.target.append(...all.slice(6).map(paragraph)); } }, h("summary.plain", { style: "margin-top:10px" }, many(all.length - 6, "more change")))] : []));
+  };
+  if (changes.has(key)) { show(); return box; }
+  box.style.minHeight = `${Math.min(t.changed, 6) * 60 + 20}px`;
+  box.near = async () => {
+    if (!asks.length) setTimeout(async () => {
+      const some = asks.splice(0), got = await get(`changes?of=${encodeURIComponent(some.map((x) => x.t.id).join(","))}`);
+      if (!got) for (const x of some) x.box.replaceChildren(h("p.small", {}, "The changes could not be fetched. ", h("button.plain", { onclick: () => { x.box.replaceChildren(); x.box.near(); } }, "Try again")));
+      for (const x of got ? some : []) { changes.set(x.key, got[x.t.id]); x.box.style.minHeight = ""; x.show(); }
+    }, 30);
+    asks.push({ t, key, box, show });
+  };
+  near.observe(box);
+  return box;
+}
+const near = new IntersectionObserver((seen) => { for (const e of seen) if (e.isIntersecting) { near.unobserve(e.target); e.target.near(); } }, { rootMargin: "600px" });
+
+/** Corrections to what is online already. They are short, so they can be judged here, one by one or many at once. `all` are also those that are not drawn yet. */
+function fixes(texts, all) {
+  const whole = Map.groupBy(all.filter((t) => t.changed !== undefined), (t) => t.group), title = new Map(S.pulls.map((p) => [p.n, p]));
   return [...Map.groupBy(texts, (t) => t.group)].map(([subject, own]) => h("section.group", {},
-    h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(own, `Choose all in ${subject}`), `${many(own.length, "correction")} to what is online`)),
+    h("header", {}, h("h2", {}, subject), h("label.all", {}, tick(whole.get(subject), `Choose all in ${subject}`), `${many(whole.get(subject).length, "correction")} to what is online`)),
     h("div", {}, own.map((t) => h("article.fix", {},
       h("div.fix__head", {}, tick([t], `Choose ${t.title}`), h("a.text__title", { href: t.path }, rich(t.title)), signs(t)),
-      t.changes.length ? t.changes.slice(0, 6).map(paragraph) : h("p.small", {}, "Only links or marks changed, no words."),
-      t.changes.length > 6 && h("details", {}, h("summary.plain", { style: "margin-top:10px" }, many(t.changes.length - 6, "more change")), t.changes.slice(6).map(paragraph)),
+      changed(t),
       h("div.fix__acts", {},
         free(t) && h("button.button", { onclick() { chosen.clear(); chosen.add(t.id); asking = true; t.checks.lacks.length ? draw() : one(t); } }, "Approve"),
         t.standing !== "open" && h("button.button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo"),
-        h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t))))))));
+        h("a", { href: t.path }, "Read or comment on the page"), h("span.small", {}, stand(t)),
+        t.pull && h("span.small", {}, "from ", h("a", { href: web(title.get(t.pull)?.url ?? ""), target: "_blank", rel: "noopener" }, title.get(t.pull)?.title ?? `pull request ${t.pull}`))))))));
 }
 const one = async (t) => { chosen.clear(); asking = false; if (await send("verdict", { texts: [{ id: t.id, mark: t.mark }], verdict: "approve" })) say("Approved.", h("button", { onclick: () => send("undo", { ids: [t.id] }) }, "Undo")); };
 
@@ -268,11 +290,13 @@ function sum(units, what = "online") {
 }
 const share = (a, b, of) => h("div.bar", {}, h("i", { style: `width:${(a / of) * 100}%` }), h("i", { style: `width:${(b / of) * 100}%` }));
 
+let levels = null;
 function project() {
+  if (S.atoms && !levels) { get("levels").then((l) => { levels = l; if (levels) draw(); }); return [h("h1", {}, "The project"), h("p.lead", {}, "One moment.")]; }
   if (!S.atoms) return [h("h1", {}, "The project"), h("p.lead", {}, "The numbers appear when everything has been fetched once.")];
-  const subjects = [...new Set(S.levels.flatMap((l) => l.units.map((u) => u.subject)))].sort((a, b) => (a === "Mathematics") - (b === "Mathematics") || a.localeCompare(b));
-  const { online, written } = S.atoms, pages = S.levels.at(-1), upper7 = S.levels.slice(0, -1);
-  const row = (name, units) => h("tr", {}, h("th", { scope: "row" }, name), [...S.levels].map((l) => { const own = units(l), t = tally(own); return h("td", {}, own.length ? [n(t.online), h("small", {}, ` / ${n(own.length)}`)] : h("s", {}, "·")); }));
+  const subjects = [...new Set(levels.flatMap((l) => l.units.map((u) => u.subject)))].sort((a, b) => (a === "Mathematics") - (b === "Mathematics") || a.localeCompare(b));
+  const { online, written } = S.atoms, pages = levels.at(-1), upper7 = levels.slice(0, -1);
+  const row = (name, units) => h("tr", {}, h("th", { scope: "row" }, name), [...levels].map((l) => { const own = units(l), t = tally(own); return h("td", {}, own.length ? [n(t.online), h("small", {}, ` / ${n(own.length)}`)] : h("s", {}, "·")); }));
   return [
     h("h1", {}, "The project"),
     h("p.lead", {}, "Every unit of the plan is a leaf. From the ground up: the statements, the pages that teach them, and what is built from those."),
@@ -288,7 +312,7 @@ function project() {
           h("div", {}, h("span.small", {}, "Atoms with a full page of their own"), leaves({ ...pages, name: "Full pages" }))),
         h("div", {}, h("div.sum", {}, h("div", {}, h("b", {}, n(online.atoms)), " atoms online")), sum(mine(pages.units), "full pages online")))),
     h("section.wide", {}, h("h2", {}, "By subject"),
-      h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Online, of all that are planned"), S.levels.map((l) => h("th", { scope: "col" }, l.name)))),
+      h("table", {}, h("thead", {}, h("tr", {}, h("th", {}, "Online, of all that are planned"), levels.map((l) => h("th", { scope: "col" }, l.name)))),
         h("tbody", {}, subjects.map((s) => row(h("button", { onclick() { subject = s === subject ? "" : s; draw(); scrollTo({ top: 0, behavior: "smooth" }); } }, s === "Mathematics" ? "Across subjects" : s), (l) => l.units.filter((u) => u.subject === s))), row("Together", (l) => l.units)))),
     h("div.two", {},
       h("section", {}, h("h2", {}, "Astra"), h("table", {}, h("tbody", {}, [["At work now", S.astra.working], ["Pieces finished in the last day", S.astra.day], ["Findings that Claude must answer", S.astra.ours], ["Proofs without a certificate", S.astra.lacks.proof ?? 0], ["Examples without a certificate", S.astra.lacks.witness ?? 0], ["Solutions without a certificate", S.astra.lacks.solution ?? 0]].map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, n(b))))))),
@@ -404,13 +428,13 @@ function online() {
 
 // ---- published ----
 
-let log = null, sought = "", shown = 12;
+let log = null, names = null, sought = "", shown = 12;
 const diffs = {}; // what a release changed in a text, once it was asked for
-const named = (id) => S.names?.[id] ?? id.split(":")[1];
+const named = (id) => names?.[id] ?? id.split(":")[1];
 
 function published() {
   if (!log) {
-    fetch("/_desk/api/log").then((r) => r.json()).then((rows) => { log = rows; if (location.hash === "#published") draw(); });
+    Promise.all([get("log"), get("names")]).then(([rows, all]) => { names = all; log = rows ?? []; if (location.hash === "#published") draw(); });
     return [h("h1", {}, "Published"), h("p.lead", {}, "Opening the log.")];
   }
   const of = Map.groupBy(log.filter((e) => e.text), (e) => e.release), fits = (e) => !sought || named(e.text).toLowerCase().includes(sought) || e.text.includes(sought);
@@ -418,7 +442,7 @@ function published() {
   return [
     h("h1", {}, "Published"),
     h("p.lead", {}, "Everything that went online, was changed there or was taken down: when, by which route, and who had approved it. Before 27 December nobody kept a log, so those lines come from the history of the site and give no approvals."),
-    h("input.seek", { type: "search", placeholder: "A title or a name", "aria-label": "Find a text in the log", value: sought, onchange(e) { sought = e.target.value.trim().toLowerCase(); shown = 12; draw(); } }),
+    h("input.seek", { type: "search", placeholder: "A title or a name", "aria-label": "Find a text in the log", value: sought, oninput(e) { sought = e.target.value.trim().toLowerCase(); shown = 12; draw(); } }),
     all.slice(0, shown).map((r) => h("section.group", {},
       h("header", {}, h("h2", {}, day(r.at, { weekday: undefined })), h("p.small", {}, `${r.texts.length ? many(r.texts.length, "text") : "The site itself, no text"}${r.time === "merge" ? ", at the time of its merge" : ""}`), Object.values(r.atoms).some(Boolean) && h("p.small", {}, `Atoms: ${n(r.atoms.new)} new, ${n(r.atoms.changed)} changed, ${n(r.atoms.withdrawn)} withdrawn`)),
       h("div", {}, (sought ? r.texts : r.texts.slice(0, 40)).map((e) => entry(e)), !sought && r.texts.length > 40 && h("p.small", { style: "margin-top:12px" }, `and ${n(r.texts.length - 40)} more. Look for one above.`)))),
@@ -483,9 +507,56 @@ function fetching() {
 }
 
 
+// ---- finding anything ----
+
+/** ⌘K, or Ctrl K: every text of the plan, the views, and what can be done from anywhere. */
+let finding = null, finds = 0;
+const DOES = [["Today", "#today"], ["Review", "#review"], ["Still to verify", "#verify"], ["Beyond mathematics", "#beyond"], ["Project", "#project"], ["Going online", "#online"], ["Published", "#published"]];
+async function find() {
+  const box = $("find");
+  if (box.open || $("hand").open) return;
+  const list = h("ul", { role: "listbox", id: "found", "aria-label": "Results" }), field = h("input", { type: "search", role: "combobox", "aria-expanded": "true", "aria-controls": "found", placeholder: "Find a text, a page or an action", "aria-label": "Find a text, a page or an action", autocomplete: "off", spellcheck: false });
+  let shown = [], at = 0;
+  const mark = () => { [...list.children].forEach((li, i) => { li.setAttribute("aria-selected", String(i === at)); if (i === at) { li.scrollIntoView({ block: "nearest" }); field.setAttribute("aria-activedescendant", li.id); } }); if (!shown.length) field.removeAttribute("aria-activedescendant"); };
+  const go = (x) => { box.close(); x.act ? x.act() : x.href.startsWith("#") ? (location.hash = x.href) : (location.href = x.href); };
+  const show = () => {
+    const typed = fold(field.value.trim()), hit = fits(field.value);
+    const views = [...DOES.map(([title, href]) => ({ title, href, says: "Page of the desk" })), { title: "Hand to Claude", says: "Action", act: hand }, { title: "Fetch what is new", says: "Action", act: fetching }].filter((x) => hit(fold(x.title)));
+    // A title that begins with the words comes first, then one that holds them at the beginning of a word.
+    const rank = (x) => (x.fold.startsWith(typed) ? 0 : x.fold.includes(` ${typed}`) ? 1 : 2);
+    shown = [...views, ...(typed ? (finding ?? []).filter((x) => hit(x.fold)).map((x) => [rank(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 40).map(([, x]) => x) : [])];
+    at = 0;
+    list.replaceChildren(...shown.map((x, i) => h("li", { role: "option", id: `found-${i}`, onclick: () => go(x), onpointermove() { if (at !== i) { at = i; mark(); } } }, h("span", {}, rich(x.title)), h("small", {}, x.says))));
+    if (!shown.length) list.append(h("li.quiet", {}, finding ? "Nothing fits." : "One moment."));
+    mark();
+  };
+  field.oninput = show;
+  field.onkeydown = (e) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (step && shown.length) { e.preventDefault(); at = (at + step + shown.length) % shown.length; mark(); }
+    if (e.key === "Enter" && shown[at]) { e.preventDefault(); go(shown[at]); }
+  };
+  box.replaceChildren(field, list);
+  box.onclick = (e) => { if (e.target === box) box.close(); };
+  show();
+  box.showModal();
+  if (!finding) {
+    const own = ++finds, all = levels ?? (await get("levels")) ?? [];
+    if (own !== finds) return;
+    const state = Object.fromEntries(STATES);
+    finding = all.flatMap((l) => l.units.filter((u) => u.path).map((u) => ({ title: u.title, href: u.path, says: `${KIND[u.id.split(":")[0]] ?? "Text"} · ${u.subject} · ${state[u.state]}`, fold: fold(`${u.title} ${u.id}`) })));
+    show();
+  }
+}
+addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); $("find").open ? $("find").close() : find(); }
+  else if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector("dialog[open]") && !e.target.matches("input, textarea, select")) { e.preventDefault(); const seek = $("view").querySelector("input.seek"); seek ? seek.focus() : find(); }
+});
+
+
 // ---- drawing ----
 
-const VIEWS = { today, review, beyond, project, online, published };
+const VIEWS = { today, review, verify: () => verify({ S, draw, send, say, ago }), beyond, project, online, published };
 
 function ago(at) {
   const minutes = Math.round((Date.now() - new Date(at)) / 6e4);
@@ -497,11 +568,14 @@ function draw() {
   label?.remove();
   label = null;
   // A box in which someone is writing keeps its place and its cursor.
-  const typing = document.activeElement?.tagName === "TEXTAREA" && [document.activeElement.selectionStart, document.activeElement.selectionEnd];
+  const box = document.activeElement, typing = (box?.tagName === "TEXTAREA" || box?.matches("input.seek")) && [box.tagName.toLowerCase(), box.selectionStart, box.selectionEnd];
   $("view").replaceChildren(...VIEWS[view]().flat(9).filter(Boolean));
-  if (typing) { const box = $("view").querySelector("textarea"); box?.focus(); box?.setSelectionRange(...typing); }
+  if (typing) { const [kind, ...marks] = typing, again = $("view").querySelector(kind === "input" ? "input.seek" : kind); again?.focus({ preventScroll: true }); again?.setSelectionRange(...marks); }
+  $("fresh").hidden = !S.fresher;
+  if (S.fresher) $("fresh").replaceChildren("A newer desk is ready. Close this one, run ", h("code", {}, S.fresher.how), " in the folder of the library, and start it again.");
   const waiting = Object.values(S.hand.names).reduce((sum, x) => sum + x.length, 0);
   $("end").replaceChildren(
+    h("button.top__find", { onclick: find, title: "Find a text, a page or an action", "aria-label": "Find anything", "aria-keyshortcuts": "Meta+K Control+K" }, h("kbd", {}, /Mac|iP/.test(navigator.platform) ? "⌘ K" : "Ctrl K")),
     h("button.small", { onclick: fetching }, S.job.step ? "Fetching" : S.job.at || S.at ? `Fetched ${ago(S.job.at ?? S.at)}` : "Fetch everything"),
     h("button.button", { onclick: hand }, waiting ? `Hand to Claude (${waiting})` : "Hand to Claude"));
   working(S.job);
@@ -519,7 +593,8 @@ async function load() {
   if (!res?.ok) return;
   const before = S && new Map(S.texts.map((t) => [t.id, t.mark]));
   S = await res.json();
-  log = null;
+  log = levels = finding = null;
+  forget();
   draw();
   const fresh = before?.size ? S.texts.filter((t) => !before.has(t.id)).length : 0, changed = before ? S.texts.filter((t) => before.has(t.id) && before.get(t.id) !== t.mark).length : 0;
   if (fresh || changed) say(`Fetched: ${[fresh && many(fresh, "new text"), changed && `${changed} changed`].filter(Boolean).join(", ")}`);
@@ -529,11 +604,11 @@ addEventListener("hashchange", () => { draw(); scrollTo(0, 0); $("view").focus({
 const events = new EventSource("/_desk/api/events");
 events.addEventListener("data", load);
 events.addEventListener("job", (e) => {
-  const job = JSON.parse(e.data), was = S?.job.step;
+  const job = JSON.parse(e.data), { step: was, at, verifying: counting } = S?.job ?? {};
   if (!S) return;
   S.job = job;
   working(job);
-  if (!!was !== !!job.step || S.job.at !== job.at) draw();
+  if (!!was !== !!job.step || at !== job.at || counting !== job.verifying) draw();
 });
 events.onerror = () => say("The desk is closed. Start it again to go on.");
 addEventListener("pageshow", (e) => { if (e.persisted) load(); });

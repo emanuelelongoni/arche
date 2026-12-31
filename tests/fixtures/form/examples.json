@@ -227,6 +227,28 @@
     ]
   },
   {
+    "name": "a mark in a note",
+    "source": "A [phrase][^a] and [another][^b].\n\n[^a]: :::embed grp.a\n\n[^b]: Words.\n\n  ::atom grp.a\n\n::atm\n",
+    "items": [
+      "prose",
+      "unknown"
+    ],
+    "faults": [
+      [
+        3,
+        ":::embed grp.a stands in a note, which can hold no mark"
+      ],
+      [
+        7,
+        "::atom grp.a stands in a note, which can hold no mark"
+      ],
+      [
+        9,
+        "::atm is no mark that the site knows, or not written as it should be"
+      ]
+    ]
+  },
+  {
     "name": "a mark in the middle of a line is text",
     "source": "See ::atom grp.a here.\n  ::atom grp.b\n",
     "items": [

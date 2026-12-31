@@ -114,6 +114,7 @@ export function formOf(source: string): Form {
   for (const m of source.matchAll(NOTE)) {
     add(source.slice(last, m.index));
     notes.set(m[1], m[2].replace(/^ {2}/gm, ""));
+    for (const [i, l] of m[0].slice(m[0].indexOf(":") + 1).split("\n").entries()) if (/^\s*::/.test(l)) faults.push({ line: count + i, says: `${l.trim()} stands in a note, which can hold no mark` });
     count += m[0].split("\n").length - 1;
     last = m.index + m[0].length;
   }

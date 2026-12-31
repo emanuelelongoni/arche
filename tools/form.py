@@ -47,15 +47,18 @@ def line_item(line):
 def read(source):
     """The items of a text in their order, as "type name", and its faults as (line, words)."""
     # A note leaves its lines behind, empty, for the count of lines; they are no words of the text.
-    gone = set()
+    gone, faults = set(), []
 
     def leave(m):
         first = source.count("\n", 0, m.start()) + 1
+        for i, line in enumerate(m[0][m[0].index(":") + 1:].split("\n")):
+            if re.match(r"\s*::", line):
+                faults.append((first + i, f"{line.strip()} stands in a note, which can hold no mark"))
         gone.update(range(first + 1, first + m[0].count("\n") + 1))
         return "\n" * m[0].count("\n")
 
     lines = [(n, line) for n, line in enumerate(NOTE.sub(leave, source).split("\n"), 1) if n not in gone]
-    items, faults, prose, strange, i = [], [], False, 0, 0
+    items, prose, strange, i = [], False, 0, 0
 
     def put(item):
         nonlocal prose

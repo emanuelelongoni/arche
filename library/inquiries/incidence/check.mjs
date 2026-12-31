@@ -14,7 +14,7 @@ for (const n of [7, 8, 9]) {
   assert(three(X.starts[n]) < X.most[n] - 2);
   assert.equal(new Set(X.starts[n].map(String)).size, n);
 }
-// the rule: 7, 8 and 12 rows, by a search through all systems
+// the rule: systems with 7, 8 and 12 rows are found by a search that stops at the bound, and the bound is a count
 const best = (n) => {
   const all = triples(X.range(n)).map((t) => t.reduce((m, x) => m | (1 << x), 0)), bits = (x) => x.toString(2).replace(/0/g, "").length;
   let top = 0;
@@ -33,12 +33,17 @@ seven.forEach((r, i) => assert.equal(X.clash(seven.slice(0, i), r), null));
 const octo = X.rows8.map((r) => [...r]);
 octo.forEach((r, i) => assert.equal(X.clash(octo.slice(0, i), r), null));
 assert.equal(X.pairsLeft(8, octo), 4);
-// eight coins modulo p: seven rows always, the eighth exactly if u² − u + 1 = 0, and then eight different coins with these rows and no other
+// eight arrows modulo p: seven determinants are always 0, the eighth exactly if u² − u + 1 = 0, and then there are eight different coins with these rows and no other
 for (const p of [2, 3, 5, 7, 11, 13, 17, 19]) {
   let good = 0;
   for (let u = 0; u < p; u++) {
     for (const r of X.rows8.slice(0, 7)) assert(X.holds(p, u, r));
     assert.equal(X.holds(p, u, "B45"), X.value(p, u) === 0);
+    // pairs of names with the same point: two for u = 0 and u = 1, else none
+    if (p > 2) {
+      const e = X.eight(p, u), same = (a, b) => [[0, 1], [0, 2], [1, 2]].every(([i, j]) => (a[i] * b[j] - a[j] * b[i]) % p === 0);
+      assert.equal(X.names8.flatMap((a, i) => X.names8.slice(0, i).filter((b) => same(e[a], e[b]))).length, X.fallen(u) ? 2 : 0);
+    }
     if (X.value(p, u)) continue;
     good++;
     const e = X.eight(p, u), in3 = triples(X.names8).filter((t) => X.detp(...t.map((x) => e[x]), p) === 0).map((t) => t.sort().join(""));
@@ -75,6 +80,7 @@ const cells = (ls) => {
   return seen.size;
 };
 for (const ls of [X.sixRows, X.lineStarts]) assert.equal(cells(ls), X.pieceCount(7, X.crossings(ls)));
+let tried = 0;
 for (let i = 0; i < 4000; i++) {
   const n = 3 + int(7), pts = [], as = pick(24, n);
   as.forEach((a) => pts.push([a % 12, int(7)]));
@@ -82,6 +88,7 @@ for (let i = 0; i < 4000; i++) {
   const ls = X.linesOf(pts), t = {};
   ls.forEach((l) => (t[l.length] = (t[l.length] ?? 0) + 1));
   if (ls.length === 1) continue;
+  tried++;
   let s = 0;
   for (const k in t) if (k > 3) s += (k - 3) * t[k];
   assert((t[2] ?? 0) >= 3 + s);
@@ -92,6 +99,7 @@ for (let i = 0; i < 4000; i++) {
   const dual = pts.map(([a, b]) => [[0, -b], [1, a - b]]), xs = X.crossings(dual);
   assert.deepEqual(X.tally(xs), t);
 }
+assert.equal(tried, 1807);
 // corners of all fields: endless ones in opposite pairs have at least three together
 for (const ls of [X.sixRows, X.lineStarts]) {
   const xs = X.crossings(ls), e = X.endless(ls), sums = e.map((s) => X.corners(ls, xs, s) + X.corners(ls, xs, s.map((v) => -v)));
@@ -121,7 +129,7 @@ for (const n of [7, 13]) {
   const met = X.planeLines(n);
   for (let i = 0; i < n; i++) for (let j = 0; j < i; j++) assert.equal(met.filter((l) => l.includes(i) && l.includes(j)).length, 1);
 }
-// broken lines: one through each two points; Pappus holds with straight ones only
+// broken lines: the line computed for two points contains both; Pappus holds with straight ones only
 for (let i = 0; i < 3000; i++) {
   const a = [int(21) - 10, int(15) - 7], b = [int(21) - 10, int(15) - 7];
   if (a[0] === b[0]) continue;
@@ -132,6 +140,15 @@ for (let i = 0; i < 3000; i++) {
 }
 assert(Math.abs(X.miss(X.bentStart, false).gap) < 1e-9);
 assert(Math.abs(X.miss(X.bentStart, true).gap) > 0.5);
+// the distance to a broken line, compared with many points of it; and nine rows although all six lines are broken between the coins
+for (const xs of [X.bentStart, [[-7, 0, 2], [-4, 0, 8]], [[-9, 0, 5], [-8, 1, 7]]]) {
+  const { ln, gap } = X.miss(xs, true), [x, y] = X.pappus(xs, true).last[1];
+  let near = Infinity;
+  for (let s = x - 6; s < x + 6; s += 1e-4) near = Math.min(near, Math.hypot(s - x, X.height(ln, s) - y));
+  assert(Math.abs(near - gap) < 1e-3);
+}
+assert(Math.abs(X.miss([[-7, 0, 2], [-4, 0, 8]], true).gap - 0.46) < 0.005);
+assert(Math.abs(X.miss([[3, 4, 5], [-9, -8, -1]], true).gap) < 1e-9);
 {
   // each two of the nine broken lines cross, and just once
   const all = [...X.longLines.map((l) => ({ ...l, bent: true })), ...X.pappus(X.bentStart, true).over.flat(), X.miss(X.bentStart, true).ln];
@@ -152,7 +169,7 @@ for (const p of [2, 3, 5, 7]) {
 assert.equal((100 * 99) / 2, 4950);
 assert.equal(512 * 8, 4096);
 assert.equal(2 * 8192 + 64, 16448);
-// hitting every line modulo 5 and 3
+// hitting every line modulo 5
 assert.equal(X.boardLines.length, 30);
 assert.equal(new Set(X.boardLines.map((l) => l.map(String).sort().join(";"))).size, 30);
 {

@@ -273,12 +273,12 @@ Every other ellipse around $0$ comes from one of these by a turn. Then its squar
 
 The square of the ellipse of a spring is the ellipse of a planet. While the ball goes round once, the angle of $z$ changes by $2\pi$, up or down, and that of $z^2$ by $4\pi$. So the planet goes round twice.
 
-But a motion is more than a curve. Does the squared point also *run* like a planet? With the same clock it does not. At $w = 9$, far from the Sun, it moves as fast as at $w = -1$, close to it: the derivative of $z^2$ is $2zz'$, and $|z||z'|$ is $3\cdot1$ at both places. A real planet hurries when it is near.
+But a motion is more than a curve. Does the squared point also *run* like a planet? With the same clock it does so only on a circle around $0$, where $|z|^2$ is constant. Our ellipse is none. At $w = 9$, far from the Sun, it moves as fast as at $w = -1$, close to it: the derivative of $z^2$ is $2zz'$, and $|z||z'|$ is $3\cdot1$ at both places. A real planet hurries when it is near.
 
 :::try clock
 Perhaps only the clock is wrong. Let $s$ be the time of the planet. A planet must sweep over equal areas in equal times, and so must the ball. Which clock $s$ makes both true?
 +++ A hint
-If a point has the distance $r$ and the angle $\theta$, the thread sweeps over the area at the rate $\frac12r^2\theta'$.
+If a point has the distance $r$ and the angle $\theta$, the thread sweeps over the area at the rate $\frac12r^2\theta'$, with the sign minus for a turn with the clock.
 +++ Another hint
 Compare the distance and the angle of $w = z^2$ with those of $z$.
 +++ Ours
@@ -444,7 +444,7 @@ The tangent of a parabola at a point makes equal angles with the way to the focu
 +++ Ours
 With the least speed the two circles just touch. So the focus lies on the segment from $0$ to $Q$. At $0$ the tangent divides the angle between the direction to the focus and the direction straight up into two equal parts, by [the law of the mirror](A:geo.conics.reflection-parabola). So *throw in the middle between "straight up" and "straight at it"*. On level ground this is $45^\circ$. Up a slope of $30^\circ$ it is $60^\circ$. The speed follows from $|Q| = 2H - y$, that is, $v^2 = g(|Q| + y)$. This assumes that no air is in the way.
 
-For $x = 0$ there is no parabola. To a point straight above one throws straight up, with $v^2 = 2gy$. To a point straight below one only lets the ball fall.
+For $x = 0$ there is no parabola to throw along. To a point straight above one throws straight up, with $v^2 = 2gy$. To a point straight below one only lets the ball fall.
 :::
 
 ## The same around a Sun
@@ -471,7 +471,7 @@ $$|QS| + |QP| \le 4a - r_0 .$$
 
 The fountain is a limit of this. Move the Sun farther and farther away, $r_0 \to \infty$, and make it stronger at the same time, so that the pull $g = \frac\mu{r_0^2}$ at $P$ and the speed $v$ stay the same. Let $y$ be the height of $Q$ over $P$, measured away from the Sun. Then $|QS| - r_0$ tends to $y$. And from $a = \frac\mu{2|E|} = \frac{gr_0^2}{2gr_0 - v^2}$ one gets that $4a - 2r_0$ tends to $\frac{v^2}g = 2H$. So the outer edge $|QS| + |QP| = 4a - r_0$ tends to $y + |QP| = 2H$, and this is the dome.
 
-And with a fixed Sun and a fixed $P$ the number $4a - r_0$ grows without a limit when $E$ comes near $0$ from below. What happens at $E = 0$? This needs $v^2 = \frac{2\mu}{r_0}$, just $\sqrt2$ times the speed of a circle through $P$. Then the stones run on parabolas with the focus $S$, and *every point $Q$ outside the ray from $S$ through $P$ is in reach*. For draw the circles around $P$ and around $Q$ that go through $S$. Neither lies inside the other, since $\bigl||PS| - |QS|\bigr| < |PQ|$ outside the ray. So they have a common tangent with both circles on the same side. It does not go through $S$. The parabola with the focus $S$ and this line as its directrix goes through $P$ and through $Q$. A stone that leaves $P$ along it with the speed of escape, in the direction of $Q$, stays on it.
+And with a fixed Sun and a fixed $P$ the number $4a - r_0$ grows without a limit when $E$ comes near $0$ from below. What happens at $E = 0$? This needs $v^2 = \frac{2\mu}{r_0}$, just $\sqrt2$ times the speed of a circle through $P$. Then the stones run on parabolas with the focus $S$, and *every point $Q$ outside the ray from $S$ through $P$ is in reach*. For draw the circles around $P$ and around $Q$ that go through $S$. Neither lies inside the other, since $\bigl||PS| - |QS|\bigr| < |PQ|$ outside the ray. So they have a common tangent with both circles on the same side. It does not go through $S$. The parabola with the focus $S$ and this line as its directrix goes through $P$ and through $Q$. Now throw a stone from $P$ along the *tangent* of this parabola, with the speed of escape, to the side on which its arc leads to $Q$. Its orbit is a parabola with the focus $S$ and the same tangent at $P$, and there is only one: by [the law of the mirror](A:geo.conics.reflection-parabola) the mirror image $G$ of $S$ in the tangent lies on the directrix, and the directrix is the line through $G$ perpendicular to $PG$. So the stone runs along our parabola. The thread sweeps over the area between $P$ and $Q$ at a constant rate that is not $0$, so the stone reaches $Q$ after a finite time.
 
 :::found
 On Earth all throws with the same speed have the same directrix, and around a Sun, below the speed of escape, all have the same length of orbit. Here the throws along the vertical line and along the line through the Sun are left out. The direction only moves a focus on a circle around the thrower. So the region in reach has a conic as its outer edge. On Earth it is a parabola around the thrower, and around a Sun an ellipse around both. But how do speed and direction change on the way?
@@ -610,7 +610,7 @@ Two planets run around the same Sun in the same plane on two different ellipses.
 +++ A hint
 Each orbit is the shadow of a cut with a board. What can two boards have in common?
 +++ Ours
-Two different boards have either no point in common or a line. A common point of the orbits is a point at which both boards have the same height as the cone, so it lies under a point of the cone on this line. A line meets the cone in at most two points or runs along it to the tip. The last is impossible, for the boards pass above the tip: $q > 0$. So there are *at most two* common points. All three numbers occur. The orbits $r = 1 + \frac x2$ and $r = 1 - \frac x2$ cross in the two points $(0, \pm1)$. The orbits $r = 1 + \frac x2$ and $r = 2$ have only the point $(2, 0)$ in common, where they touch. And two circles around the Sun with different radii have none. Two ellipses in general can cross in four points, for example a lying one and a standing one with the same centre.
+Two different boards have either no point in common or a line. A common point of the orbits is a point at which both boards have the same height as the cone, so it lies under a point of the cone on this line. A line meets the cone in at most two points or runs along it to the tip. The last is impossible, for the boards pass above the tip: $q > 0$. So there are *at most two* common points. All three numbers occur. The orbits $r = 1 + \frac x2$ and $r = 1 - \frac x2$ cross in the two points $(0, \pm1)$. The orbits $r = 1 + \frac x2$ and $r = 2$ have only the point $(2, 0)$ in common, where they touch. And two circles around the Sun with different radii have none. Two ellipses in general can cross in four points, for example $\frac{x^2}4 + y^2 = 1$ and $x^2 + \frac{y^2}4 = 1$ in the points $\bigl(\pm\frac2{\sqrt5}, \pm\frac2{\sqrt5}\bigr)$. More than four are impossible, since no three points of an ellipse are on one line and [five such points fix the conic](R:dev.geo.conics.five.moved-nail).
 :::
 
 This also shows why three sightings are enough. Let the planet be seen at three different places, none of them the Sun. The three points of the cone above them lie on one line only if the places lie on one ray from the Sun. Otherwise at most one board passes through them, and so there is at most one orbit. (With wrong data there may be none. If the three places lie on one line but not on one ray, the board would have to stand upright. If they lie on one ray, every board through the three points passes through the tip, so $q = 0$. And if they do not lie on one line, there is one board, but it might pass through the tip or below it.) Two sightings, or the same place twice, are not enough: $r = 1$ and $r = \frac34 + \frac{x + y}4$ both go through $(1, 0)$ and $(0, 1)$.
@@ -676,13 +676,13 @@ The centre of the disc is at $\frac52e^{i\varphi}$. On the ring the length $5\va
 :::
 
 :::try debris
-A satellite runs on a circle with the radius $3$ around a Sun of strength $\mu$. It bursts. The pieces fly off in all directions, and each has the *same speed* as the satellite had. Leave out those that fly straight at the Sun or straight away from it, and neglect the pull between the pieces. Show that all pieces meet again. Where and when? Which region will they never leave?
+A satellite runs on a circle with the radius $3$ around a Sun of strength $\mu$. It bursts. The pieces fly off in all directions *in the plane of its orbit*, and each has the *same speed* as the satellite had. Leave out those that fly straight at the Sun or straight away from it, and neglect the pull between the pieces. Show that all pieces meet again. Where and when? Which region will they never leave?
 +++ A hint
 What do all the orbits have in common, although they have different shapes?
 +++ Ours
 All pieces start at the same distance with the same speed. So they have the same energy, and by $E = -\frac\mu{2a}$ the same $a$ as the circle, $a = 3$. So all need the same time $T = 2\pi\sqrt{\frac{27}\mu}$ for one round. After this time each piece is back at the place of the explosion, *all at the same moment*, and so again after each further round. In between they are spread over ellipses that are fat or thin. Some pairs meet earlier, too: the piece that flies on like the satellite and the one that flies back along the same circle meet after half a round, on the other side of the Sun.
 
-A piece reaches $Q$ only if $|QS| + |QP| \le 4a - r_0 = 9$. So no piece ever leaves the ellipse with the foci $S$ and $P$, the Sun and the place of the explosion, that is $9$ long. As $|SP| = 3$, its half axes are $4.5$ and $\sqrt{18}$.
+A piece reaches $Q$ only if $|QS| + |QP| \le 4a - r_0 = 9$. So no piece ever leaves the ellipse with the foci $S$ and $P$, the Sun and the place of the explosion, that is $9$ long. As $|SP| = 3$, its half axes are $4.5$ and $\sqrt{18}$. (For pieces that fly out of the plane the same inequality holds. Then the region is the body that this ellipse fills if one turns it about the line $SP$.)
 :::
 
 :::try transfer
@@ -692,7 +692,7 @@ Where is the Sun in this ellipse, and how long is the ellipse?
 +++ Another hint
 For the speed use $\frac12v^2 - \frac\mu r = -\frac\mu{2a}$.
 +++ Ours
-The ellipse has its nearest point at the distance $1$ and its farthest at $4$ on the other side of the Sun. So $2a = 5$. By the third law a round would take $2.5^{3/2} \approx 3.95$ years, and half of it takes about $1.98$ years.
+The ellipse has its nearest point at the distance $1$ and its farthest at $4$ on the other side of the Sun. So $2a = 5$. By the third law a round would take $2.5^{3/2} \approx 3.95$ years. The way from the nearest point to the farthest is mirrored in the long axis to the way back, and the Sun lies on this axis. So on both ways the thread sweeps over the same area, and each takes half the time, about $1.98$ years.
 
 From $v^2 = \mu\bigl(\frac2r - \frac1a\bigr)$ at $r = 1$ we get $v^2 = \mu(2 - 0.4) = 1.6\,\mu$. The inner planet has $r = a = 1$, so $v^2 = \mu$. So the ship must be $\sqrt{1.6} \approx 1.26$ times as fast, about $26$ percent faster.
 
@@ -719,13 +719,17 @@ There is no other possibility. A thing that is pulled towards $0$ sweeps over eq
 
 Newton already treats several of these pairs in his *Principia*, the circle through the centre of the pull among them. There is a rule behind them. Let the pull on $z$ be like $|z|^A$ with $A \ne -3$, say $\ddot z = -kz|z|^{A - 1}$. Stay away from $0$, and take $w = z^n$ with $n = \frac{A + 3}2$. (If $n$ is no whole number, let the angle of $z$ change continuously along the way, and multiply it by $n$.) With the clock $\frac{ds}{dt} = |z|^{2n - 2}$ the point $w$ feels a force along the line through $0$ that is a constant times $|w|^B$ with
 $$(A + 3)(B + 3) = 4 .$$
-The constant is $n\bigl(k|z|^{2n - 2} + (n - 1)|\dot z|^2\bigr)$. If it is positive, $w$ is pulled, if it is negative, pushed, and it can also be $0$, as we have seen with the spring that pushes. Edward Kasner and later Vladimir Arnold found the rule. The spring has $A = 1$, so $n = 2$, and its partner is the Sun, $B = -2$. The fifth power, $A = -5$ and $n = -1$, is its own partner. (Our free line is the case in which the pull happens to be $0$.)
+The constant is $n\bigl(k|z|^{2n - 2} + (n - 1)|\dot z|^2\bigr)$. If it is positive, $w$ is pulled, if it is negative, pushed, and it can also be $0$, as we have seen with the spring that pushes. To see this, write $r = |z|$. Then $\frac{dw}{ds} = \frac{n\dot z}{\bar z^{n - 1}}$, and so
+$$\frac{d^2w}{ds^2} = \frac{n\bigl(\ddot z\bar z - (n - 1)|\dot z|^2\bigr)}{r^{2n - 2}\,\bar z^n} = -c\,w\,r^{2 - 4n} \qquad\text{with } c = n\bigl(kr^{2n - 2} + (n - 1)|\dot z|^2\bigr),$$
+because $\ddot z\bar z = -kr^{2n - 2}$ and $\frac1{\bar z^n} = \frac w{r^{2n}}$. The derivative of $c$ by $t$ is $0$: the two terms give $n(n - 1)\,2kr^{2n - 4}\langle z, \dot z\rangle$ and, since $\ddot z = -kzr^{2n - 4}$, the same with the sign minus. And $|w| = r^n$, so $r^{2 - 4n} = |w|^{B - 1}$ with $B + 3 = \frac2n = \frac4{A + 3}$.
+
+Edward Kasner and later Vladimir Arnold found the rule. The spring has $A = 1$, so $n = 2$, and its partner is the Sun, $B = -2$. The fifth power, $A = -5$ and $n = -1$, is its own partner. (Our free line is the case in which the pull happens to be $0$.)
 
 ## Still open
 
 Here an ellipse was found where nobody had put it. Two questions of this kind are still without a full answer.
 
-A ball on a table with an elliptic edge [never crosses a certain smaller ellipse](R:dev.geo.conics.table.never-forgets), or always passes between the foci, or always runs through a focus. The smaller ellipses are *caustics*: a path that touches one of them once touches it again after every bounce. One inside the other, they fill the whole table up to the segment between the foci. *Is the ellipse, with the circle, the only smooth table, curved everywhere to the same side, for which convex caustics fill a whole strip along the edge in this way?* George David Birkhoff is said to have asked this, about a hundred years ago. Vadim Kaloshin and Alfonso Sorrentino proved in 2016 that a small change of an ellipse that keeps such an order is an ellipse again. Misha Bialy and Andrey Mironov proved it for tables with a centre of symmetry, if the strip reaches from the edge at least as far as the caustic of the paths that close after four bounces. Without such a condition it is open.
+A ball on a table with an elliptic edge [never crosses a certain smaller ellipse](R:dev.geo.conics.table.never-forgets), or always passes between the foci, or always runs through a focus. The smaller ellipses are *caustics*: a path that touches one of them once touches it again after every bounce. One inside the other, they fill the whole table up to the segment between the foci. *Is the ellipse, with the circle, the only smooth table, curved everywhere to the same side, for which convex caustics fill a whole strip along the edge in this way?* George David Birkhoff is said to have asked this, about a hundred years ago. Vadim Kaloshin and Alfonso Sorrentino proved in 2016: if one changes an ellipse only a little and smoothly enough, and if for *every* whole number $q \ge 3$ the new table still has a convex caustic whose tangents belong to paths that close after $q$ bounces and one round, then it is an ellipse again. A thin strip along the edge promises such caustics only for large $q$. Misha Bialy and Andrey Mironov proved it for tables with a centre of symmetry, if the strip reaches from the edge at least as far as the caustic of the paths that close after four bounces. Without such a condition it is open.
 
 Two bodies that attract each other by Newton's law run on conics around each other, unless they move straight towards or away from each other. For more than two there are still special motions in which they do so: the shape of the whole group stays the same, and only its size and direction change. *For given masses in a plane, are there only finitely many such shapes?* For four bodies the answer is yes. For five, Alain Albouy and Vadim Kaloshin proved it in 2012 for nearly all masses. In October 2026 preprints appeared that claim the rest for five bodies and a part for six.
 

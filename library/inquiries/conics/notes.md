@@ -14,7 +14,7 @@ Looked up on 30 December 2026. "Search" means that only the summary of a search 
 | Feynman's lecture of 13 March 1964, the circle of velocities | the same paper; [Feynman's Lost Lecture](https://en.wikipedia.org/wiki/Feynman%27s_Lost_Lecture) for the day. That he turned the circle by a right angle: search |
 | Bertrand 1873 | [Bertrand's theorem](https://en.wikipedia.org/wiki/Bertrand%27s_theorem) |
 | Newton had several pairs of pulls; Kasner and later Arnold found $(A + 3)(B + 3) = 4$ | [arXiv 2103.04308](https://arxiv.org/abs/2103.04308), the passages on history. That the circle through the centre is one of Newton's examples: common knowledge (Principia, Book I, Proposition 7), not opened |
-| Kaloshin and Sorrentino, small changes of an ellipse | [arXiv 1612.09194](https://arxiv.org/abs/1612.09194), abstract, December 2016: a small integrable change of an ellipse is an ellipse |
+| Kaloshin and Sorrentino, small changes of an ellipse | [arXiv 1612.09194](https://arxiv.org/abs/1612.09194), December 2016, abstract and Main Theorem with the definition of "rationally integrable" before it (read on 31 December 2026): caustics of rotation number $1/q$ for all $q > 2$ |
 | Bialy and Mironov, tables with a centre | [arXiv 2008.03566](https://arxiv.org/abs/2008.03566), abstract: the domain between the edge and the invariant curve of the 4-periodic orbits is foliated by invariant curves |
 | Birkhoff's question is open in general | M. Bialy, A. Mironov, [Integrable billiards and related topics](https://arxiv.org/abs/2510.03790), abstract; the question itself: search |
 | Finitely many shapes for five bodies, for nearly all masses | T. S. Tomar, [arXiv 2610.13100](https://arxiv.org/abs/2610.13100), abstract, which also claims the rest. The year 2012 and the case of four bodies (Hampton, Moeckel): search |
@@ -24,7 +24,7 @@ Looked up on 30 December 2026. "Search" means that only the summary of a search 
 
 ## On trust
 
-Nothing in the main line. Used with a link to the library: the law of the mirror for the parabola, the product of the distances of the foci from a tangent, the tangents by folding. Told as history, and no argument leans on it: Bertrand's theorem, the rule of Kasner and Arnold, "Still open".
+Nothing in the main line. Used with a link to the library: the law of the mirror for the parabola, the product of the distances of the foci from a tangent, the tangents by folding. Told as history, and no argument leans on it: Bertrand's theorem, who found the rule with $(A + 3)(B + 3) = 4$ (the rule itself is calculated in the text), "Still open".
 
 ## Theorems
 

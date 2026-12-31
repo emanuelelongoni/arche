@@ -116,7 +116,7 @@ for (let i = 0; i < 100; i++) { // the circle through the centre of the pull
 for (let i = 0; i < 300; i++) {
   const A = [1.9, 0], B = [rnd(-2, 2), rnd(-2.6, 2.6)], m = X.dot(B, B) - X.dot(A, A), says = X.squareWords(-1, A, B);
   if (Math.abs(X.area(A, B)) < 1e-9) { assert(says.includes("line through the Sun")); continue; }
-  assert(says.includes(m > 0.06 ? "is pulled" : m < -0.06 ? "bends the other way" : "straight line"));
+  assert(says.includes(m > 0 ? "is pulled" : "bends the other way"));
   const z = X.place(-1, A, B, 0.7), v = X.speed(-1, A, B, 0.7);
   near(X.dot(v, v) - X.dot(z, z), m, 1e-6);
 }
@@ -127,6 +127,19 @@ for (let i = 0; i < 200; i++) { // the board and its conic, in both directions; 
   if (Math.abs(L) > 0.1) near(X.dot(B, B) - (2 * mu) / r0, X.dot(C, C) - (mu / L) ** 2, 1e-6);
 }
 near(4.5 ** 2 - 1.5 ** 2, 18);
+// a push with equal numbers has no Sun, and one with nearly equal numbers still has one
+assert(X.squareWords(-1, [1.9, 0], [0, 1.9]).includes("no strength"));
+assert(X.squareWords(-1, [1.9, 0], [-1.915, 0.031]).includes("a little greater") === false && X.squareWords(-1, [1.9, 0], [-1.915, 0.031]).includes("is pulled"));
+assert(X.squareWords(-1, [1.9, 0], [0, 1.901]).includes("a little greater"));
+for (let i = 0; i < 200; i++) { // the part of the path that is drawn stays in the picture
+  const k = i % 2 ? -1 : 0, A = [1.9, 0], B = [rnd(-2.6, 1.2), rnd(-2.6, 2.6)], [from, end] = X.visible(k, A, B, -1.6, 1.6, 3.2);
+  assert(from <= 0 && end >= 0 && end > from);
+  for (let j = 0; j <= 50; j++) assert(Math.max(...X.place(k, A, B, from + ((end - from) * j) / 50).map(Math.abs)) < 3.3);
+}
+for (let d = -178; d < 180; d += 4) { // a throw in any direction lies on its parabola
+  if (Math.abs(d) === 90) continue;
+  for (const [x, y] of X.thrown((d * Math.PI) / 180, 1.25, 2.3)) near(y, X.flat((d * Math.PI) / 180, x), 1e-6), assert(y > -1.2501);
+}
 
 // small inputs of the pieces: a thin curve is not called a segment, and a hand near the line is set on it
 const A0 = [1.9, 0], thin = [0, 0.035];

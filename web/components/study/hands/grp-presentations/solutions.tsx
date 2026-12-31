@@ -7,7 +7,7 @@ import "./presentations.css";
 
 const LISTS = [
   { name: "b² = e,  bab⁻¹ = a²", rules: [["bb", "", "b²", "e"], ["baB", "aa", "bab⁻¹", "a²"]], sizes: [1, 2, 6], why: "" },
-  { name: "a² = e,  b³ = e,  (ab)³ = e", rules: [["aa", "", "a²", "e"], ["bbb", "", "b³", "e"], ["ababab", "", "(ab)³", "e"]], sizes: [1, 3, 12], why: " If a = e, the image has 1 or 3 elements. If a ≠ e, then b ≠ e, so b is a cycle of three points. As b and ab are even, a is a double exchange. Conjugating it by b and b² gives all three double exchanges. With e they form a subgroup of four elements, and its products with e, b and b² are the whole image." },
+  { name: "a² = e,  b³ = e,  (ab)³ = e", rules: [["aa", "", "a²", "e"], ["bbb", "", "b³", "e"], ["ababab", "", "(ab)³", "e"]], sizes: [1, 3, 12], why: " If a = e, the image has 1 or 3 elements. If a ≠ e, then b ≠ e, so b is a cycle of three points. As b and ab are even, a is a double exchange. The point that b leaves in its place has a partner in a. Conjugating a by b and by b² moves this partner round the cycle of b. So a and the two results are all three double exchanges. With e they form a subgroup of four elements, and its products with e, b and b² are the whole image." },
 ];
 const X = (i: number) => 40 + 60 * i;
 

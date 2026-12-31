@@ -1,0 +1,215 @@
+import Mathlib
+
+namespace Trial
+
+open QuaternionGroup Subgroup
+
+/-- `Q_{2^n}` as Mathlib's generalised quaternion group of order `4 · 2^{n-2} = 2^n`. -/
+abbrev Q2pow (n : ℕ) : Type := QuaternionGroup (2 ^ (n - 2))
+
+lemma two_mul_param (n : ℕ) (hn : 3 ≤ n) : 2 * 2 ^ (n - 2) = 2 ^ (n - 1) := by
+  have : 1 ≤ n := by omega
+  rw [← pow_succ']
+  congr 1
+  omega
+
+lemma four_mul_param (n : ℕ) (hn : 3 ≤ n) : 4 * 2 ^ (n - 2) = 2 ^ n := by
+  have : 2 ≤ n := by omega
+  rw [show 4 = 2 ^ 2 by norm_num, ← pow_add, Nat.add_sub_of_le this]
+
+lemma natCard_Q2pow (n : ℕ) (hn : 3 ≤ n) : Nat.card (Q2pow n) = 2 ^ n := by
+  have : NeZero (2 ^ (n - 2)) := inferInstance
+  rw [Nat.card_eq_fintype_card, QuaternionGroup.card, four_mul_param n hn]
+
+lemma isPGroup_Q2pow (n : ℕ) (hn : 3 ≤ n) : IsPGroup 2 (Q2pow n) :=
+  IsPGroup.of_card_dvd_pow (n := n) (by rw [natCard_Q2pow n hn])
+
+lemma not_isMulCommutative_Q2pow (n : ℕ) (hn : 3 ≤ n) :
+    ¬ IsMulCommutative (Q2pow n) := by
+  intro h
+  have hc := h.is_comm.comm (a 1 : Q2pow n) (xa 0)
+  simp only [a_mul_xa, xa_mul_a, zero_sub, zero_add] at hc
+  have h2 : (2 : ZMod (2 * 2 ^ (n - 2))) = 0 := by
+    have : (-1 : ZMod (2 * 2 ^ (n - 2))) = 1 := xa.inj hc
+    have h' := congrArg (fun t => t + 1) this
+    simpa [neg_add_cancel, one_add_one_eq_two] using h'.symm
+  have hdvd : 2 * 2 ^ (n - 2) ∣ 2 := (ZMod.natCast_eq_zero_iff _ _).mp h2
+  have hle : 2 * 2 ^ (n - 2) ≤ 2 := Nat.le_of_dvd (by norm_num) hdvd
+  have hge : 4 ≤ 2 * 2 ^ (n - 2) := by
+    have hpow : 2 ≤ 2 ^ (n - 2) :=
+      Nat.pow_le_pow_right (by norm_num : (1 : ℕ) ≤ 2) (by omega : 1 ≤ n - 2)
+    calc
+      4 = 2 * 2 := by norm_num
+      _ ≤ 2 * 2 ^ (n - 2) := Nat.mul_le_mul_left 2 hpow
+  omega
+
+lemma cyclic_index_two (n : ℕ) (hn : 3 ≤ n) :
+    IsCyclic (zpowers (a 1 : Q2pow n)) ∧ (zpowers (a 1 : Q2pow n)).index = 2 := by
+  refine ⟨inferInstance, ?_⟩
+  have hA : Nat.card (zpowers (a 1 : Q2pow n)) = 2 ^ (n - 1) := by
+    rw [Nat.card_zpowers, orderOf_a_one, two_mul_param n hn]
+  have hmul := (zpowers (a 1 : Q2pow n)).card_mul_index
+  rw [hA, natCard_Q2pow n hn] at hmul
+  have hpos : 0 < 2 ^ (n - 1) := Nat.two_pow_pos _
+  have hpow : 2 ^ n = 2 ^ (n - 1) * 2 := by
+    have : 1 ≤ n := by omega
+    rw [mul_comm, ← pow_succ', Nat.sub_add_cancel this]
+  exact Nat.mul_left_cancel hpos (hmul.trans hpow)
+
+lemma orderOf_a_param {m : ℕ} [NeZero m] :
+    orderOf (a m : QuaternionGroup m) = 2 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  apply orderOf_eq_prime
+  · rw [sq, a_mul_a]
+    have hm : (m : ZMod (2 * m)) + m = 0 := by
+      calc
+        (m : ZMod (2 * m)) + m
+            = ((m + m : ℕ) : ZMod (2 * m)) := by rw [Nat.cast_add]
+          _ = ((2 * m : ℕ) : ZMod (2 * m)) := by rw [two_mul]
+          _ = 0 := ZMod.natCast_self _
+    rw [hm, a_zero]
+  · intro h
+    have : (m : ZMod (2 * m)) = 0 := a.inj (h.trans a_zero.symm)
+    have hdvd : 2 * m ∣ m := (ZMod.natCast_eq_zero_iff _ _).mp this
+    have hle : 2 * m ≤ m := Nat.le_of_dvd (Nat.pos_of_neZero m) hdvd
+    have hlt : m < 2 * m := by
+      have : 0 < m := Nat.pos_of_neZero m
+      omega
+    omega
+
+lemma unique_involution {m : ℕ} [NeZero m] {g : QuaternionGroup m}
+    (hg : orderOf g = 2) : g = a m := by
+  cases g with
+  | xa i =>
+    have : orderOf (xa i : QuaternionGroup m) = 4 := orderOf_xa i
+    omega
+  | a i =>
+    have hord : 2 * m / (2 * m).gcd i.val = 2 := by
+      have h := orderOf_a (n := m) i
+      rw [hg] at h
+      exact h.symm
+    have hgcd_pos : 0 < (2 * m).gcd i.val :=
+      Nat.gcd_pos_of_pos_left _ (Nat.mul_pos (by norm_num) (Nat.pos_of_neZero m))
+    have hdiv : (2 * m).gcd i.val ∣ 2 * m := Nat.gcd_dvd_left _ _
+    have heq : 2 * m = 2 * (2 * m).gcd i.val :=
+      (Nat.div_eq_iff_eq_mul_left hgcd_pos hdiv).mp hord
+    have hgcd : (2 * m).gcd i.val = m :=
+      Nat.mul_left_cancel (by norm_num : 0 < 2) heq.symm
+    have hmid : m ∣ i.val := by
+      simpa [hgcd] using Nat.gcd_dvd_right (2 * m) i.val
+    obtain ⟨k, hk⟩ := hmid
+    have hklt : k < 2 := by
+      have hival : i.val < 2 * m := ZMod.val_lt i
+      have : m * k < m * 2 := by
+        calc
+          m * k = i.val := hk.symm
+          _ < 2 * m := hival
+          _ = m * 2 := Nat.mul_comm _ _
+      exact Nat.lt_of_mul_lt_mul_left this
+    have hk01 : k = 0 ∨ k = 1 := by omega
+    rcases hk01 with rfl | rfl
+    · have hi : i = 0 := (ZMod.val_eq_zero i).mp (by simp [hk])
+      have : orderOf (a i : QuaternionGroup m) = 1 := by
+        rw [hi, a_zero, orderOf_one]
+      omega
+    · have : i = (m : ZMod (2 * m)) := by
+        rw [← ZMod.natCast_zmod_val i, hk, mul_one]
+      rw [this]
+
+lemma z_mem_cyclic {m : ℕ} : (a m : QuaternionGroup m) ∈ zpowers (a 1) := by
+  convert npow_mem_zpowers (a 1 : QuaternionGroup m) m
+  exact (a_one_pow m).symm
+
+lemma unique_involution_mem_cyclic {m : ℕ} [NeZero m] {g : QuaternionGroup m}
+    (hg : orderOf g = 2) : g ∈ zpowers (a 1 : QuaternionGroup m) :=
+  unique_involution hg ▸ z_mem_cyclic
+
+/-- A complement to an index-`2` subgroup has order `2` and is generated by an
+involution outside that subgroup. -/
+lemma complement_of_index_two {G : Type*} [Group G] {A H : Subgroup G}
+    (hA : A.index = 2) (hc : IsComplement' A H) :
+    Nat.card H = 2 ∧ ∃ y : G, y ∉ A ∧ orderOf y = 2 ∧ H = zpowers y := by
+  have hH : Nat.card H = 2 :=
+    ((IsComplement'.symm hc).index_eq_card.symm.trans hA)
+  have : Finite H := Nat.finite_of_card_ne_zero (by rw [hH]; exact Nat.succ_ne_zero 1)
+  have : Nontrivial H := Finite.one_lt_card_iff_nontrivial.mp (by rw [hH]; decide)
+  obtain ⟨y, hy1⟩ : ∃ y : H, y ≠ 1 := exists_ne 1
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have hyordH : orderOf y = 2 := by
+    apply orderOf_eq_prime
+    · have := pow_card_eq_one' (x := y)
+      rwa [hH] at this
+    · exact hy1
+  have hyord : orderOf (y : G) = 2 := (Subgroup.orderOf_coe y).trans hyordH
+  have hyA : (y : G) ∉ A := by
+    intro hyA
+    have : (y : G) = 1 :=
+      (disjoint_def.mp hc.disjoint) hyA y.property
+    exact hy1 (Subtype.ext this)
+  refine ⟨hH, (y : G), hyA, hyord, ?_⟩
+  have hle : zpowers (y : G) ≤ H := zpowers_le.2 y.property
+  have hcard : Nat.card (zpowers (y : G)) = Nat.card H := by
+    rw [Nat.card_zpowers, hyord, hH]
+  exact (eq_of_le_of_card_ge hle (le_of_eq hcard.symm)).symm
+
+lemma no_complement {m : ℕ} [NeZero m] (H : Subgroup (QuaternionGroup m))
+    (hc : IsComplement' (zpowers (a 1 : QuaternionGroup m)) H) : False := by
+  have hA : (zpowers (a 1 : QuaternionGroup m)).index = 2 := by
+    have hcardA : Nat.card (zpowers (a 1 : QuaternionGroup m)) = 2 * m := by
+      rw [Nat.card_zpowers, orderOf_a_one]
+    have hG : Nat.card (QuaternionGroup m) = 4 * m := by
+      rw [Nat.card_eq_fintype_card, QuaternionGroup.card]
+    have hmul := (zpowers (a 1 : QuaternionGroup m)).card_mul_index
+    have hm : 0 < 2 * m := Nat.mul_pos (by norm_num) (Nat.pos_of_neZero m)
+    rw [hcardA, hG] at hmul
+    have : 2 * m * (zpowers (a 1 : QuaternionGroup m)).index = 2 * m * 2 := by
+      rw [hmul]; ring
+    exact Nat.mul_left_cancel hm this
+  obtain ⟨hH, y, hyA, hyord, _⟩ := complement_of_index_two hA hc
+  exact hyA (unique_involution_mem_cyclic hyord)
+
+/-- The false claim: a cyclic index-`p` subgroup of a non-abelian `p`-group always splits. -/
+def falseClaim : Prop :=
+  ∀ (p : ℕ) (G : Type) [Group G],
+    p.Prime → IsPGroup p G → ¬ IsMulCommutative G →
+      ∀ A : Subgroup G, IsCyclic A → A.index = p →
+        ∃ H : Subgroup G, Nat.card H = p ∧ IsComplement' A H
+
+theorem main :
+    (∀ n : ℕ, 3 ≤ n →
+      IsPGroup 2 (Q2pow n) ∧
+      ¬ IsMulCommutative (Q2pow n) ∧
+      IsCyclic (zpowers (a 1 : Q2pow n)) ∧
+      (zpowers (a 1 : Q2pow n)).index = 2 ∧
+      (∀ g : Q2pow n, orderOf g = 2 ↔ g = a (2 ^ (n - 2) : ℕ)) ∧
+      (a (2 ^ (n - 2) : ℕ) : Q2pow n) ∈ zpowers (a 1) ∧
+      (∀ {G : Type} [Group G] (A H : Subgroup G),
+        A.index = 2 → IsComplement' A H →
+          Nat.card H = 2 ∧ ∃ y : G, y ∉ A ∧ orderOf y = 2 ∧ H = zpowers y) ∧
+      ¬ ∃ H : Subgroup (Q2pow n),
+          Nat.card H = 2 ∧ IsComplement' (zpowers (a 1 : Q2pow n)) H) ∧
+    ¬ falseClaim := by
+  refine ⟨?witness, ?neg⟩
+  · intro n hn
+    have : NeZero (2 ^ (n - 2)) := inferInstance
+    refine ⟨isPGroup_Q2pow n hn, not_isMulCommutative_Q2pow n hn, ?_⟩
+    obtain ⟨hcyclic, hindex⟩ := cyclic_index_two n hn
+    refine ⟨hcyclic, hindex, ?_, z_mem_cyclic (m := 2 ^ (n - 2)), ?_, ?_⟩
+    · intro g
+      constructor
+      · exact unique_involution
+      · rintro rfl
+        exact orderOf_a_param (m := 2 ^ (n - 2))
+    · intro G _ A H hA hc
+      exact complement_of_index_two hA hc
+    · rintro ⟨H, _, hc⟩
+      exact no_complement H hc
+  · intro hclaim
+    have hn : 3 ≤ (3 : ℕ) := by omega
+    have hG := hclaim 2 (Q2pow 3) Nat.prime_two (isPGroup_Q2pow 3 hn)
+      (not_isMulCommutative_Q2pow 3 hn) (zpowers (a 1 : Q2pow 3))
+      (cyclic_index_two 3 hn).1 (cyclic_index_two 3 hn).2
+    obtain ⟨H, _, hc⟩ := hG
+    exact no_complement H hc
+
+end Trial

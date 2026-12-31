@@ -49,7 +49,7 @@
   lean: { status: open, scope: To be written. }
 - id: race
   place: 'Try race'
-  claim: 'Under $n$ midpoint steps the part $A$ becomes $(\frac\varphi2)^n$ times the linear image of the regular pentagon turned by $36n$ degrees (first turned, then mapped). In each step $A_k$ goes to $-\frac\varphi2A_{k+3}$ and $B_k$ to $\frac1{2\varphi}B_{k+3}$. So for $A \ne 0$ the quotient $\|B\|/\|A\|$ is multiplied by $\varphi^{-2}$ in each step.'
+  claim: 'Under $n$ midpoint steps the part $A$ becomes $(\frac\varphi2)^n$ times the linear image of the regular pentagon turned by $36n$ degrees (first turned, then mapped). In each step $A_k$ goes to $-\frac\varphi2A_{k+3}$ and $B_k$ to $\frac1{2\varphi}B_{k+3}$. So for $A \ne 0$ and $\|P\|^2 = \sum_k|P_k|^2$ the quotient $\|B\|/\|A\|$ is multiplied by $\varphi^{-2}$ in each step.'
   lean: { status: open, scope: To be written. }
 - id: four-friends
   place: 'Try four'
@@ -57,7 +57,7 @@
   lean: { status: open, scope: To be written. }
 - id: muller-limits
   place: 'Try curve'
-  claim: 'Let $w_n = \alpha 100^n + \beta 6^n + \gamma 5^n$ be never $0$. If $\alpha \ne 0$, then $\frac{w_{n+1}}{w_n} \to 100$. If $\alpha = 0 \ne \beta$, the limit is $6$. With $w_0 = 1$ one has $\alpha = 0$ if and only if $v = 11 - \frac{30}u$ for $u = w_1$, $v = \frac{w_2}{w_1}$, $u \ne 0$.'
+  claim: 'Let $w_n = \alpha 100^n + \beta 6^n + \gamma 5^n$ be never $0$. If $\alpha \ne 0$, then $\frac{w_{n+1}}{w_n} \to 100$. If $\alpha = 0 \ne \beta$, the limit is $6$. If $\alpha = \beta = 0$, all quotients are $5$. With $w_0 = 1$ one has $\alpha = 0$ if and only if $v = 11 - \frac{30}u$ for $u = w_1$, $v = \frac{w_2}{w_1}$, $u \ne 0$.'
   lean: { status: open, scope: To be written. }
 - id: muller-start
   place: 'Try quotients'
@@ -69,7 +69,7 @@
   lean: { status: open, scope: To be written. }
 - id: cure
   place: 'Try cure'
-  claim: 'The map $x \mapsto 11 - \frac{30}x$ has the fixed points $5$ and $6$ with the derivatives $\frac65$ and $\frac56$. If $|e_{n+1}| \le s|e_n| + \epsilon$ with $0 \le s < 1$ for all $n$, then $\limsup|e_n| \le \frac\epsilon{1-s}$.'
+  claim: 'The map $x \mapsto 11 - \frac{30}x$ has the fixed points $5$ and $6$ with the derivatives $\frac65$ and $\frac56$. If $|e_{n+1}| \le s|e_n| + \epsilon$ with $0 \le s < 1$ for all $n$, then $\limsup|e_n| \le \frac\epsilon{1-s}$. For $6 \le x \le 18.5$ the value lies in $[6, 10)$ and its distance from $6$ is $\frac5x|x - 6| \le \frac56|x - 6|$.'
   lean: { status: open, scope: To be written. }
 - id: product-falls
   place: 'Try product'
@@ -113,7 +113,7 @@
   lean: { status: open, scope: To be written. }
 - id: two-means
   place: 'Try means'
-  claim: 'For $x \ge y > 0$ the difference $d$ of the pair becomes at most $\min(\frac d2, \frac{d^2}{8y})$ under $(x, y) \mapsto (\frac{x+y}2, \sqrt{xy})$.'
+  claim: 'For $x \ge y > 0$ the difference $d$ of the pair becomes at most $\min(\frac d2, \frac{d^2}{8y})$ under $(x, y) \mapsto (\frac{x+y}2, \sqrt{xy})$. For $x > y$ and the common limit $m$ of the two numbers the quotient $d_{n+1}/d_n^2$ tends to $\frac1{8m}$.'
   lean: { status: open, scope: To be written. }
 - id: walk-eigenvalues
   place: 'Chapter "Five friends in a field", before the law'

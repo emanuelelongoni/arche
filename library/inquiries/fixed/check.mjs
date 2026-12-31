@@ -61,7 +61,7 @@ for (let i = 0; i < 100; i++) {
   P.forEach((p, k) => [0, 1].forEach((c) => {
     close(A[k][c] + B[k][c] + m[c], p[c]);
     close(A[(k + 4) % 5][c] + A[(k + 1) % 5][c], A[k][c] / PHI, 1e-9), close(B[(k + 4) % 5][c] + B[(k + 1) % 5][c], -B[k][c] * PHI, 1e-9);
-    // the same corners of the regular forms, moved by one linear map, walk alike: after five signals each is -(factor)^5 times itself or itself
+    // after five signals A is −(φ/2)^5 times itself and B is (1/(2φ))^5 times itself, so after ten both factors are positive
   }));
   close(X.middle(Q)[0], m[0]);
   let U = P;

@@ -24,7 +24,7 @@ export interface Treatise {
   title: string;
   question: string;
   subject: string;
-  /** The treatise of the plan, and its tree. */
+  /** What the plan calls it, which may differ from the name of its file. */
   plan: string;
   tree: string;
   opening: string;
@@ -164,7 +164,7 @@ function read(dir: string, name: string): Treatise {
     title: meta.title,
     question: meta.question,
     subject: meta.subject,
-    plan: meta.treatise ?? "",
+    plan: meta.treatise ?? meta.arc ?? meta.turn ?? "",
     tree: tree?.id ?? "",
     opening: first,
     sections,

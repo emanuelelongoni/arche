@@ -135,7 +135,7 @@ renewed = written - in_chapters(online)
 before = {u: mark for u, mark in before.items() if u not in renewed}  # the old form was another text
 pulls = {}
 for p in astra_work.pulls_open():
-    if not p["head"]["ref"].startswith("codex/"):
+    if not p["head"]["ref"].startswith("codex/") and not p["base"]["ref"].startswith("claude/review-"):  # as in prepare.mjs
         pulls[p["number"]] = p
 drafts = {n for n, p in pulls.items() if p["draft"]}
 held, coded = {}, set()  # which open pull request adds a file; those that change the site itself too

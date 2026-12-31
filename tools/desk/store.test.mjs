@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { read } from "./again.mjs";
 import { barred, blamed, fromGit, joined, mergeOptions, onceEach, oneHead } from "./prepare.mjs";
+import { once, whole } from "./imports.mjs";
 import { both, closed, lines } from "./rules.mjs";
 import { Refused, Store, again, checks, decide, handing, letGo, offered, passes, release, sane, standing, waits } from "./store.mjs";
 
@@ -305,4 +306,25 @@ test("a shared rename beside a new import keeps that import in the preview and h
     const tree = git(...mergeOptions(join(cwd, "attributes"), preview), "merge-tree", "--write-tree", "-X", "theirs", "working", "base");
     assert.equal(git("show", tree + ":" + file), moved.trim());
   }
+});
+
+test("an import that one side needs is put back when the other side's imports replace it", () => {
+  const ours = 'import { a } from "./a";\nimport { onSite, type Key } from "./keys";\n\nexport const f = (k: Key) => onSite(k) && a;\n';
+  const theirs = 'import { a } from "./a";\nimport { b } from "./b";\n\nexport const f = a;\nexport const g = b;\n';
+  const joinedText = 'import { a } from "./a";\nimport { b } from "./b";\n\nexport const f = (k: Key) => onSite(k) && a;\nexport const g = b;\n';
+  assert.equal(whole(joinedText, [theirs, ours]), 'import { onSite } from "./keys";\nimport { type Key } from "./keys";\n' + joinedText);
+  // Here the newer side dropped the import and made the thing itself.
+  const own = 'import { b } from "./b";\n\nconst onSite = () => b;\nexport const f = onSite;\n';
+  assert.equal(whole(own, [own, ours]), own);
+});
+
+test("a function that two branches add at different places stands there once, as the newer side has it", () => {
+  const f = "/** One. */\nfunction one(x: number) {\n  return { x };\n}\n", rest = "const two = 2;\n\nexport function three() {\n  return one(two);\n}\n";
+  assert.equal(once(`${f}\n${rest}\n${f}`, `${f}\n${rest}`), `${f}\n${rest}\n`);
+  const newer = f.replace("{ x }", "{ x, two }");
+  assert.equal(once(`${f}\n${rest}\n${newer}`, `${rest}\n${newer}`), `${rest}\n${newer}`);
+  assert.equal(once(rest, rest), rest);
+  // Overloads of a type and a function of the same name inside others are left alone.
+  const inner = "function a() {\n  const b = 1;\n  return b;\n}\n\nfunction c() {\n  const b = 2;\n  return b;\n}\n";
+  assert.equal(once(inner, inner), inner);
 });

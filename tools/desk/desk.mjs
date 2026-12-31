@@ -134,7 +134,8 @@ async function refresh() {
       }
       // Counting works beside the building, and says nothing of its own. A site that did not get finished must not look so.
       rmSync(join(web(copy), ".next", "BUILD_ID"), { force: true });
-      const [counting, building] = await Promise.allSettled([count(TOOLS, site, `${LIST}.new`, () => {}), build(site, say)]);
+      const vain = new AbortController(); // a site that does not build is put together anew, so nobody waits for its numbers
+      const [counting, building] = await Promise.allSettled([count(TOOLS, site, `${LIST}.new`, () => {}, vain.signal), build(site, say).catch((e) => { vain.abort(); throw e; })]);
       const failed = [building, counting].find((r) => r.status === "rejected")?.reason;
       if (!failed) {
         say("Opening the new site");

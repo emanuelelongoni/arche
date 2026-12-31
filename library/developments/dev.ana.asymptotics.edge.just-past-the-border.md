@@ -108,7 +108,7 @@ This is what we wanted. But may one do this? Usually the expansion of $f$ is goo
 
 One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$, with exponents $\alpha_0 < \alpha_1 < \cdots$, if for every $N$ the difference between $F(\lambda)$ and the first $N$ terms is in size at most a constant times $\lambda^{-\alpha_N}$, for all large $\lambda$. So the error is never larger in size than the first power left out, up to a constant factor. This is called an [asymptotic expansion][^expansion]. Nobody says that the series converges.
 
-[^expansion]: :::embed ana.asymptotics.expansion
+[^expansion]: The word has a page of its own: [asymptotic expansions](/atom/ana.asymptotics.expansion).
 
 :::atom ana.asymptotics.watson | Watson's lemma
 Let $f : (0, \infty) \to \mathbb C$ be measurable, integrable on $(0, 1)$, and at most $Ke^{\beta t}$ in size for $t \ge 1$. Let $-1 < \alpha_0 < \alpha_1 < \cdots$, and suppose that for every $N$

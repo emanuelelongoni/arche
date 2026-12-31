@@ -154,7 +154,7 @@ test("the first day tells its story, and what can be tried in it works", async (
 test("the story opens on a press, at its own address too, and closes again", async ({ page }) => {
   await at(page, "2026-12-26T10:00:00");
   await page.goto("/");
-  await expect(page.locator(".day-ways")).toBeVisible();
+  await expect(page.locator(".face")).toBeVisible();
   await expect(page.locator(".story")).toHaveCount(0);
   await page.getByRole("link", { name: "Read the story" }).click();
   await expect(page.locator(".story h2")).toBeInViewport();

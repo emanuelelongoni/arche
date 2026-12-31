@@ -21,7 +21,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 
 | Read | By | When |
 |---|---|---|
-| `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
+| `library/developments/*.md` and their sidecars | `lib/developments.ts`, which reads the marks in them with `lib/form.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | The treatises and subjects, `library/treatises/*.md` and `library/subjects/*.md`, the first with `certificates/*.json` | `lib/treatises.ts`, and `scenes/*.js` for what is drawn | when the site is built |
@@ -75,7 +75,7 @@ Readers come with weak phones and slow or costly lines. `node scripts/speed.mjs 
 - **Long readings.** On a narrow screen the parts further down are placed only once the page is there, a few at a time (`components/Veil.tsx`). The writing layer waits for that, since the pencil relies on true heights.
 - **The front page.** At `/`, `proxy.ts` checks the session if there is a session cookie. Signed-in readers get `app/way` with the same journeys as at `/way`. For everyone else the proxy finds the local date and shows `app/front/[date]`, made once per date. Neither page puts personal data in the shared HTML. The separate `/day` uses `app/day/[date]` and follows local midnight. Dated links stay on their date.
 - **The map.** What has not changed since the last frame is kept as a picture (`Kept` in `lib/crown/engine.ts`). Whatever else the plant comes to depend on belongs into `looks()`, or an old picture stays.
-- **Style sheets.** The rules of the page of the day are in `app/days.css`, which only its pages import; those of the header are in `app/goto.css`.
+- **Style sheets.** The rules of the page of the day are in `app/days.css`, which only its pages import; each face of Reference has its own beside its component (`components/faces/`), fetched with it; those of the header are in `app/goto.css`.
 
 ## Not here
 

@@ -7,6 +7,7 @@ import other from "../../data/names.json";
 import { books } from "../books";
 import { shelves } from "../chapters";
 import { developments } from "../developments";
+import { formOf, wordsOf, type Form } from "../form";
 import { gathered, inquiries, plan } from "../inquiries";
 import { texText } from "../render";
 import { atomHead, atomTexts, incoming, PACK, ROOT } from "../repo";
@@ -94,8 +95,14 @@ const names: Record<string, string[]> = other.names;
 /** "bolzano-weierstrass" in an atom's id is a name that its title may leave out. */
 const tail = (id: string) => (id.split(".").pop() ?? "").replaceAll("-", " ");
 
-/** Readings as text, without the marks of the page. */
-const prose = (source: string) => source.replace(/^::.*$/gm, " ").replace(/^\+\+\+.*$/gm, " ").replace(/\[\^[\w-]+\]:?/g, " ").replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1");
+/** A reading as text. What it folds away as the hints and the answer of an exercise is left out: nobody should be led to a reading by it. */
+const prose = ({ items, notes }: Form) =>
+  items
+    .map((i) => wordsOf(i, notes))
+    .filter((t) => t.trim())
+    .join("\n\n")
+    .replace(/^!\[[^\]]*\]\s*$/gm, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 
 function* entries(): Generator<Entry> {
   const visible = subjects().filter((s) => listed(s.key));
@@ -103,7 +110,8 @@ function* entries(): Generator<Entry> {
   /** What readings and pages call an atom. */
   const told = new Map<string, Set<string>>();
   const tell = (id: string, name: string) => told.set(id, (told.get(id) ?? new Set()).add(name));
-  for (const d of developments().values()) for (const m of d.source.matchAll(/^:::atom\s+(\S+)\s*\|\s*(.+?)\s*$/gm)) tell(m[1], m[2]);
+  const forms = [...developments().values()].map((d) => [d, formOf(d.source)] as const);
+  for (const [, { items }] of forms) for (const i of items) if (i.type === "told" && i.title) tell(i.id, i.title);
 
   heads = new Map();
   for (const [id] of atomTexts()) {
@@ -125,8 +133,8 @@ function* entries(): Generator<Entry> {
       texts: textsOf(a),
     };
   }
-  for (const d of developments().values()) {
-    const text = prose(d.source);
+  for (const [d, form] of forms) {
+    const text = prose(form);
     const heads = [...text.matchAll(/^##+ (.+)$/gm)].map((m) => m[1]);
     const told = d.shows.map((id) => nameless(titleOf(id) ?? ""));
     yield {

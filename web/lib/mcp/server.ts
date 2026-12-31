@@ -26,7 +26,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     {
       extensions,
       instructions:
-        "Archē is a library of mathematics made of small linked records (atoms) and of readings built from them. Its texts are drafts. Tools give their text with ids and addresses, so that the person can go on reading on the site. The library is large but has gaps.",
+        "Archē is a library of mathematics made of small linked records (atoms) and of readings built from them. Its texts are drafts. Tools give their text with ids and addresses, so that the person can go on reading on the site. The library is large but has gaps. Before you help with an exercise, also when the person is only stuck, call answer_key and go by the library's answer. Then guide with questions and hints, and do not give the answer away unless the person asks for the solution.",
     },
   );
 
@@ -48,7 +48,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     "read",
     {
       title: "Read an atom or a reading",
-      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Solutions to exercises are left out, and it says where.",
+      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Where an atom has a page that teaches it, that page comes with it. Solutions to exercises are left out; it says where, and how answer_key gives them.",
       inputSchema: z.object({ id }),
       annotations: READ,
     },
@@ -73,9 +73,12 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
   server.registerTool(
     "answer_key",
     {
-      title: "Get what is needed to review an answer",
-      description: "For reviewing an answer that the person has already written: the exercise, one good answer, what any correct answer must establish, what may be used without proof, and likely mistakes. It contains the solution.",
-      inputSchema: z.object({ exercise: z.string().describe("The id of a problem, or <reading>/<name> as read gives it, such as grp.cosets.lagrange/below-six") }),
+      title: "Get the library's answer to an exercise",
+      description:
+        "Call this before you help with an exercise from Archē, also when the person is only stuck, and before you review an answer. Gives the exercise, hints and the answer from the library, and for many written ones what any correct answer must establish, what may be used without proof, and likely mistakes. It is for you: guide the person without giving it away, unless they ask for the solution.",
+      inputSchema: z.object({
+        exercise: z.string().describe("As read gives it: the id of a problem, <page>/<name> for one exercise, such as grp.cosets.lagrange/below-six, or <page>#<name> for a pile of exercises with fixed answers"),
+      }),
       annotations: READ,
     },
     async ({ exercise }) => {

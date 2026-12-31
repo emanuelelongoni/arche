@@ -18,7 +18,7 @@ In the circle of radius $7$ the chain is home after three steps, wherever it beg
 ::live geo-conics/own-chain
 
 :::write guess line | Write your guess
-Look at the length of the steps. In general they are not equally long. (Begin in the circle of radius $5$ at a corner of a rectangle of $8$ by $6$.) And yet the number of steps does not depend on the beginning. What could be "equal" about the steps? In which picture would the theorem be clear?
+Look at the length of the steps. In general they are not equally long. (On paper begin in the circle of radius $5$ at $(4, 3)$, a corner of the rectangle of $8$ by $6$. In the picture above the beginning moves by whole degrees. There $37^\circ$ comes close to this corner.) And yet the number of steps does not depend on the beginning. What could be "equal" about the steps? In which picture would the theorem be clear?
 :::
 
 ## The case where it is clear
@@ -39,9 +39,9 @@ Take a chord from $P$ to $P'$ that touches $D$ in $M$. Now let it [turn a little
   At each instant the chord turns about its present point of contact $M$. The end that is farther from $M$ moves faster.
 
 :::pause
-What is the quotient of the speeds of $P'$ and $P$ at this instant? For a very small turn the chord turns about $M$, up to an error that is small even against the turn. A chord makes equal angles with the circle at both ends.
+What is the quotient of the speeds of $P'$ and $P$ at this instant? Measure both per radian by which the chord turns. For a very small turn the chord turns about $M$, up to an error that is small even against the turn. A chord makes equal angles with the circle at both ends.
 +++
-A point at the distance $\varrho$ from $M$ moves by $\varrho \cdot \varepsilon$ across the chord, if the chord turns by the small angle $\varepsilon$, up to such an error. To stay on the circle the end has to move along the circle, and this makes the way longer by a factor that depends only on the angle between the chord and the circle. This angle is the same at both ends. So the two speeds have the quotient $|P'M| : |PM|$.
+A point at the distance $\varrho$ from $M$ moves by $\varrho \cdot \varepsilon$ across the chord, if the chord turns by the small angle $\varepsilon$, up to such an error. To stay on the circle the end has to move along the circle, and this divides the way by $\sin\delta$, if $\delta$ is the angle between the chord and the circle. (For a diameter $\delta = 90^\circ$, and nothing changes.) This angle is the same at both ends. So the two speeds have the quotient $|P'M| : |PM|$.
 :::
 
 Let a *density* be a positive continuous function $g$ on the circle by which the length of each small arc is multiplied. It does what we want if
@@ -125,7 +125,7 @@ A ball on an elliptic table [touches a smaller ellipse with the same foci with e
 Let $S$ and $D$ be ellipses with the same foci and different half axes, $D$ inside $S$, and suppose that all chains close after $n \ge 3$ steps. Then all closed chains have the same length.
 :::
 
-Is every such chain the path of a ball? Yes. Let a line of the chain come to a corner $P$. After a reflection it has the same product of distances from the foci, so its mirror image touches $D$, too. So the mirror at the tangent of $S$ in $P$ carries the two tangents of $D$ through $P$ to these two tangents. It cannot keep one of them in place. For it keeps only the tangent of $S$ and the normal. The tangent of $S$ does not meet $D$. And if the normal were one of the two, the other one would have to stay in place, too, so it would be the tangent of $S$. So the mirror exchanges the two tangents, and this is the law of the ball. Moreover the corners move differentiably if the beginning does, because the angle $\alpha$ from above has a positive derivative.
+Is every such chain the path of a ball? Yes. Let a line of the chain come to a corner $P$. A reflection keeps the product $k$ of the *signed* distances from the foci. Here $k$ is the square of the short half axis of $D$, and all lines with this $k$ touch $D$. So the mirror image of the line touches $D$, too. So the mirror at the tangent of $S$ in $P$ carries the two tangents of $D$ through $P$ to these two tangents. It cannot keep one of them in place. For it keeps only the tangent of $S$ and the normal. The tangent of $S$ does not meet $D$. And if the normal were one of the two, the other one would have to stay in place, too, so it would be the tangent of $S$. So the mirror exchanges the two tangents, and this is the law of the ball. Moreover the corners move differentiably if the beginning does, because the angle $\alpha$ from above has a positive derivative.
 
 :::pause
 Let the corners $P_0, \dots, P_{n-1}$ of the closed path move together, and let $u_i$ be the unit vector from $P_i$ to $P_{i+1}$. The length of the piece from $P_i$ to $P_{i+1}$ has the derivative $\langle P_{i+1}' - P_i', u_i\rangle$. Add all pieces and collect what belongs to $P_i'$.
@@ -201,7 +201,7 @@ Divide the circle into $N$ arcs of equal new length, and look at $N + 1$ points 
 +++
 Let $\tau = \frac GL$. In this measure the whole circle has the length $1$, and a step goes on by $\rho = \frac\gamma L$. If $\rho$ were rational, $\rho = \frac jn$, all chains would be home after $n$ steps. So $\rho$ is irrational.
 
-Let $N$ be a whole number. Divide the circle into $N$ arcs of the length $\frac1N$ in the new measure. Of the first $N + 1$ points of the chain two lie in the same arc, say those after $i$ and after $j$ steps, $i < j$. Then $m = j - i$ steps go on by a number $\sigma$ with $|\sigma| \le \frac1N$, up to whole turns. And $\sigma \ne 0$, since $\rho$ is irrational. So the points after $m, 2m, 3m, \dots$ steps go around the circle in one direction by steps of the length $|\sigma| \le \frac1N$. So each point of the circle has one of them at most $\frac1N$ away, in the new measure.
+Let $N \ge 1$ be a whole number. Divide the circle into $N$ arcs of the length $\frac1N$ in the new measure, each with its first end and without its last. Of the first $N + 1$ points of the chain two lie in the same arc, say those after $i$ and after $j$ steps, $i < j$. Then $m = j - i$ steps go on by a number $\sigma$ with $|\sigma| \le \frac1N$, up to whole turns. And $\sigma \ne 0$, since $\rho$ is irrational. So the points after $m, 2m, 3m, \dots$ steps go around the circle in one direction by steps of the length $|\sigma| \le \frac1N$. So each point of the circle has one of them at most $\frac1N$ away, in the new measure.
 
 As $N$ was arbitrary, the chain comes as near to each point as one likes, in the new measure. The function $\tau$ has a continuous inverse. So this is also true in the usual measure.
 :::

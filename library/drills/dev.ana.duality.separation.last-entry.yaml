@@ -57,7 +57,7 @@ piles:
   title: Blow it up
   show: 2
   place: after the wall through a point
-  note: '*By which factor must the set be blown up to reach the point?*'
+  note: '*Which factors $t > 0$ give a copy that contains the point? The gauge is the infimum of them.*'
   items:
   - id: dev.ana.duality.separation.last-entry/triangle-gauge
     marks:
@@ -77,8 +77,7 @@ piles:
     answer:
     - 1
     - 2
-    explanation: 'The sides lie on $x = -1$, $y = -1$ and $x + y = 2$, so $p(x, y) = \max(-x, -y, \frac{x + y}2)$. At $(1, 1)$ this is $1$: the point lies
-      on the edge. At $(-2, 0)$ it is $2$. The gauge is a maximum of linear functions, one for each side.'
+    explanation: 'The sides lie on $x = -1$, $y = -1$ and $x + y = 2$, so $p(x, y) = \max(-x, -y, \frac{x + y}2)$. At $(1, 1)$ this is $1$: the point lies on the edge, and it is in $tC$ exactly for $t > 1$. At $(-2, 0)$ it is $2$. The gauge is a maximum of linear functions, one for each side.'
     lean:
       status: open
       scope: To be written.
@@ -135,7 +134,7 @@ piles:
     - ''
     - The open ball has room.
     answer: 1
-    explanation: 'Let $F(x) = \sum2^{-n}x_n$. On $A$ it comes as near to $1$ as one likes, at the lists of $N$ ones followed by zeros. It is never $1$ there, since all $x_n$ would have to be $1$, and this is no null sequence. So $F$ is continuous and has no largest value on $A$, and $A$ is not compact. $B$ is not bounded, so it is not compact either, and (c) does not apply. But the open ball is open and disjoint from
+    explanation: 'Let $F(x) = \sum2^{-n}x_n$. On $A$ it comes as near to $1$ as one likes, at the lists of $N$ ones followed by zeros. It is never $1$ there, since all $x_n$ would have to be $1$, and this is no null sequence. And $F$ is continuous, since $|F(x)| \le \sum2^{-n}\max|x_n| = \max|x_n|$. So $F$ is a continuous function without a largest value on $A$, and $A$ is not compact. $B$ is not bounded, since it contains $(2 + t, -2t, 0, 0, \dots)$ for every $t$. So it is not compact either, and (c) does not apply. But the open ball is open and disjoint from
       $B$, and (b) gives $f(a) < c \le f(b)$ for it, and in the limit $f(a) \le c$ for the closed one. A gap cannot be had: $B$ contains $\frac1{1 - 2^{-N}}(1,
       \dots, 1, 0, \dots)$ with $N$ ones, and this comes as near to $A$ as one likes.'
     lean:

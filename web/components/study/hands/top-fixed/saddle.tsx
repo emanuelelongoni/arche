@@ -21,7 +21,7 @@ export default function Saddle() {
   return (
     <>
       <p>
-        Start at (1, <Scrub value={a} min={-100} max={0} px={6} label="The second coordinate, in hundredths" show={(v) => dec(v / 100)} on={(v) => (setA(v), setB(0))} />), and change it a little by <Scrub value={b} min={-99} max={99} px={5} label="A small change, in ten thousandths" show={(v) => dec(v / 10000, 4)} on={setB} />.
+        Start at (1, <Scrub value={a} min={-100} max={0} px={6} label="The second coordinate" show={(v) => dec(v / 100)} on={(v) => (setA(v), setB(0))} />), and change it a little by <Scrub value={b} min={-99} max={99} px={5} label="A small change" show={(v) => dec(v / 10000, 4)} on={setB} />.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 460" className="art art--square" role="img" aria-label={`The orbit of the start (1, ${dec(y, 4)})`}>

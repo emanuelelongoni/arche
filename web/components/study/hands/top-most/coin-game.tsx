@@ -22,7 +22,7 @@ export default function CoinGame() {
   };
   const last = turns[turns.length - 1];
   const line = way(turns);
-  const far = Math.log10(Math.max(all, 1e4));
+  const far = Math.log10(all);
   const X = (n: number) => 60 + (Math.log10(n) / far) * 860;
   const Y = (s: number) => 190 - 160 * s;
   const over = mine >= TURNS;

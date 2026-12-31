@@ -22,7 +22,7 @@ const pulled = (x: number) => {
   return point("", k / g, 1000 / g);
 };
 const said = ([p, q]: [number, number]) => (q > 1 ? `${p}/${q}` : `${p}`);
-/** For the two roots the first 800 umbrellas decide: a root x of 1/2 or 11/100 has |x - p/q| >= 1/(200q^2), the kth fraction has q <= k, and 2^(k+1) > 200k^2 from k = 15 on. */
+/** For the two roots the first 800 umbrellas decide (the footnote "whole-list" of the reading has the proof): a root x of 1/2 or 11/100 has |x - p/q| >= 1/(200q^2), the kth fraction has q <= k, and 2^(k+1) > 200k^2 from k = 15 on. */
 const GIVEN: Point[] = [
   point("one third", 1, 3),
   point("two sevenths", 2, 7),

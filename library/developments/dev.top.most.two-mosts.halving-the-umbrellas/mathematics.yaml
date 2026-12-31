@@ -23,8 +23,7 @@
     scope: To be written.
 - id: m9
   place: 'The tool "umbrellas"'
-  claim: 'Let x be the square root of 1/2 or of 11/100, and list the fractions of [0, 1] by their denominators: 0, 1, 1/2, 1/3, 2/3, ... For each fraction p/q in
-    lowest terms |x - p/q| >= 1/(200 q^2). So for k >= 15 and m >= 0 the interval of length 2^-(k+m) around the k-th fraction does not contain x.'
+  claim: 'Let x be the square root of 1/2 or of 11/100, and list the fractions of [0, 1] by their denominators: 0, 1, 1/2, 1/3, 2/3, ... For each fraction p/q in lowest terms |x - p/q| = |a q^2 - 100 p^2| / (100 q^2 (x + p/q)) >= 1/(200 q^2), where a = 100 x^2 is 50 or 11 and no square. The k-th fraction has q <= k, and 2^(k+1) > 200 k^2 for k >= 15. So for k >= 15 and m >= 0 the interval of length 2^-(k+m) around the k-th fraction does not contain x.'
   lean:
     status: open
     scope: To be written.
@@ -45,7 +44,7 @@
     scope: To be written.
 - id: m6
   place: '"How far are the two apart?": digits'
-  claim: For most x in [0, 1], for all e > 0 and N there are m, n >= N such that the share of ones among the first m binary digits of x is < e and that
+  claim: For most x in [0, 1], for all e > 0 and N >= 1 there are m, n >= N such that the share of ones among the first m binary digits of x is < e and that
     among the first n is > 1 - e. So most x in [0, 1] are not normal in base 2.
   lean:
     status: open

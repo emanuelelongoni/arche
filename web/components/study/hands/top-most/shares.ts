@@ -4,7 +4,7 @@ export interface Turn {
   heads: number;
   tails: number;
 }
-/** The fewest results of one kind that bring the share to 99 or to 1 in a hundred. */
+/** After a positive number of results, half of them heads: the results of one kind that bring the share to exactly 99 or 1 in a hundred. */
 export function answer(heads: number, all: number, up: boolean): Turn {
   const tails = all - heads;
   return up ? { who: "I", heads: Math.max(1, 99 * tails - heads), tails: 0 } : { who: "I", heads: 0, tails: Math.max(1, 99 * heads - tails) };

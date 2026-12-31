@@ -51,6 +51,12 @@ for (let i = 0; i < 100; i++) {
 same(X.returning("OA"), [36, 72, 72]);
 same(X.returning("AO"), [108, 36, 36]);
 assert.equal(X.wordOf([36, 72, 72], 6), "OAOAOA");
+// The letter is exact: an angle near 90 has one, and only the drawing stops there.
+assert.equal(X.letter([89.99999995, 50.00000005, 40]), "O");
+assert.equal(X.letter([89.99999995, 50.00000005, 40], 1e-7), "");
+assert.equal(X.letter([90, 50, 40]), "");
+assert.equal(X.wordOf([45, 67.5, 67.5], 6), "O");
+assert.equal(X.wordOf([45, 70, 65], 6), "O");
 const h = [180 / 7, 360 / 7, 720 / 7];
 same([...X.feet(h)].sort((a, b) => a - b), h);
 same(X.feet(h), [h[1], h[2], h[0]]);

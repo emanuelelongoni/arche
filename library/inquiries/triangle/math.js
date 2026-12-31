@@ -30,7 +30,8 @@ export const whole = (s, min = 1) => {
   }
   return t;
 };
-export const letter = (s, e = 1e-7) => (s.some((x) => Math.abs(x - 90) < e) ? "" : "OABC"[1 + s.findIndex((x) => x > 90)]);
+/** The letter of a shape, and "" for a right angle. With e, also for an angle that is too close to 90 to be drawn. */
+export const letter = (s, e = 0) => (s.some((x) => Math.abs(x - 90) <= e) ? "" : "OABC"[1 + s.findIndex((x) => x > 90)]);
 export const kind = (s) => { const l = letter(s); return l === "" ? "right" : l === "O" ? "acute" : `obtuse at $${l}$`; };
 export const tell = (s, d = 0) => `$${s.map((x) => `${say(x, d)}^\\circ`).join(",\\ ")}$`;
 

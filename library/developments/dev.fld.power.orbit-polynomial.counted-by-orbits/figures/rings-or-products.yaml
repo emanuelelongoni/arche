@@ -1,0 +1,79 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: 'Two proofs of the count of irreducible polynomials, drawn as two stems. The left one sorts the elements of a field with q^n elements into rings. The
+  right one counts the factors of all monic polynomials of degree n. Below both is the same ground: count one set in two ways.'
+caption: The left proof sees each monic irreducible polynomial whose degree divides $n$ as a ring of roots, and needs a field with $q^n$ elements. The right one uses only that
+  factorisation is unique. It shows that there is an irreducible polynomial of degree $n$, and dividing by it gives such a field.
+height:
+  wide: 560
+  narrow: 660
+ground:
+  wide: 416
+  narrow: 500
+rooms:
+  goal:
+    text: $\sum_{d\mid n}d\,N_d=q^n$
+    wide:
+    - 50
+    - 62
+    - 46
+    - 100
+    narrow:
+    - 50
+    - 60
+    - 84
+    - 100
+    tone: goal
+  left:
+    text: '**Rings of elements**<br>in a field with<br>$q^n$ elements'
+    wide:
+    - 24
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 23
+    - 270
+    - 43
+    - 166
+  right:
+    text: '**Factors of all**<br>monic polynomials<br>of degree $n$'
+    wide:
+    - 76
+    - 246
+    - 36
+    - 140
+    narrow:
+    - 77
+    - 270
+    - 43
+    - 166
+  ground:
+    text: Count the same things twice,<br>and add up over the irreducible ones
+    wide:
+    - 50
+    - 490
+    - 56
+    - 100
+    narrow:
+    - 50
+    - 582
+    - 88
+    - 116
+    tone: ground
+struts:
+- - left
+  - goal
+  - 14
+  - -20
+- - right
+  - goal
+  - 14
+  - 20
+- - ground
+  - left
+  - 14
+  - -20
+- - ground
+  - right
+  - 14
+  - 20

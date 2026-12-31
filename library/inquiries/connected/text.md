@@ -129,7 +129,11 @@ A triangle with the sides $a, b, x$ exists exactly if $|a - b| \le x \le a + b$,
 Lay the diagonal on a line. If neither triangle is flat, $B$ can lie on either side of it, and so can $D$. These are $2 \cdot 2 = 4$ shapes for each $x$. At the ends of the interval one of the triangles is flat, and its corner lies on the line through $A$ and $C$. It is only one, because we have left aside the frames that lie flat as a whole. So at each end there are only two shapes.
 :::
 
-So the space of all shapes is built from four copies of an interval, one for each choice of the two sides. Inside the interval nobody can change from one copy to another. The side of $B$ is something that no small step changes, as long as the triangle $ABC$ is not flat, and the same holds for $D$. *Only at the ends of the interval are there doors.* Each end belongs to one of the triangles: it is flat there, and its corner may choose a new side.
+So the space of all shapes is built from four copies of an interval, one for each choice of the two sides. Along each copy the frame moves without jumps, up to the ends. For the length $x$ is never $0$: this would need $a = b$ and $c = d$, and then the frame could lie completely flat. Put $A = (0, 0)$ and $C = (x, 0)$. Then
+$$B = \left(p, \pm\sqrt{a^2 - p^2}\right) \quad\text{with}\quad p = \frac{a^2 + x^2 - b^2}{2x},$$
+and $D$ is given by the same formula with $d$ and $c$ in place of $a$ and $b$. These points depend continuously on $x$. Where a triangle is flat, its root is $0$, and the two signs give the same point. If one then turns the frame about $A$ until $AB$ is back in its nailed place, this too depends continuously on $x$.
+
+Inside the interval nobody can change from one copy to another. The side of $B$ is something that no small step changes, as long as the triangle $ABC$ is not flat, and the same holds for $D$. *Only at the ends of the interval are there doors.* Each end belongs to one of the triangles: it is flat there, and its corner may choose a new side.
 
 :::try doors
 There are four copies, and at each end a door for $B$ or a door for $D$. Which copies hang together? When can the frame be brought into its mirror image?
@@ -241,7 +245,7 @@ Look at what this says for somebody who has measured the coefficients. If a poly
 :::try tangent
 A line cuts the curve $y = x^4 - 3x^2 + x$ in four points. Move the line in any way you like, never upright, until it does not meet the curve at all. Show that at some moment it was a tangent of the curve.
 +++ Ours
-The line $y = mx + b$ meets the curve where $x^4 - 3x^2 + (1 - m)x - b = 0$. While the line moves, $m$ and $b$ change continuously, and so do the coefficients. In the beginning there are four real roots, in the end there are none. So at some moment there is a multiple root. But we need a real one. So look at the *first* moment with a multiple root. (There is a first one. Near a moment without a multiple root there are only such moments, as the discs show.) Before it all roots are different, so all four are still real. At this moment each root is as near as one likes to roots of a moment before, by the same calculation with the product. So it is real as well. So some real $x$ is a multiple root, and there the line touches the curve.
+The line $y = mx + b$ meets the curve where $x^4 - 3x^2 + (1 - m)x - b = 0$. While the line moves, $m$ and $b$ change continuously, and so do the coefficients. In the beginning there are four real roots, in the end there are none. So at some moment there is a multiple root. But we need a real one. So look at the *first* moment with a multiple root. (There is a first one. Near a moment without a multiple root there are only such moments, as the discs show.) Before it all roots are different, so all four are still real. At this moment each root is as near as one likes to roots of a moment before, by the same calculation with the product. So it is real as well. So there is a real multiple root $r$. Then the difference between the curve and the line is $(x - r)^2h(x)$ with a polynomial $h$. Divide it by $x - r$. What is left, $(x - r)h(x)$, is the slope of the chord of the curve from $r$ to $x$ minus the slope of the line, and it tends to $0$ when $x$ tends to $r$. So the line is the tangent of the curve at $r$.
 :::
 
 In the last answer there was a small trap. For other polynomials of degree four two roots off the line may become equal too, and nobody sees it in the graph. So a multiple root alone does not give a tangent. We began with four real roots and took the first moment with a multiple root. This guarantees that the multiple root is real.
@@ -279,7 +283,7 @@ So everything depends on this: two ways in a square, each from a corner to the o
 In the square let one way lead from the left side to the right side, and another one from the lower side to the upper side. Then they have a point in common.
 :::
 
-There is a theorem that tells us that something exists in a square: [each continuous map of the square to itself leaves some point where it is](A:top.loops.brouwer). This is Brouwer's theorem. (It is usually told for a disc. A square is a disc, seen through a suitable lens.) To use it, one has to make a map out of two ways that miss each other.
+There is a theorem that tells us that something exists in a square: [each continuous map of the square to itself leaves some point where it is](A:top.loops.brouwer). This is Brouwer's theorem. (It is usually told for a disc. Stretch each radius of the disc evenly until it ends on the rim of the square around it. This is a continuous map $H$ from the disc to the square, and it can be undone continuously. If $F$ is a continuous map of the square to itself, then $H^{-1}FH$ is one of the disc, so it leaves some point $z$ where it is. Then $F$ leaves $H(z)$ where it is.) To use it, one has to make a map out of two ways that miss each other.
 
 :::try missing
 Let the square consist of all points with coordinates from $-1$ to $1$. Let $h(s)$ go from left to right and $v(t)$ from below to above, with $s$ and $t$ running from $-1$ to $1$. Suppose that $h(s) \ne v(t)$ for all $s$ and $t$. Let $N(s, t)$ be the larger of the two numbers $|h_1(s) - v_1(t)|$ and $|h_2(s) - v_2(t)|$. Show that the map
@@ -376,7 +380,7 @@ Let $X$ be in one piece, and let $f$ be a continuous real function on $X$. If $f
 This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For on the equator, a set in one piece, the difference between the temperature here and the one at the opposite point changes its sign when one goes to the other side.
 
 :::try drum
-Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature inside a plate is like this when it no longer changes, if the plate conducts heat equally well everywhere and gets or loses heat only at its rim. The height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
+Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature inside a plate is like this when it no longer changes, if the plate conducts heat equally well everywhere and in every direction, and gets or loses heat only at its rim. The height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
 +++ A hint
 The property is "$u(x) = M$", where $M$ is the greatest value. Check both conditions. For one you need the average, for the other only that $u$ is continuous.
 +++ Ours
@@ -412,7 +416,7 @@ Now back to the ways. If there is a way from $x$ to $y$ in $X$, then no painting
 :::try reach
 Suppose that each point of $X$ has a neighbourhood in $X$ in which ways lead from each point to every other. Let $x$ be a point of $X$. Show: if there is no way from $x$ to $y$, then there is a painting that gives them different colours.
 +++ A hint
-Which points will you paint red? You have hardly a choice.
+If $x$ is red, which points must be red too? Try to paint only those red.
 +++ Ours
 Paint red all points to which a way leads from $x$, and blue all others. Then $x$ is red and $y$ is blue.
 
@@ -505,12 +509,14 @@ So there is $\delta > 0$ such that each red point has at least the distance $\de
 A closed and bounded set in the plane, not empty, is in one piece exactly if one can come from each of its points to every other in hops as small as one likes, all of them inside the set.
 :::
 
-This explains what the word promises and what it does not. A set in one piece holds together *for everybody who sees only down to some smallest size*. A computer that draws the moth's path with pixels sees a way. That there is a single motion which does it without any hop is a stronger statement, and for the moth it is false.
+This explains what the word promises and what it does not. A set in one piece holds together *for everybody who sees only down to some smallest size*. Whatever this size is, the late rounds of the moth come closer to the circle than that, so at this size the moth's path and the circle hang together. (The drawing above stops after finitely many rounds, so through the lens a gap can still be seen.) That there is a single motion which does it without any hop is a stronger statement, and for the moth it is false.
 
 # The same table
 @ Does the difference that we can see tell everything?
 
-Now we can take up Ringel's question. Somebody has marked finitely many points on a sheet of paper, with numbers. For each three of them we write down whether one turns left or right when one goes from the first to the second and on to the third, or whether they lie on one line. That is the *table* of the picture. On a way that is allowed, the table must not change. So points that lie on one line stay on one line, and others never come onto one.
+Now we can take up Ringel's question. Somebody has marked finitely many points on a sheet of paper, with numbers. For each three of them we write down whether one turns left or right when one goes from the first to the second and on to the third, or whether they lie on one line. That is the *table* of the picture. In the first chapter it was forbidden that three points lie on one line. Now it is allowed, and the table records it. The example below answers this broader question. For pictures with no three points on one line it decides nothing.
+
+On a way that is allowed, the table must not change. So points that lie on one line stay on one line, and others never come onto one.
 
 Two pictures have the same table. Is there a way from one to the other? For three and four points in general position we have proved it. For few points it is true: a theorem says so for all tables with at most eight points, if the points do not all lie on one line.
 
@@ -533,9 +539,9 @@ The picture was found by Yasuyuki Tsukamoto. It is made in this way. The points 
 To calculate with it, describe a point by three weights $(a, b, c)$. Think of the triangle as a light plate. Put the weights $a$, $b$, $c$ on the corners $1$, $2$, $3$. The point is where the plate balances. So $(1,1,0)$ is the middle between the corners $1$ and $2$, and $(1,2,0)$ is nearer to the corner $2$. Doubling all three weights changes nothing, so only their ratio matters. If the first weight is $0$, the point lies on the line $23$. If two points have the same ratio of the second to the third weight, they lie on one line with the corner $1$. The corners are $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. The point $4$ can be given the weights $(1,1,1)$, if one measures the weights at each corner in a suitable unit. Then
 $$5 = (s, 0, 1), \qquad 7 = (0, t, 1), \qquad 9 = (1, u, 0) .$$
 
-Three points lie on one line exactly if the determinant of their weights is $0$. Its sign says on which side the third one lies, if the total weight of each point is positive and the corner $3$ lies on the left of the way from $1$ to $2$, as in the picture. For let $\lambda_1, \lambda_2, \lambda_3$ be the units at the corners, all positive, and let $T_1, T_2, T_3$ be the total weights of three points. The determinant of a product is the product of the determinants, and this gives for the signed area of the three points
-$$[123] \cdot \frac{\lambda_1\lambda_2\lambda_3}{T_1T_2T_3} \cdot \det W,$$
-where the rows of $W$ are the three rows of weights. (A negative weight pulls upwards. If the total of a point is negative, change the signs of all its three weights. If the total is $0$, there is no such point in the plane.) All other points can be calculated, and then so can every entry of the table.
+Three points lie on one line exactly if the determinant of their weights is $0$. Its sign says on which side the third one lies, if the total weight of each point is positive and the corner $3$ lies on the left of the way from $1$ to $2$, as in the picture. For let $\lambda_1, \lambda_2, \lambda_3$ be the units at the corners, all positive, and let $T_1, T_2, T_3$ be the total weights of three points, measured with these units. Let $W$ be the matrix whose rows are the three rows of weights. Multiply its columns by the units and divide its rows by the total weights. Then multiply it from the right by the matrix with the rows $(x_i, y_i, 1)$, where $(x_i, y_i)$ are the corners. The rows of the product are the coordinates of the three points, each with a $1$ at the end. The determinant of such a matrix is the bracket of the first chapter, that is, twice the signed area. As the determinant of a product is the product of the determinants, the bracket of the three points is
+$$[123] \cdot \frac{\lambda_1\lambda_2\lambda_3}{T_1T_2T_3} \cdot \det W.$$
+(A negative weight pulls upwards. If the total of a point is negative, change the signs of all its three weights. If the total is $0$, there is no such point in the plane.) All other points can be calculated, and then so can every entry of the table.
 
 :::try ruler
 Calculate the weights of the points $6$, $8$ and $10$.
@@ -563,13 +569,13 @@ Is $s$ defined for *every* picture with this table, and does it change continuou
 +++ Ours
 Take any picture on such a way. The point $4$ is inside the triangle $123$ as before, because the table says so. So one can choose the units of the weights such that $4 = (1,1,1)$, and the change of units is continuous. The points $5$, $7$ and $9$ are on their lines, so they give numbers $s$, $t$, $u$. For example
 $$s = \frac{[523]\,[124]}{[125]\,[423]} ,$$
-with the signed areas from the beginning. None of these four areas is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table neither $1$, $3$, $7$ nor $1$, $4$, $8$ are on one line. So $t$ is neither $0$ nor $1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
+with the brackets from the first chapter. None of these four brackets is ever $0$, because in the table these triples are not on one line. So $s$ is a continuous function on the way. All other points follow with the ruler. In the table neither $1$, $3$, $7$ nor $1$, $4$, $8$ are on one line. So $t$ is neither $0$ nor $1$, and then none of the rows of weights that we have calculated is $(0, 0, 0)$. So the points have these weights, up to factors that are not $0$.
 
 The determinant of $9$, $12$ and $13$ is never $0$ on the way. So $1 - 2s$ is never $0$. At the beginning it is $\frac12$ and at the end it is $-\frac16$. No continuous function does this without a zero. So there is no way.
 :::
 
 :::law The same table and no way
-There are two pictures of thirteen numbered points in the plane with the same table, such that every way from one to the other changes the table.
+There are two pictures of thirteen numbered points in the plane, with some triples of points on one line, that have the same table, and such that every way from one to the other changes the table.
 :::
 
 What was the difference? It is the sentence "$s$ is less than $\frac12$". In the first picture it is true, in the second it is false, and on no way that leaves the table alone can it change. It says something about the picture that one cannot read off from any three points. *It follows from the whole table that $s$ is not $\frac12$, and the table does not say on which side it is.*
@@ -602,11 +608,11 @@ Lay the first wire on the ground and the second above it. By which angle must on
 +++ Another hint
 For three wires you need something that does not change. Choose a direction on each wire. With points $p_i$ on the wires and directions $u_i$ look at the sign of the determinant with the rows $u_1$, $u_2$ and $p_2 - p_1$. What does it do if you exchange the two wires, or turn a direction round?
 +++ Ours
-*Two wires can.* There is a line that meets both at right angles. Let it be upright. Then the first wire is horizontal, and the second one is horizontal at another height. Seen from above they cross at an angle $\theta$ between $0^\circ$ and $180^\circ$, measured from the first wire against the clock. In a mirror that contains the first wire and the upright line, one sees the first wire and the height unchanged, and the angle is $180^\circ - \theta$. So turn the second wire at its height until the angle is $180^\circ - \theta$. It never passes $0^\circ$ or $180^\circ$, so the wires are never parallel, and because of the heights they never meet.
+*Two wires can.* There is a line that meets both at right angles. Let it be upright. Then the first wire is horizontal, and the second one is horizontal at another height. Seen from above they cross at an angle $\theta$ between $0^\circ$ and $180^\circ$, measured from the first wire against the clock. In a mirror that contains the first wire and the upright line, one sees the first wire and the height unchanged, and the angle is $180^\circ - \theta$. So turn the second wire at its height until the angle is $180^\circ - \theta$. It never passes $0^\circ$ or $180^\circ$, so the wires are never parallel, and because of the heights they never meet. If another mirror is given, reflect the pair that you have now reached in the first mirror and then in the second. This leads to the image in the second mirror. Two reflections one after the other are a turn or a shift, and one can carry it out gradually, with both wires at once.
 
-*Three wires cannot.* Let $s_{12}$ be the sign of the determinant with the rows $u_1$, $u_2$, $p_2 - p_1$. It does not depend on which points of the wires one takes, for another choice adds multiples of $u_1$ and $u_2$ to the last row. The determinant is $0$ only if the wires are parallel or lie in one plane, and in one plane they meet or are parallel. So it is never $0$, and on a way, with directions that move along, the sign does not change. If one exchanges the wires, the first two rows are exchanged and the last one changes its sign, so $s_{21} = s_{12}$. If one turns the direction of one wire round, the sign changes.
+*Three wires cannot.* Let $s_{12}$ be the sign of the determinant with the rows $u_1$, $u_2$, $p_2 - p_1$. It does not depend on which points of the wires one takes, for another choice adds multiples of $u_1$ and $u_2$ to the last row. The determinant is $0$ only if the wires are parallel or lie in one plane, and in one plane they meet or are parallel. So it is never $0$. If one exchanges the wires, the first two rows are exchanged and the last one changes its sign, so $s_{21} = s_{12}$. If one turns the direction of one wire round, the sign changes.
 
-Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. As $s_{ij} = s_{ji}$, it is also the same however the wires are numbered. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
+Now take the product $s_{12}\,s_{13}\,s_{23}$. If one direction is turned round, two of the three factors change, and the product does not. So it belongs to the wires, whatever directions one has chosen. It does not change on any way. For near a given time one can choose on each wire the direction that makes an angle of less than $90^\circ$ with the direction at that time, and the point of the wire that is nearest to the origin. Near that time these directions and points move continuously, so the three determinants do too, and none of them is ever $0$. So near each time the product stays the same, and by the first law it is the same at all times. As $s_{ij} = s_{ji}$, it is also the same however the wires are numbered. But in a mirror each determinant changes its sign, so all three factors change, and so does the product. So there is no way.
 :::
 
 :::try rhombus

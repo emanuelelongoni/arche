@@ -329,14 +329,14 @@ export const pieces = {
   },
 
   thirteen(box) {
-    const svg = picture(box, "-20 -25 660 560", "Thirteen numbered points and the lines on which three or more of them lie"), says = line();
+    const svg = picture(box, "-20 -25 660 560", "Thirteen numbered points. Grey lines run through points of which three or more lie on one line at the moment. A red triangle marks one triple whose entry in the table has changed"), says = line();
     const corners = [[20, 510], [620, 510], [278, 15]], unit = X.unit; // chosen so that in the two given pictures no two of the points come close
     let v = [...X.one];
     const place = (w) => {
       const g = w.map((x, i) => x * unit[i]), t = g[0] + g[1] + g[2];
       return [0, 1].map((k) => g.reduce((s, x, i) => s + (x * corners[i][k]) / t, 0));
     };
-    const lines = X.onLine.map((t) => [t, S("line", { class: "thirteen__line" }, svg)]), three = S("path", { class: "thirteen__three" }, svg);
+    const lines = S("path", { class: "thirteen__line" }, svg), three = S("path", { class: "thirteen__three" }, svg);
     const dots = Array.from({ length: 13 }, (_, i) => {
       const g = S("g", { class: `thirteen__point${[4, 6, 8].includes(i) ? " thirteen__point--free" : ""}` }, svg);
       S("circle", { r: 14 }, g);
@@ -347,12 +347,10 @@ export const pieces = {
     const draw = () => {
       const p = X.thirteen(...v), q = p.map(place), gone = X.lost(p), list = gone.length ? [] : X.changed(p);
       dots.forEach((g, i) => (g.style.display = gone.includes(i) ? "none" : ""));
-      for (const [t, l] of lines) {
-        l.style.display = t.some((i) => gone.includes(i)) ? "none" : "";
-        if (l.style.display) continue;
+      lines.setAttribute("d", X.inLine(p).filter((t) => !t.some((i) => gone.includes(i))).map((t) => {
         const ends = t.map((i) => q[i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-        for (const [k, x] of Object.entries({ x1: ends[0][0], y1: ends[0][1], x2: ends[2][0], y2: ends[2][1] })) l.setAttribute(k, f1(x));
-      }
+        return `M${ends[0].map(f1).join(" ")}L${ends[2].map(f1).join(" ")}`;
+      }).join(""));
       three.setAttribute("d", list.length ? `M${list[0].map((i) => q[i].map(f1).join(" ")).join("L")}Z` : "");
       dots.forEach((g, i) => gone.includes(i) || g.setAttribute("transform", `translate(${q[i].map(f1).join(" ")})`));
       bars.forEach((b, k) => ((b.querySelector("input").value = v[k]), (b.querySelector("output").textContent = X.share(v[k]))));

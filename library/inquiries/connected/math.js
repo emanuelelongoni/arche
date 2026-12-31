@@ -73,7 +73,7 @@ export const standing = (s, a) => [Math.hypot(...s.C), area([0, 0], s.C, [a, 0])
 export const doorWords = ([, b, d], name, flat = false) => {
   const side = (s) => (s > 0 ? "on the left" : "on the right");
   if (flat) return `${name} lies on the line through A and C: here is its door. ${name === "B" ? "D" : "B"} is ${side(name === "B" ? d : b)} of the way from A to C.`;
-  return `B is ${side(b)} and D ${side(d)} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat: here is its door.` : ""}`;
+  return `B is ${side(b)} and D ${side(d)} of the way from A to C.${name ? ` The triangle with ${name} is nearly flat. Its door is nearby.` : ""}`;
 };
 export const mirror = ({ C, D }) => ({ C: [C[0], -C[1]], D: [D[0], -D[1]] });
 export const apart = (s, t) => Math.max(far(s.C, t.C), far(s.D, t.D));
@@ -214,6 +214,8 @@ export const unseen = (q, gone, [x, y, w, h]) => {
   const pairs = there.flatMap(([p, i]) => there.filter(([r, j]) => j > i && far(p, r) < 14).map(([, j]) => `${i + 1} with ${j + 1}`));
   return (out.length ? ` ${out.length === 1 ? "The point" : "The points"} ${listed(out)} ${out.length === 1 ? "lies" : "lie"} outside this drawing.` : "") + (pairs.length ? ` Some points coincide, or nearly: ${listed(pairs)}.` : "");
 };
+/** The triples that lie on one line now. */
+export const inLine = (p) => table(p).flatMap((x, i) => (x === 0 ? [all[i]] : []));
 export const onLine = all.filter((_, i) => first13[i] === 0);
 export const tableWords = (list) => {
   if (!list.length) return "None of the 286 entries has changed.";

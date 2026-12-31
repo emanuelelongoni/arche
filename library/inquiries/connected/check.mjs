@@ -127,6 +127,12 @@ close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
   assert.equal(X.all.length, 286);
   assert.deepEqual(X.changed(X.thirteen(...X.two)), []);
   assert.equal(X.onLine.length, 19);
+  // the grey lines are those of the present picture
+  assert.deepEqual(X.inLine(X.thirteen(...X.one)), X.onLine);
+  assert.deepEqual(X.inLine(X.thirteen(...X.two)), X.onLine);
+  const half = X.thirteen(0.5, 0.4, 0.4), now = X.inLine(half).map(String);
+  assert(now.includes("8,11,12") && X.onLine.every((t) => now.includes(String(t))));
+  assert.equal(String(X.changed(half)[0]), "2,7,8");
   assert.notEqual(one[X.all.findIndex((t) => String(t) === "8,11,12")], 0);
   const d = (p, t) => X.det(...t.map((i) => p[i - 1]));
   let same = 0;

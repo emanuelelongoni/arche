@@ -17,7 +17,7 @@ The equation $x^3=x+1$ has three complex roots. [One is real][^roots], $1.3247\l
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $a^n+b^n+c^n$ | $0$ | $2$ | $3$ | $2$ | $5$ | $5$ | $7$ | $10$ | $12$ | $17$ | $22$ | $29$ | $39$ |
 
-[^roots]: At $1.3247$ the value of $x^3-x-1$ is negative, at $1.3248$ it is positive. So there is a root $a$ in between. Then $x^3-x-1=(x-a)(x^2+ax+a^2-1)$, and the second factor has the roots $\frac{-a\pm i\sqrt{3a^2-4}}2$. They are not real, because $a^2>\frac43$. A rational root would be a whole number that divides $1$. But neither $1$ nor $-1$ is a root.
+[^roots]: At $1.324717$ the value of $x^3-x-1$ is negative, at $1.324718$ it is positive. So there is a root $a$ in between. Then $x^3-x-1=(x-a)(x^2+ax+a^2-1)$, and the second factor has the roots $\frac{-a\pm i\sqrt{3a^2-4}}2$. They are not real, because $a^2>\frac43$, and $\frac12\sqrt{3a^2-4}$ lies between $0.56227$ and $0.56228$. A rational root would be a whole number that divides $1$. But neither $1$ nor $-1$ is a root.
 
 All of these are whole numbers. (On this page the whole numbers are $0,\pm1,\pm2,\dots$) And look at the columns $2,3,5,7,11,13$: each of these primes divides the number below it. The numbers $4,6,8,9,10,12$ do not.
 
@@ -69,7 +69,7 @@ So one can draw the leading term [as a staircase][^stairs], one column for each 
 :::pause
 Why does the product of the $s_k$ that one reads from the rows have the right leading term?
 +++
-The leading term of $s_k$ is $t_1t_2\cdots t_k$, with the coefficient $1$. If one multiplies terms, their exponents are added, and this respects the order. So in a product of several $s_k$ the earliest exponents arise only from the leading terms of all factors. Their product has the coefficient $1$, so it does not vanish, over whatever ring. A row of length $k$ covers the first $k$ columns, so it adds one to the exponents of $t_1,\dots,t_k$. All rows together give the heights of the columns.
+The leading term of $s_k$ is $t_1t_2\cdots t_k$, with the coefficient $1$. If one multiplies terms, their exponents are added, and this respects the order. So in a product of several $s_k$ the earliest exponents arise only from the leading terms of all factors. Their product has the coefficient $1$. This is not $0$, for the polynomial to reduce is not $0$, so $1\ne0$ in the ring. A row of length $k$ covers the first $k$ columns, so it adds one to the exponents of $t_1,\dots,t_k$. All rows together give the heights of the columns.
 :::
 
 Multiply this product by the coefficient of the leading term that is there now, and subtract. If nothing is left, stop. (For sums of powers the formulas that arise are named after Girard and Waring. *Newton's identities* lead there step by step: with $p_k=t_1^k+t_2^k+t_3^k$ one has $p_3=s_1p_2-s_2p_1+3s_3$.) Otherwise what is left is symmetric again, and its leading term comes later in the dictionary. Its staircase is not higher than the first one, because the first exponent has not grown. There are only finitely many staircases with a bounded height and $n$ columns. So the game ends with $0$.

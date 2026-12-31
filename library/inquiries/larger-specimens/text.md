@@ -307,9 +307,9 @@ And these are exactly the rules by which the stones move in the right drum.
 
 So the left drum really is the picture of the people, and the right one is the picture of the committees! Every word made of the letters $a$, $b$, $c$ is a renaming. So it brings as many stones back on the left as on the right.
 
-Now let the left drum vibrate. At a certain moment each point of the skin has a certain height $u$, and at the rim $u = 0$. A *pure tone* is a height $u$ for which
+Now let the left drum vibrate. At a certain moment each point of the skin has a certain height $u$, and at the rim $u = 0$. A *pure tone* is a height $u$ that is not $0$ everywhere, is $0$ on the rim, and for which
 $$\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = -\lambda u$$
-with a number $\lambda$. Then the skin can swing so that each point goes up and down in the same rhythm, and $\sqrt\lambda$ tells the pitch. So the tones of the drum are the numbers $\lambda$ for which there is such a $u$ that is not $0$ everywhere. The heights $u$ to one $\lambda$, with the height $0$, form a space. In the list of the tones each $\lambda$ is written down as often as this space has dimensions. To hear a drum means to know this list.
+with a number $\lambda$. Then the skin can swing so that each point goes up and down in the same rhythm, and $\sqrt\lambda$ tells the pitch. So the tones of the drum are the numbers $\lambda$ for which there is such a $u$. The pure tones to one $\lambda$, together with the height that is $0$ everywhere, form a space. In the list of the tones each $\lambda$ is written down as often as this space has dimensions. To hear a drum means to know this list.
 
 Fold the drum together until all seven triangles lie on top of each other. Then the height $u$ becomes seven heights $u_1, \dots, u_7$ on a single triangle. *Seven secrets!* Let us mix them.
 
@@ -318,7 +318,7 @@ First we must know what the seven heights have to do with each other. The *slope
 :::piece folding
 :::
 
-*Two neighbours are folded together.* The arrows show somebody who walks across the common side. Watch what becomes of the way in the second triangle.
+*Two neighbours are folded together.* The two arrows show the directions of one way across the common side, before and after the crossing. They are drawn one above the other so that both can be seen after the folding. In the task compare the slopes at the *same* point of the common side.
 
 :::try fold
 The seven functions $u_1, \dots, u_7$ on the triangle come from a pure tone $u$ of the left drum. So on the drum the height goes on over each common side without a jump and without a kink. Take a side, for instance $a$, and measure all slopes *outwards*, out of the one triangle on which all lie now. What do $u_i$ and $u_j$ have to do with each other on this side, if $i$ and $j$ are neighbours there? And what holds if the side lies on the rim?
@@ -370,7 +370,7 @@ Finish the proof. Why does no tone get lost? And why do the two drums not have t
 +++ A hint
 The secrets can be found again from the sums.
 +++ Ours
-If all $v_C$ were $0$, all $w_i$ would be $0$, because one can find the secrets from the sums. So from a tone of the left drum one gets a tone of the right one. More exactly, the pure tones to one $\lambda$ form a space, and the mixing maps the left one into the right one, and only the height that is $0$ everywhere goes to $0$. The way back works in the same way. From $TP = QT$ it follows that $PT^{-1} = T^{-1}Q$. So if $v = -Qv$ on the side $s$, then $T^{-1}v = -T^{-1}Qv = -P\,(T^{-1}v)$. The formula for the secrets carries the rules of the right drum to those of the left one. So both spaces have the same dimension.
+If all $v_C$ were $0$, all $w_i$ would be $0$, because one can find the secrets from the sums. So from a tone of the left drum one gets a tone of the right one. More exactly, the pure tones to one $\lambda$ form a space together with the height $0$. The mixing maps the left space into the right one, and only the height that is $0$ everywhere goes to $0$. The way back works in the same way. From $TP = QT$ it follows that $PT^{-1} = T^{-1}Q$. So if $v = -Qv$ on the side $s$, then $T^{-1}v = -T^{-1}Qv = -P\,(T^{-1}v)$. The formula for the secrets carries the rules of the right drum to those of the left one. So both spaces have the same dimension.
 
 The shapes are different. If the legs have the length $1$, no two corners of the left drum have a distance larger than $\sqrt{10}$. In the right drum there are two with the distance $\sqrt{13}$.
 :::
@@ -440,7 +440,7 @@ For a rim held fast the argument needs a mixing *and* a colouring of both drums.
 (From here on a drum is always bounded and in one piece.)
 
 - *Copies of one piece.* The pairs of drums in the plane that we know of are made in this way, from copies of one piece that are laid down in two ways.
-- *Corners.* All these drums have corners on the rim, and none of them is convex.
+- *Corners.* In the pairs that are drawn in the works that we have read, the drums have corners on the rim, and none of them is convex.
 - *Seven.* With fewer than seven things in one piece no group has two pictures with the same fingerprint that do not show the same. We know this from a computer, which has gone through all groups of rearrangements of up to six things.
 
 The same coincidence occurs where nobody would look for a drum. Suppose that the $168$ renamings are the symmetries of a field of numbers, more exactly the group of a Galois extension of the rational numbers. The numbers that stay under the keeper of a person form a field of degree seven, and so do those that stay under the keeper of a committee. No isomorphism carries the one field to the other, since the two keepers are not $H$ and $aHa^{-1}$. But let $p$ be any prime number, except the finitely many that are ramified. Then $p$ falls apart into prime ideals of the same degrees in both fields. For these degrees are the lengths of the cycles of a certain renaming, the Frobenius element, once for the people and once for the committees, and as we saw for a single rearrangement, the fingerprint of its powers tells these lengths. (This uses the main theorem of Galois theory and Frobenius's theorem on cycles, which we do not prove.)

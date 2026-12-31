@@ -64,7 +64,7 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       wheel([95, 105], 84, m, `clock, ${m} hours`, "wheel--clock");
-      const w = Math.min(100, 430 / Math.max(1, on.length)), r = Math.min(48, w / 2 - 5);
+      const w = Math.min(100, 410 / Math.max(1, on.length)), r = Math.min(48, w / 2 - 5);
       on.forEach((n, i) => wheel([225 + w / 2 + i * w, 105], r, n, n, ""));
       const all = X.lcm(on), sum = on.reduce((a, b) => a + b, 0);
       says.textContent = on.length ? `${times(sum, "tooth", "teeth")} altogether. The wheels all stand at the beginning again after ${times(all, "tick")}. ${all === m ? "So they show the clock." : `The clock needs ${m}.`}` : "No wheel is chosen.";
@@ -158,7 +158,7 @@ export const pieces = {
       seg(svg, put(up), put(down), "side--a side--rim");
       arrow([-78, 24], [-6, 24], "way"), arrow([6, -24], [78, -24], "way way--two");
       text(svg, put([-30, 58]), "small", "i"); if (Math.abs(c) > 0.3) text(svg, put([30, -68]), "small", "j");
-      says.textContent = turn === 180 ? "Both triangles lie on the same place. Look at the two arrows." : turn ? "The triangle j is turned about the common side." : "The way goes on from i to j.";
+      says.textContent = turn === 180 ? "Both triangles lie on the same place. Look at the two arrows." : turn ? "The triangle j is turned about the common side." : "The way goes from i across the common side into j. Its two parts are drawn at different heights.";
     };
     box.append(side(says, slider("Fold", 0, 180, 5, 0, (v) => ((turn = v), draw()))));
     draw();

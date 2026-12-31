@@ -10,7 +10,7 @@ Looked up on 30 December 2026.
 |---|---|
 | Kac asked in 1966; Gordon, Webb and Wolpert found the pair in the plane in 1992; convex and smooth drums are open questions | Mårdby and Rowlett, 112 years of listening to Riemannian manifolds, [arXiv 2406.18369](https://arxiv.org/abs/2406.18369), opened, sections 5 and 7. Look for newer results before this goes online |
 | Mixing the seven heights | known as transplantation; the entry `geo.drums.transplant`, and Buser, Conway, Doyle and Semmler, [arXiv 1005.1839](https://arxiv.org/abs/1005.1839), opened |
-| "The pairs of drums in the plane that we know of" are made of copies of one piece, have corners and are not convex | what was seen in these two and in [arXiv 1808.10741](https://arxiv.org/abs/1808.10741). It is meant as a report on what was read |
+| "The pairs of drums in the plane that we know of" are made of copies of one piece, and in the pairs from these works the drums have corners and are not convex | what was seen in these two and in [arXiv 1808.10741](https://arxiv.org/abs/1808.10741). It is meant as a report on what was read |
 | Seven is the smallest number of things in one piece | `check.mjs`. Equal fingerprints have the same elements that leave everything alone, so one may take a subgroup of $S_n$ with $n \le 6$ in one piece. The check goes through all of them, and in each through all subgroups of index $n$ with the fingerprint of a keeper |
 | The two fields of degree seven | derived in the text from the main theorem of Galois theory and Frobenius's theorem on cycles, both from memory. That there is such an extension is not claimed |
 | The circle can be heard | the inequality of Faber and Krahn for bounded plane domains with a Lipschitz rim, from memory |

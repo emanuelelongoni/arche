@@ -486,8 +486,8 @@ function Found({ data: d, belief: b, among, log, shown }: { data: NextData; beli
     <section className="next__found">
       <h2 className="t-h2">What the {log.length === 1 ? "question" : "questions"} showed</h2>
       <p>
-        {last.length ? <>You seem to have come as far as {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
-        {edge.length > 0 && <>The next things within your reach, and probably new to you, are {listed(edge.slice(0, 3).map(link))}</>}
+        {last.length ? <>The furthest that you seem to have come: {listed(last.slice(0, 3).map(link))} </> : "Nothing seems to be there for certain yet, so it is best to begin at the beginning. "}
+        {edge.length > 0 && <>The next things within your reach, and probably new to you: {listed(edge.slice(0, 3).map(link))}</>}
       </p>
     </section>
   );

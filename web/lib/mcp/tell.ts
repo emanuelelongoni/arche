@@ -7,6 +7,7 @@ import { gathered } from "../inquiries";
 import { GROUPS, pageAsWritten, type RawEntry } from "../pages";
 import { exercise, ownFromMemory } from "../review/exercise";
 import { fixed } from "../review/fixed";
+import { once } from "../once";
 import { atomTitle } from "../render";
 import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
 import { answer } from "../search/search";
@@ -26,7 +27,7 @@ export function nameOf(id: string): string {
   const text = (loadAtom(id)?.body ?? "").replace(/\s+/g, " ").trim();
   return text.length > 140 ? `${text.slice(0, 140)}…` : text || id;
 }
-const plain = (s: string) => s.replace(REF, (_, id: string, w?: string) => `${w ?? nameOf(id)} (${id})`).trim();
+const plain = (s: string) => once(s, (id) => (hasAtom(id) ? nameOf(id) : null)).replace(REF, (_, id: string, w?: string) => `${w ?? nameOf(id)} (${id})`).trim();
 const addressOf = (id: string) => (developments().has(id) || gathered().has(id) ? `${SITE}/read/${id}` : `${SITE}/atom/${id}`);
 const line = (id: string, why = "") => `- ${kindName(loadAtom(id)?.kind ?? "reading")}: ${nameOf(id)} (${id})${why ? `. ${plain(why)}` : ""}`;
 

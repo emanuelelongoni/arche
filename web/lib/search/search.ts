@@ -241,6 +241,16 @@ function inOrder(a: string[], b: string[]): number {
   return row[b.length];
 }
 
+/** Things in mathematics that the question names, by their ids, with how well it names each. */
+function namesakes(x: Index, among: number[], how: (d: Doc) => number): Map<string, number> {
+  const all = among
+    .filter((i) => ["statement", "definition", "object", "construction"].includes(x.docs[i].kind))
+    .slice(0, 60)
+    .map((i) => [x.docs[i].id, how(x.docs[i])] as const);
+  const top = Math.max(0, ...all.map(([, h]) => h));
+  return new Map(all.filter(([, h]) => h > 0.8 && h > top - 0.15));
+}
+
 /** The first `most`, with one of several false claims that say nearly the same. */
 function apart<H extends Hit>(hits: H[], most: number): H[] {
   const out: H[] = [];
@@ -321,6 +331,12 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
   for (const i of first) rough[i] = score[i] * worth(x.docs[i]);
   first.sort((a, b) => rough[b] - rough[a]);
   const best = first.slice(0, 300);
+  // "Exercises on Lagrange's theorem": the exercises of what was named, whether or not they say its name.
+  const things = wanted.has("problem") ? namesakes(x, first, (d) => Math.max(...ways.map((w) => named(x, d.called, w, whole, false)))) : null;
+  if (things?.size) {
+    const there = new Set(best);
+    x.docs.forEach((d, i) => d.kind === "problem" && !there.has(i) && (!kinds || kinds.has("problem")) && d.trains?.some((t) => things.has(t)) && best.push(i));
+  }
   // What only its meaning brings here is compared like the rest.
   const said = new Set(best);
   // A question of which no word is known has no answer here, however near something may seem.
@@ -330,7 +346,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     const name = Math.max(...ways.map((w) => named(x, doc.called, w, whole, typing)));
     // A proof of what was named is meant before a proof that only uses it.
     const of = wanted.has("proof") && doc.kind === "proof" ? byId(x).get(doc.id.replace(/\.proof.*$/, "")) : undefined;
-    let s = score[i] + 0.9 * (of ? Math.max(name, ...ways.map((w) => named(x, of.called, w, whole, false))) : name);
+    const trained = things && doc.kind === "problem" ? Math.max(0, ...(doc.trains ?? []).map((t) => things.get(t) ?? 0)) : 0;
+    let s = score[i] + 0.9 * Math.max(trained, of ? Math.max(name, ...ways.map((w) => named(x, of.called, w, whole, false))) : name);
     if (share && n < 120) s += 1.2 * written(x.rows()[i], wantedFormulas);
     return { doc, score: s * worth(doc), at: i };
   });

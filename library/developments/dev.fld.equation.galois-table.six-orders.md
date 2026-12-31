@@ -41,15 +41,15 @@ Let $f\in K[x]$ have the degree $n$ and $n$ different roots $\alpha_1,\dots,\alp
 
 $$V_\pi=c_1\alpha_{\pi(1)}+\dots+c_n\alpha_{\pi(n)} .$$
 
-We want them to be all different. Is this always possible?
+We want them to be all different. Not every choice does this.
 
 :::pause
-For $x^3-2$ consider the sum of two roots, $c=(1,1,0)$. Why is this a bad choice?
+Go back to $x^3-2$ over $\mathbb{Q}$, and take the sum of two roots, $c=(1,1,0)$. Why is this a bad choice?
 +++
 The sum of two roots is the third one with the opposite sign. So there are only three different values instead of six. From $V=\alpha_1+\alpha_2$ one gets $\alpha_3=-V$, but the other two roots do not lie in $\mathbb{Q}(V)$, which is a field of degree $3$.
 :::
 
-If $K$ is infinite, almost every choice is good. Let $\pi\ne\rho$, and choose $i$ with $\pi(i)\ne\rho(i)$. $V_\pi=V_\rho$ is a linear equation for $(c_1,\dots,c_n)$. The vector with $1$ in the place $i$ and $0$ elsewhere does not satisfy it, because $\alpha_{\pi(i)}\ne\alpha_{\rho(i)}$. So the bad vectors lie in finitely many smaller subspaces of $K^n$, and [these do not fill the space][^cover].
+Is there always a good choice? Over a finite field there may be none. For $x^3+x+1$ over $\mathbb{F}_2$, which has three different roots, two of the three coefficients $c_i$ are equal, and an exchange of these two places does not change the value. But if $K$ is infinite, almost every choice is good. Let $\pi\ne\rho$, and choose $i$ with $\pi(i)\ne\rho(i)$. $V_\pi=V_\rho$ is a linear equation for $(c_1,\dots,c_n)$. The vector with $1$ in the place $i$ and $0$ elsewhere does not satisfy it, because $\alpha_{\pi(i)}\ne\alpha_{\rho(i)}$. So the bad vectors lie in finitely many smaller subspaces of $K^n$, and [these do not fill the space][^cover].
 
 [^cover]: [When is one element enough to generate an extension?](/read/dev.fld.galois.primitive.three-digits) There the same argument finds a generator of a field.
 
@@ -63,9 +63,9 @@ $$\alpha_i=A_i(V)\qquad\text{with }A_i\in K[y] .$$
 
 Let $m$ be the irreducible polynomial over $K$ with the root $V$ and leading coefficient $1$. It is a factor of $\prod_\pi(X-V_\pi)$, whose coefficients are symmetric in the roots and lie in $K$. For $K=\mathbb{Q}$ one can find [the polynomials $m$ and $A_i$ and the group][^steps] in finitely many steps. Take the roots of $m$ one after the other. Put each root $V'$ into $A_1,\dots,A_n$, and write the results in a row.
 
-[^steps]: One may multiply the roots by a suitable positive integer, so let $f$ have integer coefficients and the leading coefficient $1$. Try vectors of integers until the $V_\pi$ are all different, that is, until $R=\prod_\pi(y-V_\pi)$ has no multiple root. The coefficients of $R$ are symmetric in the roots, so they are integers that one can calculate from $f$.
-  *The factors.* By the lemma of Gauss each factor of $R$ over $\mathbb{Q}$ with leading coefficient $1$ has integer coefficients. The sizes of the $V_\pi$ bound them. So only finitely many polynomials have to be tried.
-  *The polynomials for the roots.* Let $A_i$ be the polynomial of degree below $n!$ with $A_i(V_\pi)=\alpha_{\pi(i)}$ for *all* $\pi$. A permutation of the roots only permutes these conditions. So the coefficients of $A_i$ are symmetric rational functions of the roots, and one can calculate them from $f$.
+[^steps]: Let $f$ have the leading coefficient $1$, and let $D$ be a common denominator of its coefficients. Then $D^nf(x/D)$ has integer coefficients, the leading coefficient $1$ and the roots $D\alpha_i$. If one has found $m_*$ and $A_{*,i}$ for it, with the same $c_i$, then $m(y)=D^{-k}m_*(Dy)$ with $k$ the degree of $m_*$, and $A_i(y)=\frac1DA_{*,i}(Dy)$. The group is the same. So let $f$ have integer coefficients from here on. Try vectors of integers until the $V_\pi$ are all different, that is, until $R=\prod_\pi(y-V_\pi)$ has no multiple root. The coefficients of $R$ are symmetric in the roots, so they are integers that one can calculate from $f$.
+  *The factors.* By the lemma of Gauss each factor of $R$ over $\mathbb{Q}$ with leading coefficient $1$ has integer coefficients. Let $R=y^N+a_{N-1}y^{N-1}+\dots+a_0$ and $B=1+|a_0|+\dots+|a_{N-1}|$. No root of $R$ has an absolute value larger than $B$, since beyond it the first term is larger than all others together. A factor is a product of at most $N$ of the $y-V_\pi$, so its coefficients have absolute values of at most $(1+B)^N$. So only finitely many polynomials have to be tried, and a division tests each of them.
+  *The polynomials for the roots.* Let $A_i$ be the polynomial of degree below $n!$ with $A_i(V_\pi)=\alpha_{\pi(i)}$ for *all* $\pi$. It is $A_i(y)=\sum_\pi\alpha_{\pi(i)}\prod_{\rho\ne\pi}\frac{y-V_\rho}{V_\pi-V_\rho}$, for at $y=V_\pi$ only one term is left. Let $\Delta$ be the product of all $(V_\pi-V_\rho)^2$, one factor for each pair. It is not $0$, and each denominator divides it. A permutation of the roots only permutes the terms of the sum. So $\Delta$ and the coefficients of $\Delta A_i$ are symmetric polynomials in the roots, and one can calculate them from $f$. Then divide by $\Delta$.
   *The group.* Choose any irreducible factor $m$ of $R$ and call one of its roots $V$. Number the roots of $f$ by $\alpha_i=A_i(V)$. Then $V_\pi=\sum_ic_iA_{\pi(i)}(V)$, and $\pi$ belongs to the group exactly if this is a root of $m$. So divide $m\bigl(\sum_ic_iA_{\pi(i)}(y)\bigr)$ by $m(y)$ for each $\pi$, and see whether the remainder is $0$. Another choice of the factor or of its root changes only the numbering.
 
 ::live fld-ask/table
@@ -90,7 +90,7 @@ This is the whole proof. Since only the identity fixes $V$, the $\sigma(V)$ are 
 
 ## Why only the roots of an irreducible polynomial?
 
-Let the choice be good. One can find the polynomial with *all* $n!$ values $V_\pi$ as its roots from the coefficients of $f$, since its coefficients are symmetric expressions in the roots. For $x^3-2$ and the difference it is $y^6+108$. If it is irreducible, there are [$n!$ rows][^table], and all permutations are symmetries. If not, each of its irreducible factors [has the same degree][^same], the number of the elements of the group. So to find *how many* symmetries there are, one has to factor one polynomial.
+Let the choice be good. One can find the polynomial with *all* $n!$ values $V_\pi$ as its roots from the coefficients of $f$, since its coefficients are symmetric expressions in the roots. For $x^3-2$ and the difference it is $y^6+108$. If it is irreducible, there are [$n!$ rows][^table], and all permutations are symmetries. If not, each of its irreducible factors [has the same degree][^same], the number of the elements of the group. So to find *how many* symmetries there are, it is enough to factor this one polynomial.
 
 [^table]: ![table]
   The six rows for $x^3-2$ over $\mathbb{Q}$. Over $\mathbb{Q}(\sqrt{-3})$ only the first three remain, or only the last three, depending on the choice of $V$.

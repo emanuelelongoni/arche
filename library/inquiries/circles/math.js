@@ -8,6 +8,8 @@ export const say = (x, d = 3) => {
   const s = Math.abs(x) >= 1e6 ? x.toExponential(2) : x.toFixed(d);
   return (/^-0\.?0*$/.test(s) ? s.slice(1) : s).replace("-", "−");
 };
+/** A small distance in words: never 0.0000000. */
+export const small = (x) => (x < 5e-8 ? "less than 0.00000005" : say(x, x < 1e-3 ? 7 : 4));
 export const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 
 // Mirrors: a circle { c, r }, or the line of all x with x·n = h, for a vector n of length 1.
@@ -60,7 +62,7 @@ export const twoMirrors = (d) => [circle(0, 0, 1), circle(d, 0, 1)];
 /** The images in the order of the chain that begins with the mirror `first`. */
 export function chain(mirrors, z, n, first) {
   const out = [];
-  // the newest mirror is reflected as well: the k-th image is behind the mirror `first`
+  // the outermost reflection is the one in `first`. If the open discs are disjoint and z is outside both, each image is behind this mirror
   for (let k = 1; k <= n; k++) {
     let x = z;
     for (let j = k - 1; j >= 0; j--) x = reflect(mirrors[(first + j) % 2], x);
@@ -72,7 +74,7 @@ export const crowd = (d) => (d < 2 ? [] : d === 2 ? [[1, 0]] : [[(d - Math.sqrt(
 export const sayTwo = (d, z, n) => {
   if (d < 2) return `The mirrors cross at an angle of ${say(Math.acos(Math.abs(1 - (d * d) / 2)) / RAD, 1)}°. All images lie on one circle or line, and they do not come to rest anywhere on it.`;
   const last = chain(twoMirrors(d), z, n, 0).at(-1), goal = crowd(d)[0], e = n ? far(last, goal) : 0;
-  const where = !n ? "" : ` In the left mirror, the image after ${many(n, "reflection")} is ${e < 1e-9 ? "less than a billionth" : say(e, e < 1e-3 ? 7 : 4)} away from the point where they crowd.`;
+  const where = !n ? "" : ` In the left mirror, the image after ${many(n, "reflection")} is ${small(e)} away from the point where they crowd.`;
   return (d === 2 ? "The mirrors touch." : `The mirrors are apart. The gap is ${say(d - 2, 2)}.`) + where;
 };
 
@@ -88,8 +90,11 @@ export const potential = (D, list, z) => list.reduce((s, [x, q], k) => {
   const a = [x, 0], b = [D - x, 0], [p, r] = k % 2 ? [b, a] : [a, b];
   return s + q / far(z, p) + q / far(z, r);
 }, 0);
-/** The charge that is really on each ball: sinh a · Σ ± 1/sinh((k+1)a) with 2 cosh a = D. */
-export const limit = (D) => (D <= 2 ? Math.LN2 : total(charges(D, 4000)));
+/** The charge on each ball for D > 2, up to the 4000th image (the error is less than 1/4002), and for D = 2 its limit from above. */
+export const limit = (D) => {
+  if (!(D >= 2)) throw new RangeError("the balls overlap");
+  return D === 2 ? Math.LN2 : total(charges(D, 4000));
+};
 export const sayBalls = (D, n) => {
   const l = charges(D, n), p = potential(D, l, [-1, 0]);
   return `${n ? `With ${many(n, "image")} of each first charge` : "With only the two first charges"}, the charges in each ball make ${say(total(l), 5)} together. The potential at the far left of the left ball is ${say(p, 5)}, and it should be 1.`;
@@ -110,6 +115,8 @@ export function walls(e, p = 0, q = 1, r = 1, s = 1) {
 }
 /** Does the reflection in the mirror k of THREE lift the point z (1), lower it (-1) or keep its height (0)? */
 export const rise = (k, z) => { const t = 1 - 4 * ((z[0] - 0.5) ** 2 + z[1] ** 2); return k < 2 || Math.abs(t) < 1e-12 ? 0 : Math.sign(t); };
+/** A way from a first point [{ z }], with the mirror k as the next one. The same mirror twice leads back to the very point before, without new rounding. */
+export const go = (way, k) => (way.at(-1).k === k ? way.slice(0, -1) : [...way, { k, z: reflect(THREE[k], way.at(-1).z) }]);
 export const NAMES = ["the left line", "the right line", "the circle"];
 export const sayRoom = (z, steps, last) => {
   const b = behind(z);
@@ -132,7 +139,9 @@ export function address(x, n) {
 }
 export const runs = (w) => (w.match(/L+|R+/g) ?? []).map((r) => [r[0], r.length]);
 export const sayWord = (w) => (w ? runs(w).map(([l, n]) => (n < 4 ? l.repeat(n) : `${n} × ${l}`)).join(", ") : "still empty");
-/** The digits of the continued fraction of 0 < x < 1. */
+/** The digits of the continued fraction of p/q with whole numbers 0 < p < q, exact. The last one is at least 2. */
+export const euclid = (p, q) => (p ? [Math.floor(q / p), ...euclid(q % p, p)] : []);
+/** An estimate of the first digits of an irrational 0 < x < 1. The rounding errors grow, and for a fraction the end is not found reliably: use euclid. */
 export function digits(x, n) {
   const out = [];
   while (out.length < n && x > 1e-9) { const a = Math.floor(1 / x); out.push(a); x = 1 / x - a; }
@@ -162,7 +171,7 @@ export const sayDie = (m, throws, z) => {
   const n = throws.length;
   if (!n) return "Both raisins lie in the middle.";
   const before = throws.slice(0, -1), a = far(front(m, throws, z), front(m, before, z)), b = far(back(m, throws, z), back(m, before, z)), w = reduce(throws);
-  const d = (x) => (x < 1e-9 ? "by less than a billionth" : `by ${say(x, x < 1e-3 ? 7 : 4)}`);
+  const d = (x) => `by ${small(x)}`;
   return `${many(n, "throw")}, the last one was ${throws.at(-1) + 1}. It moved the left raisin ${d(a)} and the right one ${d(b)}. Without equal neighbours the word has ${many(w.length, "letter")}${w.length ? ` and begins with ${w.slice(0, 8).map((x) => x + 1).join(" ")}` : ""}.`;
 };
 

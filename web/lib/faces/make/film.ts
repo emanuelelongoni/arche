@@ -9,16 +9,18 @@ const flat = (s: string) => plainText(s).replace(/\s+/g, " ").trim();
 const NAMES: Record<string, string> = { Tech: "Techniques", Chem: "Chemistry" };
 const named = (s: string) => NAMES[s] ?? s;
 
-/** Every entry with a title, but for exercises: the largest subject first, then by family and title. */
+/** Every entry with a title, but for exercises and false claims that are not questions: the largest subject first, then by family and title. */
 export function film() {
-  const subjects = new Map<string, Map<string, { id: string; kind: string; title: string; gist: string; false: boolean }[]>>();
+  const subjects = new Map<string, Map<string, { id: string; kind: string; title: string; gist: string }[]>>();
   for (const { id, kind } of titled()) {
     if (id.startsWith("x.") || kind === "problem" || kind === "solution") continue;
     const head = atomHead(id);
     if (!head?.title) continue;
+    // Some false claims have a false title and others the truth. In tiny print nobody could tell, so only those that ask are shown.
+    if (kind === "refuted-claim" && !head.title.trim().endsWith("?")) continue;
     const [s, f] = [named(subjectOf(id).title), named(familyTitle(head.cluster))];
     const families = subjects.get(s) ?? subjects.set(s, new Map()).get(s)!;
-    (families.get(f) ?? families.set(f, []).get(f)!).push({ id, kind: kindName(kind), title: flat(head.title), gist: flat(head.gist ?? ""), false: kind === "refuted-claim" });
+    (families.get(f) ?? families.set(f, []).get(f)!).push({ id, kind: kindName(kind), title: flat(head.title), gist: flat(head.gist ?? "") });
   }
   const size = (f: Map<string, unknown[]>) => [...f.values()].reduce((n, l) => n + l.length, 0);
   const rows: FilmRow[] = [];
@@ -28,8 +30,7 @@ export function film() {
     for (const [f, list] of [...families].sort((a, b) => a[0].localeCompare(b[0], "en"))) {
       rows.push([1, f]);
       for (const e of list.sort((a, b) => a.title.localeCompare(b.title, "en") || (a.id < b.id ? -1 : 1))) {
-        // A question may stand as it is.
-        rows.push(e.false && !e.title.endsWith("?") ? [2, e.title] : e.title);
+        rows.push(e.title);
         all.push([e.id, e.kind, e.gist]);
       }
     }

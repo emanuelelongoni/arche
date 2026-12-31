@@ -256,7 +256,7 @@ export function DayPage({ date, home = false }: { date: string; home?: boolean }
         </div>
       )}
       {faced ? (
-        <Face date={at} touch={() => void (touched.current = true)} />
+        <Face date={at} touch={() => void (touched.current ||= !mine)} />
       ) : (
         <section className="library">
           <Link href="/map" prefetch={false} aria-label="Open the map of the library">

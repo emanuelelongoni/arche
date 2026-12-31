@@ -87,7 +87,7 @@ Under the page of the day stands the whole catalogue, or something very large cu
 
 | Face | What one sees |
 |---|---|
-| `film` | White on ultramarine: every title in tiny print, and a glass to read it with. |
+| `film` | White on ultramarine: the titles in tiny print, and a glass to read it with. |
 | `descent` | Strata from sky to black earth: one theorem and what it rests on, along one proof, down to the ground. |
 | `quilt` | Squares in nine strong colours: figures of the readings without their words. |
 | `formulas` | Black on yellow: nothing but formulas, each row as wide as the sheet. |

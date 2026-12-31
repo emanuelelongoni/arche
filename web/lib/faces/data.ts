@@ -7,8 +7,8 @@ export interface Entry {
   title: string;
   gist: string;
 }
-/** A subject (0), a family (1), the title of an entry, or one that states something false (2). */
-export type FilmRow = [0 | 1 | 2, string] | string;
+/** A subject (0), a family (1), or the title of an entry. */
+export type FilmRow = [0 | 1, string] | string;
 export interface FilmData {
   rows: FilmRow[];
   /** The rest about the entries lies in files of this many, `film-0.json` and on, each fetched when one of its titles is opened. */

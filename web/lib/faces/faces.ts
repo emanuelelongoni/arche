@@ -9,7 +9,7 @@ export interface Face {
   look: string;
 }
 export const FACES: Record<FaceId, Face> = {
-  film: { id: "film", look: "White on ultramarine. Every title of the catalogue in tiny print, and a glass to read it with." },
+  film: { id: "film", look: "White on ultramarine. The titles of the catalogue in tiny print, and a glass to read it with." },
   descent: { id: "descent", look: "Strata from pale sky to black earth. One theorem at the top, and what it rests on down to the ground." },
   quilt: { id: "quilt", look: "Squares in nine strong colours. Figures of the readings without their words." },
   formulas: { id: "formulas", look: "Black on yellow. Nothing but formulas, each row as wide as the sheet." },

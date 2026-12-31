@@ -12,8 +12,8 @@ const LEAD = 1.22;
 
 const titleOf = (row: FilmRow) => (typeof row === "string" ? row : row[1]);
 
-/** A run of words at `x` on its line: the row it belongs to, whether it names a family, and whether it is false. */
-type Run = [x: number, words: string, row: number, bold: boolean, struck: boolean];
+/** A run of words at `x` on its line: the row it belongs to, and whether it names a family. */
+type Run = [x: number, words: string, row: number, bold: boolean];
 interface Line {
   x: number;
   y: number;
@@ -62,19 +62,19 @@ function makeSheet({ rows }: FilmData, sheet: HTMLCanvasElement, lens: HTMLCanva
         y += large * 0.98;
         return;
       }
-      const [bold, struck] = [typeof row !== "string" && row[0] === 1, typeof row !== "string" && row[0] === 2];
+      const bold = typeof row !== "string";
       let [said, from] = ["", x];
       for (const word of titleOf(row).split(" ")) {
         const w = wide(word, bold ? BOLD : TEXT, 16) * size;
         if (x > 0 && x + w > column) {
-          if (said) runs.push([from, said, i, bold, struck]);
+          if (said) runs.push([from, said, i, bold]);
           turn();
           [said, from] = ["", 0];
         }
         said = said ? `${said} ${word}` : word;
         x += w + space;
       }
-      runs.push([from, said, i, bold, struck]);
+      runs.push([from, said, i, bold]);
       x += size * 0.9;
     });
     turn();
@@ -92,10 +92,7 @@ function makeSheet({ rows }: FilmData, sheet: HTMLCanvasElement, lens: HTMLCanva
     };
     for (const l of some) {
       if (l.large) put(LARGE, 100, l.large.size, l.large.words, l.x - l.large.size * 0.03, l.y + l.large.size * 0.76);
-      for (const [x, words, , bold, struck] of l.runs ?? []) {
-        put(bold ? BOLD : TEXT, 16, size, words, l.x + x, l.y + size * 0.95);
-        if (struck) g.fillRect(l.x + x, l.y + size * 0.68, wide(words, TEXT, 16) * size, size * 0.07);
-      }
+      for (const [x, words, , bold] of l.runs ?? []) put(bold ? BOLD : TEXT, 16, size, words, l.x + x, l.y + size * 0.95);
     }
   }
   return {
@@ -188,7 +185,7 @@ export default function Film() {
     // The number of each entry: rows that name a subject or a family are none.
     let n = -1;
     let asked = 0;
-    const number = rows.map((r) => (typeof r === "string" || r[0] === 2 ? ++n : -1));
+    const number = rows.map((r) => (typeof r === "string" ? ++n : -1));
     const open = async (row: number | null, keys: boolean) => {
       if (row === null) return;
       const i = number[row];
@@ -253,7 +250,7 @@ export default function Film() {
           [x, y] = [x + by[0], y + by[1]];
           look();
           const row = s.at(x, y);
-          if (row !== null) setUnder((typeof rows[row] === "string" ? "" : "False: ") + titleOf(rows[row]));
+          if (row !== null) setUnder(titleOf(rows[row]));
         } else if (e.key === "Enter") void open(s.at(x, y), true);
       };
       leave = onWidth(room, () => lay(x / s.now.W, y / s.now.H));
@@ -271,7 +268,7 @@ export default function Film() {
   return (
     <>
       {film && (
-        <div ref={box} className="film" tabIndex={0} role="application" aria-label="All titles of the catalogue in very small print. The arrow keys move the glass, Enter opens the title in its middle.">
+        <div ref={box} className="film" tabIndex={0} role="application" aria-label="The titles of the catalogue in very small print. The arrow keys move the glass, Enter opens the title in its middle.">
           <canvas ref={sheet} />
           <div ref={glass} className="film__glass">
             <canvas ref={lens} />

@@ -31,7 +31,7 @@ test("each face has its component, its style and its maker", () => {
 test("the film has every entry once, under a number that finds it", () => {
   const { film, ...parts } = made<{ film: { rows: unknown[]; each: number } } & Record<string, [string, string, string][]>>("film");
   const all = Object.keys(parts).flatMap((_, i) => parts[`film-${i}`]);
-  assert.equal(film.rows.filter((r) => typeof r === "string" || (r as [number])[0] === 2).length, all.length);
+  assert.equal(film.rows.filter((r) => typeof r === "string").length, all.length);
   assert.equal(new Set(all.map(([id]) => id)).size, all.length);
   Object.keys(parts).forEach((_, i) => i < Object.keys(parts).length - 1 && assert.equal(parts[`film-${i}`].length, film.each));
 });

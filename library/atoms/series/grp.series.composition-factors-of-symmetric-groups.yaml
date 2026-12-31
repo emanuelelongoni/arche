@@ -18,6 +18,9 @@ references:
 - grp.series.eg-s3-a4-s4
 - grp.series.eg-s5
 requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The term $V_4$ of the series of $S_4$ and $A_4$ is the normal subgroup of $S_4$ that consists of $e$ and the three products of two disjoint transpositions.
 - atom: grp.series.composition-series
   capability: read
   reason: The theorem lists and counts the composition series of $S_n$ and $A_n$.
@@ -33,6 +36,3 @@ requires:
 - atom: grp.homs.simple-group
   capability: read
   reason: Part 3 asserts that $A_n$ is a simple group for every $n \ge 5$.
-- atom: grp.zoo.v4
-  capability: read
-  reason: The series of $S_4$ pass through the Klein four-group $V_4$.

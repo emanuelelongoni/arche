@@ -15,6 +15,9 @@ references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.pgroups.order-p-squared
 requires:
+- atom: grp.extensions.normal-p-complement
+  capability: apply
+  reason: For $S_3$ and $p = 3$ a normal $3$-complement would be a normal subgroup of order $2$.
 - atom: grp.zoo.s3
   capability: apply
   reason: The counterexample is $S_3$ with $p = 3$, and you need its subgroup $A_3$ and its three subgroups of order $2$.

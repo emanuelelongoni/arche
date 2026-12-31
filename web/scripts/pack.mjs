@@ -31,6 +31,9 @@ try {
 } catch (e) {
   console.warn(`WARNING: the search will go by words and formulas alone, because the model for meaning could not be had. ${e}`);
 }
+const { packLean } = await import("../lib/lean-pack.ts");
+const lean = packLean();
+console.log(`${lean.statements} formal statements packed, ${(lean.bytes / 1e6).toFixed(1)} MB; ${lean.missing} were not found in their files`);
 const { catalogue } = await import("../app/way/catalogue.js");
 writeFileSync("public/way-data.json", JSON.stringify(catalogue()));
 const { writeFaces } = await import("./faces.mjs");

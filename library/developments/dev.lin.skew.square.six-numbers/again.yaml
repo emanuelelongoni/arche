@@ -1,0 +1,12 @@
+- part: A square of some number
+  ask: Why is the determinant of an alternating matrix of even size over a field a square of some number, without any formula?
+  say: If the rank is smaller than the size, it is $0=0^2$. Otherwise there is a basis of pairs, where the matrix has the determinant $1$, and a change of the basis multiplies by $(\det B)^2$.
+- part: The highest power
+  ask: What are the terms of the Pfaffian, and what are their signs?
+  say: For each way to split the indices into pairs multiply the entries $a_{ij}$ of its pairs, each with $i<j$. The sign is minus if the number of crossings is odd, and plus if it is even.
+- part: Two volumes
+  ask: How does one prove $(\operatorname{Pf}A)^2=\det A$ without multiplying out?
+  say: Under a change of the basis the Pfaffian is multiplied by $\det B$ and the determinant by its square. So for invertible matrices over a field one compares them for one matrix, because every one is $BDB^{\mathsf T}$ with the same $D$. The table of letters is invertible over the field of fractions of polynomials with rational coefficients. So the equation holds for the letters. It has whole coefficients, and so one may put in the elements of any commutative ring.
+- part: Odd size again
+  ask: How does one get a solution of $Ax=0$ for odd size, and when are its multiples all solutions?
+  say: Leave out one index after the other, and take the Pfaffians with alternating signs. Over a field these are all solutions, up to a factor, if not all these Pfaffians are $0$.

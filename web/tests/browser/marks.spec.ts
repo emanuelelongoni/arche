@@ -219,14 +219,15 @@ test("to let go of the words of a comment just written leaves the comment alone"
 });
 
 /** Changes the first mark as it is stored. */
-const rewrite = (page: Page, how: "way" | "words") =>
+const rewrite = (page: Page, how: "way" | "words" | "empty") =>
   page.evaluate(async (how) => {
     const done = <T>(r: IDBRequest<T>) => new Promise<T>((yes, no) => ((r.onsuccess = () => yes(r.result)), (r.onerror = no)));
     const db = await done(indexedDB.open("arche-study", 1));
     const papers = db.transaction("papers", "readwrite").objectStore("papers");
     const p = (await done(papers.getAll())).find((x) => x.id.startsWith("page:"));
     const a = p.things[0].anchor;
-    if (a.way.startsWith("#part-")) a.way = "#part-1";
+    if (how === "empty") a.quote = "";
+    else if (a.way.startsWith("#part-")) a.way = "#part-1";
     else if (how === "way") a.way = a.way.replace(/nth-of-type\((\d+)\)(?!.*nth-of-type)/, (_: string, n: string) => `nth-of-type(${+n + 1})`);
     else Object.assign(a, { quote: "the", before: "words that were taken out, ", after: " like all that followed" });
     await done(papers.put(p));
@@ -260,6 +261,12 @@ test("a mark follows its words, is on no others, and can be removed on the desk"
   await rewrite(page, "words");
   await page.reload();
   await expect(page.locator(".case")).toBeVisible();
+  await expect(page.locator(".layer__marks")).toBeAttached();
+  await page.waitForTimeout(400);
+  await expect(marks(page)).toHaveCount(0);
+  // One with no words, as from a damaged copy, does not keep the page searching for ever.
+  await rewrite(page, "empty");
+  await page.reload();
   await expect(page.locator(".layer__marks")).toBeAttached();
   await page.waitForTimeout(400);
   await expect(marks(page)).toHaveCount(0);

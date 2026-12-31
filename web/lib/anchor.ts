@@ -282,6 +282,7 @@ export const locate = (text: string, a: Around): [number, number] | null => equa
 
 /** The parts of the page that hold these words, each the smallest. */
 function* partsWith(quote: string, root: Element, flat: (el: Element) => Flat): Generator<Element> {
+  if (!quote) return;
   const { text, pieces } = flat(root);
   const parts = new Set<Element>();
   let n = 0;
@@ -312,6 +313,8 @@ export function find(anchor: Anchor, root: Element = document.body, known: Map<E
   }
   if (el && !root.contains(el)) el = null;
   if (anchor.kind === "Words") {
+    // Nothing stands everywhere, and the search for it would not end.
+    if (!anchor.quote) return null;
     // The place it had is only where to look first: a paragraph put in above moves every place below it. The other parts
     // of the page are looked at if anything around the words is different there.
     const home = el && el !== root && !isHidden(el) ? el : null;

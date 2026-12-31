@@ -25,6 +25,7 @@ for (let i = 0; i < W.length; i++) for (let j = 0; j < i; j++) {
   if (X.root(...b)) for (const u of b) assert.equal(X.root(...b).repeat(u.length / X.root(...b).length), u);
 }
 for (let i = 0; i < W.length; i++) for (let j = 0; j < i; j++) for (let k = 0; k < j; k++) { const b = [W[i], W[j], W[k]], t = X.twice(b); assert.equal(X.remnants(b).includes(""), t !== null); if (t) assert(reads(b, t[0].map((q) => b[q]).join("")) > 1); }
+assert.equal(X.twice(["a", "a"]), null), assert.deepEqual(X.remnants(["a", "a"]), []), assert.equal(X.twice(["a", "a", "ab", "bb"]), null); // a brick that is given twice counts once
 assert.equal(reads(["a", "ab", "ba"], "aba"), 2);
 assert.deepEqual(X.lists.map((b) => { const t = X.twice(b); return t && t[0].map((i) => b[i]).join("").length; }), [10, null, 10, null]);
 for (let n = 1; n < 8; n++) assert.equal(reads(["a", "ab", "bb"], "a" + "b".repeat(n)), 1);

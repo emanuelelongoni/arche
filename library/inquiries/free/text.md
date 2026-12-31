@@ -109,7 +109,7 @@ For (b), read from the other end.
 The bricks $a$, $ab$, $bb$ are strange. Read the text $abbbb\dots$ from the left. Was the first brick $a$ or $ab$? You cannot tell until you have seen how many letters $b$ there are. With an even number it was $a$, with an odd one $ab$. The way is known at the end, *but only at the very end*.
 
 :::try remnants
-Find a method that decides for each finite list of bricks, after finitely many steps, whether some text can be read in two ways.
+Find a method that decides for each finite list of different bricks, after finitely many steps, whether some text can be read in two ways.
 +++ A hint
 Let the reader who is behind always lay the next brick. Then one is ahead by some letters. What does the rest of the game depend on?
 +++ Another hint
@@ -164,7 +164,7 @@ Two words that are not empty satisfy $uv = vu$. What follows? And how can one te
 If $u = v$, both are repetitions of $u$. If $u$ and $v$ are different, then $uv = vu$ is a text with two readings, and by the law both are repetitions of one word. Therefore two *different* bricks forget exactly if $uv = vu$. One has to write only two words side by side and compare. (An empty word is no brick. It satisfies $uv = vu$ with every word $v$.)
 :::
 
-So two bricks either remember everything, or they do not even remember which of the two came first.
+So two different bricks either remember everything, or they do not even remember which of the two came first.
 
 :::found
 With $1$ and $1$ the larger number betrays the last step. With bricks, one looks at what sticks out. For two bricks there is only one way to forget: both repeat the same word.
@@ -378,9 +378,9 @@ $(1,1)$ becomes $(-1,1)$ by $A$, then $(-1,-1)$ by $b$, then $(1,-1)$ by $A$, an
 :::
 
 :::try inside
-Let $u$ and $v$ be two histories with steps of two, for example $u = ab$ and $v = aBa$. Use them as bricks, and allow taking back $u$ and $v$, too. When can they forget? Compare with the law on two bricks, and guess.
+Let $u$ and $v$ be two histories with steps of two, for example $u = ab$ and $v = aBa$. Let $U$ and $V$ be two new letters that stand for $u$ and $v$. They are two letters even if $u$ and $v$ are the same history, or empty. Write histories without detours in $U$, $V$ and their opposites, and then put in $u$ and $v$ and cut out the detours. When can two different ones become the same history? Then we say that $u$ and $v$ forget. Compare with the law on two bricks, and guess.
 +++ Ours
-As before: exactly if both are repetitions of one history $w$, and detours are cut out. Here one may repeat $w$ or its opposite, or take it no time at all, so $u = w^i$ and $v = w^j$ with any whole numbers $i, j$, also $0$ and negative ones. Then of course they forget, since $uv = vu$. That nothing else can happen is again a theorem. In our example $uv = abaBa$ and $vu = aBaab$ are different histories, so $u$ and $v$ remember everything.
+As before: exactly if both are repetitions of one history $w$, and detours are cut out. Here one may repeat $w$ or its opposite, or take it no time at all, so $u = w^i$ and $v = w^j$ with any whole numbers $i, j$, also $0$ and negative ones. Then of course they forget, since $UV$ and $VU$ are different, but $uv = vu$. That nothing else can happen is again a theorem. In our example $uv = abaBa$ and $vu = aBaab$ are different histories, so $u$ and $v$ remember everything.
 :::
 
 :::read R:dev.grp.letters.one-relation.same-twelve | Which equations can two words satisfy?
@@ -508,7 +508,7 @@ Prove it.
 +++ A hint
 How large can the numbers get if one begins with $(1,0)$ or $(0,1)$ and takes $n$ steps?
 +++ Another hint
-If $p$ is deceived, it divides a certain number that is not $0$. How many different odd prime numbers can divide a number that is at most $3^n + 1$?
+If $p$ is deceived, it divides a certain number that is not $0$. How many different odd prime numbers can divide a number that is not $0$ and has at most the size $3^n + 1$, without its sign?
 +++ Ours
 Let both numbers in a pair have at most the size $M$, without signs. After a step of two they have at most the size $M + 2M = 3M$. So $(1,0)$ and $(0,1)$ become pairs with numbers of size at most $3^n$.
 
@@ -725,7 +725,7 @@ If the end means the whole map, it knows the way if and only if the steps obey n
 
 To *prove* it, look for a place where the last step shows. The larger number, the left or the right half of the line, the jump out of one part of the plane into another. If the last step always shows, if it can be undone, and if one sees when to stop, everything shows. If you see no such place, a remainder may help, or the steps may have a twin where the last step can be seen.
 
-To *disprove* it, two different histories with the same map are enough. If steps can be taken back, one word is enough that brings everything back and does not become empty when the detours are cut out. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. It may be hidden until the twenty-seventh step.
+To *disprove* it, two different histories with the same map are enough. If steps can be taken back, one word is enough that brings everything back and does not become empty when the detours are cut out. It may be a law that holds for everybody, as for turns and shifts. It may come from a special length, as with the rounds that close. And one may have to look for a long time: for the two machines with $\frac23$ and $\frac35$ the first two different histories with the same map have twenty-seven steps each.
 
-Is there a method that always decides it? For bricks there is one, and for two bricks one line is enough: they remember everything, or they are repetitions of one word. For the two machines nobody knows a method. For all finite lists of steps with three numbers there is none.
+Is there a method that always decides it? For bricks there is one, and for two different bricks one line is enough: they remember everything, or they are repetitions of one word. For the two machines nobody knows a method. For all finite lists of steps with three numbers there is none.
 :::

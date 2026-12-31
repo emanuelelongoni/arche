@@ -17,10 +17,10 @@ export const goalSays = ([x, y], [u, v]) => (x === u && y === v ? "There it is."
 // ---- Bricks: two rows built from the same bricks
 /** What sticks out of the longer row, or null if the rows disagree somewhere. */
 export const over = (top, low) => (top.startsWith(low) ? top.slice(low.length) : low.startsWith(top) ? low.slice(top.length) : null);
-/** A shortest text that can be read in two ways, as two lists of numbers of bricks, or null. */
+/** A shortest text that can be read in two ways, as two lists of numbers of bricks, or null. The first two bricks are different words, so a brick that is given twice counts once. */
 export const twice = (bricks) => {
   const seen = new Set(), row = [];
-  bricks.forEach((u, i) => bricks.forEach((v, j) => { if (i < j && over(u, v) !== null) row.push([[i], [j]]); }));
+  bricks.forEach((u, i) => bricks.forEach((v, j) => { if (i < j && u !== v && over(u, v) !== null) row.push([[i], [j]]); }));
   const text = (l) => l.map((i) => bricks[i]).join("");
   while (row.length) {
     row.sort((p, q) => Math.max(...p.map((l) => text(l).length)) - Math.max(...q.map((l) => text(l).length)));
@@ -36,7 +36,7 @@ export const twice = (bricks) => {
 export const remnants = (bricks) => {
   const out = new Set(), todo = [];
   const add = (r) => { if (r !== null && !out.has(r)) (out.add(r), todo.push(r)); };
-  bricks.forEach((u, i) => bricks.forEach((v, j) => i !== j && add(over(u, v))));
+  bricks.forEach((u) => bricks.forEach((v) => u !== v && add(over(u, v))));
   while (todo.length) { const r = todo.pop(); if (r) for (const b of bricks) add(over(r, b)); }
   return [...out];
 };
@@ -137,7 +137,8 @@ export const roundsSays = (m) => {
   if (!n) return "The points stay on an ellipse. After none of the first 40 rounds is the point closer than 0.02 to the beginning.";
   return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001 away" : `less than 0.02 away, about ${n.far.toFixed(5)}`}.`;
 };
-/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. If there is none, the end of the slider. */
+/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. If there is none, the end of the slider.
+    m is a setting of the slider or the value √2 − 1 of the button: a value within 5e-10 of a setting counts as this setting. */
 export const nudge = (m, d) => {
   const q = (m - 0.1) / 0.0005, on = Math.abs(q - Math.round(q)) < 1e-6, k = on ? Math.round(q) + d : d > 0 ? Math.ceil(q) : Math.floor(q);
   return +(0.1 + 0.0005 * Math.max(0, Math.min(4400, k))).toFixed(4);

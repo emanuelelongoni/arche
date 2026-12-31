@@ -58,7 +58,7 @@ $\langle n, v_1\rangle = 1 - 1 - 1 = -1$, and the same for $v_2$ and $v_3$. *So 
 
 So $u = n + e$ with $\langle e, v_i\rangle = 0$ for all three $i$. The space has dimension $4$. So the vectors that are perpendicular to $v_1, v_2, v_3$ form a line. (The three vectors are independent: if $\sum c_iv_i = 0$, multiply by $v_i$. This gives $2c_i = c_1 + c_2 + c_3$ for each $i$. So all $c_i$ are equal to one $c$ with $2c = 3c$, and $c = 0$.)
 
-Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then $d_0$ has a multiple $d$ with $\langle d, d\rangle = 1$. The vector $-d$ is another one, and we take the one whose first entry is not negative.
+Let $d_0$ be a vector that spans this line. Suppose that $\langle d_0, d_0\rangle > 0$. Then $d_0$ has a multiple $d$ with $\langle d, d\rangle = 1$. The vector $-d$ is another one, and we take the one whose first entry is not negative. (If the first entry is $0$, we may take either.)
 
 :::pause
 Find all solutions $u = n + td$ of $\langle u, u\rangle = 1$.
@@ -108,7 +108,7 @@ The vectors $(k, w, -k)$ have the length $|w|^2 + k^2$. How large is the space o
 It has dimension $3$, and all its vectors except $0$ have a positive length. A plane and a space of dimension $3$ in a space of dimension $4$ have a common line, because $2 + 3 > 4$. So every plane contains a vector of positive length. *There is no room for two perpendicular directions with a minus.*
 :::
 
-So $d$ exists, and it is the vector of a circle or line. As it is perpendicular to $v_1, v_2, v_3$, its circle crosses the three at right angles, and it goes through the three points of contact. The reflection $v \mapsto v - 2\langle v, d\rangle d$ leaves the three in their places and exchanges $u_+$ and $u_-$. *So the inversion in this circle exchanges the two places.*
+So $d$ exists, and it is the vector of a circle or line. As it is perpendicular to $v_1, v_2, v_3$, its circle crosses the three at right angles, and it goes through the three points of contact. The reflection $v \mapsto v - 2\langle v, d\rangle d$ leaves the three in their places and exchanges $u_+$ and $u_-$. *So the inversion in this circle exchanges the two places.* (If the first entry of $d$ is $0$, it is a line, and the inversion is the mirror at this line. Then the two places have the same curvature. This is so for the three circles at the beginning.)
 
 *Can a circle touch the three with other signs?* If each of its two sides overlaps at least one of them, one gets the product $1$ with some and $-1$ with others. [One can show](/atom/geo.circles.fourth-circle.proof) that then it is one of the three circles itself.
 
@@ -143,7 +143,7 @@ One vector that satisfies the linear equations is easy to guess.
 +++
 Let $n = v_1 + v_2 + v_3$. Then $\langle n, v_i\rangle = 1 - 1 - 1 = -1$, and $\langle n, n\rangle = -3$. If $u$ satisfies the three linear equations, then $u - n$ is perpendicular to all $v_i$, so $u = n + td$. Then $\langle u, u\rangle = -3 + t^2$, since $\langle n, d\rangle = 0$. So $u = n \pm 2d$.
 
-The sum of the two solutions is $2n$. The curvature is the first entry, so $k_+ + k_- = 2(k_1 + k_2 + k_3)$. At the beginning there are four circles that touch each other, with the curvatures $-1, 2, 2, 3$. Each new circle touches three circles that touch each other, and the other place next to these three is already taken by a circle of the figure. By induction the four curvatures are whole. So the new curvature $k_- = 2(k_1 + k_2 + k_3) - k_+$ is whole, too.
+The sum of the two solutions is $2n$. The curvature is the first entry, so $k_+ + k_- = 2(k_1 + k_2 + k_3)$. At the beginning there are four circles that touch each other, with the curvatures $-1, 2, 2, 3$. Each new circle touches three circles that touch each other, and the other place next to these three is already taken by a circle of the figure. By induction the four curvatures are whole. If the circle in the other place has the curvature $k$, the new one has $2(k_1 + k_2 + k_3) - k$. So it is whole, too.
 :::
 
 :::recall guess
@@ -197,7 +197,7 @@ $$\begin{gathered}
 \end{gathered}$$
 As the fractions are different, $ps - qr$ is a whole number other than $0$. So this is never negative, and it is $0$ exactly for $ps - qr = \pm1$.
 
-(b) That of $\frac{p + r}{q + s}$. We have $(p + r)q - (q + s)p = rq - sp = \mp1$ and $(p + r)s - (q + s)r = ps - qr = \pm1$. So the fraction is in lowest terms, and by (a) its circle touches both. It lies between the two others. It is the only one between them. For if a circle of radius $t$ touches the line and the circle of radius $\frac1{2q^2}$, then by the Pythagorean theorem the points where the two touch the line are at the distance $2\sqrt{\frac t{2q^2}} = \frac{\sqrt{2t}}q$. For the other one it is $\frac{\sqrt{2t}}s$. Together this is $\bigl|\frac pq - \frac rs\bigr| = \frac1{qs}$. So $\sqrt{2t} = \frac1{q + s}$, and this fixes the radius and the point. In curvatures: $0 + 2q^2 + 2s^2 \pm 2\sqrt{4q^2s^2} = 2(q \pm s)^2$. *Here the sum of the two places is the equation $(q + s)^2 + (q - s)^2 = 2(q^2 + s^2)$.*
+(b) That of $\frac{p + r}{q + s}$. We have $(p + r)q - (q + s)p = rq - sp = \mp1$ and $(p + r)s - (q + s)r = ps - qr = \pm1$. So the fraction is in lowest terms, and by (a) its circle touches both. It lies between the two others. It is the only one between them. For let a circle of radius $t$ touch the line at a point strictly between the two fractions, and let it touch both circles. Then it lies above the line. And it touches them from outside: if one of two circles on the same side of a line lies in the other and both touch the line, they touch it at the same point. So by the Pythagorean theorem the points where the two touch the line are at the distance $2\sqrt{\frac t{2q^2}} = \frac{\sqrt{2t}}q$. For the other one it is $\frac{\sqrt{2t}}s$. Together this is $\bigl|\frac pq - \frac rs\bigr| = \frac1{qs}$. So $\sqrt{2t} = \frac1{q + s}$, and this fixes the radius and the point. In curvatures: $0 + 2q^2 + 2s^2 \pm 2\sqrt{4q^2s^2} = 2(q \pm s)^2$. *Here the sum of the two places is the equation $(q + s)^2 + (q - s)^2 = 2(q^2 + s^2)$.*
 :::
 
 :::write strip proof | Between two lines

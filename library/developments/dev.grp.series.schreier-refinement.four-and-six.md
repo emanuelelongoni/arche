@@ -157,7 +157,7 @@ A stick of length $1$ is cut into pieces of the lengths $a_1, \dots, a_m$. A sec
 
 (b) Compare this with the theorem on routes. What corresponds to $H_i \cap K_j$, and what is easier here?
 
-(c) Now two sticks have been cut into pieces, and the second person has thrown the pieces into a bag, so that their order is lost. Show that the sticks can still be cut further until the pieces agree. What does the group theorem say in this situation?
+(c) Now two sticks have been cut into pieces, and the second person has thrown the pieces into a bag, so that their order is lost. Show that the sticks can still be cut further until the pieces agree. Now take the pieces of two routes through the same group, each with at least one step, and forget their order. Can these pieces still be cut further until they agree? Can one put them together again in any order?
 +++ hint
 Lay the sticks beside each other. Where are the cuts?
 +++
@@ -165,7 +165,9 @@ Lay the sticks beside each other. Where are the cuts?
 
 (b) If the route is the stick from the top to the bottom, $H_i \cap K_j$ corresponds to the shorter of the two rests, from the later one of two cuts to the end. For sticks one of two rests always contains the other, so there *is* a common refinement. Among the subgroups of a group neither of two need contain the other. So one is sure only of the same pieces and not of the same places. And the table has $mn$ places, where the line has at most $m + n - 1$ parts, and fewer if two cuts fall together.
 
-(c) Take the pieces out of the bag in any order and lay them in a row. They have the length $1$ together. Then use (a). In a group one cannot do this: the pieces do not say in which order they can be put together again. In $S_3 > A_3 > \lbrace e \rbrace$ the piece $C_2$ comes first and then $C_3$. The other order would need a normal subgroup with two elements, and $S_3$ has none, because its three exchanges are conjugate. In $C_6$ both orders occur. That is why the group theorem speaks of two routes through the *same group* and not of two lists.
+(c) Take the pieces out of the bag in any order and lay them in a row. They have the length $1$ together. Then use (a). The pieces of the two routes can still be cut further until they agree, up to order and isomorphism. For apply the theorem to the routes from which they came. If groups are inserted between $H$ and $N$, divide these groups by $N$. This gives a route through the old piece $H/N$, and its pieces are isomorphic to the new ones. So each old piece is cut by itself, and its place in the route does not matter.
+
+But one cannot put the pieces together again in any order. In $S_3 > A_3 > \lbrace e \rbrace$ the piece $C_2$ comes first and then $C_3$. The other order would need a normal subgroup with two elements, and $S_3$ has none, because its three exchanges are conjugate. In $C_6$ both orders occur. So we may not lay the pieces in a row as we did with the stick, and the proof begins with the two routes and not with two lists.
 :::
 
 :::write heisenberg proof | Three infinite pieces

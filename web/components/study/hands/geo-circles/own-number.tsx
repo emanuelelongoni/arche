@@ -15,7 +15,9 @@ const PAIRS: [string, V, V][] = [
   ["two that cross", circle([-1.5, 0], 3), circle([2, 0], 2)],
   ["two that are apart", circle([-3, 0], 2), circle([2.5, 0], 1.5)],
 ];
-const number = (a: V, b: V) => (radius(a) ** 2 + radius(b) ** 2 - far(centre(a), centre(b)) ** 2) / (2 * radius(a) * radius(b)) + 1e-9;
+const number = (a: V, b: V) => (radius(a) ** 2 + radius(b) ** 2 - far(centre(a), centre(b)) ** 2) / (2 * radius(a) * radius(b));
+/** Rounded in the same way on both sides of 0, so that g and −g look alike. */
+const round = (g: number) => dec(Math.sign(g) * (Math.abs(g) + 1e-9), 4);
 
 /** Two circles, their images under an inversion, and the number that stays. */
 export default function OwnNumber() {
@@ -46,8 +48,8 @@ export default function OwnNumber() {
         </Sheet>
       </div>
       <div className="duo__say" aria-live="polite">
-        <p>Before: {say(a, b)}. The number is {dec(number(a, b), 3)}.</p>
-        {flat ? <p>The centre o lies on one of the circles, or almost. Its image is a line and has no radius. The formula says nothing here.</p> : <p>After the inversion with the centre o: {say(A, B)}. The number is {dec(number(A, B), 3)}.</p>}
+        <p>Before: {say(a, b)}. The number is about {round(number(a, b))}.</p>
+        {flat ? <p>The centre o lies on one of the circles, or almost. On the circle, the image of this circle is a line and has no radius, and the formula says nothing.</p> : <p>After the inversion with the centre o, with rounded lengths: {say(A, B)}. The number is about {round(number(A, B))}.</p>}
       </div>
     </>
   );

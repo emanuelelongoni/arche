@@ -137,7 +137,7 @@ export const roundsSays = (m) => {
   if (!n) return "The points stay on an ellipse. After none of the first 40 rounds is the point closer than 0.02 to the beginning.";
   return n.far < 1e-9 ? `After ${n.rounds} rounds the point is back where it began, as far as the computer can calculate.` : `After ${n.rounds} rounds the point is almost back. It is ${n.far < 5e-5 ? "less than 0.0001 away" : `less than 0.02 away, about ${n.far.toFixed(5)}`}.`;
 };
-/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. */
+/** The next setting of the slider (0.1, 0.1005, 0.101, ..., 2.3) above m for d = 1, or below m for d = -1. If there is none, the end of the slider. */
 export const nudge = (m, d) => {
   const q = (m - 0.1) / 0.0005, on = Math.abs(q - Math.round(q)) < 1e-6, k = on ? Math.round(q) + d : d > 0 ? Math.ceil(q) : Math.floor(q);
   return +(0.1 + 0.0005 * Math.max(0, Math.min(4400, k))).toFixed(4);

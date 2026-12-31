@@ -86,7 +86,7 @@ piles:
     - $2^2 \cdot 5^2$.
     - $11^2$.
     - $7 \cdot 11 \cdot 13$.
-    explanation: It excludes all numbers that are not powers of a prime. That for each power of a prime there is a field is a different theorem. Such a field consists of the [solutions of $x^{p^n} = x$](/atom/fld.finite.fixed-field).
+    explanation: It excludes all numbers that are not powers of a prime. That for each power of a prime there is a field is a different theorem. For a prime $p$ and $n \ge 1$ one solves $x^{p^n} = x$ in an algebraic closure of $\mathbb F_p$, the field with $p$ elements. The solutions form a field, because $x \mapsto x^p$ respects sums and products there and so does its $n$-fold repetition, whose fixed points they are. There are exactly $p^n$ of them, because the polynomial $X^{p^n} - X$ splits there into linear factors, and it has no double zero, since its derivative is $-1$.
     lean:
       status: open
       scope: To be written.

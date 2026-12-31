@@ -88,7 +88,7 @@ The given triangle has the same angles. So it is similar to the one that we have
 In a triangle draw at each corner the two rays that divide its angle into three equal parts. The three points in which the two rays beside each side meet are the corners of an equilateral triangle.
 :::
 
-This is the idea of John Conway's proof. *One may begin with the end if what one builds is, up to similarity, everything that there is.* Here it works because the angles determine a triangle up to similarity. If the data were the lengths of the sides, one would have to build a triangle with these sides, and one could not choose the size of the inner one.
+This is the idea of John Conway's proof. *One may begin with the end if the claim passes from a figure to every similar one, and if what one builds is, up to similarity, everything that there is.* Here it works because a similarity keeps thirds of angles and equal lengths, and because the angles determine a triangle up to similarity. This works also if the three sides are given: they determine the angles, one begins with an inner side of length $1$, and at the end one multiplies all lengths by the ratio of a given side to the side that has been built in its place.
 
 ::drills end
 
@@ -99,7 +99,7 @@ The proof is short and complete. It does not say how anybody could have found th
 Let the corners $a, b, c$ run against the clock. Let $f_1$ be the turn about $a$ by $2\alpha$, $f_2$ the turn about $b$ by $2\beta$ and $f_3$ the turn about $c$ by $2\gamma$, all against the clock. Why twice the third of the angle? Because of mirrors: if one reflects first in a line $\ell$ and then in a line $\ell'$ through the same point, the result is the turn by *twice* the angle from $\ell$ to $\ell'$.
 
 :::pause
-Let $\ell$ be the ray from $a$ beside $ab$, and $m$ the ray from $b$ beside $ab$. Write $f_1$ and $f_2$ with the mirrors $s_\ell$, $s_m$ and $s_{ab}$. What is $f_1f_2$ (first $f_2$, then $f_1$)?
+Let $\ell$ be the whole line that contains the ray from $a$ beside $ab$, and $m$ the line that contains the ray from $b$ beside $ab$. Let $ab$ mean the whole side line, too. Write $f_1$ and $f_2$ with the mirrors $s_\ell$, $s_m$ and $s_{ab}$. What is $f_1f_2$ (first $f_2$, then $f_1$)?
 +++
 $\ell$ arises from $ab$ by the turn by $\alpha$ about $a$, so $f_1 = s_\ell s_{ab}$. And $ab$ arises from $m$ by the turn by $\beta$ about $b$, so $f_2 = s_{ab}s_m$. In the product $s_{ab}$ cancels: $f_1f_2 = s_\ell s_m$.
 :::
@@ -107,7 +107,7 @@ $\ell$ arises from $ab$ by the turn by $\alpha$ about $a$, so $f_1 = s_\ell s_{a
 [The point $p$ lies on $\ell$ and on $m$][^mirrors]. So both mirrors leave it where it is. *The point $p$ is the fixed point of $f_1f_2$.* In the same way $q$ is the fixed point of $f_2f_3$, and $r$ is that of $f_3f_1$.
 
 [^mirrors]: ![mirrors]
-  The side $ab$, and the mirrors $\ell$ and $m$. A turn by $\alpha$ about $a$ carries $ab$ to $\ell$, and a turn by $\beta$ about $b$ carries $m$ to $ab$. The turns $f_1$ and $f_2$ go twice as far.
+  The side $ab$, and the mirrors $\ell$ and $m$. A turn by $\alpha$ about $a$ carries the line $ab$ to the line $\ell$, and a turn by $\beta$ about $b$ carries the line $m$ to the line $ab$. The turns $f_1$ and $f_2$ go twice as far.
 
 :::pause
 $f_1^3$ is the turn about $a$ by $6\alpha$, twice the angle of the triangle. Write it with the mirrors in the sides. What is $f_1^3f_2^3f_3^3$?
@@ -115,7 +115,7 @@ $f_1^3$ is the turn about $a$ by $6\alpha$, twice the angle of the triangle. Wri
 $f_1^3 = s_{ca}s_{ab}$, $f_2^3 = s_{ab}s_{bc}$, $f_3^3 = s_{bc}s_{ca}$. In the product everything cancels: $f_1^3f_2^3f_3^3 = 1$.
 :::
 
-So the three points are the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$, and the cubes of the three turns cancel. No single angle and no length is left in the problem, only the sum of the angles. Now let the plane be the plane of complex numbers. The turns are maps $z \mapsto a_iz + b_i$. The product $a_1a_2a_3$ is the turn by $2\alpha + 2\beta + 2\gamma = 120^\circ$, that is $\omega = e^{2\pi i/3}$. The rest is a calculation with these maps, and it gives
+So the three points are the fixed points of $f_1f_2$, $f_2f_3$, $f_3f_1$, and the cubes of the three turns cancel. The calculation needs no particular angle and no particular length. It uses the sum of the angles, their bounds and the cubes. Only at the end, to see that the three points are different, we look at the rays again. Now let the plane be the plane of complex numbers. The turns are maps $z \mapsto a_iz + b_i$. The product $a_1a_2a_3$ is the turn by $2\alpha + 2\beta + 2\gamma = 120^\circ$, that is $\omega = e^{2\pi i/3}$. The rest is a calculation with these maps, and it gives
 
 $$p + \omega q + \omega^2r = 0 .$$
 
@@ -130,7 +130,7 @@ $$(a_2^2 + a_2 + 1)\,b_2 + a_2^3\,(a_3^2 + a_3 + 1)\,b_3 = 0 .$$
 
 The angles $2\beta$ and $2\gamma$ are between $0^\circ$ and $120^\circ$, so neither bracket is $0$. So there is a number $t$ with $b_2 = t\,a_2^3(a_3^2 + a_3 + 1)$ and $b_3 = -t\,(a_2^2 + a_2 + 1)$.
 
-Now compute the fixed points. The fixed point of $z \mapsto uz + v$ is $\frac v{1 - u}$. Use $a_1a_2a_3 = \omega$ and $x^2 + x + 1 = (x - \omega)(x - \omega^2)$. The result is
+Now compute the fixed points. For $u \ne 1$ the only fixed point of $z \mapsto uz + v$ is $\frac v{1 - u}$. Here $u$ is the product of two of the $a_i$, a turn by an angle between $0^\circ$ and $120^\circ$, so it is not $1$. Use $a_1a_2a_3 = \omega$ and $x^2 + x + 1 = (x - \omega)(x - \omega^2)$. The result is
 
 $$\begin{gathered}
 p = t\,\omega\,a_2^2\,(a_3 - \omega^2), \\[2pt]

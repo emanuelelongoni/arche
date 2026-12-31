@@ -69,7 +69,7 @@ Prove the claim on the rank. Conclude that the rank of $A$ is the largest $k$ fo
 +++ hint
 Choose a basis of $V$ that contains a basis of the kernel.
 +++
-Let $e_{r+1},\dots,e_n$ be a basis of the kernel, and extend it by $e_1,\dots,e_r$ to a basis of $V$. Then $f(e_1),\dots,f(e_r)$ are independent. Extend them to a basis of $W$. A product of $k$ of the vectors $e_i$ goes to $0$ if one of them lies in the kernel. The products with all $k$ indices at most $r$ go to different elements of the basis of $\Lambda^kW$. There are $\binom rk$ of them.
+Let $e_{r+1},\dots,e_n$ be a basis of the kernel, and extend it by $e_1,\dots,e_r$ to a basis of $V$. Then $f(e_1),\dots,f(e_r)$ are independent. Extend them to a basis of $W$. A product of $k$ of the vectors $e_i$ goes to $0$ if one of them lies in the kernel. The products $e_{i_1}\wedge\dots\wedge e_{i_k}$ with $1\le i_1<\dots<i_k\le r$ go to different elements of the basis of $\Lambda^kW$. There are $\binom rk$ of them.
 
 So $\Lambda^kf\ne0$ exactly if $k\le r$. And a matrix is $0$ exactly if all its entries are $0$, which are the minors with $k$ rows. [We knew this](/read/dev.lin.rank.minors.root-in-the-answer), and now it is one case of a count.
 :::
@@ -78,7 +78,7 @@ So $\Lambda^kf\ne0$ exactly if $k\le r$. And a matrix is $0$ exactly if all its 
 
 ## Each plane has its own factor
 
-In the plane there is only one plane, and a matrix multiplies [all areas by the same factor](/read/dev.lin.det.maps.same-factor), its determinant. In space there are many planes.
+In the plane there is only one plane, and a real matrix multiplies [all areas by the same factor](/read/dev.lin.det.maps.same-factor): areas with a sign by its determinant, and ordinary areas by the absolute value of it. In space there are many planes.
 
 :::pause
 Let $A$ stretch the three axes by $3$, $2$ and $1$. By which factor are areas multiplied in the plane of the first two axes? In the two other coordinate planes? In the plane of $(1,0,0)$ and $(0,1,1)$?
@@ -91,12 +91,12 @@ $e_1\wedge(e_2+e_3)=e_1\wedge e_2+e_1\wedge e_3$ goes to $6\,e_1\wedge e_2+3\,e_
 [^planes]: ![planes]
   The unit square over the first two axes, and a sheet over the vectors $(1,0,0)$ and $(0,1,1)$, before and after the stretching.
 
-The coordinate planes are kept by this $A$. In general, a plane with the product $\omega=v\wedge w$ is kept exactly if $\Lambda^2A\,\omega$ is a multiple of $\omega$, at least if $A$ is invertible, for [a product determines its plane](/read/dev.lin.wedge.two.three-shadows). *A kept plane is an eigenvector among the products.*
+The coordinate planes are kept by this $A$. In general, a plane with the product $\omega=v\wedge w$ is kept exactly if $\Lambda^2A\,\omega$ is a multiple of $\omega$, at least if $A$ is invertible, for [a product determines its plane](/read/dev.lin.wedge.two.three-shadows). The product depends on the pair that one takes from the plane, but only by a factor. *So a kept plane is a line of eigenvectors that are products.*
 
 :::pause no
 "Let $K$ be a field. If $\omega\ne0$ in $\Lambda^2K^4$ is an eigenvector of $\Lambda^2A$, then it belongs to a plane that $A$ keeps." Is this right?
 +++
-No. It must be a product. Let $A$ be the identity. Then *every* $\omega$ is an eigenvector. And in four dimensions [there are $\omega$ that are no product](/atom/lin.wedge.false-sum) of two vectors. The next page is about them.
+No. It must be a product. Let $A$ be the identity. Then *every* $\omega\ne0$ is an eigenvector. And in four dimensions [there are $\omega$ that are no product](/atom/lin.wedge.false-sum) of two vectors. The next page is about them.
 :::
 
 ::drills planes
@@ -136,9 +136,9 @@ and $\operatorname{tr}(\Lambda^kA)$ is the sum of the minors $\det A_{S,S}$ over
 If the characteristic polynomial of $A$ has the roots $\lambda_1,\dots,\lambda_n$, with multiplicities, then that of $\Lambda^kA$ has the roots $\prod_{i\in S}\lambda_i$, one for each $S$.
 :::
 
-These are, up to signs, [the coefficients of the characteristic polynomial](/atom/lin.invariant.roots): one has $\det(x-A)=\sum_k(-1)^k\operatorname{tr}(\Lambda^kA)\,x^{n-k}$. So all coefficients have a meaning now. *The coefficient with the number $k$ adds up, over the coordinate planes of dimension $k$, the part of each unit volume that comes back into its own plane.* What goes over into other planes does not count.
+So one has $\det(x-A)=\sum_k(-1)^k\operatorname{tr}(\Lambda^kA)\,x^{n-k}$. Up to signs, the traces $\operatorname{tr}(\Lambda^kA)$ are [the coefficients of the characteristic polynomial](/atom/lin.invariant.roots) of $A$. With the roots $\lambda_i$, the trace is the *sum* of the products $\prod_{i\in S}\lambda_i$ over all $S$ with $k$ numbers. So all coefficients have a meaning now. For a real matrix take a unit cube of dimension $k$ in each coordinate plane of dimension $k$, apply $A$, and project the image back onto the same plane. *$\operatorname{tr}(\Lambda^kA)$ adds up these volumes, each with a sign.* The sign is negative if the orientation is reversed. What goes over into other planes does not count.
 
-Why are the roots of $\Lambda^kA$ the products? Enlarge the field, if necessary, such that it contains all $\lambda_i$. Then there is a basis in which $A$ is triangular. Look at $k=2$. If $Ae_j=\lambda_je_j$ plus earlier basis vectors, then $e_i\wedge e_j$ with $i<j$ goes to $\lambda_i\lambda_j\,e_i\wedge e_j$ plus products of earlier ones. So $\Lambda^2A$ is triangular too, if the pairs are ordered by $i+j$, and the products stand on the diagonal. For larger $k$ it is the same.
+Why are the roots of $\Lambda^kA$ the products? Enlarge the field, if necessary, such that it contains all $\lambda_i$. Then there is a basis in which $A$ is triangular. Look at $k=2$. If $Ae_j=\lambda_je_j$ plus earlier basis vectors, then $e_i\wedge e_j$ with $i<j$ goes to $\lambda_i\lambda_j\,e_i\wedge e_j$ plus terms in which at least one of the two numbers has become smaller and none larger. If the two numbers have become equal, the term is $0$. Otherwise its sum of the two numbers is smaller than $i+j$. So $\Lambda^2A$ is triangular too, if the pairs are ordered by $i+j$, and the products stand on the diagonal. For larger $k$ it is the same, with the sum of the $k$ numbers.
 
 :::pause
 A rotation of space through the angle $\alpha$ has the eigenvalues $1$, $e^{i\alpha}$ and $e^{-i\alpha}$. What are the eigenvalues on the products of two vectors? What does this have to do with the cross product?
@@ -155,9 +155,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A matrix acts on the products of $k$ vectors, factor by factor. The entries of this action are its minors with $k$ rows.
 - That the minors of $AB$ come from those of $A$ and $B$ only says that two maps are applied one after the other.
-- On products of $k$ vectors the rank is $\binom rk$, and the eigenvalues are the products of $k$ eigenvalues.
+- On products of $k$ vectors the rank is $\binom rk$. If the field contains all roots $\lambda_1,\dots,\lambda_n$ of the characteristic polynomial of a square matrix, listed with multiplicities, then the eigenvalues are the products over any $k$ different places of this list.
 - In $\det(1+tA)$ every vector of the basis stays or moves. This gives the sums of the minors on the diagonal.
-- In space the factor for areas can be different in each plane. Only on the products of all $n$ vectors is there one factor for everything.
+- In space the factor for areas can change from plane to plane. On the products of $n$ vectors every matrix with $n$ rows and columns has one factor for everything, its determinant.
 :::
 
 ## Problems

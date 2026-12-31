@@ -27,7 +27,7 @@ Can the first list be turned into the second in this way? And could this be done
 
 Why do these changes not matter for the volumes? The exchanges at $1$ and $3$ touch different volumes, so their order is of no importance. And $1,2,1$ and $2,1,2$ both reverse the first three volumes.
 
-There is one reason for both. Let $s$ and $t$ be two reflections, and let $m$ be the order of $st$. Then
+There is one reason for both. Let $s$ and $t$ be two different reflections, and let $st$ have a finite order $m$. Then
 $$\underbrace{sts\cdots}_{m} = \underbrace{tst\cdots}_{m} .$$
 
 :::pause
@@ -36,12 +36,14 @@ Derive this from $(st)^m = e$ for $m = 2$ and $m = 3$.
 Every reflection is its own inverse. From $stst = e$ one gets $st = t^{-1}s^{-1} = ts$. From $ststst = e$ one gets $sts = t^{-1}s^{-1}t^{-1} = tst$. In general bring the last $m$ letters to the other side.
 :::
 
-To replace one side by the other in a word is called a *braid move*. For the shelf the orders are $3$ for neighbouring places and $2$ for $1$ and $3$. A room between the mirrors of the cube has three walls. Number them so that $1$ and $2$ meet at $60^\circ$, $2$ and $3$ at $45^\circ$, and $1$ and $3$ at $90^\circ$. Then the product of $2$ and $3$ has the order $4$, and the move is $2323 \leftrightarrow 3232$.
+To replace one side by the other in a word is called a *braid move*. For the shelf the order of the product is $3$ for neighbouring places and $2$ for $1$ and $3$. A room between the mirrors of the cube has three walls, as one of the problems shows. Number them so that $1$ and $2$ meet at $60^\circ$, $2$ and $3$ at $45^\circ$, and $1$ and $3$ at $90^\circ$. Then the product of $2$ and $3$ has the order $4$, and the move is $2323 \leftrightarrow 3232$.
 
-As a picture, let the $24$ orders of the four volumes be [the corners of a solid][^solid], with an edge for each exchange of neighbours. A shortest list is a shortest walk along the edges from one corner to the opposite one. *A move pushes the walk over one face.* The hexagons belong to $121 \leftrightarrow 212$ and $232 \leftrightarrow 323$, the squares to $13 \leftrightarrow 31$.
+As a picture, let the $24$ orders of the four volumes be [the corners of a solid][^solid], with an edge for each exchange of neighbours. A shortest list is a shortest walk along the edges from one corner to the opposite one. *A move pushes the walk over one face*, from one half of its border to the other. The hexagons belong to $121 \leftrightarrow 212$ and $232 \leftrightarrow 323$, the squares to $13 \leftrightarrow 31$.
 
 [^solid]: ![solid]
   The solid has eight hexagons and six squares. The walk $1,2,1,3,2,1$ begins at the dark dot, the reverse order, and ends at the light one, the right order. The numbers say which exchange each step is.
+
+  Where does the solid come from? Give each volume one coordinate, its place on the shelf. Then the $24$ orders are points with four coordinates. They all have the sum $10$, so they lie in a space of three dimensions. They do not lie in a plane, for the exchanges of neighbours change $(1,2,3,4)$ in the three independent directions $e_1 - e_2$, $e_2 - e_3$ and $e_3 - e_4$. The solid is the smallest convex one that contains them. To find its faces, take four coefficients and ask for which orders $c_1x_1 + c_2x_2 + c_3x_3 + c_4x_4$ is greatest. The volume with the largest coefficient must stand last, and so on, and only volumes with equal coefficients may be exchanged freely. If just two coefficients are equal, two orders remain, and they differ by an exchange of neighbours. This is an edge. If just three are equal, the volume that stands first or the one that stands last is fixed, and the other three are free. Their places have a fixed sum, and the exchanges of neighbours among them give two independent directions. So this is a face in a plane, with six corners, and there are $4 + 4 = 8$ such hexagons. If the coefficients are equal in two pairs, one pair stands in the first two places and the other in the last two. The two exchanges have perpendicular directions of the same length, so this is a square. There are $6$ of them, one for each choice of the first pair.
 
 ## Two first letters
 
@@ -55,17 +57,19 @@ Let a shortest word for $w$ begin with $s$. On which side of the wall of $s$ is 
 On the other side from $C$. The first step crosses this wall, and a shortest walk crosses no mirror twice.
 :::
 
-So here both walls, that of $s$ and that of $t$, separate $C$ from $wC$. Let $m$ be the order of $st$. Around the edge where these two walls meet stand $2m$ rooms, and $C$ is one of them. The word $sts\cdots$ with $m$ letters leads half way round this edge, and so does $tst\cdots$, [the other way][^around]. Both end in the room $dC$ opposite to $C$, with $d = sts\cdots = tst\cdots$.
+So here both walls, that of $s$ and that of $t$, separate $C$ from $wC$. Let $m$ be the order of $st$. Let the *edge* of the two walls be the set of all points that lie on both mirrors. Choose a point $q$ on it that lies on the side of $C$ of all other walls of $C$, and a small disc around $q$ perpendicular to the edge. [Exactly $2m$ rooms meet this disc][^edge], one in each of $2m$ equal sectors, and $C$ is one of them. The word $sts\cdots$ with $m$ letters leads half way round the edge from sector to sector, and so does $tst\cdots$, [the other way][^around]. Both end in the room $dC$ whose sector is opposite to that of $C$, with $d = sts\cdots = tst\cdots$.
+
+[^edge]: Put on each wall of $C$ the arrow that points to the side of $C$, and let $\alpha$ and $\beta$ be those of $s$ and $t$. Call an arrow of a mirror positive if it points to the side of $C$. [The arrows on the walls are the simple roots](/read/dev.grp.reflections.simple-roots.ten-candles) that belong to these positive arrows. For the simple roots $\delta$ describe $C$ by $(x,\delta) > 0$, because every positive arrow is a combination of them with coefficients that are at least $0$. And none of these conditions can be left out, because [simple roots are linearly independent](/atom/grp.reflections.simple-roots), so that one product can be made $0$ while all others are positive. For the same reason there is a point $q$ with $(q,\alpha) = (q,\beta) = 0$ and a positive product with all the others. Which mirrors pass through $q$? The arrow of a mirror on the side of $C$ is a combination of the arrows of the walls with coefficients that are at least $0$. If its product with $q$ is $0$, only $\alpha$ and $\beta$ occur in it. So this mirror contains the whole edge. Now take a small disc around $q$ that is perpendicular to the edge. The mirrors cut it in lines through $q$, and $C$ cuts out one sector, between the lines of $s$ and $t$. The reflections in the two sides of a sector carry it to its neighbours. So all sectors are images of the first and have the same angle, and no line passes through the inside of a sector. If there are $n$ lines, there are $2n$ sectors with the angle $\frac{180^\circ}n$. Then $st$ turns the disc by $\frac{360^\circ}n$, and it changes nothing along the edge. So it has the order $n$, and $n = m$. The walks of $sts\cdots$ and $tst\cdots$ go from sector to sector in opposite directions. After $m$ steps each has gone half way round and has crossed each of the $m$ lines once.
 
 [^around]: ![around]
-  Six rooms around an edge, seen along it, for $m = 3$. Both ways lead from $C$ to $dC$ and cross the same three mirrors.
+  The six rooms that meet the small disc at $q$, seen along the edge, for $m = 3$. Both ways lead from $C$ to $dC$ and cross the same three mirrors.
 
 :::write common proof | The common beginning
 Show that each of the $m$ mirrors between $C$ and $dC$ also separates $C$ from $wC$.
 +++ hint
 Take the arrows $\alpha$ and $\beta$ that are orthogonal to the walls of $s$ and $t$ and point to the side of $C$. All these mirrors contain the edge where the two walls meet. What do their arrows look like?
 +++
-Let $H$ be one of the $m$ mirrors, and let $\gamma$ be its arrow that points to the side of $C$. The mirror contains the edge, so $\gamma$ is orthogonal to the edge and is a combination $\gamma = a\alpha + b\beta$. As $\gamma$ is a positive root, [its coefficients are at least $0$](/atom/grp.reflections.simple-roots).
+Let $H$ be one of the $m$ mirrors, and let $\gamma$ be its arrow that points to the side of $C$. The mirror contains the edge, so $\gamma$ is orthogonal to the edge and is a combination $\gamma = a\alpha + b\beta$. The arrows on the walls of $C$ are the simple roots, as the note on the edge shows, and $\gamma$ is a positive root. So [its coefficients are at least $0$](/atom/grp.reflections.simple-roots).
 
 Let $p$ be a point of $wC$. Both walls separate it from $C$, so $(p,\alpha) < 0$ and $(p,\beta) < 0$. Hence $(p,\gamma) = a(p,\alpha) + b(p,\beta) < 0$. So $H$ separates $wC$ from $C$.
 :::
@@ -78,14 +82,14 @@ Why is no mirror crossed twice if one goes from $C$ to $dC$ and then by a shorte
 Suppose that a mirror is crossed on both parts. Then it separates $C$ from $dC$, and $dC$ from $wC$. So $C$ and $wC$ are on the same side. But it is one of the $m$ mirrors, and these separate $C$ from $wC$.
 :::
 
-Put $w' = d^{-1}w$. A walk from $dC$ to $wC$ is a word for $w'$, because $wC = d\,w'C$. So $w = d\,w'$ with $\ell(w) = m + \ell(w')$. Let $x$ be a shortest word for $w'$. *Now there are two more shortest words for $w$*, namely
+Put $w' = d^{-1}w$. A walk from $dC$ to $wC$ is a word for $w'$, because $wC = d\,w'C$. So $w = d\,w'$ with $\ell(w) = m + \ell(w')$. Let $x$ be a shortest word for $w'$. *So we can choose two shortest words for $w$ with the same end*, namely
 $$\underbrace{sts\cdots}_{m}\,x \qquad\text{and}\qquad \underbrace{tst\cdots}_{m}\,x ,$$
-and one braid move leads from one to the other.
+and one braid move leads from one to the other. One of them, or both, may be among the words that were given.
 
 :::write matsumoto proof | The bridge
 Show that any two shortest words for the same element are connected by braid moves.
 +++ hint
-Use induction on the number of letters. If the first letters are different, put the two new words between the given ones.
+Use induction on the number of letters. If the first letters are different, put these two words between the given ones.
 +++
 We use induction on $\ell(w)$. For $\ell(w) = 0$ there is only the empty word. Let two shortest words for $w$ be given.
 
@@ -100,7 +104,7 @@ Let $W$ be a finite group that is generated by reflections. Any two shortest wor
 
 This is [the theorem of Matsumoto and Tits][^sixteen].
 
-[^sixteen]: For the shelf in reverse order there are $16$ shortest lists, and all of them are connected.
+[^sixteen]: For the shelf in reverse order there are $16$ shortest lists, and all of them are connected. To count them, let $F(p)$ be the number of shortest lists that sort the order $p$. The first exchange must remove a wrong pair of neighbours, and each such exchange is possible. So $F(p)$ is the sum of $F$ over the orders to which these exchanges lead, and $F(1234) = 1$. In this way one finds $F(3421) = 5$, $F(4231) = 6$ and $F(4312) = 5$, so $F(4321) = 16$.
 
 :::recall guess
 Yes to both. For example $121321$, $212321$, $213231$, $231231$, $231213$, $232123$, $323123$.
@@ -113,7 +117,7 @@ Yes to both. For example $121321$, $212321$, $213231$, $231231$, $231213$, $2321
 :::pause no
 Can any two words with the same value be connected by braid moves?
 +++
-No. A braid move does not change the number of letters. The words $ss$ and the empty word have the same value. Even with equally many letters it fails: to $ss$ and $tt$ no move applies.
+No, not in general. A braid move does not change the number of letters. As soon as there is a wall $s$, the words $ss$ and the empty word have the same value and different numbers of letters. If there are two walls $s \ne t$, it fails even with equally many letters: $ss$ and $tt$ have the same value, and no move applies to them.
 :::
 
 When we built the bridge between two words, we took the first letter away and said that the rest is still a shortest word. This is one place where we used that the words are shortest.
@@ -128,9 +132,9 @@ Read the word from the left and stop at the first letter $s$ with which it is no
 Let $r_1\cdots r_j$ be the first beginning of the word that is not shortest, and let $w = r_1\cdots r_{j-1}$ and $s = r_j$. The word $r_1\cdots r_{j-1}$ is shortest, so $\ell(w) = j-1$. The length of $ws$ is $\ell(w)+1$ or $\ell(w)-1$, and it is not $j$, so it is $j-2$. Take a shortest word $y$ for $ws$ and write $s$ behind it. This gives $w$ and has $j-1$ letters, so it is a shortest word for $w$. By the theorem braid moves turn $r_1\cdots r_{j-1}$ into $y\,s$. The next letter of the long word is $s$ again.
 :::
 
-This gives [a procedure](/atom/grp.reflections.coxeter) to decide whether two words have the same value. Write one behind the reverse of the other, and ask whether the result has the value $e$. Try all braid moves. There are only finitely many words with this number of letters. If somewhere two equal neighbours appear, cancel them and go on. If not, the word is shortest, and its value is $e$ only if it is empty. *At no time does the word have to become longer.*
+This gives [a procedure](/atom/grp.reflections.coxeter) to decide whether two words have the same value. Write one behind the reverse of the other, and ask whether the result has the value $e$. Keep a list of words that begins with this one. Apply each possible braid move to each word on the list, and add the results that are not yet on it. There are only finitely many words with this number of letters, so this comes to an end. If a word with two equal neighbours appears, cancel them and begin a new list with the shorter word. If the list is complete and there is no such word on it, the word is shortest, and its value is $e$ only if it is empty. One move is often not enough: with the letters of the shelf, $1231232132$ has the value $e$, and only after two moves do equal neighbours appear. *At no time does the word have to become longer.*
 
-In a finite group one could also multiply everything out. The gift is that the words never grow, and that only letters are moved. There are [groups given by finitely many relations](/atom/grp.undecidable.novikov-boone) for which no procedure at all can decide such questions.
+In a finite group one could also multiply everything out. The gift is that one works on the word alone. One replaces alternating parts and deletes equal neighbours, and the word never grows. There are [groups given by finitely many relations](/atom/grp.undecidable.novikov-boone) for which no procedure at all can decide such questions.
 
 ## All relations
 
@@ -141,7 +145,7 @@ Let $W$ be a finite group that is generated by reflections, with the reflections
 $$s^2 = e, \qquad (st)^{m(s,t)} = e \quad (s \ne t) .$$
 :::
 
-So *a finite group of mirrors is known completely from the angles between the walls of one room*. The walls $s$ and $t$ form the angle $\frac{180^\circ}{m(s,t)}$. Can one also begin with the orders, and [choose them freely](/read/dev.grp.reflections.tits-cone.two-three-seven)?
+So *a finite group of mirrors is known, up to isomorphism, if one knows the walls of one room and the angle for each pair of them*. A mere list of the angles is not enough, for it matters which pairs they belong to. For example, let $S_3 \times S_3$ act on six coordinates, and $S_4 \times C_2$ on five, where $C_2$ changes the sign of the last one. Both rooms have four walls, with two angles of $60^\circ$ and four of $90^\circ$. In the first group the two pairs with $60^\circ$ have no wall in common, in the second they have one. The groups have $36$ and $48$ elements. The walls $s$ and $t$ form the angle $\frac{180^\circ}{m(s,t)}$. Can one also begin with the orders, and [choose them freely](/read/dev.grp.reflections.tits-cone.two-three-seven)?
 
 :::pause
 Write down a presentation of the group of all permutations of four things with three generators.
@@ -158,8 +162,8 @@ $$S_4 = \langle a, b, c \mid a^2 = b^2 = c^2 = (ab)^3 = (bc)^3 = (ac)^2 = e \ran
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A braid move replaces $sts\cdots$ by $tst\cdots$, with as many letters as the order of $st$.
-- If shortest words for $w$ begin with $s$ and with $t$, then $w$ has shortest words that begin with the whole way half round the edge, $sts\cdots = tst\cdots$. This is the bridge between any two words.
-- Shortest words are connected by braid moves. For other words one needs in addition only to cancel equal neighbours, and never has to make a word longer.
+- If shortest words for $w$ begin with $s$ and with $t$, then $w$ has shortest words that begin with the whole way half round the edge, $sts\cdots = tst\cdots$. This is the bridge between two shortest words with different first letters.
+- Shortest words for the same element are connected by braid moves. Every other word becomes shortest by braid moves and by cancelling equal neighbours, and never has to become longer. So to compare two words, shorten both and look whether braid moves connect the results.
 - So the squares and the orders of the products of two walls are all relations that one needs.
 :::
 
@@ -182,7 +186,7 @@ A room between the nine mirrors of the cube has three walls. They form the angle
 +++ hint
 For (b): what does a presentation say about other groups in which the relations hold?
 +++
-(a) By the theorem
+(a) Do the reflections in the three walls generate *all* symmetries? Put the centres of the faces at the points $\pm e_1, \pm e_2, \pm e_3$. A symmetry permutes these six points and carries opposite ones to opposite ones. So it permutes the three coordinates and changes some signs, and each of the $2^3\cdot 3! = 48$ maps of this kind is a symmetry. Which are the mirrors? The planes $x_i = 0$ belong to the change of one sign, and the planes $x_i = \pm x_j$ to the exchange of two coordinates, with or without a change of both signs. There are no others. For if a point lies on none of these planes, its coordinates are not $0$ and have different absolute values. Then only the identity leaves it where it is, so it lies on no mirror. None of these planes cuts the region $x_1 > x_2 > x_3 > 0$. So it is a room, and its three walls are $x_1 = x_2$, $x_2 = x_3$ and $x_3 = 0$. The first two reflections exchange neighbouring coordinates, so they generate all permutations of the coordinates. The third changes the last sign, and together with the permutations one can change each sign. So the three generate the whole group. The arrows $e_1 - e_2$, $e_2 - e_3$ and $e_3$ show that the walls form the angles $60^\circ$, $45^\circ$ and $90^\circ$, so the products have the orders $3$, $4$ and $2$. By the theorem the group is
 $$\langle a, b, c \mid a^2 = b^2 = c^2 = (ab)^3 = (bc)^4 = (ac)^2 = e \rangle .$$
 
 (b) In $G$ all relations of the presentation hold. So there is a homomorphism from the group of the cube to $G$ that carries generators to generators. It hits all of $G$, because $a$, $b$, $c$ generate $G$. So $G$ is isomorphic to a quotient of a group with $48$ elements, and by the theorem of Lagrange its order divides $48$.
@@ -195,7 +199,7 @@ $$\langle a, b, c \mid a^2 = b^2 = c^2 = (ab)^3 = (bc)^4 = (ac)^2 = e \rangle .$
 +++ hint
 For (a) look at one move. For (b) begin with some word in the letters from $J$ and make it shorter.
 +++
-(a) A braid move replaces $sts\cdots$ by $tst\cdots$ with $m \ge 2$ letters. On both sides $s$ and $t$ occur, and no other letter. So the set of letters does not change, and all shortest words are connected by such moves. How often a letter occurs may change, as in $sts = tst$.
+(a) A braid move replaces $sts\cdots$ by $tst\cdots$ with $m$ letters, and $m \ge 2$ because $s \ne t$. On both sides $s$ and $t$ occur, and no other letter. So the set of letters does not change, and all shortest words are connected by such moves. How often a letter occurs may change, as in $sts = tst$.
 
 (b) An element of $W_J$ has a word with letters from $J$. As long as it is not shortest, two of its letters can be left out. In the end there is a shortest word with letters from $J$. By (a) every shortest word has the same letters.
 :::
@@ -209,5 +213,5 @@ By the presentation a sign is a choice of a value $\varepsilon(s) = \pm1$ for ea
 
 For the cube $m = 3, 4, 2$, so only $\varepsilon(a) = \varepsilon(b)$ is demanded, and there are $4$ signs. For four volumes $m = 3, 3, 2$, all values are equal, and there are $2$ signs, the trivial one and the usual sign of a permutation.
 
-In general join two walls if their order is odd. The walls fall into connected pieces, and if there are $k$ pieces, there are $2^k$ signs.
+In general join two walls $s$ and $t$ if the order of $st$ is odd. The walls fall into connected pieces, and if there are $k$ pieces, there are $2^k$ signs.
 :::

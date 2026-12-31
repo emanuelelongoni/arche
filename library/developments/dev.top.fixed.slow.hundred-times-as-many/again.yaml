@@ -3,13 +3,11 @@
   ask: Why does the sine key get slower and slower?
   say: Its slope at $0$ is $1$, so a step gains only the next term, about $\frac{x^3}6$. The nearer the point, the smaller the step.
 - part: The right ruler
-  ask: Which quantity grows evenly if a step takes away about $cx^{q+1}$, and how does one find it?
-  say: $u = x^{-q}$, by about $qc$ in each step. Under the law $x' = -cx^{q+1}$ without steps its derivative is exactly $qc$.
+  ask: Which quantity grows nearly evenly in the long run if a step takes away about $cx^{q+1}$, and how does one find it?
+  say: The quantity $u = x^{-q}$. Along a positive orbit that tends to $0$, what a step adds to it tends to $qc$. Under the law $x' = -cx^{q+1}$ without steps its derivative is exactly $qc$.
 - part: What it costs
   ask: In which sense is the start forgotten?
-  say: In the ruler $u$ the start is one summand, and divided by $n$ it disappears. So $n^{1/q}x_n$ has the same limit for all starts whose orbits tend
-    to $0$ from the right.
+  say: The start changes $u_0$ and can change the increases of $u$. But $\frac{u_0}n$ tends to $0$, and the mean of the increases tends to $qc$ for every start whose orbit tends to $0$ from the right. So $n^{1/q}x_n$ has the same limit for all starts whose orbits tend to $0$ from the right.
 - part: Why it matters where the derivative is one
   ask: Why are short steps no sign that one is near?
-  say: With the slope one a step from $x$ has only the size of $x^{q+1}$. After a thousand presses of the sine key a step is shorter than $0.00003$, and
-    the error is $0.05$.
+  say: With the slope one at the goal $0$ the length of a step from $x$, divided by $|x|$, tends to $0$. If a step from a small $x > 0$ takes away about $cx^{q+1}$ with $c, q > 0$, this quotient is about $cx^q$. After a thousand presses of the sine key from $0.5$ a step is shorter than $0.00003$, and the error is about $0.05$.

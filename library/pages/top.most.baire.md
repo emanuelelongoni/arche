@@ -3,7 +3,7 @@ id: top.most.baire
 status: draft
 reading:
   - id: dev.top.most.baire.keep-some-room
-    says: Why one keeps a whole ball at each step and never a single point, and what counting could not have done.
+    says: Why one keeps a ball at each step and not only a point, and what counting could not have done.
   - id: dev.top.most.one-bound.hair-wide-targets
     says: How a bound at each point becomes one bound on a whole ball.
   - id: dev.top.most.two-mosts.halving-the-umbrellas

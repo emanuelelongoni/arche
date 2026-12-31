@@ -50,23 +50,24 @@ piles:
     - $x^{125}$
     - $-x$
     notes:
-    - The step is not squaring here. It must respect sums.
+    - One step is $y\mapsto y^5$. If $i$ steps led from $x$ to $x^2$, then $3i$ steps would lead to $x^8$, and also back to $x$.
     - ''
     - ''
     - ''
-    - Try $X^3+X+1$. There $(-x)^3-x+1=-(x^3+x)+1=2$, and this is not $0$.
+    - If $i$ steps led from $x$ to $-x$, then $3i$ steps would lead to $-x$, and also back to $x$.
     answer:
     - 1
     - 2
     - 3
-    explanation: One step is $x\mapsto x^5$, as $\mathbb{F}_5$ has five elements. The three roots are $x$, $x^5$ and $x^{25}$. And $x^{125}=x$.
+    explanation: One step is $x\mapsto x^5$, as $\mathbb{F}_5$ has five elements. The three roots are $x$, $x^5$ and $x^{25}$. And $x^{125}=x$. If $x^2$ were one of them, then $x^8=x$, so $x^7=1$. Also $x^{124}=1$,
+      and $\gcd(7,124)=1$, so $x=1$. If $-x$ were one of them, then $-x=x$, so $x=0$. But $x$ does not lie in $\mathbb{F}_5$.
     lean:
       status: open
 - name: count
   title: Count without finding
   show: 2
   place: after the estimate of the number of irreducible polynomials
-  note: '*First take away what lives in smaller fields.* Then divide by the length of the ring. Only the divisors of $n$ matter, and each is counted with its own
+  note: '*First take away what lives in the smaller subfields that contain $F$.* Then divide by the length of the ring. Only the divisors of $n$ matter, and each is counted with its own
     rings.'
   items:
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/degree-four-mod-three
@@ -127,24 +128,24 @@ piles:
       needs: []
       world: finite fields
       load: 3
-      belief: Taking away the maximal subfields once is enough.
+      belief: Taking away each maximal proper subfield once is enough.
     form: fault
-    question: Someone counts the irreducible polynomials of degree $6$ over $\mathbb{F}_3$. Which is the first line that is wrong?
+    question: Someone counts the monic irreducible polynomials of degree $6$ over $\mathbb{F}_3$. Which is the first line that is wrong?
     lines:
     - The elements of degree $6$ lie in the field with $3^6=729$ elements, but in none of its smaller subfields.
-    - The largest smaller subfields have $3^3=27$ and $3^2=9$ elements.
+    - Each smaller subfield lies in the one with $3^3=27$ elements or in the one with $3^2=9$ elements.
     - Together these two have $27+9=36$ elements.
     - So $729-36=693$ elements have degree $6$.
     answer: 2
     explanation: The two subfields share the field with $3$ elements. Together they have $27+9-3=33$ elements. So $729-33=696$ elements have degree $6$, and there
-      are $\frac{696}6=116$ polynomials. The number $693$ is not even a multiple of $6$.
+      are $\frac{696}6=116$ monic irreducible polynomials. The number $693$ is not even a multiple of $6$.
     lean:
       status: open
 - name: apart
   title: Over a larger field
   show: 2
   place: after the statement on larger finite fields
-  note: '*Only two numbers matter:* the degree $n$ of the polynomial and the degree $m$ of the larger field over the smaller one. Their greatest common divisor is
+  note: '*Only two numbers matter:* the degree $n$ of a polynomial that is irreducible over the smaller field, and the degree $m$ of the larger field over the smaller one. Their greatest common divisor is
     the number of factors.'
   items:
   - id: dev.fld.power.orbit-polynomial.counted-by-orbits/twelve-over-eight
@@ -186,7 +187,7 @@ piles:
     - $m$
     answer:
     - 12
-    explanation: A factor of degree $d$ splits exactly if $d$ divides $m$. So $m$ is the least common multiple of $2$, $3$ and $4$. The product $24$ is larger than
+    explanation: A factor of degree $d$ that is irreducible over $\mathbb{F}_7$ splits exactly if $d$ divides $m$. So $m$ is the least common multiple of $2$, $3$ and $4$. The product $24$ is larger than
       needed.
     lean:
       status: open

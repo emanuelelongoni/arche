@@ -48,11 +48,10 @@ piles:
       load: 1
       belief: One may change an entry only by its own size.
     form: numbers
-    question: In the unit ball of $c_0$ let $x = (1, \frac12, \frac13, \frac14, \dots)$. By how much can the third entry be changed in both directions,
-      so that both lists stay in the ball?
+    question: In the unit ball of $c_0$ let $x = (1, \frac12, \frac13, \frac14, \dots)$. What is the largest $d \ge 0$ for which the third entry can be replaced by $\frac13 + d$ and also by $\frac13 - d$, so that both lists are in the ball?
     answer:
     - 2/3
-    explanation: The room at the third place is $1 - \frac13$. In $c_0$ there is room at all places from some place on, so no list is a corner. At the first
+    explanation: The room at the third place is $1 - \frac13$, since $\frac13 + d \le 1$ is needed, and $\frac13 - d \ge -1$ is then true too. In $c_0$ there is room at all places from some place on, so no list is a corner. At the first
       place there is none.
     lean:
       status: open
@@ -107,8 +106,7 @@ piles:
     answer:
     - 0
     - 3
-    explanation: The diagonal contains the centre, and this is also the middle of the other diagonal, whose ends do not belong to it. The lower half of
-      a side contains points that are the middle of points of the side outside it. The square itself is a face.
+    explanation: The diagonal contains the centre, and this is also the middle of the other diagonal, whose ends do not belong to it. The lower half of the side contains $(0, \frac12)$, the middle of $(0, 0)$ and $(0, 1)$, but it does not contain $(0, 1)$. The square itself is a face.
     lean:
       status: open
       scope: To be written.
@@ -126,15 +124,14 @@ piles:
     question: Why must one take the *closure* of the averages of corners?
     options:
     - Because the corners need not lie in $K$.
-    - Because an average uses only finitely many corners.
+    - Because a point of $K$ can be a limit of averages of corners and not such an average itself.
     - Because $K$ is not convex otherwise.
     notes:
     - They are points of $K$.
     - ''
     - The averages form a convex set without the closure.
     answer: 1
-    explanation: In infinite dimension there can be infinitely many corners, and an average uses finitely many. The integral $\int_0^1f$ is no finite average
-      of values $f(t)$. In $\mathbb R^n$ at most $n + 1$ corners are enough for each point, and the closure adds nothing.
+    explanation: An average uses finitely many corners. On the continuous functions on $[0, 1]$ the integral is a limit of averages of evaluations, but no fixed choice of finitely many points $t_i$ and weights gives $\int_0^1f$ for every $f$. For $f(t) = \prod_i(t - t_i)^2$ all the values $f(t_i)$ are $0$, and the integral is positive. In $\mathbb R^n$ at most $n + 1$ corners are enough for each point, and the closure adds nothing.
     lean:
       status: open
       scope: To be written.
@@ -161,13 +158,11 @@ piles:
     - $X$ is reflexive.
     - Neither that $X$ is a dual space nor that it is not.
     notes:
-    - The theorem goes in the other direction.
+    - The theorem says what the ball of a dual space is like. It does not say that every such ball belongs to a dual space.
     - $\ell^1$ has infinitely many corners.
     - ''
     answer: 2
-    explanation: Many corners are necessary, and by themselves they prove nothing. In $c_0$ there are none, so it is no dual space. The space of all convergent
-      sequences has a ball with infinitely many corners, for example all $(\pm1, \dots, \pm1, 1, 1, \dots)$, and yet it is no dual space either, which needs
-      another proof.
+    explanation: Both can happen. The space $\ell^1$ is the dual space of $c_0$, and its ball has the corners $\pm e_n$. The space $c$ of all convergent real sequences, with $\sup|x_n|$ as length, has a ball $B$ with infinitely many corners, for example all $(\pm1, \dots, \pm1, 1, 1, \dots)$, and it is no dual space. For suppose that it is one. Then $B$ is compact in the weak-star sense. Let $F_n$ be the part of $B$ that also lies in $B$ moved by $2(-1)^ne_n$. It is closed in this sense, and it consists of the $x$ in $B$ with $x_n = (-1)^n$. Finitely many $F_n$ always have a common point, so all of them have one. But this would be $-1, 1, -1, 1, \dots$, which does not converge.
     lean:
       status: open
       scope: To be written.

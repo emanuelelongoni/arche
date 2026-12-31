@@ -145,7 +145,10 @@ piles:
     - 2
     - 3
     explanation: 'In these three each component is open. In the second and the last the components are single points, and
-      near $0$ there are always others: $\frac1n$, or $0.09$, $0.009$ and so on.'
+      near $0$ there are always others: $\frac1n$, or $0.09$, $0.009$ and so on. For the last, take two different numbers
+      of the kind. Let their digits differ for the first time at the place $k$, and let $p$ be the value of the common beginning.
+      The smaller number is at most $p + 10^{-k}$ and the larger at least $p + 9 \cdot 10^{-k}$. No number of the kind lies
+      in between, so no connected part contains both.'
     lean:
       status: open
       scope: To be written.
@@ -207,8 +210,8 @@ piles:
       load: 1
       belief: Functions on different pieces have to agree somewhere.
     form: yesno
-    question: Let $U$ be an open part of the plane, not connected. Can one always find a continuous function on $U$ that has
-      the value $1$ on one component and $0$ on all others?
+    question: Let $U$ be a nonempty open part of the plane that is not connected. Can one always find a continuous function
+      on $U$ that has the value $1$ on one component and $0$ on all others?
     answer: true
     explanation: The components of an open part of the plane are open, so this function is constant near every point. For
       the space of $0$ and all $\frac1n$ it is impossible if the component is $\lbrace 0 \rbrace$.
@@ -219,8 +222,9 @@ piles:
   title: Count by signs, then walk
   show: 2
   place: after the theorem on people who never meet
-  note: '*Both halves are needed.* Signs show that there are at least so many pieces. Walks show that there are not more.
-    It is easy to forget the second.'
+  note: '*Both halves are needed.* If a continuous real function is never $0$, two points at which its signs differ lie in
+    different pieces. So signs show that there are at least so many pieces. Walks show that there are not more. It is easy
+    to forget the second.'
   items:
   - id: dev.top.connected.components.people-who-never-meet/count-the-pieces
     marks:
@@ -244,9 +248,13 @@ piles:
     - '3'
     - '2'
     - '1'
-    explanation: 'The two axes leave four quarters. The curve $xy = 1$ has two branches, and between them lies one large part:
-      there $xy < 1$. The function $xy - 1$ has only two signs, so the signs alone do not count the pieces. The circle has
-      an inside and an outside. In the last case four points are missing, and the plane without four points is in one piece.'
+    explanation: The two axes leave four open quarters, and in each one can walk straight. In the second case the function
+      $xy - 1$ has two signs. Where $xy < 1$ one can walk straight to the origin, so this is one piece. Where $xy > 1$ the
+      sign of $x$ gives two parts. For $x > 0$ one climbs straight up, walks across at a great height, and comes straight
+      down. For $x < 0$ one does the same downwards. So these are two pieces, and there are three in all. Inside the circle
+      one can walk straight. Outside, one walks along a ray to the distance $2$ from the centre, then along the circle of
+      radius $2$, and then along a ray again. In the last case four points are missing, and the plane without four points
+      is in one piece.
     lean:
       status: open
       scope: To be written.
@@ -299,10 +307,12 @@ piles:
     - What can one do at the branching?
     - Can Cy not move out of the way for a while?
     answer: 0
-    explanation: First bring the three to three different arms, which is always possible, since whoever is nearest to the
-      branching can go into an empty arm. Let Ann be in the first arm, Bea in the second and Cy in the third. Cy moves out
-      a little, and Ann goes into the third arm behind him. Now the first arm is empty, and Bea goes there. Then Ann goes
-      into the second. At last undo the first movement, with Ann and Bea in each other's part. Then each of them stands where
+    explanation: First bring the three into three different arms. If somebody stands at the branching, they go into an empty
+      arm. As long as some arm holds at least two people, there is an empty arm. Then of the people in the full arm the one
+      who is nearest to the branching goes to the empty one. After each such move one arm more is occupied. Now let Ann be
+      in the first arm, Bea in the second and Cy in the third. Cy stays where he is. Ann goes into the third arm and waits
+      between the branching and Cy. Bea goes to the place that Ann has left, and Ann to the place that Bea has left. At last
+      undo the first movements in the opposite order, with Ann and Bea in each other's part. Then each of them stands where
       the other began, and Cy where he began. One branching is enough.
     lean:
       status: open
@@ -322,7 +332,8 @@ piles:
       R^4$. Is it connected?
     answer: false
     explanation: The function $ad - bc$ is continuous, takes the values $1$ and $-1$, and never the value $0$. So there are
-      at least two pieces. That there are exactly two needs walks, which is another task.
+      at least two pieces. To prove that there are exactly two, one must also show that the matrices with $ad - bc > 0$ form
+      a connected set, and those with $ad - bc < 0$ too. One way is to find walks, which is another task.
     lean:
       status: open
       scope: To be written.

@@ -1,12 +1,13 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: The same number, counted twice
-  ask: Why does the sum of the rounded quotients with signs count crossings?
-  say: The number of crossings with $x^2+y^2=n$ is $4\sum_{d\mid n}\chi(d)$. Added up to $N$ each $d$ occurs once for each of its $\lfloor N/d\rfloor$ multiples.
+  ask: Why does four times the sum of the rounded quotients with signs count the crossings in a disc, without the centre?
+  say: For $n \ge 1$ the number of crossings with $x^2+y^2=n$ is $4\sum_{d\mid n}\chi(d)$. Added up from $1$ to $N$ each $d \le N$ occurs once for each of its
+    $\lfloor N/d\rfloor$ multiples.
 - part: The left side is an area
   ask: How large is the number of crossings in a disc?
-  say: About the area. Unit squares around the crossings lie between the discs with the radii $R \pm \frac{\sqrt2}2$, so the error is at most a constant
+  say: About the area. The unit squares around the crossings, with sides parallel to the lines, form a figure between the discs with the radii $R \pm \frac{\sqrt2}2$, so the error is at most a constant
     times $R$ for $R\ge1$.
 - part: The right side is a series
   ask: Why may one drop the rounding here?
-  say: Cut at $\sqrt N$. In front there are at most $\frac{\sqrt N+1}2$ errors below $1$. Behind, the terms alternate and do not grow, so the whole rest
-    is at most $\sqrt N$. So $4\left(1-\frac13+\frac15-\cdots\right) = \pi$.
+  say: Cut at $\sqrt N$. In front there are at most $\frac{\sqrt N+1}2$ errors below $1$. Behind, the terms alternate and their sizes do not grow, with
+    the rounding and without it. So each of the two rests is in size at most $\sqrt N$. Together this is at most $3\sqrt N$, and divided by $N$ it goes to $0$. So $4\left(1-\frac13+\frac15-\cdots\right) = \pi$.

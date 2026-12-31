@@ -46,8 +46,7 @@ piles:
     form: yesno
     question: 'Is every function $f : \mathbb R \to \mathbb R$ with a closed graph continuous?'
     answer: false
-    explanation: Let $f(t) = \frac1t$ for $t \ne 0$ and $f(0) = 0$. The graph is closed, for near $0$ the values run away and have no limit at all. For
-      linear maps between complete spaces this escape to infinity is excluded, and this is what the theorem says.
+    explanation: Let $f(t) = \frac1t$ for $t \ne 0$ and $f(0) = 0$. The graph is closed, for near $0$ the values run away and have no limit at all. For a linear map with a closed graph between complete spaces this escape to infinity is excluded, and this is what the theorem says. All three assumptions are needed.
     lean:
       status: open
       scope: To be written.
@@ -62,9 +61,9 @@ piles:
       load: 1
       belief: The constant of the inverse map is the norm of T.
     form: numbers
-    question: In the proof one finds $\|x\| + \|Tx\| \le 8\|x\|$ for all $x$. Which bound for $\|T\|$ follows?
+    question: In the proof one finds $\|x\| + \|Tx\| \le 8\|x\|$ for all $x$. What is the smallest bound for $\|T\|$ that follows from this alone?
     answer: 7
-    explanation: Subtract $\|x\|$ on both sides. The proof gives a bound, but its size comes from Baire's theorem and is hardly ever known in practice.
+    explanation: Subtract $\|x\|$ on both sides. A smaller bound does not follow, since for $T(x) = 7x$ on the line the inequality holds and $\|T\| = 7$. The proof gives a bound, but its size comes from Baire's theorem and is hardly ever known in practice.
     lean:
       status: open
       scope: To be written.
@@ -121,7 +120,7 @@ piles:
     question: A table is defined on all of $\ell^2$ with values in $\ell^2$. Must each of its columns have a finite sum of squares?
     answer: true
     explanation: The $j$th column is the image of $e_j$, and this image lies in $\ell^2$. Together with the theorem the lengths of all columns have a common
-      bound, namely $\|Te_j\| \le C$. For the rows the last problem on this page gives the same.
+      bound, namely $\|Te_j\| \le C$. For the rows the same holds. For the $i$th row, $\bigl|\sum_ja_{ij}x_j\bigr| \le \|Tx\| \le C\|x\|$ for all $x$, with the same $C$ for all $i$. As in the last problem on this page, $\sum_j|a_{ij}|^2 \le C^2$ follows.
     lean:
       status: open
       scope: To be written.

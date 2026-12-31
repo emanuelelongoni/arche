@@ -8,8 +8,10 @@ import "./over.css";
 
 const S = 26;
 const say = (r: Root, u: number, c: number) => {
+  const whole = (v: number) => Math.abs(Number(v.toFixed(2)) - v) < 1e-9;
+  const rounded = ![u + c * r.re, c * r.im, r.re, r.im].every(whole);
   const z = (re: number, im: number) => (Math.abs(im) < 1e-9 ? dec(re) : `${dec(re)} ${im < 0 ? "−" : "+"} ${dec(Math.abs(im))}i`);
-  return `(${z(u + c * r.re, c * r.im)}, ${z(r.re, r.im)})`;
+  return `${rounded ? "≈ " : ""}(${z(u + c * r.re, c * r.im)}, ${z(r.re, r.im)})`;
 };
 
 /** A lamp that can be turned, a curve, and the points whose shadow is u. */
@@ -20,6 +22,7 @@ export default function Shadow() {
   const c = c4 / 4, u = u2 / 2, curve = RAYS[i];
   const ys = roots(curve.eq(u, c)) ?? [];
   const real = ys.filter((r) => r.im === 0);
+  const outside = real.filter((r) => Math.max(Math.abs(u + c * r.re), Math.abs(r.re)) * S > 110).length;
   const dots: string[] = [];
   for (let n = -200; n <= 200; n++) {
     const v = n / 40;
@@ -48,6 +51,7 @@ export default function Shadow() {
           <div aria-live="polite">
             <p className="big">{ys.length === 0 ? "No point has this shadow." : ys.length === 1 ? "One point has this shadow." : "Two points have this shadow."}</p>
             {ys.map((r, j) => <p key={j}>{say(r, u, c)}</p>)}
+            {outside > 0 && <p>{outside === 1 ? "One real point lies" : "Two real points lie"} beyond the ends of the drawn axes.</p>}
             {ys.length > real.length && <p>They are not real, so the picture does not show them.</p>}
           </div>
         </div>

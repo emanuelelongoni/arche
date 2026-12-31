@@ -21,24 +21,24 @@ How many moves on average until the knight is back in its corner? And if it begi
 
 ## Waiting and being there
 
-Let the knight jump for a very long time, and write down each square. Then mark the corner wherever it occurs in the list, and cut the list there. Each piece is one round trip from the corner to the corner.
+Let the knight jump for a very long time, and write down each square. Then mark the corner wherever it occurs in the list, and cut the list there. Each piece is one round trip from the corner to the corner. (The last piece is perhaps not finished. Leave it out.)
 
 :::pause
-Suppose that these round trips take $m$ moves on average. Which share of the time is the knight in the corner?
+Suppose that the round trips in this list take $m$ moves on average. Which share of the entries is the corner?
 +++
-Each piece contains the corner once, and has $m$ entries on average. So the corner is one entry in $m$. *The share of the time is $\frac1m$.*
+Each piece contains the corner once, at its beginning, and has $m$ entries on average. So with $k$ pieces there are $km$ entries, and $k$ of them are the corner. *The share is $\frac1m$.*
 :::
 
-So we have two questions that have the same answer. How long does one wait for the way back? And how often is the knight there? *The second one is easier*, because it can be answered for all squares at once.
+So we have two questions, and the answer to one is the reciprocal of the answer to the other. How long does one wait for the way back? And how often is the knight there? In a single list both numbers depend on chance. We expect the same connection between the mean time of the way back and the *mean* share in the long run, the average over all walks, and we shall prove it. *The second one is easier*, because it can be answered for all squares at once.
 
 ## What does not change
 
-Imagine very many knights on the board, and let $\pi_x$ be the part of them that stands on the square $x$. All jump at the same time. If the parts are the same after the move as before it, we call $\pi$ *stationary*. In numbers this means $\sum_x \pi_xp_{xy} = \pi_y$ for every square $y$, or in short $\pi P = \pi$.
+Imagine very many knights on the board, and let $\pi_x$ be the part of them that stands on the square $x$. All jump at the same time, and from each square each move is taken by just the part that its chance says. If the parts are then the same after the move as before it, we call $\pi$ *stationary*. In numbers this means $\sum_x \pi_xp_{xy} = \pi_y$ for every square $y$, or in short $\pi P = \pi$. (For a single walker it means that the chances to be at each place are the same after the step. Real knights who choose by chance keep these parts only on average.)
 
 A knight in the corner has $2$ moves. In the middle it has $8$.
 
 :::pause
-Put on each square as many knights as there are moves from it. So $2$ stand in a corner and $8$ on a square in the middle. Now every possible move is made by one of them. What happens?
+Put on each square as many knights as there are moves from it. So $2$ stand in a corner and $8$ on a square in the middle. Now send them off such that every possible move is made by exactly one of them. What happens?
 +++
 From a square with $d$ moves $d$ knights go away, one along each line. Along each line another one arrives. So $d$ knights come in. *After the move there are as many on each square as before.*
 :::
@@ -47,10 +47,10 @@ From a square with $d$ moves $d$ knights go away, one along each line. Along eac
 The number of moves from each square. Their sum is 336.
 :::
 
-This works on every network of streets.
+This works on every connected network with finitely many streets, at least one, if each street joins two different places and no two streets join the same two.
 
 :::atom lin.positive.graph-walk | A walk on a graph
-Let a walker on a finite connected graph go in each step to one of the $d(x)$ neighbours of the place $x$, each with the same chance. If the graph has $e \ge 1$ edges, then $\pi_x = \frac{d(x)}{2e}$ is stationary, and no other distribution is.
+Let a finite connected graph have no loops and no double edges. A walker goes in each step to one of the $d(x)$ neighbours of the place $x$, each with the same chance. If the graph has $e \ge 1$ edges, then $\pi_x = \frac{d(x)}{2e}$ is stationary, and no other distribution is.
 :::
 
 The sum of all the numbers of moves on the chessboard is $336$. So the share of a corner is $\frac2{336} = \frac1{168}$, and the share of a square in the middle is $\frac8{336} = \frac1{42}$. If our thought about the long list is right, then *the way back takes $168$ moves on average for the corner, and $42$ in the middle*.
@@ -78,10 +78,10 @@ The first list is $a, x_1, x_2, \ldots, x_{T-1}$. One step later it is $x_1, x_2
 :::
 
 :::figure loops
-One round trip, and the same round trip one step later. Each place is visited equally often.
+One round trip, and the same round trip one step later. Each place occurs in both lists equally often.
 :::
 
-One step later the average numbers of visits are $\nu P$. So $\nu P = \nu$. If we divide $\nu$ by its sum $E_a(T)$, we get a distribution that is stationary, and its value at $a$ is $\frac1{E_a(T)}$.
+Now take averages over all round trips. Whether a time still belongs to the round trip is known before the next step, so one step later the average numbers of visits are $\nu P$. The two lists always have the same visits. So $\nu P = \nu$. If we divide $\nu$ by its sum $E_a(T)$, we get a distribution that is stationary, and its value at $a$ is $\frac1{E_a(T)}$.
 
 :::atom prob.chains.kac | Kac's formula
 An irreducible chain on finitely many states has exactly one stationary distribution $\pi$. If $T$ is the time of the first return to $x$, then $\pi_x = \dfrac1{E_x(T)}$ for every state $x$.
@@ -108,19 +108,21 @@ One thing is strange. We know that [the knight's walk never forgets its start](/
 :::pause
 What does it tend to for even $t$? Guess a number that fits together with $\frac1{168}$.
 +++
-To $\frac2{168} = \frac1{84}$. In the average over even and odd times $\frac1{168}$ comes out. *The walk does not settle, but its averages do.*
+To $\frac2{168} = \frac1{84}$. *The walk does not settle, but its averages do.*
+
+The average over even and odd times is then $\frac1{168}$, as it should be. But this alone does not prove that there is a limit for even $t$. For this look at the knight only after every second move. Then it is always on one of the $32$ squares of its first colour. From any two of these squares two knights can be on one square at the same time: one goes to the other's square, which takes an even number of moves, and the other one goes to and fro as long. So [this walk forgets its start](/read/dev.prob.chains.forget.six-starts), and its chances tend to the only distribution on the $32$ squares that two moves do not change. This is $2\pi$, because $\pi$ gives the $32$ squares the weight $\frac12$: each move leads from one colour to the other.
 :::
 
 :::atom prob.chains.share | The share of time spent in a state
-Let $\pi$ be the stationary distribution of an irreducible chain on finitely many states. Then there is a number $C$ such that the average share of the times $0, 1, \ldots, n - 1$ that a walker spends in $y$ differs from $\pi_y$ by at most $\frac Cn$, for every start.
+Let $\pi$ be the stationary distribution of an irreducible chain on finitely many states. Then there is a number $C$ such that for every start the *mean* share of the times $0, 1, \ldots, n - 1$ that a walker spends in $y$ differs from $\pi_y$ by at most $\frac Cn$. (The mean is taken over all walks from this start. It is the sum of the chances to be in $y$ at these times, divided by $n$.)
 :::
 
-The proof is a sum in which nearly everything cancels. Let $\delta$ be the row with $1$ at the start and $0$ elsewhere.
+This says nothing yet about the share in one single walk, which can by chance be far away. The proof is a sum in which nearly everything cancels. Let $\delta$ be the row with $1$ at the start and $0$ elsewhere.
 
 :::pause
 Suppose that we have a row $v$ with $\delta - \pi = v - vP$. Add up $(\delta - \pi)P^k$ for $k = 0, \ldots, n - 1$. What remains?
 +++
-$(v - vP) + (vP - vP^2) + \cdots + (vP^{n-1} - vP^n) = v - vP^n$. The sum of the absolute values of this row is at most twice that of $v$, *however large $n$ is*. On the other side stands the sum of the chances after $0, \ldots, n - 1$ steps minus $n\pi$. Divide by $n$.
+$(v - vP) + (vP - vP^2) + \cdots + (vP^{n-1} - vP^n) = v - vP^n$. The entries of $P^n$ are not negative and each of its rows has the sum $1$. So the sum of the absolute values of $vP^n$ is at most that of $v$, and for $v - vP^n$ it is at most twice as large, *however large $n$ is*. On the other side stands the sum of the chances after $0, \ldots, n - 1$ steps minus $n\pi$. Divide by $n$. For each start there are such rows $v$, and we choose one of them. As there are finitely many starts, the largest of the bounds for the chosen rows serves as $C$ for all.
 :::
 
 And there is such a row $v$. The rows $v - vP$ all have the sum $0$. They form a space whose dimension is smaller by one than the number of states, because $P - I$ has this rank. The rows with the sum $0$ form a space of the same dimension. So the two spaces are equal, and $\delta - \pi$ lies in them.
@@ -150,16 +152,16 @@ The shares stay as they are. Does this mean that nothing flows any more? This is
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- How often and how long until the next time: these are one number and its reciprocal.
-- On a network a place is visited in proportion to the number of its streets. Nothing else counts, not even whether it lies in the middle or at the edge.
+- If one can get from everywhere to everywhere in a finite chain, the mean share in the long run and the mean time until one is back are one number and its reciprocal.
+- On a finite connected network, if each street at a place is taken with the same chance, the mean share of a place in the long run is proportional to the number of its streets. Nothing else counts, not even whether it lies in the middle or at the edge.
 - To see that something stays, shift the time by one and look at what comes in and what goes out.
-- A walk need not settle, and its averages settle all the same.
+- The chances at the time $t$ need not settle, and the mean shares of the time settle all the same.
 :::
 
 ## Problems
 
 :::write between proof | Between two visits
-Let $x$ and $y$ be two states of an irreducible chain on finitely many states. Show that the average number of visits to $y$ between two visits to $x$ is $\frac{\pi_y}{\pi_x}$. How often does the knight come to a given square in the middle between two visits to a given corner?
+Let $x$ and $y$ be two states of an irreducible chain on finitely many states. Count the visits to $y$ from one visit to $x$ until just before the *next* visit to $x$, with the first moment included. Show that their average number is $\frac{\pi_y}{\pi_x}$. How often does the knight come to a given square in the middle between one visit to a given corner and the next one?
 +++ hint
 In the proof of the formula this number has a name.
 +++
@@ -171,15 +173,15 @@ In a connected city with finitely many streets a walker chooses in each step one
 +++ hint
 Write the time with the number of streets.
 +++
-Before, the time was $\frac{2e}{d(x)}$, and now it is $\frac{2(e - 1)}{d(x)}$, because $d(x)$ has not changed. So it becomes smaller by exactly $\frac2{d(x)}$, *wherever the street was*, next door or at the other end of the city. For the knight in the corner each closed line that does not touch the corner saves one move, from $168$ to $167$.
+Before, the time was $\frac{2e}{d(x)}$, and now it is $\frac{2(e - 1)}{d(x)}$, because $d(x)$ has not changed. So it becomes smaller by exactly $\frac2{d(x)}$, *wherever the street was*, next door or at the other end of the city. For the knight in the corner each closed line that does not touch the corner saves one move, from $168$ to $167$. (The board stays connected. Let the line lead from $u$ to $v$, two files and one rank away, say. Move both squares by the same knight move $w$, one file and two ranks away. The two files that $u$ and $v$ lie on have a distance of $2$, and their ranks a distance of $1$, so in both directions there is room for this on one side. Then $u \to u + w \to v + w \to v$ is a detour.)
 :::
 
 :::write die proof | The die that is read
-A walker goes along an endless row of dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is [the chance that the die at $n$ is read](/atom/x.prob.mixing.die-is-read), nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
+A walker chooses one of the first six places, before the dice are thrown. Then they go along an endless row of independent fair dice as in the reading on the six starts: they read a die and go on by as many dice as it shows. Let $n$ be a place far away. What is [the chance that the die at $n$ is read](/atom/x.prob.mixing.die-is-read), nearly? Find it with a chain whose state at the place $n$ is the distance to the next die that is read, $0$ if it is the die at $n$ itself.
 +++ hint
 From the state $r \ge 1$ one goes to $r - 1$. Where does one go from $0$?
 +++
-From $r \ge 1$ the state is $r - 1$ at the next place. From $0$ the die at $n$ is read and shows $1, \ldots, 6$. So the next state is one of $0, \ldots, 5$, each with the chance $\frac16$. A stationary distribution satisfies $\pi_5 = \frac16\pi_0$ and $\pi_r = \pi_{r+1} + \frac16\pi_0$ for $r < 5$. So $\pi_r = \frac{6 - r}6\pi_0$. The sum is $\frac{21}6\pi_0 = 1$, and $\pi_0 = \frac27$.
+From $r \ge 1$ the state is $r - 1$ at the next place. From $0$ the die at $n$ is read and shows $1, \ldots, 6$. The states up to the place $n$ depend only on the start and on the dice before $n$. So whatever they were, the die at $n$ still shows each number with the chance $\frac16$, and the next state is one of $0, \ldots, 5$, each with the chance $\frac16$. A stationary distribution satisfies $\pi_5 = \frac16\pi_0$ and $\pi_r = \pi_{r+1} + \frac16\pi_0$ for $r < 5$. So $\pi_r = \frac{6 - r}6\pi_0$. The sum is $\frac{21}6\pi_0 = 1$, and $\pi_0 = \frac27$.
 
 From every state one can be at $0$ after five steps, because one can stay at $0$. So the chain forgets its start, and the chance tends to $\frac27$. With the formula of Kac one sees it at once: the way from one die that is read to the next one takes $\frac{1 + 2 + \cdots + 6}6 = \frac72$ places on average.
 :::

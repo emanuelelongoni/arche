@@ -50,7 +50,7 @@ export default function NearWall() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.4em" } as React.CSSProperties}>
         <p className="big">Your height is {dec(y)}, and the curve has it again and again.</p>
         <p>
-          From the right, first at x = {found.slice(0, 3).map((x) => x.toFixed(digits + 1)).join(", then ")}, and so on without end. In the pale strip the strokes are too close to be drawn.
+          From the right, first at about x = {found.slice(0, 3).map((x) => x.toFixed(digits + 1)).join(", then ")}, and so on without end. In the pale strip the strokes are too close to be drawn.
         </p>
       </div>
     </>

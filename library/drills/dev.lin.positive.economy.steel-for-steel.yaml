@@ -3,7 +3,7 @@ piles:
 - name: rounds
   title: Rounds of needs
   show: 2
-  note: '*The whole need is a geometric series of matrices.*'
+  note: '*If every demand can be met, the whole need is the sum of all rounds, $d + Ad + A^2d + \cdots$.*'
   items:
   - id: dev.lin.positive.economy.steel-for-steel/rounds-one-good
     marks:
@@ -59,7 +59,7 @@ piles:
       world: an economy with many goods
       load: 2
     form: choice
-    question: What does the entry of $(I - A)^{-1}$ in row $i$ and column $j$ say?
+    question: An economy can meet every demand. What does the entry of $(I - A)^{-1}$ in row $i$ and column $j$ say?
     options:
     - How much of the good $i$ must be made altogether, so that one unit of $j$ can be delivered
     - How much of the good $i$ one unit of $j$ uses up directly
@@ -68,11 +68,12 @@ piles:
     notes:
     - ''
     - This is $a_{ij}$, only the first round.
-    - Nothing is made from one good alone.
+    - The column $j$ begins with a demand, one unit of $j$, and says what must be made. It does not begin with a supply of $i$.
     - A price would also count the other goods and the work.
     answer: 0
     explanation: The column $j$ of $(I - A)^{-1}$ is the plan for the demand of one unit of $j$. For $i = j$ the entry is at least $1$, because the delivered
-      unit itself is counted. The difference between $a_{ij}$ and this entry is all that is needed on detours, over any number of other goods.
+      unit itself is counted. If one takes away $a_{ij}$, the needs of all later rounds are left, and for $i = j$ also the delivered
+      unit.
     lean: *id001
 - name: plan
   title: One plan is enough
@@ -92,8 +93,8 @@ piles:
     question: An economy has three goods. If one makes $10$, $20$ and $5$ units, then $9$, $18$ and $4$ units are used up. Can it deliver $1000$ units of
       the first good and nothing else?
     answer: true
-    explanation: 'Something of every good is left, so $Ax < x$. The greatest ratio is $\theta = 0.9$. So each round is bounded by $0.9^k$, and the rounds
-      of every demand add up to a finite plan. A bound for it: the demand is at most $100$ times the plan $(10, 20, 5)$, so the rounds together are at most
+    explanation: 'Something of every good is left, so $Ax < x$. The greatest ratio is $\theta = 0.9$. The demand is at most $100$ times the plan $(10, 20, 5)$.
+      So the round $k$ is at most $100 \cdot 0.9^k$ times this plan, and the rounds add up to a finite plan. Together they are at most
       $\frac{100}{1 - 0.9} = 1000$ times this plan.'
     lean: *id001
   - id: dev.lin.positive.economy.steel-for-steel/plan-nothing-left
@@ -106,7 +107,7 @@ piles:
       world: two goods
       load: 2
     form: choice
-    question: One plan $x$ with positive numbers leaves something of the first good and exactly nothing of the second one. The matrix is irreducible. Can
+    question: An economy has exactly two goods. One plan $x$ with positive numbers leaves something of the first good and exactly nothing of the second one. The matrix is irreducible. Can
       every demand be met?
     options:
     - Yes. The growth number is less than $1$, because the ratios are not all equal.
@@ -148,7 +149,7 @@ piles:
 - name: units
   title: What depends on the units
   show: 2
-  note: '*The entries depend on the units, the growth number does not.*'
+  note: '*The positive entries outside of the diagonal depend on the units, the growth number does not.*'
   items:
   - id: dev.lin.positive.economy.steel-for-steel/units-change
     marks:
@@ -184,7 +185,7 @@ piles:
       world: numbers of an economy
       load: 2
     form: choice
-    question: Which of these numbers does not change if the goods are measured in other units?
+    question: Which of these numbers never changes if the goods are measured in other units, for every economy with at least three goods?
     options:
     - The product $a_{12}a_{23}a_{31}$
     - The sum of the first column
@@ -194,7 +195,7 @@ piles:
     - ''
     - It adds different goods.
     - It is multiplied by the quotient of two units.
-    - Any entry outside of the diagonal can be made the greatest one.
+    - Any positive entry $a_{ij}$ outside of the diagonal can be made the greatest one. Take $d_i = t$, $d_j = \frac1t$ and $1$ for all others. Then it is multiplied by $t^2$, and every other entry by $t$ at most, if $t \ge 1$.
     answer: 0
     explanation: In new units $a_{ij}$ becomes $\frac{d_i}{d_j}a_{ij}$. Along a round trip all $d$ cancel. So the products along round trips do not depend
       on the units, and also the characteristic polynomial does not, because it is made of such products. Before one gives a number a meaning, one should
@@ -213,7 +214,8 @@ piles:
     question: 'At the present prices two of ten goods bring a loss: what they use up costs more than they do. Does it follow that the economy cannot meet
       every demand?'
     answer: false
-    explanation: Prices can be bad. The theorem says that there are *some* prices at which every good brings a gain, exactly if every demand can be met.
+    explanation: 'Prices can be bad. The theorem says that there are *some* prices at which every good brings a gain, exactly if every demand can be met.
       For steel and coal with $\rho = \frac12$ the prices $1$ for steel and $5$ for coal give a loss for steel, because $0.1 + 0.6 \cdot 5 > 1$. The prices
-      $(1, 1)$ give a gain for both.
+      $(1, 1)$ give a gain for both. Put two such economies side by side and add six goods that use up nothing. These are ten goods. At the first prices exactly
+      two bring a loss, and at the price $1$ for each good all ten bring a gain.'
     lean: *id001

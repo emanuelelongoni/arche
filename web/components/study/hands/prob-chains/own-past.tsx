@@ -39,7 +39,7 @@ export default function OwnPast() {
         <button type="button" className="btn" disabled={k >= 14} onClick={() => go(k + 1)}>One more toss</button>
         <button type="button" className="btn" onClick={() => { set(seed + 1); go(1); }}>Begin again</button>
       </div>
-      <p aria-live="polite">Above, the new toss (bold) comes at the end: {one ? `both are in room ${on.end[0] + 1}` : "they are in different rooms"}. Below, it comes at the beginning: {one ? `both are in room ${past.end[0] + 1}` : "they are in different rooms"}. {one ? "Toss again and see which of the two answers changes." : ""}</p>
+      <p aria-live="polite">Above, the new toss (bold) comes at the end: {one ? `both are in room ${on.end[0] + 1}` : "they are in different rooms"}. Below, it comes at the beginning: {one ? `both are in room ${past.end[0] + 1}` : "they are in different rooms"}. {one ? (k < 14 ? "Toss again and see whether the upper answer changes. The lower one never will." : "This run ends here.") : ""}</p>
       <div className="ch-do"><button type="button" className="btn" disabled={batch >= 20} onClick={() => more(batch + 1)}>{batch ? "Another thousand trials" : "A thousand trials, each up to the first meeting"}</button></div>
       <p aria-live="polite">{batch ? `Room 1 in ${batch} thousand trials: 100 percent if new tosses come at the end, ${dec(odd / (10 * batch), 1)} percent if they come at the beginning.` : ""}</p>
     </>

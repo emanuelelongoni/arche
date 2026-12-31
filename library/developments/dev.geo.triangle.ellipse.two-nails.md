@@ -6,7 +6,7 @@ commission: the reading "what-derivative-knows" of the inquiry "triangle" in doc
 mathematics: dev.geo.triangle.ellipse.two-nails/mathematics.yaml
 raised: 2026-12-30
 mathematics-changed: yes
-assumes: [dev.geo.triangle.parts.two-that-run-round, dev.geo.conics.two-ways.thread-and-cone]
+assumes: [dev.geo.triangle.parts.two-that-run-round, dev.geo.conics.cone.same-at-both-ends]
 ---
 
 The polynomial $f(z) = z^3 - 6z - 9$ has three complex zeros. They are the corners of a triangle.
@@ -21,12 +21,12 @@ The derivative comes from a rule of calculation, $z^3$ becomes $3z^2$. What coul
 
 ## An ellipse without a search
 
-First, forget the polynomial. Is there an ellipse that touches the three sides in their middles? If the triangle is equilateral, there is a circle that does it, the incircle.
+First, forget the polynomial. Let $a, b, c$ be three points that are not on one line. Is there an ellipse that touches the three sides of their triangle in the middles? If the triangle is equilateral, there is a circle that does it, the incircle.
 
 :::pause
 How can one use the equilateral triangle for all others?
 +++
-An [affine map](/read/dev.geo.affine.determined.three-points) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
+An [affine map](/read/dev.geo.affine.determined.three-points) carries the corners $1, \omega, \omega^2$ of an equilateral triangle to $a, b, c$. As $a, b, c$ are not on one line, this map is a bijection. It carries middles to middles, lines to lines, and points inside to points inside. So the image of the incircle meets each side in its middle, and everywhere else it is inside the triangle.
 :::
 
 No tangent had to be computed. But is the image of the circle an *ellipse*, a curve with two nails? For this we need the map in a good form. We have it already. [Each triangle is $g$ and two equilateral triangles](/read/dev.geo.triangle.parts.two-that-run-round) that run around in opposite directions:
@@ -40,7 +40,7 @@ c = g + \bar\omega Q + \omega P .
 :::pause
 Find a formula $\varphi(z)$ with $\varphi(1) = a$, $\varphi(\omega) = b$, $\varphi(\bar\omega) = c$.
 +++
-$\varphi(z) = g + Qz + P\bar z$. It is of the first degree in the two coordinates of $z$. If $a, b, c$ run against the clock, then $|Q| > |P|$, and $\varphi$ is a bijection: from $Qz = -P\bar z$ it follows that $|Q||z| = |P||z|$, so $z = 0$.
+$\varphi(z) = g + Qz + P\bar z$. It is of the first degree in the two coordinates of $z$. From here on let $a, b, c$ run against the clock. Then $|Q| > |P|$, and $\varphi$ is a bijection: from $Qz = -P\bar z$ it follows that $|Q||z| = |P||z|$, so $z = 0$.
 :::
 
 The incircle of the triangle $1, \omega, \bar\omega$ has the radius $\frac12$. So let $z = \frac12e^{it}$ run around. Then
@@ -52,12 +52,12 @@ $$\varphi(z) - g = \tfrac12Qe^{it} + \tfrac12Pe^{-it} .$$
 ::live geo-triangle/own-nails
 
 :::pause
-When is the sum of the two arrows as long as possible, and when as short as possible? How long is it then?
+For $P = 0$ the second arrow is $0$, and the sum always has the length $\frac12|Q|$. Now let $P \ne 0$. When is the sum of the two arrows as long as possible, and when as short as possible? How long is it then?
 +++
 It is longest when both point in the same direction, with the length $A = \frac12(|Q| + |P|)$. It is shortest when they point in opposite directions, with the length $B = \frac12(|Q| - |P|)$. In between each arrow makes a quarter turn. So the longest and the shortest position are perpendicular to each other.
 :::
 
-Measure the time from a moment in which both arrows point in the same direction $e^{i\kappa}$. After the angle $s$ they are $\frac12|Q|e^{i\kappa}e^{is}$ and $\frac12|P|e^{i\kappa}e^{-is}$. Now $e^{\pm is} = \cos s \pm i\sin s$, so the sum is
+If $P = 0$, the sum runs on a circle with the radius $\frac12|Q|$ around $0$. So the image of the incircle is the circle with this radius around $g$. Both foci are $g$, and $PQ = 0$. Now let $P \ne 0$. Measure the time from a moment in which both arrows point in the same direction $e^{i\kappa}$. After the angle $s$ they are $\frac12|Q|e^{i\kappa}e^{is}$ and $\frac12|P|e^{i\kappa}e^{-is}$. Now $e^{\pm is} = \cos s \pm i\sin s$, so the sum is
 
 $$e^{i\kappa}\,(A\cos s + iB\sin s) .$$
 
@@ -66,7 +66,7 @@ This is an ellipse with the half axes $A$ and $B$, turned by $\kappa$. [Its foci
 :::pause
 Compute $A^2 - B^2$. Then compute the square of the complex number $\sqrt{A^2 - B^2}\,e^{i\kappa}$, which leads from $g$ to a focus.
 +++
-$A^2 - B^2 = (A + B)(A - B) = |Q||P|$. If both arrows point in the direction $e^{i\kappa}$ at the same moment, one of them has turned forwards from the direction of $Q$ and the other one backwards from the direction of $P$ by the same angle. So $2\kappa$ is the sum of the angles of $Q$ and $P$. The square is $|Q||P|e^{2i\kappa} = QP$. *The foci are $g$ plus the two square roots of $PQ$.*
+$A^2 - B^2 = (A + B)(A - B) = |Q||P|$. If both arrows point in the direction $e^{i\kappa}$ at the same moment, one of them has turned forwards from the direction of $Q$ and the other one backwards from the direction of $P$ by the same angle. So $2\kappa$ is the sum of the angles of $Q$ and $P$. The square is $|Q||P|e^{2i\kappa} = QP$. For $P = 0$ both sides are $0$. *The foci are $g$ plus the two square roots of $PQ$.*
 :::
 
 ::drills axes
@@ -104,17 +104,17 @@ The theorem is often named after Morris Marden, who made it known. He himself ga
 
 ## Many triangles, one ellipse
 
-The ellipse depends only on $|P|$, $|Q|$ and the product $PQ$. So turn $Q$ forwards by some angle and $P$ backwards by the same angle.
+Let the centroid stay at $0$. Then the ellipse depends only on $|P|$, $|Q|$ and the product $PQ$. So turn $Q$ forwards by some angle and $P$ backwards by the same angle.
 
 :::pause
 What stays the same? What happens to the triangle? And to the polynomial?
 +++
-$|P|$, $|Q|$ and $PQ$ stay. So the ellipse stays, with its foci. The corner $a = Q + P$ moves, and all three corners slide on one curve: by the same calculation as above it is the ellipse with the half axes $|Q| + |P|$ and $|Q| - |P|$, twice as large. In the polynomial only the last coefficient $P^3 + Q^3$ changes. *The derivative does not see it.*
+$|P|$, $|Q|$ and $PQ$ stay. So the ellipse stays, with its foci. The corner $a = Q + P$ moves, and all three corners slide on one curve: by the same calculation as above it is the ellipse with the half axes $|Q| + |P|$ and $|Q| - |P|$, twice as large. In the polynomial only the last coefficient, $-(P^3 + Q^3)$, can change. *The derivative does not see it.*
 :::
 
 The tool above shows it, too. Choose "turn the triangle".
 
-What if the polynomial has a higher degree? Then there is no such ellipse in general, but something remains. The zeros of the derivative are never outside the [smallest convex region](/atom/ring.roots.gauss-lucas) that contains the zeros of the polynomial. For three zeros one knows more: the exact place.
+What if the polynomial has a higher degree? Then there is no such ellipse in general. The derivative of $z^4 - 4z$ is $4(z^3 - 1)$, with three different zeros, and an ellipse has at most two foci. But something remains. The zeros of the derivative are never outside the [smallest convex region](/atom/ring.roots.gauss-lucas) that contains the zeros of the polynomial. For a polynomial of degree three whose zeros are not on one line we know more: the exact place.
 
 ## Read it backwards
 
@@ -123,17 +123,17 @@ Suppose that one does not know the triangle, but only the equation $z^3 - 3mz - 
 :::pause
 Which two equations must $P$ and $Q$ satisfy? How does one find $P^3$ and $Q^3$ from them?
 +++
-$PQ = m$ and $P^3 + Q^3 = n$. So $P^3$ and $Q^3$ have the sum $n$ and the product $m^3$. They are the zeros of $t^2 - nt + m^3$, a quadratic equation. Then choose cube roots of them whose product is $m$.
+$PQ = m$ and $P^3 + Q^3 = n$. So $P^3$ and $Q^3$ have the sum $n$ and the product $m^3$. They are the zeros of $t^2 - nt + m^3$, a quadratic equation. Let $u$ and $v$ be these zeros, so $uv = m^3$. If $m \ne 0$, take any cube root $P$ of $u$ and put $Q = \frac mP$. Then $Q^3 = \frac{m^3}u = v$. If $m = 0$, one of $u$, $v$ is $0$, and any cube roots of the two will do.
 :::
 
-So the solutions of a cubic equation are $Q + P$, $\omega Q + \bar\omega P$ and $\bar\omega Q + \omega P$. This is the formula that Gerolamo Cardano printed in 1545. *It takes the triangle of the solutions apart into its two equilateral triangles.* If the three solutions are real and different, the triangle is flat. Then $|P| = |Q|$, and neither of them is real. This is why the old masters had to go through strange numbers to reach ordinary ones.
+So the solutions of this equation are $Q + P$, $\omega Q + \bar\omega P$ and $\bar\omega Q + \omega P$. (Any other cubic equation gets this form if one divides it by its first coefficient and shifts the mean $g$ of the three solutions to $0$. At the end one adds $g$ again.) This is the formula that Gerolamo Cardano printed in 1545. *It takes the triangle of the solutions apart into its two equilateral triangles.* If the three solutions are real and different, the triangle is flat. Then $|P| = |Q|$, and neither of them is real. This is why the old masters had to go through strange numbers to reach ordinary ones.
 
 ::drills cubic
 
 :::write whole-proof proof | The foci, from memory
 Let $a = Q + P$, $b = \omega Q + \bar\omega P$, $c = \bar\omega Q + \omega P$ with $|Q| > |P| > 0$ and $\omega = e^{2\pi i/3}$. Show without looking back:
 
-(a) The curve $\frac12(Qe^{it} + Pe^{-it})$ is an ellipse, and the squares of its foci are $PQ$.
+(a) The curve $\frac12(Qe^{it} + Pe^{-it})$ is an ellipse with the centre $0$, and the squares of its foci are $PQ$.
 
 (b) The zeros of the derivative of $(z - a)(z - b)(z - c)$ are these foci.
 +++ hint
@@ -145,7 +145,7 @@ Write $Q = |Q|e^{i\sigma}$ and $P = |P|e^{i\tau}$ and put $\kappa = \frac{\sigma
 :::
 
 :::recall guess
-Both are described by the same two numbers $P$ and $Q$. The middles come from the incircle of an equilateral triangle, and the derivative keeps of the polynomial only the product $PQ$. This was your guess about the derivative:
+Relative to the centroid both are described by the same two numbers $P$ and $Q$. The middles come from the incircle of an equilateral triangle, and the derivative keeps of the polynomial only the product $PQ$. This was your guess about the derivative:
 :::
 
 ## What to take with you
@@ -154,9 +154,9 @@ Both are described by the same two numbers $P$ and $Q$. The middles come from th
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - For triangles, a property that affine maps keep needs a proof only for the most beautiful case. The others follow.
-- Two arrows that turn in opposite directions draw an ellipse. The sum and the difference of their lengths are the half axes.
-- The foci of the ellipse and the zeros of the derivative satisfy the same equation, $z^2 = PQ$.
-- To solve a cubic equation, look for two numbers with a known product and a known sum of cubes.
+- Two arrows of different lengths that turn in opposite directions with the same speed draw an ellipse. The sum and the difference of their lengths are the half axes. (If the lengths are equal, but not $0$, they draw a segment.)
+- The foci of the ellipse and the zeros of the derivative satisfy the same equation, $(z - g)^2 = PQ$.
+- To solve a cubic equation, first shift the mean of its solutions to $0$. Then look for two numbers with a known product and a known sum of cubes.
 :::
 
 ## Problems

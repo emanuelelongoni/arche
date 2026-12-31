@@ -33,8 +33,8 @@ piles:
     answer:
     - 0
     - 1
-    explanation: $xy^{-1}z$ and $zy^{-1}x$ both cancel. $xyz^{-1}$ gives $xyy^{-1} = x$, but $xxy^{-1}$ is not $y$. The last
-      satisfies the second rule, and the first one only if $x$ and $y$ commute.
+    explanation: $xy^{-1}z$ and $zy^{-1}x$ both cancel. $xyz^{-1}$ gives $xyy^{-1} = x$, but $xxy^{-1}$ need not be $y$. For $x = e$ and $y$ of order $3$ it is $y^{-1} \ne y$. The last
+      satisfies the second rule, and the first one for given $x$ and $y$ only if they commute.
     lean:
       scope: To be written.
       status: open
@@ -68,7 +68,7 @@ piles:
   title: One relation says no
   show: 2
   place: before "Did we use the laws?"
-  note: '*Contains all $(a, a)$, closed, but not symmetric.* Then there is no formula.'
+  note: '*Contains all $(a, a)$, closed, but not symmetric.* This is enough to show that there is no formula.'
   items:
   - id: dev.alg.corners.fourth.missing-corner/which-relation
     marks:
@@ -92,13 +92,15 @@ piles:
     - ''
     - It is not closed under $-x$.
     - ''
-    - It is symmetric.
+    - It is an equivalence relation, so the fourth corner is always there.
     answer:
     - 0
     - 2
-    explanation: The relation must be closed under all operations, and contain all $(a, a)$ without being symmetric. For the
+    explanation: A closed relation with three corners and without the fourth shows it. If a closed relation contains all $(a, a)$ and is
+      not symmetric, there are such corners. For the
       whole numbers with $+$ the order does this. If $a$ divides $b$ and $c$ divides $d$, then $ac$ divides $bd$, and $1$
-      divides $2$ but $2$ does not divide $1$. With the change of sign it is not closed. "Leaves the same remainder" is symmetric.
+      divides $2$ but $2$ does not divide $1$. The order on the integers is not closed under the change of sign, since $0 \le 1$ but not $0 \le -1$. "Leaves the same remainder" is an equivalence relation, and there
+      three corners always force the fourth.
     lean:
       scope: To be written.
       status: open
@@ -157,8 +159,9 @@ piles:
     - 6
     - 1
     - 4
-    explanation: Two remainders belong to one integer exactly if they agree modulo the greatest common divisor. This is the
-      number of blocks.
+    explanation: Let $d$ be the greatest common divisor. If $a$ modulo $m$ and $b$ modulo $n$ come from one integer, then $d$ divides
+      $b - a$. Conversely, let $b - a = td$. Then $d = um + vn$ with integers $u, v$. For let $r$ be the least positive number of this form. The remainders of $m$ and $n$ after division by $r$ have this form too and are smaller than $r$, so they are $0$. So $r$ divides $m$ and $n$. And $d$ divides every number of this form, so $d$ divides $r$, and $r = d$. Then $a + tum = b - tvn$ is such an integer. So there is one block
+      for each remainder modulo $d$.
     lean:
       scope: To be written.
       status: open
@@ -175,7 +178,7 @@ piles:
     form: choice
     many: true
     question: $R$ is a subgroup of $A \times B$ with $|A| = 12$ and $|B| = 18$, and every element of $A$ and of $B$ occurs.
-      Which numbers of pairs are possible?
+      Which numbers of pairs occur for suitable groups $A$ and $B$ with these orders?
     options:
     - $36$
     - $54$
@@ -192,7 +195,8 @@ piles:
     - 3
     explanation: If the common quotient has $c$ elements, each block has $\frac{12}c \cdot \frac{18}c$ pairs, and there are
       $c$ blocks. So $R$ has $\frac{216}c$ pairs, and $c$ divides $12$ and $18$. For $72$ the number $c$ is $3$, and for $36$
-      it is $6$. For $108$ it is $2$.
+      it is $6$. For $108$ it is $2$. All three occur. In $\mathbb{Z}/12 \times \mathbb{Z}/18$ take
+      the pairs that agree modulo $6$, modulo $3$ or modulo $2$.
     lean:
       scope: To be written.
       status: open

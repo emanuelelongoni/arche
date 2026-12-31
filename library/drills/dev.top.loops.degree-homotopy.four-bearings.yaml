@@ -45,8 +45,7 @@ piles:
       load: 1
       belief: The degree counts all rounds, forwards and backwards alike.
     form: numbers
-    question: The angle along a path in full turns is given by a formula, for $0 \le s \le 1$. How often does the path turn
-      in all?
+    question: The angle along a path in full turns is given by a formula, for $0 \le s \le 1$. How many turns does the path make, if clockwise turns count as negative?
     rows:
     - $3s - 2s^2$
     - $\sin 2 \pi s$
@@ -56,7 +55,7 @@ piles:
     - '0'
     - '5'
     explanation: Only the values at both ends count. In the second case the angle grows to $1$, falls to $-1$ and comes back
-      to $0$. So the path goes round and back again.
+      to $0$. So the path makes two turns forwards and two turns back, and they cancel.
     lean:
       status: open
       scope: To be written.
@@ -89,7 +88,7 @@ piles:
     - 0
     - 2
     - 4
-    explanation: If a value is missing, the angle is caught between two neighbours. In the third case the second half of the
+    explanation: If the value $e(c)$ is missing, the angle along the way never is $c + k$ with an integer $k$. So it stays between two neighbours of these numbers, and it cannot grow by a whole turn. In the last case the value $-1$ is missing. In the third case the second half of the
       way is the first half walked back. For $f(z) = f(-z)$ the same way is walked twice, and the degree is even, for example
       $2$ for $z^2$.
     lean:
@@ -153,8 +152,7 @@ piles:
     - '3'
     - '4'
     - '0'
-    explanation: The difference of the angles passes at least $|\deg f - \deg g|$ whole numbers. For $z^m$ and $z^n$ there
-      are exactly so many meetings, and $z^7$ and $-z^7$ never meet.
+    explanation: The difference of the angles passes at least $|\deg f - \deg g|$ whole numbers. For $m \ne n$ the maps $z^m$ and $z^n$ agree where $z^{m - n} = 1$, and these are exactly $|m - n|$ points. For equal degrees take $z^7$ and $-z^7$, which never meet.
     lean:
       status: open
       scope: To be written.
@@ -172,9 +170,8 @@ piles:
     question: Someone wants to deform $f(z) = z$ into $g(z) = z^2$. Which is the first line that does not follow?
     lines:
     - For each $z$ the points $f(z)$ and $g(z)$ lie on the circle.
-    - If they are not opposite to each other, there is a shorter arc from $f(z)$ to $g(z)$, and it depends continuously on
-      $z$.
-    - So one can move $f(z)$ along this arc to $g(z)$, for all $z$ at once. This is a homotopy.
+    - If they are not opposite to each other, there is a shorter way on the circle from $f(z)$ to $g(z)$, where one stays at rest if they are equal. Near such a $z$ this way depends continuously on $z$.
+    - So one can move $f(z)$ along this way to $g(z)$, for all $z$ at once. This is a homotopy.
     answer: 2
     explanation: For $z = -1$ the points $-1$ and $1$ are opposite, and there is no shorter arc. If $z$ passes $-1$, the shorter
       arc jumps from one side to the other. The degrees $1$ and $2$ show that no other way can work either.

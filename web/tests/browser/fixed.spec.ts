@@ -10,10 +10,10 @@ test("the cosine finds its resting point, and its double does not", async ({ pag
   await open(page, "/read/dev.top.fixed.multiplier.cosine-key");
   const plate = page.locator(".plate").first();
   for (let i = 0; i < 5; i++) await plate.getByRole("button", { name: "Take ten" }).click();
-  await expect(plate).toContainText("After 53 steps: 0.7391");
+  await expect(plate).toContainText("After 53 steps: about 0.7391");
   await press(page, plate.getByRole("slider", { name: "The factor before the cosine" }), "ArrowRight", 100);
-  await expect(plate).toContainText("The number that stays put is 1.0299. The slope there is −1.714.");
-  await expect(plate).toContainText("each step makes the error larger");
+  await expect(plate).toContainText("The number that stays put is about 1.0299. The slope there is about −1.714.");
+  await expect(plate).toContainText("each step makes an error that is not 0 larger in size");
 });
 
 test("a runner just behind the gate goes far before coming home", async ({ page }) => {
@@ -21,7 +21,7 @@ test("a runner just behind the gate goes far before coming home", async ({ page 
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("for good after 19 steps");
   await plate.getByRole("button", { name: "Take five" }).click();
-  await expect(plate).toContainText("After 5 steps: 0.073");
+  await expect(plate).toContainText("After 5 steps: about 0.073");
 });
 
 test("enough weight puts the image into the box", async ({ page }) => {

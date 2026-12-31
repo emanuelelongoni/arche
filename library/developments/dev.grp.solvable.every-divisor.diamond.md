@@ -15,7 +15,7 @@ The group $S_4$ has a subgroup for each divisor of $24$. But [it is not supersol
 Which groups with at most $24$ elements do you know that pass this test? Which fail? What do you think the groups that pass have in common?
 :::
 
-Only four of the groups with at most $24$ elements [fail][^four]. One of them is $A_4$, two contain $A_4$, and one has $24$ elements and no subgroup with $12$.
+Here are four groups with at most $24$ elements that [fail][^four]. One of them is $A_4$, two contain $A_4$, and one has $24$ elements and no subgroup with $12$.
 
 [^four]: Two contain $A_4$: $S_4$ and $A_4 \times C_2$. The last one consists of the matrices with two rows, entries modulo $3$ and determinant $1$.
 
@@ -38,10 +38,10 @@ For solvable groups one takes a normal subgroup $N$ and goes on with $N$ and $G/
 :::pause
 Does the test pass on to subgroups? Does it pass on to quotients?
 +++
-To subgroups at once, because it speaks of all subgroups. For $G/N$ let $d$ be a divisor of $|G/N|$. The group $G$ has a subgroup with $d \cdot |N|$ elements. But it need not contain $N$. So it is not clear how one gets a subgroup of $G/N$ with $d$ elements.
+To subgroups at once, because it speaks of all subgroups. For $G/N$ let $d$ be a divisor of $|G/N|$. The group $G$ has a subgroup with $d \cdot |N|$ elements. But it need not contain $N$. If it misses a part of $N$, its image in $G/N$ has more than $d$ elements. So this simple way does not settle the question.
 :::
 
-Afterwards one knows that it passes to quotients. But one must not use it now. *So use induction only with subgroups.* Let $G$ pass the test, and suppose that the theorem holds for all smaller groups. Then every subgroup of $G$ except $G$ itself is supersolvable.
+The test does pass to quotients, [as a longer argument shows][^quotients], and it also follows from the theorem in the end. But we do not need it. *We use induction only with subgroups.* Let $G$ pass the test, and suppose that the theorem holds for all smaller groups. Then every subgroup of $G$ except $G$ itself is supersolvable.
 
 If $|G|$ is a power of a prime, $G$ is supersolvable. So let $q$ be the smallest and $p$ the largest prime divisor of $|G|$, with $q < p$. We shall use the test for $G$ itself only twice: for a subgroup of index $q$ and for one of index $p$.
 
@@ -139,8 +139,12 @@ Which index does $H$ lack? Test it with $A_4$, and with the matrices with two ro
 +++
 $H$ has no subgroup whose index is its smallest prime $q$, or none whose index is its largest prime $p$. Otherwise the proof would show that $H$ is supersolvable.
 
-$A_4$ lacks a subgroup of index $2$. It has one of index $3$. The $24$ matrices have no subgroup of index $2$ either. All subgroups with fewer elements are supersolvable there, for they have $1, 2, 3, 4, 6$ or $8$ elements.
+$A_4$ lacks a subgroup of index $2$. It has one of index $3$. The $24$ matrices have [no subgroup of index $2$ either][^twelve]. All other subgroups with fewer elements are supersolvable there, for they have $1, 2, 3, 4, 6$ or $8$ elements.
 :::
+
+[^quotients]: *Why.* Let $N \subseteq H \subseteq G$, let $\pi : H \to H/N$ send $h$ to $hN$, and let $d$ divide $|H/N|$. Among the subgroups $T$ of $H$ for which $d$ divides $|\pi(T)|$ take one with the fewest elements. As $|T| = |\pi(T)| \cdot |T \cap N|$, the test gives a subgroup $U$ of $T$ with $d \cdot |T \cap N|$ elements. Then $|\pi(U)| = d \cdot |T \cap N| / |U \cap N|$ is a multiple of $d$. So $U = T$, and $|\pi(T)| = d$.
+
+[^twelve]: *Why.* There are $8 \cdot 3 = 24$ matrices with determinant $1$: choose a first column that is not $0$, and then three of the second columns fit. They permute the four lines through $0$ in the plane over $\mathbb F_3$. Only $I$ and $-I$ keep all four lines, so the permutations that occur form a group with $12$ elements in $S_4$, and this is $A_4$. Let $x \ne I$ be one of the $24$ matrices with $x^2 = I$. As $t^2 - 1$ has the two different roots $1$ and $-1$, $x$ is diagonal in a suitable basis, and each entry on the diagonal is $1$ or $-1$. The determinant is $1$, so the two entries are equal, and $x = -I$. A subgroup with $12$ elements would contain such an $x$ by Cauchy's theorem, so it would contain $-I$. Its image in $A_4$ would have $6$ elements. But $A_4$ has no such subgroup.
 
 ::drills fail
 
@@ -158,7 +162,9 @@ If $DL = DL'$, then $L = DL \cap E = DL' \cap E = L'$.
 These were your groups with at most $24$ elements:
 :::
 
-Exactly four of them fail: $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices with two rows, entries modulo $3$ and determinant $1$. In each of them there is a layer with four elements that no normal subgroup divides.
+Four that fail are $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices with two rows, entries modulo $3$ and determinant $1$. In each of them there is a [layer with four elements][^layer] that no normal subgroup divides.
+
+[^layer]: In $A_4$ and $S_4$ it is the subgroup $V$ of the double exchanges, and in $A_4 \times C_2$ its copy $V \times \{e\}$. The matrices permute four lines like $A_4$, and $I$ and $-I$ keep all lines. Take the $8$ matrices that act on the lines like elements of $V$. Modulo $\{I, -I\}$ they form a copy of $V$. In each case some element of the group acts on $V$ like conjugation by a cycle of three. It carries each of the three elements $\ne e$ of $V$ to the next, so nothing between $\{e\}$ and $V$ is normal.
 
 ## What to take with you
 
@@ -166,7 +172,7 @@ Exactly four of them fail: $A_4$, $S_4$, $A_4 \times C_2$, and the $24$ matrices
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A finite group is supersolvable exactly if every subgroup has a subgroup for every divisor of its order. To ask it only for the whole group is not enough.
-- A property that speaks of all subgroups calls for an induction in which all smaller subgroups are known. Quotients come in only as copies of complements.
+- A property that speaks of all subgroups calls for an induction in which all smaller subgroups are known. We use the induction only for subgroups. That $G/P$ is supersolvable we know because it is a copy of the complement $Q$.
 - The subgroup of index $q$ makes the Sylow subgroup $P$ for the largest prime normal. The one of index $p$ cuts a large piece out of $P$.
 - In the diamond of $D$ and $E$ opposite sides belong to the same quotient. So one can look at a layer in a smaller group.
 - A smallest group that is not supersolvable lacks a subgroup of index $q$ or of index $p$.

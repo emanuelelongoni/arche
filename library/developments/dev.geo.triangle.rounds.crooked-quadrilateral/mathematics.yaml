@@ -8,6 +8,14 @@
 - id: lost
   place: '"When only a point is left"'
   claim: The result of the rounds with all k except m is a single point if and only if the coefficient c_m of the polygon is zero.
+    For a convex quadrilateral with positive area whose corners run counterclockwise c_1 is not zero.
+  lean:
+    status: open
+    scope: To be written.
+- id: one-number
+  place: '"Take the polygon apart", the margin note'
+  claim: Let n be at least 3. A complex linear map on lists of n complex numbers that commutes with the cyclic shift multiplies each e_l by a number. The conjugation of all entries is additive and commutes with
+    the shift, and it carries e_1 to e_(n-1).
   lean:
     status: open
     scope: To be written.
@@ -15,6 +23,8 @@
   place: The problem "Middles, again and again"
   claim: If a polygon with n corners is replaced again and again by the polygon of the middles of its sides, it tends to its mean. The part e_l is multiplied
     by a number of absolute value |cos(pi l/n)| in each step.
+    For n = 5, after s steps and division by cos(36)^s, the polygon without its mean differs from the part with l = 1 and l = 4 by at most (|c_2|+|c_3|)
+    (cos 72/cos 36)^s at each corner.
   lean:
     status: open
     scope: To be written.

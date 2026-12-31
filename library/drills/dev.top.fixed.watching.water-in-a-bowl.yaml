@@ -49,7 +49,7 @@ piles:
       load: 2
       belief: If the height falls almost everywhere, the theorem gives convergence.
     form: choice
-    question: 'For the same step and $V = x^2 + y^2$: at which points does the height stand still, and what does the theorem give?'
+    question: 'Take the step $(x, y) \mapsto \bigl(y, -\frac x2\bigr)$ and $V = x^2 + y^2$. At which points does the height stand still in one step, and what does the theorem give for this step and this height?'
     options:
     - only at $(0, 0)$; asymptotically stable
     - on the line $y = 0$; stable
@@ -79,11 +79,11 @@ piles:
     options:
     - To see that a point near $p$ cannot jump over the rim.
     - To see that the rim is compact.
-    - To see that the height falls.
+    - To see that the height does not rise.
     notes:
     - ''
     - That is a property of the rim.
-    - That is assumed.
+    - That is assumed, for points of $K$ that stay in $K$.
     answer: 0
     explanation: A step could jump over the rim to a point outside, at which nothing is known about the height. Continuity at $p$ gives a smaller disc from
       which no step leaves the larger one.
@@ -148,18 +148,17 @@ piles:
       load: 1
       belief: A height that fails proves instability.
     form: choice
-    question: Somebody tries $V = x^2 + y^2$ and finds a point where $\dot V > 0$. What follows?
+    question: The law $x' = f(x)$ in the plane rests at $(0, 0)$. Somebody tries $V = x^2 + y^2$ and finds a point where $\dot V > 0$. What follows about the stability of $(0, 0)$?
     options:
-    - The point is not stable.
-    - Nothing, another height may work.
-    - The law has no height.
+    - It is not stable.
+    - Nothing.
+    - It is stable but does not attract.
     notes:
     - The theorem says "if", not "only if".
     - ''
-    - One has tried only one.
+    - The theorem says nothing if its condition fails.
     answer: 1
-    explanation: Only this height does not help. A saddle and a point that attracts everything can both have such points. In the problem with the other
-      weights the circle fails, and an ellipse works.
+    explanation: The point found rules out this height for every region that contains the point. Smaller regions have to be tested by themselves. The same height may work nearer to $(0, 0)$, or another one may work. For $x' = -x + 3y$, $y' = -y$ the height $x^2 + y^2$ rises at $(1, 1)$, since $\dot V = 2$ there. But for $x^2 + 4y^2$ we get $\dot V = -2\bigl(x - \frac32y\bigr)^2 - \frac72y^2$, so $(0, 0)$ is asymptotically stable. For $x' = x$, $y' = -y$ there are such points too, and $(0, 0)$ is not stable.
     lean:
       status: open
       scope: To be written.

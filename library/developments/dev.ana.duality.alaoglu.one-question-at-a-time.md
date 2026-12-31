@@ -44,7 +44,7 @@ But now comes the difficulty. After every step infinitely many rows are left, bu
 :::pause diagonal
 How does one get an endless list of rows that is good for all columns at once?
 +++
-Take the first row that is left after the first step, then a later row that is left after the second step, then a later one that is left after the third, and so on. From its $k$th member on, this list consists of rows that have survived the $k$th step. So in the $k$th column its numbers converge. That the first $k - 1$ members do not fit does not matter.
+Take the first row that is left after the first step, then a later row that is left after the second step, then a later one that is left after the third, and so on. From its $k$th member on, this list consists of rows that have survived the $k$th step. So in the $k$th column its numbers converge. The first $k - 1$ members may have survived this step or not. For convergence finitely many members at the beginning do not count.
 :::
 
 This is the *diagonal choice*. It serves countably many columns. The continuous functions are more than that. How do we get the others?
@@ -61,7 +61,7 @@ For large $k$ and $l$ the last term is less than $\varepsilon$. So the numbers $
 
 The common bound $\|f_k\| \le 1$ was used twice: it gives a convergent part in each column, and it carries the convergence from the vectors $x_i$ to their neighbours.
 
-If $f_k(x) \to f(x)$ for all $x$ in $X$, one says that the $f_k$ converge to $f$ in the *weak-star* sense. So we have proved the second part of this theorem.
+If $f_k$ and $f$ are bounded linear functions on $X$ and $f_k(x) \to f(x)$ for all $x$ in $X$, one says that the $f_k$ converge to $f$ in the *weak-star* sense. So we have proved the second part of this theorem.
 
 :::atom ana.duality.alaoglu | The theorem of Banach and Alaoglu
 Let $X$ be a real normed space and $B^*$ the set of all $f \in X^*$ with $\|f\| \le 1$.
@@ -101,13 +101,17 @@ Let $x$ be the sequence that has at the places $n_1, n_2, n_3, \dots$ the entrie
 Whatever rows one keeps, there is a column in which they jump. The space $\ell^\infty$ has so many columns that there is a spiteful one for every choice of rows.
 :::
 
-By (a) the ball is compact all the same. So these $L_n$ crowd around some limits: there are $f$ in $B^*$ such that for any finitely many bounded sequences some $L_n$, with $n$ as large as one likes, agrees with $f$ on them up to $\varepsilon$. (Otherwise each $f$ in the ball would have a neighbourhood that contains $L_n$ for only finitely many $n$. Finitely many of these cover the ball, and there would be only finitely many $n$.) Such an $f$ is a rule that gives a limit to [every bounded sequence](/read/dev.ana.duality.banach-limit.never-settles). It even respects products, because every $L_n$ does. But no sequence of the $L_n$ converges to it.
+By (a) the ball is compact all the same. So these $L_n$ crowd around some limits: there are $f$ in $B^*$ such that for any finitely many bounded sequences some $L_n$, with $n$ as large as one likes, agrees with $f$ on them up to $\varepsilon$. (Otherwise each $f$ in the ball would have a neighbourhood that contains $L_n$ for only finitely many $n$. Finitely many of these cover the ball, and there would be only finitely many $n$.) Such an $f$ is a rule that gives a number to every bounded sequence, and to a convergent sequence it gives the limit, since $n$ may be as large as one likes. It respects products: take $x$, $y$ and $xy$ as the finitely many sequences, and use that every $L_n$ respects products. In return it cannot give the same number to *every* sequence and its shift, [as a Banach limit does](/read/dev.ana.duality.banach-limit.never-settles). For $a = (-1, 1, -1, 1, \dots)$ we have $a \cdot a = 1$, so $f(a)$ is $1$ or $-1$, and the shifted sequence $-a$ gets $-f(a)$.
+
+But [no sequence of the $L_n$][^repeat] converges to $f$ in the weak-star sense.
 
 ::drills compact
 
+[^repeat]: Also not one in which some $L_n$ come several times or in another order. Let $L_{m_1}, L_{m_2}, \dots$ converge to $f$. The sequence $e_j$ with $1$ at the place $j$ and $0$ elsewhere has the limit $0$, so $f(e_j) = 0$. So $L_{m_k}(e_j)$ is $1$ for only finitely many $k$, that is, each $j$ occurs only finitely often among the $m_k$. Then there is a part of the sequence with growing indices, and by the problem it does not converge.
+
 ## Two ways to be weak
 
-Let $f_n$ be bounded linear functions on $X$. They are at the same time vectors of the space $X^*$, and this space has its own measurements, the elements of $X^{**}$. So there are two ways to say that the $f_n$ converge whenever they are measured.
+Let $f_n$ and $f$ be bounded linear functions on $X$. They are at the same time vectors of the space $X^*$, and this space has its own measurements, the elements of $X^{**}$. So there are two ways to say that the $f_n$ converge whenever they are measured.
 
 - *Weak-star:* $f_n(x) \to f(x)$ for all $x$ in $X$.
 - *Weak:* $\psi(f_n) \to \psi(f)$ for all $\psi$ in $X^{**}$.
@@ -124,7 +128,7 @@ Let $X = \ell^1$. Its measurements are the bounded sequences of weights. Let $f_
 $f_n(x) = x_{n + 1} + x_{n + 2} + \cdots$ is the tail of a convergent series and tends to $0$. So $f_n \to 0$ in the weak-star sense. But every $f_n$ is a sequence with the limit $1$, so $\psi(f_n) = 1$ for every $n$. The claim is false.
 :::
 
-The theorem of Banach and Alaoglu is about the weaker of the two. It gives compactness to the balls of *dual* spaces, spaces of the form $X^*$. Whether the ball of a space $X$ itself is compact, for the measurements of $X$, is [another question](/read/dev.ana.duality.reflexive.never-quite-one).
+The theorem of Banach and Alaoglu is about the weaker of the two. It says that the closed balls of *dual* spaces, spaces of the form $X^*$, are compact in the weak-star topology. Whether the closed ball of a space $X$ itself is compact, for the measurements of $X$, is [another question](/read/dev.ana.duality.reflexive.never-quite-one).
 
 ::drills star
 
@@ -133,9 +137,9 @@ The theorem of Banach and Alaoglu is about the weaker of the two. It gives compa
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In each column choose rows that converge, and then take the diagonal. This works for countably many columns.
+- Go through the columns one after the other. For each choose, *among the rows that are still left*, infinitely many for which it converges. Then take one row from each stage, always a later one. This works for countably many columns.
 - A common bound carries convergence from a dense set to all vectors.
-- The unit ball of $X^*$ is compact, if one asks only for nearness at vectors of $X$. If $X$ has a countable dense set, every sequence in this ball has a convergent part. Without one this can fail.
+- The closed unit ball of $X^*$ is compact in the weak-star topology, where one asks only for nearness at vectors of $X$. If $X$ has a countable dense set, every sequence in this ball has a convergent part. Without one this can fail.
 - The limit may be of another kind than the members: from functions with area $1$ to the value at a point.
 :::
 
@@ -152,13 +156,13 @@ On the line let $w_n = 1$ between $n$ and $n + 1$. For every $h$ that tends to $
 :::
 
 :::write plan proof | There is a best plan
-Let $g_1, \dots, g_m$ be integrable functions on $[0, 1]$ and $c_1, \dots, c_m$ numbers. A *plan* is a bounded function $w$ with $\int g_iw = c_i$ for all $i$. Suppose that there is a plan. Show that there is one with the least possible *strength* $\sup|w|$. You may use that every sequence of functions with $|w_n| \le C$ gives measurements of the space of the integrable functions, that all measurements $f$ of this space with $\|f\| \le C$ are of this kind, and that this space has a countable dense set.
+Let $g_1, \dots, g_m$ be integrable functions on $[0, 1]$ and $c_1, \dots, c_m$ numbers. A *plan* is a bounded measurable function $w$ on $[0, 1]$ with $\int g_iw = c_i$ for all $i$. Suppose that there is a plan. Show that there is one with the least possible *strength* $\sup|w|$. (Here $\sup$ does not see sets of the length $0$. It is the smallest $C$ with $|w| \le C$ outside such a set.) You may use that the measurable functions $w$ of strength at most $C$ give by $g \mapsto \int wg$ exactly the measurements $f$ with $\|f\| \le C$ of the space of the integrable functions, and that this space has a countable dense set.
 +++ hint
 Take plans whose strengths tend to the infimum.
 +++
-Let $s$ be the infimum of the strengths, and $w_n$ plans with $\sup|w_n| \le s + \frac1n$. By (b), after division by $s + 1$, there are a subsequence and a bounded $w$ with $\int w_{n_k}g \to \int wg$ for every integrable $g$. For $g = g_i$ all numbers of the sequence are $c_i$, so $\int wg_i = c_i$, and $w$ is a plan.
+Let $s$ be the infimum of the strengths, and $w_n$ plans with $\sup|w_n| \le s + \frac1n$. By (b), after division by $s + 1$, there are a subsequence and a bounded measurable $w$ with $\int w_{n_k}g \to \int wg$ for every integrable $g$. For $g = g_i$ all numbers of the sequence are $c_i$, so $\int wg_i = c_i$, and $w$ is a plan.
 
-For every $k_0$ all later members lie in the ball with the radius $s + \frac1{n_{k_0}}$, and so does their limit, by the bound for the limit in the text. So $\sup|w| \le s$. (Here $\sup$ does not see sets of length $0$.)
+For every $k_0$ all later members lie in the ball with the radius $s + \frac1{n_{k_0}}$, and so does their limit, by the bound for the limit in the text. So $\bigl|\int wg\bigr| \le s\int|g|$ for every integrable $g$. Then $|w| \le s$ outside a set of the length $0$. For if the set $E$ where $|w| > s + \varepsilon$ had a positive length for some $\varepsilon > 0$, take $g = 1$ where $w > s + \varepsilon$, $g = -1$ where $w < -s - \varepsilon$, and $g = 0$ elsewhere. Then $\int wg \ge (s + \varepsilon)\int|g|$, a contradiction. So the strength of $w$ is at most $s$.
 
 For the [cart that must arrive in one second](/read/dev.ana.duality.distance.cart-in-one-second) we have found this plan. The theorem says that there is one for any finite number of conditions of this kind, if they can be met at all.
 :::

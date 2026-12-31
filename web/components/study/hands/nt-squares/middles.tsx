@@ -45,7 +45,8 @@ export default function Middles() {
         </button>
       </div>
       <p aria-live="polite">
-        The nearest point of the grid is {near.toFixed(3)} away. {near < 0.9995 ? "This is less than 1, so one can divide here." : "This is exactly 1. Here division with remainder fails."}
+        The nearest point of the grid is {near.toFixed(3)} away. {near < 0.9995 ? "This is less than 1." : "This is exactly 1."}
+        {n === 4 && (near < 0.9995 ? " If a quotient of quaternions lies here, the remainder is smaller than the divisor." : " If a quotient of quaternions lies here, the remainder is as large as the divisor.")}
       </p>
     </>
   );

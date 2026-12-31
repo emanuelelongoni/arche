@@ -25,7 +25,7 @@ piles:
     answer:
     - 8
     - 18
-    explanation: After $n$ steps the distance is $\frac{2^n}{1000}$ as long as it was at most $\frac14$ before. For $n = 7$ this is $0.128$, for $n = 8$
+    explanation: After $n$ steps the distance is $\frac{2^n}{1000}$, if it was at most $\frac14$ at all the times $0, 1, \dots, n - 1$. For $n = 7$ this is $0.128$, for $n = 8$
       it is $0.256$. For a millionth, $2^{17} = 131072$ is not enough, and $2^{18} = 262144$ is.
     lean:
       status: open
@@ -116,8 +116,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Three times a small distance is again a growing distance on the circle. On the line $2x$ doubles every distance as well, although nothing
-      complicated happens. Turning keeps all distances. Halving makes them smaller.
+    explanation: On the circle $3x$ multiplies a distance by $3$ as long as it is at most $\frac16$. So the distance of two different points, however small at first, cannot stay below $\frac16$ for ever. On the line $2x$ doubles every distance, so the distance of two different points exceeds every bound, although nothing complicated happens. Turning keeps all distances. Halving makes the distance of two different points smaller.
     lean:
       status: open
       scope: To be written.

@@ -1,26 +1,35 @@
 # The mathematics that the text states in its own words and that no atom holds (R16). The certificates are still to be written.
 - id: gambler
   place: '"One step ahead"'
-  claim: For a fair game with one coin per round that stops at 0 and N the chance to reach N from k coins is k/N.
+  claim: For a fair game with one coin per round that stops at 0 and N the chance to reach N from k coins is k/N, for whole numbers N >= 1 and 0 <= k <=
+    N.
   lean:
     status: open
     scope: To be written.
 - id: town
   place: '"How long does it take?"'
-  claim: On the path a - b - c the mean times are 1 from a to b and 3 from b to a. On the triangle both are 2.
+  claim: For the walk that takes each street at a square with the same chance, on the path a - b - c the mean times are 1 from a to b and 3 from b to a. On the triangle both are 2.
+  lean:
+    status: open
+    scope: To be written.
+- id: unfair
+  place: 'The drill "unfair"'
+  claim: For a game that is won with the chance p, 0 < p < 1 and p != 1/2, in each round, independently, with r = (1 - p)/p, the chance to reach N >= 1 before 0 from k coins is
+    (1 - r^k)/(1 - r^N). For k = 1 and N = 11 this is about 0.889 for p = 0.9 and less than 10^-9 for p = 0.1.
   lean:
     status: open
     scope: To be written.
 - id: cover
   place: The problem "Once round the clock"
-  claim: A fair walk on a circle with n places needs n(n - 1)/2 steps on average until every place has been visited. For n = 12 this is 66. The fair game
-    that starts with k coins and stops at 0 or N takes k(N - k) rounds on average.
+  claim: A fair walk on a circle with n >= 3 places needs n(n - 1)/2 steps on average until every place has been visited. For n = 12 this is 66. The fair game
+    that starts with k coins and stops at 0 or N takes k(N - k) rounds on average, for N >= 1 and 0 <= k <= N.
   lean:
     status: open
     scope: To be written.
 - id: drift
   place: The problem "Guess and check"
-  claim: For the steps +1 with the chance 1/3 and -1 with the chance 2/3 the chance to reach N before 0 from k is (2^k - 1)/(2^N - 1).
+  claim: For the steps +1 with the chance 1/3 and -1 with the chance 2/3 the chance to reach N before 0 from k is (2^k - 1)/(2^N - 1), for N >= 1 and
+    0 <= k <= N.
   lean:
     status: open
     scope: To be written.

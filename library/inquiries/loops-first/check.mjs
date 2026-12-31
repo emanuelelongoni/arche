@@ -26,6 +26,28 @@ for (let k = 0; k < 12; k++) {
   assert(X.crossings(pts).length >= most - 1);
 }
 
+// the flower: each of its three outer regions has its own number
+{
+  const three = X.labels(X.lines.flower.points).filter((l) => l.n === -1);
+  assert(three.length === 3 && three.every((l) => X.around(X.lines.flower.points, l.at) === -1));
+  for (const l of Object.values(X.lines)) for (const { at, n } of X.labels(l.points)) assert.equal(X.around(l.points, at), n);
+}
+// a stroke there and back has no turning number, and through the nails it has no word
+{
+  const stroke = X.fromFinger(range(61).map((i) => [0.1 + (0.8 * i) / 60, 0.52])).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4));
+  assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).startsWith("Here the direction is not clear"));
+  assert(X.noWord(stroke).startsWith("The line runs into a nail"));
+  // no number stands on a line that is drawn there and back
+  const paper = (p) => p.map((q) => q.map((v) => Math.round(v * 1e4) / 1e4));
+  assert.deepEqual(X.labels(paper(X.fromFinger(range(24).map((i) => (i % 2 ? [0.98, 0.98] : [0.02, 0.02]))))), []);
+  // close to a nail is not into it, and corners on a cut are moved first
+  for (const y of [0.519, 0.521]) assert(X.noWord(paper(X.fromFinger(X.even([[0.1, 0.85], [0.1, y], [0.5, y], [0.5, 0.85]], 80)))).startsWith("The line is too close to a nail"));
+  assert(X.wordWords(paper(X.fromFinger(X.even([[0.52, 0.1], [0.52, 0.45], [0.34, 0.45], [0.34, 0.1]], 80)))).startsWith("Corners on a cut are first moved a little to the left. Word:"));
+  for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert.equal(X.unclear(l.points), Infinity);
+  for (const l of Object.values(X.cords)) assert.equal(X.noWord(l.points), "");
+  assert(X.noWord([[0.34, 0.2], [0.5, 0.9], [0.1, 0.9]]).startsWith("The line begins on a cut"));
+}
+
 // turning numbers of the given lines, and one of the two numbers is odd, the other one even
 for (const [k, t] of Object.entries({ ring: 1, eight: 0, loop: 2, flower: -2 })) assert.equal(X.turning(X.lines[k].points) + 0, t);
 const soft = () => {
@@ -52,6 +74,22 @@ assert(tested > 30, `only ${tested} smooth lines`);
       assert(Math.hypot(...m) < 0.9 && v.every((w) => Math.hypot(w[0] - m[0], w[1] - m[1]) > 0.05));
     }
   }
+}
+
+// a line that has shrunk to a point has no direction, from the very beginning on
+{
+  const paper = (p) => X.fromFinger(p).map((q) => q.map((v) => Math.round(v * 1e4) / 1e4)), point = paper(range(240).map((i) => [i % 2 ? 0.9 : 0.1, 0.52]));
+  assert(X.unclear(point) === 0 && X.turnWords(point, 0).startsWith("The pencil is standing still") && X.still(point, 0));
+  // sixteen narrow rounds: smoothing takes them off the nail, and this is said
+  const rounds = range(240).map((i) => [0.2 + 0.18 * Math.cos((2 * Math.PI * i) / 15), 0.52 + 0.18 * Math.sin((2 * Math.PI * i) / 15)]);
+  assert(X.word(rounds) === "a".repeat(16) && X.word(paper(rounds)) === "" && X.wordChange(rounds, paper(rounds)).includes("Smoothing has changed the short word"));
+  assert.equal(X.wordChange(X.cords.one.points, X.cords.one.points), "");
+}
+// the gap of the little loop lies at its crossing
+for (let k = 0; k < 50; k++) {
+  const [low, high] = X.move("loop", k / 100), p = 1.5 - (3 * k) / 100, y = 80 - 52 * p;
+  assert(X.crossings([...low.points, ...high.points.slice(1), [300, -300], [-300, -300]]).some((c) => Math.hypot(c.at[0], c.at[1] - y) < 0.6), k);
+  assert(k / 100 <= X.SEEN ? high.gap.some((q) => Math.hypot(q[0], q[1] - y) < 0.01) && high.gap[0][1] > y + 8 && high.gap.at(-1)[1] < y - 8 : high.gap === null && X.moveWords("loop", k / 100).includes("too small"));
 }
 
 // the two ways through the triangle: a line without crossings, one round on both, and two halves on the long one

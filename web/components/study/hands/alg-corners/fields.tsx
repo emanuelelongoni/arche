@@ -28,7 +28,7 @@ export default function Fields() {
         <input value={text} maxLength={60} autoComplete="off" autoCapitalize="none" spellCheck={false} onChange={(e) => set(e.target.value)} />
       </label>
       <p>
-        Letters <i>x</i>, <i>y</i>, <i>z</i>, whole numbers, + and −, products without a sign, powers like x^3, and x&apos; for the inverse, with 0&apos; = 0.
+        Letters <i>x</i>, <i>y</i>, <i>z</i>, whole numbers with at most three digits, + and −, products like x y or x·y, powers like x^3, and x&apos; for the inverse, with 0&apos; = 0.
       </p>
       <div className="gs-list" role="group" aria-label="Laws to begin with">
         {TRY.map((t) => (

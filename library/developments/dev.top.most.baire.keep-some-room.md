@@ -182,7 +182,7 @@ The same theorem also finds curves, if the points of the space are functions: [a
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To keep a condition for ever, do not keep a point. Keep a little room around it.
-- In a complete space countably many demands can be met one at a time, if *every* ball contains a smaller one in which the next demand is met everywhere. Choose each ball with its rim inside the one before, and let the radii go to $0$.
+- In a complete space that is not empty, countably many demands can be met one at a time, if *every* ball contains a smaller one in which the next demand is met everywhere. Choose each ball with its rim inside the one before, and let the radii go to $0$.
 - A set can be small because it has few points, or because there is no room even in its closure: it is nowhere dense. Countably many nowhere dense sets together are called meagre, and countably many meagre sets together are meagre again, in every space. What a complete space adds is that a meagre set never contains a ball.
 - If countably many closed sets fill a complete space that is not empty, look for the ball in one of them.
 - *Most* is a promise. Ask first whether the space can keep it.

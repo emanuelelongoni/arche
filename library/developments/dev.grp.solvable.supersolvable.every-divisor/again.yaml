@@ -1,15 +1,14 @@
 - part: Layers that are lines
-  ask: What is a supersolvable group, and which word matters?
+  ask: What is a finite supersolvable group, and which word matters?
   say: It has a chain with layers of prime order, all of whose terms are normal in the *whole* group. In $A_4$ there is a
     chain with prime layers, but one term is normal only in the one before.
 - part: A subgroup for every divisor
-  ask: How does one find a subgroup with $d$ elements in a supersolvable group?
-  say: Take a normal subgroup $N$ with $p$ elements. If $p$ divides $d$, lift a subgroup with $d/p$ elements of $G/N$. If
+  ask: How does one find a subgroup with $d$ elements in a finite supersolvable group $G$, if $d$ divides $|G|$?
+  say: For $d = 1$ take $\{e\}$. Otherwise take a normal subgroup $N$ with a prime number $p$ of elements. If $p$ divides $d$, lift a subgroup with $d/p$ elements of $G/N$. If
     not, lift one with $d$ elements and cut off $N$.
 - part: What is passed on
   ask: How far does the property go down, and how far up?
   say: To all subgroups and quotients. Upwards it is certain over a cyclic normal subgroup $N$. Over others it can fail, as for $V$ in $A_4$.
 - part: Sort the primes
   ask: Why can the largest prime be moved to the bottom?
-  say: Two neighbouring layers form a group with $pq$ elements. For the larger prime $q$ it has only one subgroup, so this
-    one is normal in the whole group.
+  say: Suppose that a smaller prime stands directly below a larger one, and let $K \subset M \subset L$ be these neighbouring terms, all normal in $G$, with $|M/K| = p$, $|L/M| = q$ and $p < q$. Then $L/K$ is a normal subgroup of $G/K$ with $pq$ elements. It has only one subgroup with $q$ elements, so this one is normal in $G/K$. The subgroup of $G$ that belongs to it is normal in $G$ and gives the layers in the other order. After finitely many such steps the largest prime stands at the bottom.

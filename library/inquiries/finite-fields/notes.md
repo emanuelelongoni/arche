@@ -18,7 +18,7 @@ The proofs are standard. That the largest gap of a round ruler gives a short str
 
 ## On trust
 
-Nothing in the main line. Reported without proof, with a link: the theorem of Bruck and Ryser, Wedderburn's theorem, the law of reciprocity for the last digits, the approximate number of irreducible polynomials, and the section "Still open".
+Nothing in the main line. Reported without proof, with a link: the theorem of Bruck and Ryser, Wedderburn's theorem, the law of reciprocity for the last digits, the lemma of Gauss in the task `seventh` (atom `ring.content.criterion`), and the section "Still open". The estimate for the number of irreducible polynomials is derived in the text, and the exact formula is linked.
 
 ## Theorems
 

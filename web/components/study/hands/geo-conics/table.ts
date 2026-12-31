@@ -76,12 +76,32 @@ export const mixed = ([x, y]: P) => (x * y === 0 ? null : (1 - x ** 2 / 16 - y *
 /** The curve in pieces, as far as it lies in the rectangle with the half sides X and Y. */
 export function pieces(lam: number, X: number, Y: number): P[][] {
   const out: P[][] = [[]];
-  for (let i = 0; i <= 720; i++) {
-    const [c, s] = [Math.cos((i * Math.PI) / 360), Math.sin((i * Math.PI) / 360)];
+  /** The point in the direction of the angle h, or null if it is outside the rectangle. */
+  const seen = (h: number): P | null => {
+    const [c, s] = [Math.cos(h), Math.sin(h)];
     const v = (c * c) / 16 + lam * c * s + (s * s) / 9;
     const r = v > 1e-9 ? 1 / Math.sqrt(v) : Infinity;
-    if (r * Math.abs(c) < X && r * Math.abs(s) < Y) out[out.length - 1].push([r * c, r * s]);
-    else if (out[out.length - 1].length) out.push([]);
+    return r * Math.abs(c) < X && r * Math.abs(s) < Y ? [r * c, r * s] : null;
+  };
+  /** The last point that is seen on the way from the angle `on` to the angle `off`. */
+  const rim = (on: number, off: number) => {
+    for (let j = 0; j < 40; j++) {
+      const mid = (on + off) / 2;
+      if (seen(mid)) on = mid;
+      else off = mid;
+    }
+    return seen(on)!;
+  };
+  const step = Math.PI / 360;
+  for (let i = 0; i <= 720; i++) {
+    const p = seen(i * step);
+    const before = i > 0 && seen((i - 1) * step);
+    if (p && i > 0 && !before) out[out.length - 1].push(rim(i * step, (i - 1) * step));
+    if (p) out[out.length - 1].push(p);
+    else if (before) {
+      out[out.length - 1].push(rim((i - 1) * step, i * step));
+      out.push([]);
+    }
   }
   return out.filter((p) => p.length > 1);
 }

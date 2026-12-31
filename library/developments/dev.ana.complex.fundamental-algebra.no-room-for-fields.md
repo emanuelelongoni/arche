@@ -12,11 +12,13 @@ assumes:
   - {atom: ana.cont.odd-degree, capability: recall}
 ---
 
-The graph of $X^5-X-1$ must cross the axis: it comes from far below and goes far up. So this equation has a real solution. The graph of $X^6+X+1$ need not cross the axis, and it does not. Why must this equation nevertheless have a complex solution?
+The graph of $X^5-X-1$ must cross the axis: it comes from far below and goes far up. So this equation has a real solution. For the degree $6$ the graph need not cross the axis, and that of $X^6+X+1$ [does not][^above]. Why must this equation nevertheless have a complex solution?
 
 For an odd degree the graph gives a reason. For the degree $2$ the square root does: every complex number has a complex square root. But $6$ is neither odd nor $2$.
 
-You may know [a proof][^sums] that combines the two. It passes to sums of pairs of roots. For the degree $6$ there are $15$ pairs, and $15$ is odd. So the degree is made odd step by step.
+[^above]: For $x\ge-1$ neither $x^6$ nor $x+1$ is negative, and they are not both $0$. For $x<-1$ we have $x^6>-x$. So $x^6+x+1>0$ for all real $x$.
+
+You may know [a proof][^sums] that combines the two. It passes to numbers that are mixed from the sum and the product of two roots, one for each pair of roots. Here one writes the roots in a list, each as often as its multiplicity says, and counts pairs of *places* in the list. For the degree $6$ there are $15$ pairs, and $15$ is odd. If the degree is even, it is made odd in this way step by step.
 
 [^sums]: [Why does one square root pay for all real equations?](/read/dev.ana.complex.fundamental-algebra.unseen-roots)
 
@@ -39,15 +41,15 @@ We put the two facts into the language of fields.
 :::pause
 Does the first fact say something about fields of odd degree over $\mathbb{C}$? Does the second one exclude a field of degree $4$ over $\mathbb{C}$?
 +++
-Neither, at first. An odd degree over $\mathbb{C}$ is twice an odd number over $\mathbb{R}$, so it is not odd there. And a field of degree $4$ over $\mathbb{C}$ would only be excluded if it contained one of degree $2$. For this one needs a reason.
+Neither, at first. An odd degree over $\mathbb{C}$ is twice an odd number over $\mathbb{R}$, so it is not odd there. And the second fact speaks only of the degree $2$. To exclude a field of degree $4$ over $\mathbb{C}$ with it, one must find a field of degree $2$ over $\mathbb{C}$, in this field or in a larger one. For this one needs a reason.
 :::
 
 So we have two prohibitions, one for each of two small situations. The question is how to get from there to *all* finite extensions.
 
 :::pause no
-"Take the field $\mathbb{C}(a)$ of one root $a$, of degree $8$ say, and go down by halves until the degree is $2$." Does this always work?
+"Take the field of one root $a$, of degree $8$ say, and go down by halves until the degree is $2$. An even degree is enough for this, over any field." Is the reason right?
 +++
-No, one may not assume it. There are extensions of degree $4$ with no field in between, for example $\mathbb{Q}(a)$ with $a^4-2a-2=0$. [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields) An even degree does not promise a field of half the degree. The field of *one* root is the wrong field.
+No. There are extensions of degree $4$ with no field in between, for example $\mathbb{Q}(a)$ over $\mathbb{Q}$ with $a^4-2a-2=0$. [Do the subgroups find every field in between?](/read/dev.fld.galois.correspondence.two-missing-fields) An even degree alone does not promise a field of half the degree. Over $\mathbb{C}$ one would need another reason, and the field of *one* root does not show it. So we take a larger field.
 :::
 
 ## The group demands fields
@@ -56,7 +58,7 @@ Let $p$ be a polynomial with complex coefficients, not constant. Let $\bar p$ be
 
 [^real]: Conjugation exchanges $p$ and $\bar p$, so it leaves the coefficients of the product as they are.
 
-The field $E$ is Galois over $\mathbb{R}$, as it contains all roots of $(X^2+1)p\bar p$, and the characteristic is $0$. Let $G$ be its group. By the correspondence every subgroup of $G$ gives a field between $\mathbb{R}$ and $E$, and its degree over $\mathbb{R}$ is the index of the subgroup. Now *every subgroup demands a field*, and analysis forbids some.
+The field $E$ is *generated* over $\mathbb{R}$ by all roots of $(X^2+1)p\bar p$. If one takes each irreducible factor of this polynomial only once, the roots are the same, and in characteristic $0$ they are now simple. So $E$ is a finite Galois extension of $\mathbb{R}$. Let $G$ be its group. By the correspondence every subgroup of $G$ gives a field between $\mathbb{R}$ and $E$, and its degree over $\mathbb{R}$ is the index of the subgroup. Now *every subgroup demands a field*, and analysis forbids some.
 
 :::pause
 Which subgroup would you look for in $G$ in order to get a field of odd degree over $\mathbb{R}$? Does it always exist?
@@ -74,14 +76,14 @@ Suppose that $r\ge1$. Which subgroup of $H$ leads to a contradiction? What do yo
 A subgroup of index $2$. Its field would have the degree $2$ over $\mathbb{C}$, and the second prohibition says that there is none. One needs that [a group with $2^r$ elements, $r\ge1$, has a subgroup of index $2$][^two].
 :::
 
-[^two]: For every prime number $p$ a group of the order $p^r$ has subgroups of every order $p^s$ with $s\le r$. [Normal subgroups of every order](/atom/grp.pgroups.subgroups-of-every-order)
+[^two]: For every prime number $p$ a group of the order $p^r$ has subgroups of every order $p^s$ with $0\le s\le r$. [Normal subgroups of every order](/atom/grp.pgroups.subgroups-of-every-order)
 
 So $r=0$, $H=1$ and $E=\mathbb{C}$. All roots of $p$ are complex numbers.
 
 [The whole proof][^tower] is a tower with two dotted fields. The group demands them, and analysis forbids them.
 
 [^tower]: ![tower]
-  If the group had an odd part, there would be a field of odd degree greater than $1$ over $\mathbb{R}$. If the rest above $\mathbb{C}$ were not trivial, there would be a field of degree $2$ over $\mathbb{C}$. Neither exists.
+  If the group had an odd part, there would be a field of odd degree greater than $1$ over $\mathbb{R}$. If the rest above $\mathbb{C}$ were not trivial, there would be a field of degree $2$ over $\mathbb{C}$. Neither exists. (If the group of $E$ over $\mathbb{C}$ had only two elements, the upper dotted field would be $E$ itself.)
 
 :::atom ana.complex.fundamental-algebra | The fundamental theorem of algebra
 Every polynomial with complex coefficients that is not constant has a complex root.
@@ -93,7 +95,7 @@ Every polynomial with complex coefficients that is not constant has a complex ro
 
 ## What was really used
 
-The proof uses very little about the real numbers: that polynomials of odd degree have a root. And about the complex numbers only that they have square roots. Everything else was done by the group. So one can carry the proof over.
+The proof uses very little about the real numbers: that the characteristic is $0$ and that polynomials of odd degree have a root. And about the complex numbers only that they arise from the real ones by $i$ and that they have square roots. Everything else was done by the group. So one can carry the proof over.
 
 :::pause yes
 Let $K$ be a field of characteristic $0$ in which every polynomial of odd degree has a root. Let $L$ be a finite Galois extension of $K$. Can one still say something about $[L:K]$, without any knowledge of square roots?
@@ -101,16 +103,20 @@ Let $K$ be a field of characteristic $0$ in which every polynomial of odd degree
 Yes. The field of a Sylow subgroup for the prime number $2$ has an odd degree over $K$. So it is $K$. So the degree $[L:K]$ is a power of $2$.
 :::
 
-If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed: every polynomial over it that is not constant has a root in it. The real algebraic numbers, the real roots of polynomials other than $0$ with rational coefficients, are such a field. So the algebraic numbers are algebraically closed as well.
+If in addition [one square root of $-1$ is enough][^ordered] to give all elements of $K(i)$ a square root, then $K(i)$ is algebraically closed: every polynomial over it that is not constant has a root in it. For let $E$ be a finite Galois extension of $K$ that contains $i$ and all roots of the polynomial. By the pause the order of its group is a power of $2$. If the group of $E$ over $K(i)$ were not trivial, it would have a subgroup of index $2$, and there would be a field of degree $2$ over $K(i)$. It would be generated by a square root, and these are there already. So $E=K(i)$. This is also right if $i$ lies in $K$.
 
-[^ordered]: In an *ordered field* some elements other than $0$ are called positive, so that sums and products of positive elements are positive and of $x$ and $-x$ exactly one is positive if $x\ne0$. For such a field it suffices that positive elements have square roots. The square root of $a+bi$ is found with real square roots only: its real part is $\pm\sqrt{\frac{a+\sqrt{a^2+b^2}}2}$.
+The real algebraic numbers, the real roots of polynomials other than $0$ with rational coefficients, [are such a field][^algebraic]. So the algebraic numbers are algebraically closed as well.
+
+[^algebraic]: Let $A$ be this set. [It is a field.](/atom/fld.extensions.algebraic-elements) The coefficients of a polynomial $f\ne0$ over $A$ lie in a field of finite degree over $\mathbb{Q}$. So each root of $f$ lies in a field of finite degree over $\mathbb{Q}$, and it is algebraic. So the real roots of $f$ lie in $A$. This gives the roots for an odd degree and the square roots of the positive elements, and by the next note the square roots in $A(i)$. And $A(i)$ consists of all algebraic numbers: if $z$ is algebraic, so is $\bar z$, and the real numbers $\frac{z+\bar z}2$ and $\frac{z-\bar z}{2i}$ lie in $A$.
+
+[^ordered]: In an *ordered field* some elements other than $0$ are called positive, so that sums and products of positive elements are positive and of $x$ and $-x$ exactly one is positive if $x\ne0$. For such a field it suffices that positive elements have square roots. The square root of $a+bi$ is found with such square roots only. Let $s=\sqrt{a^2+b^2}$. Then $s\ge a$ and $s\ge-a$. Let $u=\sqrt{\frac{s+a}2}$ and $v=\sqrt{\frac{s-a}2}$. Then $u^2-v^2=a$ and $(2uv)^2=s^2-a^2=b^2$. So one of the two elements $u+iv$ and $u-iv$ has the square $a+bi$.
 
 And where does the proof *break* for the rational numbers? There $X^3-2$ has an odd degree and no root. The first prohibition is missing, and with it everything.
 
 :::pause
-Compare this proof with the one that uses sums of pairs of roots. Where is the odd number there, and where is it here?
+Compare this proof with the one that uses pairs of roots. Where is the odd number there, and where is it here?
 +++
-There one goes from the degree $n=2^km$ to the $\frac{n(n-1)}2$ pairs, whose number contains one factor $2$ less. After $k$ steps the degree is odd, and the graph applies. One goes back with square roots. Here the group is split at once into the odd part and the power of $2$, by the theorem of Sylow. No step is repeated for the odd part, and no polynomial is written down.
+There one begins with a *real* polynomial, and for complex coefficients with $p\bar p$ in the place of $p$. Let its degree be $n=2^ku$ with an odd $u$ and $k\ge1$. The $n$ roots stand in a list, with their multiplicities, and one goes to the $\frac{n(n-1)}2$ pairs of places, whose number contains one factor $2$ less. The new numbers are $x+y+txy$ for the pairs $x,y$, with a real $t$, and equal ones are counted as often as they come. The polynomial with these roots is real again, since every symmetry over $\mathbb{R}$ of a field with all the roots only permutes them. After $k$ steps the degree is odd, and the graph applies. On the way back one finds a pair for which two different $t$ give complex numbers. So one knows its sum and its product, and a quadratic equation gives the two roots. Here the odd number belongs to the *group*, and it need not be $u$. Let $|G|=2^am$ with an odd $m$. The theorem of Sylow gives in one step a subgroup of the order $2^a$, whose index is $m$. One polynomial, $(X^2+1)p\bar p$, is enough, and no sequence of polynomials for pairs is needed.
 :::
 
 ::drills carry
@@ -139,9 +145,9 @@ $F$ has a finite degree over $\mathbb{R}$. Let $E\supseteq F$ be generated over 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Each subgroup demands a field. If one knows that certain fields do not exist, the group cannot have certain subgroups.
-- The odd part of the group dies because real polynomials of odd degree have a root. The part for $2$ dies because complex numbers have square roots.
-- The field of all roots is the right one. For the field of a single root one cannot promise fields in between.
-- The proof uses only two properties of the numbers. So it holds in other fields too.
+- The odd part of the group dies because real polynomials of odd degree have a root. Of the part for $2$ only the two elements of the group of $\mathbb{C}$ over $\mathbb{R}$ remain, because complex numbers have square roots.
+- The field of all roots is the right one. For the field of a single root the degree alone does not promise fields in between.
+- The proof carries over to a field $K$ of characteristic $0$ in which every polynomial of odd degree has a root, if every element of $K(i)$ has a square root in $K(i)$. Then $K(i)$ is algebraically closed.
 :::
 
 ## Problems
@@ -157,13 +163,13 @@ Let $K$ be a finite field.
 
 (c) Is $M(\sqrt d)$ algebraically closed, for some $d\in M$?
 +++ hint
-In $C$ there is exactly one field of each degree over $K$, and that of degree $m$ lies in that of degree $n$ exactly if $m$ divides $n$.
+In $C$ there is exactly one field of each finite degree $n\ge1$ over $K$, and that of degree $m$ lies in that of degree $n$ exactly if $m$ divides $n$.
 +++
-(a) If $K$ has $q$ elements, there is a field with $q^n$ elements that contains $K$.
+(a) Let $K$ have $q$ elements, and let $C$ be an algebraic closure of $K$. The elements $x$ of $C$ with $x^{q^n}=x$ form a field, since the map $x\mapsto x^{q^n}$ respects sums and products. It contains $K$. The polynomial $X^{q^n}-X$ has the derivative $-1$, so it has $q^n$ different roots. So this field has $q^n$ elements and the degree $n$ over $K$. (Every field of degree $n$ over $K$ in $C$ has $q^n$ elements, and they all satisfy this equation. So there is only one. [Which of them lie in which?](/atom/fld.finite.inclusion))
 
 (b) Two elements of $M$ lie in fields of odd degrees $m$ and $m'$. Both lie in the field of degree $mm'$, which is odd. So sums, products and quotients lie in $M$. Let $f$ be a polynomial of odd degree over $M$. One of its irreducible factors over $M$ has an odd degree $n$. Let $a\in C$ be a root of it. The coefficients of $f$ and of the factor lie in some field $F$ of odd degree over $K$. The factor is irreducible over $F$ too, so $[F(a):K]=n[F:K]$ is odd. So $a\in M$.
 
-(c) No. In $C$ there is a field of degree $4$ over $K$, generated by some $b$. We show that $b$ has the degree $4$ over $M$. The minimal polynomial of $b$ over $M$ has its coefficients in a field $F$ of odd degree $m$ over $K$. The field $F(b)$ contains the fields of the degrees $m$ and $4$, so its degree over $K$ is a multiple of $4m$, and $[F(b):F]\ge4$. So $b$ has the degree $4$ over $M$ and does not lie in $M(\sqrt d)$.
+(c) No. In $C$ there is a field $Q$ of degree $4$ over $K$. The fields between $K$ and $Q$ have the degrees $1$, $2$ and $4$, and there is only one of degree $2$. Let $b\in Q$ lie outside it. Then $K(b)$ has the degree $4$, so $K(b)=Q$. We show that $b$ has the degree $4$ over $M$. The minimal polynomial of $b$ over $M$ has its coefficients in a field $F$ of odd degree $m$ over $K$. The field $F(b)$ contains the fields of the degrees $m$ and $4$, so its degree over $K$ is a multiple of $4m$, and $[F(b):F]\ge4$. The minimal polynomial of $b$ over $M$ is a polynomial over $F$ with the root $b$, so its degree is at least $[F(b):F]$. It is at most $4$, the degree over $K$. So $b$ has the degree $4$ over $M$. All elements of $M(\sqrt d)$ have at most the degree $2$ over $M$. So $b$ is algebraic over $M(\sqrt d)$ and does not lie in it.
 :::
 
 :::write real-closed proof | Why not a finite distance from below?

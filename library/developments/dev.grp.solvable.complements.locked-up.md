@@ -9,7 +9,7 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-There is a simple group with $168 = 8 \cdot 3 \cdot 7$ elements. It has a subgroup of index $8$ and one of index $7$. Does it have one of index $3$?
+[The invertible matrices with three rows and columns over the field with two elements](/atom/grp.sylow.eg-gl3-f2) form a simple group with $168 = 8 \cdot 3 \cdot 7$ elements. The matrices that keep a given vector $v \ne 0$ form a subgroup of index $7$. The normaliser of a subgroup with $7$ elements has the index $8$. Is there a subgroup of index $3$?
 
 :::pause
 Suppose that it does. Let the group act on the three cosets. What is wrong?
@@ -78,9 +78,9 @@ How many primes divide $|G|$? If there are at most two, then [Burnside's theorem
 
 [^deep]: One cannot avoid it. A group with $p^aq^b$ elements has complements for both primes, namely its Sylow subgroups. So Burnside's theorem is a special case of what we prove here.
 
-Now take a $p$-complement $A$. For each other prime $q$ the subgroup $A \cap H_q$ is a $q$-complement in $A$. So $A$ has all complements. It is smaller than $G$, so *$A$ is solvable*. Hence it has a minimal normal subgroup $N$, and [the number of its elements is a power of a prime $q$](/read/dev.grp.solvable.maximal.friends-and-layers).
+Now choose a prime $p$ that divides $|G|$, and let $A$ be a $p$-complement. As at least three primes divide $|G|$, we have $\{e\} \ne A \ne G$. For each other prime $q$ the subgroup $A \cap H_q$ is a $q$-complement in $A$. So $A$ has all complements, and it is smaller than $G$. Hence *$A$ is solvable*. Hence it has a minimal normal subgroup $N$, and [the number of its elements is a power of a prime $q$](/read/dev.grp.solvable.maximal.friends-and-layers).
 
-Here one uses that there is a third prime $r$, different from $p$ and $q$. Let $B = H_r$ be its complement.
+Here one uses that a third prime $r$ divides $|G|$, different from $p$ and $q$. Let $B = H_r$ be its complement. As $r$ divides $|G|$, we have $B \ne G$.
 
 :::pause
 Why may one suppose that $N$ lies in $B$? And why do then all conjugates $gNg^{-1}$ with $g$ in $G$ lie in $B$?
@@ -106,7 +106,7 @@ At which place does the proof break down if $|G|$ has only two prime divisors? S
 A finite group that has a $p$-complement for some prime $p$ that divides its order is solvable.
 :::
 
-This is false. $A_5$ has one for $p = 5$, namely the permutations that leave a letter alone. The simple group with $168$ elements even has two of the three. *Only all together prove something.*
+This is false. $A_5$ has one for $p = 5$, namely the even permutations that fix the letter $5$. The simple group with $168$ elements even has a $2$-complement and a $7$-complement, and only a $3$-complement is missing. *So even the complements for all primes but one need not be enough.*
 
 ::drills meet
 
@@ -129,7 +129,7 @@ So one can choose [one Sylow subgroup for each prime][^system] in such a way tha
 Every finite solvable group has a Sylow system, that is, one Sylow subgroup $S_p$ for each prime $p$ that divides its order, with $S_pS_q = S_qS_p$ for all $p$ and $q$. Any two Sylow systems are conjugate.
 :::
 
-For the last sentence [see here](/atom/grp.solvable.sylow-systems-exist). For the $30$ symmetries of a regular polygon with $15$ corners take a reflection and the rotations of order $3$ and $5$. The products have $6$, $10$ and $15$ elements. In $A_5$ there is no system.
+For the last sentence [see here](/atom/grp.solvable.sylow-systems-exist). For the $30$ symmetries of a regular polygon with $15$ corners let $r$ be the rotation by one step and $s$ a reflection. Take the subgroups that $s$, $r^5$ and $r^3$ generate. They have $2$, $3$ and $5$ elements, and their products in pairs have $6$, $10$ and $15$. In $A_5$ there is no system, for there two of its members would give a subgroup with $15$ elements.
 
 :::write whole-proof proof | The heart, with nothing in front of you
 Let $G$ be a finite group, and let $A$ and $B$ be subgroups with $G = BA$ and $B \ne G$. Let $N \ne \{e\}$ be a normal subgroup of $A$ that lies in $B$. Prove that $G$ is not simple.
@@ -154,7 +154,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - From one complement for each prime one gets a subgroup for every set of primes, by intersecting.
 - A finite group is solvable exactly if it has a complement for every prime.
 - In the proof a normal subgroup of $A$ is locked up in $B$. This needs a third prime. For two primes one needs Burnside's theorem.
-- Some of the complements prove nothing. The simple group with $168$ elements has two of three.
+- The complements for all primes but one need not be enough. The simple group with $168$ elements has a $2$-complement and a $7$-complement, but no $3$-complement.
 :::
 
 ## Problems

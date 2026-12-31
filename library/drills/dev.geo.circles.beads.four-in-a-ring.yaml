@@ -24,14 +24,14 @@ piles:
   - id: dev.geo.circles.beads.four-in-a-ring/concentric-six
     marks: {purpose: close-the-ring, capability: apply, about: [geo.inversion.steiner], needs: [], world: six beads, load: 1}
     form: numbers
-    question: Six beads close the ring around a coin of radius $4$ in the middle. How large are the ring and a bead?
+    question: Six beads close the ring in one round around a coin of radius $4$ in the middle. How large are the ring and a bead?
     rows:
     - the radius of the ring
     - the radius of a bead
     answer:
     - 12
     - 4
-    explanation: 'For six beads $\frac{R - r}{R + r} = \sin30^\circ = \frac12$, so $R = 3r = 12$. The bead has the radius $\frac{12 - 4}2 = 4$, as large
+    explanation: 'For six beads and one round $\frac{R - r}{R + r} = \sin30^\circ = \frac12$, so $R = 3r = 12$. The bead has the radius $\frac{12 - 4}2 = 4$, as large
       as the coin. One sees this also without a formula: six equal coins fit around a seventh.'
     lean:
       status: open
@@ -79,7 +79,8 @@ piles:
     marks: {purpose: avoid-the-trap, capability: explain, about: [geo.circles.one-centre], needs: [], world: a coin that is not in the middle, load: 2,
       belief: One has to invert in a circle around the centre of the coin}
     form: choice
-    question: Why does an inversion around the centre of the coin not give both circles one centre?
+    question: A coin lies in a ring without touching it, and the two centres are different. Why does an inversion around the centre of the coin not give both circles one
+      centre?
     options:
     - The centre of the coin and $\infty$ are mirror images in the coin, but not in the ring.
     - The coin becomes a line.
@@ -112,8 +113,8 @@ piles:
     - All points of $K$ are equally far from $a$.
     answer: 0
     explanation: The closer a point is to the centre, the farther away is its image. So the centre goes to the point $\infty$ that we have added. This sentence
-      looks like a mere agreement. But it lets us say "centre" in words that every inversion respects, and the whole proof of the closing ring rests on
-      it.
+      looks like a mere agreement. But every inversion respects the words "mirror images of each other", if both points move along. So to get a centre in the new picture, one sends one point of such a pair to $\infty$. The proof of the closing ring rests on
+      this.
     lean:
       status: open
       scope: To be written.

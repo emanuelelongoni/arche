@@ -4,8 +4,8 @@ piles:
   title: How many lists hang together?
   show: 2
   place: after the section on lists as points
-  note: '*Count the shuffles that the loops make.* You need not draw the lists. The number is a multiple of $n$ and divides
-    $n!$.'
+  note: '*Count the shuffles that the loops make.* You need not draw the lists. If the space above is path connected and $1
+    \le n < \infty$, the number is a multiple of $n$ and divides $n!$.'
   items:
   - id: dev.top.sheets.closure.all-lists/group-orders
     marks:
@@ -47,7 +47,8 @@ piles:
       load: 1
       belief: The space of lists is in one piece.
     form: numbers
-    question: $p$ has $n$ sheets, and the loops make $|P|$ shuffles. Into how many pieces does the space of all lists fall?
+    question: The space below is path connected and locally path connected. The covering $p$ has $n$ sheets, and the loops
+      at one point make $|P|$ shuffles. Into how many path connected pieces does the space of all lists fall?
     rows:
     - $n = 3$ and $|P| = 3$
     - $n = 4$ and $|P| = 4$
@@ -84,8 +85,8 @@ piles:
   title: With roots
   show: 2
   place: after the section on the same thing with roots
-  note: '*Six values of $u$ belong to one $w$.* The maps $u \mapsto \omega^k u$ and $u \mapsto \frac{\omega^k}u$ permute the
-    three roots. Follow one root at a time.'
+  note: '*Six values of $u$ belong to one $w$, if $w$ is not $2$ or $-2$.* The maps $u \mapsto \omega^k u$ and $u \mapsto
+    \frac{\omega^k}u$ permute the three roots. Follow one root at a time.'
   items:
   - id: dev.top.sheets.closure.all-lists/what-swap
     marks:
@@ -99,8 +100,8 @@ piles:
       belief: The rules with a fraction exchange u and its inverse only.
     form: choice
     many: true
-    question: $z_0 = r(u)$, $z_1 = r(\omega u)$, $z_2 = r(\omega^2 u)$ with $r(u) = u + \frac1u$. What does $u \mapsto \frac\omega
-      u$ do with the three roots?
+    question: Let $u \ne 0$ with $u^6 \ne 1$, let $\omega = e^{2\pi i/3}$, and let $z_0 = r(u)$, $z_1 = r(\omega u)$, $z_2
+      = r(\omega^2 u)$ with $r(u) = u + \frac1u$. What does $u \mapsto \frac\omega u$ do with the three roots?
     options:
     - It moves none.
     - It exchanges $z_0$ and $z_2$ and leaves $z_1$.
@@ -129,12 +130,13 @@ piles:
       load: 1
       belief: Each w has six values of u.
     form: numbers
-    question: For which $u$ is $z = u + \frac1u$, and how many are they?
+    question: Let $z = u + \frac1u$ and $w = u^3 + \frac1{u^3}$. Here all complex $u \ne 0$ are allowed, also those that were
+      left out of the covering. How many different $u$ are there in each case?
     rows:
     - How many $u$ belong to $z = 5$?
     - How many $u$ belong to $z = 2$?
-    - How many $u$ belong to $w = 5$, where $w = u^3 + \frac1{u^3}$?
-    - How many belong to $w = 2$?
+    - How many $u$ belong to $w = 5$?
+    - How many $u$ belong to $w = 2$?
     answer:
     - '2'
     - '1'

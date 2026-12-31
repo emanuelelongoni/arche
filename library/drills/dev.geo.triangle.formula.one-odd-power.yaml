@@ -51,7 +51,7 @@ piles:
     question: The incentre has the weights $\frac a{a + b + c}$, $\frac b{a + b + c}$, $\frac c{a + b + c}$ on the corners, where $a, b, c$ are the lengths
       of the opposite sides. Why does this not contradict the theorem on fixed weights?
     options:
-    - These weights are different for different triangles.
+    - These weights depend on the ratios of the sides, so no three fixed numbers do for all triangles.
     - Because their sum is $1$.
     - Because the circumcentre has the weight $0$.
     - It does, one of the two is wrong.
@@ -76,8 +76,8 @@ piles:
     marks: {purpose: look-for-odd-powers, capability: recognise, about: [geo.shapes.no-formula], needs: [], world: expressions in u, load: 1}
     form: choice
     many: true
-    question: Let $b = 1$, $c = -1$ and $a = u^2$ on the unit circle. Which of these can be the values of a polynomial in $a, b, c, \bar a, \bar b, \bar
-      c$?
+    question: Let $b = 1$, $c = -1$ and $a = u^2$, where $u$ runs through the unit circle without $a = 1$ and $a = -1$. Which of these expressions
+      agree, for each of these $u$, with one and the same polynomial in $a, b, c, \bar a, \bar b, \bar c$, whose coefficients do not depend on $u$?
     options:
     - $u^4 - 3u^{-2}$
     - $u^2 + u$
@@ -149,7 +149,8 @@ piles:
     - The orthocentre is $u^2 + v^2 + w^2$.
     - It still has the same distance from the three side lines.
     answer: 0
-    explanation: It is the excentre opposite to $c$. At the moment when $a$ is at $b$ both points are at $b$, so one cannot see from their places who is
+    explanation: It is the excentre opposite to $c$. For the middles of the arcs from $b$ to $c$ and from $c$ to $a$ have jumped to the opposite points, and
+      that of the short arc from $a$ to $b$ has not. So the smooth point is $-m_a - m_b + m_c = 2m_c - j$. At the moment when $a$ is at $b$ both points are at $b$, so one cannot see from their places who is
       who afterwards. One sees it from the way in which they go on. After $a$ has passed through $c$, too, the point is the excentre opposite to $a$, and
       so it is at the end of the round.
     lean:

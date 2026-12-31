@@ -8,7 +8,7 @@ import "./positive.css";
 
 const N = 4;
 const from = (arrows: string): Pattern => Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => arrows.split(" ").includes(`${j + 1}${i + 1}`)));
-const START: [string, Pattern][] = [["one round", from("12 23 34 41")], ["a round and a short cut", from("12 23 34 41 42")], ["two rounds of two", from("12 21 23 32 34 43")], ["no way back", from("12 21 23 34 43")]];
+const START: [string, Pattern][] = [["one round", from("12 23 34 41")], ["a round and a short cut", from("12 23 34 41 42")], ["three rounds of two", from("12 21 23 32 34 43")], ["no way back", from("12 21 23 34 43")]];
 const AT = [[110, 90], [310, 90], [310, 290], [110, 290]];
 function arrow(j: number, i: number) {
   const [a, b] = [AT[j], AT[i]];

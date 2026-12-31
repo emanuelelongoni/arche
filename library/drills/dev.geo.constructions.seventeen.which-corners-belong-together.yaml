@@ -4,8 +4,8 @@ piles:
   title: Who belongs to whom?
   show: 2
   place: after the sum of the four neighbours
-  note: '*Multiply, do not turn.* Start with one corner, multiply its number again and again and take mirror images as equal. If one is back early, the
-    sum of the corners on the way has a small degree.'
+  note: '*Multiply, do not turn.* Let the number $p$ of corners be an odd prime. Start with a corner other than $0$ and multiply its number again and again by the same number, which must not be a multiple of $p$. Stop when you are back at the first corner or at its mirror image. If the way led through $d$ mirror pairs, the
+    sum of their numbers $c_k$ has the degree $\frac{p-1}{2d}$.'
   items:
   - id: dev.geo.constructions.seventeen.which-corners-belong-together/follow-the-corner
     marks:
@@ -39,19 +39,19 @@ piles:
       load: 2
       belief: Powers of 2 always form a family.
     form: choice
-    question: In the polygon with $13$ corners one looks for three corners, up to mirror images, whose sum satisfies a quadratic equation. Which ones?
+    question: Let $c_k=2\cos\frac{k\cdot360°}{13}$. For which of these triples $i,j,k$ does $c_i+c_j+c_k$ satisfy a quadratic equation with rational coefficients?
     options:
     - $1,2,4$
     - $1,3,4$
     - $1,2,3$
     - $1,5,6$
     notes:
-    - 'Multiply by $2$: one gets $2,4,8$, and $8$ is the mirror image of $5$.'
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,4,5$ and $3,6,1$. So the sum has at least three images.'
     - ''
-    - 'Multiply by $3$: one gets $3,6,9$.'
-    - 'Multiply by $5$: one gets $5,25,30$, that is, $5,12,4$.'
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,4,6$ and $3,6,4$. So the sum has at least three images.'
+    - 'Multiply by $2$ and by $3$: up to mirror images one gets $2,3,1$ and $3,2,5$. So the sum has at least three images.'
     answer: 1
-    explanation: Multiplying by $3$ gives $1\to3\to9=-4\to-12=1$. So $1,3,4$ belong together.
+    explanation: Multiplying by $3$ gives $1\to3\to9=-4\to-12=1$. So $1,3,4$ belong together, and the only other image is $2,5,6$. The sum has two images, so it has degree $2$. The numbers $c_1,\dots,c_6$ are linearly independent over $\mathbb{Q}$, so different triples have different sums. A number with three images has at least degree $3$.
     lean:
       status: open
   - id: dev.geo.constructions.seventeen.which-corners-belong-together/counted-product
@@ -65,7 +65,7 @@ piles:
       load: 3
       belief: The product of the two sums is always -4.
     form: numbers
-    question: In the polygon with $29$ corners the $14$ mirror pairs form two families of seven, as for $17$. Let $A$ and $B$ be the sums of the numbers
+    question: In the polygon with $29$ corners multiplying by $4$ again and again splits the $14$ mirror pairs into two families of seven. Let $A$ and $B$ be the sums of the numbers
       $2\cos\frac{k\cdot360°}{29}$ over them. Find $A+B$ and $AB$.
     rows:
     - $A+B$
@@ -73,7 +73,7 @@ piles:
     answer:
     - -1
     - -7
-    explanation: The product consists of $2\cdot49=98$ terms, and each of the $14$ cosines occurs equally often, so $7$ times. Therefore $AB=7(A+B)=-7$,
+    explanation: Multiplying by $2$ exchanges the two families and leads through all $14$ mirror pairs. The product consists of $2\cdot49=98$ terms $2\cos\frac{k\cdot360°}{29}$, so each of the $14$ different ones occurs equally often, that is, $7$ times. Their sum is $-1$. Therefore $AB=7(A+B)=-7$,
       and $A,B=\frac{-1\pm\sqrt{29}}2$.
     lean:
       status: open
@@ -129,8 +129,8 @@ piles:
       load: 2
       belief: To get kl corners one divides the angle of k corners into l parts.
     form: numbers
-    question: Polygons with $3$ and with $17$ corners are drawn. One wants $\frac1{51}=u\cdot\frac13+v\cdot\frac1{17}$ of a full turn, with whole numbers
-      $u,v$ and $0<u<3$. Find $u$ and $v$.
+    question: Polygons with $3$ and with $17$ corners are drawn. One wants $\frac1{51}=u\cdot\frac13+v\cdot\frac1{17}$ of a full turn, with integers
+      $u,v$, which may be negative, and $0<u<3$. Find $u$ and $v$.
     rows:
     - $u$
     - $v$

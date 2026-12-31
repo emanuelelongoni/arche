@@ -19,9 +19,9 @@ Can every walk of the spider be put together from walks around faces? Are all si
 
 ## A net and a tree
 
-A *net* consists of knots, and of wires that join knots. A wire may also begin and end at the same knot. In mathematics this is called a graph. We look at it as a space: the points of all wires, glued together at the knots.
+A *net* consists of knots, and of wires that join knots. A wire may also begin and end at the same knot. In mathematics this is called a graph. We look at it as a space: take a point for each knot and an interval for each wire, and glue the ends of the intervals to their knots.
 
-A *tree* is a net in which any two knots are joined by exactly one walk that never turns back on a wire at once. On a tree the thread can always be pulled together: every way out is also the way back.
+For the moment a *walk* in a net is a finite list of wires, each run through from one end to the other, one after the other. The list may be empty. A *tree* is a net in which from each knot to each knot, also to itself, there is exactly one walk that never turns back on a wire at once. On a tree the thread can always be pulled together: every way out is also the way back.
 
 :::atom top.coverings.tree | On a tree no loop is caught
 (a) A compact part of a net meets only finitely many wires in points that are not knots, and it contains only finitely many knots.
@@ -32,7 +32,7 @@ A *tree* is a net in which any two knots are joined by exactly one walk that nev
 :::pause
 Why does (b) follow from (a), also for a tree with infinitely many wires?
 +++
-The thread is compact, so it meets only finitely many wires. Add the ways between them. This gives a *finite* tree. A finite tree with more than one knot has a knot at which only one wire ends. Pull this wire together to its other end. After finitely many such steps only a point is left.
+The thread is compact. So it passes only finitely many knots, and it meets the inner points of only finitely many wires. Take these knots, these wires with their ends, and the ways in the tree between all these knots. This gives a *finite* tree. If the thread begins inside a wire, make its beginning a new knot. A finite tree with more than one knot has at least two knots at which only one wire ends. For a walk in a tree that never turns back at once passes no knot twice, since the part between would be a closed walk that is not empty. So there is a longest walk of this kind. Its two ends are different, and at each of them only one wire ends, for another wire would make the walk longer. So one of these two knots is not the beginning of the thread. Pull its wire together to the other end. After finitely many such steps only the beginning is left.
 :::
 
 Now choose in the net of the cube a tree that reaches all eight corners. [It needs seven wires][^tree], for each new wire reaches one new corner. The cube has twelve wires, so five are left. *These five are the ones that matter.*
@@ -42,7 +42,7 @@ Now choose in the net of the cube a tree that reaches all eight corners. [It nee
 
 ## Write down a letter
 
-Give each of the five wires a name, $s_1, \dots, s_5$, and a direction. The spider writes down $s_i$ whenever it runs along the $i$-th wire forwards, and $s_i^{-1}$ when it runs backwards. On the tree it writes nothing. If it turns back at once on a wire, it writes a letter and then its inverse, and these two may be crossed out. *So each walk gives [a word][^word] that cannot be shortened.*
+Give each of the five wires a name, $s_1, \dots, s_5$, and a direction. The spider writes down $s_i$ whenever it runs along the $i$-th wire forwards, and $s_i^{-1}$ when it runs backwards. On the tree it writes nothing. If it turns back at once on one of the five wires, it writes a letter and then its inverse. Cross out such neighbours, until there are none. *So each walk gives [a word][^word] that cannot be shortened.*
 
 [^word]: Such words form a group, the *free group*: write one after the other, and cross out neighbours that are inverse to each other. [That the result does not depend on the order of crossing out](/atom/grp.free.reduced-words) needs a proof.
 
@@ -53,7 +53,7 @@ For each word there is a walk: for $s_i$ go in the tree to the beginning of this
 :::pause
 If two walks from the corner $v$ to itself give the same word, why can their threads be deformed into each other?
 +++
-Between two letters the spider moves in the tree. There any two ways with the same ends can be deformed into each other. So one may assume that both walks take the same ways between the letters. If a letter and its inverse are neighbours, the way between them in the tree is closed, and it can be pulled together. Then the wire is run through forwards and at once backwards, and this can be pulled together too.
+First cross out in each walk. If a letter and its inverse are neighbours, the way between them in the tree is closed, and it can be pulled together. Then the wire is run through forwards and at once backwards, and this can be pulled together too. At the end both walks write the same letters. Before the first letter, between two letters and after the last one the spider moves in the tree. There any two ways with the same ends can be deformed into each other with fixed ends. So both threads can be deformed into each other.
 :::
 
 The other direction is the hard one. *Could the threads of two different words still be deformed into each other, in some way that no crossing out describes?*
@@ -68,7 +68,7 @@ Here [unfolding](/read/dev.top.coverings.universal.map-of-walks) helps. Take a c
 :::pause
 Why is the new net a tree?
 +++
-It is connected, since one can write every word letter by letter. Suppose that a walk in it returns to its beginning without ever turning back at once. If it stays in one copy of the tree, this is impossible, for in a tree there is no such walk. Otherwise it reads the letters of a word that leads from $g$ to $g$. So this word is $1$, and somewhere two neighbouring letters are inverse to each other. Between them the walk is in one copy of the tree and comes back to the same knot. As it never turns back at once, it has not moved. So it runs along a wire and at once back, a contradiction.
+It is connected, since one can write every word letter by letter. Suppose that a walk in it that is not empty returns to its beginning without ever turning back at once. If it stays in one copy of the tree, this is impossible, for in a tree only the empty walk does this. Otherwise it reads the letters of a word that leads from $g$ to $g$. So this word is $1$, and somewhere two neighbouring letters are inverse to each other. Between them the walk is in one copy of the tree and comes back to the same knot. As it never turns back at once, it has not moved. So it runs along a wire and at once back, a contradiction.
 :::
 
 The unfolded net is a tree, so it is simply connected. The free group moves it by multiplying the words *from the left*, and every small piece is moved off itself. By [the theorem on spaces of orbits](/read/dev.top.sheets.rotations.belt) the group of loops of the net is the free group.
@@ -91,13 +91,14 @@ And the faces? Leave out one face, and turn the cube so that it is on top. For t
 :::pause
 Which words belong to the walks around the bottom and around the four sides?
 +++
-The bottom gives $b$ or $b^{-1}$. Three of the sides give one letter $t_i$ or its inverse. The fourth side contains $t_4$ and $b$, so it gives a word with these two letters. From the bottom one gets $b$, then from the fourth side $t_4$, and the other three directly. *So the walks around any five faces are enough.*
+Go to each face from $v$ in the tree, and back by the same way. The bottom gives $b$ or $b^{-1}$. Three of the sides give one letter $t_i$ or its inverse. The fourth side contains $t_4$ and $b$, so it gives a word with these two letters. From the bottom one gets $b$, then from the fourth side $t_4$, and the other three directly. *So the walks around any five faces are enough, if one goes to them in this tree.* 
+With other ways to the faces five such walks may fail. For example, go once around $\gamma_{t_2}$ before you go to the first side, and once around $\gamma_{t_1}$ before you go to the second side, and come back the same way each time. For the other three keep the ways in the tree. Now send $\gamma_{t_1}$ to the exchange of $1$ and $2$, $\gamma_{t_2}$ to the exchange of $2$ and $3$, and the other three loops to the shuffle that does nothing. The walks around the first and the second side both go to the exchange of $1$ and $3$, and the other three do nothing. So from these five walks one gets only two shuffles of three things, but from all walks one gets all six.
 :::
 
-The walk around the sixth face is put together from the others. On the surface of the cube one could simply pull it over the other faces.
+With the ways in the tree the walk around the sixth face is put together from the others. On the surface of the cube one could simply pull it over the other faces.
 
 :::recall guess
-This was your guess. Five are needed, and any five faces will do.
+This was your guess. Five are needed, and any five faces will do, if one chooses good ways to them.
 :::
 
 ::drills count-loops
@@ -130,8 +131,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In a connected net choose a tree that reaches all knots. Each wire that is left gives one loop, and these loops generate all others.
 - Between these loops there is no relation. The reason is that the net unfolds to a tree.
-- Their number is wires less knots plus one, for a finite connected net.
-- A cube of wire has five independent loops. The walks around any five faces are enough, and four walks never are.
+- Their number is wires less knots plus one, for a finite connected net with at least one knot.
+- A cube of wire has five independent loops. The walks around any five faces are enough, if one goes to them in a suitable tree, and four walks never are.
 - A subgroup of a free group moves the same tree. So it is the group of loops of a net, and it is free.
 :::
 
@@ -154,9 +155,11 @@ For (c), take the face that was not chosen as the top.
 :::
 
 :::write commuting-nets proof | Nets whose loops commute
+Every net in this problem has at least one knot.
+
 (a) Find all finite connected nets whose group of loops is commutative, by a condition on the numbers of wires and knots. Describe what they look like.
 
-(b) A finite connected net has the group of loops $\mathbb Z$. Show that it contains exactly one ring, that is, one closed walk that never turns back at once and passes no knot twice, up to beginning and direction.
+(b) A finite connected net has the group of loops $\mathbb Z$. Show that it contains exactly one ring, that is, one closed walk that is not empty, never turns back at once and passes no knot twice, except that it ends where it begins. Walks that differ only in beginning and direction count as one.
 
 (c) Show that the plane without two points is not homeomorphic to any space whose group of loops is that of a finite connected net with as many wires as knots.
 +++ hint

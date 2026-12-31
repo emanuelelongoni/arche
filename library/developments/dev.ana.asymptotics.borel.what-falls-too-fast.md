@@ -138,7 +138,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A function determines its coefficients, one after the other, as limits.
 - The coefficients determine the function only up to something flat, that is, smaller than every power.
 - Add, multiply: yes. Integrate to infinity: yes, if $F$ is continuous and $c_0 = c_1 = 0$. Differentiate: only if the derivative is known to have an expansion.
-- Every list of coefficients occurs. Let each term after the constant begin only when it has become small, one after the other, farther and farther out.
+- Every list of coefficients occurs. Let the term $k \ge 1$ begin, softly, only where it has at most the size $2^{-k}\lambda^{-(k - 1)}$, and let the places where the terms begin tend to infinity.
 :::
 
 ## Problems

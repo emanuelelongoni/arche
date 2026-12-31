@@ -42,6 +42,7 @@ assert.equal(X.ballWords({ box: X.boxOf(3), steps: 0 }), "0 steps so far. In the
     assert.equal(BigInt(x), f3(BigInt(k)));
   }
   assert(22539988369406 / (365.25 * 86400) > 700000);
+  assert.equal(f3(4n), 95n), assert(f3(95n) > 10n ** 30n);
 }
 
 // the search tells the truth about all streams
@@ -82,6 +83,7 @@ assert(X.hingeWords(90).includes("100 %") && !X.hingeWords(89).includes(" 100 %"
   }
   assert(same > 100, String(same));
   close(X.distance(K, K), 0);
+  for (const [d, said] of [[0, "is 0."], [1e-4, "is positive and less than 0.0005."], [0.1234, "is about 0.123."]]) assert(X.cellWords([true], [true], 8, d).endsWith(said));
   close(X.distance(K, X.moved(X.egg, [0.57, 0.53], 1)), 0.1, 1e-3);
   assert(X.table(K, 4).filter(Boolean).length > 3);
 }

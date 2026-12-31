@@ -40,7 +40,7 @@ export function askOnce(s, ask) {
 }
 export const searchWords = (s) => {
   if (!s.runs) return "Nobody has asked yet.";
-  const asked = `Asked ${s.runs === 1 ? "once" : `${s.runs} times`}, never with more than ${many(s.looks, "look")}.`;
+  const asked = `Asked ${s.runs === 1 ? "once" : `${s.runs} times`}, and never read more than ${many(s.looks, "different place")}.`;
   if (s.answer) return `Yes. Each stream with these places has the answer yes. ${asked}`;
   return s.over ? `No. The search is over: no stream has the answer yes. ${asked}` : `No. ${asked}`;
 };
@@ -81,7 +81,7 @@ export const sides = [190, 140];
 export const triangle = (deg) => 0.5 * sides[0] * sides[1] * Math.sin((deg * Math.PI) / 180);
 export const hingeWords = (deg) => {
   const share = (100 * triangle(deg)) / triangle(90);
-  return `The angle at P is ${deg}°. The triangle has ${share > 99.995 ? "100" : share.toFixed(share > 99 ? 2 : 1)} % of the largest area that it can have. The fence and the sickles have not changed.`;
+  return `The angle at P is ${deg}°. The triangle has ${share > 99.995 ? "100" : share.toFixed(share > 99 ? 2 : 1)} % of the largest area that it can have. The length of the fence and the areas of the sickles are the same as before.`;
 };
 
 // ---- forms on squared paper; the large square goes from 0 to 1
@@ -117,7 +117,7 @@ const reach = (K, L) => Math.max(...K.map((p) => (inside(p, L) ? 0 : Math.min(..
 export const distance = (K, L) => Math.max(reach(K, L), reach(L, K));
 export const cellWords = (a, b, n, d) => {
   const wrong = a.filter((x, i) => x !== b[i]).length, side = `1/${n}`;
-  return `${wrong ? `${many(wrong, "square")} ${wrong === 1 ? "is" : "are"} met by only one of the forms.` : "Both forms have the same table."} The squares have the side ${side}, and the distance of the forms is ${d.toFixed(3)}.`;
+  return `${wrong ? `${many(wrong, "square")} ${wrong === 1 ? "is" : "are"} met by only one of the forms.` : "Both forms have the same table."} The squares have the side ${side}, and the distance of the forms is ${d < 1e-9 ? "0" : d < 0.0005 ? "positive and less than 0.0005" : `about ${d.toFixed(3)}`}.`;
 };
 
 // ---- endless texts, as far as one likes

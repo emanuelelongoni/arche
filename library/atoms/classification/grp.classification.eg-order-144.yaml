@@ -41,19 +41,19 @@ requires:
   reason: The proof lets $P$ act by conjugation on the set of Sylow $3$-subgroups, which is the conjugation action on subgroups.
 - atom: grp.cosets.normaliser
   capability: read
-  reason: The stabiliser is written $P∩N_G(Q)$ and the subgroup $N=N_G(D)$ is used, so the normaliser must be defined.
+  reason: The stabiliser is written $P\cap N_G(Q)$ and the subgroup $N=N_G(D)$ is used, so the normaliser must be defined.
 - atom: grp.sylow.containment
   capability: apply
-  reason: The fact that the $3$-subgroup $P∩N_G(Q)$ lies in $Q$ is the containment theorem for Sylow subgroups.
+  reason: The fact that the $3$-subgroup $P\cap N_G(Q)$ lies in $Q$ is the containment theorem for Sylow subgroups.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
-  reason: The orbit of $Q$ under $P$ has size $9/|P∩Q|$, which is the finite orbit-stabiliser formula.
+  reason: The orbit of $Q$ under $P$ has size $9/|P\cap Q|$, which is the finite orbit-stabiliser formula.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: The possible order $3$ of $P∩Q$ and the divisibility of $|N|$ by $9$ and into $144$ use Lagrange's theorem.
+  reason: The possible order $3$ of $P\cap Q$ and the divisibility of $|N|$ by $9$ and into $144$ use Lagrange's theorem.
 - atom: grp.pgroups.order-p-squared
   capability: apply
-  reason: Groups of order $9$ are abelian, which makes $D=P∩Q$ normal in $P$ and $Q$.
+  reason: Groups of order $9$ are abelian, which makes $D=P\cap Q$ normal in $P$ and $Q$.
 - atom: grp.cosets.product-formula
   capability: apply
   reason: The set $PQ$ has $9 \cdot 9/3 = 27$ elements by the subgroup product formula.

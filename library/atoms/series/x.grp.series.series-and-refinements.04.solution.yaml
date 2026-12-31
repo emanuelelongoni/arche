@@ -43,28 +43,28 @@ references:
 requires:
 - atom: grp.series.order-from-factors
   capability: apply
-  reason: Part (a) computes $|G| = 2 · 3 · 5 = 30$ from the orders of the factors.
+  reason: Part (a) computes $|G| = 2 \cdot 3 \cdot 5 = 30$ from the orders of the factors.
 - atom: grp.zoo.dn-normal-form
   capability: apply
   reason: It gives the elements $r^k$ and $r^j s$ of $D_n$ and the relation $s r^k s^{-1} = r^{-k}$, used to compute centres and squares.
 - atom: grp.cosets.index-two-normal
   capability: apply
-  reason: The subgroups $⟨r⟩$ in $D_{15}$ and $A_3 × C_5$ in $S_3 × C_5$ have index $2$, so they are normal.
+  reason: The subgroups $\langle r\rangle$ in $D_{15}$ and $A_3 \times C_5$ in $S_3 \times C_5$ have index $2$, so they are normal.
 - atom: grp.cosets.abelian-all-normal
   capability: apply
-  reason: It makes all subgroups of $C_{30}$ normal and makes $⟨r^3⟩$ normal in the abelian rotation group.
+  reason: It makes all subgroups of $C_{30}$ normal and makes $\langle r^3\rangle$ normal in the abelian rotation group.
 - atom: grp.cosets.prime-order-cyclic
   capability: apply
   reason: The factors of prime orders $2$, $3$ and $5$ are therefore $C_2$, $C_3$ and $C_5$.
 - atom: grp.products.direct-product
   capability: read
-  reason: The examples $S_3 × C_5$ and $D_5 × C_3$ and their coordinate subgroups are direct products.
+  reason: The examples $S_3 \times C_5$ and $D_5 \times C_3$ and their coordinate subgroups are direct products.
 - atom: grp.cosets.centre
   capability: read
   reason: The centres of the constructed groups are computed and compared.
 - atom: grp.products.centre-of-product
   capability: apply
-  reason: The identity $Z(A × B) = Z(A) × Z(B)$ computes the centres of the product groups.
+  reason: The identity $Z(A \times B) = Z(A) \times Z(B)$ computes the centres of the product groups.
 - atom: grp.homs.isomorphism-invariants
   capability: apply
   reason: An isomorphism carries centres onto centres, so the different centre orders prove non-isomorphism.

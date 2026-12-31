@@ -22,7 +22,7 @@ requires:
   reason: The theorem concerns finite subgroups $P$ of $GL_n(F)$.
 - atom: grp.linear.triangular-and-diagonal-groups
   capability: read
-  reason: Statements 2 and 3 use the upper unitriangular groups $U_n(F)$ and $U_{p^k}(𝔽_p)$.
+  reason: Statements 2 and 3 use the upper unitriangular groups $U_n(F)$ and $U_{p^k}(\mathbb{F}_p)$.
 - atom: ring.characteristic
   capability: read
   reason: The hypothesis is that the field $F$ has characteristic $p$.
@@ -34,7 +34,7 @@ requires:
   reason: The chain prescribes that $W_j$ has dimension $j$, so the notion of dimension as basis size is used.
 - atom: ring.residues.prime-field
   capability: read
-  reason: The field $𝔽_p$ in statement 3 is the prime field of $p$ elements.
+  reason: The field $\mathbb{F}_p$ in statement 3 is the prime field of $p$ elements.
 relations:
 - relation: uses
   target: grp.actions.fixed-point-congruence

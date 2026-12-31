@@ -26,10 +26,10 @@ references:
 requires:
 - atom: comb.ramsey.pigeonhole
   capability: apply
-  reason: There are at most $(2C + 1)^{n^2}$ bounded integer matrices, so among $A, A^2, …, A^N$ with $N = (2C + 1)^{n^2} + 1$ two powers coincide.
+  reason: There are at most $(2C + 1)^{n^2}$ bounded integer matrices, so among $A, A^2, \ldots, A^N$ with $N = (2C + 1)^{n^2} + 1$ two powers coincide.
 - atom: lin.pivot.unit
   capability: apply
-  reason: Because $det A ≠ 0$, it makes $A$ invertible as a real matrix.
+  reason: Because $det A \ne 0$, it makes $A$ invertible as a real matrix.
 - atom: grp.linear.general-linear-group-group-laws
   capability: apply
   reason: It ensures that the invertible real matrix $A$ and its powers have inverses, so the common factor $A^{-i}$ can be multiplied away.

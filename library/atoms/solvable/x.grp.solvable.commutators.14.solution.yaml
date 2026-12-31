@@ -36,7 +36,7 @@ requires:
   reason: The second product rule gives $[x,yw]=[x,y](y[x,w]y^{-1})$, and $[y,x]=[x,y]^{-1}$ is also used.
 - atom: grp.cosets.centre
   capability: apply
-  reason: Because $[x,w]$ is central, $y[x,w]y^{-1}=[x,w]$, which makes $φ_x$ multiplicative.
+  reason: Because $[x,w]$ is central, $y[x,w]y^{-1}=[x,w]$, which makes $\varphi_x$ multiplicative.
 - atom: grp.cosets.centraliser
   capability: read
   reason: The kernel found in part (a) is identified with the centraliser $C_G(x)$.
@@ -45,7 +45,7 @@ requires:
   reason: It identifies the condition $[x,y]=e$ with the elements $y$ that commute with $x$.
 - atom: grp.homs.homomorphism
   capability: apply
-  reason: The equalities $φ_x(yw)=φ_x(y)φ_x(w)$ verify that $φ_x$ is a homomorphism.
+  reason: The equalities $\varphi_x(yw)=\varphi_x(y)\varphi_x(w)$ verify that $\varphi_x$ is a homomorphism.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
   reason: It is used to know that the image $I$ is a subgroup, so it is closed under inverses and Lagrange applies to it.

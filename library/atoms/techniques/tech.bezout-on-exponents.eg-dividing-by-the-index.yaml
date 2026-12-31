@@ -32,7 +32,7 @@ requires:
   reason: It lets a coset of the normal subgroup $A$ be written as a left or right coset, so $q=At_q$.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: From $s_q∈q=At_q$ it puts $s_q t_q^{-1}$ in $A$.
+  reason: From $s_q\in q=At_q$ it puts $s_q t_q^{-1}$ in $A$.
 - atom: nt.division.euclid
   capability: apply
   reason: Coprimality gives $um+vn=1$, the identity used to divide by $m$ in $A$.
@@ -41,4 +41,4 @@ requires:
   reason: It turns $aS|T$ into $a^m(S|T)$ and gives $c=(c^m)^u$ from the order of the elements of $A$.
 - atom: grp.foundations.order-divides-group-order
   capability: apply
-  reason: From $|A|=n$ it gives an exponent that kills every $c∈A$, which lets $um+vn=1$ simplify to $c=(c^m)^u$.
+  reason: From $|A|=n$ it gives an exponent that kills every $c\in A$, which lets $um+vn=1$ simplify to $c=(c^m)^u$.

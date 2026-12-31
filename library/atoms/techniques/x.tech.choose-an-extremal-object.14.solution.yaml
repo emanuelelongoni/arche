@@ -38,19 +38,19 @@ references:
 requires:
 - atom: grp.cosets.product-is-subgroup
   capability: apply
-  reason: It is used to conclude that $(H ∩ N)M$ is a subgroup of $H$ once $H ∩ N$ is normal in $H$.
+  reason: It is used to conclude that $(H \cap N)M$ is a subgroup of $H$ once $H \cap N$ is normal in $H$.
 - atom: grp.cosets.normal-subgroup
   capability: read
-  reason: Normality of $N$ in $G$ gives that $H ∩ N$ is normal in $H$, which is used to make $(H ∩ N)M$ a subgroup.
+  reason: Normality of $N$ in $G$ gives that $H \cap N$ is normal in $H$, which is used to make $(H \cap N)M$ a subgroup.
 - atom: grp.foundations.maximal-subgroup
   capability: apply
-  reason: Maximality of $M$ rules out the strict subgroup $(H ∩ N)M$ inside $H$.
+  reason: Maximality of $M$ rules out the strict subgroup $(H \cap N)M$ inside $H$.
 - atom: grp.cosets.product-formula
   capability: apply
-  reason: The product formula gives $|VH| = 4|H| / |V ∩ H|$, which is the equation used to decide which subgroups $H$ are supplements.
+  reason: The product formula gives $|VH| = 4|H| / |V \cap H|$, which is the equation used to decide which subgroups $H$ are supplements.
 - atom: grp.cosets.lagrange
   capability: apply
-  reason: It restricts $|V ∩ H|$ to divisors of $gcd(6, 4)$ and limits proper subgroups of an order-$6$ supplement to orders at most $3$.
+  reason: It restricts $|V \cap H|$ to divisors of $gcd(6, 4)$ and limits proper subgroups of an order-$6$ supplement to orders at most $3$.
 - atom: grp.zoo.s4-subgroups-of-order-6
   capability: apply
   reason: It identifies all subgroups of order $6$ as the four point stabilisers, so no non-identity element of one lies in $V$, whose non-identity elements move every point.
@@ -62,7 +62,7 @@ requires:
   reason: It identifies $A_4$ as the only subgroup of order $12$ in $S_4$, leaving only $S_4$ and these four subgroups as possible supplements.
 - atom: grp.foundations.subgroup-lattice-of-cyclic
   capability: apply
-  reason: It gives the unique subgroup $N = ⟨g^2⟩$ of order $2$ in $C_4$ and shows that it is the only maximal subgroup of $C_4$.
+  reason: It gives the unique subgroup $N = \langle g^2\rangle$ of order $2$ in $C_4$ and shows that it is the only maximal subgroup of $C_4$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]]; [[tech.supplement-a-maximal-subgroup]] for the step $(H \cap

@@ -35,7 +35,7 @@ With $\lambda = 10$ this is our second sum, and with $\lambda = 1$ the first one
 :::pause nowhere
 For which $\lambda > 0$ does this series converge? Look at the quotient of two neighbouring terms.
 +++
-For none. The size of the terms is multiplied by $\frac{k + 1}\lambda$ from one to the next. As soon as $k + 1 > \lambda$, they grow, and from then on without bound. But the terms of a convergent series tend to $0$.
+For none. The size of the terms is multiplied by $\frac{k + 1}\lambda$ from one to the next. As soon as $k + 1 > \lambda$, they grow, and from then on without bound. If the partial sums tended to a number $S$, the terms, as differences of neighbouring sums, would tend to $S - S = 0$.
 :::
 
 For $\lambda = 10$ the terms fall at first. The eleventh is as large as the tenth, and then they grow. After forty terms the partial sum is about $-1\,625\,000$.
@@ -56,7 +56,7 @@ If one multiplies the right side of the finite sum by $1 + t$, all powers cancel
 As $0 < \frac1{1 + t} < 1$ for $t > 0$, the integral lies between $0$ and $\int_0^\infty t^Ne^{-\lambda t}\,dt = \frac{N!}{\lambda^{N + 1}}$. So *the error is smaller than the first term left out*, and it has the sign of this term. The value $F(\lambda)$ lies between $S_N$ and $S_{N + 1}$, for every $N$.
 :::
 
-So every pair of neighbouring sums is a pair of bounds. For $\lambda = 10$ the sums $S_{10} = 0.0915456$ and $S_{11} = 0.0915819$ hold the truth between them. In fact $F(10) = 0.0915633\dots$
+So every pair of neighbouring sums is a pair of bounds. For $\lambda = 10$ this gives $0.091545 < S_{10} < F(10) < S_{11} < 0.091582$. In fact $F(10) = 0.0915633\dots$
 
 ::live ana-large/stop
 
@@ -64,14 +64,16 @@ So every pair of neighbouring sums is a pair of bounds. For $\lambda = 10$ the s
 This was your guess about how many terms to add. Compare:
 :::
 
-For $\lambda = 10$ add nine or ten terms. The bound for the error is the first term left out, and it is smallest where the terms are smallest. After that more work makes the result worse.
+For $\lambda = 10$ add ten terms. The bound for the error is the first term left out. It is smallest, and the same, after nine and after ten terms. [The error itself][^ten] is smallest after ten terms and nowhere else. After that each further term makes the result worse. After a hundred terms the sum is about $-8.5 \cdot 10^{55}$.
+
+[^ten]: Let $\lambda = m$ be a whole number and $e_N = |F(m) - S_N|$, the integral above. Then $e_N - 2e_{N + 1} + e_{N + 2} = \int_0^\infty\frac{t^N(t - 1)^2}{1 + t}e^{-mt}\,dt > 0$. So the steps from $e_N$ to $e_{N + 1}$ increase with $N$. The terms with $k = m - 1$ and $k = m$ have the same size and opposite signs. So $S_{m - 1} = S_{m + 1}$ and $e_{m - 1} = e_{m + 1}$. Hence the errors fall up to $N = m$ and rise after it.
 
 ## How good is the best stop?
 
 Let $\lambda = N$ be a whole number. The smallest term is $\frac{N!}{N^{N + 1}}$. By Stirling's formula this is about
 $$\frac{\sqrt{2\pi N}\,N^Ne^{-N}}{N^{N + 1}} = \sqrt{\frac{2\pi}N}\,e^{-N} .$$
 
-So the error at the best place is *exponentially small* in $\lambda$.
+So the error at the best place is *exponentially small* for large whole $\lambda$.
 
 | $\lambda$ | smallest term | error of $S_\lambda$ |
 |---|---|---|
@@ -80,12 +82,12 @@ So the error at the best place is *exponentially small* in $\lambda$.
 | $20$ | $1.2 \cdot 10^{-9}$ | $0.6 \cdot 10^{-9}$ |
 
 :::pause compare
-Two series: one converges, but slowly, such as $1 - \frac12 + \frac13 - \cdots$ for $\ln 2$. The other diverges, but after twenty terms its error is below $10^{-9}$, as in the last row of the table. Which one do you take if you need eight digits?
+Two series, each for its own number. One converges, but slowly: $1 - \frac12 + \frac13 - \cdots$ for $\ln 2$. The other diverges, but after twenty terms its error is below $10^{-9}$: the one for $F(20)$, as in the last row of the table. Which of the two gives its number up to an error of $10^{-8}$ with less work?
 +++
-The divergent one. For $\ln 2$ one needs some hundred million terms before the bound for the error, the first term left out, is so small. Convergence is a promise about what happens *after infinitely many terms*. It says nothing about the first twenty.
+The divergent one. For $\ln 2$ one needs a hundred million terms before the bound for the error, the first term left out, is below $10^{-8}$. Convergence is a promise about what happens *after infinitely many terms*. It says nothing about the first twenty.
 :::
 
-But the divergent series has a price. *For a given $\lambda$ it has a best accuracy*, and no patience leads beyond it. If you need more, $\lambda$ must be larger.
+But the divergent series has a price. *For a given $\lambda$ its partial sums have a best accuracy*, and adding more terms does not lead beyond it. If you need more, you need a larger $\lambda$, or you must do something else with the terms. The next part shows an example.
 
 :::atom ana.asymptotics.expansion | Asymptotic expansion
 Let $\alpha_0 < \alpha_1 < \cdots$. One writes $F(\lambda) \sim \sum_{k \ge 0}c_k\lambda^{-\alpha_k}$ for $\lambda \to \infty$ if for every $N$ there are $C$ and $\Lambda$ with
@@ -106,12 +108,12 @@ Let $\lambda = N$. The error is $\int_0^\infty\frac1{1 + t}\,\bigl(te^{-t}\bigr)
 +++ hint
 Where is $te^{-t}$ largest? The first term left out is the same integral without the factor $\frac1{1 + t}$.
 +++
-The function $te^{-t}$ has its highest point at $t = 1$. By [Laplace's method](/read/dev.ana.asymptotics.laplace.copy-of-a-copy) an integral $\int g(t)(te^{-t})^N\,dt$, divided by the one with $g = 1$, tends to $g(1)$. Here $g(t) = \frac1{1 + t}$, so $g(1) = \frac12$. (The interval is not bounded. But $g$ is bounded, and we have seen for $n!$ that the parts with $t \le \frac12$ and $t \ge 2$ do not count.)
+The function $te^{-t}$ has its highest point at $t = 1$. By [Laplace's method](/read/dev.ana.asymptotics.laplace.copy-of-a-copy) an integral $\int g(t)(te^{-t})^N\,dt$, divided by the one with $g = 1$, tends to $g(1)$, if $g$ is measurable and bounded, and continuous on $[\frac12, 2]$. For on this interval one can use the method, and we have seen for $n!$ that the parts with $t \le \frac12$ and $t \ge 2$ do not count. Here $g(t) = \frac1{1 + t}$, so $g(1) = \frac12$.
 :::
 
-So one can do better without any more terms: *add the next term with half its weight*. For $\lambda = 10$ this gives $0.09156378$, and the error falls from $18$ to $0.4$ millionths. For $\lambda = 20$ eleven digits after the point are right.
+So one can do better without any more terms: *add the next term with half its weight*. For $\lambda = 10$ this gives $0.09156378$, and the error falls from $18$ to $0.4$ millionths. For $\lambda = 20$ the result and $F(20)$ both round to $0.04771854550$ at eleven places.
 
-With such thoughts, carried further, Euler could get a value even for $\lambda = 1$, where already the first terms are as large as the result. His number $0.5963$ is $F(1) = \int_0^\infty\frac{e^{-t}}{1 + t}\,dt$. How one may give a value to a divergent series is [a question of its own][^summing]. Here we did something simpler. We asked what its first sums are good for.
+With such thoughts, carried further, Euler could get a value even for $\lambda = 1$, where already the first terms are as large as the result. His number $0.5963$ is $F(1) = \int_0^\infty\frac{e^{-t}}{1 + t}\,dt = 0.59634\dots$, rounded. How one may give a value to a divergent series is [a question of its own][^summing]. Here we did something simpler. We asked what its first sums are good for.
 
 [^summing]: There one takes averages of the partial sums, or lets the terms fade. [How far can a divergent series be summed?](/read/dev.ana.tauberian.methods.doubling-for-ever)
 
@@ -123,8 +125,8 @@ With such thoughts, carried further, Euler could get a value even for $\lambda =
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - An asymptotic series promises: with $N$ terms the error is at most of the size of the first power left out, for large $\lambda$. It does not promise to converge.
-- Stop near the smallest term. There the error is about $e^{-\lambda}$, and further terms spoil it.
-- For fixed $\lambda$ the accuracy has a limit. For fixed $N$ it improves with $\lambda$.
+- For the series with $k!$ stop near the smallest term. For large whole $\lambda$ the error there is about $\sqrt{\frac\pi{2\lambda}}\,e^{-\lambda}$, and further terms spoil it.
+- For this series and a fixed $\lambda$ the partial sums have a best accuracy. For a fixed number of terms the error falls as $\lambda$ grows. An average of two sums can be better than each of them.
 - If the terms change their signs and the remainder has the sign of the next term, the truth lies between two neighbouring sums.
 :::
 
@@ -145,15 +147,19 @@ Use the finite sum for $\frac1{1 + s}$ with $s = t^2$.
 +++
 As before
 $$H(\lambda) = \sum_{k < N}(-1)^k\frac{(2k)!}{\lambda^{2k + 1}} + R_N, \qquad |R_N| \le \frac{(2N)!}{\lambda^{2N + 1}} .$$
-The quotient of neighbouring terms is $\frac{(2k + 1)(2k + 2)}{\lambda^2}$. So they fall as long as $2k + 2$ is not larger than $\lambda$, about, and one stops near $k = \frac\lambda2$. With $2k \approx \lambda$ the term is $\frac{(2k)!}{\lambda^{2k + 1}} \approx \sqrt{\frac{2\pi}\lambda}\,e^{-\lambda}$, as small as before. It takes only half as many terms.
+From the term $k$ to the term $k + 1$ the size is multiplied by $\frac{(2k + 1)(2k + 2)}{\lambda^2}$. Let $k$ be the first number for which this is at least $1$. Then the term $k$ is the smallest one (if the factor is exactly $1$, the next is equally small), and one stops before it. The distance between $2k$ and $\lambda$ stays bounded, so by Stirling's formula this term is $\frac{(2k)!}{\lambda^{2k + 1}} \sim \sqrt{\frac{2\pi}\lambda}\,e^{-\lambda}$, as small as before. It takes only half as many terms.
 :::
 
 :::write tail proof | The tail of the bell curve
-For the area $Q(3)$ to the right of $3$ under $e^{-t^2/2}$ one has $e^{9/2}Q(3) = \frac13 - \frac1{27} + \frac3{243} - \frac{15}{2187} + \cdots$. The $k$th term, counted from $0$, has the size $\frac{1 \cdot 3 \cdots (2k - 1)}{3^{2k + 1}}$, and the truth lies between two neighbouring sums. Which are the best bounds that this gives? Which value would you give?
+Let $Q(3)$ be the area to the right of $3$ under $e^{-t^2/2}$. The number $e^{9/2}Q(3)$ belongs to the divergent series $\frac13 - \frac1{27} + \frac3{243} - \frac{15}{2187} + \cdots$. The $k$th term, counted from $0$, has the size $\frac{1 \cdot 3 \cdots (2k - 1)}{3^{2k + 1}}$, and [the truth lies between any two neighbouring sums][^parts]. Which are the best bounds that this gives? Which value would you give?
 +++ hint
 By which factor does the size change from the term $k$ to the term $k + 1$?
 +++
-The factor is $\frac{2k + 1}9$. It is less than $1$ for $k < 4$ and exactly $1$ for $k = 4$. So the terms with $k = 4$ and $k = 5$ are the smallest, both $\frac{105}{19683} = 0.00533$. The sums after $4$, $5$ and $6$ terms are $0.30178$, $0.30712$ and again $0.30178$. So $e^{9/2}Q(3)$ lies between $0.3018$ and $0.3071$. With the last term at half weight one gets $0.3045$. The true value is $0.3046$. Since $3$ is not very large, two good digits and a bit is all the series can give.
+The factor is $\frac{2k + 1}9$. It is less than $1$ for $k < 4$ and exactly $1$ for $k = 4$. So the terms with $k = 4$ and $k = 5$ are the smallest, both $\frac{105}{19683} = 0.00533$. The sums after $4$, $5$ and $6$ terms are $\frac{220}{729}$, $\frac{2015}{6561}$ and again $\frac{220}{729}$. So
+$$0.30178 < \tfrac{220}{729} < e^{9/2}Q(3) < \tfrac{2015}{6561} < 0.30712 .$$
+With the last term at half weight one gets $0.30445$, and its error is less than half of the term, $0.0027$. The true value is $0.30459$, rounded. Since $3$ is not very large, the partial sums cannot do much better.
 :::
 
-The error at the best stop is about $e^{-\lambda}$. Is this the place where something begins that the series cannot see at all? [What does an expansion know about its function?](/read/dev.ana.asymptotics.borel.what-falls-too-fast)
+[^parts]: Let $I_j = \int_3^\infty t^{-2j}e^{-t^2/2}\,dt$. Integration by parts gives $I_j = \frac{e^{-9/2}}{3^{2j + 1}} - (2j + 1)I_{j + 1}$. Begin with $I_0 = Q(3)$ and use this $N$ times. Then $e^{9/2}Q(3)$ is the sum of the first $N$ terms plus $(-1)^N \cdot 1 \cdot 3 \cdots (2N - 1)\,e^{9/2}I_N$. As $I_N > 0$, the remainder has by turns the sign $+$ and $-$.
+
+The error at the best stop falls like $e^{-\lambda}$, apart from a slowly changing factor. Is this the place where something begins that the series cannot see at all? [What does an expansion know about its function?](/read/dev.ana.asymptotics.borel.what-falls-too-fast)

@@ -2,29 +2,29 @@ import Mathlib
 
 namespace Trial
 
-open Equiv Equiv.Perm Finset Multiset
-
-variable {α : Type*}
+open Equiv Equiv.Perm
 
 lemma two_mul_card_le_sum {m : Multiset ℕ} (h : ∀ a ∈ m, 2 ≤ a) :
     2 * m.card ≤ m.sum := by
   induction m using Multiset.induction with
   | empty => simp
   | cons a m ih =>
-    have ha : 2 ≤ a := h a (mem_cons.2 (Or.inl rfl))
-    have hm : ∀ b ∈ m, 2 ≤ b := fun b hb => h b (mem_cons.2 (Or.inr hb))
+    have ha : 2 ≤ a := h a (Multiset.mem_cons.2 (Or.inl rfl))
+    have hm : ∀ b ∈ m, 2 ≤ b := fun b hb => h b (Multiset.mem_cons.2 (Or.inr hb))
     have := ih hm
-    simp only [card_cons, sum_cons, mul_add, mul_one]
+    simp only [Multiset.card_cons, Multiset.sum_cons, mul_add, mul_one]
     omega
 
 lemma pair_sum (a b : ℕ) : ({a, b} : Multiset ℕ).sum = a + b := by
-  rw [insert_eq_cons, sum_cons, sum_singleton]
+  rw [Multiset.insert_eq_cons, Multiset.sum_cons, Multiset.sum_singleton]
 
 lemma triple_sum (a b c : ℕ) : ({a, b, c} : Multiset ℕ).sum = a + b + c := by
-  rw [insert_eq_cons, sum_cons, insert_eq_cons, sum_cons, sum_singleton, add_assoc]
+  rw [Multiset.insert_eq_cons, Multiset.sum_cons, Multiset.insert_eq_cons, Multiset.sum_cons,
+    Multiset.sum_singleton, add_assoc]
 
 lemma pair_comm (a b : ℕ) : ({a, b} : Multiset ℕ) = {b, a} := by
-  rw [insert_eq_cons, insert_eq_cons, Multiset.cons_swap]
+  change a ::ₘ b ::ₘ (0 : Multiset ℕ) = b ::ₘ a ::ₘ 0
+  exact Multiset.cons_swap a b 0
 
 /-- Every cycle type in `S₆` is one of the eleven partitions of 6 (1-cycles omitted). -/
 lemma cycleType_classification (σ : Perm (Fin 6)) :
@@ -95,133 +95,73 @@ lemma cycleType_classification (σ : Perm (Fin 6)) :
     rcases this with ⟨rfl, rfl, rfl⟩
     exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr habc)))))))))
 
-lemma card_cycleType_fin6 (m : Multiset ℕ) :
-    #({g : Perm (Fin 6) | g.cycleType = m} : Finset _) =
-      if m.sum ≤ 6 ∧ ∀ a ∈ m, 2 ≤ a then
-        (6).factorial / ((6 - m.sum).factorial * m.prod *
-          ∏ n ∈ m.toFinset, (m.count n).factorial)
-      else 0 := by
-  simpa [Fintype.card_fin] using Equiv.Perm.card_of_cycleType (α := Fin 6) m
-
-lemma card_ct (m : Multiset ℕ)
-    (hs : m.sum ≤ 6) (hp : ∀ a ∈ m, 2 ≤ a) :
-    #({g : Perm (Fin 6) | g.cycleType = m} : Finset _) =
-      (6).factorial / ((6 - m.sum).factorial * m.prod *
-        ∏ n ∈ m.toFinset, (m.count n).factorial) := by
-  rw [card_cycleType_fin6, ite_eq_left ⟨hs, hp⟩]
-
-lemma fac6 : Nat.factorial 6 = 720 := by
-  simp [Nat.factorial]
-
-lemma mem_pair {a b x : ℕ} : x ∈ ({a, b} : Multiset ℕ) → x = a ∨ x = b := by
-  simp [insert_eq_cons]
-
-lemma mem_triple {a b c x : ℕ} : x ∈ ({a, b, c} : Multiset ℕ) → x = a ∨ x = b ∨ x = c := by
-  simp [insert_eq_cons]
-
-lemma card_formula (m : Multiset ℕ) (hs : m.sum ≤ 6) (hp : ∀ a ∈ m, 2 ≤ a)
-    {N : ℕ}
-    (hN : Nat.factorial 6 / ((6 - m.sum).factorial * m.prod *
-      ∏ n ∈ m.toFinset, (m.count n).factorial) = N) :
-    #({g : Perm (Fin 6) | g.cycleType = m} : Finset _) = N := by
-  rw [card_ct m hs hp, hN]
-
 lemma card_id :
-    #({g : Perm (Fin 6) | g.cycleType = (0 : Multiset ℕ)} : Finset _) = 1 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = (0 : Multiset ℕ)).card = 1 := by
+  rw [card_of_cycleType (Fin 6) (0 : Multiset ℕ)]
+  decide
 
 lemma card_2 :
-    #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ)} : Finset _) = 15 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
-
-lemma card_22 :
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 2} : Multiset ℕ)} : Finset _) = 45 := by
-  apply card_formula
-  · simp [pair_sum]
-  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
-  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
-
-lemma card_222 :
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 2, 2} : Multiset ℕ)} : Finset _) = 15 := by
-  apply card_formula
-  · simp [triple_sum]
-  · intro a ha; rcases mem_triple ha with rfl | rfl | rfl <;> omega
-  · simp [triple_sum, insert_eq_cons, Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2} : Multiset ℕ)).card = 15 := by
+  rw [card_of_cycleType (Fin 6) {2}]
+  decide
 
 lemma card_3 :
-    #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ)} : Finset _) = 40 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
-
-lemma card_33 :
-    #({g : Perm (Fin 6) | g.cycleType = ({3, 3} : Multiset ℕ)} : Finset _) = 40 := by
-  apply card_formula
-  · simp [pair_sum]
-  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
-  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({3} : Multiset ℕ)).card = 40 := by
+  rw [card_of_cycleType (Fin 6) {3}]
+  decide
 
 lemma card_4 :
-    #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ)} : Finset _) = 90 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
-
-lemma card_24 :
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 4} : Multiset ℕ)} : Finset _) = 90 := by
-  apply card_formula
-  · simp [pair_sum]
-  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
-  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({4} : Multiset ℕ)).card = 90 := by
+  rw [card_of_cycleType (Fin 6) {4}]
+  decide
 
 lemma card_5 :
-    #({g : Perm (Fin 6) | g.cycleType = ({5} : Multiset ℕ)} : Finset _) = 144 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
-
-lemma card_23 :
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ)} : Finset _) = 120 := by
-  apply card_formula
-  · simp [pair_sum]
-  · intro a ha; rcases mem_pair ha with rfl | rfl <;> omega
-  · simp [pair_sum, insert_eq_cons, Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({5} : Multiset ℕ)).card = 144 := by
+  rw [card_of_cycleType (Fin 6) {5}]
+  decide
 
 lemma card_6 :
-    #({g : Perm (Fin 6) | g.cycleType = ({6} : Multiset ℕ)} : Finset _) = 120 := by
-  apply card_formula
-  · simp
-  · simp
-  · simp [Nat.factorial, fac6]
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({6} : Multiset ℕ)).card = 120 := by
+  rw [card_of_cycleType (Fin 6) {6}]
+  decide
 
-lemma lcm_id : (0 : Multiset ℕ).lcm = 1 := lcm_zero
-lemma lcm_2 : ({2} : Multiset ℕ).lcm = 2 := by rw [lcm_singleton, normalize_eq]
-lemma lcm_22 : ({2, 2} : Multiset ℕ).lcm = 2 := by
-  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq, lcm_same, normalize_eq]
-lemma lcm_222 : ({2, 2, 2} : Multiset ℕ).lcm = 2 := by
-  rw [insert_eq_cons, lcm_cons, insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq,
-    lcm_same, normalize_eq, lcm_same, normalize_eq]
-lemma lcm_3 : ({3} : Multiset ℕ).lcm = 3 := by rw [lcm_singleton, normalize_eq]
-lemma lcm_33 : ({3, 3} : Multiset ℕ).lcm = 3 := by
-  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq, lcm_same, normalize_eq]
-lemma lcm_4 : ({4} : Multiset ℕ).lcm = 4 := by rw [lcm_singleton, normalize_eq]
-lemma lcm_24 : ({2, 4} : Multiset ℕ).lcm = 4 := by
-  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq]
-  simp [Nat.lcm]
-lemma lcm_5 : ({5} : Multiset ℕ).lcm = 5 := by rw [lcm_singleton, normalize_eq]
-lemma lcm_23 : ({2, 3} : Multiset ℕ).lcm = 6 := by
-  rw [insert_eq_cons, lcm_cons, lcm_singleton, normalize_eq]
-  simp [Nat.lcm]
-lemma lcm_6 : ({6} : Multiset ℕ).lcm = 6 := by rw [lcm_singleton, normalize_eq]
+lemma card_22 :
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 2} : Multiset ℕ)).card = 45 := by
+  rw [card_of_cycleType (Fin 6) {2, 2}]
+  decide
+
+lemma card_222 :
+    (Finset.univ.filter fun g : Perm (Fin 6) =>
+      g.cycleType = ({2, 2, 2} : Multiset ℕ)).card = 15 := by
+  rw [card_of_cycleType (Fin 6) {2, 2, 2}]
+  decide
+
+lemma card_33 :
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({3, 3} : Multiset ℕ)).card = 40 := by
+  rw [card_of_cycleType (Fin 6) {3, 3}]
+  decide
+
+lemma card_24 :
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 4} : Multiset ℕ)).card = 90 := by
+  rw [card_of_cycleType (Fin 6) {2, 4}]
+  decide
+
+lemma card_23 :
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 3} : Multiset ℕ)).card = 120 := by
+  rw [card_of_cycleType (Fin 6) {2, 3}]
+  decide
+
+lemma lcm_id : (0 : Multiset ℕ).lcm = 1 := Multiset.lcm_zero
+lemma lcm_2 : ({2} : Multiset ℕ).lcm = 2 := by decide
+lemma lcm_22 : ({2, 2} : Multiset ℕ).lcm = 2 := by decide
+lemma lcm_222 : ({2, 2, 2} : Multiset ℕ).lcm = 2 := by decide
+lemma lcm_3 : ({3} : Multiset ℕ).lcm = 3 := by decide
+lemma lcm_33 : ({3, 3} : Multiset ℕ).lcm = 3 := by decide
+lemma lcm_4 : ({4} : Multiset ℕ).lcm = 4 := by decide
+lemma lcm_24 : ({2, 4} : Multiset ℕ).lcm = 4 := by decide
+lemma lcm_5 : ({5} : Multiset ℕ).lcm = 5 := by decide
+lemma lcm_23 : ({2, 3} : Multiset ℕ).lcm = 6 := by decide
+lemma lcm_6 : ({6} : Multiset ℕ).lcm = 6 := by decide
 
 lemma orderOf_eq_lcm (σ : Perm (Fin 6)) : orderOf σ = σ.cycleType.lcm :=
   (lcm_cycleType σ).symm
@@ -279,25 +219,22 @@ lemma orderOf_mem (σ : Perm (Fin 6)) :
 lemma card_filter_or_disjoint {α : Type*} [Fintype α] [DecidableEq α]
     {p q : α → Prop} [DecidablePred p] [DecidablePred q]
     (h : ∀ x, p x → q x → False) :
-    #(univ.filter fun x => p x ∨ q x) = #(univ.filter p) + #(univ.filter q) := by
-  rw [filter_or, card_union_of_disjoint]
-  exact disjoint_filter.2 fun x _ hp hq => h x hp hq
+    (Finset.univ.filter fun x => p x ∨ q x).card =
+      (Finset.univ.filter p).card + (Finset.univ.filter q).card := by
+  rw [Finset.filter_or, Finset.card_union_of_disjoint]
+  exact Finset.disjoint_filter.2 fun x _ hp hq => h x hp hq
 
 lemma card_filter_or3 {α : Type*} [Fintype α] [DecidableEq α]
     {p q r : α → Prop} [DecidablePred p] [DecidablePred q] [DecidablePred r]
     (hpq : ∀ x, p x → q x → False) (hpr : ∀ x, p x → r x → False)
     (hqr : ∀ x, q x → r x → False) :
-    #(univ.filter fun x => p x ∨ q x ∨ r x) =
-      #(univ.filter p) + #(univ.filter q) + #(univ.filter r) := by
+    (Finset.univ.filter fun x => p x ∨ q x ∨ r x).card =
+      (Finset.univ.filter p).card + (Finset.univ.filter q).card +
+        (Finset.univ.filter r).card := by
   have h1 : ∀ x, p x → (q x ∨ r x) → False := fun x hp hqr' =>
     hqr'.elim (hpq x hp) (hpr x hp)
-  have h2 : ∀ x, q x → r x → False := hqr
-  rw [card_filter_or_disjoint h1, card_filter_or_disjoint h2]
+  rw [card_filter_or_disjoint h1, card_filter_or_disjoint hqr]
   ac_rfl
-
-lemma ne_of_cycleType {m n : Multiset ℕ} (h : m ≠ n) (σ : Perm (Fin 6))
-    (hm : σ.cycleType = m) (hn : σ.cycleType = n) : False := by
-  exact h (hm.symm.trans hn)
 
 lemma orderOf_eq_one_iff (g : Perm (Fin 6)) :
     orderOf g = 1 ↔ g.cycleType = 0 := by
@@ -422,100 +359,91 @@ lemma orderOf_eq_six_iff (g : Perm (Fin 6)) :
     · exact orderOf_23_eq g h
     · exact orderOf_6_eq g h
 
-lemma ne_of_card {m n : Multiset ℕ} (h : m.card ≠ n.card) : m ≠ n := by
-  intro heq; exact h (congrArg card heq)
-
-lemma pair_card (a b : ℕ) : ({a, b} : Multiset ℕ).card = 2 := by
-  simp [insert_eq_cons]
-
-lemma triple_card (a b c : ℕ) : ({a, b, c} : Multiset ℕ).card = 3 := by
-  simp [insert_eq_cons]
-
 lemma card_order_1 :
-    #({g : Perm (Fin 6) | orderOf g = 1} : Finset _) = 1 := by
-  trans #({g : Perm (Fin 6) | g.cycleType = (0 : Multiset ℕ)} : Finset _)
-  · congr 1
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 1).card = 1 := by
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 1) =
+      Finset.univ.filter fun g => g.cycleType = (0 : Multiset ℕ) := by
     ext g
-    simp [orderOf_eq_one_iff]
-  · exact card_id
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_one_iff g
+  rw [h, card_id]
 
 lemma card_order_2 :
-    #({g : Perm (Fin 6) | orderOf g = 2} : Finset _) = 75 := by
-  have hne1 : ({2} : Multiset ℕ) ≠ {2, 2} :=
-    ne_of_card (by simp [pair_card])
-  have hne2 : ({2} : Multiset ℕ) ≠ {2, 2, 2} :=
-    ne_of_card (by simp [triple_card])
-  have hne3 : ({2, 2} : Multiset ℕ) ≠ {2, 2, 2} :=
-    ne_of_card (by simp [pair_card, triple_card])
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 2).card = 75 := by
+  have hne1 : ({2} : Multiset ℕ) ≠ {2, 2} := by decide
+  have hne2 : ({2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
+  have hne3 : ({2, 2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
   have hc := card_filter_or3
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 2} : Multiset ℕ))
     (r := fun g => g.cycleType = ({2, 2, 2} : Multiset ℕ))
-    (fun g h1 h2 => hne1 (h1.symm.trans h2))
-    (fun g h1 h2 => hne2 (h1.symm.trans h2))
-    (fun g h1 h2 => hne3 (h1.symm.trans h2))
-  trans #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ) ∨
-      g.cycleType = {2, 2} ∨ g.cycleType = {2, 2, 2}} : Finset _)
-  · congr 1
+    (fun _ h1 h2 => hne1 (h1.symm.trans h2))
+    (fun _ h1 h2 => hne2 (h1.symm.trans h2))
+    (fun _ h1 h2 => hne3 (h1.symm.trans h2))
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 2) =
+      Finset.univ.filter fun g => g.cycleType = ({2} : Multiset ℕ) ∨
+        g.cycleType = {2, 2} ∨ g.cycleType = {2, 2, 2} := by
     ext g
-    simp [orderOf_eq_two_iff]
-  · rw [hc, card_2, card_22, card_222]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_two_iff g
+  rw [h, hc, card_2, card_22, card_222]
 
 lemma card_order_3 :
-    #({g : Perm (Fin 6) | orderOf g = 3} : Finset _) = 80 := by
-  have hne : ({3} : Multiset ℕ) ≠ {3, 3} :=
-    ne_of_card (by simp [pair_card])
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 3).card = 80 := by
+  have hne : ({3} : Multiset ℕ) ≠ {3, 3} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({3, 3} : Multiset ℕ))
-    (fun g h1 h2 => hne (h1.symm.trans h2))
-  trans #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ) ∨
-      g.cycleType = {3, 3}} : Finset _)
-  · congr 1
+    (fun _ h1 h2 => hne (h1.symm.trans h2))
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 3) =
+      Finset.univ.filter fun g => g.cycleType = ({3} : Multiset ℕ) ∨
+        g.cycleType = {3, 3} := by
     ext g
-    simp [orderOf_eq_three_iff]
-  · rw [hc, card_3, card_33]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_three_iff g
+  rw [h, hc, card_3, card_33]
 
 lemma card_order_4 :
-    #({g : Perm (Fin 6) | orderOf g = 4} : Finset _) = 180 := by
-  have hne : ({4} : Multiset ℕ) ≠ {2, 4} :=
-    ne_of_card (by simp [pair_card])
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 4).card = 180 := by
+  have hne : ({4} : Multiset ℕ) ≠ {2, 4} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({4} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 4} : Multiset ℕ))
-    (fun g h1 h2 => hne (h1.symm.trans h2))
-  trans #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ) ∨
-      g.cycleType = {2, 4}} : Finset _)
-  · congr 1
+    (fun _ h1 h2 => hne (h1.symm.trans h2))
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 4) =
+      Finset.univ.filter fun g => g.cycleType = ({4} : Multiset ℕ) ∨
+        g.cycleType = {2, 4} := by
     ext g
-    simp [orderOf_eq_four_iff]
-  · rw [hc, card_4, card_24]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_four_iff g
+  rw [h, hc, card_4, card_24]
 
 lemma card_order_5 :
-    #({g : Perm (Fin 6) | orderOf g = 5} : Finset _) = 144 := by
-  trans #({g : Perm (Fin 6) | g.cycleType = ({5} : Multiset ℕ)} : Finset _)
-  · congr 1
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 5).card = 144 := by
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 5) =
+      Finset.univ.filter fun g => g.cycleType = ({5} : Multiset ℕ) := by
     ext g
-    simp [orderOf_eq_five_iff]
-  · exact card_5
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_five_iff g
+  rw [h, card_5]
 
 lemma card_order_6 :
-    #({g : Perm (Fin 6) | orderOf g = 6} : Finset _) = 240 := by
-  have hne : ({2, 3} : Multiset ℕ) ≠ {6} :=
-    ne_of_card (by simp [pair_card])
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 6).card = 240 := by
+  have hne : ({2, 3} : Multiset ℕ) ≠ {6} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2, 3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({6} : Multiset ℕ))
-    (fun g h1 h2 => hne (h1.symm.trans h2))
-  trans #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ) ∨
-      g.cycleType = {6}} : Finset _)
-  · congr 1
+    (fun _ h1 h2 => hne (h1.symm.trans h2))
+  have h : (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = 6) =
+      Finset.univ.filter fun g => g.cycleType = ({2, 3} : Multiset ℕ) ∨
+        g.cycleType = {6} := by
     ext g
-    simp [orderOf_eq_six_iff]
-  · rw [hc, card_23, card_6]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    exact orderOf_eq_six_iff g
+  rw [h, hc, card_23, card_6]
 
 lemma card_order_other {d : ℕ} (hd : d ≠ 1 ∧ d ≠ 2 ∧ d ≠ 3 ∧ d ≠ 4 ∧ d ≠ 5 ∧ d ≠ 6) :
-    #({g : Perm (Fin 6) | orderOf g = d} : Finset _) = 0 := by
+    (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = d).card = 0 := by
   rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro g _
   intro hg
@@ -529,34 +457,35 @@ lemma card_S6 : Fintype.card (Perm (Fin 6)) = 720 := by
 /-- Counts of elements of `S₆` by cycle type and by order. -/
 theorem main :
     (∀ d : ℕ,
-      #({g : Perm (Fin 6) | orderOf g = d} : Finset _) =
+      (Finset.univ.filter fun g : Perm (Fin 6) => orderOf g = d).card =
         if d = 1 then 1 else
         if d = 2 then 75 else
         if d = 3 then 80 else
         if d = 4 then 180 else
         if d = 5 then 144 else
         if d = 6 then 240 else 0) ∧
-    #({g : Perm (Fin 6) | g.cycleType = (0 : Multiset ℕ)} : Finset _) = 1 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = (0 : Multiset ℕ)).card = 1 ∧
     (∀ g : Perm (Fin 6), g.cycleType = 0 → orderOf g = 1) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ)} : Finset _) = 15 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2} : Multiset ℕ)).card = 15 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {2} → orderOf g = 2) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 2} : Multiset ℕ)} : Finset _) = 45 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 2} : Multiset ℕ)).card = 45 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {2, 2} → orderOf g = 2) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 2, 2} : Multiset ℕ)} : Finset _) = 15 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) =>
+      g.cycleType = ({2, 2, 2} : Multiset ℕ)).card = 15 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {2, 2, 2} → orderOf g = 2) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ)} : Finset _) = 40 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({3} : Multiset ℕ)).card = 40 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {3} → orderOf g = 3) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({3, 3} : Multiset ℕ)} : Finset _) = 40 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({3, 3} : Multiset ℕ)).card = 40 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {3, 3} → orderOf g = 3) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ)} : Finset _) = 90 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({4} : Multiset ℕ)).card = 90 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {4} → orderOf g = 4) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 4} : Multiset ℕ)} : Finset _) = 90 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 4} : Multiset ℕ)).card = 90 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {2, 4} → orderOf g = 4) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({5} : Multiset ℕ)} : Finset _) = 144 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({5} : Multiset ℕ)).card = 144 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {5} → orderOf g = 5) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ)} : Finset _) = 120 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({2, 3} : Multiset ℕ)).card = 120 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {2, 3} → orderOf g = 6) ∧
-    #({g : Perm (Fin 6) | g.cycleType = ({6} : Multiset ℕ)} : Finset _) = 120 ∧
+    (Finset.univ.filter fun g : Perm (Fin 6) => g.cycleType = ({6} : Multiset ℕ)).card = 120 ∧
     (∀ g : Perm (Fin 6), g.cycleType = {6} → orderOf g = 6) ∧
     (15 + 45 + 15 = 75) ∧ (40 + 40 = 80) ∧ (90 + 90 = 180) ∧
     (120 + 120 = 240) ∧
@@ -566,20 +495,21 @@ theorem main :
     card_222, orderOf_222_eq, card_3, orderOf_3_eq, card_33, orderOf_33_eq,
     card_4, orderOf_4_eq, card_24, orderOf_24_eq, card_5, orderOf_5_eq,
     card_23, orderOf_23_eq, card_6, orderOf_6_eq,
-    by decide, by decide, by decide, by decide, by decide, card_S6⟩
+    rfl, rfl, rfl, rfl, rfl, card_S6⟩
   intro d
   by_cases h1 : d = 1
-  · subst h1; simpa using card_order_1
+  · subst h1; rw [card_order_1]; simp
   by_cases h2 : d = 2
-  · subst h2; simpa using card_order_2
+  · subst h2; rw [card_order_2]; simp
   by_cases h3 : d = 3
-  · subst h3; simpa using card_order_3
+  · subst h3; rw [card_order_3]; simp
   by_cases h4 : d = 4
-  · subst h4; simpa using card_order_4
+  · subst h4; rw [card_order_4]; simp
   by_cases h5 : d = 5
-  · subst h5; simpa using card_order_5
+  · subst h5; rw [card_order_5]; simp
   by_cases h6 : d = 6
-  · subst h6; simpa using card_order_6
-  simp [h1, h2, h3, h4, h5, h6, card_order_other ⟨h1, h2, h3, h4, h5, h6⟩]
+  · subst h6; rw [card_order_6]; simp
+  rw [card_order_other ⟨h1, h2, h3, h4, h5, h6⟩]
+  simp [h1, h2, h3, h4, h5, h6]
 
 end Trial

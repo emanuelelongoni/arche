@@ -127,7 +127,7 @@ For if $B = PA$, the rows of $B$ are combinations of the rows of $A$, and since 
 
 :::note
 ![steps]
-The six invertible matrices with two rows over the field with two elements. A dark square is a $1$. A solid line adds one row to the other, a dashed line exchanges the rows. The shaded matrix is the reduced one, and a road leads to it from each of the others.
+The six invertible matrices with two rows over the field with two elements. A filled square is a $1$. A solid line adds one row to the other, a dashed line exchanges the rows. The shaded matrix is the reduced one, and a road leads to it from each of the others.
 :::
 
 ::drills one-road

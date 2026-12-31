@@ -27,7 +27,7 @@ To multiply two blocks, pick a member of each, multiply them, and see in which b
 [Here is the whole table][^bad] of $S_3$, coloured by blocks. If blocks could be multiplied, each of its nine squares would have one colour. For $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ in place of $H$ there are four squares, and [each has one colour][^good].
 
 [^bad]: ![bad]
-  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column. The top left square is all $H$, the square below it all $(1\,3)H$, and empty cells are $(2\,3)H$.
+  Rows and columns run through $H$, then $(1\,3)H$, then $(2\,3)H$. A cell shows the block of the product, row times column. Cells filled like the top left square are $H$, cells filled like the square below it are $(1\,3)H$, and empty cells are $(2\,3)H$.
 
 [^good]: ![good]
   The same six elements in two blocks: the three even permutations, filled, then the three swaps, empty.

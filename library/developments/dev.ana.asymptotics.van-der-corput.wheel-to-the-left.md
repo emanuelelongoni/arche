@@ -43,7 +43,7 @@ Let the rate of turning be at least $\mu$ now, $\varphi' \ge \mu$ on the whole i
 :::pause trust
 Do you believe this: *whoever turns at least at the rate $1$ all the time stays within a fixed distance of the start*? Try to break it. You may turn faster and slower as you like, but never slower than $1$.
 +++
-Look at the compass. Suppose that you turn as slowly as allowed when you head east, three times as fast when you head west, and that in between the time for a small turn changes evenly with the cosine of the direction. Then in each full turn you spend more time on the directions with an eastern part than on those with a western part. (The two rates for exactly east and exactly west alone would not decide this. What counts is the whole turn.)
+Look at the compass. Suppose that you turn as slowly as allowed when you head east, three times as fast when you head west, and that in between the time for a small turn changes evenly with the cosine of the direction. Then in each full turn you spend more time on the directions with an eastern part than on those with a western part. (The two rates for exactly east and exactly west alone do not decide this. Let a small turn $dx$ in the direction $x$ take the time $\frac{2 + \cos 3x}3\,dx$. Then the rates are again $1$ for east and $3$ for west. But the directions with an eastern part get only the time $\int_{-\pi/2}^{\pi/2}\frac{2 + \cos 3x}3\,dx = \frac{2\pi}3 - \frac29$, less than half of the whole $\frac{4\pi}3$.)
 :::
 
 :::write drift proof | The driver who escapes
@@ -145,7 +145,7 @@ Where is $|\varphi''| < \delta$? How long can this last? Outside use the second 
 +++
 As $\varphi''$ rises at least at the rate $\mu$, the times with $|\varphi''| < \delta$ form an interval of a length at most $\frac{2\delta}\mu$. On each of the at most two other pieces $|\varphi''| \ge \delta$, and the way is at most $\frac8{\sqrt\delta}$. Together $\frac{2\delta}\mu + \frac{16}{\sqrt\delta}$. With $\delta = (4\mu)^{2/3}$ this is
 $$\Bigl(2 \cdot 4^{2/3} + 16 \cdot 4^{-1/3}\Bigr)\mu^{-1/3} < (5.04 + 10.08)\,\mu^{-1/3} < 16\,\mu^{-1/3} .$$
-Each further derivative costs a root: the powers are $\frac1\mu$, $\frac1{\mu^{1/2}}$, $\frac1{\mu^{1/3}}$.
+So for the first, the second and the third derivative the powers are $\frac1\mu$, $\frac1{\mu^{1/2}}$ and $\frac1{\mu^{1/3}}$.
 :::
 
 :::write sharp proof | The power is right

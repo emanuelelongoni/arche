@@ -170,10 +170,15 @@ export const cell = (ls, sh, w, h) => ls.map(coef).reduce((poly, [a, b, c], i) =
     return out;
   });
 }, [[-w, -h], [w, -h], [w, h], [-w, h]]);
+/** Whether a polygon still has an area when its corners are rounded as they are drawn, with k units of the picture for one step. */
+export const visible = (poly, k) => {
+  const r = poly.map((p) => p.map((v) => Number((v * k).toFixed(1))));
+  return Math.abs(r.reduce((s, [x, y], i) => { const [u, v] = r[(i + 1) % r.length]; return s + x * v - u * y; }, 0)) > 1;
+};
 /** The corners of the piece with these shores. */
 export const corners = (ls, xs, sh) => xs.filter((x) => shores(ls, x.at).every((s, i) => s === 0 || s === sh[i])).length;
 /** `seen` says how many of the two parts lie at least partly in the picture. */
-export const fieldWords = (a, b, seen = 2) => `${seen === 2 ? "The two blue pieces lie opposite each other and are one field." : `This field has two parts that lie opposite each other. ${seen ? "One of them lies" : "Both lie"} outside the picture.`} One has ${many(a, "corner")}, the other ${many(b, "corner")}, together ${word(a + b)}.`;
+export const fieldWords = (a, b, seen = 2) => `${seen === 2 ? "The two blue pieces lie opposite each other and are one field." : `This field has two parts that lie opposite each other. ${seen ? "One of them cannot be seen" : "Neither can be seen"} in the picture.`} One has ${many(a, "corner")}, the other ${many(b, "corner")}, together ${word(a + b)}.`;
 
 /* two colours */
 export const circle = { 7: [0, 1, 3], 13: [0, 1, 3, 9] };
@@ -234,7 +239,7 @@ export const miss = (xs, bent) => {
 export const bentWords = (xs, bent) => {
   const m = miss(xs, bent);
   if (!m) return "Two of the lines that should cross are parallel now. Pull a coin.";
-  const far = pappus(xs, bent).last.some(([x, y]) => Math.abs(x) > 11 || Math.abs(y) > 10) ? " Not all of the three crossings lie in the picture." : "";
+  const far = pappus(xs, bent).last.some(([x, y]) => Math.abs(x) > 11 + 1e-7 || Math.abs(y) > 10 + 1e-7) ? " Not all of the three crossings lie in the picture." : "";
   if (Math.abs(m.gap) < 1e-9) return `${bent ? "For these positions the ninth row is there with broken lines, too." : "**Straight lines: L, M and N are in a row.**"}${far}`;
   const g = m.gap;
   return `**Broken lines: M misses the line through L and N** by ${g < 0.01 ? "less than 0.01" : g.toFixed(2)} of a step.${far}`;

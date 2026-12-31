@@ -143,7 +143,7 @@ export const pieces = {
         let seen = 0;
         for (const z of both) {
           const c = X.cell(ls, z, W + 1, H + 1);
-          if (c.length < 3) continue;
+          if (!X.visible(c, K)) continue;
           seen++;
           S("path", { d: `M${c.map((p) => at(p).map((v) => v.toFixed(1)).join(" ")).join("L")}Z`, class: "regions__field" }, under);
         }

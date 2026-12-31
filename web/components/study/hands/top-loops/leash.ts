@@ -33,3 +33,17 @@ export function turns(p: C[]): number | null {
   }
   return Math.round(sum / (2 * Math.PI)) || 0;
 }
+
+/** The least distance from 0 to the image of the circle with radius r: the nearest of the points, and then a search between its two neighbours. */
+export function nearest(m: number, r: number): number {
+  const far = (k: number) => Math.hypot(...MAPS[m].at(cis(k / N).map((c) => r * c) as C));
+  let best = 0;
+  for (let k = 1; k < N; k++) if (far(k) < far(best)) best = k;
+  let [a, b] = [best - 1, best + 1];
+  for (let i = 0; i < 60; i++) {
+    const [p, q] = [a + (b - a) / 3, b - (b - a) / 3];
+    if (far(p) < far(q)) b = q;
+    else a = p;
+  }
+  return Math.min(far(best), far((a + b) / 2));
+}

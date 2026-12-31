@@ -11,7 +11,7 @@ assumes: []
 
 Choose a point $b$ of a space $X$. A *loop* at $b$ is a walk that begins and ends at $b$ and takes the time $1$. Two loops can be joined: go through the first one and then through the second, each at double speed, so that everything again takes the time $1$.
 
-Now join three loops $\alpha$, $\beta$, $\gamma$. In $(\alpha \cdot \beta) \cdot \gamma$ one has finished $\alpha$ and $\beta$ after half of the time. In $\alpha \cdot (\beta \cdot \gamma)$ one has finished only $\alpha$. *These can be two different walks.* On the circle let $\alpha$ go round once evenly, and let $\beta$ and $\gamma$ stand still. After a quarter of the time the first walk is home, and the second one is opposite. If one joins $\alpha$ and standing still, the result is again a different walk: after half of the time it is home, and $\alpha$ is opposite. And if one goes back, this does not undo that one has gone.
+Now join three loops $\alpha$, $\beta$, $\gamma$. In $(\alpha \cdot \beta) \cdot \gamma$ one has finished $\alpha$ and $\beta$ after half of the time. In $\alpha \cdot (\beta \cdot \gamma)$ one has finished only $\alpha$. *These can be two different walks.* On the circle let $\alpha$ go round once evenly, and let $\beta$ and $\gamma$ stand still. After a quarter of the time the first walk is home, and the second one is opposite. Now let any loop follow after this $\alpha$. After half of the time the joined walk is home, and $\alpha$ alone is opposite. So no loop changes nothing when it is joined, not even standing still. And after a quarter of the time the joined walk is opposite. So no loop that follows, not even the way back, turns the whole into standing still.
 
 So as a rule none of the laws of [a group][^group] holds for loops.
 
@@ -25,7 +25,7 @@ If loops count as the same when one can be deformed into the other, all these la
 
 Think of the loop as a string. It lies in $X$, and both ends are at $b$. Pull it in: at the time $t$ of the deformation let only the part of the walk up to the place $1 - t$ be left,
 $$\text{the walk } s \mapsto \alpha((1 - t) s).$$
-At $t = 0$ this is $\alpha$, and at $t = 1$ nobody moves. So *every* walk can be deformed into standing still. If this is allowed, nothing is remembered.
+At $t = 0$ this is $\alpha$, and at $t = 1$ nobody moves. So *every* walk can be deformed into standing still at its beginning. If this is allowed, all loops at $b$ count as the same.
 
 :::pause
 What happens during this deformation to the ends of the string?
@@ -118,7 +118,7 @@ A loop $\alpha$ at $a$ can be deformed into a loop $\beta$ at $b$ with a moving 
 On the circle the group is commutative, and conjugate elements are equal. So there it made no difference. [In other spaces it does.](/read/dev.top.turns.two-nails.picture-on-two-nails)
 
 :::recall guess
-Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that one end moves alone? Otherwise every walk could be pulled in to its beginning, and nothing would be remembered. If both ends move together, so that every stage is a loop, something is remembered, for example the number of turns on the circle.
+Did you allow that the timetable changes? Without this not even the associative law holds. And did you forbid that one end moves alone? Otherwise every walk could be pulled in to its beginning, and all loops at $b$ would be the same. If both ends move together, so that every stage is a loop, something is remembered, for example the number of turns on the circle.
 :::
 
 ::drills move-the-base
@@ -130,7 +130,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Loops at a point form a group if one counts loops as equal that can be deformed into each other with fixed ends.
 - Two walks along the same route with different timetables are homotopic. One averages the timetables, and this works in every space.
-- A way out and the same way back can be pulled in. If one end were free to move alone, every path could be pulled in, and nothing would be remembered.
+- A way out and the same way back can be pulled in. If the end were free to move while the beginning stays, every path could be pulled in to its beginning, and all loops at the same point would count as equal.
 - For the circle the group is the group of the whole numbers.
 - A path to another base point gives an isomorphism of the two groups. Two such paths give isomorphisms that differ by a conjugation in the second group.
 :::

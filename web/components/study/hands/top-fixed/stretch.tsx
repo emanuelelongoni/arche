@@ -33,7 +33,7 @@ export default function Stretch() {
           <p>
             The dashed curve is the square of the angle whose cosine is <i>t</i>. At this start it is {dec(angle ** 2, 4)}.
           </p>
-          <p>{n === 0 ? "Without a step one sees a straight line. Take one step after the other." : n < 4 ? "Each step brings the curve about four times as near to the dashed one." : "The two curves can hardly be told apart any more."}</p>
+          <p>{n === 0 ? "Without a step one sees a straight line. Take one step after the other." : n < 4 ? "The greatest gap between the two curves is divided by about 3.1 in the first step, by about 3.8 in the second, and by nearly four in each later one." : "The two curves can hardly be told apart any more."}</p>
         </Said>
       </div>
     </>

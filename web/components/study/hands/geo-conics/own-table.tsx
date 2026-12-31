@@ -38,13 +38,13 @@ export default function OwnTable() {
           <circle className="tick" cx={v.x([t, 0])} cy={v.y([t, 0])} r={5} />
         </Sheet>
         <div className="duo__say" aria-live="polite">
-          <p className="big">{t === 0 ? "To and fro on the short axis." : k > 0 ? "A region stays free." : "No region stays free around the centre."}</p>
+          <p className="big">{t === 0 ? "To and fro on the short axis." : k > 0 ? "A region stays free." : "Always between the foci."}</p>
           <p>
             {t === 0
               ? "The ball always comes back on its own line."
               : k > 0
                 ? `It is ${dec(2 * Math.sqrt(k + 7), 2)} long and ${dec(2 * Math.sqrt(k), 2)} wide, and each line of the path touches it.`
-                : "Each line of the path passes between the two foci. The drawn hyperbola touches all of them, though perhaps outside the table."}
+                : "Each line of the path passes between the two foci. Each is a tangent of the drawn hyperbola, perhaps at a point outside the table, or one of its asymptotes."}
           </p>
           <p>The dark dots are the foci.</p>
         </div>

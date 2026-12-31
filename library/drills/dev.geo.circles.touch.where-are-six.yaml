@@ -78,7 +78,7 @@ piles:
     - 4
     - 6
     explanation: The centre has the same distance from the three centres. In a triangle with a right angle it is the middle of the longest side, $(3, 4)$,
-      at the distance $5$. So the radii are $5 - 1$ and $5 + 1$. The other six circles are not found so easily, because their centres are not equally far
+      at the distance $5$. So the radii are $5 - 1$ and $5 + 1$. Circles that touch the coins in different ways are not found so easily, because their centres are not equally far
       from the three points.
     lean:
       status: open
@@ -99,7 +99,7 @@ piles:
     - Signs of numbers play no part here.
     answer: 0
     explanation: '$|x - a_i|^2 = |x|^2 - 2a_i \cdot x + |a_i|^2$, and on the other side stands $\rho^2 + 2\varepsilon_ir_i\rho + r_i^2$. The quadratic terms
-      do not depend on $i$. The same trick finds the common points of two circles: subtract, and one has the line through them.'
+      do not depend on $i$. The same trick helps with the common points of two circles with different centres. Subtract, and one has a line that contains them. Then intersect it with one of the circles.'
     lean:
       status: open
       scope: To be written.
@@ -131,7 +131,7 @@ piles:
   - id: dev.geo.circles.touch.where-are-six/six-double
     marks: {purpose: find-the-double, capability: explain, about: [geo.circles.fourth-circle.proof], needs: [], world: a coin as a solution, load: 2}
     form: choice
-    question: Three coins touch each other. Which circles touch the first coin from inside and the two others from outside?
+    question: Three coins touch each other from outside, each the two others. Which circles touch the first coin from inside and the two others from outside?
     options:
     - None. The equations have only the first coin itself as a double solution.
     - Two, one large and one small
@@ -139,7 +139,7 @@ piles:
     - Infinitely many
     notes:
     - ''
-    - This is so as long as the coins do not touch.
+    - As long as the coins are apart, this choice of signs and the opposite one can give two circles together.
     - No such circle solves the equations.
     - The two linear equations and the quadratic one leave at most two.
     answer: 0
@@ -169,17 +169,17 @@ piles:
   - id: dev.geo.circles.touch.where-are-six/six-around
     marks: {purpose: name-the-two, capability: recognise, about: [geo.circles.fourth-circle], needs: [], world: a circle around the coins, load: 1}
     form: yesno
-    question: Three coins touch each other. Is there a circle that contains all three and touches each of them?
+    question: Three equal coins touch each other from outside. Is there a circle that contains all three and touches each of them?
     answer: true
     explanation: It is one of the two that remain. For coins of radius $1$ its radius is $1 + \frac2{\sqrt3} \approx 2.15$. The other one lies in the gap.
-      For coins of very different sizes the first one may become a line, or a circle that does not contain them. For equal coins this does not happen.
+      For coins of different sizes there need not be a circle around them. For the radii $1$, $1$ and $\frac14$ the second place is a line.
     lean:
       status: open
       scope: To be written.
 - name: count
   title: Signs and circles
   show: 2
-  note: '*Each pair of opposite choices has at most two.* A single choice may have two or none.'
+  note: '*If the centres do not lie on one line, each pair of opposite choices has at most two.* A single choice may have two or none.'
   items:
   - id: dev.geo.circles.touch.where-are-six/count-right
     marks: {purpose: state-it-right, capability: explain, about: [geo.inversion.apollonius], needs: [], world: a statement on signs, load: 2, belief: Each
@@ -194,11 +194,11 @@ piles:
     notes:
     - ''
     - In one example a choice has two circles and the opposite one none.
-    - The quadratic equation can have two positive solutions.
-    - For coins that touch each other there are two.
+    - The equation for $\rho$ can have two positive solutions.
+    - For three equal coins that touch each other there are two.
     answer: 0
-    explanation: The quadratic equation for $\rho$ belongs to a pair of choices. Its two solutions may have different signs or the same sign, or they may
-      not exist. In the symmetric example of the beginning each choice has one circle, and so a wrong rule gives the right number there.
+    explanation: The equation for $\rho$ belongs to a pair of choices. It has the degree two or less and is never $0 = 0$. So it has at most two real solutions, and they may have different signs or the same sign. A solution $0$ gives
+      no circle. In the symmetric example of the beginning each choice has one circle, and so a wrong rule gives the right number there.
     lean:
       status: open
       scope: To be written.
@@ -228,7 +228,7 @@ piles:
     - This works for all circles.
     - Every circle that touches has its signs.
     answer: 0
-    explanation: The two linear equations have the directions $a_1 - a_2$ and $a_1 - a_3$. If they are parallel, one cannot get both coordinates of $x$
+    explanation: In the two linear equations $x$ is multiplied by the vectors $a_1 - a_2$ and $a_1 - a_3$. If these are dependent, one cannot get both coordinates of $x$
       from them. Often there are still at most eight circles. But if all three circles touch each other in one point, there are infinitely many.
     lean:
       status: open

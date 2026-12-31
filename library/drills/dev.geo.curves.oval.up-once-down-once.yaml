@@ -17,8 +17,8 @@ piles:
     - 0
     - 2
     explanation: 'East: $\int\varrho\cos\theta = 0$. North: $\int2\sin^2\theta = 2\pi$. The constant $5$ and the wave $\cos4\theta$ contribute nothing,
-      because they are orthogonal to $\cos\theta$ and $\sin\theta$. The road is long, and most of it cancels. Only the first wave leaves something over.
-      Its radius is largest where the road leads to the north, so the road is driven to the north.'
+      because they are orthogonal to $\cos\theta$ and $\sin\theta$. The road is long, and most of it cancels. Only the first wave $2\sin\theta$ leaves something over.
+      It makes the radius larger where the road leads to the north and smaller where it leads to the south, so the road is driven to the north.'
     lean:
       status: open
       scope: To be written.
@@ -48,7 +48,7 @@ piles:
     question: Two ovals have the radii $\varrho_1(\theta)$ and $\varrho_2(\theta)$. Does the road with the radius $\varrho_1 + \varrho_2$ close, too?
     answer: true
     explanation: Closing is a condition on two integrals, and integrals add. So the sum of two radii that lack the first wave lacks it, too. In the same
-      way one can take the mean of two ovals, or add a constant, which gives a lane. This would be hard to see from equations between $x$ and $y$.
+      way one can take the mean of two ovals, or add a constant, which gives a lane as long as the radius stays positive. This would be hard to see from equations between $x$ and $y$.
     lean:
       status: open
       scope: To be written.
@@ -78,17 +78,17 @@ piles:
     form: choice
     question: What is special at a vertex of a smooth oval?
     options:
-    - The radius of curvature stops growing or stops falling there.
+    - The radius of curvature is largest or smallest there among its neighbours.
     - The oval has a corner there
     - The oval is farthest from its middle there
     - The curvature is $0$ there
     notes:
     - ''
     - A smooth oval has no corners. The word comes from the ends of the axes of an ellipse.
-    - For an ellipse two of the four vertices are the nearest points.
+    - For an ellipse with different axes two of the four vertices are the points nearest to the middle.
     - On an oval the curvature is never $0$.
     answer: 0
-    explanation: At a vertex the slope of the radius changes its sign. The road itself looks quite ordinary there. On an ellipse the vertices are the ends
+    explanation: At a vertex the radius changes between rising and falling. The road itself looks quite ordinary there. On an ellipse with different axes the vertices are the ends
       of both axes, the most pointed places and the flattest ones. The word "corner" is misleading, and so is the idea that a vertex must stick out.
     lean:
       status: open
@@ -96,8 +96,8 @@ piles:
   - id: dev.geo.curves.oval.up-once-down-once/vertices-weight
     marks: {purpose: choose-a-weight, capability: reconstruct, about: [geo.roads.oval.proof], needs: [], world: two changes of sign, load: 2}
     form: choice
-    question: The slope $\varrho'$ of an oval is supposed to be positive exactly from $\theta = 0$ to $\theta = \frac\pi2$. Which weight shows that this
-      is impossible?
+    question: The slope $\varrho'$ of an oval is supposed to be positive between $\theta = 0$ and $\theta = \frac\pi2$, and negative between $\frac\pi2$ and $2\pi$. With which
+      allowed weight does the product have one sign, so that one sees that this is impossible?
     options:
     - $\cos\bigl(\theta - \frac\pi4\bigr) - \cos\frac\pi4$
     - $\cos\bigl(\theta - \frac\pi4\bigr)$
@@ -118,22 +118,22 @@ piles:
 - name: needs
   title: What is needed?
   show: 2
-  note: '*Two full turns are another matter.* Then slower waves appear.'
+  note: '*Two full turns are another matter.* Then slower waves are allowed.'
   items:
   - id: dev.geo.curves.oval.up-once-down-once/needs-period
     marks: {purpose: find-the-period, capability: apply, about: [geo.roads.eg-two-vertices], needs: [], world: a road with two full turns, load: 2}
     form: numbers
-    question: A closed road bends to the left everywhere, and its direction makes three full turns in one round. Which period, divided by $\pi$, has the
-      radius as a function of the angle $\theta$? How many full rounds of the road does the direction need for this?
+    question: A closed road bends to the left everywhere, and its direction makes three full turns in one round. By how much, divided by $\pi$, does the
+      angle $\theta$ grow in one round? And after how many rounds is the radius, as a function of $\theta$, as at the start for certain?
     rows:
-    - the period over $\pi$
+    - the angle over $\pi$
     - the rounds
     answer:
     - 6
     - 1
-    explanation: In one round the angle grows by $3 \cdot 2\pi$, and only then the radius is as at the start. So the period is $6\pi$. The waves $\cos\frac\theta3$
+    explanation: In one round the angle grows by $3 \cdot 2\pi$, and then the radius is as at the start. So $6\pi$ is a period of the radius, and there may be a smaller one. The waves $\cos\frac\theta3$
       and $\cos\frac{2\theta}3$ then have a place in the radius. They are slower than the first wave, and closing says nothing about them. So two vertices
-      are possible.
+      are possible, for example with the radius $2 + \cos\frac\theta3$.
     lean:
       status: open
       scope: To be written.
@@ -144,28 +144,28 @@ piles:
       variable work for it?
     answer: false
     explanation: If the road bends to both sides, the angle goes forwards and backwards. So one value of $\theta$ can belong to several places, and the
-      radius is no function of $\theta$. At the places between, where $\kappa = 0$, the radius does not even exist. The theorem is still true, but this
-      proof does not give it.
+      radius is no function of $\theta$. At the places between, where $\kappa = 0$, the radius does not even exist. The theorem is still true for smooth roads, if one counts
+      with the curvature in place of the radius, but this proof does not give it.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.curves.oval.up-once-down-once/needs-false
     marks: {purpose: find-the-gap, capability: explain, about: [geo.roads.closing], needs: [], world: a first proof, load: 2}
     form: choice
-    question: 'Somebody argues: "The curvature of a closed road comes back after one round, so it has a largest and a smallest value. So there are at least
+    question: 'A smooth closed road is given, and its curvature is not constant. Somebody argues: "The curvature comes back after one round, so it has a largest and a smallest value. So there are at least
       two vertices, and the same argument for each half gives four." What is wrong?'
     options:
-    - A half of the road is not closed, so the argument cannot be repeated.
+    - Both halves may take their largest and their smallest value at the same two places, their ends. So the four values need not belong to four different vertices.
     - A closed road need not have a largest curvature
-    - The largest and the smallest value could be at the same place
+    - The largest and the smallest curvature of the whole road could be taken at the same moment of the drive
     - Nothing is wrong
     notes:
     - ''
     - A continuous function on a closed road takes its largest value.
-    - Then the curvature is constant.
+    - Then the curvature would be constant.
     - Then it would also prove four vertices for the road with a small loop, which has two.
     answer: 0
-    explanation: The first half of the argument gives two vertices for every closed road, with or without crossings. The second pair cannot come from it.
+    explanation: The first half of the argument gives two vertices for every such road, with or without crossings. A half of the road also has a largest and a smallest curvature. But if one cuts the road at the places where the curvature is largest and smallest, both halves have these same two places as their extremes, and one has counted two vertices twice. With other cuts an extreme of a half may lie at an end where the curvature goes on rising or falling on the other half. So this argument does not always give four.
       The small loop shows this, because it has exactly two. So the condition of one full turn must be used somewhere, and in this argument it does not
       occur. Such a missing condition is a warning.
     lean:

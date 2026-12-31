@@ -31,7 +31,8 @@ piles:
     notes:
     - ''
     - If they are independent, they are at different places much more often in general.
-    - It is the other way round.
+    - One can connect them such that they are at the same place in $70$ percent of all cases, and not more often. With a bad connection it can be any smaller
+      part that the two distributions allow.
     - The least chance to be different is equal to the distance.
     answer: 0
     explanation: The two heaps have $0.7$ in common. For this part both walkers can stand at the same place. The rest of one heap lies at other places than
@@ -43,7 +44,7 @@ piles:
   - id: dev.prob.chains.shuffle.lowest-card/event
     marks: {purpose: use-the-definition, capability: recognise, about: [prob.mixing.distance], needs: [], world: a shuffled deck, load: 1}
     form: yesno
-    question: After some shuffles every single order of $52$ cards has a chance that differs from $\frac1{52!}$ by less than $10^{-60}$. Does it follow
+    question: Somebody brings $52$ cards into an order by some method with chance that we do not know. Every single order of $52$ cards has a chance that differs from $\frac1{52!}$ by less than $10^{-60}$. Does it follow
       that the deck is nearly random?
     answer: false
     explanation: There are more than $10^{67}$ orders. So a tiny difference for each one can add up to a large one for an event. For example the chance
@@ -84,7 +85,7 @@ piles:
     notes:
     - ''
     - Each of them was put at a random place among those below the red card. Their order is perfectly random.
-    - It is allowed if the order does not depend on the moment. One move later it is all right.
+    - It is allowed if the order is perfectly random for every value of this moment. Here it is not, but one move later it is.
     - In a random deck the red card is at the top only with the chance $\frac1n$.
     answer: 0
     explanation: 'A single event shows it: "the red card is at the top" has the chance $1$ instead of $\frac1n$. So the distance is $1 - \frac1n$, nearly
@@ -96,15 +97,16 @@ piles:
   - id: dev.prob.chains.shuffle.lowest-card/album
     marks: {purpose: use-the-bound, capability: apply, about: [prob.chains.shuffle], needs: [], world: a deck of 100 cards, load: 2}
     form: numbers
-    question: For which number $k$ of the form $n\log n + cn$ does the theorem promise that no chance is wrong by more than $e^{-3}$, about $5$ percent,
-      for $n = 100$ cards? Take $\log 100 \approx 4.6$ and give $k$.
+    question: What is the smallest whole number $k$ of moves for which the theorem, with $k \ge n\log n + cn$, promises that no chance is wrong by more than
+      $e^{-3}$, about $5$ percent, for $n = 100$ cards? Take $\log 100 \approx 4.6052$.
     rows:
     - moves
     answer:
-    - 760
-    explanation: 'We need $e^{-c} = e^{-3}$, so $c = 3$, and $k = 100 \cdot 4.6 + 300 = 760$. This is more than seven moves for each card. The first part,
-      $460$, says when the cards have mostly been touched, and the second part is the price for certainty. It grows only slowly if one wants to be more
-      certain: for $e^{-6}$ one needs $300$ moves more.'
+    - 761
+    explanation: 'We need $e^{-c} = e^{-3}$, so $c = 3$, and $k \ge 100 \cdot 4.6052 + 300 = 760.52$. The next whole number is
+      $761$. This is more than seven moves for each card. After the first part, about $460$ moves, the bound is only $1$ and promises nothing. The $300$
+      further moves bring it down to $e^{-3}$, and $300$ more would bring it to $e^{-6}$. It never becomes $0$, because a card can be missed for any
+      number of moves.'
     lean:
       status: open
       scope: To be written.

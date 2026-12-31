@@ -1,7 +1,8 @@
 # For somebody who comes back: one question for each part, under its heading, and what to compare with.
 - part: The one who is behind
-  ask: Why do two paths in a row of dice run into one?
-  say: As long as they are apart, the one who is behind moves. The die shows exactly the distance with the chance $\frac16$, whatever happened before.
+  ask: Why do two paths in an endless row of fair independent dice, which begin at different places at most five apart, run into one with the chance $1$?
+  say: As long as they are apart, the one who is behind moves and reads a new die. It shows exactly the distance with the chance $\frac16$, whatever happened
+    before. So they are still apart after $j$ moves with the chance $\left(\frac56\right)^j$, and this tends to $0$.
 - part: Only the present counts
   ask: What does a Markov chain look at when it goes on?
   say: Only at the present place. The chances after $t$ steps are the entries of $P^t$.
@@ -10,7 +11,8 @@
   say: Two walkers may never be at one place at the same time. A knight always knows the colour on which it began.
 - part: Two walkers
   ask: How do two walkers prove that a start is forgotten?
-  say: The chances from two starts differ at most by the chance that the two walkers have not yet met.
+  say: Each walker alone follows the chain, and after a meeting they stay together. Then the chances from two starts differ at most by the chance that the
+    two have not yet met. Connect the two walkers so that for every pair of starts this chance tends to $0$. Then all differences tend to $0$, too.
 - part: What is left?
   ask: What remains if the start is forgotten?
   say: Exactly one distribution, and the chances tend to it from every start.

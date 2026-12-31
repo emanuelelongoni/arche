@@ -16,6 +16,8 @@ const TOWNS: [string, T][] = [
   ["wide apart", [[0, 2.4], [-2.8, -1.8], [2.8, -1.8]]],
   ["one large angle", [[0, 0.4], [-3, -0.7], [3, -0.7]]],
 ];
+/** The sheet for the chain. It holds the chain for every place that the drawing allows, for all three choices of towns. */
+const [ACROSS, DOWN, scale] = [106, 152, 29];
 const near = (p: P): P => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10];
 
 /** The reader looks for the place with the shortest roads. Below, the roads are turned and laid end to end. */
@@ -34,14 +36,15 @@ export default function OwnWell() {
   const level = mul([1 / len(total), 0], [total[0], -total[1]]);
   const steps = chain.map((q) => mul(level, q));
   const walk = steps.reduce<P[]>((w, q) => [...w, add(w[w.length - 1], q)], [[0, 0]]);
-  const scale = 400 / 12;
-  const path = (ps: P[]) => "M" + ps.map((q) => `${(20 + q[0] * scale).toFixed(1)} ${(60 - q[1] * scale).toFixed(1)}`).join("L");
+  const path = (ps: P[]) => "M" + ps.map((q) => `${(ACROSS + q[0] * scale).toFixed(1)} ${(DOWN - q[1] * scale).toFixed(1)}`).join("L");
   const lost = S - bound;
   const says =
-    S - least < 0.006
+    len(sub(p, best.at)) < 1e-6
       ? best.corner >= 0
         ? "This is the best place: the town with the large angle. Even here the chain is not straight."
-        : "This is the best place, as far as one can see. The chain is straight, and nothing is lost."
+        : "This is the best place. The chain is straight, and nothing is lost."
+      : S - least < 0.006
+        ? "You are very close to the best place. Less than a hundredth is lost compared with it."
       : `The roads are ${dec(S, 2)} long together. The ends of the chain are ${dec(bound, 2)} apart, wherever the well is. So ${dec(lost, 2)} is lost on the way.`;
   return (
     <>
@@ -53,10 +56,10 @@ export default function OwnWell() {
           {t.map((q, i) => <circle key={i} className="crumb" cx={v.x(q)} cy={v.y(q)} r={7} />)}
         </Field>
         <div className="duo__say">
-          <svg viewBox="0 0 440 120" className="art art--cut" role="img" aria-label="The three roads, turned and laid end to end">
+          <svg viewBox="0 0 440 330" className="art art--cut" role="img" aria-label="The three roads, turned and laid end to end">
             <path className="hair hair--dash" d={path([[0, 0], [bound, 0]])} />
             {[0, 1, 2].map((i) => <path key={i} className={["with", "against", "tri-side"][i]} d={path([walk[i], walk[i + 1]])} />)}
-            {walk.map((q, i) => <circle key={i} className="spot" cx={(20 + q[0] * scale).toFixed(1)} cy={(60 - q[1] * scale).toFixed(1)} r={3.5} />)}
+            {walk.map((q, i) => <circle key={i} className="spot" cx={(ACROSS + q[0] * scale).toFixed(1)} cy={(DOWN - q[1] * scale).toFixed(1)} r={3.5} />)}
           </svg>
           <p aria-live="polite">{says}</p>
           <p>

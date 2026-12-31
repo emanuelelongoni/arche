@@ -21,7 +21,7 @@ How could one show that something has no formula, among infinitely many possible
 
 ## Weights that are the same for all triangles
 
-Begin with the simplest formulas. A point of the plane can be written with weights on the corners and on the circumcentre $O$. Take weights that are fixed once and for all, for every triangle:
+Begin with the simplest formulas. A point of the plane can be written with weights on the corners and on the circumcentre $O$. Take real numbers $\alpha, \beta, \gamma$ as weights that are fixed once and for all, for every triangle:
 
 $$O + \alpha(A - O) + \beta(B - O) + \gamma(C - O) .$$
 
@@ -31,10 +31,10 @@ The result should not depend on which corner is called $A$. What does this say a
 If one exchanges the names of $A$ and $B$, the point changes by $(\alpha - \beta)(B - A)$. This must be $0$, and $B \ne A$. So $\alpha = \beta$, and in the same way $\beta = \gamma$.
 :::
 
-So only one number $t$ is free, and with the circumcentre as origin the point is $t(a + b + c)$.
+So only one real number $t$ is free, and with the circumcentre as origin the point is $t(a + b + c)$.
 
 :::atom geo.shapes.fixed-weights | Fixed weights stay on one line
-Let $O$ be the circumcentre and $H$ the orthocentre of a triangle that is not equilateral. The points that arise from $O$ and the corners with fixed weights, the same for each naming of the corners, are exactly the points $O + t(H - O)$ of the line $OH$. For $t = 0, \frac13, \frac12, 1$ they are the circumcentre, the centroid, the centre of the circle of the nine points, and the orthocentre.
+Let $O$ be the circumcentre and $H$ the orthocentre of a triangle that is not equilateral. The points that arise from $O$ and the corners with fixed real weights, the same for each naming of the corners, are exactly the points $O + t(H - O)$ of the line $OH$. For $t = 0, \frac13, \frac12, 1$ they are the circumcentre, the centroid, the centre of the circle of the nine points, and the orthocentre.
 :::
 
 *All the easy centres are on Euler's line, because there is no other place for easy centres.* So if the incentre is not on this line for some triangle, no fixed weights give it. In the triangle with the sides $13, 14, 15$ it misses the line, if only by about $0.06$.
@@ -119,9 +119,11 @@ $uv - vw + wu$. This is the excentre opposite to $a$.
 
 Now take a polynomial in $a$ and $\bar a$ that gives the incentre along a first piece of the walk. It agrees with our point for infinitely many places of $a$, so it agrees with it on the whole walk, by the argument with the coefficients. But the polynomial returns after one round, and the point does not. *So there is no such polynomial.*
 
-(The incentre itself does not become an excentre, of course. When $a$ passes through $b$ there is no triangle for a moment, and both points come to $b$. There the incentre turns a corner. The point that goes on smoothly with the root $u$ is the other one.)
+(The incentre itself does not become an excentre, of course. Suppose that $a$ comes first to $b$ and then to $c$. When $a$ passes through $b$ there is no triangle for a moment, and both points come to $b$. The short arc between $a$ and $b$ closes and opens again, and its middle goes on without a jump. But the arc from $b$ to $c$ without $a$ is now the other one, and so is the arc from $c$ to $a$ without $b$. Their middles jump to the opposite points. The incentre [turns a corner][^corner] at $b$, and the point that goes on smoothly with the root $u$ is now $-m_a - m_b + m_c$. This is $2m_c - j$, the excentre opposite to $c$. When $a$ passes through $c$, the signs of $m_a$ and $m_c$ change in the same way. Then the point is $m_a - m_b - m_c = 2m_a - j$, the excentre opposite to $a$.)
 
-This does not mean that one cannot construct the incentre. The compass takes square roots, and halving angles is one of the first things that one learns with it. *"No polynomial" means that a choice is needed, and that the choice depends on the whole triangle.*
+[^corner]: Let $M$ be the limit of $m_b$ just before $a$ comes to $b$. Then $m_a$ is $-M$ before this moment and $M$ after it. On each side $m_b$ and $m_c$ turn together, by half the angle that $a$ walks, and $m_a$ is fixed. So $j = m_a + m_b + m_c$ runs on a circle about $-M$ before and on a circle about $M$ after. At $b$ the arrows from the two centres are $b + M$ and $b - M$. They are perpendicular, because $|b| = |M| = 1$, and neither is $0$, because $M^2 = bc \ne b^2$. So the way of the incentre turns by a right angle there.
+
+This does not mean that one cannot construct the incentre. The compass takes square roots, and halving angles is one of the first things that one learns with it. *"No polynomial" excludes only the formulas made of sums and products.* In the formula with the roots one has to choose the signs, and the choice depends on the whole triangle: each of the three middles must lie on the arc that does not contain the third corner.
 
 :::write whole-proof proof | No formula, from memory
 Show without looking back that no polynomial in $a, b, c, \bar a, \bar b, \bar c$ gives the incentre for all triangles with corners on the unit circle. You may use that the incentre is the sum of the middles of the three arcs.
@@ -144,7 +146,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To show that there is no formula, do not look at formulas. Look for a property that all of them have, such as even powers.
 - One family of examples with a parameter is stronger than many single examples.
-- An equation of high degree becomes a statement if one can factor it. The known solutions tell the factors.
+- An equation of high degree becomes a statement if one can factor it. The known solutions suggest factors, and multiplying out tells whether they are right.
 - A square root is a choice. If one goes around once, the choice comes back changed, and a rule without a choice cannot follow it.
 :::
 
@@ -161,23 +163,25 @@ Let $j$ be the incentre of three points $a, b, c$ of the unit circle.
 +++ hint
 For (a) use the same moving corner. For (b) and (c) use $j = m_a + m_b + m_c$ and $j_a = 2m_a - j$.
 +++
-(a) No. For $b = 1$, $c = -1$, $a = u^2$ the incentre is $(1 + i)u - i$, and its mirror image is $(1 - i)u^{-1} + i$. The product is $2 + 1 + i(1 + i)u - i(1 - i)u^{-1} = 3 - (1 - i)u - (1 + i)u^{-1}$. It contains odd powers of $u$, and a polynomial would give only even ones. The same argument with infinitely many zeros shows that it cannot be one.
+(a) No. For $b = 1$, $c = -1$ and $a = u^2$ with $u = e^{it}$, $0 < t < \frac\pi2$, the incentre is $(1 + i)u - i$, and its mirror image is $(1 - i)u^{-1} + i$. The product is $2 + 1 + i(1 + i)u - i(1 - i)u^{-1} = 3 - (1 - i)u - (1 + i)u^{-1}$. It contains odd powers of $u$, and a polynomial would give only even ones. The same argument with infinitely many zeros shows that it cannot be one.
 
 (b) $j_a + j_b + j_c = 2(m_a + m_b + m_c) - 3j = 2j - 3j = -j$.
 
-(c) Let $m_a, m_b, m_c$ be the middles, with the absolute value $1$. With the signs $\varepsilon$ the four points are $m_a + m_b + m_c$, $m_a - m_b - m_c$, $-m_a + m_b - m_c$ and $-m_a - m_b + m_c$. In $|\varepsilon_1m_a + \varepsilon_2m_b + \varepsilon_3m_c|^2$ the squares give $3$ each time, and the mixed terms have the factors $\varepsilon_1\varepsilon_2$, $\varepsilon_2\varepsilon_3$, $\varepsilon_3\varepsilon_1$. Each of these is twice $1$ and twice $-1$ in the four points. So they cancel, and the sum is $12$. *Each single distance is no polynomial, but the four together are even a constant.* What is the same for all choices of the roots needs no root.
+(c) Let $m_a, m_b, m_c$ be the middles, with the absolute value $1$. With the signs $\varepsilon$ the four points are $m_a + m_b + m_c$, $m_a - m_b - m_c$, $-m_a + m_b - m_c$ and $-m_a - m_b + m_c$. In $|\varepsilon_1m_a + \varepsilon_2m_b + \varepsilon_3m_c|^2$ the squares give $3$ each time, and the mixed terms have the factors $\varepsilon_1\varepsilon_2$, $\varepsilon_2\varepsilon_3$, $\varepsilon_3\varepsilon_1$. Each of these is twice $1$ and twice $-1$ in the four points. So they cancel, and the sum is $12$. *The square of the distance is no polynomial for the incentre, but the sum of the four squares is even a constant.*
+
+This is no accident. Suppose that a polynomial in $u, v, w$ and their mirror images does not change if one changes the sign of any of the three roots. Take the average over all eight choices of the signs. It is the same polynomial in value, and each term in which $u$ and $\bar u$ together appear an odd number of times has cancelled, and so for $v$ and $w$. In the terms that are left one can use $u\bar u = 1$, $u^2 = a$, $\bar u^2 = \bar a$, and so on. So the roots are gone.
 :::
 
 :::write corner-walks proof | Which formula follows?
 Let $b$ and $c$ be two fixed points of the unit circle, and let $a$ be a third one that walks once around the circle, against the clock.
 
-(a) How many times does the orthocentre go around the point $b + c$?
+(a) When $a$ meets $b$ or $c$, there is no triangle for a moment. Fill these two gaps in the way of the orthocentre by its limits. How many times does it go around the point $b + c$?
 
 (b) Show that no function that is continuous on the whole circle and gives a square root of $a$ for each $a$ exists.
 +++ hint
 For (b) divide the function by $e^{it/2}$.
 +++
-(a) The orthocentre is $a + b + c$. It runs on the unit circle around $b + c$, once, together with $a$.
+(a) The orthocentre is $a + b + c$, and this has the limits $2b + c$ and $b + 2c$ at the two gaps. So the whole way is given by $a + b + c$. It runs on the unit circle around $b + c$, once, together with $a$.
 
 (b) Suppose that $s$ is such a function, $s(a)^2 = a$. For $0 \le t \le 2\pi$ put $q(t) = s(e^{it})e^{-it/2}$. This is continuous, and $q(t)^2 = 1$, so $q$ takes only the values $1$ and $-1$. A continuous function on an interval that takes only two values is constant. But $q(0) = s(1)$ and $q(2\pi) = s(1)e^{-i\pi} = -s(1)$. These are different, because $s(1) \ne 0$. This is a contradiction.
 :::

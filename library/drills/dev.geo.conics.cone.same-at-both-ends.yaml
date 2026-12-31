@@ -8,7 +8,7 @@ piles:
   - id: dev.geo.conics.cone.same-at-both-ends/from-foci
     marks: {purpose: use-the-definition, capability: apply, about: [geo.conics.focal], needs: [], world: an ellipse, load: 1}
     form: numbers
-    question: A point moves such that its distances from two points $6$ apart have the sum $10$. The curve is an ellipse.
+    question: Take the set of all points of the plane whose distances from two points $6$ apart have the sum $10$. It is an ellipse.
     rows:
     - How long is it?
     - How wide is it?
@@ -23,21 +23,21 @@ piles:
     marks: {purpose: read-on-the-cone, capability: apply, about: [geo.conics.dandelin-ellipse], needs: [], world: a paper cone, load: 2}
     form: numbers
     question: The cone has $\alpha = 45^\circ$, and a plane touches a ball with the radius $1$ and one with the radius $16$ on different sides, both in
-      the upper half. For a cone and its two balls $b^2$ is the product of the two radii.
+      the upper half. Each ball also touches the cone in a circle. For a cone and its two balls $b^2$ is the product of the two radii.
     rows:
     - the length of the cut
     - the width of the cut
     answer:
     - 15
     - 8
-    explanation: The centres have the heights $\sqrt2$ and $16\sqrt2$. So $2a = \frac{15\sqrt2}{\sqrt2} = 15$. And $b^2 = 1 \cdot 16$, so $2b = 8$.
+    explanation: The centres have the heights $\sqrt2$ and $16\sqrt2$. So $2a = \frac{15\sqrt2}{\sqrt2} = 15$. And $b^2 = 1 \cdot 16$, so $2b = 8$. As a check, the foci have the distance $2c$ with $(2c)^2 = (15\sqrt2)^2 - 17^2 = 161$, and $15^2 - 161 = 64 = 8^2$.
     lean:
       status: open
       scope: To be written.
   - id: dev.geo.conics.cone.same-at-both-ends/horizontal
     marks: {purpose: special-case, capability: recognise, about: [geo.conics.dandelin-ellipse], needs: [], world: a horizontal cut, load: 1}
     form: choice
-    question: The plane is perpendicular to the axis of the cone. Where do the two balls touch it?
+    question: The plane is perpendicular to the axis of the cone and does not contain the tip. Where do the two balls touch it?
     options:
     - both at the same point
     - at two different points
@@ -46,7 +46,7 @@ piles:
     notes:
     - ''
     - Look from the side. Where is the lowest point of the upper ball?
-    - Every ball in the cone can be made as large as one likes. Think of blowing it up.
+    - Start with a tiny ball near the tip and let it grow and rise, so that it always touches the cone all around. Does its top reach the plane?
     - How many common points have a ball and a plane that touches it?
     answer: 0
     explanation: Both touch it on the axis. The foci fall together, and the cut is a circle around this point.
@@ -66,10 +66,10 @@ piles:
     notes:
     - ''
     - Where does the sum $8$ lead?
-    - Go from the middle outwards. Does the sum grow?
+    - Go along the line through the foci. What happens to the sum once you have passed a focus?
     - Can the sum be less than the distance of the foci?
     answer: 0
-    explanation: Inside the sum is less than $8$. But it is never less than $5$, by the triangle inequality. So no point has the sum $4$.
+    explanation: Inside the sum is less than $8$, and $7$ occurs. With the foci at $(\pm2.5, 0)$ the point $(3.5, 0)$ has the distances $1$ and $6$, and it is inside, since the ellipse reaches to $(4, 0)$. But it is never less than $5$, by the triangle inequality. So no point has the sum $4$.
     lean:
       status: open
       scope: To be written.

@@ -8,7 +8,7 @@ piles:
   - id: dev.prob.chains.backwards.two-dogs/three-fleas
     marks: {purpose: find-the-balance, capability: apply, about: [lin.positive.detailed-balance], needs: [], world: three fleas, load: 1}
     form: numbers
-    question: Three fleas sit on two dogs. In each step one of the three is chosen by chance and jumps to the other dog. In balance, how likely is it that
+    question: Three fleas sit on two dogs. In each step one of the three is chosen, each with the same chance and independently of what happened before, and jumps to the other dog. In balance, how likely is it that
       the first dog has no flea? How likely is it that it has exactly one?
     rows:
     - no flea
@@ -17,7 +17,7 @@ piles:
     - 1/8
     - 3/8
     explanation: 'Between $0$ and $1$ flea the balance says $\pi_0 \cdot 1 = \pi_1 \cdot \frac13$, so $\pi_1 = 3\pi_0$. Between $1$ and $2$ it says $\pi_1
-      \cdot \frac23 = \pi_2 \cdot \frac23$. So the weights are $1 : 3 : 3 : 1$ with the sum $8$. The same comes out if each flea tosses a fair coin. A guess
+      \cdot \frac23 = \pi_2 \cdot \frac23$. So the weights are $1 : 3 : 3 : 1$ with the sum $8$. The same comes out if each flea tosses a fair coin of its own, independently of the others. A guess
       with four equal shares would forget that there are three ways to have one flea and only one way to have none.'
     lean:
       status: open
@@ -36,28 +36,30 @@ piles:
     - 1/2
     - 3/8
     explanation: 'The balance gives $\pi_1 = \frac14\pi_2$ and $\frac34\pi_2 = \pi_3$. So the weights are $\frac14 : 1 : \frac34$ with the sum $2$. This
-      walk goes from the outside to the middle and back, so half of the time is spent in the middle. In a row one never has to test anything: each border
-      between neighbours is crossed equally often in both directions.'
+      walk goes from the outside to the middle and back, so half of the time is spent in the middle. If the states lie in a row and each
+      step stays or leads to a neighbour, one never has to test anything: with the stationary distribution each border between neighbours is crossed with the
+      same chance in both directions.'
     lean:
       status: open
       scope: To be written.
   - id: dev.prob.chains.backwards.two-dogs/direction
     marks: {purpose: find-the-reason, capability: explain, about: [prob.chains.backwards], needs: [], world: a film of fleas, load: 2}
     form: choice
-    question: A film of many fleas on two dogs begins with all of them on one dog. One can see at once whether it runs forwards. What is the reason?
+    question: A hundred fleas on two dogs are filmed during a hundred jumps, and all of them begin on the first dog. So at both ends of the film the number of fleas
+      on the first dog is even. Nearly always one can see all the same whether the film runs forwards. What is the reason?
     options:
-    - Its beginning is very rare in balance, and the film goes on to what is frequent.
-    - The rule of the jumps is not the same in both directions.
+    - Its beginning is very rare in balance, and very probably the film does not end like this.
+    - Even if the film began with the balance, some jumps would be more frequent than the jumps back.
     - A chain has a direction by its definition, because the next step depends on the present one.
     - The numbers of fleas are even and odd in turn.
     notes:
     - ''
-    - 'It is in balance: with $\pi$, every jump is as frequent as the jump back.'
+    - With the balance every jump is exactly as frequent as the jump back.
     - In a chain that is in balance the previous step depends on the present one in just the same way.
-    - They are so in the reversed film, too.
+    - They are so in the reversed film, too, and here both ends are even.
     answer: 0
     explanation: If the start is drawn from the balance, no test can tell the two films apart. So the rule does not know a direction. The direction comes
-      in through the choice of a very special beginning. In the same way one sees a cup break and never a cup that puts itself together, although the laws
+      in through the choice of a very special beginning. All fleas are together at the end only if the last jump takes a flea that is alone on its dog, and this has a chance of at most $\frac1{100}$. In the same way one sees a cup break and never a cup that puts itself together, although the laws
       for its parts look the same backwards.
     lean:
       status: open
@@ -65,7 +67,8 @@ piles:
 - name: whirl
   title: Is there a whirl?
   show: 2
-  note: '*Multiply along a round trip, in both directions.* One round trip with different products is enough.'
+  note: '*Multiply along a round trip, in both directions.* If one can get everywhere and each step is possible in both
+    directions, one round trip with different products is enough.'
   items:
   - id: dev.prob.chains.backwards.two-dogs/triangle
     marks: {purpose: test-a-round, capability: apply, about: [prob.chains.round-trips], needs: [], world: three places, load: 1}
@@ -88,8 +91,9 @@ piles:
     question: In the table of a chain $p_{xy} = p_{yx}$ holds for all $x$ and $y$. Is the uniform distribution then always in balance with it?
     answer: true
     explanation: If all $\pi_x$ are equal, then $\pi_xp_{xy} = \pi_yp_{yx}$ says just $p_{xy} = p_{yx}$. So the chain looks the same backwards if it begins
-      with the uniform distribution. The converse needs care. The walk on three places with $\frac34$ and $\frac14$ also has the uniform distribution as
-      a stationary one, but its table is not symmetric, and it has a whirl.
+      with the uniform distribution. The converse holds, too, because balance with the uniform distribution makes the table symmetric. But it is not enough that
+      the uniform distribution is stationary. For the walk on three places with $\frac34$ and $\frac14$ it is, and yet the table is not symmetric, and there
+      is a whirl.
     lean:
       status: open
       scope: To be written.
@@ -98,7 +102,7 @@ piles:
     form: choice
     question: For a chain the distribution $\pi$ is stationary, and $\pi_xp_{xy} \ne \pi_yp_{yx}$ for some pair $x, y$. What follows?
     options:
-    - Something flows in a circle, and the film looks different backwards.
+    - Something flows in a circle, and the film that begins with $\pi$ looks different backwards.
     - $\pi$ will change in the next steps.
     - This cannot happen.
     - The chain cannot get from everywhere to everywhere.
@@ -108,9 +112,10 @@ piles:
     - The walker on three places who goes forward with the chance $\frac34$ is an example.
     - The walker on three places can.
     answer: 0
-    explanation: Stationary is one condition for each place, balance is one for each pair. If more goes from $x$ to $y$ than back, this surplus must leave
-      $y$ again towards other places, and at last come back to $x$. So there is a whirl. In a row of places there is no room for it, and there both conditions
-      say the same.
+    explanation: Stationary is one condition for each place, balance is one for each pair. Let more go from $x$ to $y$ than
+      back. Follow all such surpluses from $y$ on, and let $R$ be the set of the places that one reaches. No surplus leads out of $R$. If $x$ were not in $R$,
+      the surplus from $x$ would come into $R$, and there would be more and more in $R$. But $\pi$ does not change. So $x$ is in $R$, and there is a whirl. If
+      the places lie in a row and each step stays or leads to a neighbour, there is no room for it, and there both conditions say the same.
     lean:
       status: open
       scope: To be written.

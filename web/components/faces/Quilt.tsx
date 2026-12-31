@@ -18,7 +18,8 @@ const CLOTH = [
   ["#9cc6e8", "#141414", "#e9412a", "#e6f1f8"],
   ["#7a1f3d", "#9cc6e8", "#f2b41b", "#a94566"],
 ];
-const LARGE = new Set([0, 8, 15, 24, 33, 41, 52, 61, 70]);
+/** None near the end: too few small ones would follow to fill the rows beside it. */
+const LARGE = new Set([0, 8, 15, 24, 33, 41, 52, 61]);
 const HUGE = new Set([4, 38]);
 const side = (i: number) => (HUGE.has(i) ? 3 : LARGE.has(i) ? 2 : 1);
 

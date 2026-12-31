@@ -74,11 +74,11 @@ test("in the descent an entry lights what it rests on", async ({ page }) => {
 test("false sentences are struck out as one reads on, and at once for whoever wants no movement", async ({ page }) => {
   const struck = (n: number) => page.locator(".struck a").nth(n).evaluate((a) => Number(a.style.getPropertyValue("--struck")));
   await open(page, "struck");
-  expect(await struck(10)).toBe(0);
+  expect(await struck(9)).toBe(0);
   await page.locator(".struck a").nth(1).evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY));
   await expect.poll(() => struck(1)).toBe(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => struck(10)).toBe(1);
+  await expect.poll(() => struck(9)).toBe(1);
 });
 
 test("the page of a date has the face of that date, and one from before the first face has none", async ({ page }) => {
@@ -86,4 +86,25 @@ test("the page of a date has the face of that date, and one from before the firs
   await page.goto("/day/2026-12-26");
   await expect(page.locator(".stage")).toBeVisible();
   await expect(page.locator(".face")).toHaveCount(0);
+});
+
+test("on a phone the glass follows the finger, and its card fits the screen", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome" });
+  const page = await context.newPage();
+  const face = await open(page, "film");
+  const glass = (await face.locator(".film__glass").boundingBox())!;
+  const [x, y] = [glass.x + glass.width / 2, glass.y + glass.height / 2];
+  const scrolled = await page.evaluate(() => scrollY);
+  const touch = await context.newCDPSession(page);
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", at?: number) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: at === undefined ? [] : [{ x: x + at, y: y + at / 2 }] });
+  await send("touchStart", 0);
+  for (const at of [30, 60, 100]) await send("touchMove", at);
+  await send("touchEnd");
+  expect(Math.round((await face.locator(".film__glass").boundingBox())!.x - glass.x)).toBe(100);
+  expect(await page.evaluate(() => scrollY)).toBe(scrolled);
+  await page.touchscreen.tap(x + 100, y + 50);
+  const card = (await face.locator(".face__card").boundingBox())!;
+  expect(card.x).toBeGreaterThanOrEqual(0);
+  expect(card.x + card.width).toBeLessThanOrEqual(390);
+  await context.close();
 });

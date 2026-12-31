@@ -3,6 +3,8 @@
   --edge: max(1.4vw, 10px);
   --serif: "Newsreader Cut", "Newsreader Fallback", Georgia, serif;
   position: relative;
+  /* The glass of the film may stand half outside. */
+  overflow-x: clip;
   background: var(--ground, #fafcf7);
   color: var(--ink, #15241b);
 }
@@ -67,6 +69,7 @@
   z-index: 8;
   right: max(16px, 2vw);
   bottom: max(16px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
   width: min(400px, calc(100vw - 32px));
   padding: 18px 48px 10px 20px;
   background: #fff;

@@ -13,16 +13,15 @@ export const CLAIMS = [
   "comb.walks.false-count",
   "logic.models.false-finite",
   "top.morse.false-collapsible",
-  "set.numbers.false-all-equal",
 ];
 
-/** Each claim in its own words, with what refutes it in one sentence. One without a witness is left out. */
+/** Each claim in its own words, with what refutes it in one sentence. One without a witness is left out, and so is one that says more than the claim. */
 export function struck() {
   const out: FalseClaim[] = [];
   for (const id of CLAIMS) {
     const claim = loadAtom(id);
     const why = incoming(id).witnesses.map((w) => loadAtom(w)?.gist).find(Boolean);
-    if (claim?.kind === "refuted-claim" && why) out.push({ id, html: inline(claim.body).replace(/<\/?a\b[^>]*>/g, ""), why: plainText(why) });
+    if (claim?.kind === "refuted-claim" && why && !/\n\s*\n/.test(claim.body.trim())) out.push({ id, html: inline(claim.body).replace(/<\/?a\b[^>]*>/g, ""), why: plainText(why) });
   }
   return { struck: out };
 }

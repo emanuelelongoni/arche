@@ -84,7 +84,7 @@ A turn multiplies $T$ and $T'$ by the same number, so $T' = i\kappa T$ stays tru
 Nothing had to be calculated. The road is the same piece again and again, and always the same motion carries it on.
 
 :::figure drivers
-One period of each road is drawn thick. The motion $M$ carries it to the next piece: a shift for the first driver, a turn by a third of a full turn for the second one, and a shift again for the third one.
+The thick piece of each road is driven during one period of the record. The motion $M$ carries it to the next piece: a shift for the first driver, a turn by a third of a full turn for the second one, and a shift again for the third one.
 :::
 
 ## Turn or shift
@@ -107,7 +107,7 @@ Here $\theta(s) = s + \sin s$. Show that the shift is not $0$. (Use $\cos(s + \s
 The function $\cos s\cos(\sin s)$ is the derivative of $\sin(\sin s)$, so its integral over a period is $0$. And $\sin s\sin(\sin s)$ is never negative, because $\sin x$ has the same sign as $x$ for $|x| \le 1$. It is $0$ only at the multiples of $\pi$. So the first coordinate of the shift is negative. (A numerical calculation gives about $-2.76$.)
 :::
 
-So the third driver runs away, and backwards. In the drawing one sees a loop in each period.
+So the third driver runs away, and backwards. In the drawing one sees a loop across each place where one piece ends and the next begins.
 
 :::atom geo.roads.periodic | What a repeating record gives
 Let the record have the period $L$ and let $\alpha = \int_0^L\kappa$.

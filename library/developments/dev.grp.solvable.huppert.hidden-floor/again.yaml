@@ -4,12 +4,11 @@
     p$, which is impossible.
 - part: What a smallest counterexample looks like
   ask: What is a hidden floor?
-  say: A minimal normal subgroup that lies in every maximal subgroup. Then no index tells its size.
+  say: A minimal normal subgroup that lies in every maximal subgroup. Then no maximal subgroup misses it, and groups with the same indices can have hidden floors of different sizes.
 - part: A map that moves only within the cosets
-  ask: When is an automorphism that does nothing on each layer of a chain the identity?
+  ask: When is an automorphism of a finite group that does nothing on each layer of a chain of subgroups surely the identity?
   say: If its order has no common factor with the order of the group. From $a(x) = xz$ and $a(z) = z$ one gets $a^m(x) = xz^m$,
     so $z^m = e$ and $z = e$.
 - part: A direction that all maps keep
-  ask: How does one find a common direction of commuting maps with $\alpha^{p-1} = 1$?
-  say: Apply $\alpha - 1, \alpha - 2, \dots$ to a vector and take the last result that is not $0$. The directions with the
-    same number form a space that the other maps keep. Go on there.
+  ask: How does one find a common direction of finitely many commuting linear maps with $\alpha^{p-1} = 1$ over the field with $p$ elements?
+  say: Begin with a vector $v \ne 0$ and apply $\alpha - 1, \alpha - 2, \dots$ until $0$ comes for the first time, at $\alpha - c$. The vector just before, perhaps $v$ itself, is an eigenvector. All $w$ with $\alpha w = cw$, with $0$, form a space that the other maps keep. Go on there.

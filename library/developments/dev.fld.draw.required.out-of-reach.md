@@ -52,7 +52,7 @@ A drawing may have any finite number of strokes. So there are infinitely many dr
 
 The tool gives [the degree][^shown] of each number that is reached.
 
-[^shown]: After $n$ rounds the first number is $2^{a/4^n}$ with $a=\frac{4^n-1}3$. As $a$ is odd, there are integers $x,y$ with $ax+4^ny=1$. So this number and $2^{1/4^n}$ generate the same field, and its degree is $4^n$, since $X^{4^n}-2$ is irreducible by Eisenstein. The second number is the cosine of the part $\frac{4^n-1}{18\cdot4^n}$ of a full turn. Let $\frac km$ be this fraction in lowest terms. For $m\le2$ the degree is $1$. For $m>2$ a number $\zeta$ of order $m$ [has the degree $\varphi(m)$](/atom/fld.galois.cyclotomic). It is not real and is a root of $X^2-2\cos\left(\frac km360°\right)X+1$, so the cosine has half this degree.
+[^shown]: After $n$ rounds the first number is $2^{a/4^n}$ with $a=\frac{4^n-1}3$. For $n=0$ it is $1$, of degree $1$. For $n\ge1$ the number $a=1+4+\dots+4^{n-1}$ is odd, so there are integers $x,y$ with $ax+4^ny=1$. So this number and $2^{1/4^n}$ generate the same field, and its degree is $4^n$, since $X^{4^n}-2$ is irreducible by Eisenstein. The second number is the cosine of the part $\frac{4^n-1}{18\cdot4^n}$ of a full turn. Let $\frac km$ be this fraction in lowest terms. For $m\le2$ the degree is $1$. For $m>2$ let $c=\cos\left(\frac km360°\right)$ and $\zeta=c+i\sin\left(\frac km360°\right)$. This $\zeta$ has order $m$, so it [has the degree $\varphi(m)$](/atom/fld.galois.cyclotomic). As $2c=\zeta+\zeta^{-1}$, the real field $\mathbb{Q}(c)$ lies in $\mathbb{Q}(\zeta)$. And $\zeta$ is not real and is a root of $X^2-2cX+1$, so it has degree $2$ over $\mathbb{Q}(c)$. So $c$ has the degree $\frac{\varphi(m)}2$.
 
 ## Every number that can be drawn has a degree
 
@@ -102,10 +102,10 @@ $$u^3-3u-1=0 .$$
 :::pause
 Finish the proof.
 +++
-A rational root of $X^3-3X-1$ would be [a whole number that divides $1$][^rational], so $1$ or $-1$. The values there are $-3$ and $1$. So there is no rational root, and the polynomial of degree $3$ is irreducible. So $u$ has degree $3$, and $u$ cannot be drawn. If $\cos20°$ could be drawn, then $u=2\cos20°$ could be drawn too.
+A rational root of $X^3-3X-1$ would be [an integer that divides $1$][^rational], so $1$ or $-1$. The values there are $-3$ and $1$. So there is no rational root, and the polynomial of degree $3$ is irreducible. So $u$ has degree $3$, and $u$ cannot be drawn. If $\cos20°$ could be drawn, then $u=2\cos20°$ could be drawn too.
 :::
 
-[^rational]: Let $\frac ab$ be a root in lowest terms of a polynomial of degree $3$ with whole coefficients and the leading coefficient $1$. Then $a^3$ is a multiple of $b$, so $b=\pm1$, and the whole number $a$ divides the constant coefficient.
+[^rational]: Let $\frac ab$ be a root in lowest terms of a polynomial of degree $3$ with integer coefficients and the leading coefficient $1$, and let $b>0$. Multiply the equation by $b^3$. Then $a^3$ is a multiple of $b$, so $b=1$, and the integer $a$ divides the constant coefficient.
 
 :::atom geo.constructions.false-trisect | Three equal parts of every angle
 "With ruler and compass one can divide an angle of $60°$ into three equal parts." This is false, since $\cos20°$ has degree $3$ over the rational numbers.
@@ -172,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To show that something is impossible, find a property that no allowed move can destroy. Here it is this: the degree of the field of all coordinates is a power of $2$. Each new mark leaves the degree as it is or doubles it.
 - That one procedure never ends proves nothing. $\frac13$ is the limit of a procedure, too.
 - "Impossible" is about the exact number. As near as one likes is always possible.
-- We have found a condition that is *necessary*. It is not enough: there are numbers of degree $4$ that cannot be drawn. But this needs another argument.
+- We have found a condition that is *necessary*. It is not enough: there are numbers of degree $4$ that cannot be drawn. One is the root of $X^4-2X-2$ between $1$ and $2$. This polynomial is irreducible by Eisenstein with the prime $2$, but the root [lies in no tower of our kind](/atom/fld.draw.block).
 :::
 
 ## Problems
@@ -210,5 +210,5 @@ For (b), look for integers $x,y$, which may be negative, such that $\frac\alpha3
 
 (b) We have $\frac\alpha3=\frac{120°}7$. Try $\frac{120°}7=x\cdot120°+y\cdot\frac{360°}7$. Divided by $\frac{120°}7$ this says $1=7x+3y$, for example $x=1$ and $y=-2$. So $\frac\alpha3=120°-2\alpha$. The angle of $120°$ can be drawn, and $2\alpha$ can be taken away from it.
 
-(c) $60°$ is an example of the first kind. For the second kind take an angle $\beta$ between $0°$ and $180°$ for which $u=2\cos\beta$ satisfies no rational equation other than $0=0$. There is one, because only countably many numbers satisfy such an equation. So $\beta$ cannot be drawn. The third part has $v=2\cos\frac\beta3$ with $v^3-3v=u$. Suppose that $\beta$ is given on paper, that is, besides $(0,0)$ and $(1,0)$ the point $\left(\frac u2,\sqrt{1-\frac{u^2}4}\right)$ is marked. These coordinates lie in a real field of degree $1$ or $2$ over $\mathbb{Q}(u)$, and each new mark costs at most one more square root. So if $\frac\beta3$ could be drawn from it, $v$ would have a power of $2$ as its degree over $\mathbb{Q}(u)$, by the same proof as in the text. But $X^3-3X-u$ is irreducible over $\mathbb{Q}(u)$. For the calculations with $u$ are the same as with a letter, since $u$ satisfies no equation. A root would be a fraction $\frac{P(u)}{Q(u)}$ in lowest terms. From $P^3-3PQ^2=uQ^3$ one sees that $Q$ divides $P^3$, so $Q$ is constant, and we may take $Q=1$. So a polynomial $P$ would satisfy $P^3-3P=u$. But the left side is constant or has a degree that is a multiple of $3$, and the right side has degree $1$. So $\beta$ can neither be drawn nor divided.
+(c) $60°$ is an example of the first kind. For the second kind take an angle $\beta$ between $0°$ and $180°$ for which $u=2\cos\beta$ satisfies no rational equation other than $0=0$. One such angle has $\cos\beta=\frac1{2\pi}$, so $u=\frac1\pi$. For if $\frac1\pi$ satisfied a rational equation, so would $\pi$, and by Lindemann's theorem it does not. So $\beta$ cannot be drawn. The third part has $v=2\cos\frac\beta3$ with $v^3-3v=u$. Suppose that $\beta$ is given on paper, that is, besides $(0,0)$ and $(1,0)$ the point $\left(\frac u2,\sqrt{1-\frac{u^2}4}\right)$ is marked. These coordinates lie in a real field of degree $1$ or $2$ over $\mathbb{Q}(u)$, and each new mark costs at most one more square root. So if $\frac\beta3$ could be drawn from it, $v$ would have a power of $2$ as its degree over $\mathbb{Q}(u)$, by the same proof as in the text. But $X^3-3X-u$ is irreducible over $\mathbb{Q}(u)$. For the calculations with $u$ are the same as with a letter, since $u$ satisfies no equation. A root would be a fraction $\frac{P(u)}{Q(u)}$ in lowest terms. From $P^3-3PQ^2=uQ^3$ one sees that $Q$ divides $P^3$, so $Q$ is constant, and we may take $Q=1$. So a polynomial $P$ would satisfy $P^3-3P=u$. But the left side is constant or has a degree that is a multiple of $3$, and the right side has degree $1$. So $\beta$ can neither be drawn nor divided.
 :::

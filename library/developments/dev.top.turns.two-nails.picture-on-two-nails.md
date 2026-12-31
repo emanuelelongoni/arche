@@ -183,9 +183,9 @@ For two nails the answer has the form $x \, y \, x^{-1} y^{-1}$. What could $x$ 
 +++
 (a) Let $x = a \, b \, a^{-1} b^{-1}$ and take $x \, c \, x^{-1} c^{-1}$. If the nail of $a$ or of $b$ is taken out, $x$ can be pulled to a point, and $c \, c^{-1}$ is left. If the nail of $c$ is taken out, $c$ can be pulled to a point, and $x \, x^{-1}$ is left.
 
-(b) Choose the loops for all $n + 1$ nails together, each inside a disc that contains none of the other nails. Let $y$ be the product for $n$ nails, made of the first $n$ loops, and let $d$ be the last loop. Take $y \, d \, y^{-1} d^{-1}$. If one of the first $n$ nails is taken out, its loop can be pulled to a point inside its disc, where the new nail is not either. So $y$ disappears as before. If the new one is taken out, $d$ disappears.
+(b) Choose the loops for all $n + 1$ nails together, all at one common point. Each runs once around its own nail, inside a disc that contains none of the other nails. Let $y$ be the product for $n$ nails, made of the first $n$ loops, and let $d$ be the last loop. Take $y \, d \, y^{-1} d^{-1}$. If one of the first $n$ nails is taken out, its loop can be pulled to a point inside its disc, where the new nail is not either. So $y$ disappears as before. If the new one is taken out, $d$ disappears.
 
-(c) For two nails there are $4$ letters. If there are $L$ letters for $n$ nails, there are $2L + 2$ for $n + 1$. So the numbers are $4, 10, 22, 46, \dots$, that is $3 \cdot 2^{n - 1} - 2$. (With more care one can do it with fewer letters: divide the nails into two halves and take the products of both halves for $x$ and $y$.)
+(c) For two nails there are $4$ letters. If there are $L$ letters for $n$ nails, there are $2L + 2$ for $n + 1$. So the numbers are $4, 10, 22, 46, \dots$, that is $3 \cdot 2^{n - 1} - 2$. (From four nails on one can do it with fewer letters: divide the nails into two groups, as nearly equal as possible, and take the products of both groups for $x$ and $y$. For four nails this gives $2 (4 + 4) = 16$ letters in place of $22$.)
 
 That the picture really hangs as long as all nails are there, needs a witness again. This is not shown here.
 :::

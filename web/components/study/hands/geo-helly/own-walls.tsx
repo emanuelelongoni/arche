@@ -14,7 +14,7 @@ const GIVEN: { name: string; p: P[] }[] = [
 ];
 const v = view(92, [0.9, 0.5]);
 
-/** Weights with few decimals and the exact sum 1, and a number greater than 1 that Σ tᵢ|x − sᵢ|² reaches everywhere with these weights. */
+/** For three discs on the grid of the figure that have no common point: weights with few decimals and the exact sum 1, and a number greater than 1 that Σ tᵢ|x − sᵢ|² reaches everywhere with these weights. */
 export function proof(s: readonly P[], t: readonly number[]) {
   for (let n = 2; ; n++) {
     const w = t.map((x) => Math.round(x * 10 ** n) / 10 ** n);
@@ -32,7 +32,7 @@ export default function OwnWalls() {
   const [p, set] = useState(GIVEN[0].p);
   const { c: z, r, by, t } = smallest(p);
   const apart = r > 1 + 1e-9;
-  const { w, n, bound, digits } = proof(by.map((i) => p[i]), t);
+  const sure = apart ? proof(by.map((i) => p[i]), t) : null;
   return (
     <>
       <p>Pull the centres of the three discs. Each has the radius 1.</p>
@@ -49,7 +49,7 @@ export default function OwnWalls() {
           {apart && by.map((i) => <path key={i} className="rim rim--warm" d={v.line([2 * (z[0] - p[i][0]), 2 * (z[1] - p[i][1])], 1 - p[i][0] ** 2 - p[i][1] ** 2 + z[0] ** 2 + z[1] ** 2)} />)}
         </Field>
         <div className="duo__say" aria-live="polite" style={{ "--say": "15em" } as CSSProperties}>
-          {apart ? (
+          {sure ? (
             <>
               <p className="big">No common point.</p>
               <p>
@@ -57,12 +57,12 @@ export default function OwnWalls() {
                 {by.map((i, k) => (
                   <span key={i}>
                     {k > 0 && " + "}
-                    {dec(w[k], n)} |<i>x</i> − <i>{LETTERS[i]}</i>|²
+                    {dec(sure.w[k], sure.n)} |<i>x</i> − <i>{LETTERS[i]}</i>|²
                   </span>
                 ))}{" "}
-                is at least {dec(bound, digits)}. The weights have the sum 1, so in a common point it would be at most 1.
+                is at least {dec(sure.bound, sure.digits)}. The weights have the sum 1, so in a common point it would be at most 1.
               </p>
-              <p>{by.length < 3 ? "Two of the discs are enough for this. Each amber wall has one of them behind it." : "Each amber wall has one disc behind it, and no place is behind all three."}</p>
+              <p>{by.length < 3 ? "Two of the discs are enough for this. Each amber wall has its own disc behind it." : "Each amber wall has its own disc behind it, and no place is behind all three."}</p>
             </>
           ) : (
             <>

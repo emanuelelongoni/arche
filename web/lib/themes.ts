@@ -19,7 +19,8 @@ export interface Shelf {
 /** Reference as it opens: the subjects of the plan with their themes. app/way/reference.js draws the same in the browser. */
 export function shelves(): Shelf[] {
   const all = subjects().filter((s) => s.key !== "techniques");
-  return plan().trees.flatMap((tree) => {
+  const techniques = subjects().flatMap((s) => (s.key === "techniques" ? [{ id: s.key, title: s.title, keys: [s.key], themes: ["What one can try, in any subject"], families: s.families }] : []));
+  const shown = plan().trees.flatMap((tree) => {
     const own = all.filter((s) => courseFor.get(s.key) === tree.id);
     const families = inOrder(own.flatMap((s) => s.families));
     if (!families.length) return [];
@@ -27,4 +28,5 @@ export function shelves(): Shelf[] {
     const themes = (fields as [string, string, string[]][]).flatMap(([t, h, names]) => (t === tree.id && names.some((n) => has.has(n)) ? [h] : []));
     return [{ id: tree.id, title: tree.title, keys: own.map((s) => s.key), themes: families.some((f) => !place.has(f.name)) ? [...themes, "Further themes"] : themes, families }];
   });
+  return [...shown, ...techniques];
 }

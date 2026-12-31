@@ -47,7 +47,7 @@ We have not shown yet that $X^6+108$ is irreducible over $\mathbb{Q}$. What do $
 $X^3-2$ has no rational root, so it is irreducible, and $c$ has degree $3$ over $\mathbb{Q}$. The number $s$ has degree $2$. [Both degrees divide][^divide] the degree of $\mathbb{Q}(a)$, and so $6$ divides it. But $a$ is a root of a polynomial of degree $6$. So $[\mathbb{Q}(a):\mathbb{Q}]=6$, and $X^6+108$ is the minimal polynomial of $a$.
 :::
 
-[^divide]: If $K\subseteq M\subseteq L$, products of two bases are a basis, so $[L:K]=[L:M]\,[M:K]$. [What does a small field see in a larger one?](/read/dev.fld.extensions.finite-domain.room-to-divide)
+[^divide]: If $K\subseteq M\subseteq L$ and $[L:K]$ is finite, both steps are finite, and the products of their basis elements form a basis of $L$ over $K$. So $[L:K]=[L:M]\,[M:K]$. [What does a small field see in a larger one?](/read/dev.fld.extensions.finite-domain.room-to-divide)
 
 Now compare the two sides. A root of $X^6+108$ breaks $X^3-2$ into *three* factors, of degrees $1,1,1$. A root of $X^3-2$ breaks $X^6+108$ into *three* factors, of degrees $2,2,2$.
 
@@ -129,7 +129,7 @@ Exchange the roles. Over $\mathbb{Q}(i)$ the polynomial has as many factors as $
 
 [A question about degree ten][^exchange] has become a question about degree two.
 
-[^exchange]: *The habit.* If you are to factor a polynomial $f$ over $\mathbb{Q}(b)$ that is irreducible over $\mathbb{Q}$, take the minimal polynomial $g$ of $b$ over $\mathbb{Q}$ and look first how $g$ breaks over $\mathbb{Q}(a)$, where $a$ is a root of $f$. The number of pieces is the same. Often one of the two questions is easy.
+[^exchange]: *The habit.* Let $b$ be algebraic over $\mathbb{Q}$, and let $f$ be irreducible over $\mathbb{Q}$. If you are to factor $f$ over $\mathbb{Q}(b)$, look first how the minimal polynomial of $b$ over $\mathbb{Q}$ breaks over $\mathbb{Q}(a)$, where $a$ is a root of $f$. The number of pieces is the same. Often one of the two questions is easy.
 
 It works in the other direction too. Let $z$ be a root of $X^4+1$, so $z^4=-1$. The field $\mathbb{Q}(z)$ contains $z^2$, whose square is $-1$. It contains $z+z^{-1}$ with the square $z^2+2+z^{-2}=2$, since $z^{-2}=-z^2$. And it contains $z-z^{-1}$ with the square $-2$. So $X^2+1$, $X^2-2$ and $X^2+2$ all fall into two pieces over $\mathbb{Q}(z)$. Now $X^4+1$ is irreducible over $\mathbb{Q}$, [as one sees after a shift][^shift]. Therefore it must fall into two pieces of degree $2$ over each of the three small fields. Knowing this, one finds them soon:
 

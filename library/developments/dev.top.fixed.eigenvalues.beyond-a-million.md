@@ -98,7 +98,7 @@ Let $F : \mathbb R^n \to \mathbb R^n$ have the fixed point $p$ and be differenti
 
 If all of them have an absolute value less than $s$, where $0 < s < 1$, there are $\delta > 0$ and $C \ge 1$ with $|F^k(x) - p| \le C\,s^k|x - p|$ for $|x - p| < \delta$ and all $k$. So $p$ is asymptotically stable.
 
-If one of them has an absolute value greater than $1$, then $p$ is not stable. There is a distance that some orbits reach however near to $p$ they start.
+If one of them has an absolute value greater than $1$, then $p$ is not stable. There is an $r > 0$ such that arbitrarily near to $p$ there are points $x$ with $|F^k(x) - p| \ge r$ for some $k$.
 
 If all of them have an absolute value greater than $1$, then $p$ is repelling.
 :::

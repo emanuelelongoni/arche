@@ -36,9 +36,9 @@ export default function Edge() {
             That is {dec(mean / x, 3)} in the old measure. The dashed curve is e<sup>−<i>s</i></sup>, the same for every edge.
           </p>
           <p>
-            The area is {dec(all, 3)}, and under the dashed curve it is 1. So the formula for the area beyond <i>x</i> is too large by {dec(100 * (1 / all - 1), 1)} per cent.
+            The area is {dec(all, 3)}, and under the dashed curve it is 1. So the formula for the area beyond <i>x</i> is too large by {dec(100 * (1 / all - 1), 2)} per cent.
           </p>
-          <p>{x < 3 ? "Move the edge outwards." : "How far out must the edge be for an error below two per cent?"}</p>
+          <p>{x < 3 ? "Move the edge outwards." : "Which is the first tenth of a unit at which the error is below two per cent?"}</p>
         </Said>
       </div>
     </>

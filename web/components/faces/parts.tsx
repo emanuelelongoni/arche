@@ -15,7 +15,7 @@ export function data<T>(file: string): Promise<T> {
   }
   return got as Promise<T>;
 }
-/** What a face shows, or null until it is there. Without it the name of the catalogue still leads there. */
+/** What a face shows, or null until it is there. Without it the links under the face still lead to the catalogue. */
 export function useData<T>(file: string): T | null {
   const [got, set] = useState<T | null>(null);
   useEffect(() => {

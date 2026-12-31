@@ -84,10 +84,12 @@ test("prints, the proof, the questions and the stripes are whole", () => {
 });
 test("nothing comes from a subject that is withdrawn", () => {
   const ids = (x: unknown): string[] =>
-    typeof x === "string" ? (/^(?:dev\.)?[a-z]+(?:\.[a-z0-9-]+)+$/.test(x) ? [x] : []) : x && typeof x === "object" ? Object.values(x).flatMap(ids) : [];
+    typeof x === "string" ? [...x.matchAll(/\/atom\/([a-z0-9.-]+)/g)].map((m) => m[1]).concat(/^(?:dev\.)?[a-z]+(?:\.[a-z0-9-]+)+$/.test(x) ? [x] : []) : x && typeof x === "object" ? Object.values(x).flatMap(ids) : [];
   for (const id of Object.keys(MAKERS) as (keyof typeof MAKERS)[]) {
     const all = ids(MAKERS[id]());
-    assert.ok(id === "stripes" || all.length > 0, id);
+    // A family is named after its subject: grp-sylow.
+    if (id === "stripes") all.push(...made<{ stripes: { families: { name: string }[] }[] }>(id).stripes.flatMap((s) => s.families.map((f) => f.name.replace("-", "."))));
+    assert.ok(all.length > 0, id);
     assert.deepEqual(all.filter((a) => !listed(a.replace(/^dev\./, "").split(".")[0])), [], id);
   }
 });

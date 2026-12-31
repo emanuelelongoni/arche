@@ -17,7 +17,7 @@ export const FACES: Record<FaceId, Face> = {
 };
 
 /** The first day that has a face. At a release it is set to the day of the release, as long as no reader has seen one. */
-export const FIRST_FACE = "2027-01-01";
+export const FIRST_FACE = "2026-12-31";
 /** One for each day, in advance. A day that is over is never changed; new faces go to the end. */
 export const FACE_PLAN: FaceId[] = ["film", "descent", "quilt", "formulas", "struck"];
 

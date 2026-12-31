@@ -172,6 +172,7 @@ Somebody gives you $\beta_1 = 14$ and the equation with $a = -10$, $c = -50$, $d
 The products $p = \alpha_1\alpha_2$ and $q = \alpha_3\alpha_4$ have the sum $14$ and the product $d = 24$. So they are the roots of $z^2 - 14z + 24$, that is, $2$ and $12$. Say $p = 2$ and $q = 12$. Let $s = \alpha_1 + \alpha_2$ and $t = \alpha_3 + \alpha_4$. Then $s + t = 10$, and $c = -(pt + qs)$ gives $2t + 12s = 50$. So $s = 3$ and $t = 7$. The numbers with the sum $3$ and the product $2$ are $1$ and $2$, and those with the sum $7$ and the product $12$ are $3$ and $4$.
 
 This works whenever $p \ne q$. If $p = q$, the equation $pt + qs = -c$ says nothing new, since it is $p$ times $s + t = -a$. Then use $s + t = -a$ and $st = b - \beta_1$. So $s$ and $t$ are the roots of $z^2 + az + b - \beta_1$, and it does not matter which of them belongs to $p$. For the roots $1, 6, 2, 3$ and $\beta_1 = 12$ this happens.
+:::
 
 So one equation of degree four is replaced by one of degree three and some of degree two. This is what a formula with *few* values does: it leads to an equation of *low* degree.
 

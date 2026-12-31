@@ -45,7 +45,7 @@ What did we use for $P(2)$? We wrote $a^2+b^2+c^2$ with the help of the three su
 
 $$s_1=t_1+t_2+t_3,\qquad s_2=t_1t_2+t_1t_3+t_2t_3,\qquad s_3=t_1t_2t_3 .$$
 
-These are the *elementary symmetric polynomials*. In general $s_k$ is the sum of all products of $k$ different letters. If one puts the roots of $x^n+a_1x^{n-1}+\dots+a_n$ in the places of the letters, one gets $s_k=(-1)^ka_k$. So *these* values are known, from the equation alone.
+These are the *elementary symmetric polynomials*. In general $s_k$ is the sum of all products of $k$ different letters. Let $x^n+a_1x^{n-1}+\dots+a_n=(x-\alpha_1)\cdots(x-\alpha_n)$. If one puts $\alpha_1,\dots,\alpha_n$ in the places of the letters and compares the coefficients, one gets $s_k=(-1)^ka_k$. So *these* values are known, from the equation alone.
 
 A polynomial in the letters is called *symmetric* if it does not change when the letters are exchanged, in whatever way. For example $t_1^3+t_2^3+t_3^3$ is symmetric.
 

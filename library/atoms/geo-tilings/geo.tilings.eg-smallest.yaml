@@ -26,7 +26,10 @@ requires:
 relations:
 - relation: illuminates
   target: top.surfaces.symmetries
-  reason: The number forty-two is behind the bound for the symmetries of a surface.
+  reason: The smallest hyperbolic triangle whose angles divide a straight angle has the area π/42. A surface of genus g ≥
+    2 has the hyperbolic area 4π(g − 1), as much as 168(g − 1) such triangles. Half of this number is the bound on
+    the symmetries. Half, because symmetries that reflect are not counted, and so each symmetry needs a triangle and
+    its mirror image.
 lean:
   path: lean/Arche/Lessons/GeoPlane/Smallest.lean
   declaration: Arche.Lessons.GeoPlane.Smallest.smallest

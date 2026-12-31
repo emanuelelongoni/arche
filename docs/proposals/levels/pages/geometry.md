@@ -859,6 +859,7 @@ Almost everything. The record of the steering wheel gives back the whole road, u
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
 4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
    - *Needs, traced:* [Which few permutations give all of them?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
+   - *For the writer:* Show the triangle of geo.tilings.eg-smallest before the bound of top.surfaces.symmetries. Its area is $\frac\pi{42}$, and a surface of genus $g\ge2$ has the hyperbolic area $4\pi(g-1)$. So the bound $84(g-1)$ is half the number of such triangles that have this area together. Half, because symmetries that reflect are not counted.
 
 ## Convexity
 

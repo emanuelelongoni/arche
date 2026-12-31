@@ -1918,6 +1918,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
    - *Needs, traced:* [What does a closed interval give?](#continuity) · [How is a product of sums bounded?](#inequalities-ana) · [Why are area and slope inverse to each other?](#riemann-integral)
 2. **What can be done with noise?** *(tangent)* 2 atoms.
    - *Needs, traced:* [What does the slope promise?](#optimise)
+   - *For the writer:* End with the game in ana.optimisation.weights. If one player learns from experts and the other always gives a best answer, the minimax theorem geo.convex.minimax follows, with a way to compute the value.
 
 <a id="orthogonal-polys"></a>
 

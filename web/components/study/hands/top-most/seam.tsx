@@ -29,13 +29,16 @@ export default function Seam() {
           <path className="rl-a" d={graph((x) => (c === 0 ? 0 : x ** (k - j)), X, Y, 0, 1, 80)} />
           {j === k && <circle className="rl-open" cx={230} cy={60} r={6} />}
           {j >= k && <circle className="rl-open" cx={230} cy={250} r={6} />}
-          {j === k ? (
+          <text x={X(1)} y={272} textAnchor="middle">
+            x = 1
+          </text>
+          {j <= k ? (
             <text x={440} y={48} className="rl-right">
               {c}
             </text>
           ) : null}
         </svg>
-        <Said tall="10em">
+        <Said tall="13em">
           <p className="big">{fits ? "Here both sides fit together." : j === k ? `Here is a jump, from 0 to ${c}.` : "Both sides are 0, but at the seam there is nothing."}</p>
           <p>
             {fits
@@ -44,6 +47,7 @@ export default function Seam() {
                 ? `The ${nth(k)} derivative is the first whose limits from the two sides differ. At the seam itself it does not exist, nor does any later one. A function whose derivatives are all continuous cannot have this seam.`
                 : `At the seam the ${nth(k)} derivative does not exist, and so none of the later ones does either.`}
           </p>
+          <p>The vertical scale changes with the order. At <i>x</i> = 1 the value is {c}.</p>
         </Said>
       </div>
     </>

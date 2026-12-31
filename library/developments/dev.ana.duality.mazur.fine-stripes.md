@@ -43,9 +43,9 @@ In every pair of a black and a white stripe exactly half is white. Only at the t
 
 For every other [square integrable][^l2] weight $g$ the report also tends to that for grey, but [perhaps more slowly][^all]. *Every single instrument reports values that tend to the grey value.* But for every day there is an instrument that is fine enough to tell the wall from a grey one: take $g = f_n - \frac12$.
 
-[^all]: Every stripe of an early day carries equally much black and white on each later day. So two walls differ on one half of the wall, and the functions $f_n - \frac12$, multiplied by $2$, have the length $1$ and are perpendicular to each other. For such functions $h_n$ [Bessel's inequality](/atom/ana.hilbert.orthonormal) says that $\sum\bigl(\int gh_n\bigr)^2 \le \|g\|^2$. So $\int gh_n \to 0$. There is no speed that is right for all $g$.
+[^all]: Every stripe of an early day carries equally much black and white on each later day. So two walls differ on one half of the wall, and the functions $f_n - \frac12$, multiplied by $2$, have the length $1$ and are perpendicular to each other. For such functions $h_n$ [Bessel's inequality](/atom/ana.hilbert.orthonormal) says that $\sum\bigl(\int gh_n\bigr)^2 \le \|g\|^2$. So $\int gh_n \to 0$. But no speed is right for all $g$. Let numbers $a_n > 0$ tend to $0$, as slowly as you like. Choose days $n_1 < n_2 < \dots$ with $a_{n_j} < 4^{-j}$, and take the one weight $g = 1 + \sum_j2^{-j}h_{n_j}$, which lies between $0$ and $2$. On the day $n_j$ its report differs from that for grey by $\frac12\int gh_{n_j} = 2^{-j - 1}$, and this is more than $2^{j - 1}a_{n_j}$.
 
-[^l2]: From here on, lengths are $\|f\| = \bigl(\int_0^1f^2\bigr)^{1/2}$, and the space is $L^2$ of the interval, [a space without gaps](/read/dev.lin.spectral.infinite.one-entry-for-each-number). Its bounded measurements are exactly the integrals against functions $g$ of the same space.
+[^l2]: From here on all functions, weights and numbers are real. Lengths are $\|f\| = \bigl(\int_0^1f^2\bigr)^{1/2}$, and the space is the real $L^2$ of the interval, [a space without gaps](/read/dev.lin.spectral.infinite.one-entry-for-each-number). Its bounded measurements are exactly the integrals against functions $g$ of the same space.
 
 :::recall guess
 This was your guess. The two halves of the answer have names.
@@ -81,7 +81,7 @@ And could the lengths of the $x_n$ grow without bound, while every measurement c
 Let $X$ be a real normed space and $f(x_n) \to f(x)$ for all $f \in X^*$. There is no other $x'$ with this property, the numbers $\|x_n\|$ are bounded, and $\|x\| \le \liminf\|x_n\|$.
 :::
 
-Here [$\liminf$][^liminf] is the smallest limit of a subsequence. This inequality is worth more than it seems. Suppose that one looks for a shortest vector in some set, and that better and better candidates converge weakly. Then the limit is at most as long as they promise. *If it belongs to the set*, it is a shortest vector. (It need not belong to it: the vectors $\bigl(1 + \frac1n\bigr)e_n$ of $\ell^2$ converge weakly to $0$.) [We shall use it.](/read/dev.ana.duality.reflexive.never-quite-one)
+Here [$\liminf$][^liminf] is the smallest limit of a subsequence. This inequality is worth more than it seems. Suppose that one looks for a shortest vector in some set, that the lengths of the candidates $x_n$ tend to the infimum of the lengths in this set, and that the $x_n$ converge weakly. Then the limit is not longer than this infimum. *If it belongs to the set*, it is a shortest vector. (It need not belong to it: the vectors $\bigl(1 + \frac1n\bigr)e_n$ of $\ell^2$ converge weakly to $0$.) [We shall use it.](/read/dev.ana.duality.reflexive.never-quite-one)
 
 [^liminf]: More exactly, $\liminf\|x_n\| = \lim_{N \to \infty}\inf_{n \ge N}\|x_n\|$.
 
@@ -99,7 +99,7 @@ The first *oscillates*: for a fixed instrument the positive and the negative par
 
 [^sine]: Let $s_n(t) = \sqrt2\,\sin(2\pi nt)$. From $2\sin x\sin y = \cos(x - y) - \cos(x + y)$ we get $\int s_ns_m = 0$ for $n \ne m$ and $\int s_n^2 = 1$. So Bessel's inequality gives $\int gs_n \to 0$ as for the stripes.
 
-[^area]: For a bounded $g$ this shows at once that $\int gf_n \to 0$. For other $g$ in $L^2$ use $\bigl(\int gf_n\bigr)^2 \le \int_0^{1/n}g^2 \to 0$.
+[^area]: Let $p_n$ be the function that is $\sqrt n$ up to $\frac1n$ and then $0$. If $|g| \le c$, then $\bigl|\int gp_n\bigr| \le \frac c{\sqrt n}$. For other $g$ in $L^2$ use the inequality of Cauchy and Schwarz: $\bigl(\int gp_n\bigr)^2 \le \int_0^{1/n}g^2 \to 0$.
 
 If a sequence converges weakly and not in norm, it is a good question to ask whether one of the three has happened.
 
@@ -200,7 +200,7 @@ Let $x_n$ converge weakly to $x$ in a real Hilbert space, and put $r_n = x_n - x
 +++ hint
 $x_n = x + r_n$, and $r_n$ converges weakly to $0$.
 +++
-$\|x_n\|^2 = \|x\|^2 + 2\langle x, r_n\rangle + \|r_n\|^2$, and the middle term tends to $0$. So for large $n$ the square of the length is nearly $\|x\|^2 + \|r_n\|^2$. The first part belongs to the limit. The second is the length of a rest on which every fixed instrument reports values that tend to $0$. It need not have a limit itself. For the stripes, $\frac12 = \frac14 + \frac14$: the grey, and the contrast.
+$\|x_n\|^2 = \|x\|^2 + 2\langle x, r_n\rangle + \|r_n\|^2$, and the middle term tends to $0$. So for large $n$ the square of the length is nearly $\|x\|^2 + \|r_n\|^2$. The first part belongs to the limit. The second is the square of the length of the rest $r_n$, and every fixed instrument reports values of $r_n$ that tend to $0$. The numbers $\|r_n\|^2$ need not have a limit. For the stripes, $\frac12 = \frac14 + \frac14$: the grey, and the contrast.
 :::
 
 :::write entries proof | Entry by entry

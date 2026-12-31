@@ -19,7 +19,7 @@ piles:
     - 2/3
     explanation: 'From the third room to the second one goes with the chance $\frac12 \cdot \frac23 = \frac13$, because the weight falls from $3$ to $2$.
       So one stays with the chance $\frac23$. Check: from the second to the third room goes $2 \cdot \frac12 = 1$, and back $3 \cdot \frac13 = 1$. A refused
-      proposal means that one stays and counts this place once more. Who leaves these repetitions out draws from another distribution.'
+      proposal means that one stays and counts this place once more. Whoever counts only the changes of room gets another distribution here. From each end one then always goes to the middle, and from the middle to the first room with the chance $\frac13$ and to the third with $\frac23$. These moves are in balance with the weights $1, 3, 2$.'
     lean:
       status: open
       scope: To be written.
@@ -174,8 +174,8 @@ piles:
       of a single cell, such that the colouring in between is right as well?
     answer: false
     explanation: Let the two cells be red and blue in the first colouring and blue and red in the second. After one change both would be red or both blue.
-      So the colouring in between is wrong. (With more changes and a third colour there may be a way.) This is why the chain of the text is defined on all colourings, right or wrong. The wrong ones are only used
-      in the proof, as steps on the way. Whoever begins with a right colouring never leaves the right ones.
+      So the colouring in between is wrong. (With more changes and a third colour there may be a way.) This is why the chain of the text is defined on all colourings, right or wrong. If both walks begin with right colourings, wrong ones
+      are only used in the proof, as steps on the way between the two, and neither walk ever comes to one. The left grid in the experiment begins with a wrong one.
     lean:
       status: open
       scope: To be written.

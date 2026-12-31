@@ -27,7 +27,7 @@ How would you do it? Write down the first method that comes to your mind.
 
 [^borders]: In a square of four cells, two opposite cells are equal in $9 \cdot 8^2$ right colourings and different in $9 \cdot 8 \cdot 7^2$. Together this is $8^4 + 8 = 4104$. Now let all $25$ squares be right, and join them one after the other, each to one that is already there. Look at one common side only each time. The new cell there has every colour with the same chance, so the side is right with the chance $\frac89$. These $24$ sides alone make the chance smaller by the factor $\left(\frac89\right)^{24} < \frac1{16}$.
 
-"Go from cell to cell, and choose one of the colours that are still allowed." This always succeeds. But is it fair?
+"Go from cell to cell in a fixed order, and choose one of the colours that are still allowed, each of them with the same chance." This always succeeds. But is it fair?
 
 :::pause
 Try it with $3$ colours on a row of three cells. First colour the two outer cells, then the one in the middle. How often do the outer cells get the same colour? How often should they?
@@ -35,7 +35,7 @@ Try it with $3$ colours on a row of three cells. First colour the two outer cell
 With this method the outer cells are coloured independently, so they are equal with the chance $\frac13$. If they are equal, there are $2$ choices for the middle, otherwise only $1$. So there are $3 \cdot 2 = 6$ colourings with equal outer cells and $6 \cdot 1 = 6$ with different ones. They should be equal in *half* of all cases. *Every colouring can occur, but not equally often.*
 :::
 
-On our grid this happens [for every fixed order of the cells][^order].
+On our grid this happens [for every fixed order of the cells][^order], if all colours that are allowed at a cell get the same chance.
 
 [^order]: Take a colouring like a chessboard with two colours, and a second one in which one neighbour of the last cell has a third colour instead. In the first one the neighbours that are coloured already never forbid more than one colour. In the second one they forbid at least as many each time, and at the last cell two. So the second colouring has fewer choices on its way, and a larger chance than the first one.
 
@@ -48,7 +48,7 @@ What we want is given: a distribution $\pi$ on a finite set $S$. What we look fo
 Suppose that we have some rule that proposes a next state, and that it proposes $y$ from $x$ as often as $x$ from $y$. We want to correct it such that $\pi_xp_{xy} = \pi_yp_{yx}$.
 
 :::pause
-Let $y$ be twice as frequent as $x$ in $\pi$. A step from $x$ to $y$ is proposed as often as one from $y$ to $x$. Suppose that we accept every step from $x$ to $y$. How often must we refuse one from $y$ to $x$?
+Let $y$ be twice as frequent as $x$ in $\pi$, and $\pi_x > 0$. A step from $x$ to $y$ is proposed with the same positive chance as one from $y$ to $x$. Suppose that we accept every step from $x$ to $y$. How often must we refuse one from $y$ to $x$?
 +++
 Every second time. Then $\pi_y \cdot \frac12 = \pi_x$, and as much goes one way as the other. *One always accepts the way to the more frequent state, and the way back only with the chance $\frac{\pi_x}{\pi_y}$.* If one refuses, one stays where one is.
 :::
@@ -96,11 +96,11 @@ But nobody forces us to give both walkers the same instruction. Each of them alo
 :::pause
 Let $v$ be red in the first grid and blue in the second one. If the cell is a neighbour of $v$, change the instruction for the second walker: for "red" they read "blue", and for "blue" they read "red". What happens for "red", and what for "blue"?
 +++
-For "red" the first walker refuses, because $v$ is red in their grid. The second one reads "blue" and refuses as well, because $v$ is blue in theirs. *Nothing happens.* For "blue" the first one reads "blue" and the second one "red", and a new difference may arise. So of the two harmful colours only one is left.
+For "red" the first walker refuses, because $v$ is red in their grid. The second one reads "blue" and refuses as well, because $v$ is blue in theirs. *Nothing happens.* For "blue" the first one reads "blue" and the second one "red", and a new difference may arise. So of the two colours that could do harm only one is left.
 :::
 
 :::figure swap
-Two grids that differ in one cell. If the instruction concerns a neighbour of this cell, the second walker exchanges the two colours. Then one of the two harmful instructions does no harm any more.
+Two grids that differ in one cell. If the instruction concerns a neighbour of this cell, the second walker exchanges the two colours. Then of the two instructions that could do harm at this neighbour only one can still do any.
 :::
 
 And each walker alone still gets every colour with the same chance. Now at most $4$ instructions do harm and at least $5$ do good. After one step the average number of differences is at most
@@ -198,7 +198,7 @@ In (b) think of the colourings with two colours and of those with three. In whic
 :::
 
 :::write count proof | From drawing to counting
-Let $G$ be a graph with an edge between $u$ and $v$, let each point have at most $\Delta$ neighbours, and let $q > \Delta$. Let $G'$ be the same graph without this edge.
+Let $G$ be a graph with finitely many points, $n$ of them, and an edge between $u$ and $v$. Each edge joins two different points, and no two edges join the same two. Let each point have at most $\Delta$ neighbours, and let there be $q > \Delta$ colours. Let $G'$ be the same graph without this edge.
 
 (a) Show that among the right colourings of $G'$ the share of those in which $u$ and $v$ have different colours is at least $\frac{q - \Delta}{q - \Delta + 1}$.
 
@@ -210,7 +210,7 @@ For (a) take a right colouring of $G'$ in which $u$ and $v$ have the same colour
 
 (b) The good colourings of $G'$ are exactly the right colourings of $G$. So the number for $G$ is the number for $G'$ times this share, and the share can be estimated by drawing often from the colourings of $G'$. Take away one edge after the other. At the end there is a graph with $n$ points and no edges, with $q^n$ colourings. *The number is $q^n$ times a product of shares, one for each edge.*
 
-How often must one draw? Let there be $m \ge 1$ edges, and let the result be wrong by at most the part $\delta < 1$ of the true number. It is enough if each share is wrong by at most the part $\frac\delta{2m}$ of itself, because $\left(1 + \frac\delta{2m}\right)^m \le e^{\delta/2} \le 1 + \delta$ and $\left(1 - \frac\delta{2m}\right)^m \ge 1 - \frac\delta2$. By (a) each share is at least $\frac12$, so an error of $\frac\delta{4m}$ is allowed. With $L$ draws the variance of the share that one finds is at most $\frac1{4L}$. So by Chebyshev's inequality the chance that any of the $m$ shares is worse is at most $m \cdot \frac1{4L} \cdot \frac{16m^2}{\delta^2} = \frac{4m^3}{L\delta^2}$. The number of draws need not grow faster than a power of $m$. (If one draws with our chain, the draws are only nearly fair, and the theorem on the time needs $q > 2\Delta$.)
+How often must one draw? Let there be $m \ge 1$ edges, and let the result be wrong by at most the part $\delta$ of the true number, with $0 < \delta < 1$. It is enough if each share is wrong by at most the part $\frac\delta{2m}$ of itself, because $\left(1 + \frac\delta{2m}\right)^m \le e^{\delta/2} \le 1 + \delta$ and $\left(1 - \frac\delta{2m}\right)^m \ge 1 - \frac\delta2$. By (a) each share is at least $\frac12$, so an error of $\frac\delta{4m}$ is allowed. For each share take $L \ge 1$ independent draws, and as its estimate the part of them in which $u$ and $v$ have different colours. The mean of this estimate is the true share, and its variance is at most $\frac1{4L}$. So by Chebyshev's inequality the chance that any of the $m$ shares is worse is at most $m \cdot \frac1{4L} \cdot \frac{16m^2}{\delta^2} = \frac{4m^3}{L\delta^2}$. The number of draws need not grow faster than a power of $m$. (If one draws with our chain, the draws are only nearly fair, and the theorem on the time needs $q > 2\Delta$.)
 :::
 
 :::write swap proof | Name a card and a place

@@ -99,6 +99,18 @@ for (let n = 1; n <= 9; n++) {
 }
 assert.equal(X.frac(X.ringPlace("LRR")), X.frac([2, 7])), assert.equal(X.frac(X.ringPlace("LR")), X.frac([2, 5]));
 assert.deepEqual(walk(2, 7).w, [2, 4, 6]), assert.deepEqual(walk(2, 9).w, [2, 4, 8]);
+// rings of every length: n - 1 letters L and one R
+for (let n = 1; n <= 40; n++) {
+  let x = X.ringPlace("L".repeat(n - 1) + "R");
+  const from = x[0];
+  let k = 0;
+  do (x = X.fold(x)), k++; while (x[0] !== from);
+  assert.equal(k, n);
+}
+// the heaps in any order, places with different denominators, words that are too long, and small numbers
+assert.deepEqual([X.future([1, 3, 4]).tail, X.canBefore([1, 3, 4]), X.canBefore([1, 1, 2, 3, 3])], [0, true, false]);
+assert(!X.doughWords([[1, 2], [1, 1]]).includes("rests")), assert(X.doughWords([[1, 3], [4, 6], [2, 3]]).includes("rests"));
+assert.throws(() => X.pieceOf("L".repeat(53))), assert.throws(() => X.ringPlace("")), assert.equal(X.T(2 ** -60), 2 ** -59);
 // the late places of L R LL RR LLL RRR ...
 {
   let w = "";

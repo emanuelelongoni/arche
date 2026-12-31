@@ -15,7 +15,7 @@ Now do this: *take one card from every heap, and make a new heap of the cards th
 :::piece heaps
 :::
 
-*Press a heap and then another one, or the empty place, to move a card, until you like the beginning. Then play.*
+*Press a heap and then another one, or the empty place if there is one, to move a card, until you like the beginning. Then play.*
 
 :::try observe
 Begin with ten cards in several ways. How does it end? Then take eight cards. What is different?
@@ -53,12 +53,12 @@ The number of positions is finite. So if one goes on for ever, some position com
 
 This argument knows nothing about cards. *Wherever there are only finitely many situations, and each one determines the next, one walks for a while and then goes round for ever.* The way to the ring is called the *tail*, and the ring is also called a *cycle*. Together, tail and ring are at most as long as the number of situations.
 
-Here are all positions with eight cards at once. Each dot is a position, and the line that leaves it downwards leads to the next one.
+Here are all positions with eight cards at once. Each dot is a position, and a line leads from it to the next one. Outside the rings it goes downwards.
 
 :::piece map
 :::
 
-*Press a dot to see its heaps and its way. In a ring the way goes to the right, and from the last dot back to the first.*
+*Press a dot to see its heaps and its way. In a ring the way goes to the right from dot to dot, and from the last dot along the curved line back to the first.*
 
 :::try before
 Some dots at the tips have no line that arrives. Nobody can get there by a move. How can one see from the heaps alone that they are of this kind?
@@ -104,16 +104,16 @@ On the level $d$ there are the places $(1, d), (2, d - 1), \dots, (d, 1)$, and e
 
 So a card never leaves its level when the move is made. It goes on by one place, and from the last place back to the first. The level $d$ is a wheel with $d$ places, and the move is nothing but the turning of these wheels! The second wheel is back after two moves, the third after three. If this were all, every beginning would come back at some time, and only what rests from the start would ever rest.
 
-But the new heap can be smaller than the one beside it. Then the heaps have to be sorted, and in the trough boxes seem to fall. What falls? Let a *row* be all cards that are the $j$-th from below in their heaps, for one number $j$. In the trough the rows run slantwise, like the heaps.
+But the new heap can be smaller than the one beside it. Then the heaps have to be sorted, and in the trough boxes seem to fall. What falls? Let a *row* be all cards that are the $j$-th from below in their heaps, for one number $j$. In the trough the rows run slantwise, like the heaps. To put the heaps in order, the picture slides the cards of each row together and keeps their order in the row. This gives the same heaps as sorting, as you will see, and so one can follow a single card.
 
 :::try fall
 Add up the levels of all the cards. Show that this sum stays the same if the heaps are sorted already after the wheels have turned, and that it becomes smaller if they have to be sorted.
 +++ A hint
 Look at one row. How many cards does it have? What happens to it when the heaps are put in order?
 +++ Ours
-The turning does not change any level. In the row $j$ there is a card for each heap that has at least $j$ cards. If the heaps stand in order, these are the first ones, so the row has no hole. If not, some row has a hole, with a card behind it. To sort the heaps is the same as to push each row together towards the side of the trough: afterwards the column $i$ consists of the rows that have at least $i$ cards, and these columns become smaller from left to right.
+The turning does not change any level. In the row $j$ there is a card for each heap that has at least $j$ cards. If the heaps stand in order, these are the first ones, so the row has no hole. If not, some row has a hole, with a card behind it. Sorting the heaps gives the same position as pushing each row together towards the side of the trough: afterwards the column $i$ consists of the rows that have at least $i$ cards, and these columns become smaller from left to right.
 
-A card that is pushed keeps its $j$, and its $i$ becomes smaller. So its level becomes lower, and no card gets higher.
+We follow the cards as they are pushed. A card that is pushed keeps its $j$, and its $i$ becomes smaller. So its level becomes lower, and no card gets higher. The sum of the levels depends only on the position, so it has become smaller also if one sorts whole heaps.
 :::
 
 The sum of the levels is a whole number, and it is never negative. It cannot become smaller for ever. So *from some move on no box falls any more*, and the wheels turn in peace.
@@ -254,7 +254,9 @@ On each of the $2^n$ pieces the place after $n$ folds goes evenly from $0$ to $1
 For $n = 3$ there are $8$. The two that never move, $0$ and $\frac23$, are among them. The other six are in rings of three. So there are two such rings: $\frac27, \frac47, \frac67$ and $\frac29, \frac49, \frac89$.
 :::
 
-So after ten folds $1024$ places are back, one in each of the $1024$ pieces that belong to the rows of ten letters. In the same way there are $2^n$ places for every number $n \ge 1$ of folds. If $n$ is a prime number, a raisin that is back after $n$ folds rests, or it lies on a ring of exactly $n$ places, and only two raisins rest. So near to each place there are raisins that go round for ever, in rings as long as you like.
+So after ten folds $1024$ places are back, one in each of the $1024$ pieces that belong to the rows of ten letters. In the same way there are $2^n$ places for every number $n \ge 1$ of folds. There are rings of every length. For let a diary repeat the row of $n - 1$ letters $L$ and one $R$ for ever. After $n$ folds the diary is the same again, so its raisin is back. A raisin in a ring never comes to the middle, since from there it would go to $1$, to $0$, and stay. So it has only this one diary, and after fewer than $n$ folds the diary is a different one. Its ring has exactly $n$ places.
+
+Such rings are near to every place. If $n$ is a prime number, a raisin that is back after $n$ folds rests, or it lies on a ring of exactly $n$ places, and only two raisins rest. So near to each place there are raisins that go round for ever, in rings as long as you like.
 
 With cards the ring was a necessity. Here it is one possibility among others. For a diary need not repeat itself: write $L$, then $R$ and $L$, then $RR$ and $L$, then $RRR$ and $L$, and so on. By the law there is a raisin that does this. It never comes back to a place where it has been, for from then on its diary would repeat itself.
 
@@ -272,7 +274,7 @@ Look at three steps on the number line: $x$ goes to $\frac x2$, or to $x + 1$, o
 +++ Ours
 Under the first step all numbers come nearer and nearer to $0$, and none but $0$ itself is ever there. Under the second every number runs away beyond all bounds. Under the third all go to and fro between two places, and $\frac12$ rests.
 
-A raisin cannot run away, for the strip is bounded. Whether it can come to a rest little by little is not so clear. The resting places are $0$ and $\frac23$. Near them the fold doubles distances, so it pushes a raisin away from them. This speaks against it, but it is not yet a proof.
+A raisin cannot run away, for the strip is bounded. Can it come nearer and nearer to a place $a$ without reaching it? No. The fold stretches no distance by more than $2$, so one fold later the raisin comes nearer and nearer to $T(a)$. But these are the same places, only without the first. So $T(a) = a$, and $a$ is $0$ or $\frac23$. Neither is the middle. So from some fold on the raisin and $a$ lie in the same half, and then each fold doubles their distance. As the distance stays small for ever, it is $0$: the raisin has reached $a$.
 :::
 
 A raisin that does not repeat its way still goes somewhere. We can ask which places it comes near to. With diaries this is easy to play with: two raisins whose diaries agree in the first $m$ letters are at most $\frac1{2^m}$ apart.
@@ -377,7 +379,7 @@ To measure a thousand times better does not make the forecast a thousand times l
 
 You might say: let us calculate, then, with a machine. But a calculator has to begin with a number that it can store, and this is nearly never the number that we mean. Suppose that it stores $60$ digits after the point in the binary system. It takes a neighbour in place of $\frac13$, and from then on it doubles and subtracts without rounding, for this needs no further digits. So *each of its steps is correct*, and after some time the result has nothing to do with $\frac13$ any more. It is the true story of the neighbour.
 
-Is a calculation with small errors always the true story of somebody else? Suppose that somebody pushes the raisin a little after each fold, to the left or to the right, never by more than $e$, and never out of the dough. The way of the pushed raisin does not obey the rule. Perhaps it is a way that no honest raisin could ever go.
+Is a calculation with small errors always the true story of somebody else? Suppose that somebody pushes the raisin a little after each fold, to the left or to the right, never by more than $e$, and never out of the dough. The way of the pushed raisin need not obey the rule. It can be a way that no honest raisin could ever go.
 
 :::piece push
 :::
@@ -387,7 +389,7 @@ Is a calculation with small errors always the true story of somebody else? Suppo
 :::try shadow
 The pushed raisin has made $n$ folds. Show that you have not shaken it off: *there is an honest raisin which was never farther from it than $e$.*
 +++ A hint
-Forwards the small errors grow. And backwards?
+Forwards small errors can grow. And backwards?
 +++ Another hint
 Let the honest one end exactly where the pushed one is now. It can have come from a place in the left half and from one in the right half. (For the place $1$ both are the middle.) Take the one in the same half as the pushed raisin. If the pushed raisin was exactly in the middle, take either. Go back like this to the beginning.
 +++ Ours
@@ -414,7 +416,7 @@ and this is less than $e + \frac1{2^k}$, since no distance in the strip is great
 If a raisin is pushed by at most $e$ after each fold, for ever, there is a raisin which nobody pushes and which is never farther from it than $e$.
 :::
 
-What makes a long forecast impossible keeps the calculation near a true story. Forwards a fold doubles an error, as long as both raisins lie in the same half. Backwards, along the same diary, it always halves it. So an error counts half as much one fold earlier, a quarter as much two folds earlier, and so on. A thousand errors do not add up, and some honest story is nowhere farther away than the bound $e$ for a single one of them.
+What makes a long forecast impossible keeps the calculation near a true story. Forwards a fold doubles an error, as long as both raisins lie in the same half. Backwards, along the same diary, it always halves it. So an error counts half as much one fold earlier, a quarter as much two folds earlier, and so on. So the sum of a thousand errors, counted in this way, is still at most $e$, and some honest story is nowhere farther away than the bound $e$ for a single one of them.
 
 :::try who
 So is a forecast possible after all? You calculate the way of a raisin, with an error of at most $e$ at each fold. There is an honest raisin near by. What have you learned about the raisin that you asked about?
@@ -444,7 +446,7 @@ In $10$ million years the error becomes ten times as large. If it does so ten ti
 $15$ millimetres are a thousand times better. This is worth three times a factor of ten, so it gives $30$ million years more.
 :::
 
-What does one do then? Laskar and Mickaël Gastineau did not calculate one future but $2501$, all of them from beginnings that agree with what we know today. In about one of a hundred the orbit of Mercury becomes very long within five thousand million years, and in many of these cases Mercury hits Venus or the Sun. This is not a forecast of what will happen. It is a forecast of a share.
+What does one do then? Laskar and Mickaël Gastineau did not calculate one future but $2501$, all of them from beginnings that agree with what we know today. In about one of a hundred the orbit of Mercury becomes strongly eccentric within five thousand million years, so that the planet is much nearer to the Sun at one end of it than at the other, and in many of these cases Mercury hits Venus or the Sun. This is not a forecast of what will happen. It is a forecast of a share.
 
 :::read R:dev.top.orbits.predict.fifty-five-steps | Can one predict a motion whose rule one knows exactly?
 A computer doubles one tenth again and again, forgets what is before the point, and arrives at zero after fifty-five steps. What exactly it means that small errors grow, and whether a step must stretch for this.
@@ -457,7 +459,7 @@ A computer doubles one tenth again and again, forgets what is before the point, 
 # Will it stop?
 @ Is there a method that finds the end of every rule?
 
-With the raisin our trouble was that we did not know its place exactly. With whole numbers there is no such trouble. Each step can be calculated without any error. So let us take a rule for the positive whole numbers $1, 2, 3, \dots$, and in this chapter let *number* mean one of these: *if the number is even, halve it. If it is odd, multiply it by $3$ and add $1$.* Stop when you come to $1$.
+With the raisin our trouble was that we did not know its place exactly. With whole numbers there is no such trouble. Each step can be calculated without any error. So let us take a rule for the positive whole numbers $1, 2, 3, \dots$, and as long as we speak of such rules, *number* means one of these: *if the number is even, halve it. If it is odd, multiply it by $3$ and add $1$.* Stop when you come to $1$.
 
 :::try seven
 Begin with $7$. Then ask yourself: we have had two ways to find out about the end, that there are finitely many situations, and that something falls. Why does neither of them help here?
@@ -495,7 +497,7 @@ The other $k - 1$ letters agree if and only if this is divisible by $2^{k - 1}$,
 Among the numbers from $1$ to $2^k$ no difference of two is divisible by $2^k$. So they have $2^k$ different beginnings of diaries. There are only $2^k$ rows of $k$ letters, so each occurs exactly once.
 :::
 
-It is the dough again! There each row of $k$ letters belonged to one piece of dough among $2^k$ of the same length. Here it belongs to one number among $2^k$ in a row. So if one takes one of the numbers from $1$ to $2^k$ at random, each with the same chance, its first $k$ letters behave exactly like $k$ tosses of a fair coin. An odd number is multiplied by about $\frac32$, an even one by $\frac12$. If both happen equally often, two steps together multiply by about $\frac34$, and the number falls in the long run. That the letters go on in this way for ever is a guess and not proved. This, and the numbers that have been checked, is why most people who have studied the conjecture believe it.
+It is the dough again! There each row of $k$ letters belonged to one piece of dough among $2^k$ of the same length. Here it belongs to one number among $2^k$ in a row. So if one takes one of the numbers from $1$ to $2^k$ at random, each with the same chance, its first $k$ letters behave exactly like $k$ tosses of a fair coin. A large odd number is multiplied by about $\frac32$, an even one by $\frac12$. So a stretch with $j$ letters $O$ and $j$ letters $E$ multiplies by about $\bigl(\frac34\bigr)^j$, as long as the numbers stay large. This lets one expect that large numbers drift downwards. It is no proof. For each $k$ we have taken other numbers at random, and nothing shows that the diary of one given number has as many $O$ as $E$, or that the number comes to $1$. But this reason, and the numbers that have been checked, are why most people who have studied the conjecture believe it.
 
 But it is a reason about most numbers, and it says nothing about a given one. Terence Tao [has made such a reason into a theorem](https://en.wikipedia.org/wiki/Collatz_conjecture) in 2019: first choose a bound $f(n)$ for each number $n$, which grows beyond all bounds with $n$, however slowly. Then for almost all numbers $n$, in a sense that he makes exact, the way from $n$ comes below $f(n)$. *Almost all* is not all, and which numbers are left out may depend on the bound. A single number that grows beyond all bounds, with steps down in between, would not contradict it, and neither would a second ring besides $1, 4, 2$.
 
@@ -524,7 +526,7 @@ Take away two factors at a time. Which fraction must come first?
 $\frac14, \frac32$. As long as there are two factors $2$, the first fraction removes them. If one is left, the second turns it into a $3$, and then no fraction will do. In the other order all factors would turn into $3$.
 :::
 
-The exponents of the primes are like heaps, and each fraction takes from some heaps and gives to others. [With six fractions one can multiply.](A:logic.machines.eg-fractions) Conway found a list of [fourteen fractions](https://en.wikipedia.org/wiki/FRACTRAN) that begins with $2$ and never stops. Now and then it comes to a power of $2$, and apart from the first number these are $2^2$, $2^3$, $2^5$, $2^7$, $2^{11}$, $2^{13}$, and so on. The exponents are the prime numbers, all of them, in their order. The list is the last one in the piece above. After $19$ steps it finds $2$, after $69$ steps $3$, after $281$ steps $5$.
+The exponents of the primes are like heaps, and each fraction in lowest terms takes from the heaps of the primes below the line and gives to the heaps of the primes above it. If $1$ stands on one side, it only takes or only gives. [With six fractions one can multiply.](A:logic.machines.eg-fractions) Conway found a list of [fourteen fractions](https://en.wikipedia.org/wiki/FRACTRAN) that begins with $2$ and never stops. Now and then it comes to a power of $2$, and apart from the first number these are $2^2$, $2^3$, $2^5$, $2^7$, $2^{11}$, $2^{13}$, and so on. The exponents are the prime numbers, all of them, in their order. The list is the last one in the piece above. After $19$ steps it finds $2$, after $69$ steps $3$, after $281$ steps $5$.
 
 How far does this go?
 
@@ -578,7 +580,7 @@ And if we knew that the numbers in a run never exceed some bound $B$? Then find 
 +++ Ours
 Then there are at most $B$ situations. If the run has not stopped after $B$ steps, some number has come twice, and the run goes round for ever. It is what we knew about ten cards.
 
-So there is no formula, either, for how high a run can climb before it stops.
+So there is no formula, either, that gives for each list and each beginning a bound $B$ for how high the run climbs if it stops. For a run that stops never comes to the same number twice. If its numbers are at most $B$, it stops after fewer than $B$ steps. So $B$ would do what the number $W$ of the last task was to do.
 :::
 
 There are two ways, then, of not knowing the end. *The raisin*: the rule is simple, we know all diaries that there can be, and each of them belongs to exactly one raisin. We only do not know exactly enough which raisin we have. *The list*: we know the beginning exactly, and each step is without error. For some lists one sees the end at once. But no method is right about all of them. A method that never says anything false is silent about some list and some beginning. Another method may answer there, but it is silent somewhere else.
@@ -657,7 +659,7 @@ From then on each move puts a new heap of $4$ at the left end, and the heap of $
 :::ours
 **Our answer.** If there are only finitely many situations, it goes round in a ring from some step on, and a rest is a ring of one. Which ring it is, one often learns from a quantity that falls. It cannot fall for ever, and one asks what is left when nothing falls any more. For ten cards this gave the whole answer without playing. For eight it gave the two rings, but not which of them a given beginning reaches.
 
-If there are infinitely many situations, nothing needs to come back. A number may run away, or come nearer and nearer to a rest without reaching it. In the dough neither can happen. But there every diary is kept by exactly one raisin, so every future that one can write down happens to somebody: rest, rings of every length, and a way that comes near to every place. The fractions end in rings, and all others have infinitely many late places. The rule settles the future of each raisin. But each fold uses up one letter of what we know about the beginning. With $n$ letters we know in which half the raisin lies before each of the first $n$ folds, and nothing about its place after them. If it was put in at random, one can still foretell shares, as with a coin. A calculation with small errors is not itself a true story, but it always stays near one, though perhaps the story of another raisin.
+If there are infinitely many situations, nothing needs to come back. A number may run away, or come nearer and nearer to a rest without reaching it. In the dough neither can happen. But there every diary is kept by exactly one raisin, so every future that one can write down happens to somebody: rest, rings of every length, and a way that comes near to every place. The fractions end in rings, and all others have infinitely many late places. The rule settles the future of each raisin. But each fold uses up one letter of what we know about the beginning. With $n$ letters we know in which half the raisin lies before each of the first $n$ folds, and nothing about its place after them. If it was put in at random, one can still foretell shares, as with a coin. A calculation with small errors need not itself be a true story, but it always stays near one, though perhaps the story of another raisin.
 
 And if we know the beginning exactly and the step exactly, there may still be no short way to the end. One can answer for this rule or for that one, if one finds a reason. But no method answers for all rules, and none calculates how long one would have to wait.
 :::

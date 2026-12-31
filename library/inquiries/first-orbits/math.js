@@ -13,7 +13,7 @@ export const partitions = (n, most = n) => {
 /** The way from a position until it repeats: the places, and where the ring begins. */
 export const future = (h) => {
   const way = [], seen = new Map();
-  for (let p = h; ; p = move(p)) {
+  for (let p = sorted(h); ; p = move(p)) {
     const k = p.join();
     if (seen.has(k)) return { way, tail: seen.get(k), ring: way.length - seen.get(k) };
     seen.set(k, way.length), way.push(p);
@@ -57,12 +57,13 @@ export const mapWords = (h) => {
   const end = f.ring === 1 ? "rests" : `goes round in a ring of $${f.ring}$`;
   return `${list(h)}. ${f.tail ? `After ${moves(f.tail)} it ${end}.` : f.ring === 1 ? "This position rests." : `This position lies on a ring of $${f.ring}$.`} ${back ? "" : "No move leads here."}`.trim();
 };
-/** Is there a position from which one gets to h? */
-export const canBefore = (h) => !h.length || h[0] >= h.length - 1;
+/** Is there a position from which one gets to h? The heaps, none of them empty, may stand in any order. */
+export const canBefore = (h) => !h.length || Math.max(...h) >= h.length - 1;
 
 // ---- the slanted board: a card is [i, j], the j-th from below in the i-th heap ----
 export const cardsOf = (h) => h.flatMap((s, i) => Array.from({ length: s }, (_, j) => [i + 1, j + 1]));
 export const turn = (cards) => cards.map(([i, j]) => (j > 1 ? [i + 1, j - 1] : [1, i]));
+/** Slide the cards of each row together. This gives the same heaps as sorting them, and follows single cards. */
 export const fall = (cards) => cards.map(([i, j]) => [cards.filter(([a, b]) => b === j && a <= i).length, j]);
 export const levels = (cards) => cards.reduce((s, [i, j]) => s + i + j - 1, 0);
 export const heapsOf = (cards) => {
@@ -87,20 +88,22 @@ export const frac = ([p, q]) => {
 export const fold = ([p, q]) => [2 * p <= q ? 2 * p : 2 * q - 2 * p, q];
 export const letter = ([p, q]) => (2 * p <= q ? "L" : "R");
 export const doughWords = (way) => {
-  const now = way.at(-1), n = way.length - 1, first = way.findIndex(([p]) => p === now[0]), folds = (k) => (k === 1 ? "one fold" : `$${k}$ folds`);
+  const now = way.at(-1), n = way.length - 1, first = way.findIndex(([p, q]) => p * now[1] === now[0] * q), folds = (k) => (k === 1 ? "one fold" : `$${k}$ folds`);
   const place = `${n ? `After ${folds(n)} the` : "The"} raisin is at ${frac(now)}.`;
   if (first === n) return place;
   if (n - first === 1 || fold(now)[0] === now[0]) return `${place} It rests.`;
   return `${place} It was there ${n - first === 1 ? "one fold" : folds(n - first)} ago, so it goes round.`;
 };
-/** The piece of dough whose raisins may begin their diary with `word`: its left end over 2^n, and whether it is turned round after n folds. */
+/** The piece of dough whose raisins may begin their diary with `word`: its left end over 2^n, and whether it is turned round after n folds. For at most 52 letters, so that all numbers are exact. */
 export const pieceOf = (word) => {
+  if (word.length > 52) throw new RangeError("more than 52 letters");
   let left = 0, turned = false;
   for (const c of word) (left = 2 * left + ((c === "R") !== turned ? 1 : 0)), (turned = turned !== (c === "R"));
   return { left, parts: 2 ** word.length, turned };
 };
-/** The raisin whose diary repeats `word` for ever. */
+/** The raisin whose diary repeats `word`, of 1 to 52 letters, for ever. */
 export const ringPlace = (word) => {
+  if (!word) throw new RangeError("no letter");
   // T^n on the piece is parts * x - left, or left + 1 - parts * x
   const { left, parts, turned } = pieceOf(word);
   return turned ? [left + 1, parts + 1] : [left, parts - 1];
@@ -112,7 +115,7 @@ export const diaryWords = (word) => {
 };
 
 // ---- a pushed raisin and its shadow ----
-export const T = (x) => 1 - Math.abs(1 - 2 * x);
+export const T = (x) => (x <= 0.5 ? 2 * x : 2 * (1 - x));
 /** Fold and push, without any rounding: the places and the pushes are whole numbers of hundredths. */
 export const pushed = (y, by) => Math.min(100, Math.max(0, Math.min(2 * y, 200 - 2 * y) + by));
 /** The honest raisin that ends where the pushed one is, and that was always in the same half. A place [a, q] means a/q hundredths, exactly. */
@@ -135,7 +138,7 @@ export const pushWords = (ys, e) => {
   const push = `A push moves the raisin by $${e / 100}$, or less if it comes to an end of the strip.`;
   if (!n) return `${push} Fold, and push.`;
   const g = gap(ys, shadow(ys));
-  return `$${n}$ ${n === 1 ? "fold" : "folds"}. The honest raisin was ${g ? `never farther away than $${(g / 1000).toFixed(3)}$` : "always at the same place"}. ${push}`;
+  return `$${n}$ ${n === 1 ? "fold" : "folds"}. ${g ? `The honest raisin was never farther away than $${(g / 1000).toFixed(3)}$.` : "At the beginning and after every fold the two raisins were at the same place."} ${push}`;
 };
 
 // ---- lists of fractions ----

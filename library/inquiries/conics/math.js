@@ -29,6 +29,9 @@ export const ladderWords = (q, [x, y]) => {
 export const ALPHA = 2;
 export const board = (phi, w) => add(by(ALPHA, dir(phi)), mul(w, dir(-phi)));
 export const onBoard = (phi, p) => mul(sub(p, by(ALPHA, dir(phi))), dir(phi));
+/** Half the length and half the width of the board. The pen stays on it. */
+export const BOARD = [3, 2.4];
+export const clampBoard = (w) => w.map((x, i) => Math.max(-BOARD[i], Math.min(BOARD[i], x)));
 export const boardAxes = (w) => [ALPHA + len(w), Math.abs(ALPHA - len(w))];
 export const boardWords = (w) => {
   const [a, b] = boardAxes(w), r = len(w);
@@ -45,9 +48,17 @@ export const halves = (A, B) => {
   const s = dot(A, A) + dot(B, B), d = 2 * Math.abs(area(A, B));
   return [(Math.sqrt(s + d) + Math.sqrt(Math.max(0, s - d))) / 2, Math.abs(Math.sqrt(s + d) - Math.sqrt(Math.max(0, s - d))) / 2];
 };
+/** A hand that means "at rest" or "along the line" gets it exactly, so that the words below can go by the true curve. */
+export const rest = (v) => (len(v) < 0.03 ? [0, 0] : v);
+export const snap = (A, B) => {
+  const l = dot(A, A), b = rest(B);
+  return l && Math.abs(area(A, b)) < 0.03 * Math.sqrt(l) ? rest(by(dot(A, b) / l, A)) : b;
+};
+const isFlat = (A, B) => Math.abs(area(A, B)) < 1e-9;
+const still = (A, B) => len(A) + len(B) < 1e-9;
 export const springWords = (A, B, t) => {
   const z = place(1, A, B, t), v = speed(1, A, B, t), [a, b] = halves(A, B);
-  return `$|z|^2 = ${say(dot(z, z), 2)}$ and $|z'|^2 = ${say(dot(v, v), 2)}$. ${b < 0.03 ? "The ball swings on a segment." : `The curve is $${say(2 * a, 2)}$ long and $${say(2 * b, 2)}$ wide.`}`;
+  return `$|z|^2 = ${say(dot(z, z), 2)}$ and $|z'|^2 = ${say(dot(v, v), 2)}$. ${still(A, B) ? "The ball stays in the centre." : isFlat(A, B) ? "The ball swings on a segment." : b < 0.03 ? "The ball runs round a very thin ellipse." : `The curve is $${say(2 * a, 2)}$ long and $${say(2 * b, 2)}$ wide.`}`;
 };
 
 /* The square of it, with the clock ds = |z|² dt. */
@@ -68,8 +79,8 @@ export const ticks = (k, A, B, from, to, m) => {
   return out;
 };
 export const squareWords = (k, A, B) => {
-  const flat = Math.abs(area(A, B)) < 0.05;
-  if (flat) return "The point runs on a line through the centre, and its square on a line through the Sun.";
+  if (still(A, B) || (!k && len(B) < 1e-9)) return "Both points are at rest.";
+  if (isFlat(A, B)) return "The point runs on a line through the centre, and its square on a line through the Sun.";
   if (k > 0) {
     const [a, b] = halves(A, B);
     return `Left the ellipse has the half axes $${say(a, 2)}$ and $${say(b, 2)}$, and the pull comes from its centre. Right they are $${say((a * a + b * b) / 2, 2)}$ and $${say(a * b, 2)}$, and the Sun is $${say((a * a - b * b) / 2, 2)}$ away from the centre.`;
@@ -83,14 +94,19 @@ export const squareWords = (k, A, B) => {
 export const flat = (angle, x) => { const [p, q] = dir(angle); return (q / p) * x - (x * x) / (4 * p * p); };
 export const flatFocus = (angle) => [Math.sin(2 * angle), -Math.cos(2 * angle)];
 export const SUN = { r: 2, a: 2 };
-/** The other focus for a throw from (r, 0) in the direction `angle`: the mirror image of the way to the Sun in the line of the throw, 2a − r long. */
+/** The other focus for a throw from (r, 0) in the direction `angle`: mirror the direction from the Sun to the thrower in the line of the throw, and go 2a − r in the mirrored direction. */
 export const sunFocus = (angle) => add([SUN.r, 0], by(2 * SUN.a - SUN.r, dir(2 * angle)));
 /** The orbit with the foci 0 and f and the length 2a, as points. */
 export const orbit = (f, a, n = 180) => range(n + 1).map((i) => {
   const u = dir((TAU * i) / n), q = (4 * a * a - dot(f, f)) / (4 * a);
   return by(q / (1 - dot(f, u) / (2 * a)), u);
 });
-export const throwWords = (n, sun, foci) => `${n < 2 ? "One throw" : `${n} throws`}${sun ? " around the Sun" : ""}${n < 2 ? "" : ", all with the same speed"}.${foci ? (n < 2 ? " The small ring is a focus of its curve." : " Each small ring is a focus.") : ""}`;
+/** `up`: is the throw at 90° among them? On Earth it has no parabola, and around the Sun it gives the circle. */
+const fociWords = (n, sun, up) => {
+  if (n < 2) return !up ? " The small ring is a focus of its curve." : sun ? " Its curve is a circle, and both foci are in the Sun." : " This throw has no parabola and no focus. The short line marks its top. Near it lie the foci of the throws that are nearly vertical.";
+  return ` Each small ring is a focus.${!up ? "" : sun ? " The ring around the Sun belongs to the circle." : " The short line marks the top of the vertical throw, which has no focus."}`;
+};
+export const throwWords = (n, sun, foci, up) => `${n < 2 ? "One throw" : `${n} throws`}${sun ? " around the Sun" : ""}${n < 2 ? "" : ", all with the same speed"}.${foci ? fociWords(n, sun, up) : ""}`;
 
 /* The disc of paper: the Sun in the centre, the edge at 2a = 10, the mark at (8, 0). */
 export const DISC = { a: 5, c: 4, b: 3 };
@@ -107,10 +123,11 @@ export const foldWords = (f, n) => `${n === 1 ? "One fold" : `${n} folds`}. The 
 
 /* The board on the cone h = |w|: h = q + e·x. */
 export const lidR = (q, e, t) => { const d = 1 - e * Math.cos(t); return d > 1e-6 ? q / d : Infinity; };
-export const lidWords = (q, e) => {
-  const near = q / (1 + e);
+/** `top`: the height up to which the cone is drawn. */
+export const lidWords = (q, e, top) => {
+  const near = q / (1 + e), more = e >= 1 || q / (1 - e) > top + 1e-9 ? ` Only the part up to the height $${say(top)}$ is drawn.` : "";
   if (e < 1e-6) return `The board is level, $${say(q, 2)}$ above the Sun.`;
-  return `The board rises by $${say(e, 2)}$ for each unit. ${e < 1 ? `Its cut is closed. The shadow comes as near as $${say(near, 2)}$ to the Sun and goes as far as $${say(q / (1 - e), 2)}$.` : `The cut runs away and does not close. The shadow comes as near as $${say(near, 2)}$ to the Sun.`}`;
+  return `The board rises by $${say(e, 2)}$ for each unit. ${e < 1 ? `Its cut is closed. The shadow comes as near as $${say(near, 2)}$ to the Sun and goes as far as $${say(q / (1 - e), 2)}$.` : `The cut runs away and does not close. The shadow comes as near as $${say(near, 2)}$ to the Sun.`}${more}`;
 };
 
 /* The ellipse that turns: r = q / (1 − e cos κθ), with κ = m/100. */

@@ -249,7 +249,7 @@ Write $\frac{11}9 = 1 + \frac29$, and the others in the same way. What do you se
 +++ Ours
 Let $t = \frac1{x - 1}$. The new error is $1 - \frac1x = \frac{x - 1}x$, and one over it is $\frac x{x - 1} = 1 + \frac1{x - 1}$. So $t$ goes to $t + 1$. *The step is a shift.*
 
-If $x$ is a little above $1$, then $t$ is large and positive, and becomes larger. So $x$ comes in to $1$, and slowly: after $n$ steps the distance is $\frac1{t + n}$. For a tenth of the distance at the step $n$ one needs $10n + 9t$ steps in all. In the long run this is about ten times as many.
+If $x$ is a little above $1$, then $t$ is large and positive, and becomes larger. So $x$ comes in to $1$, and slowly: after $n$ steps the distance is $\frac1{t + n}$. The distance is at most a tenth of that at the step $n$ as soon as the number of steps is at least $10n + 9t$, so for the first time after $\lceil 10n + 9t\rceil$ steps. In the long run this is about ten times as many.
 
 If $x$ is a little below $1$, then $t$ is a large negative number, for example $-100$. For a hundred steps it goes up to $0$, and the distance to $1$ grows. The walk passes through $0$ and $\infty$ or jumps over them, and comes in to $1$ from the other side.
 :::
@@ -375,7 +375,7 @@ Here is the same field once more, with the two parts drawn in the enlarged pictu
 
 *Begin with a tangle that is nearly a star.*
 
-Most steps are not linear. But let $F(p) = p$, and let $F$ be differentiable at $p$. Then the derivative is a matrix, made of all the partial derivatives, and $F$ carries a small error $e$ to this matrix times $e$, up to something that is small even compared with $e$. The vectors other than $0$ that the matrix only multiplies by a number are its *eigenvectors*, and their factors are the *eigenvalues*. They can be complex numbers, and then the vectors have complex entries. For a real matrix such a factor comes together with its conjugate, and the two belong to a plane of real errors. In suitable coordinates the matrix turns this plane and changes all sizes in it by the same factor.
+Most steps are not linear. But let $F(p) = p$, and let $F$ be differentiable at $p$. Then the derivative is a matrix, made of all the partial derivatives, and $F$ carries a small error $e$ to this matrix times $e$, up to something that is small even compared with $e$. The vectors other than $0$ that the matrix only multiplies by a number are its *eigenvectors*, and their factors are the *eigenvalues*. They can be complex numbers, and then the vectors have complex entries. For a real matrix $M$ a factor $a + ib$ with $b \ne 0$ comes together with its conjugate. Let $u + iv$ be a vector for it, with real $u$ and $v$. If one compares the real and the imaginary parts, one gets $Mu = au - bv$ and $Mv = bu + av$. Neither of $u, v$ is a multiple of the other, for otherwise a real vector other than $0$ would have a factor that is not real. So $M$ keeps the plane of $u$ and $v$. In the coordinates that belong to these two vectors it is a turn, together with a multiplication by $\sqrt{a^2 + b^2}$.
 
 So it is in the field. Let $\omega = \cos 72° + i\sin 72°$, and let the friend $k$ have the number $\omega^{jk}$ for a fixed $j$. The mean of this number and the next one is $\frac{1 + \omega^j}2$ times the number. So $j = 0, 1, 2, 3, 4$ gives five eigenvalues. For $j = 0$ it is $1$. This is the centre. For $j = 1$ and $4$ the absolute value is $\cos 36°$, as for the pentagon, and for $j = 2$ and $3$ it is $\cos 72°$, as for the star. (The place of a friend has two coordinates, and each of them follows this rule. So each factor counts twice.)
 
@@ -398,11 +398,11 @@ And then? Two signals carry the friend $k$ to $\frac{P_k + 2P_{k + 1} + P_{k + 2
 :::
 
 :::read R:dev.top.fixed.eigenvalues.beyond-a-million | What do the eigenvalues promise, and what do they not promise?
-A step whose eigenvalues at $0$ are small and which leads from $(0, 1)$ beyond a million all the same. And another ruler, in which its linear part makes every vector shorter, so that everything near enough comes in.
+A step whose eigenvalues at $0$ are small and which leads from $(0, 1)$ beyond a million all the same. And another ruler, in which its linear part makes every vector other than $0$ shorter, so that everything near enough comes in.
 :::
 
 :::found
-An error with many parts has several factors. If all are smaller than $1$ in absolute value, everything near comes in. If one is larger, some points as near as you like go away. In the walk of the five friends the slowest part leaves its form behind: a slanted pentagon, unless this part was missing at the beginning.
+An error with many parts can have several factors. (Not every error is a sum of parts with one factor each.) If all are smaller than $1$ in absolute value, everything near comes in. If one is larger, some points as near as you like go away. In the walk of the five friends the slowest part leaves its form behind: a slanted pentagon, unless this part was missing at the beginning.
 :::
 
 # The computer that is wrong
@@ -530,7 +530,7 @@ Check that the new shares have the sum $1$ again. Which populations with all thr
 The sum of the new shares is $1 + h(xa + yb + zc)$, and $xz - xy + yx - yz + zy - zx = 0$. So it stays $1$. If all three shares are positive, nothing changes exactly when $a = b = c = 0$, that is, when $x = y = z = \frac13$.
 :::
 
-Is this balance one that lasts? In the picture the point goes round the centre, a little farther out with each round. It seems that in turn each kind comes nearer to dying out. Is it so for every beginning and every $h$? Or does the point stop moving outwards after a very long time?
+Is this balance one that lasts? In the picture the point goes round the centre, a little farther out with each round. It seems that it comes nearer and nearer to the border, where a kind is missing. Is it so for every beginning with all three kinds, except the balance itself, and for every $h$ between $0$ and $1$? Or does the point stop moving outwards after a very long time?
 
 We could calculate the eigenvalues. But they speak only about what is near the centre. We are looking for something that speaks about the whole triangle: a *height* that changes in one direction only.
 
@@ -547,7 +547,7 @@ The product is multiplied by $(1 + ha)(1 + hb)(1 + hc)$. These three numbers are
 One line, and it decides about all beginnings. The product $xyz$ is like a hill whose top is the balance, and for every population with all three kinds that is not in balance the next year leads downhill. On the border the product is $0$ and stays $0$.
 
 :::try border
-Could the product stop falling at some positive number? Show that it cannot: $xyz$ tends to $0$ for every beginning other than the balance with all three kinds present. So the population comes as near as you like to the border, where one kind is missing. (It need not always be the same kind.)
+Could the product stop falling at some positive number? Show that it cannot: $xyz$ tends to $0$ for every beginning other than the balance with all three kinds present. So the population comes as near as you like to the border, where one kind is missing. (This says that the smallest share tends to $0$. It does not say which kind has the smallest share, or whether this changes.)
 +++ A hint
 Suppose that the product tends to a number $m > 0$. The places of the walk have a point $q$ to which they come near again and again. What happens to $q$ in one year?
 +++ Ours
@@ -595,10 +595,10 @@ What happens to $xyz$ in time? Can the point come to the balance, or to the bord
 +++ Ours
 $(xyz)' = xyz\,\bigl((z - y) + (x - z) + (y - x)\bigr) = 0$. The product does not change at all. So the motion stays on a curve $xyz = \text{const}$. If one begins in the balance, one rests, and if one begins on the border, the product is $0$ for ever.
 
-Let the constant lie between $0$ and $\frac1{27}$. On a straight way from the centre to the border the shares are $\frac13 + td_1$, $\frac13 + td_2$, $\frac13 + td_3$ with $d_1 + d_2 + d_3 = 0$. The logarithm of the product has the derivative $\sum\frac{d_i}{\frac13 + td_i}$ in $t$. This is $3(d_1 + d_2 + d_3) = 0$ at the centre, and its own derivative $-\sum\frac{d_i^2}{(\frac13 + td_i)^2}$ is negative. So on each of these ways the product falls all the time, from $\frac1{27}$ to $0$, and takes the value exactly once, with a slope that is not $0$. So the points with this value form one smooth closed curve of finite length round the centre. One comes neither to the balance nor to the border. Nothing rests on the curve, since only the centre rests inside the triangle. So the speed is never smaller than some positive number, and one cannot turn back without resting. So one runs round the curve in a finite time and comes back, again and again.
+Let the constant lie between $0$ and $\frac1{27}$. On a straight way from the centre to the border the shares are $\frac13 + td_1$, $\frac13 + td_2$, $\frac13 + td_3$ with $d_1 + d_2 + d_3 = 0$. The logarithm of the product has the derivative $\sum\frac{d_i}{\frac13 + td_i}$ in $t$. This is $3(d_1 + d_2 + d_3) = 0$ at the centre, and its own derivative $-\sum\frac{d_i^2}{(\frac13 + td_i)^2}$ is negative. So on each of these ways the product falls all the time, from $\frac1{27}$ to $0$, and takes the value exactly once, with a slope that is not $0$. So in each direction from the centre there is one point with this value. As the slope is not $0$, its distance from the centre depends smoothly on the direction, by the [theorem on implicit functions](A:ana.contract.implicit-plane). So these points form one smooth closed curve round the centre, and its length is finite. One comes neither to the balance nor to the border. Nothing rests on the curve, since only the centre rests inside the triangle. So the speed is never smaller than some positive number, and one cannot turn back without resting. So one runs round the curve in a finite time and comes back, again and again.
 :::
 
-Neither in nor out! For a motion $x' = f(x)$, where $f$ has continuous derivatives, the *real parts* of the eigenvalues of the derivative of $f$ take the place of the absolute values, and $0$ takes the place of $1$. For if one looks at the linear part once in each unit of time, one sees a step with the eigenvalues $e^\lambda$, and their absolute values are $e^{\text{Re}\,\lambda}$. For the true motion near the point this needs a proof. If all real parts are negative, [everything near comes in](A:ana.ode.linearise). If one is positive, [the point is not stable](A:top.fixed.equilibrium): some points as near as you like get at least a certain distance away. Here the linear part carries $(d_1, d_2, d_3)$ to $\frac13(d_3 - d_2,\ d_1 - d_3,\ d_2 - d_1)$. For $d_1 + d_2 + d_3 = 0$, twice this is $-\frac13$ times the beginning. So the eigenvalues at the balance are $\pm\frac i{\sqrt3}$, and both real parts are $0$. The linear part says nothing, and it has a good reason: it cannot know whether the product stays the same or falls by a hair's breadth in each round. The height knows.
+Neither in nor out! For a motion $x' = f(x)$, where $f$ has continuous derivatives, the *real parts* of the eigenvalues of the derivative of $f$ take the place of the absolute values, and $0$ takes the place of $1$. For if one looks at a linear motion $v' = Av$ once in each unit of time, one sees a linear step. [Its eigenvalues are the numbers $e^\lambda$](A:top.fixed.flow-by-steps), where $\lambda$ runs through the eigenvalues of $A$, and their absolute values are $e^{\text{Re}\,\lambda}$. For the true motion near the point this needs a proof. If all real parts are negative, [everything near comes in](A:ana.ode.linearise). If one is positive, [the point is not stable](A:top.fixed.equilibrium): some points as near as you like get at least a certain distance away. Here the linear part carries $(d_1, d_2, d_3)$ to $\frac13(d_3 - d_2,\ d_1 - d_3,\ d_2 - d_1)$. For $d_1 + d_2 + d_3 = 0$, twice this is $-\frac13$ times the beginning. So the eigenvalues at the balance are $\pm\frac i{\sqrt3}$, and both real parts are $0$. The linear part says nothing, and it has a good reason: it cannot know whether the product stays the same or falls by a hair's breadth in each round. The height knows.
 
 :::law A height that cannot rise
 In the space $\mathbb R^d$, for example in the plane, let $p$ be a point that stays put under a continuous step or a flow, and let $V$ be a continuous function near $p$ that is $0$ at $p$ and positive at all other points near $p$. If $V$ never becomes larger along the motion, then [everything that starts near enough to $p$ stays near $p$](A:top.fixed.watching). If moreover $V$ becomes smaller at each step, except at $p$, then everything near enough to $p$ tends to $p$. (For a flow $x' = f(x)$ let $f$ and $V$ have continuous derivatives. The second part then asks that its [derivative along the motion](A:ana.plane-flows.lyapunov) is negative except at $p$.)
@@ -642,10 +642,12 @@ Without the square it would be a turn round $0$, by an angle $\alpha$ that we me
 
 *Choose the angle, and how far from* $0$ *one begins. The picture shows the places that fit into it, from at most two thousand steps. It stops if the walk gets more than* $2$ *away from* $0$*.*
 
+From there each step leads farther out: if $|z| > 2$, then $|\lambda z + z^2| \ge |z|\,(|z| - 1) > |z|$.
+
 :::try petals
 Take $\alpha = \frac13$, then $\alpha = 0.618\dots$ What do you see?
 +++ Ours
-With a third of a turn one leaps between three arms. From the distance $0.20$ the arms seem to lead towards $0$, very slowly: after $300$ steps one is about $0.0975$ away, and after $2000$ steps still about $0.048$. From $0.41$ one is more than $2$ away after $17$ steps. (What happens in the end the picture does not prove.) Near $0$ each step still turns by about a third, but the places do not lie on closed curves round $0$.
+With a third of a turn one leaps between three arms. From the distance $0.20$ the arms seem to lead towards $0$, very slowly: after $300$ steps one is about $0.0975$ away, and after $2000$ steps still about $0.048$. From $0.41$ one is more than $2$ away after $17$ steps. (What happens in the end the picture does not prove.) Near $0$ each step still turns by about a third. In the picture one sees three arms and no closed curve. That there are really no good names here is shown in the next task.
 
 With the golden number the places of a walk lie on a closed curve around $0$, for each start that is not too far out. Close to $0$ it is nearly a circle, and farther out it becomes more and more ragged. It looks as if one had bent the circles of a turn.
 :::

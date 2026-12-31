@@ -39,7 +39,11 @@ export default function Shadow() {
     }
     const p = `${X(v).toFixed(1)} ${Y(x).toFixed(1)}`;
     const on = allowed(x);
-    if (!last || last.on !== on) strokes.push({ d: `M${last ? last.at : p}`, on });
+    if (last && !last.on && on) {
+      // The bound is reached here: the grey part ends and the allowed part begins at this point.
+      strokes[strokes.length - 1].d += `L${p}`;
+      strokes.push({ d: `M${p}`, on });
+    } else if (!last || last.on !== on) strokes.push({ d: `M${last ? last.at : p}`, on });
     strokes[strokes.length - 1].d += `L${p}`;
     last = { on, at: p };
   }

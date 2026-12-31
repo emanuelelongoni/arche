@@ -121,7 +121,7 @@ If one thinks of the closed sets as wishes, then a point that grants any finitel
 
 So let a nonempty family $\mathcal F$ of closed subsets of $X$ be given, any finitely many of which have a common point. We look for a common point of all. We have a strange tool, namely that shadows are closed for every space of parameters. So we have to *build* a space of parameters from the family. We want a limit of solvable problems whose solution is the point we look for.
 
-Here is one. The parameters are the points of $X$ and [one more point, $\infty$][^infinity]. The problem with the parameter $z \in X$ is easy: *find an unknown $x$ that is equal to $z$.* The parameters should tend to $\infty$ if for each set $F$ of $\mathcal F$ they lie in $F$ from some moment on. So we call a set $W$ of parameters open if it does not contain $\infty$, or if it contains $\infty$ and all points of $F_1 \cap \dots \cap F_k$ for some finitely many sets $F_1, \dots, F_k$ of $\mathcal F$.
+Here is one. The parameters are the points of $X$ and [one more point, $\infty$][^infinity]. For the parameter $z \in X$ we want one solution at least, namely $x = z$. The parameters should tend to $\infty$ if for each set $F$ of $\mathcal F$ they lie in $F$ from some moment on. So we call a set $W$ of parameters open if it does not contain $\infty$, or if it contains $\infty$ and all points of $F_1 \cap \dots \cap F_k$ for some finitely many sets $F_1, \dots, F_k$ of $\mathcal F$.
 
 [^infinity]: ![infinity]
   The family of the sets $x \ge n$ on the line. The parameters tend to $\infty$ if they become larger than each $n$.
@@ -134,7 +134,7 @@ A union of open sets is open, since one that contains $\infty$ is enough. If $W$
 If $\lbrace \infty \rbrace$ were open, then some $F_1 \cap \dots \cap F_k$ would be empty. But any finitely many sets of $\mathcal F$ have a common point.
 :::
 
-Let $C$ be the smallest closed set that contains all pairs $(z, z)$ with $z \in X$. Its shadow contains all $z \in X$, and by assumption it is closed. If $\infty$ were not in the shadow, the set $\lbrace \infty \rbrace$ would be open, and it is not. So there is a pair $(\infty, x)$ in $C$.
+Let $C$ be the smallest closed set that contains all pairs $(z, z)$ with $z \in X$. A parameter $z$ may get further solutions in this way, but this does no harm. We only need that it has one. The shadow of $C$ contains all $z \in X$, and by assumption it is closed. If $\infty$ were not in the shadow, the set $\lbrace \infty \rbrace$ would be open, and it is not. So there is a pair $(\infty, x)$ in $C$.
 
 Does $x$ lie in every set $F$ of $\mathcal F$? Let $V$ be an open set around $x$. Then $(F \cup \lbrace \infty \rbrace) \times V$ is an open rectangle around $(\infty, x)$. Since $(\infty, x)$ belongs to the smallest closed set that contains all $(z, z)$, the rectangle contains one of them. For this $z$ we have $z \in F$ and $z \in V$. So every open set around $x$ meets $F$, and since $F$ is closed, $x \in F$. We have found the common point.
 

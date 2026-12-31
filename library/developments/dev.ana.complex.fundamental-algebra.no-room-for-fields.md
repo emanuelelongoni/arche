@@ -18,7 +18,7 @@ For an odd degree the graph gives a reason. For the degree $2$ the square root d
 
 [^above]: For $x\ge-1$ neither $x^6$ nor $x+1$ is negative, and they are not both $0$. For $x<-1$ we have $x^6>-x$. So $x^6+x+1>0$ for all real $x$.
 
-You may know [a proof][^sums] that combines the two. It passes to numbers that are mixed from the sum and the product of two roots, one for each pair of roots. For the degree $6$ there are $15$ pairs, and $15$ is odd. If the degree is even, it is made odd in this way step by step.
+You may know [a proof][^sums] that combines the two. It passes to numbers that are mixed from the sum and the product of two roots, one for each pair of roots. Here one writes the roots in a list, each as often as its multiplicity says, and counts pairs of *places* in the list. For the degree $6$ there are $15$ pairs, and $15$ is odd. If the degree is even, it is made odd in this way step by step.
 
 [^sums]: [Why does one square root pay for all real equations?](/read/dev.ana.complex.fundamental-algebra.unseen-roots)
 
@@ -116,7 +116,7 @@ And where does the proof *break* for the rational numbers? There $X^3-2$ has an 
 :::pause
 Compare this proof with the one that uses pairs of roots. Where is the odd number there, and where is it here?
 +++
-There one goes from an even degree $n=2^km$ to the $\frac{n(n-1)}2$ pairs, whose number contains one factor $2$ less. The new numbers are $x+y+txy$ for the pairs $x,y$ of roots, with a real $t$. After $k$ steps the degree is odd, and the graph applies. On the way back one finds a pair for which two different $t$ give complex numbers. So one knows its sum and its product, and a quadratic equation gives the two roots. Here the theorem of Sylow gives in one step a subgroup whose order is the full power of $2$ and whose index is the odd number $m$. One polynomial, $(X^2+1)p\bar p$, is enough, and no sequence of polynomials for pairs is needed.
+There one begins with a *real* polynomial, and for complex coefficients with $p\bar p$ in the place of $p$. Let its degree be $n=2^ku$ with an odd $u$ and $k\ge1$. The $n$ roots stand in a list, with their multiplicities, and one goes to the $\frac{n(n-1)}2$ pairs of places, whose number contains one factor $2$ less. The new numbers are $x+y+txy$ for the pairs $x,y$, with a real $t$, and equal ones are counted as often as they come. The polynomial with these roots is real again, since every symmetry over $\mathbb{R}$ of a field with all the roots only permutes them. After $k$ steps the degree is odd, and the graph applies. On the way back one finds a pair for which two different $t$ give complex numbers. So one knows its sum and its product, and a quadratic equation gives the two roots. Here the odd number belongs to the *group*, and it need not be $u$. Let $|G|=2^am$ with an odd $m$. The theorem of Sylow gives in one step a subgroup of the order $2^a$, whose index is $m$. One polynomial, $(X^2+1)p\bar p$, is enough, and no sequence of polynomials for pairs is needed.
 :::
 
 ::drills carry

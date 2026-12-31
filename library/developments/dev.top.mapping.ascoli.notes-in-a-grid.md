@@ -54,7 +54,7 @@ $$d(f(y), f(x)) < \varepsilon \quad \text{for all } y \in U \text{ and all } f \
 
 The set $U$ may depend on $x$ and on $\varepsilon$, but not on $f$. If there is a common margin at each place for each error, the set $F$ is called *equicontinuous*.
 
-If a map is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all), one radius serves for this map and all *places*, for a given error. The balls around different places are different, but they are equally large. Here the place is fixed, and one neighbourhood serves for all *maps*.
+If a map is [uniformly continuous](/read/dev.top.finite.induction.one-margin-for-all), one radius serves for this map and all *places*, for a given error. So the balls around all places can be taken with the same radius. Here the place is fixed, and one neighbourhood serves for all *maps*.
 
 ::live top-mapping/margin
 
@@ -75,7 +75,7 @@ Let $K$ be a nonempty compact metric space, and let $f_1, f_2, \dots$ be functio
 :::
 
 :::recall guess
-That the functions are continuous and stay between $0$ and $1$ is not enough, as the sines show. It is enough that they hesitate *together*: one margin at each place and for each error that serves for all of them. A single sequence can have a uniformly convergent subsequence without this. But if *every* sequence chosen from a set of functions is to have one, the common margins are necessary, as we shall see now.
+That the functions are continuous and stay between $0$ and $1$ is not enough, as the sines show. It is enough that they hesitate *together*: one margin at each place and for each error that serves for all of them. A single sequence can have a uniformly convergent subsequence without this. For example, let every second function be $0$, and let the others be $x, x^2, x^3, \dots$ The zeros converge, but there is no common margin at $1$: all powers are $1$ there, and at each $y < 1$ the late ones are less than $\frac12$. But if *every* sequence chosen from a set of functions is to have one, the common margins are necessary, as we shall see now.
 :::
 
 ::drills common-margin
@@ -111,7 +111,7 @@ In this theorem $K$ need not have a distance. The diagonal still works. For each
 
 For each place $x$ let $C_x$ be a compact set in $Y$ that contains all values $f(x)$ with $f \in F$. Regard a map as the collection of all its values. Then $F$ lies in the product of all the sets $C_x$, and [this product is compact](/read/dev.top.compact.tychonoff.shoes-and-socks). Let $G$ be the closure of $F$ *in the product*. It is compact, but for a poor topology, in which one sees finitely many places at a time.
 
-*The common margin makes this topology a good one.* Let $U$ be a common margin of $F$ at $x$ for the error $\varepsilon$. For each fixed $y \in U$ the distance $d(g(y), g(x))$ depends continuously on the point $g$ of the product, for it depends on two values of $g$ only. So the condition $d(g(y), g(x)) \le \varepsilon$ describes a closed set, and it passes from $F$ to its closure $G$. *It matters that $\le$ stands here, for $<$ can be lost in the limit.* If one starts with the error $\frac\varepsilon2$, one gets a common margin of $G$ for $\varepsilon$ with $<$. In particular the maps in $G$ are continuous. Now let $x_1, \dots, x_m$ be places whose margins for the error $\varepsilon$ cover $K$. If two maps of $G$ differ by less than $\varepsilon$ at these $m$ places, they differ by less than $3 \varepsilon$ everywhere. *The reason is once more the three terms.* So maps of $G$ that are near each other at suitable finitely many places are near for the greatest distance. The converse is clear. So on $G$ the poor topology and the one of the greatest distance are the same. Hence $G$ is compact for the greatest distance, and it contains the closure of $F$.
+*The common margin makes this topology a good one.* Let $U$ be a common margin of $F$ at $x$ for the error $\varepsilon$. For each fixed $y \in U$ the distance $d(g(y), g(x))$ depends continuously on the point $g$ of the product. For the values $g(x)$ and $g(y)$ are two coordinates of $g$, and coordinates are continuous. And by the triangle inequality a distance depends continuously on its two points. So the condition $d(g(y), g(x)) \le \varepsilon$ describes a closed set, and it passes from $F$ to its closure $G$. *It matters that $\le$ stands here, for $<$ can be lost in the limit.* If one starts with the error $\frac\varepsilon2$, one gets a common margin of $G$ for $\varepsilon$ with $<$. In particular the maps in $G$ are continuous. Now let $x_1, \dots, x_m$ be places whose margins for the error $\varepsilon$ cover $K$. If two maps of $G$ differ by less than $\varepsilon$ at these $m$ places, they differ by less than $3 \varepsilon$ everywhere. *The reason is once more the three terms.* So maps of $G$ that are near each other at suitable finitely many places are near for the greatest distance. The converse is clear. So on $G$ the poor topology and the one of the greatest distance are the same. Hence $G$ is compact for the greatest distance, and it contains the closure of $F$.
 
 ::proofs two-proofs
 
@@ -166,9 +166,9 @@ You may leave out more members. Then each function oscillates much faster than t
 +++ hint
 Look for intervals $I_1 \supseteq I_2 \supseteq \dots$ on which the chosen functions are alternately at least $\frac12$ and at most $-\frac12$.
 +++
-If a subsequence converged at every point, each part of it would too. So we may assume that the members have the numbers $j_1 < j_2 < \dots$ with $j_1 \ge 1$ and $j_{i+1} \ge j_i + 3$. The function $h_j$ repeats itself after the length $2^{1-j}$. In each such period it is at least $\frac12$ on an interval of a third of the length, and at most $-\frac12$ on another one.
+If a subsequence converged at every point, each part of it would too. So we may assume that the members have the numbers $j_1 < j_2 < \dots$ with $j_1 \ge 1$ and $j_{i+1} \ge j_i + 3$. The function $h_j$ repeats itself after the length $2^{1-j}$. Let $T$ be this length, and look at a period $[mT, (m + 1)T]$ with a whole number $m$. There $h_j$ is at least $\frac12$ from $mT + \frac T{12}$ to $mT + \frac{5T}{12}$, and at most $-\frac12$ from $mT + \frac{7T}{12}$ to $mT + \frac{11T}{12}$. Each of these intervals has a third of the length $T$.
 
-Let $I_1$ be a closed interval in $[0, 1]$ of the length $\frac13 \cdot 2^{1 - j_1}$ with $h_{j_1} \ge \frac12$. Suppose that $I_i$ is chosen, with the length $\frac13 \cdot 2^{1 - j_i}$. The period of the next function is at most $\frac18 \cdot 2^{1 - j_i}$. Two such periods are shorter than $I_i$, so $I_i$ contains a whole period. In it choose $I_{i+1}$ of a third of the period, such that $h_{j_{i+1}}$ is at least $\frac12$ there if $i + 1$ is odd, and at most $-\frac12$ if it is even.
+Let $I_1$ be a closed interval in $[0, 1]$ of the length $\frac13 \cdot 2^{1 - j_1}$ with $h_{j_1} \ge \frac12$. Suppose that $I_i$ is chosen, with the length $\frac13 \cdot 2^{1 - j_i}$. The period of the next function is at most $\frac18 \cdot 2^{1 - j_i}$. Two such periods are shorter than $I_i$, so $I_i$ contains a whole period of this kind. In it choose $I_{i+1}$ of a third of the period, such that $h_{j_{i+1}}$ is at least $\frac12$ there if $i + 1$ is odd, and at most $-\frac12$ if it is even.
 
 Some $x$ lies in all the intervals. The values $h_{j_i}(x)$ are alternately at least $\frac12$ and at most $-\frac12$, so they do not converge.
 :::
@@ -185,8 +185,8 @@ $$(Tg)(x) = \int_0^1 k(x, s) \, g(s) \, ds.$$
 +++ hint
 The common margin has to come from $k$, for each $g_i$ is continuous, but the only estimate that holds for all of them is $|g_i| \le 1$. Use that $k$ is uniformly continuous.
 +++
-(a) The function $k$ is continuous on a compact square, so $|k| \le M$ for some $M$, and $k$ is uniformly continuous. Let $\varepsilon > 0$. There is $\delta > 0$ with $|k(x, s) - k(y, s)| \le \varepsilon$ for all $s$ if $|x - y| < \delta$. Then
-$$|(Tg_i)(x) - (Tg_i)(y)| \le \int_0^1 |k(x, s) - k(y, s)| \, |g_i(s)| \, ds \le \varepsilon.$$
+(a) The function $k$ is continuous on a compact square, so $|k| \le M$ for some $M$, and $k$ is uniformly continuous. Let $\varepsilon > 0$. There is $\delta > 0$ with $|k(x, s) - k(y, s)| \le \frac\varepsilon2$ for all $s$ if $|x - y| < \delta$. Then
+$$|(Tg_i)(x) - (Tg_i)(y)| \le \int_0^1 |k(x, s) - k(y, s)| \, |g_i(s)| \, ds \le \frac\varepsilon2 < \varepsilon.$$
 This margin does not depend on $i$. Moreover $|Tg_i| \le M$. The theorem of Arzelà and Ascoli gives the subsequence.
 
 (b) If $T$ were the identity, each sequence of continuous functions with $|g_i| \le 1$ would have a uniformly convergent subsequence. The sines $\sin(2^i \pi x)$ have none, for any two of them differ by $1$ somewhere: for $i < j$ take $x = \frac1{2^{i+1}}$.

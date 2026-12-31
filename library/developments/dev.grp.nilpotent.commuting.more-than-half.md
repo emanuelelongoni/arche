@@ -31,7 +31,7 @@ For a direct product [the chances are multiplied][^mult]. So $\frac58 \cdot \fra
 
 [^mult]: Two pairs $(g, h)$ and $(g', h')$ commute exactly if $g$ commutes with $g'$ and $h$ with $h'$. For random elements these are independent.
 
-[^poly]: Each turn is conjugate only to itself and its inverse. The reflections form one class if $n$ is odd, and two if $n$ is even, because conjugating with a turn changes the number of a reflection by two. So there are $\frac{n+3}2$ classes for odd $n \ge 3$ and $\frac{n+6}2$ for even $n \ge 4$. One divides this by $2n$.
+[^poly]: Each turn is conjugate only to itself and its inverse. The reflections form one class if $n$ is odd, and two if $n$ is even. For let $r$ be the turn through one corner and $s$ a reflection, and number the reflections $r^is$ by $i$ modulo $n$. Conjugating with $r$ carries $i$ to $i + 2$, and conjugating with $s$ carries $i$ to $-i$. The elements $r$ and $s$ generate the group. So for odd $n$ one gets from $0$ to each number, and for even $n$ exactly to the even ones, and from $1$ to the odd ones. So there are $\frac{n+3}2$ classes for odd $n \ge 3$ and $\frac{n+6}2$ for even $n \ge 4$. One divides this by $2n$.
 
 :::recall guess
 Compare with what you found:

@@ -408,12 +408,12 @@ Let $a$, $b$, $c$ be the three groups. Which isomorphism belongs to the change f
 At the change from $a$ to $b$ the whole group $V$ stands above and $1$ below, and $V/a \cong b$ and $V/b \cong a$. So the upper piece becomes the lower one and the lower one the upper one, and this is so at every change. After an even number of changes the pieces stand as before, for example if one goes from $a$ to $b$ and straight back. After an odd number they have changed places, for example if one goes from $a$ to $b$, to $c$ and back to $a$.
 :::
 
-For two different ways $a$ and $b$ there is a clear rule: a change exchanges the pieces. But these rules do not fit together. From $a$ to $b$ directly the red piece goes down. Over $c$ it goes down and up again. *The list of the pieces belongs to the group. Names for the pieces that are valid on all ways at once do not exist*, as long as one names them by following the changes.
+For two different ways $a$ and $b$ there is a clear rule: a change exchanges the pieces. But these rules do not fit together. From $a$ to $b$ directly the red piece goes down. Over $c$ it goes down and up again. *The group fixes which pieces occur and how often, up to isomorphism. Their order can vary. Names for the pieces that are valid on all ways at once do not exist*, as long as one names them by following the changes.
 
 It is like two equal coins in a purse. One can count them, but after some time nobody can say which was the first.
 
 :::found
-Suppose that two first steps can always meet again after one step each, with exchanged names, and that one play comes to an end. Then the end, the number of steps and the list of names are fixed. For groups the meeting place is $M \cap N$, because $M/(M \cap N)$ and $G/N$ are the same.
+Suppose that two first steps can always meet again after one step each, with exchanged names, and that one play comes to an end. Then for all plays from the same position the end, the number of steps and how often each name occurs are fixed. The order of the names can vary. For groups the meeting place is $M \cap N$, because $M/(M \cap N)$ and $G/N$ are the same.
 :::
 
 And if a way never comes to $1$, is there nothing left to compare?
@@ -690,7 +690,7 @@ Two pushes at different places can be done in any order. So by the law it is eno
 
 If the place $0$ is empty and the others are filled, one coin more fills it. That is the step from $2k$ to $2k + 1$.
 
-Now let the places $-k, \dots, k$ be filled, and put one more coin on $0$. Push at $0$. Then $0$ is empty, and at $1$ and $-1$ there is one coin more. If $k = 0$, nothing lay there, and all is at rest. Otherwise two coins lie at each of the two places. We claim for $1 \le j < k$: if $0$ is empty, two coins lie at $j$ and at $-j$, and one lies on each other place from $-k$ to $k$, then one can reach the same with $j + 1$ in place of $j$. Push at $j$ and at $-j$. Now these are empty, and at $j + 1$ there is one coin more, and at $j - 1$, too. If $j > 1$, there are two at $j - 1$. Push there, then at $j - 2$, and so on down to $1$. Each push fills the place that was emptied just before. Do the same on the other side. In the end one coin comes to $0$ from each side, and there are two. Push at $0$. This fills $1$ and $-1$, and $0$ is empty again. (If $j = 1$, the two pushes at $1$ and $-1$ bring two coins to $0$ at once, and one pushes there.) So the claim holds. For $j = k$ one makes the same pushes. Only now the new coins come to $k + 1$ and $-k - 1$, where nothing was, and lie there alone. All is at rest, and it is the picture for $2k + 2$.
+Now let the places $-k, \dots, k$ be filled, and put one more coin on $0$. Push at $0$. Then $0$ is empty, and at $1$ and $-1$ there is one coin more. If $k = 0$, nothing lay there, and all is at rest. Otherwise two coins lie at each of the two places. We claim for $1 \le j < k$: if $0$ is empty, two coins lie at $j$ and at $-j$, and one lies on each other place from $-k$ to $k$, then one can reach the same with $j + 1$ in place of $j$. Push at $j$ and at $-j$. Now both are empty. The push at $j$ has sent one coin to $j + 1$ and one to $j - 1$, and the push at $-j$ one to $-j - 1$ and one to $-j + 1$. If $j > 1$, there are two at $j - 1$. Push there, then at $j - 2$, and so on down to $1$. Each push fills the place that was emptied just before. Do the same on the other side. In the end one coin comes to $0$ from each side, and there are two. Push at $0$. This fills $1$ and $-1$, and $0$ is empty again. (If $j = 1$, the two pushes at $1$ and $-1$ bring two coins to $0$ at once, and one pushes there.) So the claim holds. For $j = k$ one makes the same pushes. Only now the new coins come to $k + 1$ and $-k - 1$, where nothing was, and lie there alone. All is at rest, and it is the picture for $2k + 2$.
 
 Count the pushes. From $j$ to $j + 1$ one needs $j$ pushes on each side and one in the middle, together $2j + 1$. With the first push the new pair of coins therefore costs $1 + 3 + 5 + \dots + (2k+1) = (k+1)^2$ pushes. So for $2k$ or $2k + 1$ coins there are
 $$1^2 + 2^2 + \dots + k^2$$
@@ -716,5 +716,5 @@ Often one sees nothing of the kind. Then look at two first steps. If they can al
 
 For groups the meeting place is the intersection, and the names are the pieces. For numbers it is the greatest common divisor. Among the numbers $1, 5, 9, 13, \dots$ it can be missing, and there $441$ has two different products of numbers that cannot be split.
 
-What stays the same is the list. It is not the group. How the pieces are put together, the list does not say.
+What stays the same is the list of the pieces, up to order. It is not the group. How the pieces are put together, the list does not say.
 :::

@@ -137,7 +137,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If the highest point moves with $n$, go with it: put $x = r + u$ with the true top $r = r_n$.
 - Look at the second derivative at the top. If it is negative, it suggests the width $\frac1{\sqrt{|h_n''(r)|}}$. Then check that the exponent is nearly a parabola over such a distance.
-- The exponent must be right up to an error that tends to $0$. If one misses an inner top by $d$, the exponent is too small by $-\frac12h_n''(\xi)d^2$, with $\xi$ between the two places. One may take the second derivative at the top itself if it hardly changes on the way.
+- The exponent must be right up to an error that tends to $0$. If one misses an inner top by $d$, the exponent is too small by $-\frac12h_n''(\xi)d^2$, with $\xi$ between the two places. One may take the second derivative at the top itself if, on the whole way, it differs from the one at the top by at most some $\varepsilon_n$ with $\varepsilon_nd^2 \to 0$.
 - Counting can lead to integrals. The moments of the bell curve count pairings.
 :::
 

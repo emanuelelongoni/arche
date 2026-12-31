@@ -24,7 +24,7 @@ export default function Guests() {
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 300" className="art art--square" role="img" aria-label={`The piles for ${n} guests. ${best.length > 1 ? "The two highest have" : "The highest has"} ${most} people watching.`}>
-          <path className="axis" d="M10 270H450" />
+          <path className="axis" d={`M10 270H450M${round(X(0))} 270v12M${round(X(n))} 270v12`} />
           {w.map((v, k) =>
             v < top / 800 ? null : <rect key={k} className={best.includes(k) ? "rl-wash--b" : "rl-wash"} x={round(X(n - 2 * k) - wide / 2)} y={round(270 - (235 * v) / top)} width={round(wide)} height={round((235 * v) / top)} />,
           )}
@@ -36,7 +36,7 @@ export default function Guests() {
             On the average {dec(mean, 2)} people watch.
           </p>
           <p>
-            That is the dot on the line, and √{n} = {dec(Math.sqrt(n), 2)} is the dashed line. The line goes from nobody watching to all {n}. The numbers of people who watch are all {n % 2 ? "odd" : "even"}, because the others dance in pairs. Piles lower than 1/800 of the highest are not drawn.
+            That is the dot on the line, and √{n} ≈ {dec(Math.sqrt(n), 2)} is the dashed line. The two short marks below the line stand for nobody watching and for all {n}. The numbers of people who watch are all {n % 2 ? "odd" : "even"}, because the others dance in pairs. Piles lower than 1/800 of the highest are not drawn.
           </p>
           <p>
             {best.length > 1 ? "The two highest piles have" : "The highest pile has"} {most} watching. {best.length > 1 ? "Each" : "It"} holds about {dec(100 * top, 0)} per cent of all pictures.

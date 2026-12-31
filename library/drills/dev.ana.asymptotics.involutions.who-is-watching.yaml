@@ -138,14 +138,14 @@ piles:
       load: 3
       belief: Small in proportion means harmless.
     form: choice
-    question: '"$r = \sqrt n - \frac12 + \cdots$, and for large $n$ the $\frac12$ is nothing compared with $\sqrt n$. So I leave it out." When is this harmless?'
+    question: 'An exponent $h_n$ has its highest point at $r_n$, and $r_n - \sqrt n \to -\frac12$. Somebody says "for large $n$ the $\frac12$ is nothing compared with $\sqrt n$" and takes $h_n(\sqrt n)$ in place of $h_n(r_n)$. Which condition makes sure that $e^{h_n(\sqrt n)}$ divided by $e^{h_n(r_n)}$ tends to $1$?'
     options:
-    - always
-    - never
-    - if the exponent changes only by something that tends to $0$ between the true top and the place $\sqrt n$
+    - None is needed. It is always so.
+    - None helps. It is never so.
+    - $h_n(r_n) - h_n(\sqrt n) \to 0$
     notes:
     - With the dancers it gives the wrong factor $e^{-1/4}$.
-    - Think of $n! = \int x^ne^{-x}\,dx$, where the width is $\sqrt n$.
+    - Try $h_n(x) = -\frac{(x - r_n)^2}{2n}$.
     - ''
     answer: 2
     explanation: The error of the exponent becomes a factor, so it must tend to $0$. With the dancers it tends to $\frac14$, so $\frac12$ matters. It is harmless, for example, if the second derivative tends to $0$ everywhere on the way between the two places, by one bound for the whole way. This follows from Taylor's formula.

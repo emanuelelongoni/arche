@@ -1,0 +1,196 @@
+---
+id: dev.prob.chance.one-coin.three-friends
+title: Can one fair coin imitate every chance?
+status: draft
+commission: the reading "what-can-one-coin-imitate" of the inquiry "chance-means" in docs/proposals/levels (issue 3774)
+mathematics: dev.prob.chance.one-coin.three-friends/mathematics.yaml
+raised: 2027-01-01
+mathematics-changed: yes
+assumes: [dev.prob.chance.no-equal-weights.mine-or-yours, dev.prob.chance.tail-sum.double-until-you-win]
+---
+
+Three friends have one piece of cake and one fair coin. They want to choose one of them, each with the same chance. It is late, so before the first toss they want to agree on how many tosses there will be.
+
+:::write guess line | Your guess
+What is the smallest number of tosses with which it can be done?
+:::
+
+## In advance
+
+Two tosses have four results, $HH$, $HT$, $TH$, $TT$. They cannot be shared out equally among three people. Three tosses have eight results, and four tosses have sixteen.
+
+:::pause
+Is there any number $n$ of tosses that works?
++++
+No. There are $2^n$ words of $n$ tosses, all equally likely. If the first friend is chosen for $a$ of these words, their chance is $\frac a{2^n}$. For $\frac a{2^n} = \frac13$ one would need $3a = 2^n$. But $3$ does not divide a power of $2$.
+:::
+
+This also covers a plan that sometimes stops early, as long as it never takes more than $n$ tosses. One goes on tossing up to $n$ without looking, and nothing changes.
+
+So one coin cannot choose among three friends. Is this the end? Read the sentence once more, and look for the word that does all the work. It is "in advance".
+
+:::pause
+Drop the wish to know the number of tosses beforehand. Find a way for the three friends.
++++
+Toss twice. $HH$ is for the first friend, $HT$ for the second and $TH$ for the third. If $TT$ comes, begin again.
+:::
+
+Nobody is preferred, for in every round each friend has the same chance $\frac14$. The three chances are equal, and as we shall see in a moment, nothing is left over for playing for ever. So each has $\frac13$.
+
+How long does it take? The first round takes place for certain, the second one with the chance $\frac14$, the third with $\frac1{16}$. [The mean of a waiting time is the sum of the chances that one gets so far](/read/dev.prob.chance.tail-sum.double-until-you-win). So there are $1 + \frac14 + \frac1{16} + \cdots = \frac43$ rounds on average, and $\frac83$ tosses. *The number of tosses has no bound, and still it is less than three on average.*
+
+## Any chance you like
+
+Now somebody asks for more. You are to say yes with the chance $p$ and no otherwise, where $p$ is any number from $0$ to $1$, say $p = \frac1\pi$. You have only the coin. The way of the three friends doesn't help, for no number of results is right.
+
+Here is a thought from another side. If you could throw a dart at the stick from $0$ to $1$, with the same chance for all pieces of the same length, you would say yes if it lands to the left of $p$. Let the coin throw the dart. [The first toss says in which half it lands, the second in which half of this half, and so on.][^halves]
+
+[^halves]: ![halves]
+  The stick and the mark at $p = \frac13$. Heads takes the right half of what is left, tails the left one. As soon as $p$ is not in the piece, one can stop.
+
+To know the place of the dart exactly, one would have to toss for ever. *But nobody asked where the dart is. The question is only on which side of $p$ it is.*
+
+:::pause
+When can you stop?
++++
+As soon as the piece in which the dart lies does not contain $p$ any more. If the piece is to the left of $p$, say yes, and if it is to the right, say no. After each toss only one of the two halves contains $p$. So each toss ends the matter with the chance $\frac12$.
+:::
+
+So you need only two tosses on average, and it doesn't matter which $p$ you were given. The number $\frac1\pi$ is as cheap as $\frac13$.
+
+::live prob-chance/own-dart
+
+To write this down cleanly, use binary digits. Every $p$ from $0$ to $1$ is a sum
+
+$$p = \frac{b_1}2 + \frac{b_2}4 + \frac{b_3}8 + \cdots \qquad \text{with digits } b_k = 0 \text{ or } 1 .$$
+
+For $\frac13$ the digits are $0, 1, 0, 1, 0, 1, \dots$, because $\frac14 + \frac1{16} + \frac1{64} + \cdots = \frac13$. The digits of $p$ say in which half $p$ lies each time, and the tosses say where the dart lies. *Stop at the first place where the two differ.*
+
+:::atom prob.chance.one-coin | One coin is enough
+Let $p$ be a number from $0$ to $1$, with binary digits $b_1, b_2, b_3, \dots$ Toss a fair coin, and write $1$ for heads and $0$ for tails. Stop at the first toss that differs from the digit at its place. If this digit is $1$, say yes, and if it is $0$, say no.
+
+Then you say yes with the chance $p$, and you need two tosses on average, whatever $p$ is.
+
+But if at most $n$ tosses are allowed, the chance of yes is always a fraction $\frac a{2^n}$ with a whole number $a$.
+:::
+
+This is the dart again. Heads stands for the right half, where the digit is $1$. If the digit is $1$ and the toss shows $0$, then the dart lies to the left of $p$, and the answer is yes.
+
+:::pause
+Prove it by counting words. For how many words of $k$ tosses does one stop exactly at toss $k$? What is the sum of the chances of all words that end with yes?
++++
+For exactly one word: the digits $b_1, \dots, b_{k-1}$, followed by the wrong one in the place $k$. It is one of $2^k$ equally likely words. So one stops at toss $k$ with the chance $\frac1{2^k}$. The sum of all these is $1$, so nothing is left for playing for ever.
+
+The word that ends at toss $k$ means yes exactly if $b_k = 1$. So the chance of yes is the sum of $\frac1{2^k}$ over all $k$ with $b_k = 1$. This is $\frac{b_1}2 + \frac{b_2}4 + \cdots = p$.
+
+At least $k$ tosses are needed if the first $k - 1$ all agreed with the digits. The chance is $\frac1{2^{k-1}}$, and $1 + \frac12 + \frac14 + \cdots = 2$.
+:::
+
+This is one of the proofs in which the number $p$ falls into place by itself. *For each length there is one word that stops. The digits of $p$ only decide which of these words mean yes.*
+
+If $p$ is a fraction like $\frac12$ or $\frac38$, there are [two rows of digits][^twice] for it, and either will do.
+
+[^twice]: $\frac12$ is $0.1000\ldots$ and also $0.0111\ldots$ in binary form. With the first row you say yes at once if tails comes, and then you wait for a second heads to say no. Of course one toss would be enough here. The recipe does not notice this. It still says yes with the chance $\frac12$.
+
+There remains [one endless row of tosses in which one never stops][^never]. It is the row that agrees with $p$ at every place.
+
+[^never]: Its chance is $0$, and still it is one of the possible rows. [How can this be?](/read/dev.prob.chance.endless.whatever-comes)
+
+::drills imitate
+
+## A coin that nobody trusts
+
+Now the friends find out that their coin is bent. It shows heads with some chance $p$, and nobody knows $p$. They only agree on two things. Both sides can come up, $0 < p < 1$. And the tosses do not influence one another: with $q = 1 - p$, a word with $h$ heads and $t$ tails has the chance $p^hq^t$. This is called *independence*.
+
+Can one make a fair toss from it?
+
+:::pause
+Look for two words that are equally likely, whatever $p$ is.
++++
+$HT$ has the chance $pq$, and $TH$ has the chance $qp$. These are equal.
+:::
+
+So toss twice. If $HT$ comes, call it heads, and if $TH$ comes, call it tails. If both tosses agree, forget them and [begin again][^tree]. John von Neumann published this trick in 1951. *One does not have to know how unfair the coin is. It is enough to know a symmetry of its words, the exchange of the two tosses.*
+
+[^tree]: ![rounds]
+  A round with $p = \frac7{10}$, as a square. The two shaded pieces $HT$ and $TH$ have the same area. In the white squares one begins again.
+
+:::atom prob.chance.fair-from-unfair | Fair tosses from a bent coin
+A coin shows heads with an unknown chance $p$, where $0 < p < 1$, and its tosses are independent. Let $q = 1 - p$. Toss in rounds of two, and stop after the first round with two different results. Then $HT$ and $TH$ are this round with the chance $\frac12$ each, and one needs $\frac1{pq}$ tosses on average.
+:::
+
+:::pause
+Prove it. With which chance does a round end the matter? What is the average for $p = \frac12$, and what for $p = \frac1{10}$?
++++
+A round gives two equal results with the chance $r = p^2 + q^2$, and two different ones with $2pq = 1 - r > 0$. The procedure ends in round $m$ with $HT$ if $m - 1$ rounds failed before. The chance is $r^{m-1}pq$, and for $TH$ it is the same. The sum over all $m$ is $\frac{pq}{1 - r} = \frac12$ for each.
+
+Round $m$ takes place with the chance $r^{m-1}$. So there are $1 + r + r^2 + \cdots = \frac1{1 - r} = \frac1{2pq}$ rounds on average, each with two tosses.
+
+For $p = \frac12$ this is $4$. For $p = \frac1{10}$ it is $\frac{100}9$, about $11$. Unfair coins are slow, but never wrong.
+:::
+
+What did we really use? Only that $HT$ and $TH$ are equally likely. A coin whose tosses influence one another can break this.
+
+:::pause no
+A machine tosses. Heads and tails are equally frequent in the long run. But each result has the chance $\frac9{10}$ to be the same as the one before, and the first result is heads. Is the trick still fair if one uses the results in pairs, first with second, third with fourth?
++++
+No. The first pair begins with $H$, so it is $HT$ or $HH$. It can never be $TH$. And after $HH$ the next pair most probably begins with $H$ again. If one works it out, the trick ends with $HT$ in $19$ of $28$ cases, which is about two thirds.
+:::
+
+::drills bent
+
+:::write whole-proof proof | Every chance from one coin
+Let $p = \sum_{k \ge 1} \frac{b_k}{2^k}$ with $b_k \in \{0, 1\}$. Describe a procedure with a fair coin that says yes with the chance $p$ and needs two tosses on average. Prove both claims without looking back.
++++ hint
+At which toss do you stop, and for how many words of this length?
++++
+Write $1$ for heads and $0$ for tails. Stop at the first toss $c_k \ne b_k$, and say yes if $b_k = 1$.
+
+One stops at toss $k$ exactly for the word $b_1, \dots, b_{k-1}, 1 - b_k$. This is one of $2^k$ equally likely words, so the chance is $\frac1{2^k}$. The sum over all $k$ is $1$, so one stops with the chance $1$.
+
+The answer is yes if one stops at a place with $b_k = 1$. So its chance is $\sum_k \frac{b_k}{2^k} = p$.
+
+At least $k$ tosses are needed with the chance $\frac1{2^k} + \frac1{2^{k+1}} + \cdots = \frac1{2^{k-1}}$. The mean of the number of tosses is the sum of these chances, $1 + \frac12 + \frac14 + \cdots = 2$.
+:::
+
+:::recall guess
+No number of tosses that is fixed in advance is enough, for $3$ does not divide a power of $2$. But without this wish the friends need less than three tosses on average. You wrote:
+:::
+
+The number of tosses is not wasted. Whoever wants to store the results of a draw in as few zeros and ones as possible meets the same words again: none of them is the beginning of another one, and a word of length $l$ has the chance $\frac1{2^l}$.
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- With at most $n$ tosses of a fair coin one gets only chances of the form $\frac a{2^n}$. If one may go on as long as needed, one gets every chance, with two tosses on average.
+- Do not find out more than you need. Which side of $p$, and not where.
+- If something is impossible, look for the word in the wish that makes it so. Here it was "in advance".
+- From an unfair source take two results that a symmetry makes equally likely, and throw the rest away. Say what you assume about the source.
+:::
+
+## Problems
+
+::problem x.prob.chance.die-from-coin
+
+:::write no-faster proof | No faster way for three friends
+The three friends need $\frac83$ tosses on average with their rounds of two tosses. Show that no way with a fair coin is faster, if it ends with the chance $1$ and gives each of them the chance $\frac13$.
+
+(a) Let $r_n$ be the chance that nothing is decided after $n$ tosses, for $n = 0, 1, 2, \dots$ Express the average number of tosses by these numbers.
+
+(b) After $n$ tosses, let the first friend be already chosen with the chance $d_n$. Why is $d_n \le \frac13$, and why is $2^nd_n$ a whole number? What is the largest value that $d_n$ can have, for even and for odd $n$?
+
+(c) Conclude.
++++ hint
+(b) $2^n - 1$ is divisible by $3$ for even $n$, and $2^n - 2$ for odd $n$.
++++
+(a) At least $n + 1$ tosses are needed exactly if nothing is decided after $n$. So the average is $r_0 + r_1 + r_2 + \cdots$, as for every waiting time.
+
+(b) Whoever is chosen after $n$ tosses stays chosen, so $d_n$ is at most the final chance $\frac13$. Whether the first friend is already chosen depends only on the word of the first $n$ tosses, and there are $2^n$ equally likely ones. So $2^nd_n$ is a whole number, and it is at most $\frac{2^n}3$. The powers $1, 2, 4, 8, \dots$ have the remainders $1, 2, 1, 2, \dots$ after division by $3$. So $2^nd_n \le \frac{2^n - 1}3$ for even $n$, and $2^nd_n \le \frac{2^n - 2}3$ for odd $n$.
+
+(c) The same holds for the other two friends. So $r_n \ge 1 - 3 \cdot \frac{2^n - 1}{3 \cdot 2^n} = \frac1{2^n}$ for even $n$, and $r_n \ge \frac2{2^n}$ for odd $n$. The average is at least
+$$\left(1 + \tfrac14 + \tfrac1{16} + \cdots\right) + \left(\tfrac22 + \tfrac28 + \tfrac2{32} + \cdots\right) = \tfrac43 + \tfrac43 = \tfrac83 .$$
+
+*The same count works for a die. The remainders of $1, 2, 4, 8, 16, \dots$ after division by $6$ are $1, 2, 4, 2, 4, \dots$ They give $1 + 1 + 1 + \frac14 + \frac14 + \frac1{16} + \frac1{16} + \cdots = \frac{11}3$. So the clever way in the first problem cannot be improved either. That one can always reach such a bound was shown by Donald Knuth and Andrew Yao in 1976.*
+:::

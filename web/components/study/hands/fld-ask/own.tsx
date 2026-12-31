@@ -124,7 +124,7 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
   const far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
   const px = ([x, y]: number[]) => [170 + (62 * x) / far, 80 - (62 * y) / far];
   const points = at.map(px);
-  const labels = numbers(points, 80);
+  const labels = numbers(points, 80, 170);
   const close = D ? together(labels, at) : [];
   const Say = SHOW[show];
   const bad = show !== "sums" && (D === 0 || split);

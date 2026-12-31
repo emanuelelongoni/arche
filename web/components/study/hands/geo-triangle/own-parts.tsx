@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field } from "../geo-helly/field";
 import { Choose } from "../kit";
-import { clamp, dec } from "../numbers";
+import { dec } from "../numbers";
 import { add, area, by, len, mul, parts, sides, V, W, type P, type T } from "./plane";
 import { seen } from "./seen";
 import "../geo-helly/helly.css";
@@ -60,7 +60,7 @@ export default function OwnParts() {
     <>
       <Choose names={FIRST.map((x) => x[0])} at={k} on={(i) => { choose(i); put(FIRST[i][1]); if (last === 2) fit(fitting(FIRST[i][1])); }} label="A triangle to begin with" />
       <div className="duo duo--even">
-        <Field v={v} points={ps} names="abc" step={0.25} move={(i, p) => { choose(-1); const q: P = [clamp(p[0], -FRAME[0], FRAME[0]), clamp(p[1], -FRAME[1], FRAME[1])]; put(ps.map((x, j) => (j === i ? q : x))); }} says="A triangle whose corners can be moved, with its two equilateral parts">
+        <Field v={v} points={ps} names="abc" step={0.25} reach={FRAME} move={(i, p) => { choose(-1); put(ps.map((x, j) => (j === i ? p : x))); }} says="A triangle whose corners can be moved, with its two equilateral parts">
           <path className="body" d={v.d(ps)} />
           {last === 0 && !none && (
             <>

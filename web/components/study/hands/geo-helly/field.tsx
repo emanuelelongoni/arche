@@ -26,10 +26,10 @@ export const view = (s: number, mid: P = [0, 0]) => ({
 export type View = ReturnType<typeof view>;
 export const LETTERS = "abcdefghi";
 
-/** A drawing with points that the reader moves, in steps of `step`. `marks`: what stands beside the points, if it is not their names. `digits`: the decimals that are read out, if `move` puts the points between the steps. */
-export function Field({ v, points, move, names = LETTERS, marks, step = 1, digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2, kinds, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; marks?: readonly string[]; step?: number; digits?: number; kinds?: ("a" | "b")[]; says: string; children?: ReactNode; over?: ReactNode }) {
+/** A drawing with points that the reader moves, in steps of `step`. `marks`: what stands beside the points, if it is not their names. `digits`: the decimals that are read out, if `move` puts the points between the steps. `reach`: how far the points go to each side from the middle, if this is less than the drawing. */
+export function Field({ v, points, move, names = LETTERS, marks, step = 1, digits = Number.isInteger(step) ? 0 : Number.isInteger(10 * step) ? 1 : 2, kinds, reach, says, children, over }: { v: View; points: readonly P[]; move: (i: number, p: P) => void; names?: string; marks?: readonly string[]; step?: number; digits?: number; kinds?: ("a" | "b")[]; reach?: P; says: string; children?: ReactNode; over?: ReactNode }) {
   const svg = useRef<SVGSVGElement>(null);
-  const [rx, ry] = [(W / 2 - 16) / v.s, (H / 2 - 16) / v.s].map((r) => Math.floor(r / step) * step);
+  const [rx, ry] = reach ?? [(W / 2 - 16) / v.s, (H / 2 - 16) / v.s].map((r) => Math.floor(r / step) * step);
   const put = (i: number, x: number, y: number) => {
     const snap = (a: number, m: number, r: number) => Number(clamp(Math.round(a / step) * step, m - r, m + r).toFixed(3));
     const p: P = [snap(x, v.mid[0], rx), snap(y, v.mid[1], ry)];

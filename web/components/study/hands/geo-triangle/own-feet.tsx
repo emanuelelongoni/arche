@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Field } from "../geo-helly/field";
 import { Choose } from "../kit";
-import { clamp, dec } from "../numbers";
+import { dec } from "../numbers";
 import "../geo-helly/helly.css";
 import "../geo-conics/conics.css";
 import "./triangle.css";
@@ -35,15 +35,11 @@ export default function OwnFeet() {
   const words = k ? sides(t).map((x, i) => x * d[i]) : d;
   const top = Math.max(...words);
   const rest = words[0] + words[1] + words[2] - top;
-  const move = (q: P) => {
-    const to: P = [clamp(q[0], -WIDE, WIDE), clamp(q[1], -HIGH, HIGH)];
-    if (to[0] !== p[0] || to[1] !== p[1]) put(to);
-  };
   return (
     <>
       <Choose names={TRIANGLES.map((x) => x[0])} at={k} on={choose} label="The triangle" />
       <div className="duo duo--even">
-        <Field v={v} points={[p]} names="P" step={0.25} move={(_, q) => move(q)} says="A triangle, a point that can be moved, and the triangle of its three feet">
+        <Field v={v} points={[p]} names="P" step={0.25} reach={[WIDE, HIGH]} move={(_, q) => put(q)} says={`A triangle, a point that can be moved, and the triangle of its three feet. P goes from −${WIDE} to ${WIDE} across and from −${HIGH} to ${HIGH} upwards, in steps of 0.25.`}>
           <path className="hair hair--dash" style={{ opacity: 0.4 }} d={v.d([[-WIDE, -HIGH], [WIDE, -HIGH], [WIDE, HIGH], [-WIDE, HIGH]])} />
           <circle className="hair" cx={v.x(o)} cy={v.y(o)} r={R * v.s} />
           <path className="tri-side" d={v.d(t)} />
@@ -56,7 +52,7 @@ export default function OwnFeet() {
           <p>{k ? "The products of a side and the distance from the opposite corner are" : "The sticks |PA|, |PB|, |PC| have the lengths"} {words.map((x) => dec(x, 2)).join(", ")}. {on ? "The largest is exactly the sum of the two others." : dec(top, 2) === dec(rest, 2) ? "The largest is a little smaller than the sum of the two others. The rounded numbers do not show this." : `The largest is ${dec(top, 2)}, and the two others together are ${dec(rest, 2)}.`}</p>
           <p>The triangle of the feet has the sides {e.map((x) => dec(x, 2)).join(", ")}. Each is {k ? "such a product" : "a stick"} times {dec(k ? 1 / (2 * R) : l[0] / (2 * R), 3)}.</p>
           <p>Its area is {dec(Math.abs(F), 2)}. ABC has the area {dec(area(t), 2)}. All numbers are rounded.</p>
-          <p>P can be pulled anywhere in the dashed frame.</p>
+          <p>P moves in steps of a quarter within the dashed frame.</p>
         </div>
       </div>
     </>

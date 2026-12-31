@@ -9,9 +9,9 @@
     and then one adds.
 - part: Every time
   ask: How does one get functions for $k$ sets from a wall between one point and one set?
-  say: Take all lists of the differences $y_i - y_k$. They form a compact convex set that does not contain $0$. A wall between $0$ and this set is a sum
-    of functions of the single differences. Order it by $y_1, \dots, y_k$. This gives linear functions $l_i$ with the sum $0$. Subtract from each its least value $m_i$ on $C_i$, and divide
-    by $m_1 + \dots + m_k$, which is positive.
+  say: Take all lists of the differences $y_i - y_k$. They form a compact convex set that does not contain $0$. So there is a wall between $0$ and this set. Write it as
+    $L + \gamma$ with a linear $L$, positive on the set and negative at $0$, so $\gamma < 0$. Order only the linear part $L$ by $y_1, \dots, y_k$. This gives linear functions $l_i$ with the sum $0$. Let $m_i$ be the least value
+    of $l_i$ on $C_i$. If one takes for each $y_i$ a place where $l_i$ is least, one sees that $m_1 + \dots + m_k > -\gamma > 0$. Subtract $m_i$ from $l_i$, and divide by this sum.
 - part: At most three
   ask: Why are three functions enough in the plane? And what does one know more than by Helly's theorem?
   say: The affine functions form a space of dimension three, and $-1$ is a sum of the $f_i$ with weights that are not negative. Slide along relations until

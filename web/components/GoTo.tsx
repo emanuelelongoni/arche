@@ -13,6 +13,7 @@ const PLACES = [
   ["/desk", "Your desk"],
   ["/library", "Reference"],
   ["/techniques", "Techniques"],
+  ["/false", "False claims"],
   ["/account", "Your account"],
 ];
 /** Whether a key pressed here is a letter of something being written. */

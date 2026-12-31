@@ -46,14 +46,14 @@ piles:
     - Turn the triangle.
     answer: 0
     explanation: 'This rule needs no names, and similarities keep angles and halves of angles. The three other rules prefer something: a name, a place in
-      the plane, or a direction. Turn or shift the triangle, or call its corners by other names, and the point does not go along.'
+      the plane, or a direction. Exchange the names $A$ and $C$, and the rule with the names gives the middle of another side. Shift the triangle, and $(0, 0)$ does not go along. A half turn carries a single rightmost corner to the leftmost place. And for $(0, 0)$, $(1, 0)$, $(1, 1)$ the last rule does not even say which of two corners it means.'
     lean:
       status: open
       scope: To be written.
 - name: which-rules
   title: Which maps does it respect?
   show: 2
-  note: '*What is it made of?* Averages and lines survive every affine map. Equal distances and right angles need not.'
+  note: '*What is it made of?* Averages survive every affine map, and lines survive every affine bijection. Equal distances and right angles need not.'
   items:
   - id: dev.geo.triangle.centres.seventy-thousand-points/affine-or-not
     marks: {purpose: see-what-a-rule-uses, capability: recognise, about: [geo.shapes.centre], needs: [], world: constructions in a triangle, load: 1}
@@ -74,7 +74,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine maps respect
+    explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine bijections respect
       it.) For the two others one example is enough. Carry an equilateral triangle to $(0, 0)$, $(4, 0)$, $(0, 3)$. Its orthocentre and
       its incentre both go to $(\frac43, 1)$. But the orthocentre of the new triangle is $(0, 0)$ and its incentre is $(1, 1)$. It is tempting to think that whatever is
       a centre goes along with every map. A centre has to do so only for similarities.
@@ -98,9 +98,9 @@ piles:
     - Does every affine map carry bisectors to bisectors?
     - Does every affine map keep the order of lengths?
     answer: 0
-    explanation: 'Affine maps carry medians to medians and multiply all areas by the same factor. In the equilateral triangle the six parts are congruent.
+    explanation: 'Affine bijections carry medians to medians. They also multiply all areas by the same factor: a triangle with the edges $u, v$ has the area $\frac12|\det(u, v)|$, and if $L$ is the linear part of the map, its image has the area $\frac12|\det(Lu, Lv)| = |\det L| \cdot \frac12|\det(u, v)|$. In the equilateral triangle the six parts are congruent, so their images have equal areas, too.
       The theorems on altitudes and on bisectors are true, too, but this proof would be wrong for them: an affine map need not carry altitudes to altitudes
-      or bisectors to bisectors. The simple case is enough only if the maps keep every word of the statement.'
+      or bisectors to bisectors. Before one carries a proof over, one must check that the construction and the claim both survive the map. Single lengths and areas may change.'
     lean:
       status: open
       scope: To be written.
@@ -117,8 +117,8 @@ piles:
     notes:
     - ''
     - A condition for fewer maps is easier to satisfy.
-    - That happens if one demands more.
-    - No shift carries a triangle to itself, except the identity, so nothing is forbidden.
+    - That happens if one demands more, namely all affine bijections.
+    - For one triangle every point is possible. This choice then decides the points for all its shifted copies.
     answer: 0
     explanation: For example the point one unit to the right of the centroid is allowed now. It does not go along with all turns. One expects fewer maps to allow less.
       But each map is a demand on the rule. If one drops demands, no rule is lost, and sometimes new ones come in.

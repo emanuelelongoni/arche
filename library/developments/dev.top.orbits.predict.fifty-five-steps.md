@@ -59,7 +59,9 @@ The time may depend on the point and on the error. The size $c$ must be the same
 
 So $T$ depends sensitively on the start if there is one number $c > 0$ such that close to every point $x$, however close, there is a point whose orbit is at some time at least $c$ away from the orbit of $x$. The usual name for this is *sensitive dependence on initial conditions*. Many know it as the *butterfly effect*.
 
-It is worth noticing how little one gains by measuring better. Under doubling an error of at most $\varepsilon$ becomes at most $2^n\varepsilon$ after $n$ steps. Suppose that a certain error is allowed at the end. If the start is known ten times as exactly, one can go on for three or four steps more, since $\log_210 \approx 3.3$. So for long forecasts, twice as many steps need about twice as many digits.
+It is worth noticing how little one gains by measuring better. Let the start be known up to an error $\varepsilon$, and let an error $\delta$ be allowed at the end, with $0 < \varepsilon \le \delta < \frac12$. Under doubling [the forecast is safe][^safe] as long as $2^n\varepsilon \le \delta$. If the start is known ten times as exactly, one can go on for three or four steps more, since $\log_210 \approx 3.3$. So for long forecasts with the same $\delta$, twice as many steps need about twice as many digits.
+
+[^safe]: The largest possible error after $n$ steps is the smaller one of $2^n\varepsilon$ and $\frac12$. An error at the start of $\varepsilon$, or of $\frac1{2^{n+1}}$ if this is smaller, leads to it. So the last safe step is the largest $n$ with $n \le \log_2\frac\delta\varepsilon$, and it moves by three or four if $\varepsilon$ is divided by $10$.
 
 :::pause weather
 Doubling is known exactly, but the possible starts fill an interval that is longer than $\frac1{2^{100}}$. Why is every place possible after a hundred steps? Name a statement about the future that is safe all the same, and one that holds only for *most* of the possible starts.
@@ -94,7 +96,7 @@ Take any point $x$. We look for a point near $x$ whose orbit goes away from that
 :::pause two-cycles
 Why are there two cycles without a common point? And why is one of them far from $x$?
 +++
-Two cycles with a common point are the same cycle, since the point determines the rest. If there were only one, all points with a cycle would form a finite set. In an infinite metric space the complement of a finite set is a region that is not empty, and it would contain no point of a cycle.
+Two cycles with a common point are the same cycle, since the point determines the rest. If there were only one, the points that lie on a cycle would be just its finitely many points. In an infinite metric space the complement of a finite set is a region, and it would contain no point that lies on a cycle.
 
 Let $8c$ be the smallest distance between a point of the one and a point of the other cycle. If $x$ had a point of each at a distance less than $4c$, these two points would be less than $8c$ apart. So one of the two cycles keeps at least the distance $4c$ from $x$. And $c$ was chosen without looking at $x$.
 :::
@@ -164,7 +166,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - One can know a rule exactly and still not know the future, because one does not know the start exactly.
 - *Sensitive* means: one size $c$ for all points and all errors, however small.
-- When the error is doubled in each step, ten times the precision gives only three or four more steps.
+- When the error is doubled in each step and the same error is allowed at the end, ten times the precision gives only three or four more safe steps.
 - Look for three orbits: the point, a neighbour that comes home, and a neighbour that is far away at this moment.
 - A dense orbit alone does not make a motion unpredictable.
 :::
@@ -182,5 +184,5 @@ Let $y_N = x_N$. Suppose that $y_{n+1}$ has been found, with $d(y_{n+1}, x_{n+1}
 $$\begin{aligned} & d(y_{n+1}, 2x_n) \\ & \le d(y_{n+1}, x_{n+1}) + d(x_{n+1}, 2x_n) \\ & \le 2\varepsilon. \end{aligned}$$
 So $y_{n+1} = 2x_n + r$ on the circle for a number $r$ with $|r| \le 2\varepsilon$. Let $y_n = x_n + \frac r2$. Then $2y_n = y_{n+1}$ and $d(y_n, x_n) \le \varepsilon$. In this way one comes back to $y_0$.
 
-So the wrong orbit is close to a true one, though in general not to the one that begins at $x_0$. Forwards the errors can grow. Backwards one may choose, of the two halves of a point, the one that is nearer. So the distance that has to be corrected is halved each time, and it never becomes greater than $\frac{\varepsilon + \varepsilon}2 = \varepsilon$. This is why pictures made by a computer can be trusted in some respects, even where a single prediction cannot.
+So the wrong orbit is close to a true one, though in general not to the one that begins at $x_0$. Forwards the errors can grow. Backwards one may choose, of the two halves of a point, one that is nearest, and either of them if both are equally near. The distance from $y_{n+1}$ to $2x_n$ can be as large as $2\varepsilon$. But it is halved, and so the distance from $y_n$ to $x_n$ is at most $\varepsilon$ again. This is why pictures made by a computer can be trusted in some respects, even where a single prediction cannot.
 :::

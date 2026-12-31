@@ -31,7 +31,7 @@ After $X$ it is not hard to see that I lose. The list contains $X$, so of each n
 
 ::live ring-noether/missing
 
-[^constant]: $f$ is its constant term $f(0)$ plus a multiple of $X$. So an ideal that contains $X$ contains $f$ exactly if it contains the integer $f(0)$. If two such ideals contain the same integers, they are equal. The integers in one of them form an ideal of $\mathbb{Z}$. So with each answer this ideal of $\mathbb{Z}$ becomes larger.
+[^constant]: $f$ is its constant term $f(0)$ plus a multiple of $X$. So an ideal that contains $X$ contains $f$ exactly if it contains the integer $f(0)$. If two such ideals contain the same integers, they are equal. The integers in one of them form an ideal of $\mathbb{Z}$. So with each answer this ideal of $\mathbb{Z}$ becomes larger. *Which integers are they?* Let the list be $X$ and some integers $a_1, \dots, a_k$. If an integer $c$ is $X\,p(X) + a_1q_1(X) + \cdots + a_kq_k(X)$, put $X = 0$. Then $c = a_1q_1(0) + \cdots + a_kq_k(0)$. So exactly the integers that $a_1, \dots, a_k$ generate in $\mathbb{Z}$ are there, the multiples of one number. For example $2^{99}$ is not in $(X, 2^{100})$.
 
 For most other polynomials at the beginning this argument is not at hand. We leave that question open and ask what it means that every game ends.
 

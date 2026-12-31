@@ -168,9 +168,11 @@ piles:
     question: Let $X$ be the interval of all $t$ with $0 < t < 1$. Has $C(X)$ a maximal ideal that belongs to no point of
       $X$?
     answer: true
-    explanation: The functions that are $0$ outside some closed interval inside $X$ form an ideal, and it is not the whole
-      ring. For each point some of these functions is not $0$ there. So a maximal ideal that contains all of them belongs
-      to no point.
+    explanation: 'Take all functions that are $0$ outside some closed interval inside $X$, where each function may have an
+      interval of its own. They form an ideal. For a sum take a closed interval inside $X$ that contains both intervals, and
+      for a multiple keep the interval. The constant $1$ does not belong to it, so it is not the whole ring. For each point
+      $x$ of $X$ some of these functions is not $0$ there: choose $r > 0$ smaller than $x$ and $1 - x$, and take $1 - \frac{|t
+      - x|}r$ where this is positive, and $0$ elsewhere. So a maximal ideal that contains all of them belongs to no point.'
     lean:
       status: open
       scope: To be written.

@@ -74,7 +74,7 @@ The tool also tells when a starting pattern $v$ is not enough. Here is the reaso
 
 ## Only its powers?
 
-In the case of the lamps every invertible matrix that commutes with $g$ is a power of $g$. It is tempting to expect this of every matrix. But take $g = \operatorname{diag}(1, 2)$ over the field with $5$ elements.
+Back to the tick of the beginning, $g(a, b, c) = (b, c, a + b)$. Every invertible matrix that commutes with it is a power of it. It is tempting to expect this of every matrix. But take $g = \operatorname{diag}(1, 2)$ over the field with $5$ elements.
 
 :::pause
 How many powers has $g$? How many invertible matrices commute with it? Count cyclic vectors.
@@ -84,7 +84,7 @@ $2, 4, 3, 1$ are the powers of $2$ modulo $5$, so $g$ has $4$ different powers.
 The vectors $(x, y)$ and $g(x, y) = (x, 2y)$ are independent exactly if $xy \ne 0$. So there are $4 \cdot 4 = 16$ cyclic vectors, and $16$ invertible matrices that commute with $g$. They are the invertible diagonal matrices.
 :::
 
-So the powers are always among the commuting matrices, and in general they are not all. What is true, if there is a cyclic vector, is the statement with *polynomials* in $g$. The lamps are special, because there $g$ moves one vector through *all* vectors but $0$. Then every cyclic vector is some $g^kv$, and so every commuting invertible matrix is a power.
+So the powers are always among the commuting matrices, and in general they are not all. What is true, if there is a cyclic vector, is the statement with *polynomials* in $g$. The tick of the beginning is special, because it moves one vector through *all* vectors but $0$. (Other rules for the lamps need not do this.) Then every cyclic vector is some $g^kv$, and so every commuting invertible matrix is a power.
 
 ::drills commute
 

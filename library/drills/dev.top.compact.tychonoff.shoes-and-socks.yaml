@@ -138,13 +138,13 @@ piles:
     - 0
     - 1
     - 4
-    explanation: In the first every nonempty subset has a greatest element. In the second this is so for each nonempty bounded
-      set of numbers and for each set that contains $\infty$, and for the other nonempty sets $\infty$ is the least upper
-      bound. In the last one take a nonempty set of numbers less than $1$. If its least upper bound on the line is less than
-      $1$, this serves, and if it is $1$, the number $5$ takes its place. The order knows nothing of the space between. A
-      set that contains $5$ has $5$ as its greatest element. In these three orders the first element is the least upper bound
-      of the empty set. In the third there is no smallest element, so the empty set has no least upper bound. In the fourth
-      the whole set has none.
+    explanation: In the first every nonempty subset has a greatest element. In the second a set that contains $\infty$ has
+      $\infty$ as its greatest element. A nonempty set of numbers has a greatest element if some number is an upper bound
+      of it. If no number is one, $\infty$ is its only upper bound and so the least one. In the last one take a nonempty set
+      of numbers less than $1$. If its least upper bound on the line is less than $1$, this serves, and if it is $1$, the
+      number $5$ takes its place. The order knows nothing of the space between. A set that contains $5$ has $5$ as its greatest
+      element. In these three orders the first element is the least upper bound of the empty set. In the third there is no
+      smallest element, so the empty set has no least upper bound. In the fourth the whole set has none.
     lean:
       status: open
       scope: To be written.
@@ -187,8 +187,10 @@ piles:
     answer:
     - '1'
     - 10/11
-    explanation: The number $1$ lies in no ray $x < a$. It lies in $x > \frac9{10}$. We need $a > \frac9{10}$, for otherwise
-      the number $\frac9{10}$ is not covered. For $a = \frac9{10}$ it is missing, and the next one is $\frac{10}{11}$.
+    explanation: The members of $A$ are $\frac{n}{n+1} = 1 - \frac1{n+1}$. They are less than $1$ and tend to $1$, so no smaller
+      number is an upper bound, and $1$ is the least one. The number $1$ lies in no ray $x < a$, but it lies in $x > \frac9{10}$.
+      We need $a > \frac9{10}$, for otherwise the number $\frac9{10}$ is not covered. For $a = \frac9{10}$ it is missing,
+      and the next one is $\frac{10}{11}$.
     lean:
       status: open
       scope: To be written.

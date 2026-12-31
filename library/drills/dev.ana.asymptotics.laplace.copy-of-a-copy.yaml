@@ -1,0 +1,184 @@
+owner: dev.ana.asymptotics.laplace.copy-of-a-copy
+piles:
+- name: width
+  title: How wide is the needle?
+  show: 2
+  place: after the share of the light
+  note: '*Only the top counts.* How does the brightness fall in the first small step away from it?'
+  items:
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/cosine-lamp
+    marks:
+      purpose: read-off-the-curvature
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The width of the lamp enters the result.
+    form: choice
+    question: A lamp has the brightness $\cos t$ for $|t| \le \frac\pi2$, and none elsewhere. How large is the whole light of its $n$th power, for large
+      $n$?
+    options:
+    - about $\sqrt{\frac\pi n}$
+    - about $\sqrt{\frac{2\pi}n}$
+    - about $\frac\pi n$
+    notes:
+    - This would need $\cos t \approx 1 - t^2$. What is the coefficient?
+    - ''
+    - The width falls like $\frac1{\sqrt n}$, not like $\frac1n$.
+    answer: 1
+    explanation: Near $0$ we have $\cos t \approx 1 - \frac{t^2}2$, so $a = \frac12$. The area is about $\sqrt{\frac{\pi}{n/2}} = \sqrt{\frac{2\pi}n}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/hundred
+    marks:
+      purpose: scale-of-the-width
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The light falls like one over the exponent.
+    form: numbers
+    question: The light of a lamp for the exponent $m$ is about $\sqrt{\frac\pi{am}}$, and its brightness has fallen to $\frac1e$ at about the distance $\frac1{\sqrt{am}}$ from the middle. Suppose that both are already accurate for $m = n$, where the light is $0.4$, and for $m = 100n$. About how large is the light for the exponent $100n$? About how many times as much must the glass enlarge to show this distance as long as before?
+    rows:
+    - the light
+    - the factor
+    answer:
+    - '0.04'
+    - '10'
+    explanation: In the two approximations the light and the distance are proportional to $\frac1{\sqrt m}$. So a hundred times the exponent makes both about ten times smaller.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/halfway
+    marks:
+      purpose: where-the-light-is
+      capability: explain
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 2
+      belief: A small interval holds only a small part of the area.
+    form: yesno
+    question: 'For the lamp $\frac1{1 + t^2}$ and large $n$: does nearly all of the light come from the places with $|t| \le \frac1{100}$?'
+    answer: true
+    explanation: With $n = 10^8$ this interval reaches to $u = 100$ under the glass, and the bell has almost nothing beyond $u = 4$. For every fixed $\delta
+      > 0$ the part outside $\delta$ tends to $0$ even in proportion.
+    lean:
+      status: open
+      scope: To be written.
+- name: compute
+  title: Find the place, then the number
+  show: 2
+  place: after the proof of the theorem
+  note: '*For a single highest point $c$ inside the interval, as in the theorem and with $g(c) \ne 0$, four numbers give the leading term.* The place $c$, and there $\varphi(c)$, $\varphi''''(c)$ and $g(c)$. With several such points of the same height, add what each one gives. If the sum is not $0$, it is the leading term. If it is $0$, a smaller term may remain.'
+  items:
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/sine-power
+    marks:
+      purpose: apply-the-formula
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The ends of the interval matter.
+    form: numbers
+    question: For large $n$ the integral $\int_0^\pi(\sin t)^n\,dt$ is about $\sqrt{\frac{x\pi}n}$. What is $x$? Which value of $t$ is the place that wins,
+      as a multiple of $\pi$?
+    rows:
+    - $x$
+    - the place
+    answer:
+    - '2'
+    - 1/2
+    explanation: The highest point is $\frac\pi2$. Use the theorem on $[\frac\pi4, \frac{3\pi}4]$, since at the ends $0$ and $\pi$ the logarithm is not defined. The rest gives at most $\frac\pi2 \cdot 2^{-n/2}$. At $\frac\pi2$ $\varphi = \ln\sin t$ has the value $0$ and the second derivative $-1$. So the integral is about
+      $\sqrt{\frac{2\pi}n}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/which-g
+    marks:
+      purpose: factor-beside
+      capability: apply
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The factor g has to be integrated too.
+    form: choice
+    question: What is the limit of $\sqrt\lambda\int_{-1}^2e^{-\lambda t^2}\,\frac{3 + t}{1 + t^4}\,dt$?
+    options:
+    - $\sqrt\pi$
+    - $\int_{-1}^2\frac{3 + t}{1 + t^4}\,dt$
+    - $3\sqrt\pi$
+    notes:
+    - What is $g(0)$?
+    - As $\lambda$ grows, only $t$ near $0$ counts. What is $g$ there?
+    - ''
+    answer: 2
+    explanation: The place is $0$, inside the interval, and $g(0) = 3$. The bell $e^{-\lambda t^2}$ gives $\sqrt{\frac\pi\lambda}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/two-tops
+    marks:
+      purpose: two-equal-heights
+      capability: select
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 2
+      belief: Of two tops only one can win.
+    form: choice
+    question: On a closed interval the continuous function $\varphi$ is largest at exactly two points, both inside the interval. Near each it is twice continuously differentiable, with $\varphi'' = -1$ at the first and $\varphi'' = -4$ at the second. Let
+      $g = 1$. Which share of the integral does the first one give in the limit?
+    options:
+    - one half
+    - two thirds
+    - four fifths
+    - all
+    notes:
+    - They have the same height, but are they equally wide?
+    - ''
+    - The width is proportional to one over the root of $|\varphi''|$.
+    - At equal heights the width does count.
+    answer: 1
+    explanation: Cut the interval between them and use the theorem on each part. The contributions are as $1$ to $\frac1{\sqrt4} = \frac12$. So the first
+      gives $\frac{1}{1 + 1/2} = \frac23$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.laplace.copy-of-a-copy/flaw-difference
+    marks:
+      purpose: what-the-theorem-says
+      capability: explain
+      about:
+      - ana.asymptotics.laplace
+      needs: []
+      world: real
+      load: 1
+      belief: The sign ∼ means that the difference tends to zero.
+    form: choice
+    question: '"Laplace''s method gives $n! \sim \sqrt{2\pi n}(\frac ne)^n$. So the difference of the two sides tends to $0$ as $n$ grows." What is wrong?'
+    options:
+    - Only the relative error tends to $0$.
+    - The formula is right only for even $n$.
+    - Nothing is wrong.
+    notes:
+    - ''
+    - ''
+    - Compute the difference for $n = 10$, where $10! = 3\,628\,800$ and the formula gives $3\,598\,696$.
+    answer: 0
+    explanation: The *quotient* tends to $1$, so the relative error tends to $0$. The difference $n! - \sqrt{2\pi n}(\frac ne)^n$ grows without bound. For $n = 10$ it is about $30\,000$, and
+      the relative error is below one per cent.
+    lean:
+      status: open
+      scope: To be written.

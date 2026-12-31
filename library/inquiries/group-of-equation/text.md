@@ -1,7 +1,7 @@
 title: The closed box
 question: How does one get to know a group that nobody can see?
 design: group-of-equation
-needs: permutations, groups and subgroups, polynomials and their division with remainder; irreducible polynomials over the rational numbers; remainders modulo a prime number, and that a field can be enlarged until a given polynomial has all its roots
+needs: permutations, groups and subgroups, polynomials and their division with remainder; irreducible polynomials over the rational numbers; remainders modulo a prime number, and that a field can be enlarged until a given polynomial has all its roots; from calculus, that a polynomial with values of different signs has a real zero between them, and that its derivative has a zero between two real zeros
 colour: #8a4513
 form: chapters
 
@@ -80,7 +80,7 @@ The number of cups does not occur in this. With a hundred cups there are more sh
 # What the box leaves alone
 @ How can one prove that nothing more will come?
 
-Somebody has pressed a thousand times and has always seen one of the same eight shuffles. We believe that these eight are the whole list. But no number of presses *proves* it. A box with all $24$ shuffles can also show only these eight for a thousand presses, although nobody will ever live to see this.
+Somebody has pressed a thousand times and has always seen one of the same eight shuffles. We believe that these eight are the whole list. But no number of presses *proves* it. A box with all $24$ shuffles can also show only these eight for a thousand presses, but the chance of this is $\left(\frac8{24}\right)^{1000} = 3^{-1000}$.
 
 What would be a proof? Draw something on the table under the cups.
 
@@ -164,7 +164,7 @@ It has four real roots. Nobody has given them names. The equation tells their su
 
 ## What everybody knows
 
-An expression in letters $x_1, \dots, x_n$ is *symmetric* if it does not change when the letters are permuted in any way. $x_1^2 + x_2^2$ is symmetric, $x_1 - x_2$ is not.
+An expression in letters $x_1, \dots, x_n$ is *symmetric* if it does not change when the letters are permuted in any way. For $n = 2$ the expression $x_1^2 + x_2^2$ is symmetric, and $x_1 - x_2$ is not. For larger $n$ the sum of *all* squares is symmetric.
 
 :::law What does not depend on the names
 [Every symmetric polynomial](A:fld.equation.symmetric) $P(x_1, \dots, x_n)$ with whole coefficients is a polynomial in $s_1, \dots, s_n$ with whole coefficients.
@@ -204,7 +204,7 @@ The last step is worth remembering: *something that looks the same from every ro
 
 ## A list of answers
 
-What if an expression is not symmetric? If we permute the letters in $P$ in all ways, we get several expressions $P_1, \dots, P_k$. These are the pictures of $P$. If their values at the roots are not all equal, we cannot say which of them is *the* value, as we have no names. But the product
+What if a polynomial $P$ in the letters, with rational coefficients, is not symmetric? If we permute the letters in $P$ in all ways, we get several polynomials $P_1, \dots, P_k$. These are the pictures of $P$. If their values at the roots are not all equal, we cannot say which of them is *the* value, as we have no names. But the product
 $$(y - P_1)(y - P_2)\cdots(y - P_k)$$
 is symmetric. So we know its coefficients. *We may not know the answer, but we know the list of the possible answers.*
 
@@ -283,7 +283,7 @@ But how can one show that a permutation *is* unnoticed, if there are infinitely 
 
 Take the equation $x^3 - 3x + 1 = 0$, and let $V$ be a root of $y^3 - 9y - 9$. Then the three numbers
 $$2 + V - \tfrac13V^2, \qquad 2 - \tfrac13V^2, \qquad -4 - V + \tfrac23V^2$$
-are the roots of $x^3 - 3x + 1$.
+are the roots of $x^3 - 3x + 1$. For call them $A$, $B$, $C$. If one multiplies out and replaces $V^3$ by $9V + 9$ each time, one finds $A + B + C = 0$, $AB + BC + CA = -3$ and $ABC = -1$. So $(x - A)(x - B)(x - C) = x^3 - 3x + 1$.
 
 :::piece rows
 :::
@@ -334,7 +334,9 @@ is a polynomial with rational coefficients, and $Q(V) = 0$. So [$m$ divides $Q$]
 
 This is the group as [Évariste Galois described it](https://fr.wikisource.org/wiki/%C5%92uvres_math%C3%A9matiques/7) in a memoir that was refused in 1831 and printed in 1846. He writes a table. Each row belongs to one root of the irreducible equation for $V$, and in it stand the $n$ formulas for the roots. Our formula for the roots is different, but the table is his.
 
-For $x^3 - 3x + 1$ and $V = \alpha_1 - \alpha_2$ we have $F = (y^3 - 9y - 9)(y^3 - 9y + 9)$. For let $V$ be any of the three roots of $y^3 - 9y - 9$. The three formulas give the three roots of $x^3 - 3x + 1$, and the first one minus the second one is $V$. So each root of $y^3 - 9y - 9$ is a difference of two roots, and the roots of $y^3 - 9y + 9$ are the differences in the other order. These are all six. Modulo $2$ both cubics are $y^3 + y + 1$, which has no root there. So both are irreducible, $m$ has degree $3$, and the box contains only three of the six permutations.
+For $x^3 - 3x + 1$ and $V = \alpha_1 - \alpha_2$ we have $F = (y^3 - 9y - 9)(y^3 - 9y + 9)$. For let $V$ be any of the three roots of $y^3 - 9y - 9$. The three formulas give the three roots of $x^3 - 3x + 1$, and the first one minus the second one is $V$. So each root of $y^3 - 9y - 9$ is a difference of two roots, and the roots of $y^3 - 9y + 9$ are the differences in the other order. These are all six. Modulo $2$ both cubics are $y^3 + y + 1$, which has no root there. So both are irreducible modulo $2$, and then over the rational numbers too. So $m$ has degree $3$, and the box contains only three of the six permutations.
+
+The last step will be used again. Let $g$ have whole coefficients and leading coefficient $1$, and let it be a product of two polynomials of smaller degree with rational coefficients. Then it is also a product of two such polynomials with *whole* coefficients and leading coefficient $1$. For one can write $g = c \cdot g_1g_2$ with a rational number $c$, where the coefficients of $g_1$ are whole and have no common divisor other than $\pm1$, and those of $g_2$ too. By [the lemma of Gauss](A:ring.content.gauss) the coefficients of $g_1g_2$ have none either. So $c = \pm1$, and the leading coefficients of $g_1$ and $g_2$ are $\pm1$. Such a product stays one of the same degrees modulo every prime. So if $g$ is irreducible modulo one prime, or if it is no product of two polynomials of smaller degree with whole coefficients, it is irreducible over the rational numbers.
 
 :::try same
 Take another numbering of the roots as the first one, so that another number $V_\rho$ is called $V$. Then $m$ may be another factor of $F$. Show that all irreducible factors of $F$ have the same degree.
@@ -396,7 +398,7 @@ Since the box carries each root to each other one, $5$ divides the number of its
 +++ Ours
 If one replaces $i$ by $-i$ in all numbers of a true equation made of sums and products, it stays true, and rational numbers do not change. So with $P(\alpha_1, \dots, \alpha_n) = 0$ also $P(\overline{\alpha_1}, \dots, \overline{\alpha_n}) = 0$. With coefficients that are rational the conjugate of a root is a root. So this is a permutation of the roots, and it is unnoticed.
 
-The polynomial has the values $-22, 2, -1, 26$ at $-2, 0, 1, 2$, so it has at least three real roots. Its derivative has only two real zeros, so there are not more. So two roots are not real, and the permutation exchanges these two and leaves three alone.
+The polynomial has the values $-22, 2, -1, 26$ at $-2, 0, 1, 2$, so it has a real root between $-2$ and $0$, one between $0$ and $1$ and one between $1$ and $2$. Between two real roots the derivative has a zero. With four real roots it would have three, but it has only two. So there are exactly three. So two roots are not real, and the permutation exchanges these two and leaves three alone.
 
 The shuffles in the box that keep $\alpha_1$ are as many as those that carry $\alpha_1$ to any other given root. So $5$ divides the number of elements, and there is an element of order $5$. This is a round of all five roots. [A round of five and an exchange generate everything](R:dev.grp.permutations.transposition-graph.five-chairs), because $5$ is a prime number: some repetition of the round carries one of the two exchanged roots to the other, and in the order of that round they are neighbours.
 :::
@@ -489,7 +491,7 @@ Here the two bounds have met, one from the button and one from a drawing, and th
 
 The box in the beginning gave every shuffle the same chance. Do the primes do this too?
 
-One can press for a while and look. Among the primes below $550$ that are not left out, $x^3 - 3x + 1$ has three different factors for about a third of them, and for the others it does not factor. Georg Frobenius proved that in the long run each pattern of rounds appears as often as it is found in the box. In 1922 Nikolai Chebotarev [proved more](https://en.wikipedia.org/wiki/Chebotarev_density_theorem): this holds for each class of shuffles that become one another if one renames the roots *by a shuffle of the box itself*. For $x^3 - 3x + 1$ the two rounds of three have the same pattern, but they are two classes, and each has its third of the primes. The proof is long. [The library has it only for some equations](A:nt.frobenius.density), and there the primes are counted in another way, with weights. None of our proofs about a box uses these theorems. But they tell us what to expect.
+One can press for a while and look. Among the primes below $550$ that are not left out, $x^3 - 3x + 1$ has three different factors for about a third of them, and for the others it does not factor. A theorem that goes back to Georg Frobenius says that in the long run each pattern of rounds appears as often as it is found in the box. We mean plain counting here: one takes the primes up to $X$ that are not left out, and the share of those that show the pattern comes as near as one likes to its share in the box if $X$ is large enough. In 1922 Nikolai Chebotarev [proved more](https://en.wikipedia.org/wiki/Chebotarev_density_theorem): this holds for each class of shuffles that become one another if one renames the roots *by a shuffle of the box itself*. For $x^3 - 3x + 1$ the two rounds of three have the same pattern, but they are two classes, and each has its third of the primes. The proof is long. [The library has it only for some equations](A:nt.frobenius.density), and there the primes are counted in another way, with weights. None of our proofs about a box uses these theorems. But they tell us what to expect.
 
 :::try average
 In a box $G$ with $n$ cups, how many cups stay where they are, on average over all shuffles in $G$? Show that the average is the number of *kinds* of places, where two places are of the same kind if some shuffle in $G$ carries one to the other.
@@ -499,7 +501,7 @@ Count the pairs $(\sigma, i)$ with $\sigma(i) = i$ in two ways. How many $\sigma
 Let $i$ be a place that can be carried to exactly $b$ places. The shuffles that carry $i$ to a given one of these are as many as those that keep $i$: do one of the latter first. So $\frac{|G|}b$ shuffles keep $i$. All $b$ places of this kind together have $b \cdot \frac{|G|}b = |G|$ pairs $(\sigma, i)$. So each kind adds $|G|$ pairs, and the average number of places that a shuffle keeps is the number of kinds.
 :::
 
-For an equation this is a curious statement. The kinds of roots are the irreducible factors. So if one counts the roots of $f$ among the remainders modulo $p$, for one prime after the other, then by the theorem of Frobenius the average in the long run is *the number of irreducible factors of $f$* over the rational numbers. An irreducible equation has one root per clock, on average, whatever its degree is.
+For an equation this is a curious statement. The kinds of roots are the irreducible factors. So if one counts the roots of $f$ among the remainders modulo $p$, for one prime after the other, then by this theorem the average over the primes up to $X$ comes, for large $X$, as near as one likes to *the number of irreducible factors of $f$* over the rational numbers. An irreducible equation has one root per clock, on average, whatever its degree is.
 
 :::read R:dev.fld.equation.prime-shows-element.two-discs | What does an equation modulo $2$ know about its complex roots?
 Another proof for the button. One takes all numbers made of the roots and whole numbers by $+$, $-$ and $\cdot$, maps them to a field in which $p = 0$ and $f$ has all its roots, and asks how much two such maps can differ.
@@ -568,11 +570,11 @@ Show that $x^5 + 15x + 12$ is irreducible, and that its box has at most $20$ ele
 +++ A hint
 For the first part look at the prime $3$. For the second part try small whole numbers for $y$.
 +++ Ours
-$3$ divides $15$ and $12$, but $9$ does not divide $12$. So the polynomial is irreducible [by the criterion of Eisenstein](A:ring.reduction.eisenstein).
+$3$ divides $15$ and $12$, but $9$ does not divide $12$. So [by the criterion of Eisenstein](A:ring.reduction.eisenstein) the polynomial is no product of two polynomials of smaller degree with whole coefficients. So it is irreducible over the rational numbers, [by the lemma of Gauss](A:ring.content.gauss).
 
 Try $y = 0$: on the left $30^4 \cdot 16 \cdot 15^2 = 2916000000$, on the right $3125 \cdot 12^4 \cdot 45 = 2916000000$. So one value of $\Theta$ is $0$.
 
-This value is rational, so the box does not change it. But could the box carry this double star to another one with the same value? Only if $0$ were a double solution. The derivative of the left side minus the right side at $y = 0$ is $4 \cdot 30^3 \cdot 16 \cdot 225 - 3125 \cdot 12^4$, and this is $388800000 - 64800000$, not $0$. So exactly one double star has the value $0$, and the box keeps it. So it contains at most $20$ shuffles.
+This value is rational, so the box does not change it. But could the box carry this double star to another one with the same value? Then at least two of the factors $y - \Theta_j$ would be $0$ at $y = 0$, and $0$ would not be a simple solution. The derivative of the left side minus the right side at $y = 0$ is $4 \cdot 30^3 \cdot 16 \cdot 225 - 3125 \cdot 12^4$, and this is $388800000 - 64800000$, not $0$. So exactly one double star has the value $0$, and the box keeps it. So it contains at most $20$ shuffles.
 :::
 
 ## All boxes with five places
@@ -620,7 +622,7 @@ For the first equation $\Delta^2 = -800000 + 64800000 = 64000000 = 8000^2$. So a
 
 For the second one $\Delta^2 = -128840800000 + 187404800000 = 58564000000 = 242000^2$. So all shuffles are even. A box that kept a double star would leave its value alone, and the value would be rational. So the box keeps no double star, and it consists of all $60$ even shuffles.
 
-($x^5 - 55x + 88$ is irreducible by the criterion of Eisenstein for $11$. The equation of the six stars begins with $y^6$ and has whole coefficients, so a rational solution would be whole. But on the clock with $13$ hours it has no solution.)
+($x^5 - 55x + 88$ is irreducible by the criterion of Eisenstein for $11$ and the lemma of Gauss. The equation of the six stars begins with $y^6$ and has whole coefficients, so a rational solution would be whole. But on the clock with $13$ hours it has no solution.)
 :::
 
 The double stars decide something else as well. [An irreducible equation of degree five has a formula with roots](A:fld.inverse-galois.prime-degree), made of $+$, $-$, $\cdot$, $:$ and $\sqrt[k]{\phantom x}$, exactly if one can number its roots in such a way that all shuffles in the box have the form $i \to ui + w$, that is, exactly if the box keeps a double star. So $x^5 - 4x + 2 = 0$ has none, and [for $x^5 - 5x + 12 = 0$ one can write it down](A:fld.radical.eg-solvable-neighbour).
@@ -661,7 +663,7 @@ The clocks can deceive in another way too. The polynomial $x^4 + 1$ is irreducib
 :::try accident
 The four roots of $x^4 + x^3 + x^2 + x + 1$ are $\zeta, \zeta^2, \zeta^3, \zeta^4$ with $\zeta^5 = 1$. The expression $x_1x_4$ has the value $\zeta \cdot \zeta^4 = 1$. Show that nevertheless a permutation in the box does not keep the expression $x_1x_4$. Where does this happen among the values of all pictures?
 +++ Ours
-The polynomial is [irreducible](A:ring.reduction.prime-sum). So some permutation in the box carries $\zeta$ to $\zeta^2$. As $\zeta^i = (\zeta^1)^i$ is an equation between the roots, it carries each $\zeta^i$ to $\zeta^{2i}$. So $x_1x_4$ becomes $x_2x_3$, another expression, which also has the value $\zeta^2\zeta^3 = 1$. The value does not change, and the expression does.
+The polynomial is [irreducible over the whole numbers](A:ring.reduction.prime-sum), and by the lemma of Gauss over the rational numbers too. So some permutation in the box carries $\zeta$ to $\zeta^2$. As $\zeta^i = (\zeta^1)^i$ is an equation between the roots, it carries each $\zeta^i$ to $\zeta^{2i}$. So $x_1x_4$ becomes $x_2x_3$, another expression, which also has the value $\zeta^2\zeta^3 = 1$. The value does not change, and the expression does.
 
 The six pictures $x_ix_j$ with $i < j$ have the values $\zeta^{i+j}$: $1$ occurs twice, for $x_1x_4$ and $x_2x_3$, and $\zeta, \zeta^2, \zeta^3, \zeta^4$ once each. If a rational value is a simple root of the polynomial of all values, this proves that the box keeps the expression. If it is not simple, the value alone does not decide it: the expression may be kept or not. Then one takes another expression.
 :::
@@ -702,7 +704,7 @@ The button shows only patterns, and different boxes can show the same patterns e
 
 *Each small square stands for an equation $x^5 + ax + b = 0$. Choose $a$ and $b$. Where nothing is drawn, the box is full: all $120$ shuffles. Grey squares are polynomials that are a product. The dark ones are irreducible and have a smaller box. Which sizes occur, and why is there a dark line at $a = 0$?*
 
-Nearly every equation has the full box. Bartel van der Waerden supposed in 1936 how rare the others are: among the equations $x^n + \dots = 0$ whose coefficients are whole numbers between $-H$ and $H$ there should be, for a given $n \ge 2$ and large $H$, no more than a constant times $H^{n-1}$ whose box is not full. (Those with a multiple root are counted among them. There are about $(2H)^n$ equations, and those with the last coefficient $0$ are already $(2H + 1)^{n-1}$.) Manjul Bhargava [has proved this](https://arxiv.org/abs/2111.06507) for all $n$.
+Nearly every equation has the full box. Bartel van der Waerden supposed in 1936 how rare the others are: among the equations $x^n + \dots = 0$ whose coefficients are whole numbers between $-H$ and $H$ there should be, for a given $n \ge 3$ and large $H$, no more than a constant times $H^{n-1}$ whose box is not full. (Those with a multiple root are counted among them. There are about $(2H)^n$ equations, and those with the last coefficient $0$ are already $(2H + 1)^{n-1}$.) Manjul Bhargava [has proved this](https://arxiv.org/abs/2111.06507) for all $n \ge 3$. For $n = 2$ there are more, about as many as $H \log H$ up to a constant factor: the products $(x - u)(x - v)$ with $2 \le u < v$ and $uv \le H$ are already so many. But also this is a vanishing part of all $(2H + 1)^2$ equations.
 
 ## Four problems
 
@@ -752,7 +754,7 @@ Conversely, $K$ contains an expression that is kept by $G$ only. By the lists of
 
 ## Still open
 
-If the rational numbers have to be the known ones, nobody knows whether every group is the box of some equation. [The question goes back to the nineteenth century](https://en.wikipedia.org/wiki/Inverse_Galois_problem). For all groups that belong to equations with formulas Igor Shafarevich found equations, and with the preprint of 2026 the last of the $26$ groups that are called sporadic, $M_{23}$, has one too. For all finite groups together there is no proof and no counterexample.
+If the rational numbers have to be the known ones, nobody knows whether every *finite* group is, up to the names of its elements, the box of some equation. [The question goes back to the nineteenth century](https://en.wikipedia.org/wiki/Inverse_Galois_problem). For all finite groups that belong to equations with formulas Igor Shafarevich found equations, and with the preprint of 2026 the last of the $26$ groups that are called sporadic, $M_{23}$, has one too. For all finite groups together there is no proof and no counterexample.
 
 :::answer 3
 **How does one get to know a group that nobody can see?** Say what you would do with a box, and what with an equation. When are you sure?

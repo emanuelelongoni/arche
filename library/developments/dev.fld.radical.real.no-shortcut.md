@@ -165,7 +165,7 @@ Now let both work on irreducible equations over $\mathbb Q$ that have only real 
 For the same ones! If the machine finds a root, then by (c) all roots come from square roots, and these can be drawn. Conversely ruler and compass make only square roots of positive numbers, and the machine can do this too.
 :::
 
-[Folding paper](/read/dev.geo.constructions.origami.two-things-at-once) is stronger here. One fold finds a root of $x^3-3x+1$, though no real root sign does. The crease has the root as its slope, and for each of the three roots there is such a crease. This works for each cubic equation whose last coefficient is not $0$, and not only for $x^3=c$. (If it is $0$, then $0$ is a root.)
+[Folding paper](/read/dev.geo.constructions.origami.two-things-at-once) is stronger here. One fold finds a root of $x^3-3x+1$, though no real root sign does. The crease has the root as its slope, and for each of the three roots there is such a crease. The same works for every cubic equation with real coefficients whose last coefficient is not $0$, and not only for $x^3=c$: each *real* root is the slope of a possible crease, and each possible crease gives a real root. (If the last coefficient is $0$, then $0$ is a root.)
 
 ::drills machines
 
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - For three real roots the cube root in the formula is a third of an angle. To calculate it with real numbers leads back to the same equation.
 - A real root sign with an odd prime exponent $q$ has degree $q$ or does nothing. In the first case it is not Galois, since the other roots are not real.
-- If all roots are real, the field of the roots is a real Galois extension. If an odd prime $p$ divides its degree, then a real tower with prime exponents would need a Galois step of degree $p$, and there is none.
+- Let $f$ be irreducible with only real roots, and let $L$ be the field of the roots. Suppose that a real tower reaches a root $\alpha$ and that an odd prime $p$ divides the degree of $L$. Then one can enlarge the base to a field $F$ such that $L=F(\alpha)$ is Galois over $F$ of degree $p$. Built over $F$ with prime exponents, the tower would reach $L$ by a Galois step of degree $p$, and no real root sign makes one.
 - So for an irreducible equation whose roots are all real, real root signs reach a root exactly if the degree of the field of the roots is a power of $2$. Then square roots are enough for all roots.
 :::
 

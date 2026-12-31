@@ -26,7 +26,7 @@ export default function Weights() {
           </span>
         ))}
       </p>
-      <p>The symmetry σ multiplies ∛2 by ω, and so ∛4 by ω². Choose the weights.</p>
+      <p>The symmetry σ fixes ω and multiplies ∛2 by ω, and so ∛4 by ω². Choose the weights.</p>
       <Choose names={["1, 1, 1", "1, ω², ω", "1, ω, ω²"]} at={k} on={choose} label="The weights of b, σ(b) and σ²(b)" />
       <table className="rad-table" aria-live="polite">
         <thead>

@@ -13,7 +13,7 @@ The field $\mathbb Q(\sqrt[3]2)$ consists of the numbers $a+b\sqrt[3]2+c\sqrt[3]
 
 Now enlarge the base. Let $\omega=\frac{-1+\sqrt{-3}}2$, a cube root of $1$, and let $K=\mathbb Q(\omega)$. This number has nothing to do with $2$. Adjoin the same $\sqrt[3]2$ to $K$. The new field $K(\sqrt[3]2)$ has *three* symmetries that fix $K$.
 
-One would expect the opposite. In a finite Galois extension a larger base never gives more symmetries. [Those that fix the new numbers as well are left](/read/dev.fld.symmetry.larger-base.what-is-left), often fewer, sometimes all.
+One would expect the opposite. Take a finite Galois extension and adjoin new numbers to the base and to the field. This never gives more symmetries. [Those are left that fix everything in the old field that also lies in the new base](/read/dev.fld.symmetry.larger-base.what-is-left), often fewer, sometimes all.
 
 :::write guess line
 Why are there more here? What does the field gain by $\omega$?
@@ -171,8 +171,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A symmetry can only multiply an $n$th root by an $n$th root of $1$. If the base $K$ contains $n$ different ones, and $a^n\in K$ with $a\ne0$, the group of $K(a)$ over $K$ is cyclic.
 - Without the roots of $1$ the field may have too few symmetries.
-- To make a number with $\sigma(a)=\zeta a$, add up the images of a number $b$ with the powers of $\zeta^{-1}$ as factors. The sum may be $0$, but not for every $b$. With the powers of $\zeta^{-k}$ one gets a number with the multiplier $\zeta^k$, and all these numbers together, for $k=0,\ldots,n-1$, span the field.
-- If the base contains a root of $1$ of order $n$, each cyclic Galois extension of degree $n$ is made by one $n$th root. Over $\mathbb Q$ the field of $2\cos40°$ shows that they are needed.
+- To make a number with $\sigma(a)=\zeta a$, add up the images of a number $b$ with the powers of $\zeta^{-1}$ as factors. The sum may be $0$, but not for every $b$. With the powers of $\zeta^{-k}$ one gets a number with the multiplier $\zeta^k$. All these numbers, for all $b$ in the field and all $k=0,\ldots,n-1$, span the field, since each $b$ is $\frac1n$ times the sum of its own $n$ numbers.
+- If the base contains a root of $1$ of order $n$, each cyclic Galois extension of degree $n$ is made by one $n$th root. Without this root of $1$ it can be false, as the field of $2\cos40°$ over $\mathbb Q$ shows.
 :::
 
 ## Problems

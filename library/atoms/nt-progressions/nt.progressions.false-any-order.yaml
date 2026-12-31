@@ -1,0 +1,16 @@
+id: nt.progressions.false-any-order
+kind: refuted-claim
+cluster: nt-progressions
+status: draft
+title: The product over the primes in any order
+gist: Perhaps the primes may be multiplied in any order, as at points to the right of one.
+body: |-
+  Let $\chi$ be a Dirichlet character that is not principal. However the primes are arranged in a sequence $p_1,p_2,\ldots$, the products $\prod_{i\le N}\frac1{1-\chi(p_i)/p_i}$ tend to $L(1,\chi)$ for $N\to\infty$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.progressions.product-in-order
+  capability: state
+  reason: It proves the claim for the natural order.

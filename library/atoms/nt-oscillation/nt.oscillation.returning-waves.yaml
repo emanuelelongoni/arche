@@ -1,0 +1,22 @@
+id: nt.oscillation.returning-waves
+kind: statement
+cluster: nt-oscillation
+status: draft
+title: What the waves can do together, a function above zero must bear
+gist: If a function is nonnegative from some point on, every smoothed sum of finitely many of its waves is nonnegative
+  at every place.
+body: |-
+  Let $g:[0,\infty)\to\mathbb R$ be measurable and bounded on every bounded interval, with $g(u)\ge0$ for all $u\ge u_0$. Let $G(z)=\int_0^\infty g(u)e^{-zu}du$ converge absolutely for $\operatorname{Re}z>0$. Suppose that for every real $\lambda$ the limit
+  $$r_\lambda=\lim_{\delta\to0,\ \delta>0}\delta\,G(\delta+i\lambda)$$
+  exists, and that in each bounded interval only finitely many $\lambda$ have $r_\lambda\ne0$. Then for all $T>0$ and all real $v$
+  $$\sum_{|\lambda|<T}\Bigl(1-\frac{|\lambda|}T\Bigr)\,r_\lambda\,e^{i\lambda v}\ \ge\ 0.$$
+
+  The sum is finite, and it is real because $r_{-\lambda}=\overline{r_\lambda}$. The number $r_\lambda$ says how much of the wave $e^{i\lambda u}$ is in $g$ in the long run. For $g(u)=\sum_jc_je^{i\lambda_ju}$, a finite sum with different $\lambda_j$, one gets $r_{\lambda_j}=c_j$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.dominated
+  capability: read
+  reason: Know integrals over a half-line.

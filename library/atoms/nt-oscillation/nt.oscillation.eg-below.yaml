@@ -1,0 +1,49 @@
+id: nt.oscillation.eg-below
+kind: example
+cluster: nt-oscillation
+status: draft
+title: The count and the integral up to ten million
+gist: In every table the logarithmic integral is ahead, and its lead is about the size of the square root divided by
+  the logarithm.
+body: |-
+  Let $\operatorname{li}(x)=\int_0^x\frac{du}{\ln u}$, taken as a principal value at $u=1$. This is larger by $1.0451\ldots$ than the integral from $2$ on. The table comes from a calculation. The last column is $d(x)=\frac{(\pi(x)-\operatorname{li}(x))\ln x}{\sqrt x}$.
+
+  | $x$ | $\pi(x)$ | $\operatorname{li}(x)$ | $d(x)$ |
+  |---|---|---|---|
+  | $10^2$ | $25$ | $30.13$ | $-2.36$ |
+  | $10^3$ | $168$ | $177.61$ | $-2.10$ |
+  | $10^4$ | $1229$ | $1246.14$ | $-1.58$ |
+  | $10^5$ | $9592$ | $9629.81$ | $-1.38$ |
+  | $10^6$ | $78498$ | $78627.55$ | $-1.79$ |
+  | $10^7$ | $664579$ | $664918.41$ | $-1.73$ |
+
+  *What the calculation shows*
+
+  For all real $x$ with $2\le x\le10^7$ we have $\pi(x)<\operatorname{li}(x)$. Between two primes $\pi$ is constant and $\operatorname{li}$ grows, so it is enough to compare at the primes. For $100\le x\le10^7$ the number $d(x)$ stays between $-2.75$ and $-0.64$.
+
+  *What is reported*
+
+  Jan Büthe reported in 2018 that $\pi(x)<\operatorname{li}(x)$ for all $x$ with $2\le x\le10^{19}$, by a long calculation with zeros of $\zeta$. Kuok Fai Chao and Roger Plymen showed in 2010, also with a calculation, that $\pi(x)>\operatorname{li}(x)$ for some $x<1.3984\cdot10^{316}$. Nobody has named such an $x$.
+
+  *What is proved*
+
+  By [[nt.oscillation.littlewood]] $d(x)$ is bounded neither above nor below. So the lead changes for ever.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.oscillation.littlewood
+  capability: state
+  reason: The table is compared with what is true for all large numbers.
+relations:
+- relation: illuminates
+  target: nt.oscillation.littlewood
+  reason: It shows how little of the theorem can be seen in a table.
+parts:
+- id: what-the-calculation-shows
+  title: What the calculation shows
+- id: what-is-reported
+  title: What is reported
+- id: what-is-proved
+  title: What is proved

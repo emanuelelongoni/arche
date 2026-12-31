@@ -1,0 +1,16 @@
+id: nt.oscillation.false-always-below
+kind: refuted-claim
+cluster: nt-oscillation
+status: draft
+title: The integral always counts too many
+gist: Perhaps the logarithmic integral is an upper bound for the number of primes, as every table suggests.
+body: |-
+  Let $\operatorname{li}(x)=\int_0^x\frac{du}{\ln u}$, taken as a principal value at $u=1$. For all real $x\ge2$ the number $\pi(x)$ of primes $p\le x$ is smaller than $\operatorname{li}(x)$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.riemann-hypothesis
+  capability: read
+  reason: Know the logarithmic integral as an approximation to the number of primes.

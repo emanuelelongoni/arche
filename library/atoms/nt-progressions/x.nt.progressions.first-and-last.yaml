@@ -1,0 +1,24 @@
+id: x.nt.progressions.first-and-last
+kind: problem
+cluster: nt-progressions
+status: draft
+title: Prescribed digits at both ends
+gist: Look for primes whose first digits and last digit are given in advance.
+body: |-
+  (a) Let $q\ge1$, let $a$ be coprime to $q$, and let $\varepsilon>0$. Show that for all large enough $x$ there is a prime $p\equiv a$ modulo $q$ with $x<p\le(1+\varepsilon)x$.
+
+  (b) Let $k\ge1$ be an integer. Show that there is a prime whose decimal digits begin with those of $k$ and that ends in $7$. For example $202627$ is a prime that begins with $2026$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.progressions.prime-number-theorem
+  capability: state
+  reason: It counts the primes of a class up to $x$.
+exercises:
+- atom: nt.progressions.prime-number-theorem
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

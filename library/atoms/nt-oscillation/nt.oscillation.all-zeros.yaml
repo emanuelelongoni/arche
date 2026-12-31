@@ -1,0 +1,28 @@
+id: nt.oscillation.all-zeros
+kind: statement
+cluster: nt-oscillation
+status: draft
+title: The logarithmic derivative as a sum over all zeros
+gist: All zeros together determine the logarithmic derivative of zeta, and the trivial ones force the sum over the others
+  to grow like a logarithm.
+body: |-
+  Let $\rho=\beta+i\gamma$ run through the zeros of $\zeta$ with $0<\beta<1$, each as often as its order says.
+
+  (a) The sum $\sum_\rho\frac1{|\rho|^2}$ is finite. For every $s\in\mathbb C$ that is neither $1$ nor a zero of $\zeta$
+  $$\frac{\zeta'(s)}{\zeta(s)}=\ln2\pi-\frac s{s-1}+\sum_\rho\frac s{\rho(s-\rho)}-\sum_{k=1}^\infty\frac s{2k(2k+s)},$$
+  and both series converge absolutely.
+
+  (b) There is a constant $C$ with
+  $$\Bigl|\sum_\rho\frac s{\rho(s-\rho)}-\frac12\ln s\Bigr|\le C\qquad\text{for all real }s\ge2.$$
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.continuation
+  capability: state
+  reason: It says where the zeros of the function lie.
+relations:
+- relation: illuminates
+  target: nt.explicit.formula
+  reason: It is the same balance of zeros and poles, seen through another function under the integral.

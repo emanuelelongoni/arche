@@ -1,0 +1,30 @@
+id: nt.explicit.mobius-sums
+kind: statement
+cluster: nt-explicit
+status: draft
+title: The Riemann hypothesis as a balance of signs
+gist: All zeros lie on the middle line exactly if the sums of the Möbius function grow hardly faster than the square
+  root.
+body: |-
+  Let $\mu$ be the Möbius function and $M(x)=\sum_{n\le x}\mu(n)$. The following statements are equivalent.
+
+  (a) (The Riemann hypothesis) Every zero $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ satisfies $\operatorname{Re}\rho=\frac12$.
+
+  (b) For every $\varepsilon>0$ there is a constant $C$ with $|M(x)|\le C\,x^{\frac12+\varepsilon}$ for all $x\ge1$.
+
+  It is enough to know (b) for integers $x$. The theorem does not say whether the two statements are true.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: state
+  reason: It defines the signs that are added.
+- atom: nt.explicit.continuation
+  capability: state
+  reason: It places the zeros.
+relations:
+- relation: same-idea-as
+  target: nt.explicit.riemann-hypothesis
+  reason: There the primes are counted, here the signs of the square-free numbers are added.

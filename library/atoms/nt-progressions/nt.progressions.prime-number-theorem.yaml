@@ -1,0 +1,30 @@
+id: nt.progressions.prime-number-theorem
+kind: statement
+cluster: nt-progressions
+status: draft
+title: The prime number theorem for progressions
+gist: In the long run each class that can hold infinitely many primes gets the same share of them.
+body: |-
+  Let $q\ge1$, let $a$ be an integer coprime to $q$, and let $m$ be the number of residues modulo $q$ that are coprime to $q$. For real $x$ let $\pi_a(x)$ be the number of primes $p\le x$ with $p\equiv a$ modulo $q$, and let $\pi(x)$ be the number of all primes $p\le x$. For $x\to\infty$
+
+  (a) $\displaystyle\frac1x\sum_{p\le x,\ p\equiv a}\ln p\ \to\ \frac1m$,
+
+  (b) $\displaystyle\frac{\pi_a(x)\ln x}x\to\frac1m$, and so $\displaystyle\frac{\pi_a(x)}{\pi(x)}\to\frac1m$.
+
+  The remaining primes divide $q$, and there are only finitely many of them.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.analytic.characters
+  capability: read
+  reason: Know the functions that separate the classes.
+relations:
+- relation: generalises
+  target: nt.analytic.prime-number-theorem
+  reason: For $q=1$ there is one class, and it holds all primes.
+- relation: contrasts-with
+  target: nt.analytic.dirichlet
+  reason: There the primes of a class are weighed with $p^{-s}$ and $s$ tends to $1$. Here they are counted up to $x$.
+    The counted form is stronger.

@@ -1,0 +1,28 @@
+id: nt.oscillation.one-sided
+kind: statement
+cluster: nt-oscillation
+status: draft
+title: A bound on one side is enough
+gist: If the weighted count of the primes exceeds x only by a power of x, or falls below it only by one, then no zero
+  of zeta lies further to the right.
+body: |-
+  Let $\psi(x)=\sum_{p^k\le x}\ln p$, where the sum is over the primes $p$ and the integers $k\ge1$. Let $\frac12\le a<1$. Suppose that there are $K$ and $x_0$ such that one of the following holds:
+
+  - $\psi(x)-x\le Kx^a$ for all $x\ge x_0$, or
+  - $\psi(x)-x\ge-Kx^a$ for all $x\ge x_0$.
+
+  Then every zero $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ satisfies $1-a\le\operatorname{Re}\rho\le a$.
+
+  So if there is a zero with a real part $\beta>\frac12$, then for each $a$ with $\frac12\le a<\beta$ the quotient $\frac{\psi(x)-x}{x^a}$ is bounded neither above nor below for $x\to\infty$.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.continuation
+  capability: state
+  reason: It places the zeros in the strip and gives their symmetry.
+relations:
+- relation: illuminates
+  target: nt.explicit.riemann-hypothesis
+  reason: There a bound on both sides gives the hypothesis. One side is enough.

@@ -1,0 +1,32 @@
+id: x.nt.oscillation.mobius
+kind: problem
+cluster: nt-oscillation
+status: draft
+title: A balance that must not stay on one side
+gist: Find out what a bound on one side for the sums of the Möbius function says about the zeros and about their orders.
+body: |-
+  Let $\mu$ be the Möbius function and $M(x)=\sum_{n\le x}\mu(n)$. Suppose that there are $K$ and $x_0$ with $M(x)\le K\sqrt x$ for all $x\ge x_0$.
+
+  (a) Show that all zeros $\rho$ of $\zeta$ with $0<\operatorname{Re}\rho<1$ have the real part $\frac12$.
+
+  (b) Show that all these zeros are simple.
+source:
+  path: docs/commissions/primes-on-trust/README.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: state
+  reason: It defines the function whose sums are bounded.
+- atom: nt.oscillation.landau-integral
+  capability: state
+  reason: It says how far a transform with a bound on one side converges.
+exercises:
+- atom: nt.oscillation.landau-integral
+  capability: apply
+- atom: nt.oscillation.one-sided
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea
+- coordination

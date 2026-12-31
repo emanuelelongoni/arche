@@ -71,6 +71,11 @@ for (let k = 0; k < 500; k++) {
   near(f[0], g[0], 1e-5 * (1 + Math.abs(g[0]))); near(f[1], g[1], 1e-5 * (1 + Math.abs(g[1])));
 }
 near((X.R2 - 1) * (2 - X.R2), 3 * X.R2 - 4);
+{ // a mark that may be covered: the midpoint of B = (1, −1 + √2) and C = (1, 2 − √2) on the left, and nothing of the kind on the right
+  const B = [[1, 0], [-1, 1]], C = [[1, 0], [2, -1]], pts = [[B, "B"], [C, "C"]];
+  assert.equal(X.sayCovered("midpoint", X.half(B, C), pts, 35 / 38), "On the left the midpoint lies very near B and C and may be covered. It is at (1, 0.5).");
+  assert.equal(X.place([-1 / 3, 0]), "about (−0.33, 0)");
+}
 assert.equal(X.say([0, -1]), "−√2"); assert.equal(X.say([-1, 2]), "−1 + 2√2"); assert.equal(X.say([0, 0]), "0");
 
 // the paper with fractions: a pair at the same distance is reached by a reflection with fractions, here (3,4) and (5,0)

@@ -84,6 +84,17 @@ export const say = ([a, b]) => {
   return a ? `${a} ${b < 0 ? "−" : "+"} ${r}`.replace("-", "−") : `${b < 0 ? "−" : ""}${r}`;
 };
 
+/** A place in the plane with two decimals. */
+export const place = (p) => { const r = p.map((v) => +v.toFixed(2) || 0); return `${far(p, r) < 1e-9 ? "" : "about "}(${r.join(", ").replaceAll("-", "−")})`; };
+/** Where a mark is on the sheet on which the mark of a point may cover it. `points` holds pairs of a point and its letter, `d` is the smallest distance at which nothing is covered. */
+export const sayCovered = (name, p, points, d) => {
+  const side = (change, w) => {
+    const by = points.filter(([q]) => far(see(change(p)), see(change(q))) < d).map(([, l]) => l);
+    return by.length ? `On the ${w} the ${name} lies very near ${by.length > 2 ? `${by.slice(0, -1).join(", ")} and ${by.at(-1)}` : by.join(" and ")} and may be covered. It is at ${place(see(change(p)))}.` : "";
+  };
+  return [side((q) => q, "left"), side((q) => q.map(other), "right")].filter(Boolean).join(" ");
+};
+
 // ---- Stars
 export const corner = (n, k) => [Math.cos((2 * Math.PI * k) / n), Math.sin((2 * Math.PI * k) / n)];
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);

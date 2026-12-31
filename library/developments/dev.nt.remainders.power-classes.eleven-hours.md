@@ -47,7 +47,7 @@ have a solution in integers? We try one modulus after the other.
 | $x$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $1$ | $0$ | $3$ |
 | $y$ | $1$ | $1$ | $1$ | $4$ | $5$ | $2$ | $5$ | $7$ | $3$ |
 
-There is always a solution, for example $2^5 = 32 \equiv 4 \pmod 7$. Perhaps these numbers are too small. A large modulus keeps more of a number, so it should know more. Take $1000$, which keeps the last three digits. But $761^2 + 4 = 579125$, and $125^5$ also ends in $125$. So $1000$ does not forbid the equation. (It only restricts $x$ and $y$.)
+There is always a solution, for example $2^5 = 32 \equiv 4 \pmod 7$. Perhaps these numbers are too small. A large modulus keeps more of a number, so it should know more. Take $1000$, which keeps the last three digits of a number that is not negative. But $761^2 + 4 = 579125$, and $125^5$ also ends in $125$. So $1000$ does not forbid the equation. (It only restricts $x$ and $y$.)
 
 :::write guess line
 Which modulus would you try next, and why?
@@ -102,14 +102,14 @@ Modulo $11$ the fifth powers are $0, 1, -1$. If $y^5 = x^2 + 4$, then $x^2 = y^5
   The clock with eleven hours. The dark points are the squares, the rings are the numbers $y^5 - 4$. No ring lies on a dark point.
 
 :::pause
-Why had the moduli from $2$ to $10$ nothing to say? Use that $\gcd(5, \varphi(m)) = 1$ for each of them. (The number $\varphi(m)$ counts the classes modulo $m$ that have an inverse, and [for such a class](/read/dev.grp.cosets.fermat-euler.what-powers-do) $c^{\varphi(m)} = 1$.)
+Why does each modulus from $2$ to $10$ allow at least one solution? Use that $\gcd(5, \varphi(m)) = 1$ for each of them. (The number $\varphi(m)$ counts the classes modulo $m$ that have an inverse, and [for such a class](/read/dev.grp.cosets.fermat-euler.what-powers-do) $c^{\varphi(m)} = 1$.)
 +++
 There is a $u \ge 1$ with $5u \equiv 1 \pmod{\varphi(m)}$. If $c$ has an inverse, then $(c^u)^5 = c$. So every such class is a fifth power. It is enough to find an $x$ for which $x^2 + 4$ has an inverse modulo $m$, and the table shows one each time.
 :::
 
 There is a second kind of good moduli, and $9$ belongs to it. Modulo $3$ every class is a cube, because $\gcd(3, 2) = 1$. Modulo $9$ there are $\varphi(9) = 6$ classes with an inverse, and $6$ is a multiple of $3$. So *for $n$-th powers try the primes $p$ for which $p - 1$ is a small multiple of $n$, and powers of the primes that divide $n$*: for cubes $7$, $13$ and $9$, for fourth powers $5$, $13$ and $16$, for fifth powers $11$, $31$ and $25$.[^units]
 
-[^units]: *The powers of primes need a look of their own,* since the count above is for primes. Among the classes with an inverse the cubes modulo $9$ are only $\pm1$. The fourth powers modulo $16$ are only $1$. Modulo $25$ write $x = r + 5t$ with $r = \pm1$ or $r = \pm2$. Then $x^5 \equiv r^5$, and so the fifth powers are only $\pm1$ and $\pm7$.
+[^units]: *The powers of primes need a look of their own,* since the count above is for primes. Among the classes with an inverse the cubes modulo $9$ are only $\pm1$. Modulo $16$ the fourth power of an odd number is $1$, and that of an even number is $0$. Modulo $25$ the fifth power of a multiple of $5$ is $0$. Write every other $x$ as $r + 5t$ with $r = \pm1$ or $r = \pm2$. Then $x^5 \equiv r^5$, and this is $\pm1$ or $\pm7$.
 
 In the next picture you can write an equation yourself.
 

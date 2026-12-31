@@ -86,8 +86,7 @@ piles:
     - So with $0$ there are $8$ squares modulo $15$.
     answer: 2
     explanation: 'Modulo $15$ the fourteen classes other than $0$ are not the powers of one class: some of them, such as $3$
-      and $5$, have no inverse. So the count for primes says nothing here. The squares other than $0$ are $1, 4, 6, 9, 10$,
-      and there are five.'
+      and $5$, have no inverse. So one must not put $p = 15$ into the count for primes. But one may use it for $3$ and for $5$. With $0$ there are two squares modulo $3$ and three modulo $5$, and by the Chinese remainder theorem each pair comes from one square modulo $15$. That makes six, and without $0$ five, namely $1, 4, 6, 9, 10$.'
     lean:
       scope: To be written.
       status: open

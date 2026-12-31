@@ -54,3 +54,94 @@
 .art .pc-name {
   font-style: italic;
 }
+.pc-table {
+  max-width: 34em;
+  margin: 0 0 18px;
+  font-feature-settings: "tnum", "lnum";
+}
+.pc-table > div {
+  display: grid;
+  grid-template-columns: 4.4em repeat(6, minmax(0, 1fr));
+  align-items: center;
+  min-height: 34px;
+}
+.pc-table > div > * {
+  text-align: center;
+}
+.pc-table > div > :first-child {
+  text-align: left;
+  font-style: italic;
+}
+.pc-table .pc-quiet {
+  color: var(--ink-3);
+}
+.pc-table .pc-sum {
+  border-top: 1px solid var(--moss);
+}
+.art .pc-heap {
+  fill: var(--canopy);
+}
+.art .pc-floor {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 1.4;
+}
+.art .pc-mean {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 5;
+}
+.art .pc-tick {
+  font-size: 14px;
+  text-anchor: middle;
+  fill: var(--ink-3);
+}
+.art .pc-tick--on {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.art .pc-foot {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.art .pc-seen {
+  fill: var(--canopy-deep);
+  opacity: 0.6;
+}
+.pc-bets {
+  font-feature-settings: "tnum", "lnum";
+}
+.pc-bets > div {
+  display: grid;
+  grid-template-columns: 4em 3.2em 3.4em 3.2em minmax(0, 1fr);
+  align-items: center;
+  min-height: 34px;
+}
+.pc-bets > div.pc-quiet {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.pc-part {
+  position: relative;
+  height: 20px;
+  background: linear-gradient(var(--ink-3), var(--ink-3)) 50% 0 / 1px 100% no-repeat;
+}
+.pc-part i {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 1px;
+  background: var(--canopy);
+}
+.pc-part .pc-minus {
+  background: var(--other);
+}
+@media (max-width: 720px) {
+  .pc-bets > div {
+    grid-template-columns: 3.4em 2.8em 2.9em 2.9em minmax(0, 1fr);
+  }
+}

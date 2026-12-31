@@ -138,9 +138,7 @@ As $P$ is not normal, $N(P) \ne G$. In a finite group $N(P)$ then lies in some m
 
 *You may enter the circle anywhere.* To show that a group is nilpotent, take the property that is easiest to check. To use that it is nilpotent, (e) is often a good choice, since one can then work in one Sylow subgroup at a time.
 
-:::note
 *Finite* is needed. There is an infinite group in which every subgroup $H \ne G$ is different from its normaliser, and which is not nilpotent. It is built from the symmetries of the regular polygons with $4, 8, 16, \dots$ corners, each group inside the next, [all with one common reflection][^union].
-:::
 
 [^union]: Let $A$ be the group of all its turns, and $s$ the common reflection. Each turn is the square of a turn, and $[r, s] = r^2$. So the commutators of $A$ with $s$ are all of $A$, and the rounds never end: the group is not nilpotent. Now let $H \ne G$ be a subgroup. If $H \subseteq A$, then $H$ is normal, because a reflection turns each $r$ into $r^{-1}$. If not, $H$ contains a reflection $t$, and not all turns. Let $r$ be a turn of the smallest order that is not in $H$. Then $r^2 \in H$, and $rtr^{-1} = r^2t$. So $r$ lies in $N(H)$. [Here are the details](/atom/grp.nilpotent.false-normaliser-condition-implies-nilpotent).
 

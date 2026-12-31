@@ -144,7 +144,7 @@ Exchange the letters $A$ and $B$. The middle quotient becomes $(A \cap B)/(A \ca
 ## What to take with you
 
 - If two things cannot be compared, refine both, and let each use the steps of the other.
-- To insert a group between $H_{i+1}$ and $H_i$, first intersect with $H_i$, then multiply by $H_{i+1}$.
+- Between $H_i$ and $H_{i+1}$ insert the whole chain of the groups $H_{i+1}(H_i \cap K_j)$, for $j = 1, \dots, n - 1$ in this order: first intersect with $H_i$, then multiply by $H_{i+1}$. Each of them is normal in the one before it. It need not be normal in $H_i$, so one of them alone may not do.
 - If a number depends only on which pieces there are and how often each occurs, not on their order, and if no refinement changes it, then it belongs to the group and not to the route. (Only the group with one element must be looked at by itself.)
 - That a number is the same does not show that the groups are.
 

@@ -28,7 +28,7 @@ Put three crumbs at the corners of a triangle whose sides all have the length $1
 +++
 For two of them put the centre in the middle of a side. Both ends are $0.9$ away.
 
-The centre $G$ of the triangle has the distance $\frac{1.8}{\sqrt3} \approx 1.04$ from each corner, and the square of this is $1.08$. Now let $X$ be any place. The three vectors from $G$ to the corners have the sum $0$. So if one multiplies out the squares, the average of the squares of the three distances from $X$ is $|X - G|^2 + 1.08$. So from every place one of the corners is at least $1.04$ away, and the coin is just too small.
+The centre $G$ of the triangle has the distance $\frac{1.8}{\sqrt3} \approx 1.04$ from each corner, and the square of this is $1.08$. Now let $X$ be any place. The three vectors from $G$ to the corners have the sum $0$. So if one multiplies out the squares, the average of the squares of the three distances from $X$ is $|X - G|^2 + 1.08$. So from every place the square of at least one distance is at least $1.08$. This distance is greater than $1$, and the coin is just too small.
 :::
 
 Discs are [convex](/read/dev.geo.between.hull.the-dog-is-home): with two points they contain the whole segment between them. With convex sets one sees best why two at a time are not enough. Take the [three sides of a triangle][^sides]. Any two of them have a corner in common, but no point lies on all three.
@@ -55,7 +55,7 @@ The middle is $\left(\frac54, \frac54\right)$. The set $C_2$ is the hull of $(0,
 [^compromise]: ![compromise]
   The set $C_2$, and the middle of the four points beside it. The point $(1, 1)$ lies in all four sets.
 
-What went wrong? The middle uses $x_2$, and $C_2$ knows nothing of $x_2$. A point is sure to lie in $C_2$ if one can write it as an average *without* $x_2$. So we look for one point that can be written without $x_1$, and also without $x_2$, without $x_3$ and without $x_4$, each time in another way if need be.
+What went wrong? The middle uses $x_2$, and $C_2$ knows nothing of $x_2$. From now on the weights of an average are never negative. Then a point is sure to lie in $C_2$ if one can write it as an average *without* $x_2$. So we look for one point that can be written without $x_1$, and also without $x_2$, without $x_3$ and without $x_4$, each time in another way if need be.
 
 Here is such a point: $(1, 1)$. It is $x_4$, and this is a way to write it without the other three. And it is
 
@@ -100,7 +100,7 @@ Let $\lambda$ grow from $0$. The weights with $c_i > 0$ go down, and the others 
 Leave out all points with the weight $0$. If there are still more than $n + 1$ points, all their weights are positive, and one can slide again with these points only.
 :::
 
-*So in the plane every average of a thousand points is already an average of three of them*, and in $\mathbb{R}^n$ of $n + 1$. This is Carathéodory's theorem. Two are not always enough. The middle of a triangle lies on none of its sides.
+*So in the plane every average of a thousand points is already an average of at most three of them*, and in $\mathbb{R}^n$ of at most $n + 1$. This is Carathéodory's theorem. Two are not always enough. The middle of a triangle lies on none of its sides.
 
 :::atom geo.convex.false-n-points | Too few again
 Let $n \ge 1$ and $S \subseteq \mathbb{R}^n$. Every point of the hull of $S$ is an average of at most $n$ points of $S$, with weights that are not negative.
@@ -162,7 +162,7 @@ If the sets are compact, that is, closed and bounded, the common point cannot ru
 Let $K \subseteq \mathbb{R}^n$ be compact, convex and not empty, and let $S \subseteq \mathbb{R}^n$, possibly infinite. If every subset of $S$ with at most $n + 1$ points lies in a set $x + K$ with $x \in \mathbb{R}^n$, then all of $S$ lies in one set $x + K$.
 :::
 
-The proof is what you did with the coin. For each point $s$ the places $x$ from which $s$ is covered form a compact convex set, a copy of $K$ reflected in a point. (In the plane this is a half turn.) Now ask for a common point. Any $n + 1$ or fewer of these sets have one: the place from which the shape covers the points $s$ that belong to them. If there are at most $n + 1$ of the sets, this is all. Otherwise Helly's theorem (b) gives a common point $x$ of all of them, and $S \subseteq x + K$. The shape may be a coin, a stamp or a triangle. But it may only be shifted, and not be turned.
+The proof is what you did with the coin. For each point $s$ let $C_s$ be the set of the places $x$ with $s \in x + K$. It consists of all $s - k$ with $k \in K$, so it is compact and convex, a copy of $K$ reflected in a point. (In the plane this is a half turn.) Now ask for a common point. Take at most $n + 1$ of these sets. Some $x + K$ contains the corresponding points $s$, and this $x$ lies in each of the chosen $C_s$. If there are at most $n + 1$ of the sets, this is all. Otherwise Helly's theorem (b) gives a common point $x$ of all of them, and $S \subseteq x + K$. The shape may be a coin, a stamp or a triangle. But it may only be shifted, and not be turned.
 
 [In how many dimensions the crumbs lie][^places] is not what counts. What counts is *in how many dimensions one looks for the place*. For a coin on the table the place has two coordinates, so one tests three at a time.
 
@@ -198,8 +198,8 @@ What if finitely many convex sets have no common point, or any number of compact
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A question for one thing that suits many can be turned round. For each of the many, look at the set of all things that suit it. Then ask for a common point.
-- Among more than $n + 1$ points of $\mathbb{R}^n$ there is a relation whose coefficients have the sum zero. If all weights are positive, slide along it until the first weight becomes zero.
-- A fair compromise is not always a solution. Look for a point that can be written without each of the troublemakers.
+- Among more than $n + 1$ points of $\mathbb{R}^n$ there is a relation whose coefficients have the sum zero and are not all zero. If all weights are positive, slide along it until the first weight becomes zero.
+- A fair compromise is not always a solution. Look for a point that can be written without each of the troublemakers, as an average whose weights are not negative.
 - For finitely many convex sets in $\mathbb{R}^n$ it is enough to test all groups of at most $n + 1$. The same holds for infinitely many, if they are compact.
 :::
 

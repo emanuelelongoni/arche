@@ -3,7 +3,7 @@ piles:
 - name: slide
   title: Sliding and splitting
   show: 3
-  note: '*Look at the signs.* A relation with the sum zero has a positive and a negative side. The two sides are the two groups.'
+  note: '*Look at the signs.* Take a relation whose coefficients have the sum zero and are not all zero. Then both signs occur. The points with a positive coefficient are one group, and all others are the other one.'
   items:
   - id: dev.geo.helly.few.crumbs-and-coin/split-of-four
     marks: {purpose: split-a-relation, capability: apply, about: [geo.convex.radon], needs: [], world: points of the plane, load: 1, belief: Two groups
@@ -91,7 +91,7 @@ piles:
 - name: helly
   title: How many at a time?
   show: 3
-  note: '*What is being looked for?* Ask how many numbers describe it. One more than this is the number to test. Then ask whether the sets are convex, and, if there are infinitely many, whether they are compact.'
+  note: '*What is being looked for?* Ask how many numbers describe it. If there are $n$ of them, groups of at most $n + 1$ are enough under the hypotheses of the theorem, and for some shapes smaller ones are. Then ask whether the sets are convex, and, if there are infinitely many, whether they are compact.'
   items:
   - id: dev.geo.helly.few.crumbs-and-coin/which-may-be-tested
     marks: {purpose: check-the-hypotheses, capability: recognise, about: [geo.convex.helly], needs: [], world: sets in the plane, load: 2, belief: Helly's
@@ -153,11 +153,10 @@ piles:
     lines:
     - For each $i$ there is a point $x_i$ that lies in the three sets other than $C_i$.
     - So $C_1$ contains $x_2, x_3, x_4$, and therefore every average of these three with weights that are not negative.
-    - The middle of $x_1, x_2, x_3, x_4$ is an average of $x_2, x_3, x_4$, after a slide along a relation.
+    - After a slide along a relation the middle of $x_1, x_2, x_3, x_4$ is an average of $x_2, x_3, x_4$ with weights that are not negative.
     - In the same way the middle lies in the other three sets.
     answer: 2
-    explanation: Sliding removes *some* point, and one cannot choose which one. If $x_1$ is a corner of the hull that lies far away, the middle cannot be
-      written without it. For $x_1 = (4,0)$, $x_2 = (0,0)$, $x_3 = (0,4)$, $x_4 = (1,1)$ the middle has the first coordinate $\frac54$, and without $x_1$ one gets
+    explanation: Sliding removes *some* point, and one cannot choose which one. It need not remove $x_1$. For $x_1 = (4,0)$, $x_2 = (0,0)$, $x_3 = (0,4)$, $x_4 = (1,1)$ the middle has the first coordinate $\frac54$, and each average without $x_1$, with weights that are not negative, has
       at most $1$.
     lean:
       status: open
@@ -179,7 +178,7 @@ piles:
     - Convexity saves most of the work.
     answer: 0
     explanation: 'The place of the frame has two coordinates, and each is asked for separately: the frame covers a point if both of its coordinates lie
-      in certain intervals. On a line two at a time are enough. So if any two of the points fit in the frame, then all do. To test one point at a time is not enough, because a single point always fits.'
+      in certain intervals. On a line two at a time are enough. So if any two of the points fit in the frame, then all do. To test one point at a time is not enough. A single point always fits, but two of the twenty points may be farther apart from left to right than the side of the frame.'
     lean:
       status: open
       scope: To be written.

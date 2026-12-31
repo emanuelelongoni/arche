@@ -44,9 +44,9 @@ export default function Where() {
           ))}
         </svg>
         <Said tall="13em">
-          <p className="big">{p === 0 ? "No cycle found." : p === 1 ? "It seems to settle." : `It seems to approach ${p} places in turns.`}</p>
-          <p>{p === 1 ? `The calculation suggests a limit near ${dec(at[0], 3)}.` : p > 1 && p <= 4 ? `The calculation suggests a cycle near ${[...at].sort((x, y) => x - y).map((v) => dec(v, 3)).join(", ")}.` : p > 4 ? `The calculation suggests a cycle of ${p} places.` : "After forty thousand steps the computer looked for a cycle of at most 32 places and found none. The marks at the edge show 300 later numbers of its calculation. The rounding can have led it far away from the true orbit."}</p>
-          <p>{a === 75 || a === 125 ? "An orbit comes near very slowly here. Make the factor larger by 0.01 and compare." : p === 0 ? "Change the start a little. Do the places at the edge change?" : "Look for a factor with four places, and for one with three."}</p>
+          <p className="big">{a === 75 ? "A fixed point is marked." : a === 125 ? "A cycle of two places is marked." : p === 0 ? "No cycle found." : p === 1 ? "It seems to settle." : `It seems to approach ${p} places in turns.`}</p>
+          <p>{a === 75 ? "The mark at the edge comes directly from the fixed point 2/3, not from a calculation of the orbit." : a === 125 ? "The marks at the edge come directly from the cycle of the two numbers (1 ± √2)/2.5, not from a calculation of the orbit." : p === 1 ? `The calculation suggests a limit near ${dec(at[0], 3)}.` : p > 1 && p <= 4 ? `The calculation suggests a cycle near ${[...at].sort((x, y) => x - y).map((v) => dec(v, 3)).join(", ")}.` : p > 4 ? `The calculation suggests a cycle of ${p} places.` : "After forty thousand steps the computer looked for a cycle of at most 32 places and found none. The marks at the edge show 300 later numbers of its calculation. The rounding can have led it far away from the true orbit."}</p>
+          <p>{a === 75 || a === 125 ? "At this factor the search for a cycle is left out. Make the factor larger by 0.01 and compare." : p === 0 ? "Change the start a little. Do the places at the edge change?" : "Look for a factor with four places, and for one with three."}</p>
         </Said>
       </div>
     </>

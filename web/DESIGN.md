@@ -24,6 +24,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/techniques/practice` | A theorem without its proof, and four things one may see in it. Afterwards what its proofs do. Nothing is counted, and no choice is called wrong. |
 | `/next` | What to do now, for 15, 30 or 60 minutes: what comes back, how to go on, a step deeper or across. Assessments of each subject, and where one is. |
 | `/next/path` | Where one wants to go: four goals proposed, one's own words, or the whole list. Then the path in at most nine stations, and three ways to compare. |
+| `/editorial` | For editors only: what they have said on the pages of the site, and who they are. |
 | `/find` | The whole library: by name, by another name, by a formula or by a question. The crown holds what the plan has thought about; this and the next are the ways to the rest. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |

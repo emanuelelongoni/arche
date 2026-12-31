@@ -14,6 +14,7 @@ import "./goto.css";
 import "./viewbar.css";
 import { first } from "../lib/letters";
 import Counted from "../components/Counted";
+import { Editorial } from "../components/editorial/Editorial";
 import { Foot } from "../components/foot/Foot";
 import { Keeper } from "../components/offline/Keeper";
 import { OtherStep } from "../components/study/ReadingBar";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <OtherStep />
         <Foot />
         <Study />
+        <Editorial />
         <Counted />
         <Keeper />
       </body>

@@ -39,6 +39,9 @@ export default function PrivacyPage() {
           <h2>If you report a mistake</h2>
           <p>We keep what you write, the passage and the page, but not who you are. A code made from your connection's address stops floods of reports and is taken away with the first report of the next day.</p>
 
+          <h2>If you are an editor</h2>
+          <p>Editors are the few people who have been asked to comment on the texts. We keep that you are one, and your comments with the passage and the page. The other editors see them with your address. They are given to an AI model of Anthropic, which works on the texts, without your address. Deleting your account deletes them.</p>
+
           <h2>Who works for us</h2>
           <ul>
             <li>Vercel: the site, the counting of visits, the nightly copies.</li>

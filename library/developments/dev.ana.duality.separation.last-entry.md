@@ -81,7 +81,7 @@ lies in $C$, and $p(x + y) \le s + t$. Now let $s$ and $t$ go down to $p(x)$ and
 3. If $x \in C$, then also $(1 + \varepsilon)x \in C$ for a small $\varepsilon > 0$, since $C$ is open. So $p(x) \le \frac1{1 + \varepsilon} < 1$. If $p(x) < 1$, some $t < 1$ has $\frac xt \in C$, and $x$ lies between $0$ and $\frac xt$.
 :::
 
-The first two parts together are the [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear) of Hahn and Banach. The first and the third part use only that $C$ is open and contains with each point the segment to $0$. *The second part is where one needs that $C$ is convex.* And for such a $C$ one can get this back from the second part: if $x$ and $y$ lie in $C$ and $0 \le t \le 1$, then $p((1 - t)x + ty) \le (1 - t)p(x) + tp(y) < 1$, so the point between them lies in $C$.
+The first two parts together are the [sublinear bound](/read/dev.ana.measure.hahn-banach.price-of-a-pear) of Hahn and Banach. The first and the third part use only that $C$ is open, contains $0$, and contains with each point the segment to $0$. *The second part is where one needs that $C$ is convex.* And for such a $C$ one can get this back from the second part: if $x$ and $y$ lie in $C$ and $0 \le t \le 1$, then $p((1 - t)x + ty) \le (1 - t)p(x) + tp(y) < 1$, so the point between them lies in $C$.
 
 Now let $z$ be a point outside $C$. On the line through $z$ define $f(tz) = t$. This is allowed: for $t > 0$ we have $f(tz) = t \le t\,p(z) = p(tz)$, because $p(z) \ge 1$, and for $t \le 0$ the left side is not positive and the right side is not negative. So $f$ extends to the whole space, still with $f \le p$. Then
 
@@ -149,6 +149,8 @@ In the plane let $A$ be the set of the points $(x, y)$ with $x > 0$ and $xy \ge 
 +++ hint
 How far apart are the two sets?
 +++
+Both sets are closed and convex. For $A$ one can write $x \ge 0$ in place of $x > 0$, since $xy \ge 1$ excludes $x = 0$. So $A$ is closed. It consists of the points on or above the graph of $\frac1x$ for $x > 0$, and this function is convex, since its second derivative $\frac2{x^3}$ is positive. The set $B$ is a closed half-plane.
+
 The line $y = 0$ is a wall: with $f(x, y) = -y$ we have $f < 0$ on $A$ and $f \ge 0$ on $B$.
 
 The points $(n, \frac1n)$ of $A$ and $(n, 0)$ of $B$ have the distance $\frac1n$. For a linear $f$ the values at these two points differ by at most $\frac{\|f\|}n$. So there is no gap $c' - c > 0$. Neither of the sets is compact.

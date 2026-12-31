@@ -32,7 +32,7 @@ An older example. Take two positive whole numbers and replace the larger one by 
 The common divisors of the pair are kept: what divides $a$ and $b$ divides $a - b$ and $b$, and conversely. The larger of the two numbers falls or stays, and the sum falls at each step. A sum of positive whole numbers cannot fall for ever, so the steps come to an end, with two equal numbers. They are their own greatest common divisor, and this is the one of the first pair. This is Euclid's way to find it.
 :::
 
-In both examples two things are at work. *A quantity that is kept narrows down the possible ends. A quantity that falls can help to prove that an end is reached.* A quantity of the first kind is called an *invariant*, one of the second kind a *Lyapunov function*. For the positive whole numbers the second part is easy, since they cannot fall for ever. For real numbers something might fall for ever and not reach what one hopes for.
+In both examples two things are at work. *A quantity that is kept can narrow down the possible ends. A quantity that falls can help to prove that an end is reached.* What is kept holds every point of the orbit on the level of the start. If the quantity is also continuous, every limit point of the orbit lies on this level, too. A quantity of the first kind is called an *invariant*, one of the second kind a *Lyapunov function*. For the positive whole numbers the second part is easy, since they cannot fall for ever. For real numbers something might fall for ever and not reach what one hopes for.
 
 ## Something that falls
 
@@ -112,10 +112,10 @@ The theorem also asks that the quantity *really falls* at every point that moves
 :::pause stands-still
 Where does $V$ stand still? What is the limit set of $(1, 1)$? What does the first half of the theorem still tell you?
 +++
-$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places. The orbit of $(1, 1)$ is $(1, 1), (-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that a step does not change $V$ on the limit set, so this set lies on the line $y = 0$. It also says that $V$ has only one value there. Along the orbit $V$ tends to $1$, so only $(1, 0)$ and $(-1, 0)$ are left. But $V$ cannot show that the orbit comes to rest, and it does not.
+$V(T(x, y)) = x^2 + \frac{y^2}4$. So $V$ stands still on the line $y = 0$, and there the points $(x, 0)$ and $(-x, 0)$ change places if $x \ne 0$. The orbit of $(1, 1)$ is $(1, 1), (-1, \frac12), (1, \frac14), (-1, \frac18), \dots$, and its limit set consists of $(1, 0)$ and $(-1, 0)$. The first half of the theorem says that a step does not change $V$ on the limit set, so this set lies on the line $y = 0$. It also says that $V$ has only one value there. Along the orbit $V$ tends to $1$, so only $(1, 0)$ and $(-1, 0)$ are left. But $V$ cannot show that the orbit comes to rest, and it does not.
 :::
 
-So a quantity that never rises tells *where* the end lies. That the orbit comes to rest there is a second question.
+So a continuous quantity that never rises can tell *where* the end lies. That the orbit comes to rest there is a second question.
 
 The tool shows a meeting of six people at a round table. Each has a number, and at each step everybody replaces it by a mean, all at the same moment. In one version they take the mean of their own number and that of the right neighbour. In the other they forget their own number and take the mean of their two neighbours.
 
@@ -150,10 +150,10 @@ For a pendulum with friction the energy never rises as time passes, and nothing 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- Look for a quantity that is kept. It narrows down the possible ends, sometimes to a single one.
-- Look for a quantity that falls. It shows where the orbit can end, and it can help to prove that it comes to rest.
-- In a compact space, if it falls wherever something still moves, the orbit can only approach resting points. If there are only finitely many of these on each level, it converges to one. How much the quantity falls does not matter.
-- If it stands still at a point that moves, the orbit may go round for ever at this level.
+- Look for a quantity that is kept. The orbit stays on one of its levels, and if the quantity is continuous, so do all limit points. This can narrow down the possible ends, sometimes to a single one.
+- Look for a quantity that falls. Let the step and the quantity be continuous, and let the quantity never rise. Then it is constant on each limit set.
+- If it even falls wherever something still moves, all limit points are resting points. If the space is also compact and there are only finitely many resting points on each level, every orbit converges to one. How much the quantity falls does not matter.
+- If it stands still at a point that moves, an orbit may move for ever and never come to rest.
 :::
 
 ## Problems

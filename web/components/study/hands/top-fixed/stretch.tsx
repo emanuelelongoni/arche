@@ -18,7 +18,7 @@ export default function Stretch() {
   return (
     <>
       <p>
-        Take <Scrub value={n} min={0} max={8} px={20} label="The number of steps" on={setN} /> {n === 1 ? "step" : "steps"} from the start <i>t</i> = <Scrub value={t} min={-100} max={100} px={3} label="The start, in hundredths" show={(v) => dec(v / 100)} on={setT} />, and multiply the distance from 1 by {2 * 4 ** n}.
+        Take <Scrub value={n} min={0} max={8} px={20} label="The number of steps" on={setN} /> {n === 1 ? "step" : "steps"} from the start <i>t</i> = <Scrub value={t} min={-100} max={100} px={3} label="The start" show={(v) => dec(v / 100)} on={setT} />, and multiply the distance from 1 by {2 * 4 ** n}.
       </p>
       <div className="duo">
         <svg viewBox="0 0 460 450" className="art art--square" role="img" aria-label={`The stretched distance for all starts after ${n} steps`}>

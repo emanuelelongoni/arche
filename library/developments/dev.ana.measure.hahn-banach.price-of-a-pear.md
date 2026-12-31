@@ -115,7 +115,7 @@ All points at which $F$ shows $1$ form a line that does not enter the inside of 
 
 ## To the end
 
-If the space has a finite basis, a finite number of steps is enough. If there is a sequence $v_1, v_2, \dots$ such that $U$ and these vectors together span a *dense* part of a normed space, one takes one after the other, and [the rest follows by continuity][^dense]. But this is not always so. In [the space of all bounded sequences][^big], with $U = \{0\}$, no sequence spans a dense part.
+If the space has a finite basis, a finite number of steps is enough. If there is a sequence $v_1, v_2, \dots$ such that $U$ and these vectors together span a *dense* part of a normed space, one takes one after the other, and [the rest follows by continuity][^dense]. But this is not always so. In [the space of all bounded real sequences][^big] with the supremum norm, and with $U = \{0\}$, no sequence of vectors spans a dense part.
 
 [^dense]: This needs a bound $p(x) \le C\|x\|$. Then $F$ is continuous on the dense part and has exactly one continuous extension. The function $p$ is continuous too, so the bound $F \le p$ survives the limit.
 
@@ -130,7 +130,7 @@ So everything hangs on the existence of an extension that cannot be continued. T
 :::pause chain
 What is a chain here, and what is its upper bound?
 +++
-A chain is a set of extensions of which any two are comparable: one of them continues the other. Take one that is not empty. Their domains are subspaces, one inside the other, so their union $W$ is again a subspace. [Two vectors of $W$ lie together in one of the domains.][^two] There we use the values that the extension has. Where two of them are defined, they agree. The function on $W$ is linear and at most $p$, since each of these claims concerns only finitely many vectors at a time. And the set of all honest extensions is not empty: $f$ itself, on $U$, belongs to it.
+A chain is here a set of extensions that is not empty and of which any two are comparable: one of them continues the other. Their domains are subspaces, one inside the other, so their union $W$ is again a subspace. [Two vectors of $W$ lie together in one of the domains.][^two] There we use the values that the extension has. Where two of them are defined, they agree. The function on $W$ is linear and at most $p$, since each of these claims concerns only finitely many vectors at a time. And the set of all honest extensions is not empty: $f$ itself, on $U$, belongs to it.
 :::
 
 [^two]: If the subspaces are not nested, this can fail. Of the two axes in the plane one contains $(1, 0)$ and the other $(0, 1)$, but their union does not contain the sum $(1, 1)$.
@@ -153,7 +153,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A sublinear bound is enough to extend a linear function step by step. It need be neither symmetric nor positive.
 - For one new vector there is an interval of possible values. Its ends come from what is already known, and they are reached.
 - Lower bounds never exceed upper ones, because the new vector cancels in the sum.
-- The union of a chain of honest extensions is an honest extension. So Zorn's lemma gives one that cannot be continued, and by the one step it is defined everywhere.
+- The union of a chain of honest extensions that is not empty is an honest extension, and $f$ itself is one. So Zorn's lemma gives one that cannot be continued, and by the one step it is defined everywhere.
 :::
 
 ## Problems
@@ -167,7 +167,7 @@ Let $v$ be perpendicular to $e$. For $t > 0$
 $$\|te + v\| - t = \sqrt{t^2 + \|v\|^2} - t = \frac{\|v\|^2}{\sqrt{t^2 + \|v\|^2} + t} .$$
 For $t \to \infty$ this tends to $0$, so $M \le 0$. For $-v$ the same calculation gives $m \ge 0$. Since $m \le M$, both are $0$.
 
-A general $v$ is $\langle v, e\rangle e$ and a perpendicular part. So $F(v) = \langle v, e\rangle$. The equation $F = 1$ describes the points $v$ with $\langle v, e\rangle = 1$. So at each vector $e$ of length $1$ the round ball has exactly one line in the plane, or one plane in space, that goes through $e$ and leaves the whole ball on one side.
+A general $v$ is $\langle v, e\rangle e$ and a perpendicular part. So $F(v) = \langle v, e\rangle$. The equation $F = 1$ describes the points $v$ with $\langle v, e\rangle = 1$. So through each vector $e$ of length $1$ there is exactly one set of this kind, $F = 1$ for a linear $F$, that leaves the whole round ball on one side. In the plane it is a line, in the space of three dimensions a plane.
 :::
 
 :::write cone proof | Bounds below a slanted roof

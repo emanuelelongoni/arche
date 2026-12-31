@@ -83,7 +83,7 @@ Bring $A$, $B$ and $C$ to their places as before, and let the whole plane move w
 +++ Another hint
 Into how many regions do the three lines $AB$, $BC$ and $CA$ cut the plane? Are the regions convex?
 +++ Ours
-Shifting, turning and stretching move the whole plane, and they carry points of a line to points of a line. Only the last step, when $C$ goes to $C'$ alone, needs care. At each moment there is one map that is made of a linear map and a shift, leaves $A$ and $B$ where they are, and carries the old $C$ to the present one. Apply it to $D$. It carries lines to lines too, so no three points come to lie on one line.
+Shifting, turning and stretching move the whole plane, and they carry points of a line to points of a line. Only the last step, when $C$ goes to $C'$ alone, needs care. At each moment there is one map that is made of a linear map and a shift, leaves $A$ and $B$ where they are, and carries the old $C$ to the present one. It can be written down. Before this step let $D = A + r(B - A) + q(C - A)$. While $C$ moves, let $D$ be the point $A + r(B - A) + q(C - A)$ with the *same* numbers $r$ and $q$. So $D$ moves continuously. As $B - A$ and $C - A$ never have the same or opposite directions, the map can be undone. So it carries lines to lines and different points to different points, and no three points come to lie on one line.
 
 So we may assume that $A$, $B$ and $C$ are in the same places in both pictures. The three lines through them cut the plane into seven regions: the triangle, three regions along its sides and three behind its corners. Each region is an intersection of half planes, so it is convex. If $D$ is in the same region in both pictures, it can go straight. If not, the two regions lie on different sides of one of the three lines, and then one of the signs $[ABD]$, $[ACD]$, $[BCD]$ is different, so there is no way.
 
@@ -194,7 +194,7 @@ The equation $x^2 + px + q = 0$ has two real solutions if $p^2 > 4q$, and none i
 
 Can it be done without a moment at which two roots are equal? Let $P_n$ be the set of all polynomials
 $$x^n + c_{n-1}x^{n-1} + \dots + c_1 x + c_0$$
-with real coefficients whose $n$ complex roots are all different. A way in $P_n$ is a motion in which each coefficient changes continuously. We want to know its pieces. We guess that the number of real roots is a difference that no small step can change. But is this so? The roots depend on the coefficients in a complicated way. For the degree five there is not even a formula with radicals.
+with real coefficients whose $n$ complex roots are all different. A way in $P_n$ is a motion in which each coefficient changes continuously. We want to know its pieces. We guess that the number of real roots is a difference that no small step can change. But is this so? The roots depend on the coefficients in a complicated way. For the degree five there is not even a formula with radicals that serves for all polynomials. For example, [the roots of $x^5 - 4x + 2$ cannot be written with radicals](A:fld.galois.quintic).
 
 :::try closeroots
 Let $p$ be in $P_n$, and draw a small disc around each root of $p$, so small that the discs do not meet. Show: if $q$ has the degree $n$, the first coefficient $1$, and all other coefficients near enough to those of $p$, then there is exactly one root of $q$ in each disc.
@@ -244,7 +244,7 @@ A line cuts the curve $y = x^4 - 3x^2 + x$ in four points. Move the line in any 
 The line $y = mx + b$ meets the curve where $x^4 - 3x^2 + (1 - m)x - b = 0$. While the line moves, $m$ and $b$ change continuously, and so do the coefficients. In the beginning there are four real roots, in the end there are none. So at some moment there is a multiple root. But we need a real one. So look at the *first* moment with a multiple root. (There is a first one. Near a moment without a multiple root there are only such moments, as the discs show.) Before it all roots are different, so all four are still real. At this moment each root is as near as one likes to roots of a moment before, by the same calculation with the product. So it is real as well. So some real $x$ is a multiple root, and there the line touches the curve.
 :::
 
-In the last answer there was a small trap. For other polynomials of degree four two roots off the line may become equal too, and nobody sees it in the graph. So a multiple root alone does not give a tangent. One must come to the wall from the side on which all roots are real.
+In the last answer there was a small trap. For other polynomials of degree four two roots off the line may become equal too, and nobody sees it in the graph. So a multiple root alone does not give a tangent. We began with four real roots and took the first moment with a multiple root. This guarantees that the multiple root is real.
 
 # Two wagons
 @ Can one way prove that there is no other?
@@ -271,8 +271,7 @@ A pair of places, one on each road, is a point $(s, t)$ of a square. The friends
 :::piece pairs
 :::
 
-*The same roads again, and beside them the square.* The green line is the way of the friends, and the gold line is yours. Grey is, roughly, where the loads would overlap: a small square is grey if they do so at its middle.
-
+*The same roads again, and beside them the square.* The green line is the way of the friends, and the gold line is yours. Grey shows roughly where the loads would overlap. For each small square this was tested at only one pair of places, at its middle or a little beyond.
 
 So everything depends on this: two ways in a square, each from a corner to the opposite one, must meet. Whoever draws it believes it. But a way may turn back, cross itself, and wind through the square in a manner that no pencil can follow.
 
@@ -388,7 +387,7 @@ The property is "$u(x) = M$", where $M$ is the greatest value. Check both condit
 By assumption it holds somewhere. So $u = M$ everywhere in $G$.
 :::
 
-Take such a plate in one piece, with its rim, and let the temperature be continuous up to the rim. Then [the hottest places are on the rim](A:ana.pde.maximum) and nowhere else, if the plate is not equally warm everywhere. It is the story of the tallest person again, without a next one.
+Take such a plate that is bounded, and whose inside is in one piece, and let the temperature be continuous up to the rim. The plate with its rim is closed and bounded, so there is a hottest place. And [the hottest places are on the rim](A:ana.pde.maximum) and nowhere else, if the plate is not equally warm everywhere. It is the story of the tallest person again, without a next one.
 
 :::try agree
 Let $f$ and $g$ be real functions on an open interval. Suppose that near each point $a$ each of them is given by a power series in $x - a$. Suppose that they agree on some small stretch, however short. Show that they agree everywhere. Which property will you let spread?
@@ -515,7 +514,7 @@ Now we can take up Ringel's question. Somebody has marked finitely many points o
 
 Two pictures have the same table. Is there a way from one to the other? For three and four points in general position we have proved it. For few points it is true: a theorem says so for all tables with at most eight points, if the points do not all lie on one line.
 
-The space of all pictures with a given table is of the harmless kind that we know. It is described by finitely many equations and inequalities between polynomials, and near each point of such a set there are always ways. So there are only two possibilities. Either there is a way, or there is a difference. *If there is no way, the pictures must differ in something that the table does not say.* What could that be?
+The space of all pictures with a given table is of the harmless kind that we know. It is described by finitely many equations and inequalities between polynomials, and near each point of such a set there are always ways. We take this theorem on trust. The proof for the thirteen points below does not need it. So there are only two possibilities. Either there is a way, or there is a difference. *If there is no way, the pictures must differ in something that the table does not say.* What could that be?
 
 ## Thirteen points
 
@@ -534,7 +533,9 @@ The picture was found by Yasuyuki Tsukamoto. It is made in this way. The points 
 To calculate with it, describe a point by three weights $(a, b, c)$. Think of the triangle as a light plate. Put the weights $a$, $b$, $c$ on the corners $1$, $2$, $3$. The point is where the plate balances. So $(1,1,0)$ is the middle between the corners $1$ and $2$, and $(1,2,0)$ is nearer to the corner $2$. Doubling all three weights changes nothing, so only their ratio matters. If the first weight is $0$, the point lies on the line $23$. If two points have the same ratio of the second to the third weight, they lie on one line with the corner $1$. The corners are $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$. The point $4$ can be given the weights $(1,1,1)$, if one measures the weights at each corner in a suitable unit. Then
 $$5 = (s, 0, 1), \qquad 7 = (0, t, 1), \qquad 9 = (1, u, 0) .$$
 
-Three points lie on one line exactly if the determinant of their weights is $0$. Its sign says on which side the third one lies, if the total weight of each point is positive. (A negative weight pulls upwards. If the total of a point is negative, change the signs of all its three weights. If the total is $0$, there is no such point in the plane.) All other points can be calculated, and then so can every entry of the table.
+Three points lie on one line exactly if the determinant of their weights is $0$. Its sign says on which side the third one lies, if the total weight of each point is positive and the corner $3$ lies on the left of the way from $1$ to $2$, as in the picture. For let $\lambda_1, \lambda_2, \lambda_3$ be the units at the corners, all positive, and let $T_1, T_2, T_3$ be the total weights of three points. The determinant of a product is the product of the determinants, and this gives for the signed area of the three points
+$$[123] \cdot \frac{\lambda_1\lambda_2\lambda_3}{T_1T_2T_3} \cdot \det W,$$
+where the rows of $W$ are the three rows of weights. (A negative weight pulls upwards. If the total of a point is negative, change the signs of all its three weights. If the total is $0$, there is no such point in the plane.) All other points can be calculated, and then so can every entry of the table.
 
 :::try ruler
 Calculate the weights of the points $6$, $8$ and $10$.
@@ -583,7 +584,7 @@ For three or four points, no three of them on one line, this cannot happen. When
 
 Nikolai Mnëv showed in 1988 that there is no limit to this. Count two pictures as the same if a map that carries lines to lines, and does not exchange left and right, leads from one to the other. Then the pictures with a given table can form a space that has, up to a deformation, the shape of any set that is described by finitely many equations and strict inequalities between polynomials with whole coefficients. So there are tables with as many pieces as one likes. And there are other questions of the same kind where nobody can expect a simple list of differences.
 
-A chain of sticks in the plane that does not cross itself can always be straightened, without the sticks passing through each other. Robert Connelly, Erik Demaine and Günter Rote published this in 2003. With a *tree* of sticks, where several meet at one hinge, it can be impossible. There are trees with two shapes and no way from one to the other. The number of pieces can grow exponentially with the number of sticks.
+A chain of sticks in the plane with two free ends that does not cross itself can always be straightened, without the sticks passing through each other. Robert Connelly, Erik Demaine and Günter Rote published this in 2003. With a *tree* of sticks, where several meet at one hinge, it can be impossible. There are trees with two shapes and no way from one to the other. The number of pieces can grow exponentially with the number of sticks.
 
 So the law "a way or a difference" is true, and in a certain sense it does not help. The difference exists. It may be as hard to find as the way.
 
@@ -652,11 +653,11 @@ Suppose that each $K_n$ has a point $z_n$ outside $U$ and $V$. A part of the seq
 *Without bounds it is false.* Let $K_n$ consist of the lines $y = 0$ and $y = 1$ and of all $(x, y)$ with $x \ge n$ and $0 \le y \le 1$. Each $K_n$ is in one piece. In common they have only the two lines.
 :::
 
-## Still open
+## Two further questions
 
 *How many points does it take?* We know two pictures of thirteen points with the same table and no way between them. For at most eight points, not all on one line, there is always a way. What is the smallest number? When Tsukamoto wrote about his example, in 2012, it was not known.
 
-*Does it hang together near each point?* Take a complex number $c$, begin with $0$, and repeat the step $z \mapsto z^2 + c$. The set of all $c$ for which the walk stays bounded is called the Mandelbrot set. In pictures it seems to be full of islands. Adrien Douady and John Hubbard proved that it is in one piece. Then they asked the next question. Has each point of the set arbitrarily small neighbourhoods in the set that are in one piece? A point without such neighbourhoods would be like the points on the circle of the moth. This was asked in 1984. On 20 December 2026 Manvir Jaswal announced a proof that there is no such point. A few days later Kaarel Kurik published a proof that starts from it and that a computer has checked. A week after the announcement no independent mathematician had yet confirmed the argument.
+*Does it hang together near each point?* Take a complex number $c$, begin with $0$, and repeat the step $z \mapsto z^2 + c$. The set of all $c$ for which the walk stays bounded is called the Mandelbrot set. In pictures it seems to be full of islands. Adrien Douady and John Hubbard proved that it is in one piece. Then they asked the next question. Has each point of the set arbitrarily small neighbourhoods in the set that are in one piece? A point without such neighbourhoods would be like the points on the circle of the moth. (Let $z$ be a point of that circle, and take any neighbourhood of $z$ in $X$ whose points are nearer to $z$ than $1$. It contains a point of the moth's path, at some distance $r > 1$ from the lamp. Later the moth passes the direction opposite to $z$, at a distance between $1$ and $r$. Only there has the path this distance from the lamp, and this place is farther from $z$ than $1$. So in the neighbourhood the distance from the lamp takes the values $1$ and $r$, but leaves out one between them. So it is not in one piece.) This was asked in 1984. On 20 December 2026 Manvir Jaswal announced a proof that there is no such point. A few days later Kaarel Kurik published a proof that starts from it and that a computer has checked. A week after the announcement no independent mathematician had yet confirmed the argument.
 
 :::found
 - What no small step changes does not change on any way, and what this says for signs, for tables and for the number of real roots

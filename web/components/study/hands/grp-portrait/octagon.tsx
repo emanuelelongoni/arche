@@ -47,7 +47,7 @@ export default function Octagon() {
           <p>
             The mirrors go to mirrors: {[0, 2, 4, 6].map((m, i) => `${"abcd"[i]} to ${"abcd"[goesTo(m) / 2]}`).join(", ")}. The quarter turn becomes {over ? "its inverse" : "itself"}.
           </p>
-          <p>{swaps ? "So the group of the square is carried to itself, and corners and sides are exchanged." : same ? "Nothing changes in the group. The half turn cannot be told from doing nothing." : "This is a conjugation by a motion of the square. Diagonals stay diagonals."}</p>
+          <p>{swaps ? "So the group of the square is carried to itself, and the reflections in the diagonals are exchanged with the reflections in the lines through the middles of opposite sides." : same ? "Every element of the group stays where it is. Doing nothing and the half turn give the same conjugation." : "This is a conjugation by a motion of the square. Diagonals stay diagonals."}</p>
         </div>
       </div>
     </div>

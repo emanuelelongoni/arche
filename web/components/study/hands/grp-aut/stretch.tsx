@@ -38,7 +38,7 @@ export default function Stretch() {
         </svg>
         <div>
           <p>
-            The corner x goes to the place ax modulo {n}, with a = <Scrub value={a} min={units[0]} max={units[units.length - 1]} label="Factor a" on={(v) => set(units.reduce((b, u, j) => (Math.abs(u - v) < Math.abs(units[b] - v) || (Math.abs(u - v) === Math.abs(units[b] - v) && v > a) ? j : b), 0))} />
+            The corner x goes to the place ax modulo {n}, with a = <Scrub value={Math.min(k, units.length - 1)} min={0} max={units.length - 1} label="Factor a" show={(j) => `${units[j]}`} on={set} />
           </p>
           <div className="duo__say" aria-live="polite" style={{ "--say": "9em" } as React.CSSProperties}>
             <p>

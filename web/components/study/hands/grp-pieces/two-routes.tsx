@@ -60,7 +60,7 @@ export default function TwoRoutes() {
       <div className="duo__say" aria-live="polite" style={{ "--say": "4.6em" } as React.CSSProperties}>
         {at ? (
           <p>
-            The two groups at this place have {d[u][v]} {d[u][v] === 1 ? "element" : "elements"} in common. Going down leaves {d[u + 1][v]}, going right {d[u][v + 1]}, and together these make a group with {(d[u + 1][v] * d[u][v + 1]) / d[u + 1][v + 1]}. So the quotient has {q[u][v]}.
+            Before the two steps, {a.names[u]} and {b.names[v]} have {d[u][v]} {d[u][v] === 1 ? "element" : "elements"} in common. Going down leaves {d[u + 1][v]}, going right {d[u][v + 1]}, and together these make a group with {(d[u + 1][v] * d[u][v + 1]) / d[u + 1][v + 1]}. So the quotient has {q[u][v]}.
           </p>
         ) : (
           <p>Touch a place to see how its number is found.</p>

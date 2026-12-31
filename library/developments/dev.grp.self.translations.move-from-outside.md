@@ -36,13 +36,13 @@ What does conjugation by a motion of the square do with the reflection in a diag
 It gives the reflection in the image of the diagonal. A motion of the square carries a diagonal to a diagonal. So a reflection in a diagonal stays one.
 :::
 
-So it is not. A conjugation leaves every class in its place, and our symmetry moves one. If a symmetry is conjugation by an element of the group itself, we say that it *comes from inside*, and in books it is an *inner automorphism*. Ours is not inner.
+So it is not. Conjugation by an element of the square's group leaves every class of this group in its place, and our symmetry moves one. If a symmetry is conjugation by an element of the group itself, we say that it *comes from inside*, and in books it is an *inner automorphism*. Ours is not inner.
 
 :::atom grp.homs.automorphisms-permute-classes | What a symmetry does to the classes
 A symmetry carries every conjugacy class to a conjugacy class of the same size, and elements to elements of the same order. A conjugation by an element of the group carries every class to itself.
 :::
 
-*Such a symmetry comes from outside*, it is an *outer* automorphism. It is a conjugation, but by the element $t$, which does not belong to the group. It belongs to a larger group, the one of the regular octagon, in which our group is normal.
+So *our symmetry of the square's group comes from outside*, it is an *outer* automorphism. It is a conjugation, but by the element $t$, which does not belong to the group. It belongs to a larger group, the one of the regular octagon, in which our group is normal.
 
 :::atom grp.zoo.d4-automorphisms | The eight symmetries of the square's group
 The group of the square has eight symmetries. Four of them are conjugations by its own elements. All eight are conjugations by motions of a regular octagon.
@@ -52,7 +52,7 @@ The group of the square has eight symmetries. Four of them are conjugations by i
 
 Perhaps a larger figure always helps. Take the group of the regular pentagon. It has [$20$ symmetries](/read/dev.grp.portrait.visible-automorphisms.new-names), and ten of them come from inside. The regular decagon contains the pentagon as the square lies in the octagon. Does it give the other ten?
 
-It does not. The decagon has only one additional thing to offer, the half turn, and [this commutes with every motion of the decagon][^why]. So conjugation by it changes nothing. No motion of the plane can help. For one of the missing symmetries carries the turn $r$ by $72°$ to $r^2$, a turn by $144°$. And if one moves a turn by a motion, it remains a turn by the same angle, to the left or to the right.
+It does not. The decagon has only one additional thing to offer, the half turn, and [this commutes with every motion of the decagon][^why]. So conjugation by it changes nothing. No motion of the plane can help. Let $r$ be the turn by $72°$. A symmetry of the group is known if one knows where it carries $r$ and one reflection. The reflection can go only to one of the five reflections. So at most ten symmetries carry $r$ to $r$ or to $r^{-1}$, and the ten from inside already do this. So each of the missing ones carries $r$ to $r^2$ or to $r^{-2}$, a turn by $144°$. But if one moves a turn by a motion, it remains a turn by the same angle, to the left or to the right.
 
 [^why]: The group of the decagon has $20$ elements. It consists of the ten motions of the pentagon and of these ten followed by the half turn.
 
@@ -88,12 +88,12 @@ $f\bigl(g \cdot f^{-1}(x)\bigr) = f(g) \cdot f\bigl(f^{-1}(x)\bigr) = f(g)\,x$. 
 :::atom grp.self.translations | Every symmetry is a conjugation
 Let $f$ be a permutation of the set $G$ with $f(e) = e$. It is a symmetry of the group $G$ exactly if $f\lambda(G)f^{-1} = \lambda(G)$, where $\lambda(G)$ is the group of all $\lambda_g$. Then $f\lambda_gf^{-1} = \lambda_{f(g)}$.
 
-So $G$ lies as a normal subgroup in a larger group in which every symmetry of $G$ is conjugation by some element.
+So the copy $\lambda(G)$ of $G$ is a normal subgroup of a group of permutations in which every symmetry of $G$ is conjugation by some element.
 :::
 
-The larger group consists of all permutations $\pi$ of the set $G$ with $\pi\lambda(G)\pi^{-1} = \lambda(G)$. It contains the $\lambda_g$ and all symmetries.
+This group consists of all permutations $\pi$ of the set $G$ with $\pi\lambda(G)\pi^{-1} = \lambda(G)$. It contains the $\lambda_g$ and all symmetries. If $G$ has only one or two elements, it is $\lambda(G)$ itself. But a symmetry $f$ other than the identity never lies in $\lambda(G)$, for $f$ leaves $e$ alone, and $\lambda_g(e) = g$.
 
-So the answer to our question is almost a joke. *The thing outside is the symmetry itself.* One has to look at it in the right place.
+So the answer to our question is almost a joke. *For a symmetry that is not the identity, the thing outside is the symmetry itself.* One has to look at it in the right place.
 
 :::write whole-proof proof | The other direction
 Let $f$ be a permutation of the set $G$ with $f(e) = e$ and $f\lambda(G)f^{-1} = \lambda(G)$. Show that $f$ respects products.
@@ -128,7 +128,7 @@ $\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$. It is cal
 :::
 
 :::atom grp.homs.outer-automorphism-group-properties | When is it trivial?
-Two symmetries $f$, $g$ give the same element of $\operatorname{Out}(G)$ exactly if $g^{-1}f$ is a conjugation from inside. $\operatorname{Out}(G)$ is trivial exactly if all symmetries are. For a commutative group $\operatorname{Out}(G)$ is a copy of $\operatorname{Aut}(G)$.
+Two symmetries $f$, $g$ give the same element of $\operatorname{Out}(G)$ exactly if $g^{-1}f$ is a conjugation from inside. $\operatorname{Out}(G)$ is trivial exactly if all symmetries of $G$ are conjugations from inside. For a commutative group $\operatorname{Out}(G)$ is a copy of $\operatorname{Aut}(G)$.
 :::
 
 For the group of the square it has $\frac84 = 2$ elements. For the pentagon it also has two, for [the quaternion group](/read/dev.grp.zoo.q8-automorphisms.names-on-a-cube) $\frac{24}{4} = 6$, for $S_3$ only one.
@@ -136,15 +136,15 @@ For the group of the square it has $\frac84 = 2$ elements. For the pentagon it a
 ::drills left-over
 
 :::recall guess
-It is the reflection in the line through the middles of two sides. The turns do not change, and the reflections change their kind.
+It is the reflection in the drawn diagonal turned by $45°$ to the left. In the figure this is the vertical line, through the middles of the upper and the lower side. The turns do not change, and the reflections change their kind.
 :::
 
 ## What to take with you
 
 - A symmetry can be a conjugation without being one from inside. The conjugating element lives in a larger group.
-- The larger group need not consist of motions. Permutations of any set will do, also of the group itself.
-- $f\lambda_gf^{-1} = \lambda_{f(g)}$. In words: rename, multiply by $g$, rename back. This is multiplication by the new name of $g$.
-- A class that moves proves that a symmetry does not come from inside. If no class moves, nothing is proved.
+- The larger group need not consist of motions. The permutations of the set $G$ itself always suffice, if $G$ acts on it by multiplication from the left.
+- $f\lambda_gf^{-1} = \lambda_{f(g)}$. In words: undo the renaming with $f^{-1}$, multiply by $g$ from the left, rename with $f$. This is multiplication by the new name $f(g)$.
+- A class that moves proves that a symmetry does not come from inside. If no class moves, every element of the centre stays where it is, but the symmetry need not come from inside.
 
 ## Problems
 
@@ -167,7 +167,9 @@ For (d): when do two of them give the same symmetry?
 
 (c) $\lbrace 0, 4, 7 \rbrace$ goes to $0, 28, 49$, which are $\lbrace 0, 4, 1 \rbrace$. These are the tones $0, 1, 4$, and no two of them are a fifth or a fourth apart, that is $7$ or $5$ steps. In a major or minor chord two are. So it is neither. Every other major or minor chord is the image $gM$ of $M = \lbrace 0, 4, 7 \rbrace$ under some $g$ in $D$, and $u(gM) = (ugu^{-1})(uM)$. By (a) $ugu^{-1}$ lies in $D$, so it keeps the distances between tones. So no major or minor chord goes to such a chord. The group does not notice the change. The ear does.
 
-(d) Two of the maps $p$, $q$ give the same symmetry exactly if $q^{-1}p$ commutes with all elements of $D$. If $x \mapsto ax + b$ commutes with $x + 1$, then $a = 1$. If $x \mapsto x + b$ commutes with $-x$, then $b = -b$, so $b$ is $0$ or $6$. These two commute with all of $D$. So always two maps give the same symmetry, and there are $\frac{48}{2} = 24$.
+(d) The four numbers $a$ are exactly the remainders modulo $12$ that have an inverse. So the $48$ maps form a group. For $p(x) = ax + b$ and $g(x) = \varepsilon x + c$ with $\varepsilon = \pm1$ we get $p(g(p^{-1}(x))) = \varepsilon x + ac + (1 - \varepsilon)b$. This lies in $D$, so each $p$ gives a symmetry of $D$.
+
+Two of the maps $p$, $q$ give the same symmetry exactly if $q^{-1}p$ commutes with all elements of $D$. If $x \mapsto ax + b$ commutes with $x + 1$, then $a = 1$. If $x \mapsto x + b$ commutes with $-x$, then $b = -b$, so $b$ is $0$ or $6$. These two commute with all of $D$. So the maps that give the same symmetry as $q$ are $q$ itself and $q$ after $x \mapsto x + 6$. Both are among the $48$. So there are $\frac{48}{2} = 24$ symmetries.
 :::
 
 ::problem x.grp.self.pentagon

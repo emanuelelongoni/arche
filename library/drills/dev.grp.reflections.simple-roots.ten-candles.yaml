@@ -17,14 +17,14 @@ piles:
       load: 1
       belief: The number of candles is the full turn divided by the angle.
     form: numbers
-    question: Two mirrors form an angle of $45^\circ$, and another two form an angle of $100^\circ$. A candle stands close to the first mirror. How many candles are there in the end?
+    question: Two mirrors form an angle of $45^\circ$, and another two form an angle of $100^\circ$. In each case a candle stands between the two mirrors, $1^\circ$ from the first one. How many candles are there in the end?
     rows:
     - $45^\circ$
     - $100^\circ$
     answer:
     - 8
     - 18
-    explanation: The turn by $90^\circ$ is back after $4$ steps, which gives $8$ candles. The turn by $200^\circ$ is back after $9$ steps, because $9\cdot200 = 5\cdot360$, and no smaller number of steps works. This gives $18$.
+    explanation: The turn by $90^\circ$ is back after $4$ steps, which gives $8$ candles. The turn by $200^\circ$ is back after $9$ steps, because $9\cdot200 = 5\cdot360$, and no smaller number of steps works. This gives $18$. In both cases the candle stands on none of the hidden mirrors, which are at multiples of $45^\circ$ and of $20^\circ$. So the reflections give as many new places as the turns.
     lean:
       status: open
       scope: To be written.
@@ -69,7 +69,7 @@ piles:
     answer:
     - 14
     - 7
-    explanation: Seven lines through one point cut the plane into $14$ rooms. Each mirror gives one reflection. The other seven elements are turns, with $e$ among them.
+    explanation: All elements leave the common point alone. So they are turns about it, with $e$ among them, or reflections in lines through it. Each mirror gives one reflection, so there are seven. Let $s$ be one of them. Multiplying by $s$ makes a reflection out of each turn and a turn out of each reflection, so there are seven turns as well. This fits the $14$ rooms into which seven lines through a point cut the plane.
     lean:
       status: open
       scope: To be written.
@@ -106,7 +106,7 @@ piles:
       load: 2
       belief: Different products lead to different rooms.
     form: choice
-    question: Two mirrors form an angle of $60^\circ$, and $s$, $t$ are the reflections in the walls of one room. Which product carries the first room to the same room as $sts$?
+    question: Two lines form an angle of $60^\circ$. Let $W$ be the group that the reflections in these two lines generate, and let $C$ be a room of $W$. Let $s$ and $t$ be the reflections in the two walls of $C$. Which of these products carries $C$ to the same room as $sts$?
     options:
     - $tst$
     - $ts$
@@ -116,7 +116,7 @@ piles:
     - The product $st$ is a turn by $120^\circ$, so $(st)^3 = e$, and this is $sts = tst$.
     - This is a turn, and $sts$ is a reflection.
     - Then $ts$ would be $e$, but the two mirrors are different.
-    explanation: Two elements carry the first room to the same place only if they are equal.
+    explanation: Two elements of $W$ carry $C$ to the same room only if they are equal.
     lean:
       status: open
       scope: To be written.

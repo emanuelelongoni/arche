@@ -32,3 +32,19 @@ source:
   first: 120
   last: 145
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: Both cases are about the group $V_4$, its three elements $a, b, c$ of order $2$ and its five subgroups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: In the second case the conjugating elements are taken from $A_4$, such as the $3$-cycle $(1\,2\,3)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Renaming the points by $t$ is how $t a t^{-1} = c$, $t c t^{-1} = b$ and $t b t^{-1} = a$ are computed.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The two answers compared are the composition series of $V_4$, with their length and factors, and the shorter chain $V_4 > 1$.
+- atom: grp.series.jordan-holder
+  capability: read
+  reason: The closing question asks what a Jordan–Hölder theorem for the second case would compare, so one needs to know what that theorem says about factors.

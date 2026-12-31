@@ -28,3 +28,16 @@ source:
   first: 138
   last: 159
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The two cases are the groups $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$ of invertible matrices.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The matrices fixing every line are found by noting that basis vectors must be eigenvectors.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Each image is compared with a whole symmetric group, $S_4$ or $S_7$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives an injective homomorphism from the group modulo its scalar matrices into a symmetric group.

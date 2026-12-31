@@ -28,7 +28,7 @@ Somebody else has a clip that is dark at the time $0$. You want to know whether,
 The picture at the time $t$ is a map $f_t$, from the places to the brightnesses. The clip gives such a map for each $t$, and we want to say when these maps [change continuously][^map]. So a whole map has to move, and not a point.
 
 [^map]: ![square]
-  Places to the right, times upwards. Each horizontal line is one picture, each vertical line is the life of one pixel. In the three shaded wedges, from the outer to the inner one, the brightness is more than $0.35$, $0.6$ and $0.85$. The bright ridge $x = t$ inside them runs into the corner.
+  Places to the right, times upwards. Each horizontal line is one picture, each vertical line is the life of one pixel. In the three shaded wedges, from the outer to the inner one, the brightness is more than $0.35$, $0.6$ and $0.85$. The ridge $x = t$ inside them runs into the corner.
 
 The first idea is to ask each pixel for its own life.
 

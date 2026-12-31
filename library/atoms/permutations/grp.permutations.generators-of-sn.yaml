@@ -17,6 +17,13 @@ source:
   first: 129
   last: 139
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The theorem says of each listed set that it generates $S_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The generating sets consist of transpositions and of longer cycles such as $(1\,2\,\cdots\,n)$.
 relations:
 - relation: illuminates
   target: grp.free.presentation

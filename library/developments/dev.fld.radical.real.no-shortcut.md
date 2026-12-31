@@ -107,7 +107,7 @@ $L\cap E$ lies between $F$ and $L$ and is not $L$, so it is $F$. So the smallest
 *Third step.* [So $LE$ lies between $E$ and $E(b)$][^first], and it is larger than $E$. The step has the prime degree $q$, so $LE=E(b)$ and $q=p$. And $LE$ is Galois over $E$. But a real root sign with an odd prime exponent and $b\notin E$ is never Galois. This is a contradiction.
 
 [^first]: ![first]
-  The step at which the tower reaches $L$ for the first time. The dark line is Galois of degree $p$. If $E(b)$ is the same field as $LE$, it would have to be Galois too.
+  The step at which the tower reaches $L$ for the first time. The line from $F$ to $L$ is Galois of degree $p$. If $E(b)$ is the same field as $LE$, it would have to be Galois too.
 
 So no odd prime divides the degree of $L$. *If an odd prime $p$ divided it, a real tower would need a Galois step of degree $p$, and no real root sign makes one.*
 

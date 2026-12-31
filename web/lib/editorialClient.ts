@@ -29,6 +29,8 @@ export class Closed extends Error {
 /** The comments on a page, or on all. Null when this reader is not an editor. */
 export async function load(page?: string, signal?: AbortSignal): Promise<{ keeper: boolean; comments: Comment[] } | null> {
   const r = await fetch(`/api/editorial${page ? `?page=${encodeURIComponent(page)}` : ""}`, { signal });
+  // An answer that nobody reads holds its connection open, and with it a page that waits to be still.
+  if (!r.ok) await r.text().catch(() => "");
   // Signed out says nothing about who it was, so it is asked again in ten minutes.
   if (r.status === 401) return remember(false, Date.now() - DAY + 600_000), null;
   if (r.status === 403) return remember(false), null;

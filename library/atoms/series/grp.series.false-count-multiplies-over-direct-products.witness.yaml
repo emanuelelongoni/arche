@@ -12,3 +12,13 @@ source:
   last: 479
 refutes: grp.series.false-count-multiplies-over-direct-products
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The witness counts the composition series of $C_2$ and of $V_4 = C_2 \times C_2$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The numbers $l(A)$ and $l(B)$ in the formula are composition lengths, here $1$ each.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The three subgroups of order $2$ of $V_4$ give its three composition series, more than the predicted two.

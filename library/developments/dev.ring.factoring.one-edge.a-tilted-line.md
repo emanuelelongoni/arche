@@ -97,7 +97,7 @@ $$(\text{height of } b_ic_j) + s(i + j) .$$
 If the product is $0$, the cell stays empty. Otherwise its number is the sum of a number for $b_i$, which is at least $w(g)$, and a number for $c_j$, which is at least $w(h)$. So it is at least $w(g) + w(h)$. This holds in every cell, so $w(gh) \ge w(g) + w(h)$.
 
 [^table]: ![table]
-  The table of the products. The black cell is the first one in both directions where the minimum is reached. Every other cell on its diagonal lies in the shaded part.
+  The table of the products. The cell with the full dot is the first one in both directions where the minimum is reached. Every other cell on its diagonal lies in the shaded part.
 
 :::pause
 Now show that there is equality. Take the *first* $i_0$ where $b_i$ reaches the minimum $w(g)$, and the *first* $j_0$ where $c_j$ reaches $w(h)$. What is true of the other cells on the diagonal through $(i_0, j_0)$?

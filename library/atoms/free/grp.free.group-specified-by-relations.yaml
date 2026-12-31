@@ -19,3 +19,13 @@ source:
 references:
 - grp.foundations.check-on-generators
 - grp.free.presentation
+requires:
+- atom: grp.free.word
+  capability: read
+  reason: The relations in $R$ are relations between words in the symbols, which are said to hold or not under an assignment $s \mapsto s_G$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The first condition asks that the elements $s_G$ generate $G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The third condition asks for a homomorphism $f \colon G \to H$ with $f(s_G) = s_H$.

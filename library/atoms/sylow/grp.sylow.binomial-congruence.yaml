@@ -32,6 +32,10 @@ source:
   last: 162
 references:
 - grp.sylow.false-binomial-congruence-for-any-modulus
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The congruence is about the binomial coefficient $\binom{p^n m}{p^k}$.
 relations:
 - relation: illuminates
   target: grp.actions.lucas-congruence

@@ -14,6 +14,16 @@ source:
   first: 164
   last: 171
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations $\alpha$ and $\beta$ are cycles of length $n$ and $n - 1$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: '$C_{S_n}(\alpha)$ is the set of permutations that commute with $\alpha$, and the theorem computes it.'
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The answer is the subgroup $\langle \alpha \rangle$ formed by the powers of $\alpha$.
 relations:
 - relation: specialises
   target: grp.permutations.centraliser-of-permutation

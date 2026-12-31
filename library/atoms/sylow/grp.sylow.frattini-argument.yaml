@@ -21,6 +21,28 @@ source:
 references:
 - grp.sylow.false-frattini-for-any-p-subgroup
 - grp.sylow.false-frattini-without-normality
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, and the conclusions fail without this.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: '$P$ is a Sylow $p$-subgroup of $N$, and $\operatorname{Syl}_p(N)$ is the set of all of them.'
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: All three parts are stated with the normaliser $N_G(P)$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (a) factorises $G$ as the product set $N\,N_G(P)$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: In part (b) the group $G$ acts on $\operatorname{Syl}_p(N)$ by conjugating subgroups.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Part (b) states that this action is transitive.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Parts (b) and (c) are equalities involving indices such as $[G : N_G(P)]$.'
 relations:
 - relation: uses
   target: grp.sylow.conjugacy

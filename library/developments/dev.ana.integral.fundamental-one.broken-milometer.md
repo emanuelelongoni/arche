@@ -21,7 +21,7 @@ We drive for one hour. The speed never falls. It begins at $0$ and ends at $120$
 [Draw the speed][^stack] over the time. In each minute the lower number is a box under the graph, and the upper number is a box that reaches over it. The two sums differ by the small boxes in between, one for each minute.
 
 [^stack]: ![stack]
-  A speed that never falls, over the time. Only seven pieces are drawn. The green boxes are the lower sum. The light boxes on top are what the upper sum has more. On the right they are pushed together into one column.
+  A speed that never falls, over the time. Only seven pieces are drawn. The shaded boxes are the lower sum. The empty boxes on top are what the upper sum has more. On the right they are pushed together into one column.
 
 If the speed never falls, the highest speed of a minute is the speed at its end, and there the next minute begins. So each of the small boxes begins at the height at which the one before ended. Push them all into one column. They fit on top of each other, without gaps and without overlap. The column is as high as the whole rise, $120$ kilometres an hour, and as wide as one minute. So the two sums differ by exactly $2$ kilometres, however the speed grew.
 

@@ -17,3 +17,19 @@ source:
 references:
 - grp.solvable.false-three-cycle-argument-with-four-points
 - grp.solvable.perfect-group
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The theorem is about the alternating group $A_n$ inside $S_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The identity writes a $3$-cycle $(a\,b\,c)$ in terms of two other $3$-cycles.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The right side of the identity is the commutator $[(a\,b\,d), (a\,c\,e)]$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusions $A_n' = A_n$ and $S_n' = A_n$ are about derived subgroups.
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The theorem asserts that $A_n$ is perfect for $n \ge 5$.

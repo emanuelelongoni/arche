@@ -21,6 +21,19 @@ references:
 - grp.actions.false-abelian-faithful-is-free
 - grp.actions.false-equal-sizes-means-regular
 - x.grp.actions.transitive-and-regular.11
+requires:
+- atom: grp.actions.free-action
+  capability: read
+  reason: Part 1 gives a criterion for an action to be free.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts 2 and 3 assume that the action is transitive.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Parts 2 and 3 give criteria for an action to be regular.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: One of the equivalent conditions is that the stabiliser $G_x$ is trivial.
 relations:
 - relation: specialises
   target: grp.actions.transitive-is-coset-action

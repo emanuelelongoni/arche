@@ -207,7 +207,7 @@ are isomorphic.
 :::
 
 [^diamond]: ![diamond]
-  The two dark sides stand for the two quotients.
+  The two strong sides stand for the two quotients.
 
 For example, let $R = \mathbb{Z}[x]$, let $A = \mathbb{Z}$ be the constant polynomials, and let $I$ be the ideal of the polynomials with $p(0)$ divisible by $5$. Then $A + I$ is everything, since $p = p(0) + (p - p(0))$, and $A \cap I$ is $5\mathbb{Z}$. So $\mathbb{Z}[x]/I$ is isomorphic to $\mathbb{Z}/5$.
 

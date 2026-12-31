@@ -15,6 +15,10 @@ source:
 references:
 - grp.free.eg-stated-without-proof
 - grp.free.von-dyck
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem is about finitely presented groups $\langle X\mid R\rangle$ and about relators being consequences of a finite subset $R_0$.
 relations:
 - relation: uses
   target: grp.free.consequence-of-relations

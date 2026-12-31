@@ -10,6 +10,13 @@ source:
   first: 244
   last: 251
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The statement is about the subgroups $\langle g^{n/d}\rangle$ of a cyclic group $G=\langle g\rangle$.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: The claim is that $d \mapsto \langle g^{n/d}\rangle$ is an order isomorphism, so inclusions must match divisibility in both directions.
 relations:
 - relation: specialises
   target: grp.order.subgroups-of-cyclic-as-divisors

@@ -10,3 +10,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The points of $C$ are the sums of the infinite series $\sum_{k\ge1}a_k3^{-k}$.
+- atom: ana.contract.compact
+  capability: read
+  reason: The statement asserts that $C$ is compact.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The claim that $C$ has measure $0$ refers to Lebesgue measure on the real line.
+- atom: set.size.same-size
+  capability: read
+  reason: The conclusion that $C$ is not countable compares the size of $C$ with that of the natural numbers.

@@ -24,6 +24,22 @@ references:
 - grp.pgroups.false-elements-of-order-p-form-subgroup
 - grp.pgroups.false-omega-and-quotient-same-order-infinite
 - grp.zoo.binary-words-hamming-weight
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The theorem assumes that $A$ is a finite abelian $p$-group.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 1 says that $\Omega_1(A)$ and $A^p$ are characteristic subgroups of $A$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Parts 2 and 5 say when $\Omega_1(A)$, $A/A^p$ and $A$ are elementary abelian.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts 2 and 3 are about the quotient group $A/A^p$ and its order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 4 writes $A$ as a direct product $C_{p^{a_1}} \times \cdots \times C_{p^{a_d}}$ and counts $\Omega_1(A)$ from it.
 relations:
 - relation: illuminates
   target: grp.pgroups.frattini-of-p-group

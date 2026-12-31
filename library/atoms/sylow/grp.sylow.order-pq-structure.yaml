@@ -18,3 +18,19 @@ source:
 references:
 - grp.sylow.false-divisibility-forces-non-abelian
 - grp.sylow.false-order-p-squared-is-cyclic
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem says which elements of $G$ have order $q$ and which have order $p$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $Q$ of order $q$ is claimed to be normal in $G$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The consequence $G = \langle a, b \rangle$ says that $a$ and $b$ generate the whole group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the three equivalent conditions is that $G$ is cyclic.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: One of the three equivalent conditions is that $G$ is abelian.

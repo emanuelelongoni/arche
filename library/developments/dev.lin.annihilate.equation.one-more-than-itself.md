@@ -99,7 +99,7 @@ $P(Pv) = Pv$, so $P$ keeps the first part. And $P(v - Pv) = Pv - P^2v = 0$, so i
 So $P$ [shifts each vector][^projection] onto the image, along the kernel. Such an operator is called a *projection*.
 
 [^projection]: ![projection]
-  The vector $v$ and its two parts. $P$ keeps the part $Pv$ and forgets the other. The pale lines are parallel to the image and to the kernel.
+  The vector $v$ and its two parts. $P$ keeps the part $Pv$ and forgets the other. The faint lines are parallel to the image and to the kernel.
 
 :::atom lin.annihilate.eg-projection | Operators that do nothing the second time
 Let $P$ be an operator on a vector space $V$ over a field, of any dimension, with $P^2 = P$. Then $V$ is the direct sum of the image and the kernel of $P$. On the image $P$ is the identity, and on the kernel it is $0$.

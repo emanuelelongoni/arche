@@ -11,6 +11,13 @@ source:
   first: 146
   last: 150
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The theorem is about words in the symbols and their formal inverses.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Words are shortened by deleting inverse pairs until none is left.
 relations:
 - relation: same-idea-as
   target: grp.free.model-gives-lower-bound

@@ -13,3 +13,13 @@ source:
   first: 364
   last: 370
 references: []
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The reflection is composed from translations $t_c$ and isometries of the plane.
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: read
+  reason: The map $\mathrm{Ref}(\varphi)$ is the reflection in a line through $0$ that is moved to the line through $c$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The rule $s\, t_a\, s^{-1} = t_{s(a)}$ turns $t_c\, \mathrm{Ref}(\varphi)\, t_{-c}$ into $t_{c - \mathrm{Ref}(\varphi)c}\, \mathrm{Ref}(\varphi)$.

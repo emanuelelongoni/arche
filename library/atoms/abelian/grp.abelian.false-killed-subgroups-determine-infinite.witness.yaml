@@ -14,3 +14,19 @@ refutes: grp.abelian.false-killed-subgroups-determine-infinite
 references:
 - grp.abelian.finitely-generated-invariants-unique
 - grp.abelian.q-not-sum-of-cyclics
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: One of the two groups compared is the product $\mathbb{Z} \times \mathbb{Z}$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The witness computes the subgroups $G[n]$ and compares the images of multiplication by $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every $G[n]$ is trivial because $0$ is the only element of finite order in either group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The point is that $\mathbb{Z}$ and $\mathbb{Z} \times \mathbb{Z}$ are not isomorphic.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups are told apart by the sizes of the quotients by $2\mathbb{Z}$ and by $2(\mathbb{Z} \times \mathbb{Z})$.

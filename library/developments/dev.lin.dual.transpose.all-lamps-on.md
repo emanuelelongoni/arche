@@ -13,7 +13,7 @@ Lamps stand in a hall, each with a button. Some pairs of lamps are neighbours. A
 If three lamps stand in a row, one presses the button in the middle. For four in a row one presses the first and the last. Now take [nine lamps in a square][^square], where neighbours are those next to each other in a row or a column.
 
 [^square]: ![square]
-  Nine lamps. The button in the middle, with a ring round it, switches the five dark ones.
+  Nine lamps. The button in the middle, with a ring round it, switches the five filled ones.
 
 :::write guess line
 Find a way for the square of nine. Then guess: does it work for *every* number of lamps and every arrangement of neighbours? If not, how would you convince somebody that it is impossible?

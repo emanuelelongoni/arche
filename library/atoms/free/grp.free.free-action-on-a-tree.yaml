@@ -20,3 +20,7 @@ references:
 - grp.actions.stabiliser
 - grp.free.false-no-fixed-vertex-implies-free
 - grp.free.tree-of-reduced-words
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: A group acts on a graph when it acts on the set of vertices and each of these maps is an automorphism of the graph.

@@ -33,6 +33,19 @@ source:
   first: 152
   last: 178
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The theorem starts from a subnormal series of $G$ and produces subnormal series, with their factors, for $H$ and for $G/N$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The terms of the series on the quotient are built from the products $G_i N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 is about the quotient $G/N$ and the groups $G_i N / N$ inside it.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Each new factor is identified up to isomorphism with a subgroup or a quotient of the old factor $G_i / G_{i+1}$.
 relations:
 - relation: uses
   target: grp.homs.second-isomorphism

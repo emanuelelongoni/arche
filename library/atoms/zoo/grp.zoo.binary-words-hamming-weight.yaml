@@ -21,3 +21,19 @@ source:
   first: 196
   last: 210
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The first claim is that the binary words of length $n$ satisfy the group laws under $\oplus$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $(B_n, \oplus)$ is identified with the direct product of $n$ copies of $C_2$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The theorem calls $B_n$ an elementary abelian $2$-group of order $2^n$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The parity map is claimed to be a surjective homomorphism onto $\mathbb{Z}/2$, with the words of even weight as its kernel.
+- atom: grp.cosets.index
+  capability: read
+  reason: The words of even weight are said to form a subgroup of index $2$ in $B_n$.

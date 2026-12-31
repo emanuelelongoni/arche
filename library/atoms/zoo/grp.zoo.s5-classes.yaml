@@ -26,3 +26,28 @@ source:
   first: 203
   last: 222
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The elements of $S_5$ are sorted into seven cycle types.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The table records whether each cycle type is even or odd.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part 3 counts the elements of $S_5$ of each order.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The exponent of $S_5$ is claimed to be $60$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The seven cycle types are claimed to be the conjugacy classes.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The class equation of $S_5$ is stated with these seven sizes.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The table and part 4 give the centraliser of one example of each type and its order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 5 says that the centre of $S_5$ is trivial.

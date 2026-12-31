@@ -16,6 +16,22 @@ source:
   last: 212
 references:
 - grp.abelian.bases-and-unimodular-matrices
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The subgroup $R(A)$ of $\mathbb{Z}^n$ is the one attached to the integer matrix $A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem is about the size of the quotient group $\mathbb{Z}^n / R(A)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The order of that quotient is stated as the index $[\mathbb{Z}^n : R(A)]$.'
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The index equals $\lvert \det A \rvert$, and the minors in $\Delta_n(A)$ are determinants.
+- atom: lin.systems.rank
+  capability: read
+  reason: The general criterion asks whether $A$ has rank $n$ over $\mathbb{Q}$.
 relations:
 - relation: generalises
   target: grp.abelian.bases-and-unimodular-matrices

@@ -214,7 +214,7 @@ $$e_1,\ \ e_2,\ \ e_3,\ \ e_1 + e_2,\ \ e_2 + e_3,\ \ e_1 + e_2 + e_3,\ \ e_1 + 
 and then $e_1$ again. These are all seven points. Give them the numbers $0, 1, \ldots, 6$ [in this order][^fano]. Then $T$ sends the number $k$ to $k + 1$ modulo $7$.
 
 [^fano]: ![fano]
-  The seven points of the Fano plane in the order in which $T$ moves them. The dark triangle is the line $\lbrace 0, 1, 3 \rbrace$, for $e_1 + e_2$ has the number $3$. The other six lines arise by turning it.
+  The seven points of the Fano plane in the order in which $T$ moves them. The strong triangle is the line $\lbrace 0, 1, 3 \rbrace$, for $e_1 + e_2$ has the number $3$. The other six lines arise by turning it.
 
 :::pause
 What does $M$ do with the numbers? And $W$?

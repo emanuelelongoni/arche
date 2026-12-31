@@ -12,6 +12,25 @@ source:
   first: 205
   last: 210
 references: []
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It names the subgroups $V$ and $P_4$ and the elements $a$, $b$, $c$ and $x$ of $A_4$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The first claim is that the derived subgroup of $A_4$ is $V$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The theorem concludes that the abelianisation of $A_4$ is $C_3$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $A_4/V$ is described as a group of order $3$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$A_4/V$ is claimed to be cyclic, and $P_4 = \langle x \rangle$ is a cyclic subgroup.'
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: Part 2 says that $A_4$ is the internal semidirect product of $V$ by $P_4$.
 relations:
 - relation: illuminates
   target: grp.solvable.solvable-group

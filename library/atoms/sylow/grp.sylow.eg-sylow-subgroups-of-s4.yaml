@@ -39,3 +39,25 @@ source:
 references:
 - grp.sylow.containment
 - grp.sylow.counting-mod-higher-power
+requires:
+- atom: grp.zoo.d4
+  capability: recognise
+  reason: Each subgroup $D_a$, $D_b$, $D_c$ is the group of symmetries of a square with its corners labelled in a different order.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: A subgroup of order $8 = 2^3$ in $S_4$ is Sylow by (F3).
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting theorem shows that $n_2$ divides $3$ and is odd and checks $n_3 = 4$ against the normaliser index.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The orders of the normalisers $N(D_a)$ and $N(Q_4)$ are computed from the Sylow numbers.
+- atom: grp.sylow.counting-mod-higher-power
+  capability: apply
+  reason: Its part 1 gives the orbit of $D_b$ under $D_a$ and hence the splitting $3 = 1 + 2$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The relation $gQ_4g^{-1} = Q_{g(4)}$ follows because conjugation relabels the point that is fixed.
+- atom: grp.actions.cosets-fixed-by-a-subgroup
+  capability: apply
+  reason: A $2$-subgroup $H$ fixes the coset $gD_a$ exactly when $H \le gD_ag^{-1}$, which gives the table of fixed cosets.

@@ -18,3 +18,19 @@ source:
 references:
 - grp.cosets.permutable-subgroups
 - grp.cosets.product-is-subgroup
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow system chooses one Sylow $p$-subgroup $S_p$ for each prime $p$ dividing $|G|$.
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: A complement family consists of one $p$-complement $H_p$ for each prime $p$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The members of the system must permute, meaning that the product sets $S_pS_q$ and $S_qS_p$ are equal.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Conjugating every member gives a family of the same kind because $gS_pg^{-1}$ is a subgroup of the same order as $S_p$.
+- atom: grp.actions.action
+  capability: read
+  reason: The group $G$ acts on Sylow systems and on complement families by conjugation.

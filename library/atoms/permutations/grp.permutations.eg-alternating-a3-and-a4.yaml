@@ -13,3 +13,19 @@ source:
   first: 403
   last: 405
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The groups $A_3$ and $A_4$ are the sets of even permutations in $S_3$ and $S_4$, and the count of their elements comes from $|A_n| = n!/2$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The elements are written as $3$-cycles and products of disjoint transpositions, and the products such as $(1\,2\,3)(1\,2\,4)$ are computed from this notation.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: It decides which cycle types of $S_4$ are even, so that a transposition and a $4$-cycle are left out of $A_4$.
+- atom: grp.foundations.cyclic-group
+  capability: recognise
+  reason: You need to see that $A_3$ is cyclic because every element is a power of one $3$-cycle.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The example contrasts the abelian group $A_3$ with $A_4$, where two $3$-cycles do not commute.

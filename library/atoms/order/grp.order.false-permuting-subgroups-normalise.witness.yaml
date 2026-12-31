@@ -12,3 +12,13 @@ source:
   last: 598
 refutes: grp.order.false-permuting-subgroups-normalise
 references: []
+requires:
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives $|HK| = 8 \cdot 3 = 24$ from $H \cap K = \lbrace e \rbrace$, so that $HK$ and $KH$ are both all of $S_4$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: To show that neither subgroup normalises the other you must test whether conjugation by an element of one carries the other onto itself.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The conjugates of $(1\,2\,3\,4)$ and of $(1\,2\,3)$ are computed by renaming the entries of the cycle.

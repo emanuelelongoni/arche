@@ -656,8 +656,21 @@
 .write {
   margin: 38px 0;
 }
-.write > details {
+.write:not(.atom) > details {
   margin-top: 10px;
+}
+/* Under "Problems" it wears the frame of a problem (globals.css, .atom). */
+.write.atom {
+  margin: 34px 0 36px;
+}
+.write h3.atom__title {
+  margin: 0;
+  font-weight: 400;
+  line-height: inherit;
+}
+/* It leads nowhere, unlike the name of a problem of the library. */
+.write h3.atom__title:hover {
+  color: inherit;
 }
 .recall {
   margin: 28px 0;

@@ -16,6 +16,19 @@ source:
 references:
 - grp.extensions.irreducibles-of-abelian-groups
 - grp.solvable.derived-subgroup
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The theorem counts the characters of degree $1$ and the corresponding rows of the character table.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: It speaks of one-dimensional representations, their irreducibility and when two of them are isomorphic.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The characters of degree $1$ are constant on the cosets of the derived subgroup $G'$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Their number is the index $[G : G'']$.'
 relations:
 - relation: uses
   target: grp.abelian.dual-group

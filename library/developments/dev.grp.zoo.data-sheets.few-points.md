@@ -191,7 +191,7 @@ Conversely, let $H$ have $20$ elements. The number of its subgroups of order $5$
 :::
 
 [^pentagons]: ![pentagons]
-  The six subgroups of order $5$ in $S_5$. Two of the four generators move the five points along the dark lines, in the two directions. The other two, their squares, move them along the pale ones.
+  The six subgroups of order $5$ in $S_5$. Two of the four generators move the five points along the strong lines, in the two directions. The other two, their squares, move them along the faint ones.
 
 We know one of these six subgroups of order $20$. Call the five things $0, 1, 2, 3, 4$ and calculate modulo $5$. Then $F_{20}$ consists of permutations of these five things. It is the subgroup that belongs to $P = \lbrace t_0, t_1, t_2, t_3, t_4 \rbrace$.
 

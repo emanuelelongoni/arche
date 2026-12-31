@@ -17,3 +17,16 @@ references:
 - grp.pgroups.elementary-abelian-classification
 - grp.pgroups.false-rank-monotone
 - grp.pgroups.frattini-of-p-group
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The number $d(G)$ is defined from the Frattini subgroup $\Phi(G)$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: It shows that $G/\Phi(G)$ is elementary abelian, without which $d(G)$ would not be defined.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: It gives that the order of $G/\Phi(G)$ is $p^d$ for a unique $d$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The defining formula reads $[G : \Phi(G)] = p^{d(G)}$.'

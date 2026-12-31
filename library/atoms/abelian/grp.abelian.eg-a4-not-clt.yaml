@@ -15,3 +15,25 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group in question is $A_4$, the even permutations of four points, of order $12$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The count of elements of a supposed subgroup of order $6$ runs over the $3$-cycles.
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The missing subgroup of order $6$ is what shows that $A_4$ is not a CLT group.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of order $6$ in a group of order $12$ has index $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Index $2$ makes the supposed subgroup $H$ normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Normality lets you form $A_4/H$, a group of order $2$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: In the group $A_4/H$ of order $2$ every square is trivial, so $g^2\in H$ for all $g\in A_4$.

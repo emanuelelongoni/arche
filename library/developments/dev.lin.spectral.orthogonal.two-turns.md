@@ -141,7 +141,7 @@ $(x, y, z) \mapsto (-y, -z, x)$. The matrix has only $0$ on the diagonal, so $1 
 :::
 
 [^ball]: ![ball]
-  The ball with the coordinate axes. The quarter turns are about $z$ and $x$. The dark line is the axis of the two together, and the two dots are the points that come back.
+  The ball with the coordinate axes. The quarter turns are about $z$ and $x$. The strong line is the axis of the two together, and the two dots are the points that come back.
 
 ::proofs to-the-axis
 

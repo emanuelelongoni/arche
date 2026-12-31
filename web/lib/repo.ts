@@ -296,6 +296,19 @@ const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], exampl
 
 const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 
+/** Of the entries that one entry requires, those on which none of the others rests. */
+export function furthest(of: ReadonlySet<string>, needs: ReadonlyMap<string, ReadonlySet<string>>): string[] {
+  const under = new Set<string>();
+  for (const t of of) {
+    const seen = new Set<string>([t]); // t itself stays, even if it stood on a circle
+    const next = [t];
+    for (let x = next.pop(); x; x = next.pop())
+      for (const y of needs.get(x) ?? []) if (!seen.has(y)) (seen.add(y), under.add(y), next.push(y));
+  }
+  const far = [...of].filter((t) => !under.has(t));
+  return far.length ? far : [...of]; // on a circle each would hide the other
+}
+
 /**
  * Reads every file once, by line and not as YAML: 21,000 full parses take most of a minute and
  * this takes about a second. It looks only at top-level keys and at `atom:` and `target:` lines.
@@ -303,6 +316,8 @@ const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 function scanLinks(): Links {
   const links: Links = new Map();
   const titles: NonNullable<Store["titled"]> = [];
+  const needs = new Map<string, Set<string>>();
+  const shown: { id: string; list: "examples" | "falseClaims" | "problems" }[] = [];
   const at = (id: string) => {
     let x = links.get(id);
     if (!x) links.set(id, (x = none()));
@@ -329,8 +344,8 @@ function scanLinks(): Links {
       } else if (section === "requires" || section === "relations" || section === "exercises") {
         const m = REF.exec(line);
         if (m) {
-          targets.add(m[1]);
           if (section === "requires") requires.add(m[1]);
+          else targets.add(m[1]);
           if (section === "relations") relates.add(m[1]);
         }
       } else if (section === "techniques") {
@@ -347,6 +362,7 @@ function scanLinks(): Links {
         if (m) mentions.add(m[1]);
       }
     }
+    needs.set(id, requires);
     for (const t of requires) at(t).usedBy.push(id);
     for (const t of relates) at(t).relatedBy.push(id);
     for (const t of moves) at(t).atWork.push(id);
@@ -359,8 +375,18 @@ function scanLinks(): Links {
     if (kind === "problem") for (const t of mentions) targets.add(t);
     if (kind === "solution" && single.solves) for (const t of mentions) if (!at(t).problems.includes(single.solves)) at(t).problems.push(single.solves);
     const list = kind === "example" ? "examples" : kind === "refuted-claim" ? "falseClaims" : kind === "problem" ? "problems" : null;
-    if (list) for (const t of targets) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+    if (list) {
+      for (const t of targets) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+      shown.push({ id, list });
+    }
   }
+  // An example needs the definition of a group, but it does not belong on the page of a group for that.
+  for (const { id, list } of shown) for (const t of furthest(needs.get(id)!, needs)) if (!at(t)[list].includes(id)) at(t)[list].push(id);
+  // A basic page that would be left with none gets a few that require it directly, first those that require little else.
+  const bare = { examples: new Set<string>(), falseClaims: new Set<string>(), problems: new Set<string>() };
+  for (const { id, list } of shown) for (const t of needs.get(id)!) if (!at(t)[list].length) bare[list].add(t);
+  for (const { id, list } of shown.sort((a, b) => needs.get(a.id)!.size - needs.get(b.id)!.size || (a.id < b.id ? -1 : 1)))
+    for (const t of needs.get(id)!) if (bare[list].has(t) && at(t)[list].length < 8) at(t)[list].push(id);
   store.titled = titles;
   for (const x of links.values()) for (const l of Object.values(x) as string[][]) l.sort();
   return links;

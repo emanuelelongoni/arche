@@ -21,3 +21,19 @@ references:
 - grp.foundations.powers-form-a-subgroup
 - grp.zoo.s3
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Every list of subgroups is obtained by checking which subsets are closed under the operation and inverses.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The first group treated is $\mathbb{Z}/6$, the residues modulo $6$ under addition.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: A subgroup contains all multiples of each of its elements, which rules out further subgroups of $\mathbb{Z}/6$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The five subgroups of the four-group $V_4$ are found from its multiplication rules.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The six subgroups of $S_3$ are found by multiplying its transpositions and $3$-cycles.

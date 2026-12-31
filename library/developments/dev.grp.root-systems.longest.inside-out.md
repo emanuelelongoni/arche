@@ -145,7 +145,7 @@ The number $h$ is the *Coxeter number*. For $r = 1$ there is one mirror, and its
 [^plane]: ![plane]
   A cube seen along the line through two opposite corners. Which line it is depends on the product. Take the reflections $s_1$, $s_2$, $s_3$ in $x=y$, $y=z$ and $z=0$. Then $s_1s_2s_3$ sends $(x,y,z)$ to $(-z,x,y)$. It carries $(1,-1,1)$ to the opposite corner, and we look along this line. The trace of the whole map is $0$ and its determinant is $-1$. On the line it is $-1$, so on the plane at right angles to the line it has the determinant $1$ and the trace $1 = 2\cos 60^\circ$. So it turns the picture by $60^\circ$ and at the same time exchanges near and far. So it has the order $6$.
 
-For the volumes on a shelf $c$ is easy to see. If one exchanges the places $1,2$, then $2,3$, then $3,4$, one volume wanders from one end to the other and the rest moves up. This is a cycle of all four, so $h = 4$. With $n$ volumes $h = n$ and $r = n - 1$, and there are $\frac{(n-1)n}2$ mirrors, one for each pair.
+For the volumes on a shelf $c$ is easy to see. If one exchanges the places $1,2$, then $2,3$, then $3,4$, one volume wanders from one end to the other and the rest moves up. This is a cycle of all four, so $h = 4$. With $n \ge 2$ volumes the $n - 1$ exchanges of neighbours, one after the other, carry the first volume to the end and move each of the others up by one place. This is a cycle of all $n$. So $r = n - 1$ and $h = n$, and there are $\frac{(n-1)n}2$ mirrors, one for each pair.
 
 ::drills count-mirrors
 

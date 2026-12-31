@@ -69,17 +69,18 @@ export function treeTools({ R, topics, S, has }) {
   function cards(o, { nx, kinds, chosen, room, compact }) {
     const titles = o.stages.map((s) => nodeTitle(name(s)));
     const W = Math.max(compact ? 240 : 280, Math.floor(room));
-    const broken = [];
+    const sizes = [];
     const M = poset(
       o.stages.map((s, k) => ({
         lines: (w) => {
-          const [n, breaks] = lines(name(s), w - (s.fruit ? 32 : W < 700 ? 16 : 24), s.fruit ? 19 : W < 700 ? 16 : 17);
-          broken[k] = breaks;
+          const [n, size] = lines(name(s), w - (s.fruit ? (W < 700 ? 22 : 34) : W < 700 ? 14 : 22), s.fruit ? 19 : W < 700 ? 16 : 17);
+          sizes[k] = size;
           return n;
         },
         goal: s.fruit,
         leaves: s.read.length,
-        more: (s.kind ? 1 : 0) + (s.for && !s.fruit ? 1 : 0),
+        // A formula makes the lines of a name higher.
+        more: (s.kind ? 1 : 0) + (s.for && !s.fruit ? 1 : 0) + (name(s).includes("katex") ? 1 : 0),
         done: kinds[k] === "has",
         now: kinds[k] === "now",
       })),
@@ -89,13 +90,14 @@ export function treeTools({ R, topics, S, has }) {
     const nodes = o.stages.map((s, k) => {
       const [x, y] = M.at[k];
       const marks = s.for && !s.fruit ? `<span class="dots2">${s.for.map(dot).join("")}</span>` : "";
-      return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? `goal${M.tall[k] > 90 ? " goal--long" : ""}` : ""}${broken[k] ? " broken" : ""}" data-k="${k}" data-node-title="${titles[k]}"
+      return `<button type="button" class="stage ${kinds[k]} ${s.fruit ? `goal${M.tall[k] > 90 ? " goal--long" : ""}` : ""}" data-k="${k}" data-node-title="${titles[k]}"
         ${kinds[k] === "now" ? 'aria-current="step"' : ""} aria-pressed="${k === chosen}"
-        style="left:${(x - M.wide[k] / 2).toFixed(1)}px;top:${(y - M.tall[k] / 2).toFixed(1)}px;width:${M.wide[k]}px;height:${M.tall[k]}px${s.fruit && s.for ? `;--own:${css(ink(s.for[0]))}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b>${name(s)}</b>${s.read.length ? leaves(s.read, nx) : ""}${marks}</button>`;
+        style="left:${(x - M.wide[k] / 2).toFixed(1)}px;top:${(y - M.tall[k] / 2).toFixed(1)}px;width:${M.wide[k]}px;height:${M.tall[k]}px${s.fruit && s.for ? `;--own:${css(ink(s.for[0]))}` : ""}">${s.kind ? `<small>${s.kind}</small>` : ""}<b${sizes[k] ? ` style="font-size:${sizes[k]}"` : ""}>${name(s)}</b>${s.read.length ? leaves(s.read, nx) : ""}${marks}</button>`;
     });
     return `<div class="tree${W < 700 ? " tree--slim" : ""}" style="width:${M.width}px;height:${M.height}px"><svg width="${M.width}" height="${M.height}" viewBox="0 0 ${M.width} ${M.height}" aria-hidden="true">${M.svg}</svg>${nodes.join("")}</div>`;
   }
-  /** How many lines a name takes on a card. The names are measured, so that no card is too high or too low. */
+  /** How many lines a name takes on a card, and how much smaller it has to be for its longest word to fit. The names are
+   * measured, so that no card is too high or too low and no word loses its last letter to the next line. */
   const pen = document.createElement("canvas").getContext("2d");
   const family = getComputedStyle(document.body).fontFamily;
   const lines = (html, wide, size) => {
@@ -105,17 +107,20 @@ export function treeTools({ R, topics, S, has }) {
     const box = document.createElement("span");
     box.innerHTML = html;
     box.querySelectorAll(".katex-mathml").forEach((el) => el.remove());
+    const words = box.textContent.trim().split(/\s+/).map((word) => pen.measureText(word).width * more);
+    const longest = Math.max(...words);
+    // The letters of a small size are cut a little wider.
+    const fit = longest > wide ? Math.max(10 / size, (wide / longest) * 0.91) : 1;
     let n = 1,
-      x = 0,
-      breaks = false;
-    for (const word of box.textContent.trim().split(/\s+/)) {
-      const w = pen.measureText(word).width * more;
+      x = 0;
+    for (const word of words) {
+      const w = word * fit;
       if (x && x + 4 + w > wide) (n++, (x = w));
       else x += (x ? 4 : 0) + w;
-      // Only a word that is too long for the card is broken.
-      if (x > wide) (n++, (x -= wide), (breaks = true));
+      // A word that is too long even so is broken.
+      if (x > wide + 0.1) (n++, (x -= wide));
     }
-    return [n, breaks];
+    return [n, fit < 1 ? `${(size * fit).toFixed(1)}px` : ""];
   };
   const name = (s) => s.h + (s.part ? `, part ${s.part}` : "");
 

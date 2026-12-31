@@ -190,6 +190,14 @@ test("every name fits on its card, also a long one of a goal, and a goal has a f
     await expect(page.locator(".tree .stage").first()).toBeVisible();
     const cut = await page.locator(".tree .stage").evaluateAll((l) => l.filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
     expect(cut, `${goal} at ${width}`).toEqual([]);
+    // No word loses a letter to the next line.
+    const split = await page.locator(".tree .stage b").evaluateAll((l) => l.flatMap((b) => [...b.childNodes].filter((n) => n.nodeType === 3).flatMap((n) => [...n.textContent!.matchAll(/[\p{L}]+/gu)].filter((w) => {
+      const r = document.createRange();
+      r.setStart(n, w.index);
+      r.setEnd(n, w.index + w[0].length);
+      return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1;
+    }).map((w) => w[0]))));
+    expect(split, `${goal} at ${width}`).toEqual([]);
     const top = page.locator(".tree .stage.goal");
     if (await top.count()) await expect(top.first()).toHaveCSS("border-top-width", "2px");
   }

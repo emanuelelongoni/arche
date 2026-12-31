@@ -16,6 +16,10 @@ export const lightAt = (hour: number): Light =>
 /** The light the page has now. Day where nothing was said, as without scripts. */
 export const lightNow = (): Light => (document.documentElement.dataset.light as Light | undefined) ?? "day";
 
+/** What stays light at night, so that ink on it has to be the dark ink of the day: pictures whose words call something
+ * black or white, and work with a paper of its own that is neither dark nor turned dark. */
+export const STAYS_LIGHT = "[data-said~='shade'], .light-day:not(path, .light-turns, .light-dark, .inq__piece:not([data-said~='shade']))";
+
 /** Calls back whenever the light of the page changes. */
 export function onLight(call: (l: Light) => void, signal?: AbortSignal) {
   if (signal?.aborted) return;

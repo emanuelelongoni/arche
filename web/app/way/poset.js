@@ -151,7 +151,8 @@ export function poset(stages, needs, { width: W, compact = false }) {
   /** How thick a line may be that runs between cards. */
   const slip = slim ? 2.2 : 3;
   /** The free place in a row that is nearest to x. Lines that share a narrow one run beside one another, and only lines
-   * from the same stage run as one, or it would seem that something rests on what it does not. */
+   * from the same stage run as one, as far as there is room: on a phone two lanes fit, and a third line shares one. What a
+   * stage rests on is therefore also said in words ("Rests on"). */
   const lanes = new Map();
   const through = (l, want, from, to) => {
     const m = slim ? 2 : 3,

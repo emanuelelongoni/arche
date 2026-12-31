@@ -1,0 +1,186 @@
+owner: dev.ana.second-proofs.nowhere.one-more-wish
+piles:
+- name: digits
+  title: Walks of slopes
+  show: 2
+  place: after the argument with both ends
+  note: '*Each digit is a step.* Begin with the interval from $\lfloor x\rfloor$ to $\lfloor x\rfloor + 1$ and halve, always keeping the half that contains the point $x$, and the right one if the point is in the middle. The slope of the chord over it can be read off from the binary digits of $x - \lfloor x\rfloor$. If there are two expansions, take the one that ends in zeros. Then ask why one looks at chords over intervals
+    that contain the point.'
+  items:
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/digits-to-slopes
+    marks:
+      purpose: chords-of-the-zigzags
+      capability: apply
+      about:
+      - ana.deriv.nowhere
+      needs: []
+      world: zigzags
+      load: 2
+      belief: The chords become steeper and steeper.
+    form: numbers
+    question: Let $s(u)$ be the distance from $u$ to the nearest integer and $T(x) = s(x) + \frac12s(2x) + \frac14s(4x) + \cdots$ Let $x$ be a number whose binary digits begin $0.00101\dots$ and that is not a multiple of any $\frac1{2^n}$. Take the interval of length $\frac1{2^n}$ between neighbouring multiples of $\frac1{2^n}$ that contains
+      $x$. What is the slope of the chord of $T$ over it?
+    rows:
+    - $n = 1$
+    - $n = 2$
+    - $n = 3$
+    - $n = 4$
+    answer:
+    - 1
+    - 2
+    - 1
+    - 2
+    explanation: A digit $0$ means that $x$ is in the left half, where the next zigzag rises, and adds $1$. A digit $1$ subtracts $1$. So the slopes are
+      $1$, $2$, $1$, $2$, and with the next digit $1$ again. They change by $1$ each time and cannot converge.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/one-sequence
+    marks:
+      purpose: chords-and-slopes
+      capability: explain
+      about:
+      - ana.deriv.nowhere
+      needs: []
+      world: functions
+      load: 1
+      belief: Slopes along one sequence of chords decide about the derivative.
+    form: yesno
+    question: Let $f$ be continuous, and let $a_n < x < b_n$ with $a_n$ and $b_n$ tending to $x$. Suppose that the slopes of the chords over $[a_n, b_n]$
+      converge. Must $f$ have a derivative at $x$?
+    answer: false
+    explanation: 'Let $f(t) = |t|$ and $x = 0$, and take the intervals from $-\frac1n$ to $\frac1n$. All chords have the slope $0$. The conclusion goes
+      the other way: if there is a derivative, then all such chords must tend to it. This is why slopes that do not converge prove that there is none.'
+    lean:
+      status: open
+      scope: To be written.
+- name: few
+  title: Few, many, everywhere
+  show: 3
+  place: after the note beside the map of the proofs
+  note: '*Look for the ribbon.* A set of functions is meagre if it fits into countably many closed sets without a ribbon. If a set contains a whole ribbon,
+    then its complement cannot hold most functions.'
+  items:
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/which-most
+    marks:
+      purpose: most-functions
+      capability: recognise
+      about:
+      - ana.second-proofs.nowhere
+      - top.most.meagre
+      needs: []
+      world: functions
+      load: 2
+      belief: What holds for some function near every function holds for most.
+    form: choice
+    question: Which of these hold for most continuous functions $f$ on $[0, 1]$, with the greatest gap between two graphs as distance?
+    many: true
+    options:
+    - $f(0) \ne 0$
+    - $f(x) > 0$ for all $x$
+    - $f$ is a polynomial
+    - $f$ is not a polynomial
+    - $f$ has a derivative at $\frac12$
+    notes:
+    - ''
+    - Look at the functions near the constant $-1$.
+    - There is one in every ribbon. Are the others few?
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The functions with $f(0) = 0$ form a closed set without a ribbon. The functions with $f > 0$ everywhere contain a ribbon around the constant
+      $1$, but the functions near the constant $-1$ do not have the property. A derivative at $\frac12$ is a derivative somewhere, and the functions with a derivative somewhere form a meagre set. Every polynomial belongs to it as well. So most functions are no polynomials, although there is a polynomial in every ribbon.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/how-fine
+    marks:
+      purpose: steep-and-low
+      capability: apply
+      about:
+      - ana.second-proofs.nowhere
+      needs: []
+      world: functions
+      load: 1
+      belief: A steep function must leave a narrow ribbon.
+    form: numbers
+    question: A polynomial $p$ on $[0, 1]$ has slopes between $-3$ and $3$. Let $s(u)$ be the distance from $u$ to the nearest integer and $g(x) = p(x) + \frac1{10}s(Kx)$ with a whole number $K \ge 1$. Over a straight piece of the zigzag each chord of $g$ has a slope of absolute value at least $\frac K{10} - 3$. What is the least $K$ for which this bound is greater than $5$? And what is the greatest value of $|g(x) - p(x)|$ on $[0, 1]$?
+    rows:
+    - The least $K$
+    - The greatest value of $|g(x) - p(x)|$
+    answer:
+    - 81
+    - 1/20
+    explanation: The pieces of $\frac1{10}s(Kx)$ have the slopes $\pm\frac K{10}$. We need $\frac K{10} - 3 > 5$, that is, $K > 80$. And $s$ is at most
+      $\frac12$, so the gap is at most $\frac1{20}$, whatever $K$ is, and it is $\frac1{20}$ at $x = \frac1{2K}$. Steepness costs no height.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/union-closed
+    marks:
+      purpose: pack-into-closed
+      capability: explain
+      about:
+      - ana.second-proofs.nowhere
+      needs: []
+      world: functions
+      load: 2
+      belief: A union of countably many closed sets is closed.
+    form: fault
+    question: 'Someone “proves”: *the set $E$ of all continuous functions on $[0, 1]$ that have a derivative at some point is closed.* Let $f_1, f_2, \dots$
+      be in $E$ and converge uniformly to $f$. Which is the first line that does not follow?'
+    lines:
+    - For each $k$ there are a point $x_k$ and a number $n_k$ with $|f_k(y) - f_k(x_k)| \le n_k|y - x_k|$ for all $y$.
+    - A subsequence of the $x_k$ converges to some $x$ in $[0, 1]$. We keep only this subsequence.
+    - There is a number $n$ with $|f_k(y) - f_k(x_k)| \le n|y - x_k|$ for all $y$ and all $k$.
+    - For $k \to \infty$ this gives $|f(y) - f(x)| \le n|y - x|$ for all $y$.
+    answer: 2
+    explanation: 'Each $f_k$ has a number $n_k$ of its own, and there may be no common $n$. Take $f_k(x) = \frac1k s(k^2x)$ with the distance $s$ to the nearest integer. These functions tend uniformly to $0$ and have slopes inside their straight pieces, but from every point there is a chord with the slope $k$ or $-k$. With one fixed $n$ the last line does follow, and it says that $f$ lies in $F_n$. Even this does not give $f$ a derivative at $x$, as $|x - \frac12|$ shows at $\frac12$. And $E$ is not closed: polynomials tend uniformly to $T$ on $[0, 1]$, the sum of the zigzags, which has no derivative at any point.'
+    lean:
+      status: open
+      scope: To be written.
+- name: wishes
+  title: Granted, or not?
+  show: 2
+  place: after the wish for all points
+  note: '*Count the conditions, not the words.* A wish can sound like one condition and be uncountably many. Then try to pack the functions that fail one of them into countably many closed sets without a ribbon. If this cannot be done, the theorem is silent.'
+  items:
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/no-zero
+    marks:
+      purpose: count-the-conditions
+      capability: explain
+      about:
+      - ana.second-proofs.nowhere
+      - top.most.baire
+      needs: []
+      world: functions
+      load: 2
+      belief: What most things do at each single point, most things do at all points at once.
+    form: yesno
+    question: For each single point $x$ of $[0, 1]$, most continuous functions $f$ on $[0, 1]$ have $f(x) \ne 0$. Do most of them have no zero at all?
+    answer: false
+    explanation: The function $x - \frac12$ has a zero, and so has every continuous function closer than $\frac12$ to it, for it is negative at $0$ and
+      positive at $1$. This is a whole ribbon of functions with zeros. So the functions without a zero are not most. Baire’s theorem does not contradict this, for it speaks of a list of conditions, and the points of $[0, 1]$ do not fit on a list.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.second-proofs.nowhere.one-more-wish/fractions-only
+    marks:
+      purpose: count-the-conditions
+      capability: explain
+      about:
+      - ana.second-proofs.nowhere
+      needs: []
+      world: functions
+      load: 1
+      belief: Infinitely many conditions are too many.
+    form: yesno
+    question: Do most continuous functions $f$ on $[0, 1]$ have $f(x) \ne 0$ for all *fractions* $x$ at once?
+    answer: true
+    explanation: For a single $x$ the functions with $f(x) = 0$ form a closed set, and it contains no ribbon, since one can add a small constant. The fractions
+      can be put on a list. So together these sets are meagre. So most functions are not $0$ at any fraction. They may have zeros at other numbers. Every function closer than $\frac12$ to $x - \frac12$ has a zero, and most of these have their zeros only at numbers that are not fractions.
+    lean:
+      status: open
+      scope: To be written.

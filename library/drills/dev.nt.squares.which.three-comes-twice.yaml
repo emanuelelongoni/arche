@@ -57,7 +57,7 @@ piles:
     - 1
     - 7
     explanation: 'For $21$ both $3$ and $7$ are missing once more, so $21$ is needed. $45 = 36 + 9$ is already one. In $126$ the $3$ occurs twice, and only
-      $7$ has to be added: $882 = 21^2 + 21^2$.'
+      one factor $7$ is missing: $126 \cdot 7 = 882 = 21^2 + 21^2$.'
     lean:
       status: open
   - id: dev.nt.squares.which.three-comes-twice/divides-both
@@ -108,15 +108,16 @@ piles:
       load: 2
       belief: One has to try all squares.
     form: numbers
-    question: $585 = 3^2 \cdot 5 \cdot 13$. Build it from $5 = 2^2 + 1^2$ and $13 = 3^2 + 2^2$. The rule with $ac + bd$ and $ad - bc$ gives one of the two
-      ways for $65$. Then multiply by $3$. Give the two numbers whose squares have the sum $585$.
+    question: $585 = 3^2 \cdot 5 \cdot 13$. Build it from $5 = 2^2 + 1^2$ and $13 = 3^2 + 2^2$. Take $a = 2$, $b = 1$, $c = 3$, $d = 2$. Then $ac + bd$ and $ad - bc$ give one of
+      the two ways for $65$. Then multiply each of these two numbers by $3$. Give the two numbers whose squares have the sum $585$.
     rows:
     - the larger one
     - the smaller one
     answer:
     - 24
     - 3
-    explanation: '$(2 \cdot 3 + 1 \cdot 2)^2 + (2 \cdot 2 - 1 \cdot 3)^2 = 8^2 + 1^2 = 65$. Times $3$: $24^2 + 3^2 = 576 + 9 = 585$. With the other sign
+    explanation: '$(2 \cdot 3 + 1 \cdot 2)^2 + (2 \cdot 2 - 1 \cdot 3)^2 = 8^2 + 1^2 = 65$. If both numbers are multiplied by $3$, the sum of the squares is
+      multiplied by $9$: $24^2 + 3^2 = 576 + 9 = 585$. With the other sign
       one would get $4^2 + 7^2$, and $12^2 + 21^2 = 585$.'
     lean:
       status: open
@@ -133,13 +134,13 @@ piles:
     form: fault
     question: Which is the first line that does not follow?
     lines:
-    - $n = ab$ is a sum of two squares.
+    - Let $a$ and $b$ be positive integers for which $ab$ is a sum of two squares of integers.
     - So each prime $q \equiv 3$ modulo $4$ occurs in $ab$ an even number of times.
     - So $q$ occurs in $a$ an even number of times and in $b$ too.
     - So $a$ and $b$ are sums of two squares.
     answer: 2
-    explanation: 'An even number can be a sum of two odd ones. $9 = 3 \cdot 3$ is a sum of two squares, and $3$ is not. If $a$ and $b$ have no common factor,
-      the line is right: then all factors $q$ are in one of them.'
+    explanation: 'An even number can be a sum of two odd ones. $9 = 3 \cdot 3$ is a sum of two squares, and $3$ is not. If $a$ and $b$ have no common prime factor,
+      the line is right: then all factors $q$ are in the same one of the two.'
     lean:
       status: open
   - id: dev.nt.squares.which.three-comes-twice/fractions-three
@@ -161,14 +162,15 @@ piles:
     - $\frac59$
     - $\frac73$
     notes:
-    - Times a square, the prime $3$ occurs an odd number of times.
+    - If one multiplies $6$ by the square of an integer other than $0$, the prime $3$ still occurs an odd number of times.
     - ''
     - ''
-    - $\frac73 = \frac{21}{9}$, and $21$ is not a sum of two squares.
+    - $\frac73 = \frac{21}{9}$, and in $21d^2$ the prime $3$ occurs an odd number of times for each $d \ne 0$.
     answer:
     - 1
     - 2
-    explanation: Write the number with a square as denominator, $\frac n{z^2}$. It is a sum of two squares of fractions exactly if $n$ is a sum of two squares
-      of integers. $13 = 9 + 4$ and $5 = 4 + 1$ are.
+    explanation: Write the positive number with a square as denominator, $\frac n{z^2}$. It is a sum of two squares of fractions exactly if $n$ is a sum of
+      two squares of integers. For if $\frac n{z^2} = \left(\frac ad\right)^2 + \left(\frac bd\right)^2$, then $nd^2 = (za)^2 + (zb)^2$. So each prime that is
+      $3$ modulo $4$ occurs in $nd^2$ an even number of times, and so also in $n$. The other way round one divides by $z$. $13 = 9 + 4$ and $5 = 4 + 1$ are such sums.
     lean:
       status: open

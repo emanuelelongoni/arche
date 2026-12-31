@@ -102,7 +102,7 @@ export const pieces = {
         if (e > 1) seg(svg, [[x - 34, y + 20], [x + 34, y - 20]], "places__glide");
         dot(svg, [x, y], 17, "places__dot"), text(svg, [x, y + 6], "places__num", e);
       }
-      say(says, `$x^{${n}} - t$ modulo ${p}: ${X.many(m, "different root")}, each ${e === 1 ? "once" : `${e} times`}. ${m > 1 ? "A root can jump to the others." : "There is nowhere to jump."} ${e > 1 ? "And it can glide." : "It cannot glide."}`);
+      say(says, `$x^{${n}} - t$ modulo ${p}: ${X.many(m, "different root")}, each ${e === 1 ? "once" : `${e} times`}. Let $K = \\mathbb{F}_{${p}}(t)$ stand still, and adjoin one root $a$. ${m > 1 ? "An embedding of $K(a)$ into an algebraically closed field that contains $K$ can send $a$ to each of the other roots: it can jump." : "There is nowhere to jump."} ${e > 1 ? "In $K(a)$ itself a derivation can give $a$ any slope: it can glide." : "It cannot glide."}`);
     };
     box.append(side(slider("The number $n$", 2, 12, 1, n, (v) => ((n = v), draw())), choice([2, 3, 5].map((q) => [q, `Modulo ${q}`]), p, (q) => ((p = q), draw())), says));
     draw();
@@ -120,7 +120,7 @@ export const pieces = {
       }));
       if (!last) return say(says, `$y' = ay$ with $a = ${e.name}$. Press a prime. The steps begin with 1.`), steps.replaceChildren(el("<p><b>0</b><span>1</span></p>"));
       const c = X.chain(e, last), h = X.trim(e.under.map((k) => X.mod(k, last))), base = h.length === 1 ? "" : X.written(h);
-      say(says, `Modulo ${last}, after ${last} steps: ${X.solvable(e, last) ? "0. So there is a solution." : "not 0. So there is only the solution 0."}`);
+      say(says, `Modulo ${last}, after ${last} steps: ${X.solvable(e, last) ? "0. So there is a solution other than 0." : "not 0. So there is only the solution 0."}`);
       const show = c.length > 8 ? [0, 1, 2, 3, c.length - 2, c.length - 1] : range(c.length);
       steps.replaceChildren(...show.map((k) => { const t = X.written(c[k]), long = c[k].filter((x) => x).length > 5; return el(`<p><b>${k}</b><span>${inline(long ? `a fraction whose numerator has the degree ${c[k].length - 1}` : `$${base && k && c[k].length ? `\\frac{${t}}{${k > 1 && base !== "x" ? `(${base})` : base}${k > 1 ? `^{${k}}` : ""}}` : t}$`)}</span></p>`); }));
     };

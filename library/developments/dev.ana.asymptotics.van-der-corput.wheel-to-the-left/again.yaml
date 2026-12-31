@@ -1,10 +1,8 @@
 # For somebody who comes back: one question for each part, and what to compare with.
 - part: If you turn fast
   ask: Why does turning at least at the rate $1$ not keep one near, and what does the proof of $\frac3\mu$ need besides?
-  say: One can turn slowly whenever one heads east and quickly when one heads west. Each full turn then leaves a small way to the east. If $\varphi'$ is
-    monotone, the bound $\frac3\mu$ holds. Integration by parts. Two ends give $\frac1\mu$ each. The total change of $\frac1{\varphi'}$ is at most $\frac1\mu$
-    only because it is monotone.
+  say: If a small turn $dx$ in the direction $x$ takes the time $\frac{2 + \cos x}3\,dx$, each full turn leaves the way $\frac\pi3$ to the east. If $\varphi'$ is
+    monotone, the bound $\frac3\mu$ holds. Integration by parts. Two ends give $\frac1\mu$ each. The total change of $\frac1{\varphi'}$ is at most $\frac1\mu$ because it is monotone.
 - part: Where to cut
   ask: How does one get a bound from $\varphi'' \ge \mu$?
-  say: Cut out the times with $|\varphi'| < \delta$. They last at most $\frac{2\delta}\mu$. Outside the first bound gives $\frac3\delta$ each. The best
-    $\delta$ is about $\sqrt\mu$.
+  say: Cut out the times with $|\varphi'| < \delta$. They last at most $\frac{2\delta}\mu$. Outside the first bound gives $\frac3\delta$ each. The sum $\frac{2\delta}\mu + \frac6\delta$ is smallest where its two parts are equal, at $\delta = \sqrt{3\mu}$. The simpler $\delta = \sqrt\mu$ gives $\frac8{\sqrt\mu}$ at once.

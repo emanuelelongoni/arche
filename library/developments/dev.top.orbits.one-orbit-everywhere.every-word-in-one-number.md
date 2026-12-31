@@ -15,14 +15,16 @@ $$0.0\,1\,00\,01\,10\,11\,000\,001\,\dots$$
 Read it as a number in base two. Then double it again and again, and always drop the whole part.
 
 :::write guess line
-Is there a moment at which the number lies between $0.625$ and $0.75$? Is there an interval that it never visits?
+Is there a moment at which the number lies between $0.625$ and $0.75$? Is there an interval between $0$ and $1$ that it never visits? (An interval has a positive length here, and so has an arc of the circle.)
 :::
 
 ## What doubling does to the digits
 
 In base ten multiplying by ten moves the point one place to the right. In base two doubling does this. If one then drops the whole part, the first digit is gone and all others have moved up. *The step is: forget the first digit.*
 
-Now $0.625$ is $\frac58$, in base two $0.101$, and $0.75$ is $\frac68$, or $0.110$. So the numbers from $0.625$ up to, but without, $0.75$ are those whose digits begin with $101$.
+Now $0.625$ is $\frac58$, in base two $0.101$, and $0.75$ is $\frac68$, or $0.110$. So the numbers from $0.625$ up to, but without, $0.75$ are those whose digits begin with $101$. ([Some numbers][^two] can be written in two ways. We always take the one that ends in zeros.)
+
+[^two]: For instance $\frac34 = 0.11000\dots = 0.10111\dots$ The points of the circle are the numbers from $0$ on that are smaller than $1$, and with the way that ends in zeros the rule "forget the first digit" is right for all of them.
 
 :::pause find-101
 Find the word $101$ in the digits $0100011011000001\dots$ At which moment does the number lie between $0.625$ and $0.75$?
@@ -35,7 +37,7 @@ And if one had not found it here? The word $101$ is itself on the list of all wo
 This answers the second question, too. Every interval, however short, contains an interval of this kind, [all numbers that begin with a certain word][^words]. The word occurs somewhere among the digits. When all digits before it have been dropped, the number lies in the interval.
 
 [^words]: ![words]
-  The numbers that begin with a given word fill an interval. Each further digit halves it.
+  The numbers that begin with a given word fill an interval. Each further digit halves it. If an interval of the length $l$ is given, take so many digits that $\frac1{2^m} < \frac l2$, and the word of $m$ digits with which the midpoint begins. Its interval lies in the given one.
 
 ::live top-orbits/words
 
@@ -45,7 +47,7 @@ Does the orbit come into each interval only once?
 Infinitely often. A word $w$ is a part of the longer words $w0$, $w00$, $w000, \dots$, and all of these are on the list as well.
 :::
 
-So there is a single number whose orbit under doubling comes near every place, again and again. One says that the orbit is *dense*. [Its limit set](/read/dev.top.orbits.limit-set.short-steps-for-ever) is the whole circle.
+So there is a single number whose orbit under doubling comes near every place of the circle, again and again. One says that the orbit is *dense*. [Its limit set](/read/dev.top.orbits.limit-set.short-steps-for-ever) is the whole circle.
 
 One must not conclude that doubling carries every number everywhere. $0$ stays where it is. [Each fraction](/read/dev.top.orbits.tail-and-cycle.one-by-fifty-six) ends in a cycle, and there are fractions in every interval. Next to the orbits that go everywhere there are others that see only a few places.
 
@@ -65,26 +67,26 @@ Let us keep only this. Let $T : X \to X$ be a continuous map of a metric space. 
 Notice how modest this is. It speaks about one pair of regions at a time, and for each pair another point may do the job. We want a single point that gets everywhere.
 
 :::pause wishes
-Suppose that the regions which one wants to visit are $V_1, V_2, V_3, \dots$ Let $G_k$ be the set of all points whose orbit visits $V_k$ at some time. Show that $G_k$ is open, and that each open set which is not empty contains a point of $G_k$.
+Suppose that one can get from everywhere to everywhere. Let the regions which one wants to visit be $V_1, V_2, V_3, \dots$, all of them open and not empty. Let $G_k$ be the set of all points whose orbit visits $V_k$ at some time. Show that $G_k$ is open, and that each open set which is not empty contains a point of $G_k$.
 +++
 *Open.* If $T^n(x)$ lies in $V_k$, then so does $T^n(y)$ for all $y$ close enough to $x$, because $T^n$ is continuous and $V_k$ is open.
 
 *Everywhere.* Let $U$ be open and not empty. One can get from $U$ to $V_k$. This says that $U$ contains a point of $G_k$.
 :::
 
-So each visit is a wish that is granted on an open dense set, and one asks for a point that has all these wishes at once. If there are countably many wishes and the space is complete, [Baire's theorem](/read/dev.top.most.baire.keep-some-room) gives such a point, and even one in every ball.
+So each visit is a wish that is granted on an open dense set, and one asks for a point that has all these wishes at once. If there are countably many wishes and the space is complete and not empty, [Baire's theorem](/read/dev.top.most.baire.keep-some-room) gives such a point, and even one in every ball.
 
 :::pause countable
-Must one not visit *all* open sets? There are more of them than fit on a list.
+Must one not visit *all* open sets that are not empty? There can be more of them than fit on a list, as on the circle.
 +++
-It is enough to visit a list of small balls. Let $z_1, z_2, \dots$ be points that come near every place, as the fractions do on the line, and take all balls with these centres and the radii $1, \frac12, \frac13, \dots$ Every open set that is not empty contains one of these balls. So who visits all balls of the list visits every open set.
+It is enough to visit a list of small balls, if the space has a list of points $z_1, z_2, \dots$ that come near every place, as the fractions do on the line. Take all balls with these centres and the radii $1, \frac12, \frac13, \dots$ Every open set that is not empty contains one of these balls. For it contains a ball round some $y$ with a radius $r$. Choose $k$ with $\frac2k < r$ and a point $z_i$ closer to $y$ than $\frac1k$. Then the ball round $z_i$ with the radius $\frac1k$ lies in the ball round $y$. So who visits all balls of the list visits every open set that is not empty.
 :::
 
 :::atom top.orbits.one-orbit-everywhere | One orbit everywhere
 Let $X$ be a metric space that is not empty, and $T : X \to X$ continuous. If $X$ is complete and has a countable dense subset, and if one can get from everywhere to everywhere, then some orbit is dense, and the points with a dense orbit are themselves dense. Conversely, if $X$ has no isolated point and some orbit is dense, one can get from everywhere to everywhere.
 :::
 
-For doubling we knew such a point already. The theorem needs no digits and names no point. Under doubling it says that *most* points of the circle have a dense orbit, all but a meagre set. The points with a cycle or a tail are among the exceptions, and one meets them in every interval. They are not the only ones: one of the problems below has an orbit that never repeats and is still not dense.
+For doubling we knew such a point already. The theorem needs no digits and names no point. And its proof says more than the theorem. The points with a dense orbit are those that lie in all the sets $G_k$ for the list of balls. The complement of each $G_k$ is closed and contains no ball, so all the others form a meagre set. In this sense *most* points of the circle have a dense orbit under doubling. The points with a cycle or a tail are among the exceptions, and one meets them in every interval. They are not the only ones: one of the problems below has an orbit that never repeats and is still not dense.
 
 :::pause same
 Is there also a dense orbit under $c(t) = 2t^2 - 1$ on the interval from $-1$ to $1$?
@@ -117,11 +119,11 @@ Let $D(x) = 2x$ on the circle. Prove with Baire's theorem, without digits, that 
 +++ hint
 Which list of intervals would you like to visit?
 +++
-Let $V_1, V_2, \dots$ be a list of all arcs whose two ends are fractions. For each $k$ let $G_k$ be the set of all $x$ with $D^n(x) \in V_k$ for some $n \ge 0$. As $D^n$ is continuous, $G_k$ is a union of open sets, and so it is open.
+Let $V_1, V_2, \dots$ be a list of all open arcs whose two ends are different fractions, that is, arcs without their ends. For each $k$ let $G_k$ be the set of all $x$ with $D^n(x) \in V_k$ for some $n \ge 0$. As $D^n$ is continuous and $V_k$ is open, the set of all $x$ with $D^n(x) \in V_k$ is open for each $n$. So $G_k$ is a union of open sets, and it is open.
 
-$G_k$ is dense: let $U$ be an arc of the length $l > 0$. The map $D^n$ stretches it to the length $2^nl$. For large $n$ this is greater than $1$, so $D^n$ carries $U$ onto the whole circle, and some point of $U$ into $V_k$.
+$G_k$ is dense: let $U$ be an arc of the length $l > 0$. Lay it on the line as an interval of the length $l$. Multiplying by $2^n$ makes an interval of the length $2^nl$ of it. For large $n$ this is greater than $1$. Then every point of the circle has one of its numbers in this interval. So $D^n$ carries $U$ onto the whole circle, and some point of $U$ into $V_k$.
 
-By Baire's theorem there is a point $x$ in all $G_k$. Its orbit meets each $V_k$. Every open set that is not empty contains an arc whose ends are fractions. So the orbit is dense.
+By Baire's theorem there is a point $x$ in all $G_k$. Its orbit meets each $V_k$. Every open set that is not empty contains one of the arcs $V_k$. So the orbit is dense.
 :::
 
 Suppose that one knows the start of such an orbit only nearly. How far ahead can one then say where it is? This is the subject of [Can one predict a motion whose rule one knows exactly?](/read/dev.top.orbits.predict.fifty-five-steps)
@@ -132,8 +134,8 @@ Suppose that one knows the start of such an orbit only nearly. How far ahead can
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - To visit all regions, write all addresses one after another.
-- If one can get from everywhere to everywhere, then one point gets everywhere, provided that the space is complete and that a list of regions is enough.
-- Each visit is a wish that holds on an open dense set. Countably many of them can be granted at once.
+- If one can get from everywhere to everywhere, then one point gets everywhere, provided that the step is continuous, that the space is complete and not empty, and that a list of regions is enough.
+- If one can get from everywhere to everywhere, each visit is a wish that holds on an open dense set. In a complete space that is not empty countably many of them can be granted at once.
 - One dense orbit does not make the others dense. Look for resting points and cycles.
 :::
 
@@ -146,7 +148,7 @@ How long are the rows of zeros between the ones? What do the first $m$ digits lo
 +++
 Between two ones there are more and more zeros. So for each $m$, once $n$ is large enough, the first $m$ digits after $n$ steps contain at most one $1$.
 
-Let the points at the times $n_1 < n_2 < \dots$ converge. We may leave out some of the times so that each single digit is the same from some time on. Then the limit is a number with at most one digit $1$. So it is $0$ or $\frac1{2^k}$ with $k \ge 1$.
+Let the points at the times $n_1 < n_2 < \dots$ converge. Infinitely many of these points have the same first digit. Keep only these times. Among them infinitely many have the same second digit, and so on. Now take a time from the first selection, a later one from the second, a still later one from the third, and so on. Along these times each single digit is the same from some time on. Let $y$ be the number with these digits. If the first $m$ digits agree, the distance from $y$ is at most $\frac1{2^m}$, so the points tend to $y$. And $y$ has at most one digit $1$, for each of its beginnings has. So the limit is $0$ or $\frac1{2^k}$ with $k \ge 1$.
 
 All these numbers do occur: $k$ places before a late $1$ the point begins with $k - 1$ zeros, a $1$ and then many zeros, so it is close to $\frac1{2^k}$. And in the middle of a long row of zeros the point is close to $0$. So the limit set is $\bigl\{0, \frac12, \frac14, \frac18, \dots\bigr\}$.
 

@@ -4,7 +4,7 @@ piles:
   title: The common part
   show: 2
   place: before "All at once"
-  note: '*All maximal subgroups at once.* One that is forgotten makes the common part too large.'
+  note: '*All maximal subgroups at once.* If one is forgotten, the common part may come out too large.'
   items:
   - id: dev.grp.nilpotent.frattini.three-eighths/find-frattini
     marks:
@@ -22,16 +22,18 @@ piles:
     rows:
     - $G = \mathbb{Z}/12$
     - $G = A_4$
-    - $G$ the group of the $16$ symmetries of a polygon with $8$ corners
-    - $G$ the group of the $18$ symmetries of a polygon with $9$ corners
+    - $G$ the group of the $16$ symmetries of a regular polygon with $8$ corners
+    - $G$ the group of the $18$ symmetries of a regular polygon with $9$ corners
     answer:
     - 2
     - 1
     - 4
     - 3
-    explanation: 'In $\mathbb{Z}/12$ the maximal subgroups are the multiples of $2$ and those of $3$, with the multiples of $6$ in common. In $A_4$ they
-      are the normal subgroup with four elements and the four groups with three elements. For $8$ corners the common part consists of the powers of $r^2$,
-      for $9$ corners of those of $r^3$. The centre is something else: for $9$ corners it is trivial.'
+    explanation: 'In $\mathbb{Z}/12$ the maximal subgroups are the multiples of $2$ and those of $3$, with the multiples of $6$ in common. In $A_4$ a
+      subgroup with $6$ elements would contain all squares, so all cycles of three letters, and there are eight of them. So there is none, and the four groups
+      with three elements are maximal. Two of them have only $e$ in common. For $8$ corners the maximal subgroups are the turns and two groups that contain
+      $r^2$ and a reflection. For $9$ corners they are the turns and three groups that contain $r^3$ and a reflection. The common part consists of the powers
+      of $r^2$ and of $r^3$. (The problem "All polygons" at the end shows this for every number of corners.) The centre is something else. For $9$ corners it is trivial: no reflection commutes with the smallest turn $r$, and a turn $r^a$ commutes with a reflection only if $r^a = r^{-a}$, so only if $9$ divides $2a$, and then $r^a = e$.'
     lean:
       status: open
   - id: dev.grp.nilpotent.frattini.three-eighths/always-left-out
@@ -66,7 +68,7 @@ piles:
   title: Count in the quotient
   show: 2
   place: before "Commutators that are never needed"
-  note: '*Count in $G/\Phi(G)$,* and not in $G$.'
+  note: '*For the chance, count in $G/\Phi(G)$,* and not in $G$.'
   items:
   - id: dev.grp.nilpotent.frattini.three-eighths/two-random
     marks:
@@ -88,7 +90,7 @@ piles:
     notes:
     - ''
     - This is the chance that *one* random element generates it.
-    - This belongs to a quotient in which every element is its own inverse.
+    - This was the chance for the square, where $G/\Phi(G)$ has four elements and each is its own inverse. Here $G/\Phi(G)$ is cyclic with six elements.
     - Count the pairs of even numbers and the pairs of multiples of $3$.
     answer: 0
     explanation: The pair fails if both numbers are even, with the chance $\frac14$, or both are divisible by $3$, with the chance $\frac19$. Modulo $\Phi$
@@ -108,7 +110,8 @@ piles:
       belief: Groups with the same chance have the same quotient by the Frattini subgroup.
     form: choice
     many: true
-    question: For $S_4$ the chance that two random elements generate the group is also $\frac38$, and $\Phi(S_4) = \{e\}$. What is true?
+    question: For $S_4$ the chance that two random elements generate the group is also $\frac38$, and $\Phi(S_4) = \{e\}$. Let $G$ and $H$ be finite groups. What is
+      true?
     options:
     - If $G/\Phi(G)$ and $H/\Phi(H)$ are isomorphic, the chances for $G$ and $H$ are the same.
     - If the chances are the same, $G/\Phi(G)$ and $H/\Phi(H)$ are isomorphic.
@@ -151,14 +154,15 @@ piles:
     notes:
     - ''
     - ''
-    - For the group of the $18$ symmetries of a polygon with $9$ corners this is so, and a reflection does not commute with a turn of order $9$.
+    - For the group of the $18$ symmetries of a regular polygon with $9$ corners this is so, and a reflection does not commute with a turn of order $9$.
     - ''
     answer:
     - 0
     - 1
     - 3
     explanation: $G$ is nilpotent exactly if $G' \subseteq \Phi(G)$, and this says that the quotient is commutative. In the second case the quotient is
-      even cyclic, and then $G$ is cyclic. A Frattini subgroup that is not trivial says nothing about the rest of the group.
+      even cyclic, and then $G$ is cyclic. That $\Phi(G)$ is not trivial does not decide it. This is so for the group of the square, which is nilpotent, and for that of
+      the regular polygon with $9$ corners, which is not.
     lean:
       status: open
   - id: dev.grp.nilpotent.frattini.three-eighths/frattini-of-a-part
@@ -184,7 +188,9 @@ piles:
     - $S_4$ has many nilpotent subgroups, and $\Phi(S_4)$ is trivial.
     - For $H = \{e\}$ it is not.
     answer: 0
-    explanation: 'A subgroup $H$ with $8$ elements is the group of a square, so $\Phi(H)$ has two elements. But $\Phi(S_4) = \{e\}$: the maximal subgroups
-      of $S_4$ have only $e$ in common. What may be left out of generating sets of $H$ may be needed for generating $G$.'
+    explanation: 'The symmetries of a square, as permutations of its corners, are a subgroup $H$ of $S_4$ with $8$ elements. By the theorem of Sylow all
+      subgroups with $8$ elements are conjugate to it. So $\Phi(H)$ has two elements. But $\Phi(S_4) = \{e\}$. For the
+      permutations that fix one letter form a subgroup with $6$ elements that moves the other three letters in all ways. A larger subgroup moves this letter
+      too, so it takes it to every place, and it has $4 \cdot 6 = 24$ elements. So these four subgroups are maximal, and only $e$ fixes all four letters. What may be left out of generating sets of $H$ may be needed for generating $G$.'
     lean:
       status: open

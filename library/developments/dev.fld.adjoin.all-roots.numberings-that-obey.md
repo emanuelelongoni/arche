@@ -18,16 +18,20 @@ Take the number $x=1.68250\ldots$, the largest root of
 
 $$f=X^5+X^4-4X^3-3X^2+3X+1 .$$
 
-Square it and subtract $2$. You get $0.83083$. Do the same again, and again:
+Square it and subtract $2$. Do the same with the result, and again. If one calculates with the exact root and rounds each value to five decimal places, one gets
 
-$$\begin{aligned}1.68250&\mapsto0.83083\mapsto-1.30972\\&\mapsto-0.28463\mapsto-1.91899\mapsto1.68250 .\end{aligned}$$
+$$\begin{aligned}1.68251&\mapsto0.83083\mapsto-1.30972\\&\mapsto-0.28463\mapsto-1.91899\mapsto1.68251 .\end{aligned}$$
 
-After five steps you are back. And the five numbers that you have met are [all five roots][^five] of $f$. So whoever has one root has all of them.
+After five steps you are back, and [not only up to rounding][^eleven]. The five numbers that you have met are [all five roots][^five] of $f$. So whoever has one root has all of them.
+
+[^eleven]: Let $\zeta=e^{2\pi i/11}$. Multiplying out gives $Z^5f(Z+Z^{-1})=1+Z+\dots+Z^{10}$. So the roots of $f$ are the five different numbers $r_k=\zeta^k+\zeta^{-k}=2\cos\frac{2k\pi}{11}$ with $1\le k\le5$. As $r_k^2-2=r_{2k}$ and $r_k=r_{11-k}$, the step takes $k$ through $1,2,4,3,5$ and back to $1$.
 
 [^five]: ![five]
   The graph of $f$ and its five roots. A dashed line leads from each root to the next one: square and subtract $2$.
 
-Let us count the cost of a root as a degree. Adjoining one root of $f$ to $\mathbb{Q}$ gives a field of degree $5$, because $f$ is irreducible. The other four roots cost nothing more.
+Let us count the cost of a root as a degree. Adjoining one root of $f$ to $\mathbb{Q}$ gives a field of degree $5$, because $f$ is [irreducible][^irreducible]. The other four roots cost nothing more.
+
+[^irreducible]: The polynomial $1+Z+\dots+Z^{10}$ is irreducible over $\mathbb{Q}$, by Eisenstein's criterion for $11$ after $Z\mapsto Z+1$. So $\zeta=e^{2\pi i/11}$ has degree $10$. Over $\mathbb{Q}(r_1)$, a field of real numbers, $\zeta$ is a root of $T^2-r_1T+1$ and is not real, so it has degree $2$. Hence $r_1$ has degree $\frac{10}2=5$.
 
 For $X^5-2$ one root costs $5$ as well. But the field with all its roots has degree $20=5\cdot4$. So the second root multiplies the price by $4$, and then the last three are free.
 
@@ -46,14 +50,14 @@ For $n=5$ this is $120$, and not $20$ and not $5$. Where is the mistake?
 :::pause
 Look at the first step and at the second. What is known about $f$, and what about the polynomial that is left?
 +++
-A root of a polynomial of degree $n$ costs $n$ if the polynomial is *irreducible*. We know this about $f$. About the quotient $\frac{f}{X-x_1}$ over the field $\mathbb{Q}(x_1)$ we know nothing. For the polynomial at the beginning it has all its four roots in $\mathbb{Q}(x_1)$, and falls into four factors of degree $1$. For $X^5-2$ it is irreducible over $\mathbb{Q}(x_1)$, but then the polynomial of degree $3$ that is left falls apart.
+A root of a polynomial of degree $n$ costs $n$ if the polynomial is *irreducible*. For a general monic $f$ we do not know this even at the first step. Our two quintics are irreducible. But this alone does not decide whether the quotient $\frac{f}{X-x_1}$ is irreducible over the field $\mathbb{Q}(x_1)$. For the polynomial at the beginning it has all its four roots in $\mathbb{Q}(x_1)$, and falls into four factors of degree $1$. For $X^5-2$ it is irreducible over $\mathbb{Q}(x_1)$, but then the polynomial of degree $3$ that is left falls apart.
 :::
 
 So the calculation gives an upper bound: [all roots together cost at most $n!$][^bound]. For equality one would have to be lucky at every step.
 
 [^bound]: For a field $L$ generated over $K$ by all roots of $f$ one even knows that $[L:K]$ divides $n!$. [Why is there no preferred square root of minus one?](/read/dev.fld.embeddings.splitting-unique.no-preferred-root)
 
-But let us not throw the calculation away so soon. It is so simple that it should be right *about something*. What goes wrong is that a field tells us more than we have asked for. In the field of the first example $x_2=x_1^2-2$ is true for a certain numbering of the roots. We did not demand this. It just happens, because we insisted on having a field.
+But let us not throw the calculation away so soon. It is so simple that it should be right *about something*. What goes wrong is that a field may tell us more than we have asked for. In the field of the first example $x_2=x_1^2-2$ is true for a certain numbering of the roots. We did not demand this. It just happens, because we insisted on having a field.
 
 So let us not insist.
 
@@ -71,7 +75,7 @@ Take the ring of polynomials in $x_1,\dots,x_n$ over $K$, and [make these equati
 
 [^impose]: Divide by the ideal that the differences of the coefficients generate. [What else becomes zero?](/read/dev.ring.quotient.kill.what-else-is-zero)
 
-How large is it? For $n=2$ the first equation gives $x_2=-p-x_1$. Put into the second, it says $x_1^2+px_1+q=0$, that is, $f(x_1)=0$. So $A=K[x_1]/(f(x_1))$, with the basis $1,x_1$. Its dimension is $2=2!$.
+How large is it? For $n=2$ the first equation gives $x_2=-p-x_1$. Put into the second, it says $x_1^2+px_1+q=0$, that is, $f(x_1)=0$. So $A=K[x_1]/(f(x_1))$, with the basis $1,x_1$ over $K$. This basis has $2=2!$ elements. If $K$ is a field, this number is the dimension of $A$ over $K$.
 
 For $n=3$ do the same step by step. First demand a root $x_1$, which gives the ring $K_1=K[x_1]/(f(x_1))$ with the basis $1,x_1,x_1^2$. In it we can [divide][^divide] $f$ by $X-x_1$, and we get a monic polynomial $f_1$ of degree $2$ over $K_1$. Then demand a root $x_2$ of $f_1$. This gives $K_1[x_2]/(f_1(x_2))$, with the basis $1,x_2$ *over $K_1$*. The last root is what is left, $x_3=-p-x_1-x_2$, where $p$ is the coefficient of $X^2$.
 
@@ -80,12 +84,12 @@ For $n=3$ do the same step by step. First demand a root $x_1$, which gives the r
 :::pause
 $K_1$ need not be a field. Did we use anywhere that $f_1$ is irreducible? And what is a basis of $A$ over $K$?
 +++
-No. A root of a monic polynomial $h$ of degree $k$ can be adjoined to every commutative ring $S$, as $S[Y]/(h(Y))$. The classes of $1,Y,\dots,Y^{k-1}$ are a basis, by division with remainder. This is true for every monic $h$.
+No. A root of a monic polynomial $h$ of degree $k\ge1$ can be adjoined to every commutative ring $S\ne0$, as $S[Y]/(h(Y))$. The classes of $1,Y,\dots,Y^{k-1}$ are a basis over $S$, by division with remainder. Whether $h$ is irreducible does not matter.
 
-The products of the two bases are a basis: $1,\ x_1,\ x_1^2,\ x_2,\ x_1x_2,\ x_1^2x_2$. These are $3\cdot2=6$ elements.
+The products of the two bases are a basis: $1,\ x_1,\ x_1^2,\ x_2,\ x_1x_2,\ x_1^2x_2$. For every element of $A$ has exactly one form $u+vx_2$ with $u,v$ in $K_1$, and $u$ and $v$ have exactly one form each in $1,x_1,x_1^2$ over $K$. Nobody has to divide in $K_1$. These are $3\cdot2=6$ elements.
 :::
 
-In a ring the simple calculation is right, for every polynomial and at every step: the first root costs $n$, the next one $n-1$, and so on.
+In a ring the simple calculation is right, for every monic polynomial of degree $n\ge1$ and at every step: the first root costs $n$, the next one $n-1$, and so on.
 
 :::atom fld.adjoin.all-roots | All roots at once
 Let $f$ be a monic polynomial of degree $n\ge1$ over a commutative ring $K\ne0$, and let $A$ be the ring of all roots of $f$ over $K$.
@@ -109,7 +113,7 @@ Now let $K$ be a field, and let us look for a field $L\supseteq K$ over which $f
 
 *There is one.* The ring $A$ has finite dimension over $K$, and it is not $0$. Among the ideals different from $A$ take one of the largest possible dimension. It is a maximal ideal $M$, and $A/M$ is a field. In this field $f=(X-\bar x_1)\cdots(X-\bar x_n)$ is still true, and the $\bar x_i$ generate it. So $A/M$ is a splitting field.
 
-This is what a field costs: one must accept *more* equations between the roots, as many as possible without $1=0$. The ideal $M$ is this list of additional equations.
+This is what a field costs: one must accept further equations between the roots, until none can be added without $1=0$. The ideal $M$ is this list of additional equations. If $A$ is already a field, then $M=0$ and nothing is added. Otherwise there may be several such lists. For $X^2-1$ over $\mathbb{Q}$ one can add $x_1=1$ or $x_1=-1$, but not both.
 
 *Each one arises so.* Let $L$ be a splitting field. Write its roots in a list. This gives a map $A\to L$. Its image contains $K$ and all roots, and it is a field, because it has no zero divisors and finite dimension over $K$. So the image is $L$, and $L\cong A/M$, where $M$ is the kernel.
 
@@ -122,10 +126,10 @@ $$(X-s_1)\cdots(X-s_n)=f=(X-s_1')\cdots(X-s_n') .$$
 :::pause
 What follows for the two lists? And for the two fields?
 +++
-Over a field a polynomial has only one factorisation into factors $X-s$, up to the order. So the second list is the first one [in another order][^eight]. The subfield of $E$ that is generated by $K$ and the $s_i$ is a copy of $A/M$, and the one that is generated by the $s_i'$ is a copy of $A/M'$. As both lists contain the same elements, it is one and the same subfield. So $A/M\cong A/M'$ over $K$.
+Over a field a polynomial has only one factorisation into factors $X-s$, up to the order. So the second list is the first one [in another order][^eight]. The subfield of $E$ that is generated by $K$ and the $s_i$ is a copy of $A/M$, and the one that is generated by $K$ and the $s_i'$ is a copy of $A/M'$. As both lists contain the same elements, it is one and the same subfield. So $A/M\cong A/M'$ over $K$.
 :::
 
-[^eight]: *This is where a field is needed.* Among the remainders modulo $8$ we have $X^2-1=(X-1)(X+1)=(X-3)(X+3)$. So $1,-1$ and $3,-3$ are two quite different lists of roots of the same polynomial.
+[^eight]: *Here we use that a product in $E$ is $0$ only if a factor is.* Over an arbitrary ring the two lists can differ. Among the remainders modulo $8$ we have $X^2-1=(X-1)(X+1)=(X-3)(X+3)$. So $1,-1$ and $3,-3$ are two quite different lists of roots of the same polynomial.
 
 No map was extended, and no root was placed. The two fields differ only in the numbering of the roots. A renumbering acts on the ring $A$ itself, since the product $(X-x_1)\cdots(X-x_n)$ does not care about the order. If $\pi$ is a permutation of $1,\dots,n$, then $x_i\mapsto x_{\pi(i)}$ is an automorphism of $A$.
 
@@ -150,9 +154,11 @@ Now the discount. Let $L$ be a splitting field, and let the $n$ roots of $f$ in 
 [^all-at-once]: [Is there a field where nothing is missing?](/read/dev.fld.adjoin.one-root-each.one-round)
 
 [^islands]: ![islands]
-  The six numberings of three roots. For $X^3-2$ all belong together. For $X^3-3X+1$ there are two islands: on one of them $x_2=x_1^2-2$ is true, on the other $x_3=x_1^2-2$.
+  The six numberings of three roots, compared by equations with rational coefficients. For $X^3-2$ all belong together. For $X^3-3X+1$ there are two islands: on one of them $x_2=x_1^2-2$ is true, on the other $x_3=x_1^2-2$.
 
-Take $f=X^3-3X+1$ over $\mathbb{Q}$. With a root $x$ also $x^2-2$ is a root, and three steps of this kind lead back to $x$. So after $x_1$ has been named, there are two cases: $x_2=x_1^2-2$, or $x_3=x_1^2-2$. No numbering satisfies both, since the roots are different. So the six numberings fall into two islands of three.
+Take $f=X^3-3X+1$ over $\mathbb{Q}$. With a root $x$ also $x^2-2$ is a root, and three steps of this kind lead back to $x$. So after $x_1$ has been named, there are two cases: $x_2=x_1^2-2$, or $x_3=x_1^2-2$. No numbering satisfies both, since the roots are different. So there are at least two islands, and three numberings obey each rule. And [no other equation separates these three][^three]. So the six numberings fall into two islands of three.
+
+[^three]: *The step.* Put $T(X)=X^2-2$. Then $f(T(X))=f(X)\,(X^3-3X-1)$, so $T$ sends roots to roots. Two different roots $x$ and $-x$ would have the same image, but then the third root would be $0$, because the sum is $0$. So $T$ permutes the three roots. It fixes only $2$ and $-1$, which are not roots, so it is a cycle. *The numberings.* $f$ has no rational root, so it is irreducible. For any two roots $x,y$ there is an isomorphism $\mathbb{Q}(x)\to\mathbb{Q}(y)$ over $\mathbb{Q}$ with $x\mapsto y$. Both fields contain all three roots, so both are $L$, and this is an automorphism of $L$. It carries the numbering $x,T(x),T(T(x))$ to $y,T(y),T(T(y))$. So these obey the same equations. The other rule goes in the same way.
 
 For $X^3-2$ there is only one island. All six numberings obey the same rational equations, and these are only the ones that follow from being the roots. Here the ring $A$ is already a field. Nothing had to be added.
 
@@ -178,13 +184,13 @@ $$r\cdot[L:K]\le n!=r\cdot|\operatorname{Aut}(L/K)| .$$
 
 So $L$ has at least as many automorphisms as its degree. But [it cannot have more][^most]. So the two numbers are equal, and everything fits without a gap.
 
-[^most]: An extension of $K$ of degree $d$ has at most $d$ embeddings over $K$ into any field that contains $K$, and so at most $d$ automorphisms over $K$. [In how many ways does a field embed?](/read/dev.fld.embeddings.count.consistent-choices)
+[^most]: A finite extension of $K$ of degree $d$ has at most $d$ embeddings over $K$ into any field that contains $K$, and so at most $d$ automorphisms over $K$. [In how many ways does a field embed?](/read/dev.fld.embeddings.count.consistent-choices)
 
 :::atom fld.adjoin.all-roots-field | The price is the size of an island
 Let $L$ be a splitting field of $f$ over $K$, and let $f$ have $n$ different roots in $L$. Then $L$ has exactly $[L:K]$ automorphisms over $K$. The ring $A$ has exactly $\frac{n!}{[L:K]}$ maximal ideals, and it is isomorphic to a product of so many copies of $L$.
 :::
 
-So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Begin with all $n!$ numberings, and take the equations of the given one, one after the other. An equation that some of the remaining numberings do not satisfy leaves fewer of them. An equation that follows from the earlier ones changes nothing. What is left at the end is the island, and the smaller it is, the cheaper is the field.
+So this decides about the discount: *the price of all roots is the number of numberings that satisfy the same equations as a given one.* Begin with all $n!$ numberings. As long as one is left that does not lie on the island of the given one, choose an equation that the given one satisfies and this one does not. It leaves fewer numberings, so this ends after finitely many steps. An equation that all numberings satisfy, such as the one for the sum of the roots, changes nothing. What is left at the end is the island, and the smaller it is, the cheaper is the field.
 
 ::live fld-adjoin/islands
 
@@ -197,7 +203,7 @@ $$x_1x_3=x_2^2,\qquad x_2x_4=x_3^2,\qquad x_3x_5=x_4^2 .$$
 [^pentagon]: ![pentagon]
   Two roots of $X^5-2$ fix the three others. Every numbering that obeys the three equations goes around the pentagon in steps of equal length. A step may lead one, two, three or four corners further.
 
-In every numbering that obeys these equations the first two roots fix the third, then the fourth, then the fifth. For $x_1$ there are $5$ choices, and then $4$ for $x_2$. So the island has at most $20$ members. And it has at least $20$, because [$5$ and $4$ both divide the degree][^twenty]. This is what the price list said at the beginning: $5$, then $4$, then nothing.
+Here too we compare by equations with rational coefficients. In every numbering that obeys these three the first two roots fix the third, then the fourth, then the fifth. For $x_1$ there are $5$ choices, and then $4$ for $x_2$. So the island has at most $20$ members. And it has at least $20$, because [$5$ and $4$ both divide the degree][^twenty]. This is what the price list said at the beginning: $5$, then $4$, then nothing.
 
 [^twenty]: One root of $X^5-2$ has degree $5$. The quotient $\zeta$ of two neighbours is a root of $X^4+X^3+X^2+X+1$, which is irreducible over $\mathbb{Q}$, so $\zeta$ has degree $4$.
 
@@ -228,7 +234,7 @@ Over the field $E$ a factorisation into monic irreducible polynomials is unique 
 
 $L$ is generated over $K$ by the $a_i$, so $\iota(L)$ is the subfield of $E$ that is generated by $K$ and the $\iota(a_i)$. In the same way $\iota'(L')$ is generated by $K$ and the $\iota'(b_i)$. These are the same elements, so $\iota(L)=\iota'(L')$. As $\iota'$ is injective, it has an inverse on its image, and $\iota'^{-1}\circ\iota:L\to L'$ is an isomorphism over $K$.
 
-The field $E$ is the quotient of the ring $L\otimes_KL'$, which is not $0$, by a maximal ideal.
+For $E$ one can take the quotient of the ring $L\otimes_KL'$, which is not $0$, by a maximal ideal.
 :::
 
 ## What to take with you
@@ -238,9 +244,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If a simple calculation gives the wrong answer, ask what it would be the right answer to.
 - First collect everything that is demanded, in a ring, and ask about dimensions there. Insist on a field afterwards.
-- To make a field out of a ring is to accept a largest possible list of further equations.
+- To make a field out of the ring of all roots is to accept further equations, until none can be added without $1=0$.
 - To compare two things, bring both into one place. There it may be plain that they are equal.
-- Every equation between the roots that nobody asked for is a discount.
+- Let the roots be different. An equation over the small field that is true in one numbering and false in another is a discount.
 :::
 
 ## Problems
@@ -264,7 +270,7 @@ where each $u_i$ is a polynomial in $s_1,s_2,s_3$ over $F$.
 +++ hint
 In $A$ the imposed equations say what $c_1,c_2,c_3$ are. Are these letters still needed?
 +++ hint
-For (c), first find $x_2^2$. Which equation does $x_2$ satisfy over the ring generated by $x_1$?
+For (c), first find $x_2^2$. Divide $f$ by $X-x_1$, with $s_i$ for $c_i$. Which quadratic equation does $x_2$ satisfy, if its coefficients may contain $s_1,s_2,s_3$ and $x_1$?
 +++
 (a) The ring $A$ is generated over $F$ by the letters $c_1,c_2,c_3,x_1,x_2,x_3$, with the equations that come from $f=(X-x_1)(X-x_2)(X-x_3)$. These are $c_1=x_1+x_2+x_3$, $c_2=x_1x_2+x_1x_3+x_2x_3$ and $c_3=x_1x_2x_3$. Each says that one of the letters $c_i$ is a certain polynomial in the $x_j$. So one can leave the $c_i$ out. In detail: the map $K[x_1,x_2,x_3]\to P$ over $F$ with $x_j\mapsto x_j$ and $c_i\mapsto s_i$ sends the imposed equations to true ones, so it gives a map $A\to P$. The map $P\to A$ with $x_j\mapsto x_j$ is its inverse, because in $A$ the class of $c_i$ is the class of $s_i$.
 
@@ -294,5 +300,9 @@ What happens to $\delta$ if two roots are renumbered? Do the two numberings lie 
 
 (b) The degree $[L:\mathbb{Q}]$ is the size of an island, a divisor of $3!=6$. It is a multiple of $3$, because $L$ contains a root of $f$, which has degree $3$. So it is $3$ or $6$. If $\delta$ is rational, it is at most $3$ by (a). If $\delta$ is not rational, there is an automorphism of $L$ that moves $\delta$: the island of a numbering has $|\operatorname{Aut}(L/\mathbb{Q})|=[L:\mathbb{Q}]$ members, so $L$ is Galois, and [only rational numbers are fixed by all automorphisms](/read/dev.fld.symmetry.torsor.as-many-as-the-degree). An automorphism permutes the roots, so it sends $\delta$ to $\delta$ or to $-\delta$. So one of them, $\sigma$, sends $\delta$ to $-\delta$. If there were only three automorphisms, then $\sigma^3$ would be the identity. But $\sigma^3$ sends $\delta$ to $-\delta\ne\delta$. So there are six.
 
-(c) For $X^3-3X+1$ we get $\delta^2=108-27=81$, so $\delta=\pm9$ is rational. The polynomial is irreducible, as neither $1$ nor $-1$ is a root. So all roots cost $3$. For $X^3-2$ we get $\delta^2=-108$, so $\delta$ is not even real. All roots cost $6$.
+(c) First the formula. We have $f'(x_i)=\prod_{j\ne i}(x_i-x_j)$. In the product of these three numbers each difference occurs twice, with opposite signs, so $-\delta^2=\prod_i(3x_i^2+p)$. From $x_1+x_2+x_3=0$, $x_1x_2+x_1x_3+x_2x_3=p$ and $x_1x_2x_3=-q$ one gets $\sum_ix_i^2=-2p$, $\sum_{i<j}x_i^2x_j^2=p^2$ and $\prod_ix_i^2=q^2$. So
+
+$$-\delta^2=27q^2+9p\cdot p^2+3p^2\cdot(-2p)+p^3=27q^2+4p^3 .$$
+
+For $X^3-3X+1$ we get $\delta^2=108-27=81$, so $\delta=\pm9$ is rational. The polynomial is irreducible, as neither $1$ nor $-1$ is a root. So all roots cost $3$. For $X^3-2$ we get $\delta^2=-108$, so $\delta$ is not even real. All roots cost $6$.
 :::

@@ -4,7 +4,7 @@ piles:
   title: Turn the peg
   show: 2
   place: after the theorem
-  note: '*Energy over frequency stays.* The width goes like $q^{-1/4}$.'
+  note: '*For a slow and smooth hand the energy is multiplied by nearly the same factor as the frequency.* The width goes like $q^{-1/4}$.'
   items:
   - id: dev.ana.asymptotics.liouville-green.turning-the-peg/fifth
     marks:
@@ -17,15 +17,14 @@ piles:
       load: 1
       belief: The energy goes with the square of the frequency.
     form: numbers
-    question: 'The tone is raised slowly by a fifth: the frequency is multiplied by $\frac32$. By which factor is the energy multiplied, and by which factor
-      the *square* of the width?'
+    question: 'The tone is raised smoothly by a fifth, so the frequency is multiplied by $\frac32$. To which number does the factor of the energy tend if this is done more and more slowly, and to which one the factor of the *square* of the width?'
     rows:
     - energy
     - square of the width
     answer:
     - 3/2
     - 2/3
-    explanation: $\frac E{\text{frequency}}$ stays the same. The width goes like $q^{-1/4}$, one over the root of the frequency, so its square is divided
+    explanation: In the limit the energy is multiplied by the same factor as the frequency. The width goes like $q^{-1/4}$, one over the root of the frequency, so its square is divided
       by $\frac32$.
     lean:
       status: open
@@ -51,7 +50,7 @@ piles:
     - ''
     - Which frequency has the string at the end?
     answer: 1
-    explanation: Only the frequencies at the beginning and at the end count, and these agree. On the way back the hand gets its work back.
+    explanation: For a slow and smooth hand the energy is multiplied by nearly the same factor as the frequency, and here this factor is $1$. On the way back the hand gets nearly all its work back.
     lean:
       status: open
       scope: To be written.
@@ -66,7 +65,7 @@ piles:
       load: 1
       belief: The width goes like one over the frequency.
     form: choice
-    question: The *stiffness* $q$ is slowly made $16$ times as large. By which number is the width divided?
+    question: The *stiffness* $q$ is made $16$ times as large, smoothly and more and more slowly. By which number is the width divided in the limit?
     options:
     - $2$
     - $4$
@@ -115,19 +114,17 @@ piles:
       load: 3
       belief: A bounded error in the equation gives just a bounded error in the solution.
     form: choice
-    question: '"$a\cos(\lambda S)$ satisfies the equation up to $a''''\cos(\lambda S)$, which is bounded. So it differs from a solution at most by a constant
-      times $1$, and nothing better can be said." What does the clock show?'
+    question: '"Let $a = q^{-1/4}$. Then $a\cos(\lambda S)$ satisfies the equation up to $a''''\cos(\lambda S)$, which is bounded. So all we can say is that it differs from a solution by a bounded amount." Which bound does the clock give for *every* fixed smooth $q > 0$ on $[0, 1]$, if the solution is chosen to fit at the beginning?'
     options:
-    - The error in the equation is $0$.
-    - The error grows with $\lambda$.
-    - The error of the solution is even at most a constant times $\frac1\lambda$.
+    - The two functions are equal.
+    - The difference is at most a constant times $\lambda$, and no better bound holds.
+    - The difference is at most a constant times $\frac1\lambda$.
     notes:
-    - Only if $a'' = 0$.
+    - For some $q$ they are, if $a'' = 0$. But for every $q$?
     - Look at the theorem.
     - ''
     answer: 2
-    explanation: In the time of the clock the error is $\frac1\lambda\int\sin(\lambda(s - \sigma))\,r\,v\,d\sigma$. A stiff string answers a bounded force
-      with a deflection of the size $\frac1\lambda$ only.
+    explanation: In the time of the clock let $c(s) = B\cos(\lambda s + \theta)$ have the value and the slope of $v$ at $0$. Then $c(s) - v(s) = \frac1\lambda\int_0^s\sin(\lambda(s - \sigma))\,r(\sigma)\,v(\sigma)\,d\sigma$. This has at most the size $\frac K\lambda m$ with $K = \int|r|\,ds$ and $m = \max|v|$. So $m \le B + \frac K\lambda m$, and for $\lambda \ge 2K$ we get $m \le 2B$. Multiply back by $q^{-1/4}$. The difference is at most $\frac{2KB}\lambda\max q^{-1/4}$, and here $B = 1$ and $\theta = 0$. On an endless time $K$ could be infinite, and then the bound says nothing.
     lean:
       status: open
       scope: To be written.

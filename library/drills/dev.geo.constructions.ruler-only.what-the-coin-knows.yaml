@@ -46,7 +46,8 @@ piles:
       belief: In the distorted set no point of AB except A and B is found.
     form: choice
     many: true
-    question: $M$ is the set of the points $\frac{xA+\sqrt2\,yB+zC}{x+\sqrt2\,y+z}$ with rational $x,y,z$. Which of these points lie in $M$?
+    question: Let $A,B,C$ be three points that do not lie on one line. $M$ is the set of the points $\frac{xA+\sqrt2\,yB+zC}{x+\sqrt2\,y+z}$ with rational $x,y,z$
+      and $x+\sqrt2\,y+z\ne0$. Which of these points lie in $M$?
     options:
     - $C$
     - $\frac{A+\sqrt2B}{1+\sqrt2}$
@@ -76,7 +77,7 @@ piles:
       load: 1
       belief: A construction may use a point that happens to be the right one.
     form: choice
-    question: 'A recipe says: "Choose a point $M$ of the line $AB$. If it is the midpoint, you are done." Is this a construction with the ruler?'
+    question: 'A recipe says: "Choose any point $M$ of the plane. If it is the midpoint of $AB$, you are done." Is this a construction with the ruler?'
     options:
     - Yes, since one can choose the midpoint.
     - No, since it must succeed for every choice that is allowed.
@@ -86,7 +87,7 @@ piles:
     - ''
     - How would one notice that one has succeeded?
     answer: 1
-    explanation: The opponent chooses. They will not choose the midpoint.
+    explanation: The opponent chooses, and they may take any other point of the plane, each time that one asks.
     lean:
       status: open
 - name: coin
@@ -107,8 +108,8 @@ piles:
       load: 2
       belief: To find the root of t one needs a circle of radius t.
     form: numbers
-    question: To find $\sqrt9$ with the unit circle one draws the horizontal line at the height $\frac{1-9}{1+9}=-\frac45$. It meets the circle at $x=\frac
-      pq$ in lowest terms, $x>0$. Find $p$ and $q$.
+    question: To find $\sqrt9$ with the unit circle one draws the horizontal line at the height $\frac{1-9}{1+9}=-\frac45$. It meets the circle at a point with $x>0$. Write
+      this $x$ as $\frac pq$ with positive integers $p,q$ that are coprime. Find $p$ and $q$.
     rows:
     - $p$
     - $q$
@@ -130,9 +131,10 @@ piles:
       belief: Any additional marks give the midpoint.
     form: choice
     many: true
-    question: Besides $A$ and $B$ one more thing is given. With which of these gifts can a ruler find the midpoint of $AB$?
+    question: Besides $A$ and $B$ one more thing is given, and the opponent chooses its place. Which of these gifts guarantee that a ruler can find the midpoint
+      of $AB$, wherever they are placed?
     options:
-    - A line that is parallel to $AB$.
+    - A drawn line that is parallel to $AB$ and different from $AB$.
     - A third point $C$ outside the line $AB$.
     - A circle with its centre.
     - Two points $C,D$ such that $ABCD$ is a parallelogram.
@@ -147,8 +149,8 @@ piles:
     - 0
     - 2
     - 3
-    explanation: A parallel is enough, a parallelogram contains one, and the circle with its centre gives everything. A single further point carries no
-      information about parallels.
+    explanation: A parallel is enough, a parallelogram contains one, and the circle with its centre gives every point that ruler and compass find. A single further point is no guarantee. The opponent
+      can take it from the set $M$ of the text, for example $\frac{A+\sqrt2B}{1+\sqrt2}$ on the line $AB$.
     lean:
       status: open
   - id: dev.geo.constructions.ruler-only.what-the-coin-knows/throw-away

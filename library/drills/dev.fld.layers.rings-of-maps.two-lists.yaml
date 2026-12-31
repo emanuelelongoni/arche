@@ -60,7 +60,7 @@ piles:
     - ''
     - $D(x^2y+xy^2)=x^4+y^4$.
     answer: 2
-    explanation: $D(x^3)=3x^2y^2=x^2y^2$ and $D(y^3)=y^2x^2$. The sum is $0$ modulo $2$. In fact $D^2=0$, so there must be a field in between.
+    explanation: $D(x^3)=3x^2y^2=x^2y^2$ and $D(y^3)=y^2x^2$. The sum is $0$ modulo $2$. And $x^3+y^3$ does not lie in $K$, since $\partial_x(x^3+y^3)=x^2\neq0$ and $\partial_x$ sends all of $K$ to $0$. In fact $D^2=0$, so there must be a field in between.
     lean:
       status: open
   - id: dev.fld.layers.rings-of-maps.two-lists/commutator
@@ -99,7 +99,7 @@ piles:
   title: Rings and degrees
   show: 2
   place: after the proof
-  note: '*The dimension of the ring over the large field is the degree over the small one.* So count independent maps.'
+  note: '*If the ring contains all multiplications and its dimension over the large field is finite, this dimension is the degree over the small one.* So count independent maps.'
   items:
   - id: dev.fld.layers.rings-of-maps.two-lists/dimension-of-ring
     marks:

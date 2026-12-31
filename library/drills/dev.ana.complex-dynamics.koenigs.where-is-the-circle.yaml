@@ -4,7 +4,7 @@ piles:
   title: Multiply and wait
   show: 2
   place: after Koenigs' coordinate
-  note: '*$\lambda^{-n}f^n(z)$ for large $n$.* If you suspect a formula, test $\varphi(f(z)) = \lambda\varphi(z)$ and the slope $1$ at $0$.'
+  note: '*For $0 < |\lambda| < 1$: $\lambda^{-n}f^n(z)$ for large $n$.* For $|\lambda| > 1$ take the inverse step. If you suspect a formula, test $\varphi(f(z)) = \lambda\varphi(z)$ and the slope $1$ at $0$.'
   items:
   - id: dev.ana.complex-dynamics.koenigs.where-is-the-circle/test-formula
     marks:
@@ -65,7 +65,7 @@ piles:
       load: 2
       belief: Every $s < 1$ will do.
     form: choice
-    question: The slope is $\lambda = \frac12$. Which bounds for the points and for the error make the proof work?
+    question: The slope is $\lambda = \frac12$. Put each pair of bounds, just as it stands, into the estimate of $|\varphi_{n+1}(z) - \varphi_n(z)|$. Which pair gives bounds with a finite sum?
     options:
     - $|f(w)| \le 0.8|w|$ and an error of at most $|w|^2$
     - $|f(w)| \le 0.6|w|$ and an error of at most $\frac1{10}|w|$
@@ -75,8 +75,7 @@ piles:
     - Is $\frac{0.6}{0.5}$ less than $1$?
     - ''
     answer: 2
-    explanation: With $|f^n(z)| \le 0.6^nr$ the squares are $0.36^nr^2$, and $\frac{0.36}{0.5} < 1$. With $0.8$ one gets $\frac{0.64}{0.5} > 1$. With an
-      error that is only of the size $\frac{|w|}{10}$ nothing gets smaller.
+    explanation: With $|f^n(z)| \le 0.6^nr$ the squares are $0.36^nr^2$, and $\frac{0.36}{0.5} < 1$. With $0.8$ one gets $\frac{0.64}{0.5} > 1$. With the error $\frac{|w|}{10}$ one gets $\frac{0.6}{0.5} > 1$. (With the first pair one can still save the proof. In a smaller disc it gives a better factor than $0.8$.)
     lean:
       status: open
       scope: To be written.
@@ -91,15 +90,15 @@ piles:
       load: 1
       belief: For a repelling point there is no coordinate.
     form: choice
-    question: The slope is $\lambda = 5$. How does one get the coordinate?
+    question: A holomorphic $f$ keeps $0$ and has there the slope $\lambda = 5$. Which way leads to the coordinate for every such $f$?
     options:
     - as the limit of $5^{-n}f^n(z)$
     - as the limit of $5^ng^n(z)$, where $g$ is the inverse near $0$
     - There is none.
     notes:
-    - $f^n(z)$ soon leaves the disc in which one knows $f$.
+    - For $z \ne 0$ near $0$ the points $f^n(z)$ leave each small disc in which one knows $f$.
     - ''
-    - The theorem asks only for $|\lambda| \ne 1$.
+    - The theorem asks only for $\lambda \ne 0$ and $|\lambda| \ne 1$.
     answer: 1
     explanation: The inverse $g$ has the slope $\frac15$. Its coordinate satisfies $\varphi(g(w)) = \frac15\varphi(w)$, and with $w = f(z)$ this says $\varphi(f(z))
       = 5\varphi(z)$. It is the limit of $5^ng^n(z)$.
@@ -140,15 +139,15 @@ piles:
       load: 2
       belief: Then there are as many as for continuous names.
     form: choice
-    question: What becomes of the uniqueness if one asks only for $\varphi(0) = 0$ and $\varphi(f(z)) = \lambda\varphi(z)$, without the slope $1$?
+    question: Let $f$ be as in the theorem of Koenigs. Which holomorphic $\varphi$ near $0$ satisfy $\varphi(0) = 0$ and $\varphi(f(z)) = \lambda\varphi(z)$, if one does not ask for the slope $1$?
     options:
-    - It still holds.
-    - One gets exactly the multiples of one coordinate.
-    - Every function is allowed.
+    - only the coordinate of Koenigs
+    - exactly the multiples of the coordinate of Koenigs
+    - every holomorphic function with $\varphi(0) = 0$
     notes:
     - Multiply $\varphi$ by $2$.
     - ''
-    - ''
+    - Test $z^2$ for $f(z) = \frac z2$.
     answer: 1
     explanation: With $\varphi$ each multiple $c\,\varphi$ satisfies the equation, also $c = 0$. If $\varphi'(0) = c$, comparing coefficients shows that
       $\varphi$ is $c$ times the coordinate of Koenigs.

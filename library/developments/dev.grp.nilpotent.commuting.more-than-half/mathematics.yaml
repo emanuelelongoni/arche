@@ -1,7 +1,7 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: e-two
   place: Opening
-  claim: In the group of $32$ triples $(a, b, c)$ with $a, b \in \mathbb{F}_2^2$, $c \in \mathbb{F}_2$ and the product $(a+a\', b+b\', c+c\'+a \cdot b\')$
+  claim: In the group of $32$ triples $(a, b, c)$ with $a, b \in \mathbb{F}_2^2$, $c \in \mathbb{F}_2$ and the product $(a, b, c)(a', b', c') = (a+a', b+b', c+c'+a \cdot b')$
     the share of commuting pairs is $\frac{17}{32}$.
   lean:
     status: open
@@ -14,7 +14,16 @@
     scope: To be written.
 - id: product-share
   place: What one finds, and problem "Two groups side by side"
-  claim: $d(G \times H) = d(G)d(H)$. For the dihedral group with $2n$ elements $d$ tends to $\frac14$.
+  claim: $d(G \times H) = d(G)d(H)$. The dihedral group with $2n$ elements has $\frac{n+3}2$ conjugacy classes for odd
+    $n \ge 3$ and $\frac{n+6}2$ for even $n \ge 4$, so $d$ tends to $\frac14$.
+  lean:
+    status: open
+    scope: To be written.
+- id: one-commutator-rows
+  place: Which numbers occur?
+  claim: Let the commutators of a finite group $G$ generate a subgroup $\{e, t\}$ with two elements. Then $G$ has class $2$, every noncentral element has
+    exactly two conjugates, and $d(G) = \frac12(1 + \frac1n)$ for the index $n$ of the centre. The triples of bits with the product $(a+a', b+b',
+    c+c'+ab')$ form a group isomorphic to the dihedral group with $8$ elements.
   lean:
     status: open
     scope: To be written.

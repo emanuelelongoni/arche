@@ -42,6 +42,12 @@ requires:
 - atom: grp.products.direct-sum
   capability: read
   reason: The group is a copy of the direct sum of the family, by the map in part (c).
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (c) says that the map from the direct sum to the group is an isomorphism.
+- atom: grp.products.support
+  capability: read
+  reason: That map multiplies the entries of an element over its support.
 relations:
 - relation: generalises
   target: grp.products.internal-product-of-many

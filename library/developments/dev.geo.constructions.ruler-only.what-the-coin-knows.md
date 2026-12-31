@@ -30,7 +30,7 @@ How can one show that something *cannot* be done, if there are so many ways to t
 
 In the picture each line is a line again. Where two lines met, their pictures meet. So the photograph looks like a drawing with the ruler for the points $A'$ and $B'$, with the same steps. If only the steps counted, the result would have to be the midpoint of $A'B'$. But the photograph shows the picture of the midpoint of $AB$, and in general [this is another point][^crossratio].
 
-[^crossratio]: What is far away looks smaller. So the half that is further away has a shorter picture. [What does a photograph of a plane keep?](/read/dev.geo.infinity.cross-ratio.the-car)
+[^crossratio]: What counts is the depth, measured in the direction in which the camera looks. If the depth grows from $A$ to $B$, the half at $B$ has a shorter picture than the half at $A$. If the depth is the same everywhere on the segment, the halves stay equal. [What does a photograph of a plane keep?](/read/dev.geo.infinity.cross-ratio.the-car)
 
 This is the idea. A ruler cannot know whether it is drawing on the table or in a picture of the table. It is not yet a proof. A recipe may ask for a free point in a certain region, and in the photograph the region may look different. The proof below takes care of the free choices.
 
@@ -74,7 +74,7 @@ This set $M$ is a photograph of the rational points, and of the points at infini
 - *Points everywhere.* Rational numbers come arbitrarily close to every real number, so also to $\xi$, $\frac\eta{\sqrt2}$, $\zeta$.
 - *The ruler does not leave $M$.* A line through two points of $M$ is given by an equation $ux+vy+wz=0$ with rational $u,v,w$. Two different ones have [a common rational solution][^solution]. It belongs to the point where the lines meet, if they meet.
 
-[^solution]: Two linear equations with three unknowns and rational coefficients have a rational solution other than $0$. If the two lines are different, all solutions are multiples of this one. If its denominator is $0$, the lines are parallel.
+[^solution]: Two linear equations with three unknowns, with rational coefficients and with $0$ on the right side, have a rational solution other than $(0,0,0)$. If the two lines are different, all solutions are multiples of this one. If its denominator is $0$, the lines are parallel.
 
 So the midpoint is out of reach. And nobody had to look at a single drawing.
 
@@ -86,7 +86,7 @@ So the midpoint is out of reach. And nobody had to look at a single drawing.
 
 Part (b) was found by Hilbert. The proof has the same plan, with a camera that shows [the circle as a circle again][^hilbert], but its centre at another place.
 
-[^hilbert]: The map $(X,Y)\mapsto\left(\frac{X+c}{1+cX},\frac{\sqrt{1-c^2}\,Y}{1+cX}\right)$ with $0<c<1$ sends the unit circle to itself and the centre to $(c,0)$. One chooses for $c$ a transcendental number, that is, one that satisfies no equation with rational coefficients except $0=0$. Then $M$ consists of the points $\left(\frac{x+cz}{z+cx},\frac{\sqrt{1-c^2}\,y}{z+cx}\right)$ with real algebraic numbers $x,y,z$ and $z+cx\ne0$. For $z\ne0$ these are pictures of points with algebraic coordinates, and for $z=0$ pictures of points at infinity. For the centre $(0,0)$ one would need $x=-cz$ with $z\ne0$, and then $c$ would be algebraic. So the centre falls into a gap. [The proof in full](/atom/geo.constructions.ruler-only.proof)
+[^hilbert]: The map $(X,Y)\mapsto\left(\frac{X+c}{1+cX},\frac{\sqrt{1-c^2}\,Y}{1+cX}\right)$ with $0<c<1$ sends the unit circle to itself and the centre to $(c,0)$. One chooses for $c$ a transcendental number, that is, one that is a root of no polynomial with rational coefficients other than the polynomial $0$. Then $M$ consists of the points $\left(\frac{x+cz}{z+cx},\frac{\sqrt{1-c^2}\,y}{z+cx}\right)$ with real algebraic numbers $x,y,z$ and $z+cx\ne0$. For $z\ne0$ these are pictures of points with algebraic coordinates, and for $z=0$ pictures of points at infinity. For the centre $(0,0)$ one would need $x=-cz$ with $z\ne0$, and then $c$ would be algebraic. So the centre falls into a gap. [The proof in full](/atom/geo.constructions.ruler-only.proof)
 
 ::drills opponent
 
@@ -108,7 +108,7 @@ One can also read the same figure backwards. If $A$, $B$ *and the midpoint* $M$ 
 Let $A$, $B$, the midpoint $M$ of $AB$ and a point $P$ outside the line $AB$ be marked. Then the parallel to $AB$ through $P$ can be constructed with a ruler.
 :::
 
-A midpoint and a parallel are worth the same. In the photograph both are lost: parallels run together, and midpoints move. What the ruler lacks is the knowledge [where infinity is][^infinity].
+So a midpoint gives the direction of $AB$, and a parallel gives the midpoint. (A parallel that is drawn already may tell more than its direction, for it has a place of its own.) In the photograph both are lost: parallels run together, and midpoints move. What the ruler lacks is the knowledge [where infinity is][^infinity].
 
 [^infinity]: For the ruler, the line at infinity is a line like all others, and it is not marked. Each midpoint gives one of its points.
 
@@ -162,7 +162,7 @@ This was your guess about the coin. Compare it with the word "midpoint".
 :::
 
 :::write whole-proof proof | No midpoint, with nothing in front of you
-Let $A\ne B$. Prove that the midpoint of $AB$ cannot be constructed with a ruler. You may use: if a set $M$ contains $A$ and $B$, has points in every non-empty open region and contains the common point of any two different lines that each pass through two of its points, then every point that can be constructed from $A$ and $B$ lies in $M$.
+Let $A\ne B$. Prove that the midpoint of $AB$ cannot be constructed with a ruler. You may use: if a set $M$ contains $A$ and $B$, has points in every non-empty open region and contains the common point of any two different lines that meet and that each pass through two of its points, then every point that can be constructed from $A$ and $B$ lies in $M$.
 +++ hint
 Distort the rational points, with the weights $1,\sqrt2,1$ at $A$, $B$ and a third point $C$.
 +++
@@ -194,7 +194,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.geo.constructions.halve
 
 :::write thirds proof | Divide a segment with ruler and parallel
-Let $A\ne B$ be marked, and let a parallel $p$ to $AB$ be drawn, different from $AB$. No points of $p$ are given. As in the text, one may mark its common points with lines through two marks and ask for a point on an open piece of $p$.
+Let two points $A\ne B$ be marked and no others, and let a parallel $p$ to $AB$ be drawn, different from $AB$, and nothing else. No points of $p$ are given. As in the text, one may mark its common points with lines through two marks and ask for a point on an open piece of $p$.
 
 (a) Choose a point $G$ outside both lines such that $GA$ and $GB$ meet $p$, in $E$ and $F$. Let $BE$ meet the parallel to $AB$ through $G$ in $K$. Show that the line $KF$ meets $AB$ in the point $B_2$ with $B_2-A=2(B-A)$.
 

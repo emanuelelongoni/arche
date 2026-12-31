@@ -841,11 +841,14 @@ export function mountWay(root) {
         "<section><h1>The library could not be fetched</h1><p>Load the page again or <a href='/find'>search the library</a>.</p></section>";
     }
   })();
+  // The store also calls after what was just said here has been kept. That changes nothing, and drawing the page again
+  // would take away what the pointer or the keyboard is on.
   const off = onDone(() => {
-    if (R) {
-      restore();
-      again();
-    }
+    if (!R) return;
+    const known = () => JSON.stringify([S, R.length]);
+    const old = known();
+    restore();
+    if (known() !== old) again();
   });
   return () => {
     off();

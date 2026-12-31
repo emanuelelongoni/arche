@@ -54,14 +54,16 @@ piles:
       that does not follow?
     lines:
     - Put the tents $f_n$ over $\sqrt2$. They are a film with $f_\infty = 0$.
-    - Suppose that the evaluation is continuous. Then there are a neighbourhood $U$ of the place $0$ and a neighbourhood $\mathcal
-      W$ of the function $0$ with $|f(x)| < 1$ for $x \in U$ and $f \in \mathcal W$.
+    - Suppose that the topology lets every film pass and makes the evaluation continuous. Then there are a neighbourhood $U$
+      of the place $0$ and a neighbourhood $\mathcal W$ of the function $0$ with $|f(x)| < 1$ for $x \in U$ and $f \in \mathcal
+      W$.
     - For some $n$ the tent $f_n$ lies in $\mathcal W$.
     - Since $f_n$ has values greater than $1$, there is $x \in U$ with $f_n(x) > 1$.
     answer: 3
     explanation: The values greater than $1$ are taken near $\sqrt2$, and $U$ may be small and far away from $\sqrt2$. The
-      tents were fixed before $U$ was known. One has to wait for $U$ and then choose a missing number in it. The conclusion
-      is true, and the proof is not one.
+      tents were fixed before $U$ was known. One has to wait for $U$, take an $r > 0$ such that $U$ contains all fractions
+      between $-r$ and $r$, and then choose a missing number of this real interval. The conclusion is true, and the proof
+      is not one.
     lean:
       status: open
       scope: To be written.
@@ -105,8 +107,9 @@ piles:
     - '10'
     - '3'
     explanation: The tent is $0$ at $x$ if $|x - a| \ge \frac2n$. For $|x| \le 0.1$ the distance from $a$ is more than $0.2$,
-      and it can be as near to $0.2$ as one likes. So $\frac2n \le 0.2$ is needed, $n \ge 10$. The value at $0$ is $2 - na$,
-      and it is greater than $1$ for $n < \frac1a$. This is less than $\frac1{0.3}$, so at most $n = 1, 2, 3$ are possible.
+      and it can be as near to $0.2$ as one likes. So $\frac2n \le 0.2$ is needed, $n \ge 10$. The value at $0$ is $\max(0,
+      2 - na)$, and it is greater than $1$ exactly for $n < \frac1a$. As $\frac1a < \frac1{0.3}$, at most $n = 1, 2, 3$ are
+      possible, and for $a < \frac13$ all three occur.
     lean:
       status: open
       scope: To be written.
@@ -146,9 +149,10 @@ piles:
     - 0
     - 2
     - 4
-    explanation: 'Open subsets of the plane, intervals and compact spaces have small compact neighbourhoods everywhere. Between
-      the irrational numbers there are holes everywhere. In the fourth space only $0$ is bad: in each neighbourhood of it
-      there are holes, and all its other points are good. One bad place is enough.'
+    explanation: 'In open subsets of the plane, in intervals of real numbers and in compact spaces with a distance each point
+      has compact neighbourhoods that are as small as one likes. Between the irrational numbers there are holes everywhere.
+      In the fourth space only $0$ is bad: each real interval around $0$ contains a missing number $\frac1k$ to which points
+      of the space tend. All its other points are good. One bad place is enough.'
     lean:
       status: open
       scope: To be written.

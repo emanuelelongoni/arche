@@ -25,7 +25,7 @@ export default function Notes() {
   };
   return (
     <>
-      <p>Change the list by moving its marks. Shaded is everything that a function with this list can reach.</p>
+      <p>Change the list by moving its marks. Shaded is where the graphs of the functions with this list can run, together with the edge of this region. At a noted place the thick mark shows which values are allowed. Its upper end is not allowed, unless the note is 10.</p>
       <Choose names={["nowhere steeper than 1", "any continuous function"]} at={free} on={choose} label="Which functions" />
       <svg ref={svg} viewBox="0 0 640 372" className="art maps" role="group" aria-label="A list of eleven numbers and the functions that belong to it">
         {Array.from({ length: 11 }, (_, i) => (
@@ -47,7 +47,7 @@ export default function Notes() {
         ))}
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.4em" } as React.CSSProperties}>
-        <p className="big">{free ? "Between the noted places the functions can do what they like." : `Two functions with this list never differ by more than ${dec(widest)}.`}</p>
+        <p className="big">{free ? "Between the noted places a function can take every value from 0 to 1." : `Two functions with this list never differ by more than ${dec(widest)}.`}</p>
         <p>{free ? "The list fixes them, up to a tenth, only at eleven places." : "Neighbouring numbers differ by at most 1. If you move one mark too far, it pulls the others along."}</p>
       </div>
     </>

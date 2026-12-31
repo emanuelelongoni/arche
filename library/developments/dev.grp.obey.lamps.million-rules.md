@@ -73,7 +73,11 @@ If $S$ is infinite, $G_S$ is not isomorphic to any group given by finitely many 
 Among the groups $G_S$ there are uncountably many no two of which are isomorphic.
 :::
 
-The first sentence is now proved. It even says more than we wanted. A million rules are not enough, and not even all rules except one are enough. The two other sentences are still to be shown.
+The first sentence is now proved. It even says more than we wanted. A million rules are not enough, and not even all rules except one are enough.
+
+The rule $a^2 = e$ does not follow from the others either. Let $t$ be $e$, and let $a$ generate an infinite cyclic group. Then all $R_k$ hold, but $a^2 \ne e$.
+
+The two other sentences are still to be shown.
 
 :::recall guess
 The next rule does not follow. In the false street with $m = 1\,000\,001$ all rules before it hold, and this one is broken.
@@ -83,7 +87,7 @@ The next rule does not follow. In the false street with $m = 1\,000\,001$ all ru
 
 ## Would other letters do better?
 
-Do the rules $a^2 = e$ and all $R_k$ describe the street completely? Put $a_i = t^iat^{-i}$. By the rules any two $a_i$ commute, and each has the square $e$. As $ta_i = a_{i+1}t$, every word becomes a product of different $a_i$, followed by a power $t^n$. In the street this switches exactly the lamps $i$ and ends at the house $n$. So different forms do different things, and no rule is missing. This group is called the *lamplighter group*.
+Do the rules $a^2 = e$ and all $R_k$ describe the street completely? Put $a_i = t^iat^{-i}$. By the rules any two $a_i$ commute, and each has the square $e$. As $ta_i = a_{i+1}t$, every word can be brought into the form $a_{i_1}a_{i_2} \cdots a_{i_r}t^n$ with $i_1 < i_2 < \dots < i_r$. Here $r = 0$ is allowed. In the street this switches exactly the lamps $i_1, \dots, i_r$ and ends at the house $n$. So different forms do different things, and no rule is missing. This group is called the *lamplighter group*.
 
 Let $G$ be this group, or any $G_S$ with an infinite $S$. With the letters $a$ and $t$, and with these relators, no finite part of the list is enough. *But there are other lists.* Perhaps somebody finds three clever elements that generate the same group, with only five rules among them.
 
@@ -98,7 +102,7 @@ So one does not have to search. If the given list has no finite part that is eno
 - the relators of $S$, with $w_y$ written for each $y$,
 - for each $x$ the relation $x = v_x$, again with $w_y$ written for each $y$.
 
-These are finitely many, and all of them hold in $G$. Each of them follows from $R$. But [a consequence uses only finitely many relators](/read/dev.grp.free.von-dyck.two-short-rules), since it is a product of finitely many conjugates. So there is a finite part $R_0$ of $R$ from which all of them follow.
+These are finitely many, and all of them hold in $G$. Each of them follows from $R$. But [a consequence uses only finitely many relators](/read/dev.grp.free.von-dyck.two-short-rules), since it is a product of finitely many conjugates of relators and of their inverses. So there is a finite part $R_0$ of $R$ from which all of them follow.
 
 :::pause
 Let $G_0 = \langle X \mid R_0 \rangle$. Show that there is a homomorphism from $G$ to $G_0$ that sends each $x$ to $x$. Why are we finished then?
@@ -118,9 +122,9 @@ Let $G$ be a group with countably many elements. Why are there only countably ma
 Let $G_S \cong G$. Then $a$ and $t$ correspond to two elements $g$, $h$ of $G$. From this pair one can read $S$. A number $m \ge 1$ belongs to $S$ exactly if $g$ commutes with $h^mgh^{-m}$, for by the false street $R_m$ fails in $G_S$ if $m$ is not in $S$. So different sets need different pairs. But a countable group has only countably many pairs.
 :::
 
-Each group is thus the group of only countably many sets $S$. There are uncountably many sets, and a countable union of countable sets is countable. *So there are uncountably many groups with two generators, no two of which are isomorphic.*
+Every $G_S$ is countable. For each element is a word in $a$, $t$, $a^{-1}$ and $t^{-1}$, and there are only $4^n$ words of the length $n$. So each group belongs to only countably many sets $S$. There are uncountably many sets, and a countable union of countable sets is countable. *So there are uncountably many groups with two generators, no two of which are isomorphic.*
 
-And how many finite lists are there? A finite list is a finite text with finitely many different signs. So there are only countably many. *Most groups with two generators have no finite list.* We found them by rules that can hardly look more harmless: that lamps may be switched in any order.
+And how many finite lists are there? The names of the letters do not matter, so call them $x_1, \dots, x_d$. Then a finite list is a finite text, written with a fixed supply of finitely many signs, if one writes the numbers with digits. So up to the names of the letters there are only countably many. *Most groups with two generators have no finite list.* We found them with rules that can hardly look more harmless. For each distance we chose whether two switches so far apart may be exchanged or not.
 
 ::drills finite
 
@@ -131,9 +135,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - To show that a relation does not follow from others, look for a model in which only this one is broken.
 - An infinite list may be cut to a finite one or not. That it is infinite proves nothing.
-- Whether a group with finitely many generators has a finite list does not depend on the generators. If there is one, finitely many of any given relators are enough.
+- Whether a group with finitely many generators has a finite list does not depend on the finite set of generators. Take any list for it with finitely many letters. If the group has a finite list at all, finitely many relators of this one are enough.
 - The group of the lamps in the street has two generators and no finite list.
-- There are uncountably many groups with two generators, but only countably many finite lists.
+- There are uncountably many groups with two generators, but only countably many finite lists, up to the names of the letters.
 :::
 
 ## Problems
@@ -167,7 +171,7 @@ On the other side let the commands act in the street with $n$ houses round the p
 :::write finite-group proof | A finite group has a finite list
 Let $X$ be a finite set and $R$ any set of words such that $G = \langle X \mid R \rangle$ is a finite group. Show that there is a finite part $R_0$ of $R$ with $\langle X \mid R_0 \rangle = \langle X \mid R \rangle$.
 +++ hint
-It is enough to find any finite list for $G$. What is the largest list of rules that one can write down for a finite group?
+It is enough to find any finite list for $G$. Take one letter for each element of the group. Which finite table gives a rule for every two letters?
 +++
 Take a letter $y_g$ for each element $g$ of $G$, and as rules the whole multiplication table, $y_gy_h = y_{gh}$ for all $g, h$ in $G$. These are finitely many letters and relations. Let $T$ be the group with this list. Every element of $T$ is equal to some $y_g$: a product of two letters is a letter again, $y_e = e$ because $y_ey_e = y_e$, and $y_g^{-1} = y_{g^{-1}}$. So $T$ has at most as many elements as $G$. On the other hand $y_g \mapsto g$ is a homomorphism from $T$ onto $G$. So it is an isomorphism, and $G$ is finitely presented.
 

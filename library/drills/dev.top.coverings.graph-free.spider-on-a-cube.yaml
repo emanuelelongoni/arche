@@ -4,8 +4,8 @@ piles:
   title: How many independent loops?
   show: 2
   place: after the section on the five faces
-  note: '*Wires less knots plus one*, for a finite net in one piece. A knot in the middle of a wire changes nothing, for it
-    adds one to both numbers.'
+  note: '*Wires less knots plus one*, for a finite net in one piece with at least one knot. A knot in the middle of a wire
+    changes nothing, for it adds one to both numbers.'
   items:
   - id: dev.top.coverings.graph-free.spider-on-a-cube/ranks
     marks:
@@ -22,7 +22,7 @@ piles:
     rows:
     - the edges of a tetrahedron
     - the edges of an octahedron
-    - five knots, any two joined by one wire
+    - five knots, with exactly one wire between any two different ones and no other wires
     - a chessboard of wires, $8$ by $8$ squares
     answer:
     - '3'
@@ -30,7 +30,11 @@ piles:
     - '6'
     - '64'
     explanation: $6 - 4 + 1 = 3$, $12 - 6 + 1 = 7$, and $10 - 5 + 1 = 6$. The chessboard has $81$ knots and $2 \cdot 8 \cdot
-      9 = 144$ wires, and $144 - 81 + 1 = 64$, one loop for each square.
+      9 = 144$ wires, and $144 - 81 + 1 = 64$, one loop for each square. To see such loops take all vertical wires and the
+      lowest row of horizontal wires as the tree. Give each of the other horizontal wires its own letter, and let it run from
+      left to right. Go in the tree to the upper left corner of a square, clockwise around it, and back in the tree. The word
+      is the letter of the upper wire and then the inverse of the letter of the lower wire, where the lowest row has no letters.
+      So row by row, from below, one gets each letter back from these $64$ loops, and they are a free basis.
     lean:
       status: open
       scope: To be written.
@@ -48,7 +52,8 @@ piles:
     question: In a finite connected net one chooses another tree that reaches all knots. Can the number of the wires that
       are left be different?
     answer: false
-    explanation: Every such tree has one wire less than there are knots. The loops are others, but their number is the same.
+    explanation: Every such tree has one wire less than there are knots. The loops may be others, but their number is the
+      same.
     lean:
       status: open
       scope: To be written.
@@ -64,7 +69,8 @@ piles:
       belief: The order of letters does not matter.
     form: choice
     many: true
-    question: A net has the two free loops $s$ and $t$. Which walks can be deformed into $s \, t$, with the ends held fixed?
+    question: At one knot of a net the group of loops has a free basis with exactly two different elements, the classes of
+      the loops $s$ and $t$. Which walks can be deformed into $s \, t$, with the ends held fixed?
     options:
     - $s \, t \, t^{-1} \, t$
     - $t \, s$
@@ -170,12 +176,13 @@ piles:
       is the first line that does not follow?
     lines:
     - $H$ is the group of loops of a net that lies over the net with one knot and two wires.
-    - Loops above are determined by their images below.
-    - So there are at most as many independent loops above as below.
+    - Fix a knot above as the beginning. Then the class of a loop above is determined by the class of its image below.
+    - So a free basis of the group above has at most as many elements as a free basis of the group below.
     - So $H$ needs at most two letters.
     answer: 2
-    explanation: Different loops above have different images, but independent loops above may have images that are no longer
-      part of one basis below. With two sheets there are already three independent loops above.
+    explanation: With a fixed beginning different classes above have different images. But a free basis above may go to a
+      set below that is free too and yet not a part of a basis below, and such a set can have more than two elements. With
+      two sheets a free basis above already has three elements.
     lean:
       status: open
       scope: To be written.

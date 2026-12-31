@@ -117,7 +117,7 @@ const reach = (K, L) => Math.max(...K.map((p) => (inside(p, L) ? 0 : Math.min(..
 export const distance = (K, L) => Math.max(reach(K, L), reach(L, K));
 export const cellWords = (a, b, n, d) => {
   const wrong = a.filter((x, i) => x !== b[i]).length, side = `1/${n}`;
-  return `${wrong ? `${many(wrong, "square")} ${wrong === 1 ? "is" : "are"} met by only one of the forms.` : "Both forms have the same table."} The squares have the side ${side}, and the distance of the forms is ${d < 1e-9 ? "0" : d < 0.0005 ? "positive and less than 0.0005" : `about ${d.toFixed(3)}`}.`;
+  return `${wrong ? `${many(wrong, "square")} ${wrong === 1 ? "is" : "are"} met by only one of the forms.` : "Both forms have the same table."} The squares have the side ${side}, and the distance of the forms is ${d === 0 ? "0" : d < 0.0005 ? "positive and less than 0.0005" : `about ${d.toFixed(3)}`}.`;
 };
 
 // ---- endless texts, as far as one likes

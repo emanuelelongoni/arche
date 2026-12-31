@@ -45,7 +45,7 @@ For the others no atom was found by a search through names and words.
 
 ## Checked, and not
 
-`check.mjs` tests by numbers: random plays with the balls, the bounds 1, 11 and 111, the plays with 4 and 14 steps and the formulas for the larger ones; that the search gives the true answer for its four questions, against all beginnings of twelve places; that the cutting of the street stops and the keepers cover their pieces; the hinge; forms with the same table; the longest waits in the two calm texts up to 20 000 letters; the costs of the roads; the product of ten numbers; the five letters without a forbidden word. None of this proves the general statements.
+`check.mjs` tests by numbers: random plays with the balls, the bounds 1, 11 and 111, the plays with 4 and 14 steps and the formulas for the larger ones; that the search gives the true answer for its four questions, by looking for a stream with the answer yes among the $4096$ beginnings of twelve places, until the first one is found or all have been tried; that the cutting of the street stops and the keepers cover their pieces; the hinge; forms with the same table; the longest waits in the two calm texts up to 20 000 letters; the costs of the roads; the product of ten numbers; that every word of five letters contains $11$, $00$ or $0101$, and that $1010$ contains none of them. None of this proves the general statements.
 
 Every chapter was opened in Chromium at 1280 and 390 pixels with all answers unfolded, and every piece was used. Safari, Firefox and a real phone were not tried. No proof has a certificate.
 

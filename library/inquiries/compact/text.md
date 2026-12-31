@@ -77,7 +77,7 @@ The questions are to be honest in one respect. Whoever answers one looks at the 
 
 *Choose a question, and let it be asked again and again.* A place that nobody has looked at is left open. When the question looks at an open place, it is told $0$. If it looks at this place again, it is told the same as before, and this does not count as a new look. So each place is noted once, in the order of the first visits. If the answer is no, the last $0$ in these notes is changed to $1$, all notes after it are struck out, and the question is asked again. When there is no $0$ left in the notes, the search is over.
 
-Why is nothing left out? Think of each open place as a fork in a road, with $0$ on the left and $1$ on the right. First the search goes to the left everywhere. After a no it goes back to the last fork at which it went to the left, and goes to the right there. At all forks behind this one it had already gone to the right, so everything on the left side of this fork has been searched. After the turn it goes to the left again at each new fork. So all ways are tried in turn, from left to right, and each stream follows one of them. Whenever the search stops, it has told the truth about *all* streams, also about those that it has never seen.
+Why is nothing left out? Think of each open place as a fork in a road, with $0$ on the left and $1$ on the right. First the search goes to the left everywhere. After a no it goes back to the last fork at which it went to the left, and goes to the right there. At all forks behind this one it had already gone to the right, so everything on the left side of this fork has been searched. After the turn it goes to the left again at each new fork. So the ways are tried in turn, from left to right, until the first yes. If there is a yes, the way that led to it shows streams with this answer. If there is none, all ways have been tried, and each stream follows one of them. Whenever the search stops, it has told the truth about *all* streams, also about those that it has never seen.
 
 :::try stops
 Why does the search always stop? Show even more: for each honest question there is a number $N$ such that $N$ looks are enough for every stream.
@@ -90,7 +90,7 @@ A position of the game is what has been seen so far. The question says which pla
 
 Suppose that some play goes on for ever. Then infinitely many places have been given a $0$ or a $1$. Put these at their places in a stream, and put $0$ at all others. For this stream the question looks at one place after the other and never answers. But it is honest. So each play ends.
 
-There are only two moves in each position. From each to all: there is a number $N$ such that all plays are over after at most $N$ looks. So there are at most $2^N$ plays. The search goes through them one by one and never meets the same play twice. So it stops.
+There are only two moves in each position. From each to all: there is a number $N$ such that all plays are over after at most $N$ looks. So there are at most $2^N$ plays. The search goes through them one by one, until the first yes or until none is left, and it never meets the same play twice. So it stops.
 :::
 
 :::law Finitely many looks
@@ -187,7 +187,7 @@ Now let $x$ and $y$ be nearer to each other than $\delta$. The point $x$ is unde
 *For $\frac1x$ it is false.* At the points $\frac1n$ and $\frac1{n+1}$ the values differ by $1$, and the points are as near to each other as one likes. The missing point $0$ has no umbrella.
 :::
 
-This is called uniform continuity. [Every continuous function on a compact set has it](A:top.compact.heine-cantor). What *compact* means we now explain.
+This is called uniform continuity. [Every continuous map from a compact space with a distance to a space with a distance has it](A:top.compact.heine-cantor). What *compact* means we now explain.
 
 ## The word for it
 
@@ -233,6 +233,8 @@ If it has a dent, stretch a rope around the whole form. The rope encloses all of
 
 *What is the rope?* Choose finitely many points of the fence that do not all lie on one line. The smallest form without dents that contains them is a polygon, and its corners are some of these points. Let $H$ be the union of all polygons that one gets in this way. It has no dents, for two of these polygons always lie in a third one, that of all their points together. Each of the polygons can be cut into triangles with corners on the fence. So $H$ consists of the points $\alpha a + \beta b + \gamma c$, where $a, b, c$ are points of the fence and $\alpha, \beta, \gamma \ge 0$ have the sum $1$. From a sequence of such points one can choose a part for which $a, b, c, \alpha, \beta, \gamma$ all have limits. So $H$ is closed. The rope is the border of $H$.
 
+*The rope is a closed line that does not cross itself.* The form $H$ contains a triangle, so it contains a disc about some point $o$. On each ray from $o$ there is a last point $l$ of $H$, since $H$ is closed and bounded. Every point of the ray before $l$ lies in the inside of $H$: reduce the disc towards $l$, and all these smaller discs belong to $H$, as $H$ has no dents. So each ray meets the border in exactly one point, the last one. Now let the directions of some rays tend to a direction. A part of their last points has a limit. It lies on the ray with this direction and on the border, so it is the last point there. This holds for each such part, so the last points themselves tend to it. So when the ray turns once around, its last point runs without jumps once through the whole border. *The same is true for every form without dents that contains a disc.*
+
 *The rope is not longer than the fence.* First take one of the polygons. The fence visits all these corners, in some order, and the shortest closed way through the corners of a polygon without dents is the border of the polygon: a way that crosses itself can be made shorter by joining the four ends at the crossing differently. So this polygon is not longer than the fence. Now take the rope around the whole form. Its length is the least number that is not exceeded by any polygon with its corners on the rope, one after the other. Each such polygon lies in one of the polygons from which $H$ was made. For each of its corners lies in one of them, and these finitely many lie together in one. And a polygon without dents that lies in another one is not longer, since one gets it from the other one by finitely many straight cuts.
 :::
 
@@ -267,7 +269,7 @@ So the half with its mirror image is a form with the same length of the fence an
 So from *each* point $P$ of the fence other than $A$ and $B$ one sees $AB$ at a right angle. The points with this property form the circle over $AB$ as its diameter, without $A$ and $B$. So the fence of the best form is a circle.
 :::
 
-It is a wonderful proof. What does it prove? *A form that is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, Steiner's colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
+It is a wonderful proof. What does it prove? *A form whose fence is not a circle is not the best.* Perron's proof has shown just as much: a number that is not $1$ is not the largest. Dirichlet, Steiner's colleague in Berlin, [tried without success to convince him](https://www.math.chalmers.se/Math/Grundutb/GU/MMG720/S17/isoperi_en.pdf) that something was missing.
 
 ## When is the best one there?
 
@@ -285,6 +287,8 @@ Let finitely many stay. Which of the finitely many $x'$ is the best one, and und
 Suppose that there is no greatest value. Then for each $x$ there is a point $x'$ with $f(x') > f(x)$. As $f$ is continuous, $f(x')$ is larger than $f(y)$ for all $y$ near $x$. Let $r(x)$ say how near. So $x'$ is better than everybody under the umbrella of $x$.
 
 Finitely many umbrellas are enough. They belong to $x_1, \dots, x_n$. Among the finitely many points $x_1', \dots, x_n'$ let $z$ be one with the greatest value. The point $z$ is under one of the umbrellas too, say that of $x_i$. So $f(z) < f(x_i') \le f(z)$. This is a contradiction.
+
+In a compact space without a distance take the set of all $y$ with $f(y) < f(x')$ in place of the umbrella of $x$. It is open and contains $x$, so finitely many of these sets cover $X$, and the proof goes on as before.
 :::
 
 For the whole numbers the proof breaks down where it must. Each number $n$ knows a better one, $n + 1$. But no finite number of umbrellas covers all numbers.
@@ -380,12 +384,12 @@ Let the disc have its centre in $0$. For late $j$ the form $K_j$ contains $\lamb
 All these forms contain discs. If one form of this kind without dents lies in another, its area is not larger, and *its border is not longer*. For the length of such a border is the least number that is not exceeded by any polygon with its corners on the border, one after the other. Such a polygon in the inner form is made from the outer form by finitely many straight cuts, and each cut replaces a piece of the border by a straight way. So the area of $K_j$ is between $\lambda^2$ and $\lambda^{-2}$ times that of $K$, and the length of its border between $\lambda$ and $\lambda^{-1}$ times that of $K$.
 :::
 
-Now we can write the missing half. A fence of the length $1$ never encloses more than a square of the side $1$. So there is a least number $a$ that no enclosed area exceeds. Choose forms $K_1, K_2, \dots$ whose areas tend to $a$. We may assume that they have no dents, for as we have seen a rope around a form makes it only better. Shift them into one square. By the selection a part of them settles down to a form $K$ without dents.
+Now we can write the missing half. Two points of a fence of the length $1$ are at most $\frac12$ apart, for one of the two ways between them along the fence is not longer than that. The points of a form that are farthest to the left, to the right, above and below lie on its fence. So each form with such a fence can be shifted into one and the same square of the side $1$, and its area is at most $1$. So there is a least number $a$ that no enclosed area exceeds. Choose forms $K_1, K_2, \dots$ whose areas tend to $a$. We may assume that they have no dents, for as we have seen a rope around a form makes it only better. Shift them into the square. By the selection a part of them settles down to a form $K$ without dents.
 
-Could $K$ be a mere segment or a point? Then the forms would be enclosed in thinner and thinner strips, and their areas would tend to $0$. But $a$ is not $0$. So $K$ contains a disc, and its area is $a$, and its border has the length $1$. *It is a best form.* By Steiner's proof it is a circle.
+Could $K$ be a mere segment or a point? Then the forms would be enclosed in thinner and thinner strips, and their areas would tend to $0$. But $a$ is not $0$. So $K$ contains a disc. Then its border is a closed line that does not cross itself, its area is $a$, and its border has the length $1$. *It is a best form.* By Steiner's proof its fence is a circle.
 
 :::law The fence
-Among all forms that one can enclose with a fence of the length $1$, the circle has the largest area, $\frac1{4\pi}$, and no other form has the same area.
+The largest area that one can enclose with a fence of the length $1$ is $\frac1{4\pi}$. A form has this area exactly if its fence is a circle.
 :::
 
 :::read R:dev.ana.fourier.isoperimetric.always-improve | The same theorem, seen by a different eye

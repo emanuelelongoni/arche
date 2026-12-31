@@ -6,7 +6,7 @@
 |---|---|---|
 | Hilbert published the theorem on zeros in 1893 | as in the reading `dev.ring.zeros.reason.eight-and-nine`; *Über die vollen Invariantensysteme*, Math. Annalen 42 | search |
 | The degree for a chain of implications is nearly the best possible | S. Buss, T. Pitassi, *Good degree bounds on Nullstellensatz refutations of the induction principle*, J. Comput. System Sci. 57 (1998) 162-171 | abstract, through a search |
-| A drawing that cannot be made in the plane decides whether actions help; players with entangled particles win every time | A. Arkhipov, arXiv:1209.3819 | abstract page |
+| A drawing that cannot be made in the plane decides whether actions help; players can win every time with a suitable entangled state and suitable measurements. For example, number the cards $1$ to $4$, let both use the nine signed permutation matrices of the actions, and take the state $\frac12\sum_j e_j\otimes e_j$. Each matrix $M$ is orthogonal, so $M\otimes M$ keeps the state, and the two signs in the common box agree | A. Arkhipov, arXiv:1209.3819 | abstract page |
 | The same theorem, stated as on the page | arXiv:2205.04645 | abstract, by a reader |
 | Mermin used such a table in 1990 | N. D. Mermin, Phys. Rev. Lett. 65 (1990) 3373; the table as such through the entry "Peres-Mermin square" of MathWorld, which also names Peres 1990 | search |
 | No program decides whether wishes can be fulfilled by actions | W. Slofstra, arXiv:1606.03140, J. Amer. Math. Soc. 33 (2020) | abstract page |

@@ -520,7 +520,7 @@ A plan that always works gives each box one sign, the same for both. This is a s
 For eight, fill the table so that five wishes are fulfilled and only the last column is wrong. Ada follows this table. Ben does so too in the first two columns. In the last column he changes the bottom sign. Then only the question "last row, last column" goes wrong.
 :::
 
-David Mermin used such a table in 1990 to show how different the world of atoms is. Ada and Ben may take particles along that were prepared together. Instead of reading signs from a list each of them measures. Every measurement has one of two results, $+$ or $-$, and the measurements follow the rules of our nine actions. How this works is a matter of physics, and we leave it there. [Then they win every time](https://arxiv.org/abs/1209.3819), although neither knows what the other was asked.
+David Mermin used such a table in 1990 to show how different the world of atoms is. Ada and Ben may take particles along that were prepared together. Instead of reading signs from a list each of them measures. Every measurement has one of two results, $+$ or $-$, and the measurements follow the rules of our nine actions. This gives each of them the right product. That the two signs in the common box agree does not follow from these rules. It depends on how the particles were prepared together. How this works is a matter of physics, and we leave it there. But [there is a preparation with which they win every time](https://arxiv.org/abs/1209.3819), although neither knows what the other was asked.
 
 :::found
 A reason uses rules, for example that the order does not matter. Where these rules do not hold, there can be a solution after all. The nine boxes can be filled, not with signs but with nine actions on four cards.
@@ -611,7 +611,7 @@ So the right side is $\frac1{\sqrt2}(4 - \sqrt2\,S) = 2\sqrt2 - S$. Nobody asked
 What can a square say here? Let the four actions also be symmetric, that is $v \cdot Aw = Av \cdot w$ for all vectors. Let $M$ be a sum of these four actions, each multiplied by a real number. Then $M$ is symmetric too, and $v \cdot M^2v = Mv \cdot Mv \ge 0$. So $v \cdot Sv \le 2\sqrt2\,(v \cdot v)$ for every vector $v$, and $Sv = 3v$ is impossible for $v \ne 0$. For signs the bound was $2$. Between $2$ and $2\sqrt2 = 2.828\dots$ there is room. Is it used?
 
 :::try reach
-Write a number on each of the four places of the cards. Let $a$ exchange the rows, $a'$ change the signs in the bottom row, $p$ exchange the columns, and $q$ change the signs on the right. Take $b = \frac{p + q}{\sqrt2}$ and $b' = \frac{p - q}{\sqrt2}$. Show that $b^2 = b'^2 = 1$, and find $v$ with $Sv = 2\sqrt2\,v$.
+Write a number on each of the four places of the cards. Let $a$ exchange the rows, $a'$ change the signs in the bottom row, $p$ exchange the columns, and $q$ change the signs on the right. Take $b = \frac{p + q}{\sqrt2}$ and $b' = \frac{p - q}{\sqrt2}$. Show that $b^2 = b'^2 = 1$, and find a vector $v \ne 0$ with $Sv = 2\sqrt2\,v$.
 +++ A hint
 What is $pq + qp$? And what is $S$ in terms of $a, a', p, q$?
 +++ Another hint

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Entry, FilmData, FilmPart } from "../../lib/faces/data";
+import type { Entry, FilmData, FilmPart, FilmRow } from "../../lib/faces/data";
 import { Card, data, onWidth, useData } from "./parts";
 import "./film.css";
 
@@ -10,8 +10,10 @@ const [TEXT, BOLD, LARGE] = [`400 16px ${FAMILY}`, `600 16px ${FAMILY}`, `400 10
 const GROUND = "#1026c9";
 const LEAD = 1.22;
 
-/** A run of words at `x` on its line: the row it belongs to, and whether it names a family. */
-type Run = [x: number, words: string, row: number, bold: boolean];
+const titleOf = (row: FilmRow) => (typeof row === "string" ? row : row[1]);
+
+/** A run of words at `x` on its line: the row it belongs to, whether it names a family, and whether it is false. */
+type Run = [x: number, words: string, row: number, bold: boolean, struck: boolean];
 interface Line {
   x: number;
   y: number;
@@ -60,19 +62,19 @@ function makeSheet({ rows }: FilmData, sheet: HTMLCanvasElement, lens: HTMLCanva
         y += large * 0.98;
         return;
       }
-      const bold = typeof row !== "string";
+      const [bold, struck] = [typeof row !== "string" && row[0] === 1, typeof row !== "string" && row[0] === 2];
       let [said, from] = ["", x];
-      for (const word of (bold ? row[1] : row).split(" ")) {
+      for (const word of titleOf(row).split(" ")) {
         const w = wide(word, bold ? BOLD : TEXT, 16) * size;
         if (x > 0 && x + w > column) {
-          if (said) runs.push([from, said, i, bold]);
+          if (said) runs.push([from, said, i, bold, struck]);
           turn();
           [said, from] = ["", 0];
         }
         said = said ? `${said} ${word}` : word;
         x += w + space;
       }
-      runs.push([from, said, i, bold]);
+      runs.push([from, said, i, bold, struck]);
       x += size * 0.9;
     });
     turn();
@@ -90,7 +92,10 @@ function makeSheet({ rows }: FilmData, sheet: HTMLCanvasElement, lens: HTMLCanva
     };
     for (const l of some) {
       if (l.large) put(LARGE, 100, l.large.size, l.large.words, l.x - l.large.size * 0.03, l.y + l.large.size * 0.76);
-      for (const [x, words, , bold] of l.runs ?? []) put(bold ? BOLD : TEXT, 16, size, words, l.x + x, l.y + size * 0.95);
+      for (const [x, words, , bold, struck] of l.runs ?? []) {
+        put(bold ? BOLD : TEXT, 16, size, words, l.x + x, l.y + size * 0.95);
+        if (struck) g.fillRect(l.x + x, l.y + size * 0.68, wide(words, TEXT, 16) * size, size * 0.07);
+      }
     }
   }
   return {
@@ -182,14 +187,16 @@ export default function Film() {
     const { rows, each } = film;
     // The number of each entry: rows that name a subject or a family are none.
     let n = -1;
-    const number = rows.map((r) => (typeof r === "string" ? ++n : -1));
+    let asked = 0;
+    const number = rows.map((r) => (typeof r === "string" || r[0] === 2 ? ++n : -1));
     const open = async (row: number | null, keys: boolean) => {
       if (row === null) return;
       const i = number[row];
+      const mine = ++asked;
       const part = await data<FilmPart>(`film-${Math.floor(i / each)}`).catch(() => null);
-      if (!part || !here) return;
+      if (!part || !here || mine !== asked) return;
       const [id, kind, gist] = part[i % each];
-      setCard({ entry: { id, kind, gist, title: rows[row] as string }, keys });
+      setCard({ entry: { id, kind, gist, title: titleOf(rows[row]) }, keys });
     };
     const start = () => {
       const [room, ring] = [box.current!, glass.current!];
@@ -238,6 +245,7 @@ export default function Film() {
         look();
       };
       room.onkeydown = (e) => {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.target !== room) return;
         const step = (e.shiftKey ? 6 : 1) * s.now.line;
         const by = { ArrowLeft: [-3 * step, 0], ArrowRight: [3 * step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
         if (by) {
@@ -245,7 +253,7 @@ export default function Film() {
           [x, y] = [x + by[0], y + by[1]];
           look();
           const row = s.at(x, y);
-          if (row !== null) setUnder(rows[row] as string);
+          if (row !== null) setUnder((typeof rows[row] === "string" ? "" : "False: ") + titleOf(rows[row]));
         } else if (e.key === "Enter") void open(s.at(x, y), true);
       };
       leave = onWidth(room, () => lay(x / s.now.W, y / s.now.H));

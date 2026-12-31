@@ -16,9 +16,11 @@ export default function Struck() {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     const follow = () => {
       const h = innerHeight;
+      // At the end of the page there is no more room to read on, so the last ones are struck out by then.
+      const end = 1 - (document.documentElement.scrollHeight - h - scrollY) / (h * 0.4);
       for (const a of claims) {
         const r = a.firstElementChild!.getBoundingClientRect();
-        const far = still.matches ? 1 : Math.max(0, Math.min(1, (h * 0.62 - r.top) / (h * 0.3 + r.height * 0.35)));
+        const far = still.matches ? 1 : Math.max(0, Math.min(1, Math.max(end, (h * 0.62 - r.top) / (h * 0.3 + r.height * 0.35))));
         a.style.setProperty("--struck", far.toFixed(3));
       }
     };

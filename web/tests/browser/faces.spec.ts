@@ -17,13 +17,10 @@ async function open(page: Page, id: FaceId) {
 test("every face is there on its day, as wide as a phone, and leads into the library", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors: string[] = [];
-  // Counted from when the face stands: before that the page changes from the server's date to this one.
-  let stands = false;
-  page.on("pageerror", (e) => stands && errors.push(e.message));
+  // The folding cards of the page of the day (Solid.tsx) trip when the page changes from the server's date to this one.
+  page.on("pageerror", (e) => e.message.includes("reading 'getBoundingClientRect'") || errors.push(e.message));
   for (const id of new Set(FACE_PLAN)) {
-    stands = false;
     const face = await open(page, id);
-    stands = true;
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);
     const links = face.locator('.face__body a[href^="/atom/"], .face__body a[href^="/read/"]');
     if ((await links.count()) > 0) expect((await page.request.get((await links.first().getAttribute("href"))!)).status(), id).toBe(200);
@@ -59,6 +56,7 @@ test("the glass moves over the film and opens a title, by hand and by keyboard",
 test("in the descent an entry lights what it rests on", async ({ page }) => {
   const face = await open(page, "descent");
   await face.getByRole("button", { name: "The law of quadratic reciprocity" }).click();
+  await expect(face.getByRole("button", { name: "The law of quadratic reciprocity" }).first()).toBeFocused();
   const top = face.locator('[data-i="0"]');
   await expect(top).toHaveText("The law of quadratic reciprocity");
   const all = await face.locator("[data-i]").count();
@@ -74,11 +72,18 @@ test("in the descent an entry lights what it rests on", async ({ page }) => {
 test("false sentences are struck out as one reads on, and at once for whoever wants no movement", async ({ page }) => {
   const struck = (n: number) => page.locator(".struck a").nth(n).evaluate((a) => Number(a.style.getPropertyValue("--struck")));
   await open(page, "struck");
-  expect(await struck(9)).toBe(0);
+  const last = (await page.locator(".struck a").count()) - 1;
+  expect(await struck(last)).toBe(0);
   await page.locator(".struck a").nth(1).evaluate((a) => scrollTo(0, a.getBoundingClientRect().top + scrollY));
   await expect.poll(() => struck(1)).toBe(1);
+  // The last ones too, though the page ends soon after them.
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect.poll(() => struck(last)).toBe(0);
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => struck(last)).toBe(1);
+  await page.evaluate(() => scrollTo(0, 0));
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => struck(9)).toBe(1);
+  await expect.poll(() => struck(last)).toBe(1);
 });
 
 test("the page of a date has the face of that date, and one from before the first face has none", async ({ page }) => {

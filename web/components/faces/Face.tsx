@@ -15,8 +15,8 @@ const SHOWS: Record<FaceId, ComponentType> = {
   struck: dynamic(() => import("./Struck"), { ssr: false }),
 };
 
-/** Reference as it looks on one day, and the ways from here. It stands under the page of the day and is fetched once that is there. */
-export function Face({ date }: { date: string }) {
+/** Reference as it looks on one day, and the ways from here. It stands under the page of the day and is fetched once that is there. `touch`: somebody is busy with it. */
+export function Face({ date, touch }: { date: string; touch?: () => void }) {
   const { id } = faceOn(date);
   const box = useRef<HTMLElement>(null);
   const [near, come] = useState(false);
@@ -27,7 +27,7 @@ export function Face({ date }: { date: string }) {
   }, []);
   const Show = SHOWS[id];
   return (
-    <section ref={box} className="face" data-face={id} aria-labelledby="reference">
+    <section ref={box} className="face" data-face={id} aria-labelledby="reference" onPointerDown={touch} onKeyDown={touch}>
       <h2 id="reference">
         <Link href="/library" prefetch={false}>
           Reference

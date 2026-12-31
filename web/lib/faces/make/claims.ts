@@ -4,13 +4,15 @@ import type { FalseClaim } from "../data";
 
 export const CLAIMS = [
   "nt.squares.false-three",
-  "geo.affine.false-disjoint-parallel",
-  "logic.automata.false-intersection",
+  "geo.lattice.false-symmetric",
   "prob.independence.false-disjoint",
   "lin.rank.false-ab-ba",
   "nt.approx.false-power",
   "top.dimension.false-continuous",
   "comb.walks.false-count",
+  "ana.hilbert.false-eigenvalue",
+  "geo.between.false-closed-hull",
+  "ana.lebesgue.false-staircase",
   "logic.models.false-finite",
   "top.morse.false-collapsible",
 ];

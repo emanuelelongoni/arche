@@ -4,7 +4,11 @@ import type { DescentData, Rest } from "../data";
 
 export const TOPS = ["nt.analytic.prime-number-theorem", "ana.conformal.mandelbrot-connected", "nt.reciprocity.reciprocity", "grp.amenable.banach-tarski", "ana.conformal.riemann"];
 /** Where a theorem has several proofs the way down follows one: this one, or else the first. */
-const ALONG: Record<string, string> = { "nt.reciprocity.reciprocity": "nt.reciprocity.reciprocity.proof-one-product-from-two-halves" };
+const ALONG: Record<string, string> = {
+  "nt.reciprocity.reciprocity": "nt.reciprocity.reciprocity.proof-one-product-from-two-halves",
+  // The first proof rests on Lagrange, which would rest on this again.
+  "grp.actions.orbit-stabiliser-finite-count": "grp.actions.orbit-stabiliser.proof-count-fibres",
+};
 
 /** What an entry needs, and what one proof of it needs. */
 function needs(id: string): string[] {
@@ -14,14 +18,17 @@ function needs(id: string): string[] {
 }
 
 /** All that one entry rests on, in layers. A need that another one already brings along is left out. */
-export function under(top: string): Rest[] {
+export function under(top: string, circle: (from: string, to: string) => void = () => {}): Rest[] {
   const on = new Map<string, string[]>();
   const above = new Set<string>();
   const order: string[] = [];
   const visit = (id: string) => {
     above.add(id);
-    // Two entries may name each other. The way back up is no ground.
-    const list = needs(id).filter((x) => !above.has(x));
+    // Two entries may name each other. The way back up is no ground, but it means that a proof was chosen badly (ALONG).
+    const list = needs(id).filter((x) => {
+      if (above.has(x)) circle(id, x);
+      return !above.has(x);
+    });
     on.set(id, list);
     for (const x of list) if (!on.has(x)) visit(x);
     above.delete(id);
@@ -45,4 +52,4 @@ export function under(top: string): Rest[] {
   }));
 }
 
-export const descent = () => ({ descent: TOPS.filter(hasAtom).map(under) satisfies DescentData });
+export const descent = () => ({ descent: TOPS.filter(hasAtom).map((top) => under(top)) satisfies DescentData });

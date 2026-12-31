@@ -30,7 +30,7 @@ interface Drawn {
   threads: { from: number; d: string }[];
 }
 
-function Strata({ all, others, which, choose }: { all: Rest[]; others: string[]; which: number; choose: (i: number) => void }) {
+function Strata({ all }: { all: Rest[] }) {
   const box = useRef<HTMLDivElement>(null);
   const [drawn, setDrawn] = useState<Drawn | null>(null);
   const [chosen, setChosen] = useState<{ i: number; keys: boolean } | null>(null);
@@ -98,13 +98,6 @@ function Strata({ all, others, which, choose }: { all: Rest[]; others: string[];
             ))}
           </svg>
         )}
-        <div className="descent__others" role="group" aria-label="Another theorem" style={{ background: bands[0].colour, color: bands[0].ink }}>
-          {others.map((t, i) => (
-            <button key={t} type="button" aria-pressed={i === which} onClick={() => choose(i)}>
-              {t}
-            </button>
-          ))}
-        </div>
         {bands.map((b, layer) => (
           <div key={layer} className="band" style={{ "--band": b.colour, background: b.colour, color: b.ink } as CSSProperties}>
             {b.entries.map((i) => (
@@ -122,7 +115,7 @@ function Strata({ all, others, which, choose }: { all: Rest[]; others: string[];
           </div>
         ))}
       </div>
-      <Card entry={chosen && all[chosen.i]} keys={chosen?.keys ?? false} close={() => setChosen(null)} />
+      <Card entry={chosen && all[chosen.i]} on={chosen ? all[chosen.i].on.map((i) => all[i].title) : undefined} keys={chosen?.keys ?? false} close={() => setChosen(null)} />
     </>
   );
 }
@@ -131,5 +124,17 @@ function Strata({ all, others, which, choose }: { all: Rest[]; others: string[];
 export default function Descent() {
   const all = useData<DescentData>("descent");
   const [which, choose] = useState(0);
-  return all && <Strata key={which} all={all[which]} others={all.map((d) => d[0].title)} which={which} choose={choose} />;
+  if (!all) return null;
+  return (
+    <div>
+      <div className="descent__others" role="group" aria-label="Another theorem">
+        {all.map(([top], i) => (
+          <button key={top.id} type="button" aria-pressed={i === which} onClick={() => choose(i)}>
+            {top.title}
+          </button>
+        ))}
+      </div>
+      <Strata key={which} all={all[which]} />
+    </div>
+  );
 }

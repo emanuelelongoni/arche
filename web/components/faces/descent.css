@@ -10,6 +10,8 @@
   position: relative;
 }
 .descent__others {
+  background: rgb(222 233 236);
+  color: #140f0d;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 24px;
@@ -68,10 +70,10 @@
 .descent.is-chosen .band button.is-on {
   color: inherit;
 }
-.descent__others + .band {
+.band:first-of-type {
   padding-block: clamp(30px, 6vw, 90px) clamp(40px, 7vw, 110px);
 }
-.descent__others + .band button {
+.band:first-of-type button {
   max-width: none;
   font-size: clamp(52px, 11vw, 200px);
   line-height: 0.9;
@@ -97,14 +99,14 @@
     padding: 20px 18px;
   }
   /* Threads need room beside the words. */
-  .descent__others ~ .band:not(:last-child) button:nth-child(3n + 1) {
+  .band:not(:last-child) button:nth-child(3n + 1) {
     margin-right: auto;
   }
   .band:not(:last-child) button:nth-child(3n + 2),
-  .descent__others ~ .band:nth-of-type(odd):not(:last-child) button:only-child {
+  .band:nth-of-type(even):not(:last-child) button:only-child {
     margin: 0 0 0 auto;
   }
-  .descent__others + .band button:only-child {
+  .band:first-of-type button:only-child {
     margin: 0;
     font-size: 18vw;
   }

@@ -38,8 +38,8 @@ export function onWidth(of: HTMLElement, f: () => void) {
   return () => eye.disconnect();
 }
 
-/** What an entry says in a sentence, and the way to it. `keys`: it was opened from the keyboard, so the keyboard goes there and comes back. */
-export function Card({ entry, keys, close }: { entry: Entry | null; keys: boolean; close: () => void }) {
+/** What an entry says in a sentence, and the way to it. `on`: what it rests on directly. `keys`: it was opened from the keyboard, so the keyboard goes there and comes back. */
+export function Card({ entry, on, keys, close }: { entry: Entry | null; on?: string[]; keys: boolean; close: () => void }) {
   const link = useRef<HTMLAnchorElement>(null);
   const from = useRef<HTMLElement | null>(null);
   const id = entry?.id;
@@ -66,6 +66,7 @@ export function Card({ entry, keys, close }: { entry: Entry | null; keys: boolea
           <small>{entry.kind}</small>
           <b>{entry.title}</b>
           {entry.gist && <p>{entry.gist}</p>}
+          {on && on.length > 0 && <p className="face__on">Rests on: {on.join(", ")}.</p>}
           <Link ref={link} href={`/atom/${entry.id}`} prefetch={false}>
             Open
           </Link>

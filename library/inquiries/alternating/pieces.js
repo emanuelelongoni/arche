@@ -201,12 +201,12 @@ export const pieces = {
       const list = X.shrink(v.a, v.b, v.c, 5), top = Math.max(...list.map((r) => r.angle), 1);
       svg.replaceChildren();
       spot(svg, [0, 0], R, "ball");
-      list.slice(1).forEach((r, k) => r.axis && r.angle > 1e-6 && seg(r.axis, `axis axis--left axis--${k}`));
+      list.slice(1).forEach((r, k) => X.drawn(r) && seg(r.axis, `axis axis--left axis--${k}`));
       seg([0, 0, 1], "axis axis--first");
       const t = (v.c * Math.PI) / 180;
       seg([Math.sin(t), 0, Math.cos(t)], "axis axis--second");
       rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle, r.nothing).replace("<", "&lt;")}</b></div>`).join("");
-      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${X.showInput(v.c)}. ${X.sayBall(list)}`;
+      says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${X.showInput(v.c)}. ${X.sayBall(list)}${X.sayMissing(list)}`;
     };
     for (const [k, label, lo, hi, st] of [["a", "First turn", 5, 180, 1], ["b", "Second turn", 5, 180, 1], ["c", "Angle between the axes", 0, 90, "any"]]) sliders[k] = slider(label, lo, hi, st, v[k], (x) => ((v[k] = x), draw()));
     const set = (a, b, c) => () => {

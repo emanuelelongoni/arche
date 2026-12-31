@@ -163,6 +163,10 @@ const names = (p) => rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).j
 /** `uses` is the list, or only the number, as a BigInt, if there are more than four. */
 export const sayUses = (uses) => (typeof uses === "bigint" ? `${uses} uses, half of them on and half back.` : uses.map(([on, k]) => `${on ? "on" : "back"}${names(k) ? ` under ${names(k)}` : ""}`).join(", then ").replace(/^./, (c) => c.toUpperCase()) + ".");
 
+/** Whether the picture shows the axis of a turn that is left. Below a millionth of a degree it is not drawn. */
+export const drawn = (r) => !!r.axis && r.angle > 1e-6;
+/** What the ball says about axes that are missing in the picture. */
+export const sayMissing = (list) => (list.slice(1).some((r) => !r.nothing && !drawn(r)) ? " For turns by a millionth of a degree or less no axis is drawn, although they are not nothing." : "");
 /** What the ball says. `list` comes from shrink. */
 export function sayBall(list) {
   const end = list.at(-1).angle, k = list.length - 1, after = `After ${many(k, "time").replace(/^\d+/, word(k))}`;

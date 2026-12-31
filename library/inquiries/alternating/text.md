@@ -13,7 +13,7 @@ Two rings of beads cross, and at the crossing they share a bead. Each ring can b
 :::piece beads
 :::
 
-*Mix the beads with a few turns, and then try to bring them home.* It is hard, and one sees why. Each turn moves a whole ring. To put one bead right, one has to push all its neighbours out of their places.
+*Mix the beads with a few turns, and then try to bring them home.* It is hard, and one sees why. Each turn moves a whole ring. Whoever puts one bead right with a turn moves all the other beads of this ring too.
 
 So we should like a gentler move. Is there a row of turns that moves only two or three beads, and leaves every other one where it was? It would be built from turns that each move all beads of a ring.
 
@@ -189,7 +189,7 @@ And with one ring of three one has all of them.
 :::try renumber
 Let there be at least five things. Show that every ring of three can be made from one ring of three by an *even* renumbering. Conclude that every even shuffle can be made.
 +++ Ours
-There is some renumbering that carries the three places to the other three in the right order. If it is odd, swap first the numbers of two places that are not in the ring. The ring does not notice this, and the renumbering is even now. (Here two who look on are needed once more, so five things in all.)
+Let the machine make the ring $(a\,b\,c)$, and let $(u\,v\,w)$ be the ring that we want. Put the numbers $a, b, c$ on the slots $u, v, w$, in this order, and the other numbers on the other slots in any way. Under these numbers the machine makes the ring $(u\,v\,w)$. If the renumbering is odd, swap the numbers on two slots other than $u, v, w$. The ring does not notice this, and the renumbering is even now. (Here two who look on are needed once more, so five things in all.)
 
 So all rings of three can be made. Their triangles hang together, so all even shuffles can be made of them, by the task on triangles.
 :::
@@ -642,7 +642,7 @@ The same hotel, and the question which part of the difference between even and o
 :::
 
 :::found
-What is left over after the four moves is small if the two shuffles have little in common, or if both are small. Rings of three whose triangles hang together make every even shuffle. Two things can spoil it: moves that commute, and a pattern that every renaming keeps.
+What is left over after the four moves is small if the two shuffles have little in common, or if both are small. Rings of three whose triangles hang together make every even shuffle. Two things can spoil it: moves that commute, and a pattern that the machine respects under all names, although some even shuffle does not respect it.
 :::
 
 # Your turn
@@ -695,7 +695,7 @@ For given $p$ and $q$ the number of $g$ in $G$ with $g(p) = q$ is always the sam
 
 If $x$ and $x'$ have fewer than $\frac k3$ things in common, then the four moves of $x$ and $x'$ move fewer than $k$ things, by the task on the set $M$ of the common places. They are in $G$. As $k$ is the smallest number, they move nothing. So $x$ and $x'$ commute.
 
-It is the law on small turns once more, told for cards. In the group of the two riffles with $52$ cards one can swap two partners and leave everything else alone. This moves $k = 2$ things, the fewest that a shuffle can move, and $2 < \frac{52}3$. Two such swaps always commute.
+It is the law on small turns once more, told for cards. In the group of the two riffles with $52$ cards one can swap two partners and leave everything else alone. This moves $k = 2$ things, the fewest that a shuffle can move if it moves something at all, and $2 < \frac{52}3$. Two such swaps always commute.
 :::
 
 ## Still open
@@ -711,7 +711,7 @@ It is the law on small turns once more, told for cards. In the group of the two 
 :::ours
 Every even shuffle, and if it is odd itself, every shuffle.
 
-This is so if it moves something at all, if there are at least five things, and if one may change the names. For then one can do the shuffle and undo it under slightly different names, and what is left over is only the difference of the names. It is small, however wild the shuffle was. And a ring of three can be carried to any three places.
+This is so if it moves something at all, if there are at least five things, and if one may change the names. For then one can do the shuffle $x$ and undo it under slightly different names. If $h$ is the change of the names, then $h^{-1}(x^{-1}hx)$ is left over: the change $h$ under other names, and then $h$ taken back. If $h$ is a ring of three, this moves at most six things, however wild the shuffle was. And a ring of three can be carried to any three places.
 
-It needs both. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things there is a pattern that survives all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the difference of two small movements, if both are more than nothing, is smaller than both, and a finite world can only endure this if its small movements commute.
+It needs both. Without new names two shuffles may respect a pattern together, as the two riffles do, and then they never leave it. With only four things a machine that makes two swaps at once respects the same pattern under all names. Where the order never matters, nothing is left over at all. And where things are not counted but measured, the difference of two small movements, if both are more than nothing, is smaller than both, and a finite world can only endure this if its small movements commute.
 :::

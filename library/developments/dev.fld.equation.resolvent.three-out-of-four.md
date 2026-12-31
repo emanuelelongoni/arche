@@ -115,10 +115,10 @@ In (b) one uses that [what all symmetries fix][^fixed] lies in $K$. In (c) the g
 
 For $x^4+8x+12$ over $\mathbb{Q}$ the cubic $y^3-48y-64$ has no rational root: with $y=4t$ it becomes $64\,(t^3-3t-1)$, and neither $1$ nor $-1$ is a root of $t^3-3t-1$. So the cubic is irreducible, and $G$ carries each of the three pairings to every other one. So the number of elements of $G$ is divisible by $3$. That $G$ carries each of the four *roots* to every other one would not be enough for this: it is so for $x^4-2$ too, and there the group has $8$ elements. For $x^4+8x+12$ [the whole group][^twelve] can now be found.
 
-[^twelve]: The polynomial has no whole root, since $x^4+8x+12$ leaves the remainder $4$ or $5$ on division by $8$. If it had a quadratic factor over $\mathbb{Q}$ with the roots $\alpha_1,\alpha_2$, then $\alpha_1\alpha_2$ and $\alpha_3\alpha_4$ would be rational, and so would $\beta_1$. So it is irreducible, and the number of symmetries is divisible by $4$ and by $3$. So there are $12$ or $24$. The only group of $12$ permutations of four things is that of the even ones. The discriminant is $-27\cdot8^4+256\cdot12^3=576^2$, so all symmetries are even, and there are $12$. In the same way $x^4+8x-12$ belongs to the cubic $t^3+3t-1$ without a rational root and has the discriminant $-552960$, which is not a square. So it has $24$ symmetries.
+[^twelve]: The polynomial has no whole root, since $x^4+8x+12$ leaves the remainder $4$ or $5$ on division by $8$. If it had a quadratic factor over $\mathbb{Q}$ with the roots $\alpha_1,\alpha_2$, then $\alpha_1\alpha_2$ and $\alpha_3\alpha_4$ would be rational, and so would $\beta_1$. So it is irreducible, and the number of symmetries is divisible by $4$ and by $3$. So there are $12$ or $24$. The discriminant is $-27\cdot8^4+256\cdot12^3=576^2$, so all symmetries are even, and there are $12$. In the same way $x^4+8x-12$ belongs to the cubic $t^3+3t-1$ without a rational root and has the discriminant $-552960$, which is not a square. So not all of its $12$ or $24$ symmetries are even. But a group of $12$ permutations of four things consists of the even ones: it has the index $2$, so it is the kernel of a homomorphism from all $24$ permutations onto $\{1,-1\}$. The exchanges of two things are conjugate, so they all have the same value there, and they generate everything, so this value is $-1$. So the homomorphism is the sign. So $x^4+8x-12$ has $24$ symmetries.
 
 :::pause
-Let $f$ have degree $3$ and three different roots, and let $2\ne0$ in $K$. The product $\delta$ of the differences of the roots is a question of this kind. What are $H$, $k$ and $r$? What does part (b) say?
+Let $f$ have degree $3$, leading coefficient $1$ and three different roots, and let $2\ne0$ in $K$. The product $\delta$ of the differences of the roots, with $D=\delta^2$, is a question of this kind. What are $H$, $k$ and $r$? What does part (b) say?
 +++
 $H$ consists of the even permutations, $k=2$, the values are $\delta$ and $-\delta$, and $r=y^2-D$. The two values are different. So (b) says that $D$ is a square in $K$ exactly if all symmetries are even. This is the theorem on the discriminant.
 :::
@@ -167,7 +167,9 @@ Put the question of the three pairings to [the equation that you chose][^own], $
 :::pause
 Find the cubic with the roots $\beta_1,\beta_2,\beta_3$ for your equation. Does it have a rational root? What do you conclude?
 +++
-The sum of the $\beta_i$ is $s_2=p$. The sum of the products of pairs is $s_1s_3-4s_4=-4r$. The product is $s_3^2+s_1^2s_4-4s_2s_4=q^2-4pr$. So the cubic is $y^3-py^2-4ry+(4pr-q^2)$. If $q=0$, then $p$ is a root. A rational root must divide the last coefficient, if this is not $0$. If the three values are different, a rational one is kept by every symmetry.
+The sum of the $\beta_i$ is $s_2=p$. The sum of the products of pairs is $s_1s_3-4s_4=-4r$. The product is $s_3^2+s_1^2s_4-4s_2s_4=q^2-4pr$. So the cubic is $y^3-py^2-4ry+(4pr-q^2)$. If $q=0$, then $p$ is a root. If the last coefficient is $0$, then $0$ is a root, and one divides by $y$ and goes on with what is left. Otherwise a rational root is a whole number that divides the last coefficient, since $p$, $q$ and $r$ are whole.
+
+Now let the four roots of your equation be different. Then the three values are different too. If none of them is rational, the cubic is irreducible, and some symmetry carries each pairing to each other one. If exactly one is rational, every symmetry keeps its pairing, and some symmetry exchanges the other two. If all three are rational, every symmetry keeps all three pairings. For this your equation need not be irreducible: for $x^4-2x$ the cubic is $y^3-4$.
 :::
 
 ::live fld-ask/own show=three
@@ -195,7 +197,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - An expression in the roots is a question to the group. The number of expressions that arise from it is the index of the group that keeps it.
 - The values are the roots of a polynomial that one can find from the coefficients.
-- A symmetry moves the value as it moves the expression. So the factors of this polynomial show the orbits.
+- A symmetry moves the value as it moves the expression. So the irreducible factors of this polynomial over $K$ show the orbits on the different values. If different expressions have different values, these are the orbits on the expressions.
 - If a value lies in $K$, check whether another expression has the same value. If none has, the group keeps the expression. Otherwise it only permutes the expressions with this value among themselves.
 - For every group of permutations there is an expression that it keeps, and no other permutation does.
 :::

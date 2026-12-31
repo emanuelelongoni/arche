@@ -118,7 +118,8 @@ export default function OwnEquation({ show = "sums" }: { show?: keyof typeof SHO
   useEffect(load, []);
   const put = (change: Partial<Own>) => (save(change), setOpen(false));
   const D = discriminant(f);
-  const split = show === "sums" ? null : factors(f);
+  // The question of the three pairings needs different roots, but no irreducible equation.
+  const split = show === "sums" || show === "three" ? null : factors(f);
   const at = roots(f);
   const far = Math.max(1.2, ...at.map(([x, y]) => Math.max(Math.abs(x) / 2, Math.abs(y))));
   const px = ([x, y]: number[]) => [170 + (62 * x) / far, 80 - (62 * y) / far];

@@ -233,6 +233,8 @@ async function look() {
 
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".wasm": "application/wasm", ".png": "image/png", ".map": "application/json" };
 const give = (res, status, type, body) => res.writeHead(status, { "content-type": type, "cache-control": "no-store" }).end(body);
+/** How many texts online lack something, and in how many a fault is known. */
+const lacks = (texts) => ({ left: texts.filter((t) => t.state !== "clear").length, known: texts.filter((t) => t.state === "known").length });
 const json = (res, value, status = 200) => give(res, status, "application/json", JSON.stringify(value));
 
 /** The desk's own files, and those it borrows from the site: formulas and the typeface. */
@@ -370,7 +372,7 @@ async function api(req, res, url) {
       const next = release(kept, all(kept), list.beside), groups = offered(kept, list.groups).map(({ entries, ...g }) => g);
       // The heavy parts are asked for when they are shown: what changed in each text, the plan, and the names of everything.
       const { levels, names, beside, made, ...light } = list;
-      return json(res, { ...light, planned: levels.length > 0, register: online && { at: online.at, texts: online.texts.length }, texts: all(kept).map(({ changes, needs, ...t }, _, some) => ({ ...t, ...(changes && { changed: changes.length }), checks: checks(t), standing: standing(t, kept), passes: passes({ ...t, needs }, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), fresher, job: shown() });
+      return json(res, { ...light, planned: levels.length > 0, register: online && { at: online.at, texts: online.texts.length, ...lacks(register(online, kept).texts) }, texts: all(kept).map(({ changes, needs, ...t }, _, some) => ({ ...t, ...(changes && { changed: changes.length }), checks: checks(t), standing: standing(t, kept), passes: passes({ ...t, needs }, kept, some), comments: comments(t.id, kept) })), release: next, groups, waits: waits(next, groups), releases: kept.releases, tasks: kept.tasks, answers: kept.answers, board: kept.board.board ?? {}, notes: Object.keys(kept.notes).length, hand: handing(kept, list.texts), fresher, job: shown() });
     }
     if (name === "changes") return json(res, Object.fromEntries((url.searchParams.get("of") ?? "").split(",").map((id) => [id, list.texts.find((t) => t.id === id)?.changes ?? []])));
     if (name === "levels") return json(res, list.levels);

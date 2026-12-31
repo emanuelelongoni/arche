@@ -65,11 +65,23 @@ function today() {
     h("h1", {}, new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })),
     h("p.lead", {}, left.length ? `${many(left.length, "assignment")}, the most useful first. All of them together take about ${minutes < 90 ? `${minutes} minutes` : `${Math.round(minutes / 60)} hours`}.` : later.length ? "Nothing is asked of you now." : Object.keys(S.tasks).length ? "Everything Claude asked of you is done." : "No assignments yet. When Claude gives you a file with some, drop it anywhere on this page."),
     h("div.today", {},
-      h("div", {}, h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the texts have been reworked: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
+      h("div", {}, !left.length && standsAt(read.length), h("ul", {}, left.map(task)), later.length > 0 && h("p.small", { style: "margin-top:24px" }, `${many(later.length, "more assignment")} ${later.length === 1 ? "waits" : "wait"} until the texts have been reworked: ${later.map((t) => t.title).join("; ")}.`), done.length > 0 && h("details", { style: "margin-top:32px" }, h("summary.quiet", {}, `${many(done.length, "assignment")} done`), h("ul", { style: "margin-top:12px" }, done.map(task)))),
       h("aside.aside", {},
         first && h("section.next", {}, tree(), h("p", {}, `${many(read.length, "text")} to read. Next:`), h("h2", {}, rich(first.title)), h("a.button", { href: first.path }, "Begin")),
+        left.length > 0 && standsAt(read.length),
         S.board.dates?.length > 0 && facts("Coming up", S.board.dates.map((d) => [d.day, d.what])))),
   ];
+}
+/** The whole desk in a few lines, each a way in. */
+function standsAt(read) {
+  const r = S.register, unfinished = those("waiting").length;
+  const rows = [
+    read > 0 && ["#review", "To read and approve", n(read)],
+    unfinished > 0 && ["#review", "Written, not finished", n(unfinished)],
+    r?.known > 0 && ["#verify", "Online with a known fault", n(r.known)],
+    r && ["#verify", "Online, still to verify", `${n(r.left)} of ${n(r.texts)}`],
+  ].filter(Boolean);
+  return rows.length > 0 && h("section.stands", {}, h("h3", {}, "Where things stand"), h("ul", {}, rows.map(([href, name, much]) => h("li", {}, h("a", { href }, h("span", {}, name), h("b", {}, much))))));
 }
 const facts = (title, rows) => h("section", {}, h("h3", {}, title), h("dl", {}, rows.map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))));
 

@@ -107,7 +107,7 @@ function others({ draw }) {
     h("div.tools", {}, search(draw, "Find words in this list"), choose(tally(more[part], by), part === "sentences" ? "All kinds" : "All families", draw)),
     h("p.small.found", {}, many(rows.length, "entry", "entries")),
     rows.slice(0, at.most).map((r) => h("div.gap.gap--one", {}, part === "entries" ? h("a.text__title", { href: `/atom/${r.id}`, target: "_blank" }, rich(r.title)) : h("p", {}, rich(r.sentence ?? r.scope)),
-      h("p.small", {}, part === "sentences" ? h("a", { href: page(r.text), target: "_blank" }, `${r.text}, line ${r.line}`) : part === "narrow" ? h("a", { href: `/atom/${r.id}`, target: "_blank" }, r.id) : `${r.kind.replace("-", " ")} · ${r.family} · ${r.id}`, r.soon && h("b.soon", {}, "Next release mends it")))),
+      h("p.small", {}, part === "sentences" ? h("a", { href: page(r.text), target: "_blank" }, `${r.text}, line ${r.line}`) : part === "narrow" ? h("a", { href: `/atom/${r.id}`, target: "_blank" }, r.id) : [r.kind.replace("-", " "), r.family, r.title !== r.id && r.id].filter(Boolean).join(" · "), r.soon && h("b.soon", {}, "Next release mends it")))),
     further(rows, draw),
   ];
 }

@@ -13,13 +13,17 @@ export const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`
 // Mirrors: a circle { c, r }, or the line of all x with x·n = h, for a vector n of length 1.
 export const circle = (x, y, r) => ({ c: [x, y], r });
 export const wall = (n, h) => ({ n, h });
+/** The point ∞. A round mirror exchanges it with its centre, and it lies on every line. */
+export const INFINITY = [Infinity, Infinity];
+export const finite = (z) => z.every(Number.isFinite);
 export function reflect(m, z) {
+  if (!finite(z)) return m.n ? INFINITY : [...m.c];
   if (m.n) {
     const t = 2 * (z[0] * m.n[0] + z[1] * m.n[1] - m.h);
     return [z[0] - t * m.n[0], z[1] - t * m.n[1]];
   }
-  const d = sub(z, m.c), k = (m.r * m.r) / (d[0] ** 2 + d[1] ** 2);
-  return [m.c[0] + k * d[0], m.c[1] + k * d[1]];
+  const d = sub(z, m.c), k = (m.r * m.r) / (d[0] ** 2 + d[1] ** 2), out = [m.c[0] + k * d[0], m.c[1] + k * d[1]];
+  return finite(out) ? out : INFINITY;
 }
 /** The image of the circle k in the round mirror m, if k does not go through the centre of m. */
 export function reflectCircle(m, k) {
@@ -88,7 +92,7 @@ export const potential = (D, list, z) => list.reduce((s, [x, q], k) => {
 export const limit = (D) => (D <= 2 ? Math.LN2 : total(charges(D, 4000)));
 export const sayBalls = (D, n) => {
   const l = charges(D, n), p = potential(D, l, [-1, 0]);
-  return `${n ? `With ${many(n, "image")} of each first charge` : "With only the two first charges"}, each ball carries ${say(total(l), 5)}. The potential at the far left of the left ball is ${say(p, 5)}, and it should be 1.`;
+  return `${n ? `With ${many(n, "image")} of each first charge` : "With only the two first charges"}, the charges in each ball make ${say(total(l), 5)} together. The potential at the far left of the left ball is ${say(p, 5)}, and it should be 1.`;
 };
 
 // Three touching mirrors over the real line.
@@ -104,6 +108,8 @@ export function wayHome(z, most = 500) {
 export function walls(e, p = 0, q = 1, r = 1, s = 1) {
   return 1 / (q * s) < e ? [] : [[p, q, r, s], ...walls(e, p, q, p + r, q + s), ...walls(e, p + r, q + s, r, s)];
 }
+/** Does the reflection in the mirror k of THREE lift the point z (1), lower it (-1) or keep its height (0)? */
+export const rise = (k, z) => { const t = 1 - 4 * ((z[0] - 0.5) ** 2 + z[1] ** 2); return k < 2 || Math.abs(t) < 1e-12 ? 0 : Math.sign(t); };
 export const NAMES = ["the left line", "the right line", "the circle"];
 export const sayRoom = (z, steps, last) => {
   const b = behind(z);
@@ -148,9 +154,10 @@ export const sayDust = (d, n) => {
 };
 
 // Two raisins and a die.
-export const front = (m, throws, z) => throws.reduce((x, k) => reflect(m[k], x), z);
-export const back = (m, throws, z) => throws.reduceRight((x, k) => reflect(m[k], x), z);
 export const reduce = (throws) => throws.reduce((w, k) => (w.at(-1) === k ? w.slice(0, -1) : [...w, k]), []);
+// Equal neighbours are crossed out first: far out in a word the rounding errors would grow on the way back.
+export const front = (m, throws, z) => reduce(throws).reduce((x, k) => reflect(m[k], x), z);
+export const back = (m, throws, z) => reduce(throws).reduceRight((x, k) => reflect(m[k], x), z);
 export const sayDie = (m, throws, z) => {
   const n = throws.length;
   if (!n) return "Both raisins lie in the middle.";

@@ -102,8 +102,7 @@ piles:
     - ''
     - A star contains a small ball around $0$.
     answer: 1
-    explanation: 'Each ray from $0$ still leaves the star once, so $p$ is defined and factors come out. But for two neighbouring tips $x$ and $y$ the middle
-      lies outside the star: $p(\frac{x + y}2) > 1$ although $p(x) = p(y) = 1$. For an open star around $0$ the points with $p < 1$ are just those of the star, and so the inequality for sums holds exactly if the star is convex.'
+    explanation: 'Each ray from $0$ still leaves the star once, so $p$ is defined and factors come out. For an open star around $0$ the points with $p < 1$ are just those of the star. Since it is not convex, there are points $u$ and $v$ in it and $0 < s < 1$ such that $w = (1 - s)u + sv$ is not in it. So $p(w) \ge 1$. But the inequality for sums would give $p(w) \le (1 - s)p(u) + sp(v) < 1$.'
     lean:
       status: open
       scope: To be written.

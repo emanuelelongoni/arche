@@ -29,7 +29,7 @@ export default function Cover() {
         label="How many numbers the field has"
       />
       <p>
-        The plane over the remainders modulo {p}. Press a point to take the line through it and 0, or to give it back.
+        The plane over the remainders modulo {p}. Press any point other than 0 to take the line through it and 0, or to give it back.
       </p>
       <div className="duo">
         <svg viewBox={`0 0 ${W} 300`} className="art" role="group" aria-label={`A plane with ${p * p} points`}>

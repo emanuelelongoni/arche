@@ -29,7 +29,7 @@ To let the assistant see what you did, download a copy on [your desk](https://ww
 | Part | Where |
 |---|---|
 | The tools `find`, `read`, `connections`, `answer_key`, `my_study`, `keep_note` | `web/lib/mcp/server.ts` |
-| The library as plain text, with solutions left out | `web/lib/mcp/tell.ts` |
+| The library as plain text, with solutions left out; an atom comes with the page that teaches it, where it has one | `web/lib/mcp/tell.ts` |
 | The search, the same as on /find: names, words, formulas and meaning ("The search" in `web/README.md`) | `web/lib/search` |
 | The reader's record, with the calculation of `/next` | `web/lib/mcp/study.ts` |
 | How an assistant should help with an exercise, and how it should review an answer | `web/lib/mcp/skills/helping-with-an-exercise`, `web/lib/mcp/skills/reading-an-answer` |

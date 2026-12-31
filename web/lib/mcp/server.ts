@@ -48,7 +48,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
     "read",
     {
       title: "Read an atom or a reading",
-      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Solutions to exercises are left out; it says where, and how answer_key gives them.",
+      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Where an atom has a page that teaches it, that page comes with it. Solutions to exercises are left out; it says where, and how answer_key gives them.",
       inputSchema: z.object({ id }),
       annotations: READ,
     },

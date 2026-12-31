@@ -93,6 +93,12 @@ export function fromMemory(atom: string): Omit<Exercise, "id"> | null {
   };
 }
 
+/** What a page asks in its own box under the name `from-memory`, where the general question of `fromMemory` stands before it. */
+export function ownFromMemory(id: string): Omit<Exercise, "id"> | null {
+  const [page, name, more] = id.split("/");
+  return name === "from-memory" && more === undefined && fromMemory(page) ? written(page, name) : null;
+}
+
 export function exercise(id: string): Exercise | null {
   const [page, name, more] = id.split("/");
   if (more !== undefined) return null;

@@ -3,7 +3,8 @@ import { developments, shownIn } from "../developments";
 import { pileAsWritten } from "../drills";
 import { formOf, withNotes, type Item } from "../form";
 import { gathered } from "../inquiries";
-import { exercise } from "../review/exercise";
+import { GROUPS, pageAsWritten, type RawEntry } from "../pages";
+import { exercise, ownFromMemory } from "../review/exercise";
 import { fixed } from "../review/fixed";
 import { atomTitle } from "../render";
 import { hasAtom, incoming, KIND, kindName, loadAtom, type Atom } from "../repo";
@@ -52,7 +53,7 @@ const HELP = (id: string) => `Before you help with it, call answer_key with ${id
 const YOURS = "(Here the page shows the reader's own answer again";
 
 /** A reading for somebody who does not see the page: all its words, with what the page folds away marked as such, and without the answers to its exercises. */
-function reading(source: string, page: string): string {
+function reading(source: string, page: string, lists: { techniques?: string; neighbours?: string } = {}): string {
   const { items, notes } = formOf(source);
   const pictures = (t: string) => t.replace(/^!\[[^\]]*\]\s*$/gm, "(A picture stands here on the page.)");
   const words = (t: string) => pictures(withNotes(t, notes, (note, phrase) => `(Note in the margin${phrase ? `, at “${phrase}”` : ""}: ${pictures(note).trim()})`)).trim();
@@ -86,14 +87,14 @@ function reading(source: string, page: string): string {
       case "live":
         return "(Something to try with one's own hands stands here on the page.)";
       case "bench":
-        return `(The proof ${i.atom} stands here on the page, and the reader can take one of its conditions away.)`;
+        return `(A proof of ${i.atom} stands here on the page, line by line, and the reader can take one of its conditions away.)`;
       case "worlds":
         return `(The ${i.proof ? "proof" : "statement"} stands here on the page in several settings.)`;
       case "proofs":
         return "(A map of proofs stands here on the page.)";
       case "neighbours":
       case "techniques":
-        return "";
+        return lists[i.type] ?? "";
       case "check":
         return `(An exercise with a fixed answer stands here on the page. ${HELP(`${page}.${i.name}`)})`;
       case "drills": {
@@ -112,6 +113,36 @@ function reading(source: string, page: string): string {
   return afar(items.map(say).filter(Boolean).join("\n\n").replace(/\n{3,}/g, "\n\n"));
 }
 
+/** The page that teaches an atom, where it has one. */
+function teaching(id: string): string {
+  const page = pageAsWritten(id);
+  if (!page) return "";
+  const { front, source } = page;
+  const entry = ({ atom, name, says, how, more }: RawEntry) => `- ${name}${atom ? ` (${atom})` : ""}: ${[says, how && `(In what sense it is the same: ${how}.)`, more && `More about it: ${more}`].filter(Boolean).join(" ")}`;
+  const neighbours = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).flatMap((k) => {
+    const g = front.neighbours?.[k];
+    return g ? [[`${GROUPS[k]}:`, ...(g.note ? [g.note.replace(/^!\[[^\]]*\]\s*$/gm, "").trim()] : []), ...g.items.map(entry)].join("\n")] : [];
+  });
+  const lists = {
+    techniques: front.techniques?.length ? front.techniques.map(entry).join("\n") : "",
+    neighbours: neighbours.join("\n\n"),
+  };
+  const around = Array.isArray(front.reading) ? front.reading : front.reading ? [{ id: front.reading, says: "" }] : [];
+  const readings = around.flatMap(({ id: r, says }) => {
+    const d = developments().get(r);
+    return d ? [`- ${d.title} (${r}) ${addressOf(r)}${says ? ` ${says}` : ""}`] : [];
+  });
+  return afar([
+    "## Its page on the site, which teaches it",
+    front.says ? `In plain words: ${front.says.trim()}` : "",
+    front.needs ? `What it takes for granted: ${front.needs.trim()}` : "",
+    readings.length ? `${Array.isArray(front.reading) ? "Whole readings are built around it" : "How one comes to this, step by step"}:\n${readings.join("\n")}` : "",
+    reading(source, id, lists),
+  ]
+    .filter(Boolean)
+    .join("\n\n"));
+}
+
 export function open(id: string): string | null {
   const d = developments().get(id);
   if (d) return `# ${plain(d.title)}\nReading ${id}. ${addressOf(id)}\n${DRAFT}\n\n${plain(reading(d.source, id))}`;
@@ -124,6 +155,8 @@ export function open(id: string): string | null {
   const parts = [`# ${nameOf(id)}\n${kindName(a.kind)} ${id}. ${addressOf(id)}\n${DRAFT}`, plain(a.body), leanOf(a)];
   if (a.proves) parts.push(`It proves: ${nameOf(a.proves)} (${a.proves})`);
   if (a.kind === "problem") parts.push(x.solutions.length ? `The library has a solution, which is not shown here. ${HELP(id)}` : "The library has no solution to it.");
+  const page = teaching(id);
+  if (page) parts.push(plain(page));
   if (a.kind === "technique") {
     const work = acrossSubjects(occurrences(id)).slice(0, 12);
     if (work.length) parts.push(`At work, among ${x.atWork.length} proofs, in:\n${work.map((o) => line(o.about, loadAtom(o.proof)?.techniques?.find((t) => t.atom === id && isSentence(t.citation ?? ""))?.citation)).join("\n")}`);
@@ -165,7 +198,11 @@ export function key(id: string): string | null {
     const said = fixed(id);
     return said && afar(said.replace(REF, (_, i: string, w?: string) => w ?? nameOf(i)));
   }
+  const own = ownFromMemory(id);
   return afar([
+    own
+      ? `Two exercises have this id. Ask which one the person sees, unless you know.\n\nThe first stands on the page of ${id.split("/")[0]}:\n${own.question}\n\n${own.hints?.length ? `${items("Hints that the page offers, one after the other:", own.hints)}\n\n` : ""}One good answer from the library. Any other correct route is as good.\n${own.answer}\n\nThe second is the general question that the site asks when somebody comes back to the theorem later:`
+      : "",
     `Exercise ${id}\n${x.question}`,
     x.hints?.length ? items("Hints that the page offers, one after the other:", x.hints) : "",
     x.answer ? `One good answer from the library. Any other correct route is as good.\n${x.answer}` : "The library has no answer to this exercise.",

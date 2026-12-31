@@ -10,7 +10,7 @@ import { ROOT, hasAtom, type LeanRecord } from "./repo";
 const DIR = path.join(ROOT, "library", "pages");
 
 /** The kinds of neighbour, in the order in which they are shown. */
-const GROUPS = {
+export const GROUPS = {
   same: "The same, said differently",
   stronger: "More general",
   weaker: "A special case",
@@ -19,7 +19,7 @@ const GROUPS = {
   next: "What rests on it",
 } as const;
 
-interface RawEntry {
+export interface RawEntry {
   atom?: string;
   name: string;
   says: string;
@@ -64,15 +64,22 @@ export interface PageView {
   named: Set<string>;
 }
 
-export function pageOf(id: string): PageView | null {
+/** The page as its file has it, for whoever needs the words and no page. */
+export function pageAsWritten(id: string): { front: Front; source: string } | null {
   const file = path.join(DIR, `${id}.md`);
   if (!hasAtom(id) || !existsSync(file)) return null;
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(file, "utf8"));
   if (!m) throw new Error(`library/pages/${id}.md has no front matter`);
-  const front = parse(m[1]) as Front;
+  return { front: parse(m[1]) as Front, source: m[2] };
+}
+
+export function pageOf(id: string): PageView | null {
+  const written = pageAsWritten(id);
+  if (!written) return null;
+  const { front, source } = written;
   const around = Array.isArray(front.reading) ? front.reading : [];
   const devs = Array.isArray(front.reading) ? around.map((r) => r.id) : front.reading ? [front.reading] : [];
-  const { blocks, sections } = readingOf({ id, title: atomTitle(id), source: m[2], figuresOf: devs });
+  const { blocks, sections } = readingOf({ id, title: atomTitle(id), source, figuresOf: devs });
   const entry = ({ atom, name, says, how, more }: RawEntry): Entry => ({ atom: atom && hasAtom(atom) ? atom : undefined, name: inline(name), says: inline(says), how: how ? inline(how) : "", more });
   const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).flatMap((k) => {
     const g = front.neighbours?.[k];

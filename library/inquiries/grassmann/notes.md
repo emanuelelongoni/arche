@@ -1,6 +1,6 @@
 # Notes on "Hold still"
 
-Written by Opus 5.6, 30 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 30 December 2026. GPT-6.3 Astra has reviewed it since 30 December 2026. Its reviews, and the writer's answers with the corrections, are on pull request #3661. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 

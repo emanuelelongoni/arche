@@ -4,7 +4,7 @@ export type Term = { v: string } | { n: number } | { op: "+" | "-" | "*"; a: Ter
 export type Law = { left: Term; right: Term; letters: string[] };
 export type World<T> = { all: readonly T[]; mul: (a: T, b: T) => T; inv: (a: T) => T; num: (n: number) => T; add?: (a: T, b: T) => T; neg?: (a: T) => T; same: (a: T, b: T) => boolean };
 
-/** Reads "x x' x = x". With `ring` the signs + and − and every whole number are allowed, without it only the neutral element e or 1. Says in words what it cannot read. */
+/** Reads "x x' x = x". With `ring` the signs + and − and the numbers 0, 1, 2, … are allowed, without it the only constant is the neutral element, e or 1. Numbers and exponents have at most three digits, and two powers may not follow each other. Says in words what it cannot read. */
 export function read(text: string, ring: boolean): Law | string {
   const s = text.replace(/\s+/g, " ").replace(/·/g, "*").replace(/−/g, "-").replace(/⁻¹/g, "'").trim();
   const sides = s.split("=");

@@ -131,7 +131,7 @@ The finite fields have the sizes $2, 3, 4, 5, 7, 8, 9, 11, 13, 16, \dots$, the p
 :::pause
 A law passes to parts, images and products. [Other sentences lose one of the three](/read/dev.alg.laws.preserved.none-and-some): "there is" can be lost in a part, "if" in an image, "or" in a product. Which of these losses can a new name prevent?
 +++
-The first. If the partner has a name, a part must contain it. The second sometimes: with a name $r$ for the root the law $r(yy) = y$ says that from $yy = zz$ follows $y = z$. The third not, if the "or" stands between two equations, and in one place of a product only the first is true and in another only the second. For an equation is true in a product exactly if it is true in each place, whatever is named.
+The first. If the partner has a name, a part must contain it. The second sometimes: with a name $r$ for the root the law $r(yy) = y$ says that from $yy = zz$ follows $y = z$. The third not, if the "or" stands between two equations, and in one place of a product only the first is true and in another only the second. For insert elements of the product for the letters. Then an equation is true for them exactly if it is true in each place, whatever is named.
 :::
 
 So one can sort the axioms.

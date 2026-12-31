@@ -11,7 +11,7 @@ const Y = (v: number) => 180 - 38 * Math.min(4.2, Math.max(-4, Math.log10(v)));
 /** The large number for a place of the slider, rounded. We calculate with the rounded number. */
 const large = (at: number) => { const v = 10 ** (at / 8); return v < 10 ? Math.round(10 * v) / 10 : Math.round(v); };
 
-/** The terms k!/λ^k, each of which begins only when it has become small. */
+/** The terms k!/λ^k. Each of them except the constant one begins only when it has become small. */
 export default function Late() {
   const [at, setAt] = useState(8);
   const lam = large(at);

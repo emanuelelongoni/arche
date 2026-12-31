@@ -36,7 +36,7 @@ $$\frac{f(x) - p}{x - p} = \frac{f(x) - f(p)}{x - p} .$$
 This is the quotient whose limit is the slope of $f$ at $p$. So near $p$ each step multiplies the error by almost the same number, $f'(p)$.
 :::
 
-So near $p$ the error is multiplied by almost $f'(p)$, the slope at $p$. That is the whole secret. For the cosine the slope at $p$ is $-\sin p \approx -0.674$. The errors shrink by about a third at each press, and they change sign, so the display jumps from one side of $p$ to the other. For the doubled cosine the resting point is $p \approx 1.0299$, and the slope there is $-2\sin p \approx -1.714$. Each step makes a small error almost twice as large.
+So near $p$ the error is multiplied by almost $f'(p)$, the slope at $p$. That is the whole secret. For the cosine the slope at $p$ is $-\sin p \approx -0.674$. Close to $p$ an error that is not $0$ shrinks by about a third at each press, and it changes its sign, so the display jumps from one side of $p$ to the other. For the doubled cosine the resting point is $p \approx 1.0299$, and the slope there is $-2\sin p \approx -1.714$. Each step makes a small error almost twice as large.
 
 The number $\lambda = f'(p)$ is called the [multiplier][^picture] of the fixed point.
 
@@ -57,7 +57,9 @@ First find $r$ for one step. Why may you use the same $r$ for the next step?
 The quotient $\frac{f(x) - p}{x - p}$ tends to $f'(p)$ as $x \to p$. As $|f'(p)| < s$, there is $r > 0$ such that the quotient has at most the size $s$ for $0 < |x - p| < r$. So $|f(x) - p| \le s\,|x - p|$ for all these $x$, and also for $x = p$. As $s < 1$, the point $f(x)$ is again closer than $r$ to $p$. So the same estimate can be used for the next step, and so on. After $n$ steps we have the factor $s^n$.
 :::
 
-So if $|f'(p)| < 1$, the differences cannot keep the point from coming in. Within $r$ each step makes the error at most $s$ times as large, so the next point is again within $r$, and the same bound holds again. The bound is all that we have shown. After many steps the error itself may still be many times larger or smaller than $f'(p)^n(x - p)$.
+So if $|f'(p)| < 1$, the differences cannot keep the point from coming in. Within $r$ each step makes the error at most $s$ times as large, so the next point is again within $r$, and the same bound holds again. The bound is all that we have shown. [After many steps the error may still be many times larger or smaller than $f'(p)^n(x - p)$.][^apart]
+
+[^apart]: Take the numbers $t_j = \frac j{2^j}$ for $j = 2, 3, \dots$ and let $f(t_j) = t_{j+1}$ and $f(x) = \frac x2$ for all other $x$. As $\frac{t_{j+1}}{t_j} = \frac{j+1}{2j} \to \frac12$, we have $f'(0) = \frac12$. From $t_j$ the error after $n$ steps is $\frac{j+n}j$ times as large as $\frac{t_j}{2^n}$, and this factor grows beyond every bound. With $t_j = \frac1{j\,2^j}$ in the same way the factor is $\frac j{j+n}$, and it tends to $0$.
 
 If $|f'(p)| > 1$, take $s$ between $1$ and $|f'(p)|$. Then near $p$ each step makes the error at least $s$ times as large. This goes on as long as the point is near. So a point that starts near $p$, but not at $p$ itself, cannot stay near.
 
@@ -92,12 +94,12 @@ The number to measure is the slope at the resting point. What counts is whether 
 
 ## What does one more digit cost?
 
-Let an orbit come in without ever hitting $p$. In the long run each step multiplies the error by about $\lambda$. So for a fixed number $k$, in the long run $k$ steps multiply it by about $\lambda^k$, and its size by about $|\lambda|^k$. We say that a *digit* is gained when the size of the error has become ten times smaller.
+Let an orbit come in without ever hitting $p$. In the long run each step multiplies the error by about $\lambda$. So for a fixed number $k$, in the long run $k$ steps multiply it by about $\lambda^k$, and its size by about $|\lambda|^k$. Let $e_n$ be the error after $n$ steps. We count a new *digit* each time when $|e_n|$ falls below the next one of $\frac{|e_0|}{10}, \frac{|e_0|}{100}, \frac{|e_0|}{1000}, \dots$
 
 :::pause digits
 About how many presses of the cosine key does one more digit cost, on average and in the long run? Does this fit the forty presses for seven digits?
 +++
-From $0.674^k = \frac1{10}$ we get $k = \frac{\ln 10}{-\ln 0.674} \approx 5.8$. So sometimes five presses are enough for a digit and mostly six are needed, on average $5.8$. Seven digits cost about $41$ presses, and this fits. *In the long run the average price of a digit is the same*, however many digits you have already. This is called *linear convergence*.
+From $0.674^k = \frac1{10}$ we get $k = \frac{\ln 10}{-\ln 0.674} \approx 5.8$. More exactly, let $D_n = \log_{10}\frac{|e_0|}{|e_n|}$. A digit is counted when $D_n$ passes the next whole number. Each press adds to $D_n$ the logarithm of $\frac{|e_n|}{|e_{n+1}|}$, and this tends to $-\log_{10}(\sin p) \approx 0.1716$. So the mean of what the presses add tends to the same number, and a digit costs on average about $\frac1{0.1716} \approx 5.8$ presses. From some press on each one adds between $\frac16$ and $\frac15$. So then a new digit comes after five or six presses. Seven digits cost about $41$ presses, and this fits. *In the long run the average price of a digit is the same*, however many digits you have already. This is called *linear convergence*.
 :::
 
 The nearer the multiplier is to $0$, the cheaper the digits. If it *is* $0$, even this price falls: the digits gained in one step become more and more, or the orbit hits $p$. [Newton's method](/read/dev.ana.deriv.newton.what-was-dropped) is built so that the root which it looks for has the multiplier $0$, [if the function has a continuous derivative near this root and the slope at the root is not $0$][^newton]. One then calls the fixed point *superattracting*.
@@ -148,7 +150,7 @@ With $x - x^3 = x(1 - x^2)$ each step brings the point nearer to $0$, from both 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Watch the error. Near a fixed point each step multiplies it by nearly the slope there.
-- Smaller than one in size: what is near comes in, and if the slope is not $0$, a digit has a steady average price. Larger than one: what is near, but not at the point itself, must leave at some time.
+- Smaller than one in size: what is near comes in. If the slope is not $0$ and the orbit never hits the point, a digit has a steady average price in the long run. Larger than one: what is near, but not at the point itself, must leave at some time.
 - A cycle has one multiplier, the product of the slopes along it.
 - If the size is exactly one, the slope does not know. One has to look at what is left of the step without its linear part, sometimes over two steps.
 :::
@@ -174,7 +176,7 @@ From $v = au - au^2$ and $u = av - av^2$ we get by subtracting $v - u = a(u - v)
 
 The multiplier is
 $$\begin{aligned} a(1 - 2u)\cdot a(1 - 2v) &= a^2\bigl(1 - 2(u + v) + 4uv\bigr) \\ &= a^2 - 2a(a + 1) + 4(a + 1) \\ &= 4 + 2a - a^2 = 5 - (a - 1)^2 . \end{aligned}$$
-For $a > 3$ this is less than $1$, and it falls as $a$ grows. (At $a = 3$ the formula gives $1$, but there $u = v$, and there is no pair.) It is $-1$ for $(a - 1)^2 = 6$. So its size is less than $1$ exactly for $3 < a < 1 + \sqrt6 \approx 3.449$, and there the pair attracts. For larger $a$ it does not. At $a = 1 + \sqrt6$ itself the multiplier alone does not decide. For $a = 3.2$ we find again $5 - 4.84 = 0.16$.
+For $a > 3$ this is less than $1$, and it falls as $a$ grows. (At $a = 3$ the formula gives $1$, but there $u = v$, and there is no pair.) It is $-1$ for $(a - 1)^2 = 6$. So its size is less than $1$ exactly for $3 < a < 1 + \sqrt6 \approx 3.449$, and there the pair attracts. For larger $a$ the size is greater than $1$, and $u$ and $v$ are repelling for $f \circ f$. At $a = 1 + \sqrt6$ itself the multiplier alone does not decide. For $a = 3.2$ we find again $5 - 4.84 = 0.16$.
 :::
 
 :::write minus proof | Exactly minus one

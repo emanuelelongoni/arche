@@ -68,7 +68,7 @@ The first equation gives $a = 2b$. Then $3a = 6b$, and this has to be $4b$. So $
 Let $G$ be given by letters $x_1, \dots, x_k$ and relators. Homomorphisms from $G$ to a commutative group $H$, written additively, are the solutions of a system of equations in $H$. Each relator gives one equation, whose coefficients are the sums of its exponents.
 :::
 
-For two letters and two relators the shadow has as many elements as the parallelogram has units of area, if this area is not $0$. If it is $0$, the shadow is infinite. The same holds for $n$ letters and $n$ relators with the determinant.
+For two letters and two relators the shadow has as many elements as the parallelogram has units of area, if this area is not $0$. If it is $0$, the shadow is infinite. The same holds for $n$ letters and $n$ relators with the absolute value of the determinant.
 
 ::live grp-presentations/shadow
 
@@ -141,9 +141,9 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - In a commutative group only the sums of exponents of a relation are left. So homomorphisms to commutative groups are solutions of linear equations.
 - If there are fewer relators than letters, there is always a homomorphism onto $\mathbb Z$, and the group is infinite.
-- For equally many relators and letters the determinant gives the number of elements of the shadow, the abelianisation.
+- For equally many relators and letters the absolute value of the determinant is the number of elements of the shadow, the abelianisation, if it is not $0$. If the determinant is $0$, the shadow is infinite.
 - The shadow is an image of the group. If it is large, so is the group. If it is small, the group may still be large, and even a group without a shadow need not be trivial.
-- A relation $u = v$ demands less than $u = v = e$. What the common value is, one learns from a model in which it is not $e$.
+- A relation $u = v$ demands no more than $u = v = e$, and often less. That the common value need not be $e$ one learns from a model in which it is not $e$.
 :::
 
 ## Problems

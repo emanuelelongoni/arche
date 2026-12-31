@@ -62,7 +62,7 @@ This is the theorem about [rings of beads](/read/dev.geo.circles.beads.four-in-a
 [The picture shows examples of the three cases.][^ways] The usual names are: *elliptic* for $|\kappa| = 1$, *loxodromic* for other $\kappa$ (also *hyperbolic* if $\kappa$ is positive), and *parabolic* for one fixed point.
 
 [^ways]: ![ways]
-  On the left $|\kappa| = 1$, and each point stays on one circle around a fixed point. In the middle $\kappa$ is positive and not $1$, and each point goes on an arc from one fixed point towards the other. (For other $\kappa$ with $|\kappa| \ne 1$ it also turns on its way.) On the right there is one fixed point, and the points go on circles that touch each other there.
+  The thick dots are the fixed points. The curves show where the other points go. On the left $|\kappa| = 1$, and each of them stays on a circle around a fixed point, or on the line between these circles. In the middle $\kappa$ is positive and not $1$, and each goes on an arc from one fixed point towards the other, or on the line through both. (For other $\kappa$ with $|\kappa| \ne 1$ it also turns on its way.) On the right there is one fixed point, and the others go on circles that touch each other there, or on their common tangent.
 
 ::drills simple
 
@@ -87,7 +87,7 @@ $\kappa + \frac1\kappa = 2\cos\theta$. So $\tau = 2 + 2\cos\theta = 4\cos^2\frac
 
 Conversely let $\tau = 2 + 2\cos\theta \ne 4$. Then the map is no shift, and the solutions of the quadratic equation are $\cos\theta \pm i\sin\theta$. So $\kappa$ is one of these two.
 
-After $j$ steps it has turned by $j\theta = 360^\circ \cdot \frac{jq}n$. This is a multiple of the full turn exactly if $n$ divides $jq$, and so exactly if $n$ divides $j$. *The first time is $j = n$.*
+After $j$ steps it has turned by $j\theta = 360^\circ \cdot \frac{jq}n$ or by $-j\theta$. Both are multiples of the full turn exactly if $n$ divides $jq$, and so exactly if $n$ divides $j$. *The first time is $j = n$.*
 :::
 
 For $\frac{2z + 1}{1 - z}$ the trace is $3$ and the determinant $3$. So $\tau = 3$ and $2\cos\theta = 1$. *It turns by $60^\circ$ around two points* that are not opposite on our globe. That is why it came home after six steps, although it was not a turn of this sphere. It is one of another sphere.

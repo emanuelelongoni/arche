@@ -42,7 +42,7 @@ export default function Zigzag() {
   return (
     <>
       <p>
-        Your curve lies in a ribbon of the half width <Scrub value={r} min={2} max={20} px={12} label="The half width of the ribbon in hundredths" show={(v) => dec(v / 100)} on={setR} />. Lay a zigzag with <i>K</i> ={" "}
+        Your curve lies in a ribbon of the half width <Scrub value={r} min={2} max={20} px={12} label="The half width of the ribbon" show={(v) => dec(v / 100)} on={setR} />. Lay a zigzag with <i>K</i> ={" "}
         <Scrub value={K} min={1} max={3180} step={K < 60 ? 1 : K < 400 ? 5 : 20} px={6} label="How fine the zigzag is" on={setK} /> teeth over it. It is to be steeper than <i>n</i> = <Scrub value={n} min={1} max={60} px={10} label="The absolute slope that short chords from every point must exceed" on={setN} /> near every point.
       </p>
       <div className="duo">

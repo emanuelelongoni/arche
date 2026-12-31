@@ -192,7 +192,7 @@ A homomorphism from $\mathbb Z/m$ to $A$ is an element of $A[m]$, and a rule $mx
 
 By hand at $C[m]$: if $mb\in mA$, say $mb=ma$, then $b-a$ lies in $B[m]$ and is over $c$. Conversely, if $c$ comes from $b\in B[m]$, then $mb=0$. At $A/mA$: if $a=mb$ with $b\in B$, then the image $c$ of $b$ satisfies $mc=0$, and $c$ goes to the class of $a$. Conversely, the class of $mb$ is $0$ in $B/mB$.
 
-3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. By the equalities both sides are $|B[m]|\cdot|A/mA|\cdot|C/mC|$ anyway. *The sizes alone tell nothing new. What is new are the maps.*
+3. $B$ is finite as well. The map $b\mapsto mb$ from $B$ to itself has the kernel $B[m]$ and the image $mB$. So $|B|=|B[m]|\cdot|mB|$, and $|B/mB|=|B[m]|$. The same holds for $A$ and $C$. In an exact sequence of finite groups between zeros the product of the sizes at the odd places [equals the product at the even places](/read/dev.mod.sequences.short.lock-and-counter): $|A[m]|\cdot|C[m]|\cdot|B/mB|=|B[m]|\cdot|A/mA|\cdot|C/mC|$. By the equalities both sides are $|B[m]|\cdot|A/mA|\cdot|C/mC|$ anyway. So this equality tells nothing new. *But the single sizes tell how large the image of the middle map is:* by exactness it has $|A[m]|\cdot|C[m]|/|B[m]|$ elements.
 :::
 
 :::write more-ways proof | More ways than fractions

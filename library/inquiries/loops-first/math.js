@@ -127,14 +127,18 @@ export const turned = (pts) => {
   for (let i = 1; i <= n; i++) out.push(out[i - 1] + near(dir[i % n] - dir[i - 1]) / TAU);
   return out;
 };
+/** Does the pencil stand still on the side i? Then it has no direction there. */
+export const still = (pts, i) => ((p, q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 1e-9)(pts[i % pts.length], pts[(i + 1) % pts.length]);
 /** The first step at which the direction is not clear: the pencil stands still, or it turns back sharply. */
 export const unclear = (pts) => {
-  const n = pts.length, side = (i) => [0, 1].map((c) => pts[(i + 1) % n][c] - pts[i % n][c]), still = (i) => Math.hypot(...side(i)) < 1e-9;
-  for (let i = 1; i <= n; i++) if (still(i - 1) || still(i) || Math.abs(near(step([0, 0], side(i)) - step([0, 0], side(i - 1)))) > 0.8 * Math.PI) return i;
+  const n = pts.length, side = (i) => [0, 1].map((c) => pts[(i + 1) % n][c] - pts[i % n][c]);
+  if (still(pts, 0)) return 0;
+  for (let i = 1; i <= n; i++) if (still(pts, i) || Math.abs(near(step([0, 0], side(i)) - step([0, 0], side(i - 1)))) > 0.8 * Math.PI) return i;
   return Infinity;
 };
 export const turning = (pts) => Math.round(turned(pts).at(-1));
 export const turnWords = (pts, i) => {
+  if (still(pts, i)) return "The pencil is standing still here, so it has no direction. Draw a line without stops.";
   if (i >= unclear(pts)) return "Here the direction is not clear. Draw a line without stops and without sharp turns back.";
   const t = turned(pts), end = i >= pts.length;
   return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${say(t[i])} rounds.`;
@@ -229,6 +233,13 @@ export const wordWords = (pts) => {
   const w = word(pts), s = short(w), on = nails.some(([x, y]) => pts.some((p) => p[0] === x && p[1] < y));
   return `${on ? "Corners on a cut are first moved a little to the left. " : ""}Word: ${show(w)}. ${w === s ? (w ? "Nothing can be crossed out." : "The line never crosses a cut.") : `Short word: ${show(s)}.`}`;
 };
+/** What smoothing has done to the word of a stroke, if it has done something. */
+export const wordChange = (stroke, pts) => {
+  if (noWord(pts)) return "";
+  if (noWord(stroke)) return " Before it was smoothed, your stroke came too close to a nail or began on a cut.";
+  const s = short(word(stroke));
+  return s === short(word(pts)) ? "" : ` Smoothing has changed the short word. For your stroke itself it was: ${show(s)}.`;
+};
 const through = (corners) => even(corners.flatMap((p, i) => {
   // a soft line through the corners
   const n = corners.length, a = corners[(i + n - 1) % n], b = corners[(i + 1) % n], c = corners[(i + 2) % n];
@@ -297,27 +308,31 @@ export const knotWords = (R, colours) => {
 
 // ---- the three moves of a shadow, each as strands from the lowest to the uppermost; 0 is before, 1 is after
 const steps = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+/** Up to here the little loop is large enough to show which of its two strands is above. */
+export const SEEN = 0.25;
 export const move = (kind, at) => {
   if (kind === "loop") {
-    const p = 1.5 - 3 * at, k = 130 / (4.913 - 1.7 * p), half = (from, to) => steps(60, (h) => {
+    // The two halves cross at u = -√p and u = √p. The gap is cut 18 to each side of this place.
+    const p = 1.5 - 3 * at, k = 130 / (4.913 - 1.7 * p), part = (from, to) => steps(60, (h) => {
       const u = from + (to - from) * h;
-      return [k * (u ** 3 - p * u), 70 - 52 * u * u + 10];
+      return [k * (u ** 3 - p * u), 80 - 52 * u * u];
     });
-    return [{ points: half(-1.7, 0), colour: "x", skip: 0 }, { points: half(0, 1.7), colour: "x", skip: 14 }];
+    const u = Math.sqrt(Math.max(0, p)), d = 18 / Math.hypot(2 * k * p, 104 * u);
+    return [{ points: part(-1.7, 0), colour: "x" }, { points: part(0, 1.7), colour: "x", gap: at <= SEEN ? part(u - d, u + d) : null }];
   }
   if (kind === "over") return [
-    { points: steps(1, (h) => [35, -105 + 210 * h]), colour: "y", skip: 0, name: ["y", [52, -92]] },
-    { points: steps(80, (h) => [-95 + (30 + 150 * at) * Math.exp(-(((h - 0.5) * 5) ** 2)), -105 + 210 * h]), colour: "x", skip: 0, name: ["x", [-112, -92]] },
+    { points: steps(1, (h) => [35, -105 + 210 * h]), colour: "y", gap: "all", name: ["y", [52, -92]] },
+    { points: steps(80, (h) => [-95 + (30 + 150 * at) * Math.exp(-(((h - 0.5) * 5) ** 2)), -105 + 210 * h]), colour: "x", gap: "all", name: ["x", [-112, -92]] },
   ];
   const y = 48 - 96 * at;
   return [
-    { points: steps(1, (h) => [-140 + 280 * h, y]), colour: "z", skip: 0, name: ["z", [-132, y - 12]] },
-    { points: steps(1, (h) => [-105 + 210 * h, 105 - 210 * h]), colour: "y", skip: 0, name: ["y", [-130, 112]] },
-    { points: steps(1, (h) => [-105 + 210 * h, -105 + 210 * h]), colour: "x", skip: 0, name: ["x", [-130, -98]] },
+    { points: steps(1, (h) => [-140 + 280 * h, y]), colour: "z", gap: "all", name: ["z", [-132, y - 12]] },
+    { points: steps(1, (h) => [-105 + 210 * h, 105 - 210 * h]), colour: "y", gap: "all", name: ["y", [-130, 112]] },
+    { points: steps(1, (h) => [-105 + 210 * h, -105 + 210 * h]), colour: "x", gap: "all", name: ["x", [-130, -98]] },
   ];
 };
 export const moveWords = (kind, at) => {
-  if (kind === "loop") return at < 0.5 ? "The piece crosses itself once." : "There is no crossing any more.";
+  if (kind === "loop") return at <= SEEN ? "The piece crosses itself once." : at < 0.5 ? "The piece still crosses itself once. The little loop is now too small to show which strand is above." : "There is no crossing any more.";
   if (kind === "over") return -65 + 150 * at < 35 ? "The two pieces do not cross in the picture." : "The piece x lies over y, with two crossings.";
   return at === 0.5 ? "All three cross at one place. Go on." : `The lowest piece z runs on one side of the crossing of x and y${at > 0.5 ? ", now on the other one" : ""}.`;
 };

@@ -76,6 +76,22 @@ assert(tested > 30, `only ${tested} smooth lines`);
   }
 }
 
+// a line that has shrunk to a point has no direction, from the very beginning on
+{
+  const paper = (p) => X.fromFinger(p).map((q) => q.map((v) => Math.round(v * 1e4) / 1e4)), point = paper(range(240).map((i) => [i % 2 ? 0.9 : 0.1, 0.52]));
+  assert(X.unclear(point) === 0 && X.turnWords(point, 0).startsWith("The pencil is standing still") && X.still(point, 0));
+  // sixteen narrow rounds: smoothing takes them off the nail, and this is said
+  const rounds = range(240).map((i) => [0.2 + 0.18 * Math.cos((2 * Math.PI * i) / 15), 0.52 + 0.18 * Math.sin((2 * Math.PI * i) / 15)]);
+  assert(X.word(rounds) === "a".repeat(16) && X.word(paper(rounds)) === "" && X.wordChange(rounds, paper(rounds)).includes("Smoothing has changed the short word"));
+  assert.equal(X.wordChange(X.cords.one.points, X.cords.one.points), "");
+}
+// the gap of the little loop lies at its crossing
+for (let k = 0; k < 50; k++) {
+  const [low, high] = X.move("loop", k / 100), p = 1.5 - (3 * k) / 100, y = 80 - 52 * p;
+  assert(X.crossings([...low.points, ...high.points.slice(1), [300, -300], [-300, -300]]).some((c) => Math.hypot(c.at[0], c.at[1] - y) < 0.6), k);
+  assert(k / 100 <= X.SEEN ? high.gap.some((q) => Math.hypot(q[0], q[1] - y) < 0.01) && high.gap[0][1] > y + 8 && high.gap.at(-1)[1] < y - 8 : high.gap === null && X.moveWords("loop", k / 100).includes("too small"));
+}
+
 // the two ways through the triangle: a line without crossings, one round on both, and two halves on the long one
 {
   const pts = range(480).map((i) => X.bean(i / 480));

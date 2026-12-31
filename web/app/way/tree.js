@@ -35,7 +35,8 @@ export function treeTools({ R, topics, S, has }) {
     const nx = next(o),
       kinds = o.stages.map((s) => state(s, nx));
     if (!small) return cards(o, { nx, kinds, chosen, room, compact });
-    const L = Way.layout(o.needs, { w: 16, h: 16, gap: 20, row: 38 });
+    // In a large poset the lines that pass by lie closer, or it would become wide and flat.
+    const L = Way.layout(o.needs, { w: 16, h: 16, gap: 20, row: 38, thin: o.stages.length > 50 ? -14 : 12 });
     const held = o.stages.map((_, k) => {
       let c = 0;
       const seen = new Set();
@@ -52,10 +53,10 @@ export function treeTools({ R, topics, S, has }) {
     const p = 14;
     const buds = o.stages.map((s, k) => {
       const bud = s.fruit
-        ? '<circle class="fruit" r="8"/>'
+        ? `<circle class="fruit" r="8"${s.for ? ` style="fill:${css(ink(s.for[0]))};stroke:none"` : ""}/>`
         : `<path class="leaf ${kinds[k]}" transform="scale(1.15)" d="M0-7.4A8.5 8.5 0 0 1 0 7.4A8.5 8.5 0 0 1 0-7.4Z"/>`;
       const title = nodeTitle(name(s));
-      const control = compact ? `role="button" tabindex="-1" data-k="${k}" aria-label="${title}"` : "";
+      const control = compact ? `role="button" tabindex="${compact === "page" ? 0 : -1}" data-k="${k}" aria-label="${title}"` : "";
       return `<g transform="translate(${L.at[k]})" data-node-title="${title}" ${control}><circle r="15" fill="transparent"/>${bud}</g>`;
     });
     return `<svg class="mini" viewBox="${-p} ${-p} ${L.width + 2 * p} ${L.height + 2 * p}" role="${compact ? "group" : "img"}" aria-label="${o.stages.length} stages"><g class="lines">${line}</g>${buds.join("")}</svg>`;
@@ -161,15 +162,16 @@ export function nodeTitle(html) {
 export function watchWays(root, signal) {
   let on = null;
   const clear = () => {
-    on?.closest(".tree")?.classList.remove("shown");
-    on?.closest(".tree")?.querySelectorAll(".shows").forEach((el) => el.classList.remove("shows"));
+    const tree = on?.closest(".tree, .mini");
+    tree?.classList.remove("shown");
+    tree?.querySelectorAll(".shows").forEach((el) => el.classList.remove("shows"));
     on = null;
   };
   const over = (e) => {
-    const stage = e.target.closest?.(".tree .stage");
+    const stage = e.target.closest?.(".tree .stage, .mini [data-k]");
     if (stage === on || (e.pointerType && e.pointerType !== "mouse") || (e.type === "focusin" && !stage?.matches(":focus-visible"))) return;
     clear();
-    const tree = stage?.closest(".tree");
+    const tree = stage?.closest(".tree, .mini");
     if (!tree || tree.classList.contains("chosen")) return;
     on = stage;
     const ways = [...tree.querySelectorAll("[data-e]")].map((el) => [el, ...el.dataset.e.split("-")]),

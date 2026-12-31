@@ -183,6 +183,23 @@ test("the tree shows a long line only for the stage that is pointed at or chosen
   expect(await tree.locator(".stage").evaluateAll((l) => l.filter((e) => e.scrollHeight > e.clientHeight + 1).length)).toBe(0);
 });
 
+test("the overview shows every stage without its name, and a leaf leads to its card", async ({ page }) => {
+  await page.goto("/way#subjects");
+  await page.locator('[data-go="subject-groups"]').click();
+  const cards = await page.locator("#pane .stage").count();
+  await page.getByRole("button", { name: "Overview" }).click();
+  const buds = page.locator(".whole [data-k]");
+  await expect(buds).toHaveCount(cards);
+  const title = (await buds.nth(3).getAttribute("aria-label"))!;
+  await buds.nth(3).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-shape="tree"]')).toHaveAttribute("aria-pressed", "true");
+  const card = page.locator('#pane .stage[aria-pressed="true"]');
+  await expect(card).toHaveAttribute("data-node-title", title);
+  await expect(card).toBeInViewport();
+  await expect(page.locator(".view .about")).toBeVisible();
+});
+
 test("Close Reference returns to the opener, including from the alphabetical index", async ({ page }) => {
   await page.goto("/way");
   const open = page.getByRole("link", { name: "Find a journey" });

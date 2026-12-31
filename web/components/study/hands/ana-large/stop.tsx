@@ -36,9 +36,9 @@ export default function Stop() {
           <p className="big">
             The sum is {Math.abs(all[n - 1]) < 1000 ? dec(all[n - 1], 7) : "larger than 1000 in size"}.
           </p>
-          <p>The true value is {dec(F, 7)}. Both are rounded, and they are never equal.</p>
+          <p>The true value is {dec(F, 7)}. The sum and the true value are never equal, even where the rounded numbers agree. Numbers with seven places are rounded.</p>
           <p>
-            Each column stands for a number of terms. On the line the error is as large as the value itself. Above it the error is smaller, below it larger, and a column that is one tenth of the picture longer means about ten times. At the bottom end the picture is cut: there the error is a thousand times the value or more.
+            Each column stands for a number of terms. On the line the error is as large as the value itself. Above it the error is smaller, below it larger. Where one column ends a tenth of the picture higher than another, its error is about ten times smaller. At the bottom end the picture is cut: there the error is a thousand times the value or more.
           </p>
           <p>{n === best ? "No other number of terms does better here." : n < best ? "One can do better with more terms." : "You have gone too far. The errors are growing now."}</p>
         </Said>

@@ -45,7 +45,7 @@ export const pieces = {
       const P = at(), m = X.twoMirrors(d);
       m.forEach((k) => ring(g, P, k, "rm-round"));
       if (d >= 2) for (const f of [0, 1]) { let k = m[f]; const list = []; for (let j = 1; j < Math.min(n, 9); j++) { let c = m[(f + j) % 2]; for (let i = j - 1; i >= 0; i--) c = X.reflectCircle(m[(f + i) % 2], c); list.push(c); } list.forEach((c) => c.r * P.k > 0.6 && ring(g, P, c, "rm-hoop")); }
-      for (const f of [0, 1]) X.chain(m, z, n, f).forEach((p, j) => dot(g, P(p), Math.max(2.6, 8 - 0.5 * j), "rm-image"));
+      for (const f of [0, 1]) X.chain(m, z, n, f).forEach((p, j) => X.finite(p) && dot(g, P(p), Math.max(2.6, 8 - 0.5 * j), "rm-image"));
       hand.draw();
       say(says, X.sayTwo(d, z, n));
     };
@@ -91,7 +91,7 @@ export const pieces = {
     const go = (k) => {
       const v = X.reflect(X.THREE[k], z);
       if (X.behind(z) < 0) return show("There is nothing more to do. ");
-      const up = v[1] > z[1] * 1.0001 ? "It went up. " : v[1] < z[1] * 0.9999 ? "It went down. " : "The height stayed. ";
+      const up = ["It went down. ", "The height stayed. ", "It went up. "][X.rise(k, z) + 1];
       seg(track, at(z), at(v), "rm-way");
       dot(track, at(z), 5, "rm-image");
       (z = v), steps++, show(up + (v[0] < -1.5 || v[0] > 2.5 || v[1] > 1.39 ? "It is outside of the picture now. " : ""));

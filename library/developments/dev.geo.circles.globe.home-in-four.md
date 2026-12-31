@@ -80,7 +80,7 @@ The map also keeps angles. We shall not need this and do not prove it here.
 
 ## The globe turns
 
-Now turn the sphere about an axis through its centre. Each point goes to a new place (only the two ends of the axis stay), and its shadow goes to the shadow of the new place. So a turn gives a map of the plane with $\infty$. *It carries circles and lines to circles and lines.* [So it is fractional linear](/read/dev.geo.circles.maps.everything-moved), perhaps after the mirror $z \mapsto \bar z$.
+Now turn the sphere about an axis through its centre. Each point goes to a new place (if the angle is no multiple of $360^\circ$, only the two ends of the axis stay), and its shadow goes to the shadow of the new place. So a turn gives a map of the plane with $\infty$. *It carries circles and lines to circles and lines.* [So it is fractional linear](/read/dev.geo.circles.maps.everything-moved), perhaps after the mirror $z \mapsto \bar z$.
 
 :::pause
 The easiest axis goes through $N$ and the south pole. What does the turn by $\theta$ do with the shadows? What do the shadows do if the axis goes through $i$ and $-i$ (which lie on the equator) and the angle is a right one? Follow $0$.

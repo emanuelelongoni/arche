@@ -252,9 +252,9 @@ test("ten fields: symmetries form a group, fields match subgroups, and copies ma
   assert.equal(fieldOf([0, 1, 2, 3]), 7);
 });
 
-test("corners: two images exactly for the squares, and the sums are the two roots", () => {
-  assert.equal(moved(7, [1, 2, 4]).length, 2);
-  assert.equal(moved(7, [1, 2, 3]).length, 6);
+test("corners: modulo 7 two images exactly for the squares and for the other three exponents, and the sums are the two roots", () => {
+  const two = Array.from({ length: 63 }, (_, m) => [1, 2, 3, 4, 5, 6].filter((k) => ((m + 1) >> (k - 1)) & 1)).filter((s) => moved(7, s).length === 2);
+  assert.deepEqual(two, [[1, 2, 4], [3, 5, 6]]);
   const [x, y] = cornerSum(7, [1, 2, 4]);
   assert.ok(Math.abs(x + 0.5) < 1e-9 && Math.abs(y - Math.sqrt(7) / 2) < 1e-9);
 });

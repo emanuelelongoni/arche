@@ -34,6 +34,67 @@ export const move = ([a, b]: Sym, z: Num): Num =>
 export const same = (y: Num, z: Num) => y.every(([u, v], k) => u === z[k][0] && v === z[k][1]);
 export const point = (z: Num) => z.reduce(([x, y], [u, v], k) => [x + u * 2 ** (k / 4), y + v * 2 ** (k / 4)], [0, 0]);
 
+/** The different numbers among the images of z under the eight symmetries, z itself first. */
+export const orbit = (z: Num) => SYMMETRIES.map((s) => move(s, z)).filter((y, k, all) => all.findIndex((w) => same(w, y)) === k);
+/** Points sorted into bunches: two points nearer than d are in the same bunch, and d can depend on the two. */
+export function bunches(points: number[][], d: number | ((a: number[], b: number[]) => number)) {
+  const out: number[][][] = [];
+  for (const p of points) {
+    const near = out.filter((b) => b.some((r) => Math.hypot(p[0] - r[0], p[1] - r[1]) < (typeof d === "number" ? d : d(p, r))));
+    for (const b of near) out.splice(out.indexOf(b), 1);
+    out.push([...near.flat(), p]);
+  }
+  return out;
+}
+
+const gap = ([a, b]: number[], [c, d]: number[]) => Math.hypot(a - c, b - d);
+/** How far the point p is from the straight way from a to b. */
+export function beside(p: number[], a: number[], b: number[]) {
+  const l = gap(a, b) ** 2, t = l ? Math.min(1, Math.max(0, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l)) : 0;
+  return gap(p, [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+}
+
+/** Where points are drawn in a picture with the middle (c, c): the farthest one stands at the distance reach, or nearer if all points are nearer than least. The places are rounded here, once, so that the marks are counted exactly where they are drawn. */
+export function spots(points: number[][], c: number, least: number, reach: number) {
+  const far = Math.max(least, ...points.map(([x, y]) => Math.hypot(x, y))), cut = (t: number) => Math.round(100 * t) / 100;
+  return points.map(([x, y]) => [cut(c + (reach * x) / far), cut(c - (reach * y) / far)]);
+}
+
+/** Marks that touch or overlap. The first mark is the number itself, a disc of radius 7. The others are rings, and their rim is at 5.9. */
+export const touching = (points: number[][]) => {
+  const rim = (p: number[]) => (p === points[0] ? 7 : 5.9);
+  return bunches(points, (a, b) => rim(a) + rim(b) + 1e-9);
+};
+
+/** For marks that overlap: how many there are, a free place (x, y) for this number, and the mark (to) that a short line joins it with. The middle of the picture is (c, c). */
+export function crowds(points: number[][], c: number) {
+  const out: { n: number; x: number; y: number; to: number[] }[] = [];
+  for (const b of touching(points).filter((b) => b.length > 1)) {
+    const mid = [0, 1].map((i) => b.reduce((s, p) => s + p[i], 0) / b.length), others = points.filter((p) => !b.includes(p));
+    let best = { room: -Infinity, at: mid, to: b[0] };
+    for (let r = 16; r <= 80 && best.room < 0; r += 4)
+      for (let k = 0; k < 36; k++) {
+        const at = [mid[0] + r * Math.cos((k * Math.PI) / 18), mid[1] + r * Math.sin((k * Math.PI) / 18)];
+        // Clear of all marks and of the other numbers, inside the picture, off the axes.
+        const free = Math.min(c - 9 - Math.max(Math.abs(at[0] - c), Math.abs(at[1] - c)), Math.abs(at[0] - c) - 7, Math.abs(at[1] - c) - 9, ...points.map((p) => gap(p, at) - 15), ...out.flatMap((l) => [gap([l.x, l.y], at) - 16, beside(at, [l.x, l.y], l.to) - 9]));
+        if (free <= best.room) continue;
+        for (const to of b) {
+          // The line meets no other bunch and no other number, and it is not level, for then it would look like a minus sign.
+          const room = Math.min(free, Math.abs(at[1] - to[1]) - 0.4 * gap(at, to), ...others.map((p) => beside(p, at, to) - 8), ...out.map((l) => beside([l.x, l.y], at, to) - 9));
+          if (room > best.room) best = { room, at, to };
+        }
+      }
+    out.push({ n: b.length, x: best.at[0], y: best.at[1], to: best.to });
+  }
+  return out;
+}
+
+/** The short line from a number to its marks: it leaves out the number and ends at the rim of the mark. */
+export function lead({ x, y, to }: { x: number; y: number; to: number[] }) {
+  const d = gap([x, y], to), on = (t: number) => `${(x + (t * (to[0] - x)) / d).toFixed(1)} ${(y + (t * (to[1] - y)) / d).toFixed(1)}`;
+  return `M${on(7)}L${on(d - 5)}`;
+}
+
 /** The ten fields with their groups, in the numbering of SYMMETRIES, and their places in the diagram. */
 export const FIELDS: { name: string; group: number[]; x: number; y: number }[] = [
   { name: "L", group: [0], x: 180, y: 22 },

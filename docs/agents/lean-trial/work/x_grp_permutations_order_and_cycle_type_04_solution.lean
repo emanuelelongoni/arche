@@ -257,207 +257,213 @@ lemma ne_of_cycleType {m n : Multiset ℕ} (h : m ≠ n) (σ : Perm (Fin 6))
     (hm : σ.cycleType = m) (hn : σ.cycleType = n) : False := by
   exact h (hm.symm.trans hn)
 
+lemma orderOf_eq_one_iff (g : Perm (Fin 6)) :
+    orderOf g = 1 ↔ g.cycleType = 0 := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · exact h
+    · have := orderOf_2_eq g h; omega
+    · have := orderOf_3_eq g h; omega
+    · have := orderOf_4_eq g h; omega
+    · have := orderOf_5_eq g h; omega
+    · have := orderOf_6_eq g h; omega
+    · have := orderOf_22_eq g h; omega
+    · have := orderOf_23_eq g h; omega
+    · have := orderOf_24_eq g h; omega
+    · have := orderOf_33_eq g h; omega
+    · have := orderOf_222_eq g h; omega
+  · exact orderOf_id_eq g
+
+lemma orderOf_eq_two_iff (g : Perm (Fin 6)) :
+    orderOf g = 2 ↔ g.cycleType = {2} ∨ g.cycleType = {2, 2} ∨ g.cycleType = {2, 2, 2} := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · have := orderOf_id_eq g h; omega
+    · exact Or.inl h
+    · have := orderOf_3_eq g h; omega
+    · have := orderOf_4_eq g h; omega
+    · have := orderOf_5_eq g h; omega
+    · have := orderOf_6_eq g h; omega
+    · exact Or.inr (Or.inl h)
+    · have := orderOf_23_eq g h; omega
+    · have := orderOf_24_eq g h; omega
+    · have := orderOf_33_eq g h; omega
+    · exact Or.inr (Or.inr h)
+  · rintro (h | h | h)
+    · exact orderOf_2_eq g h
+    · exact orderOf_22_eq g h
+    · exact orderOf_222_eq g h
+
+lemma orderOf_eq_three_iff (g : Perm (Fin 6)) :
+    orderOf g = 3 ↔ g.cycleType = {3} ∨ g.cycleType = {3, 3} := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · have := orderOf_id_eq g h; omega
+    · have := orderOf_2_eq g h; omega
+    · exact Or.inl h
+    · have := orderOf_4_eq g h; omega
+    · have := orderOf_5_eq g h; omega
+    · have := orderOf_6_eq g h; omega
+    · have := orderOf_22_eq g h; omega
+    · have := orderOf_23_eq g h; omega
+    · have := orderOf_24_eq g h; omega
+    · exact Or.inr h
+    · have := orderOf_222_eq g h; omega
+  · rintro (h | h)
+    · exact orderOf_3_eq g h
+    · exact orderOf_33_eq g h
+
+lemma orderOf_eq_four_iff (g : Perm (Fin 6)) :
+    orderOf g = 4 ↔ g.cycleType = {4} ∨ g.cycleType = {2, 4} := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · have := orderOf_id_eq g h; omega
+    · have := orderOf_2_eq g h; omega
+    · have := orderOf_3_eq g h; omega
+    · exact Or.inl h
+    · have := orderOf_5_eq g h; omega
+    · have := orderOf_6_eq g h; omega
+    · have := orderOf_22_eq g h; omega
+    · have := orderOf_23_eq g h; omega
+    · exact Or.inr h
+    · have := orderOf_33_eq g h; omega
+    · have := orderOf_222_eq g h; omega
+  · rintro (h | h)
+    · exact orderOf_4_eq g h
+    · exact orderOf_24_eq g h
+
+lemma orderOf_eq_five_iff (g : Perm (Fin 6)) :
+    orderOf g = 5 ↔ g.cycleType = {5} := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · have := orderOf_id_eq g h; omega
+    · have := orderOf_2_eq g h; omega
+    · have := orderOf_3_eq g h; omega
+    · have := orderOf_4_eq g h; omega
+    · exact h
+    · have := orderOf_6_eq g h; omega
+    · have := orderOf_22_eq g h; omega
+    · have := orderOf_23_eq g h; omega
+    · have := orderOf_24_eq g h; omega
+    · have := orderOf_33_eq g h; omega
+    · have := orderOf_222_eq g h; omega
+  · exact orderOf_5_eq g
+
+lemma orderOf_eq_six_iff (g : Perm (Fin 6)) :
+    orderOf g = 6 ↔ g.cycleType = {2, 3} ∨ g.cycleType = {6} := by
+  constructor
+  · intro hg
+    rcases cycleType_classification g with
+      h | h | h | h | h | h | h | h | h | h | h
+    · have := orderOf_id_eq g h; omega
+    · have := orderOf_2_eq g h; omega
+    · have := orderOf_3_eq g h; omega
+    · have := orderOf_4_eq g h; omega
+    · have := orderOf_5_eq g h; omega
+    · exact Or.inr h
+    · have := orderOf_22_eq g h; omega
+    · exact Or.inl h
+    · have := orderOf_24_eq g h; omega
+    · have := orderOf_33_eq g h; omega
+    · have := orderOf_222_eq g h; omega
+  · rintro (h | h)
+    · exact orderOf_23_eq g h
+    · exact orderOf_6_eq g h
+
+lemma ne_cycleTypes {m n : Multiset ℕ} (h : m ≠ n) {g : Perm (Fin 6)}
+    (hm : g.cycleType = m) (hn : g.cycleType = n) : False :=
+  h (hm.symm.trans hn)
+
 lemma card_order_1 :
     #({g : Perm (Fin 6) | orderOf g = 1} : Finset _) = 1 := by
-  have hiff : ∀ g : Perm (Fin 6), orderOf g = 1 ↔ g.cycleType = 0 := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · exact h
-      · have := orderOf_2_eq g h; omega
-      · have := orderOf_3_eq g h; omega
-      · have := orderOf_4_eq g h; omega
-      · have := orderOf_5_eq g h; omega
-      · have := orderOf_6_eq g h; omega
-      · have := orderOf_22_eq g h; omega
-      · have := orderOf_23_eq g h; omega
-      · have := orderOf_24_eq g h; omega
-      · have := orderOf_33_eq g h; omega
-      · have := orderOf_222_eq g h; omega
-    · exact orderOf_id_eq g
-  convert card_id
-  ext g
-  simp [hiff g]
+  trans #({g : Perm (Fin 6) | g.cycleType = (0 : Multiset ℕ)} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_one_iff]
+  · exact card_id
 
 lemma card_order_2 :
     #({g : Perm (Fin 6) | orderOf g = 2} : Finset _) = 75 := by
-  have hiff : ∀ g : Perm (Fin 6),
-      orderOf g = 2 ↔ g.cycleType = {2} ∨ g.cycleType = {2, 2} ∨ g.cycleType = {2, 2, 2} := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · have := orderOf_id_eq g h; omega
-      · exact Or.inl h
-      · have := orderOf_3_eq g h; omega
-      · have := orderOf_4_eq g h; omega
-      · have := orderOf_5_eq g h; omega
-      · have := orderOf_6_eq g h; omega
-      · exact Or.inr (Or.inl h)
-      · have := orderOf_23_eq g h; omega
-      · have := orderOf_24_eq g h; omega
-      · have := orderOf_33_eq g h; omega
-      · exact Or.inr (Or.inr h)
-    · rintro (h | h | h)
-      · exact orderOf_2_eq g h
-      · exact orderOf_22_eq g h
-      · exact orderOf_222_eq g h
+  have hne1 : ({2} : Multiset ℕ) ≠ {2, 2} := by decide
+  have hne2 : ({2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
+  have hne3 : ({2, 2} : Multiset ℕ) ≠ {2, 2, 2} := by decide
   have hc := card_filter_or3
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 2} : Multiset ℕ))
     (r := fun g => g.cycleType = ({2, 2, 2} : Multiset ℕ))
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-  have : #({g : Perm (Fin 6) | orderOf g = 2} : Finset _) =
-      #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ)} : Finset _) +
-        #({g : Perm (Fin 6) | g.cycleType = ({2, 2} : Multiset ℕ)} : Finset _) +
-          #({g : Perm (Fin 6) | g.cycleType = ({2, 2, 2} : Multiset ℕ)} : Finset _) := by
-    convert hc
-    · ext g; simp [hiff g]
-    · ext g; simp
-    · ext g; simp
-    · ext g; simp
-  rw [this, card_2, card_22, card_222]
+    (fun g h1 h2 => hne1 (h1.symm.trans h2))
+    (fun g h1 h2 => hne2 (h1.symm.trans h2))
+    (fun g h1 h2 => hne3 (h1.symm.trans h2))
+  trans #({g : Perm (Fin 6) | g.cycleType = ({2} : Multiset ℕ) ∨
+      g.cycleType = {2, 2} ∨ g.cycleType = {2, 2, 2}} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_two_iff]
+  · rw [hc, card_2, card_22, card_222]
 
 lemma card_order_3 :
     #({g : Perm (Fin 6) | orderOf g = 3} : Finset _) = 80 := by
-  have hiff : ∀ g : Perm (Fin 6),
-      orderOf g = 3 ↔ g.cycleType = {3} ∨ g.cycleType = {3, 3} := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · have := orderOf_id_eq g h; omega
-      · have := orderOf_2_eq g h; omega
-      · exact Or.inl h
-      · have := orderOf_4_eq g h; omega
-      · have := orderOf_5_eq g h; omega
-      · have := orderOf_6_eq g h; omega
-      · have := orderOf_22_eq g h; omega
-      · have := orderOf_23_eq g h; omega
-      · have := orderOf_24_eq g h; omega
-      · exact Or.inr h
-      · have := orderOf_222_eq g h; omega
-    · rintro (h | h)
-      · exact orderOf_3_eq g h
-      · exact orderOf_33_eq g h
+  have hne : ({3} : Multiset ℕ) ≠ {3, 3} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({3, 3} : Multiset ℕ))
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-  have : #({g : Perm (Fin 6) | orderOf g = 3} : Finset _) =
-      #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ)} : Finset _) +
-        #({g : Perm (Fin 6) | g.cycleType = ({3, 3} : Multiset ℕ)} : Finset _) := by
-    convert hc
-    · ext g; simp [hiff g]
-    · ext g; simp
-    · ext g; simp
-  rw [this, card_3, card_33]
+    (fun g h1 h2 => hne (h1.symm.trans h2))
+  trans #({g : Perm (Fin 6) | g.cycleType = ({3} : Multiset ℕ) ∨
+      g.cycleType = {3, 3}} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_three_iff]
+  · rw [hc, card_3, card_33]
 
 lemma card_order_4 :
     #({g : Perm (Fin 6) | orderOf g = 4} : Finset _) = 180 := by
-  have hiff : ∀ g : Perm (Fin 6),
-      orderOf g = 4 ↔ g.cycleType = {4} ∨ g.cycleType = {2, 4} := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · have := orderOf_id_eq g h; omega
-      · have := orderOf_2_eq g h; omega
-      · have := orderOf_3_eq g h; omega
-      · exact Or.inl h
-      · have := orderOf_5_eq g h; omega
-      · have := orderOf_6_eq g h; omega
-      · have := orderOf_22_eq g h; omega
-      · have := orderOf_23_eq g h; omega
-      · exact Or.inr h
-      · have := orderOf_33_eq g h; omega
-      · have := orderOf_222_eq g h; omega
-    · rintro (h | h)
-      · exact orderOf_4_eq g h
-      · exact orderOf_24_eq g h
+  have hne : ({4} : Multiset ℕ) ≠ {2, 4} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({4} : Multiset ℕ))
     (q := fun g => g.cycleType = ({2, 4} : Multiset ℕ))
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-  have : #({g : Perm (Fin 6) | orderOf g = 4} : Finset _) =
-      #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ)} : Finset _) +
-        #({g : Perm (Fin 6) | g.cycleType = ({2, 4} : Multiset ℕ)} : Finset _) := by
-    convert hc
-    · ext g; simp [hiff g]
-    · ext g; simp
-    · ext g; simp
-  rw [this, card_4, card_24]
+    (fun g h1 h2 => hne (h1.symm.trans h2))
+  trans #({g : Perm (Fin 6) | g.cycleType = ({4} : Multiset ℕ) ∨
+      g.cycleType = {2, 4}} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_four_iff]
+  · rw [hc, card_4, card_24]
 
 lemma card_order_5 :
     #({g : Perm (Fin 6) | orderOf g = 5} : Finset _) = 144 := by
-  have hiff : ∀ g : Perm (Fin 6), orderOf g = 5 ↔ g.cycleType = {5} := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · have := orderOf_id_eq g h; omega
-      · have := orderOf_2_eq g h; omega
-      · have := orderOf_3_eq g h; omega
-      · have := orderOf_4_eq g h; omega
-      · exact h
-      · have := orderOf_6_eq g h; omega
-      · have := orderOf_22_eq g h; omega
-      · have := orderOf_23_eq g h; omega
-      · have := orderOf_24_eq g h; omega
-      · have := orderOf_33_eq g h; omega
-      · have := orderOf_222_eq g h; omega
-    · exact orderOf_5_eq g
-  convert card_5
-  ext g
-  simp [hiff g]
+  trans #({g : Perm (Fin 6) | g.cycleType = ({5} : Multiset ℕ)} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_five_iff]
+  · exact card_5
 
 lemma card_order_6 :
     #({g : Perm (Fin 6) | orderOf g = 6} : Finset _) = 240 := by
-  have hiff : ∀ g : Perm (Fin 6),
-      orderOf g = 6 ↔ g.cycleType = {2, 3} ∨ g.cycleType = {6} := by
-    intro g
-    constructor
-    · intro hg
-      rcases cycleType_classification g with
-        h | h | h | h | h | h | h | h | h | h | h
-      · have := orderOf_id_eq g h; omega
-      · have := orderOf_2_eq g h; omega
-      · have := orderOf_3_eq g h; omega
-      · have := orderOf_4_eq g h; omega
-      · have := orderOf_5_eq g h; omega
-      · exact Or.inr h
-      · have := orderOf_22_eq g h; omega
-      · exact Or.inl h
-      · have := orderOf_24_eq g h; omega
-      · have := orderOf_33_eq g h; omega
-      · have := orderOf_222_eq g h; omega
-    · rintro (h | h)
-      · exact orderOf_23_eq g h
-      · exact orderOf_6_eq g h
+  have hne : ({2, 3} : Multiset ℕ) ≠ {6} := by decide
   have hc := card_filter_or_disjoint
     (p := fun g : Perm (Fin 6) => g.cycleType = ({2, 3} : Multiset ℕ))
     (q := fun g => g.cycleType = ({6} : Multiset ℕ))
-    (fun _ h1 h2 => by cases h1.symm.trans h2)
-  have : #({g : Perm (Fin 6) | orderOf g = 6} : Finset _) =
-      #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ)} : Finset _) +
-        #({g : Perm (Fin 6) | g.cycleType = ({6} : Multiset ℕ)} : Finset _) := by
-    convert hc
-    · ext g; simp [hiff g]
-    · ext g; simp
-    · ext g; simp
-  rw [this, card_23, card_6]
+    (fun g h1 h2 => hne (h1.symm.trans h2))
+  trans #({g : Perm (Fin 6) | g.cycleType = ({2, 3} : Multiset ℕ) ∨
+      g.cycleType = {6}} : Finset _)
+  · congr 1
+    ext g
+    simp [orderOf_eq_six_iff]
+  · rw [hc, card_23, card_6]
 
 lemma card_order_other {d : ℕ} (hd : d ≠ 1 ∧ d ≠ 2 ∧ d ≠ 3 ∧ d ≠ 4 ∧ d ≠ 5 ∧ d ≠ 6) :
     #({g : Perm (Fin 6) | orderOf g = d} : Finset _) = 0 := by
-  rw [card_eq_zero, filter_eq_empty_iff]
+  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
   intro g _
   intro hg
   have := orderOf_mem g
@@ -510,17 +516,17 @@ theorem main :
     by decide, by decide, by decide, by decide, by decide, card_S6⟩
   intro d
   by_cases h1 : d = 1
-  · subst h1; simp [card_order_1]
+  · subst h1; simpa using card_order_1
   by_cases h2 : d = 2
-  · subst h2; simp [card_order_2]
+  · subst h2; simpa using card_order_2
   by_cases h3 : d = 3
-  · subst h3; simp [card_order_3]
+  · subst h3; simpa using card_order_3
   by_cases h4 : d = 4
-  · subst h4; simp [card_order_4]
+  · subst h4; simpa using card_order_4
   by_cases h5 : d = 5
-  · subst h5; simp [card_order_5]
+  · subst h5; simpa using card_order_5
   by_cases h6 : d = 6
-  · subst h6; simp [card_order_6]
+  · subst h6; simpa using card_order_6
   simp [h1, h2, h3, h4, h5, h6, card_order_other ⟨h1, h2, h3, h4, h5, h6⟩]
 
 end Trial

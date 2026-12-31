@@ -27,39 +27,36 @@ lemma rotation_no_real_eigenvalue {μ : ℝ} {v : Fin 2 → ℝ}
   have hv' := Module.End.hasEigenvector_iff.mp hv
   have hμ : rotation *ᵥ v = μ • v := by
     simpa [Module.End.mem_eigenspace_iff, mulVecLin_apply] using hv'.1
+  have happly : ![-v 1, v 0] = μ • v := by
+    rwa [← rotation_apply]
   have h0 : -v 1 = μ * v 0 := by
-    have := congrFun hμ 0
-    simp [rotation_apply, Pi.smul_apply, smul_eq_mul] at this
-    exact this
+    have := congrFun happly 0
+    simpa [Pi.smul_apply, smul_eq_mul] using this
   have h1 : v 0 = μ * v 1 := by
-    have := congrFun hμ 1
-    simp [rotation_apply, Pi.smul_apply, smul_eq_mul] at this
-    exact this
+    have := congrFun happly 1
+    simpa [Pi.smul_apply, smul_eq_mul] using this
+  have hv1 : v 1 = -μ * v 0 := by linarith
+  have hμ2 : v 0 = -(μ * μ) * v 0 := by
+    calc v 0 = μ * v 1 := h1
+      _ = μ * (-μ * v 0) := by rw [hv1]
+      _ = -(μ * μ) * v 0 := by ring
+  have hsum : (1 + μ * μ) * v 0 = 0 := by linarith
   have hvne : v ≠ 0 := hv'.2
-  have : v 0 ≠ 0 ∨ v 1 ≠ 0 := by
+  have hcomp : v 0 ≠ 0 ∨ v 1 ≠ 0 := by
     by_contra h
     push Not at h
     exact hvne (funext fun i => by fin_cases i <;> simp [h.1, h.2])
-  rcases this with hne | hne
-  · have : v 0 = - (μ * μ) * v 0 := by
-      calc v 0 = μ * v 1 := h1
-        _ = μ * (- μ * v 0) := by rw [← h0]; ring
-        _ = - (μ * μ) * v 0 := by ring
-    have : (1 + μ * μ) * v 0 = 0 := by linarith
-    have : 1 + μ * μ = 0 := by
-      have := mul_eq_zero.mp this
-      exact this.resolve_right hne
-    nlinarith [sq_nonneg μ]
-  · have : v 1 = - (μ * μ) * v 1 := by
-      have hv1 : v 1 = - μ * v 0 := by linarith
-      calc v 1 = -μ * v 0 := hv1
-        _ = -μ * (μ * v 1) := by rw [h1]
-        _ = - (μ * μ) * v 1 := by ring
-    have : (1 + μ * μ) * v 1 = 0 := by linarith
-    have : 1 + μ * μ = 0 := by
-      have := mul_eq_zero.mp this
-      exact this.resolve_right hne
-    nlinarith [sq_nonneg μ]
+  have hμsq : 1 + μ * μ = 0 := by
+    rcases hcomp with hne | hne
+    · exact (mul_eq_zero.mp hsum).resolve_right hne
+    · have hsum1 : (1 + μ * μ) * v 1 = 0 := by
+        have : v 1 = -(μ * μ) * v 1 := by
+          calc v 1 = -μ * v 0 := hv1
+            _ = -μ * (μ * v 1) := by rw [h1]
+            _ = -(μ * μ) * v 1 := by ring
+        linarith
+      exact (mul_eq_zero.mp hsum1).resolve_right hne
+  nlinarith [sq_nonneg μ]
 
 /-- Line 2 of the argument: a real `2 × 2` matrix need not have a real
 eigenvector. The roots of the characteristic polynomial may be complex. -/

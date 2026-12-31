@@ -48,8 +48,7 @@ lemma card_V4 : Nat.card V4 = 4 := IsKleinFour.card_four (G := V4)
 
 lemma card_V4quot : Nat.card (V4 ⧸ KV) = 2 := by
   have hmul := KV.card_mul_index
-  simp only [KV] at hmul
-  rw [Nat.card_zpowers, orderOf_aV, KV.index_eq_card, card_V4] at hmul
+  rw [card_KV, KV.index_eq_card, card_V4] at hmul
   exact Nat.mul_left_cancel (by decide : 0 < 2) hmul
 
 lemma cyclic_of_card_two {G : Type*} [Group G] [Finite G] (h : Nat.card G = 2) : IsCyclic G := by
@@ -81,7 +80,9 @@ lemma c4sq_sq : (c4 ^ 2) ^ 2 = 1 := by
   rw [this, ofAdd_zero]
 
 lemma c4sq_ne_one : c4 ^ 2 ≠ (1 : C4) := by
-  rw [c4sq_eq]; intro h; have := congrArg toAdd h; simp at this
+  rw [c4sq_eq]; intro h
+  have : (2 : ZMod 4) = 0 := (toAdd_eq_zero.mpr h)
+  exact absurd this (by decide)
 
 lemma orderOf_c4sq : orderOf (c4 ^ 2) = 2 := orderOf_eq_prime c4sq_sq c4sq_ne_one
 
@@ -91,14 +92,13 @@ lemma card_C4 : Nat.card C4 = 4 := by rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_C4quot : Nat.card (C4 ⧸ K4) = 2 := by
   have hmul := K4.card_mul_index
-  simp only [K4] at hmul
-  rw [Nat.card_zpowers, orderOf_c4sq, K4.index_eq_card, card_C4] at hmul
+  rw [card_K4, K4.index_eq_card, card_C4] at hmul
   exact Nat.mul_left_cancel (by decide : 0 < 2) hmul
 
 lemma exponentTwo_of_card_two {G : Type*} [Group G] [Finite G] (h : Nat.card G = 2) :
     ExponentTwo G := by
   intro x
-  have hx : x ^ Nat.card G = 1 := pow_card_eq_one
+  have hx : x ^ Nat.card G = 1 := pow_card_eq_one'
   simpa [h] using hx
 
 lemma K4_exponentTwo : ExponentTwo K4 := exponentTwo_of_card_two card_K4
@@ -115,16 +115,24 @@ lemma k6_pow3 : k6gen ^ 3 = 1 := by
   simpa [← ofAdd_nsmul] using congrArg ofAdd this
 
 lemma k6_ne_one : k6gen ≠ 1 := by
-  intro h; have := congrArg toAdd h; simp [k6gen] at this
+  intro h
+  have : (2 : ZMod 6) = 0 := by
+    simpa [k6gen] using congrArg toAdd h
+  exact absurd this (by decide)
 
-lemma k6_pow1_ne : k6gen ^ 1 ≠ 1 := by simpa using k6_ne_one
 lemma k6_pow2_ne : k6gen ^ 2 ≠ 1 := by
   rw [k6gen, pow_two, ← ofAdd_add]
-  intro h; have := congrArg toAdd h; simp at this
+  intro h
+  have : (2 + 2 : ZMod 6) = 0 := by
+    simpa using congrArg toAdd h
+  exact absurd this (by decide)
 
 lemma orderOf_k6 : orderOf k6gen = 3 := by
   rw [orderOf_eq_iff (by decide : 0 < 3)]
-  exact ⟨k6_pow3, fun m hm h => by interval_cases m <;> simp [k6_pow1_ne, k6_pow2_ne] at h⟩
+  refine ⟨k6_pow3, fun m hm h => ?_⟩
+  interval_cases m
+  · exact k6_ne_one (by simpa using h)
+  · exact k6_pow2_ne h
 
 lemma card_K6 : Nat.card K6 = 3 := by simp only [K6, Nat.card_zpowers, orderOf_k6]
 
@@ -132,8 +140,7 @@ lemma card_C6 : Nat.card C6 = 6 := by rw [Nat.card_eq_fintype_card]; decide
 
 lemma card_C6quot : Nat.card (C6 ⧸ K6) = 2 := by
   have hmul := K6.card_mul_index
-  simp only [K6] at hmul
-  rw [Nat.card_zpowers, orderOf_k6, K6.index_eq_card, card_C6] at hmul
+  rw [card_K6, K6.index_eq_card, card_C6] at hmul
   exact Nat.mul_left_cancel (by decide : 0 < 3) hmul
 
 lemma six_not_two_or_three_power : ¬ ∃ k : ℕ, 6 = 2 ^ k ∨ 6 = 3 ^ k := by
@@ -163,11 +170,17 @@ lemma not_closed_twoOrThree : ¬ ClosedUnderExtensions TwoOrThreePower := by
 
 lemma closed_finiteOdd : ClosedUnderExtensions FiniteOdd := by
   intro A _ K _ hK hQ
+  have : Finite K := hK.1
+  have : Finite (A ⧸ K) := hQ.1
   have hcard : Nat.card A = Nat.card K * Nat.card (A ⧸ K) := by
     have hmul := K.card_mul_index
     rw [K.index_eq_card] at hmul
     exact hmul.symm
-  refine ⟨inferInstance, ?_⟩
+  have hA : Finite A :=
+    Nat.finite_of_card_ne_zero (by
+      rw [hcard]
+      exact (mul_ne_zero Nat.card_ne_zero Nat.card_ne_zero))
+  refine ⟨hA, ?_⟩
   rw [hcard]
   exact Odd.mul hK.2 hQ.2
 

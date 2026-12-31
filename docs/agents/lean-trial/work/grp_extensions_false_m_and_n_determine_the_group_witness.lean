@@ -60,7 +60,6 @@ lemma unitsMulAut_apply (u : (ZMod 5)ˣ) (x : C5) :
   simp only [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
   change ofAdd ((AddAut.mulLeft u).toAdd (toAdd x)) = ofAdd ((u : ZMod 5) * toAdd x)
   congr 1
-  rfl
 
 lemma φ_apply (u : (ZMod 5)ˣ) (g : C4) (x : C5) :
     φ u g x = ofAdd (((u ^ (toAdd g).val : (ZMod 5)ˣ) : ZMod 5) * toAdd x) := by
@@ -89,14 +88,17 @@ lemma orderOf_b (u : (ZMod 5)ˣ) : orderOf (bGen u) = 4 := by
 
 lemma b_conj_a (u : (ZMod 5)ˣ) :
     bGen u * aGen u * (bGen u)⁻¹ = aGen u ^ (u : ZMod 5).val := by
+  rw [aGen_pow]
   simp only [aGen, bGen]
-  rw [← map_inv (inr : C4 →* Gmn u), ← inl_aut, aGen_pow, φ_apply]
-  simp [toAdd_ofAdd, pow_one, mul_one, ZMod.natCast_val]
+  rw [← map_inv (inr : C4 →* Gmn u), ← inl_aut, φ_apply]
+  simp [toAdd_ofAdd, ZMod.val_one, pow_one, mul_one, ZMod.natCast_zmod_val]
 
 lemma b_inverts_a : bGen r4 * aGen r4 * (bGen r4)⁻¹ = (aGen r4)⁻¹ := by
   have hval : ((r4 : ZMod 5).val : ℕ) = 4 := rfl
   rw [b_conj_a, hval, aGen_pow]
   simp [aGen, ← map_inv]
+  rw [← ofAdd_neg]
+  decide
 
 lemma r4_pow_two : r4 ^ 2 = 1 := by
   ext

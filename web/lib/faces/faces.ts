@@ -1,7 +1,7 @@
 // Reference, the catalogue, has another face each day under the page of the day: components/faces. Chosen in advance, like the days.
 import { plus, short } from "../days/days";
 
-export type FaceId = "film" | "descent" | "quilt" | "formulas" | "struck";
+export type FaceId = "film" | "descent" | "quilt" | "formulas" | "struck" | "numbers" | "overprint" | "line" | "spiral" | "stripes";
 
 export interface Face {
   id: FaceId;
@@ -14,12 +14,17 @@ export const FACES: Record<FaceId, Face> = {
   quilt: { id: "quilt", look: "Squares in nine strong colours. Figures of the readings without their words." },
   formulas: { id: "formulas", look: "Black on yellow. Nothing but formulas, each row as wide as the sheet." },
   struck: { id: "struck", look: "Black and red on white, in very large letters. Sentences that sound right, struck out as one reads on." },
+  numbers: { id: "numbers", look: "Lilac on dark green. One numeral as large as the sheet, counted upwards by hand, and the titles that speak of it." },
+  overprint: { id: "overprint", look: "Three inks on white paper, pink, yellow and blue. Three figures printed over each other, to be pulled apart." },
+  line: { id: "line", look: "White and orange on black. A whole proof in one line of letters as high as the screen, read sideways." },
+  spiral: { id: "spiral", look: "Crimson on pink. All questions of the catalogue in one spiral that winds inwards without end." },
+  stripes: { id: "stripes", look: "Upright stripes in nine soft colours, a row for each subject. Each stripe is a family, as wide as it has entries." },
 };
 
 /** The first day that has a face. At a release it is set to the day of the release, as long as no reader has seen one. */
 export const FIRST_FACE = "2026-12-31";
 /** One for each day, in advance. A day that is over is never changed; new faces go to the end. */
-export const FACE_PLAN: FaceId[] = ["film", "descent", "quilt", "formulas", "struck"];
+export const FACE_PLAN: FaceId[] = ["film", "descent", "quilt", "formulas", "struck", "numbers", "overprint", "line", "spiral", "stripes"];
 
 /** The face of a day. After the last one that was planned they come round again, and so they do before the first. */
 export function faceOn(date: string): Face {

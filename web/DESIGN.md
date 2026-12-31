@@ -94,6 +94,11 @@ Under the page of the day stands the whole catalogue, or something very large cu
 | `quilt` | Squares in nine strong colours: figures of the readings without their words. |
 | `formulas` | Black on yellow: nothing but formulas, each row as wide as the sheet. |
 | `struck` | Black and red on white: false sentences, struck out as one reads on. |
+| `numbers` | Lilac on dark green: one numeral as large as the sheet, counted by hand, and the titles that speak of it. |
+| `overprint` | Pink, yellow and blue ink on paper: three figures printed over each other, to be pulled apart. |
+| `line` | White and orange on black: a whole proof in one line of letters as high as the screen, and the same proof small, which shows where one is. |
+| `spiral` | Crimson on pink: every question of the catalogue on one spiral, which winds as the page is scrolled. |
+| `stripes` | Upright stripes in nine soft colours: a row for each subject, a stripe for each family, one open in each row. |
 
 ## The crown
 

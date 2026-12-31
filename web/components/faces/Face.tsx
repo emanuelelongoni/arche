@@ -13,6 +13,11 @@ const SHOWS: Record<FaceId, ComponentType> = {
   quilt: dynamic(() => import("./Quilt"), { ssr: false }),
   formulas: dynamic(() => import("./Formulas"), { ssr: false }),
   struck: dynamic(() => import("./Struck"), { ssr: false }),
+  numbers: dynamic(() => import("./Numbers"), { ssr: false }),
+  overprint: dynamic(() => import("./Overprint"), { ssr: false }),
+  line: dynamic(() => import("./Line"), { ssr: false }),
+  spiral: dynamic(() => import("./Spiral"), { ssr: false }),
+  stripes: dynamic(() => import("./Stripes"), { ssr: false }),
 };
 
 /** Reference as it looks on one day, and the ways from here. It stands under the page of the day and is fetched once that is there. `touch`: somebody is busy with it. */

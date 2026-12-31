@@ -22,7 +22,7 @@ test("every face is there on its day, as wide as a phone, and leads into the lib
   for (const id of new Set(FACE_PLAN)) {
     const face = await open(page, id);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(390);
-    const links = face.locator('.face__body a[href^="/atom/"], .face__body a[href^="/read/"]');
+    const links = face.locator('.face__body a[href^="/atom/"], .face__body a[href^="/read/"], .face__body a[href^="/family/"]');
     if ((await links.count()) > 0) expect((await page.request.get((await links.first().getAttribute("href"))!)).status(), id).toBe(200);
   }
   expect(errors).toEqual([]);
@@ -113,4 +113,109 @@ test("on a phone the glass follows the finger, and its card fits the screen", as
   expect(card.x).toBeGreaterThanOrEqual(0);
   expect(card.x + card.width).toBeLessThanOrEqual(390);
   await context.close();
+});
+
+test("the numbers are counted by hand and by keyboard, round and round", async ({ page }) => {
+  const face = await open(page, "numbers");
+  const one = face.locator(".numbers__one");
+  await expect(one).toHaveText("17");
+  await one.click();
+  await expect(one).toHaveText("18");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(one).toHaveText("16");
+  await face.locator(".numbers__all button").last().click();
+  const last = await one.innerText();
+  // The widest numeral is not cut off.
+  expect(await one.evaluate((b) => b.firstElementChild!.scrollWidth <= b.clientWidth)).toBe(true);
+  await one.click();
+  await expect(one).toHaveText("0");
+  await page.keyboard.press("ArrowLeft");
+  await expect(one).toHaveText(last);
+});
+
+test("a pull takes the print apart, a press prints the next three", async ({ page }) => {
+  const face = await open(page, "overprint");
+  const sheet = face.locator(".overprint__sheet");
+  const pink = sheet.locator('[data-ink="pink"]');
+  const names = await face.locator("li").allInnerTexts();
+  await sheet.scrollIntoViewIfNeeded();
+  const before = (await pink.boundingBox())!;
+  await page.mouse.move(640, 400);
+  await page.mouse.down();
+  await page.mouse.move(740, 400, { steps: 4 });
+  await page.mouse.up();
+  expect(Math.round((await pink.boundingBox())!.x - before.x)).toBe(100);
+  expect(await face.locator("li").allInnerTexts()).toEqual(names);
+  await sheet.click();
+  await expect(face.locator("li")).not.toHaveText(names);
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Enter");
+  expect(await face.locator("li").allInnerTexts()).not.toEqual(names);
+});
+
+test("the proof in one line is drawn along, and the small one leads to a place in it", async ({ page }) => {
+  const face = await open(page, "line");
+  const large = face.locator(".line__large");
+  const at = () => large.evaluate((e) => e.scrollLeft);
+  await large.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(at).toBe(640);
+  await face.locator('.line__small [data-w="60"]').click();
+  await expect(face.locator('.line__small [data-w="60"]')).toHaveClass(/is-on/);
+  await expect(face.locator('.line__small [data-w="0"]')).not.toHaveClass(/is-on/);
+  // A pull over a link does not follow it.
+  const link = large.locator("a").first();
+  await link.evaluate((a) => (a.closest(".line__large")!.scrollLeft += a.getBoundingClientRect().left - 300));
+  const from = await at();
+  const box = (await large.boundingBox())!;
+  await page.mouse.move(700, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(600, box.y + box.height / 2, { steps: 4 });
+  await page.mouse.up();
+  expect(await at()).toBe(from + 100);
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("on the spiral the arrow keys go through the questions, and a press opens the one that is there", async ({ page }) => {
+  const face = await open(page, "spiral");
+  const spiral = page.getByRole("application");
+  await expect(face.locator(".spiral[data-ready]")).toBeVisible();
+  await spiral.focus();
+  await page.keyboard.press("ArrowRight");
+  const first = await face.locator(".spiral__under").innerText();
+  await page.keyboard.press("ArrowRight");
+  const under = await face.locator(".spiral__under").innerText();
+  expect(under).not.toBe(first);
+  await page.keyboard.press("Enter");
+  await expect(face.locator(".face__card b")).toHaveText(under);
+  await page.keyboard.press("Escape");
+  await expect(spiral).toBeFocused();
+  // The same question by hand: it begins one radian left of the top, at 36 hundredths of the height from the middle.
+  await spiral.scrollIntoViewIfNeeded();
+  const box = (await spiral.boundingBox())!;
+  const r = await spiral.evaluate((e) => {
+    const [w, h] = [e.clientWidth, e.clientHeight];
+    const rim = Math.hypot(w, h) / 2 / (1 - 0.17 * 0.3);
+    const turns = Math.round(Math.log(rim / (Math.min(w, h) * 0.36)) / 0.036 / (2 * Math.PI)) * 2 * Math.PI;
+    return rim * Math.exp(-0.036 * (turns - 0.9));
+  });
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowRight");
+  await page.mouse.click(box.x + box.width / 2 + r * 1.05 * Math.sin(-0.9), box.y + box.height / 2 - r * 1.05 * Math.cos(0.9));
+  await expect(face.locator(".face__card b")).toHaveText(under);
+});
+
+test("a stripe opens by hand and by keyboard and leads to its family", async ({ page }) => {
+  const face = await open(page, "stripes");
+  const row = face.locator(".stripes__row").first();
+  await row.locator("[data-i]").nth(20).click();
+  const name = await row.locator("a").getAttribute("href");
+  await expect(row.locator("[data-open]")).toHaveAttribute("data-i", "20");
+  const key = row.getByRole("slider");
+  await key.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(row.locator("[data-open]")).toHaveAttribute("data-i", "21");
+  await expect(row.locator("a")).not.toHaveAttribute("href", name!);
+  expect((await page.request.get((await row.locator("a").getAttribute("href"))!)).status()).toBe(200);
 });

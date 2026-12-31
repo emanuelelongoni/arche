@@ -49,7 +49,7 @@ export const pieces = {
           else S("rect", { x: x + u * 0.1, y: 292 - t, width: u * 0.8, height: t * 0.8, rx: 4, class: "card--none" }, g);
           press(g, h[i] ? `Heap ${i + 1}, ${cards(h[i])}` : "A new heap", () => touch(i));
         }
-        says(words, held === null ? X.heapWords(way) : "Where should this card go? Press a heap, or the empty place.");
+        says(words, held === null ? X.heapWords(way) : `Where should this card go? Press a heap${places > h.length ? ", or the empty place" : ""}.`);
         const from = Math.max(0, way.length - 7);
         trail.textContent = `So far: ${from ? "… → " : ""}${way.slice(from).map((p) => p.join(" ")).join(" → ")}`;
       });
@@ -170,7 +170,7 @@ export const pieces = {
       svg.replaceChildren();
       const { left, parts, turned } = X.pieceOf(word), a = 30 + (700 * left) / parts, b = 30 + (700 * (left + 1)) / parts, r = X.ringPlace(word || "L");
       S("rect", { x: 30, y: 20, width: 700, height: 46, rx: 5, class: "dough" }, svg);
-      S("rect", { x: a, y: 20, width: Math.max(2, b - a), height: 46, class: "dough__rest" }, svg);
+      S("rect", { x: a, y: 20, width: b - a, height: 46, class: "dough__rest" }, svg);
       S("path", { d: `M${a} 66L30 150M${b} 66L730 150`, class: "dough__zoom" }, svg);
       S("rect", { x: 30, y: 150, width: 700, height: 60, rx: 5, class: "dough__rest" }, svg);
       S("path", { d: "M380 150V210", class: "dough__middle" }, svg);

@@ -464,7 +464,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
  * the dark ink of the day. Where they are, in pixels of the layer; none at another hour, when every page is light. */
 function papers(space: Space) {
   if (lightNow() !== "night") return [];
-  return [...document.querySelectorAll(".plate, .fig, .light-day:not(path)")].map((e) => {
+  return [...document.querySelectorAll("[data-said~='shade'], .light-day:not(path, .light-turns, .light-dark)")].map((e) => {
     const r = e.getBoundingClientRect();
     const [x, y] = space.toLayer(r.left, r.top);
     return { x, y, w: r.width, h: r.height };

@@ -1055,6 +1055,20 @@ div.bar {
   color: var(--ink);
   text-decoration: none;
 }
+/* The words on a card take the light of the page, and its picture keeps the colours of the day, a little dimmed. */
+@media screen {
+  html:is([data-light="morning"], [data-light="evening"], [data-light="night"]) .day-ways a {
+    --quiet: var(--ink-3);
+    background: var(--air-2);
+    color: inherit;
+  }
+  [data-light="evening"] .day-ways img {
+    filter: sepia(0.25);
+  }
+  [data-light="night"] .day-ways img {
+    filter: brightness(0.82);
+  }
+}
 .day-ways img {
   display: block;
   width: 100%;
@@ -1797,7 +1811,8 @@ html:is([data-door="work"], [data-door="only"]) .front:has(.front__mine) .front_
     overflow: hidden;
   }
   .stage .stage__say {
-    position: static;
+    position: relative;
+    inset: auto;
     width: auto;
     max-height: none;
     margin: 0;
@@ -2146,4 +2161,22 @@ html[data-begun] .front:has(.front__mine) .face {
 }
 .library p a + a {
   margin-left: 22px;
+}
+/* At night the words beside the picture stand on a dark card, above the moonlight that lies on the picture. */
+@media screen {
+  [data-light="night"] .stage:not(.light-dark) > .stage__say:nth-child(n) {
+    z-index: 4;
+  }
+}
+/* When the light of the evening or the moon falls on these, their accents are a little darker, so that the words in them can still be read. */
+@media screen {
+  :is([data-light="evening"], [data-light="night"]) .light-sheet:not(.light-turns)[data-style="solid"] {
+    --accent: #8a3a18;
+  }
+  :is([data-light="evening"], [data-light="night"]) .light-sheet:not(.light-turns)[data-style="boxes"] {
+    --accent: #a02410;
+  }
+  :is([data-light="evening"], [data-light="night"]) .light-sheet:not(.light-turns)[data-style="whole"] {
+    --accent: #8e2440;
+  }
 }

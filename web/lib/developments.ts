@@ -7,7 +7,8 @@ import type { CheckView } from "./check";
 import { drillFigure, noteHtml, pileOf, teachHtml, type Figure } from "./drills";
 import { isBrief, keyOf, type PileItem, type PileView } from "./drill";
 import { formOf, shownBy, withCues, type Item } from "./form";
-import { aloudHtml, benchOf, worldsOf } from "./hands";
+import { aloudHtml, benchOf, saidOfHand, worldsOf } from "./hands";
+import { marked } from "./said";
 import type { BenchView } from "./bench";
 import type { World } from "../components/Worlds";
 import { onSite } from "./subjectKeys";
@@ -28,7 +29,7 @@ export interface Development {
 export type Block =
   | { type: "prose"; html: string }
   /** Something that computes: one of components/study/objects.tsx, and how it is set at first. */
-  | { type: "live"; name: string; state: Record<string, unknown> }
+  | { type: "live"; name: string; said: string; state: Record<string, unknown> }
   /** Sentences whose numbers can be changed: the text says them as they are at first. */
   | { type: "said"; name: string; html: string }
   /** A picture as wide as the text and its margin, with words below it. */
@@ -94,12 +95,12 @@ const figure = (dev: string, name: string) => {
 };
 
 /** The figures of a reading, and those of the drills. */
-export const figures = (devs: string[]) => (name: string) => {
+export const figures = (devs: string[], around = ""): Figure => (name, caption = "") => {
   for (const d of devs) {
     const f = figure(d, name);
-    if (f) return f;
+    if (f) return marked(f, caption, around);
   }
-  return drillFigure(name);
+  return drillFigure(name, caption);
 };
 
 /** The file of a map of proofs: a page has its own, and may show one of a reading that leads to it. */
@@ -155,7 +156,7 @@ function sectionsIn(html: string, sections: Section[]): string {
 
 export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] } {
   const { items, notes } = formOf(dev.source);
-  const pic = figures(dev.figuresOf ?? [dev.id]);
+  const pic = figures(dev.figuresOf ?? [dev.id], dev.source);
   const render = notesOf(notes, pic);
   const sections: Section[] = [];
   let n = 0;
@@ -174,7 +175,7 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
       case "said":
         return [{ type: "said", name: i.name, html: render(i.text) }];
       case "figure": {
-        const svg = pic(i.name);
+        const svg = pic(i.name, i.text);
         return svg ? [{ type: "figure", svg, html: render(i.text) }] : missing(`the figure ${i.name}`);
       }
       case "recall":
@@ -191,7 +192,7 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
       case "techniques":
         return [{ type: i.type }];
       case "live":
-        return [i];
+        return [{ ...i, said: saidOfHand(i.name) }];
       case "bench": {
         const bench = benchOf(i.atom);
         return bench ? [{ type: "bench", bench, carry: i.carry }] : missing(`the bench of ${i.atom}`);

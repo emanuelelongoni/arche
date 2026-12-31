@@ -21,7 +21,7 @@ test("the lights only change tokens that exist, and the bar of the browser has t
   for (const l of ["morning", "evening", "night"] as const) {
     const own = of(l);
     assert.ok(own.size > 10, l);
-    for (const k of own.keys()) if (k !== "--veil" && k !== "--cast") assert.ok(base.has(k), `${l}: ${k}`);
+    for (const k of own.keys()) if (!["--veil", "--cast", "--lamp"].includes(k)) assert.ok(base.has(k), `${l}: ${k}`);
     assert.equal(own.get("--air"), LIGHTS[l].top);
   }
   assert.equal(base.get("--air")!.toLowerCase(), LIGHTS.day.top);

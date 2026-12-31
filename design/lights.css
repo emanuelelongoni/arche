@@ -214,20 +214,30 @@
   [data-light="evening"] :is(.plate, .fig)[data-said~="green"]:not(.light-day, .light-day *) {
     --canopy: #4d6a35;
     --canopy-deep: #35491f;
-    --canopy-tint: #e4dfb8;
-    --moss: #8d9c57;
-    --moss-soft: #e4dfb8;
+    --canopy-tint: #d5dfb4;
+    --moss: #84984d;
+    --moss-soft: #d5dfb4;
     --sage: #66764a;
   }
-  /* Where they call something black, white or pale, the picture is a sheet in the moonlight, with dark inks. */
+  /* Where the words call something green, both are greens at night, and the first is the darker one. */
+  [data-light="night"] :is(.plate, .fig)[data-said~="green"]:not(.light-day, .light-day *) {
+    --canopy: #3f9a78;
+    --moss: #9be088;
+  }
+  [data-light="night"] .plate[data-said~="brown"]:not(.light-day, .light-day *) {
+    --other: #b98a63;
+    --other-soft: #4d3a29;
+  }
+  /* Where they call something black, white or pale, the picture is a sheet in the moonlight, with dark inks.
+     What is shaded is darker than the sheet, and what is white is lighter. */
   [data-light="night"] :is(.plate, .fig)[data-said~="shade"]:not(.light-day, .light-day *) {
     color-scheme: light;
     color: var(--ink);
-    --air: #dbe9e5;
-    --air-2: #e4efeb;
-    --air-3: #a9c3be;
-    --air-4: #93b1ab;
-    --field: #9bb7b2;
+    --air: #e6f0ed;
+    --air-2: #eef5f2;
+    --air-3: #a3beb8;
+    --air-4: #8eaea7;
+    --field: #b4cbc6;
     --ink: #0b191d;
     --ink-2: #132429;
     --ink-3: #1f3539;
@@ -235,9 +245,9 @@
     --ink-5: #5b7876;
     --canopy: #17433d;
     --canopy-deep: #0f322e;
-    --canopy-tint: #bcd3cb;
-    --moss: #4a7f70;
-    --moss-soft: #bcd3cb;
+    --canopy-tint: #89aaa2;
+    --moss: #42766a;
+    --moss-soft: #89aaa2;
     --sage: #2f5f55;
     --rule: rgba(11, 25, 29, 0.18);
     --rule-strong: rgba(11, 25, 29, 0.38);

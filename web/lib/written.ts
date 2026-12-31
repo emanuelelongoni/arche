@@ -5,7 +5,7 @@ import { blocks, parse, type Text } from "../inquiry/parse.js";
 import { developments } from "./developments";
 import { inline, md, plainText } from "./render";
 import { hasAtom, ROOT } from "./repo";
-import { saidOfWords, wordsOf } from "./said";
+import { saidOfPiece, wordsOf } from "./said";
 import { signsIn } from "./study/words";
 
 export type View =
@@ -79,7 +79,7 @@ function chapter(name: string, text: Text, c: Text["chapters"][number]): Chapter
       const [first, ...more] = b.parts;
       switch (b.kind) {
         case "piece":
-          return [{ type: "piece", name: b.arg, said: saidOfWords(`${c.body} ${wordsOf(code.get(b.arg) ?? "")}`) }];
+          return [{ type: "piece", name: b.arg, said: saidOfPiece(`${c.body} ${wordsOf(code.get(b.arg) ?? "")}`) }];
         case "law":
           return [{ type: "law", title: inline(b.arg), html: html(first.text) }];
         case "read": {

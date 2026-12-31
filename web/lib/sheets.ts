@@ -12,11 +12,19 @@ const DARK = new Set([
   ]),
 ]);
 const TURNS = new Set([
-  ...["loops", "table", "lens", "horizon", "game", "groups"].map(
-    (t) => `treatise/${t}`,
-  ),
+  ...["loops", "table", "lens", "game", "groups"].map((t) => `treatise/${t}`),
   ...["rests-on", "is-a-case-of", "is-made-of"].map((v) => `view/${v}`),
-  ...["whole", "isle", "seventh", "wager", "solid", "names", "chomp", "boxes", "nails"].map((d) => `story/${d}`),
+  ...[
+    "whole",
+    "isle",
+    "seventh",
+    "wager",
+    "solid",
+    "names",
+    "chomp",
+    "boxes",
+    "nails",
+  ].map((d) => `story/${d}`),
 ]);
 
 /** The classes of such a page. */

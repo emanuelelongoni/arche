@@ -474,11 +474,20 @@
   font-family: var(--ff);
 }
 @media screen {
+  [data-light="morning"] .treatise:not(.light-dark) {
+    --mark: color-mix(in oklab, var(--k) 76%, var(--c));
+  }
   [data-light="evening"] .treatise:not(.light-dark) {
-    --mark: color-mix(in oklab, var(--k) 80%, var(--c));
+    --mark: color-mix(in oklab, var(--k) 62%, var(--c));
   }
   [data-light="night"] .treatise:not(.light-dark, .light-turns) {
     --mark: color-mix(in oklab, var(--k) 50%, var(--c));
+  }
+}
+/* The ink of this one is nearer to its paper than elsewhere, so the moon shines brighter on it. */
+@media screen {
+  [data-light="night"] .treatise[data-style="halves"] {
+    --lamp: #d3e4e2;
   }
 }
 /* The line at the top lies on the paper of the treatise and goes away with it. */
@@ -843,12 +852,6 @@
     --c: #d8d3ee;
     --k: #ff907f;
     --sign: #d8d3ee;
-  }
-  [data-light="night"] .treatise.light-turns[data-style="horizon"] {
-    --b: #233c45;
-    --c: #c1d1e2;
-    --k: #f29883;
-    --sign: #c1d1e2;
   }
   [data-light="night"] .treatise.light-turns[data-style="game"] {
     --b: #5e3426;

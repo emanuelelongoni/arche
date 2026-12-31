@@ -158,6 +158,15 @@ test("handwriting can be read at night on the page and on paper that stays light
   await write(head.x + 40, head.y + 20);
   await expect(page.locator(".layer__ink g path")).toHaveCount(1);
   expect(await lum(page, ".layer__ink g path", "fill")).toBeLessThan(0.3);
+  // This piece turns dark at night, so the ink on it is light.
+  await page.goto("/inquiry/alternating/1");
+  await expect(page.locator(".case")).toBeVisible();
+  const piece = page.locator(".inq__piece").first();
+  await piece.scrollIntoViewIfNeeded();
+  const p = (await piece.boundingBox())!;
+  await write(p.x + p.width / 2 - 30, p.y + 6);
+  await expect(page.locator(".layer__ink g path")).toHaveCount(1);
+  expect(await lum(page, ".layer__ink g path", "fill")).toBeGreaterThan(0.7);
 });
 
 test("a printed page is day", async ({ page }) => {

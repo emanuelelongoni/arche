@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: []
 ---
 
-Mark the two sides at one corner of a square as arrows, $u$ to the right and $v$ upwards. You may do one thing: add a multiple of one arrow to the other. The square then leans over and becomes a parallelogram. Its area stays the same, because base and height do.
+Mark the two sides at one corner of a square as arrows, $u$ to the right and $v$ upwards. You may do one thing: add a multiple of one arrow to the other. If the multiple is not zero, the square leans over and becomes a parallelogram. Take the arrow that has not changed as the base. The tip of the other one moves parallel to it, so the height stays the same, and so does the area.
 
 *Can you turn the square by a quarter in this way?* At the end the first arrow should be $v$ and the second $-u$. And can you exchange the two arrows, so that the first is $v$ and the second $u$?
 
@@ -206,11 +206,11 @@ Now all entries are integers, and a slide may add only integer multiples. Negati
 +++ hint
 Look only at the first row. What does one do with two integers when one subtracts one from the other again and again?
 +++ hint
-Along the way a quarter turn may help. It is made of three slides with the factors $1$ and $-1$.
+Along the way the three slides may help that turned the square at the beginning. What do they do with any two columns?
 +++
 (a) Subtract the second column from the first: $\begin{pmatrix} 2 & 5 \\ 1 & 3 \end{pmatrix}$. Subtract twice the first from the second: $\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$. Subtract the second from the first: $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. Subtract the first from the second.
 
-(b) Let the first row be $(a, b)$. As $ad - bc = 1$, the two numbers have no common divisor other than $1$ and $-1$. While both are different from $0$, choose one with the greatest absolute value (either of them, if there is a tie). Subtract from it the integer multiple of the other one that leaves a remainder of smaller absolute value than the other one. This is a slide of columns. As in Euclid's algorithm one entry becomes $0$ in the end, because the sum of the absolute values gets smaller each time. The common divisors of the row stay the same all the time, so the other entry is $1$ or $-1$. A quarter turn sends the columns $(x, y)$ to $(y, -x)$. By at most three quarter turns the row becomes $(1, 0)$. The determinant is still $1$, so the matrix is $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$, and one more slide gives the identity. All steps were slides with integer multiples, and such slides also undo them.
+(b) Let the first row be $(a, b)$. As $ad - bc = 1$, the two numbers have no common divisor other than $1$ and $-1$. While both are different from $0$, choose one with the greatest absolute value (either of them, if there is a tie). Subtract from it the integer multiple of the other one that leaves a remainder of smaller absolute value than the other one. This is a slide of columns. As in Euclid's algorithm one entry becomes $0$ in the end, because the sum of the absolute values gets smaller each time. The common divisors of the row stay the same all the time, so the other entry is $1$ or $-1$. The three slides that turned the square send any two columns $(x, y)$ to $(y, -x)$. If one does this at most three times, the row becomes $(1, 0)$. The determinant is still $1$, so the matrix is $\begin{pmatrix} 1 & 0 \\ c & 1 \end{pmatrix}$, and one more slide gives the identity. All steps were slides with integer multiples, and such slides also undo them.
 
 (c) The sides are the columns of a matrix of integers with determinant $1$ or $-1$. In the second case take them in the other order. By (b) the matrix is a product of slides, and undoing them leads to the identity, whose columns are the sides of the unit square.
 :::

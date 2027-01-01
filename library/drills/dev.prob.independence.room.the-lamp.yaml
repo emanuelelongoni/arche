@@ -1,0 +1,66 @@
+owner: dev.prob.independence.room.the-lamp
+piles:
+- name: sets
+  title: Pairs, or all together?
+  show: 2
+  note: '*Look for a combination that cannot happen.* If each of its parts has a positive chance, the variables are not independent, whatever the pairs say.'
+  items:
+  - id: dev.prob.independence.room.the-lamp/which-sets
+    marks: {purpose: test-all-together, capability: recognise, about: [prob.independence.room, prob.finite.false-pairwise], needs: [], world: parities of four coins, load: 2, belief: Variables that are independent in pairs are independent.}
+    form: choice
+    many: true
+    question: 'Four fair coins $1, 2, 3, 4$ are tossed independently. For a set of coins we ask whether its number of heads is odd. In which cases are the answers independent, *all together*?'
+    options:
+    - The sets $\{1\}$, $\{1, 2\}$, $\{1, 2, 3\}$
+    - The sets $\{1, 2\}$, $\{2, 3\}$, $\{1, 3\}$
+    - The sets $\{1, 2\}$, $\{3, 4\}$
+    - The sets $\{1\}$, $\{2\}$, $\{3\}$, $\{4\}$, $\{1, 2, 3, 4\}$
+    notes:
+    - 'Each set has a coin that the earlier ones do not have.'
+    - 'The coins $1$, $2$ and $3$ are counted twice each, and coin $4$ not at all. So the number of odd answers is always even.'
+    - 'Two different sets that are not empty.'
+    - 'Any four of them are independent, but the four single coins determine the last answer.'
+    answer:
+    - 0
+    - 2
+    explanation: 'In the second case three times "odd" cannot happen. In the last case there are five questions with the chance $\frac12$ each. Independence would need $2^5 = 32$ outcomes, and there are only $16$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.room.the-lamp/room
+    marks: {purpose: count-the-room, capability: apply, about: [prob.independence.room], needs: [], world: a fair die, load: 2}
+    form: numbers
+    question: 'All outcomes of a draw are equally likely, and there are $8$ of them. How many events with the chance $\frac12$ can there be at most that are independent, all together? And how many at most of which any two are independent?'
+    rows:
+    - all together
+    - in pairs
+    answer:
+    - 3
+    - 7
+    explanation: 'Independent events with the chance $\frac12$ need $2^n \le 8$ outcomes, so there are at most $3$. In pairs one needs $n + 1 \le 8$, so at most $7$. Both numbers are reached: take the $8$ results of three tosses, the three single coins for the first, and the seven sets of coins for the second.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.room.the-lamp/what-is-enough
+    marks: {purpose: what-do-pairs-give, capability: explain, about: [prob.independence.room, prob.finite.expectation], needs: [], world: three statements, load: 2, belief: Independence in pairs is good for nothing.}
+    form: choice
+    many: true
+    question: '$100$ events have the chance $\frac12$ each, and any two of them are independent. Let $N$ be the number of those that happen. What is certain?'
+    options:
+    - 'The average of $N$ is $50$.'
+    - 'The variance of $N$ is $25$.'
+    - 'The chance that none of them happens is $\frac1{2^{100}}$.'
+    - 'The draw has at least $101$ outcomes.'
+    notes:
+    - 'This needs no independence at all.'
+    - 'Each event gives $\frac14$, and for the variance of a sum pairs are enough.'
+    - 'If all events together are independent, this is so. Independence in pairs does not decide it.'
+    - 'This is the theorem about room.'
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'Take $100$ of the $1023$ questions about ten coins, among them the ten single coins. None of these is answered by yes only if all ten coins show tails, and this has the chance $\frac1{1024}$. That is enormously more than $\frac1{2^{100}}$.'
+    lean:
+      status: open
+      scope: To be written.

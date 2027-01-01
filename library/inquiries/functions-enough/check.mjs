@@ -39,6 +39,8 @@ assert(X.sameShape(X.kite, X.kite.map(([x, y]) => [4 - x, 3 - y])));
 
 // stations
 assert.equal(X.lowest([[0, 10], [10, 4]], 3), 7), assert.equal(X.highest([[0, 10], [10, 4]], 3), 11);
+// 11 at km 3 and 6 at km 4 are allowed one by one, but not together
+assert(X.lowest([[0, 10], [10, 4]], 4) <= 6 && X.highest([[0, 10], [10, 4]], 4) >= 6 && X.highest([[0, 10], [10, 4], [3, 11]], 4) >= 10 && X.lowest([[0, 10], [10, 4], [3, 11]], 4) > 6);
 assert.equal(X.lowest([[0, 10], [10, 0]], 3), 7), assert.equal(X.highest([[0, 10], [10, 0]], 3), 7);
 for (let k = 0; k < 500; k++) {
   const st = range(3).map(() => [20 * rnd(), 8 * rnd()]);

@@ -7,7 +7,7 @@
     scope: To be written.
 - id: bounded-plan
   place: '"Give the plan an end"'
-  claim: Let k >= 1. Who doubles the stake from 1 until the first heads of a fair coin, for at most k bets, wins 1 with the chance 1 - 2^(-k) and loses 2^k - 1 with the chance 2^(-k). The mean is 0, and the loss contributes -(1 - 2^(-k)) to it, which tends to -1.
+  claim: Let k >= 1. Who doubles the stake from 1 until the first heads in independent tosses of a fair coin, for at most k bets, wins 1 with the chance 1 - 2^(-k) and loses 2^k - 1 with the chance 2^(-k). The mean is 0, and the loss contributes -(1 - 2^(-k)) to it, which tends to -1.
   lean:
     status: open
     scope: To be written.
@@ -19,13 +19,13 @@
     scope: To be written.
 - id: geometric
   place: '"When may one exchange the sums?", after the pause on the six'
-  claim: Let 0 < p <= 1 and let N >= 1 have P(N >= n) = (1 - p)^(n-1) for n >= 1. Then E(N) = 1/p.
+  claim: Let 0 < p <= 1 and let N take its values in the positive integers, with P(N >= n) = (1 - p)^(n-1) for every integer n >= 1, where the first of these is 1. Then E(N) = 1/p.
   lean:
     status: open
     scope: To be written.
 - id: best-chance
   place: The problem "The best chance with a limited loan"
-  claim: Let G be the total win after k tosses of a fair coin, where the stake s_n >= 0 of toss n is a function of the first n - 1 tosses. Then E(G) = 0. If G >= -C for every word, with C > 0, then P(G >= 1) <= C/(C + 1). For C = 2^k - 1 doubling from the stake 1 until the first win reaches equality. For C = 1000 equality is never reached, and the supremum over all k of the chance P(G >= 1) is 1000/1001.
+  claim: Let G be the total win after k independent tosses of a fair coin, where the stake s_n >= 0 of toss n is a function of the first n - 1 tosses. Then E(G) = 0. If G >= -C for every word, with C > 0, then P(G >= 1) <= C/(C + 1). For C = 2^k - 1 doubling from the stake 1 until the first win reaches equality. For C = 1000 equality is never reached, and the supremum over all k of the chance P(G >= 1) is 1000/1001.
   lean:
     status: open
     scope: To be written.

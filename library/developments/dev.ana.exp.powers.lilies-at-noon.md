@@ -121,6 +121,8 @@ The quotient $q(x)=\frac{f(x)}{2^x}$ obeys the rule, too, and is $1$ at every fr
 The quotient $q$ obeys the rule, and $q(r)=1$ for all fractions $r$. But $q(c)\ne1$. If $q(c)<1$, take $-c$ in place of $c$. So we may suppose $q(c)>1$. Then $q(nc)=q(c)^n$ becomes as large as one likes.
 
 Now let an interval of positive length be given. Take two numbers $u<v$ in it, and put $m=2^u$. Then $2^x\ge m>0$ for $u\le x\le v$. Choose $n$ with $q(nc)\cdot m>10^6$. There is a fraction $r$ such that $nc+r$ lies between $u$ and $v$. There $q(nc+r)=q(nc)q(r)=q(nc)$, and $f(nc+r)=q(nc)\,2^{nc+r}>10^6$.
+
+Nothing depends on the value $2$ at $1$. If $f(1)=a>0$ and $f(c)\ne a^c$ for some $c$, take $q(x)=\frac{f(x)}{a^x}$. It is again $1$ at every fraction, and between $u$ and $v$ we have $a^x\ge m$ with the smaller one of $a^u$ and $a^v$ as $m>0$.
 :::
 
 ::drills monsters
@@ -170,7 +172,7 @@ One writes $e^z$ for $E(z)$, also for complex $z$.
 
 Part (c) follows from the rule as well. We have $\frac{E(z+h)-E(z)}h=E(z)\cdot\frac{E(h)-1}h$, so one only has to know the slope at $0$. And there $\frac{E(h)-1}h=1+\frac h2+\frac{h^2}6+\cdots$ tends to $1$. *Every power $a^x$ changes at each moment in [proportion to what is there][^everybase].*
 
-[^everybase]: Since every positive number is a value of $E$, there is a number $c$ with $E(c)=a$. Then $a^x=E(cx)$, and its slope is $c\,E(cx)=c\,a^x$. This $c$ is called $\log a$.
+[^everybase]: Let $a>0$. On the real line $E$ is strictly increasing and takes every positive value, so there is exactly one *real* number $c$ with $E(c)=a$. It is called $\log a$. By the rules for real powers $a^x=E(cx)$. For $c\ne0$ we have $\frac{E(c(x+h))-E(cx)}h=c\,E(cx)\cdot\frac{E(ch)-1}{ch}$, and this tends to $c\,E(cx)=c\,a^x$. For $c=0$ the function is constant and its slope is $0$.
 
 ::drills series
 

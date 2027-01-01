@@ -29,7 +29,7 @@ All four are Opus 5.6. Each pass is usually shorter than the one before. The che
 **2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Use it in two ways:
 
 - *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
-- *text against reference*, to see where a text stands. There are two references. `dev.nt.squares.next.fifteen-steps` was judged by the owner (1 January 2027). `dev.prob.chance.one-coin.three-friends` is the writer's choice, and the owner has not judged it.
+- *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner has not judged it. Better than the old version is not yet good enough.
 
 ## The record
 
@@ -90,7 +90,7 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 **1, 1 January 2027.** Made from what the second pass changed in the 37 readings of the night before (pull requests 3775, 3776, 3778, 3779), and from 394 findings of Astra on 36 of them. The trial:
 
-- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs human readers too. The owner compared one pair, the sums of two squares, and not blindly: "Superior in all respects. Not too long."
+- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs human readers too. The owner compared one pair, the sums of two squares, and not blindly: "Superior in all respects. Not too long. Superior does not mean ne plus ultra."
 - *Is an audit reliable?* Two pairs of auditors worked on the same text without knowing of each other. They agreed on 18 of 18 and on 15 of 18 verdicts, and both pairs named the same best change.
 - *Does the floor find real gaps?* A reading about the Gibbs phenomenon never used this name. A page asked a question to which its tool opened on the answer.
 - *What was changed?* At first there was only `meets` and `short`, and every text came out short in about ten items, good ones too. So `slip` was added. With it a lifted text had no `short` left at its check.

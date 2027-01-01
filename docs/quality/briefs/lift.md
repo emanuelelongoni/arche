@@ -2,8 +2,6 @@
 
 You are the second of three. Somebody else wrote this text. It is right as far as its writer knows, and it passes the linters. Your task is not to find faults. It is to make the best reading on this question that you have ever seen, by editing the files yourself.
 
-An example of a lift and a spark that the owner called superior in all respects is `dev.nt.squares.next.fifteen-steps`: compare the versions before and after with `git log -p` on the file.
-
 Read first: the text as a reader does, from the first line to the last, on the built page, with every tool used and every question tried before its answer. Only then [the checklist](../checklist.yaml), [library/developments/README.md](../../../library/developments/README.md), [docs/releases/house-style.md](../../releases/house-style.md), the other files of the text (`python3 tools/quality.py files <id>` names them), and the neighbours to which it links.
 
 **Judge before you touch anything.** Go through the floor and write for each item `meets`, `slip` or `short` ([audit.md](audit.md) says what these mean), with the place that decides it. If an audit is on record, begin with its findings, and judge them yourself. Then answer three questions. Where did you stop wanting to go on? What did you understand better than the text says it? Which one change would alter how the whole text is remembered?

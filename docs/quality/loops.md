@@ -54,6 +54,8 @@ Test 2 is passed if all of this holds:
 - **One reader gets all eight pages at once** and is asked only what they have in common. If more than two share a device, a kind of opening or a turn of phrase, the method copies and does not teach.
 - The owner reads three pages, chosen as the last section says, and would put each of them online.
 
+What stands under `trial` in the checklist holds for the texts of the tests. With the last test the owner says whether it enters the floor for the run.
+
 The owner's verdict decides. Eight texts are too few to prove that a method works: one that succeeds only four times in five still wins seven of eight in half of all cases. But they are enough to find out that it does not.
 
 **Test the judge too**, before test 2. Ten blind readers each get a trap with a known answer: a good page against the same page with its turning points told in advance, or padded by a fifth. If two of them fall for it, [compare.md](briefs/compare.md) is written anew before anybody relies on it.

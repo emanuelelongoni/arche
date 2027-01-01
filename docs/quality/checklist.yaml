@@ -3,9 +3,10 @@
 # floor:   what every text has. An item asks one question. `see` says how to find out, and `seen` shows a case.
 #          `where` limits an item to the texts that have such a thing; elsewhere the verdict is `none`.
 # palette: ideas. Nobody has to use one, and an audit never counts them.
+# trial:   like the floor, but only for the texts of the tests in loops.md, until the owner has ruled.
 # `since` is the version in which an item came in or last changed its meaning. The id never changes.
 
-version: 2
+version: 3
 date: 2027-01-01
 
 floor:
@@ -36,7 +37,7 @@ floor:
 - id: why
   since: 1
   asks: After the proof, does the reader know why it is true, and not only that it is?
-  see: Say the reason in one or two sentences without letters. The text must have said it too, in the open and not only behind a fold. A proof that checks cases or turns a formula round needs such a sentence most.
+  see: Say the reason in one or two sentences without letters. The text must have said it too, in the open and not only behind a fold. Read the page once with all folds closed. Every definition, every main theorem and the reason why it is true must still stand there; a fold may hold a calculation, or the reader's own version of a step. A proof that checks cases or turns a formula round needs such a sentence most.
   seen: >-
     dev.prob.independence.conditioning.two-hosts had a right formula for each host. Now it says what forbids a
     host who always brings good news. Before the news, a chance is the average of what it can become.
@@ -161,6 +162,15 @@ floor:
   seen: >-
     The usual proof finds one sequence that is missing from the list. The coin finds that nearly everything is missing,
     but it has to know that endless tossing has chances at all (dev.prob.chance.endless.whatever-comes).
+
+trial:
+- id: ladder
+  since: 3
+  asks: Do the exercises at the end rise from "again" to "on your own", with less help each time?
+  see: Write beside each one its job (questions.md, section 2) and what the solver has to decide without being told. In the last one this is at least one thing, and neither the question nor its hint names it.
+  seen: >-
+    On 1 January 2027, 1,466 of the 1,486 written questions at the end of our readings had a hint, and nearly two thirds
+    of the problems there were cut into parts that give the route away.
 
 palette:
 - id: price

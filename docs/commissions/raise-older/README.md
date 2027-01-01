@@ -41,6 +41,7 @@ The method has been tried on very few texts. So it is tested on texts that it ha
 - In tests 1 and 2 each lane that starts makes the one reading named in the table and then waits. In test 3 the ten new lanes do the same, and the other eleven make the next reading of their lists.
 - **The next test starts only with the owner's word.** What a test asks, when it is passed, how the three pages for the owner are chosen and how a finished group of readings is judged during the large run stands in [Two loops](../../quality/loops.md).
 - Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading. After test 3 the method stays as it is.
+- **On trial:** in the three tests the texts also meet what stands under `trial` in the [checklist](../../quality/checklist.yaml). In the large run they do so only if the owner has said yes to it.
 - Before test 2 a session of its own tests the blind readers themselves, with the ten traps that [Two loops](../../quality/loops.md) describes.
 - Before the large run there is one sheet of letters for each subject, `docs/quality/letters/<subject>.md`. A lane follows the one of its subject.
 - After test 3 the price of a page is known, and the owner names **one lowest load for all lanes**. A lane opens no reading below it. So the run spends its strength on the pages on which most others rest, in every subject at once. Until the number is there, no lane opens another reading.
@@ -66,6 +67,8 @@ The checklist is young and will change while the lanes run. Before you open a re
 7. The check comes after the comparison, by a subagent that changed nothing. If the argument, the opening or the end changes after the comparison, compare again. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
 8. After the last edit of each pass, run `python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"`, then commit and push. Without it the record is out of date.
 9. Note what the text taught: after the check, the leading session writes one to three notes with `python3 tools/quality.py learned <id> …`, as [What one text teaches the others](../../quality/README.md#what-one-text-teaches-the-others) says. Then commit and push.
+
+10. If the reading has shown you a really hard problem, note it in `library/problems/candidates/<id>.yaml`, at most three, in the form that [questions.md](../../quality/questions.md) gives. Nobody writes the problem now, and no file is a good answer too.
 
 Each pass is a commit of its own that names the reading and the pass. **Commit and push after every pass.**
 

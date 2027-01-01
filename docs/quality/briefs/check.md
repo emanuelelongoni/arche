@@ -16,7 +16,7 @@ Read "Code Review Rules, Mathematics" in [AGENTS.md](../../../AGENTS.md). `pytho
 
 Try the trivial cases: empty, zero, one, equal, finite, infinite. Look for a bound of which it is said that it is attained, and for one direction that is used as two. Where choosing comes in, "no rule", "no rule is known" and "cannot be proved" are three different things. For a question, look for a second honest reading with another answer. Look up each name, year and quotation.
 
-**2. The floor.** Go through [the checklist](../checklist.yaml) as [audit.md](audit.md) describes, and give a verdict with a quotation for each item.
+**2. The floor.** Go through [the checklist](../checklist.yaml) as [audit.md](audit.md) describes, and give a verdict with a quotation for each item. For `why`, close all folds first. This was overlooked on the sums of two squares, where the proof of one theorem stood only in folds. If the text belongs to a test of [loops.md](../loops.md), judge the items under `trial` too.
 
 The drills and their explanations need the most care: of Astra's findings there, nearly half were really false sentences. What is only a matter of form (a trivial case that no reader could mistake) is a `MAY`.
 

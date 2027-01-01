@@ -61,3 +61,28 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.products.direct-product
 - grp.zoo.a4
+requires:
+- atom: grp.classification.order-statistics
+  capability: read
+  reason: One column of the table gives the order statistics of each group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the $\varphi(d)$ elements of order $d$ used for the cyclic rows.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The order of a pair $(g, h)$ is computed as a least common multiple to fill the rows of the products.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The rows for $D_n$ are computed from its rotations and reflections.
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The rows for $Q_8$ and $\mathrm{Dic}_3$ are computed from the elements $a^i b^j$ of a dicyclic group.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: Its list of elements and classes gives the row for $A_4$.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: One column writes the class equation, and the size-one classes give the order of the centre.
+- atom: grp.free.presentation
+  capability: read
+  reason: Each non-abelian group in the list is also given by a presentation on two generators.

@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The statement concerns the dihedral groups $D_n$ and $D_m$ with generators $r$ and $s$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The two factors are written as generated subgroups $\langle r^m\rangle$ and $\langle r^2,s\rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The claim is that $D_n$ is the internal direct product of those two subgroups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The deduction is an isomorphism $D_n\cong C_2\times D_m$ with an external direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ in $C_2\times D_m$ is the cyclic group of order $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion asserts an isomorphism of $D_n$ with $C_2\times D_m$.

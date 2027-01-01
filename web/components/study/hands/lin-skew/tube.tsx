@@ -36,7 +36,7 @@ export default function Tube() {
           </div>
         ))}
       </div>
-      <p>The dashed circle is the shadow of the ball before. Which of the three areas can you make smaller than π?</p>
+      <p>The dashed circle is the edge of the shadow that the ball had before. Which of the three areas can you make smaller than π?</p>
     </>
   );
 }

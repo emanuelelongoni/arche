@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The group $G$ is assumed to be a finite $p$-group.
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: read
+  reason: It fixes the notion of a maximal normal abelian subgroup whose order is given as $p^3$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for the largest possible order of $G$.

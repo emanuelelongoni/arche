@@ -24,6 +24,19 @@ references:
 - grp.abelian.rank-of-free-abelian
 - grp.abelian.rank-well-defined
 - grp.abelian.subgroups-of-free-abelian
+requires:
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The subgroup theorem is what tells us that a subgroup of $\mathbb{Z}^2$ is free abelian of rank at most $2$, as used in (a), (b) and (d).
+- atom: grp.abelian.rank-of-free-abelian
+  capability: read
+  reason: The rank definition identifies a free abelian group of rank $r$ with $\mathbb{Z}^r$, which gives the isomorphism type in (a) and (c).
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: Well-definedness of rank is what makes the ranks at most $2$ and $3$ in (b) incompatible for the same subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The notion of index is used in (d) when $\mathbb{Z}^2$ has index $1$ and $2\mathbb{Z}^2$ has index $4$.
 annotations:
   technique_note:
   - None from the registry. Parts (a) to (c) apply the subgroup theorem or the rank theorem directly,

@@ -18,6 +18,25 @@ references:
 - grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
 - grp.abelian.false-different-lists-different-groups
 - grp.products.crt
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: For coprime orders, the Chinese remainder theorem makes $C_4 \times C_3 \cong C_{12}$ cyclic.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The examples $C_4 \times C_3$ and $C_p \times C_{n/p}$ are direct products of cyclic groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The discussion of when a group is cyclic, as in $C_4 \times C_3 \cong C_{12}$ and the repaired group, uses the definition of a cyclic group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The repaired group $C_p \times C_{n/p}$ is a product of cyclic groups, so it is abelian and can refute the hypothesis about abelian groups.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The step 'no element has order $n$ and the group is not cyclic' uses that a cyclic group of order $n$ has an element of order $n$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The fact that every element satisfies $(x, y)^{n/p} = (e, e)$ rules out an element of order $n$ because its order would have to divide $n/p$.
 annotations:
   technique_note:
   - None from the registry. The step is tested against a small case, $n = 12$.

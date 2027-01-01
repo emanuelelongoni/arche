@@ -11,3 +11,13 @@ source:
   first: 423
   last: 431
 references: []
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The claim concerns a central extension of $C_2$ by $V_4$, so the defining centrality condition and the extension data are needed.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ is the quotient and the domain of the asserted homomorphism, so its definition is needed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim asserts that squaring a lift gives a homomorphism from $V_4$ to $C_2$, whose meaning depends on the product-preserving condition.

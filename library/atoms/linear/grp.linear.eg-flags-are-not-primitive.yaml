@@ -16,3 +16,13 @@ references:
 - grp.linear.parabolic-subgroups
 - grp.linear.primitive-iff-maximal-stabiliser
 - grp.linear.sl-two-transitive-on-points
+requires:
+- atom: grp.linear.flag-action
+  capability: read
+  reason: '$GL_n(F)$ acts transitively on the complete flags, and the stabiliser of the standard flag is the group $B$ of invertible upper triangular matrices.'
+- atom: grp.linear.parabolic-subgroups
+  capability: apply
+  reason: Exactly $2^{n-1}$ subgroups contain $B$, so $B$ is not maximal for $n\ge3$, and the point stabiliser is one of the $n-1$ maximal subgroups containing $B$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: Statements 4 and 3 turn primitivity into maximality of the stabiliser and identify the blocks with the subgroups containing it.

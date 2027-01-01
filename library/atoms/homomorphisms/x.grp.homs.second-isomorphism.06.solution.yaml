@@ -20,6 +20,28 @@ references:
 - grp.homs.butterfly
 - grp.homs.second-isomorphism
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The ordering treats the product steps in which a factor of $N$ is conjugated by an element of $H$, so it uses the product of the two subgroups.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The hypothesis on the conjugate says that an element of $H$ carries $N$ to itself, which is the normaliser condition.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse steps reverse a product, for which the rule for the inverse of a product is used.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The closing step certifies a subgroup from the presence of the identity and closure under products and inverses.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The $S_3$ counterexample uses that $A_3$ is normal in $S_3$ and so is normalised by $\langle(1\,2)\rangle$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The counterexample identifies the subgroups $A_3$ and $\langle(1\,2)\rangle$ of $S_3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The assertion that $A_3$ does not normalise $\langle(1\,2)\rangle$ is checked by conjugation relabelling the points.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]]: the product $HN$ is formed, and conjugation by $H$ is used

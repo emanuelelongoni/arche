@@ -23,6 +23,16 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.operators.space
+  capability: apply
+  reason: The estimate on powers uses $\|XY\|\le\|X\|\|Y\|$ and $\|1\|=1$ for the chosen norm.
+- atom: ana.operators.exponential
+  capability: read
+  reason: The expressions $e^{A/k}$, $e^{B/k}$ and $e^{[A,B]/k^2}$ are given by the matrix exponential.
+- atom: top.baire.sequences
+  capability: read
+  reason: The conclusions of parts (a) and (b) are statements that a sequence of matrices converges in the metric induced by the norm.
 proves: grp.lie.products
 parts:
 - id: idea

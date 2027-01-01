@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Reduced words and inverse pairs occur throughout, for example when (a) asks whether $uv$ is reduced and (c) speaks of $v=u^{-1}$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Parts (b), (c) and (f) use the reduced forms $\rho(w^{-1})$, $\rho(uv)$ and lengths of reduced words.
+- atom: grp.free.free-equivalence
+  capability: read
+  reason: The symbol $\sim$ in parts (d) and (e) denotes free equivalence of words.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The notation $\ell(w)$ and the count of letters $x$ minus letters $x^{-1}$ in part (e) use word length and letters.
+- atom: grp.free.word
+  capability: read
+  reason: The inverse words $w^{-1}$ and $u^{-1}$ appear in parts (b) and (c).

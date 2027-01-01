@@ -18,3 +18,22 @@ references:
 - grp.free.generator-elimination
 - x.grp.free.presentations.05
 - x.grp.free.tietze.11
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The whole non-example is a presentation with named relators, so the reader needs the notions of presentation, relator and consequence.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: Steps labelled (T1) and (T2) add a consequence and remove an inverse relator, which are Tietze moves defined there.
+- atom: grp.free.consequence-of-relations
+  capability: apply
+  reason: Step 1 verifies that $ba$ is a consequence by writing it as a product of conjugates in the free group, which is the criterion of this theorem.
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: Step 2 eliminates $a$ by $a = b^{-1}$ and step 3 eliminates $b$, both using the theorem on eliminating a generator.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The derivation ends at the presentation of the trivial group, so it needs that the Tietze moves used keep the presented group.
+- atom: x.grp.free.presentations.05
+  capability: state
+  reason: The claims that each relator alone presents an infinite group and that $P$ is trivial are quoted from this problem, parts (b) and (a).

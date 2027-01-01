@@ -27,25 +27,28 @@ export default function OwnDrawing() {
   const line = (name: string, foot: string, corner: string, whole: number, x: P, end: P) => {
     const [p, q] = [far(a, x), far(x, end)];
     const on = inside(x, end);
+    const exact = [p, q, whole].every((n) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6);
+    const sign = on ? "+" : "−";
     return (
       <p>
-        {name} = {dec(p, 2)} {on ? "+" : "−"} {dec(q, 2)} = {dec(whole, 2)}, since {foot} is {on ? `between A and ${corner}` : `beyond ${corner}`}.
+        {name} = A{foot} {sign} {foot}{corner}{exact ? ` = ${dec(p, 2)} ${sign} ${dec(q, 2)} = ${dec(whole, 2)}` : `, about ${dec(whole, 2)}`}, since {foot} is {on ? `between A and ${corner}` : `beyond ${corner}`}.
       </p>
     );
   };
   const says = none
     ? "The three points are on one line. This is no triangle."
     : !f
-      ? "Here AB and AC are equal. The bisector is itself the perpendicular in the middle of BC, and the proof has nothing to do."
-      : "The feet have the same distance from A, and the same distance from B and from C.";
+      ? "Here AB and AC are equal. The bisecting ray from A lies on the line that is perpendicular to BC in its middle. So there is no single point K, and the proof has nothing to do."
+      : "AE and AF are equal, and EB and FC are equal.";
   const o = none ? null : circumcentre(t);
+  const wide = o !== null && far(o, a) >= 60;
   return (
     <>
       <Choose names={FIRST.map((x) => x[0])} at={k} on={(i) => { choose(i); put(FIRST[i][1]); }} label="A triangle to begin with" />
       <div className="duo duo--even">
         <Field v={v} points={ps} names="ABC" step={0.5} move={(i, p) => { choose(-1); put(ps.map((q, j) => (j === i ? p : q))); }} says="A triangle whose corners can be moved">
           <path className="body" d={v.d(ps)} />
-          {ring && o && far(o, a) < 60 && <circle className="hair hair--dash" cx={v.x(o)} cy={v.y(o)} r={far(o, a) * v.s} />}
+          {ring && o && !wide && <circle className="hair hair--dash" cx={v.x(o)} cy={v.y(o)} r={far(o, a) * v.s} />}
           {f && (
             <>
               <path className="hair" d={v.d([a, f.K], false)} />
@@ -70,6 +73,8 @@ export default function OwnDrawing() {
           <div className="lamps"><label>
             <input type="checkbox" checked={ring} onChange={(e) => see(e.target.checked)} />{" "}Show the circle through A, B, C
           </label></div>
+          {ring && wide && <p>There is such a circle, but it is too large for this drawing.</p>}
+          {ring && none && <p>There is no single circle to show for three points on one line.</p>}
         </div>
       </div>
     </>

@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The group $D_6$ is described using powers $r^i$ and the relation $s r s = r^{-1}$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The exercise asks for all Sylow $2$-subgroups and Sylow $3$-subgroups of $D_6$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: It also asks for the numbers $n_2$ and $n_3$ of those Sylow subgroups.

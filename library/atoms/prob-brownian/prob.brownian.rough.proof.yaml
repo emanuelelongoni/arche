@@ -23,6 +23,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: apply
+  reason: A finite derivative from the right at $t$ gives $M$ and $\delta>0$ with $|B_{t+h}-B_t|\le Mh$ for $0\le h<\delta$.
+- atom: prob.brownian.motion
+  capability: apply
+  reason: The increments $B_{(i+j)/n}-B_{(i+j-1)/n}$ over disjoint intervals are independent and normal with variance $\frac1n$.
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: The normal increment of variance $\frac1n$ has density less than $\sqrt n$, so its absolute value is at most $\frac{7M}n$ with probability at most $\frac{14M}{\sqrt n}$.
+- atom: ana.measure.space
+  capability: apply
+  reason: The union over the $n$ choices of $i$ is bounded by subadditivity, monotonicity bounds the event for all large $n$ by each estimate, and a countable union over $M$ remains null.
 proves: prob.brownian.rough
 parts:
 - id: idea

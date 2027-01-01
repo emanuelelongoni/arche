@@ -19,3 +19,10 @@ source_proof_group:
 - grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map
 references:
 - grp.foundations.false-involutions-commute
+requires:
+- atom: grp.foundations.exponent-two-abelian.proof-expand-the-square
+  capability: read
+  reason: 'This proof applies the square law: the hypothesis gives $(ab)^2=a^2b^2$, and the square law then yields $ab=ba$.'
+- atom: grp.foundations.exponent-two-abelian.proof-inversion-is-the-identity-map
+  capability: read
+  reason: The description of the inversion proof as comparing the map $x \mapsto x^{-1}$ with the identity comes from this proof.

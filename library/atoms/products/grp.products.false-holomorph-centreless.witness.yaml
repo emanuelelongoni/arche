@@ -13,3 +13,10 @@ source:
 refutes: grp.products.false-holomorph-centreless
 references:
 - grp.products.centre-of-holomorph
+requires:
+- atom: grp.products.holomorph
+  capability: apply
+  reason: The computation $\operatorname{Hol}(C_2) = C_2$ evaluates the semidirect-product construction of the holomorph.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Since $\operatorname{Hol}(C_2) = C_2$ is abelian, its centre is the whole group and is therefore not trivial.

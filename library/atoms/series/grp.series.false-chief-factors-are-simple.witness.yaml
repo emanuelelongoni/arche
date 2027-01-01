@@ -16,3 +16,16 @@ refutes: grp.series.false-chief-factors-are-simple
 references:
 - grp.series.chief-factor-structure
 - grp.series.false-minimal-normal-subgroup-is-simple
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The object $V_4/1$ is a chief factor in the sense of the definition of chief series and chief factors.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The normal subgroups of $A_4$ are $1$, $V_4$ and $A_4$, so $V_4/1$ is the chief factor in $A_4>V_4>1$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The Klein four-group $V_4$ has proper non-trivial subgroups, so it is not simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The word simple in the refuted claim means that the only normal subgroups are the trivial subgroup and the whole group.

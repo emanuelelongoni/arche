@@ -35,6 +35,49 @@ references:
 - grp.sylow.normaliser-self-normalising
 - tech.ask-for-the-converse
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: It supplies $N_G(H)$ and $N_G(N)$ as the subgroups whose conjugation behaviour is compared with the hypothesis.
+- atom: grp.cosets.index
+  capability: read
+  reason: The exclusion of $S_3$ uses that $H$ has index $3$, so the meaning of index is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It is used to decide that $H$ is not normal in $S_3$ and in $A_4$, and that $H$ is normal in the subgroup $K$ of order $4$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data for $S_3$ show that $H = \lbrace e, (1\,2) \rbrace$ has index $3$ and is not normal.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The data for $A_4$ identify $H = \langle (1\,2\,3) \rangle$ and its order $3$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The data sheet for $D_4$ supplies the group in which the property is checked.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It shows that each proper subgroup of $D_4$ lies in a subgroup $K$ of order $4$.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It rules out a normaliser of order $6$ for the subgroup $\langle (1\,2\,3) \rangle$ in $A_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible orders of a normaliser containing $H$ are restricted by Lagrange's theorem, as in the alternatives $2$ or $6$ in $S_3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $4$ has index $2$ in $D_4$, so it is normal and therefore $N(H) = D_4$ when $H$ is such a subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof of (b) begins with a Sylow $p$-subgroup $P$, so that notion is needed.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It makes $P$ the only Sylow $p$-subgroup of $N$ once $P$ is normal there, forcing $g P g^{-1} = P$.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: It concludes that $G$ is nilpotent once every Sylow subgroup is normal.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The answer states that such a $G$ is nilpotent, so the meaning of nilpotent must be understood.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]]; [[tech.show-normal-by-uniqueness]] for $N_G(N_G(P)) = N_G(P)$: the

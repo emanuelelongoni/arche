@@ -23,6 +23,40 @@ references:
 - grp.extensions.central-coprime-is-direct
 - tech.bezout-on-exponents
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The solution uses that $r$ is coprime to $|P|$ and that $|P|$ is a power of $p$, which comes from $P$ being a Sylow $p$-subgroup.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number $r$ used throughout is the index of $P$ in $G$, so the coset counting applies.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $V$ and its kernel $K$ are the homomorphism and kernel whose properties are ordered in the proof.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The normality assertion for $K$ is justified because $K$ is a kernel of a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The equality $|K| = r$ comes from the first isomorphism theorem applied to $V$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order comparison between $|P|$ and the index $r$ rests on the fact that the cosets of $P$ partition $G$ in equal sizes.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The check attributed to the power map uses that each element of $P$ has order dividing $|P|$, so the relevant power is the identity.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The integers $u$ and $v$ used in the proof exist by Bézout's identity applied to the coprime numbers $r$ and $|P|$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: The counting conclusion needs that the product of the kernel $K$ with $P$ is a subgroup because $K$ is normal.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size of that product is counted by the formula involving $K \cap P$ that the proof relies on.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The step from $K \cap P = \lbrace e \rbrace$ to injectivity of $V$ on $P$ uses the kernel test for injectivity.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]], [[tech.compare-sizes-to-force-equality]].'

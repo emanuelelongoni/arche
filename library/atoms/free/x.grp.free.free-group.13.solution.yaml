@@ -33,6 +33,31 @@ references:
 - grp.free.word-problem
 - tech.act-on-normal-forms
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.free-equivalence
+  capability: apply
+  reason: Part (b) uses the insertion and deletion steps of free equivalence and that freely equivalent words have the same value in any group.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The proof reduces each class to a reduced word and uses inverse pairs when values in a group are compared.
+- atom: grp.free.free-group
+  capability: apply
+  reason: The test maps $f$ and $g$ and the homomorphism extending a map from $X$ to a group are obtained from the universal property of a free group.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The map $g$ takes values in $S_3$, where the displayed permutations show that the relevant classes differ.
+- atom: grp.free.free-equivalence-by-reduced-form
+  capability: apply
+  reason: The implication from (iii) to (i) uses that inserting or deleting an inverse pair does not change the reduced form.
+- atom: grp.free.reduced-words-form-a-group.proof-transport-from-permutations
+  capability: apply
+  reason: Part (c) uses the permutations of reduced words from this proof and their action on the empty word.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (c) takes the symmetric group on the set $R$ of reduced words as the group $G$.
+- atom: grp.free.free-group-unique
+  capability: apply
+  reason: Part (d) states that any two groups free on $X$ are isomorphic, which is the content recorded there.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]] in (a); [[tech.act-on-normal-forms]] in (c).'

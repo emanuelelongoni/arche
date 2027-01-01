@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question asks for equivalence classes of extensions and their middle groups.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: It restricts to central extensions with kernel $C_2$.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: It asks which of the extensions split.

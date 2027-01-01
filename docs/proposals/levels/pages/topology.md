@@ -915,6 +915,7 @@ How often it went round, if there is one hole to go round. This whole number can
    - *Afterwards the reader can* find the number of turns of a given loop, also of a product or a quotient of two loops
    - *Afterwards the reader can* say how often one has to look at a boat so that the shortest angles give the right result, from its greatest speed and its least distance
    - *Afterwards the reader can* decide whether two maps of the circle to itself can be deformed into each other
+   - *Needs* [Why is an imaginary power a turn?](analysis.md#growing): The points of the circle are the numbers $e^{it}$, and $t$ is known only up to $2\pi$.
    - *Needs* [Is there one margin for all points?](#compact): Continuous maps between metric spaces are uniformly continuous if the first space is compact.
    - *Needs* [How are points glued?](#gluing-spaces): A continuous function on $[0,1]$ with equal ends is a continuous function on the circle.
    - *Needs* [Why is no value skipped?](analysis.md#continuity): A continuous function with only whole numbers as values, on an interval, is constant.
@@ -1314,7 +1315,7 @@ Cut the space into triangles and let every piece have a border with signs. The s
 ### What does an alternating sum know about a space?
 
 1. **Why does the count not depend on the cutting?** 4 atoms.
-   - *Needs, traced:* [What is the sign of a permutation?](groups.md#cycles) · [Everybody reports a total. How does one get the single numbers back?](combinatorics.md#orders-first) · [What is a face?](geometry.md#polytopes)
+   - *Needs, traced:* [How can a whole subspace be made zero?](linear.md#adding-scaling) · [Why is there always a basis?](linear.md#basis) · [What is the sign of a permutation?](groups.md#cycles) · [How much must two subspaces share?](linear.md#dimension) · [Why has a boundary no boundary?](#homology) · [Everybody reports a total. How does one get the single numbers back?](combinatorics.md#orders-first) · [What is a face?](geometry.md#polytopes) · [How does a linear map become a tensor?](linear.md#tensors)
 2. **When must a map have a fixed point?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [What do few points decide?](geometry.md#helly) · [Must some point stay where it is?](#homology) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
 3. **Why does a trace count fixed points?** *(bridge)* 6 atoms.
@@ -1439,6 +1440,7 @@ Surfaces, manifolds, knots and bundles.
 ### Which closed surfaces are there?
 
 1. **How is a surface cut open and sewn up?** 3 atoms.
+   - *Needs, traced:* [How are points glued?](#gluing-spaces) · [When are there enough opens to tell points apart?](#opens)
 2. **How does one tell two surfaces apart?** 4 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](#coverings) · [How many loops does a net of wires have?](#coverings) · [What does a loop do to the points above it?](#coverings) · [Why does the count not depend on the cutting?](#euler) · [How is a surface cut open and sewn up?](#surfaces) · [What is the group of a union?](#van-kampen)
 
@@ -1447,9 +1449,9 @@ Surfaces, manifolds, knots and bundles.
 ### What do the critical points of a function say about its domain?
 
 1. **What does a pass look like?** 4 atoms.
-   - *Needs, traced:* [Is there one margin for all points?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+   - *Needs, traced:* [Is there one margin for all points?](#compact) · [Why does the count not depend on the cutting?](#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
-   - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Which round trips go around a hole?](#homology)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means) · [Why does the count not depend on the cutting?](#euler) · [Which round trips go around a hole?](#homology) · [Can every order be made from rankings, and how many does it take?](logic.md#order-laws)
 3. **What happens to the shape when a critical height is passed?** 1 atoms.
    - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [When do local choices give one choice for the whole space?](#functions-enough) · [How does a vector field move points?](#manifolds) · [What does a pass look like?](#morse)
 
@@ -1493,6 +1495,7 @@ Surfaces, manifolds, knots and bundles.
 ### How does one prove that a knot cannot be undone?
 
 1. **What does colouring a diagram prove?** 3 atoms.
+   - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [What do two mirrors make?](groups.md#small-specimens)
 2. **What does a polynomial attached to a knot detect?** 4 atoms.
 3. **How many crossings must be changed?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)

@@ -21,6 +21,31 @@ references:
 - grp.products.semidirect-centre
 - tech.drop-a-hypothesis
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The proof compares $(n,h)(m,e)$ with $(m,e)(n,h)$ using the semidirect product multiplication.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: The solution uses that the coordinate copy is a copy of $N$ and that its elements are exactly the pairs with second coordinate $e$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Membership in the centraliser is tested by commuting with every $(m,e)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis is that $N$ is abelian, and its commutativity is used in the converse step of the proof.
+- atom: grp.cosets.centre
+  capability: read
+  reason: When the coordinate copy is all of $S_3$, its centraliser is the centre of $S_3$.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: The first counterexample uses that the centre of $S_3$ is trivial.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: In the second counterexample the trivial action on abelian factors makes the semidirect product abelian.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The factors $C_3$ and $C_2$ are abelian because they are cyclic.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], for the examples.'

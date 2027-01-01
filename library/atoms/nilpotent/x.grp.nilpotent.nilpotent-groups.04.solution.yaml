@@ -30,6 +30,34 @@ references:
 - grp.nilpotent.false-infinite-p-groups-nilpotent
 - grp.nilpotent.series-terms-characteristic
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Parts (a) and (b) speak of the class of a nilpotent group and prove bounds on it, so the definition of nilpotent group and class is needed.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The argument uses the lower central terms $\gamma_i(P)$ and the recurrence $\gamma_{i+1}(P)=[\gamma_i(P),P]$.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: Part (a) takes the class $3$ of $D_8$, and part (b) uses the computed value $\gamma_2(D_4)=\lbrace e,r^2\rbrace=Z(D_4)$.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Part (a) gets class $3$ for $C_2\times D_8$ and its subgroup from the class-$3$ factor $D_8$, and part (c) uses that a finite product of nilpotent factors is nilpotent.
+- atom: grp.nilpotent.eg-direct-sum-of-dihedral-2-groups
+  capability: read
+  reason: Part (c) uses this infinite group as the example of a non-nilpotent group all of whose finitely generated subgroups are nilpotent.
+- atom: grp.nilpotent.class-via-inner-automorphisms
+  capability: apply
+  reason: Part (d) uses that in class at most $2$ the derived subgroup satisfies $G'\le Z(G)$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: In the general product argument the equation $\pi_\lambda([x,g])=[\pi_\lambda(x),\pi_\lambda(g)]$ uses that homomorphisms carry commutators to commutators.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: read
+  reason: The brackets $[\gamma_i(P),P]$ and products of commutators in $\gamma_2(P)$ are read with the commutator-subgroup definitions.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: read
+  reason: Part (d) concludes that $G'$ is abelian because any two elements of $Z(G)$ commute, as the centre is abelian.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for (b) and (c), where a statement true for every finite product

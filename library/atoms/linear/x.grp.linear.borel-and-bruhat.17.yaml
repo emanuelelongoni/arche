@@ -19,3 +19,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.flag-action
+  capability: read
+  reason: The set $\mathcal F$ is the set of complete flags acted on by $GL_n$ and hence by $B$ and $U$.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The problem concerns complete flags of $\mathbb F_q^n$ and the flag $P_w\cdot\mathcal V$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The acting subgroup $U=U_n(\mathbb F_q)$ and the subgroup $B$ in part (a) are the unitriangular and upper triangular groups.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The flags $P_w\cdot\mathcal V$ use the permutation matrices $P_w$.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The exponent $\ell(w)$ in $q^{\ell(w)}$ is the inversion length of $w$.
+- atom: grp.linear.bruhat-normal-form
+  capability: read
+  reason: Part (b) asks for a bijection from $U_w$ to the orbit, and $U_w$ is defined in the normal-form theorem.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Parts (a), (b) and (c) speak of the orbits of $U$ and $B$ on $\mathcal F$.

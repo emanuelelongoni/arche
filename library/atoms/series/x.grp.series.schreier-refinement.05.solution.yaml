@@ -26,6 +26,22 @@ references:
 - grp.homs.second-isomorphism
 - tech.slide-across-the-diamond
 - x.grp.series.series-and-refinements.12
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It shows that $MN$ and $M\cap N$ are normal subgroups of $G$, so every displayed term is normal in the one before.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It gives $MN/M\cong N/(M\cap N)$ and $M/(M\cap N)\cong MN/N$, which supplies the matching of the two middle factors.
+- atom: grp.series.refinement
+  capability: apply
+  reason: The matching of positions $1$ and $2$ is exactly what makes the two displayed refinements equivalent.
+- atom: grp.series.butterfly-grid
+  capability: apply
+  reason: With $H_1=M$ and $K_1=N$, the grid cells are $G,MN,M,M\cap N,1$, giving the two refinements of the solution.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: Inserting $A=G$, $A^\ast=N$, $B=H$, $B^\ast=1$ turns its four products into $NH,N,H,N\cap H$ and yields $NH/N\cong H/(N\cap H)$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: $MN/M$ is compared with $N/(M \cap N)$, and $MN/N$ with $M/(M

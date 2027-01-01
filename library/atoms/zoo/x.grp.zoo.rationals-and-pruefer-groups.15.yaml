@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The target $\mu_n$ is the group of $n$-th roots of unity, which that entry defines and orders.
+- atom: grp.classification.order-4
+  capability: read
+  reason: The group $V_4$ appearing in the deduction is identified in the classification of groups of order $4$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The deduction asks for a subgroup isomorphic to $V_4$, so the isomorphism notion is needed.
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It establishes that the non-zero complex numbers form the multiplicative group $\mathbb{C}^\times$.

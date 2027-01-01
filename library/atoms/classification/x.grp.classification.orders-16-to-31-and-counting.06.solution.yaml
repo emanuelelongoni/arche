@@ -23,6 +23,19 @@ references:
 - grp.classification.false-all-abelian-means-cyclic
 - grp.sylow.order-pq
 - tech.tabulate-and-guess
+requires:
+- atom: grp.classification.cyclic-orders
+  capability: apply
+  reason: The theorem on cyclic orders gives the squarefree prime-factor condition used to make the list and predicts one group at each listed order.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: The assertion that Euler's function is even for $n>2$ uses its prime-power rules and multiplicativity.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Saying that a number which is not a power of two has an odd prime divisor uses prime factorisation of the integers.
+- atom: grp.classification.eg-census-of-small-groups
+  capability: apply
+  reason: The comparison of the nineteen numbers with the count one uses the census of small groups.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

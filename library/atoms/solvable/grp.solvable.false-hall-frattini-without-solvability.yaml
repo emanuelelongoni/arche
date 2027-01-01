@@ -13,3 +13,16 @@ source:
 references:
 - grp.solvable.hall-frattini-argument
 - grp.sylow.frattini-argument
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The normal subgroup $N$ is part of the hypothesis, so the reader must know the normality condition before the factorisation $G = N\,N_G(H)$ can be considered.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The subgroup $H$ is required to be a Hall $\pi$-subgroup of $N$, so the order-and-index condition defining Hall subgroups is part of the claim.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The group $N_G(H)$ occurring in the claimed equality is the normaliser, so its definition is needed to read that equality.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The product in the claim is a product of two subgroups, so the reader needs the meaning of subgroup products to read $G = N\,N_G(H)$.

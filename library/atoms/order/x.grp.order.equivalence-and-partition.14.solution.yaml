@@ -16,6 +16,13 @@ references:
 - grp.actions.orbits-partition
 - grp.order.eg-cycles-as-classes
 - grp.order.generated-equivalence.proof-zigzags-from-below
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The missing sentence uses that $s$ is bijective so a backward step can be undone by $s^{-1}$.
+- atom: grp.order.binary-relation
+  capability: read
+  reason: The added sentence separates the last pair into $x_{n-1}\mathrel{R}x_n$ or $x_n\mathrel{R}x_{n-1}$.
 annotations:
   technique_note:
   - None from the registry. The sentence unpacks the definition of a step of a zigzag and of $R$, and

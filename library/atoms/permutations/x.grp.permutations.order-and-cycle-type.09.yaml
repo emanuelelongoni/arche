@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: '$\sigma$ is assumed to be a $k$-cycle and the question asks when $\sigma^m$ is again a single $k$-cycle.'
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The expressions $\sigma^m$, $e,\sigma,\dots,\sigma^{k-1}$ and powers of $\sigma^m$ use integer powers of a group element.

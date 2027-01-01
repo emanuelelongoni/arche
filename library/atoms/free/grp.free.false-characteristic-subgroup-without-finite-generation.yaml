@@ -13,3 +13,10 @@ source:
 references:
 - grp.actions.n-factorial
 - grp.free.finitely-many-subgroups-of-index-n
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The claim asks for a characteristic subgroup inside every finite-index subgroup, so this definition of characteristic subgroup is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: The condition that both subgroups have finite index uses this definition of the index of a subgroup.

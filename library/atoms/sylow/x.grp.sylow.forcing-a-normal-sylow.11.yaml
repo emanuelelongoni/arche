@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question fixes a Sylow $3$-subgroup $S$ of a group of order $108$.
+- atom: grp.cosets.core
+  capability: read
+  reason: It asks for the possible orders of the core of $S$.

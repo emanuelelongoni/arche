@@ -15,3 +15,16 @@ task:
   marking: judged
   form: example-hunt
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Part (a) asks for presentations of two groups on generators named $a$ and $b$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The two groups of order $8$ are required to be non-isomorphic.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assignment $a\mapsto h_1$, $b\mapsto h_2$ is to extend to a homomorphism from exactly one presentation.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) excludes an abelian target group $H$ when both groups are non-abelian.

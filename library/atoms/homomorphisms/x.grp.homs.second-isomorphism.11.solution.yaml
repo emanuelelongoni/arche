@@ -23,6 +23,28 @@ references:
 - grp.homs.eg-dihedral-quotients
 - grp.homs.inner-automorphisms
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is found by testing which elements commute with $r$ and with $s$, giving $Z(D_6)=\lbrace e,r^3\rbrace$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form in $D_6$ gives $sr^ks^{-1}=r^{-k}$ and the equality of powers needed for the centre and for $r(sr^k)=sr^{k-1}$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The quotient is built with the subgroup $H=\langle r^2,s\rangle$ of order $6$.
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  capability: apply
+  reason: Since $r^2$ has order $3$ and $sr^2s^{-1}=r^{-2}$, the subgroup is a dihedral group of order $6$.
+- atom: grp.homs.d3-is-s3
+  capability: apply
+  reason: The text identifies that dihedral group of order $6$ with $S_3$ through $D_3\cong S_3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|HZ|=6\cdot 2=12$ uses that $H\cap Z=\lbrace e\rbrace$.
+- atom: grp.homs.complement-copies-quotient
+  capability: apply
+  reason: Part 3 of the complement result gives $D_6/Z\cong H\cong S_3$ from $H\cap Z=\lbrace e\rbrace$ and $HZ=D_6$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]]: the quotient is identified with a subgroup that meets $Z$ only

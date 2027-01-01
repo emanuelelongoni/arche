@@ -8,6 +8,10 @@ source:
   first: 150
   last: 162
 references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: The congruence is about the binomial coefficient $\binom{p^n m}{p^n}$, so the definition of binomial coefficients is needed.
 relations:
 - relation: specialises
   target: grp.sylow.binomial-congruence

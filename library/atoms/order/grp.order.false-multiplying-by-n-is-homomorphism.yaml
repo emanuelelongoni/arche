@@ -12,3 +12,16 @@ source:
   last: 553
 references:
 - grp.order.join-of-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is stated for a normal subgroup $N$, so the reader needs to know which subgroups are normal.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The map is claimed to be one from $\operatorname{Sub}(G)$ onto $[N, G]$, so the reader needs the lattice structure of $\operatorname{Sub}(G)$ under inclusion.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The claim is that $H \mapsto HN$ is a lattice homomorphism, so the reader needs the definition of a lattice homomorphism.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The value of the map is the product $HN$ of the subgroup $H$ with $N$, so the reader needs the definition of the product of subsets of a group.

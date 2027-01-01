@@ -16,6 +16,19 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.loops.group
+  capability: read
+  reason: The fundamental group, its product and induced maps such as $p_*$ and $q_*$ are what the displayed map uses.
+- atom: top.built.product-map
+  capability: apply
+  reason: A map into $X\times Y$ is continuous exactly when its coordinate maps are, which combines loops and homotopies coordinate by coordinate.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $\pi_1(X,a)\times\pi_1(Y,b)$ carries the direct product group law.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The proof establishes a bijective homomorphism, which by definition is an isomorphism of groups.
 proves: top.loops.product
 parts:
 - id: idea

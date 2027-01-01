@@ -26,3 +26,13 @@ references:
 - grp.linear.iwasawa
 - grp.linear.point-stabiliser-structure
 - grp.linear.projective-frames
+requires:
+- atom: grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant
+  capability: read
+  reason: The basis-extension proof is followed as the argument that chooses bases and fixes the determinant by rescaling.
+- atom: grp.linear.sl-two-transitive-on-points.proof-a-point-stabiliser-moves-the-other-points
+  capability: read
+  reason: The column-clearing proof is followed as the explicit product of named transvections that moves points.
+- atom: grp.linear.point-stabiliser-structure
+  capability: read
+  reason: The comparison uses the subgroup $Q$ inside the stabiliser of $\langle e_1 \rangle$ that slides other points along their joining line.

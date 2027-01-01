@@ -26,6 +26,28 @@ references:
 - grp.products.false-factor-unique-as-subgroup
 - tech.project-onto-a-factor
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.products.goursat-common-quotient
+  capability: apply
+  reason: The proof names the second axis part $B_0$ of $L \le G \times H$ and the maps $\theta_L$ attached to its projections.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The kernel of the first projection on $L$ is the factor $1 \times B_0$, and in (a) the subgroup $1 \times C_2$ is read inside $C_2 \times C_2$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Trivial kernel $1 \times B_0$ is used to conclude that the restriction of $p_1$ to $L$ is injective.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The hypothesis $L \cong G$ and the witness $L \cong \mathbb{Z}$ in (c) use the notion of an isomorphism.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: From $L \cong G$ the proof obtains $|L|=|G|$, and in (b) compares it with $|A|$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Since $A \subseteq G$ are finite and $|A|=|G|$, the counting rule yields $A=G$.
+- atom: grp.products.eg-graph-of-a-homomorphism
+  capability: apply
+  reason: The converse graph criterion gives $L=\Gamma_f$ with $f(g)=\theta_L(gA_0)$ once $p_1|_L$ is bijective, while in (a) the first projection is trivial and in (c) its image is $2\mathbb{Z}\ne\mathbb{Z}$, so $L$ is not a graph.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]] in (b); [[tech.test-against-infinite-groups]] in (c).'

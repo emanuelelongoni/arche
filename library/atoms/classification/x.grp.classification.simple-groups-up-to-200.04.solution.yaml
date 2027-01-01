@@ -31,6 +31,31 @@ references:
 - grp.permutations.sign
 - tech.compare-the-order-with-n-factorial
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: It shows that $C_5$ is simple because its order is prime and that the simple group of order $168$ is not abelian since $168$ is not prime.
+- atom: grp.cosets.index
+  capability: read
+  reason: The witnesses use that $\lbrace e\rbrace$ has index $5$ in $C_5$, and the proof in (c) uses a hypothetical subgroup of index $k$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The answers compare with $A_5$, which has $60$ elements and consists of the even permutations, and use its elements of orders $1, 2, 3, 5$.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It gives that $A_5$ is simple, which is the part of the assertion in (b) supplied by that theorem.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It forces an element of order $4$ in $S_5$ to be a $4$-cycle, since its cycle lengths have least common multiple $4$.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: It writes a $4$-cycle as a product of three transpositions, which is the step used to test its parity.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign homomorphism shows that a product of three transpositions is odd and therefore does not lie in $A_5$.
+- atom: grp.classification.simple-order-filters
+  capability: apply
+  reason: Part 4 turns a subgroup of index $k$ with $2 \le k \le 6$ into the requirement that $168$ divide $k!/2$, which is checked for the five values.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] (a); [[tech.compare-the-order-with-n-factorial]] (c). Part

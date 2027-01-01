@@ -11,6 +11,13 @@ source:
   first: 290
   last: 298
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The phrase 'same number of elements of each order' relies on the definition of the order of an element.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim concludes that the two groups are isomorphic, so the notion of an isomorphism of groups is what its conclusion asserts.
 relations:
 - relation: contrasts-with
   target: grp.abelian.finite-structure

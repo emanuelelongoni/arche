@@ -24,3 +24,22 @@ source_proof_group:
 - grp.order.basis-exists.proof-well-order-and-keep-what-is-new
 references:
 - grp.order.inductive-properties-of-subgroups
+requires:
+- atom: grp.order.basis-exists.proof-maximal-independent-set
+  capability: reconstruct
+  reason: It is the independent-set proof through Zorn's lemma discussed in the comparison.
+- atom: grp.order.basis-exists.proof-well-order-and-keep-what-is-new
+  capability: reconstruct
+  reason: It is the well-ordering proof that names the basis by keeping what is new.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The comparison says both proofs depend on the axiom of choice.
+- atom: grp.order.zorn
+  capability: apply
+  reason: The independent-set proof works through Zorn's lemma to obtain a maximal independent set.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: The well-ordering proof starts from a well-ordering supplied by that theorem.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The whole comparison is about obtaining a basis containing $I$ and spanning $S$.

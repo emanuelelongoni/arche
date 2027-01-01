@@ -26,6 +26,19 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.compare-the-order-with-n-factorial
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It limits $n_2$ to $\lbrace 1, 3, 9 \rbrace$ and $n_3$ to $\lbrace 1, 4 \rbrace$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: When $n_3 = 1$ the Sylow $3$-subgroup, of order $9$, is normal.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: It gives the homomorphism $G \to S_4$ with kernel $K$ for $n_3 = 4$ and shows that $K$ is not $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The two cases produce a normal subgroup other than $\lbrace e \rbrace$ and $G$, so they show that $G$ is not simple.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.act-by-conjugation-on-subgroups]].'

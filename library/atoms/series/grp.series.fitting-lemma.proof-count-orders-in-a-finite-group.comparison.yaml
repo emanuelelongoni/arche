@@ -18,3 +18,19 @@ source_proof_group:
 - grp.series.fitting-lemma.proof-stabilise-then-split
 - grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
 references: []
+requires:
+- atom: grp.series.fitting-lemma.proof-stabilise-then-split
+  capability: read
+  reason: The comparison sets the two-chain proof's use of both chains against the counting proof's use of images only.
+- atom: grp.series.fitting-lemma.proof-count-orders-in-a-finite-group
+  capability: read
+  reason: The comparison explains what the counting proof sees and what it hides, especially that only the images are followed.
+- atom: grp.series.fitting-lemma
+  capability: state
+  reason: The comparison refers to part 1 and to parts 2 and 3, so the statement of Fitting's lemma is needed to know which parts are meant.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The parenthetical equality $|K_k| = |G| / |I_k|$ comes from comparing the kernel and image of $f^k$ in a finite group.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The remark that both proofs use the normality of $f$ to make $H$ normal requires the definition of a normal endomorphism.

@@ -31,6 +31,31 @@ references:
 - grp.permutations.sign
 - tech.act-on-cosets
 - tech.check-on-generators
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The proof uses the transfer $V$ and the fact that it is a homomorphism when it compares $V$ with a power of the sign.
+- atom: grp.actions.orbit-stabiliser-bijection
+  capability: apply
+  reason: The opening identifies the left cosets of $H$ with the $n$ points by sending a coset to the image of $n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The description of the transposition as one cycle of length two with the remaining points fixed requires the notion of a cycle and of fixed points.
+- atom: grp.extensions.transfer-cycle-formula
+  capability: apply
+  reason: The factor from a cycle of length $2$ and from each fixed point is computed with the cycle formula.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The factor from a fixed point is a conjugate of the transposition, and relabelling shows that it fixes $n$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The proof uses that the sign is a homomorphism, that a transposition has sign $-1$, and that sign values are multiplied.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The final argument compares two homomorphisms on the transpositions, which generate $S_n$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Agreement on the transpositions is enough because the agreement set of two homomorphisms is a subgroup containing generators.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.check-on-generators]]. The transfer itself is named in the statement;

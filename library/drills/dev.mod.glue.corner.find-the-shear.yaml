@@ -17,7 +17,7 @@ piles:
       load: 1
       belief: A corner can never be cleared by a formula.
     form: numbers
-    question: The blocks are numbers. Which $y$ clears the corner, so $ay-yb=x$?
+    question: The blocks are real numbers. Which $y$ clears the corner, so $ay-yb=x$?
     rows:
     - $a=5$, $b=2$, $x=12$
     - $a=1$, $b=3$, $x=8$
@@ -41,14 +41,14 @@ piles:
       load: 2
       belief: Different corners give matrices that are not similar.
     form: choice
-    question: $A=B=(3)$, and the corner is a number. Which corners give equivalent extensions?
+    question: $A=B=(3)$ over the real numbers, and the corner is a number. Which corners give equivalent extensions?
     options:
     - all of them
     - all except $0$
     - only equal ones
     notes:
     - $0$ gives a diagonal matrix, and the others do not.
-    - These matrices are similar, but the similarity is not a shear.
+    - These matrices are similar, but no shear leads from one corner to a different one.
     - ''
     answer: 2
     explanation: $AY-YB=3y-3y=0$. So only equal corners give equivalent extensions, although all matrices with a corner other
@@ -100,7 +100,7 @@ piles:
       belief: A corner can be cleared if $A\ne B$.
     form: choice
     many: true
-    question: 'Over the real numbers: for which pairs of blocks can *every* corner be cleared?'
+    question: 'Over the real numbers: for which pairs of blocks, each with at least one row, can *every* corner be cleared?'
     options:
     - $A=\begin{pmatrix}1&5\\0&2\end{pmatrix}$, $B=(3)$
     - $A=\begin{pmatrix}1&5\\0&2\end{pmatrix}$, $B=(2)$
@@ -110,7 +110,7 @@ piles:
     - ''
     - $2$ is a common eigenvalue.
     - ''
-    - Every eigenvalue is common.
+    - Every eigenvalue is common, and there is at least one complex eigenvalue.
     answer:
     - 0
     - 2
@@ -139,8 +139,8 @@ piles:
     - 1
     - 2
     - 4
-    explanation: It is the dimension of the space of all $Y$ with $AY=YB$. For diagonal matrices one counts the pairs of equal
-      entries.
+    explanation: It is the dimension of the space of all $Y$ with $AY=YB$. For diagonal matrices one counts the pairs $(i,j)$
+      for which the $i$th diagonal entry of $A$ equals the $j$th of $B$. For exactly these the entry $y_{ij}$ is free.
     lean:
       scope: To be written.
       status: open
@@ -155,7 +155,7 @@ piles:
       load: 3
       belief: One shows that a corner cannot be cleared by trying many $Y$.
     form: choice
-    question: $A=\operatorname{diag}(1,2)$, $B=(2)$, and the corner is the column $\begin{pmatrix}5\\7\end{pmatrix}$. Which
+    question: Over the real numbers let $A=\operatorname{diag}(1,2)$ and $B=(2)$, let the corner be the column $\begin{pmatrix}5\\7\end{pmatrix}$. Which
       row $Z$ shows that it cannot be cleared?
     options:
     - $(1,0)$
@@ -223,7 +223,7 @@ piles:
     - $\operatorname{tr}(ZX)=0$ for every $Z$ with $ZA=BZ$.
     notes:
     - ''
-    - For $X=0$ any matrix that commutes with $M_0$ is one.
+    - For $A=B=(0)$ and $X=0$ one may exchange the two basis vectors, and this is no shear.
     - A corner that can be cleared need not be empty.
     - ''
     answer:

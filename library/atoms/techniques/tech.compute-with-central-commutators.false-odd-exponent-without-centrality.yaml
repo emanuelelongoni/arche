@@ -13,3 +13,13 @@ source:
 references:
 - grp.nilpotent.power-map-in-class-two
 - grp.solvable.power-of-product-with-central-commutator
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis is about every commutator of $G$, written here as $[x, y] = x y x^{-1} y^{-1}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis that a commutator has order dividing an odd number $n$ uses the notion of the order of an element.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The conclusion concerns whether $x \mapsto x^n$ is a homomorphism, so its defining property must be known.

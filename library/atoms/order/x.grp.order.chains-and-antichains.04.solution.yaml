@@ -32,6 +32,22 @@ references:
 - grp.order.chain-length-bound
 - grp.order.covering-and-hasse
 - tech.double-inclusion
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Throughout the proof the construction of chains such as $C \cup {d}$ and the comparison of their elements rely on the definition of a chain.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The proof uses maximality of $C$ and $D$, and also speaks of minimal and maximal elements of $P$.
+- atom: grp.order.interval-and-down-set
+  capability: read
+  reason: The equivalence proved by the solution uses that $[a, b]$ consists of the elements lying between $a$ and $b$, and this interval is then compared with its chains.
+- atom: grp.order.poset
+  capability: read
+  reason: To infer comparability in $C \cup {d}$ the proof uses transitivity through $b$, together with the order axioms for a poset.
+- atom: tech.double-inclusion
+  capability: apply
+  reason: The equality $E = C \cup D$ in part (a) is established by the double-inclusion method cited in the text.
 annotations:
   technique_note:
   - '[[tech.double-inclusion]] in (a), where the chain $E$ is shown to be inside $C \cup D$, the other

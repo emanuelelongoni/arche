@@ -45,6 +45,43 @@ references:
 - tech.test-against-infinite-groups
 - x.grp.order.chains-and-antichains.07
 - x.grp.order.subgroup-lattice.02
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In (a) the subgroups $T_{12}$ and $T_{13}$ are abelian and their join is $S_3$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In (b) the cyclic subgroups $\langle a\rangle$ and $\langle b\rangle$ have join $V_4$, which is not cyclic.
+- atom: grp.zoo.infinite-dihedral
+  capability: apply
+  reason: In (c) two reflections $s,t$ with $st$ of infinite order generate finite subgroups whose join is infinite.
+- atom: grp.order.normal-subgroup-lattice
+  capability: apply
+  reason: It is the statement that the normal subgroups of $G$ are closed under joins, which settles (d).
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: In (e) it gives $H\vee K=HK$ for the two normal subgroups, and it also says that the join contains $H$ and $K$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: In (e) it shows that $H\vee K=HK$ has at most $|H||K|$ elements, so the join is finite.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: In (f) the tower law for the index turns $H\le H\vee K$ into $[G:H\vee K]\le[G:H]$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In (g) the order of $H\vee K$ is a multiple of $p$ dividing $(p+1)!$, so a power of $p$ larger than $p$, being a multiple of $p^2$, is impossible.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: In (g) a $p$-cycle has order $p$, so $H$ and $K$ both have order $p$ and are distinct.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: In (h) the centre $Z(G)$ is a subgroup containing $H$ and $K$, hence containing their join.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: In (i) the subgroups $\langle r\rangle$ and $K_1$ of $D_4$ are abelian and have join $D_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In (i) $\langle r\rangle$ and $K_1$ have index $2$ in $D_4$ and are therefore normal.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a), (b), (i) and the case $p = 2$ of (g); [[tech.test-against-infinite-groups]]

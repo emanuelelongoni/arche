@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The quoted argument concerns the elements and multiplication of $D_4$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question is whether the set of solutions of $x^2=e$ is a subgroup.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Steps (2), (3) and (4) use commutators such as $[y,x]$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step (4) says that the commutator is central and can be moved through a product.

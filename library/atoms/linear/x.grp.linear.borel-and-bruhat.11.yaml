@@ -19,3 +19,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question works in $GL_2(\mathbb F_q)$ and asks about products of its elements.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ is the invertible upper triangular group, and membership in $B$ is what parts (a) and (b) test.
+- atom: grp.linear.bruhat-gl2
+  capability: read
+  reason: The letter $w$ in $C=BwB$ is the swap matrix of the $GL_2$ Bruhat decomposition, which identifies $C$ with the matrices of non-zero lower-left entry.
+- atom: prob.finite.space
+  capability: read
+  reason: Part (b) asks for a probability when two elements of the finite set $C$ are chosen independently and uniformly.

@@ -18,6 +18,16 @@ references:
 - grp.foundations.order-of-commuting-product
 - grp.permutations.order-from-cycle-type
 - grp.products.false-order-is-product-of-orders
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The correct line B uses the coordinatewise multiplication in $G \times H$, and the false line Y uses the product of pairs.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The final identification of the order of $(g,h)$ uses the definition of the order of an element as the least positive exponent killing that element.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Line D uses the criterion that $g^k = e$ exactly when the order $m$ divides $k$.
 annotations:
   technique_note:
   - None from the registry. The proof reads the order off the definition of the multiplication and the

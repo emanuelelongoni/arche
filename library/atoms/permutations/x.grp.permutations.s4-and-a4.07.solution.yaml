@@ -21,6 +21,13 @@ references:
 - grp.permutations.subgroups-of-a4
 - grp.zoo.s4-sylow-subgroups
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The missing step computes the order of $P$ from the orbit size $3$ by the finite orbit-stabiliser formula.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The value $24$ inserted for the order of the acting group is the number of elements of $S_4$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'

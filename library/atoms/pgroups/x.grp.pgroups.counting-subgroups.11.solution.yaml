@@ -20,6 +20,19 @@ references:
 - grp.pgroups.maximal-subgroup-count
 - grp.pgroups.unique-subgroup-of-order-p
 - grp.sylow.counting
+requires:
+- atom: grp.pgroups.counting-subgroups
+  capability: apply
+  reason: It gives both the number $m$ of maximal subgroups and the number $t$ of subgroups of order $p$ as $1$ modulo $p$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It identifies the maximal subgroups with the subgroups of order $p^{n-1}$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: It rules out $m=1$ for a non-cyclic $p$-group.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: It says that $t=1$ forces $G$ to be cyclic or $p=2$ with $G$ a generalised quaternion group.
 annotations:
   technique_note:
   - None from the registry. The solution combines the congruence with the two characterisations of the

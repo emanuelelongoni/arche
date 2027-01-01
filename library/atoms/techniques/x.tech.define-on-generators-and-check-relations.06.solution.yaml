@@ -24,6 +24,16 @@ references:
 - grp.zoo.circle
 - tech.factor-through-the-quotient
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.zoo.circle
+  capability: read
+  reason: 'The codomain $S^1$ is the circle group $\lbrace w \in \mathbb{C} : |w| = 1 \rbrace$ under multiplication.'
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The equality $f(x + y) = f(x) f(y)$ is checked in order to show that $f$ is a homomorphism.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives the isomorphism $\mathbb{R}/\mathbb{Z} \to S^1$ from the surjective homomorphism with kernel $\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], which rests on [[tech.factor-through-the-quotient]]:

@@ -3,7 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { Scrub } from "../kit";
 import { dec } from "../numbers";
-import { orbit, perron, sum } from "./positive";
+import { orbit, sum } from "./positive";
 import "./positive.css";
 
 const K = 12, NAME = ["steel", "coal"];
@@ -11,10 +11,14 @@ const K = 12, NAME = ["steel", "coal"];
 export default function OwnEconomy() {
   const [m, set] = useState([[0.1, 0.2], [0.6, 0.2]]);
   const [d, want] = useState([1, 0]);
-  const rounds = orbit(m, d, K), rho = perron(m.map((r) => r.map((a) => a + 1e-12)));
-  const [a, b, c, e] = m.flat(), det = (1 - a) * (1 - e) - b * c;
+  const rounds = orbit(m, d, K);
+  const [a, b, c, e] = m.flat();
+  // the greater one of the two eigenvalues, which are real because no entry is negative
+  const rho = (a + e + Math.sqrt((a - e) ** 2 + 4 * b * c)) / 2;
   const ok = rho < 1 - 1e-9;
-  const x = ok ? [((1 - e) * d[0] + b * d[1]) / det, (c * d[0] + (1 - a) * d[1]) / det] : null;
+  // all numbers are whole tenths: with whole numbers equal amounts are also shown as equal, a half is rounded up
+  const [A, B, C, E, S, T] = [a, b, c, e, ...d].map((v) => Math.round(10 * v)), den = (10 - A) * (10 - E) - B * C;
+  const x = ok ? [(10 - E) * S + B * T, C * S + (10 - A) * T].map((v) => Math.floor((200 * v + den) / (2 * den)) / 100) : null;
   const tall = Math.max(1, ...rounds.map(sum));
   const scrub = (v: number, max: number, label: string, on: (v: number) => void) => <Scrub value={v} min={0} max={max} step={0.1} show={(n) => dec(n, 1)} label={label} on={(n) => on(Math.round(n * 10) / 10)} />;
   return (
@@ -30,7 +34,7 @@ export default function OwnEconomy() {
       </svg>
       <div aria-live="polite">
         <p>Round 0 is the demand, round 1 is what is needed for it, round 2 is what is needed for round 1, and so on. Steel is green, coal is brown.</p>
-        <p>In the long run each round is on average at most about {dec(rho, 3)} times the one before. {x ? `Altogether ${dec(x[0], 2)} t of steel and ${dec(x[1], 2)} t of coal must be made.` : "This is not less than 1. So not every demand can be met."}</p>
+        <p>The greatest eigenvalue of the table is about {dec(rho, 3)}. {x ? `It is less than 1, so every demand can be met. Rounded to two decimals, ${dec(x[0], 2)} t of steel and ${dec(x[1], 2)} t of coal must be made altogether.` : "It is not less than 1, so not every demand can be met."}</p>
       </div>
     </>
   );

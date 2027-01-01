@@ -17,3 +17,16 @@ source_proof_group:
 - grp.nilpotent.chief-factors-central.proof-commute-the-factor-down
 references:
 - grp.nilpotent.normal-meets-centre
+requires:
+- atom: grp.nilpotent.chief-factors-central.proof-minimal-normal-meets-centre
+  capability: read
+  reason: The comparison describes this first proof as getting centrality from minimality in one step.
+- atom: grp.nilpotent.chief-factors-central.proof-commute-the-factor-down
+  capability: read
+  reason: The comparison describes how this second proof pushes $H$ down the lower series and uses only $\gamma_{c+1}=1$.
+- atom: grp.nilpotent.normal-meets-centre
+  capability: read
+  reason: The first proof is said to rest on the theorem that normal subgroups meet the centre.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The second proof pushes $H$ down the lower series, so the comparison uses the terms $\gamma_{c+1}$ of that series.

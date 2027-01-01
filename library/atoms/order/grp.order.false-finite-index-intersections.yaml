@@ -12,3 +12,10 @@ source:
   last: 546
 references:
 - grp.cosets.poincare
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase subgroups of finite index requires the definition of the index of a subgroup, including the finite case.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: The assertion says that these subgroups form an intersection-closed family, so the closure condition on intersections of members is needed.

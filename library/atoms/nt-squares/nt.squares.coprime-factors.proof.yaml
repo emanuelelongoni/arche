@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: nt.division.exponent
+  capability: read
+  reason: The proof compares the exponent of each prime in $u$ and $w$, and doubles it when passing from $\gcd(u,w)$ to $\gcd(u,w)^2$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: The rules for prime exponents show that squaring doubles both exponents and thus justify $\gcd(u,w)^2=\gcd(u^2,w^2)$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Taking the common factor $u$ out of the greatest common divisor gives $\gcd(u^2,uv)=u\cdot\gcd(u,v)=u$.
 proves: nt.squares.coprime-factors
 parts:
 - id: idea

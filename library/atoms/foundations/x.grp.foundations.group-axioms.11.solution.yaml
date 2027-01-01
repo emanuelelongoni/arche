@@ -27,6 +27,19 @@ references:
 - grp.foundations.totient-sum
 - grp.foundations.units-mod-n-form-a-group
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The solution begins from the description of $(\mathbb{Z}/2250)^\times$ as the classes with $\gcd(a,2250)=1$, so its order is the number of such integers.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The final count $600$ is given as the order of the group of invertible classes modulo $2250$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The count of numbers divisible by $2$, $3$ or $5$ uses inclusion and exclusion, giving $2325 - 750 + 75 = 1650$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Reducing coprimality with $2250$ to divisibility by none of $2,3,5$ and passing to products such as $6,10,15,30$ uses Euclid's lemma.
 annotations:
   technique_note:
   - None from the registry. The count is an inclusion and exclusion over the three primes dividing $2250$.

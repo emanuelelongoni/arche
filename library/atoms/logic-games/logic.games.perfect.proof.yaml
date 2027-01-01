@@ -19,6 +19,28 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.base.lists
+  capability: apply
+  reason: The proof uses a countable basis of the Polish space to remove the basic open sets that contain only countably many points of $F$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: There are countably many such basic sets, each with countably many points of $F$, so $C=F\setminus P$ is countable.
+- atom: top.base.metric
+  capability: apply
+  reason: The open sets $U_s$ are chosen with diameter at most $2^{-n}$ and with disjoint closures, which uses the metric and its balls.
+- atom: ana.near.nested
+  capability: apply
+  reason: The closed sets $\overline{U_{y|n}}\cap P$ shrink to one point, so they have exactly one common point $f(y)$.
+- atom: logic.games.space
+  capability: apply
+  reason: The construction maps binary sequences $y\in\{0,1\}^{\mathbb N}$ to points and is continuous as in the space of sequences.
+- atom: set.size.continuum
+  capability: apply
+  reason: The set $\{0,1\}^{\mathbb N}$ has as many elements as $\mathbb R$, and so does the sequence space of all sequences of numbers.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: A continuum-sized perfect part of $P$ and a map from $P$ into $\mathbb R$ show that $P$ has as many elements as $\mathbb R$.
 proves: logic.games.perfect
 parts:
 - id: idea

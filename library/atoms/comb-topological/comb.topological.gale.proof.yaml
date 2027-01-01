@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses the scalar products $\langle x,v_i\rangle$ and $\langle x,w_i\rangle$ in its comparison of signs.
+- atom: lin.rail.length
+  capability: read
+  reason: The vectors $w_i$ are normalized by their lengths to obtain points $v_i$ of the unit sphere.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: The nonzero polynomial $p_0$ has at most $d$ zeros, and a sign change of $p$ between successive $t_i$ forces a further zero.
+- atom: ring.interpolation.unique
+  capability: apply
+  reason: A polynomial $q$ of degree at most $d$ is chosen with prescribed values at the finitely many zeros of $p_0$.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Different signs of $p$ at $t_i$ and $t_{i+1}$ force $p$ to have a zero between them.
 proves: comb.topological.gale
 parts:
 - id: idea

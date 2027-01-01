@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis asks for a normal subgroup $N$ of $G$, so the normality condition is used directly.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/N$ is required to have order $2$, so the quotient group construction is used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The comparison is with $S_3\times C_2$, the direct product of two named groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim concerns whether $G$ is isomorphic to that product, so the definition of isomorphic groups is needed.

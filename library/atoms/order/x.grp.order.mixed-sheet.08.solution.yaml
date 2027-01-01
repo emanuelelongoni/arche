@@ -27,6 +27,43 @@ references:
 - tech.count-by-successive-choices
 - tech.read-the-hasse-diagram
 - x.grp.order.chains-and-antichains.06
+requires:
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: It identifies multiplication-compatible equivalence relations with normal subgroups, so the counts become counts of normal subgroups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $C_{12}$ is normal, so all six subgroups are counted.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: It gives the $d(12)=6$ subgroups of $C_{12}$ and their divisor ordering for the maximal-chain count.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It lists the six subgroups of $S_3$, giving the total and the four non-trivial proper subgroups through which maximal chains pass.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugate condition for normality distinguishes $A_3$ from the three order-$2$ subgroups of $S_3$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A_3$ has index $2$ in $S_3$, so it is normal.
+- atom: grp.cosets.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It lists the six normal subgroups of $D_4$ and the six normal subgroups of $Q_8$, giving the two counts $6$.
+- atom: grp.order.eg-left-and-right-cosets-in-s3
+  capability: apply
+  reason: It gives the left and right cosets of $H=\langle (1\,2)\rangle$ in $S_3$ as the three pairs used in the transversal count.
+- atom: grp.order.eg-c8-c12-c30
+  capability: apply
+  reason: It presents $D(12)$ as the divisor grid from which the three maximal chains are counted.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: Its list of the ten subgroups and their inclusions gives the seven maximal chains of $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Its six subgroups, with $\lbrace \pm 1\rbrace$ inside the three order-$4$ subgroups, give the three maximal chains of $Q_8$.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The count uses maximal chains in the subgroup lattice, understood as chains that cannot be refined.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]] in (b); [[tech.read-the-hasse-diagram]] in (c).'

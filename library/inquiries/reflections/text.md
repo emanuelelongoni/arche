@@ -24,7 +24,9 @@ It always ends with $1, 1, 1$ after six presses. If one begins on the left, one 
 $$\begin{aligned} (-1,-1,-1) &\to (1,-2,-1) \to (-1,2,-3) \\ &\to (1,1,-3) \to (1,-2,3) \\ &\to (-1,2,1) \to (1,1,1) . \end{aligned}$$
 If one begins in the middle, it is
 $$(-1,-1,-1) \to (-2,1,-2) \to (2,-1,-2) \to \dots$$
-and again the sixth press is the last one. In all there are sixteen different plays, and all have six presses.
+and again the sixth press is the last one. Number the places $1, 2, 3$ from the left, and write down for each play which places are pressed. If one tries every negative number each time, one finds the eight plays
+$$\begin{gathered} 121321, \; 123121, \; 123212, \; 132132, \; 132312, \\ 212321, \; 213213, \; 213231 \end{gathered}$$
+and their eight mirror images, in which $1$ and $3$ are exchanged. So there are sixteen plays, and all have six presses.
 :::
 
 This is strange. A press repairs one number and damages its neighbours. Why does it come to an end at all? And why does it not matter what one does?
@@ -117,7 +119,7 @@ What does a press in a ring of $n \ge 3$ numbers do with the staircase? Show tha
 +++ A hint
 One number of the ring belongs to infinitely many steps of the staircase, one in each round.
 +++ Another hint
-There are infinitely many wrong pairs. But they come in families, and one member of the family is one round further than another one.
+If a number is negative, there are infinitely many wrong pairs. But they come in families, and one member of the family is one round further than another one.
 +++ A third hint
 Take a fixed $h_j$. How many heights further to the right can be lower?
 +++ Ours
@@ -125,7 +127,7 @@ As in the row a press exchanges the two heights before and after the pressed ste
 
 Count wrong pairs: $j < k$ with $h_j > h_k$. If $(j, k)$ is wrong, so is $(j + n, k + n)$, for both heights grow by $S$. Put into one *family* all the pairs that come from one pair by such shifts. In each family there is exactly one pair with $j$ among $1, \dots, n$. For a fixed $j$ only finitely many $k > j$ have $h_k < h_j$, because the staircase goes up by $S > 0$ in each round. So there are finitely many families of wrong pairs.
 
-A press changes the order only for the pairs that it exchanges. They are one family. It was wrong and is now right. So the number of wrong families falls by exactly one with each press. If it is $0$, no step goes down, and the game is over. If it is not $0$, some step goes down, as in the row: otherwise every height would be at most as large as all later ones. So the number of presses is the number of wrong families in the beginning.
+What does a press do with this list? Give each height a name of its own, and let it carry the name along when it is exchanged. The same exchanges are made in every round. So it makes no difference whether one first shifts by a round and then exchanges or the other way round, and a family of named pairs moves as a whole. A press changes the order only for the pairs that it exchanges. They are one family. It was wrong and is now right. Every other family keeps its order, though its pairs may now stand at other places. So the number of wrong families falls by exactly one with each press. If it is $0$, no step goes down, and the game is over. If it is not $0$, some step goes down, as in the row: otherwise every height would be at most as large as all later ones. So the number of presses is the number of wrong families in the beginning.
 :::
 
 :::law Round the ring
@@ -144,10 +146,10 @@ For each height of the first round we count the lower ones to the right of it.
 After $-1$ there is none. After the first $1$ there are $0$ in the first round and $0$ in the second one: two. After the $0$ there is none. After the $2$ there are $1$ in the first round, $0$ and $1$ in the second one, and $1$ in the third one: four. After the last $1$ there is the $0$ in the second round: one. Together seven.
 :::
 
-Row and ring look different, but the reason is the same. There is a list of things that are wrong. The list is finite. A step that looks good crosses out one of them *and adds none*.
+Row and ring look different, but if the sum of the ring is positive, the reason is the same. There is a list of things that are wrong. The list is finite. A step that looks good crosses out one of them *and adds none*.
 
 :::found
-A press in the row or in the ring puts one pair right, or one family of pairs, and spoils no other one. If in addition something visible is wrong as long as anything is wrong, every play has the same length.
+A press in the row, or in a ring with a positive sum, puts one pair right, or one family of pairs, and spoils no other one. If in addition something visible is wrong as long as anything is wrong, every play has the same length.
 :::
 
 But why does this work? For four numbers in a row the pairs were pairs of five heights. In the ring they were pairs on an endless staircase. In both cases we had to be lucky and find the heights. What are these pairs, seen from outside?
@@ -155,7 +157,7 @@ But why does this work? For four numbers in a row the pairs were pairs of five h
 # Straight walls
 @ How does one find home without a map?
 
-Here is a park with straight walls that go right through it. Each wall has many small doors. You stand in one of the rooms between the walls, and you want to go home. Say that a wall *separates* you from home if you stand on one side of it and home lies on the other.
+Here is a park with straight walls that go right through it. The walls cut each other into pieces, and each piece has a small door. A door leads through one wall only. You stand in one of the rooms between the walls, and you want to go home. Say that a wall *separates* you from home if you stand on one side of it and home lies on the other.
 
 :::piece rooms
 :::
@@ -171,19 +173,19 @@ For (b), look straight home over the walls.
 +++ Ours
 (a) A door leads through one wall. After it you are on the other side of this wall and on the same side of all others as before. So the number of separating walls changes by exactly $1$ with each door. At home it is $0$. So at least as many doors are needed as there are separating walls.
 
-(b) Choose a point in your room and one at home so that the straight line between them does not go through a point where two walls meet. This is possible: seen from one point at home, each of these finitely many points rules out only one line, and we may move the points a little. The straight line meets each wall at most once, and where it does, its two ends lie on different sides. You are not at home, so it leaves your room, and it does so through a wall of your room. That wall separates you from home.
+(b) Choose a point in your room and one at home so that the straight line between them does not go through a point where two walls meet. This is possible: seen from one point at home, each of these finitely many points rules out only one line, and we may move the points a little. Its two ends lie in rooms and not on a wall. So the straight line meets each wall at most once, and where it does, its two ends lie on different sides. You are not at home, so it leaves your room, and it does so through a wall of your room. That wall separates you from home.
 
 (c) Each door of this kind lowers the number by exactly $1$. As long as you are not at home, there is one, by (b). When the number is $0$, no such door is left, and so you are at home.
 :::
 
-The whole proof hangs on one word: *straight*. A straight line meets a straight wall at most once.
+The whole proof hangs on one word: *straight*. If a straight line begins and ends inside of rooms, it meets each straight wall at most once.
 
 *Choose the bent walls in the piece.* There are two walls now, one straight and one bent, and they cross twice. You stand at the top on the left, and home is at the top on the right.
 
 :::try bent
 Look at the two walls one after the other: does it separate you from home? Then go home. What goes wrong in the proof?
 +++ Ours
-Neither of the two separates you from home. Both rooms lie above the straight wall and outside the bent one. And yet they are different rooms. The first door that you take must lead you through a wall that did not separate you from home before. So the way home begins with a step that looks bad.
+Neither of the two separates you from home. Both rooms lie above the straight wall and outside the bent one. And yet they are different rooms. The first door that you take must lead you through a wall that did not separate you from home before. So the way home begins with a step that looks bad. A shortest one goes from the left through the bent wall into the room at the top in the middle, and from there through the bent wall again to the right.
 
 In the proof (b) breaks down. The line of sight from the one room to the other goes through the bent wall twice, once in and once out. So a wall of your room that it meets need not separate you from home.
 :::
@@ -202,7 +204,7 @@ But one thing is different. In the park you walk through a door into the next ro
 :::piece fold
 :::
 
-Here three families of parallel walls cut the plane into triangles with equal sides. Home is the one with the thick edge. You have only three buttons, one for each wall *of home*. You may be reflected in such a wall if it separates you from home. *Pull the point far away and bring it back.* The piece counts the walls between you and home. What does a reflection do with their number?
+Here three families of parallel walls cut the plane into triangles with equal sides. Home is the one with the thick edge. You have only three buttons, one for each wall *of home*. You may be reflected in such a wall if it separates you from home. *Pull the point far away and bring it back.* (The picture shows more of the plane if a reflection leads out of it.) The piece counts the walls between you and home. What does a reflection do with their number?
 
 Such a reflection can jump over many walls at once. So one might expect that this number changes a lot, or now and then goes up.
 
@@ -226,7 +228,7 @@ A pattern of straight walls is its own mirror image in each of its walls, and ea
 
 The number falls by one each time, as we have seen. It remains to see that there is always such a wall. Let $P$ be neither in home nor on its edge. Take a straight line to $P$ from a point inside home. It leaves home, and we choose the point inside so that this does not happen in a corner. This is possible, since home has only finitely many corners near the way. So the line leaves home through one wall and does not come back to it. This wall separates $P$ from home.
 
-In space, or with even more coordinates, the same proof works with flat walls. A row of $n$ numbers is a point in a space with $n$ dimensions. The numbers are its distances from the $n$ walls of home, in a suitable unit and with a minus behind the wall. There is one wall for each pair of the $n + 1$ heights, and home is where the heights go up. One has to place the walls of home at the right angles, so that a press is a reflection: $60^\circ$ for neighbours and $90^\circ$ for others.
+In space, or with even more coordinates, the same proof works with flat walls. A row of $n$ numbers is a point in a space with $n$ dimensions. The numbers are its distances from the $n$ walls of home, in a suitable unit and with a minus behind the wall. There is one wall for each pair of the $n + 1$ heights, and home is where the heights go up. One has to place the walls of home at the right angles, so that a press is a reflection: $60^\circ$ for neighbours and $90^\circ$ for others. The heights themselves do this. Subtract their mean from the $n + 1$ heights, so that their sum is $0$. The points $(h_0, \dots, h_n)$ with the sum $0$ form a space with $n$ dimensions, and the walls are given by $h_j = h_k$. To exchange the two coordinates $h_{i-1}$ and $h_i$ is the reflection in the wall $h_{i-1} = h_i$. The arrow with $-1$ at the place $i - 1$, $1$ at the place $i$ and $0$ elsewhere is at a right angle to this wall and points towards home. It has the length $\sqrt2$, and the scalar product of two such arrows is $-1$ for neighbours and $0$ for others. So the arrows form angles of $120^\circ$ and $90^\circ$, and the walls angles of $60^\circ$ and $90^\circ$ inside home. The distance of the point from the wall is $\frac{x_i}{\sqrt2}$.
 
 Compare the two ways home. In the park you have to look around in every room: which of my walls are good? Behind the mirrors you need to know *only the walls of home*. You never ask where you are. This is the reason why a few numbers are enough for the game: their signs tell you on which side of the walls of home you stand, and you need to know nothing else.
 
@@ -242,6 +244,8 @@ For (b), the point moves by $2x$ at a right angle to the first side. What does t
 (b) Clearly $x$ becomes $-x$. The height onto the first side is a mirror that exchanges the other two sides. So when the point moves in the direction of this height, $y$ and $z$ change by the same amount. The sum stays $1$ and $x$ has changed by $-2x$, so each of the others has changed by $x$.
 :::
 
+And every ring of three numbers with the sum $1$ occurs. For the points with a given $x$ lie on a line parallel to the first side, and those with a given $y$ on a line parallel to the second one. These two lines meet in exactly one point, and its third number is $1 - x - y$.
+
 So *a point of this plane is a ring of three numbers with the sum $1$, and a reflection is a press*. The game on the ring was a point that is folded home between three mirrors, and nobody had told us.
 
 :::try triple
@@ -251,7 +255,7 @@ presses. How many are there for $(-2.5, \; 7.2, \; -3.7)$?
 +++ A hint
 In the pattern of triangles the walls of the first family lie at the distances $x = \dots, -2, -1, 0, 1, 2, \dots$ from the first side.
 +++ Ours
-All triangles of the pattern have the height $1$. So the walls parallel to the first side lie at distances that are whole numbers: they are the lines where $x$ is whole. Home lies between the lines $x = 0$ and $x = 1$. If $x > 0$, the walls $1, 2, \dots, \lfloor x \rfloor$ of this family separate the point from home, so $\lfloor x \rfloor$ walls. If $x < 0$, these are the walls $0, -1, \dots, \lfloor x \rfloor + 1$, so $-\lfloor x \rfloor$ of them. The same is true for $y$ and $z$. A press is a reflection in a wall of home, by the last task. So by the law "Folding home" the sum is the number of presses.
+All triangles of the pattern have the height $1$. So the walls parallel to the first side lie at distances that are whole numbers: they are the lines where $x$ is whole. Home lies between the lines $x = 0$ and $x = 1$. If $x > 0$, the walls $1, 2, \dots, \lfloor x \rfloor$ of this family separate the point from home, so $\lfloor x \rfloor$ walls. If $x < 0$, these are the walls $0, -1, \dots, \lfloor x \rfloor + 1$, so $-\lfloor x \rfloor$ of them. The same is true for $y$ and $z$. A press is a reflection in a wall of home, by the last task. Now take any wall of the first family, the line $x = k$ with a whole number $k$. The reflection in it changes $x$ by $-2(x - k)$ and adds $x - k$ to each of the others. Since $x + y + z = 1$, it carries $(x, y, z)$ to $(2k - x, 1 - k - z, 1 - k - y)$. So it carries lines on which one of the numbers is whole to such lines again. The same is true for the walls $y = k$ and $z = k$. So the pattern is its own mirror image in each of its walls. So by the law "Folding home" the sum is the number of presses.
 
 For $(-2.5, 7.2, -3.7)$ it is $3 + 7 + 4 = 14$.
 :::
@@ -287,12 +291,12 @@ $$(x, y) \to (x + y, -y) \to (-x-y, x) \to (-y, -x) .$$
 The pressed numbers are $y$, $x + y$ and $x$. So they meet after three presses each. And the other places? A neighbour of the first place gets all numbers that are pressed there: $x$ and $y$ from the first person, and only $x + y$ from the second one. This is the same. For a neighbour of the second place it is the same the other way round.
 :::
 
-In the picture with mirrors these are three walls through one point. One can go round it on both sides, and on both sides one crosses the same three walls.
+In the picture with mirrors these are three walls through one point. One can walk round it from room to room on both sides, and on both sides one crosses the same three walls. (The point in the game jumps, and one jump can cross several walls. But after each jump there is one wall less between it and home, on both ways.)
 
 It matters that both need *equally many* presses. If one may take one or two coins from a heap, two different first steps can also meet again, at the latest when the heap is empty. But one person empties four coins in two steps and another one in four.
 
 :::law Never a wrong turn
-Numbers stand at finitely many places, and some places are joined by lines. Suppose that *one* play from a position $P$ ends after $n$ presses. Then *every* play from $P$ ends after $n$ presses, in the same end. In all these plays the same negative numbers are pressed, each equally often, only in another order.
+Numbers stand at finitely many places, and some places are joined by lines. Suppose that *one* play from a position $P$ ends after $n$ presses. Then *every* play from $P$ ends after $n$ presses, in the same end. In all these plays the same negative numbers are pressed, each equally often, but perhaps in another order.
 :::
 
 :::try law
@@ -302,14 +306,14 @@ Let the given play begin with a press that leads to $A$, and another play with a
 +++ Another hint
 You need one play from $B$ of which you know the length. Take one through the place where the two can meet.
 +++ Ours
-For $n = 0$ no number in $P$ is negative, and there is nothing to press. Let $n \ge 1$, and let the law be true for all shorter plays. The given play begins with a press that leads to $A$. From $A$ it ends after $n - 1$ presses. So by assumption *all* plays from $A$ have $n - 1$ presses, the same end $E$ and the same list of pressed numbers.
+For $n = 0$ no number in $P$ is negative, and there is nothing to press. Let $n \ge 1$, and let the law be true for all shorter plays. The given play begins with a press that leads to $A$. From $A$ it ends after $n - 1$ presses. So by assumption *all* plays from $A$ have $n - 1$ presses, the same end $E$ and the same list of pressed numbers. (Here a list says how often each number is pressed, and not in which order.)
 
 Now let some play from $P$ begin with a press that leads to $B$. If $B$ is $A$ by the same press, we are done. Otherwise, by the last task, there is a position $Q$ that both can reach after $m$ presses in all, where $m$ is $2$ or $3$, and the pressed numbers are the same on both ways. From $A$ one comes to $Q$ after $m - 1$ presses, and every play from $A$ has $n - 1$ presses. So from $Q$ one still has $n - m$ presses to $E$. So there is a play from $B$ through $Q$ to $E$ with $(m - 1) + (n - m) = n - 1$ presses. By assumption all plays from $B$ have this length, this end and the same list of pressed numbers. If we add the first press, the list on both ways consists of the numbers pressed on the way from $P$ to $Q$ and those pressed after $Q$. So it is the same.
 :::
 
 So nobody can go astray in this game, whatever the picture is. If there is a way to the end, each step that looks good is on a shortest one. And if you play for a long time and do not come to the end, you need not blame yourself: somebody who began differently would not have come there either.
 
-The last sentence of the law is a surprise. The *places* are not pressed equally often. With $-1, -1$ in a row one player presses the left place twice and the other one only once. But the pressed *numbers* are the same.
+The last sentence of the law is a surprise. The *places* need not be pressed equally often. With $-1, -1$ in a row one player presses the left place twice and the other one only once. But the pressed *numbers* are the same.
 
 :::try values
 Which numbers are pressed in a row of $n$ numbers? Find them from the heights. Then say which numbers are pressed if the row is $-1, -1, -1, -1$.
@@ -320,7 +324,7 @@ For $-1, -1, -1, -1$ the heights are $0, -1, -2, -3, -4$, and all ten pairs are 
 :::
 
 :::read R:dev.grp.reflections.matsumoto.two-lists | Two lists for the same work
-Exchanges like these two turn any shortest list of mirrors into any other one with the same result.
+Take a finite group that is made by reflections, and use only the mirrors at the walls of one room. Then exchanges like these two turn any shortest list of mirrors into any other one with the same result. How many mirrors one exchanges depends on the angle between the two walls.
 :::
 
 The game on pictures goes back to Shahar Mozes, who also allowed factors on the lines. Kimmo Eriksson and others studied it further. A [paper of Robert Donnelly and Eriksson](https://arxiv.org/abs/0810.5371) tells more of it.
@@ -337,7 +341,7 @@ A number stands in the middle, and three rows of places are joined to it, the *a
 
 For some pictures the number of presses is small. For some it is surprisingly large. And for some you will still sit there tomorrow. The arms $1, 2, 4$ need $120$ presses if one begins with $-1$ everywhere. What about $1, 2, 5$?
 
-A long play is no proof that there is no end. In the ring we had a proof: the sum stays the same. On other pictures the sum does change. But perhaps one only has to count the places differently.
+A long play is no proof that there is no end. In the ring we had a proof: the sum stays the same. On other pictures the sum can change. A press on $x_v$ at a place with $d$ neighbours adds $(d - 2)x_v$ to it. But perhaps one only has to count the places differently.
 
 :::try weights
 Give each place $v$ a positive weight $d_v$. Let
@@ -369,7 +373,7 @@ $$\frac1{p+1} + \frac1{q+1} + \frac1{r+1} = 1 .$$
 Let $p \le q \le r$. The first fraction is the largest one, so it is at least $\frac13$, and $p + 1$ is $2$ or $3$. If it is $3$, none of the others is larger than $\frac13$, so all three are $\frac13$. If it is $2$, the other two add up to $\frac12$. The larger of them is at least $\frac14$ and smaller than $\frac12$, so $q + 1$ is $3$ or $4$, and then $r + 1$ is $6$ or $4$. So the arms are $(2,2,2)$, $(1,3,3)$ or $(1,2,5)$.
 :::
 
-There it is: $1, 2, 5$ will never end. The weights are $6$ in the middle, $3$ in the short arm, $4, 2$ in the next one and $5, 4, 3, 2, 1$ in the long one.
+There it is: on the arms $1, 2, 5$ the game with $-1$ everywhere will never end, since $T$ is negative. The weights are $6$ in the middle, $3$ in the short arm, $4, 2$ in the next one and $5, 4, 3, 2, 1$ in the long one.
 
 There is one more kind of picture with such weights: a row whose two ends each have two further neighbours. The weights are $2$ on the row and $1$ on the four others. Here are all the pictures with weights that we have found.
 
@@ -393,7 +397,7 @@ Take the weights only for the places of the part, and let $T$ be the sum over th
 +++ Ours
 Let $T$ be the weighted sum over the places of the part. In the beginning $T < 0$. Look at a press on the number $x_v < 0$.
 
-If $v$ lies in the part, then $T$ changes by $x_v$ times the sum of the weights of all its neighbours in the part, minus $2d_v x_v$. The neighbours along the lines of the part have the weights $2d_v$ together. If there are further lines between places of the part, this sum is even larger, and as $x_v$ is negative, $T$ gets smaller or stays the same. If $v$ lies outside, some places in the part may get the negative number $x_v$, and $T$ again gets smaller or stays the same.
+If $v$ lies in the part, then $T$ changes by $x_v$ times the sum of the weights of all its neighbours in the part, minus $2d_v x_v$. The neighbours along the lines of the part have the weights $2d_v$ together. If a further line joins $v$ to another place of the part, the sum is larger, and otherwise it is $2d_v$. As $x_v$ is negative, $T$ gets smaller or stays the same. If $v$ lies outside, some places in the part may get the negative number $x_v$, and $T$ again gets smaller or stays the same.
 
 So $T$ remains negative for ever. So there is always a negative number in the part, and the game does not end.
 :::
@@ -447,9 +451,9 @@ The part of $Q$ in which $y_v$ occurs is $y_v^2 - s\,y_v = y_v(y_v - s)$. The ne
 
 This is a mirror again. Let $s$ be the sum of the hidden numbers beside $v$. The parabola $y(y - s)$ is its own mirror image, with the axis at $\frac s2$. The press jumps from one side to the other at the same height, always from the left to the right.
 
-So the hidden numbers wander on the set $Q = \text{constant}$, always upwards. For two places joined by a line this is the curve $y_1^2 + y_2^2 - y_1 y_2 = \text{constant}$, an ellipse. An ellipse is bounded. So on it one cannot go up for ever in steps that do not become smaller and smaller, and with whole numbers $x$ each step is at least $1$. For which pictures is it "like an ellipse"?
+So the hidden numbers wander on the set $Q = \text{constant}$, always upwards. For two places joined by a line this is the curve $y_1^2 + y_2^2 - y_1 y_2 = \text{constant}$. It is an ellipse if the constant is positive, and a single point if it is $0$. An ellipse is bounded. So on it one cannot go up for ever in steps that do not become smaller and smaller, and with whole numbers $x$ each step is at least $1$. For which pictures is it "like an ellipse"?
 
-It is one if $Q$ can be written as a sum of squares with positive factors that are all $0$ only if every hidden number is $0$. For the two places this is $\left(y_1 - \frac{y_2}2\right)^2 + \frac34 y_2^2$. (Squares alone are not enough. For a ring $Q$ is half the sum of the squares $(y_u - y_v)^2$ over all lines. This is $0$ as soon as all hidden numbers are equal, and they can grow together for ever.)
+It is one if $Q$ can be written as a sum of squares with positive factors that are all $0$ only if every hidden number is $0$. For the two places this is $\left(y_1 - \frac{y_2}2\right)^2 + \frac34 y_2^2$. (Squares alone are not enough. For a ring $Q$ is half the sum of the squares $(y_u - y_v)^2$ over all lines. If one adds the same amount to all hidden numbers of a ring, neither $Q$ nor any $x_v$ changes. So a fixed $Q$ does not hold the hidden numbers back.)
 
 :::try squares
 Look at one arm. Let $y_1, \dots, y_p$ be its hidden numbers, beginning at the free end, and let $z$ be the hidden number in the middle. Show that
@@ -502,7 +506,7 @@ The same comparison with $1$ is known from triangles. Let $a = p + 1$, $b = q + 
 
 And the $120$ presses? In the row $-1, -1, \dots$ every pair of heights is wrong, so all walls lie between the start and home. It is the same here, although we do not prove it. Behind the arms $1, 2, 4$ there are mirrors in a space with eight dimensions, all through one point. There are $120$ of them, and the start with $-1$ everywhere lies in the room opposite home. How one reaches the room opposite home is told in [Inside out](R:dev.grp.root-systems.longest.inside-out).
 
-These pictures have names, because the same short list comes up in other parts of mathematics, for example in the theory of symmetries. The rows are called $A_n$, the arms $1, 1, r$ are called $D_{r+3}$, and the last three $E_6$, $E_7$ and $E_8$, by the number of places. After $E_8$ there is nothing more. In the library one finds the [weights of the six endless kinds](A:grp.root-systems.extended) and the list of [all diagrams of root systems](A:grp.root-systems.classification).
+These pictures have names, because the same short list comes up in other parts of mathematics, for example in the theory of symmetries. The rows are called $A_n$, the arms $1, 1, r$ are called $D_{r+3}$, and the last three $E_6$, $E_7$ and $E_8$, by the number of places. After $E_8$ there is nothing more. In the library one finds the [weights of the six endless kinds](A:grp.root-systems.extended) and the list of [all connected diagrams of root systems](A:grp.root-systems.classification).
 
 :::read R:dev.grp.reflections.tits-cone.two-three-seven | Two, three, seven
 What happens with three mirrors when the sum of the fractions is smaller than one.
@@ -515,7 +519,7 @@ In the game every step that looks good is a good one, on any picture, as soon as
 # Where one goes astray
 @ When is a step that looks good a mistake?
 
-A stack of pancakes of different sizes lies on a plate. You may put a spatula under any pancake and turn over everything that lies on the spatula, all at once. In the end the smallest is to lie on top and the largest at the bottom.
+A stack of pancakes of different sizes lies on a plate. You may put a spatula under any pancake except the top one and turn over everything that lies on the spatula, all at once. In the end the sizes are to grow from top to bottom.
 
 :::piece pancakes
 :::
@@ -527,7 +531,7 @@ A turn looks good if it closes a gap.
 :::try gaps
 Let the sizes be $1, 2, \dots, n$. Show: (a) if there is no gap, the stack is sorted; (b) no turn changes the number of gaps by more than one; (c) so one needs at least as many turns as there are gaps.
 +++ Ours
-(a) The largest, $n$, lies on the plate. On it lies one that follows in size, so $n - 1$. On this lies $n - 2$ or $n$, but $n$ is already below. And so on up to $1$.
+(a) The largest, $n$, lies on the plate. If $n \ge 2$, one that follows in size lies on it, so $n - 1$. If there are more, $n - 2$ or $n$ lies on this one, but $n$ is already below. And so on up to $1$.
 
 (b) A turn reverses the upper part. Inside this part the same pairs lie on each other as before, only upside down. Below it nothing changes. Only at one place, under the turned part, does something new lie on something.
 
@@ -549,10 +553,10 @@ The gaps lie between $4$ and $2$, between $1$ and $3$, and between $3$ and the p
 
 (b) From $3, 1, 2, 4$ one turns over three and gets $2, 1, 3, 4$, and then two, and one is done. These are three turns in all, and it cannot be done with fewer, because there are three gaps.
 
-From $1, 2, 4, 3$ no turn closes a gap. The possible turns give $2, 1, 4, 3$ and $4, 2, 1, 3$ and $3, 4, 2, 1$, all with two gaps or more. So here one first has to take a turn that does not look good, and one needs more than two further turns. The turn over three pancakes was a mistake, although it looked just as good.
+From $1, 2, 4, 3$ no turn closes a gap. The possible turns give $2, 1, 4, 3$ and $4, 2, 1, 3$ and $3, 4, 2, 1$, all with two gaps or more. So here one first has to take a turn that does not look good, and one needs more than two further turns. Three are enough, $1243 \to 3421 \to 4321 \to 1234$. The turn over three pancakes was a mistake, although it looked just as good.
 :::
 
-What was different with the numbers? There, too, something was counted: the wrong pairs, or the walls between you and home. There, too, no step lowered this number by more than one. But there was always a step that lowered it, *in every position*. (And two good presses could always be continued by good presses until they met. For the two good turns this is impossible: after one of them there is no good turn any more, and the other one leads somewhere else.) Here is what we have used again and again, for any game.
+What was different with the numbers? There, too, something was counted: the wrong pairs, or the walls between you and home. There, too, no step lowered this number by more than one. But in a row, and in a ring with a positive sum, there was always a step that lowered it, *in every position that was not the end*. (And two good presses could always be continued by good presses until they met. For the two good turns this is impossible: after one of them there is no good turn any more, and the other one leads somewhere else.) Here is what we have used again and again, for any game.
 
 :::law A measure without traps
 There is a goal, and each position has a number, its *measure*, a whole number that is at least $0$. Suppose:
@@ -567,14 +571,14 @@ Then the measure is the smallest number of steps to the goal, and every step tha
 :::
 
 :::try measure
-Prove it. Then show that nothing works without (c): if (a) and (b) hold and (c) fails somewhere, the measure of some position is smaller than the number of steps that it needs.
+Prove it. Then show that nothing works without (c): if (a) and (b) hold and (c) fails somewhere, there is a position from which one cannot reach the goal, or needs more steps than its measure says.
 +++ Ours
 By (b) one needs at least as many steps as the measure says. By (c) one can go on lowering it until it is $0$, and then one is at the goal, by (a). This takes at most as many steps as the measure, and so exactly as many. So the measure is the distance to the goal. A step that lowers it leads to a position whose distance is smaller by one, so it lies on a shortest way.
 
-Now let (c) fail at the position $P$, which is not the goal. Let $m$ be its measure. The first step leads to a position with the measure $m$ or more. From there one needs at least $m$ steps, by (b). So from $P$ one needs at least $m + 1$.
+Now let (c) fail at the position $P$, which is not the goal. Let $m$ be its measure. Perhaps no way leads from $P$ to the goal. If there is one, its first step leads to a position with the measure $m$ or more. From there one needs at least $m$ steps, by (b). So from $P$ one needs at least $m + 1$.
 :::
 
-So a single position without a good step is enough to make the measure false, and it may stand at the end of a way on which each step looked good.
+So a single position without a good step, other than the goal, is enough to make the measure false, and it may stand at the end of a way on which each step looked good.
 
 One might hope for a better measure for the pancakes. There is one that is always right: the true distance. But one has to be able to *see* it. In $2011$ Laurent Bulteau, Guillaume Fertin and Irena Rusu proved that [pancake flipping is hard](https://arxiv.org/abs/1111.0434). In the language of computer science it is NP-hard to find the smallest number of turns for a given stack. If somebody found a method that is quick for all stacks, however high, there would be quick methods for thousands of other problems for which people have looked in vain.
 
@@ -608,7 +612,7 @@ The sum $1$ does not change, so the game ends, and in the end five whole numbers
 
 Let $x_i$ be the number at the place $i$, and let
 $$M = 0 \cdot x_0 + 1 \cdot x_1 + 2 \cdot x_2 + 3 \cdot x_3 + 4 \cdot x_4 .$$
-A press at the place $i$ adds $-2i x_i$ and, from the two neighbours, $(i - 1)x_i + (i + 1)x_i$. This makes $0$. Only between the places $4$ and $0$ is it different: there a neighbour has a number that differs by $5$ from the one we used. So $M$ changes at most by a multiple of $5$. In the end $M$ is the place of the $1$. So *this place is the remainder of $M$ when it is divided by $5$*.
+A press at the place $i$ adds $-2i x_i$ and, from the two neighbours, $(i - 1)x_i + (i + 1)x_i$. This makes $0$. Only at the places $0$ and $4$ is it different. The left neighbour of the place $0$ is the place $4$ and not $-1$, so a press there adds $5x_0$ to $M$. The right neighbour of the place $4$ is the place $0$ and not $5$, so a press there adds $-5x_4$. So the remainder of $M$ after division by $5$ never changes. In the end $M$ is the place of the $1$. So *this place is the remainder of $M$ when it is divided by $5$*.
 
 For $3, -4, 2, 1, -1$ we have $M = -4 + 4 + 3 - 4 = -1$. So the $1$ will stand at the place $4$, the last one.
 :::
@@ -616,15 +620,15 @@ For $3, -4, 2, 1, -1$ we have $M = -4 + 4 + 3 - 4 = -1$. So the $1$ will stand a
 :::try books
 **The shelf.** On a shelf stand books with the numbers $1$ to $n$ in some order. In one step you take out one book and put it in again at any place. What is the smallest number of steps that sorts the shelf? Find a measure, and test it with the three conditions.
 +++ A hint
-Which books can stay where they are?
+Which books need never be taken out?
 +++ Another hint
 Look for the largest group of books that already stand in the right order among themselves, with others between them perhaps.
 +++ Ours
 Let $L$ be the largest number of books that stand in the right order among themselves. They need not be neighbours. The measure is $n - L$.
 
-(a) It is $0$ only if all $n$ books are in order. (b) One step changes the place of one book. If there are $L'$ books in order after it, then without the moved one at least $L' - 1$ of them were in order before. So $L' - 1 \le L$, and the measure falls by at most one. (c) If the shelf is not sorted, there is a largest group with $L < n$ books in order, and a book that does not belong to it. Take this book out and put it in where it belongs among the books of the group. Now $L + 1$ books are in order.
+(a) It is $0$ only if all $n$ books are in order. (b) One step takes out one book, and the others keep their order among themselves. If there are $L'$ books in order after it, then without the moved one at least $L' - 1$ of them were in order before. So $L' - 1 \le L$, and the measure falls by at most one. (c) If the shelf is not sorted, there is a largest group with $L < n$ books in order, and a book that does not belong to it. Take this book out and put it in where it belongs among the books of the group. Now $L + 1$ books are in order.
 
-So $n - L$ is the smallest number of steps. For $5, 1, 2, 3, 4$ it is $1$. And no step that puts a book in its place beside a largest group is ever a mistake.
+So $n - L$ is the smallest number of steps. For $5, 1, 2, 3, 4$ it is $1$. And it is never a mistake to take out a book that does not belong to some chosen largest group and to put it in where it belongs among the books of this group.
 :::
 
 :::try triangles
@@ -648,7 +652,7 @@ If $k = 2m + 1$ is odd, the sum is $-1$. The positive ones add up to $m$, the ne
 +++ A hint
 Give $A$ two extra votes at the beginning and $B$ one. Then "never behind" becomes "never equal".
 +++ Another hint
-Now there are walls: $A = B$ and $B = C$. A counting that touches a wall is reflected up to the first moment when it does so. What do you get if you exchange two names in the first part of the counting?
+Now there are walls: $A = B$ and $B = C$. A counting that touches a wall is reflected up to the last moment when it does so. What do you get if you exchange two names in the first part of the counting?
 +++ A third hint
 Begin with all six ways to give the extra votes $2, 1, 0$ to the three candidates. Count each order with a plus or a minus.
 +++ Ours
@@ -656,29 +660,29 @@ There are $16$.
 
 With the extra votes $A$ begins with $2$, $B$ with $1$ and $C$ with $0$, and at the end they have $5$, $3$ and $1$. The orders that we look for are those in which $A$ is always ahead of $B$ and $B$ always ahead of $C$. As a vote changes a difference by at most one, somebody who is overtaken is first equal.
 
-Now give the extra votes $2, 1, 0$ to the three candidates in *any* of the six ways, and look at all countings that lead from there to $5, 3, 1$. Count a counting with a plus if the way of giving comes from $(2, 1, 0)$ by an even number of exchanges, and with a minus otherwise. Take a counting in which at some time $A = B$ or $B = C$. Look at the first such moment, and exchange the names of these two candidates in everything before it, with the extra votes too. (Both cannot begin at the same moment. Then all three would have equally many, and since $C$ has $1$ in the end, at most $1$ each. But all three together have $3$ from the beginning, so this would be the beginning itself, and there they are different.) This gives another counting to the same end with the other sign, and its first moment is the same. If one does it again, one has the old counting back. So these countings cancel in pairs.
+Now give the extra votes $2, 1, 0$ to the three candidates in *any* of the six ways, and look at all countings that lead from there to $5, 3, 1$. Count a counting with a plus if the way of giving comes from $(2, 1, 0)$ by an even number of exchanges, and with a minus otherwise. Take a counting in which at some time $A = B$ or $B = C$. Look at the last such moment. Exchange the names of these two candidates in the extra votes and in all votes up to this moment, with the vote that led to it. (Both cannot be true at the same moment. Then all three would have equally many, and since $C$ has $1$ in the end, at most $1$ each. But all three together have $3$ from the beginning, so this would be the beginning itself, and there they are different.) At this moment the two have equally many, so nothing changes from there on. This gives another counting to the same end with the other sign, and its last moment of this kind is the same, with the same two candidates. If one does it again, one has the old counting back. So these countings cancel in pairs.
 
 The others never have $A = B$ or $B = C$. As in the end $5 > 3 > 1$, in them always $A > B > C$, and so they begin with $(2, 1, 0)$ and count with a plus. They are the orders that we look for.
 
 So their number is the sum with signs over the six beginnings. From $(2,1,0)$ to $(5,3,1)$ there are $\frac{6!}{3!\,2!\,1!} = 60$ countings. From $(1,2,0)$ there are $\frac{6!}{4!\,1!\,1!} = 30$, with a minus. From $(2,0,1)$ there are $\frac{6!}{3!\,3!\,0!} = 20$, with a minus. From $(0,2,1)$ there are $\frac{6!}{5!\,1!\,0!} = 6$, with a plus. In the last two ways $C$ would begin with $2$, more than it has in the end, so there is none. Together $60 - 30 - 20 + 6 = 16$.
 :::
 
-This way of counting, with two candidates, is a well-known proof of [the theorem on votes](A:comb.count.ballot). With many candidates, and for walks in other rooms between mirrors, it is told in a [paper by David Grabiner](https://arxiv.org/abs/math/0011218).
+This way of counting, with two candidates, is a well-known proof of [the theorem on votes](A:comb.count.ballot). (There $A$ has to be strictly ahead after each vote. So the first vote must be for $A$. It takes the place of the extra vote, and one reflects the countings of all other votes.) With many candidates, and for walks in other rooms between mirrors, it is told in a [paper by David Grabiner](https://arxiv.org/abs/math/0011218).
 
 ## Still open
 
-**Pancakes.** Let $f(n)$ be the number of turns that is enough for every stack of $n$ pancakes. The [exact numbers](https://oeis.org/A058986) are known up to $n = 19$: for $19$ pancakes $22$ turns are enough, and for some stacks they are necessary. For large $n$ nobody knows how fast exactly $f(n)$ grows. Bill Gates and Christos Papadimitriou showed in $1979$ that $\frac53(n + 1)$ turns are enough. The best published bound is about $\frac{18}{11} n$. One preprint claims $\frac85 n$, and [another one, of December 2026](https://arxiv.org/abs/2612.29200), that about $\frac43 n$ turns are enough. On the other side there are stacks that need about $\frac{15}{14} n$ turns, and a further preprint claims $\frac{13}{12} n$. In between lies what is not known.
+**Pancakes.** Let $f(n)$ be the smallest number of turns that is enough for every stack of $n$ pancakes. The [exact numbers](https://oeis.org/A058986) are known up to $n = 19$: for $19$ pancakes $22$ turns are enough, and for some stacks they are necessary. For large $n$ nobody knows how fast exactly $f(n)$ grows. Bill Gates and Christos Papadimitriou showed in $1979$ that $\frac53(n + 1)$ turns are enough. The best published bound is about $\frac{18}{11} n$. One preprint claims $\frac85 n$, and [another one, of December 2026](https://arxiv.org/abs/2612.29200), that about $\frac43 n$ turns are enough. On the other side there are stacks that need about $\frac{15}{14} n$ turns, and a further preprint claims $\frac{13}{12} n$. In between lies what is not known.
 
 :::answer 3
 **When is every step that looks good a good one?** Somebody shows you a new game and a rule for good steps. What do you test first?
 :::
 
 :::ours
-Suppose that there is a finite list of what is still wrong, and that it is empty at the goal and nowhere else. A good step crosses out one thing and adds none, and no step at all lowers the number of things by more than one. If in addition some good step is possible as long as anything is wrong, then every way of good steps has the same length, and no way is shorter.
+Suppose that there is a finite list of what is still wrong, and that it is empty at the goal and nowhere else. A good step crosses out one thing. The others stay, or each of them is replaced by its mirror image, and nothing is added. No step at all lowers the number of things by more than one. If in addition some good step is possible as long as anything is wrong, then every way of good steps has the same length, and no way is shorter.
 
-For the numbers in a row the list consisted of pairs, for the ring of families of pairs, in the park and between the mirrors of the walls that separate us from home. The walls were straight. Therefore, as long as we are not at home, one of the walls round our own room separates us from home. Mirrors give even more. One needs to know only the walls of home, and the signs of a few numbers replace the map.
+For the numbers in a row the list consisted of pairs, for a ring with a positive sum of families of pairs, in the park and between the mirrors of the walls that separate us from home. The walls were straight. Therefore, in the park, one of the walls round our own room separates us from home as long as we are not in the room that is home. Mirrors give even more. There the goal is home with its edge, and for each point outside this region some wall of home separates the point from home. So one needs to know only the walls of home, and the signs of a few numbers replace the map.
 
-If one cannot find the list, one can test two first steps. If in every position any two good steps can be continued by good steps until they meet, after equally many steps, then no good step is wrong, provided that there is an end. But whether there is one is another question. For the numbers on a picture with three arms three fractions decide it.
+If one cannot find the list, one can test two first steps. Suppose that in every position any two good steps can be continued by good steps until they meet, after equally many steps, and that at the goal no good step is possible. If then one way of good steps reaches the goal, every way of good steps from the same beginning reaches it, after equally many steps. This does not say that other steps cannot be faster. For that one still needs a measure. And whether any way of good steps comes to an end is another question. On a picture with three arms three fractions decide whether every play from whole numbers does.
 
 It goes wrong where a position has no good step although it is not the goal. One such position is enough, and the steps before it do not give a warning.
 :::

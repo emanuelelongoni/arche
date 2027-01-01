@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group is written as $G=\langle x\rangle$, cyclic of order $p^n$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: '$K$ is defined as a group of automorphisms of $G$.'
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The condition defining $K$ refers to the cosets of $\Phi(G)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (a) asks that every coset of $\Phi(G)$ be mapped to itself.

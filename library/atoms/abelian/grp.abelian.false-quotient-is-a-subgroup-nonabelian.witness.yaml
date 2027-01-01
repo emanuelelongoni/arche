@@ -15,3 +15,19 @@ references:
 - grp.abelian.character-extension
 - grp.abelian.subgroups-and-quotients-match
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ and its elements $1,-1,i,-i,j,-j,k,-k$ are those defined there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z$ used in the quotient and its normality are the centre subgroup and its normal-subgroup property stated there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $Q_8/Z$ used in the comparison is the quotient group described there.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: Every element of $Q_8/Z$ has order at most $2$ because every square of $Q_8$ lies in $Z$, which is the coset order criterion stated there.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: A group of order $4$ with three elements of order $2$ is $V_4$ by this characterization.

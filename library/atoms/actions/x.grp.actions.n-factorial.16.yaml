@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for a group in which no element other than $e$ has finite order.
+- atom: grp.cosets.index
+  capability: read
+  reason: The required subgroup is to have index $3$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup of index $3$ is required not to be normal.

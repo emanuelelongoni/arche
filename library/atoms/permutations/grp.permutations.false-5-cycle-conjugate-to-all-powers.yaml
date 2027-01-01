@@ -12,3 +12,13 @@ source:
   last: 430
 references:
 - grp.permutations.conjugate-to-coprime-powers
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claim asks about conjugacy inside $A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim speaks of a $5$-cycle and its powers.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The question is whether a $5$-cycle and its non-identity powers are related by conjugation with an even permutation.

@@ -8,6 +8,16 @@ source:
   last: 189
 body: A finite group is nilpotent if and only if every two elements of coprime orders commute.
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The equivalence characterises finite groups that are nilpotent.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis speaks of the orders of two elements and requires them to be coprime.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The condition that every two elements of coprime orders commute uses the notion of commuting elements defined there.
 relations:
 - relation: specialises
   target: grp.nilpotent.coprime-orders-commute

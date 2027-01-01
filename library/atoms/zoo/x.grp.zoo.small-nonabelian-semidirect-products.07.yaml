@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: Part (a) asks whether an element $g$ of $C_7\rtimes C_3$ has the stated conjugating property, so the elements of that group in its permutation model are needed.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $a=(0\,1\,2\,3\,4\,5\,6)$ is written in cycle notation, whose meaning is given there.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (a) and (b) ask for the conjugation $gag^{-1}=a^{-1}$, the operation on elements defined there.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) asks for the permutations $\sigma$ carrying $\langle a\rangle$ to itself by $\sigma\langle a\rangle\sigma^{-1}=\langle a\rangle$, the conjugation of subgroups defined there.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The notation $\langle a\rangle$ in part (c) denotes the subgroup formed by the powers of $a$, as defined there.

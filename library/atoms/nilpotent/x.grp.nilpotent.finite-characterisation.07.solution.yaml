@@ -27,6 +27,28 @@ references:
 - grp.sylow.sylow-of-normal-subgroup
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The proof works with a $p$-element $x$ and with Sylow $p$-subgroups, which are $p$-groups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis gives the subnormal chain $\langle x\rangle = H_0 \trianglelefteq H_1 \trianglelefteq \cdots \trianglelefteq H_n = G$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Because $x$ is a $p$-element, $\langle x\rangle$ is a $p$-group, which makes the base case of the claim immediate.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The induction speaks of Sylow $p$-subgroups of each $H_i$, and the last step of two Sylow $p$-subgroups $S$ and $T$ of $G$.
+- atom: grp.sylow.sylow-of-normal-subgroup
+  capability: apply
+  reason: For $H_i\trianglelefteq H_{i+1}$, it says that $S\cap H_i$ is a Sylow $p$-subgroup of $H_i$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once every two Sylow $p$-subgroups are shown equal, uniqueness makes the remaining subgroup normal.
+- atom: grp.nilpotent.finite-characterisation
+  capability: apply
+  reason: With every Sylow subgroup normal, the characterisation yields that $G$ is nilpotent.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]], [[tech.show-normal-by-uniqueness]].'

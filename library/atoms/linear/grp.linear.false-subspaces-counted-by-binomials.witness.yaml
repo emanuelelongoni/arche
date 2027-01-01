@@ -12,6 +12,16 @@ source:
   last: 424
 refutes: grp.linear.false-subspaces-counted-by-binomials
 references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The three lines in $\mathbb{F}_2^2$ are one-dimensional subspaces, so the notion of subspace is needed.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The counterexample compares the three lines with the binomial value $\binom{2}{1} = 2$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The three lines are described as spanned by $e_1$, $e_2$ and $e_1 + e_2$, so the definition of the span of a set of vectors is needed.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B13.lean
   declaration: Arche.Lessons.Sol.L4.B13.subspacesNotBinomial

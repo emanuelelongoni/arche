@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The question asks how many composition series each of $D_4$, $Q_8$ and $D_6$ has, so the reader needs the definition of a composition series and of its terms.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ named in the question is defined there, with its eight elements.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ named in the question is defined there as eight matrices.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question asks for the composition series of $D_6$, so the reader needs the dihedral group $D_6$ and its standard generators.

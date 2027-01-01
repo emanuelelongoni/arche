@@ -8,7 +8,7 @@ piles:
   - id: dev.geo.circles.maps.everything-moved/home-first
     marks: {purpose: bring-it-home, capability: apply, about: [geo.circles.circle-maps], needs: [], world: a map that moves infinity, load: 1}
     form: choice
-    question: A map $f$ keeps circles and lines, and $f(\infty) = 5$. After which map $g$ does $g \circ f$ leave $\infty$ in its place?
+    question: A bijection $f$ of the plane with $\infty$ keeps circles and lines, and $f(\infty) = 5$. After which map $g$ does $g \circ f$ leave $\infty$ in its place?
     options:
     - $g(z) = \dfrac1{z - 5}$
     - $g(z) = z - 5$
@@ -40,7 +40,8 @@ piles:
     - A turn, a stretching and a shift
     - Every fractional linear map keeps them.
     answer: 0
-    explanation: The map stretches in one direction only. It carries lines to lines, and that makes it tempting. But the unit circle goes to an ellipse.
+    explanation: The map stretches in one direction only. It carries lines to lines, and that makes it tempting. But the image of the unit circle is not a circle. Its
+      horizontal diameter keeps the length $2$, and its vertical diameter gets the length $4$.
       So keeping lines is not enough. In the proof this is the reason why after the theorem on lines one circle is still needed.
     lean:
       status: open
@@ -63,7 +64,7 @@ piles:
   - id: dev.geo.circles.maps.everything-moved/steps-infinity
     marks: {purpose: follow-the-proof, capability: explain, about: [geo.circles.circle-maps.proof], needs: [], world: the riddle, load: 1}
     form: choice
-    question: What does one get from $h(\infty) = \infty$?
+    question: A bijection $h$ of the plane with $\infty$ keeps circles and lines, and $h(\infty) = \infty$. What follows if one only looks which figures contain $\infty$?
     options:
     - Lines go to lines.
     - Circles keep their sizes.
@@ -72,7 +73,7 @@ piles:
     notes:
     - ''
     - Stretchings also leave $\infty$ in its place.
-    - This follows only at the end.
+    - This is true, but it needs more than this look. It follows, for instance, from the theorem on maps that keep lines.
     - For this one also needs $h(0) = 0$ and $h(1) = 1$.
     answer: 0
     explanation: A line is a figure that contains $\infty$, and a circle does not contain it. So with one point one can tell the two kinds apart. After
@@ -91,7 +92,8 @@ piles:
     - 3.2
     - 2
     explanation: $|w| = 1$ holds, so four points of the unit circle go to points of the unit circle. But $\frac{1 + i}{\sqrt2}$ goes to $\frac{1 + w}{\sqrt2}$,
-      and $|1 + w|^2 = 2 + 2 \cdot \frac35 = 3.2$ instead of $2$. So one point more shows that the image is an ellipse. Four points were not enough.
+      and $|1 + w|^2 = 2 + 2 \cdot \frac35 = 3.2$ instead of $2$. The image of a circle under such a linear
+      map is an ellipse, and one point more shows that here it is not a circle. Four points were not enough.
     lean:
       status: open
       scope: To be written.
@@ -149,15 +151,15 @@ piles:
   - id: dev.geo.circles.maps.everything-moved/parity-four
     marks: {purpose: use-uniqueness, capability: apply, about: [geo.circles.circle-maps], needs: [], world: two maps that agree, load: 2}
     form: choice
-    question: Two maps keep circles and lines. They agree at $0$, $1$, $\infty$ and at $1 + i$. What follows?
+    question: Two bijections of the plane with $\infty$ keep circles and lines. They agree at $0$, $1$, $\infty$ and at $1 + i$. What follows?
     options:
     - They are equal.
-    - They are equal or differ by a mirror.
+    - They can still differ by the mirror in the real line.
     - They agree on the real line only.
     - Nothing, because four points are too few.
     notes:
     - ''
-    - This would follow from the first three points alone.
+    - After the first three points they can. But this mirror moves $1 + i$.
     - The fourth point does not lie on it.
     - Three points and a side are enough.
     answer: 0

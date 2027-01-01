@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The argument is about $A_4$, so the reader needs the definition of the alternating group.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: read
+  reason: Step (2) says a three-cycle lies in $A_4$, which uses that a three-cycle is even.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The argument begins with a normal subgroup $N$ of $A_4$, so the reader needs the definition of a normal subgroup.
+- atom: grp.permutations.conjugation-relabels
+  capability: read
+  reason: Step (3) computes $g x g^{-1}$ by applying $g$ to the entries of $x$, so the reader needs the relabelling rule for conjugation.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: read
+  reason: Step (5) quotes the two classes of three-cycles in $A_4$, each of four elements, so the reader needs this description of the classes of $A_4$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: read
+  reason: Step (6) says that the three-cycles generate $A_4$, which is the theorem stated by that entry.

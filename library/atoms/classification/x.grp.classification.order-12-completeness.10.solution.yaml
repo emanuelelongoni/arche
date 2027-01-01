@@ -29,6 +29,28 @@ references:
 - grp.permutations.order-from-cycle-type
 - tech.distinguish-by-an-invariant
 - tech.recognise-a-dihedral-group
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The permutations $(1\,2\,3)$ and $(1\,2)$ generate the six permutations of $1,2,3$ that fix $4$ and $5$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The transposition $(4\,5)$ is disjoint from the elements of $S$, so it commutes with them and $K = S \cup S(4\,5)$ is closed under products.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The permutation $\rho = (1\,2\,3)(4\,5)$ has cycle lengths $3$ and $2$, so its order is $6$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The elements of $A_4$ have orders only $1$, $2$ and $3$, so $A_4$ has no element of order $6$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An isomorphism preserves powers and hence element orders, so the element of order $6$ in $K$ rules out an isomorphism with $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $\sigma = (1\,2)$ relabels the entries of the cycles and gives $(2\,1\,3)(4\,5) = (1\,3\,2)(4\,5) = \rho^{-1}$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: With $|K| = 12 = 2 \cdot 6$, an element $\rho$ of order $6$ and an involution $\sigma$ with $\sigma \rho \sigma^{-1} = \rho^{-1}$, the lemma gives $K$ isomorphic to $D_6$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (an element of order $6$), and [[tech.recognise-a-dihedral-group]].'

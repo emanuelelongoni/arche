@@ -42,6 +42,28 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-shape
 - tech.act-by-conjugation-on-elements
 - tech.class-equation
+requires:
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: It gives the centre of $M_{p^n}$ of order $p^{n-2}$ and index $p^2$ used in the class count.
+- atom: grp.pgroups.central-quotient-of-order-p-squared
+  capability: apply
+  reason: When $[G:Z(G)]=p^2$, it makes every class outside the centre have exactly $p$ elements.
+- atom: grp.actions.conjugacy-class
+  capability: apply
+  reason: The classes are obtained by collecting each element with its conjugates $x^m$ and $x^{mr}$.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: It makes the central elements singleton classes, as counted by $p^{n-2}$ in the formula.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: It gives the data $(r,s)$ with $N=2^{n-1}$ and the form $x^a y^b$ of the elements whose classes are found.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: apply
+  reason: It fixes $r$ in the three families so that $1-r$ is $2$ or $2-2^{n-2}$.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Since $1-r$ is twice an odd number, it shows that $x^{1-r}$ generates $\langle x^2\rangle$.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]]: classes are found as orbits, by conjugating a general element

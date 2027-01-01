@@ -21,3 +21,16 @@ source_proof_group:
 references:
 - grp.free.eg-two-reflections-of-the-line
 - grp.free.tietze
+requires:
+- atom: grp.free.dihedral-presentation.proof-normal-forms-and-symmetries
+  capability: apply
+  reason: The comparison identifies this as the normal-form proof, which bounds $K$ by $2n$ normal forms and finds $2n$ different symmetries.
+- atom: grp.free.dihedral-presentation.proof-mutually-inverse-homomorphisms
+  capability: apply
+  reason: The comparison identifies this as the two-homomorphisms proof, which transfers statement 1 along maps that undo each other without counting $K$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The comparison speaks of two presentations describing the same group and of the relators $r^n$ and $(uv)^n$, so presentation language is used.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The normal-form proof's bound by finitely many normal forms uses what normal forms for a set of relations are.

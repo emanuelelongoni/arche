@@ -28,6 +28,19 @@ references:
 - grp.abelian.surjection-onto-free-splits
 - grp.zoo.q-ascending-union
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.abelian.properties-of-sums-of-cyclics
+  capability: apply
+  reason: Part 4 says that the infinite cyclic group $H_{n+1}$ has only the direct summands $0$ and itself.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Step (2) would require $H_n$ to be a direct summand of $H_{n+1}$ with complement $K_n$, but $H_n$ is neither $0$ nor all of $H_{n+1}$.
+- atom: grp.foundations.subgroups-of-cyclic-are-cyclic
+  capability: apply
+  reason: Step (5) is correct because each $K_n$ is a subgroup of the cyclic group $H_{n+1}$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since $H_n=\langle 1/n!\rangle$, every element of $H_n$ is an integer multiple of $1/n!$, so $1/(n+1)!\notin H_n$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]: the step would be valid if $H_{n+1}/H_n$ were free ([[grp.abelian.surjection-onto-free-splits]]);

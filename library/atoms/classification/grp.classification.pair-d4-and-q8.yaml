@@ -34,3 +34,22 @@ references:
 - grp.classification.nonabelian-order-8
 - grp.classification.order-8
 - grp.classification.order-8.proof-largest-element-order
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The comparison takes $D_4$ with $a=r$ and $b=s$ and uses that $s r s^{-1}=r^3$ and $s^2=e$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The comparison uses the quaternion group $Q_8$ and its notation $1,-1,i,-i,j,-j,k,-k$, which this definition introduces.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The comparison computes $j i j^{-1}$ through the products $ji=-k$ and $kj=-i$ in $Q_8$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The comparison computes $s r s^{-1}$ by renaming the points in the cycles of the permutation $r$.
+- atom: grp.cosets.index
+  capability: read
+  reason: In both groups $\langle a \rangle$ has index $2$, so the elements outside it form one further coset of four elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: 'The answer compares the orders of the elements outside $\langle a \rangle$: all $2$ in $D_4$, all $4$ in $Q_8$.'

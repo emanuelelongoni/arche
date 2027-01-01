@@ -27,3 +27,31 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof speaks throughout of the six Sylow $5$-subgroups of a group of order $120$, so their definition is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The assertion that $K$ is normal and lies in a proper subgroup uses the notion of a normal subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof writes $K$ as the intersection of the normalisers $N_G(P)$ and discusses their order.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The value $120/6=20$ for each normaliser comes from the Sylow counting theorem.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: The claim in the proof that the Sylow $5$-subgroups are conjugate is the Sylow conjugacy theorem.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: read
+  reason: The identification of the kernel $K$ with the intersection of the six normalisers $N_G(P)$ is the theorem that a kernel is the intersection of the stabilisers.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: state
+  reason: The list $\{e\}$, $A_6$ and $S_6$ of normal subgroups of $S_6$ quoted in the argument is the theorem on normal subgroups of symmetric groups.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The argument's action of $S_6$ on the six left cosets of $\varphi(G)$ and the stabiliser of a point uses the coset action.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The comparison $|\varphi(G)|<360$ uses that $A_6$ has order $360$ as the even permutations in $S_6$.

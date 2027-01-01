@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: read
+  reason: The chessboard colouring is defined by $s(x)=1$ if $\lfloor2x\rfloor$ is even and $s(x)=-1$ otherwise, so the floor function is used directly.
+- atom: ana.measure.space
+  capability: read
+  reason: The proof works with integrals such as $S(a)=\int_0^as(x)\,dx$ and with differences of areas on rectangles.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Lebesgue measure supplies the ordinary plane areas of the rectangles into which the chessboard is cut.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: The white-minus-black area on a rectangle is evaluated as the product of the two one-variable integrals of $s$.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: The integrals over the finitely many small rectangles add to the integral over the whole rectangle $R$.
 proves: comb.games.integer-side
 parts:
 - id: idea

@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max-n and Min-n in the hypothesis are the chain conditions defined there.
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The Remak decomposition $G=H_1\times\cdots\times H_r$ in the question is defined there.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The direct factor $A$ whose isomorphism type is asked about has the internal sense defined there.

@@ -21,6 +21,19 @@ references:
 - grp.cosets.coset
 - grp.zoo.dicn
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index is $6/3=2$ by Lagrange's theorem.
+- atom: grp.cosets.left-cosets-partition
+  capability: apply
+  reason: The two left cosets of $H$ are $H$ and $bH$ because the left cosets partition $G$.
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The argument about the cosets $H$ and $bH$, and that $b^{-1}b^2$ would lie in $H$, uses the definition of a left coset.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase that $H$ has index $2$, and the count of its two left cosets, uses the notion of index.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: the step places the square of an element

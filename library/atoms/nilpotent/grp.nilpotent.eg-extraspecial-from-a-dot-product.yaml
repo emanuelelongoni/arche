@@ -23,3 +23,28 @@ references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.elementary-abelian
 - grp.pgroups.extraspecial-group
+requires:
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: The construction $U \times V \times W$ and its commutator formula are supplied by that theorem.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The paragraph computes the centre as $Z = \lbrace (0, 0, w) \rbrace$ using the condition for being central.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The equality $G' = Z$ is justified by writing $(0, 0, 1)$ as a commutator and using the derived subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The identification of $G/Z \cong \mathbb{F}_p^{2n}$ as a vector space over $\mathbb{F}_p$ rests on this theorem.
+- atom: grp.nilpotent.class-two-commutator-pairing
+  capability: apply
+  reason: The paragraph calls the commutator pairing non-degenerate by part 3 of this theorem.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Burnside's basis theorem gives that $G/\Phi(G)$ is elementary abelian.
+- atom: grp.pgroups.extraspecial-group
+  capability: recognise
+  reason: 'The conclusion uses this definition: $\Phi(G) = Z(G) = G''$ has order $p$, so $G$ is extraspecial.'
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 3 applied to the normal subgroup $Z$ gives $\Phi(G)\le Z$, since $G/Z$ is elementary abelian.

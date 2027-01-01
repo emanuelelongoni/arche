@@ -15,3 +15,13 @@ source:
   first: 134
   last: 142
 references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The sets $\mathrm{Fix}(g)$ and their translates by $h$ are the objects compared in the proposition.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The sum over conjugacy classes $C_1,\dots,C_k$ uses what it means for two elements to be conjugate and what a conjugacy class is.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The formula for the number $N$ of orbits comes from averaging the fixed-point numbers over the group.

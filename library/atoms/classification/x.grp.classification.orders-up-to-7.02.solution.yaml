@@ -23,6 +23,31 @@ references:
 - grp.classification.order-8
 - grp.pgroups.order-p-squared
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The first step, that each element order divides $4$, is the corollary of Lagrange's theorem on element orders.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: If an element $g$ has order $4$, then $G=\langle g\rangle$ because $\langle g\rangle$ already has four elements.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The orders of $g$, $g^2$ and $g^3$ are read off as $4,2,4$ from the rule for the order of a power.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: With the list $1,2,4,4$ the group is cyclic of order $4$ and hence is $C_4$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The step $xy=x$ forces $y=e$ by cancelling the $x$ on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The step $xy=y$ forces $x=e$ by cancelling the $y$ on the right.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The group with list $1,2,2,2$ is identified as $V_4=C_2\times C_2$ with the table of the Klein four-group.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The determined product tables show that each list gives only one group up to isomorphism.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the list of element orders is preserved by isomorphisms, so

@@ -21,3 +21,22 @@ task:
   form: explore
 references:
 - grp.foundations.eg-orders-four-and-three-generate-infinite
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The group in question consists of two-by-two matrices, and the products mentioned use multiplication of square integer matrices.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The condition that a matrix has determinant $1$ uses the determinant of a matrix.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The powers $U^k$, $L^k$ and the square $S^2$ for every integer $k$ use integer powers of a group element.
+- atom: grp.foundations.word-in-a-set
+  capability: read
+  reason: Part (b) asks for the matrices that occur as values of words in the two shown generators.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The final request that the matrices $A$ and $C$ also generate the group uses the definition of a generating set.
+- atom: grp.foundations.eg-orders-four-and-three-generate-infinite
+  capability: read
+  reason: Part (d) names $A$ and $C$ without writing their entries, so the reader must get those matrices from this example.

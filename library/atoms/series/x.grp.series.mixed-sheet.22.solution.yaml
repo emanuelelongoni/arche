@@ -51,6 +51,43 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 - tech.tabulate-and-guess
 - x.grp.series.fitting-lemma.14
+requires:
+- atom: grp.series.characteristic-series
+  capability: apply
+  reason: It defines $\operatorname{ch}(G)$ and tells what it means to exhibit a characteristic series of the stated length.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The bound $\operatorname{ch}(G)\le\operatorname{cl}(G)$ uses the chief length $\operatorname{cl}(G)$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The equality $\operatorname{cl}(G)=l(G)=a+b$ uses the composition length $l(G)$ defined through composition factors.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: It defines characteristic subgroups by invariance under every automorphism, which shows that sums and intersections of characteristic subgroups are again characteristic.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: It defines $p^kG$ and $G[p^m]$, the two families from which the subgroups $U_{i,j}$ are built and shown characteristic.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It gives the order of the powers $p^i\langle x\rangle$ and $p^j\langle y\rangle$ and hence the order formula for $U_{i,j}$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: An automorphism respects integer multiples, so it commutes with the map $g\mapsto p^ig$ in the case $a=b$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $g\mapsto p^ig$ induces the isomorphism $G/pG\cong p^iG/p^{i+1}G$ used in the case $a=b$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: A characteristic subgroup strictly between $p^{i+1}G$ and $p^iG$ corresponds under that isomorphism to a subgroup of $G/pG$ of order $p$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The quotient $G/pG$ and the layers $p^iG/p^{i+1}G$ are elementary abelian groups and are therefore treated as vector spaces over $\mathbb{F}_p$.
+- atom: grp.products.endomorphisms-as-matrices
+  capability: apply
+  reason: It lets the integer matrix with entries $\alpha,\beta,\gamma,\delta$ define the allowed maps $x\mapsto\alpha x+\gamma y$ and $y\mapsto\beta x+\delta y$ on the sum of the two cyclic groups.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: An invertible matrix can carry a non-zero vector to any other non-zero vector, so no one-dimensional subspace of $\mathbb{F}_p^2$ is fixed by all the lifted automorphisms.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]; [[tech.pass-through-a-characteristic-subgroup]], here building new characteristic

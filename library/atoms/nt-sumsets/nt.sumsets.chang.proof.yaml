@@ -31,6 +31,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The Fourier coefficients $\hat1_A(\chi)$ are formed from characters, and products $\chi_1^{\varepsilon_1}\cdots\chi_d^{\varepsilon_d}$ use the group of characters.
+- atom: grp.abelian.orthogonality-relations
+  capability: apply
+  reason: The mean over $G$ of a character different from $1$ is $0$, so only the term with all $\varepsilon_j=0$ remains in the expansion.
+- atom: lin.turn.fields
+  capability: read
+  reason: The proof works in $\mathbb C$ with numbers $\gamma_j\in\mathbb C$ satisfying $|\gamma_j|=1$, and takes conjugates and real parts.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Convexity of the exponential gives $e^{tu}\le\cosh t+u\sinh t$ and makes the exponential of a mean at most the mean of the exponentials.
 proves: nt.sumsets.chang
 parts:
 - id: idea

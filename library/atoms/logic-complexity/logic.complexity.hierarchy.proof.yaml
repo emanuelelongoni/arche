@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: logic.complexity.machine
+  capability: apply
+  reason: The universal machine takes at most $c_MT^2$ steps and the diagonal machine at most $C't(n)$ steps, which are bounds on the time of a computation.
+- atom: logic.machines.tape
+  capability: apply
+  reason: The simulation writes the contents of the work tapes with marks for the positions of the heads on one tape, and the diagonal machine counts its own marks on a separate tape.
 proves: logic.complexity.hierarchy
 parts:
 - id: idea

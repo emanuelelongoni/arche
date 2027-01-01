@@ -16,3 +16,19 @@ source_proof_group:
 - grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free
 - grp.actions.distinct-colourings.proof-only-the-identity-fixes-one
 references: []
+requires:
+- atom: grp.actions.distinct-colourings.proof-the-action-on-bijections-is-free
+  capability: read
+  reason: This is the free-action proof being compared, the one that packages the count as orbits of size $|G|$.
+- atom: grp.actions.distinct-colourings.proof-only-the-identity-fixes-one
+  capability: read
+  reason: This is the averaging proof whose formula the comparison contrasts with the free-orbit count.
+- atom: grp.actions.free-action
+  capability: read
+  reason: The comparison speaks of a free action when it says all orbits have size $|G|$ and makes $|I|/|G|$ a whole number.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: recognise
+  reason: It lets the reader see why a free action has all orbits of size $|G|$, as the comparison asserts.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The averaging formula used by the second proof is the orbit-counting average of fixed points.

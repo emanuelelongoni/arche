@@ -17,3 +17,13 @@ source_proof_group:
 - grp.homs.units-mod-power-of-two.proof-split-off-minus-one
 - grp.homs.units-mod-power-of-two.proof-repeated-squaring
 references: []
+requires:
+- atom: grp.homs.units-mod-power-of-two.proof-split-off-minus-one
+  capability: read
+  reason: The comparison calls this the sign-splitting proof, which finds the whole structure and the three square roots of $1$ besides $1$.
+- atom: grp.homs.units-mod-power-of-two.proof-repeated-squaring
+  capability: read
+  reason: The comparison calls this the repeated-squaring proof, which finds only the exponent and uses nothing about $5$ or $-1$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The comparison says that one obstruction is an exponent smaller than the order, so the definition of exponent is needed.

@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The problem uses the prime field with $p$ elements for a prime $p$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Parts (a) and (c) concern Sylow subgroups and their intersections in the general linear group over that field.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Parts (a) and (c) concern Sylow $p$-subgroups of the general linear group $GL_n(\mathbb{F}_p)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks whether these Sylow subgroups equal their own normalisers.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: Part (b) counts complete flags in the vector space over the $p$-element field.

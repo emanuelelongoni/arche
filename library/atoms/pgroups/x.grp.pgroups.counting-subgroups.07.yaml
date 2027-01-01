@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line B uses a cyclic group $C$ of order $p$ to rotate the tuples.
+- atom: grp.actions.action
+  capability: read
+  reason: Line B defines an action of $C$ on $X$, so the notion of a group action is needed.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Lines C and D speak of tuples fixed by the action, so the notion of a fixed point is needed.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Lines F and G mention orbits of tuples, which is needed to see why G is false.
+- atom: grp.actions.fixed-point-congruence
+  capability: read
+  reason: Line D invokes the fixed-point congruence to compare the constant tuples with $|X|$ modulo $p$.

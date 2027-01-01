@@ -52,3 +52,28 @@ source:
 references:
 - grp.solvable.closure-properties
 - grp.solvable.eg-s4-from-v4-and-s3
+requires:
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: read
+  reason: Case 1 starts from the abelian series $S_4\ge A_4\ge V_4\ge 1$ and refers to this example for why $V_4$ is normal and the factors are as stated.
+- atom: grp.zoo.f20
+  capability: read
+  reason: Case 2 constructs the group of affine maps $x\mapsto ax+b$ over $\mathbb{F}_5$, so the reader needs this affine group definition.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both chains are called abelian series and used to conclude solvability, so the definition of solvable group by an abelian series is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The case quotients $S_4/V_4$ and $G/T$ and their factors are compared, so quotient groups must be known.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient $G/T$ is identified with $\mathbb{F}_5^\times$ via the homomorphism whose kernel is $T$, so the first isomorphism theorem is used.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The factors of the cut-down series are identified through $D_4/(D_4\cap A_4)\cong D_4A_4/A_4$, which is the second isomorphism theorem.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: In Case 2 the factors $G/M$ and $M/T$ are carried back to the quotient by the third isomorphism theorem.
+- atom: grp.solvable.closure-properties
+  capability: read
+  reason: The comparison ends with the theorem that solvability passes to subgroups and quotients and from a normal subgroup with its quotient, which is the two halves of the closure theorem.

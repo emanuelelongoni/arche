@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-action-on-a-tree
+  capability: read
+  reason: The group acts by automorphisms on a tree, and part (a) discusses an element mapping an edge to itself.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the order of an element that maps an edge to itself and is not $e$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for a subgroup of index at most $2$.
+- atom: grp.free.free-group
+  capability: read
+  reason: Parts (b) and (c) ask whether a subgroup is a free group and whether $G$ itself can fail to be free.

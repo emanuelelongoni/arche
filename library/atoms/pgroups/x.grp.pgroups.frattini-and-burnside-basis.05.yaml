@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The claim concerns $d(G)$ and $d(G\times H)$ for finite $p$-groups.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The problem asks to prove the formula for $\Phi(G\times H)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $G\times H$ and $C_2\times C_3$ are direct products.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The final question uses $C_2$ and $C_3$ as cyclic groups.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The final question asks whether the least number of generators is additive for $C_2\times C_3$.

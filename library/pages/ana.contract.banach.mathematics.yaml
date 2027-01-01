@@ -14,7 +14,7 @@
   claim: (1) x ↦ (x + 2/x)/2 maps [1, 2] to itself, is a contraction there with factor 1/2 and leaves exactly √2 in place.
     (2) f ↦ 1 + ∫₀ᵗ f on the continuous functions on [0, 1/2] with the largest gap as distance is a contraction with factor
     1/2, and e^t is its only fixed point. (3) If the absolute values in each row of a real n × n matrix B add up to at most
-    q < 1, then x ↦ Bx + b is a contraction with factor q for the largest coordinate difference, and exactly one x has x
+    q < 1, then x ↦ Bx + b is a contraction with factor q for the largest absolute coordinate difference (n ≥ 1), and exactly one x has x
     = Bx + b. (4) Let P be a non-negative n × n matrix, n ≥ 1, whose columns add up to 1. Then T(v) = 0.85 P v + 0.15 (1/n,
     …, 1/n) maps the non-negative vectors with sum 1 to themselves, is a contraction with factor 0.85 for the sum of the
     absolute differences, and has exactly one fixed point among them.
@@ -23,7 +23,7 @@
     path: lean/Arche/Drills/Claims/FixedPointOfAContraction.lean
     declaration: Arche.Drills.Claims.FixedPointOfAContraction.table
     scope: 'The whole claim, for the numbers, the functions, the lists and the web pages. The distance of functions is proved
-      to be the largest gap, and that of lists the largest coordinate difference; the line about lists holds for n = 0 too.
+      to be the largest gap, and that of lists the largest absolute coordinate difference for n ≥ 1. For n = 0 there is one list, no coordinate and no largest difference; there it is proved that the map is a contraction and has exactly one fixed point.
       That the line about web pages fits a real network of pages is not part of it: P is any non-negative matrix whose columns
       add up to 1.'
 - id: cosine

@@ -15,3 +15,16 @@ source:
   last: 175
 references:
 - grp.free.rotations-of-a-word
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The elements $g$, $u$ and $v$ whose roots are taken live in the free group $F$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Proper powers $h^k$, the root equation $g = r^k$ and the condition $u^n = v^n$ with possibly negative $n$ are all statements about integer powers in a group.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The second part writes $g = u c u^{-1}$, where $c$ is the cyclic reduction of $g$.
+- atom: grp.free.rotations-of-a-word
+  capability: read
+  reason: The root of $g$ is described through the primitive root $z$ of the word $c$, which that lemma introduces.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The groups are to be listed up to isomorphism.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The condition is that every subgroup other than the whole group be cyclic.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup condition and the classification use cyclic groups.

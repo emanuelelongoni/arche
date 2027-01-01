@@ -67,7 +67,7 @@ $$\lbrace 1 \rbrace = T_0 < T_1 < T_2 < T_3 < \cdots .$$
 :::pause
 Show that $T$ has no other subgroups except $T$ itself.
 +++
-Let $H$ be a subgroup. An element of $T$ that lies in $T_n$ and not in $T_{n-1}$ has the order $2^n$, so it generates $T_n$. If $H$ contains such elements for arbitrarily large $n$, then $H$ contains all $T_n$, and $H = T$. Otherwise there is a largest $n$, and $H = T_n$.
+Let $H$ be a subgroup. If $H = \lbrace 1 \rbrace$, it is $T_0$. Otherwise it has elements other than $1$. For $n \ge 1$ an element that lies in $T_n$ and not in $T_{n-1}$ has the order $2^n$, so it generates $T_n$. If $H$ contains such elements for arbitrarily large $n$, then $H$ contains all $T_n$, and $H = T$. Otherwise take the largest $n$ for which there is one. Then $T_n$ lies in $H$, and $H$ has no element outside $T_n$. So $H = T_n$.
 :::
 
 So from every $T_n$ one arrives at the ground after $n$ steps. But how should one *begin*? A first step would be a largest subgroup $M \ne T$. There is none, since $T_n$ lies in $T_{n+1}$. The ladder has no highest rung below the top.
@@ -142,16 +142,16 @@ If a group is a copy of a proper quotient or of a smaller normal subgroup, it ha
 Take the rational numbers $\mathbb Q$ with addition. The group is infinite and commutative, so it has no complete route.
 
 - A quotient $\mathbb Q/N$ with $N \ne 0$ is never a copy of $\mathbb Q$. For let $m \ne 0$ be in $N$. Every rational number $x$ has a multiple $kx$ with $k \ge 1$ that is a multiple of $m$. So in $\mathbb Q/N$ every element has finite order.
-- A subgroup $H \ne \mathbb Q$ is never a copy of $\mathbb Q$. In a copy of $\mathbb Q$ one can divide by every whole number. So with $h \ne 0$ also $\frac hb$ lies in $H$, and with it all $a \cdot \frac hb$. These are all rational numbers.
+- A subgroup $H \ne \mathbb Q$ is never a copy of $\mathbb Q$. In a copy of $\mathbb Q$ one can divide by every whole number $b \ge 1$: for every $h$ there is a $y$ with $by = h$. So with $h \ne 0$ also $\frac hb$ lies in $H$, and with it all $a \cdot \frac hb$. These are all rational numbers.
 
-So $\mathbb Q$ passes our test and still cannot be taken apart. For a proof that there *is* a complete route the test is of no use.
+So $\mathbb Q$ passes our test and still cannot be taken apart. That a group passes the test does not yet prove that there *is* a complete route.
 
 :::write whole-proof proof | The test, from memory
 Let $G$ be a group with a composition series, and $f : G \to G$ a homomorphism that is onto. Show that $f$ is injective. Then give a group for which this is false.
 +++ hint
 Count the pieces of $G$, of the kernel and of the image.
 +++
-Let $N$ be the kernel of $f$. Then $G/N \cong G$. By the theorem on the pieces of two parts $N$ has a composition series, and $l(G) = l(N) + l(G/N) = l(N) + l(G)$, where $l$ is the number of pieces. So $l(N) = 0$, and $N = \lbrace e \rbrace$, because a group with more than one element has at least one piece. So $f$ is injective.
+Let $N$ be the kernel of $f$. Then $G/N \cong G$. By the theorem on the pieces of two parts $N$ has a composition series, and $l(G) = l(N) + l(G/N) = l(N) + l(G)$, where $l$ is the number of pieces. So $l(N) = 0$, and $N = \lbrace e \rbrace$, because a complete route of $N$ without a step begins and ends with $N$, and it ends with $\lbrace e \rbrace$. So $f$ is injective.
 
 For the group of the complex numbers $z$ with $z^{2^n} = 1$ for some $n$ squaring is onto, but $-1$ and $1$ have the same square.
 :::
@@ -160,7 +160,7 @@ For the group of the complex numbers $z$ with $z^{2^n} = 1$ for some $n$ squarin
 
 - If a quantity is finite and adds up, then $l = l + 1$ is a proof that something does not exist.
 - Going down can fail in two ways: there is no next step, or there is no end.
-- "Take a larger one as long as there is one" ends if rising chains stop. That is how one finds a largest object.
+- "Take a larger one as long as there is one" ends if rising chains stop. That is how one finds an object that lies in no larger one. There may be several of them.
 - That a test finds many cases does not mean that it finds all.
 
 ## Problems
@@ -182,7 +182,7 @@ Compare with $T$ and with $\mathbb Z$.
 
 (b) No. The first step would have to go from $P$ to a largest allowed subspace other than $P$. But each $P_n$ lies in $P_{n+1}$. This is the ladder of $T$: from each $P_n$ one arrives at $0$, but from $P$ one cannot begin.
 
-(c) The multiples of $1$, of $x$, of $x^2$, … form a falling chain that does not end, since $x^n$ is no multiple of $x^{n+1}$. Now let $U_1 \subset U_2 \subset \cdots$ rise. Let $U_i$ consist of the multiples of $f_i$. We may assume $U_1 \ne 0$. Then $f_{i+1}$ divides $f_i$, so the degree does not grow. If the degrees of $f_i$ and $f_{i+1}$ are equal, they differ by a number other than $0$, and $U_i = U_{i+1}$. The degrees can fall only finitely often. So the chain stops. This is the ladder of $\mathbb Z$.
+(c) The multiples of $1$, of $x$, of $x^2$, … form a falling chain that does not end, since $x^n$ is no multiple of $x^{n+1}$. Now let $U_1 \subset U_2 \subset \cdots$ rise. Let $U_i$ consist of the multiples of $f_i$. We may assume $U_1 \ne 0$. Then $f_{i+1}$ divides $f_i$, so the degree does not grow. If the degrees of $f_i$ and $f_{i+1}$ are equal, then $f_i = c f_{i+1}$ with a number $c \ne 0$, and $U_i = U_{i+1}$. The degrees can fall only finitely often. So the chain stops. This is the ladder of $\mathbb Z$.
 :::
 
 ::problem x.grp.series.composition-series.14

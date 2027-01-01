@@ -17,3 +17,13 @@ source_proof_group:
 - grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic
 - grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic
 references: []
+requires:
+- atom: grp.nilpotent.class-bound-for-p-groups.proof-top-factor-is-not-cyclic
+  capability: read
+  reason: The comparison describes this first proof of the class bound as looking at the top of the upper series and yielding the statement about $G/Z_{c-1}$.
+- atom: grp.nilpotent.class-bound-for-p-groups.proof-abelianisation-is-not-cyclic
+  capability: read
+  reason: The comparison describes this second proof as looking at the top of the lower series and drawing on $G/G'$ not being cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: read
+  reason: The comparison calls the first proof's input the elementary fact about cyclic central quotients.

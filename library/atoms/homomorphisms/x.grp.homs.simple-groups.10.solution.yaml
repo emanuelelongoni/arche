@@ -29,6 +29,34 @@ references:
 - grp.permutations.a5-simple
 - grp.permutations.normal-subgroups-of-sn
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (a) uses that the normal subgroups of $S_3$ are $\lbrace e \rbrace$, $A_3$ and $S_3$, and that $S_3$ is not abelian.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Part (b) uses that $A_5$ is simple, so its only normal subgroups are $\lbrace e \rbrace$ and $A_5$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Part (b) forms the quotient $A_5/\lbrace e \rbrace \cong A_5$ to obtain a non-abelian quotient.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The equality $(1\,2\,3)(1\,2)(4\,5) = (1\,3)(4\,5)$ and its reversed product show that $A_5$ is not abelian.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: The normal-subgroup lists in parts (a) and (b) are tested for maximality by the definition of a maximal normal subgroup.
+- atom: grp.homs.unique-maximal-subgroup
+  capability: apply
+  reason: Part (c) cites the theorem that a finite group with exactly one maximal subgroup is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Part (c) passes from cyclic to abelian.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: Part (d) assumes $G$ is not cyclic, so every subgroup $\langle g \rangle$ is properly contained in $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: In part (d) maximality shows that neither of $M_1$ and $M_2$ contains the other.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a), whose witness is the smallest non-abelian group.

@@ -23,6 +23,19 @@ references:
 - grp.linear.psl-inside-pgl
 - grp.linear.transvections-conjugate
 - x.grp.linear.centres-and-projective-groups.08
+requires:
+- atom: grp.linear.transvections-conjugate
+  capability: apply
+  reason: Part 3 makes the $SL_2(F)$-classes of transvections correspond to $F^\ast/(F^\ast)^2$, the basis of every case.
+- atom: grp.linear.conjugacy-of-transvections
+  capability: apply
+  reason: Part 2 says $E_{12}(1)$ and $E_{12}(-1)$ are conjugate exactly when $-1$ is a square.
+- atom: grp.cosets.eg-every-element-a-square
+  capability: apply
+  reason: The example records that every non-zero complex number is a square, which gives the single class for $F=\mathbb C$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: It defines the elementary transvections $E_{12}(c)$ used for $E_{12}(1)$, $E_{12}(-1)$ and $E_{12}(\ell)$.
 annotations:
   technique_note:
   - None from the registry. The theorem is applied and the group of squares is found in each field.

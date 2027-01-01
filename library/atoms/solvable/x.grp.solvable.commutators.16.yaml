@@ -14,3 +14,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The condition on the elements uses the commutator $[x,y]$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks that $[x,y]$ does not lie in the centre of $G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The requirement that $[x,y]$ commutes with $x$ and with $y$ uses the definition of commuting elements.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for the smallest possible order of $G$.

@@ -38,6 +38,22 @@ references:
 - grp.linear.finite-subgroups-of-gl2-z
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: It identifies $PSL_2(\mathbb{Z})$ as the free product of $\langle\overline{S}\rangle$ of order $2$ and $\langle\overline{U}\rangle$ of order $3$, and gives the orders of $S$ and $U$ in $SL_2(\mathbb{Z})$.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Statement 3 says that every finite-order element of the free product is conjugate to an element of one of the factors, giving the cases for $\overline{M}$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: Conjugates and inverses have the same order, so $gS^{-1}g^{-1}$ has order $4$ and $(-U)^{-1}$ has order $3$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: The image $\overline{M}$ of a finite-order element $M$ again has finite order, so the torsion theorem applies to it.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(-U)^3=I$ and $-U\ne I$, the criterion shows that $-U$ has order $3$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]] and [[tech.lift-from-a-quotient]]: the question is settled in $PSL_2(\mathbb{Z})$,

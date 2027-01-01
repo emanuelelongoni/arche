@@ -27,6 +27,22 @@ references:
 - grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
 - grp.solvable.supersolvable-sylow-tower
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Products such as $s \cdot r^2 s = r^{-2}$ and the list of elements in $D_6$ are read from the normal form of a dihedral group.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: The conjugacy classes of $D_6$ listed at the start are what allow the normal subgroups to be sorted by class sizes.
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: A normal subgroup is a union of conjugacy classes, which is how all possible normal subgroups are exhausted.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible subgroup orders and the exclusion of an order-$4$ set containing an element of order $3$ use Lagrange's theorem.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: A choice of normal subgroups is a chief series only when no normal subgroup lies strictly between consecutive terms.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

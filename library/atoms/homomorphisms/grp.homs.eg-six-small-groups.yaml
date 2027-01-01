@@ -39,3 +39,37 @@ references:
 - grp.homs.false-characteristic-is-fully-invariant
 - grp.homs.power-subgroup-fully-invariant
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The table and the group-by-group reasons decide which subgroups are characteristic, so the reader needs the definition of a characteristic subgroup.
+- atom: grp.homs.fully-invariant-subgroup
+  capability: read
+  reason: The last column separates characteristic from fully invariant subgroups, so the notion of a subgroup carried into itself by every endomorphism is needed.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: For $V_4$ every permutation of the three non-identity elements is an automorphism, which makes the three subgroups of order $2$ interchangeable.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: In $C_4$ each subgroup is the only one of its order by the theorem on subgroups of a cyclic group.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Part 1 makes the centre characteristic in $D_4$, and part 3 applies to the solution sets of $x^d=e$ in $C_4$.
+- atom: grp.homs.power-subgroup-fully-invariant
+  capability: apply
+  reason: In $D_4$ the centre is the set of squares and in $Q_8$ the centre is likewise the set of squares, so the subgroup of squares is fully invariant.
+- atom: grp.homs.eg-dihedral-and-quaternion
+  capability: apply
+  reason: An automorphism exchanges $K_1$ and $K_2$ in $D_4$ and permutes the three cyclic subgroups of order $4$ in $Q_8$.
+- atom: grp.homs.eg-alternating-four
+  capability: apply
+  reason: The list of subgroups of $A_4$ and the non-normality of those of order $2$ rely on that example of the subgroup $V$ in $A_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The ruling out of a subgroup of order $6$ in $A_4$ uses that a subgroup of index $2$ would be normal.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The eight $3$-cycles in $S_4$ form one conjugacy class, so the centralizer of a $3$-cycle has order $24/8 = 3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit-stabiliser formula gives the centralizer order $24/8 = 3$ from the class size of eight $3$-cycles.

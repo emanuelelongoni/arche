@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is given by the one-relator presentation $\langle a,b\mid a^m b^n\rangle$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (a) asks for a homomorphism from $G$ onto $\mathbb{Z}$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: Parts (b) and (c) concern the abelianisation $G/G'$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks whether $G/G'$ is isomorphic to $\mathbb{Z}$ and whether $G$ is then infinite cyclic.

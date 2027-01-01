@@ -11,3 +11,10 @@ source:
   first: 405
   last: 413
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The claim is about a function $gH \mapsto |g|$ on the cosets of a subgroup $H$, so the reader needs the definition of a coset.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The value assigned to a coset is $|g|$, the order of an element, so the reader needs that definition.

@@ -20,6 +20,28 @@ references:
 - grp.sylow.frattini-argument
 - tech.frattini-argument
 - tech.pass-through-a-characteristic-subgroup.false-a-chosen-subgroup-will-do
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ is used to place the conjugate $gPg^{-1}$ inside $N$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $gPg^{-1}$ has the same order as $P$, which makes it a Sylow $p$-subgroup of $N$.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: A conjugate of $P$ of the same order is recognised as a Sylow $p$-subgroup of $N$.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The two Sylow $p$-subgroups $gPg^{-1}$ and $P$ of $N$ are conjugate in $N$, giving $gPg^{-1}=nPn^{-1}$ for some $n$.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The equation $(n^{-1}g)P(n^{-1}g)^{-1}=P$ is read as $n^{-1}g\in N_G(P)$ by the definition of the normaliser.
+- atom: grp.cosets.set-product
+  capability: apply
+  reason: The final membership $g = n \cdot n^{-1} g \in N \cdot N_G(P)$ uses the definition of the product of two subsets.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Rewriting $(n^{-1}g)^{-1}$ and moving it across the conjugate uses the rule for the inverse of a product.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

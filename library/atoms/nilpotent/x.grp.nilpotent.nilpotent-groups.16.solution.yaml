@@ -38,6 +38,31 @@ references:
 - grp.pgroups.order-p-squared
 - grp.sylow.order-pq
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.nilpotent.central-quotient-criterion
+  capability: apply
+  reason: 'Step 1 uses part 2: if $G/Z(G)$ were nilpotent, then $G$ would be nilpotent.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Steps 2 and 3 compare orders of subgroups, quotients and intersections using Lagrange's theorem.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Steps 3 and 4 take preimages of subgroups of $G/Z(G)$ as subgroups of $G$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Steps 3 and 4 use Cauchy's theorem to obtain subgroups or elements of prime order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Step 3 shows there is only one subgroup of order $q$ because two distinct ones would give a product set of size $q^2>2q$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Step 4 uses that the subgroup $K$ of order $9$ is abelian.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Step 4 uses that in $S_3$ an element outside the subgroup of order $3$ acts on that subgroup by inversion.
+- atom: grp.zoo.dn
+  capability: apply
+  reason: Step 3 uses in $D_5$ the cyclic rotation subgroup of order $5$ and its index $2$.
 annotations:
   packaging:
   - Contradiction, by cases on $G/Z(G)$.

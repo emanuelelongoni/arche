@@ -17,6 +17,19 @@ techniques: []
 references:
 - grp.free.false-unipotent-pair-is-free
 - grp.free.sanov-subgroup
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The ring of matrices supplies the multiplication used to compute $T L^{-1}$, $T L^{-1} T=J$ and $J^2=-I$.
+- atom: grp.free.word
+  capability: read
+  reason: The solution computes the values of words such as $x\, y^{-1}x\, y\, x^{-1}y$ by substituting the matrices $T$ and $L$ for the letters.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The displayed word $x\,y^{-1}x^2y^{-1}x^2y^{-1}x^2y^{-1}x$ is checked to be reduced with the removal criterion for inverse pairs.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The rule for inverses rewrites $T L^{-1} T\cdot (L^{-1} T L^{-1})^{-1}=T L^{-1} T\, L\, T^{-1} L=I$.
 annotations:
   technique_note:
   - None from the registry. The solution multiplies matrices and reads off the order of a product.

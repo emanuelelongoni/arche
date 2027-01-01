@@ -19,6 +19,28 @@ references:
 - grp.pgroups.central-product-of-extraspecial-groups
 - grp.pgroups.extraspecial-symplectic-form
 - grp.pgroups.order-p-cubed
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The theorem classifies extraspecial $p$-groups of order $p^{1+2n}$, so their defining condition is needed.
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The construction of the two families uses central products of copies of groups of order $p^3$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: The sentence that every extraspecial $p$-group has order $p^{1+2n}$ is the order assertion of the commutator-form theorem.
+- atom: grp.pgroups.central-product-of-extraspecial-groups
+  capability: apply
+  reason: The paragraph on iterated central products uses this theorem to ensure each step is again extraspecial with centre of order $p$.
+- atom: grp.pgroups.extraspecial-normal-form
+  capability: read
+  reason: The final characterization in terms of data $(\varepsilon_i,\delta_i)$ and $\sum_i \varepsilon_i\delta_i$ uses symplectic families from the normal-form theorem.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: The factors $D_4$, $Q_8$, $H_p$ and $M_{p^3}=C_{p^2}\rtimes C_p$ used in the two cases are the groups of order $p^3$ defined there.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The use of exponent $p$ and exponent $p^2$ in the two bullets requires the definition of the exponent of a group.
 relations:
 - relation: generalises
   target: grp.pgroups.non-abelian-order-p-cubed-odd

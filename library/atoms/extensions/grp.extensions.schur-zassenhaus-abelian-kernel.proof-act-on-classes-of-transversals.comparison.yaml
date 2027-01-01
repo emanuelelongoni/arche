@@ -15,3 +15,19 @@ source_proof_group:
 - grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals
 references:
 - grp.extensions.maschke
+requires:
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel.proof-average-the-factor-set
+  capability: read
+  reason: The cochain $c(x)$ and the difference of a transversal from its translate that the comparison matches are introduced in this averaging proof.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel.proof-act-on-classes-of-transversals
+  capability: read
+  reason: The action on classes of transversals and the rule for differences between translates that the comparison discusses are the content of this proof.
+- atom: grp.sections.cocycle
+  capability: read
+  reason: The relation expressing $s(x)s(y)$ through $f(x,y)$ and $s(xy)$ for a normalised section is the factor rule stated there.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The cocycle identity and the cohomology group $H^2$ used in the compared arguments are defined there.
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The group $H^1$ mentioned in the quoted statements about its vanishing is defined there.

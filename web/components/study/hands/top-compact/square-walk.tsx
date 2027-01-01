@@ -13,7 +13,7 @@ const STAGES = [1, 2, 3, 4, 6];
 const point = ([x, y]: [number, number]) => `${(SX + S * x).toFixed(1)} ${(SY + S * (1 - y)).toFixed(1)}`;
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 
-/** The walk through the square: the straight walks for the first few digits, and the exact place at a chosen time. */
+/** The walk through the square: the straight walks for the first few digits, and the place of the full walk at a chosen time, up to rounding. */
 export default function SquareWalk() {
   const [stage, setStage] = useState(3);
   const [p, setP] = useState(135);
@@ -28,7 +28,7 @@ export default function SquareWalk() {
   const passed = walk.filter((c) => c.t / whole <= p / Q);
   return (
     <>
-      <p>Pull the time. The thin line shows the walk as far as the first digits determine it.</p>
+      <p>Pull the time. The thin line joins the places known from the first digits. The point shows where the full walk is, so it can lie off this line.</p>
       <Choose names={STAGES.map((s) => (s === 1 ? "1 digit" : `${s} digits`))} at={stage} on={setStage} label="How many digits are used" />
       <svg ref={svg} viewBox="0 0 640 340" className="art walk" role="group" aria-label="A walk through a square, and the line of time below it">
         <rect className="field" x={SX} y={SY} width={S} height={S} />
@@ -47,7 +47,7 @@ export default function SquareWalk() {
       </svg>
       <div className="duo__say" aria-live="polite" style={{ "--say": "6.6em" } as React.CSSProperties}>
         <p className="big">
-          {time === "0" || time === "1" ? `Time ${time}` : `Time ${time} = 0.${digits(p, Q, 8).join("")}…`}: x = {dec(place[0], 3)}, y = {dec(place[1], 3)}.
+          {time === "0" || time === "1" ? `Time ${time}` : `Time ${time} = 0.${digits(p, Q, 8).join("")}…`}: x ≈ {dec(place[0], 3)}, y ≈ {dec(place[1], 3)}.
         </p>
         <p>{gap ? "The digit 1 occurs. The time lies in a gap, and one walks straight." : "There are only the digits 0 and 2. They say where to be."}</p>
       </div>

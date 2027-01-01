@@ -20,6 +20,19 @@ source:
   last: 218
 references:
 - grp.homs.false-wing-is-whole-quotient
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The groups $C$, $K$, $L$, $L_0$, $R$ and $R_0$ in the lemma are named there.
+- atom: grp.homs.butterfly-normality
+  capability: read
+  reason: The three quotients make sense only because $K$, $L_0$ and $R_0$ are normal subgroups of $C$, $L$ and $R$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The lemma compares quotient groups and writes its maps on cosets such as $xK \mapsto xL_0$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion is that the three quotient groups are isomorphic.
 relations:
 - relation: uses
   target: grp.cosets.dedekind-law

@@ -8,15 +8,15 @@ test("a hurried round is overlooked if the notes are too few", async ({ page }) 
   const plate = page.locator(".plate").first();
   await expect(plate).toContainText("True turns: −2. The keeper’s sum: 1.");
   await plate.getByRole("button", { name: "once around" }).click();
-  await plate.getByRole("button", { name: "12 notes" }).click();
+  await plate.getByRole("button", { name: "13 notes" }).click();
   await expect(plate).toContainText("True turns: 1. The keeper’s sum: 1.");
   await plate.getByRole("button", { name: "there and back" }).click();
-  await plate.getByRole("button", { name: "3 notes" }).click();
-  await expect(plate).toContainText("The number is right, but only by chance.");
+  await plate.getByRole("button", { name: "4 notes" }).click();
+  await expect(plate).toContainText("The number is right, but the first and the last short angle are not.");
   await plate.getByRole("button", { name: "with a hurried round" }).click();
-  await plate.getByRole("button", { name: "24 notes" }).click();
+  await plate.getByRole("button", { name: "25 notes" }).click();
   await expect(plate).toContainText("True turns: 2. The keeper’s sum: 0.");
-  await plate.getByRole("button", { name: "48 notes" }).click();
+  await plate.getByRole("button", { name: "49 notes" }).click();
   await expect(plate).toContainText("True turns: 2. The keeper’s sum: 2.");
 });
 

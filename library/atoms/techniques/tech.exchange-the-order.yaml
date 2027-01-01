@@ -73,6 +73,19 @@ references:
 - ring.divisors.matrices.proof
 - tech.compute-one-thing-in-two-ways
 - tech.guess-where-it-is-forbidden
+requires:
+- atom: ana.exchange.double-sum
+  capability: read
+  reason: The double-sum theorem gives the condition allowing the two infinite sums of a table to be added in either order.
+- atom: ana.measure.fubini
+  capability: read
+  reason: The Fubini-Tonelli theorem gives the signs or absolute-integrability condition under which the two integrals may be exchanged.
+- atom: ana.exchange.limits
+  capability: read
+  reason: The theorem on exchanging two limits gives the condition used when the two nested steps are limits of numbers.
+- atom: ana.exchange.uniform
+  capability: read
+  reason: Uniform convergence is the meaning of the requirement that one limit be reached uniformly in the other variable.
 grain: strategy
 parts:
 - id: cue

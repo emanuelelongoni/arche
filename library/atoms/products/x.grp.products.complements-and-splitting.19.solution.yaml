@@ -21,6 +21,31 @@ references:
 - grp.products.false-complemented-is-direct-factor
 - grp.products.retraction-gives-direct-factor
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The answer uses that an element of $N\subseteq Z(G)$ is central when line B removes $n$ around $hkh^{-1}$.
+- atom: grp.products.complement
+  capability: read
+  reason: Line A writes $g=nh$ from $NH=G$, and line F uses $N\cap H=\lbrace e\rbrace$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line D concludes that $H$ is normal and line F uses the normality of both $N$ and $H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample for line G forms $G=C_2\times S_3$.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: The quotient of $C_2\times S_3$ by $N=C_2\times 1$ is identified as $S_3$ by the quotient-by-a-direct-factor result.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample uses that $S_3$ is not abelian.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Because $G/N\cong S_3$, an isomorphism carries non-commutativity to $G/N$, so $G/N$ need not be abelian.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: 'Line F uses the definition of the internal direct product: $N$ and $H$ are normal in $G$, $NH=G$ and $N\cap H=\lbrace e\rbrace$.'
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

@@ -39,6 +39,25 @@ references:
 - tech.read-the-hasse-diagram
 - tech.tabulate-and-guess
 - x.grp.order.poset.10
+requires:
+- atom: grp.order.finite-lattice-is-complete
+  capability: apply
+  reason: A non-empty finite lattice has least and greatest elements, which lets the proof write $L$ as $Q$ with a new bottom and top.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: Part (b) uses $D(m)\cong\operatorname{Sub}(C_m)$ and counts the subgroups of a cyclic group by the divisors of $m$.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: For $m=p_1^{a_1}\cdots p_k^{a_k}$ the number of divisors is $(a_1+1)\cdots(a_k+1)$, read from the exponent-vector description.
+- atom: grp.foundations.order-isomorphism-preserves-bounds
+  capability: apply
+  reason: The proof uses that an isomorphism of lattices sends $0$ to $0$ and $1$ to $1$ and restricts to an isomorphism between the remaining posets.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: In part (c), $\operatorname{Sub}(V_4)$ is the five-element lattice $M_3$ with three atoms.
+- atom: grp.order.false-bounded-pairs-have-suprema.witness
+  capability: apply
+  reason: The witness gives the four-element poset with $a$ and $b$ below $c$ and $d$, where $a$ and $b$ have two incomparable upper bounds and no supremum.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: the counts for $n \le 5$ suggest a rule, which is then tested at $n

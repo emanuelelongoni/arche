@@ -15,6 +15,31 @@ source:
   last: 155
 references:
 - grp.linear.kernel-on-lines
+requires:
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Points and lines are written as spans $\langle v \rangle$ and $\langle u, v \rangle$ of vectors in $F^n$.
+- atom: lin.systems.rank
+  capability: read
+  reason: Lines, planes and hyperplanes are the subspaces of dimension $2$, $3$ and $n - 1$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The action on points passes to $PGL_n(F)$ and $PSL_n(F)$, which are matrix groups taken modulo scalars.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It lets $PSL_n(F)$ be treated as a subgroup of $PGL_n(F)$, so that it inherits the faithful action on points.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: It shows that a matrix fixes every point of $P^{n-1}(F)$ exactly when it is scalar.
+- atom: grp.linear.centre-of-gl
+  capability: state
+  reason: 'It gives $Z(SL_n(F)) = \lbrace aI : a^n = 1 \rbrace$, the kernel named for the action of $SL_n(F)$.'
+- atom: lin.turn.eigen
+  capability: read
+  reason: A matrix $g$ fixes the point $\langle v \rangle$ exactly when $v$ is an eigenvector of $g$.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: It gives the number $\binom{n}{2}_q$ of lines and the counts of points and hyperplanes over $\mathbb{F}_q$.
 relations:
 - relation: uses
   target: grp.linear.counting-subspaces

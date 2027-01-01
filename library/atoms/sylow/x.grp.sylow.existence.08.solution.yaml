@@ -16,6 +16,22 @@ techniques: []
 references:
 - grp.sylow.existence.proof-class-equation-induction
 - grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The equality $p^n m=|G|=[G:C]\cdot |C|$ and the divisibility by $p^n$ use Lagrange's theorem.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Because $p^n$ divides $[G:C]\cdot |C|$ and is coprime to $[G:C]$, Euclid's lemma makes $p^n$ divide $|C|$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: That $x\notin Z(G)$ gives an element $g$ which does not commute with $x$ follows from the definition of the centre.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Such an element $g$ is not in $C_G(x)$ because the centraliser consists precisely of the elements commuting with $x$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Since $g$ lies outside $C$, there are at least two cosets and hence $[G:C]\ge 2$.
 annotations:
   technique_note:
   - None from the registry. The step is Lagrange's theorem and the fact that a prime dividing a product

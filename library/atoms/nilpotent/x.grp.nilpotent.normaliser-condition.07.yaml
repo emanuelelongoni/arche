@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (a) concerns $D_8$, of order $16$, and speaks of pairs of rotations and reflections.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both parts ask for elements that generate a group, and part (b) asks for the least size of such a set.
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: Part (b) asks for the least number of elements that generate $U$, which is the notion defined there.
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: Part (b) names the group $U$ of $4$ by $4$ upper unitriangular matrices over the field with two elements, so this description of the group is needed.

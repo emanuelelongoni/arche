@@ -13,3 +13,16 @@ source:
 refutes: grp.abelian.false-unique-subgroup-of-order-p-infinite
 references:
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: It shows that $z^p = 1$ has exactly $p$ complex solutions $e^{2\pi i a/p}$, which form a subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every element of $P$ has order a power of $p$, and the argument speaks of elements of finite and infinite order.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness shows that $P$ has only one subgroup of order $p$ and yet is not cyclic.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An infinite cyclic group has a generator of infinite order, which $P$ does not contain.

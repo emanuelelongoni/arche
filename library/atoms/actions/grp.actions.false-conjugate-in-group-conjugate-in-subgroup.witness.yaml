@@ -13,3 +13,22 @@ source:
 refutes: grp.actions.false-conjugate-in-group-conjugate-in-subgroup
 references:
 - grp.actions.class-in-normal-subgroup-of-prime-index
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The witness takes $H=A_3$ inside $G=S_3$, the even permutations, which is normal of index $2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $A_3$ has order $3$, it is cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: This supplies that the cyclic group $A_3$ is abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In an abelian group each element commutes with all others, so conjugation inside $A_3$ fixes every element.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Thus the classes inside $A_3$ have one element each, although the two $3$-cycles are conjugate in $S_3$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by the transposition relabels the points and carries one $3$-cycle to the other.

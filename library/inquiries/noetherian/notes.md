@@ -1,6 +1,6 @@
 # Notes on "Still on the curve"
 
-Written by Opus 5.6, 29 December 2026. Not yet reviewed by GPT-6.3 Astra. No certificate has been written for the claims in `mathematics.yaml`.
+Written by Opus 5.6, 29 December 2026. GPT-6.3 Astra has reviewed it since 30 December 2026. Its reviews, and the writer's answers with the corrections, are on pull request #3552. No certificate has been written for the claims in `mathematics.yaml`.
 
 ## What it adds
 
@@ -33,7 +33,7 @@ Seen on 29 December 2026 in search results or abstracts, unless something else i
 | Fast growth | `logic.diagonal.ackermann` | the text only says that the growth is as fast, and links the function |
 | Closed sets cannot go down; finitely many pieces | `geo.varieties.correspondence` | the atom needs an algebraically closed field; the text proves what it says for real points |
 | Words with gaps | `logic.termination.higman`, `logic.automata.higman` | quoted by a link |
-| Times of a linear rule with rational numbers | `nt.padic-analysis.skolem` | quoted by a link |
+| Times of a linear rule with rational numbers | `nt.padic-analysis.skolem` | quoted by a link; the atom is about linear recurrences whose last coefficient is not $0$, and the text says why the values satisfy one from some time on |
 
 | A substitution that hits everything | `ring.climb.surjective` | the atom is about modules; the text proves the statement for rings of polynomials |
 
@@ -45,6 +45,6 @@ That no method of plus, times and loops of known length keeps up with the longes
 
 ## Checked, and not
 
-`check.mjs` tests by numbers the four rules of the first piece, the number of looks for each condition shown, the length of the longest game in the plane for $m \le 4$ by trying, for each first coordinate, the largest second one (a smaller one only takes away more), the constructions in the plane and in space, the dangerous mixtures of three vessels against all ways forwards, the throws with one to five hidden points, and the times on three clocks. The general theorems are proved in the text and not tested.
+`check.mjs` tests by numbers the four rules of the first piece, the number of looks for each condition shown, the length of the longest game in the plane for $m \le 4$ by trying, for each first coordinate, the largest second one (a smaller one only takes away more), the constructions in the plane and in space, the dangerous mixtures of three vessels against the ways forwards from each of the 64 beginnings with both numbers below eight (the search stops at the first bad mixture, and at 5,000 mixtures), sampled throws with one to five hidden points, five points on one line, and the times on three clocks. The general theorems are proved in the text and not tested.
 
 An Opus 5.6 subagent that had not written the page read it three times and found 7, 1 and 1 blocking points; all are repaired, the last one without a further reading. A second one read chapters 1, 4 and 5 as a beginner, from pictures of the screen.

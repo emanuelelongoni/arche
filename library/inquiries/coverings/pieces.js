@@ -45,20 +45,26 @@ export const pieces = {
     const g = S("g", {}, svg);
     const draw = () => {
       g.replaceChildren();
-      for (let a = -3; a <= 3; a++) for (let b = -2; b <= 2; b++) {
-        const [x, y] = at(X.hall.w * (a - 0.5), X.hall.l * (b + 0.5)), own = !a && !b;
+      const tiles = range(7).flatMap((a) => range(5).map((b) => [a - 3, b - 2]));
+      // First all tiles, then all lamps, then the strong frame, then all people, so that nothing covers a raised hand.
+      for (const [a, b] of tiles) {
+        const [x, y] = at(X.hall.w * (a - 0.5), X.hall.l * (b + 0.5));
         S("rect", { x: f1(x), y: f1(y), width: k * X.hall.w, height: k * X.hall.l, class: "hall__frame" }, g);
+      }
+      for (const [a, b] of tiles) {
         const l = X.image(rule, lamp, a, b);
         dot(g, at(l.x, l.y), 6, "hall__lamp");
-        const p = X.image(rule, me, a, b), [cx, cy] = at(p.x, p.y), who = S("g", { transform: `translate(${f1(cx)} ${f1(cy)}) scale(${p.hand} 1)`, class: own ? "hall__me" : "hall__copy" }, g);
+      }
+      const [x, y] = at(-X.hall.w / 2, X.hall.l / 2);
+      S("rect", { x, y, width: k * X.hall.w, height: k * X.hall.l, class: "hall__own" }, g);
+      for (const [a, b] of tiles) {
+        const own = !a && !b, p = X.image(rule, me, a, b), [cx, cy] = at(p.x, p.y), who = S("g", { transform: `translate(${f1(cx)} ${f1(cy)}) scale(${p.hand} 1)`, class: own ? "hall__me" : "hall__copy" }, g);
         S("path", { d: "M-9 0L-14 -15", class: "hall__arm" }, who);
         dot(who, [-14.5, -17], 4, "hall__hand");
         S("ellipse", { cx: 0, cy: 0, rx: 11, ry: 6, class: "hall__body" }, who);
         dot(who, [0, 0], 5, "hall__head");
         S("path", { d: "M-3 -4L0 -10L3 -4Z", class: "hall__head" }, who);
       }
-      const [x, y] = at(-X.hall.w / 2, X.hall.l / 2);
-      S("rect", { x, y, width: k * X.hall.w, height: k * X.hall.l, class: "hall__own" }, g);
       says.textContent = me.hand > 0 ? "You raise your left hand." : "You have been mirrored. To somebody who stayed in the hall, you now raise your right hand.";
     };
     const go = (dx, dy) => () => ((me = X.step(rule, me, dx * me.hand, dy)), draw());
@@ -70,11 +76,17 @@ export const pieces = {
   walk(box) {
     const svg = picture(box, "-125 -125 250 420", "Above a cube with eight rooms, below four rooms that are joined to each other"), says = line(), low = X.nets.four;
     const above = (p) => [0.98 * p[0], 0.98 * p[1] - 5], under = (p) => [p[0] * 0.95, p[1] * 0.95 + 215];
-    let way = [0];
+    // The last rooms of the walk below and above, for the drawing, and the number of all steps.
+    let way = [0], up = [0], n = 0;
+    const step = (r) => {
+      way.push(r);
+      up.push(X.follow(up.at(-1), r));
+      n++;
+      if (way.length > 40) way.shift(), up.shift();
+    };
     const draw = (focus) => {
       const typed = svg.contains(focused(svg)) && focused(svg).matches(":focus-visible");
       svg.replaceChildren();
-      const up = way.reduce((l, r, i) => (i ? [...l, X.follow(l.at(-1), r)] : l), [0]);
       X.cube.roads.forEach((r) => road(svg, X.cube, r, "road", above));
       low.roads.forEach((r) => road(svg, low, r, "road", under));
       way.slice(1).forEach((r, i) => {
@@ -84,16 +96,16 @@ export const pieces = {
       X.cube.rooms.forEach((p, v) => room(svg, above(p), 13, X.below(v)));
       const spots = low.rooms.map((p, r) => {
         const g = room(svg, under(p), 15, r);
-        if (r !== way.at(-1)) press(g, `Go to the room ${r + 1}`, () => (way.length < 40 ? way.push(r) : (way = [0]), draw(r)));
+        if (r !== way.at(-1)) press(g, `Go to the room ${r + 1}`, () => (step(r), draw(r)));
         return g;
       });
       dot(svg, above(X.cube.rooms[up.at(-1)]), 6, "walker");
       dot(svg, under(low.rooms[way.at(-1)]), 7, "walker");
       if (typed && focus !== undefined) spots[(focus + 1) % 4].focus?.({ preventScroll: true });
-      const n = way.length - 1, back = way.at(-1) === 0;
+      const back = way.at(-1) === 0;
       says.textContent = !n ? "Both walkers are at the beginning." : `${n} ${n === 1 ? "step" : "steps"}. ${back ? (up.at(-1) === 0 ? "Both walkers are back at the beginning." : "Below the walk is closed. Above it is not.") : "Below the walk is not closed."}`;
     };
-    box.append(side(says, keys(button("From the start", () => ((way = [0]), draw())))));
+    box.append(side(says, keys(button("From the start", () => ((way = [0]), (up = [0]), (n = 0), draw())))));
     draw();
   },
 
@@ -148,7 +160,7 @@ export const pieces = {
       list.forEach((w, i) => w.up >= 0 && seg(svg, place[w.up], place[i], "road"));
       list.forEach((w, i) => room(svg, place[i], w.depth > 3 ? 5.5 : 8.5, w.room));
       dot(svg, place[0], 4, "walker");
-      says.textContent = `Walks with at most ${r} ${r === 1 ? "corridor" : "corridors"}: ${list.length}.`;
+      says.textContent = `Walks with at most ${r} ${r === 1 ? "corridor" : "corridors"} that never turn back on the spot: ${list.length}.`;
     };
     const steps = slider("Corridors", 0, 4, 1, 0, (v) => ((r = v), draw()));
     box.append(side(choice(["tail", "two", "four"].map((k) => [k, X.nets[k].name]), name, (k) => ((name = k), draw())), steps, says));

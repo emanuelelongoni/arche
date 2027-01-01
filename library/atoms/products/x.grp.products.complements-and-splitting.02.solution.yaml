@@ -43,6 +43,28 @@ references:
 - grp.classification.order-12
 - grp.products.eg-s3-times-c2-is-d6
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The calculations use the description of $D_6=\langle r,s\rangle$ with $srs^{-1}=r^{-1}$ and elements $r^i$ and $r^is$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: The normal subgroups of $D_6$ are found by taking unions of conjugacy classes containing $e$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the possible orders of subgroups and normal subgroups to divisors of $12$.
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts classify the subgroups that meet each proper non-trivial normal subgroup only in $e$ and together fill the group.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The index-two subgroups appearing as complements, and $\langle a\rangle$ in $\mathrm{Dic}_3$, are normal by the index-two theorem.
+- atom: x.grp.products.complements-and-splitting.06.solution
+  capability: apply
+  reason: The complements of $\langle r\rangle$ in $D_6$ are quoted from Exercise 6 rather than recomputed.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In $\mathrm{Dic}_3$, Cauchy's theorem forces every even-order subgroup to contain the unique involution $a^3$, ruling out complements of $\langle a^3\rangle$ and $\langle a\rangle$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]] in (b).'

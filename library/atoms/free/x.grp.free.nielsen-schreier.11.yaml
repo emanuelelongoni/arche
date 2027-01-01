@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The problem concerns the free group $F(a,b)$ and the meaning of a free basis of its subgroup $E$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Even and odd word length distinguish the subgroup $E$ and the representative $a^3$ in the proposed transversal.
+- atom: grp.free.schreier-lemma
+  capability: read
+  reason: Steps 2 and 3 use Schreier's lemma to form the values $\gamma(t,x)$ and to claim that the four elements generate $E$.
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: Step 4 invokes the Schreier basis theorem and its hypotheses to claim that the $\gamma(t,x)$ form a free basis.

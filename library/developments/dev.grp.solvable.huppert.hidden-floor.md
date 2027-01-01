@@ -9,13 +9,13 @@ raised: 2026-12-29
 mathematics-changed: yes
 ---
 
-The maximal subgroups of $S_4$ have the indices $2$, $3$ and $4$. Those of $A_5$ have the indices $5$, $6$ and $10$. Now you hear of a finite group $G$, and you are told only one thing: *the index of every maximal subgroup is a prime.* Nothing is said about normal subgroups, or whether the group is solvable.
+The maximal subgroups of $S_4$ have the indices $2$, $3$ and $4$. Those of $A_5$ have the indices $5$, $6$ and $10$. Now you hear of a finite group $G \ne \{e\}$, and you are told only one thing: *the index of every maximal subgroup is a prime.* Nothing is said about normal subgroups, or whether the group is solvable.
 
 :::write guess line
 What would you try to show first? Think of the largest prime $p$ that divides the number of elements, and of the Sylow subgroups for it.
 :::
 
-[In a supersolvable group](/read/dev.grp.solvable.supersolvable.every-divisor) all these indices are primes. *Do they betray that the group is supersolvable?* It would be enough to look at the subgroups directly below $G$, and one would know all its *layers*, the quotients of neighbours in a chain of normal subgroups into which no further one fits.
+[In a supersolvable group](/read/dev.grp.solvable.supersolvable.every-divisor) all these indices are primes. *Do they betray that the group is supersolvable?* It would be enough to look at the subgroups directly below $G$, and one would know that all its *layers* have prime order. These are the quotients of neighbours in a chain of normal subgroups of $G$ into which no further one fits.
 
 ## The largest prime
 
@@ -57,7 +57,7 @@ If $|N|$ were a prime, $N$ would be a cyclic normal subgroup with supersolvable 
 If a maximal subgroup $M$ does not contain $N$, its index is $|N|$. This is not a prime. So every maximal subgroup contains $N$.
 :::
 
-If some $M$ missed $N$, one would be done. But all of them contain it. *So $N$ is a [hidden floor][^floor]. No index tells its size.*
+If some $M$ missed $N$, one would be done. But all of them contain it. *So $N$ is a [hidden floor][^floor]. There is no maximal subgroup whose index must be $|N|$.*
 
 [^floor]: ![floor]
   Above the floor $N$ all layers have prime order. The group $Q$ acts from the side.
@@ -65,12 +65,14 @@ If some $M$ missed $N$, one would be done. But all of them contain it. *So $N$ i
 Can such a floor exist at all? Yes. In the quaternion group $\{1, -1\}$ lies in all maximal subgroups. There the floor is small. Now take the pairs of numbers modulo $4$, and the map $A(x, y) = (-y, x - y)$ with $A^3 = 1$. The maps $v \mapsto A^kv + w$ form a group with $16 \cdot 3 = 48$ elements.
 
 :::write floor-example line
-The pairs $v$ with $2v = 0$ form a normal subgroup $N$ with four elements. Every maximal subgroup contains it, so $N$ is hidden. But this group is not a counterexample. Which other layer has four elements, and which maximal subgroups see it?
+The pairs $v$ with $2v = 0$ form a normal subgroup $N$ with four elements. Every maximal subgroup contains it, [as one can show][^contains], so $N$ is hidden. But this group is not a counterexample. Which other layer has four elements, and which maximal subgroups see it?
 :::
 
-The layer above consists of the translations modulo those in $N$. [It has four elements too, and $A$ turns its three lines round in the same way.][^double] The maximal subgroups have the indices $3$ and $4$. So here the layer above betrays the hidden one. *This is the idea of the proof:* what acts on the hidden floor is known from the upper floors.
+The layer above consists of the translations modulo those in $N$. [It has four elements too, and $A$ turns its three lines round in the same way.][^double] As $N$ lies in all maximal subgroups, one may divide by it. $G/N$ acts on the four classes of pairs modulo $2$: each of the three translations in $T/N$ other than the identity, where $T$ is the group of all translations, exchanges them in two pairs, and $A$ fixes one class and turns the other three round. So $G/N$ is a copy of $A_4$. Its maximal subgroups are $V$, with the index $3$, and the four that fix a class, with the index $4$. These four miss the layer. So here the layer above betrays the hidden one. *This is the idea of the proof:* what acts on the hidden floor is known from the upper floors.
 
 [^double]: The map $v \mapsto 2v$ carries this layer to $N$, and it respects $A$.
+
+[^contains]: Let $T$ be the group of all translations, so $N = 2T$. The map $A$ turns the three elements of $N$ that are not $0$ round, so $N$ is minimal. If a maximal subgroup $M$ did not contain $N$, then $G = MN$, and each $t$ in $T$ would be a sum of an element of $M \cap T$ and one of $N$. Then $2t$ would lie in $M$, for the elements of $N$ go to $0$ if one doubles them. So $N = 2T$ would lie in $M$ after all. And $N$ is the only minimal normal subgroup. For a normal subgroup $L \ne \{e\}$ contains a translation $t \ne 0$: if $g$ in $L$ is no translation, take $gsg^{-1}s^{-1}$ for a translation $s$ that $A$ does not fix. And $t$ or $2t$ is an element of $N$ that is not $0$.
 
 ## A map that moves only within the cosets
 
@@ -133,14 +135,14 @@ $$\alpha^{p-1} - 1 = (\alpha - 1) \cdots (\alpha - (p-1)) .$$
 :::pause
 Take any $v \ne 0$ in $N$ and apply $\alpha - 1$, then $\alpha - 2$, and so on. Why do you find a vector $w \ne 0$ with $\alpha w = cw$ for a number $c$?
 +++
-In the end one gets $(\alpha^{p-1} - 1)v = 0$. So at some step the result becomes $0$ for the first time. Let $w$ be the last result that is not $0$. The next step gives $(\alpha - c)w = 0$, so $\alpha w = cw$.
+In the end one gets $(\alpha^{p-1} - 1)v = 0$. So at some step the result becomes $0$ for the first time. Let $w$ be the vector just before this step. It is not $0$, and it may be $v$ itself. The next step gives $(\alpha - c)w = 0$, so $\alpha w = cw$.
 :::
 
 Such a $w \ne 0$ is called an *eigenvector* of $\alpha$.
 
 ::live grp-solvable/direction
 
-For several maps let $W$ be the set of all $w$ in $N$ with $\alpha w = cw$. It is a subspace, and it is not $0$. If $\beta$ commutes with $\alpha$, then $\alpha\beta w = \beta\alpha w = c\beta w$. So $\beta$ carries $W$ to itself. *Now look in $W$ for a direction of $\beta$, and so on.* In the end there is a $w \ne 0$ that every element of $Q$ carries to a multiple of itself.
+For several maps let $W$ be the set of all $w$ in $N$ with $\alpha w = cw$. It is a subspace, and it is not $0$. If $\beta$ commutes with $\alpha$, then $\alpha\beta w = \beta\alpha w = c\beta w$. So $\beta$ carries $W$ to itself. *Now look in $W$ for a direction of $\beta$, and so on.* There are only finitely many elements in $Q$. In the end there is a $w \ne 0$ that every element of $Q$ carries to a multiple of itself.
 
 :::pause
 And $P$? It acts on $N$ too, by conjugating. Show that $P$ [does nothing on $N$][^centre]. Then finish the proof.
@@ -192,8 +194,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A finite group is supersolvable exactly if all its maximal subgroups have prime index.
 - Counting Sylow subgroups modulo the largest prime shows that this one is normal. So the group is solvable for free.
 - In a smallest counterexample there is one minimal normal subgroup, and it is hidden in all maximal subgroups.
-- A map whose order has no common factor with $|H|$ and which moves elements only within the cosets of a chain is the identity.
-- Commuting maps with $\alpha^{p-1} = 1$ over the field with $p$ elements have a common direction. One finds it by applying $\alpha - 1, \alpha - 2, \dots$
+- Let $a$ be an automorphism of a finite group $H$ whose order has no common factor with $|H|$. If $a$ moves elements only within the cosets of a chain of subgroups from $\{e\}$ to $H$, it is the identity.
+- Finitely many commuting linear maps with $\alpha^{p-1} = 1$ of a space $\ne 0$ over the field with $p$ elements have a common direction. One finds it by applying $\alpha - 1, \alpha - 2, \dots$
 :::
 
 ## Problems

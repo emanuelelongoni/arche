@@ -14,3 +14,10 @@ source:
   last: 348
 refutes: grp.actions.false-fixed-vector-over-any-field
 references: []
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The witness is the group $\lbrace 1, -1 \rbrace$ acting by multiplication on the line $\mathbb{F}_3$, an invertible linear action, so the notion of a linear representation is used.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The calculation $-x = x$ determines which vectors the action fixes, so the meaning of a fixed point is used.

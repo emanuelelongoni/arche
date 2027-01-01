@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.invariants.invariant
+  capability: read
+  reason: The product $F=\prod_{g\in G}gp$ is claimed to be invariant and its values are read through $(gp)(u)=p(g^{-1}u)$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: The construction uses evaluation of a polynomial at points to obtain $p(v)=1$ and $p(w)=0$ and to preserve these values under sums and products.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The proof treats the two orbits as disjoint finite sets and uses that $g^{-1}w$ remains in the orbit of $w$.
 proves: ring.invariants.separate
 parts:
 - id: idea

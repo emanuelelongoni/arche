@@ -50,6 +50,37 @@ references:
 - tech.compute-order-by-orbit-and-stabiliser
 - tech.do-linear-algebra-over-fp
 - tech.homomorphisms-to-the-centre
+requires:
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: Its formula gives $Z=T_1\times\cdots\times T_b$ once $Z(S_3)=1$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: It says a homomorphism $z:G\to Z$ is determined by its restrictions to the coordinate subgroups, which is how the $2^b$ choices for each $S_i$ and the map $N:Z\to Z$ are counted.
+- atom: grp.series.central-automorphism
+  capability: apply
+  reason: Its fourth part says $\mathrm{id}+z$ is an automorphism exactly when no $c\ne e$ in $Z$ has $z(c)=c^{-1}=c$.
+- atom: grp.series.remak-decompositions-and-central-automorphisms
+  capability: apply
+  reason: Its third part relates $|\mathcal R(G)|$ to the size of the stabiliser of $D_0$, giving the final quotient by $b!$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives that $A_3$ consists of the commutators of $S_3$ and that $Z(S_3)=1$, so $z$ kills $A_3$ on each $S_i$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It makes the abelian target $Z$ force every homomorphism such as $z$ to kill the commutators in $A_3$.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: It shows that the $S_3$ factors are indecomposable, so the coordinate subgroups listed form a Remak decomposition $D_0$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It identifies $Z$ with a vector space over $\mathbb F_2$ with basis $t_1,\dots,t_b$, so homomorphisms $N:Z\to Z$ are linear maps.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the value $\gamma_b=|GL_b(\mathbb F_2)|=\prod_{i=0}^{b-1}(2^b-2^i)$.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: It identifies permutation matrices with permutations of the basis $t_1,\dots,t_b$, accounting for the $b!$ such matrices in the stabiliser.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]], read for an orbit: the decompositions are one orbit

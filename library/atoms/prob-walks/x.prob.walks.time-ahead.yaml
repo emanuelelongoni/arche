@@ -18,6 +18,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The coin is tossed $2n$ times and part (d) asks for a chance in ten tosses, so chances on the finite set of outcomes are needed.
+- atom: prob.independence.product
+  capability: read
+  reason: The tosses are independent, so the chances of the sequences underlying $a_k$ and the events in the question use independence of the coin tosses.
+- atom: comb.count.binomial
+  capability: read
+  reason: The numbers $a_k$ are defined using the binomial coefficient $\binom{2k}k$.
 exercises:
 - atom: prob.walks.last-zero
   capability: apply

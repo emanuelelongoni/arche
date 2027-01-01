@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The set $V$ of the identity and the three double transpositions is the normal four-group in $S_4$ whose complements are sought.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second part asks for complements of $V$ in $A_4$, the alternating group of degree four.
+- atom: grp.products.complement
+  capability: read
+  reason: Both parts ask for the complements of $V$ in $S_4$ and in $A_4$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks into how many conjugacy classes these complement subgroups fall.

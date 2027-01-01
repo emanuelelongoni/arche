@@ -19,6 +19,19 @@ references:
 - grp.permutations.coherent-table-is-coset
 - grp.permutations.eg-cayley-tables-of-arrangements
 - grp.permutations.klein-four-in-s4
+requires:
+- atom: grp.permutations.coherent-table
+  capability: apply
+  reason: The solution computes $\pi_{12}=(a\,b)(c\,d)$ and the other transition permutations from the rows, so it uses the definition of a transition set and coherence.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The computed set $\lbrace e, (a\,b)(c\,d), (a\,c)(b\,d), (a\,d)(b\,c) \rbrace$ is a subgroup, as the theorem on the four double transpositions supplies the subgroup structure.
+- atom: grp.permutations.coherent-table-is-coset
+  capability: apply
+  reason: Since $A_1$ is a subgroup, the theorem gives that the table is coherent and that every transition set equals $A_1$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: To rule out Table 2 the solution observes that a product $(a\,b)(a\,c)(b\,d)=(a\,c\,b\,d)$ lies outside $A_1$, using the closure required of a subgroup.
 annotations:
   technique_note:
   - None from the registry. The transition sets are computed from the definition, and the theorem on coherent

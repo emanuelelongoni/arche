@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The quoted count concerns subgroups of order $p^2$ in $C_p^3$, so the elementary abelian group $C_p^3$ is needed.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: read
+  reason: Step (1) calls such a subgroup a plane, a subspace of dimension $2$, which uses that subgroups of an elementary abelian group are subspaces.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Steps (2) and (3) use independent vectors $u, v$, so linear independence is needed.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Step (2) says the plane is spanned by $u$ and $v$, so the span of vectors is needed.

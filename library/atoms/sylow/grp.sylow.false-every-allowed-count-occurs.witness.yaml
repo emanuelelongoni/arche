@@ -17,3 +17,34 @@ source:
 refutes: grp.sylow.false-every-allowed-count-occurs
 references:
 - grp.classification.order-30
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The proof takes Sylow $5$-subgroups and a Sylow $3$-subgroup of $G$, so the notion of a Sylow $p$-subgroup is needed.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The proof uses that $n_3$ divides $10$ and is $1$ modulo $3$, that the count $n_5$ is the index $[G : N_G(P)]$, and the same count in $QP$.'
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The proof obtains $6 \cdot 4 = 24$ elements of order $5$ and $10 \cdot 2 = 20$ elements of order $3$ because distinct subgroups of prime order meet only in $e$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness of the Sylow $3$-subgroup makes $Q$ normal, and uniqueness inside $QP$ makes $P$ normal in $QP$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The terms '$Q$ is normal' and '$P$ is normal in $QP$' use the notion of a normal subgroup.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $Q$ is normal in $G$, the product $QP$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Because $Q \cap P = \lbrace e \rbrace$, the product $QP$ has order $15$ by the product formula.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups $Q$ and $P$, of orders $3$ and $5$, meet only in $e$ because their orders are coprime.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: From $QP \le N_G(P)$ and $|QP| = 15$ the proof gets $|N_G(P)| \ge 15$ and hence index at most $2$ in $G$ of order $30$.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: The normaliser $N_G(P)$ is a subgroup, and since $P$ is normal in $QP$ the criterion here gives $QP \le N_G(P)$.

@@ -36,6 +36,43 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (a) computes $(ab)^{mn}=((ab)^m)^n=(a^m b^m)^n$, part (c) reduces powers modulo $4$, and part (d) applies exponent laws componentwise.
+- atom: grp.foundations.shifted-power-law
+  capability: apply
+  reason: For $n\in L(G)$ the shifted law turns the law into $(ba)^{n-1}=a^{n-1}b^{n-1}$ for all $a,b$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Taking inverses of $(ba)^{n-1}=a^{n-1}b^{n-1}$ uses reversal to obtain $(ba)^{1-n}=b^{1-n}a^{1-n}$.
+- atom: grp.foundations.square-law-abelian
+  capability: apply
+  reason: Part (b) cites this theorem to conclude that $2\in L(G)$ would force $G$ to be abelian.
+- atom: grp.foundations.three-consecutive-powers
+  capability: apply
+  reason: Part (b) cites this theorem to conclude that three consecutive integers in $L(G)$ would force $G$ to be abelian.
+- atom: grp.foundations.eg-power-laws-in-s3
+  capability: apply
+  reason: Part (c) takes from this example that $L(S_3)$ consists exactly of the integers $n\equiv0$ or $1\pmod6$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (c) uses that every element of $D_4$ has order $1$, $2$ or $4$, so $x^4=e$ and powers depend only on the exponent modulo $4$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The counterexample to the conjecture is built from the direct product of $Q_8$ with $C_3$, with componentwise multiplication.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: An element whose first component has order $4$ and second component has order $3$ has order $12$, which makes $m=12$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The proof that $4\in L(G)$ uses that the cyclic component $C_3$ is abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In part (d), the assertion that the second component is abelian is used to rearrange the product and let the power law hold in that component.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The multiplication theorem gives $A^2=B^2=C^2=-I$, so every element of $Q_8$ has order $1$, $2$ or $4$ and $x^4=e$ for all $x$; it also gives $AB=C\ne -C=BA$, so $Q_8$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]]: three small groups are worked out, a pattern is stated, and it is tested on a

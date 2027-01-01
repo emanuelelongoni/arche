@@ -25,6 +25,31 @@ references:
 - grp.nilpotent.finite-characterisation
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The decisive point is that the criterion for an internal direct product applies to two normal subgroups, not merely to the sets $G[m]$ and $G[n]$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The witness $G[2]$ is shown not to be a subgroup, and the closure step passing from $bc=b'c'$ to $b'^{-1}b=c'c^{-1}$ uses the subgroup test.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness uses $G=S_3$ with its elements of orders $1$, $2$ and $3$, its transpositions and $3$-cycles, and its non-abelian multiplication.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The witness is followed through $g^{-2}\cdot g^{3}$ and $g^6=e$ for every element, which uses the laws of integer powers.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The asserted correctness of the opening choice of coefficients for coprime $m$ and $n$ rests on Bézout's identity furnished by Euclid's algorithm.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The observation that a product of a group of order $2$ and a group of order $3$ would be abelian begins with the cyclicity of groups of prime order.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclicity of the two factors of prime order makes them abelian, so their product is abelian.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The final comparison is with an external product of a group of order $2$ and a group of order $3$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]], [[tech.search-the-small-groups-first]].'

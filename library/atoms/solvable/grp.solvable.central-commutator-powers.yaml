@@ -17,3 +17,13 @@ source:
 references:
 - grp.solvable.false-commutator-power-rule-without-centrality
 - x.grp.solvable.commutators.13
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The formula is about the commutator $c = [x,y] = xyx^{-1}y^{-1}$ and about $[x^m, y^n]$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis is that $c$ commutes with $x$ and with $y$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The exponents $m$ and $n$ in $x^m$, $y^n$ and $c^{mn}$ may be any integers, negative ones included.

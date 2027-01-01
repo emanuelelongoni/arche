@@ -21,6 +21,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.projective.plane-over-field
+  capability: apply
+  reason: The incidence arguments with the lines through pairs of points and their common points use the two determination rules for the plane $P^2(K)$.
+- atom: geo.varieties.projective
+  capability: read
+  reason: The points lie in $P^2(K)$ and $Q$ is a homogeneous polynomial of degree two, so projective coordinates and forms are needed.
+- atom: geo.projective.line-and-curve
+  capability: apply
+  reason: Since the cubic $h$ vanishes at four points of the line $m$, the line is a factor and hence $h=\ell Q$.
+- atom: grp.linear.projective-line-coordinate-action
+  capability: apply
+  reason: The count that $|K|+1$ lines pass through a point of $P^2(K)$ uses that the projective line over $K$ has $|K|+1$ points.
 proves: geo.table.pascal-converse
 relations:
 - relation: same-idea-as

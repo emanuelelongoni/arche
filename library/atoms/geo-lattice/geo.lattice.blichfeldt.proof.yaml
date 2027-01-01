@@ -23,6 +23,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: set.size.countable-union
+  capability: apply
+  reason: The cubes $Q+k$ over all $k\in\mathbb Z^n$ form a countable disjoint family covering the space.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The volume and the integral $\int_Qh(x)\,dx$ are taken with Lebesgue measure on $\mathbb R^n$.
+- atom: ana.measure.space
+  capability: apply
+  reason: Passing from the disjoint pieces $S\cap(Q+k)$ to the sum of their volumes uses countable additivity of measure.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: The equality $\int_Q h(x)\,dx=\sum_{k\in\mathbb Z^n}\operatorname{vol}(S\cap(Q+k))$ comes from monotone convergence applied to the partial sums of the indicators of the pieces.
 proves: geo.lattice.blichfeldt
 parts:
 - id: idea

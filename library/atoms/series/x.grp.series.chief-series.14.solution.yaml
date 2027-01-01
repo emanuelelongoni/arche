@@ -23,6 +23,25 @@ references:
 - grp.series.false-chief-factors-are-simple
 - grp.solvable.abelian-minimal-normal-prime-exponent
 - tech.pass-through-a-characteristic-subgroup
+requires:
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: apply
+  reason: Line R uses the definition of $C_G(H/K)$ to identify the cosets central in $H/K$ with the elements of $C$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Line R shows that $Y=(H\cap C)/K$ is the centre of $H/K$.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: Line T uses that the centre of a group is a characteristic subgroup.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: Since $H/K$ is normal in $G/K$, the characteristic subgroup $Y$ of $H/K$ is normal in $G/K$.
+- atom: grp.series.chief-iff-minimal-normal-factors
+  capability: apply
+  reason: Line P applies minimality of $H/K$ as a minimal normal subgroup of $G/K$, so $Y$ is either trivial or all of $H/K$.
+- atom: grp.series.false-chief-factors-are-simple.witness
+  capability: apply
+  reason: The witness shows that a chief factor need not be simple, which is why the first clause of line Q fails in general.
 annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]]: the centre of $H/K$ is defined without choices,

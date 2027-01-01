@@ -15,3 +15,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The question asks whether the join $H\vee K$ of two subgroups has each of the listed properties.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (i) ask whether the join is abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether the join is cyclic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Parts (d), (e) and (i) ask whether the join is normal in $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (f) asks whether the join has finite index in $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (h) asks whether the join is contained in the centre $Z(G)$.

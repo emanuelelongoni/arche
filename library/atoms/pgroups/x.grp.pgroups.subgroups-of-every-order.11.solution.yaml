@@ -22,6 +22,40 @@ references:
 - grp.pgroups.subgroups-subnormal
 - grp.zoo.dn
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness $D_8$ has a rotation $r$ and a reflection $s$ with $|r| = 8$, so the dihedral group generators and relation are used.
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: The argument that a normal subgroup containing $s$ must contain all four conjugates uses that a normal subgroup is a union of conjugacy classes.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The step from at least $5$ elements to an order at least $8$ dividing $16$ uses Lagrange's theorem.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The groups of order $p^2$ occurring in the smaller-order argument, namely those of orders $4$ and $9$, are abelian by this theorem.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In an abelian $G$ every subgroup is normal, as used to pass to the quotient $G/H$ and pull subgroups back.
+- atom: grp.pgroups.abelian-subgroups-of-every-order
+  capability: apply
+  reason: The quotient $G/H$ is abelian of order at least $p$, so this lemma gives a subgroup of order $p$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The preimage of that subgroup is a normal subgroup of order $p^{k+1}$ containing $H$ by correspondence.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: When $H$ is not contained in $Z(G)$, the product of $H$ with $Z(G)$ is a subgroup of order $2 \cdot 2 = 4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: That subgroup of order $4$ has index $2$ and is therefore normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/H$ and its subgroups are quotient group constructions throughout the smaller-order argument.
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: The non-abelian groups of order $8$ are the case $p=2$ of this theorem, so their centre has order $2$.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

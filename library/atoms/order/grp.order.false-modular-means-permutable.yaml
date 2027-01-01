@@ -12,3 +12,13 @@ source:
   last: 768
 references:
 - grp.order.modular-lattice
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: It introduces the subgroup lattice of $G$, in which modularity is assumed.
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: It defines modularity of a lattice, the hypothesis of the claim.
+- atom: grp.cosets.permutable-subgroups
+  capability: read
+  reason: It defines when two subgroups permute, the conclusion claimed for every pair of subgroups.

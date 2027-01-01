@@ -28,3 +28,16 @@ source:
 references:
 - grp.foundations.order-of-commuting-product
 - grp.foundations.subgroups-of-cyclic
+requires:
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It supplies the bounds $L/c$ and $L$ and the meaning of $c$ for the order of $a+b$ in each row.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive group of residues modulo $12$ in which the sums and multiples are taken.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The table uses the least common multiple $L$ and greatest common divisor $d$ of $m$ and $n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The columns $m$, $n$ and the order of $a+b$ are read with the definition of element order.

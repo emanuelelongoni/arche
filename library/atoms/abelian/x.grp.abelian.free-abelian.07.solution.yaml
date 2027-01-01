@@ -19,6 +19,13 @@ references:
 - grp.abelian.false-independent-set-extends-to-basis
 - grp.abelian.rank-well-defined.proof-dependence-over-q
 - grp.abelian.torsion-subgroup
+requires:
+- atom: grp.abelian.rank-well-defined.proof-dependence-over-q
+  capability: apply
+  reason: The cited proof supplies the nontrivial relation among the $n+1$ elements $x,v_1,\dots,v_n$ of $\mathbb{Z}^n$ that the argument needs, including when $x$ repeats one of the $v_i$.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The meaning of independence and of a basis is used when the argument derives a relation among $v_1,\dots,v_n$ from the independence and concludes that generating independent elements form a basis.
 annotations:
   technique_note:
   - None from the registry. Each step is tested for whether it stays inside the integers.

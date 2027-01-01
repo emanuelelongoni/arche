@@ -26,6 +26,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The example uses distances such as $|a-b|=1.8$ and squared lengths $|x-s|^2$ in the Euclidean plane.
+- atom: geo.helly.many-walls
+  capability: apply
+  reason: The alternative proof with $g_s(x)=1-|x-s|^2+|x-z|^2$ is an application of the criterion that a weighted sum of separating inequalities proves no common point.
 relations:
 - relation: illuminates
   target: geo.helly.many-walls

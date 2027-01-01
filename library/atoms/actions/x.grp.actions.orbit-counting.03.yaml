@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: Several lines use the orbit $O$ and the equality $G\cdot x=O$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The expressions in lines B and E involve the sets and numbers of points fixed by elements.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Lines D and F use the stabiliser $G_x$ and its order $|G_x|$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: read
+  reason: Line F explicitly replaces $|G_x|$ by $|G|/|G\cdot x|$ by the orbit-stabiliser theorem.
+- atom: grp.actions.orbits-partition
+  capability: read
+  reason: Line G asserts that the $N$ orbits partition $X$ and hence sum to the whole set.
+- atom: grp.actions.fixed-points-constant-on-classes
+  capability: read
+  reason: Line H relies on conjugate elements fixing equally many points when it proposes summing over classes.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: To assess line H the reader needs the notion of a conjugacy class and the fact that one representative does not account for its size.

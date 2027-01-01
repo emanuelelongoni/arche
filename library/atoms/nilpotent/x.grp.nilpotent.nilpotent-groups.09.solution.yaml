@@ -18,6 +18,13 @@ references:
 - grp.nilpotent.central-quotient-criterion
 - grp.nilpotent.false-extension-closed
 - grp.pgroups.false-normal-of-order-p-squared-central
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: A central series of $N$ controls $[N_{i+1},N]$ rather than $[N_{i+1},G]$, which is exactly why step (4) is wrong.
+- atom: grp.nilpotent.eg-abelian-factors-not-central
+  capability: apply
+  reason: In $S_3$ the chain $1<A_3<S_3$ has abelian layers, but $[A_3,S_3]=A_3 \ne \lbrace e \rbrace$, so the step (4) condition fails and the series is not central.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definition of a central series, which names

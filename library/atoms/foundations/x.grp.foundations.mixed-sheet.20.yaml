@@ -24,3 +24,28 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claims speak of finite and infinite groups and of subgroup orders $|H|$ and $|K|$, so the order of a group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Claims (c), (d), (e) and (j) refer to elements of order 2, 3, 4, 6, 12 and $d$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The claims use squares, fourth powers and the equations $x^d = e$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Claims (b), (f) and (i) speak of subgroups and proper subgroups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Claims (d) and (j) speak of abelian groups, so commutativity in a group is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Claims (e) and (i) concern cyclic groups and $G$ cyclic of order $n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Claim (g) asks whether $\mathbb{Q}_{>0}$ is isomorphic to each of its subgroups other than $\lbrace 1 \rbrace$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Claim (h) uses the group $(\mathbb{Z}/n)^\times$ of invertible residue classes modulo $n$.

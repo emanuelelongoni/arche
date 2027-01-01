@@ -27,6 +27,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.independence.blocks
+  capability: apply
+  reason: For different vertices $w$ the prepared values lie at different places in the independent lists, so the $k$ conditions are independent and their probabilities multiply.
+- atom: ana.measure.probability
+  capability: apply
+  reason: It gives the probability space for the infinite lists of independent values, the expectation of a count, and the independence of functions of disjoint groups of variables.
 proves: comb.probabilistic.resampling
 parts:
 - id: idea

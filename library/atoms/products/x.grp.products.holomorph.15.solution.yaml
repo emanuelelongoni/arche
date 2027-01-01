@@ -16,6 +16,10 @@ references:
 - grp.permutations.cayley
 - grp.products.holomorph-as-normaliser
 - grp.products.left-and-right-translations
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Evaluating the two sides at $e$ uses $\lambda(g)(e)=g$ and $\lambda(g')(\tau(e))=g'\,\tau(e)$.
 annotations:
   technique_note:
   - None from the registry. The step evaluates an equation between maps at a well-chosen point.

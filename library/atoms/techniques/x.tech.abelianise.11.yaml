@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The question asks for the least number of elements whose generated subgroup is the whole group, which is the notion defined there.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ is the quaternion group occurring as a factor of $Q_8\times D_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ is the dihedral group of order eight occurring as the other factor.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $Q_8\times D_4$ denotes the direct product of the two groups.

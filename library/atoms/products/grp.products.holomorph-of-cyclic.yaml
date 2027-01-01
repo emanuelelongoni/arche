@@ -24,6 +24,25 @@ references:
 - grp.products.affine-group
 - grp.products.affine-group-classes
 - grp.products.false-affine-fixed-point-over-rings
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The theorem describes $\operatorname{Hol}(C_n)$, whose elements are pairs $(b, m_a)$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: read
+  reason: It supplies the embedding $\Theta$ of the holomorph into $\mathrm{Sym}(\mathbb{Z}/n)$ used in parts 1 and 3.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The multipliers $a$ in $x \mapsto ax + b$ run through $(\mathbb{Z}/n)^\times$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part 2 says that for prime $p$ the holomorph is $\operatorname{Aff}(\mathbb{F}_p)$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 3 is about the normaliser of $\langle c \rangle$ in $S_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part 3 takes $c$ to be the $n$-cycle $(1\ 2\ \dots\ n)$.
 relations:
 - relation: generalises
   target: grp.products.eg-affine-maps-of-z4

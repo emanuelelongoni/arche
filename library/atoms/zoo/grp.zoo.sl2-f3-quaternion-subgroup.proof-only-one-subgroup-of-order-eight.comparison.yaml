@@ -18,3 +18,22 @@ source_proof_group:
 - grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up
 - grp.zoo.sl2-f3-quaternion-subgroup.proof-only-one-subgroup-of-order-eight
 references: []
+requires:
+- atom: grp.zoo.sl2-f3-quaternion-subgroup.proof-elements-of-order-four-close-up
+  capability: read
+  reason: The direct proof is the one that exhibits $a$ and $b$ and checks the relations of $Q_8$.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup.proof-only-one-subgroup-of-order-eight
+  capability: read
+  reason: The counting proof is the one whose existence step uses Sylow and whose uniqueness step counts elements of $2$-power order.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The counting proof draws the existence of a subgroup of order $8$ from Sylow's existence theorem.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The final generalisation speaks of a unique Sylow $p$-subgroup formed by the elements of $p$-power order.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The comparison identifies the resulting group with $Q_8$ from its relations and its single involution.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The comparison repeatedly distinguishes the group by having a single involution.

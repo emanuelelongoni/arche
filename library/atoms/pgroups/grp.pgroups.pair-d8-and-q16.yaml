@@ -45,3 +45,25 @@ source:
   last: 169
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The first case is the dihedral group $D_8$ of the regular octagon, with a rotation $x$ and a reflection $y$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The two groups are told apart by how many elements of each order they have.
+- atom: grp.foundations.involution
+  capability: read
+  reason: '$D_8$ has $9$ involutions and $Q_{16}$ has only one.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each group is built around a cyclic subgroup of order $8$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The comparison finds that both groups have centre $\lbrace e, x^4 \rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both groups are then divided by their centres and the two quotients are compared.
+- atom: grp.zoo.d4
+  capability: recognise
+  reason: Both quotients by the centre have to be recognised as $D_4$.

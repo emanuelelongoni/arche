@@ -42,6 +42,28 @@ references:
 - tech.bezout-on-exponents
 - tech.identify-a-quotient-by-a-surjection
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.eg-subgroups-of-q-not-isomorphic
+  capability: apply
+  reason: The reduction uses $2A=A$ and $3A=A$ for $A=\mathbb{Z}[1/6]$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: Writing $n=2^i3^j n'$ gives $nA=n'\cdot2^i3^jA=n'A$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $\gcd(n',6^k)=1$, the divisor $n'$ of $6^kc$ must divide $c$, which identifies the kernel.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The congruence $w6^k\equiv1\pmod{n'}$ has a solution because $\gcd(6^k,n')=1$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The map $\rho(c)=c+n'A$ takes values in the quotient group $A/n'A$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel computation and the surjectivity of $\rho$ give $A/n'A\cong\mathbb{Z}/n'\mathbb{Z}$.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The group $\mathbb{Z}/n'\mathbb{Z}$ is cyclic of order $n'$, which gives the stated order of $A/n'A$.
 annotations:
   technique_note:
   - '[[tech.study-the-nth-power-map]], [[tech.identify-a-quotient-by-a-surjection]], [[tech.bezout-on-exponents]]

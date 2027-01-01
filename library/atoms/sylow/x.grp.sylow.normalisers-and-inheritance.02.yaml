@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$, which contains a Sylow $p$-subgroup $S$ of $G$, is assumed normal, so that the quotient $G/N$ in the question is a group.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement speaks of a Sylow $p$-subgroup $S$ of $G$ and of Sylow $p$-subgroups of $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks whether $G/N$ has any Sylow $p$-subgroup, so the quotient group is used.

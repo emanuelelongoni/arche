@@ -45,6 +45,34 @@ references:
 - grp.zoo.v4-automorphisms
 - tech.check-on-generators
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It produces $\sigma$, the endomorphisms defining $\alpha',\beta,\gamma$, and the maps $\theta,\psi$ in (d) from prescribed generator images.
+- atom: grp.free.free-group
+  capability: read
+  reason: It supplies the content of a free basis, so $B$ generates $F(a,b)$ and $u,w$ can serve as a free basis in the final argument.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It shows that $\gamma$, which is conjugation by $a$, is an automorphism.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $GL_2(\mathbb{F}_2)$ order $(4-1)(4-2)=6$ in part (c).
+- atom: grp.free.rank
+  capability: apply
+  reason: It gives that a free basis $B$ containing $a^2b^2$ has exactly two elements in part (d).
+- atom: lin.bases.matrix
+  capability: apply
+  reason: It identifies $M(\theta)$ as the matrix of the linear map $L_{M(\theta)}$ whose columns are the images of the basis vectors.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: It justifies $M(\theta\circ\psi)=M(\theta)M(\psi)$ through composition of the corresponding linear maps.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: It turns $M(\theta)M(\theta^{-1})=M(\mathrm{id})$ into invertibility of $M(\theta)$ in (a).
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that homomorphisms agreeing on generators are equal, which gives the equality on $x_j$ and identifies the composites fixing $a,b$ or $u,w$ with the identity.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]]: automorphisms are studied through their action on the vector

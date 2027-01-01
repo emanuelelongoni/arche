@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Step 1 uses the normaliser $N_G(P)$ of a Sylow subgroup $P$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: It compares $N_G(P)$ with the centraliser $C_G(P)$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis is about every Sylow subgroup $P$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: Step 1 concludes that $G$ has a normal $p$-complement $K_p$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Steps 4 and 5 concern the order of the derived subgroup $G'$.

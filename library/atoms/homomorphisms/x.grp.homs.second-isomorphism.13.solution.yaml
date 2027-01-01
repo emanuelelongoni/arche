@@ -34,6 +34,25 @@ references:
 - tech.follow-a-sylow-into-subgroup-or-quotient
 - tech.slide-across-the-diamond
 - x.grp.homs.second-isomorphism.08
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The proof uses that $PN$ is a subgroup, and later that $PN/N$ is isomorphic to the quotient determined by $P\cap N$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law gives that $[PN:P]$ and $[G:PN]$ divide $[G:P]=m$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $P\cap N$ divides $|P|=p^a$, and the index formulas are converted to orders.
+- atom: grp.homs.diamond-indices
+  capability: apply
+  reason: Applied to $N$ and $P$, it gives $[N:N\cap P]=[PN:P]$ since $NP=PN$ is a subgroup.
+- atom: nt.division.exponents
+  capability: apply
+  reason: Prime exponents decide divisibility, so $|P\cap N|$ and $|PN/N|$ are the largest powers of $p$ dividing the respective orders.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient orders $|G/N|=|G|/|N|$ and $|PN|/|N|$ enter the index calculation.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]]: this exercise is that move, proved. [[tech.slide-across-the-diamond]]:

@@ -56,3 +56,25 @@ source:
   last: 232
 references:
 - grp.products.semidirect-finite-criterion
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 calls the ten maps the symmetries of a regular pentagon, so the definition of the symmetries of an n-gon supplies that group.
+- atom: ring.residues.classes
+  capability: read
+  reason: Both cases work with addition and multiplication modulo $5$, so the residue classes modulo $5$ and their operations are used.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Case 2 says that each multiplier $a$ is a permutation because it has an inverse modulo $5$, which is the group of invertible residue classes.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The table sorts the twenty maps and the ten symmetries by their orders $1$, $5$, $2$ and $4$, so the definition of order of an element is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The shared summary shows that the translations form a normal subgroup because conjugation sends them to translations, so normality is used.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The summary concludes from the count and the trivial intersection that each group is a semidirect product, using the finite criterion for a semidirect decomposition.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: Case 2 says that the maps $x \mapsto ax$ act through every automorphism of $T$, so the automorphisms of a cyclic group are used.

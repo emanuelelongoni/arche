@@ -13,3 +13,13 @@ source:
 refutes: grp.permutations.false-conjugacy-class-size-ignores-repeats
 references:
 - grp.permutations.centraliser-of-permutation
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The cycle lengths $2, 1, 1$ of $(1\,2)$ count the two fixed points as cycles of length $1$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The conjugates of $(1\,2)$ in $S_4$ are all the transpositions because conjugacy in $S_n$ is determined by cycle type.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The number of transpositions in $S_4$ is the six obtained by counting that cycle type.

@@ -29,6 +29,25 @@ references:
 - grp.sylow.normal-iff-unique
 - tech.fibres-are-cosets
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: tech.fibres-are-cosets
+  capability: apply
+  reason: The formula $|K|=|K\cap N|\cdot|\pi(K)|$ comes from the move, which makes each non-empty fibre of $\pi$ on $K$ a coset of $K\cap N$.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Restricting the quotient map $\pi$ to $K$ gives a homomorphism whose kernel is $K\cap N$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The quotient map $\pi:G\to G/N$ is a homomorphism with kernel $N$, which is used when $\pi(k)=N$ for every $k\in K$ gives $K\subseteq N$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the fibres of equal size yields $|K|=|K\cap N|\cdot|\pi(K)|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Since $\pi(K)$ is a subgroup of the quotient, Lagrange makes $|\pi(K)|$ divide $|G/N|=[G:N]$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/N$ is a group of order $[G:N]$, so divisibility applies to the order of $\pi(K)$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]] for the size of $\pi(K)$; [[tech.squeeze-by-coprime-divisibility]] to

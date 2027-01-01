@@ -34,6 +34,19 @@ references:
 - tech.count-elements-until-no-room
 - tech.count-two-ways
 - tech.count-two-ways.eg-sylow-count-in-gl2
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Each Sylow $3$-subgroup $Q$ has order $3$, and the generated subgroup of order $3$ is again Sylow.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order $3$ is cyclic, so each $Q$ has two non-identity elements, and a non-identity element of it generates $Q$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $x$ of order $3$ generates a cyclic subgroup with exactly $3$ elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements counted are exactly those of order $3$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]] for step 2; [[tech.count-elements-until-no-room]] for steps 2 to 5 together,

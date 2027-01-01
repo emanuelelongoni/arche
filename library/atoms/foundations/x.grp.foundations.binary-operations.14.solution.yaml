@@ -21,6 +21,16 @@ references:
 - grp.cosets.product-formula
 - grp.foundations.group
 - grp.foundations.inverse-in-a-monoid-unique
+requires:
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Part (a) uses $AB=\lbrace e\rbrace=BA$ as the condition that $A$ is invertible with inverse $B$ in $\mathcal{P}(M)$.
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: After fixing $a\in A$, uniqueness of the inverse shows first that $B$ has only one element and then that $A$ has only one element.
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (b) uses that a group is a monoid in which every element is invertible, so the non-invertible $\emptyset$ prevents $\mathcal{P}(M)$ from being a group.
 annotations:
   technique_note:
   - None from the registry. The solution turns two equations between sets into equations between elements and applies

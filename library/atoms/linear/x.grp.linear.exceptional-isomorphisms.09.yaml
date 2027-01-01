@@ -13,3 +13,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The first group to be distinguished is $SL_2(\mathbb F_5)$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The second group is $S_5$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The third group contains $A_5$ and the second is the symmetric counterpart of $A_5$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ in $A_5\times C_2$ is a cyclic group of order $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The third group is the direct product $A_5\times C_2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The task is to show that no two of the three listed groups are isomorphic.

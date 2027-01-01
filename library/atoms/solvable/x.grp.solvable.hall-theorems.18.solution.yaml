@@ -44,6 +44,37 @@ references:
 - tech.frattini-argument
 - tech.lift-from-a-quotient
 - tech.work-in-a-quotient
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The solution uses $|L/N| = (n/|N|)_\pi$ and writes the target order as $n_\pi$, which are statements about $\pi$-parts and Hall subgroups.
+- atom: grp.solvable.hall-existence
+  capability: apply
+  reason: Since $N$ is solvable, Hall's theorem supplies a Hall $\pi$-subgroup $H_N$ of $N$.
+- atom: grp.solvable.hall-frattini-argument
+  capability: apply
+  reason: The Frattini argument in $L$ with the normal solvable subgroup $N$ gives $L = N\,X$ with $X = N_L(H_N)$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: In Step 2 it gives $|X|/|Y| = |XN|/|N| = |L|/|N|$ for $Y = X \cap N$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law shows that $|Y/H_N| = [Y:H_N]$ divides $[N:H_N] = |N|_{\pi'}$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: 'With $\bar X = X/H_N$ and $\bar Y = Y/H_N$, it gives the index $[\bar X : \bar Y] = [X:Y] = |L/N|$.'
+- atom: grp.solvable.schur-zassenhaus
+  capability: apply
+  reason: Because $\bar Y$ is a normal Hall subgroup of $\bar X$, the theorem supplies a complement $C/H_N$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Step 1 defines $X$ as $N_L(H_N)$ and Step 2 defines $Y$ as $N_N(H_N)$, so normaliser notation is used.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 2 uses that $Y$ is normal in $X$ because $N$ is normal in $L$, so normality must be understood.
+- atom: grp.solvable.eg-hall-subgroups-of-a5
+  capability: apply
+  reason: The counterexample takes $G = N = A_5$ and uses that $A_5$ has no subgroup of order $15$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]] in Step 1; [[tech.work-in-a-quotient]] in Step 3, where $H_N$ is divided

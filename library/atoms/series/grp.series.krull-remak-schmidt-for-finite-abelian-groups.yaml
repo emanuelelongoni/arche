@@ -16,3 +16,13 @@ source:
   last: 289
 references:
 - grp.abelian.finite-structure
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Each factor $C_{q_i}$ in the statement is a cyclic group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The products $C_{q_1} \times \cdots \times C_{q_a}$ and $C_{q'_1} \times \cdots \times C_{q'_b}$ are external direct products of groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The assertion compares two products by $\cong$, so the notion of isomorphic groups is used.

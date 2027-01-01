@@ -18,6 +18,25 @@ source:
   first: 258
   last: 269
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The theorem names $GL_n(F)$ and discusses its order and solvability, so this matrix group must be understood.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups $SL_n(F)$ occur in the solvability assertion and in the orders $24$ and $48$, so their determinant-one definition is needed.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The quotients $PGL_n(F)$ and $PSL_n(F)$ are the groups whose solvability and isomorphisms to $S_3,S_4,A_4$ are stated.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The isomorphism $PSL_2(\mathbb{F}_3) \cong A_4$ names the alternating group on four points.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The assertion that each of the four groups is solvable exactly in the exceptional cases uses the definition of a solvable group.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The theorem lists the derived series of $GL_2(\mathbb{F}_3)$ and $GL_2(\mathbb{F}_2)$ with their orders, so the displayed chains must be read as that series.
 relations:
 - relation: contrasts-with
   target: grp.linear.psl-simple

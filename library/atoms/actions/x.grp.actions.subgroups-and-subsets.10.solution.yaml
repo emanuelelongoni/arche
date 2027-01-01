@@ -24,6 +24,28 @@ references:
 - grp.actions.stabiliser-of-subset-under-translation
 - grp.sylow.existence
 - tech.act-on-subsets-of-fixed-size
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The action on the set of $k$-element subsets is the left-translation action used for all the orbits in the proof.
+- atom: comb.count.binomial
+  capability: read
+  reason: The binomial coefficient counts the $k$-element subsets, so the set of subsets has that many elements.
+- atom: grp.actions.stabiliser-of-subset-under-translation
+  capability: apply
+  reason: The theorem gives that $|K|$ divides $|S|=k$ and describes the subset as a union of cosets of its stabiliser.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that $|K|$ divides $n$, so $|K|$ divides the greatest common divisor of $n$ and $k$, which is $1$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: With $K$ trivial the orbit-stabiliser formula says every orbit has $n$ elements.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The orbits partition the set of $k$-element subsets, so its binomial count is $n$ times the number of orbits.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The cyclic group of residues modulo $4$ and the cyclic group $C_n$ supply the acting groups, and modulo $4$ the subset consisting of $0$ and $2$ has a two-element orbit.
 annotations:
   technique_note:
   - '[[tech.act-on-subsets-of-fixed-size]].'

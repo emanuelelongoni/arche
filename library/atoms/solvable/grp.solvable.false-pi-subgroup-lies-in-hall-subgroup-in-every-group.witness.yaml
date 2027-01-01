@@ -14,3 +14,10 @@ refutes: grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.solvable.eg-hall-subgroups-of-a5
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: For $\pi=\lbrace2,3\rbrace$, the notion of a Hall $\pi$-subgroup is what the subgroup $K$ violates.
+- atom: grp.solvable.eg-hall-subgroups-of-a5
+  capability: read
+  reason: It identifies the five Hall $\lbrace2,3\rbrace$-subgroups of $A_5$ as the point stabilisers.

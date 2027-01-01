@@ -23,6 +23,19 @@ references:
 - grp.extensions.h1-of-cyclic
 - grp.extensions.h2-of-cyclic
 - grp.extensions.transfer
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: It fixes the additive action of $Q$ on $A$ used to see that $\delta(a)=t\cdot a-a$ and $N$ are homomorphisms.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: It identifies $H^2(Q,A)$ through the fixed subgroup and $N(A)$ and supplies the displayed quotient formula used in the count.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives the two quotient isomorphisms involving $ker \delta$ and $ker N$ that turn $|A|$ into the product of the four subgroup orders.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It supplies the group-order product behind $|A|=|A^Q| |(t-1)A|=|K| |N(A)|$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the first isomorphism theorem to two endomorphisms of

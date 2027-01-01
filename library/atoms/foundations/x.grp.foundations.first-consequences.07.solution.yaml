@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.foundations.false-left-identity-with-right-inverses
 - grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The equality $ba=(ba)e$ is wrong because it treats the given left identity as a right identity.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The uses of associativity, for example in $(ba)(bc)=b(ab)c$ and in $a(ba)=(ab)a$, are valid, and the counterexample operation is associative.
+- atom: grp.foundations.group
+  capability: read
+  reason: The group definition requires a two-sided identity, which the counterexample lacks, so it is needed to judge the claimed conclusion.
 annotations:
   technique_note:
   - None from the registry. Each step is checked against the hypotheses, and the false conclusion is confirmed by

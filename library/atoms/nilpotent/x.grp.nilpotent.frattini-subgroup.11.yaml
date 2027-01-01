@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The attempted proof concerns why $\Phi(H) \le \Phi(G)$ would hold, so both Frattini subgroups must be understood.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The argument and the requested condition on $M$ are stated in terms of maximal subgroups, including $H \cap M$.

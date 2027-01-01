@@ -25,3 +25,28 @@ references:
 - grp.solvable.closure-properties
 - grp.solvable.schur-zassenhaus
 - grp.solvable.schur-zassenhaus-conjugacy
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The hypothesis that $H$ is a complement of $N$ means $G=NH$ and $N\cap H={e}$, exactly the data used when $NX$ is compared with $G$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: Because $X$ has order coprime to $|N|$, it gives $X\cap N={e}$ before the product $NX$ is formed.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $N$ is normal, it makes the product $NX$ a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It supplies the order $|N||X|$ of $NX$, since $X\cap N={e}$ has already been shown.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: The facts that $G=NH$ and that $NX$ contains the factor $N$ give the displayed equality $NX=N(H\cap NX)$.
+- atom: grp.solvable.schur-zassenhaus-conjugacy
+  capability: apply
+  reason: It is applied inside $NX$ to show that the complements $X$ and $H\cap NX$ of $N$ are conjugate there.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: It supports the step that $NX/N$ is isomorphic to a subgroup of $G/N$ whose solvability can be used.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: It makes $NX/N$, which is isomorphic to a subgroup of the solvable group $G/N$, itself solvable.

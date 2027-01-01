@@ -24,3 +24,28 @@ source:
 references:
 - grp.nilpotent.eg-a4-has-no-subgroup-of-order-6
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.nilpotent.finite-characterisation
+  capability: state
+  reason: The table gives witnesses for conditions (b) to (g), so their exact meaning and equivalence with nilpotence come from this theorem.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The reason a subgroup with $N_G(H) = H$ is not subnormal uses the normaliser $N_G(H)$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The chain condition that would follow from $N_G(H)=H$ for a subgroup is ruled out by the definition of subnormal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The maximality of prime-index subgroups and the divisibility of the order of $K \cap A_4$ are obtained by Lagrange's theorem.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of order $12$ in $S_4$ has index $2$, so it is normal in $S_4$.
+- atom: grp.nilpotent.eg-a4-has-no-subgroup-of-order-6
+  capability: apply
+  reason: The absence of a subgroup of order $6$ in $A_4$ is imported from this non-example.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Condition (f) is refuted because a prime with $n_p > 1$ has no normal Sylow subgroup to be a factor.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: 'The equalities $[G : N_G(P)] = n_p$ for the listed Sylow subgroups come from the Sylow counting theorem.'

@@ -18,3 +18,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The matrix $g$ is taken in $GL_2(\mathbb{F}_3)$, so the reader needs its definition as the group of invertible matrices over $\mathbb{F}_3$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The notation $L_1 = \langle (1, 0) \rangle$ and the condition $gL_i = L_i$ use the action of matrices on one-dimensional subspaces of the projective line.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The statement concerns every Hamming code $H_r$ in $\mathbb{F}_2^n$, so the definition of the Hamming codes is needed.
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: Balls of radius $1$ about codewords are defined using Hamming distance, so the binary-word weight and distance are needed.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion says that the balls partition $\mathbb{F}_2^n$, so the meaning of a partition is needed.

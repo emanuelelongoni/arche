@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The list $\mu_1,\mu_2,\mu_3,\mu_4$ of automorphisms of $\mathbb{Z}/5$ is the power-automorphism theorem for a cyclic group.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The group $\mathbb{Z}/5$ and its automorphisms are read in the cyclic residue group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_3=\lbrace e,b,b^2 \rbrace$ is the cyclic group of order three on which the map $f$ is defined.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The claim that $f$ is a homomorphism is checked by comparing $f(b^2)$ with the product of the images.
+- atom: grp.homs.existence-of-homs-from-cyclic
+  capability: apply
+  reason: It tells when the assignment $f(b)=\mu_2$ on the cyclic group $C_3$ extends to a homomorphism, which is the condition being tested.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The product $\mathbb{Z}/5 \rtimes_f C_3$ is the semidirect product constructed from the proposed action $f$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The claim that the product is non-abelian because $f$ is not trivial is the semidirect-product commutativity criterion.

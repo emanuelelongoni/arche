@@ -33,6 +33,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.homs.circle-models
+  capability: apply
+  reason: Multiplication by $e^{i\theta}$ in the complex plane is the rotation through $\theta$ about $0$, which gives the multipliers $a_i=e^{2i\alpha}$ of the rotations, and with the origin at $a$ it gives $f_1(x)=a_1x$.
+- atom: grp.linear.rotation-and-reflection-composition-identities
+  capability: apply
+  reason: The rule that the product of reflections in two lines is a rotation through twice the angle between them gives $f_1=s_\ell s_{ab}$ and $f_1^3=s_{ca}s_{ab}$.
+- atom: geo.affine.map
+  capability: read
+  reason: The rotations about $a,b,c$ are written as affine maps $f_i(x)=a_i x+b_i$, and their products are composed as such maps.
+- atom: geo.affine.fixed
+  capability: apply
+  reason: The points $p,q,r$ are the fixed points of $f_1f_2$, $f_2f_3$ and $f_3f_1$, and a rotation through an angle between $0$ and $\frac{2\pi}3$ has only one fixed point.
 proves: geo.plane.morley
 parts:
 - id: idea

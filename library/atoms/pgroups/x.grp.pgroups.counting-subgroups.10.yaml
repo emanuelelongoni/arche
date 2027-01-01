@@ -16,3 +16,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks for the number of abelian subgroups, so the definition of an abelian group is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) speaks of a subgroup of index $p$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether the $p$-group is cyclic.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) is a statement about a $p$-group, so that hypothesis must be understood.

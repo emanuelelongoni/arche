@@ -15,3 +15,16 @@ source:
   last: 386
 references:
 - grp.pgroups.non-abelian-order-p-cubed-odd
+requires:
+- atom: grp.zoo.heisenberg-p-exponent
+  capability: apply
+  reason: To see that every cube in $H_3$ is $e$ and so the cubing map there is trivial, the example takes the power formula for the Heisenberg group.
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: The step saying that on $C_9 \rtimes C_3$ the cubing map is a homomorphism, and hence $(a,b)^3=(3a,0)$, uses this criterion for the $p$-th power map.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Reading the cubing map's kernel and image in $C_9 \rtimes C_3$ uses the definitions of homomorphism, kernel and image.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The identification of the image $\langle x^3 \rangle$ with the centre of $C_9 \rtimes C_3$, of order $3$, uses the centre of a group.

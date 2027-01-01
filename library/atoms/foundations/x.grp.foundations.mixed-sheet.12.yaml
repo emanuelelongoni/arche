@@ -18,3 +18,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a), (c) and (d) ask for abelian and non-abelian groups, so the notion of commuting elements and an abelian group is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (b) and (c) require groups that are cyclic or not, so the definition of a cyclic group is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) speaks of all proper subgroups and part (c) counts subgroups, so the definition of a subgroup is needed.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) asks for a group of odd order, so the order of a finite group must be understood.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (a) uses $x^4 = e$ and part (d) uses $(ab)^3 = a^3 b^3$, so integer powers are needed.

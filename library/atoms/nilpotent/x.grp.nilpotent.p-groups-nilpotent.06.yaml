@@ -22,3 +22,16 @@ task:
   form: find-flaw
 references:
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claimed proof concerns every finite $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument repeatedly refers to the centre $Z(G)$.
+- atom: grp.pgroups.centre-nontrivial
+  capability: read
+  reason: Step (2) quotes this result, and the reader is asked to check the steps.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The goal and the steps use the notions of nilpotent group and its class.

@@ -26,6 +26,16 @@ references:
 - grp.free.metacyclic-presentation
 - grp.zoo.c7-c3
 - x.grp.free.words-and-relations.17
+requires:
+- atom: grp.free.metacyclic-presentation
+  capability: apply
+  reason: It gives the order $nd$ with $d=\gcd(m,t^n-1)$ and the semidirect description used for every case (a)–(f).
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The equation $b a b^{-1}=a^t$ and the fact that $\bar a$ has order $d$ make the group abelian exactly when $t\equiv1\pmod d$.
+- atom: grp.zoo.c7-c3
+  capability: recognise
+  reason: The group of order $21$ in part (a) is identified as the group $C_7\rtimes C_3$ described there.
 annotations:
   technique_note:
   - None from the registry. Each part reads $d$ off the theorem; in (b) and (e) the theorem's collapse

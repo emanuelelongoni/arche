@@ -21,6 +21,13 @@ references:
 - grp.linear.order-of-gl
 - tech.compute-order-by-orbit-and-stabiliser
 - x.grp.actions.orbit-stabiliser.01
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The opening sentence uses that elements of $F_{20}$ are the maps $x\mapsto cx+k$ defined there.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It turns the orbit of a pair, of size $20$, and its trivial stabiliser into $|F_{20}|=20\times1=20$.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]].'

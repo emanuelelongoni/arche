@@ -30,6 +30,22 @@ references:
 - grp.products.central-products-of-d4-and-q8-involutions
 - tech.count-elements-by-order
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.extraspecial-power-form
+  capability: apply
+  reason: Part 2 gives $q(a\bar x+b\bar y)=a\varepsilon+b\delta+ab$ and the values $0,\varepsilon,\delta,\varepsilon+\delta+1$ on one plane.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: Its commutator form $f$ is bilinear and vanishes on pairs from different factors, so the two planes contribute separately.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: The planes come from the two factors of a central product, whose elements commute across the factors.
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: The data $(1,0)$ for $D_4$ and $(1,1)$ for $Q_8$ record the squares of the displayed generators relative to $z$.
+- atom: grp.foundations.involution
+  capability: read
+  reason: The zeros count elements with $x^2=e$, and one subtracts the identity to obtain the elements of order $2$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]; [[tech.do-linear-algebra-over-fp]].'

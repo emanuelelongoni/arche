@@ -25,6 +25,19 @@ references:
 - grp.order.tukey-finite-character
 - grp.order.zorn-equivalents
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.finite-character
+  capability: read
+  reason: Part (a) shows that $S \in \mathcal{F}$ exactly when every finite subset of $S$ is, which is the condition defining finite character for $\mathcal{F}$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The proof uses that each generator $g_j$ is a product of finitely many elements of $H \cup S$ and their inverses, producing the finite subset $F$.
+- atom: grp.order.tukey-finite-character
+  capability: apply
+  reason: Tukey's lemma produces a maximal member $S \in \mathcal{F}$ once $\mathcal{F}$ is shown to have finite character.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The final check shows that no proper subgroup lies strictly above $M$, which is what makes $M$ a maximal subgroup.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]], in the form of Tukey''s lemma. The check of finite character

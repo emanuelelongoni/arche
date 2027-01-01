@@ -43,6 +43,43 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.compare-sizes-to-force-equality
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.sylow.nonabelian-order-pq-is-affine
+  capability: apply
+  reason: The proposition identifies $G$ with $\mathrm{Aff}_p(q)$, so the automorphism group may be computed there.
+- atom: grp.sylow.affine-group-of-order-pq
+  capability: apply
+  reason: The affine group of order $pq$ supplies $\alpha$, $\beta$ and the relation $\beta \alpha \beta^{-1}=\alpha^u$.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The cancellations giving $c=1$ and $c=u$ from equal powers use that nonzero elements of $\mathbb{Z}/q$ are invertible.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The multiplier computation shows that $g h g^{-1}$ stays in $G$ for $g \in A$, so $G$ is normal in $A$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $g$ is an automorphism, which makes $\kappa \colon A \to \mathrm{Aut}(G)$ a homomorphism.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The target is $\mathrm{Aut}(G)$, whose elements are the automorphisms used in the map $\kappa$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The kernel of $\kappa$ consists only of the identity, so $\kappa$ is injective.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism $\varphi$ of $G$ is determined by $\varphi(\alpha)$ and $\varphi(\beta)$ because $\alpha$ and $\beta$ generate $G$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An automorphism carries an element of order $q$ to one of order $q$, so $\varphi(\alpha)=\alpha^r$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Equalities such as $g\alpha g^{-1}=\alpha^c$ and $\alpha^{cr}=\alpha^{ur}$ translate into congruence of exponents because $\alpha$ has order $q$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: The injective homomorphism $\kappa$ between groups of the same order $q(q-1)$ is then an isomorphism.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the choices of $c$ and $d$, and the possible images of $\alpha$ and $\beta$, gives $|A|=q(q-1)$ and at most $(q-1)q$ automorphisms.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]] in Steps 1 and 2; [[tech.pin-down-a-map-by-generator-images]]

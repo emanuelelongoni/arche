@@ -18,6 +18,10 @@ references:
 - grp.actions.stabilisers-conjugate
 - grp.permutations.disjoint-permutations-commute
 - grp.permutations.false-cycles-commute
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The counterexample $c = (1\,2)$ and $d = (2\,3)$ evaluates $cd(2) = c(3) = 3$ and $dc(2) = d(1) = 1$ using the cycles.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypotheses, and the faulty step is confirmed

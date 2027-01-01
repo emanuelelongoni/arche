@@ -10,6 +10,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: nt.whole.number-field
+  capability: read
+  reason: The question works in $K=\mathbb{Q}(\theta)$ and treats $\frac{1+\theta+\theta^2}3$ as an algebraic integer, so it needs the notion of a number field and its whole numbers.
+- atom: nt.whole.integral-basis
+  capability: read
+  reason: The requested integral basis is a basis of the whole numbers of $K$ over the integers.
+- atom: nt.whole.discriminant
+  capability: read
+  reason: To know what number is requested as the discriminant of $K$, the reader needs the discriminant of a list defined through the traces of products.
 exercises:
 - atom: nt.whole.index
   capability: apply

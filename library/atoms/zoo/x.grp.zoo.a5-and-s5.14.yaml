@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The point stabilisers whose number is to be found are stabilisers under the natural action of $S_5$ on five points.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The last claim asks that each stabiliser be isomorphic to $S_4$, so the notion of isomorphic groups is needed.

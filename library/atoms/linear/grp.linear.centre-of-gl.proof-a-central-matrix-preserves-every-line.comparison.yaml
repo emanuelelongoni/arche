@@ -20,3 +20,13 @@ source_proof_group:
 - grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
 - grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line
 references: []
+requires:
+- atom: grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
+  capability: read
+  reason: The transvection proof is the computation with $n(n-1)$ particular matrices described in the comparison.
+- atom: grp.linear.centre-of-gl.proof-a-central-matrix-preserves-every-line
+  capability: read
+  reason: The fixed-line proof shows that a central matrix must carry each line to itself.
+- atom: grp.linear.line-fixing-matrices-are-scalars
+  capability: read
+  reason: The fixed-line proof and the faithful action of $PGL_n(F)$ on points use that a matrix fixing every line is scalar.

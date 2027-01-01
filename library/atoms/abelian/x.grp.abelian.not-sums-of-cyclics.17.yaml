@@ -19,3 +19,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (a) asks that $R$ be checked as a subgroup of $\mathbb{Q}$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) uses the notion of a cyclic group when it says $R$ is not cyclic.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Part (b) starts with a torsion-free abelian group $A$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The expressions $p^k A$ and $pA$ are powers in an abelian group.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The underlying additive group of the rationals in parts (b) and (c) is the group $\mathbb{Q}$.

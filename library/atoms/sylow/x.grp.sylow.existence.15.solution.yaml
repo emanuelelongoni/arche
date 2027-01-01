@@ -40,6 +40,22 @@ references:
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
 - x.grp.sylow.conjugacy-and-counting.14
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It gives the left-coset action $t\cdot xP=txP$ of $T$ on the cosets of $P$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $|X|=[G:P]=m$ from $|G|=p^n m$ and $|P|=p^n$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For the $p$-group $T$ acting on $X$, it gives a number of fixed cosets congruent to $|X|=m$ modulo $p$, hence a fixed coset because $p\nmid m$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It converts $tgP=gP$ into $g^{-1}tg\in P$ and hence into $t\in gPg^{-1}$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It says $gPg^{-1}$ is a subgroup of order $p^n$, so containing it with $|T|=p^n$ forces equality.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]], [[tech.compare-sizes-to-force-equality]].'

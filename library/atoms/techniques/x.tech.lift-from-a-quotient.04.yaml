@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in the finite group $G$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group is finite and the order of $N$ is given as $4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The coset order is taken in the quotient group $G/N$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks which orders the element $g$ can have, and part (b) asks for an element of order $3$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The question concerns the elements belonging to the coset $gN$.
+- atom: grp.cosets.order-in-quotient
+  capability: read
+  reason: The hypothesis that $gN$ has order $3$ in $G/N$ is the order of a coset in a quotient.

@@ -186,4 +186,4 @@ What cannot be written with finitely many products can sometimes be written with
 :::
 
 [^cross]: ![cross]
-  Two rows and two columns of a table. The dark places are the matrix $U$.
+  Two rows and two columns of a table. The places where they cross are the matrix $U$.

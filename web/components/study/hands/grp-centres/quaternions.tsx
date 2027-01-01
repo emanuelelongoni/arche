@@ -20,7 +20,7 @@ const line = (v: Vec, r = 1) => {
   const [x, y] = view(v, 30);
   return `M150 150L${(150 + 112 * r * x).toFixed(1)} ${(150 - 112 * r * y).toFixed(1)}`;
 };
-const degrees = (a: number) => (Math.abs(a - Math.round(a)) < 0.05 ? `${Math.round(a)}°` : `about ${a.toFixed(1)}°`);
+const degrees = (a: number) => (Math.abs(a - Math.round(a)) < 1e-6 ? `${Math.round(a)}°` : `about ${a.toFixed(1)}°`);
 
 /** Two turns, one after the other, by one product of quaternions. */
 export default function Quaternions() {
@@ -58,12 +58,13 @@ export default function Quaternions() {
           <path className="given" d={line(turn(AXES[then[0]], 180).slice(1) as Vec, 0.8)} />
           {r.axis && <path className="result" d={line(r.axis, 0.9)} />}
         </svg>
-        <div className="duo__say" aria-live="polite" style={{ "--say": "16em" } as React.CSSProperties}>
+        <div className="duo__say" aria-live="polite" style={{ "--say": "21em" } as React.CSSProperties}>
           <p>The first belongs to {words(q)}.</p>
           <p>The second belongs to {words(p)}.</p>
           <p>Second times first: {words(pq)}.</p>
-          <p>{r.axis ? `This turns by ${degrees(r.angle)} about the axis (${r.axis.map((x) => (x / big < -5e-4 ? "−" : "") + num(x / big)).join(", ")}).` : "This moves nothing."}</p>
+          <p>{r.axis ? `This turns by ${degrees(r.angle)} about the axis (${r.axis.map((x) => (x / big < -5e-4 ? "−" : "") + num(x / big)).join(", ")}).${pq[0] < -1e-9 ? " For this the sign of the whole quaternion was changed, so that its real part is positive." : ""}` : "This moves nothing."}</p>
           <p>In the other order: {words(qp)}. {alike ? "The same." : opposite ? "The other sign, but the same rotation." : "Another rotation."}</p>
+          <p>The coefficients of the quaternions and the numbers of the axis are rounded to three decimals. The products and the angle are calculated from unrounded values.</p>
         </div>
       </div>
     </>

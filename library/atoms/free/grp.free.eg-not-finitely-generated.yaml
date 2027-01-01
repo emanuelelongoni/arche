@@ -19,3 +19,22 @@ references:
 - grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
 - grp.free.q-not-finitely-generated
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: All five bullets assert failure of finite generation, so the definition of a finitely generated group is used.
+- atom: grp.free.q-not-finitely-generated
+  capability: apply
+  reason: Statement 2 says that the additive group $\mathbb{Q}$ is not finitely generated.
+- atom: grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+  capability: apply
+  reason: The same proof shows that the dyadic rationals are not finitely generated.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The group $\mathbb{Q}/\mathbb{Z}$ and the Prüfer $2$-group with elements $m/2^j+\mathbb{Z}$ are defined there.
+- atom: grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
+  capability: apply
+  reason: This proof shows that the group $F$ of finitary permutations of $\mathbb{Z}$ is not finitely generated.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: For the direct sum of copies of $C_2$, $n$ elements generate only the sums $\varepsilon_1 v_1 + \dots + \varepsilon_n v_n$, at most $2^n$ elements.

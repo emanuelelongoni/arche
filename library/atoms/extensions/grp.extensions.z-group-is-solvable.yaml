@@ -13,6 +13,19 @@ source:
   first: 154
   last: 160
 references: []
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The hypothesis that $G$ is a Z-group is explained there.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part 1 quantifies over every subgroup of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part 2 forms the quotient $G/N$ for a normal subgroup $N$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part 3 asserts that $G$ is solvable, whose definition is needed.
 relations:
 - relation: uses
   target: grp.extensions.cyclic-sylow-smallest-prime

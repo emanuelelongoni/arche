@@ -30,6 +30,13 @@ references:
 - grp.order.hausdorff-maximality
 - grp.order.zorn
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The answer uses that any two elements of a subset of a chain are comparable, and that an antichain has no comparable pair, so the definitions of chain and antichain are applied throughout.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The definition of a maximal element is applied when the usual order on $\mathbb{Z}$ is seen to have no maximal element and when the finite case asks whether a maximal chain contains one.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]] in (b) and (e): a chain, or an antichain, with the most elements

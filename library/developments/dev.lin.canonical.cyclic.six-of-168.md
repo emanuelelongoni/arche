@@ -48,7 +48,7 @@ So the kernel has no complement that $T$ keeps. It was the wrong place to begin.
 
 ## The longest first
 
-What is the longest here? Let $f_v$ be the smallest monic polynomial with $f_v(T)v = 0$. It divides the minimal polynomial $\mu_T$. And [there is a vector with $f_v = \mu_T$][^whole]. Choose this one. Let $d$ be the degree, and let $U$ be the span of $v, Tv, \dots, T^{d-1}v$.
+What is the longest here? If $V = \{0\}$, there is nothing to split off. So let $V \ne \{0\}$. Let $f_v$ be the smallest monic polynomial with $f_v(T)v = 0$. It divides the minimal polynomial $\mu_T$. And [there is a vector with $f_v = \mu_T$][^whole]. Choose this one. Let $d \ge 1$ be the degree, and let $U$ be the span of $v, Tv, \dots, T^{d-1}v$.
 
 [^whole]: Some vector needs the whole minimal polynomial. This is proved in [When does one vector carry the whole operator?](/read/dev.lin.annihilate.cyclic.move-the-list)
 
@@ -191,5 +191,7 @@ Let $G$ be the group of the $168$ invertible matrices of size three over the fie
 
 (c) $1$ is not a root of $t^3 + t + 1$, so $A$ fixes no vector but $0$. The length of the circle of $x \ne 0$ divides $7$, and it is not $1$. So it is $7$, and all seven vectors lie in one circle.
 
-*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random:* they write down one coordinate after each step. Here the sequence repeats after seven steps. For size $n$ and a well chosen polynomial of degree $n$ it repeats only after $2^n - 1$ steps.
+*Repeating one matrix runs through all vectors that are not zero. Machines use this to produce long sequences of zeros and ones that look random:* they begin with a vector that is not $0$ and write down one coordinate after each step. Here the sequence repeats after seven steps and not before. For every size $n$ [there is a polynomial of degree $n$][^long] for which it repeats only after $2^n - 1$ steps.
 :::
+
+[^long]: Take the field with $2^n$ elements. The elements other than $0$ are the powers of one of them, say $g$, because [a finite group of elements of a field under multiplication is always cyclic](/atom/grp.abelian.finite-subgroup-of-field-cyclic). So $g$ lies in no smaller field, and its minimal polynomial $f$ over the field with two elements has the degree $n$. In the basis $1, g, \dots, g^{n-1}$ the multiplication by $g$ has the matrix $C(f)$. So $C(f)$ moves all $N = 2^n - 1$ vectors that are not $0$ around in one circle. In this circle a given coordinate is $1$ exactly $2^{n-1}$ times. Let the sequence of this coordinate repeat after $m$ steps and not before. Then $m$ divides $N$, and the circle consists of $N/m$ equal parts. So $N/m$ divides $2^{n-1}$. But it also divides the odd number $N$, so it is $1$. It is not enough that $f$ is irreducible: $t^4 + t^3 + t^2 + t + 1$ is, but it divides $t^5 + 1$, and there everything repeats already after $5$ steps, and not only after $15$.

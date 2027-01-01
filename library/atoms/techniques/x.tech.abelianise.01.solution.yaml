@@ -24,6 +24,31 @@ references:
 - grp.solvable.eg-derived-subgroup-of-symmetric-groups
 - tech.abelianise
 - tech.abelianise.eg-subgroups-of-index-two
+requires:
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: Statement 4 gives $(S_4 \times C_9)' = S_4' \times C_9'$ for the abelianisation of the product.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: This example gives $S_4' = A_4$, identifying the first derived subgroup.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group gives the factor $C_2$ in the computed abelianisation.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic group $C_9$ is abelian, so $C_9'$ is trivial in the product computation.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The notation $(S_4 \times C_9)^{\mathrm{ab}}$ denotes the quotient by the derived subgroup whose homomorphisms are being counted.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property identifies homomorphisms from $S_4 \times C_9$ to $C_{12}$ with homomorphisms from its abelianisation to $C_{12}$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: Because $C_{12}$ is abelian, a homomorphism from $C_2 \times C_9$ to $C_{12}$ is determined by a pair of homomorphisms on the two factors.
+- atom: grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+  capability: apply
+  reason: This example supplies the count $\gcd(k,m)$ for homomorphisms from $C_k$ to $C_m$, giving $\gcd(2,12)\cdot\gcd(9,12)$.
 annotations:
   technique_note:
   - '[[tech.abelianise]].'

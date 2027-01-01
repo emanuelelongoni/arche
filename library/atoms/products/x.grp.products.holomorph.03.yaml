@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: Part (a) asks for the orders of the holomorphs $\operatorname{Hol}(C_2^3)$, $\operatorname{Hol}(C_3^2)$ and $\operatorname{Hol}(C_5^2)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_2$, $C_3$ and $C_5$ in part (a) are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The notation $C_2^3$, $C_3^2$ and $C_5^2$ uses direct products of cyclic groups.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (b) asks for maps $v \mapsto Mv+w$ with $M \in GL_n(\mathbb{F}_p)$.

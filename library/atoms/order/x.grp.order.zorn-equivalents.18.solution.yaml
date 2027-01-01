@@ -17,6 +17,16 @@ techniques: []
 references:
 - grp.foundations.order-of-element
 - grp.order.false-translation-invariant-well-order
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusion $g^k \ne e$ for every $k \ge 1$ is read as $g$ having infinite order.
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: 'Part (b) contradicts the well-ordering through the non-empty set $\lbrace g^{-k} : k \in \mathbb{N} \rbrace$ having no least element.'
+- atom: grp.foundations.poset
+  capability: read
+  reason: Because the order is total, for $g \ne e$ one of $e < g$ or $g < e$ occurs.
 annotations:
   technique_note:
   - None from the registry. Each part multiplies one inequality by a power of $g$ and follows the inequalities.

@@ -40,6 +40,28 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.do-linear-algebra-over-fp.eg-burnside-basis
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.pgroups.p-group
+  capability: recognise
+  reason: '$U$ is a finite $2$-group by its stated order, so its generation and maximal subgroups are controlled by its Frattini quotient.'
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Products such as $(I+M)(I+M')=I+M+M'+MM'$ and the commutator computations take place in the ring of square matrices.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It supplies the notion needed to verify that $\sigma(I+M)=(m_{12},m_{23},m_{34})$ is a homomorphism onto $\mathbb{F}_2^3$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the quotient $U/K$ with the image $\mathbb{F}_2^3$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $U/K\cong\mathbb{F}_2^3$ is abelian, the criterion puts $U'\le K$, one of the containments needed for $K=U'U^2$.
+- atom: tech.do-linear-algebra-over-fp.eg-burnside-basis
+  capability: apply
+  reason: It yields $K=U'U^2=\Phi(U)$, $U/\Phi(U)\cong\mathbb{F}_2^3$, and $d(U)=3$ with generators $X_{12},X_{23},X_{34}$.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It makes the maximal subgroups of $U$ correspond to the $2^3-1=7$ hyperplanes of $\mathbb{F}_2^3$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], with [[tech.identify-a-quotient-by-a-surjection]] to find $U/\Phi(U)$

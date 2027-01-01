@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The calculation takes place in the field $\mathbb{F}_4=\{0,1,\omega,\omega+1\}$ with the stated addition and multiplication.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The claim concerns the automorphisms of the additive group $(\mathbb{F}_4,+)$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Step 2 calls $(\mathbb{F}_4,+)$ an elementary abelian $2$-group.
+- atom: lin.maps.linear
+  capability: read
+  reason: Steps 4 and 5 discuss additive bijections and $\mathbb{F}_4$-linear maps $\mathbb{F}_4\to\mathbb{F}_4$.
+- atom: lin.systems.rank
+  capability: read
+  reason: Step 3 speaks of the dimension of $\mathbb{F}_4$ over itself, which that entry defines as the number of vectors in a finite basis.

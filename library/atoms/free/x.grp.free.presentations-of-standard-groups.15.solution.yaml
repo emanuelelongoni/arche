@@ -41,6 +41,37 @@ references:
 - grp.products.eg-s4-over-klein
 - grp.products.internal-semidirect-product
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.free.product-presentations
+  capability: apply
+  reason: Every construction in (a)--(e) follows the theorem's product-presentation recipe, and the normal forms $c^i r^j s^k$, $a^i b^j$ and $u^i v^j r^k s^l$ are the product normal forms used to count the orders.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The relators $c^2$, $a^4$ and $a^7$ are the cyclic-group presentations of the factors $C_2$, $C_4$ and $C_7$ that feed the product construction.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The assertions that $a \mapsto a^2$ is an automorphism of $C_7$ and that inversion on $C_4$ has order $2$ use the description of automorphisms of a cyclic group.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The presentation $S_3=\langle r,s\mid r^3,s^2,srsr\rangle$ used in all parts is the first of the two dihedral presentations at $n=3$.
+- atom: grp.zoo.s3-realisations
+  capability: recognise
+  reason: The identification of that presentation with $S_3$ uses that the dihedral group of order six is a model of $S_3$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: Part (e) concludes that $S_4$ is the internal semidirect product from the normal subgroup $V_4$, the complement fixing $4$, and $4 \cdot 6 = 24$.
+- atom: grp.cosets.finite-subgroup-product-cardinality
+  capability: apply
+  reason: The step from the trivial intersection of $V_4$ and $S_3$ to the count $4 \cdot 6 = 24$ uses the size formula for a product of two subgroups.
+- atom: grp.zoo.eg-v4-normal-in-s4
+  capability: apply
+  reason: Part (e) states without proof that the subgroup $V_4$ is normal in $S_4$, which is exactly this example.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equations beginning $r u r^{-1} = (2\,3)(1\,4) = uv$ and $s v s^{-1} = (2\,3)(1\,4) = uv$ use the rule for conjugating permutations by relabelling points.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The assertions that inversion defines an action of $C_4$ and that $a\mapsto a^2$ defines an action of $C_3$ use that a homomorphism from a finite cyclic group exists when the proposed image of a generator has order dividing the group order.
 annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]] in (e), to see $S_4$ as $V_4 S_3$. Parts (a) to (d) apply

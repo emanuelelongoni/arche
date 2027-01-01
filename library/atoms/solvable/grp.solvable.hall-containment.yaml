@@ -13,6 +13,16 @@ source:
 references:
 - grp.solvable.false-pi-subgroup-lies-in-hall-subgroup-in-every-group
 - grp.solvable.hall-existence
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem assumes that the finite group $G$ is solvable.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The claim is about a Hall $\pi$-subgroup and a $\pi$-subgroup of $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The consequence asserts that $K$ lies in some conjugate $gHg^{-1}$ of a Hall $\pi$-subgroup $H$.
 relations:
 - relation: generalises
   target: grp.sylow.containment

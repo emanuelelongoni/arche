@@ -27,6 +27,25 @@ references:
 - grp.extensions.split-central-is-direct
 - grp.products.crt
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.extensions.central-extensions-of-cyclic
+  capability: apply
+  reason: The theorem identifies the classes with $C_6 / 4C_6$, whose two elements give the representatives $a_u = 0$ and $a_u = 1$.
+- atom: grp.extensions.split-central-is-direct
+  capability: apply
+  reason: For $a_u = 0$ the extension splits, so the middle group is the direct product $C_6 \times C_4$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem gives $C_6 \cong C_2 \times C_3$ and $C_3 \times C_4 \cong C_{12}$, hence $C_{12} \times C_2$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: Every element of $C_6 \times C_4$ has order dividing $\operatorname{lcm}(6, 4) = 12$, which keeps this group from being cyclic.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The row and column operations turn the relation matrix into diagonal entries $1$ and $24$, so the quotient is read off as $\mathbb{Z}/24$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Since the lift $u$ has order $24 = |G|$, the group is cyclic and the classification identifies it as $C_{24}$.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]].'

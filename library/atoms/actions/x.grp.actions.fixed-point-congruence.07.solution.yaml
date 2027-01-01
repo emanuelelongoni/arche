@@ -22,6 +22,31 @@ references:
 - grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
 - grp.sylow.sylow-of-gl
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Applied to $P$ acting on $\mathbb{F}_p^n$ and, in (c), to the check with $p=2$, it counts the fixed vectors modulo $p$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The set considered in (b) is the set of vectors fixed by every element of $P$, and $0$ is one of them.
+- atom: grp.actions.action
+  capability: read
+  reason: The rule $A\cdot v=Av$ is verified as an action using $Iv=v$ and $(AB)v=A(Bv)$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It supplies $GL_n(\mathbb{F}_p)$ and $GL_2(\mathbb{F}_3)$ as groups of invertible matrices.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: It supplies vector spaces and subspaces so that the fixed vectors can be shown to form a subspace $W$.
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: The common solutions of $(A-I)v=0$ are an intersection of kernels of linear maps, hence a subspace.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: It gives the bijection between a space and coordinate families for a basis, so the coordinates of each vector are unique.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It identifies $\mathbb{F}_p$ as the field over which scalars are taken, and in (c) it makes $2$ invertible modulo $3$.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

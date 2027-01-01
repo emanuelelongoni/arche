@@ -48,6 +48,34 @@ references:
 - tech.count-by-successive-choices
 - tech.extend-to-a-basis
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: The formula $\dim(U \cap W) = 4 - \dim(U + W)$ that separates meeting from skew lines is the dimension formula for two subspaces.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: Statement 4 gives the number $(q^3 - 1)/(q - 1) = q^2 + q + 1$ of lines through a point.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: The step that extends three independent vectors by $v_4$ to a basis, and the analogous bases of $\ell + m$, use that an independent set extends to a basis.
+- atom: grp.linear.regular-action-on-bases
+  capability: apply
+  reason: The matrix $A$ with $Av_i = u_i$ is obtained from the regular action of $GL_4$ on ordered bases.
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: The total number of lines is calculated as $\binom{4}{2}_q = (q^2 + 1)(q^2 + q + 1)$ by the count of subspaces.
+- atom: grp.actions.orbits-on-pairs
+  capability: apply
+  reason: Part (c) identifies the orbits of $G$ on ordered pairs of distinct lines with the orbits of $G_\ell$ on the lines other than $\ell$.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: apply
+  reason: In part (d) a block $B$ containing $\ell$ is translated and the translates are known to be equal or disjoint, which is the block definition for a transitive action.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: The fixed block $B$ is a union of orbits of $G_\ell$, so the orbit decomposition is used.
+- atom: grp.permutations.block-size-divides-degree
+  capability: apply
+  reason: The divisibility $|B| \mid |\Lambda|$ is the theorem that a block size divides the degree.
 annotations:
   technique_note:
   - '[[tech.extend-to-a-basis]] for the transitivity; [[tech.restrict-the-action-to-a-subgroup]] for the passage

@@ -30,6 +30,19 @@ references:
 - grp.products.centraliser-of-regular-representation
 - tech.check-on-generators
 - tech.left-and-right-translations-commute
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: The solution uses the left translations $\lambda(g)$ and the right multiplications $x \mapsto xk$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The proof uses that $(1\,2\,3)$ and $(1\,2)$ generate $S_3$ and computes products of the six elements of $S_3$.
+- atom: grp.products.centraliser-of-regular-representation
+  capability: apply
+  reason: Part 1 identifies the centraliser of $L=\lambda(S_3)$ with the six right multiplications $R$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The six right multiplications are displayed as cycles on the six numbered elements and combined to obtain the answer.
 annotations:
   technique_note:
   - '[[tech.left-and-right-translations-commute]]; [[tech.check-on-generators]] to reduce "commutes with

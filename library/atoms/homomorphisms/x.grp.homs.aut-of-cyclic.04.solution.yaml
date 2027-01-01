@@ -16,6 +16,10 @@ references:
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.subgroups-of-cyclic
 - grp.homs.units-mod-odd-prime-power
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Step (3) uses the cited form of Euclid's lemma, that $d$ dividing $bc$ with $\gcd(d,b)=1$ forces $d$ to divide $c$.
 annotations:
   technique_note:
   - None from the registry. The missing step is one line of divisibility.

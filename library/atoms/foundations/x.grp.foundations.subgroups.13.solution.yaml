@@ -29,6 +29,25 @@ references:
 - grp.cosets.normal-subgroup
 - grp.foundations.powers-form-a-subgroup
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The set $gHg^{-1}$ contains $g e g^{-1}$ and $g(hk^{-1})g^{-1}$, and the one-step test then gives $gHg^{-1}\le G$; it also supplies $hk^{-1}\in H$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $(g k g^{-1})^{-1}=g k^{-1}g^{-1}$ is the inverse-of-a-product rule used to keep $(g h g^{-1})(g k g^{-1})^{-1}$ in $gHg^{-1}$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Injectivity is obtained by cancelling $g$ on the left in $g h g^{-1}=g k g^{-1}$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Injectivity also requires cancelling $g^{-1}$ on the right in $g h g^{-1}=g k g^{-1}$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The identity $(g a g^{-1})^k=g a^k g^{-1}$ for every integer $k$ identifies the powers of $gag^{-1}$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It identifies $\langle a\rangle$ with the integer powers of $a$, so the elements $g a^k g^{-1}$ make up $g\langle a\rangle g^{-1}$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $g$ respects products and inverses, so it

@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof uses the scalar product $\langle u,v\rangle$ and the lengths $|u|,|v|,|u-v|$ in the Euclidean plane.
+- atom: lin.wedge.areas
+  capability: apply
+  reason: It supplies the identity $\det(u,v)^2+\langle u,v\rangle^2=|u|^2|v|^2$ used at the start.
+- atom: lin.volume.plane
+  capability: read
+  reason: The relation $2F=|\det(u,v)|$ identifies twice the area with the determinant of the two side vectors.
 proves: geo.plane.heron
 parts:
 - id: idea

@@ -12,6 +12,10 @@ source:
   last: 380
 references:
 - grp.actions.cauchy
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The definition of a cyclic group states what the claim asserts about a group whose order is a product of two distinct primes.
 relations:
 - relation: contrasts-with
   target: grp.sylow.order-pq

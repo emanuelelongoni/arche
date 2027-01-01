@@ -20,6 +20,16 @@ references:
 - tech.count-fixed-points-mod-p.eg-normal-subgroup-meets-centre
 - tech.count-fixed-points-mod-p.eg-fixed-vector-and-flag
 - grp.actions.fixed-point-exists
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The false claim is about a $p$-group acting on a finite set.
+- atom: grp.actions.action
+  capability: read
+  reason: The claim speaks of an action of a $p$-group on a finite set.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion about fixed points uses the fixed-point set of an action.
 title: A set of size divisible by $p$ has $p$ fixed points (false)
 gist: The second statement of [[grp.actions.fixed-point-exists]] with its hypothesis of one known fixed point left
   out.

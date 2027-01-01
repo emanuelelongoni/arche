@@ -21,6 +21,16 @@ references:
 - grp.zoo.infinite-dihedral
 - grp.zoo.q-and-q-mod-z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.infinite-dihedral
+  capability: read
+  reason: The infinite dihedral group provides the maps $s(x)=-x$ and $t(x)=1-x$ whose product has infinite order.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The computations $s(s(x))=x$ and $t(t(x))=1-(1-x)=x$ give order $2$ to $s$ and $t$, while the $k$-th power of $st$ sends $0$ to $-k$ and so has no identity power.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Because $s$ and $t$ have finite order but their product $st$ has infinite order, the set of elements of finite order is not closed under products and hence is not a subgroup.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'

@@ -22,7 +22,7 @@ $$(2y+1)^2=4(y^2+y)+1=-4+1=-3 .$$
 So $\frac{2y+1}{\sqrt3}$ has the square $-1$. Found! But $-\frac{2y+1}{\sqrt3}$ has the square $-1$ too. Which of [the two][^planes] is your $x$?
 
 [^planes]: ![planes]
-  Your numbers and your friend's. The filled points on the right are $\pm\frac{2y+1}{\sqrt3}$. The dark arrows show one way to match, the light ones the other.
+  Your numbers and your friend's. The filled points on the right are $\pm\frac{2y+1}{\sqrt3}$. The level arrows show one way to match, the crossing ones the other.
 
 "Take the one with the plus sign", says your friend. But the equation $y^2+y+1=0$ has two solutions as well: with $y$ also $-1-y$ solves it. Had your friend given the name $y$ to the other solution, the two signs would be exchanged.
 

@@ -15,3 +15,13 @@ references:
 - grp.pgroups.eg-gl-over-f2
 - grp.pgroups.elementary-abelian-complements
 - grp.pgroups.false-characteristic-subgroup-of-every-order
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: A subgroup moved by an automorphism is not characteristic, so the definition of characteristic subgroup is needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The first witness is $V_4$, the elementary abelian group of order $4$.
+- atom: grp.pgroups.eg-gl-over-f2
+  capability: apply
+  reason: The automorphism group is $S_3$ and permutes the three subgroups of order $2$ transitively, which supplies the automorphisms that move them.

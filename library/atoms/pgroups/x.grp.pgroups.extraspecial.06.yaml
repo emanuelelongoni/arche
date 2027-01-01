@@ -25,3 +25,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: Several statements test the defining conditions on $Z(G)$, $G'$ and $\Phi(G)$ for an extraspecial group.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (b) and (c) concern finite $p$-groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statements distinguish non-abelian groups and ask about abelian subgroups and non-abelian subgroups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: '$Z(G)$ appears in the hypotheses of (b) and in the defining condition of an extraspecial group.'
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The Frattini subgroup $\Phi(G)$ appears in parts (b) and (c).
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroup $G'$ appears in parts (b), (c) and (d).
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (f) asks whether holding the same number of solutions forces the groups to be isomorphic.

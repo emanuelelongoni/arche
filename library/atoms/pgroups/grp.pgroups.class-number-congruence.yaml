@@ -14,3 +14,13 @@ source:
   first: 142
   last: 149
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The number $k(G)$ counts the conjugacy classes of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The case of equality in the bound is described through the centre $Z(G)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'Equality in the upper bound for $k(G)$ holds exactly when the index $[G : Z(G)]$ is $p^2$.'

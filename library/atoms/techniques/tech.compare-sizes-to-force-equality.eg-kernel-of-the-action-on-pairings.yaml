@@ -19,3 +19,16 @@ source:
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.s4-quotient-by-v4
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The group $S_4$ and the copy of $S_3$ on the three pairings are symmetric groups of $4$ and $3$ points.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The assertion that a transposition and a $3$-cycle generate $S_3$ is used for surjectivity of $\theta$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel has $24/6=4$ elements by the first isomorphism theorem.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The other two elements of $V_4$ fix all three pairings because they are the same up to relabelling.

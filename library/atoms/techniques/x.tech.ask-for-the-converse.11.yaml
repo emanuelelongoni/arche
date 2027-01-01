@@ -18,3 +18,13 @@ task:
   form: explore
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: The first sentence quotes the theorem on groups of order $pq$, so its exact hypothesis and conclusion are part of the question.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) asks for which pairs every group of order $pq$ is abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The quoted theorem concludes that every such group is cyclic, so the term must be understood.

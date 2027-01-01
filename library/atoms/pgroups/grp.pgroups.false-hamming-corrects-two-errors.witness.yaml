@@ -12,3 +12,7 @@ source:
   last: 568
 refutes: grp.pgroups.false-hamming-corrects-two-errors
 references: []
+requires:
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: It supplies the syndrome map $s$ and the decoding rule that turn $v=1100000$ into the codeword $1110000$ rather than the sent $0000000$.

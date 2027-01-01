@@ -27,6 +27,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof uses vectors, lengths and scalar products in the plane, including the angle relation $|w|^2=2+2\cos\angle a$.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: The inequality $|x|\ge\langle x,u\rangle$ for a unit vector $u$, and its equality case, are the Cauchy-Schwarz inequality in the plane.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Since $S$ is continuous and tends to infinity for $|p|\to\infty$, it attains its smallest value on a compact part of the plane.
+- atom: ana.contract.total-derivative
+  capability: apply
+  reason: At a point that is not a vertex, the total derivative shows that $S$ is differentiable with gradient $-(u_a+u_b+u_c)$.
+- atom: geo.affine.flat
+  capability: read
+  reason: The equality cases place $p$ on the line through $f$ and $a$ and on the line through $f$ and $b$, or in part (b) on the lines $ab$ and $ac$, forcing the stated point.
 proves: geo.plane.fermat
 parts:
 - id: idea

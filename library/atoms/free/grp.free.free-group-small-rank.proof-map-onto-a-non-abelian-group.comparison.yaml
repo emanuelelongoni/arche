@@ -20,3 +20,10 @@ references:
 - grp.free.commuting-elements
 - grp.free.free-group-exists-without-normal-forms
 - grp.free.von-dyck
+requires:
+- atom: grp.free.free-group-small-rank.proof-reduced-words-differ
+  capability: read
+  reason: The word-comparison proof is one of the two proofs, and it uses the normal form of an element as a reduced word.
+- atom: grp.free.free-group-small-rank.proof-map-onto-a-non-abelian-group
+  capability: read
+  reason: The mapping proof is the other proof, and it tests properties of a free group by mapping it to a concrete group.

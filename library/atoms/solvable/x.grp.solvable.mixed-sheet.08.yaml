@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis is that $G$ is solvable, finite or not.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The object under discussion is a minimal normal subgroup of $G$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The second question asks whether the subgroup must be an elementary abelian $p$-group.

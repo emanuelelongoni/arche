@@ -32,6 +32,19 @@ references:
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The solution obtains that $N\subseteq H$ and $[G:N]$ divides $p!$ from the $n!$ theorem.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity forces the normal subgroup $N\subseteq H\ne G$ to be $\lbrace e\rbrace$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives $|G|=[G:H]\,|H|=p\,|H|$, so $p$ divides $|G|$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The arguments that $p$ does not divide $(p-1)!$ and that a prime $q\mid p!$ divides one of $1,\dots,p$ use that a prime dividing a product divides a factor.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]] (the core is a normal subgroup of a simple

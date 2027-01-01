@@ -17,6 +17,16 @@ references:
 - grp.foundations.lattice-of-z
 - grp.foundations.subgroups-of-z
 - grp.foundations.union-of-two-subgroups
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Line B is accepted because the intersection is a subgroup as an intersection of two subgroups.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The ordering uses that the subgroup named in E is $l\mathbb{Z}$, so $l$ is a common multiple and every common multiple lies in $l\mathbb{Z}$.
+- atom: grp.foundations.union-of-two-subgroups
+  capability: apply
+  reason: The rejection of D uses that $2\mathbb{Z} \cup 3\mathbb{Z}$ is not a subgroup, since it contains $2$ and $3$ but not $5$.
 annotations:
   technique_note:
   - None from the registry. The order is forced by which line introduces each object and which line uses each fact.

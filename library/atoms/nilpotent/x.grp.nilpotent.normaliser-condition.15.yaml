@@ -15,3 +15,19 @@ task:
   form: prove
 references:
 - grp.nilpotent.direct-product-of-sylows
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The hypothesis speaks of every maximal subgroup of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and the desired conclusion both concern normality of subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The claim to be proved is that every Sylow subgroup of $G$ is normal.
+- atom: grp.nilpotent.direct-product-of-sylows
+  capability: read
+  reason: The parenthesis uses this result to say that a finite group with all Sylow subgroups normal is nilpotent.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The parenthetical consequence names nilpotent groups, so their definition is being used.

@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis concerns the centre $Z(G)$ and its finite index.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase that $Z(G)$ has finite index refers to the number of cosets of $Z(G)$ in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that no element other than $e$ has finite order, so the notion of the order of an element is used.

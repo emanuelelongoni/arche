@@ -15,6 +15,13 @@ techniques: []
 references:
 - grp.order.m3-n5-criterion.proof-a-modular-failure-spans-a-diamond
 - grp.order.pentagon-criterion.proof-a-failing-triple-spans-a-pentagon
+requires:
+- atom: grp.order.lattice
+  capability: apply
+  reason: The ordering argument uses absorption and the elementary meet and join inequalities in the displayed lines.
+- atom: grp.order.modular-lattice
+  capability: apply
+  reason: The explanation that line H assumes what is not given refers to a failure of the modular identity.
 annotations:
   technique_note:
   - None from the registry. The lines are ordered by which quantity each one uses.

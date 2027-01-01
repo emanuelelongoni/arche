@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: The simplices, their dimensions and faces are what the complexes $K_v$ and the alternating sum run through.
+- atom: top.simplicial.euler
+  capability: apply
+  reason: The Euler characteristic is the alternating sum of simplices, so the simplices with highest vertex $v$ contribute $1-\chi(K_v)$.
 proves: top.morse.heights
 parts:
 - id: idea

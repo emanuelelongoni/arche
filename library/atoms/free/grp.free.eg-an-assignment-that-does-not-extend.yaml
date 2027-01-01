@@ -19,3 +19,16 @@ references:
 - grp.cosets.lagrange
 - grp.free.von-dyck
 - grp.homs.first-isomorphism
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The non-example starts from the presentation $\langle r, s \mid r^4, s^2, srsr \rangle$ and tests its relators on an assignment, so presentation and relators are used.
+- atom: grp.free.dihedral-presentation
+  capability: read
+  reason: The presented groups are called $D_4$ and $D_3$, and the relator pattern with $r^4$ or $r^3$ is what this theorem identifies as their presentations.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The assignment sends $r$ and $s$ to the permutations $(1\,2\,3)$ and $(1\,2)$ of $S_3$, and their products are computed in the symmetric group.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Once the relator $r^4$ fails, von Dyck's theorem is what rules out a homomorphism $D_4 \to S_3$ with the prescribed images.

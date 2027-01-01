@@ -21,6 +21,16 @@ references:
 - grp.sylow.no-room-for-a-second-sylow
 - tech.count-elements-until-no-room
 - x.grp.classification.simple-groups-up-to-200.02
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A Sylow $2$-subgroup is the maximal $2$-subgroup used in the missing step.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It gives the Sylow $2$-subgroup its $16$ elements in a group of order $144$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It gives that every element of a Sylow $2$-subgroup has order a power of $2$, so none has order $3$ or $9$.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]].'

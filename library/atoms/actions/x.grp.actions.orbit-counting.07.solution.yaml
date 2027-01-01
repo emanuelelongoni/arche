@@ -29,6 +29,28 @@ references:
 - grp.zoo.f20
 - tech.count-orbits-by-averaging
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The solution lists the orbits of the stabiliser in parts (a), (b) and (c), so the reader must know that an orbit consists of all points reached from one point.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The solution names the stabiliser of the corner in (a) and of the chosen points in (b) and (c), so it uses the definition of the elements that leave a chosen point fixed.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: In (a) the orbit of a corner has four elements, so the solution divides the eight symmetries by four to get the stabiliser order.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: In (c) the equality of the fixed-point sum with the group order is what confirms that the affine action has one orbit.
+- atom: grp.actions.orbits-on-pairs
+  capability: apply
+  reason: Part 1 identifies the computed average of squared fixed-point counts with the number of orbits of $G$ on $X\times X$, part 2 equates this number with the number of orbits of the point stabiliser on $X$, and part 3 tests transitivity on ordered pairs of distinct points.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The fixed-point count in (a) uses which of the eight symmetries of the square fix four, two or no corners.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: read
+  reason: The count in (b) uses that $A_4$ has eight $3$-cycles and three double transpositions and how many of the four points each fixes.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], [[tech.restrict-the-action-to-a-subgroup]].'

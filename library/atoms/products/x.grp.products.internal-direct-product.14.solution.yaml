@@ -27,6 +27,22 @@ references:
 - grp.foundations.coprime-factorisation
 - grp.products.eg-cyclic-coprime-factors
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The tests show that $A[m]$ and $A[n]$ are subgroups because they contain $0$ and $ma=mb=0$ gives $m(a-b)=0$.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $A$ is abelian, both subgroups $A[m]$ and $A[n]$ are normal.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity gives integers $u$, $v$ with $um+vn=1$, from which the proof writes $a=um\cdot a+vn\cdot a$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The calculations $n\cdot(um\cdot a)=u\cdot(mn\cdot a)=0$ and $m\cdot(vn\cdot a)=v\cdot(mn\cdot a)=0$ use the laws of exponents in additive notation.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The sum $A=A[m]+A[n]$ together with $A[m]\cap A[n]=0$ gives the internal decomposition $A=A[m]\oplus A[n]$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'

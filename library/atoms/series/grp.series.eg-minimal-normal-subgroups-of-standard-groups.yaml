@@ -28,3 +28,28 @@ references:
 - grp.series.abelian-or-centreless-minimal-normal
 - grp.series.minimal-normal-subgroup-exists
 - grp.zoo.dn-normal-subgroups
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The table picks out the minimal normal subgroups of eight groups.
+- atom: grp.series.socle
+  capability: read
+  reason: The last column gives the socle of each group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It shows that $C_{12}$ has exactly one subgroup of each order dividing $12$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: It supplies the lists of normal subgroups of $D_4$ and $D_6$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: Every subgroup of $Q_8$ is normal, which gives the row for $Q_8$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It gives the normal subgroups used in the rows for $A_4$ and $S_4$.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: It gives the normal subgroups $1$, $A_5$ and $S_5$ of $S_5$.
+- atom: grp.permutations.an-simple
+  capability: apply
+  reason: That $A_5$ is simple makes $A_5 \times 1$ a non-abelian minimal normal subgroup of $A_5 \times C_2$.

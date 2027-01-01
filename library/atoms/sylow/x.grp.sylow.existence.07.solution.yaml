@@ -19,6 +19,13 @@ references:
 - grp.pgroups.subgroups-of-every-order
 - grp.sylow.existence.proof-class-equation-induction
 - tech.induct-through-the-centre
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The check of the last step uses Lagrange's theorem for $X\le Q$, counting the cosets of $X$ in $Q$.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: It states that the rule $(aX)(bX)=abX$ is well defined on the cosets exactly when $X$ is normal, which step (3) requires and $X$ need not satisfy.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what it needs; the witness shows that the need

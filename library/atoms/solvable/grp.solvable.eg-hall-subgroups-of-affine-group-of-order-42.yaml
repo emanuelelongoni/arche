@@ -34,3 +34,40 @@ references:
 - grp.solvable.eg-maximal-subgroups-of-affine-group-of-order-42
 - grp.sylow.normal-iff-unique
 - grp.zoo.affine-group-of-fp
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The example works in the affine group of the seven-element field, so it takes that group construction and its order.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The table lists Hall subgroups for sets of primes, so the definition of a Hall subgroup is needed.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map from $G$ to the multiplicative group of the field is onto with kernel $T$, so the first isomorphism theorem gives the quotient group and its cyclicity.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: For a subgroup $H$ of order $6$ the intersection of $H$ with $T$ is trivial because the orders are coprime.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size of the product of $H$ and $T$ is computed from their orders and the trivial intersection.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The identification of $H$ with the relevant quotient of the product uses the second isomorphism theorem.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Each point stabiliser $G_c$ has order $6$ by orbit-stabiliser because $G$ acts transitively on the seven points.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: For a subgroup of order $14$ or $21$, the existence of a subgroup of order $7$ comes from Cauchy's theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The only Sylow $7$-subgroup is $T$ because $T$ is normal and a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.foundations.finite-cyclic-subgroups-by-order
+  capability: apply
+  reason: The quotient of $G$ by $T$ is cyclic of order $6$, which has exactly one subgroup of order $2$ and one of order $3$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The subgroups $K$ of order $14$ or $21$ are read as preimages of subgroups of the quotient using the correspondence theorem.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Normality of the subgroups of order $14$ and $21$ follows because every subgroup of the abelian quotient has normal preimage.

@@ -23,3 +23,22 @@ references:
 - grp.free.homs-from-a-free-group
 - grp.free.normal-subgroups-by-quotient
 - grp.zoo.s3-automorphisms
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The counts $2^2$, $3^2$, $6^2$ and the description of a homomorphism by the pair $(f(a), f(b))$ come from this theorem.
+- atom: grp.free.eg-homs-from-f2-counted
+  capability: state
+  reason: The $18$ epimorphisms onto $S_3$ are the pairs $(f(a), f(b))$ that generate $S_3$, as counted in that example.
+- atom: grp.zoo.s3-automorphisms
+  capability: apply
+  reason: The count $18/6 = 3$ uses that $S_3$ has $6$ automorphisms and that each of them is inner.
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: The step from the $18$ epimorphisms to $18/6$ normal subgroups $N$ with $F(a, b)/N \cong S_3$ is this theorem.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Following each epimorphism by the sign map $S_3 \to C_2$ uses the sign homomorphism.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: state
+  reason: 'The claim that conjugation preserves the three kinds rests on $S_3$ having three conjugacy classes: the identity, the three transpositions and the two $3$-cycles.'

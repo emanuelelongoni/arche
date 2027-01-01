@@ -29,3 +29,28 @@ source:
 references:
 - grp.nilpotent.frattini-of-normal-subgroup
 - grp.zoo.dn-subgroups
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The whole computation identifies $\Phi(D_n)$ as the intersection of maximal subgroups.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: The intersections $\bigcap_{p \mid n} \langle r^p \rangle = \langle r^m \rangle$ and the value $\Phi(\langle r \rangle) = \langle r^m \rangle$ are the cyclic computation supplied there.
+- atom: grp.zoo.dn-presentation-rotation-reflection
+  capability: read
+  reason: The product rules $r^a s \cdot r^b = r^{a-b} s$ and the form of reflections in $D_n$ use the rotation-reflection presentation.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The set $M_p$ is shown to be a subgroup after checking closure under products, using the finite subgroup test.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: The description of $M_p = \langle r^p, s \rangle$ and its order $2n/p$ uses the classification of subgroups of $D_n$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The subgroups $\langle r \rangle$ and $M_p$, of prime indices $2$ and $p$, are maximal by this theorem.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle r \rangle$ is normal because it has index $2$.
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  capability: apply
+  reason: Part 2 gives $\langle r^m \rangle \le \Phi(D_n)$ from the normal subgroup $\langle r \rangle$.

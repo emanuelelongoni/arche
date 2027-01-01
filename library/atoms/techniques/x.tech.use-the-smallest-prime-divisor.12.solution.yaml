@@ -43,6 +43,31 @@ references:
 - tech.use-the-smallest-prime-divisor
 - tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement
 - x.tech.use-the-smallest-prime-divisor.07
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange gives the quotient $K/L$ its order $3$ from the orders $105$ and $35$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The Sylow $2$-subgroups and Sylow $3$-subgroups are used with their full prime-power orders $2$ and $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A Sylow subgroup of order $2$ or $3$ is a group of prime order and hence cyclic.
+- atom: grp.extensions.cyclic-sylow-smallest-prime
+  capability: apply
+  reason: With $2$ the smallest prime and its Sylow subgroup cyclic, this gives the normal $2$-complement $K$ of order $105$, and applied in $K$ it gives the normal $3$-complement $L$ of order $35$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The subgroup $L'$ is examined through its image in the quotient $K/L$.
+- atom: grp.homs.order-of-image-coprime
+  capability: apply
+  reason: A homomorphism from $L'$ of order $35$ to $K/L$ of order $3$ must be trivial because $\gcd(35,3)=1$, so $L'\le L$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: For $g\in G$ the conjugate $gLg^{-1}$ is a subgroup of order $35$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Once every conjugate $gLg^{-1}$ equals $L$, normality of a subgroup gives $L\trianglelefteq G$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]], twice; [[tech.squeeze-by-coprime-divisibility]] for the

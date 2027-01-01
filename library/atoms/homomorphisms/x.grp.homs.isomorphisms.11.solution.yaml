@@ -23,6 +23,25 @@ references:
 - grp.zoo.d4
 - grp.zoo.q8
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem leaves only subgroup orders $1$, $2$, $4$ and $8$, which makes the enumeration by order complete.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It says an element of order $4$ generates a subgroup with $4$ elements, which forces a four-element group containing such an element to be cyclic.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It records that $D_4$ has five elements of order $2$ and a centre of order $2$, which the subgroup count and the invariant comparison use.
+- atom: grp.zoo.q8
+  capability: read
+  reason: It supplies the named elements $\pm1$, $\pm i$, $\pm j$, $\pm k$ whose powers and subgroups are listed for $Q_8$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The products of $i$, $j$ and $k$ show that only $-1$ has order $2$ and that $\langle i\rangle$, $\langle j\rangle$ and $\langle k\rangle$ have order $4$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 5 says an isomorphism preserves the number of subgroups, so the counts $10$ and $6$ distinguish $D_4$ from $Q_8$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

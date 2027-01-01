@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms between the named groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The source in part (a) is the cyclic group $C_6$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: '$S_4$ and $S_3$ in parts (a) and (b) are symmetric groups.'
+- atom: grp.zoo.q8
+  capability: read
+  reason: The source in parts (b) and (c) is the quaternion group $Q_8$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The target in part (c) is the dihedral group $D_4$.

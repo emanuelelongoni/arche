@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (a) concerns groups whose composition factors all have prime order.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (c) and (d) speak about having exactly one or at least two composition series.
+- atom: grp.series.counting-composition-series-flags-and-shuffles
+  capability: read
+  reason: The symbols $c(H)$ and $c(G)$ in part (b) denote the composition-series counts defined at the start of this proposition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) assumes that $N$ is a normal subgroup of $G$, so normality is part of the question.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (d) concerns the direct product $G \times H$ of two non-trivial finite groups.

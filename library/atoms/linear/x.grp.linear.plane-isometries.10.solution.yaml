@@ -22,6 +22,22 @@ references:
 - grp.linear.eg-glide-reflection
 - grp.linear.eg-reflection-in-a-line-off-the-origin
 - grp.zoo.euclidean-plane
+requires:
+- atom: grp.linear.eg-reflection-in-a-line-off-the-origin
+  capability: apply
+  reason: It gives the reflection in $x_1=1$ as $g=t_{(2,0)}\,\mathrm{Ref}(\pi/2)$, the starting expression for $h$.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: The conjugation formula for translations gives $\mathrm{Rot}(\pi/2)\,t_{(2,0)}=t_{(0,2)}\,\mathrm{Rot}(\pi/2)$ when the quarter turn is moved past the translation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A fixed point satisfies $h(x)=x$, which is the equation solved here to show that there is none.
+- atom: x.grp.linear.plane-isometries.03.solution
+  capability: apply
+  reason: It states $\mathrm{Rot}(\theta)\mathrm{Ref}(\varphi)=\mathrm{Ref}(\varphi+\theta/2)$, which gives $\mathrm{Rot}(\pi/2)\mathrm{Ref}(\pi/2)=\mathrm{Ref}(3\pi/4)$.
+- atom: grp.linear.o2-rotations-and-reflections.proof-follow-the-basis-vectors
+  capability: apply
+  reason: It gives the columns of $\mathrm{Ref}(\varphi)$ as $(\cos 2\varphi,\sin 2\varphi)$ and $(\sin 2\varphi,-\cos 2\varphi)$, hence rows $(0,-1)$ and $(-1,0)$ for $\varphi=3\pi/4$.
 annotations:
   technique_note:
   - None from the registry. The solution uses the decomposition and the multiplication rules, and checks the result

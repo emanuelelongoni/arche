@@ -28,3 +28,25 @@ source:
 references:
 - grp.free.schreier-basis
 - grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The map $F(a,b)\to C_2$ with $a,b\mapsto1$ is the homomorphism obtained from the universal property of the free group on two generators.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The set $E$ is the kernel of a homomorphism, so kernels of homomorphisms are used.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The set $T$ with elements $\varepsilon$ and $a$ is shown to be a Schreier transversal by checking images and proper prefixes.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The conclusion that $u=ba^{-1}$, $v=a^2$ and $w=ab$ form a free basis of $E$ is the Schreier basis theorem.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The assertion that $ba^{-1}$, $a^2$ and $ab$ are reduced as written uses the notion of a reduced word.
+- atom: grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
+  capability: apply
+  reason: The algorithm reading a word prefix by prefix and writing down $\gamma(t,y)$ is the cited proof of Schreier's lemma.
+- atom: grp.free.free-group
+  capability: read
+  reason: The final uniqueness of the reduced word in $u,v,w$ uses that a free basis gives every element a unique reduced word.

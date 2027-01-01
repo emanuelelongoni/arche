@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.products.semidirect-centre
 - grp.zoo.dn-centre
+requires:
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: It reduces centrality of $(x, j)$ in each semidirect product to the action fixing $x$ and the automorphism $\varphi_j$ being the identity.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: For $n \le 2$ the action by inversion is trivial, so this criterion identifies the group as $C_n \times C_2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Both factors of $C_n \times C_2$ are cyclic and hence abelian, which yields the abelian case $n \le 2$.
 annotations:
   technique_note:
   - None from the registry. Each part applies [[grp.products.semidirect-centre]].

@@ -22,3 +22,34 @@ references:
 - grp.nilpotent.class-two-commutator-pairing
 - grp.nilpotent.class-two-identities
 - grp.nilpotent.generalised-heisenberg
+requires:
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: The group $H(R)$ and the formula $[(a, b, c), (a', b', c')] = (0, 0, ab' - a'b)$ are obtained here from this general construction.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Elements such as $[(1, 0, 0), (0, c, 0)]$ are computed with the commutator of two group elements.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The identification $G' = Z(G)$ and the descriptions of $G'$ in the four cases use the derived subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation $Z(G) = \lbrace (0, 0, c) \rbrace$ is a computation of the centre.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The conclusion that $G$ has class exactly $2$ uses the definition of nilpotency class.
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: The derivation of $(a,b,c)^n$ uses identity 3 of this theorem, which rewrites $(xy)^n$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claims $G/Z(G)\cong R\times R$ and $G/Z\cong\mathbb{Z}/n\times\mathbb{Z}/n$ are statements about quotient groups.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The bullets use the order of an element when they call $G$ torsion-free and when they give elements of order $2$ and $4$.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The assertions that $H(\mathbb{F}_p)$ has exponent $p$ and that groups have no finite exponent are about the exponent of a group.
+- atom: grp.pgroups.eg-groups-of-order-8
+  capability: recognise
+  reason: The identification 'so it is $D_4$ and not $Q_8$' uses the table of the five groups of order $8$ and their numbers of elements of order $2$.

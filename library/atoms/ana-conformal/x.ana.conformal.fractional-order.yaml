@@ -16,6 +16,19 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true
 references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: The function $f$ is entire and its growth is expressed through $|f(z)|$, so the basic complex-holomorphic notions are used.
+- atom: ana.line.supremum
+  capability: read
+  reason: The order of $f$ is defined as an infimum of the numbers $\rho>0$ satisfying the given bound.
+- atom: ana.series.sum
+  capability: read
+  reason: Part (b) gives $f(z)=\sum_{k\ge0}\frac{(-1)^kz^k}{(2k)!}$ as an infinite series whose order and zeros must be examined.
+- atom: ana.conformal.hadamard
+  capability: read
+  reason: The hint for part (a) explicitly asks what Hadamard's factorisation says about an entire function with finitely many zeros.
 exercises:
 - atom: ana.conformal.hadamard
   capability: apply

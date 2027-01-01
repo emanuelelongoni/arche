@@ -13,6 +13,22 @@ source:
 references:
 - grp.nilpotent.eg-s4-maximal-subgroup-of-index-four
 - grp.nilpotent.false-frattini-supplement-infinite
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem takes $G$ to be nilpotent, so the definition of a nilpotent group is part of its hypothesis.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The subgroup $M$ is assumed maximal in the sense defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first conclusion that $M$ is normal in $G$ uses normality of subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The second conclusion is about the index $[G : M]$.'
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The last conclusion $G' \le M$ uses the derived subgroup $G'$.
 relations:
 - relation: uses
   target: grp.nilpotent.normaliser-condition

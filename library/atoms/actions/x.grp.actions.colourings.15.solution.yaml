@@ -31,6 +31,19 @@ references:
 - grp.actions.necklace-count
 - tech.tabulate-and-guess
 - x.grp.actions.colourings.10
+requires:
+- atom: grp.actions.pair-necklaces-and-bracelets
+  capability: read
+  reason: The opening count uses that a bracelet contains one necklace or a pair of mirror-image necklaces.
+- atom: grp.actions.necklace-count
+  capability: apply
+  reason: The necklace numbers for $6,7,8$ and the displayed formula for $N$ at $n=8$ come from the necklace count.
+- atom: grp.actions.bracelet-count
+  capability: apply
+  reason: The bracelet numbers $B=13, 18, 30$ and the displayed evaluation of the even-case formula at $n=8$ come from this count.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The multipliers $2$ and $4$ attached to $4$ and $2$ in the formula for $N$ at $n=8$ are values of Euler's function on the relevant divisors.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

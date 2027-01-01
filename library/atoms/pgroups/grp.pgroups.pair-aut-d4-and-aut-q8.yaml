@@ -46,3 +46,31 @@ references:
 - grp.pgroups.eg-frattini-of-small-p-groups
 - grp.zoo.d4
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first case works in $D_4$ with its elements $r^a s^\varepsilon$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The second case works in $Q_8$ with the elements $\pm 1, \pm i, \pm j, \pm k$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Both cases sort the automorphisms of the group by what they do to three cosets.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The three cosets $A$, $B$, $C$ are cosets of the Frattini subgroup $\Phi$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The four cosets of $\Phi$ are treated as the elements of the quotient group $G/\Phi$.
+- atom: grp.homs.eg-aut-of-d4
+  capability: apply
+  reason: The first case takes from there that $D_4$ has exactly the eight automorphisms $f_{i,j}$.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: The second case uses that $Q_8$ has exactly $24$ automorphisms.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The four automorphisms of $Q_8$ that fix every coset are identified as the inner ones $c_1, c_i, c_j, c_k$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The shared description maps $\operatorname{Aut}(G)$ into the matrix group $GL_2(\mathbb{F}_2)$.

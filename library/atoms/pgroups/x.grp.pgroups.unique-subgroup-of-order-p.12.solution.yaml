@@ -37,6 +37,31 @@ references:
 - grp.pgroups.order-p-squared-classification
 - grp.pgroups.subgroups-of-order-p-squared-group
 - tech.average-over-the-group
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Since the characteristic of $F$ is not $p$, $p$ is invertible and $p\,v=0$ forces $v=0$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The proof adds the vectors $g(v)\in V$ and uses scalar multiplication in $p\,v$.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Linearity gives $h(s_H)=\sum_{g\in H}(hg)(v)$ when $h$ acts on the sum.
+- atom: grp.pgroups.subgroups-of-order-p-squared-group
+  capability: apply
+  reason: It gives the $p+1$ subgroups $P_0,\ldots,P_p$ of order $p$ in a subgroup isomorphic to $C_p \times C_p$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: A group of order $p^2$ is $C_{p^2}$ or $C_p \times C_p$, so excluding the second makes it cyclic.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The Sylow subgroup $S$, when nontrivial, is treated as a nontrivial $p$-group with no subgroup $C_p \times C_p$.
+- atom: grp.pgroups.every-abelian-subgroup-cyclic
+  capability: apply
+  reason: A non-trivial $p$-group with no subgroup $C_p \times C_p$ has exactly one subgroup of order $p$.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: The Sylow subgroup, having exactly one subgroup of order $p$, is therefore cyclic or, when $p=2$, generalised quaternion.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]]: the sum of the images of $v$ over a subgroup is fixed by that subgroup,

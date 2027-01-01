@@ -32,6 +32,25 @@ references:
 - grp.order.zorn-equivalents.proof-round-of-implications
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: The partial choice functions are ordered by inclusion and a maximal element $g$ is obtained by Zorn's lemma after every chain has been shown to have an upper bound.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The construction is for a family of non-empty sets and produces a choice function, so the choice-function formulation is needed.
+- atom: grp.order.chains-and-antichains
+  capability: apply
+  reason: The proof verifies that the union of a chain of partial choice functions is again a partial choice function.
+- atom: grp.order.supremum
+  capability: apply
+  reason: The union is shown to be an upper bound of every member of the chain, which is the chain-bound condition needed for Zorn's lemma.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: The proof uses that $g$ is maximal, since adjoining one new pair would give a partial choice function strictly containing it.
+- atom: grp.order.poset
+  capability: read
+  reason: Ordering the set of partial choice functions by inclusion and comparing it with an enlarged member requires the partial-order axioms.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]]; [[tech.finitely-many-elements-lie-in-one-member]] (two pairs

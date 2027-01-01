@@ -18,3 +18,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question asks which step in an argument about a unique chief series is wrong.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The claimed conclusion concerns uniqueness of the composition series.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Steps 2 and 3 speak of maximal normal subgroups, whose definition is needed to judge them.

@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Step 3 of the argument uses the definition of a minimal normal subgroup of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The symbol $M'$ denotes the derived subgroup of $M$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbol $Z(M)$ denotes the centre of $M$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The distinction in Step 5 between abelian and non-abelian $M$ uses the definition of an abelian group.

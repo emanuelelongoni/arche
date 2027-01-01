@@ -29,6 +29,22 @@ references:
 - grp.order.finite-injective-iff-surjective
 - tech.compare-sizes-to-force-equality
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Both parts use that an injective map from the finite set $S$ or $G$ to itself is surjective, hence bijective, which is the criterion stated there.
+- atom: grp.foundations.associativity
+  capability: apply
+  reason: The regroupings such as $(b''b)b'=b''(bb')$ and $e(eb) = (ee)b$ use associativity of the operation on $S$.
+- atom: grp.foundations.group
+  capability: read
+  reason: The conclusion that $S$ is a group uses the identity, inverse and associativity laws required by the definition of a group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The calculation $f(f^{-1}(x) f^{-1}(y)) = x y = f(f^{-1}(xy))$ checks the multiplicativity needed for a homomorphism, and injectivity of $f$ then gives the law for $f^{-1}$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Once $f$ is shown bijective and its inverse a homomorphism from $G$ to $G$, the definition of an automorphism gives the conclusion of part (b).
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], [[tech.test-against-infinite-groups]].'

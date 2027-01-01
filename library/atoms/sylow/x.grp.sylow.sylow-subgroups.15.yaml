@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The question speaks of the set of all $p$-elements of $G$, so the meaning of a $p$-element is needed.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both parts use the union of all Sylow $p$-subgroups and part (b) uses $n_p(G)$.

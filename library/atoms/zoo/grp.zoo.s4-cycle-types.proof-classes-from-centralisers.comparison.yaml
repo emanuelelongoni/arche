@@ -19,3 +19,22 @@ source_proof_group:
 - grp.zoo.s4-cycle-types.proof-classes-from-centralisers
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.zoo.s4-cycle-types.proof-count-by-choosing-cycles
+  capability: reconstruct
+  reason: This is the cycle-choosing proof compared, which counts the elements and quotes the cycle-type criterion.
+- atom: grp.zoo.s4-cycle-types.proof-classes-from-centralisers
+  capability: reconstruct
+  reason: This is the centraliser proof compared, which turns the centralisers from part 4 into class sizes.
+- atom: grp.zoo.s4-cycle-types
+  capability: read
+  reason: The comparison refers to the centralisers from part 4 of the theorem and to the class sizes of $S_4$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: read
+  reason: The centraliser proof is said to prove, for $S_4$ alone, the half of the theorem which says two permutations of the same cycle type are conjugate.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The passage from the centraliser orders to the class sizes $1+6+3+8+6=24$ uses that a class size is the centraliser's index.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison names centralisers such as that of $v_3=(1\,2)(3\,4)$ and its order $8$.

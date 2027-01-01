@@ -19,3 +19,13 @@ source:
   last: 221
 references:
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.sl2-over-the-integers
+  capability: read
+  reason: The matrices $M$ acting on $\Omega$ form the group $SL_2(\mathbb{Z})$, with $S$, $T$ and $U$ among its elements.
+- atom: grp.actions.action
+  capability: read
+  reason: The lemma claims that $\ast$ satisfies the two rules of a group action on the irrational numbers.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third statement passes to the quotient $PSL_2(\mathbb{Z}) = SL_2(\mathbb{Z}) / \lbrace I, -I \rbrace$ and lets it act.

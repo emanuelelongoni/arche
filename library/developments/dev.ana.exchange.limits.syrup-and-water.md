@@ -31,7 +31,7 @@ Write all the shares into a table, with a row for each amount $m$ of syrup and a
 [^lamps]: [In the page on what can be added](/read/dev.ana.near.completion.the-horizon) the lamps $1, 2, 3, \dots$ got a horizon. Here are two roads at once, and the edges are their horizons.
 
 [^square]: ![square]
-  The darker, the larger the share of syrup. Downwards there is more syrup, to the right more water. Towards the right edge the rows fade to white, towards the lower edge the columns become dark.
+  The stronger the shading, the larger the share of syrup. Downwards there is more syrup, to the right more water. Towards the right edge the rows fade away, towards the lower edge the columns become strongly shaded.
 
 On the right edge stand the limits of the rows, all $0$. On the lower edge stand the limits of the columns, all $1$. Whoever goes along the right edge comes to the corner with a $0$, and whoever goes along the lower edge comes with a $1$. And one can come to the corner through the middle of the table, too.
 
@@ -50,7 +50,7 @@ So "infinitely much of both" does not name a mixture. The corner has no value, a
 It is easy to be on one's guard with jugs. Here is the same trap once more. Take the functions $x, x^2, x^3, \dots$ for $0 \le x \le 1$. Each of them is continuous. For each $x$ the values $x^n$ converge: to $0$ if $x < 1$, and to $1$ if $x = 1$. So there is a limit function, and [it has a jump][^powers].
 
 [^powers]: ![powers]
-  The functions $x^n$ for $n = 1, 2, 4, 8, 16, 32$, and dark for $n = 64$. The limit is $0$, and only at the last point it is $1$.
+  The functions $x^n$ for $n = 1, 2, 4, 8, 16, 32$, and as a strong line for $n = 64$. The limit is $0$, and only at the last point it is $1$.
 
 :::atom ana.exchange.false-pointwise | Is a limit of continuous functions continuous?
 Let $f_1, f_2, \dots$ be continuous functions on $0 \le x \le 1$ such that $f_n(x)$ converges for every $x$, and let $f(x)$ be the limit. Then $f$ is continuous.

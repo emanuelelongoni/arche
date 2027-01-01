@@ -53,3 +53,22 @@ references:
 - grp.pgroups.extraspecial-classification
 - grp.pgroups.central-product-factor-properties
 - grp.products.centre-of-product
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroups $A$ and $B$ that get identified are central, and part 2 places $H \cap K$ in $Z(P)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The external central product is formed as a quotient of the direct product $G \times H$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives $Z(G \times H) = Z(G) \times Z(H)$, which makes $D_\theta$ normal so that the quotient exists.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The central product $G \circ_\theta H$ is defined as the quotient $(G \times H)/D_\theta$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The internal central product asks that $P$ be the product $H_1 H_2 \cdots H_n$ of its subgroups.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The two descriptions are compared through injective and surjective homomorphisms and isomorphisms.

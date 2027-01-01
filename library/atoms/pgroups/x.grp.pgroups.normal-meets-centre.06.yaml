@@ -21,3 +21,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The inductive step is for a finite $p$-group $G$ and a normal subgroup of it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line E forms the image $\bar N$ of the normal subgroup $N$ in the quotient.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The candidate lines involve $Z(G)$ and the centre $Z(\bar G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines A, D and E work in the quotient $\bar G=G/Z_0$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Line B introduces the cyclic subgroup $Z_0=\langle z\rangle$, and line F mentions a cyclic quotient.

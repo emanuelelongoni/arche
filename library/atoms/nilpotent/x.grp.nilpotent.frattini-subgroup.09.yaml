@@ -15,3 +15,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Both parts ask for groups with a non-trivial Frattini subgroup, so the reader needs the definition of that subgroup.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Part (a) asks for a group that is not nilpotent, so the notion of a nilpotent group is essential to the question.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) asks for a group with trivial centre, so the definition of the centre is needed.

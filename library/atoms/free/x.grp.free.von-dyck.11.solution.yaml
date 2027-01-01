@@ -30,6 +30,31 @@ references:
 - grp.zoo.s3-automorphisms
 - tech.define-on-generators-and-check-relations
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The opening criterion says that an endomorphism of a finite group is an automorphism exactly when it is onto, which uses the definition of an automorphism.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: This theorem turns solutions of the relators into endomorphisms and selects those whose values generate the group as the onto ones.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: The equality $Q_8 = \langle a, b \mid a^4, a^2 b^{-2}, b a b^{-1} a \rangle$ is the presentation used to count possible pairs $x,y$ in $Q_8$.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The count of $6$ choices for $x$ and then $4$ choices for $y$ uses the description of the elements of $Q_8$ and the generation criterion for $x,y$ with $y = \pm x$ excluded.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The check $y x y^{-1} = -x = x^{-1}$ uses $y x = - x y$ and the multiplication facts for $Q_8$ that give $x \cdot (-x) = -x^2 = I$.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: The equality $D_5 = \langle r, s \mid r^5, s^2, srsr \rangle$ is the presentation used for part (b).
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The classification of a possible image $x$ as a rotation or reflection and the check $(yx)^2 = e$ use the normal forms and relations in $D_5$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: For $1 \le k \le 4$ the power $\rho^k$ generates all five rotations because the rotation subgroup has prime order $5$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.define-on-generators-and-check-relations]].'

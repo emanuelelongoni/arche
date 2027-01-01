@@ -19,6 +19,10 @@ references:
 - grp.linear.bruhat-cell-size
 - grp.permutations.inversions
 - tech.count-by-successive-choices
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The proof separates the inversions of $w$ into the pairs not involving $n$, which are exactly the inversions of $w'$, and the $k$ pairs involving $n$, so that $\ell(w)=\ell(w')+k$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]]: the permutation is built by inserting the values one at a time, and the

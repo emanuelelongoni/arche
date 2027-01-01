@@ -34,6 +34,40 @@ references:
 - tech.act-by-conjugation-on-subgroups
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: They provide the Sylow $p$-subgroups, their conjugacy and the counts $n_p\in\{1,m\}$ that open the cases.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms the quotients $G/P$ and $G/K$ and uses their group orders.
+- atom: grp.solvable.p-groups-solvable
+  capability: apply
+  reason: It makes $P$, the prime-power quotient and the $p$-subgroup $K$ solvable.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Its subgroup clause makes the image in $S_3$ or $S_4$ solvable, and its extension clause passes solvability from $K$ and $G/K$ to $G$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: This is the conjugation action on the $m$ Sylow subgroups whose point stabiliser is $N_G(P_1)$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: It identifies the kernel of the action with the intersection of the normalisers $N_G(P_i)$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Since $n_p=m$ is the index of $N_G(P_1)$ by orbit–stabiliser, it forces $|N_G(P_1)|=|G|/m=|P_1|$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives the identification $\varphi(G)\cong G/K$ that lets solvability of the image be read for $G/K$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: It says $S_3$ and $S_4$ are solvable, so every subgroup of them, including the image of $\varphi$, is solvable.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: For the check on $S_4$ it supplies $n_2=3$.
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: apply
+  reason: In the same check it gives the kernel $V_4$ and the isomorphism $S_4/V_4\cong S_3$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.act-by-conjugation-on-subgroups]]; [[tech.assemble-from-normal-subgroup-and-quotient]].'

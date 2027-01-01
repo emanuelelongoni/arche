@@ -133,12 +133,11 @@ piles:
       load: 3
       belief: The largest factor for areas is the determinant.
     form: choice
-    question: $A$ stretches the axes of space by $4$, $3$ and $\frac12$. How large can the factor for the area in a plane
-      be?
+    question: $A$ stretches the axes of space by $4$, $3$ and $\frac12$. What is the largest factor for the area that really occurs in a plane?
     options:
-    - at most $6$, the determinant
-    - at most $12$
-    - at most $16$
+    - $6$, the determinant
+    - $12$
+    - $16$
     notes:
     - The first two axes give more.
     - ''
@@ -191,17 +190,17 @@ piles:
       load: 2
       belief: The eigenvalues are squared.
     form: choice
-    question: $A$ has the eigenvalues $1$, $2$ and $5$. Which are the eigenvalues of $\Lambda^2A$?
+    question: A matrix $A$ with three rows has the eigenvalues $1$, $2$ and $5$. Which are the eigenvalues of $\Lambda^2A$?
     options:
     - $1,4,25$
     - $2,5,10$
     - $3,6,7$
     notes:
-    - A product $v\wedge v$ is $0$, so no eigenvalue is used twice.
+    - Each place of the list $1,2,5$ is used at most once in a product, because $v\wedge v=0$.
     - ''
     - Eigenvalues are multiplied here, not added.
     answer: 1
-    explanation: They are the products of two different ones.
+    explanation: One multiplies the numbers at two different places of the list of eigenvalues with multiplicities. Here the list is $1,2,5$. In a list with $5$ twice, $25$ would occur.
     lean:
       scope: To be written.
       status: open
@@ -216,7 +215,7 @@ piles:
       load: 3
       belief: The trace on the products is the square of the trace.
     form: numbers
-    question: What is the trace on the products of two vectors? The eigenvalues are given, with multiplicities.
+    question: The eigenvalues of a matrix with rational entries are given, with multiplicities. What is the trace on the products of two vectors?
     rows:
     - $1,1,1,1$
     - $1,-1$

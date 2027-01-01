@@ -28,3 +28,37 @@ references:
 - grp.sylow.elements-of-order-p
 - grp.sylow.normaliser-inside-normaliser
 - grp.sylow.sylow-count-factorial
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The allowed orders at each prime are orders of Sylow subgroups, and $P_7$ is a Sylow $7$-subgroup of order $7$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The allowed values of $n_3,n_5,n_7,n_{13}$ use that $n_p$ divides the Sylow index and is $1$ modulo $p$, while $|N_G(P_7)|=4095/15=273$ uses $n_7=[G:N_G(P_7)]$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Uniqueness at $324$, $3393$ and $4095$ is translated into normality, and the step $n_p>1$ in a simple group uses the same equivalence.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: The map to $S_4$ with kernel $K$ and the alternative map to $S_{13}$ at order $3393$ use the factorial obstruction for a small number of Sylow subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The estimate $|K|\ge 324/12=27$ uses $G/K$ as a copy of the image inside $S_4$, so its order divides both $324$ and $24$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The facts that $|G/K|$ divides $324$ and $24$, and that $273$ would divide $39$ if $N_G(P_7)\le N_G(Q)$, all use that a subgroup's order divides its group's order.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The supposition that $G$ is simple of order $4095$ and the final claim of non-simplicity use the definition that there is no proper non-trivial normal subgroup.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The counts $261\cdot 12$, $117\cdot 28$, $105\cdot 12$ and $15\cdot 6$ use that distinct subgroups of prime order share only the identity.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: The sentence 'It is not abelian' rests on the fact that a simple abelian group has prime order.
+- atom: grp.sylow.simple-embeds-in-alternating
+  capability: apply
+  reason: The factorial test $4095\mid k!/2$ for a simple group with a subgroup of index $k$ comes from embedding it in the alternating group on $k$ points.
+- atom: grp.sylow.normaliser-inside-normaliser
+  capability: apply
+  reason: The contradiction from $n_{13}(G)\mid n_7(G)=15$ while $n_{13}(G)=105$ is exactly the linked lemma on one Sylow normaliser inside another.

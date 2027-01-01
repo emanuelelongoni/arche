@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: One side of the equivalence is having exactly one maximal normal subgroup, so that notion is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The product condition is stated for two normal subgroups $M$ and $N$, so normal subgroups must be understood.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The condition compares $G$ with $MN$, so the product of subgroups must be defined.

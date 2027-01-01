@@ -62,6 +62,49 @@ references:
 - tech.bezout-on-exponents
 - tech.detect-in-a-concrete-model
 - tech.tabulate-and-guess
+requires:
+- atom: grp.free.false-relation-exponent-is-the-order.witness
+  capability: apply
+  reason: For $(m,n,t)=(5,2,2)$ the witness records that the relations force $a=e$, leaving $\langle b\rangle$ with $b^2=e$.
+- atom: grp.free.pair-square-and-collapse
+  capability: apply
+  reason: For $(3,3,2)$ Case 2 of the comparison forces $a=e$ from $a^3=e$, $b^3=e$ and $bab^{-1}=a^2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reductions $a=a^{26}(a^8)^{-3}=e$ and $a^d=(a^m)^u(a^{t^n-1})^v=e$ use the laws of integral exponents.
+- atom: grp.free.normal-form-set
+  capability: apply
+  reason: The replacement of the original relations by the derived relation $a^3=e$ uses the notion of normal forms and legal moves on relations.
+- atom: grp.free.metacyclic-by-generators.proof-realise-as-maps-of-pairs
+  capability: apply
+  reason: Step 1 with $m=3$, $n=2$, $t=2$ turns every word into one of the six words $a^ib^j$ with $0\le i<3$, $0\le j<2$.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Once those six words are normal forms, the theorem gives the upper bound of $6$ on the order.
+- atom: grp.free.model-gives-lower-bound
+  capability: apply
+  reason: The displayed models with distinct values of the normal forms force the matching lower bounds on the order.
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: When $t^n\equiv1\pmod m$ the theorem gives order $mn$ at once, and in part (c) it gives the group $M$ of order $nd$ satisfying $R'$.
+- atom: x.grp.free.words-and-relations.13.solution
+  capability: apply
+  reason: For $(8,3,3)$ and $(10,2,3)$ the result of Exercise 13(b) supplies the six or four words $a^ib^j$ once $a$ and $b$ commute.
+- atom: grp.free.group-specified-by-relations
+  capability: apply
+  reason: Part (c) concludes that $M$ maps onto every group satisfying the relations and therefore is the group generated subject to them.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity writes $d=\gcd(m,t^n-1)=um+v(t^n-1)$, which yields $a^d=e$ in every group satisfying the relations.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The model $D_3$ has six distinct symmetries $a^ib^j$ with $a$ a rotation and $b$ a reflection satisfying $a^3=e$, $b^2=e$ and $bab^{-1}=a^{-1}$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The test model $V_4$ provides two commuting nonidentity elements $a,b$ with $a^2=b^2=e$ whose four products are distinct.
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: The theorem gives $b^j a^i b^{-j}=a^{i t^j}$, the conjugation formula used for the listed cases and in part (c).
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.bezout-on-exponents]], [[tech.detect-in-a-concrete-model]].'

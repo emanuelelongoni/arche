@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The groups $\operatorname{Aff}(\mathbb{F}_3)$ and $\operatorname{Aff}(\mathbb{F}_4)$ in the question are affine groups of lines.
+- atom: grp.linear.affine-group-with-linear-part
+  capability: read
+  reason: Part (c) uses the affine group $AGL_2(\mathbb{F}_2)$ of a vector space with its full general linear part.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The conclusions identify the groups with $S_3$ and $S_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) identifies $\operatorname{Aff}(\mathbb{F}_4)$ with $A_4$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each part asks for an isomorphism of groups.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: Part (c) refers to the subgroup $V$ of $S_4$ onto which the translations are to be carried.

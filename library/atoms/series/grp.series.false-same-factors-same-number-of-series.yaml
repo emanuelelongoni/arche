@@ -12,3 +12,10 @@ source:
   last: 470
 references:
 - grp.series.composition-series-of-cyclic-groups
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The hypothesis that two groups have the same composition factors supplies the common list of factors.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The conclusion compares how many composition series each of the two groups has.

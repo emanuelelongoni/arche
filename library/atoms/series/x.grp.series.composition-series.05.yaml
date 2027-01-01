@@ -19,3 +19,19 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: The argument claims to build a composition series and asks which step is wrong, so the reader needs the definition of a composition series.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Step 2 chooses $M_1$ as a maximal subgroup, so the reader needs the definition of a maximal subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 3 claims that $M_1$ is normal in $G$ and step 4 uses normal subgroups $K$, so the reader needs the definition of a normal subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Step 4 claims that $G/M_1$ is simple, so the reader needs the definition of a simple group.
+- atom: grp.homs.correspondence
+  capability: state
+  reason: Step 4 describes the normal subgroups of $G/M_1$ by the correspondence theorem, so the reader needs that theorem's statement.

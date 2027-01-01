@@ -14,3 +14,25 @@ source:
   last: 415
 references:
 - grp.nilpotent.p-nilpotent-for-all-p
+requires:
+- atom: grp.nilpotent.p-nilpotent-for-all-p
+  capability: state
+  reason: The example tests the subgroups $G_p$ and $G_{p'}$ and the failures of conditions (ii) and (iii) in that theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $9\nmid 12$ and $16,9\nmid 24$ rule out the sets as subgroups.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: It gives the eight $3$-cycles and the three double transpositions of $A_4$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It supplies the subgroup $V_4$ formed by the identity and the three double transpositions.
+- atom: grp.permutations.eg-order-census-s4-s5
+  capability: apply
+  reason: It gives the count of $16$ elements of orders $1,2,4$ and $9$ elements of orders $1,3$ in $S_4$.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: It makes the factors $C_3$ and $D_4$ nilpotent.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: It makes the product $C_3\times D_4$ nilpotent, so all four sets must be subgroups.

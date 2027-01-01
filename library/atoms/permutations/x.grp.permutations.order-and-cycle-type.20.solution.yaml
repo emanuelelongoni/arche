@@ -25,6 +25,13 @@ references:
 - grp.cosets.lagrange
 - grp.permutations.false-order-at-most-n
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The reduction to partitions uses that the order of a permutation is the least common multiple of its cycle lengths.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: The cases with coprime parts use that the least common multiple of coprime numbers is their product, as in $2(n-2)$ and $3(n-3)$.
 annotations:
   technique_note:
   - None from the registry. The solution writes down, for each residue class, a partition whose parts

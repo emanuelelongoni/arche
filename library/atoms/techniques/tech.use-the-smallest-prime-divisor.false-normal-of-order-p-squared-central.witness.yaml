@@ -13,3 +13,13 @@ source:
 refutes: tech.use-the-smallest-prime-divisor.false-normal-of-order-p-squared-central
 references:
 - grp.homs.aut-of-v4
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The rotation subgroup $\langle r\rangle$ of $D_4$ has order $4=2^2$ and satisfies $s r s^{-1}=r^{-1}\ne r$.
+- atom: grp.cosets.normal-subgroup
+  capability: recognise
+  reason: The subgroup $\langle r\rangle$ is normal in $D_4$, which is the first condition the witness needs.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Because $s r s^{-1}=r^{-1}\ne r$, the element $r$ does not commute with $s$, so it is not central and the subgroup is not contained in the centre.

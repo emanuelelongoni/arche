@@ -23,6 +23,13 @@ references:
 - grp.permutations.subgroup-half-even
 - tech.abelianise
 - tech.abelianise.eg-order-twice-odd
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign restricts to a homomorphism $H \to \{1,-1\}$ whose kernel consists of the even permutations.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: For the restricted sign homomorphism $f\colon H\to\lbrace 1,-1\rbrace$, this gives $|H|=|\operatorname{im}f|\cdot|\ker f|$, so $|\operatorname{im}f|$ divides the odd order $|H|$.
 annotations:
   technique_note:
   - '[[tech.abelianise]]: the question is pushed into the image of the sign.'

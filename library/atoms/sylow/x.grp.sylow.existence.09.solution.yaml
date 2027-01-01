@@ -23,6 +23,28 @@ references:
 - grp.sylow.sylow-descends-to-subgroup
 - tech.act-on-cosets
 - tech.restrict-the-action-to-a-subgroup
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: It supplies the action by left multiplication on the left cosets of $P$ that the first ordered line uses.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives the number of left cosets of $P$ and says that the order of a subgroup divides the order of the group, as used in the counts and in line A.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: It states that the orbit sizes add to the size of the acted-on set, which line F uses to obtain an orbit of size prime to $p$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It says what the stabiliser of a coset is, so that the set in line D can be recognised as the stabiliser of $gP$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: It turns $hgP=gP$ into $g^{-1}hg\in P$, which is the stabiliser calculation attributed to line D.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It gives the product formula for the order of $H$ used when line H is applied to the chosen orbit.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: It says that a conjugate of $P$ is again a subgroup of the same order, which line A needs when it refers to the group of order $p^n$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.restrict-the-action-to-a-subgroup]].'

@@ -12,3 +12,10 @@ source:
   last: 504
 references:
 - grp.actions.cauchy
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim speaks of a group of even order, so the definition of the order of a group is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: The demanded conclusion is a subgroup of index $2$, so the index of a subgroup must be understood.

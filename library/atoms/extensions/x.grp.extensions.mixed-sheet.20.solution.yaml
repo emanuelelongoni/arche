@@ -46,6 +46,22 @@ references:
 - tech.orbit-sizes-divide-the-order
 - tech.use-the-transfer
 - x.grp.extensions.burnside-normal-complement.09
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counting theorem gives $n_{11}\mid 12$ and $n_{11}\equiv 1\pmod{11}$, so $n_{11}=1$ or $12$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Once $N_G(P)$ has order $11$, the subgroup $P=N_G(P)$ is cyclic and hence central in itself.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: The theorem produces a normal $11$-complement $K$ of order $12$ with $G=KP$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit sizes of $P$ on the $11$ elements of $K\setminus\{e\}$ divide $11$, so each is $1$ or $11$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $|K|=12$, Cauchy's theorem supplies an element of order $2$ and one of order $3$ in $K$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.use-the-transfer]], through Burnside''s theorem; [[tech.orbit-sizes-divide-the-order]]:

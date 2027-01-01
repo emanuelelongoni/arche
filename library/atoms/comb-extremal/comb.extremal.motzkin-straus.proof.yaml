@@ -19,6 +19,13 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof works with the edges and neighbours of $G$ in the quadratic form $f(p)=\sum_{xy\text{ an edge}}p_xp_y$.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Step 1 derives $\sum p_x^2\ge\frac1k$ for weights on $k$ vertices by Cauchy–Schwarz and hence bounds $f(p)$.
 proves: comb.extremal.motzkin-straus
 parts:
 - id: idea

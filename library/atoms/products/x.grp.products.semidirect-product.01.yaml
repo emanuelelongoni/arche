@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The computations use the semidirect products $C_7 \rtimes_2 C_3$ and $C_4 \rtimes_{-1} C_2$ and their twisted pair multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the orders of $(3,1)$ and $(3,0)$.

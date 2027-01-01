@@ -16,6 +16,22 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.second-isomorphism
 - grp.series.series-on-subgroups-and-quotients.proof-restrict-and-compose-quotient-maps
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The answer computes $\ker\rho$ as the set of elements $x$ for which $\rho(x)$ is the identity.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The computation identifies the identity of $G_i/G_{i+1}$ with the coset $G_{i+1}$ and uses $xG_{i+1}=G_{i+1}$ exactly when $x\in G_{i+1}$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It concludes that $H\cap G_{i+1}=\ker\rho$ is normal in $H\cap G_i$ because a kernel is normal.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: It also uses that the image of the homomorphism $\rho$ is a subgroup of $G_i/G_{i+1}$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The final sentence uses the first isomorphism theorem to identify $(H\cap G_i)/(H\cap G_{i+1})$ with the image of $\rho$.
 annotations:
   technique_note:
   - None from the registry. The step computes a kernel from the definition of the quotient map.

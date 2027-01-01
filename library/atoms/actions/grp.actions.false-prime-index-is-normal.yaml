@@ -16,6 +16,13 @@ source:
   last: 368
 references:
 - grp.actions.smallest-prime-index
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim tests whether a subgroup of prime index is normal, so the notion of index is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of a subgroup is exactly what the claim asserts, so its defining condition must be known.
 title: Prime index alone does not give normality
 gist: Without the word smallest, the theorem on subgroups of smallest prime index is false.
 parts:

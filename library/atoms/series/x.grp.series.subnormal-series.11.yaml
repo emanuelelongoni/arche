@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question begins with a Sylow $p$-subgroup and asks for intersections of Sylow type.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis on $H$ is that it is subnormal in $G$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The set $P\cap H$ must be seen as a subgroup of $H$ before it can be called a Sylow subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks when a subnormal Sylow subgroup is normal in $G$.

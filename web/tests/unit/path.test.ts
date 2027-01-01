@@ -73,7 +73,7 @@ test("what one puts off is passed over, and an aim that is no longer there does 
 
 test("four different aims are proposed, and what one knows from elsewhere counts", () => {
   const b = sure((i) => d.readings[i].needs.length === 0);
-  const list = suggest(d, b, [], said({ grounds: ["philosophy"] }));
+  const list = suggest(d, b, [], said({ grounds: ["computing"] }));
   assert.equal(new Set(list.map((o) => o.id)).size, 4);
   const ideas = list.filter((o) => o.id.startsWith("idea:"));
   assert.ok(ideas.length === 2 && ideas.every((o) => o.because));

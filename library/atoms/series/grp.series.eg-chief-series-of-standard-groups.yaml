@@ -30,3 +30,40 @@ references:
 - grp.zoo.q8-subgroup-lattice
 - grp.zoo.s4-normal-series
 - grp.zoo.s5-normal-subgroups-and-subgroups
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The example works throughout with chief series, their normal-subgroup chains and their factors.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: For $C_{12}$ this gives one subgroup of each divisor order and the containment order that produces the three chains.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: The cases $D_4$ and $D_6$ read their normal subgroups and the resulting chief-series chains from this classification.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: For $A_4$ the only proper nontrivial normal subgroup is $V_4$, forcing the single chief series $A_4>V_4>1$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The factor written $C_2\times C_2$ in the $A_4$ and $S_4$ cases is the Klein four-group $V_4$.
+- atom: grp.zoo.s4-normal-series
+  capability: apply
+  reason: The chain $1<V_4<A_4<S_4$ gives the unique chief series of $S_4$.
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: apply
+  reason: For $S_5$ this supplies the normal subgroups $1,A_5,S_5$ and hence its single chief series.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: The simplicity of $A_5$ is used both for $S_5$ and to restrict the normal subgroups of $A_5\times C_2$.
+- atom: grp.cosets.disjoint-normals-commute
+  capability: apply
+  reason: In $A_5\times C_2$, a normal subgroup meeting $A$ only in $e$ commutes elementwise with $A$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: The centraliser of the factor $A$ in $A_5\times C_2$ is $Z(A_5)\times C_2$, which restricts where such a subgroup can lie.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Factors of index $2$ or $3$ are identified as $C_2$ or $C_3$ because a group of prime order is cyclic.
+- atom: grp.cosets.eg-normal-subgroup-lattices
+  capability: apply
+  reason: This lists the six subgroups of $Q_8$ and states that all are normal, giving its three chief series.

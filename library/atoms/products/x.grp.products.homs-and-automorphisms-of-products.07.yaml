@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question compares abelianness of $\operatorname{Aut}(G)$, $\operatorname{Aut}(H)$ and $\operatorname{Aut}(G\times H)$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim is about whether the relevant automorphism groups are abelian.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group in the conclusion of the claim is the direct product $G\times H$.

@@ -17,6 +17,22 @@ source:
 references:
 - grp.abelian.false-cyclic-decomposition-unique
 - grp.abelian.finite-structure
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The conclusion names $A_{r_j}$ and $A_p$, so the definition of the primary components of an abelian group is needed.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The second assertion is formulated for an internal direct sum of non-trivial subgroups $B_j$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: In the cyclic case the text assumes that every $A_p$ is cyclic and works with cyclic subgroups $Z_l$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The cyclic case uses that a non-trivial subgroup of $A_p$ contains the one subgroup of order $p$ that a cyclic group has.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The passage from an element $h$ of order $p^k$ to $h^{p^{k-1}}$ of order $p$ uses this result.
 relations:
 - relation: contrasts-with
   target: grp.abelian.finite-structure

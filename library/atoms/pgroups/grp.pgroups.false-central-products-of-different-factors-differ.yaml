@@ -11,3 +11,16 @@ source:
   first: 588
   last: 600
 references: []
+requires:
+- atom: grp.pgroups.central-product
+  capability: read
+  reason: The symbols $D_4 \circ D_4$ and $Q_8 \circ Q_8$ are central products, so the reader must unpack the construction and the identification of central subgroups.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The statement compares $D_4$ with $Q_8$, so the dihedral group $D_4$ must be known.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The statement uses the quaternion group $Q_8$ as one of the two factors.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Saying that the two central products are different groups means that they are not isomorphic.

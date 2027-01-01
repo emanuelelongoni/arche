@@ -16,3 +16,10 @@ references:
 - grp.abelian.dual-of-cyclic
 - grp.abelian.false-killed-subgroups-determine-infinite
 - grp.abelian.power-and-torsion-subgroups
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The definition of a character as a homomorphism into the non-zero complex numbers lets the values of a character on the integers be read from its value at $1$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: The proposition says that an isomorphism preserves the order of elements, so the element $-1$ of order $2$ cannot occur in an isomorphic copy of the integers that has no such element.

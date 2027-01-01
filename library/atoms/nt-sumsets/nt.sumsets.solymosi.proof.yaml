@@ -25,6 +25,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Cauchy and Schwarz gives $\sum_\lambda r(\lambda)^2\ge\frac{n^4}{|A\cdot A|}$ from $\sum_xp(x)=n^2$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The proof counts pairs on each slope and the choices of $a$ and $c$ on consecutive slopes by multiplying numbers of choices, giving at least $(m-1)4^i$ points of $(A+A)^2$.
 proves: nt.sumsets.solymosi
 parts:
 - id: idea

@@ -13,6 +13,13 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: top.trace.paths
+  capability: read
+  reason: Each $\gamma_{ij}$ is a path in the plane from $a_i$ to $b_j$, and a common point of two such paths is their meeting at some point of their images.
+- atom: ana.near.maps
+  capability: read
+  reason: The paths $\gamma_{ij}$ are required to be continuous, so the notion of a continuous map between metric spaces is being used.
 relations:
 - relation: illuminates
   target: comb.graphs.k5

@@ -23,6 +23,16 @@ references:
 - grp.order.equivalence-and-partition
 - grp.permutations.order-of-sn
 - tech.count-by-successive-choices
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: The count treats a relation on $S$ as a subset of the $n^2$ pairs and separates the diagonal pairs from the opposite pairs.
+- atom: comb.tally.maps
+  capability: apply
+  reason: The formulas $4^3$, $4 \cdot 3 \cdot 2$, $3^4$ and the count of subsets of the $n^2$ pairs come from the basic counts of maps and subsets.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The surjection count in (b) subtracts and adds back the maps missing one or two points of $X$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

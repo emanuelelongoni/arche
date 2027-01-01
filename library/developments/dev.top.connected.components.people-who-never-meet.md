@@ -33,9 +33,9 @@ There are two ways to say what a piece is.
 
 [^relation]: Such a relation is called an *equivalence relation*. It divides a set into classes that do not overlap. [What does a part inherit?](/read/dev.top.built.patching.cut-and-join)
 
-*With colours.* Take a point $x$, and all connected parts of the space that contain $x$. They all contain $x$, so [their union is connected][^union]. It is the largest connected part that contains $x$. Call it $C(x)$, the *component* of $x$.
+*With colours.* Take a point $x$, and all connected parts of the space that contain $x$. The point $x$ alone is one of them, and they all contain $x$. So [their union is connected][^union]. It is the largest connected part that contains $x$. Call it $C(x)$, the *component* of $x$.
 
-[^union]: Connected parts with a common point have a connected union, and a connected part stays connected if one adds points that it touches. [Can a space be in one piece although one cannot walk across it?](/read/dev.top.connected.building.no-first-step)
+[^union]: If one takes at least one connected part, and all the parts taken have a common point, then their union is connected. And a connected part stays connected if one adds points that it touches. [Can a space be in one piece although one cannot walk across it?](/read/dev.top.connected.building.no-first-step)
 
 Can two components overlap? If $C(x)$ and $C(y)$ share a point $z$, then $C(x)$ is a connected part that contains $z$, so it lies in $C(z)$. Then $C(z)$ is a connected part that contains $x$, so it lies in $C(x)$. Hence $C(x) = C(z)$, and in the same way $C(y) = C(z)$. So two components are equal or have no common point.
 
@@ -45,7 +45,7 @@ Every point $x$ of a space lies in a largest connected part, its *component*. Tw
 
 A component is closed, because one may add all the points that it touches, and it stays connected. But it is already the largest connected part. So nothing was added.
 
-A path component is connected, because [one can walk across it](/read/dev.top.connected.countable-holes.more-routes-than-holes), and it contains $x$. So it lies in $C(x)$.
+If a path leads from $x$ to $y$, then its beginning leads from $x$ to each point on the way. So the path stays inside the path component of $x$. Hence one can walk between any two points of the path component without leaving it, over $x$ if necessary. So [it is connected](/read/dev.top.connected.countable-holes.more-routes-than-holes), and it contains $x$. So it lies in $C(x)$.
 
 :::pause
 The curve $y = \sin \frac1x$ for $0 < x \le 1$ and the wall of all $(0, y)$ with $-1 \le y \le 1$ form a space. How many components has it, and how many path components?
@@ -123,20 +123,20 @@ For each part is connected, and a larger connected set would meet a second part.
 
 [^straight]: If $a < b$ and $a' < b'$, then also $(1 - t) a + t a' < (1 - t) b + t b'$ for $0 \le t \le 1$. So everybody walks straight and with constant speed to the new place, and no two ever meet.
 
-**On the circle.** Choose [complex numbers of absolute value $1$][^circle] as places. Turn the whole circle so that Anna stands at $1$. Then Ben and Clara stand at different places of the circle without the point $1$, and this is an open interval: the angles from $0$ to $2 \pi$. So an arrangement is the same as Anna's place on the circle and two different numbers $\beta$ and $\gamma$ between $0$ and $2 \pi$. For these there are two orders, $\beta < \gamma$ and $\gamma < \beta$. Each order gives an open set, and one can walk in it, by moving Anna along the circle and the other two straight. So there are two pieces.
+**On the circle.** Choose [complex numbers of absolute value $1$][^circle] as places. Turn the whole circle so that Anna stands at $1$. Then Ben and Clara stand at different places of the circle without the point $1$, and this is an open interval: the angles from $0$ to $2 \pi$. So an arrangement is the same as Anna's place on the circle and two different numbers $\beta$ and $\gamma$ between $0$ and $2 \pi$. For these there are two orders, $\beta < \gamma$ and $\gamma < \beta$. Each order gives an open set, and one can walk in it: Anna moves along the circle, while $\beta$ and $\gamma$ go straight to their new values and keep their order. So there are two pieces.
 
-[^circle]: If Anna is at $z_1$ and Ben at $z_2$, then after the turn Ben is at $z_2 / z_1$. The turn can be undone by multiplying with $z_1$. Both depend continuously on the places. The map $\varphi \mapsto \cos \varphi + i \sin \varphi$ from the interval between $0$ and $2 \pi$ to the circle without $1$ is a homeomorphism.
+[^circle]: If Anna is at $z_1$ and Ben at $z_2$, then after the turn Ben is at $z_2 / z_1$. The turn can be undone by multiplying with $z_1$. Both depend continuously on the places. The map $\varphi \mapsto \cos \varphi + i \sin \varphi$ from the interval between $0$ and $2 \pi$ to the circle without $1$ is a homeomorphism. It is continuous, and so is its inverse: the angle of $x + iy$ is $\pi - 2 \arctan \frac{y}{1 - x}$, and $1 - x$ is never $0$ there.
 
 **In the plane.** Let two arrangements be given. Choose three new places, different from each other and from all six old ones. Let Anna walk to her new place while the others wait. The others are only two points, and [the plane without two points can be walked across][^holes]. Then Ben walks, and then Clara. In the same way one gets from the new places to the second arrangement. So there is one piece.
 
 [^holes]: Even countably many holes do not stop a walker in the plane. [How many holes does it take to stop a walker?](/read/dev.top.connected.countable-holes.more-routes-than-holes)
 
 :::atom top.connected.places | People who may move but never meet
-Let $n$ people stand at different places. The space of their arrangements has $n!$ components on the line, $(n - 1)!$ components on the circle, and one component in the plane.
+Let $n \ge 1$ people stand at different places. The space of their arrangements has $n!$ components on the line, $(n - 1)!$ components on the circle, and one component in the plane.
 :::
 
 :::note
-*What is left in the plane?* There is one piece, so nothing remains to be counted. But the ways are interesting. If all people walk and come back to the old places, their paths may have been braided, and [not every braid can be undone](/atom/grp.braids.braid-group).
+*What is left in the plane?* There is one piece, so nothing remains to be counted. But the ways are interesting. If all people walk and come back to the old places, their paths may have been braided. With two or more people [some of these braids cannot be undone](/atom/grp.braids.braid-group): one cannot change the walk little by little into standing still, if the beginning and the end are kept and nobody may meet. An example is two people who walk once around each other.
 :::
 
 ::drills counting
@@ -149,8 +149,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A space has two kinds of pieces, made with colours and made with paths. The pieces of the walkers lie inside those of the colours.
 - The pieces need not be open. Only if they are is the space nothing but its pieces side by side.
 - If one can walk near every point, the pieces are open, and the two kinds are the same. This holds in every open set of $\mathbb R^n$.
-- To count pieces, divide the space into open parts by the signs of functions that are never $0$, and then walk inside each part.
-- To prove a thing at every point of a space in one piece, show that it spreads, and that its absence spreads too.
+- To count pieces, divide the space into open parts by the signs of finitely many continuous real functions that are never $0$. Then show that one can walk between any two points of the same part.
+- To prove a thing at every point of a space in one piece, show that it holds somewhere, that it spreads to near points, and that its absence spreads too.
 :::
 
 ## Problems
@@ -182,7 +182,7 @@ To the point $(a, b, c)$ of $\mathbb R^3$ belongs the polynomial $x^3 + a x^2 + 
 
 (b) For the roots $r_1, r_2, r_3$ let $\Delta = (r_1 - r_2)^2 (r_1 - r_3)^2 (r_2 - r_3)^2$. This is a polynomial in $a, b, c$, which you may use. Conclude that $X$ has exactly two components.
 
-(c) A real cubic with three different real roots changes continuously into one with only one real root and two others that are not real. Show that on the way it has a double root.
+(c) A real cubic with three different real roots changes continuously into one with only one real root and two others that are not real. Show that on the way it has a repeated root, which may be double or triple.
 +++ hint
 Do not move the coefficients. Move the roots.
 +++ hint
@@ -190,17 +190,17 @@ A real polynomial of degree $3$ has a real root, and if $u + iv$ is a root, so i
 +++
 (a) The coefficients are $a = -(r_1 + r_2 + r_3)$, $b = r_1 r_2 + r_1 r_3 + r_2 r_3$ and $c = - r_1 r_2 r_3$. They depend continuously on the roots. Order three real roots by size, $r_1 < r_2 < r_3$. One can walk straight from one such triple to another, and the order is kept. This gives a path between the polynomials. In the other case the roots are $r$, $u + iv$ and $u - iv$ with real $r, u$ and $v > 0$. Here too one can walk straight between two triples $(r, u, v)$, and $v$ stays positive. The coefficients are real: $-(r + 2u)$, $2ru + u^2 + v^2$ and $-r(u^2 + v^2)$.
 
-(b) The roots are different exactly if $\Delta \ne 0$. Every polynomial in $X$ has three real roots or exactly one. If all are real, $\Delta$ is the square of a real number that is not $0$, so $\Delta > 0$. If not, the square of the difference of the two conjugate roots is $(2iv)^2 < 0$. The other two differences are conjugate to each other, so their product is positive, and so is its square. Hence $\Delta < 0$. So the two sets are where $\Delta > 0$ and where $\Delta < 0$. They are open, and not empty, since $x^3 - x$ and $x^3 + x$ are in them. With (a) they are the components.
+(b) The roots are different exactly if $\Delta \ne 0$. Every polynomial in $X$ has three real roots or exactly one. If all are real, $\Delta$ is the square of a real number that is not $0$, so $\Delta > 0$. If not, number the roots so that $r_1 = r$ is real, $r_2 = u + iv$ and $r_3 = u - iv$, with $v > 0$. This does not change $\Delta$. Then $(r_2 - r_3)^2 = (2iv)^2 < 0$. And $(r_1 - r_2)(r_1 - r_3) = (r - u)^2 + v^2$ is positive, and so is its square. Hence $\Delta < 0$. So the two sets are where $\Delta > 0$ and where $\Delta < 0$. They are open, and not empty, since $x^3 - x$ and $x^3 + x$ are in them. With (a) they are the components.
 
-(c) Along the way $\Delta$ changes continuously from a positive to a negative number. So it is $0$ at some time, and then two roots are equal.
+(c) Along the way $\Delta$ changes continuously from a positive to a negative number. So it is $0$ at some time, and then at least two of the three roots are equal.
 :::
 
 :::write names proof | Changing the names
-Let $n$ people stand on a line, and let $X$ be the space of their arrangements. A permutation of the names carries each arrangement to another one, and so it carries $X$ to itself. Show that for any two components of $X$ exactly one permutation carries the first to the second. What does this say about the number of components? What is different on the circle?
+Let $n \ge 1$ people stand at different places on a line, and let $X$ be the space of their arrangements. A permutation of the names carries each arrangement to another one, and so it carries $X$ to itself. Show that for any two components of $X$ exactly one permutation carries the first to the second. What does this say about the number of components? What is different on the circle?
 +++ hint
 A component is an order. Write it as a list of names from left to right.
 +++
 A component consists of the arrangements in which the names, read from left to right, form a fixed list. Renaming changes the entries of the list. For two lists of the same $n$ names there is exactly one way to rename the first into the second: the first entry must become the first entry, and so on. So the components are as many as the permutations, $n!$. One says that the group of the permutations acts [simply transitively](/read/dev.grp.actions.torsor.points-without-origin) on the components.
 
-On the circle one can still get from each component to each other one, but not in one way only. Fix a component, that is, a cyclic order. Rename everybody as their next neighbour in this order. This keeps the component, and so do the $n$ renamings that one gets by repeating it. No others do, for as soon as the new name of one person is known, the cyclic order gives all the others. For another component the $n$ renamings are in general different ones, but there are $n$ again. So there are $n! / n = (n - 1)!$ components.
+On the circle a component is a cyclic order. Take two of them, which may be equal, and choose the new name of one person. Then the second order gives the new names of all the others. So exactly $n$ renamings carry the first component to the second, and this is only one if $n = 1$. For two equal orders they are the renamings in which everybody gets the name of the person $k$ places further on, with $k = 0, 1, \dots, n - 1$. Each of the $n!$ renamings carries the first component to one of the components, and each component is reached by $n$ of them. So there are $\frac{n!}{n} = (n - 1)!$ components.
 :::

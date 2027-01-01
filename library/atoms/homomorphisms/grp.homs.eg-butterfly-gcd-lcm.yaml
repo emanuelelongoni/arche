@@ -18,3 +18,13 @@ source:
   last: 394
 references:
 - grp.foundations.lattice-of-z
+requires:
+- atom: grp.homs.butterfly
+  capability: read
+  reason: The displayed identity is said to be the butterfly lemma read as an equality of orders of its quotients.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The substitutions $m\mathbb{Z}\cap n\mathbb{Z}=\operatorname{lcm}(m,n)\mathbb{Z}$ and $m\mathbb{Z}+n\mathbb{Z}=\gcd(m,n)\mathbb{Z}$ identify $C$, $K$, $L$ and $R$ with the displayed subgroups.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The step that $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$ for positive $m\mid n$ is the quotient-order fact for cyclic groups.

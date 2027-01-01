@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-abelianisation-z-means-infinite-cyclic
 references:
 - grp.free.trefoil-two-presentations
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness uses the presentation $\langle a, b \mid a^2 = b^3 \rangle$ for the group $T$.
+- atom: grp.free.trefoil-two-presentations
+  capability: apply
+  reason: The quoted statement that the largest abelian quotient of $T$ is $\mathbb{Z}$ is statement 4 of this theorem.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The assignment $a \mapsto (1\,2)$ and $b \mapsto (1\,2\,3)$ extends because the relator takes the value $e$, which is the condition given by that theorem.

@@ -21,3 +21,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The quoted argument speaks of a normalised cocycle and of the cocycle identity, both defined there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question requires $A$ to be a normal subgroup and uses conjugation by elements outside it, so normality is part of the claim.

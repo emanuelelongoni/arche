@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question is about solutions in $F(a, b)$ and the length of its elements, so the free group must be known.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The question asks which solution is shortest and how many have length at most $6$, so the notion of word length is needed.

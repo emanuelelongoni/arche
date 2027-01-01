@@ -30,6 +30,25 @@ references:
 - grp.pgroups.counting-subgroups
 - tech.act-by-conjugation-on-subgroups
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: It gives the action $g\cdot H=gHg^{-1}$ on $\operatorname{Sub}(G)$ and that $gHg^{-1}$ is a subgroup.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For a $p$-group acting on a finite set it gives $\lvert\operatorname{Sub}(G)\rvert\equiv\lvert\operatorname{NSub}(G)\rvert\pmod p$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: The size of an orbit divides $\lvert G\rvert$, so an orbit that is not a single point has size divisible by $p$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: For $D_4$ it gives the ten subgroups and identifies the four reflection subgroups as the non-normal ones.
+- atom: grp.order.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It records that every subgroup of $Q_8$ is normal, which gives the six normal subgroups in the $Q_8$ check.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It gives the six subgroups of $Q_8$ used in the check.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]]: the group acts on its own subgroup lattice. [[tech.count-fixed-points-mod-p]]:

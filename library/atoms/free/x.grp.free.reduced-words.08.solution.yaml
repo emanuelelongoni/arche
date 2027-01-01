@@ -16,6 +16,13 @@ references:
 - grp.free.false-terminating-rewriting-has-unique-normal-forms
 - grp.free.reduced-words-form-a-group
 - grp.free.reduced-words.proof-diamond-lemma
+requires:
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: The example $w=a\,a^{-1} a$ shows that deleting the overlap $a^{-1} a$ removes a letter of $a\,a^{-1}$ and leaves a word with no inverse pair.
+- atom: grp.free.words-over-an-alphabet
+  capability: apply
+  reason: The failure is described by saying that $P_1$ is no longer a subword of $w_2$ in those places.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by testing the claim of step 5 on the smallest word where

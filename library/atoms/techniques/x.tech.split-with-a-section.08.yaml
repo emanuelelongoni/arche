@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The set $H$ consists of matrices over the integers with the usual matrix product, so the matrix group over a commutative ring provides the object.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $\mathbb{Z}^2$ in $\mathbb{Z}^2\rtimes\mathbb{Z}$ is the direct product of two copies of $\mathbb{Z}$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The notation $\mathbb{Z}^2\rtimes\mathbb{Z}$ and the requested action are those of a semidirect product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim to be shown is the isomorphism $H\cong\mathbb{Z}^2\rtimes\mathbb{Z}$.

@@ -22,3 +22,28 @@ references:
 - grp.abelian.torsion-generators-finite
 - grp.abelian.torsion-need-not-split
 - grp.abelian.torsion-subgroup
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The proof uses that $A$ is abelian to make the chosen lifts commute and to conclude $A=T\oplus F$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $A/T$ and $A/F$ are formed and used as groups, so the quotient group structure is needed.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: It is needed when $A/T$ and then $T\cong A/F$ are declared finitely generated as quotients of $A$.
+- atom: grp.abelian.finitely-generated-torsion-free-is-free
+  capability: apply
+  reason: Since $A/T$ is finitely generated and torsion-free, it is free abelian on a basis $\bar a_1,\dots,\bar a_r$.
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: The chosen lifts $a_i\in A$ define the homomorphism $s\colon A/T\to A$, and uniqueness on the basis makes its composite with the quotient map the identity.
+- atom: grp.products.complement
+  capability: read
+  reason: The image $F=s(A/T)$ is shown to be a complement of $T$, and the conclusion $A=T\oplus F$ uses that notion.
+- atom: grp.abelian.torsion-generators-finite
+  capability: apply
+  reason: At the end a finitely generated abelian group all of whose elements have finite order is declared finite.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The identification $T\cong A/F$ comes from viewing $T$ as the quotient of $A$ by the complementary subgroup $F$.

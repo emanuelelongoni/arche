@@ -23,6 +23,28 @@ references:
 - grp.cosets.lagrange
 - grp.order.congruence-on-group
 - grp.order.counting-by-classes
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The reduction speaks of the class of $e$ and of every class of the relation, so the notion of a class of an equivalence relation is needed.
+- atom: grp.cosets.coset
+  capability: read
+  reason: If the blocks are cosets then the block of $e$ is $eH$, which allows the reduction to test whether it is a subgroup.
+- atom: grp.order.counting-by-classes
+  capability: apply
+  reason: Counting by classes turns equal class size $k$ into the assertion that $k$ divides $|G|$.
+- atom: grp.foundations.one-step-subgroup-test
+  capability: apply
+  reason: The claim that the two-element set with $e$ and $x$ is a subgroup uses the subgroup test once $x^2 = e$ is known.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The Klein four-group data say that every non-identity element has $x^2 = e$ and that its non-identity elements are $a, b, c$ in $V_4$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: For the cyclic subgroup $C_4 = \langle a\rangle$, the order theorem makes the power $a^2$ distinct from $e$ and $a$, which is the failure of closure used in the example.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The classification restricts a group of order $4$ to $C_4$ or $V_4$, so these two cases exhaust the groups to check.
 annotations:
   technique_note:
   - None from the registry. The search is cut down by noting that a coset partition determines its subgroup

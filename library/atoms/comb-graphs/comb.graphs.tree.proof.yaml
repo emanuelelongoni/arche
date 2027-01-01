@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof removes an edge $xy$ and asks whether $x$ and $y$ remain connected, so it uses the graph notions of edge, path, cycle and component.
+- atom: comb.walks.shorten
+  capability: apply
+  reason: When $x$ and $y$ remain connected in the rest, the proof uses a path from $x$ to $y$ to form a cycle with $xy$.
+- atom: comb.count.handshake
+  capability: apply
+  reason: For a tree with $n$ vertices the degrees add up to twice the number of its $n-1$ edges, that is $2n-2$.
 proves: comb.graphs.tree
 parts:
 - id: idea

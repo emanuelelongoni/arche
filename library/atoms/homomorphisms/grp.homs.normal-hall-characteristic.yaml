@@ -17,6 +17,10 @@ source:
 references:
 - grp.homs.false-coprime-without-normal
 - grp.homs.false-normal-is-characteristic
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part 3 asserts that $H$ is characteristic in $G$, so invariance of a subgroup under every automorphism is used.
 relations:
 - relation: generalises
   target: grp.sylow.normal-iff-unique

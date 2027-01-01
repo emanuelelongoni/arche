@@ -30,6 +30,22 @@ references:
 - grp.sylow.order-pqr
 - grp.sylow.simple-of-order-60
 - tech.catch-elements-of-coprime-order
+requires:
+- atom: grp.permutations.orders-in-a-quotient
+  capability: apply
+  reason: It turns a prime not dividing $d$ into the claim that $N$ contains every element of that prime order, which starts all three parts.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the index $d = 60 / m$ satisfy the size and divisor relations used to compare $m$ with $60$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: In part (c), normality puts $g z g^{-1}$ in $N$ for every $g$ in $G$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The final conclusion that $G$ is simple uses the criterion that its only normal subgroups are the trivial subgroup and $G$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The contradiction in the case $m = 2$ turns $g z g^{-1} = z$ for every $g$ into the forbidden statement that $z$ commutes with every element of $G$.
 annotations:
   technique_note:
   - '[[tech.catch-elements-of-coprime-order]], with the counts given in the statement.'

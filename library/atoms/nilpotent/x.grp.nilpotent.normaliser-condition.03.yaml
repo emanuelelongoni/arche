@@ -18,3 +18,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Parts (a) and (c) begin with nilpotent groups, so the reader needs the definition of a nilpotent group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) writes $H$ normal in $K$ and $K$ normal in $G$, so the meaning of normal subgroup is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (b), (c) and (d) use finite index $n$ and index $4$, so the index of a subgroup must be understood.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (d) is set in $A_4$, so the reader needs this specific alternating group.

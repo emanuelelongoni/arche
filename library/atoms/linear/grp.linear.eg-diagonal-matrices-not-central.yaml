@@ -15,3 +15,16 @@ source:
   first: 330
   last: 332
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The diagonal matrices form the abelian group $T_n(F)$ in which the counterexample lies.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Centrality is tested by the failure of $\mathrm{diag}(t,1,\dots,1)$ to commute with $E_{12}(1)$.
+- atom: grp.linear.centre-of-gl
+  capability: read
+  reason: The centre consisting of scalars is much smaller than $T_n(F)$.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The matrix $E_{12}(1)$ used in the commutator test is the elementary transvection whose definition and action are given there.

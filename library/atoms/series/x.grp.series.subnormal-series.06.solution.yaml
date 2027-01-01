@@ -20,6 +20,13 @@ references:
 - grp.cosets.index-two-normal
 - grp.series.false-subnormal-prime-power-index-normal
 - grp.series.normal-closure-series
+requires:
+- atom: grp.series.normal-closure-series
+  capability: apply
+  reason: The proof starts the normal closure series and uses its behaviour when a term equals $G$, together with the criterion that $H$ is subnormal exactly when the series reaches it.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $[G:H]$ is finite, the proof splits it as $[G:H] = [G:N_1] \cdot [N_1:H]$ and uses that $p$ is prime.
 annotations:
   technique_note:
   - None from the registry. The solution combines the multiplicativity of the index with the test [[grp.series.normal-closure-series]].

@@ -19,6 +19,22 @@ references:
 - grp.linear.rotation-reflection-rules
 - grp.zoo.d4
 - grp.zoo.dn
+requires:
+- atom: grp.linear.plane-isometry
+  capability: read
+  reason: The example works with isometries of the plane, the subset $O_2$ fixing the origin, and rotations and reflections.
+- atom: grp.linear.euclidean-group-decomposition
+  capability: apply
+  reason: Writing $f(x)=Ax+a$ and carrying the average of the four corners to the average of their images uses this decomposition of an isometry.
+- atom: lin.maps.extension
+  capability: apply
+  reason: The bound of at most eight elements uses that a linear map is determined by its values on the basis $(1,1),(1,-1)$.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: The orders of $r$ and $f$, the relation $frf=r^{-1}$, and the formula $r^kf=\mathrm{Ref}(k\pi/4)$ all come from the multiplication rules for rotations and reflections.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The eight maps satisfying those relations are recognised as the dihedral group of order $8$ defined there.
 relations:
 - relation: illuminates
   target: grp.zoo.d4

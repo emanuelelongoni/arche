@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) and (b) use the index $[G:Z(G)]$ of the centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statements all involve $Z(G)$ and its order.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The statements ask for the order of the derived subgroup $G'$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Parts (b) and (c) quantify over finite $p$-groups.

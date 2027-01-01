@@ -26,6 +26,25 @@ references:
 - grp.free.finitely-many-subgroups-of-index-n
 - grp.free.universal-property
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.free.finitely-many-subgroups-of-index-n
+  capability: apply
+  reason: The theorem converts subgroups of index $3$ into homomorphisms to $S_3$ with transitive image, counted up to $2!$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism $G\to S_3$ is fixed by the pair $(\rho(g_1),\rho(g_2))$, and the uniqueness out of the free group is the same principle.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: A transitive subgroup of $S_3$ has an orbit of size $3$, so its order is divisible by $3$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: 'The count uses the proper subgroups of $S_3$ listed there: the trivial subgroup, three subgroups of order $2$ and one of order $3$.'
+- atom: grp.free.universal-property
+  capability: apply
+  reason: For every pair $(p,q)$ in $S_3$, it gives the unique homomorphism from the free group on $x$ and $y$ to $S_3$ sending $x\mapsto p$ and $y\mapsto q$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The count that all eight pairs in $A_3$ except $(e,e)$ generate $A_3$ uses that every non-identity element of a group of prime order generates it.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]. The passage from subgroups of index $3$ to homomorphisms

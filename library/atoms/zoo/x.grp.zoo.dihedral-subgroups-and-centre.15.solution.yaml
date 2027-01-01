@@ -22,6 +22,19 @@ references:
 - grp.zoo.dn-derived-subgroup-and-quotients
 - grp.zoo.dn-normal-subgroups
 - grp.zoo.false-dn-splits-off-its-centre
+requires:
+- atom: grp.zoo.dn-normal-subgroups
+  capability: apply
+  reason: 'The normal subgroup theorem lists every possible $N$: a subgroup $R_d$ of the rotations, $D_n$ itself, and, for even $n$, $H_{2,0}$ or $H_{2,1}$.'
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: For $N = R_d$ this theorem identifies the quotient $D_n / N$ as $D_d$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient group notion gives the trivial quotient for $N = D_n$ and order $2$ for the index-two subgroups.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $2$ is cyclic, giving the second alternative in the statement.
 annotations:
   technique_note:
   - None from the registry. The answer runs through the list of normal subgroups and names each quotient.

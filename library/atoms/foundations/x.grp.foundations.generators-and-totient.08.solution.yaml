@@ -24,6 +24,10 @@ references:
 - grp.foundations.wilson-theorem
 - tech.pair-off-with-an-involution
 - x.grp.foundations.cyclic-groups.07
+requires:
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The proof counts and adds the set $U$ of integers from $1$ to $n$ coprime to $n$, using that $|U| = \varphi(n)$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]] in (a): $a \mapsto n - a$ pairs off $U$, and its fixed points are excluded.

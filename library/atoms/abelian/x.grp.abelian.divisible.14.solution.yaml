@@ -35,6 +35,25 @@ references:
 - grp.abelian.subgroups-of-prufer
 - tech.pin-down-a-map-by-generator-images
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.extend-by-one-element
+  capability: apply
+  reason: With $K=0$ and $x=1$, it says that a homomorphism $\mathbb{Z}/n\to W$ is determined by $d=g(1)$ and occurs exactly when $nd=0$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $W[n]$ and the correspondence of homomorphisms with the elements killed by $n$ use the $n$-torsion subgroup.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: It identifies $(\mathbb{Q}/\mathbb{Z})[12]$ with the twelve classes $\overline{a/12}$ for $0\le a<12$.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: For $P=\mathbb{Z}(2^\infty)$ it gives $P[12]=P[4]$ of size $4$ and supplies the layers used in parts (b), (d) and (e).
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: Parts 1 and 5 show that the image of $\mathbb{Z}(2^\infty)$ in the finite group $\mathbb{Z}/8$ is a divisible subgroup and hence $0$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: A homomorphism from $\mathbb{Z}/4\times\mathbb{Z}/2$ is determined by the images $d_1$ of $(1,0)$ and $d_2$ of $(0,1)$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]; [[tech.study-the-nth-power-map]] for the sizes of $P[n]$.'

@@ -23,3 +23,31 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The claim concerns actions and subgroups of $Q_8$.
+- atom: grp.actions.action
+  capability: read
+  reason: The hypothesis and the candidate lines talk about an action of a group on a finite set.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The claim and line B use the orbits of the action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Line B and the contradiction use the stabiliser $(Q_8)_x$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The hypothesis and line D say which group elements fix all points of $X$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Line B writes the orbit size as the index $[Q_8:(Q_8)_x]$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Line E speaks of subgroups of $S_n$ and of $Q_8$ acting on $n$ points.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line F asserts that every subgroup of $Q_8$ is normal.
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Line G quotes Cauchy's theorem to obtain an element of order $2$.

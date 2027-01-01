@@ -23,3 +23,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: Lines A and C invoke Lagrange's theorem to restrict element orders and to make a proper subgroup of the prime-order group $K$ trivial.
+- atom: grp.cosets.product-formula
+  capability: state
+  reason: Line H uses the product formula to pass from $H \cap K = \lbrace e \rbrace$ to $\lvert HK \rvert = p \cdot p = p^2$.
+- atom: grp.actions.smallest-prime-index
+  capability: state
+  reason: Line G declares the index $p$ subgroups normal because $p$ is the smallest prime dividing $p^2$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: Line G recognises $G$ as the internal direct product of $H$ and $K$ from normality, trivial intersection and product $G$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: Line F passes from an element of order $p^2$ to $G$ cyclic and hence abelian.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: Lines B and E form the subgroups $H = \langle x \rangle$ and $K = \langle y \rangle$ of order $p$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: Line F uses that an element of order $p^2$ generates a cyclic subgroup of order $p^2$, and lines B and E identify the order of $\langle x \rangle$ and $\langle y \rangle$.

@@ -19,3 +19,28 @@ task:
   form: explore
 references:
 - grp.classification.eg-order-42-outline
+requires:
+- atom: grp.classification.eg-order-42-outline
+  capability: read
+  reason: The question starts from the classification of order $42$ groups with cyclic subgroup of index $2$ given in the outline.
+- atom: grp.classification.eg-order-21
+  capability: read
+  reason: The subgroup $H$ of order $21$ is the non-abelian group classified among the groups of order $21$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ is said to have index $2$, so the notion of index is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks for a normal subgroup $P$ of order $7$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The identities $G = PL$ and $P \cap L = \lbrace e \rbrace$ use products of subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks whether $L$ is cyclic, and part (c) mentions $C_2 \times H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The candidate group $C_2 \times H$ is a direct product, so that construction must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Parts (c) and (d) compare and distinguish the possible groups up to isomorphism.

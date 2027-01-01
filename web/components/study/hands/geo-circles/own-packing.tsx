@@ -19,9 +19,9 @@ export default function OwnPacking() {
   const { first, s } = START[i];
   const v = seen(s);
   const all = useMemo(() => packing(first, n, 0.8 / s), [first, n, s]);
-  const curvatures = [...new Set(all.map((k) => Math.round(k[0])).filter((k) => k > 0))].sort((a, b) => a - b);
+  const curvatures = [...new Set(all.map((k) => Math.round(k[0])))].sort((a, b) => a - b);
   const small = curvatures.filter((k) => k <= 60);
-  const rest = [...new Set(curvatures.map((k) => k % 12))].sort((a, b) => a - b);
+  const rest = [...new Set(curvatures.map((k) => ((k % 12) + 12) % 12))].sort((a, b) => a - b);
   return (
     <>
       <Choose names={START.map((x) => x.name)} at={i} on={choose} label="The beginning" />
@@ -32,7 +32,7 @@ export default function OwnPacking() {
       </Sheet>
       <div className="duo__say" aria-live="polite">
         <p>Curvatures up to 60 after {n} {n === 1 ? "step" : "steps"}: {small.join(", ")}.</p>
-        <p>Remainders after division by 12: {rest.join(", ")}.</p>
+        <p>Remainders of all curvatures in the picture after division by 12: {rest.join(", ")}.</p>
       </div>
     </>
   );

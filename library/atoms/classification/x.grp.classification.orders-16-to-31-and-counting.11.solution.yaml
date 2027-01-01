@@ -24,6 +24,28 @@ references:
 - grp.classification.order-30
 - grp.zoo.dn
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.classification.gnu-doubling
+  capability: apply
+  reason: By this theorem the products $G \times C_2$, for $G$ running over the groups of order $n$, are pairwise non-isomorphic groups of order $2n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: In the direct product $G \times C_2$ the element $(e,c)$ commutes with every element by the definition of the product.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $(e,c)$ makes the centre of $G \times C_2$ non-trivial, so the notion of the centre is what separates these products from $D_n$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The definition introduces the dihedral group $D_n$ and its rotation and reflection generators, whose powers and products are examined here.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The computation checks rotations $r^i$ and reflections $r^i s$, using the normal form theorem for elements of $D_n$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: An isomorphism preserves the size of the centre, so $D_n$ with trivial centre cannot be isomorphic to any $G \times C_2$ with non-trivial centre.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: For $n=1$ the equality $\operatorname{gnu}(2)=1$ uses that the group of prime order $2$ is cyclic.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

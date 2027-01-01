@@ -13,3 +13,13 @@ source:
   first: 157
   last: 163
 references: []
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The theorem gives formulas for $\operatorname{sgn}(\sigma)$ and says when $\sigma$ is odd.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The first formulas use the lengths and the number of the cycles of $\sigma$, fixed points counted as cycles of length $1$.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: The last formula is $(-1)^{\mathrm{inv}(\sigma)}$, where $\mathrm{inv}(\sigma)$ is the number of inversions.

@@ -19,6 +19,13 @@ references:
 - grp.foundations.generated-subgroup
 - grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
 - tech.define-the-smallest-such-object
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The answer tracks when the displayed lines establish that $M$ is a chain, so the definition of a chain is used.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The answer rejects line C because it assumes that $f$ is order-preserving, a property outside the hypotheses, so the meaning of that term is used.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]]: line E defines $M$ as the smallest tower, the intersection

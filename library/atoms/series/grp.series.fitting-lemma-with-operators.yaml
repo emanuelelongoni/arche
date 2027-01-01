@@ -13,6 +13,16 @@ source:
 references:
 - grp.series.fitting-lemma
 - grp.series.operator-group
+requires:
+- atom: grp.series.operator-group
+  capability: read
+  reason: The statement is about a group with operator set $W$, its $W$-homomorphisms and its normal $W$-subgroups.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The map $f$ is required to be a normal endomorphism in addition to being a $W$-homomorphism.
+- atom: grp.series.fitting-lemma
+  capability: read
+  reason: The operator form asserts that the conclusions about the stable image $H$ and the stable kernel $K$ of Fitting's lemma hold.
 relations:
 - relation: generalises
   target: grp.series.fitting-lemma

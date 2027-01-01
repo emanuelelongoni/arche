@@ -28,6 +28,34 @@ references:
 - grp.free.false-normal-closure-finitely-generated
 - grp.free.finitely-presented-on-any-generators
 - grp.free.multiplication-table-presentation
+requires:
+- atom: grp.free.every-group-a-quotient
+  capability: apply
+  reason: Part (a) cites statement 3, which states that every group has a presentation.
+- atom: grp.free.multiplication-table-presentation
+  capability: apply
+  reason: Part (b) uses the multiplication-table presentation, which has one generator per element and one relator per pair of elements.
+- atom: set.size.square
+  capability: apply
+  reason: The relators of part (b) are indexed by pairs of elements, and for an infinite countable group the set of pairs is countable; finite groups are already finite.
+- atom: grp.free.eg-reading-presentations
+  capability: apply
+  reason: Parts (c), (e) and (f) use that $\langle a\mid\ \rangle$ and $\langle a,b\mid\ \rangle$ present the corresponding free groups, with $\langle a\mid\ \rangle$ infinite cyclic.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: In part (d), $N$ is identified with the normal closure of $\lbrace n_1,\dots,n_k\rbrace$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Part (d) uses that any normal subgroup containing $n_1,\dots,n_k$ contains the subgroup they generate, namely $N$.
+- atom: grp.free.presentation-is-largest-model
+  capability: apply
+  reason: Statement 1 says that the symbols $\bar x$ generate the presented group, so every element is the value of a word and words $s_i$ with values $n_i$ can be chosen.
+- atom: x.grp.free.presentations.07.solution
+  capability: apply
+  reason: Part (d) invokes Exercise 7 to identify $G/N$ with the presentation obtained by adding $s_1,\dots,s_k$ to the relators.
+- atom: grp.free.false-normal-closure-finitely-generated.witness
+  capability: apply
+  reason: Part (e) uses the witness that $\langle\!\langle a\rangle\!\rangle$ in $F(a,b)$ is not finitely generated.
 annotations:
   technique_note:
   - None from the registry. Each part is settled by a theorem of the lesson or a known witness.

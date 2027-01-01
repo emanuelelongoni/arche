@@ -29,3 +29,31 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The induction is on finite solvable groups $G$ of order $n$, so the meaning of solvable must be known.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The statement $(\star)_G$ and the shuffled lines concern Hall $\pi$-subgroups and $\pi$-subgroups, so these definitions are needed.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Several lines speak of conjugates $gLg^{-1}$ and $g^{-1}Kg$, so conjugation of subgroups must be understood.
+- atom: grp.cosets.dedekind-law
+  capability: read
+  reason: Line (a) explicitly applies Dedekind's law to obtain $J = M(H \cap J)$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Line (e) chooses a minimal normal subgroup $M$, so the definition of minimal normal subgroup is required.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: read
+  reason: Line (e) asserts that the minimal normal subgroup $M$ is elementary abelian of order $p^m$, which is the structure theorem for minimal normal subgroups of solvable groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Lines (b), (c), (i) and the induction hypothesis all pass to the quotient groups $G/M$.
+- atom: grp.products.complement
+  capability: read
+  reason: Lines (a), (j) and (k) call subgroups complements of $M$, so the complement notion is needed.
+- atom: grp.solvable.schur-zassenhaus-conjugacy
+  capability: read
+  reason: Line (j) concludes that the complements $K$ and $H$ of $M$ in $G$ are conjugate by the Schur–Zassenhaus theorem.

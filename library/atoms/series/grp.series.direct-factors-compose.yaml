@@ -15,3 +15,13 @@ source:
   last: 235
 references:
 - grp.series.false-normal-subgroup-of-a-product-is-a-product
+requires:
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The lemma starts from $G = H \times K$ and says how direct factors of direct factors behave.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Part 2 combines internal direct products with any number of factors $H_1, \dots, H_a$ and $K_1, \dots, K_b$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 1 asserts that $A$, $B$ and $BK$ are normal subgroups of the whole group $G$.

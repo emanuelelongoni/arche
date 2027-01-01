@@ -36,6 +36,34 @@ references:
 - tech.classify-actions-up-to-equivalence
 - tech.narrow-the-sylow-count
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that the number $n_7$ of Sylow $7$-subgroups divides $3$ and is congruent to $1$ modulo $7$, forcing $n_7=1$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $n_7=1$, it makes the Sylow $7$-subgroup $P$ normal in $G$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies a subgroup $Q$ of order $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Groups of prime order are cyclic, so $P$ and $Q$ have generators $a$ and $c$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection of $P$ and $Q$ divides both $7$ and $3$, so that intersection is $e$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Trivial intersection gives $|PQ| = 21$, hence $PQ = G$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: With $P$ normal and $Q$ a complement, it gives the internal semidirect decomposition of $G$ with normal part $P$ and action by conjugation.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: If $t=1$, then $a$ and $c$ commute, and this result makes the whole group $G$ abelian, which is excluded.
+- atom: grp.zoo.cn-automorphisms
+  capability: read
+  reason: Under the identification of $P$ with $Z/7$, the action $a \mapsto a^2$ is precisely $\mu_2$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.recognise-a-product-from-inside]], then [[tech.classify-actions-up-to-equivalence]]

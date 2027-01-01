@@ -13,3 +13,22 @@ source:
 refutes: grp.order.false-equal-chain-lengths-imply-modular
 references:
 - grp.pgroups.maximal-subgroups
+requires:
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The witness works in $\operatorname{Sub}(D_4)$ and names the subgroups $\langle s\rangle$, $K_1$, $\langle rs\rangle$ and $K_2$, which are listed in the subgroup lattice of $D_4$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: 'The step that a maximal subgroup of the $2$-group $H$ has $[H : K] = 2$ uses the theorem on maximal subgroups of finite prime-power groups.'
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: The symbol $K\lessdot H$ used for a covering in the subgroup lattice is defined by the entry on covers.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The conclusion that a maximal chain through orders $1, 2, 4, 8$ has length $3$ uses the definition of chain length.
+- atom: grp.order.pentagon-criterion
+  capability: apply
+  reason: The five subgroups $\lbrace e\rbrace, \langle s\rangle, K_1, \langle rs\rangle, D_4$ form the pentagon, so the pentagon criterion is what shows that $\operatorname{Sub}(D_4)$ is not modular.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: Viewing $\operatorname{Sub}(D_4)$ as a lattice in which the pentagon sits as a sublattice uses the theorem that the subgroups of a group form the subgroup lattice.

@@ -14,6 +14,22 @@ source:
   first: 189
   last: 196
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The cases $|G|=2$ and $|G|\ge 3$, as well as finite groups and their orders, use the definition of the order of a group.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Every clause counts conjugacy classes of $G$, so the definition of a conjugacy class is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The clause 'cyclic of order $3$' uses the definition of a cyclic group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The clause 'isomorphic to $S_3$' uses the definition of an isomorphism of groups.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The statement names $S_3$ as the exceptional group with three classes, so the data sheet for $S_3$ is needed to know which group is meant.
 relations:
 - relation: uses
   target: grp.actions.class-equation

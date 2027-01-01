@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The notion of a total order is needed for the definition and for the usual order in (c).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks that no element of $G$ other than $e$ has finite order.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Part (b) rules out a right-invariant well-ordering on a group other than the trivial group.

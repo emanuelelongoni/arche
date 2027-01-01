@@ -17,3 +17,16 @@ source_proof_group:
 - grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
 references:
 - grp.abelian.false-squarefree-order-cyclic-nonabelian
+requires:
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-from-the-count
+  capability: read
+  reason: The comparison starts from the counting proof and characterises it as one line once the count is known and as resting on the whole structure theory.
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic.proof-multiply-elements-of-prime-order
+  capability: read
+  reason: The generator proof is the other proof compared, and the comparison describes its generator and its two ingredients.
+- atom: grp.abelian.cauchy-abelian
+  capability: read
+  reason: The comparison says that the generator proof uses Cauchy's theorem for abelian groups.
+- atom: grp.foundations.order-of-several-commuting-product
+  capability: read
+  reason: The comparison quotes the order of a product of commuting elements and uses it to explain why the product of those commuting elements has the required order.

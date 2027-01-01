@@ -24,3 +24,31 @@ references:
 - grp.extensions.transfer-into-central-subgroup
 - grp.homs.first-isomorphism
 - grp.products.internal-direct-product
+requires:
+- atom: grp.extensions.transfer-into-central-subgroup
+  capability: apply
+  reason: It gives the homomorphism $\tau(g)=g^r$ from $G$ into the central subgroup $H$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It provides $ur+v|H|=1$ from $gcd(r,|H|)=1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It gives $x^{|H|}=e$ for every $x\in H$, so the Bézout expression reduces to $e$ when $x^r=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It combines the exponents in $x=(x^r)^u (x^{|H|})^v$ and in the powers used to see that $\tau$ is injective on $H$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $K=ker \tau$ a normal subgroup of $G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: From $\tau(G)=H$ it gives $|K|=|G|/|H|=r$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Since $K\cap H={e}$, it gives $|HK|=|H||K|=|G|$, hence $HK=G$.
+- atom: grp.cosets.centre-subgroup-properties
+  capability: apply
+  reason: Because $H$ lies in the centre of $G$, it makes $H$ normal in $G$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: With $H,K$ normal, $HK=G$ and $H\cap K=\{e\}$, its definition makes $G$ the internal direct product $H\times K$.

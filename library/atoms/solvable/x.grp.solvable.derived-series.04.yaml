@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.affine-group
+  capability: read
+  reason: The group consists of maps $x \mapsto ax + b$ under composition, the affine maps of the line.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The question asks for the derived series and the derived length of this group.

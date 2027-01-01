@@ -22,3 +22,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The question asks which choice functions can be proved to exist without the axiom of choice, so the principle and the meaning of a choice function are needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) asks for a choice from the family of all subgroups of a group, so the definition of a subgroup is needed.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (d) and (g) speak of cosets of subgroups, so the definition of a coset is needed to know the sets from which the choice is to be made.

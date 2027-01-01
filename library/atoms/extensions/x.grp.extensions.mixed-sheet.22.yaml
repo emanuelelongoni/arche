@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The hypothesis speaks of elements that are commutators, so $[a,b]=aba^{-1}b^{-1}$ must be known.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion is that the derived subgroup $G'$ is finite.

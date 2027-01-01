@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbols $Z(GL_n(F))$ and $Z(SL_n(F))$ in the displayed argument mean the centre defined there.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The groups $GL_n(F)$ in every step of the argument are defined there.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup $SL_n(F)$, and the inclusion $SL_n(F)\subseteq GL_n(F)$, concern the group defined there.

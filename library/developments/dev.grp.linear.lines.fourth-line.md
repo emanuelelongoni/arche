@@ -51,12 +51,12 @@ The four lines of a frame in space all go to *themselves* only if the matrix is 
 +++
 An invertible matrix carries a basis to a basis. So every three of the images must span the space as well: *the images are a frame, too.*
 
-Let this be so. Choose a vector on each of the first three lines, $v_1, v_2, v_3$. A vector on the fourth line is a sum of multiples of them, and none of the multiples is $0$. So we may change the lengths of $v_1, v_2, v_3$ such that $v_1 + v_2 + v_3$ is on the fourth line. Do the same with $w_1, w_2, w_3$ on the lines $m_1, m_2, m_3$. The matrix with $v_i \mapsto w_i$ does what we want.
+Let this be so. Choose vectors $v_1, v_2, v_3$ other than $0$ on the first three lines. They form a basis. A vector other than $0$ on the fourth line is $a_1v_1 + a_2v_2 + a_3v_3$, and no $a_i$ is $0$, because otherwise the fourth line would lie in one plane with two of the others. Now replace each $v_i$ by $a_iv_i$, which spans the same line. (Over the real numbers this multiplies the length by $|a_i|$, and it reverses the direction exactly if $a_i < 0$.) Then $v_1 + v_2 + v_3$ is on the fourth line. Do the same with $w_1, w_2, w_3$ on the lines $m_1, m_2, m_3$. The matrix with $v_i \mapsto w_i$ does what we want.
 
 If $h$ is another one, then $hv_i = \lambda_iw_i$, and $\lambda_1w_1 + \lambda_2w_2 + \lambda_3w_3$ is a multiple of $w_1 + w_2 + w_3$. So the three factors are equal, and $h$ is a multiple of the first matrix.
 :::
 
-[Between two bases there is exactly one invertible matrix](/read/dev.grp.linear.count.coin-tosses). With lines we know the vectors of a basis only up to three factors. The fourth line removes two of them: choose $v_1, v_2, v_3$ on the first three lines so that $v_1 + v_2 + v_3$ lies on the fourth, and $w_1, w_2, w_3$ in the same way on the images. Then $v_i \mapsto w_i$ is the matrix, and only one common factor is free.
+[Between two bases there is exactly one invertible matrix](/read/dev.grp.linear.count.coin-tosses). With lines we know the vectors of a basis only up to three factors. The fourth line removes two of them: choose $v_1, v_2, v_3$ that span the first three lines so that $v_1 + v_2 + v_3$ lies on the fourth, and $w_1, w_2, w_3$ in the same way for the images. Then $v_i \mapsto w_i$ is the matrix, and only one common factor is free.
 
 :::atom grp.linear.projective-frames | Between two frames there is one matrix, up to a factor
 Let $F$ be a field and $n \ge 2$. Let $\ell_1, \dots, \ell_{n+1}$ be lines through $0$ in $F^n$ such that every $n$ of them span $F^n$, and let $m_1, \dots, m_{n+1}$ be lines with the same property. Then there is an invertible matrix that carries $\ell_i$ to $m_i$ for every $i$. Any two such matrices differ only by a factor from $F$.
@@ -66,7 +66,7 @@ In the plane, $n = 2$, this speaks of *three* lines, and "every two of them span
 
 ::live grp-linear/own-lines
 
-*The same theorem tells how much of [a photograph](/read/dev.geo.infinity.frames.boat-in-the-painting) one must know to know all of it.* There the points of the picture are what one looks at, and nobody asks for the factor. Here we are after the matrix, and the factor is the one thing that the lines hide.
+*The same theorem tells how much one must know of [a photograph of a plane](/read/dev.geo.infinity.frames.boat-in-the-painting) to know all of it.* Let the camera not lie in the plane itself, so that the plane does not look like a line. Then four points of the plane and their images are enough if no three of the four points lie on one line. There the points of the picture are what one looks at, and nobody asks for the factor. Here we are after the matrix, and the factor is the one thing that the lines hide.
 
 ::drills frames
 
@@ -76,11 +76,11 @@ In the plane, $n = 2$, this speaks of *three* lines, and "every two of them span
 An invertible matrix maps every line through $0$ into itself exactly if it is a multiple of the identity.
 :::
 
-This is now clear, for the lines of one frame are enough. There are matrices at the other end, too, which keep one line and no other. A slide of the plane, $(x, y) \mapsto (x + y, y)$, keeps the first axis. A vector $(x, y)$ with $y \ne 0$ is moved to the side.
+This is now clear, for the lines of one frame are enough. A matrix can also keep no line at all, as a quarter turn of the real plane shows. Here we look for a matrix that keeps exactly one line, and one that we choose. A slide of the plane, $(x, y) \mapsto (x + y, y)$, keeps the first axis. A vector $(x, y)$ with $y \ne 0$ is moved to the side.
 
 A kept line need not consist of vectors that stay where they are, for they could all be multiplied by a number. For the matrices that follow this number will always be $1$.
 
-In every dimension, and for every line, there is such a matrix. Let $v_1$ be a vector on the line. Complete it to a basis $v_1, \dots, v_n$, and let
+In every dimension, and for every line, there is such a matrix. Let $v_1$ be a vector other than $0$ on the line. Complete it to a basis $v_1, \dots, v_n$, and let
 
 $$s(v_1) = v_1, \qquad s(v_i) = v_i + v_{i-1} \quad (i \ge 2) .$$
 
@@ -112,7 +112,7 @@ Let $F$ be a field and $n \ge 1$. The invertible $n \times n$ matrices that comm
 
 The elements of a group that commute with all others form its *centre*.
 
-*What commutes with a movement respects what the movement leaves alone.* This is the whole trick, and it works far from matrices. If two permutations commute, each of them maps the fixed points of the other to fixed points of the other.
+*What commutes with a movement respects what the movement leaves alone.* This is the whole trick, and it works far from matrices. Let two permutations $f$ and $g$ of a set commute. If $gx = x$, then $g(fx) = f(gx) = fx$. So $f$ maps fixed points of $g$ to fixed points of $g$. The inverse of $f$ commutes with $g$ too and does the same, so every fixed point of $g$ is the image of one.
 
 ## What the window does not show
 
@@ -122,7 +122,7 @@ The invertible matrices act on the set of the lines. [What does this action forg
 Two invertible matrices move all lines through $0$ in the same way exactly if one is a multiple of the other.
 :::
 
-Behind the window $g$ and $2g$ look alike, and so do $g$ and $-g$. In the plane the half turn is $-1$, and *nobody can see it by looking at lines*. The determinant is not visible either, for the determinant of $cg$ is $c^n \det g$. Sometimes a trace of it remains. For real matrices with two rows $c^2$ is positive, so lines do tell the sign of the determinant.
+Over the real numbers $g$, $2g$ and $-g$ look alike behind the window. In the real plane the half turn is $-1$, and *nobody can see it by looking at lines*. The determinant of $cg$ is $c^n \det g$. So lines tell the determinant only up to a factor $c^n$ with $c \ne 0$. What this hides depends on the field and on $n$. In the real plane $c^2$ can be every positive number and no other, so lines tell the sign of the determinant and nothing more about it.
 
 If matrices that differ by a factor are taken as one, a new group arises. It is called the *projective linear group* $PGL_n(F)$, and the lines through $0$ are the points of a *projective space*. Over a field with $q$ elements each class has $q - 1$ matrices.
 
@@ -156,8 +156,8 @@ It is enough if the fourth line lies in none of the three planes through two of 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - The images of the lines tell everything about an invertible matrix except a common factor.
-- One line more than a basis is enough, if every $n$ of the $n + 1$ lines span the space. The last line ties the $n$ factors together. If it lies in the span of fewer axes, it leaves some of them free.
-- What commutes with a matrix keeps the set of the vectors that this matrix fixes. So one finds what commutes with everything: only the multiples of the identity.
+- One line more than a basis is enough, if every $n$ of the $n + 1$ lines span the space. The last line ties the $n$ factors together. To check this, write a vector of the last line, other than $0$, in the basis from the first $n$ lines. If a coefficient is $0$, the last line says nothing about the factor that belongs to it.
+- A matrix that commutes with $s$ sends vectors that $s$ fixes to vectors that $s$ fixes. If it is invertible, it maps the set of these vectors onto itself. So one finds what commutes with everything: only the multiples of the identity.
 - If you compare many things and one number stays free, look for one more thing that depends on all of them.
 :::
 

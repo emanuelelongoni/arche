@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The hypothesis that $G$ is extraspecial with centre $Z$ must be read with the defining condition of an extraspecial group.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The condition $\sigma(g)\in gZ$ places $\sigma(g)$ in the coset of the centre that contains $g$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The map $\sigma$ is assumed to be an automorphism of $G$, so the notion of an automorphism is needed to state the problem.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The required conclusion is that this particular $\sigma$ is inner, that is, equals conjugation by some element of $G$.

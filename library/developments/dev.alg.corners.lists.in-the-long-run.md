@@ -31,7 +31,9 @@ No other finite group slips in. If $x^{2^n} = e$ holds in a finite group, no ele
 
 ## Closed under what?
 
-The groups whose order is a power of $2$ are closed under parts and images. The product of two of them is one again. But the product of infinitely many need not even be finite. So this is not [a class of the kind that Birkhoff describes](/read/dev.alg.closure.models-laws.two-lists), and it cannot be described by laws. What takes the place of the laws is an endless list.
+The groups whose order is a power of $2$ are closed under parts and images. The product of two of them is one again. But the product of infinitely many need not even be finite. So this is not [a class of the kind that Birkhoff describes](/read/dev.alg.closure.models-laws.two-lists), and among *all* groups no laws describe it.
+
+Perhaps laws can describe it among the *finite* groups? They cannot either. Take a law that holds in all groups whose order is a power of $2$. Put $e$ for all letters but one. As at the beginning, this letter must have the same total exponent on both sides. This is so for each letter. So the law holds in every commutative group, also in the group with $3$ elements. What takes the place of the laws is an endless list.
 
 This is always so. We fix finitely many operations. "Algebra" means here an algebra that is not empty.
 
@@ -66,13 +68,13 @@ There is a small trap. The lists above speak of groups. If the finite algebras m
 :::pause
 Somebody writes the laws of groups once at the beginning, and then $x^2 = e$, $x^4 = e$, and so on. What is wrong with it, and how can it be repaired?
 +++
-"All but finitely many" forgives every beginning. An algebra that breaks the associative law, but satisfies all $x^{2^n} = e$, would belong to the class. So one repeats the laws of groups again and again between the others. Then nobody who obeys from some point on can escape them.
+"All but finitely many" forgives every beginning. Then other algebras slip in. For example, take three elements $e, a, b$ with $ab = a$, let every other product be $e$, also $ea$ and $eb$, and let each element be its own inverse. Then $(ab)b = a$, but $a(bb) = e$. And every product of two or more equal factors $x$ is $e$, however one sets the brackets. So this algebra satisfies all $x^{2^n} = e$ and would belong to the class. So one repeats the laws of groups again and again between the others. Then nobody who obeys from some point on can escape them.
 :::
 
 :::pause
 Let $e_1, e_2, e_3, \dots$ be ordinary laws. Find an endless list for the finite algebras in which *all* of them hold. What is it for the finite commutative groups?
 +++
-Write $e_1$, then $e_1, e_2$, then $e_1, e_2, e_3$, and so on. If there are only finitely many laws, repeat them all again and again. Now each law occurs infinitely often. So if all but finitely many entries hold, each law holds. The converse is clear. For the commutative groups repeat the laws of groups and $xy = yx$. *So whatever laws can say about finite algebras, an endless list can say too.*
+Write $e_1$, then $e_1, e_2$, then $e_1, e_2, e_3$, and so on. If there are only finitely many laws, but at least one, repeat them all again and again. If there is none, repeat $x = x$. Now each law occurs infinitely often. So if all but finitely many entries hold, each law holds. The converse is clear. For the commutative groups repeat the laws of groups and $xy = yx$. *So whatever laws can say about finite algebras, an endless list can say too.*
 :::
 
 And some classes have no list. The groups whose order is a power of $2$ *or* a power of $3$ contain $C_2$ and $C_3$, but not $C_2 \times C_3$ with its $6$ elements. *One product of two members outside, and there is no list.*
@@ -86,7 +88,7 @@ Why does (a) imply (b)? Birkhoff's proof says: *an algebra with all the laws of 
 :::pause
 The free algebra of the class lies in a product of members, one for each pair of terms that must be told apart. What goes wrong?
 +++
-In general there are infinitely many such pairs. Then the product has infinitely many factors, it can be infinite, and it need not belong to the class. The free algebra itself can be infinite. For all groups whose order is a power of $2$ it is.
+In general there are infinitely many such pairs. Then the product has infinitely many factors, it can be infinite, and it need not belong to the class. The free algebra itself can be infinite. For the finite groups whose order is a power of $2$ it is, as soon as there is one letter $x$: the powers $x, x^2, x^3, \dots$ are all different in it, by the first lines of this page.
 :::
 
 So one does everything with *finitely* many letters and *finitely* many members, and lets both numbers grow. This is the whole idea.
@@ -114,7 +116,7 @@ Choose $a_1, \dots, a_n$ in $A$ such that every element of $A$ occurs among them
 
 As $F_n$ is a member, its image $A$ is one too. $\blacksquare$
 
-*For $A$ with $n$ elements it is enough to know the laws in $n$ letters. This is why one may always stop.*
+*For $A$ with $n$ elements it is enough to know the laws in $n$ letters.* For if a law fails in $A$ for some values, put the same letter wherever the values are the same. Then it fails with at most $n$ letters. So if a single block $E_m$ with $m \ge n$ holds in $A$, then $A$ belongs to the class. If such a block fails, nothing is decided yet: $A$ may be a member that stands later in the sequence.
 
 ## What a machine can recognise
 
@@ -147,6 +149,8 @@ In the monoid $\{0, 1\}$ all of these laws hold. In the group with two elements 
 
 So this list describes the finite monoids [in which the powers of an element never go round a cycle with more than one member](/atom/alg.corners.eg-lists). What does this say about languages? In $1965$ Schützenberger found an answer. A language that a machine recognises can be built from single letters and the empty word with "or", "not" and "followed by", *without the word "repeat"*, exactly if its monoid is one of these. We quote this theorem and do not prove it. For the words of even length it says that one cannot do without "repeat".
 
+In the next tool the letters move a machine between three states. Each word $u$ gives a map $T_u$ of the three states. Multiply two maps by applying the left one first. Then $T_uT_v=T_{uv}$, and these maps form a monoid too. It is the monoid of the language if every state can be reached from the first one, and any two states can be told apart by what the machine says after some further word. In general these maps can distinguish more words than the language does.
+
 ::live alg-corners/machine
 
 ::drills machines
@@ -175,9 +179,9 @@ A group with $32$ elements breaks at most the first four laws. The group with $3
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A class of finite algebras can be closed under parts, images and products of two, and still not be described by laws.
-- Then an endless list describes it, if one asks only that all but finitely many of the laws hold.
-- Laws that should always hold must be repeated again and again in the list.
-- To show that there is no list, leave the class by a part, an image or a product of two.
+- If it also contains the algebras with one element, an endless list describes it, if one asks only that all but finitely many of the laws hold.
+- To force a law one can repeat it again and again in the list. To write it once at the beginning forces nothing.
+- To show that there is no list, leave the class by a part, an image or a product of two, or find an algebra with one element outside.
 - The proof is Birkhoff's proof with finitely many letters and members. It writes down the table of a finite free algebra.
 - Each language of a machine with finite memory has a finite monoid. A list then describes a kind of languages.
 :::
@@ -211,5 +215,5 @@ If $G$ is such a group with $m$ elements, each prime factor of $m$ is one of the
 
 Conversely, let a finite group satisfy $x^{k_n} = e$ for some $n$. If a prime $q$ divides the number of its elements, there is an element of order $q$ by Cauchy's theorem. So $q$ divides $k_n$, and $q$ belongs to $\pi$.
 
-If $\pi$ is empty, only the group with one element is left. The list $x = e, x = e, \dots$ describes it.
+If $\pi$ is empty, only the group with one element is left. Repeat the laws of groups and $x = e$ again and again. The last law says that every element is $e$, and in the group with one element all these laws hold.
 :::

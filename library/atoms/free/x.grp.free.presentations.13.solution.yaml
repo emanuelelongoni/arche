@@ -32,6 +32,34 @@ references:
 - grp.free.schreier-lemma
 - tech.compare-sizes-to-force-equality
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The identification $F(a,b)/N = \langle a,b\mid a,b^2\rangle$ uses the quotient definition of a presented group.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The homomorphism $\theta\colon F(a,b)\to\mathbb{Z}/2\mathbb{Z}$ with $a\mapsto0$ and $b\mapsto1$ is defined by its values on the free generators.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of $\\theta$ is a normal subgroup containing $a$ and $b^2$, so it contains the normal closure of these two elements.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The inclusion $N\subseteq\ker\theta$ follows because $N$ is the smallest normal subgroup containing $a$ and $b^2$.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: Because $\theta$ kills $N$, it induces a homomorphism from $F(a,b)/N$ onto $\mathbb{Z}/2\mathbb{Z}$.
+- atom: grp.free.schreier-lemma
+  capability: apply
+  reason: Part (b) applies Schreier's lemma with generating set $\lbrace a,b\rbrace$ and transversal $\lbrace e,b\rbrace$.
+- atom: grp.free.eg-normal-closure-of-a-in-f2
+  capability: apply
+  reason: Part (c) uses that the normal closure of $a$ alone is the kernel of $\sigma_b$.
+- atom: grp.free.false-normal-closure-finitely-generated.witness
+  capability: apply
+  reason: The assertion that this normal closure is not finitely generated comes from the witness for the false claim.
+- atom: x.grp.free.free-group.10
+  capability: read
+  reason: The exponent-sum notation $\\sigma_b(w)$ is introduced there and gives the value of $\\theta(w)$ modulo $2$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]], in (a); [[tech.rewrite-along-a-transversal]], in (b).'

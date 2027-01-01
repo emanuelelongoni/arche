@@ -14,3 +14,13 @@ refutes: grp.order.false-lattice-complement-is-group-complement
 references:
 - grp.cosets.product-formula
 - grp.order.join-of-subgroups
+requires:
+- atom: grp.order.eg-abelian-subgroups-of-s3
+  capability: read
+  reason: It identifies $T_{12}$ and $T_{13}$ as the order-two subgroups of $S_3$ used for $H$ and $K$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: The list of subgroups of $S_3$ shows that the two distinct subgroups have trivial intersection and that no proper subgroup contains both, so they generate $S_3$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It computes that $HK$ has $4$ elements, which is fewer than the six elements of $S_3$.

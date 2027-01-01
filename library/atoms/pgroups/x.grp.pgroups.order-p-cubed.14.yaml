@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: It defines the Heisenberg group $H_p$ and its element $U(1,0,0)$, the matrix corresponding to $X=(1,0,0)$.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The problem asks for a semidirect product $N\rtimes\langle X\rangle$ of subgroups of $H_p$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines the product $C_p\times C_p$ to which $N$ must be isomorphic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It asks that $X$ have order $p$ and uses the order of elements of $N$ in the description.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question speaks of conjugation by $X$ acting on $N$.
+- atom: grp.pgroups.order-p-cubed-models
+  capability: read
+  reason: It tells what the named groups of order $8$ are when $H_2$ is to be identified.

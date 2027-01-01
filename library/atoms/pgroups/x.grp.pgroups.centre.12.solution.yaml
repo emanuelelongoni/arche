@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.pgroups.centraliser-sandwich
 - grp.pgroups.centre-index-at-least-p-squared
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: Since $x$ commutes with itself, the definition of $C_G(x)$ gives $x \in C_G(x)$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The hypothesis $x \notin Z(G)$ separates $C_G(x)$ from $Z(G)$ because centrality means commuting with every element.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A strict inclusion between subgroups whose orders are powers of $p$ and where $|Z(G)|$ divides $|C_G(x)|$ makes $|C_G(x)|$ at least $p|Z(G)|$, using Lagrange's theorem.
 annotations:
   technique_note:
   - None from the registry. The step reads off the definition of a centraliser.

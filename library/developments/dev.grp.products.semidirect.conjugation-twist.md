@@ -159,7 +159,7 @@ The map $(n, h) \mapsto nh$ still is a homomorphism onto the group. But it is no
 ## When there is no twist
 
 [^prisms]: ![prisms]
-  The pairs $(x, j)$, with $x$ modulo $3$ and $j$ modulo $2$. The outer triangle has $j = 0$, the inner one $j = 1$. An arrow leads from each pair to its product with $(1, 0)$ on the right. A pale line joins $(x, 0)$ and $(x, 1)$. On the left the generator of $\mathbb{Z}/2$ inverts $\mathbb{Z}/3$, on the right it does nothing.
+  The pairs $(x, j)$, with $x$ modulo $3$ and $j$ modulo $2$. The outer triangle has $j = 0$, the inner one $j = 1$. An arrow leads from each pair to its product with $(1, 0)$ on the right. A faint line joins $(x, 0)$ and $(x, 1)$. On the left the generator of $\mathbb{Z}/2$ inverts $\mathbb{Z}/3$, on the right it does nothing.
 
 If all $\varphi_h$ are the identity, the rule is $(n, h)(n', h') = (nn', hh')$. This is the direct product. A twist [can make a different group][^prisms] from the same two parts. How does one see the direct product in a group $G$ with a normal subgroup $N$ and a complement $H$?
 

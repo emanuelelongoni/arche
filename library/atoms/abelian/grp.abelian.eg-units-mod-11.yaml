@@ -16,3 +16,19 @@ references:
 - grp.abelian.exponent
 - grp.abelian.finite-subgroup-of-field-cyclic
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The example uses the group $(\mathbb{Z}/11)^\times$ of invertible residue classes modulo $11$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The cyclicity of $(\mathbb{Z}/11)^\times$ of order $10$ follows from the theorem on finite multiplicative subgroups of fields.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula that $2^k$ has order $10/\gcd(10,k)$ yields the listed orders $1,2,5,10$.
+- atom: grp.abelian.exponent-of-a-group
+  capability: read
+  reason: The symbol $\exp=m=10$ denotes the exponent of the group.
+- atom: grp.abelian.exponent
+  capability: apply
+  reason: The assertion that every element order divides $10$ is the exponent theorem.

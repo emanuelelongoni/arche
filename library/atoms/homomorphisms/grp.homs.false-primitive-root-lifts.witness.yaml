@@ -14,3 +14,13 @@ refutes: grp.homs.false-primitive-root-lifts
 references:
 - grp.cosets.lagrange
 - grp.homs.order-of-image-element
+requires:
+- atom: grp.homs.primitive-root
+  capability: read
+  reason: The witness uses that $8 \equiv 2$ is a primitive root modulo $3$ while $8$ is not a primitive root modulo $9$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The class of $8 \equiv -1 \pmod 9$ has order $2$ in the multiplicative sense of the order of an element.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The number $\varphi(9) = 6$ is the order that a primitive root modulo $9$ would need to have.

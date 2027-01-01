@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tableaux.tableau
+  capability: read
+  reason: The partitions form a basis and the coefficients count chains of added boxes, which are the standard tableaux counted by $f^\lambda$.
+- atom: lin.coords.basis
+  capability: read
+  reason: The coefficient of $\varnothing$ in $D^nU^n\varnothing$ is read from the expansion in the basis made of all partitions.
+- atom: lin.maps.existence
+  capability: apply
+  reason: The operators $U$ and $D$ are prescribed on the basis partitions and then extended to linear maps of $V$.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: The identity $DU-UD=1$ is checked on every basis partition, so it holds as an equality of linear maps.
 proves: comb.tableaux.square-sum
 parts:
 - id: idea

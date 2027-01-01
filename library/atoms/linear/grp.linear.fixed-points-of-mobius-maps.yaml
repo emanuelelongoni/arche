@@ -14,3 +14,13 @@ source:
   first: 179
   last: 186
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The theorem is about the points of $P^1(F)$ fixed by the Möbius map that a matrix $A$ represents.
+- atom: lin.turn.eigen
+  capability: read
+  reason: A point $\langle v \rangle$ is fixed exactly when $v$ is an eigenvector of $A$.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: With a repeated root of $\chi_A$, part 3 says that no representing matrix is diagonalisable.

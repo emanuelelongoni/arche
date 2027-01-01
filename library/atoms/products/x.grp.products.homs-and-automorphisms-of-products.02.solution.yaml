@@ -29,6 +29,31 @@ references:
 - grp.products.homs-out-of-product
 - grp.zoo.q8
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: All three counts use that a homomorphism out of a product is a pair of homomorphisms out of the factors with commuting images.
+- atom: grp.homs.homs-between-cyclic
+  capability: apply
+  reason: For (a), a homomorphism $C_4\to C_4$ sends a generator to any of $4$ elements, while a homomorphism $C_2\to C_4$ sends a generator to an element with $2v=0$.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: For (c), a homomorphism from $C_2$ is fixed by the image $x$ of its generator, which must satisfy $x^2=e$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: In (b), a $3$-cycle of order $3$ is sent to an element whose order divides both $3$ and $2$, hence to $0$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism $S_3\to C_2$ is fixed by its values on the generators $(1\,2)$ and $(1\,2\,3)$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The two homomorphisms $S_3\to C_2$ are the trivial map and the sign homomorphism.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The solution counts the three transpositions of $S_3$ and uses that two different transpositions do not commute.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The totals $4\cdot2=8$, $4+4-1=7$ and the final $10$ use the elementary rules for counting products and disjoint alternatives.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: in (a) and (c) each homomorphism out of a cyclic factor

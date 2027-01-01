@@ -25,6 +25,25 @@ references:
 - grp.abelian.subgroups-and-quotients-match
 - grp.abelian.subgroups-of-n-generated
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.subgroup-and-quotient-types
+  capability: apply
+  reason: It supplies the inequalities between the $p$-power exponents of $G$ and of $H$, and the same inequalities for $G/K$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: Part 3 is used to read $s = \max_p l_p$ and $r = \max_p m_p$ and to write $e_{s+1-j}$ and $d_{r+1-j}$ as products of prime powers.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The proof writes the $p$-power elementary divisors of $G$ and of $H$ as $p^{\lambda_{p,1}}, \dots, p^{\lambda_{p,m_p}}$ and $p^{\mu_{p,1}}, \dots, p^{\mu_{p,l_p}}$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: It counts the solutions of $x^4 = e$ in $C_4 \times C_4$ as sixteen and in $C_2 \times C_8$ by $\gcd(4, 2) \gcd(4, 8) = 8$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The existence of the subgroup of order $3$ of $C_6$ and of order $18$ of $C_{36}$ uses the subgroups of a cyclic group of each divisor order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The final product of two subgroups is taken inside $C_6 \times C_{36}$.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

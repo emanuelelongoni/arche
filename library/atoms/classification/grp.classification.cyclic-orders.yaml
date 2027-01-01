@@ -18,6 +18,13 @@ source:
   last: 225
 references:
 - grp.sylow.order-pq
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first condition is that every group of order $n$ is cyclic.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The second condition is the arithmetic one $\gcd(n, \varphi(n)) = 1$, which uses Euler's function.
 relations:
 - relation: generalises
   target: grp.classification.eg-order-15

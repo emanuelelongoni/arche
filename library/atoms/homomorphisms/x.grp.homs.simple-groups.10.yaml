@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Parts (a) and (b) speak of exactly one maximal normal subgroup, so its definition is needed.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Parts (c) and (d) count maximal subgroups without requiring normality, so the general definition is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) asks whether $G/M$ is abelian, so quotient groups must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (a) and (d) claim that certain groups are cyclic, so cyclic groups must be defined.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (b) and (c) ask whether the group or quotient is abelian, so the meaning of abelian is part of the questions.

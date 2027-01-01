@@ -20,3 +20,22 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: Each rule is to be judged as an isomorphism invariant on its stated family of groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Rule (a) asks for the order of $Z(G)$, so the centre of a group must be known.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Rules (b) and (c) concern generating sets and the smallest size of one.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Rule (d) mentions the permutation $(1 2)$ and subgroups of $S_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Rule (e) counts homomorphisms from $G$ to $C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Rule (f) counts cyclic subgroups of $G$, and the target $C_2$ is cyclic.

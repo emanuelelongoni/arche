@@ -19,3 +19,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Every part writes $Z(G)$ and asks about possible quotients by it.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expressions $G/Z(G)$ in parts (a) to (d) are quotient groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The symbols $G/Z(G)\cong C_5$ and the similar claims use the notion of isomorphic groups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_5$, $C_4$, $C_2$ and $C_3$ appearing in the targets are cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The targets $C_2\times C_2$ and $C_3\times C_3$ are direct products.

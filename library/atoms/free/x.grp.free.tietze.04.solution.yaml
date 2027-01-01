@@ -35,6 +35,31 @@ references:
 - tech.change-the-presentation
 - tech.compare-sizes-to-force-equality
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $b = (ab)a(ab)^{-1}$ one obtains $b^2 = (ab)a^2(ab)^{-1}$ by conjugating a power.
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Moves (T1) add $b^2$ and $(ab)^3$, and a move (T2) removes the braid relator.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: These moves replace the original presentation by another presentation of the same group.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The identity $(bab)^{-1} = b^{-1}a^{-1}b^{-1}$ uses the inverse of a product.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Statement 2 with $n = 3$ shows that $\langle a, b \mid a^2,\ b^2,\ (ab)^3 \rangle$ has order $6$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The product $(1\,2)(2\,3) = (1\,2\,3)$ has order $3$, while the transpositions have order $2$.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions $(1\,2)$ and $(2\,3)$ generate $S_3$.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Statement 1 gives the isomorphism $G \cong S_3$ sending $\bar a \mapsto (1\,2)$ and $\bar b \mapsto (2\,3)$.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]], [[tech.detect-in-a-concrete-model]], [[tech.compare-sizes-to-force-equality]].'

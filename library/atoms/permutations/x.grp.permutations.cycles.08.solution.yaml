@@ -23,6 +23,19 @@ techniques: []
 references:
 - grp.foundations.group
 - grp.permutations.cayley
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The symmetric-group proposition ensures that the permutations whose equations are being solved form a group, so cancellation by inverses is available.
+- atom: grp.foundations.group
+  capability: apply
+  reason: The formula $x = \tau\sigma^{-1}$ comes from multiplying by the inverse in a group, which also gives uniqueness.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Evaluating $\tau\sigma^{-1}$ from the right gives the cycle $(1\,2\,4\,3\,5)$ by the cycle definition.
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: apply
+  reason: The inverses $\sigma^{-1} = (1\,3\,2)(4\,5)$ and $\tau^{-1} = (1\,4)(2\,3\,5)$ are obtained by reversing their cycles.
 annotations:
   technique_note:
   - None from the registry. Each equation is solved by multiplying by inverses, and the products are evaluated

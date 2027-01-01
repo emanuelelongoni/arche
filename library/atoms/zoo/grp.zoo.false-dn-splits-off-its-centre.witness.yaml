@@ -14,3 +14,16 @@ refutes: grp.zoo.false-dn-splits-off-its-centre
 references:
 - grp.products.internal-direct-product
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: The theorem bounds the element orders in $D_{n/2}$ by $n/2$ and makes every element of $D_2$ have order at most $2$.
+- atom: grp.zoo.v4-characterisation
+  capability: apply
+  reason: Since $D_2$ has order four and no element of order $4$, the characterisation identifies it with $V_4$ in $C_2 \times D_2 = C_2 \times V_4$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It says that the order of a pair in a product is controlled by the least common multiple of the coordinate orders, which is at most $n/2$ here.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: An isomorphism preserves element orders, so an element of order $n$ separates $D_n$ from a group whose elements have order at most $n/2$.

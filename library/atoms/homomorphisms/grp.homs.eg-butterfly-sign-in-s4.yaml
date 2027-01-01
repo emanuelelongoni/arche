@@ -18,3 +18,22 @@ source:
   last: 372
 references:
 - grp.zoo.eg-v4-normal-in-s4
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The example gives $A=S_4$ and $A_0=V_4$ as a butterfly configuration, so its defining conditions are needed.
+- atom: grp.zoo.eg-v4-normal-in-s4
+  capability: read
+  reason: The normality of $V_4$ in $S_4$ is taken from this example.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $B_0$ of index $2$ in $B$ is normal by the index-two theorem.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The count $4 \cdot 6 / 1 = 24$ for the product $V_4 B$ uses the size formula for a product of subgroups.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The set of all even permutations in $S_4$ is $A_4$, as required when $L_0$ is identified.
+- atom: grp.homs.butterfly
+  capability: apply
+  reason: The butterfly lemma states the isomorphism $C/K \to L/L_0$ by $xK \mapsto xL_0$, which sends $(1\,2)B_0$ to $(1\,2)A_4$.

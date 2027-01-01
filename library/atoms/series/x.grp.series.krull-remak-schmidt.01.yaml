@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The question asks for all Remak decompositions, whose meaning is given by that definition of decomposable and indecomposable groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first group to decompose is $V_4=\lbrace e,a,b,ab\rbrace$, whose multiplication is given there.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_2\times C_4$ and $C_6\times C_2$ in the question are written as direct products.

@@ -21,6 +21,31 @@ source:
 references:
 - grp.homs.determined-on-generators
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V$ built from two copies of $C_2$ is identified as a copy of $V_4$, whose four elements and relations are used.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: A homomorphism into $Q_8$ is fixed by the images of $u$ and $w$, so the pair of images bounds the count at $4$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The identities used to force the possible images of $u$ and $w$, including the square $u^2$, rely on preservation of identity and powers.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matrices $I$ and $-I$ in the model of $Q_8$ are used as the two possible images of an element of order $2$.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Only $I$ and $-I$ square to $I$ in $Q_8$, which is read from the multiplication of the quaternion elements.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The four formulas for $X$ and $Y$ are checked to respect products, and the final count uses injectivity of homomorphisms.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The final sentence composes an isomorphism onto a subgroup with the inclusion, which must be an injective homomorphism into $Q_8$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that $Q_8$ has no subgroup isomorphic to $V_4$ uses the notion of an isomorphism onto a subgroup, completed by the inclusion map.
 relations:
 - relation: illuminates
   target: grp.zoo.q8

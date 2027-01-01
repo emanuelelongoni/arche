@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: The monad laws $\mu_A\eta_{TA}=1=\mu_AT(\eta_A)$ and the algebra laws $a\eta_A=1$ and $a\mu_A=aT(a)$ drive the implications.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Naturality of $\eta$ gives $T(f)\eta_A=\eta_Bf$ in the step from (b) to (c).
+- atom: cat.iso.isomorphic
+  capability: apply
+  reason: Invertibility of $\mu$ and the formula $a=\eta_A^{-1}$ use the definition of isomorphic objects by mutually inverse arrows.
+- atom: cat.forget.tests
+  capability: read
+  reason: Condition (c) asks whether the forgetful functor is full, so fullness of a functor is needed to recognise the conclusion of Step 2.
+- atom: cat.universal.arrow
+  capability: read
+  reason: The last sentence identifies $\eta_A:A\to TA$ as the universal arrow from $A$ to an object with an algebra structure.
 proves: cat.monads.idempotent
 parts:
 - id: idea

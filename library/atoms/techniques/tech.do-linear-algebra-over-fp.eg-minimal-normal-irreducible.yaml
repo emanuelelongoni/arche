@@ -22,3 +22,28 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.solvable.eg-minimal-normal-subgroups-of-s4-and-a4
 - grp.solvable.minimal-normal-irreducible-action
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The theorem turns the elementary abelian subgroup $N$ into the vector space over $\mathbb{F}_p$ in which subgroups are subspaces.
+- atom: tech.do-linear-algebra-over-fp.eg-automorphisms-are-matrices
+  capability: apply
+  reason: The instance identifies an automorphism of an elementary abelian group with a linear map, so conjugation gives the homomorphism into $GL_n(\mathbb{F}_p)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The kernel of the matrix homomorphism is $C_G(N)$, the elements commuting with every element of $N$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A subgroup of $N$ is normal in $G$ exactly when every conjugation maps it onto itself, which is the invariant-subspace test.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: Conjugation by $g$ is an automorphism of $N$ and depends multiplicatively on $g$, giving the homomorphism into the linear maps.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: In $A_4$ the Klein four-group $V_4$ and $t=(1\,2\,3)$ give the normal subgroup and the conjugating element used in the test.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugation by $t$ replaces each symbol in a cycle, which sends $(1\,2)(3\,4)$ to $(2\,3)(1\,4)$ and fixes none of the three elements of order $2$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order-$7$ group $\langle A\rangle$ moves the non-zero vectors in orbits of size $7$, so an invariant subspace has $1$ or $8$ elements.

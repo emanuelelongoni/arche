@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Both $D_{2m}$ and $D_m$ in the required isomorphism are dihedral groups, so their definition is needed to know the objects being compared.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The expression $D_m\times C_2$ denotes the external direct product, whose elements and group law must be understood in both parts.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factor $C_2$ is a cyclic group of order $2$, and the notion of a cyclic group is needed for the product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $D_{2m}\cong D_m\times C_2$, so the meaning of an isomorphism of groups is required.

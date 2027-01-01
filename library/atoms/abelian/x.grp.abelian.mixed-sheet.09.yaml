@@ -18,3 +18,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question speaks of the quotient $G/N$ for subgroups $N$ of $G$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The conditions are imposed on subgroups such as $N$ and on subgroups other than $G$.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: Since $G$ is assumed abelian, every subgroup $N$ in the phrase $G/N$ is normal and the quotient is defined.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (d) and the wording compare $G$ with $\mathbb Z$ up to isomorphism.

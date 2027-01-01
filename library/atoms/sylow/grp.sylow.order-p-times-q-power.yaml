@@ -9,6 +9,13 @@ source:
   first: 132
   last: 134
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Since $q^k$ is the full power of $q$ dividing $p q^k$, the subgroup asserted to exist is a Sylow $q$-subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that this unique Sylow $q$-subgroup is normal uses the definition of a normal subgroup.
 relations:
 - relation: specialises
   target: grp.sylow.index-below-p

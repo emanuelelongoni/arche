@@ -13,3 +13,10 @@ source:
 references:
 - grp.actions.abelian-faithful-transitive-is-regular
 - grp.actions.abelian-faithful-transitive-is-regular.proof-commute-and-move
+requires:
+- atom: grp.actions.free-action
+  capability: read
+  reason: The claim asserts that the faithful action is free, so the condition that only the identity fixes a point is part of its statement.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithfulness of the action means that its permutation representation detects every group element by the permutation it induces.

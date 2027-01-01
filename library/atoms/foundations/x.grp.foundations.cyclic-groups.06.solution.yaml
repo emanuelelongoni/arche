@@ -40,6 +40,19 @@ references:
 - grp.foundations.eg-cyclic-or-not-units-mod-5-and-15
 - grp.foundations.order-of-cyclic-group
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The object under study is $(\mathbb{Z}/n)^\times$ of order $N$, so these invertible classes must be known to form a group.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The generator test begins with the fact that the order of a unit $g$ divides $N$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: If $|g| = d$ divides $N/p$, it gives $g^{N/p} = 1$, and it also converts the displayed powers into the claimed orders.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: 'Part 2 supplies the final step: once the test has shown $|g|=N$, an element of order $N$ in a group of order $N$ generates the group.'
 annotations:
   technique_note:
   - None from the registry. The solution computes powers and uses that every order divides the order of the group

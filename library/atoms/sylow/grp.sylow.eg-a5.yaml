@@ -28,6 +28,31 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.count-by-cycle-type
 - grp.sylow.counting
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ and its order $60$ come from the alternating group definition.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The counts $15$ double transpositions, $20$ three-cycles and $24$ five-cycles are read from cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugating $(a\,b)(c\,d)$ by an even permutation relabels its points, which uses conjugacy by cycle type.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: The set $V$ is verified to be a subgroup of order $4$ by checking closure and the identity.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Calling $V$ a Sylow $2$-subgroup and taking Sylow $3$- and $5$-subgroups uses the definition of Sylow subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The possible values of $n_2$, the value $n_2=60/12$, and the normaliser orders $6$ and $10$ use the counting theorem.
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It supplies that $N_{A_5}(V)$ is a subgroup containing $A$ and that $N_{A_5}(V) = A_5$ would make $V$ normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that $12$ divides $|N_{A_5}(V)|$ and that $|N_{A_5}(V)|$ divides $60$.
 relations:
 - relation: contrasts-with
   target: x.grp.sylow.conjugacy-and-counting.02

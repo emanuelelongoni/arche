@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The question compares the commutator values $[a,b]$ and $[b,a]$ for arbitrary elements.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The word conjugate here means that one element has the form $gxg^{-1}$ of the other, as defined there.

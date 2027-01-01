@@ -4,7 +4,7 @@ piles:
   title: Read the word
   show: 2
   place: after the guess is taken up again
-  note: '*The larger entry tells the last step.*'
+  note: '*In the first column the larger absolute value tells whether the reduced word begins with a power of $a$ or of $b$.* If the column is $(1,0)$, look at the second one.'
   items:
   - id: dev.grp.free.ping-pong.four-jumps/two-powers
     marks:
@@ -74,7 +74,7 @@ piles:
   title: Is the game fair?
   show: 2
   place: after the refuted claim
-  note: '*Two parts, every power.*'
+  note: '*Two parts, and every power with an exponent other than $0$.*'
   items:
   - id: dev.grp.free.ping-pong.four-jumps/empty
     marks:
@@ -104,7 +104,7 @@ piles:
       load: 3
       belief: The letters are enough.
     form: fault
-    question: Somebody only knows that $a$, $a^{-1}$ carry $B$ into $A$ and $b$, $b^{-1}$ carry $A$ into $B$. Which line is the first that is wrong?
+    question: Let $A$ and $B$ be two sets that are not empty and have no common point. Of the powers somebody only knows that $a$, $a^{-1}$ carry $B$ into $A$ and $b$, $b^{-1}$ carry $A$ into $B$. They want to show that $a$ and $b$ obey no relation. Which line is the first that is wrong?
     options:
     - Take a reduced word that begins and ends with $a$ or $a^{-1}$, and a point in $B$.
     - The last letter carries the point into $A$.
@@ -128,13 +128,13 @@ piles:
     form: choice
     question: Two matrices do not commute, and both have infinite order. What follows?
     options:
-    - Nothing about other relations.
+    - It is not decided whether they obey a relation.
     - They obey no relation.
     - They obey some relation.
     answer: 0
     notes:
     - With the number $1$ in the two shears both conditions hold, and still there is a relation.
-    - In a free group this is right, but the group of all matrices is not free.
+    - In a free group this is right. But the two shears with the number $1$ lie in the group of the $2 \times 2$ matrices with integer entries and determinant $1$, and they obey a relation.
     - With the number $2$ in the two shears there is none.
     explanation: To show that there is no relation one needs a reason for all words at once, such as the two parts.
     lean:

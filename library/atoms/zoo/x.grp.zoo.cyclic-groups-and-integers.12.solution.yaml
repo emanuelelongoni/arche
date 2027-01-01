@@ -19,6 +19,28 @@ references:
 - grp.foundations.cyclic-classification
 - grp.homs.simple-group
 - grp.zoo.cn-subgroup-lattice
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The step $\langle g \rangle = G$ makes $G$ cyclic.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The step uses that $\langle g \rangle$ is a subgroup other than $\lbrace e \rbrace$, so by hypothesis it equals $G$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A cyclic group is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n$ for some $n \ge 2$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The proof concludes that $G$ is isomorphic to $\mathbb{Z}$ or to $\mathbb{Z}/n$, so the definition of isomorphic groups is used.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: '$\mathbb{Z}$ has the subgroup $2\mathbb{Z}$, which is neither $\lbrace 0 \rbrace$ nor $\mathbb{Z}$ since it contains $2$ and not $1$.'
+- atom: grp.zoo.cn-subgroup-lattice
+  capability: apply
+  reason: '$\mathbb{Z}/n$ has one subgroup for each positive divisor of $n$, so it has exactly two subgroups exactly when $n$ is prime.'
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 5 gives a bijection between the subgroups of isomorphic groups, so having exactly two subgroups passes between $G$ and $\mathbb{Z}$ or $\mathbb{Z}/n$.
 annotations:
   technique_note:
   - None from the registry. The solution reduces to the two models of a cyclic group and reads the count of subgroups

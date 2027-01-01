@@ -51,10 +51,12 @@ $a^k$ is a multiple of $a^{k+1}$, so $a^k = a^{k+1}r$ and $a^k(1 - ar) = 0$. If 
 Here is the $1$.
 
 :::atom ring.artinian.partition | Inverse or killer
-In a commutative Artinian ring with $1 \ne 0$ each element is $0$, or it has an inverse, or it kills something other than $0$.
+In a commutative Artinian ring with $1 \ne 0$ each element belongs to exactly one of three kinds. It is $0$, or it has an inverse, or it is not $0$ and kills something other than $0$.
 :::
 
-In the integers $2$ does neither, and $(2) \supset (4) \supset \cdots$ does not end. In particular, an Artinian ring with $1 \ne 0$ in which only $0$ kills something other than $0$ is a field. Now let $P$ be a prime ideal. The ring $R/P$ is Artinian too, and in it only $0$ kills something other than $0$. So it is a field, and [$P$ is maximal][^maximal]. *In an Artinian ring there are no prime ideals one above the other.*
+In the integers $2$ does neither, and $(2) \supset (4) \supset \cdots$ does not end. In particular, an Artinian ring with $1 \ne 0$ in which only $0$ kills something other than $0$ is a field. Now let $P$ be a prime ideal. The ring $R/P$ is [Artinian too][^down], and in it only $0$ kills something other than $0$. So it is a field, and [$P$ is maximal][^maximal]. *In an Artinian ring there are no prime ideals one above the other.*
+
+[^down]: For a sequence of ideals of $R/P$ that goes down, take in $R$ the elements whose classes lie in them. These ideals of $R$ go down too, so they become constant. Hence the first sequence does, since each of its ideals consists of the classes of the elements taken.
 
 [^maximal]: $R/P$ is a field exactly if no ideal lies strictly between $P$ and $R$.
 
@@ -81,13 +83,13 @@ Both. Choose $v_1, v_2, v_3, \dots$, each outside the span of the ones before. T
 In a space of finite dimension neither exists, because each step changes the dimension.
 :::
 
-*For vector spaces up and down are the same.* And now for the ring. If every way down in $R$ ends, or if every way up ends, then the same is true in each layer, and each layer has a finite dimension $d_k$.
+*For vector spaces up and down are the same.* And now for the ring. If every way down in $R$ ends, or if every way up ends, then the same is true in each layer. For the subspaces of a layer $L/M_kL$ come from the ideals between $M_kL$ and $L$, so a way in the layer is a way in $R$. Hence each layer has a finite dimension $d_k$.
 
-Take a chain of different ideals in $R$. An ideal $J$ leaves in each layer a subspace, what of $J$ can be seen there. If $J$ grows, no subspace becomes smaller. And [at least one becomes larger][^somewhere]. So a chain of ideals has at most $d_1 + \cdots + d_n$ steps.
+Take a chain of different ideals in $R$. An ideal $J$ leaves in each layer a subspace, what of $J$ can be seen there. If $J$ grows, no subspace becomes smaller. And [at least one becomes larger][^somewhere]. So a chain of ideals has at most $d_1 + \cdots + d_n$ steps. And there is one with so many. Take the layers one after the other, from the top. In the layer $L/M_kL$ go down from the whole space to $0$ through subspaces, each one dimension smaller than the one before. They come from ideals between $L$ and $M_kL$. This gives $d_k$ steps that end at $M_kL$, and there the next layer begins.
 
 [^somewhere]: *A step shows somewhere.* Let $J \subseteq J'$ leave the same in every layer, and let $x$ be in $J'$. In the top layer $x$ looks like some $y$ in $J$. So $x - y$ lies one layer deeper, and in $J'$. Go on. At the bottom $x$ is a sum of elements of $J$.
 
-So whichever of the two conditions one assumes, there is even *one bound* for all ways, up and down. Choose a ring, and go down as slowly as you can.
+So whichever of the two conditions one assumes, there is even *one bound* for all ways, up and down. Conversely, if there is a bound $N$ for chains of different ideals, a sequence that goes up or down can change at most $N$ times, so it becomes constant. Choose a ring, and go down as slowly as you can.
 
 ::live ring-noether/steps
 
@@ -97,25 +99,27 @@ So whichever of the two conditions one assumes, there is even *one bound* for al
 
 It remains to find maximal ideals with the product $0$. If $R$ is Noetherian and every prime ideal is maximal, this is [what we know](/read/dev.ring.noether.pieces.plane-and-line): finitely many prime ideals have a product that lies in the ideal $0$.
 
-If $R$ is Artinian, we do not know this. But we can turn the idea round. There we took a largest exception. Now take *all products of finitely many maximal ideals*, and among them one, $I$, that is as small as possible. Then $MI = I$ for each maximal ideal $M$, since $MI$ is such a product too and lies in $I$. In the same way $I^2 = I$. We hope that $I = 0$.
+If $R$ is Artinian, we do not know this. But we can turn the idea round. There we took an exception that lies in no larger exception. Now take *all products of finitely many maximal ideals*, and also $R$ itself, as the product of no factors. Among them take one, $I$, that contains no smaller one. There is one, since otherwise one could go down for ever. Then $MI = I$ for each maximal ideal $M$, since $MI$ is such a product too and lies in $I$. In the same way $I^2 = I$. We hope that $I = 0$.
 
-Suppose not. Among the ideals $J$ with $JI \ne 0$ take one that is as small as possible. It contains an $a$ with $aI \ne 0$, so $J = (a)$. And $aI$ lies in $(a)$ and satisfies $(aI)I = aI \ne 0$. As $(a)$ was as small as possible, $aI = (a)$. So $a = ab$ with some $b$ in $I$.
+Suppose not. Among the ideals $J$ with $JI \ne 0$ take one that contains no smaller one of this kind. It contains an $a$ with $aI \ne 0$, so $J = (a)$. And $aI$ lies in $(a)$ and satisfies $(aI)I = aI \ne 0$. As $(a)$ was as small as possible, $aI = (a)$. So $a = ab$ with some $b$ in $I$.
 
 :::pause
 Now the $1$ comes in again. What follows from $a = ab$?
 +++
-$a(1 - b) = 0$. The element $b$ lies in $I$, and $I$ lies in every maximal ideal $M$, since $I = MI$. So $1 - b$ lies in no maximal ideal. Therefore it has an inverse, and $a = 0$. But $aI \ne 0$, a contradiction. So $I = 0$.
+$a(1 - b) = 0$. The element $b$ lies in $I$, and $I$ lies in every maximal ideal $M$, since $I = MI$. So $1 - b$ lies in no maximal ideal. Therefore [it has an inverse][^unit], and $a = 0$. But $aI \ne 0$, a contradiction. So $I = 0$.
 :::
 
+[^unit]: The multiples of $1 - b$ form an ideal, and [every ideal other than $R$ lies in a maximal one](/atom/ring.maximal.above). So this ideal is $R$, and $1$ is a multiple of $1 - b$.
+
 :::atom ring.artinian.zero-product | Maximal ideals with the product zero
-Let $R$ be a commutative Artinian ring with $1$. There are maximal ideals $M_1, \dots, M_n$, not necessarily different, with $M_1M_2 \cdots M_n = 0$.
+Let $R$ be a commutative Artinian ring with $1$. For some $n \ge 0$ there are maximal ideals $M_1, \dots, M_n$, not necessarily different, with $M_1M_2 \cdots M_n = 0$. The product of no factors is $R$, and it is needed only for the ring in which $1 = 0$.
 :::
 
 The two ways to such a product are only half a mirror image.
 
 | | Ways up end | Ways down end |
 | --- | --- | --- |
-| Which ideal does one take? | a largest one for which it fails | a smallest product |
+| Which ideal does one take? | one for which it fails, and which lies in no larger one of this kind | a product that contains no smaller one |
 | What does one do with it? | cut it once, $ab \in I$ | show that it reproduces itself, $a = ab$ |
 | What finishes the proof? | the parts are larger | $1 - b$ has an inverse |
 
@@ -141,12 +145,12 @@ In (b) both parts are needed. The integers are Noetherian, and $0$ is a prime id
 
 ## Points, thin and thick
 
-What do Artinian rings look like? Cut the parabola $y = x^2$ with [the horizontal line $y = c$][^parabola], over the complex numbers. The functions on what remains form the ring of the polynomials in $x$ in which $x^2 = c$. It has dimension $2$. For $c \ne 0$ there are two points, and the ring has two maximal ideals. For $c = 0$ there is one, but the ring is still of dimension $2$, and the longest chains still have two steps.
+What do Artinian rings look like? Cut the parabola $y = x^2$ with [the horizontal line $y = c$][^parabola], over the complex numbers. Keep the equations themselves, and not only the points: calculate with polynomials in $x$ and $y$ in which $y = x^2$ and $y = c$. These are the polynomials in $x$ in which $x^2 = c$. They form a ring with the dimension $2$. For $c \ne 0$ there are two points, and the ring has two maximal ideals. For $c = 0$ there is one point and one maximal ideal, $(x)$. But the ring still has the dimension $2$. In it $x$ is not $0$, although it is $0$ at the only point. In all cases a maximal ideal has the dimension $1$, so the longest chains have two steps.
 
 [^parabola]: ![parabola]
   Two points come together and make one thick point. The number of steps remains two.
 
-*An Artinian ring is finitely many points, and some of them may be a little thick.* The number of steps does not forget how many points have come together.
+*An Artinian ring is finitely many points, and some of them may be a little thick.* In our example the number of steps remains two, even when the two points come together.
 
 ::drills points
 
@@ -173,8 +177,8 @@ There is no such ring, as long as it has a $1$. Suppose somebody brings you the 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- In a commutative ring with $1$, if ideals cannot go down for ever, they cannot go up for ever. There is even one bound for all chains. The other way round it is false.
-- In such a ring every element has an inverse or kills something, and every prime ideal is maximal.
+- In a commutative ring with $1$, if ideals cannot go down for ever, they cannot go up for ever. There is even one bound for all chains. The other way round it is false, as the integers show.
+- In such a ring every element has an inverse or kills something other than $0$, and every prime ideal is maximal.
 - If a product of maximal ideals is $0$, the ring is made of layers, and each layer is a vector space. For vector spaces up and down are the same.
 - The $1$ is needed. It appears as $1 - ar$ and as $1 - b$.
 - Artinian rings look like finitely many points, and some of them may be a little thick.
@@ -185,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.ring.climb.steps
 
 :::write one-to-one-onto proof | The mirror image that works
-Let $M$ be a module over a commutative ring in which every sequence of submodules $N_1 \supseteq N_2 \supseteq \cdots$ becomes constant. Show that every linear map $f : M \to M$ that is one to one is onto.
+Let $M$ be a module over a commutative ring. Suppose that every sequence $N_1 \supseteq N_2 \supseteq \cdots$ of submodules of $M$ becomes constant. Show that every linear map $f : M \to M$ that is one to one is onto.
 +++ hint
 Look at what the powers of $f$ reach.
 +++

@@ -26,6 +26,31 @@ references:
 - grp.pgroups.burnside-basis
 - grp.pgroups.centre-index-at-least-p-squared
 - grp.pgroups.order-of-aut-divides
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The witness $Q_8$ and the elements $i,j,k$ with $i\mapsto j\mapsto k\mapsto i$ are used to refute (a).
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: It gives $\operatorname{Aut}(Q_8)\cong S_4$ of order $24$, so $Q_8$ has an automorphism of order $3$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Part (b) uses $\operatorname{Inn}(G)\cong G/Z(G)$.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: A non-abelian $p$-group has $[G:Z(G)]\ge p^2$, excluding an inner automorphism group of order $p$.
+- atom: grp.pgroups.automorphism-of-order-p
+  capability: apply
+  reason: Its part 1 with $p=2$ gives an automorphism of order $2$ for every $2$-group of order at least $4$.
+- atom: grp.pgroups.order-of-aut-divides
+  capability: apply
+  reason: Part (d) uses that $7$ divides $2^{d(n-d)}\lvert GL_d(\mathbb{F}_2)\rvert$ for $\lvert G\rvert=2^n$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The orders for $d=0,1,2$ used in part (d) are $1$, $1$ and $6$.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Once $d\ge3$, this theorem says no two elements generate $G$.
 annotations:
   technique_note:
   - None from the registry. Each part applies one statement of the lesson, or one witness.

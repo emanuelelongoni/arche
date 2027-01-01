@@ -19,6 +19,22 @@ techniques: []
 references:
 - grp.extensions.false-power-map-with-abelian-subgroup
 - grp.extensions.transfer-cycle-formula
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The values are computed from the transfer definitions with transversals $e,g$ and $e,t$, producing the factors $g^2$ and $g\,t^{-1}gt$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $H$ has index $2$, it is normal and an element of $H$ fixes both cosets; the two-coset description also forces $g^2\in H$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The equality $g^2H=gH$ would imply $g\in H$, which is the contradiction used for $g\notin H$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The formula uses $H'$, and in the witness $H'=\{e\}$ because $A_3$ is abelian.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness $G=S_3$, $H=A_3$, $t=(1\,2)$ and $g=(1\,2\,3)$ gives $t^{-1}gt=(1\,3\,2)$ and $V(g)=e\ne g^2$.
 annotations:
   technique_note:
   - None from the registry. The value of the transfer named in the statement is computed from the definition,

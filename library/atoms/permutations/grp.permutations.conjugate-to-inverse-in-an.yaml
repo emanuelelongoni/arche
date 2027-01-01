@@ -14,6 +14,13 @@ source:
   first: 195
   last: 202
 references: []
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Both parts classify $x$ by whether the parts of its cycle type, fixed points included, are odd and pairwise distinct.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The phrase conjugate to $x^{-1}$ in $A_n$ means conjugation by an even permutation, whose definition is used here.
 relations:
 - relation: contrasts-with
   target: grp.permutations.conjugate-to-coprime-powers

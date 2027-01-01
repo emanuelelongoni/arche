@@ -19,3 +19,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claimed statement is made under $N\trianglelefteq G$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $N\trianglelefteq G$, the product $HN$ is a subgroup and the quotient $HN/N$ is available.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The notation $HN$ in the candidate argument is the product of $H$ and $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The candidate argument identifies and multiplies cosets in the quotient $HN/N$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The candidate checks that a map from $HN/N$ to $H$ preserves products and is onto and injective.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim to assess is whether $HN/N\cong H$.

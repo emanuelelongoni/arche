@@ -19,3 +19,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The exercise asks which of the listed permutations are even, so the definition of even and odd permutations is required.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Parts (a), (b) and (e) are written in cycle notation, so the meaning of a cycle and of products of cycles must be known.

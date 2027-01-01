@@ -19,3 +19,16 @@ source_proof_group:
 - grp.free.schreier-transversal.proof-least-word-in-each-coset
 - grp.free.schreier-transversal.proof-spanning-tree-of-the-coset-graph
 references: []
+requires:
+- atom: grp.free.schreier-transversal.proof-least-word-in-each-coset
+  capability: read
+  reason: The comparison presents this as the least-word proof, which chooses canonical representatives by length and lexicographic order.
+- atom: grp.free.schreier-transversal.proof-spanning-tree-of-the-coset-graph
+  capability: read
+  reason: The comparison presents this as the subtree proof, which makes no canonical choice and uses a maximal subtree.
+- atom: grp.order.zorn
+  capability: read
+  reason: The comparison says the subtree proof needs Zorn's lemma in general, whereas the least-word proof needs a well-order of the alphabet.
+- atom: set.choice.well-order
+  capability: read
+  reason: The least-word proof's canonical choice of representatives uses a well-order of the alphabet, whose meaning is defined there.

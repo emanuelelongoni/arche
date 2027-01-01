@@ -11,6 +11,13 @@ source:
   first: 439
   last: 449
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The claim and the subset are both lattices, so the reader needs the defining meet-and-join condition for a lattice.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The claim concludes that the subset is a sublattice, so the reader needs the definition of a sublattice in terms of the ambient and inherited meets and joins.
 relations:
 - relation: illuminates
   target: grp.order.false-supremum-independent-of-ambient

@@ -24,6 +24,16 @@ references:
 - grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
 - tech.apply-dedekind-modular-law
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: apply
+  reason: The count uses that $K\cap L$ has all prime factors in $\pi'$, which is part of the Hall condition on $K$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The counting alternative computes $\lvert K\cap L\rvert$ from $\lvert K\rvert\lvert L\rvert/\lvert KL\rvert$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The same count uses that $\lvert K\cap L\rvert$ divides $\lvert L\rvert$ and that $\lvert H\rvert$ divides $\lvert L\rvert$.
 annotations:
   technique_note:
   - '[[tech.apply-dedekind-modular-law]]; the count is [[tech.squeeze-by-coprime-divisibility]].'

@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: The lines use a fraction $a/b$ in reduced form, a denominator $b$ of $S$, and the least positive integer $z$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The line invoking $\gcd(a, b) = 1$ to obtain integers $u, v$ with $ua + vb = 1$ uses Bézout's identity.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The lines assert that integer multiples and sums of elements lying in the subgroup $S$ still lie in $S$.

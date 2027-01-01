@@ -18,6 +18,28 @@ references:
 - grp.permutations.false-small-index-in-s4
 - grp.sylow.sylow-of-sn
 - tech.abelianise.false-subgroups-of-every-index
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Cosets form a group under $(xH)(yH)=xyH$ only for a normal subgroup, which is exactly where step 2 fails.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A normal subgroup of index $3$ would give a quotient group of order $3$, which is cyclic by this result.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The quotient $C_3$ would then be abelian, as required by the rest of the argument.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: The abelian quotient criterion would force such a normal subgroup to contain the derived subgroup.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The derived subgroup of the symmetric group on four letters is the alternating group, which the normal subgroup would contain.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The alternating group is larger than a subgroup of order $8$, which shows why no normal subgroup of index $3$ exists.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Sylow existence produces a subgroup of order $8$, so the possibility in step 1 is not itself contradictory; the explicit symmetries of the square give one such Sylow $2$-subgroup.
 annotations:
   technique_note:
   - None from the registry. The solution locates the use of normality that the move needs and exhibits

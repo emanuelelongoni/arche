@@ -12,3 +12,10 @@ source:
   last: 364
 refutes: grp.classification.false-squarefree-cyclic
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness is $S_3$, of order $6 = 2 \cdot 3$, and this data sheet gives that order and the elements that show it is not cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: A cyclic group is abelian, so the non-abelian group $S_3$ is not cyclic.

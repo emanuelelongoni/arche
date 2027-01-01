@@ -18,3 +18,16 @@ source_proof_group:
 - grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
 - grp.nilpotent.unitriangular-nilpotent.proof-delete-a-corner-and-induct
 references: []
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent.proof-powers-of-the-strictly-upper-ideal
+  capability: reconstruct
+  reason: It is the first proof that computes with the filtration by superdiagonals inside the matrix ring.
+- atom: grp.nilpotent.unitriangular-nilpotent.proof-delete-a-corner-and-induct
+  capability: reconstruct
+  reason: It is the second proof using projections, a central kernel, and induction.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The first proof computes every term of the lower central series, which the comparison contrasts with the second proof.
+- atom: grp.linear.superdiagonal-filtration
+  capability: read
+  reason: The superdiagonal filtration is the matrix filtration whose terms behave like powers of an ideal.

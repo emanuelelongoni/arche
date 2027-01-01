@@ -10,3 +10,25 @@ source:
   first: 193
   last: 195
 references: []
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The theorem is about faithful actions of the quaternion group $Q_8$ on a set $X$.
+- atom: grp.actions.action
+  capability: read
+  reason: The phrase that $Q_8$ acts faithfully on $X$ uses the notion of a group action.
+- atom: grp.permutations.faithful-representation
+  capability: read
+  reason: Faithfulness of the action is part of the hypothesis, so the definition of a faithful representation is used.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The conclusion speaks of a point whose stabiliser is trivial.
+- atom: grp.actions.orbit
+  capability: read
+  reason: It concludes that some orbit has exactly $8$ points.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The consequences concern subgroups of $S_n$ for $n<8$ and of $S_8$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim that $Q_8$ is isomorphic to a subgroup of $S_8$ and to none of $S_n$ for $n<8$ uses group isomorphism.

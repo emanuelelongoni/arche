@@ -14,3 +14,16 @@ refutes: grp.abelian.false-as-many-subgroups-of-order-as-index-nonabelian
 references:
 - grp.abelian.false-quotient-is-a-subgroup-nonabelian
 - grp.abelian.subgroups-and-quotients-match
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The subgroup $S_3$ has three transpositions of order $2$ and the two $3$-cycles $(1\,2\,3)$ and $(1\,3\,2)$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The list of six subgroups of $S_3$ gives three subgroups of order $2$ and one subgroup of order $3$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement that the subgroup of order $3$ is the one subgroup of index $2$ uses the notion of index.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is used to pass from index $2$ to a subgroup of order $3$.

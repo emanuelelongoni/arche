@@ -14,6 +14,13 @@ references:
 - grp.nilpotent.false-normaliser-condition-implies-nilpotent
 - grp.nilpotent.false-normaliser-condition-in-solvable
 - grp.nilpotent.finite-characterisation
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem applies to a nilpotent group $G$, so the notion of nilpotence is part of its hypothesis.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The conclusion says that $H$ is properly contained in $N_G(H)$, which is the normaliser of $H$ in $G$.
 relations:
 - relation: generalises
   target: grp.pgroups.normalisers-grow

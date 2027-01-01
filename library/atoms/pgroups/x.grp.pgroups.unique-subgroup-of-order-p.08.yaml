@@ -20,3 +20,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The false claim and its induction are about $2$-groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step 1 chooses a central involution $w$ and puts $Z_0 = \{e,w\}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Steps 2 and 3 pass to the quotient $G/Z_0$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps 3 and 5 assert normality of $E$ and $K$ in quotients and in $G$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The proof is looking for a Klein subgroup in the quotient or in $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step 2 splits according to whether $G/Z_0$ is cyclic.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Step 5 says that every automorphism of $E$ carries the set $K$ to itself.

@@ -23,3 +23,22 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.order-pq
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Since $q$ divides $|G|=pq$, there exists a Sylow $q$-subgroup to count.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of subgroups of order $q$ is congruent to $1$ modulo $q$ and divides $p$ by Sylow counting.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since there is only one subgroup of order $q$, $Q$ is normal.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The intersection $P \cap Q=\lbrace e\rbrace$ follows from the coprime orders $p$ and $q$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: As $Q$ is normal, $QP$ is a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|QP|=pq/1=pq$.

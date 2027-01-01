@@ -16,6 +16,31 @@ references:
 - grp.products.complements-are-isomorphic
 - grp.solvable.false-complements-conjugate-without-coprimality
 - grp.solvable.schur-zassenhaus
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: It provides the quotient map $q:G\to G/N$ whose restriction to $H$ is examined.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: It describes the restriction $q_H$ with kernel $H\cap N$ and image $HN/N$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Because the kernel is $H\cap N=1$, it makes the restricted map one-to-one.
+- atom: grp.products.complement
+  capability: apply
+  reason: It gives $H\cap N=1$ and $HN=G$ for the complement $H$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ gives $hN=Nh$ and $HN=NH=G$.
+- atom: grp.homs.isomorphism-equivalence
+  capability: apply
+  reason: It allows two complements, both isomorphic to $G/N$, to be isomorphic to each other.
+- atom: grp.zoo.v4
+  capability: read
+  reason: In $V_4$ it supplies $N=\langle a\rangle$ and the complements $\langle b\rangle$ and $\langle ab\rangle$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Since $V_4$ is abelian, conjugate subgroups coincide, so the two distinct complements are not conjugate.
 annotations:
   technique_note:
   - None from the registry. The solution restricts the quotient map to $H$ and reads off its kernel and

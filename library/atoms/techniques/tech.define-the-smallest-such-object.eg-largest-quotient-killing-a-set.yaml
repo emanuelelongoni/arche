@@ -22,3 +22,25 @@ references:
 - grp.free.presentation
 - grp.free.presentation-is-largest-model
 - grp.homs.quotient-universal-property
+requires:
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: The criterion for a homomorphism out of $G$ to factor through $G/K$ in terms of its kernel is what identifies which $K$ can serve.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The fact that normal subgroups are exactly kernels turns the condition on every kernel containing $R$ into one on every normal subgroup containing $R$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: The list of normal subgroups of $S_4$ shows which of them contain the double transposition in $R$.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The Klein four-group $V$ is the one containing $(1\,2)(3\,4)$, so the surviving subgroup is $K=V$.
+- atom: grp.zoo.s4-quotient-by-v4
+  capability: apply
+  reason: The quotient $S_4/V$ is a non-abelian group of order $6$, which is the value stated in the $S_4$ instance.
+- atom: grp.free.free-group
+  capability: read
+  reason: The free group $F(X)$ gives the generators $X$ and the words in which relators live before the normal closure is formed.
+- atom: grp.cosets.normal-closure
+  capability: apply
+  reason: The normal closure of $R$ is the smallest normal subgroup of $G$ containing $R$, hence the $K$ that lies inside every normal subgroup containing $R$.

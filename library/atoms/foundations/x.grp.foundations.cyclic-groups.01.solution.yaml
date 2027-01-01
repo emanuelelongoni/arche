@@ -25,6 +25,13 @@ references:
 - grp.foundations.eg-exponent-arithmetic-in-c6
 - grp.foundations.eg-residues-under-addition
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: Its inverse and power rules give the inverse of $a^i$, the symbol named by $(a^1)^{-13}$, and the products $a^5a^6$ and $a^{100}a^{-37}$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It computes the order of $a^6$ as $8/\gcd(8,6)=4$.
 annotations:
   technique_note:
   - None from the registry. Each part applies the rule of [[grp.foundations.cyclic-group-on-symbols]] or the formula

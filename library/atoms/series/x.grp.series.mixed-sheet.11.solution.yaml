@@ -48,6 +48,49 @@ references:
 - x.grp.series.chief-series.07
 - x.grp.series.chief-series.10
 - x.grp.series.composition-series.11
+requires:
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Conjugation by $g$ sends $G_{i+1}\trianglelefteq G_i$ to $gG_{i+1}g^{-1}\trianglelefteq gG_ig^{-1}$ with isomorphic quotient, so $g\cdot\sigma\in\mathcal{C}$.
+- atom: grp.actions.action
+  capability: apply
+  reason: The identities $e\cdot\sigma=\sigma$ and $g\cdot(h\cdot\sigma)=(gh)\cdot\sigma$ check the two action axioms.
+- atom: grp.actions.stabiliser
+  capability: apply
+  reason: An element fixes $\sigma$ exactly when $gG_ig^{-1}=G_i$ for every $i$, so the stabiliser is the intersection of the normalisers.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: It identifies $gG_ig^{-1}=G_i$ with $g\in N_G(G_i)$.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: A composition series with every term normal in $G$ is a chief series because its simple factors admit no insertion.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: A group of order $p^n$ acting on a finite set $X$ has $|X|$ congruent modulo $p$ to the number of fixed points.
+- atom: x.grp.series.chief-series.07
+  capability: apply
+  reason: In a $p$-group every chief series is a composition series, so the fixed points number $c(G)$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: The recursion writes $c(G)$ as the sum of $c(M)$ over the maximal normal subgroups $M$ of $G$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: It shows that a maximal normal subgroup has simple quotient, which in a $p$-group has order $p$.
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: It makes these maximal normal subgroups the maximal subgroups and shows conversely that every maximal subgroup is normal.
+- atom: grp.pgroups.maximal-subgroup-count
+  capability: apply
+  reason: It gives that the number of maximal subgroups is congruent to $1$ modulo $p$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives the three composition series $S_4>A_4>V_4>\langle v\rangle>1$ of $S_4$.
+- atom: grp.permutations.eg-conjugacy-classes-of-s4
+  capability: apply
+  reason: It shows that the three choices of $v$ are conjugate in $S_4$ and that the centraliser of $v$ has order $8$.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: It gives the elements and relations of $D_4$, from which the three subgroups of order $4$, the seven composition series and $rsr^{-1}=r^2s$ are read off.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]], here on chains of subgroups; [[tech.interpret-the-fixed-points]]:

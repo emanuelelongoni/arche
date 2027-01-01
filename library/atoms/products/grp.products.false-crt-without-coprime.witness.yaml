@@ -12,3 +12,13 @@ source:
   last: 490
 refutes: grp.products.false-crt-without-coprime
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness uses the product $\mathbb{Z}/2 \times \mathbb{Z}/2$ and checks its elements entry by entry.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Saying that no element has order $4$ while $1$ has order $4$ uses the notion of the order of an element.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The groups $\mathbb{Z}/2$ and $\mathbb{Z}/4$ are the residue groups of the theorem, so their group structure is used.

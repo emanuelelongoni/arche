@@ -13,3 +13,19 @@ source:
 refutes: grp.nilpotent.false-derived-length-equals-log-class
 references:
 - grp.nilpotent.false-series-commutator-equality
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The witness is the dihedral group $D_{16}$ of order $32$, whose generators and orders are given by that definition.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The listed orders $32, 8, 4, 2, 1$ of the lower central series show that the class is $4$ through the definition of this series.
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: This theorem identifies $G' = \langle r^2 \rangle$ in $D_{16}$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup $\langle r^2 \rangle$ is abelian because it is cyclic, which is the result used here.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: With $G'$ abelian, the witness reads off derived length $2$, so the definition of derived length is needed.

@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: An involution is declared to be an element of order $2$, and part (a) asks when $\pi(A)$ has that order.
+- atom: lin.volume.trace
+  capability: read
+  reason: Part (a) asks for a condition on the trace of $A$ alone that is equivalent to $\pi(A)$ being an involution.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The symbol $\pi(A)$ denotes the class of the invertible matrix $A$ in $PGL_2(\mathbb{F}_q)$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: Parts (b) and (c) concern the action of the resulting elements of $PGL_2(\mathbb{F}_q)$ on $P^1(\mathbb{F}_q)$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (c) asks how many involutions fix two points, one point, or no point of $P^1(\mathbb{F}_q)$.

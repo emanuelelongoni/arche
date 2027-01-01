@@ -27,6 +27,25 @@ references:
 - grp.sylow.conjugacy.proof-fixed-coset
 - grp.sylow.existence.proof-maximal-subgroup-index
 - grp.sylow.sylow-of-sn
+requires:
+- atom: grp.sylow.existence.proof-wielandt-subsets
+  capability: reconstruct
+  reason: The comparison describes this subset proof's use of orbit-stabiliser, subset stabilisers and the binomial congruence, and says that it gives the congruence but not conjugacy.
+- atom: grp.sylow.existence.proof-class-equation-induction
+  capability: reconstruct
+  reason: The comparison reports that this proof uses the class equation, quotient groups and Cauchy's theorem for abelian groups, and that it constructs the subgroup inside a centraliser or as a preimage.
+- atom: grp.sylow.existence.proof-embed-in-gl
+  capability: reconstruct
+  reason: The comparison describes the matrix proof's construction by intersecting $G$ with a conjugate of a known subgroup and its descent argument that supplies conjugacy for free.
+- atom: grp.sylow.existence.proof-maximal-subgroup-index
+  capability: reconstruct
+  reason: The comparison says this fourth proof uses Cauchy's theorem, the normaliser of a maximal $p$-subgroup and the fixed-point congruence, and constructs no subgroup.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The comparison uses the congruence $n_p\equiv1\pmod p$ to describe what each proof gives, so the number $n_p$ of Sylow subgroups and its congruence are required.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: The comparison asks which proofs give conjugacy of Sylow subgroups for free, so the conjugacy statement being obtained must be known.
 parts:
 - id: reach
   title: How far it reaches

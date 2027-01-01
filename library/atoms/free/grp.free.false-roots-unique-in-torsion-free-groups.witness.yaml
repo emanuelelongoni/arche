@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-roots-unique-in-torsion-free-groups
 references:
 - grp.free.eg-z2-and-klein-bottle-group
+requires:
+- atom: grp.free.eg-z2-and-klein-bottle-group
+  capability: read
+  reason: The witness takes the Klein bottle group $K$ with its generators $u=\beta$ and $v=\beta\alpha$ and the relation $\beta\alpha\beta^{-1}=\alpha^{-1}$, all from the example of the two torsion-free groups.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The simplification uses that $\beta^2$ commutes with $\alpha$, which is the definition of commuting elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: To see that $K$ meets the hypothesis on finite order, the reader needs the definition of the order of an element.

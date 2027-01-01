@@ -14,6 +14,13 @@ refutes: grp.foundations.false-order-of-power-is-n-over-k
 references:
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The witness works in the residues modulo $6$ under addition, so it needs the additive residue group described there.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The listed multiples $4, 8 \equiv 2, 12 \equiv 0$ show that $4$ has order $3$, which uses the definition of element order.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B07.lean
   declaration: Arche.Lessons.Sol.L1.B07.n_over_k_witness

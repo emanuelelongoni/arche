@@ -41,6 +41,46 @@ references:
 - tech.rule-out-cyclic-central-quotient
 - tech.use-the-smallest-prime-divisor
 - tech.use-the-smallest-prime-divisor.eg-cyclic-sylow-complement
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The route first obtains $n_{17}\mid15$ and $n_{17}\equiv1\pmod{17}$, hence $n_{17}=1$ and a normal Sylow $17$-subgroup $R$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup R of order 17 and the Sylow subgroups of prime orders 3 and 5 are cyclic.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism $G\to\operatorname{Aut}(R)$ with kernel $C_G(R)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The cyclic group R of order 17 has automorphism group of order 16.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image in $\operatorname{Aut}(R)$ has order dividing $|G|=255$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The same image is a subgroup of $\operatorname{Aut}(R)$ of order $16$, so its order also divides $16$ and hence is $1$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Trivial conjugation on $R$ means $R\le Z(G)$.
+- atom: grp.extensions.cyclic-numbers
+  capability: apply
+  reason: For order 15 the condition of this theorem holds, so the quotient G/R is cyclic.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient G/R exists as a group and has order 15.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Since $R\le Z(G)$, the quotient $G/Z(G)$ is a quotient of the cyclic group $G/R$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: A quotient of the cyclic group G/R is cyclic, so G/Z(G) is cyclic.
+- atom: tech.rule-out-cyclic-central-quotient
+  capability: apply
+  reason: Since G/Z(G) is cyclic, this technique rules out the non-abelian case and forces G to be abelian.
+- atom: grp.abelian.all-abelian-groups-of-order-n-cyclic
+  capability: apply
+  reason: Since $255$ is squarefree, every abelian group of order $255$ is cyclic, leaving $C_{255}$ as the only isomorphism type.
 annotations:
   technique_note:
   - 'Route A: [[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]].

@@ -24,6 +24,22 @@ references:
 - grp.cosets.normaliser
 - grp.sylow.counting
 - tech.let-the-group-act
+requires:
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: The stabiliser of $H$ under conjugation is identified with its normaliser $N_G(H)$.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: The number of conjugates of $H$ is therefore the index of that normaliser in $G$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: Since $H$ lies in its normaliser, the index of the normaliser divides the index of $H$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The conjugates of $H$ form the orbit of $H$ in the action on the subgroups of $G$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The normaliser is used because it is the stabiliser of $H$ in that conjugation action.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]].'

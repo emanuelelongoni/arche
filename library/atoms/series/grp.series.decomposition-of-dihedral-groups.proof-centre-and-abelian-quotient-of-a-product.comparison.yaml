@@ -16,3 +16,25 @@ source_proof_group:
 - grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups
 - grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product
 references: []
+requires:
+- atom: grp.series.decomposition-of-dihedral-groups.proof-inspect-the-normal-subgroups
+  capability: reconstruct
+  reason: The comparison says this proof searches the complete list of normal subgroups of $D_n$ and finds every decomposition.
+- atom: grp.series.decomposition-of-dihedral-groups.proof-centre-and-abelian-quotient-of-a-product
+  capability: reconstruct
+  reason: The comparison says this invariant proof uses only the centre, the derived subgroup and the rotation subgroup of index $2$.
+- atom: grp.zoo.dn-normal-subgroups
+  capability: state
+  reason: The normal-subgroup proof starts from the complete list of normal subgroups of $D_n$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The invariant proof compares the centre of a direct decomposition with the centre of the product.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The invariant proof also compares the derived subgroup and the largest abelian quotient.
+- atom: grp.zoo.dn-normal-form
+  capability: state
+  reason: The invariant proof uses that the subgroup of rotations is abelian and has index $2$ in $D_n$.
+- atom: tech.read-invariants-of-a-product-factorwise
+  capability: read
+  reason: The invariant method compares invariants that multiply factorwise over a direct product.

@@ -19,3 +19,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.class-equation
+  capability: read
+  reason: Step (1) uses the class equation $6=|Z(S_3)|+s$, and the question asks whether the argument based on it is correct.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The argument claims to bound $|Z(S_3)|$ and concludes that the centre is not trivial.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: Step (2) quotes the fact that each class size divides $6$, which is checked by the class-size formula.

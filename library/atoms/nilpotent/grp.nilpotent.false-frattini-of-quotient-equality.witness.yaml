@@ -18,3 +18,28 @@ references:
 - grp.nilpotent.frattini-of-product
 - grp.nilpotent.subgroups-split-over-primes
 - grp.pgroups.frattini-of-subgroups-and-quotients
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The first witness is $G=F_{20}$ with $N$ the subgroup of the five translations $x\mapsto x+b$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is stated to be normal before the quotient $G/N$ is formed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness forms $G/N$ and compares it with $C_4$ and $\Phi(G)N/N$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: The expression $\Phi(G)N/N$ uses the product of the subgroup $\Phi(G)$ with the normal subgroup $N$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The homomorphism sending $x\mapsto ax+b$ to $a$, with kernel $N$, gives $G/N\cong C_4$ by the first isomorphism theorem.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The multiplicative group of $\mathbb{F}_5$ is cyclic of order $4$, so the image of $x\mapsto ax+b$ is $C_4$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Both $\Phi(G/N)$ and $\Phi(G)$ in the witness refer to the Frattini subgroup.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For $G/N\cong C_4$, the value $\Phi(G/N)$ of order $2$ comes from the Frattini subgroup of a finite $p$-group.

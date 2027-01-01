@@ -15,3 +15,13 @@ source:
   first: 291
   last: 299
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The lists of divisors of $33$, $51$ and $187$ are checked for the required congruences modulo $17$, $11$ and $3$ by the Sylow counting theorem.
+- atom: grp.sylow.arithmetic-condition
+  capability: recognise
+  reason: The word forced at each prime uses the definition of an order forced at a prime.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: The conclusion that the forced primes give normal subgroups of orders $11$ and $17$ uses the theorem that a forced order has a normal Sylow subgroup.

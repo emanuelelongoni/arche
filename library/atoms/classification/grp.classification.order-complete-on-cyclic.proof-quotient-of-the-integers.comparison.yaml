@@ -20,3 +20,13 @@ source_proof_group:
 references:
 - grp.free.every-group-a-quotient
 - grp.free.von-dyck
+requires:
+- atom: grp.classification.order-complete-on-cyclic.proof-map-the-generator
+  capability: read
+  reason: The comparison says this proof uses the exponents with $g^k=e$ to build the isomorphism between two given groups.
+- atom: grp.classification.order-complete-on-cyclic.proof-quotient-of-the-integers
+  capability: read
+  reason: The comparison says this proof identifies each group with a quotient of the integers and produces the list of cyclic groups at the same stroke.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: state
+  reason: The comparison says both proofs rest on the criterion that $g^k=e$ exactly when the order of $g$ divides $k$, and that for infinite order this means $k=0$.

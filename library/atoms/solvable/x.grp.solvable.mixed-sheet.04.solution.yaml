@@ -30,6 +30,34 @@ references:
 - grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
 - grp.zoo.a4
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: The opening assertion that all three groups are solvable is supplied by the theorem on small orders.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It shows that every minimal normal subgroup of a finite solvable group is an elementary abelian $p$-group.
+- atom: grp.solvable.eg-solvable-not-supersolvable-of-order-24
+  capability: apply
+  reason: For $SL_2(\mathbb{F}_3)$ it gives the list of normal subgroups $1$, $\{\pm I\}$, $Q$ and the whole group.
+- atom: grp.products.product-centre-coordinatewise
+  capability: apply
+  reason: The centres are computed coordinatewise as $C_3 \times Z(S_3)=C_3 \times 1$ and $C_2 \times Z(A_4)=C_2 \times 1$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: For $C_3 \times S_3$ it supplies $a=(1\,2\,3)$, the normality of $A_3$, and the action of $(1\,2)$, which sends $a$ to $a^{-1}$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of elements of the two direct products are read from their coordinates, in particular for the elements of order $3$ and for the $2$-power elements.
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: It accounts for the exactly four subgroups of order $3$ inside $P=C_3 \times A_3$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The $C_2 \times A_4$ case uses the conjugacy class of a $3$-cycle in $A_4$, which has $4$ elements, and the action on double transpositions.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conjugation definition of normality makes a normal subgroup of order $2$ central, puts a normal subgroup of order $3$ around its class, and keeps the relevant intersection normal.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]] for $C_2 \times A_4$.'

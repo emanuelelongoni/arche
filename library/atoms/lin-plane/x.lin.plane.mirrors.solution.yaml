@@ -1,0 +1,49 @@
+id: x.lin.plane.mirrors.solution
+kind: solution
+cluster: lin-plane
+status: draft
+title: Look where two arrows go
+gist: The images of two arrows give the table, and the formulas for a difference of angles give the product.
+body: |-
+  *The answer*
+
+  (a) $M_\alpha=\begin{pmatrix}\cos2\alpha&\sin2\alpha\\\sin2\alpha&-\cos2\alpha\end{pmatrix}$. (b) The turn by the angle $2(\beta-\alpha)$. (c) Exactly if the two mirrors are equal or at a right angle to each other.
+
+  *The argument*
+
+  *Step 1.* The table of the mirror is the one in (a). A mirror is linear, because it carries parallelograms to parallelograms and keeps lengths and the point $0$. It carries an arrow with the angle $\psi$ to the arrow of the same length with the angle $2\alpha-\psi$. So $(1,0)$ goes to $(\cos2\alpha,\sin2\alpha)$. The arrow $(0,1)$ has the angle of a quarter turn, and it goes to the arrow with the angle $2\alpha$ minus a quarter turn, which is $(\sin2\alpha,-\cos2\alpha)$.
+
+  *Step 2.* Two mirrors make a turn. An angle $\psi$ goes to $2\alpha-\psi$ and then to $2\beta-(2\alpha-\psi)=\psi+2(\beta-\alpha)$. So every arrow is turned by $2(\beta-\alpha)$. Multiplying the tables gives the first entry $\cos2\beta\cos2\alpha+\sin2\beta\sin2\alpha=\cos2(\beta-\alpha)$, as it should be.
+
+  *Step 3.* The order does not matter exactly in the two cases of (c). In the other order one gets the turn by $-2(\beta-\alpha)$. The two turns are equal exactly if $4(\beta-\alpha)$ is a number of whole turns, so if $\beta-\alpha$ is a multiple of a quarter turn. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+solves: x.lin.plane.mirrors
+requires:
+- atom: lin.plane.tables
+  capability: apply
+  reason: The columns are the images of $(1,0)$ and $(0,1)$.
+- atom: lin.plane.product
+  capability: read
+  reason: "The product $M_\\beta M_\\alpha$ means first $M_\\alpha$, then $M_\\beta$."
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One mirror
+  output: The table of the mirror is the one in (a).
+- id: s2
+  title: Two mirrors
+  output: Two mirrors make a turn.
+  after:
+  - s1
+- id: s3
+  title: The other order
+  output: The order does not matter exactly in the two cases of (c).
+  after:
+  - s2

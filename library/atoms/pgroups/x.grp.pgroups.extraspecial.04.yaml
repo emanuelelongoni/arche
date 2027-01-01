@@ -13,3 +13,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is that $G$ is a finite $p$-group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z(G)$ in the quotient $G/Z(G)$ is the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis $G'=Z(G)$ uses the derived subgroup $G'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof concerns the quotient group $G/Z(G)$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The conclusion to be proved is that $G/Z(G)$ is elementary abelian.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The final deduction is that $G$ is extraspecial.

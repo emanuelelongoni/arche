@@ -35,6 +35,13 @@ references:
 - grp.zoo.dicn-classes
 - grp.zoo.dn-conjugacy-classes
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: apply
+  reason: The proof uses that $U=\lbrace c:c^d=1\rbrace$ is the subgroup of order $d$ of $\mathbb{F}_p^\times$ and that $G_{p,d}=G_U$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The passage from the cosets $sU$ to their number $\frac{p-1}{d}$ uses Lagrange's theorem for the subgroup $U$ of $\mathbb{F}_p^\times$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

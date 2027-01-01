@@ -34,6 +34,19 @@ references:
 - grp.foundations.eg-circle-operation
 - grp.foundations.transport-of-structure
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: Each operation is defined as $x\ast y=f\big(f^{-1}(x)f^{-1}(y)\big)$ and is certified to be a group operation by transport of structure.
+- atom: grp.foundations.eg-number-systems
+  capability: apply
+  reason: Part (c) starts from the positive reals under multiplication, one of the number systems whose group structure is recorded there.
+- atom: grp.foundations.group
+  capability: read
+  reason: The checks of the identity and of the inverse in each part use the group laws for the operation on the new set.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: Part (a) checks associativity directly because both bracketings of $a\ast b\ast c$ give $a+b+c-10$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]].'

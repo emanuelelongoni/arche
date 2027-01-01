@@ -12,3 +12,13 @@ source:
   last: 466
 references:
 - grp.zoo.s3-times-c2
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis and the conclusion concern the centre being trivial, so the commuting-with-everything definition is used.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equation $G=HK$ uses the product of the subgroups $H$ and $K$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The groups $H$ and $K$ are required to be subgroups of $G$ in the statement.

@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Lines E and B speak of the index of $H$, so the notion of index is needed to arrange and inspect the proof.
+- atom: grp.actions.smallest-prime-index
+  capability: state
+  reason: Lines B and G use the criterion that a subgroup whose index is the smallest prime dividing $|G|$ is normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line E computes $[G:H]=pq/q=p$ by Lagrange, and line F uses that a subgroup of the prime-order group $H$ has order $1$ or $q$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Line A computes $|HK|=|H|\,|K|/|H\cap K|=q^2$ with the product formula.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion concerns normality of $H$, and lines G and H make normality claims, so the definition is needed.

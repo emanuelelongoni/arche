@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The step $y_s'=DR_s(x)x'$ and the differentiation of $L(t,y_s,y_s')$ in $s$ use the derivative of a composition.
+- atom: ana.linearise.symmetric
+  capability: apply
+  reason: The equality of the derivative in $s$ of $y_s'$ with $\frac{d}{dt}Y(x(t))$ uses that mixed second partial derivatives may be exchanged.
+- atom: ana.variations.euler-lagrange
+  capability: apply
+  reason: For a stationary curve the equation $L_x=\frac{d}{dt}L_v$ replaces $L_x$ in the derivative of the symmetry.
+- atom: ana.linearise.product
+  capability: apply
+  reason: Differentiating $\langle L_v,Y\rangle$ gives $\langle L_x,Y\rangle+\langle L_v,\frac{d}{dt}Y\rangle$ by the product rule.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Since $\frac{d}{dt}\langle L_v,Y\rangle=0$, the sign rule for derivatives gives that $\langle L_v,Y\rangle$ is constant.
 proves: ana.variations.noether
 parts:
 - id: idea

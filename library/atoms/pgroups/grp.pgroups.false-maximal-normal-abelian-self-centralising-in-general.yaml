@@ -11,3 +11,16 @@ source:
   first: 407
   last: 415
 references: []
+requires:
+- atom: grp.pgroups.maximal-normal-abelian-self-centralising
+  capability: read
+  reason: The claim speaks of a subgroup that is maximal among the normal abelian subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup in the claim is required to be normal.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The subgroup in the claim is also required to be abelian.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The claim says that the subgroup equals its own centraliser.

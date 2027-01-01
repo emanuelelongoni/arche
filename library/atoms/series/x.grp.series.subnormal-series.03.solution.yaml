@@ -18,6 +18,19 @@ references:
 - grp.series.composition-series
 - grp.solvable.closure-properties
 - tech.restrict-and-project-a-series
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The missing sentence uses $H_{i+1}\trianglelefteq H_i$ from the subnormal chain to place $x y x^{-1}$ in $H_{i+1}$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The argument that $xL_{i+1}x^{-1}\subseteq L_{i+1}$ for every $x\in L_i$ is enough for normality uses the conjugate criterion and its application to $x^{-1}$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The sentence also uses that $K$ is closed under products and inverses to place $x y x^{-1}$ in $K$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The argument treats $L_i$ as a subgroup, so applying the conjugate inclusion to $x^{-1}$ stays within $L_i$.
 annotations:
   technique_note:
   - '[[tech.restrict-and-project-a-series]].'

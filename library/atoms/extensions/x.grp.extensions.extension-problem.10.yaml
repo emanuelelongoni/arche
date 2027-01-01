@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question asks for an extension and compares its middle group with a direct product, so the definition of extension and middle group is needed.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The condition on $N$ that all its automorphisms are inner uses the definition of an inner automorphism.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $N\times C_2$ in the question is the direct product, whose group law the reader must know.

@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: All four assertions are about a finite $p$-group $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Assertions (a), (b) and (d) concern normal subgroups $N$ of $G$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Assertions (a), (c) and (d) use the centre $Z(G)$, and (d) also uses its intersection with $N$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The assertions compare $|N|$ with $p$ and $p^2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks whether a normal subgroup of order $p^2$ is abelian.

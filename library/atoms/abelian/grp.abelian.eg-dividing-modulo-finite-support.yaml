@@ -16,3 +16,10 @@ source:
   last: 440
 references:
 - grp.abelian.torsion-need-not-split
+requires:
+- atom: grp.abelian.torsion-need-not-split
+  capability: apply
+  reason: The example uses the groups $P$ and $T$, part 2 for the non-divisibility of $u$ in $P$, and the torsion-freeness of $P/T$ from part 3 for uniqueness of the class of $y$.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: Divisibility by primes and by $6$ is the notion defined for an abelian group, and the computation checks it coordinatewise.

@@ -13,3 +13,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The question concerns the dicyclic group $\mathrm{Dic}_p$, its centre and its subgroups.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The target of the required isomorphism is the dihedral group $D_p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The subgroup $Z$ in the quotient is the centre of $\mathrm{Dic}_p$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $\mathrm{Dic}_p/Z$ is a quotient by the normal subgroup $Z$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both assertions ask for or against an isomorphism between two groups.

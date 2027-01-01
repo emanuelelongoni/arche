@@ -22,6 +22,13 @@ references:
 - grp.zoo.sl2-f3-quaternion-subgroup
 - grp.zoo.sl2-trace-count
 - tech.count-by-successive-choices
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: Writing the matrix as $\begin{pmatrix} x & y \\ z & -x \end{pmatrix}$, the solution uses the determinant formula $-x^2-yz$ to turn the condition into $yz = -1 - x^2$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: The last step invokes Cayley–Hamilton in the form $g^2 - 0 \cdot g + I = 0$ to conclude $g^2 = -I$ for every matrix found.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

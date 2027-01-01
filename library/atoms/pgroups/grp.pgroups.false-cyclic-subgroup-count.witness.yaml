@@ -12,3 +12,10 @@ source:
   last: 368
 refutes: grp.pgroups.false-cyclic-subgroup-count
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines the group $C_4\times C_2$ in which the four elements of order $4$ are exhibited.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It makes $\langle (1,0)\rangle$ and $\langle (1,1)\rangle$ subgroups of order $4$, accounting for the two cyclic subgroups into which the four elements of order $4$ fall.

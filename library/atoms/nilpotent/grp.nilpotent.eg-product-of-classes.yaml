@@ -12,3 +12,16 @@ source:
   last: 391
 references:
 - grp.nilpotent.closure-properties
+requires:
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Part 3 gives class $\max(2,2,1)=2$ for the product $D_4\times Q_8\times C_5$.
+- atom: grp.nilpotent.series-of-products
+  capability: apply
+  reason: It computes the lower central terms of the product coordinatewise.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_2$ and $\gamma_3$ are those of the lower central series.
+- atom: grp.nilpotent.eg-order-p-cubed
+  capability: apply
+  reason: For $p=2$ it gives that $D_4$ and $Q_8$ have class $2$ and $G'=Z(G)$ of order $2$, so their derived subgroups are their centres.

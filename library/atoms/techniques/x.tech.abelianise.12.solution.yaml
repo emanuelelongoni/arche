@@ -38,6 +38,22 @@ references:
 - tech.abelianise.eg-trefoil-group-is-infinite
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The relators named in the solution are the relations of the presented group $G$ to which von Dyck applies.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The theorem gives the homomorphism $\varphi$ from $G$ to the bijections of $\mathbb{C}$ once the three relators hold for the images of $a$ and $b$.
+- atom: grp.zoo.eg-roots-of-unity
+  capability: apply
+  reason: For $n=3$ the example shows that $\omega=e^{2\pi i/3}$ is a primitive third root of unity, so $\omega^3=1$ and $\omega\ne1$, whence $1+\omega+\omega^2=0$.
+- atom: grp.foundations.eg-bijections-of-a-set
+  capability: read
+  reason: The bijections of the set $\mathbb{C}$ form the group in which the homomorphism $\varphi$ takes its values.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that $a b^{-1}$ has infinite order uses the notion of the order of a group element.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] for the

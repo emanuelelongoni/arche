@@ -29,6 +29,16 @@ references:
 - grp.extensions.maschke
 - grp.extensions.maschke-converse
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.extensions.linear-representation
+  capability: apply
+  reason: The coordinate-permutation action is a representation, and $S$ is invariant because permutations preserve the coordinate sum.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The proof uses the permutations $(1\,2)$ and $(2\,3)$ of $S_3$ and their action on coordinates.
+- atom: lin.maps.direct
+  capability: apply
+  reason: A complement to the plane $S$ in $\mathbb{F}_3^3$ would be a line $U$, so the direct-sum decomposition is used.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]]: a complement of $S$ would be a line fixed, up to sign, by every

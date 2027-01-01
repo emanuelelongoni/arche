@@ -76,7 +76,7 @@ export default function Formula() {
               );
             })}
           </svg>
-          <p>Touch two points: they are multiplied. Touch the same two again: the second is squared. A third time: the term is gone.</p>
+          <p>Touch two points. If neither a line nor an arrow joins them, their product is added. If there is a line, it becomes an arrow to the point that you touched second, and this unknown is squared. If there is an arrow, the term goes away.</p>
         </div>
         <div>
           <div className="duo__say" aria-live="polite" style={{ "--say": "7em" } as React.CSSProperties}>

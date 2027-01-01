@@ -32,6 +32,31 @@ references:
 - grp.series.schreier-refinement
 - tech.drop-a-hypothesis
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The subgroups $\langle a\rangle$ and $\langle b\rangle$ of $V_4$ are distinct and incomparable, so no chain can contain both as terms.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of an abelian group is normal, so the chains in $V_4$ and the chains in part (b) are normal or subnormal series.
+- atom: grp.series.refinement
+  capability: apply
+  reason: It defines common refinement and equivalence by a matching of factors, so equivalent series have the same number of factors.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: It allows repeated-term series such as $1\ge1$ and identifies the subnormal series to which the refinement theorem applies.
+- atom: grp.series.schreier-refinement
+  capability: apply
+  reason: Schreier's theorem gives equivalent refinements of the two subnormal series in part (b).
+- atom: grp.series.composition-series
+  capability: apply
+  reason: It makes $C_2>1$ a composition series of length $1$, whereas $C_2\ge C_2\ge1$ is only a subnormal series of length $2$.
+- atom: grp.series.refine-to-composition-series
+  capability: apply
+  reason: The result for series without repeated terms is what fails for $C_2\ge C_2\ge1$ in part (d).
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: '$C_2$ is cyclic of prime order and hence simple, so $C_2>1$ is a composition series.'
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (a) and (d); [[tech.drop-a-hypothesis]] for (c) and (d),

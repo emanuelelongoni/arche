@@ -14,3 +14,19 @@ refutes: grp.abelian.false-quotient-of-reduced-is-reduced
 references:
 - grp.abelian.embeds-in-divisible
 - grp.abelian.false-subgroup-of-divisible-is-divisible
+requires:
+- atom: grp.abelian.divisible-and-reduced-parts
+  capability: read
+  reason: The witness checks that $\mathbb{Z}[1/p]$ is reduced, so it uses the definition of a reduced group.
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The witness calls the quotient divisible and considers divisible subgroups of $\mathbb{Q}$, so the definition of divisibility in an abelian group is needed.
+- atom: grp.abelian.torsion-free-divisible-is-rational-vector-space
+  capability: apply
+  reason: The fact that the divisible subgroups of $\mathbb{Q}$ are $0$ and $\mathbb{Q}$ comes from the description of divisible subgroups of a torsion-free group as rational subspaces.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness forms $\mathbb{Z}[1/p]/\mathbb{Z}$, so it needs the quotient group construction.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part 2 proves that the Prüfer group $\mathbb{Z}(p^\infty)$ is divisible, and part 1 that it is infinite, so the quotient $\mathbb{Z}[1/p]/\mathbb{Z} = \mathbb{Z}(p^\infty)$ is divisible and non-zero.

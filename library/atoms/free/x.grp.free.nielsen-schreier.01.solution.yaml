@@ -21,6 +21,22 @@ references:
 - grp.free.false-subgroup-rank-at-most-ambient-rank
 - grp.free.schreier-basis
 - tech.rewrite-along-a-transversal
+requires:
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The theorem turns the computed elements $\gamma(\epsilon,b)=b$, $\gamma(a,a)=a^2$ and $\gamma(a,b)=aba^{-1}$ into a free basis of $H$.
+- atom: grp.free.schreier-transversal
+  capability: recognise
+  reason: The set $T=\lbrace \epsilon, a \rbrace$ is recognised as a Schreier transversal because it meets both cosets and is closed under prefixes.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The identification of $H$ with the words whose exponents of $a$ have even sum uses that the kernel consists of the elements mapped to $e$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The kernel $H$ has two cosets because the image has two values, and $T$ contains one word from each.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The parity description of $H$ under inverted letters uses that a homomorphism preserves products and inverses.
 annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'

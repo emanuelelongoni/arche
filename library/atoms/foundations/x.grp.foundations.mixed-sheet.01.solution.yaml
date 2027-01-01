@@ -37,6 +37,40 @@ references:
 - tech.distinguish-by-an-invariant
 - tech.rewrite-to-a-normal-form
 - x.grp.foundations.group-axioms.07
+requires:
+- atom: grp.foundations.identity-and-inverse-unique-left-identity
+  capability: apply
+  reason: Row $r$ makes $r$ a left identity, so uniqueness identifies it with the identity of the group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The inverse and orders are read from the column containing $r$ and from the diagonal squares.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Symmetry of the table gives $xy = yx$ for all $x, y$, so the group is abelian.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A group of order $8$ is cyclic exactly when it has an element of order $8$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: An isomorphism keeps orders and commutativity, excluding $\mathbb{Z}/8$, $D_4$ and $(\mathbb{Z}/24)^\times$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The group $\mathbb{Z}/8$ has an element of order $8$ in its additive structure.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The candidate $D_4$ is not abelian.
+- atom: grp.foundations.eg-exponent-two-group-of-order-eight
+  capability: apply
+  reason: In $(\mathbb{Z}/24)^\times$ every square is $1$, so it has no element of order $4$.
+- atom: grp.foundations.eg-orders-of-units-mod-15
+  capability: apply
+  reason: It supplies the element orders $2$ and $4$ listed for the units in $(\mathbb{Z}/15)^\times$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The formula for $(p^i t^j)(p^k t^l)$ and its counterpart for $7$ and $11$ reduce exponents modulo $4$ and modulo $2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The final map $f$ is a bijection respecting products, which is what makes it the required isomorphism.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], to rule out three of the four candidates; [[tech.rewrite-to-a-normal-form]],

@@ -25,3 +25,22 @@ source:
   first: 514
   last: 532
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The entry works with the group $B$ of invertible upper triangular matrices and with its diagonal and unitriangular parts.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements that $\rho$ has order $6$, that $\sigma$ has order $2$, and that every element of $P$ squares to the identity use the order of an element.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Showing that the diagonal matrices carry $N$ to itself and that the $4 \times 3$ products fill $B$ proves that $N$ is normal.
+- atom: grp.zoo.v4-data
+  capability: recognise
+  reason: The four diagonal matrices all square to the identity, so they form a copy of $V_4$.
+- atom: grp.classification.order-12
+  capability: read
+  reason: The question which of the five groups of order $12$ $B$ is uses this list of the possibilities.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The elements $\rho$ of order $6$ and $\sigma$ of order $2$ that inverts $\rho$ give $B \cong D_6$ by this recognition lemma.

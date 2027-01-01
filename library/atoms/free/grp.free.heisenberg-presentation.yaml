@@ -25,6 +25,19 @@ source:
   last: 323
 references:
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The groups $G$ and $G_m$ are given by generators and relators, so presentations and relators are used.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: The matrices $U(x,y,z)$ and the product $U(x,y,z)U(x',y',z')$ use multiplication of square matrices.
+- atom: ring.residues.classes
+  capability: read
+  reason: The case $A=\mathbb{Z}/m$ and the order $m^3$ of $G_m$ use the ring of residue classes modulo $m$.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: The last claim identifies $G_p$ with the Heisenberg group $H_p$ defined for a prime $p$.
 relations:
 - relation: uses
   target: grp.zoo.heisenberg-p

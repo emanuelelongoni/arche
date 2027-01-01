@@ -26,6 +26,22 @@ references:
 - grp.homs.eg-aut-of-d4
 - grp.pgroups.automorphism-of-order-p
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: The fact that an inner automorphism sends $i$ only to $i$ or $-i$ is read from the conjugacy class of $i$ in $Q_8$.
+- atom: grp.homs.automorphism-group
+  capability: apply
+  reason: The map defined by cycling $i$, $j$ and $k$ with signs kept is shown to be bijective and multiplicative, hence an automorphism of $Q_8$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The assertions that the third power of the map is the identity and that the map is not the identity establish that its order is $3$.
+- atom: grp.homs.inner-automorphism
+  capability: apply
+  reason: The definition of inner automorphism is used to conclude from the image of $i$ being $j$ that the map is not inner.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The answer claims that $Q_8$ is non-abelian, as seen from $ij=k$ while $ji=-k$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (the conjugacy class of $i$, preserved by inner automorphisms).'

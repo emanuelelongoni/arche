@@ -18,6 +18,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.universal.arrow
+  capability: read
+  reason: The question asks when a universal arrow from $G$ to the inclusion exists, so the definition of a universal arrow is used.
+- atom: cat.build.subcategory
+  capability: read
+  reason: The class $\mathcal P$ is included in the category of groups as a subcategory, so the notion of subcategory is needed.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Case (b) considers cyclic groups, so the definition of a cyclic group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Case (c) uses the elements of finite order, so the definition of the order of an element is needed.
 exercises:
 - atom: cat.universal.best-quotient
   capability: apply

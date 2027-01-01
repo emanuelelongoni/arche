@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: lin.bases.matrix
+  capability: read
+  reason: The matrix $B$ defines a linear map on $\mathbb{Q}^3$.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The question asks about images and kernels of powers of $B$.
+- atom: lin.maps.direct
+  capability: read
+  reason: It asks for the direct-sum decomposition $\mathbb{Q}^3=\operatorname{im} B^n\oplus\ker B^n$.
+- atom: lin.coords.basis
+  capability: read
+  reason: It asks for a basis of each summand of the decomposition.

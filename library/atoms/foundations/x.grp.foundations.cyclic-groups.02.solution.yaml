@@ -23,6 +23,22 @@ references:
 - grp.foundations.eg-standard-cyclic-groups
 - grp.foundations.generators-of-cyclic
 - grp.foundations.powers-of-a-power
+requires:
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: It makes the generators of a cyclic group of order $n$ the powers $g^k$ with $\gcd(k,n)=1$, the criterion applied in every part.
+- atom: grp.foundations.eg-standard-cyclic-groups
+  capability: apply
+  reason: It shows that $\mu_8=\langle\zeta\rangle$ has order $8$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It is what allows the listed residues modulo $7$ and modulo $11$ to be treated as groups under multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions $|3|=6$ and $|2|=10$ use the order of an element, read from the distinct powers listed.
+- atom: lin.turn.fields
+  capability: read
+  reason: The element $\zeta=(1+i)/\sqrt{2}$ and its powers are computed in the complex numbers.
 annotations:
   technique_note:
   - None from the registry. Each part finds one generator by listing powers and then reads the rest off part 3 of

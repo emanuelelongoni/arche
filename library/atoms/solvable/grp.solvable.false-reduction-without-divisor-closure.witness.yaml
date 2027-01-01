@@ -12,3 +12,22 @@ source:
   last: 440
 refutes: grp.solvable.false-reduction-without-divisor-closure
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruence conditions force $n_{13} = 1$ in every group of order $780$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A unique Sylow $13$-subgroup is normal, so no group of order $780$ is simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis concerns non-abelian simple groups with order in $S$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group that breaks the claim is $A_5 \times C_{13}$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: '$A_5$ is not solvable.'
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: A group with a non-solvable subgroup $A_5 \times 1$ cannot be solvable.

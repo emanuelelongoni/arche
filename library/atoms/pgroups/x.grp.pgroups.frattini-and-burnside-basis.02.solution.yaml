@@ -33,6 +33,19 @@ references:
 - grp.pgroups.elementary-abelian-automorphisms
 - tech.count-by-successive-choices
 - tech.do-linear-algebra-over-fp
+requires:
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: The general count uses part 1 of Burnside's basis theorem to replace generating $d$-tuples of $G$ by spanning $d$-tuples of $V=G/\Phi(G)$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The number of ordered bases is evaluated as $|GL_d(\mathbb{F}_p)|$, whose formula and numerical values for $d=2,3$ are supplied by the order-of-$GL$ theorem.
+- atom: grp.pgroups.eg-frattini-of-small-p-groups
+  capability: apply
+  reason: It gives $\Phi(Q_8)=\{\pm1\}$ with $d(Q_8)=2$, and the order $3$ of $\Phi$ with $d=2$ for the Heisenberg group.
+- atom: x.grp.pgroups.frattini-and-burnside-basis.01.solution
+  capability: apply
+  reason: Part (d) uses the value $d(C_2\times D_4)=3$ obtained in Exercise 1 before inserting $d=3$ in the general formula.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.count-by-successive-choices]].'

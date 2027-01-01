@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* The map $a\mapsto a^q$ is $F$-linear on $A$. The number $q$ is a power of the characteristic $p$, so repeated use of [[ring.characteristic.additive-power]] gives $(a+b)^q=a^q+b^q$. For $c\in F$ we have $c^q=c$ [[fld.finite.quoted-power-identity]], so $(ca)^q=ca^q$.
 
-  *Step 2.* Part (a) holds. Let $f=cf_1\cdots f_r$ with a constant $c$ and irreducible polynomials $f_i$, no two of which differ by a constant. By [[ring.crt.family-product]] $A$ is isomorphic to the product of the rings $E_i=F[X]/(f_i)$, which are fields [[ring.splitting.quotient]], and this isomorphism respects powers and multiplication by constants. In $E_i$ the equation $a^q=a$ has at most $q$ solutions [[ring.poly.root-bound]], and the $q$ constants are solutions. So $B$ corresponds to $F^r$.
+  *Step 2.* Part (a) holds. Let $f=cf_1\cdots f_r$ with a constant $c$ and irreducible polynomials $f_i$, no two of which differ only by a constant factor. By [[ring.crt.family-product]] $A$ is isomorphic to the product of the rings $E_i=F[X]/(f_i)$, which are fields [[ring.splitting.quotient]], and this isomorphism respects powers and multiplication by constants. In $E_i$ the equation $a^q=a$ has at most $q$ solutions [[ring.poly.root-bound]], and the $q$ constants are solutions. So $B$ corresponds to $F^r$.
 
   *Step 3.* Part (b) holds. In $F[X]$ we have $T^q-T=\prod_{c\in F}(T-c)$, since the right side divides the left one, and degrees and leading coefficients agree. So $f$ divides $h^q-h=\prod_c(h-c)$. The factors $h-c$ are coprime in pairs, since their differences are constants other than $0$. So each irreducible factor of $f$ divides exactly one of them. As these factors are different, $f$ is the product of the $\gcd(f,h-c)$. If $1\le\deg h<n$, then $h-c\ne0$ has a smaller degree than $f$, and $f$ does not divide it.
 
@@ -73,5 +73,4 @@ lean:
     product of the T - c, and squares of a general element of degree at most 4 compared coefficient by coefficient.
     Factors up to constants are the monic irreducible divisors, gcd means the monic one, and "f is split" says that
     no gcd is f and that one of them has a degree strictly between 0 and n. For X^5+X^2+1 the file also proves that
-    there is no repeated factor, from the derivative X^4; the irreducibility needs this and the prose does not mention
-    it. That f equals the product of the gcds is shown by divisibility in both directions.'
+    there is no repeated factor, from the derivative X^4, as in the fourth step. That f equals the product of the gcds is shown by divisibility in both directions.'

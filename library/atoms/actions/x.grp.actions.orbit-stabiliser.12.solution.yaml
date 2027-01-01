@@ -16,6 +16,13 @@ references:
 - grp.actions.false-monoid-orbit-stabiliser
 - grp.actions.orbits-partition.proof-check-equivalence
 - grp.actions.transporter-is-coset.proof-translate-back
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: The equality displayed in the answer is the second axiom of an action read from right to left.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The calculation shows that an element already in the stabiliser has its inverse there as well.
 annotations:
   technique_note:
   - None from the registry. The step is the second axiom of an action, applied to $g^{-1}$ and $g$.

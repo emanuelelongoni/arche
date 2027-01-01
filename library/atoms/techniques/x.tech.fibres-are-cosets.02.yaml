@@ -12,3 +12,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question is set in the dihedral group $D_5$, defined there as the symmetry group of the regular pentagon, and this definition names its rotation and reflection symmetries.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The equation $g s g^{-1}=rs$ asks for a conjugate of $s$, so the definition of conjugate elements is used.

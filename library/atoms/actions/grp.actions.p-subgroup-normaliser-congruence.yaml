@@ -13,6 +13,13 @@ source:
   first: 153
   last: 159
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The expression $N_G(H)$ denotes the normaliser of $H$, so its definition must be known.
+- atom: grp.cosets.index
+  capability: read
+  reason: The formula compares $[N_G(H):H]$ and $[G:H]$, so the reader needs the definition of the index of a subgroup.
 relations:
 - relation: uses
   target: grp.actions.fixed-point-congruence

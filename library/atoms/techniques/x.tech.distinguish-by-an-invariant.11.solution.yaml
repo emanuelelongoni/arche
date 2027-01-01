@@ -25,6 +25,19 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - tech.distinguish-by-an-invariant.false-a-property-of-the-description
 - tech.separate-conjugates-by-an-invariant
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives that both $(1\,2)$ and $(1\,2)(3\,4)(5\,6)$ have order $2$, since the lcm of their cycle lengths is $2$.
+- atom: grp.classification.order-complete-on-cyclic
+  capability: apply
+  reason: Since $H$ and $K$ are cyclic of the same order $2$, cyclic groups of the same order are isomorphic, giving (a).
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: If $gKg^{-1}=H$, then the conjugate subgroup has two elements, so its only non-identity element would have to be $(1\,2)$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation keeps cycle type, so $g(1\,2)(3\,4)(5\,6)g^{-1}$ is still a product of three disjoint transpositions and cannot equal $(1\,2)$.
 annotations:
   technique_note:
   - '[[tech.separate-conjugates-by-an-invariant]] in (b). Part (a) uses none from the registry: it applies

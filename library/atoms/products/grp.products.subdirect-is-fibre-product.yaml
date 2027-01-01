@@ -14,3 +14,22 @@ source:
   first: 195
   last: 197
 references: []
+requires:
+- atom: grp.products.subdirect-product
+  capability: read
+  reason: The assumption is that $L$ is a subdirect product of $G$ and $H$.
+- atom: grp.products.goursat
+  capability: read
+  reason: The axis parts $A_0$ and $B_0$ and the isomorphism $\theta_L$ between the quotient groups come from the Goursat description.
+- atom: grp.products.fibre-product
+  capability: read
+  reason: The conclusion identifies $L$ with the fibre product of two surjections onto a common quotient.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The maps $\pi_1$ and $\pi_2$ go to the quotient groups $G/A_0$ and $H/B_0$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The maps $\pi_1$ and $\pi_2$ are the canonical quotient projections onto those quotients.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The corollary concludes that $G/A_0 \cong H/B_0$.

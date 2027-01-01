@@ -13,3 +13,13 @@ source:
 refutes: grp.order.false-commuting-is-transitive
 references:
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample is computed in $S_3$ with $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$, so the permutations and their products come from the data sheet for $S_3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The word 'commutes' means that the two products agree, and the unequal values of $(1\,2)(1\,3)$ and $(1\,3)(1\,2)$ show that the two transpositions do not commute.
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: The examples $(1\,2)$ related to $e$ and $e$ related to $(1\,3)$ witness a failure of transitivity, using the defining condition of an equivalence relation.

@@ -48,6 +48,46 @@ references:
 - grp.products.wreath-product
 - tech.distinguish-by-an-invariant
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.products.holomorph-of-complete-group
+  capability: apply
+  reason: The witness $G=S_3$ is evaluated with $\operatorname{Hol}(S_3) \cong S_3 \times S_3$ from this theorem.
+- atom: grp.products.eg-holomorphs-of-small-nonabelian-groups
+  capability: apply
+  reason: The witness $G=S_3$ is a complete group, so the holomorph theorem applies to it.
+- atom: grp.products.product-commutative-associative
+  capability: apply
+  reason: The map $(g,h) \mapsto (h,g)$ is the isomorphism of $S_3 \times S_3$ given by commutativity of the product, and hence is an automorphism.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: The proof refers to $S_3 \times \lbrace e \rbrace$ and $\lbrace e \rbrace \times S_3$ as the two normal factors exchanged by the swap.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The swap map is not inner because an inner automorphism carries every normal subgroup to itself, while these two factors are exchanged.
+- atom: grp.products.aut-of-coprime-product
+  capability: apply
+  reason: Part (b) uses part 3 of the theorem to write every automorphism of $G \times H$ as $\alpha \times \beta$.
+- atom: grp.products.holomorph
+  capability: apply
+  reason: The multiplication of pairs in part (b) and the subgroup $\widehat{A}$ in part (d) use the holomorph multiplication.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: Part (c) starts from the criterion that $\operatorname{Hol}(G)=G \rtimes \operatorname{Aut}(G)$ is abelian only when $G$ is abelian and the action is trivial.
+- atom: grp.homs.inversion-automorphism
+  capability: apply
+  reason: Since $G$ is abelian, $x \mapsto x^{-1}$ is an automorphism, so $x=x^{-1}$ for every $x$.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The relation $x=x^{-1}$ makes $G$ a vector space over $\mathbb{F}_2$.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: The proof extends two distinct non-zero elements to a basis of this vector space over $\mathbb{F}_2$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: Part (d) uses the criterion that the complement $\widehat{A}$ is normal exactly when the action is trivial.
+- atom: lin.bases.free
+  capability: apply
+  reason: Values on a basis can be prescribed freely, so swapping two basis vectors and fixing the rest defines a linear endomorphism, and doing the swap twice gives its inverse.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (a), in the form "an inner automorphism preserves each normal

@@ -25,3 +25,25 @@ source:
 references:
 - grp.nilpotent.lower-factors-from-generators
 - grp.nilpotent.unitriangular-nilpotent
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The example writes all its terms $\gamma_2$, $\gamma_3$ and $\gamma_4$ of the lower central series.
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: This theorem gives the generators of $T/\gamma_2$, $\gamma_2/\gamma_3$ and $\gamma_3/\gamma_4$ from commutators of $x_1,x_2,x_3$.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: apply
+  reason: The bound $\gamma_4(T)=1$ uses that $T$ lies in a unitriangular group of class $3$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computations $[x_1, x_2] = 1 + e_{13}$ and the formula for $[1 + \alpha, 1 + \beta]$ use commutators.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The step $[y_2, x_1] = w^{-1}$ is justified by (C1) from the commutator identities.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The maps $T \to \mathbb{Z}^3$ and $T/\gamma_2 \to \mathbb{Z}^3$, and the induced homomorphisms between quotients, use homomorphisms.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors $T/\gamma_2$ and $\gamma_2/\gamma_3$ are quotient groups used in the argument.

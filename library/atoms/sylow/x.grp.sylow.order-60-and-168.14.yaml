@@ -23,3 +23,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Every part of the question concerns a simple group of order $168$ or a group of that kind to be found.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (e) speak of elements of order $14$ and of order $7$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (b), (c) and (d) ask for subgroups of specified orders inside such a group.

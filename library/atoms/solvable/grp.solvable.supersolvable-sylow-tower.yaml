@@ -22,3 +22,16 @@ source:
 references:
 - grp.solvable.false-largest-prime-sylow-normal-in-solvable-group
 - grp.solvable.false-sylow-for-smallest-prime-is-normal
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The theorem describes the normal structure of a finite supersolvable group.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Part 1 orders the factors of a chief series of $G$ by their orders.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part 2 concludes that the Sylow subgroup for the largest prime $p_1$ is normal and unique.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part 3 gives a normal subgroup whose index is the smallest prime $p_k$.

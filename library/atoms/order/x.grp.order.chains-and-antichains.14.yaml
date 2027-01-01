@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis that the subgroups of $G$ form a chain uses the definition of a chain in the order of subgroups by inclusion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion speaks of $G$ being cyclic of prime power order, so the meaning of cyclic is needed.

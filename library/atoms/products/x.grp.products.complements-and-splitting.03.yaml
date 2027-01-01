@@ -21,3 +21,28 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: Each line asks whether $G$ splits over $N$, which means that $N$ has a complement as defined there.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: When a complement exists, the question asks whether $N$ is a direct factor rather than only a complemented normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The named quotients $G/N\cong C_2,C_3,V_4$ use the quotient-group construction.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cases name the cyclic groups $C_2,C_3,C_4,C_6$, so the notation and notion of a cyclic group must be understood.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Case (b) works with $S_3$ and its order-$3$ subgroup $A_3$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Case (d) uses $A_4$ and its normal Klein four subgroup $V_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Cases (e) and (g) use $Q_8$, its subgroups $\{\pm1\}$ and $\langle i\rangle$, and the quotient by them.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case (f) uses $D_4$ and the normal subgroup $\langle r\rangle$ of rotations.

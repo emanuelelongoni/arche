@@ -18,3 +18,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: It introduces the group $U_3(\mathbb Z)$ of upper unitriangular matrices in which $X$ and $Y$ are formed.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The notation $[g,h]=ghg^{-1}h^{-1}$ and the equality $[X,Y]=C$ use the commutator.

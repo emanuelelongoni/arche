@@ -36,6 +36,46 @@ references:
 - grp.products.semidirect-unique-factorisation
 - tech.identify-a-quotient-by-a-surjection
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The matrix group $GL_n(F)$ and its matrix multiplication are used in the elementary-matrix computation and in the factorisation of a matrix into a scalar and an $SL_n(F)$ part.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The proof works throughout with determinant-one matrices and with scalar matrices inside $GL_n(F)$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The argument uses the defining conditions for $K$ or for the scalar matrices to be a complement of $SL_n(F)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is used for components meeting only in the identity and for the central subgroup of scalar matrices.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: The normal complement $K$ and $SL_n(F)$ meet only in $I$, so their elements commute.
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: An element commuting with every elementary matrix is shown to be scalar.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: A complement maps isomorphically onto the quotient, which identifies $K$ with $GL_n(F)/SL_n(F)$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The determinant identifies the quotient $GL_n(F)/SL_n(F)$ with $F^\ast$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The computations use $\det(aI)=a^n$ and multiplicativity of the determinant.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: On the finite group $\mathbb{F}_q^\ast$ the power map is bijective exactly when it is injective.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: A prime dividing both $n$ and $q-1$ gives an element of order $p$ in $\mathbb{F}_q^\ast$, hence $b^n=1$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: An element $b\ne 1$ of $\mathbb{F}_q^\ast$ has order dividing $q-1$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $b^n=1$ the order of $b$ divides $n$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], through the lemma that normal subgroups meeting

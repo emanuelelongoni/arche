@@ -13,3 +13,10 @@ source:
 refutes: grp.series.false-unrefinable-series-are-equivalent
 references:
 - grp.series.equivalence-ignores-trivial-factors
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The two displayed chains in $C_2$ must be subnormal series, so the reader needs the definition of a subnormal series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The contrast between having no proper refinement and being non-equivalent because the lengths differ uses the definitions of proper refinement and equivalent series.

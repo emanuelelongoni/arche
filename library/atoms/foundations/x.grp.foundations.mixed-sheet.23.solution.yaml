@@ -42,6 +42,28 @@ references:
 - tech.rewrite-to-a-normal-form
 - tech.tabulate-and-guess
 - tech.track-a-parity-invariant
+requires:
+- atom: grp.foundations.eg-product-in-s3-depends-on-the-order
+  capability: apply
+  reason: In part (a) the solution quotes the computations of the example to obtain $(1\,3)$ and $(1\,2)$ from the products of all six elements of $S_3$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (a) writes every element of $S_3$ as $c^i t^j$ and uses $tc = c^{-1}t$ together with the identification of the elements with $j = 1$ as transpositions.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: Part (b) uses $sr = r^{-1}s$ and writes products as $(r^i s^j)(r^k s^l) = r^{i + (-1)^j k} s^{j + l}$, so the multiplication rules of $D_4$ are needed.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: In part (b) the products $e \cdot r \cdot r^2 \cdot r^3 = r^6 = r^2$ and $r^2 \cdot r^{-1} \cdot r^{-1} = e$ combine powers of $r$ by adding exponents.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The test in part (c) sends the eight elements of $Q_8$ to $e,a,b,ab$ and uses $e^2 a^2 b^2 (ab)^2 = e$ in $V_4$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) concludes that the product in $A$ does not depend on the order because $A$ is abelian, which uses the commutation law of an abelian group.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Part (c) uses the rules $A^2=B^2=C^2=-I$ and $AB=C=-BA$ of $Q_8$ to check that forgetting signs gives a map to $V_4$ that respects products.
 annotations:
   technique_note:
   - '[[tech.track-a-parity-invariant]]: $\sigma$ and $\rho$ are quantities with two values that add up along products.

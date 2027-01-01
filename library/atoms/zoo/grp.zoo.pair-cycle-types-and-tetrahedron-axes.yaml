@@ -39,3 +39,13 @@ source:
   last: 141
 references:
 - grp.zoo.a4-tetrahedron
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Case 1 sorts the permutations of four points by their cycle types.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Case 1 consists of the even permutations, so you need to know what even and odd mean.
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: Writing a $k$-cycle as $k-1$ transpositions is what shows which cycle types are even.

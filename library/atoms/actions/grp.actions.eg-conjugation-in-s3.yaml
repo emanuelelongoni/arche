@@ -14,3 +14,19 @@ source:
   last: 377
 references:
 - grp.actions.commuting-pairs
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The example works inside $S_3$ and uses its six permutations, transpositions and $3$-cycles, so the data sheet for $S_3$ is needed.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The argument counts the elements that commute with a transposition or a $3$-cycle, so the reader must know what a centraliser is.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The goal is to count the classes of $S_3$ under conjugation, so the definition of a conjugacy class is needed.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: The number of classes is obtained by averaging the centraliser orders over the elements of $S_3$, so orbit counting is applied.
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: The final count of commuting pairs follows from adding the centraliser sizes class by class, which is what this theorem supplies.

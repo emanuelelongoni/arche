@@ -16,6 +16,28 @@ references:
 - grp.abelian.false-quotient-is-a-subgroup-nonabelian
 - grp.abelian.subgroup-and-quotient-types
 - grp.abelian.subgroups-and-quotients-match
+requires:
+- atom: grp.abelian.subgroup-and-quotient-types
+  capability: apply
+  reason: Part (a) applies both parts of the theorem to $H$ and to $G/H$ to get the subgroup and quotient matching.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) works with the elements $i$, $-1$ and $1$ of $Q_8$, so the definition of the quaternion group is needed.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The proof uses that every square in $Q_8$ is $1$ or $-1$ and that $-1$ is the unique element of order $2$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: A quotient $Q_8 / N$ of order $4$ is a coset group, and $|N| = 2$ follows from its order being the index.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The quotient of order $4$ in which every element has order at most $2$ is therefore isomorphic to $C_2 \times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup $\langle i \rangle$ is identified as cyclic of order $4$ and compared with $C_4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The quotient model $C_2 \times C_2$ uses the direct product of two cyclic groups.
 annotations:
   technique_note:
   - None from the registry. Part (a) applies both parts of [[grp.abelian.subgroup-and-quotient-types]]

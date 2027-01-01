@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The question is about a finitely generated group $G$ and its invariant $d(G)$.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The three claims speak of generating sets, proper subsets that generate, and sets that contain a generating set.

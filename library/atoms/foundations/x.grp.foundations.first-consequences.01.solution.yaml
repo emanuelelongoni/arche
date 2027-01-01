@@ -21,6 +21,19 @@ references:
 - grp.foundations.cancellation-solve-left
 - grp.foundations.cancellation-solve-right
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.foundations.cancellation-solve-left
+  capability: apply
+  reason: The equation $az=c$ has the unique solution $z=a^{-1}c$ by this result.
+- atom: grp.foundations.cancellation-solve-right
+  capability: apply
+  reason: The equation $xb=z$ has the unique solution $x=zb^{-1}$, giving $x=a^{-1}cb^{-1}$.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The multiplications of $a$, $b$ and $c$ are carried out in the symmetric group on three points, with composition from right to left.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The cycle notation is used to read $a^{-1}$ as a three-cycle and to follow each point under a product.
 annotations:
   technique_note:
   - None from the registry. The solution applies cancellation twice, each time on the side where the factor stands.

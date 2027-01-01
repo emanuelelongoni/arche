@@ -31,6 +31,31 @@ references:
 - grp.sylow.order-pq
 - tech.change-the-presentation
 - tech.expand-one-plus-nilpotent-binomially
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It describes the automorphisms $x\mapsto x^r$ of $C_{p^2}$ and turns composition into multiplication of exponents modulo $p^2$.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: It gives $r^p\equiv r\pmod p$, hence $r\equiv1\pmod p$ once $r^p\equiv1\pmod{p^2}$.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: It expands $(1+kp)^p$ and $(1+kp)^m$, giving the congruences used in both parts.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $r^p\equiv1$ with $r\not\equiv1$ into order $p$, and supports the other order conclusions drawn from power equations.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It shows that $y'=y^m$ has order $p$ because $p\nmid m$ and $y$ has order $p$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It makes conjugation by $y'$ equal to conjugation by $y$ repeated $m$ times, giving the exponent $(1+kp)^m$.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: It supplies the multiplication and conjugation rule in $G_k$ that lets the power $y'=y^m$ be tested by $y' x y'^{-1}$.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: apply
+  reason: Its hypotheses are exactly the element $x$ of order $p^2$ and the relation $y'xy'^{-1} = x^{1+p}$, so it yields $G_k\cong G_1$.
 annotations:
   technique_note:
   - '[[tech.expand-one-plus-nilpotent-binomially]], for both congruences; [[tech.change-the-presentation]],

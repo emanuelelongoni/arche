@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-epimorphisms-count-normal-subgroups
 references:
 - grp.free.normal-subgroups-by-quotient
+requires:
+- atom: grp.free.universal-property
+  capability: apply
+  reason: The epimorphisms are determined by the images of $a$ and $b$, giving the $9-1=8$ pairs other than $(0,0)$.
+- atom: grp.tally.counts
+  capability: read
+  reason: The set of $w$ with $\sigma_a(w)$ divisible by $3$ is described by the exponent-sum coordinate $\sigma_a$.
+- atom: grp.free.normal-subgroups-by-quotient
+  capability: apply
+  reason: The theorem divides the eight epimorphisms by the two automorphisms of $C_3$ to give the four normal subgroups with quotient $C_3$.

@@ -17,6 +17,19 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.zoo.dn-subgroup-count
 - grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
+requires:
+- atom: grp.zoo.dn-subgroups.proof-intersect-with-the-rotations
+  capability: state
+  reason: The solution declares steps (A), (B) and (C) valid by referring to this proof's intersection, cyclic and reflection cases.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The multiplication rules show that $\langle r^d, s r^k\rangle$ contains every $s r^{k+dj}$, so only the residue of $k$ modulo $d$ matters.
+- atom: grp.zoo.dn-subgroup-count
+  capability: apply
+  reason: The corrected number of subgroups is $\tau(n)+\sigma(n)$, with $d$ subgroups of the reflection kind for each divisor $d$.
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: The comparison $28$ versus $16$ for $n=6$ uses the values of the divisor-count and divisor-sum functions at $6$.
 annotations:
   technique_note:
   - None from the registry. The flaw is a failure of the distinctness step, found by testing on one value of $n$.

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The proof uses vertices, edges, neighbours of a vertex, its degree $d(v)$, and the number of separated edges.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: Adding the bound of at least half of $d(v)$ over all vertices counts every separated edge twice, so the number of separated edges is at least $\frac12m$.
 proves: prob.finite.max-cut
 parts:
 - id: idea

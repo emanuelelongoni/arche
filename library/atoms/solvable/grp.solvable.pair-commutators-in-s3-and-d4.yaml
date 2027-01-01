@@ -36,3 +36,28 @@ source:
 references:
 - grp.solvable.derived-subgroup
 - grp.solvable.false-derived-subgroup-is-set-of-commutators
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies the permutations and orders in $S_3$ used to compute all its commutators.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the relations $s r s^{-1}=r^{-1}$ and $r s r^{-1}=r^2 s$ used to compute the commutators of $D_4$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Both cases work with the commutator $[a,b]=aba^{-1}b^{-1}$ and its value for each pair.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign is a homomorphism to the abelian group $\{1,-1\}$, so the sign of a commutator in $S_3$ is $1$ and the commutator lies in $A_3$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The identities $g[a,b]g^{-1}=[gag^{-1},gbg^{-1}]$ and $[a,b]^{-1}=[b,a]$ explain closure under conjugation and inverses.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It confirms the centre $\{e,r^2\}$ and the conjugacy classes listed at the end of the $D_4$ case.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The common answer describes the quotients $S_3/A_3$ and $D_4/\{e,r^2\}$ and their multiplication.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The quotient $S_3/A_3$ of order $2$ is cyclic, which is part of the stated common conclusion.

@@ -11,12 +11,12 @@ assumes: [dev.geo.triangle.turns.gallows-are-gone, dev.geo.affine.average.ask-ev
 
 Take any triangle, as crooked as you like. Call its corners $a$, $b$, $c$.
 
-There are two *equilateral* triangles that give yours if they are added corner by corner. In one of them the letters $a$, $b$, $c$ run against the clock, and in the other with the clock. Nothing else is needed, except a shift.
+There are two *equilateral* triangles that give yours if they are added corner by corner. In one of them the letters $a$, $b$, $c$ run against the clock, and in the other with the clock. (Sometimes one of the two is only a point.) Nothing else is needed, except a shift.
 
 ::live geo-triangle/own-parts
 
 :::write guess line | Write your guess
-Pull a corner until one of the two triangles has shrunk to a point. What do you see then? And what do you see if both are equally large?
+Pull a corner until one of the two triangles is almost a point. What do you see then? What would you see if it were a point exactly? And what do you see if both are equally large?
 :::
 
 ## Points as numbers
@@ -85,7 +85,7 @@ $b - c = (\omega - \omega^2)Q + (\omega^2 - \omega)P = i\sqrt3\,(Q - P)$. So $|b
 
 For the next side one replaces $Q$ by $\omega Q$ and $P$ by $\omega^2 P$. The sizes stay, and $Q\bar P$ gets the factor $\omega \cdot \overline{\omega^2} = \omega \cdot \omega = \omega^2$. For the third side it gets the factor $\omega^4 = \omega$. *So the three squares differ only in the last term, and the three last terms cancel* when one adds them.
 
-The area can be found in the same way. For a triangle with a corner at $0$ and the two others at $z$ and $w$ it is $\frac12\operatorname{Im}(\bar zw)$, positive if $0, z, w$ run against the clock. So for $a, b, c$ around the centroid it is the sum of three such terms, [and again the mixed ones cancel](/atom/geo.shapes.parts.proof).
+The area can be found in the same way. For a triangle with a corner at $0$ and the two others at $z$ and $w$ it is $\frac12\operatorname{Im}(\bar zw)$, positive if $0, z, w$ run against the clock. (Turn the plane by the number $\frac{\bar z}{|z|}$. Then $z$ goes to the number $|z|$ on the first axis, and $w$ to $\frac{\bar zw}{|z|}$. So the height over the side from $0$ to $z$, with its sign, is $\frac{\operatorname{Im}(\bar zw)}{|z|}$. For $z = 0$ both sides are $0$.) So for $a, b, c$ around the centroid it is the sum of three such terms, [and again the mixed ones cancel](/atom/geo.shapes.parts.proof).
 
 :::atom geo.shapes.parts | Two sizes know the squares and the area
 Let $Q$ and $P$ be the parts of $a, b, c$. Then
@@ -102,7 +102,7 @@ Here $F$ is the area, with a plus if $a, b, c$ run against the clock and with a 
 
 - The larger part decides in which direction the letters run.
 - If both parts are equally large, the area is $0$, and the three points are on one line.
-- If one part is $0$, the triangle is equilateral.
+- If exactly one part is $0$, the triangle is equilateral. If both are $0$, the three corners are one point.
 
 :::pause
 How large can the area be, if the sum of the squares of the sides is given? Which triangle is best?
@@ -111,14 +111,14 @@ A difference of two numbers that are not negative is at most their sum. So $|F| 
 
 $$|b - c|^2 + |c - a|^2 + |a - b|^2 \ge 4\sqrt3\,|F| .$$
 
-Equality holds exactly if one of the parts is $0$. *So the equilateral triangle is best again.* This inequality is named after Roland Weitzenböck, who published it in 1919.
+Equality holds exactly if at least one of the parts is $0$, that is, for an equilateral triangle or for three equal corners. *So among the triangles the equilateral one is best again.* This inequality is named after Roland Weitzenböck, who published it in 1919.
 :::
 
 ::drills sizes
 
 ## What a construction does to the parts
 
-[Napoleon's theorem](/read/dev.geo.triangle.turns.gallows-are-gone) says that the centres of the equilateral triangles on the sides form an equilateral triangle. The turns gave a reason. The parts give another one, which one can see at a glance.
+[Napoleon's theorem](/read/dev.geo.triangle.turns.gallows-are-gone) says that the centres of the equilateral triangles that stand outside on the sides form an equilateral triangle. The turns gave a reason. The parts give another one, which one can see at a glance.
 
 The centre of the equilateral triangle on the side from $b$ to $c$ has the form $ub + vc$ with two fixed numbers $u$ and $v$. For the next side it is $uc + va$, with *the same* numbers. So we do the same thing at each side.
 
@@ -130,7 +130,7 @@ The first becomes $a' = (u\omega + v\omega^2)Q$, and $b' = (u\omega^2 + v)Q = \o
 
 So a construction of this kind cannot mix the two parts. It multiplies each of them by a number. *Napoleon's construction is a construction for which one of the two numbers is zero.*
 
-Let us check it. The centre $r$ of the triangle on the side from $b$ to $c$, outside, satisfies: the turn by $120^\circ$ about $r$ carries $c$ to $b$. So $b - r = \omega(c - r)$, and $r = \frac{b - \omega c}{1 - \omega}$. So $u = \frac1{1 - \omega}$ and $v = \frac{-\omega}{1 - \omega}$.
+Let us check it. Let $a, b, c$ run against the clock. The centre $r$ of the triangle on the side from $b$ to $c$, outside, satisfies: the turn by $120^\circ$ about $r$ carries $c$ to $b$. So $b - r = \omega(c - r)$, and $r = \frac{b - \omega c}{1 - \omega}$. So $u = \frac1{1 - \omega}$ and $v = \frac{-\omega}{1 - \omega}$.
 
 :::pause
 Compute the two numbers.
@@ -138,7 +138,7 @@ Compute the two numbers.
 For $P$: $u\omega^2 + v\omega = \frac{\omega^2 - \omega^2}{1 - \omega} = 0$. For $Q$: $u\omega + v\omega^2 = \frac{\omega - \omega^3}{1 - \omega} = \frac{\omega - 1}{1 - \omega} = -1$. The centroid stays, because $u + v = 1$.
 :::
 
-So the three centres are $g - Q$, $g - \omega Q$, $g - \omega^2 Q$. *The outer triangle of Napoleon is the larger part, turned by half a turn.* If the triangles are put inside, $Q$ disappears instead, and the smaller part is left. Both parts can be drawn with compass and ruler.
+So the three centres are $g - Q$, $g - \omega Q$, $g - \omega^2 Q$. *The outer triangle of Napoleon is the larger part, turned by half a turn.* Now put each triangle on the other side, that is, on the side of the line on which the third corner lies. (It need not fit into the given triangle.) Then $Q$ disappears instead, and the centres are $g - P$, $g - \omega^2P$, $g - \omega P$. The smaller part is left. (If $a, b, c$ run with the clock, $Q$ and $P$ change their roles, and so do $\omega$ and $\omega^2$. Then $P$ is the larger part, and the triangles outside leave $P$.) Both parts can be drawn with compass and ruler.
 
 The two proofs of the theorem do different things. The turns explain why the triangle in the middle drops out, and they also work for tips with unequal angles. The parts explain what remains, and how large it is.
 
@@ -157,20 +157,20 @@ The area is $\frac{3\sqrt3}4(|Q|^2 - |P|^2)$, and this is $0$ for $|Q| = |P|$.
 :::
 
 :::recall guess
-If one part is a point, the triangle is equilateral. If both are equally large, the three corners are on one line. This was your guess about the two parts:
+If exactly one part is a point, the triangle is equilateral. If both are equally large, the three corners are on one line. This was your guess about the two parts:
 :::
 
-The two parts come back in several places. Their two numbers are [the whole content of a derivative](/read/dev.geo.triangle.ellipse.two-nails). Their ratio is a point on a sphere, and there one can ask [how likely an obtuse triangle is](/read/dev.geo.triangle.sphere.three-darts). And polygons with more corners [have more parts, which one can remove one by one](/read/dev.geo.triangle.rounds.crooked-quadrilateral).
+The two parts come back in several places. Their two numbers are [the whole content of a derivative](/read/dev.geo.triangle.ellipse.two-nails). If the three corners are not all equal, the ratio of $P$ to $Q$ is a point on a sphere (with a point $\infty$ for $Q = 0$), and there one can ask [how likely an obtuse triangle is](/read/dev.geo.triangle.sphere.three-darts). And polygons with more corners [have more parts, which one can remove one by one](/read/dev.geo.triangle.rounds.crooked-quadrilateral).
 
 ## What to take with you
 
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If something is moved around in a cycle, look for the pieces on which the cycle is only a multiplication. For three points these are the centroid and two equilateral triangles.
+- If something is moved around in a cycle, look for the pieces on which the cycle is only a multiplication. For three points these are the centroid and two equilateral triangles, each of which can shrink to a point.
 - To find a piece, undo its turns and take the average. The others cancel.
-- Sizes are easier than positions. The sum of the squares of the two sizes gives the squares of the sides, and their difference gives the area.
-- A construction that does the same at each side only multiplies each piece by a number. A theorem that something always comes out equilateral says that one of these numbers is zero.
+- Sizes are easier than positions. The sum of the squares of the two sizes, times $9$, is the sum of the squares of the sides. The difference of the squares gives the area.
+- A construction $a' = ub + vc$, with the same numbers $u$, $v$ at each side, multiplies each of the two parts by a number. If it always gives an equilateral triangle or a point, one of the two numbers is zero. To see this, try a triangle in which neither part is $0$.
 :::
 
 ## Problems
@@ -182,7 +182,7 @@ Let $a = 1$, $b = i$, $c = -1$.
 
 (b) Compute $3Q$ and compare.
 
-(c) How large is the triangle of the outer centres in Napoleon's theorem, compared with the inner one?
+(c) Compare the triangle of the outer centres in Napoleon's theorem with that of the inner ones, where each equilateral triangle stands on the side of the third corner. What is the quotient of their sides, and what is that of their areas?
 +++ hint
 (a) The sum and the difference of the two unknowns are known.
 +++
@@ -190,7 +190,7 @@ Let $a = 1$, $b = i$, $c = -1$.
 
 (b) $3Q = 1 + \omega^2 i - \omega$. Here $1 - \omega = \frac32 - \frac{\sqrt3}2i$ and $\omega^2 i = \bigl(-\frac12 - \frac{\sqrt3}2i\bigr)i = \frac{\sqrt3}2 - \frac12i$. So $3Q = \frac{3 + \sqrt3}2 - \frac{1 + \sqrt3}2i$, and $9|Q|^2 = \frac{(12 + 6\sqrt3) + (4 + 2\sqrt3)}4 = 4 + 2\sqrt3$. This agrees.
 
-(c) The areas are $\frac{3\sqrt3}4|Q|^2$ and $\frac{3\sqrt3}4|P|^2$. Their difference is the area $1$ of the given triangle. (*This is so for every triangle.*) Their quotient is $\frac{4 + 2\sqrt3}{4 - 2\sqrt3} = \frac{(4 + 2\sqrt3)^2}{4} = 7 + 4\sqrt3$, so the outer triangle is almost fourteen times as large.
+(c) The areas are $\frac{3\sqrt3}4|Q|^2$ and $\frac{3\sqrt3}4|P|^2$. Their difference is the area $1$ of the given triangle. (*This is so for every triangle.*) Their quotient is $\frac{4 + 2\sqrt3}{4 - 2\sqrt3} = \frac{(4 + 2\sqrt3)^2}{4} = 7 + 4\sqrt3$, so the area of the outer triangle is almost fourteen times that of the inner one. The quotient of the sides is $\frac{|Q|}{|P|} = 2 + \sqrt3$, for $(2 + \sqrt3)^2 = 7 + 4\sqrt3$.
 :::
 
 :::write walk-the-sides proof | A point on each side
@@ -208,5 +208,9 @@ The two numbers are mirror images of each other.
 
 (b) Both $|Q|^2$ and $|P|^2$ are multiplied by $1 - 3t + 3t^2$, and so is the area. For $t = \frac12$ this is $\frac14$.
 
-(c) For $0 < t < 1$ we have $1 - 3t(1 - t) < 1$. So both parts shrink to $0$ and the triangle shrinks to its centroid. But the *quotient* $\frac{|P|}{|Q|}$ stays the same for ever. *The triangle becomes smaller, but not more equilateral.* The construction does not prefer one part, and only a construction that does can make a triangle regular.
+(c) For $0 < t < 1$ we have $1 - 3t(1 - t) < 1$. So both parts shrink to $0$ and the triangle shrinks to its centroid. The numbers $\kappa$ and $\bar\kappa$ turn the two parts by opposite angles. But both *sizes* are multiplied by the same number $\sqrt{1 - 3t + 3t^2}$, which is at least $\frac12$. So the quotient of the smaller size by the larger one stays the same for ever. (For three equal corners there is no quotient, and nothing changes.) The quotients of the sides may change. But the number
+
+$$\frac{4\sqrt3\,|F|}{|b - c|^2 + |c - a|^2 + |a - b|^2} = \frac{\bigl||Q|^2 - |P|^2\bigr|}{|Q|^2 + |P|^2}$$
+
+does not change, and it is $1$ exactly for equilateral triangles. If the shapes came closer and closer to an equilateral one, it would have to tend to $1$. But it stays where it is. *So the triangle becomes smaller, but if it was not equilateral, its shapes do not tend to an equilateral one.* This construction treats both sizes alike. To make a triangle more and more regular, a construction of this kind must shrink one part more than the other.
 :::

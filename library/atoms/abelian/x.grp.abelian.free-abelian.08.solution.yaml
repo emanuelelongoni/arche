@@ -23,6 +23,19 @@ references:
 - grp.abelian.rank-well-defined.proof-count-f-mod-2f
 - tech.distinguish-by-an-invariant
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.free-abelian-universal-property
+  capability: apply
+  reason: The theorem on homomorphisms out of a free abelian group is what makes $\theta(k)=k_1 b_1+\cdots+k_n b_n$ an isomorphism from $\mathbb{Z}^n$ onto $F$.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The canonical projection $F\to F/2F$ is the quotient map whose composite with $\theta$ gives the homomorphism of $\mathbb{Z}^n$ onto $F/2F$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The first isomorphism theorem gives $F/2F\cong\mathbb{Z}^n/2\mathbb{Z}^n$ from the surjective homomorphism with kernel $2\mathbb{Z}^n$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The comparison that $2F$ has index $2^n$, not $2$, uses the index of a subgroup.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] (the size of $F/2F$ does not depend on the basis); [[tech.study-the-nth-power-map]]

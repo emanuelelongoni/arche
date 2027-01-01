@@ -20,3 +20,19 @@ source_proof_group:
 - grp.order.galois-closure.proof-apply-the-maps-three-times
 - grp.order.galois-closure.proof-compare-the-upper-bounds
 references: []
+requires:
+- atom: grp.order.galois-closure.proof-apply-the-maps-three-times
+  capability: read
+  reason: The comparison contrasts the triple-application proof, which obtains $x$ below $gf(x)$ and $y$ below $fg(y)$, with the bound-comparison argument.
+- atom: grp.order.galois-closure.proof-compare-the-upper-bounds
+  capability: read
+  reason: The second side of the comparison rests on this proof's device of comparing the sets of upper bounds of two images.
+- atom: grp.order.galois-closure
+  capability: read
+  reason: The comparison refers to statements 1 to 4 of the Galois closure theorem, which it divides between the two proofs.
+- atom: grp.order.galois-connection
+  capability: read
+  reason: The comparison uses the defining equivalence of a Galois connection when it substitutes $y=f(x)$ and $x=g(y)$.
+- atom: grp.order.supremum
+  capability: read
+  reason: The claim that an element is determined by its set of upper bounds requires the notions of upper bound and supremum.

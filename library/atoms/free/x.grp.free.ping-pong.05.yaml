@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: read
+  reason: This theorem introduces $PSL_2(\mathbb{Z})$ together with the elements $\overline{S}$ and $\overline{U}$ used in the required alternating product.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The final question asks for the orders of $\overline{M_2}$ and $M_2$.

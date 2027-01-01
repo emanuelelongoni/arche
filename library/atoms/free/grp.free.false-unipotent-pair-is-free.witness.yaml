@@ -15,3 +15,16 @@ references:
 - grp.free.free-groups-torsion-free
 - grp.free.psl2z-is-free-product
 - grp.free.sanov-subgroup
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The computation of $T L^{-1} T$ uses matrix inverses and multiplication.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness says that the matrix $T L^{-1} T$ has order $4$, so the notion of the order of an element is needed to see that this is a finite-order element.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: The witness uses that a free group has no element of finite order other than $e$ to rule out $T$ and $L$ being a free basis.
+- atom: grp.free.free-group
+  capability: read
+  reason: To infer from this that $T$ and $L$ are not a free basis, the reader must know that a free basis would make the group they generate a free group on those two elements.

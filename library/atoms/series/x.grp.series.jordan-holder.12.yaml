@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The object studied is a subnormal series $S$ of $G$, which may have repeated terms.
+- atom: grp.series.refinement
+  capability: read
+  reason: The hypothesis forbids a proper subnormal refinement, and part (c) compares equivalent series.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Part (a) concludes that deleting repetitions gives a composition series of $G$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (b) identifies the non-trivial factors of $S$ with the composition factors of $G$, counted with multiplicity.

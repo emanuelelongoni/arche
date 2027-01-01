@@ -19,3 +19,19 @@ source_proof_group:
 - grp.series.groups-with-given-small-factors.proof-order-and-a-normal-subgroup-of-prime-index
 - grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term
 references: []
+requires:
+- atom: grp.series.groups-with-given-small-factors.proof-order-and-a-normal-subgroup-of-prime-index
+  capability: read
+  reason: The comparison describes this order proof as delegating the classification to known groups of order $pq$ and $12$.
+- atom: grp.series.groups-with-given-small-factors.proof-act-on-the-bottom-term
+  capability: read
+  reason: The action proof is the one whose move of acting on a normal subgroup the comparison explains.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The comparison says that a composition series supplies the normal subgroup of prime order used by the action proof.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The action proof bounds the image in the automorphism group of $N$, so the meaning of that group is needed.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: The comparison says that the top factor acts through the $p$-part of the automorphism group of $C_q$, which uses the automorphisms of a cyclic group.

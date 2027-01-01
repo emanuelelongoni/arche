@@ -19,6 +19,16 @@ references:
 - grp.foundations.order-of-element.proof-divide-by-the-least-exponent
 - grp.foundations.subgroups-of-z.proof-least-positive-element
 - tech.take-least-exponent-and-divide
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rewriting $g^r=g^k(g^m)^{-q}$ uses the laws of exponents in the form $g^{k-qm}=g^k g^{-qm}$.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: Because $H$ is a subgroup, it contains the inverse of $g^m$ and the product $g^k(g^m)^{-q}$.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The negative exponent in $(g^m)^{-q}$ is a power with an integer exponent.
 annotations:
   technique_note:
   - '[[tech.take-least-exponent-and-divide]].'

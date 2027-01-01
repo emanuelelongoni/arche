@@ -34,6 +34,31 @@ references:
 - grp.zoo.dn
 - tech.recognise-a-product-from-inside
 - tech.recognise-a-product-from-inside.eg-hexagon
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The proof uses the relations $sr = r^{-1}s$ and the normal forms $r^i$ and $r^i s$ in $D_n$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $\langle r \rangle$ is normal because it has index $2$, and the subgroups $B=\langle r^2,s\rangle$ are normal for the same reason.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The reflection $s$ lies outside $\langle r \rangle$ and the count $n \cdot 2 = 2n$ gives $D_n = \langle r \rangle \rtimes \langle s \rangle$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $K$ is used to force $r^{i+2}s \in K$ from $r^i s \in K$, and normality of an order-two subgroup makes it central.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre of $D_n$ is computed from the relations with $r$ and $s$, and a normal subgroup of order $2$ is central.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It shows that $\langle r^2 \rangle = \langle r \rangle$ when $n$ is odd, since $\gcd(2,n)=1$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersection it gives the order of products such as $AB$ and lets the count $2 \cdot 2m = 4m = |D_n|$ show that the product is all of $D_n$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The two normal subgroups with trivial intersection and full product give $D_n = A \times B \cong C_2 \times D_m$.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]], applied to each pair from a list of the normal subgroups.'

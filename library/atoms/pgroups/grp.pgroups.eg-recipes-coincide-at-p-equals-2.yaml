@@ -16,3 +16,16 @@ source:
 references:
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
 - grp.pgroups.pair-unitriangular-over-f3-and-f2
+requires:
+- atom: grp.pgroups.pair-unitriangular-over-f3-and-f2
+  capability: apply
+  reason: Case 2 identifies the unitriangular group over $\mathbb{F}_2$ with $H_2$ and gives $u=(1,1,0)$ of order $4$ inverted by $v=(1,0,0)$.
+- atom: grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
+  capability: apply
+  reason: The case $b^2=e$ of this proof recognises a group with $x$ of order $4$ inverted by $y$ of order $2$ as $D_4$.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/RecipesCoincide.lean
+  declaration: Arche.Lessons.EasyPieces.RecipesCoincide.main
+  scope: For odd p the Heisenberg group mod p and the semidirect product of orders p^2 and p are not isomorphic;
+    at p = 2 both are the dihedral group of order 8, and neither is the quaternion group. At p = 2 the action is
+    defined as inversion, and that x^3 = x^-1 is stated beside it.

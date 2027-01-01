@@ -22,6 +22,19 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.transitive-is-coset-action
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The lower bound uses that orbit sizes $2$ and $3$ must each divide the order of the acting group.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The displayed permutation is a product of a transposition and a $3$-cycle, so its order is the least common multiple $6$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order six generates a cyclic subgroup of order six, giving a group of the required size.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: apply
+  reason: The orbits of that cyclic subgroup on the six points are the sets of sizes $2$, $3$ and $1$ described in the example.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

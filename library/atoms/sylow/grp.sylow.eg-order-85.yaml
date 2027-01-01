@@ -18,3 +18,25 @@ references:
 - grp.products.crt
 - grp.products.internal-direct-product
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The values $n_{17}=1$ and $n_5=1$ follow from the divisibility and congruence conditions of the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once each Sylow subgroup is the only one of its order, this theorem makes $P_5$ and $P_{17}$ normal.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The intersection of $P_5$ and $P_{17}$ is trivial because its order divides both $5$ and $17$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $|P_5P_{17}|=85$ comes from the size formula for the product of two subgroups.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The conclusion that $G$ is the internal direct product $P_5\times P_{17}$ uses the criterion for recognising an internal direct product.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each Sylow subgroup of prime order is identified as $C_5$ or $C_{17}$ by the corollary on groups of prime order.
+- atom: grp.products.crt
+  capability: apply
+  reason: The product $C_5\times C_{17}$ is cyclic by the Chinese remainder theorem for two cyclic groups.

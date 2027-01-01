@@ -25,6 +25,31 @@ references:
 - grp.homs.quotient-universal-property
 - tech.check-well-definedness
 - tech.factor-through-the-quotient
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The answer reads $c_N$ as any element of the coset $N$ and uses that taking $C = D = N$ gives $CD = N$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The example identifies $G/N$ with $\mathbb{Z}/2$ and computes $(1+2\mathbb{Z})+(1+2\mathbb{Z})$ as the coset $2\mathbb{Z}$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The answer uses $N \subseteq \ker \varphi$ and that a homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$ sends $1+2\mathbb{Z}$ to an element $u$ with $u+u=0$.
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The statement that $\psi$ does not depend on the choice, and that $\varphi$ is constant on every coset when $N \subseteq \ker \varphi$, is the independence criterion for maps on classes.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof uses that $\mathbb{Z}$ has no element of order $2$ to force $u=0$ in a homomorphism $\mathbb{Z}/2 \to \mathbb{Z}$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The example works with the residue cosets $2\mathbb{Z}$ and $1+2\mathbb{Z}$ and the additive group $\mathbb{Z}/2$.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: The example takes $N=2\mathbb{Z}$ to be normal in the abelian group $\mathbb{Z}$, which is the case where normality is automatic for every subgroup.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The step choosing elements in every coset, including $c_C c_D$ and $c_{CD}$, uses the principle that infinitely many choices may be made at once.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.factor-through-the-quotient]].'

@@ -12,3 +12,19 @@ source:
   last: 458
 refutes: grp.solvable.false-solvable-group-has-normal-subgroup-of-prime-index
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The additive group $\mathbb{Q}$ is abelian, and the definition of solvability is what makes it a counterexample within solvable groups.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $\mathbb{Q}$ is normal, so a subgroup $M$ of prime index gives the quotient used in the argument.
+- atom: grp.cosets.index
+  capability: read
+  reason: The phrase a subgroup of prime index $p$ means $[\mathbb{Q}:M]=p$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof considers the quotient $\mathbb{Q}/M$ and reads that its order is the index $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In a quotient of order $p$, Lagrange forces $px\in M$ for every $x$.

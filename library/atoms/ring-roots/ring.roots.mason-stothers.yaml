@@ -11,3 +11,16 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: The field $K$ is algebraically closed, so every nonconstant polynomial over it has a root.
+- atom: ring.characteristic
+  capability: read
+  reason: The inequality is claimed for a field $K$ of characteristic $0$.
+- atom: ring.poly.degree
+  capability: read
+  reason: The bound is on the largest of $\deg a$, $\deg b$ and $\deg c$.
+- atom: ring.reduction.root
+  capability: read
+  reason: Both the coprimality condition and the number $N$ are phrased with the roots of $a$, $b$ and $c$.

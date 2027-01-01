@@ -12,3 +12,13 @@ source:
   last: 313
 references:
 - grp.cosets.quotient-by-centre-cyclic
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The statement uses the centre $Z(G)$ in the quotient $G/Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z(G)$ denotes the quotient group by the centre.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The false claim says that the quotient being abelian would force $G$ to be abelian.

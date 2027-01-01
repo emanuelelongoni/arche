@@ -30,6 +30,37 @@ references:
 - grp.permutations.normal-subgroups-of-sn
 - grp.zoo.s4
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The classes of $S_4$ are sorted by whether the permutations have the same cycle type.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: This theorem says that two permutations of $S_4$ are conjugate exactly when they have the same cycle type.
+- atom: comb.count.binomial
+  capability: read
+  reason: The count of transpositions uses $\binom{4}{2} = 6$ as the number of ways to choose two of four points.
+- atom: comb.tally.maps
+  capability: apply
+  reason: It gives that the remaining three points after fixing $1$ can be put in order in $3!=6$ ways, which counts the $4$-cycles.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The orders computed are orders of centralisers, so their defining property is used.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: The centraliser orders are obtained as $24$ divided by the class sizes.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Since $\lbrace e\rbrace$ is the only class of size $1$, this identifies the centre as $\lbrace e\rbrace$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: Part (b) uses that a normal subgroup of $S_4$ is a union of whole conjugacy classes containing $\lbrace e\rbrace$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the order of a normal subgroup of $S_4$ to a divisor of $24$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The size-$12$ union consists of the identity, the double transpositions and the $3$-cycles, which is exactly $A_4$.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]].'

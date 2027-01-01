@@ -17,3 +17,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: The set $K \subset \mathbb{R}^2$ is assumed compact, so the notion of compactness in a metric space is needed.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: The assertion that the integrand is bounded below on $K \times K$ uses compactness of $K$ to bound its diameter.
+- atom: ana.measure.probability
+  capability: read
+  reason: The measures $\mu,\nu$ are Borel probability measures on $K$.
+- atom: ana.measure.space
+  capability: read
+  reason: The double integral defining $I(\mu,\nu)$ and the extended value $I(\mu)$ need the construction of an integral from a measure.

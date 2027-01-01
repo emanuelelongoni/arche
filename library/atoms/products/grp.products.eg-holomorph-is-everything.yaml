@@ -15,3 +15,28 @@ source:
 references:
 - grp.products.holomorph-as-normaliser
 - grp.products.sn-as-semidirect
+requires:
+- atom: grp.products.holomorph
+  capability: read
+  reason: The argument works with the holomorph inside $\operatorname{Sym}(G)$ and with the form $L\operatorname{Aut}(G)$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: In the converse, part 3 of the normaliser theorem turns every permutation fixing $e$ into an automorphism.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The products $2\cdot1$ and $3\cdot2$ use the orders of the automorphism groups of $C_2$ and $C_3$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The product $4\cdot6$ uses the fact that the automorphism group of $V_4$ has $6$ elements.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4$ is one of the four groups whose holomorph is the whole symmetric group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The permutation fixing $e,a,b$ but moving $ab$ is shown not to be a homomorphism by the product rule.
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: The quoted value $\operatorname{Hol}(C_4)=D_4$ with $8$ elements is the holomorph-of-cyclic theorem for $n=4$.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: The final step that only $C_4$ remains among groups of order at most $4$ uses the classification of the small groups.

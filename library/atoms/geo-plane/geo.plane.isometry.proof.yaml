@@ -21,6 +21,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof works with the norm, distance and scalar product of $\mathbb R^n$ and with the orthonormal vectors $g(e_1),\ldots,g(e_n)$.
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: The formula $2\langle x,y\rangle=|x|^2+|y|^2-|x-y|^2$ makes the preservation of distances give preservation of scalar products.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: The orthonormal list $g(e_1),\ldots,g(e_n)$ is completed and used to expand $g(x)$ as $\sum\langle g(x),g(e_i)\rangle g(e_i)$.
+- atom: grp.linear.orthogonal-group
+  capability: read
+  reason: The matrix with columns $g(e_1),\ldots,g(e_n)$ is recognised as orthogonal from its orthonormal columns.
+- atom: lin.bases.matrix
+  capability: read
+  reason: Writing $g(x)=Ax$ uses the matrix whose columns are the images $g(e_i)$ of the standard basis.
 proves: geo.plane.isometry
 parts:
 - id: idea

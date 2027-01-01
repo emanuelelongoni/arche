@@ -12,3 +12,10 @@ source:
   last: 400
 references:
 - grp.actions.regular-criteria
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The hypothesis is faithfulness, meaning that the permutation representation of the action has trivial kernel.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: The asserted conclusion is that the action is regular, so it is both transitive and free.

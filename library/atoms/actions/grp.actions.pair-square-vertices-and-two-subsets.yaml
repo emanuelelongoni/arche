@@ -35,3 +35,16 @@ source:
   first: 60
   last: 88
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 1 lists the eight symmetries $e,r,r^2,r^3,s,rs,r^2s,r^3s$ of a square and their action on its corners.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Case 2 uses $S_4$ and the action of its permutations on the two-element subsets of a four-element set.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rows $H$, $rH$, $r^2H$, $r^3H$ are identified as left cosets of the subgroup $H$ that fixes corner $1$.
+- atom: grp.cosets.cosets-same-size
+  capability: state
+  reason: The conclusion that every row has the same size, and hence $4\times 2=8$, uses that all cosets of $H$ have the same size.

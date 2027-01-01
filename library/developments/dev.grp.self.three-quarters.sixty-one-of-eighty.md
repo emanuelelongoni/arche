@@ -43,16 +43,16 @@ The $y$ in $S$ are more than three quarters. The $y$ with $xy$ in $S$ form the s
 :::pause
 What follows for $x$?
 +++
-$x$ commutes with every $y$ in the common part, so with more than half of the group. The elements that commute with $x$ form a *subgroup*. So it is the whole group, and $x$ commutes with everything.
+$x$ commutes with every $y$ in the common part, so with more than half of the group. The elements that commute with $x$ form a *subgroup*: $e$ is one of them, and if $u$ and $v$ commute with $x$, so does $u^{-1}v$. A subgroup with more than half of the elements is the whole group, and $x$ commutes with everything.
 :::
 
-So every $x$ in $S$ lies in the centre. So the centre has more than three quarters of the elements. It is a subgroup, so it is everything, and the group is commutative. Now $S$ is a subgroup, by the calculation above. It has more than half of the elements, and so it is everything, too.
+So every $x$ in $S$ lies in the centre. So the centre has more than three quarters of the elements. It is a subgroup, by the same calculation for every $x$ at once. So it is everything, and the group is commutative. Now $S$ is a subgroup, by the calculation above. It has more than half of the elements, and so it is everything, too.
 
 :::atom grp.self.three-quarters | More than three quarters
 Let $f$ be a symmetry of a finite group $G$ with $f(x) = x^{-1}$ for more than $\frac34$ of all elements $x$. Then $G$ is commutative, and $f(x) = x^{-1}$ for *all* $x$.
 :::
 
-Note how often "more than half" was used: for the elements that commute with $x$, for the centre and for $S$. A set that is no subgroup was made to work by means of three subgroups.
+Note how often "more than half" was used: for the elements that commute with $x$, for the centre and for $S$. At the beginning we could not assume that $S$ is a subgroup. The step with the elements that commute with $x$ shows that the elements of $S$ commute with each other, and only then do we know that $S$ is a subgroup. The step with the centre gives the first conclusion, that the whole group is commutative.
 
 *And $60$?* That is exactly three quarters. In the group of the square, six of the eight elements are their own inverses. So the symmetry that changes nothing turns three quarters into their inverses, and the group is not commutative. From this one gets a group with $80$ elements: pair the elements of the square's group with the numbers modulo $10$, and let $f(g, x) = (g, -x)$. This turns $6 \cdot 10 = 60$ elements into their inverses. So $60$ are not enough.
 
@@ -60,7 +60,7 @@ Note how often "more than half" was used: for the elements that commute with $x$
 
 ::drills overlap
 
-## A symmetry that leaves nobody alone
+## A symmetry that leaves only the identity alone
 
 There is a second assumption that leads to the same end, and it does not count inverted elements at all.
 
@@ -88,7 +88,7 @@ Why odd? If the number were even, [there would be an element of order two](/read
 :::atom grp.homs.false-fixed-point-free-infinite | Without finite?
 "The first part is also true for infinite groups."
 
-No. In the whole numbers $f(a) = -a$ leaves only $0$ alone. But $-a + f(a) = -2a$ is always even. One never reaches $1$.
+No. In the group $\mathbb Z$ of all integers with addition $f(a) = -a$ is a symmetry that leaves only $0$ alone. But $-a + f(a) = -2a$ is always even. One never reaches $1$.
 :::
 
 The elements are still all different. But in an infinite set this does not mean that they are all there.
@@ -108,17 +108,17 @@ Let $G$ have $n$ elements and let $S$ be the set of all $x$ with $f(x) = x^{-1}$
 
 Let $x$ be in $S$. The map $y \mapsto x^{-1}y$ is injective, so $x^{-1}S$ has as many elements as $S$. Outside $S$ and outside $x^{-1}S$ there lie less than $\frac n4$ elements each. So less than $\frac n2$ elements lie outside one of them, and more than $\frac n2$ lie in both. Let $y$ be one of these. Then $x$, $y$ and $xy$ lie in $S$, so
 $$y^{-1}x^{-1} = (xy)^{-1} = f(xy) = f(x)f(y) = x^{-1}y^{-1},$$
-and $xy = yx$. So the subgroup of the elements that commute with $x$ has more than $\frac n2$ elements. The number of elements of a subgroup divides $n$, so it is $G$. So $x$ lies in the centre.
+and $xy = yx$. The elements that commute with $x$ form a subgroup, for it contains $e$, and with $u$ and $v$ also $u^{-1}v$. It has more than $\frac n2$ elements. The number of elements of a subgroup divides $n$, so it is $G$. So $x$ lies in the centre.
 
-So the centre contains $S$ and has more than $\frac n2$ elements. So it is $G$, and $G$ is commutative. For $x, y$ in $S$ we now have $f(xy) = x^{-1}y^{-1} = (xy)^{-1}$ and $f(x^{-1}) = x = (x^{-1})^{-1}$. So $S$ is a subgroup with more than $\frac n2$ elements, and $S = G$.
+So the centre contains $S$ and has more than $\frac n2$ elements. It is a subgroup, too, so it is $G$, and $G$ is commutative. For $x, y$ in $S$ we now have $f(xy) = x^{-1}y^{-1} = (xy)^{-1}$ and $f(x^{-1}) = x = (x^{-1})^{-1}$. So $S$ is a subgroup with more than $\frac n2$ elements, and $S = G$.
 :::
 
 ## What to take with you
 
-- A set that is no subgroup can still be used. Look at what the product of two of its elements says.
+- A set can be used even if one does not know that it is a subgroup. Look at what the product of two of its elements says.
 - Two sets with more than three quarters each have more than half in common.
 - More than half of a finite group, if it is a subgroup, is everything.
-- $a^{-1}f(a)$ measures how far $f$ moves $a$. If nothing stays, these elements fill a finite group.
+- $a^{-1}f(a)$ measures how far $f$ moves $a$. If $G$ is finite and $f$ leaves only $e$ alone, these elements fill $G$.
 
 ## Problems
 
@@ -131,17 +131,21 @@ Let $G$ be a finite commutative group and $H$ another commutative group, both wi
 
 (c) So how does one find $h(x)$ without a mistake, even if $g(x)$ itself is wrong?
 
-(d) Let $G$ be the group of all rows of $n$ zeros and ones, added modulo two, and $H$ the group with two elements. You choose $r$ by chance, ask twice, repeat this often and take the majority. Why is this better than asking the machine for $g(x)$ many times?
+(d) Let $G$ be the group of all rows of $n$ zeros and ones, added modulo two, and $H$ the group with two elements. Fix $x$. In each of an odd number of rounds you choose a new $r$ from $G$ by chance, every element with the same probability and independently of the other rounds, and calculate $g(x + r) - g(r)$. At the end you take the majority. What does this guarantee for *every* $x$ that asking for $g(x)$ many times does not?
 +++ hint
 For (b): for how many $r$ is $g(r)$ wrong? For how many is $g(x + r)$ wrong?
 +++
-(a) The elements on which two homomorphisms agree form a subgroup. If it is not all of $G$, it has at most half of the elements. If $h$ and $h'$ both agree with $g$ on more than three quarters of $G$, they agree with each other on more than half, so $h = h'$.
+(a) Let $h$ and $h'$ be two homomorphisms. They agree at $0$. If they agree at $u$ and $v$, then $h(u - v) = h(u) - h(v) = h'(u) - h'(v) = h'(u - v)$. So the elements on which they agree form a subgroup. If it is not all of $G$, it has at most half of the elements. If $h$ and $h'$ both agree with $g$ on more than three quarters of $G$, they agree with each other on more than half, so $h = h'$.
 
 (b) $g(r)$ is wrong for less than a quarter of all $r$. When $r$ runs through $G$, so does $x + r$. So $g(x + r)$ is wrong for less than a quarter as well. So for more than half of all $r$ both are right, and then $g(x + r) - g(r) = h(x + r) - h(r) = h(x)$.
 
 (c) Calculate $g(x + r) - g(r)$ for all $r$ and take the value that occurs for more than half of them. There is only one such value, and it is $h(x)$.
 
-(d) The machine computes a function. If $g(x)$ is wrong, it is wrong every time one asks. But for $r$ taken by chance the two questions $r$ and $x + r$ are each a random element of $G$. So in every round the probability of a right answer is more than one half, for *every* $x$, and the rounds are independent. If the probability in one round is at least a fixed number above one half, the majority of many rounds is right with a probability as close to one as one likes.
+(d) The machine computes a function. If $g(x)$ is wrong, it is wrong every time one asks. So for such an $x$ asking again does not help. With the differences it is otherwise. Let $g$ be right for the part $q > \frac34$ of all elements. By (b) each round is right with a probability $p \ge 1 - 2(1 - q) = 2q - 1 > \frac12$, and this holds for *every* $x$.
+
+So for every fixed $x$ the probability that the majority of the rounds gives $h(x)$ tends to $1$ as the odd number of rounds grows. Let $K$ be the number of right rounds among $m$. The mean of $K$ is $mp$, and since the rounds are independent, the mean of $(K - mp)^2$ is $mp(1 - p) \le \frac m4$. If the majority is wrong, then $K < \frac m2$, so $(K - mp)^2 \ge m^2\bigl(p - \tfrac12\bigr)^2$. So this happens with a probability of at most
+$$\frac{m/4}{m^2\bigl(p - \frac12\bigr)^2} \le \frac1{4m\bigl(2q - \frac32\bigr)^2},$$
+and for large $m$ this is as small as one likes.
 :::
 
 ::problem x.grp.self.order-three

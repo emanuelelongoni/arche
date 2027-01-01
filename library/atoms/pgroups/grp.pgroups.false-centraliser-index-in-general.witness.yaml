@@ -12,3 +12,19 @@ source:
   last: 406
 refutes: grp.pgroups.false-centraliser-index-in-general
 references: []
+requires:
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The subgroup $V_4$ in $A_4$ is the elementary abelian group of order $4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The ambient group $A_4$ is the alternating group on four points, whose elements must be known to compute the centraliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The witness needs that $V_4$ is a normal subgroup of $A_4$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser of $V_4$ in $A_4$ is asserted to be $V_4$ itself.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion is that the centraliser has index $3 > 2$.

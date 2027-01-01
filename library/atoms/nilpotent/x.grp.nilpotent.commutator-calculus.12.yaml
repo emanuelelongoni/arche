@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_i$ and the quotient factors $\gamma_i/\gamma_{i+1}$ in both parts are those of the lower central series.
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its convention fixes the iterated commutators $[x_1,\dots,x_i]$ asked for in part (a).
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: Part (b) concerns the group of $3\times3$ upper unitriangular matrices with integer entries and the matrices $1+e_{12}$, $1+e_{23}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The factors $\gamma_1/\gamma_2$ and $\gamma_2/\gamma_3$ are quotient groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for the three factors up to isomorphism.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Both parts ask for generators of the specified factors.

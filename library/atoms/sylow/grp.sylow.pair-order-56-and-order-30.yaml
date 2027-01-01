@@ -27,3 +27,19 @@ references:
 - grp.sylow.eg-order-56-both-ways
 - grp.sylow.elements-of-order-p
 - grp.sylow.no-room-for-a-second-sylow
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The possible values $n_7\in\lbrace1,8\rbrace$, $n_2\in\lbrace1,7\rbrace$, $n_5\in\lbrace1,6\rbrace$ and $n_3\in\lbrace1,10\rbrace$ come from the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: This theorem makes distinct subgroups of prime order meet only in $e$ and counts their non-identity elements by $p-1$.
+- atom: grp.sylow.no-room-for-a-second-sylow
+  capability: apply
+  reason: After the $48$ elements of order $7$ leave only $56-48=8$ elements, the lemma forces a unique Sylow $2$-subgroup.
+- atom: grp.sylow.eg-order-56-both-ways
+  capability: read
+  reason: It shows that both alternatives, $n_7=1$ and $n_7=8$, actually occur for groups of order $56$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a Sylow $2$-subgroup no element has order $7$, because its order divides $8$.

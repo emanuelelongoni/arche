@@ -26,3 +26,19 @@ references:
 - grp.abelian.primary-decomposition
 - grp.products.internal-direct-product
 - tech.bezout-on-exponents
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: The integers $u,v$ with $1=um+vn$ come from Bézout's identity for the coprime numbers $m,n$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: This supplies the subgroups $A[m]$ and $A[n]$ as kernels of the $m$-th and $n$-th power maps in an abelian group.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $A$, in particular $A[m]$ and $A[n]$, is normal.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of exponents give $a^{um+vn}=(a^m)^u(a^n)^v$, as well as $(a^{vn})^m=(a^{mn})^v$ and $(a^{um})^n=(a^{mn})^u$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: With $A[m]$ and $A[n]$ normal, meeting only in $e$, and multiplying to $A$, this recognition theorem gives $A=A[m]\times A[n]$.

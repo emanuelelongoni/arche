@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: The powers $C^k$ and the coefficients $[X^n]C^k$ are computed as products of formal power series.
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: The quotient $\frac{n!}{n_1!\cdots n_k!}$ counts the ordered block sequences with sizes $n_1,\ldots,n_k$.
+- atom: comb.partitions.exp-log
+  capability: read
+  reason: The conclusion recognises the sum of $\frac1{k!}n!\,[X^n]C^k$ over $k$ as coming from the formal exponential of $C$.
 proves: comb.partitions.exponential
 parts:
 - id: idea

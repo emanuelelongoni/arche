@@ -28,6 +28,40 @@ references:
 - grp.products.retraction-gives-direct-factor
 - grp.products.semidirect-by-retraction
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The formulas $f(k)=f(x)f(f(x))^{-1}$ and $f(f(x))=f(x)$ use the product rule and the definition of a homomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The same computations use that a homomorphism preserves the identity and sends inverses to inverses.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The uniqueness argument cancels $i=i'$ in $ki=k'i'$ to obtain $k=k'$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Part (b) uses the induced isomorphism $\bar f:G/K\to I$ given by $\bar f(xK)=f(x)$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The map $i\mapsto iK$ is an isomorphism because it is the inverse of $\bar f$, and inverse maps of isomorphisms are isomorphisms.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The example defines $f(\sigma)$ by the parity of $\sigma$ using the sign homomorphism.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: The map $f$ in the example is a sign homomorphism followed by an isomorphism, so it is a homomorphism.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The example takes $G=S_3$, identifies $K$ with $A_3$ and $I$ with $\lbrace e,(1\,2)\rbrace$, and uses that $S_3$ is not abelian.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The comparison is between $K\times I$ and $S_3$, with $K\times I\cong C_3\times C_2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic groups $C_3$ and $C_2$ are abelian, so their direct product is abelian as stated.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The non-isomorphism follows because an isomorphism preserves commutativity, while $S_3$ is not abelian.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]: (a) says that $KI = G$ and, taking $x = e$ in the uniqueness,

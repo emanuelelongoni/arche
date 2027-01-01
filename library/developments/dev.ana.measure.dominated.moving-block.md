@@ -98,7 +98,7 @@ Then $\int|f_n - f|\,d\mu$ tends to $0$. So $\int f_n\,d\mu$ tends to $\int f\,d
 The proof is a small piece of magic. We have an inequality that points in one direction only. We need the other one. So use it for a function in which the error stands [with a minus sign][^gap].
 
 [^gap]: ![gap]
-  Under the ceiling $2g$ hangs the error $|f_n - f|$, here in pale green. What is under the error tends to the ceiling at every point.
+  Under the ceiling $2g$ hangs the error $|f_n - f|$, here shaded. What is under the error tends to the ceiling at every point.
 
 *Proof.* The limit satisfies $|f| \le g$ too. So the error $|f_n - f|$ is at most $2g$, and $2g - |f_n - f|$ is nowhere negative. At every point it tends to $2g$. Area can be lost, but never won:
 
@@ -134,7 +134,7 @@ For a function with a bound $m$ this is clear: over a set of size $\delta$ there
 Cut $g$ off at the height $m$. For growing $m$ the functions $\min(g, m)$ grow to $g$. So for some $m$ the area cut off is less than $\frac\varepsilon2$. The rest has the bound $m$, and over a set of size less than $\frac\varepsilon{2m}$ it has less than the area $\frac\varepsilon2$.
 :::
 
-One integrable function cannot do what the block does that goes up. It cannot gather its area on smaller and smaller sets. But a whole sequence can, and that is why *one* function must stand over all of them.
+One integrable function cannot do what the block does that goes up. It cannot gather its area on smaller and smaller sets. But a whole sequence can. The theorem of this page excludes this by *one* integrable function over all of them. (Such a roof is enough, but it is not always needed. Blocks of the height $\frac1n$ on $[n, n + 1]$ tend to $0$, and so do their areas $\frac1n$. But the area under their lowest roof is $1 + \frac12 + \frac13 + \cdots$, and that is infinite.)
 
 ## A knob on the integral
 

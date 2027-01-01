@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The notation $A_{p_i}$ in the displayed conclusion denotes the elements whose order is a power of $p_i$, so the missing step has to place each $a^{c_iq_i}$ in the $p_i$-primary component.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The displayed equality $a=a^{c_1q_1}\cdots a^{c_mq_m}$ coming from $\sum_i c_iq_i=1$ uses the law for adding integer exponents in a group.

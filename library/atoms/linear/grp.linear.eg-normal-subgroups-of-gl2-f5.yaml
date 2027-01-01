@@ -20,3 +20,13 @@ source:
   last: 557
 references:
 - grp.linear.normal-subgroups-of-sl-and-gl
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula supplies the orders $480$, $2016$ and $180$ of $GL_2(\mathbb{F}_5)$, $GL_2(\mathbb{F}_7)$ and $GL_2(\mathbb{F}_4)$.
+- atom: grp.linear.normal-subgroups-of-sl-and-gl
+  capability: apply
+  reason: The theorem gives the $2\tau(4)=6$, $2\tau(6)=8$ and $2\tau(3)=4$ normal subgroups listed in the table.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The entries containing $SL_2$ are read from the definition of $SL_2$ as the determinant-one matrices, of orders $120$, $336$ and $60$.

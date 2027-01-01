@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Parts (a) and (b) concern Hall $\pi$- and $\sigma$-subgroups and their orders.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Part (a) asks to show $G = HK = KH$ for the products of two subgroups.
+- atom: grp.products.complement
+  capability: read
+  reason: Parts (b) and (c) ask which subgroups are complements of the normal Hall subgroup $N$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Part (c) concerns complements in a finite solvable group.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) says that the complements exist and are all conjugate.

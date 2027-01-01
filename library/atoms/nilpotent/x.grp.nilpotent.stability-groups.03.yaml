@@ -18,3 +18,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: Part (a) asks whether a stability group is normal in the group of automorphisms preserving every term.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asks whether the stability group is a normal subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (b) and (c) assume an automorphism of order $5$.
+- atom: grp.nilpotent.central-automorphisms
+  capability: read
+  reason: Part (d) asks whether the central automorphisms of a group form an abelian group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Parts (b) and (c) use the quotient $G/Z(G)$ and the subgroup $Z(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The phrase induces the identity on $G/Z(G)$ uses the quotient group.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: Part (a) refers to the group of automorphisms of $G$ that map every term of the chain onto itself.

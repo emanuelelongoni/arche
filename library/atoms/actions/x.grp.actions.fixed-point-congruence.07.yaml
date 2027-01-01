@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines $GL_n(\mathbb{F}_p)$ as the group of invertible $n$ by $n$ matrices and its action on $\mathbb{F}_p^n$.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The question uses the vector space $\mathbb{F}_p^n$ and, in part (b), the notion of a subspace of it.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: It supplies the field with $p$ elements over which the matrices and vectors are taken.

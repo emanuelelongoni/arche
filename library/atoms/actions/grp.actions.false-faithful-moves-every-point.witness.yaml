@@ -13,3 +13,10 @@ source:
 refutes: grp.actions.false-faithful-moves-every-point
 references:
 - grp.actions.eg-dihedral-on-vertices
+requires:
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The witness establishes that the action is faithful by checking that the only non-identity element $t$ moves $1$, which uses the definition of a faithful action.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The witness refutes the claim because $t$ fixes $3$, so the meaning of a point fixed by an element is needed.

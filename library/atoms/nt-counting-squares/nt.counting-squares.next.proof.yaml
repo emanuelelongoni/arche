@@ -15,6 +15,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.floor
+  capability: apply
+  reason: The proof chooses the largest integer $x$ with $x^2\le n$ and the smallest integer $y\ge\sqrt r$.
+- atom: ana.line.square-root
+  capability: apply
+  reason: The quantities $\sqrt n$, $\sqrt r$ and $\sqrt2$ used in the bounds are positive square roots supplied there.
 proves: nt.counting-squares.next
 parts:
 - id: argument

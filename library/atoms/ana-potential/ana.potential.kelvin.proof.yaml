@@ -30,6 +30,25 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: The conclusion identifies when the transformed function is harmonic through its Laplacian.
+- atom: lin.rail.inner
+  capability: read
+  reason: The proof uses scalar products of the gradients and of $x$ with the gradient of $u$.
+- atom: ana.linearise.derivative
+  capability: read
+  reason: The proof computes first and second derivatives of the inversion map $x^*$ and of $u$.
+- atom: ana.linearise.chain
+  capability: apply
+  reason: The Laplacian of the composite of $u$ with the inversion map is expanded by the chain rule.
+- atom: ana.linearise.product
+  capability: apply
+  reason: The Laplacian of the product of the radial factor with $v$ is computed by the product rule.
+- atom: grp.linear.reflection-in-a-hyperplane
+  capability: read
+  reason: The reflection matrix supplies that its transpose times itself is the identity and that it sends $x$ to $-x$.
 proves: ana.potential.kelvin
 parts:
 - id: idea

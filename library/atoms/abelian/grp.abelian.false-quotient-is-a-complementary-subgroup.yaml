@@ -12,3 +12,13 @@ source:
   last: 626
 references:
 - grp.abelian.subgroups-and-quotients-match
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The subgroup $K$ is required to be isomorphic to the quotient $G/H$, so the definition of the quotient group and its notation is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The condition relates $K$ to the quotient by an isomorphism, so the defining condition of group isomorphism is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The desired conclusion that $H$ and a complementary subgroup form the whole group says that $H$ is a direct factor, so the direct-factor definition is needed.

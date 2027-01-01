@@ -30,6 +30,31 @@ references:
 - grp.permutations.sign
 - tech.act-on-itself-by-translation
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Since $2$ divides $|G| = 2m$, it supplies an element $t$ of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It makes the element $t$ of order $2$ satisfy $t^2 x = x$ and $t \ne e$.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: A numbering of the $2m$ elements of $G$ identifies its permutations with the copy of $S_{2m}$ used for the sign homomorphism.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: It gives the homomorphism $g \mapsto \lambda_g$ into the permutations of the underlying set of $G$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: It supplies the sign homomorphism and makes the sign of a product of $m$ disjoint transpositions equal to $(-1)^m = -1$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes the kernel $K$ of $\varepsilon$ a normal subgroup of $G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives $G/K \cong \lbrace 1, -1 \rbrace$ from the surjection $\varepsilon$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: 'It converts the quotient $G/K$ of order $2$ into $[G : K] = 2$.'
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]], [[tech.show-normal-as-a-kernel]].'

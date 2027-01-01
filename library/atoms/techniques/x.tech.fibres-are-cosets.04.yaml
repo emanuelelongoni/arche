@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns matrices in the general linear group defined there.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The possible traces $0$, $1$ and $2$ require the definition of the trace of a square matrix as the sum of its diagonal entries.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices have entries in the three-element prime field, whose field structure is given there.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The statement quotes that the group has $48$ matrices, which is its order from this theorem.

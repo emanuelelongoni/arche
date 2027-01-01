@@ -17,6 +17,28 @@ techniques: []
 references:
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.homs.correspondence
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem identifies the subgroups of $Z_{36}$ with the subgroups of $\mathbb{Z}$ containing $36\mathbb{Z}$ and carries intersections and sums.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The lattice theorem gives that the subgroups of $\mathbb{Z}$ containing $36\mathbb{Z}$ are $d\mathbb{Z}$ with $d \mid 36$, and that $d\mathbb{Z} \cap d'\mathbb{Z} = \operatorname{lcm}(d,d')\mathbb{Z}$ and $d\mathbb{Z} + d'\mathbb{Z} = \gcd(d,d')\mathbb{Z}$.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The six subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$ and the three quotients are identified by the butterfly configuration.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of $Z_{36}$ is normal because $Z_{36}$ is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient orders are ratios of subgroup orders, as in $|L/L_0| = 36/12 = 3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The three quotients have prime order $3$, so a class that is not the identity generates each.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The identity coset and the generation by the class of $2$ are assessed in the quotient groups, so quotient groups must be understood.
 annotations:
   technique_note:
   - None from the registry. The subgroups are read off through the correspondence with subgroups of $\mathbb{Z}$.

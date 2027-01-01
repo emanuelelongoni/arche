@@ -18,6 +18,19 @@ references:
 - grp.abelian.converse-of-lagrange
 - grp.actions.cauchy.proof-induction-with-the-class-equation
 - grp.sylow.existence
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The explanation that taking $a = e$ gives $C_G(e) = G$ uses the definition of the centraliser.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: state
+  reason: The answer confirms that the step asserting $C_G(a)$ is a group is correct, which needs the subgroup fact for centralisers.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The repair speaks of central elements and of choosing $a$ outside the centre, so the reader needs the definition of the centre.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The induction hypothesis is about producing an element of order $p$, so the definition of order is used.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the hypothesis of the induction.

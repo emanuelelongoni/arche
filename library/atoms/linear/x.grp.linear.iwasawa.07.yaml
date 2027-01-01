@@ -22,3 +22,28 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: The claim refers to conditions (i), (ii) and (iii) of Iwasawa's criterion at the point $x$.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The hypothesis $N\not\le K$ concerns the kernel $K$ of the primitive action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The argument writes $G_x$ for the stabiliser of the point $x$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim uses $N\trianglelefteq G$ and the assertion that $A$ is normal in $G_x$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The argument uses $G = NG_x$ and writes an element as $g = ns$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim examines every conjugate of $A$, and the comparison uses $nAn^{-1}=A$.
+- atom: grp.linear.normal-subgroups-of-primitive-groups
+  capability: read
+  reason: The assertion that $N$ is transitive follows from a normal subgroup not contained in the kernel.
+- atom: grp.linear.transitive-subgroup-factorisation
+  capability: read
+  reason: The conclusion $G = NG_x$ follows from the transitivity of $N$ and the point stabiliser.

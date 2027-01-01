@@ -16,3 +16,10 @@ task:
   form: compute
 references:
 - grp.order.galois-connection
+requires:
+- atom: grp.order.galois-connection
+  capability: read
+  reason: The maps $\rho$ and $\lambda$ and the relation $a\mathrel{R}b$ come from the Galois connection described there.
+- atom: grp.order.galois-closure
+  capability: read
+  reason: The task asks for the closed subsets on each side and the bijection between them, which are the content of this statement.

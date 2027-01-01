@@ -22,6 +22,22 @@ references:
 - grp.pgroups.omega-and-p-th-powers
 - grp.pgroups.p-th-power-map-class-two
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The computations use the multiplication in $D_4$ behind $(srs)^2=(r^{-1})^2=r^2$ and the list of six elements of $S$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The value $[rs,s]$ is computed directly from the commutator formula.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Part 4 with $m=2$ is exactly identity (3), so step (3) is valid.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: A central factor can be moved but not removed, since $[y,x]=e$ holds only when $x$ and $y$ commute.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Step (6) uses that containing $e$, being closed under inverses and being closed under products suffice for $S$ to be a subgroup.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

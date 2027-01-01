@@ -14,3 +14,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The groups considered have class at most $2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient is by $Z(G)$, the centre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $G/Z(G)$ is a quotient group.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The condition that $G/Z(G)$ is elementary abelian of order $p^d$ uses this definition.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The bound is asked for $\lvert G'\rvert$, the order of the derived subgroup.

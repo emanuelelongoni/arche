@@ -15,3 +15,7 @@ references:
 - grp.free.eg-direct-product-is-not-a-free-product
 - grp.free.false-free-on-image-of-a-non-injective-map
 - grp.free.free-product-unique
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The construction of a free product from reduced sequences leaves only the empty sequence when both factors are trivial, so $\mathbb{Z}$ is not the free product of the two trivial groups.

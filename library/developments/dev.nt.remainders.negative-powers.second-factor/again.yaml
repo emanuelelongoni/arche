@@ -4,10 +4,11 @@
     divisible by $p$, so the factor stays.
 - part: Fractions modulo $p$
   ask: And the second factor, for $p \ge 5$?
-  say: What remains after the first factor is $-\sum \frac1{k^2}$ modulo $p$. The inverses of all classes other than $0$ are
-    these classes again, so this is minus the sum of all squares. It is $0$ modulo $p$, because $p - 1$ does not divide $2$.
+  say: Let $S$ be the sum. If one adds the pairs for all $k$ from $1$ to $p - 1$, each term is counted twice, so $\frac{2S}p \equiv
+    -\sum \frac1{k^2} \pmod p$. The inverses of all classes other than $0$ are these classes again, so this is minus the sum
+    of all squares. It is $0$ modulo $p$, because $p - 1$ does not divide $2$. As $p$ is odd, $\frac Sp$ is $0$ modulo $p$ too.
 - part: Cubes in the denominators
-  ask: For odd $k$, when is there a second factor $p$ in the numerator of $\sum j^{-k}$?
+  ask: For an odd prime $p$ and odd $k \ge 1$, when is there a second factor $p$ in the numerator of $\sum j^{-k}$?
   say: If the exponent $k$ brings it, or if the sum of the inverse $(k+1)$-th powers is $0$ modulo $p$. The second happens
     exactly if $p - 1$ does not divide $k + 1$. For $p = 5$ and $k = 3$ neither happens.
 - part: One polynomial at two points

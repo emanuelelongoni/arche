@@ -29,6 +29,31 @@ references:
 - grp.solvable.hall-existence
 - tech.compare-sizes-to-force-equality
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The missing step is about the subgroups written $G[h]$ and $G[m]$, whose meaning is fixed by the definition of the $n$-torsion subgroups.
+- atom: grp.foundations.order-divides-abelian-group-order
+  capability: apply
+  reason: The reason starts from $|G|=hm$ and uses that every $x\in G$ satisfies $x^{hm}=e$.
+- atom: grp.abelian.coprime-splitting
+  capability: apply
+  reason: Part 3 is applied directly to the coprime factors $h$ and $m$ to obtain $|G[h]|=h$ and $|G[m]|=m$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The first-principles proof begins with the Bezout identity $1=uh+vm$.
+- atom: grp.cosets.trivial-intersection-product-size
+  capability: apply
+  reason: Once $G=G[h]\,G[m]$ is shown and the intersection is trivial, this gives $|G[h]|\cdot|G[m]|=hm$.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: A prime $q$ dividing $|G[h]|$ is turned into an element of order $q$ by the cited theorem.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: An element of order $q$ in $G[h]$ satisfies $x^h=e$, so the criterion forces $q$ to divide $h$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The end of the argument uses that $|G[h]|$, dividing $hm$ and prime to $m$, must divide $h$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in step (3); [[tech.squeeze-by-coprime-divisibility]] in

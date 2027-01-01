@@ -21,6 +21,22 @@ references:
 - grp.pgroups.central-quotient-of-order-p-squared
 - grp.pgroups.false-abelian-central-quotient
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The correction of step (4) applies the equality test to $g_i g_j Z=g_j g_i Z$ and obtains $g_i g_j=g_j g_i z$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The correction and the $D_4$ witness use $z\in Z$ and $Z=\lbrace e,r^2\rbrace$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cosets in $D_4/Z$ and their multiplication use the quotient group construction.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The check that step (2) is correct uses that every element $a$ lies in its coset $aZ$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness $D_4$ uses the elements $r,s$ with $rs=sr\cdot r^2$ and $rs\ne sr$.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

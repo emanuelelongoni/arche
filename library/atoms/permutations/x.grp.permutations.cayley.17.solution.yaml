@@ -31,6 +31,31 @@ references:
 - grp.zoo.v4
 - tech.act-on-itself-by-translation
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.eg-cayley-klein-four-in-s4
+  capability: read
+  reason: The solution compares the computed permutations $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ with the values of $f$ given in the example.
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Left multiplication by $(a,1)$, $(1,b)$ and $(a,b)$ gives the displayed permutations, which is the definition of $\lambda$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Once the displayed values match, the solution says that this is a homomorphism by Cayley's theorem, so no products need to be checked.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: The theorem shows that the non-identity elements of $\lambda(C_2\times C_2)$ have no fixed points.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: A different labelling $\beta'$ replaces the image by its conjugate by $\beta'\beta^{-1}$ because only the size of the four-point set matters.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: The subgroup $V$ is normal in $S_4$, so conjugating it by the relabelling permutation leaves it unchanged.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The classification begins with a subgroup isomorphic to $C_2\times C_2$, so the transfer of the structure from $C_2\times C_2$ to that subgroup uses the definition of an isomorphism.
+- atom: grp.foundations.subgroup
+  capability: apply
+  reason: The classification of the subgroups of $S_4$ isomorphic to $C_2\times C_2$ uses what it means for a subset to be a subgroup.
 annotations:
   technique_note:
   - '[[tech.act-on-itself-by-translation]] in (a); [[tech.conjugate-by-relabelling]] in (b), where a change

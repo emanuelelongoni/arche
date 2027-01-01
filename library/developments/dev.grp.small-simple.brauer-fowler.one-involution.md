@@ -51,7 +51,7 @@ So the involution $x$ [turns $g$ into its inverse][^mirror]. In $D_n$, the group
 Now let $g$ be given. In [how many ways][^pentagon] can it be a product of two involutions?
 
 [^pentagon]: ![pentagon]
-  A regular pentagon and its five mirrors. The product of the two dark ones is a rotation. The same rotation is also the product of other pairs of mirrors that meet at the same angle, if they are taken in the right order.
+  A regular pentagon and its five mirrors. The product of the two strong ones is a rotation. The same rotation is also the product of other pairs of mirrors that meet at the same angle, if they are taken in the right order.
 
 :::pause
 Let $g = xy = x'y'$ with involutions $x$, $y$, $x'$, $y'$. Show that $x'x^{-1}$ commutes with $g$.

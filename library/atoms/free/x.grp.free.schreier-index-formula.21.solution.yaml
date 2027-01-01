@@ -39,6 +39,22 @@ references:
 - tech.count-two-ways
 - x.grp.free.nielsen-schreier.20
 - x.grp.free.ping-pong.16
+requires:
+- atom: grp.cosets.poincare
+  capability: apply
+  reason: It bounds the index of $M = E \cap K$ in $G$ by $6k$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: 'It gives $[G : M] = k\,i = 6\,j$.'
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: It gives $M$ rank $j + 1$ in $K$ and rank $i(r - 1) + 1$ in $E$.
+- atom: grp.free.rank
+  capability: apply
+  reason: It says a free group has one rank, so $j = i\,(r - 1)$.
+- atom: x.grp.free.ping-pong.16.solution
+  capability: apply
+  reason: For $G = C_2 \ast C_3$, it supplies the normal subgroup of index $6$ and rank $2$.
 annotations:
   technique_note:
   - '[[tech.bound-the-index-of-an-intersection]] makes the intersection available. Then the index of $E

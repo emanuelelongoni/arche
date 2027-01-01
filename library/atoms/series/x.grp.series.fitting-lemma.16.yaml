@@ -16,3 +16,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The group $V_4=\lbrace e,a,b,ab\rbrace$ and its multiplication are the object of both counts.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts endomorphisms and automorphisms, notions defined there.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: The nilpotent endomorphisms to be counted are defined by that entry.
+- atom: grp.series.sum-of-endomorphisms
+  capability: read
+  reason: Part (b) asks when the sum $f + g$ of two endomorphisms is an automorphism.

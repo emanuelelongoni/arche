@@ -21,6 +21,22 @@ references:
 - grp.abelian.product-of-all-elements.proof-pair-with-inverse
 - grp.foundations.order-of-power
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The argument identifies $(\mathbb{Z}/p)^\times$ with the unit group of order $N = p - 1$ and also checks the cases $p = 2$ and $p = 3$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: The first step uses the theorem to conclude that $(\mathbb{Z}/p)^\times$ is cyclic of order $N$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The statement that $g^k$ has order $N / \gcd(N, k)$ is the order formula for a power.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It follows that the generators are the $g^k$ with $1 \le k \le N$ and $\gcd(k, N) = 1$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Writing the product of the generators as $g^S$ and simplifying $(g^N)^r = 1$ uses the laws of exponents.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

@@ -23,6 +23,22 @@ references:
 - grp.permutations.disjoint-permutations-commute
 - tech.conjugate-by-relabelling
 - x.grp.permutations.conjugacy.09
+requires:
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Part (a) identifies $\beta\alpha\beta^{-1}$ with $(\beta(a_1) \ldots \beta(a_k))$ using the relabelling formula.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof compares $k$-cycles by their entries and uses the support and fixed points of $\alpha$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The statements $\alpha^j(a_t)=a_{t+j}$ and $\alpha^{-j}(a_{t+j})=a_t$ use the explicit action of powers of a cycle.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: In part (b) the converse relies on a $\gamma$ whose support is disjoint from that of $\alpha$, so it commutes with $\alpha$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The count $|C_{S_n}(\alpha)|=k(n-k)!$ in part (b) concerns the centraliser of $\alpha$ and needs that notion.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

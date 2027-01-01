@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question asks for the greatest length of a chain of subgroups, which uses the definitions of chain, length and height.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_n$ named in the question is cyclic, so its definition identifies the first group whose subgroup chains are asked about.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The groups $S_3$ and $S_4$ are symmetric groups named in the question.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The groups $A_4$ and $A_5$ are alternating groups named in the question.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ is the dihedral group of the square, so its definition identifies the remaining group in the question.

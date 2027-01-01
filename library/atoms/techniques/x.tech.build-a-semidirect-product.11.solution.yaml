@@ -25,6 +25,16 @@ references:
 - grp.zoo.dicn-small-and-odd-cases
 - tech.build-a-semidirect-product
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: read
+  reason: It supplies the presentation of $C_4$ with generator $b$ and relation $b^4$ that is checked at $b \mapsto \iota$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: It identifies the automorphism group $Aut(Z/7)$ in which the image $\iota$ lies.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: Von Dyck turns the fourth-power relation holding at $b \mapsto \iota$ into the homomorphism $f \colon C_4 \to Aut(Z/7)$ with $f(b)=\iota$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]] for the missing step, inside [[tech.build-a-semidirect-product]].'

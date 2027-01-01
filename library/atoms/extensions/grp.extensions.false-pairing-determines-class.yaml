@@ -12,6 +12,16 @@ source:
   last: 413
 references:
 - grp.extensions.commutator-pairing
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The claim compares central extensions by equivalence, so the definition of extension equivalence is needed.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The extensions in the claim are central, and that entry gives the condition that the image of $A$ lies in the centre.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The hypothesis compares the commutator pairing of the extensions, so its definition as a pairing on $Q$ is needed.
 relations:
 - relation: contrasts-with
   target: grp.extensions.central-extensions-of-c2-by-v4

@@ -29,6 +29,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The proof works with points, rays, a circle of radius $1$ and angles in the Euclidean plane.
+- atom: geo.between.convex
+  capability: read
+  reason: The condition that $C$ is strictly between $D$ and $B$ uses the notion of betweenness on a line.
+- atom: lin.rail.real
+  capability: read
+  reason: The proof computes the square of the distance from $O$ from real coordinates and the dot product.
 proves: geo.constructions.marked-ruler
 parts:
 - id: idea

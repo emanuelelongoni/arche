@@ -39,7 +39,9 @@ piles:
     - 0
     - 3
     - 5
-    explanation: In $\mathbb R^n$ one has to check closed and bounded. The columns of a matrix with $A^{\mathsf T} A = 1$
+    explanation: In $\mathbb R^n$ one has to check closed and bounded. The first and the last set are closed, because they
+      are given by equations between continuous functions. On the first $|x|$ and $|y|$ are at most $1$. The fourth set lies
+      in $[0, 1]$ and contains $0$, the only point at which it crowds. The columns of a matrix with $A^{\mathsf T} A = 1$
       have length $1$, so its entries lie between $-1$ and $1$. The second set is not bounded, the third is not closed, and
       in the unit ball of $\ell^2$ the unit vectors on the axes have the distance $\sqrt2$ from each other.
     lean:
@@ -60,14 +62,16 @@ piles:
     rows:
     - on the interval $[0, 5]$
     - on a circle of length $5$, where distances are measured along the circle
-    - 'in a space that is a union of $7$ sets, in each of which all distances are less than $1$: at most'
+    - 'in a space that is a union of $7$ sets, in each of which all distances are less than $1$: the smallest bound that holds
+      for every such space'
     answer:
     - '6'
     - '5'
     - '7'
     explanation: On the interval take $0, 1, \dots, 5$. Seven points would need six stretches of length $1$. On the circle
-      the five gaps are already the whole length. In the last case two points in the same set would be too near, so each set
-      contains at most one.
+      each gap between neighbours has at least the length $1$, so there are at most five, and five points with equal gaps
+      will do. In the last case two points in the same set would be too near, so each set contains at most one. Seven points
+      with all distances $1$ form such a space, and there seven can be chosen.
     lean:
       status: open
       scope: To be written.
@@ -85,8 +89,10 @@ piles:
     question: Every sequence in a metric space $X$ has a subsequence that is a Cauchy sequence. Is $X$ totally bounded?
     answer: true
     explanation: If not, one could choose infinitely many points with distances of at least some $\varepsilon$, and no subsequence
-      of these is a Cauchy sequence. The converse holds too. So total boundedness is that part of compactness which remains
-      if one forgets whether limits are missing.
+      of these is a Cauchy sequence. The converse holds too. If $X$ is totally bounded, some ball of radius $\frac12$ contains
+      infinitely many members of a given sequence. Some ball of radius $\frac14$ contains infinitely many of these, and so
+      on. Choose one member from each step, each later than the one before. This is a Cauchy sequence. So total boundedness
+      is that part of compactness which remains if one forgets whether limits are missing.
     lean:
       status: open
       scope: To be written.
@@ -106,8 +112,11 @@ piles:
       same convergent sequences. Is the line compact with this distance?'
     answer: false
     explanation: The numbers $1, 2, 3, \dots$ have distances of at least $\frac12$ from each other. So no subsequence converges.
-      The line is now bounded, and it is still complete. But whether a space is compact depends only on its open sets, and
-      these have not changed.
+      The new distance satisfies the triangle inequality, for if $a, b \ge 0$, then $\frac{a + b}{1 + a + b} = \frac{a}{1
+      + a + b} + \frac{b}{1 + a + b} \le \frac{a}{1 + a} + \frac{b}{1 + b}$, and larger numbers $t$ give larger values of
+      $\frac{t}{1 + t}$. The line is now bounded, and it is still complete. For $\frac{t}{1 + t}$ grows with $t$. So a distance
+      is less than $\frac{r}{1 + r}$ in the new sense exactly if it is less than $r$ in the old one, and the Cauchy sequences
+      are the same too. But whether a space is compact depends only on its open sets, and these have not changed.
     lean:
       status: open
       scope: To be written.
@@ -172,8 +181,9 @@ piles:
     answer:
     - '3'
     - '6'
-    explanation: The neglected length is at most $\frac{2^{-N}}{\sqrt3}$. For $N = 2$ this is about $0.144$, for $N = 3$ about
-      $0.072$. For $N = 5$ it is about $0.018$, and for $N = 6$ about $0.009$.
+    explanation: The greatest neglected length is $\frac{2^{-N}}{\sqrt3}$, for the point whose coordinates are all the edges.
+      For $N = 2$ this is about $0.144$, for $N = 3$ about $0.072$. For $N = 5$ it is about $0.018$, and for $N = 6$ about
+      $0.009$.
     lean:
       status: open
       scope: To be written.
@@ -199,7 +209,8 @@ piles:
     - So the ball is totally bounded.
     answer: 2
     explanation: In $\ell^2$ the choice need not stop. The unit vectors on the axes keep the distance $\sqrt2$. In $\mathbb
-      R^n$ it stops, because balls of radius $\frac\varepsilon2$ around the chosen vectors do not overlap and have some volume.
+      R^n$ it stops, because the balls of radius $\frac\varepsilon2$ around the chosen vectors do not overlap, have all the
+      same volume, and lie in the ball of radius $1 + \frac\varepsilon2$ around $0$. So their number is bounded.
     lean:
       status: open
       scope: To be written.

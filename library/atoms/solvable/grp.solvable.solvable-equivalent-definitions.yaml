@@ -20,6 +20,19 @@ source:
   first: 162
   last: 175
 references: []
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Condition (a) says that the derived series reaches $1$, and the derived length is compared with other series.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Condition (b) asks for an abelian series of $G$.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Condition (b$'$) asks for a normal series, in which every term is normal in $G$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Conditions (c) and (c$'$) are about the factors of composition series of a finite group.
 relations:
 - relation: uses
   target: grp.series.jordan-holder

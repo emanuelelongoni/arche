@@ -21,3 +21,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The maps $\iota$ and $\pi$ and the injectivity of $\iota$ are part of the notion of an extension that the lines use.
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The extension is assumed central, which is what allows $\iota(A)$ to commute past the lifts in the proposed proof.
+- atom: grp.extensions.commutator-pairing
+  capability: read
+  reason: The pairing $c$ whose additivity is being proved is the commutator pairing attached to the central extension.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The symbols $[g, h]$ and $[g', h]$ appearing in the lines are group commutators.

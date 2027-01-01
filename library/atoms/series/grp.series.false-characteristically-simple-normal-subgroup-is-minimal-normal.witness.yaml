@@ -12,3 +12,16 @@ source:
   last: 586
 refutes: grp.series.false-characteristically-simple-normal-subgroup-is-minimal-normal
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness takes $G=N=V_4$, where $\langle a\rangle$ is a proper non-trivial subgroup of order $2$.
+- atom: grp.series.characteristically-simple-group
+  capability: read
+  reason: That $V_4$ is characteristically simple is read from the definition of this notion, here via $C_2 \times C_2$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Minimal normality of $N$ forbids a normal subgroup strictly between $1$ and $N$, and $\langle a\rangle$ is exactly such a subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Every subgroup of the abelian group $V_4$ is normal, so $\langle a\rangle$ is normal in $G$.

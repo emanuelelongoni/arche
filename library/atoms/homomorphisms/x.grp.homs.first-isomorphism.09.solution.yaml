@@ -18,6 +18,16 @@ references:
 - grp.cosets.false-same-order-subgroups-conjugate
 - grp.homs.false-iso-subgroups-iso-quotients
 - grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+requires:
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The projection in step 2 is a surjective homomorphism with kernel $M$, so step 3 gives $\ker F=M$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Step 5 is recognized as a correct use of the first isomorphism theorem applied to $F$, giving $G/M\cong G/M$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The mistake is that $\theta$ is only a bijective homomorphism from $N$ to $M$, so it cannot decide which elements of $G$ belong to $M$.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by asking of each step what it uses, and noticing that step

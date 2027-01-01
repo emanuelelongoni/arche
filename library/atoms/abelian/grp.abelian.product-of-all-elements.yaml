@@ -10,6 +10,13 @@ source:
   first: 139
   last: 141
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In an abelian group the product of all the elements does not depend on the order of the factors.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The product of all elements is compared with the product of the elements of order $2$.
 lean:
   path: lean/Arche/Lessons/Abelian/ProductOfAllElements.lean
   declaration: Arche.Lessons.Abelian.ProductOfAllElements.productOfAllElements

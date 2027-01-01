@@ -20,3 +20,10 @@ source:
 references:
 - grp.homs.second-isomorphism
 - grp.series.false-isomorphic-factors-are-projective
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: A quotient of subgroups $A/B$ is a pair with $B \trianglelefteq A$.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The conditions $A = BC$ and $C = DA$ that define perspective quotients use the product of two subgroups.

@@ -10,7 +10,7 @@ piles:
     form: numbers
     question: A table has the half axes $a = 12$ and $b = 5$.
     rows:
-    - the length of its closed paths with four bounces
+    - the length of a closed path with four bounces if the tangents at the bounces form a rectangle
     - the radius of the circle from which one sees it under a right angle
     answer:
     - 52
@@ -23,7 +23,7 @@ piles:
     marks: {purpose: add-two-conditions, capability: apply, about: [geo.table.box], needs: [], world: a rectangle around an ellipse, load: 2}
     form: choice
     question: A rectangle has its four sides on tangents of an ellipse with the half axes $7$ and $4$. One of its sides has the length $8\sqrt2$. How long
-      is the other one?
+      is an adjacent side?
     options:
     - $2\sqrt{33}$
     - $14$
@@ -72,11 +72,12 @@ piles:
     notes:
     - ''
     - Compare $\sqrt{32}$ with $5$.
-    - Go away from the ellipse. Does it look larger or smaller?
+    - One tangent is upright. In which direction does the other one go?
     - The angle between the two tangents is meant.
     answer: 0
-    explanation: $\sqrt{32} > 5$, so the point is outside the circle. Go from it straight to the centre until you reach the circle. On this way the ellipse
-      is seen under a growing angle, and at the circle it is $90^\circ$.
+    explanation: $\sqrt{32} > 5$, so the angle is not $90^\circ$. One tangent through $(4, 4)$ is $x = 4$. A line with the slope $m$ through this point is a tangent
+      if $(4 - 4m)^2 = 16m^2 + 9$, and this gives $m = \frac7{32}$. So one tangent goes straight down, and the other one goes to the left and a little down. The
+      angle between them is less than $90^\circ$.
     lean:
       status: open
       scope: To be written.
@@ -92,14 +93,16 @@ piles:
     - Such a ball does not exist.
     notes:
     - ''
-    - If it were home, what would the tangents at the bounces be? Look at $T$ for the first line.
+    - Can the ball run back on a line that touches this inner ellipse? Look at the normals of the table.
     - Which inner ellipse belongs to four bounces?
     - Is $(4, 0)$ outside this ellipse?
     answer: 0
-    explanation: By symmetry the last line before the ball comes home would be the mirror image of the first one in the long axis. If it were home after
-      four bounces, the bounce in the middle would be on the long axis. It is not at $(4, 0)$ again, since the normal at a bounce $(x, y)$ off the axis
-      meets the axis at $\frac7{16}x$ and not at $4$. So it is at $(-4, 0)$. The lines from the first bounce to $(4, 0)$ and to $(-4, 0)$ touch the same
-      inner ellipse, so the first bounce is at $(0, \pm3)$. But then its line touches the ellipse with $3.2$ and $1.8$.
+    explanation: The normal at a point $(x, y)$ off the long axis meets this axis at $\frac7{16}x$, so between the foci. A line that touches the inner ellipse does not
+      pass between the foci. So the ball never runs back on the same line. Suppose it is home after four bounces. If the last line were the first one, the
+      third bounce would be the first, and the ball would run back at the second. So these lines are the two tangents from $(4, 0)$, and they are mirror images
+      in the long axis. The path backwards is then the mirror image of the path, so the second bounce is on the axis. It is not at $(4, 0)$, since the ball does
+      not run back at the first bounce. So it is at $(-4, 0)$. The tangents of the inner ellipse from $(\pm4, 0)$ have the slopes $\pm\sqrt{2/7}$. So the first
+      bounce would be at $x = 0$ and $|y| = 4\sqrt{2/7} \approx 2.14$. But the edge is at $3$ there.
     lean:
       status: open
       scope: To be written.

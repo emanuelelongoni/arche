@@ -12,3 +12,13 @@ source:
   last: 198
 references:
 - grp.series.jordan-holder
+requires:
+- atom: grp.series.composition-series
+  capability: state
+  reason: The multiplicities $m_S(G)$ and the length $l(G)$ are counted on the factors of a composition series.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Factors are counted according to which simple group $S$ they are isomorphic to.
+- atom: grp.series.jordan-holder
+  capability: state
+  reason: The Jordan–Hölder theorem makes $m_S(G)$ independent of the composition series chosen, without which the definition would not make sense.

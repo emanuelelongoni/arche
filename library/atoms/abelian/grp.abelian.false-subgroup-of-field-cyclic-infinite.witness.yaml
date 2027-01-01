@@ -12,3 +12,13 @@ source:
   last: 296
 refutes: grp.abelian.false-subgroup-of-field-cyclic-infinite
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness rules out both infinite and finite cyclic groups, so the meaning of a cyclic group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness says that $-1$ has order $2$ and argues from $g$ having infinite order, so the definition of the order of an element is needed.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In an infinite cyclic group the powers of a generator are distinct, so $g^{2k}=e$ forces $k=0$.

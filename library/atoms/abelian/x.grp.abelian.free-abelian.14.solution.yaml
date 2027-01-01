@@ -31,6 +31,31 @@ references:
 - grp.abelian.surjection-onto-free-splits
 - tech.split-with-a-section
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Preservation of multiples is what gives $2s(t)=s(2t)=0$ for the element $t$ of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness uses an element $t=(0,1)$ of order $2$ and the fact that $\mathbb{Z}^2$ has no non-zero element of finite order.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The definition of a free abelian basis gives both the torsion-free coordinate argument in (a) and the combined basis of $K\times\mathbb{Z}^2$ in (b), as well as the relation test for a basis in (c).
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: The splitting theorem is what gives $\mathbb{Z}^3\cong K\times\mathbb{Z}^2$ for $K=\ker f$.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: It makes $K$ free abelian of some rank $r\le3$.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: apply
+  reason: It gives the rank count behind the step from the basis of $K\times\mathbb{Z}^2$ to rank $r+2$, and lets rank $1$ yield $K\cong\mathbb{Z}$.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: It is what allows the two ranks $r+2$ and $3$ of the same group to be equated.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $\mathbb{Z}[\tfrac12]$ is ruled out as a free abelian group by showing it is not cyclic, so the meaning of cyclic is needed.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] (part (c)); [[tech.split-with-a-section]] (parts (a) and (b)).'

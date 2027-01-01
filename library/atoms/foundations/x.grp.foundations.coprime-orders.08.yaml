@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: It explains commuting elements, assumed for $a$ and $b$ in part (a).
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It supplies the orders $|a|=12$ and $|b|=18$ and the orders to be found.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It gives meaning to the powers $a^i$ and $b^j$ and to products of powers.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: It supplies the additive residue group modulo $36$ used for the numerical evaluation.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: It supplies the unit group modulo $31$ used in part (b).

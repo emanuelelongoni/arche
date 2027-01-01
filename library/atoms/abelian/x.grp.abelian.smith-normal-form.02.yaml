@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The presentation with $4a+6b+10c=0$ and $6a+4b+10c=0$ is read as a relation matrix and its quotient group.
+- atom: grp.abelian.finitely-generated-structure
+  capability: read
+  reason: The requested rank and the splitting into torsion and a complement use the structure theorem for finitely generated abelian groups.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The question asks for the order and generators of the torsion subgroup of $G$.
+- atom: grp.products.complement
+  capability: read
+  reason: The question asks for an element generating a complement of the torsion subgroup.

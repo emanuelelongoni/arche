@@ -65,6 +65,28 @@ def reasons(atom):
             yield "techniques", row["citation"]
 
 
+def earlier(base, paths, root=ROOT):
+    """The text of each path at base, from one git process instead of one for each file."""
+    got = subprocess.run(["git", "cat-file", "--batch"], cwd=root, capture_output=True, check=True,
+                         input="".join(f"{base}:{path}\n" for path in paths).encode()).stdout
+    texts, at = {}, 0
+    for path in paths:
+        end = got.index(b"\n", at)
+        size = int(got[at:end].split()[-1])
+        texts[path] = got[end + 1:end + 1 + size].decode()
+        at = end + size + 2
+    return texts
+
+
+def named(text):
+    """Every ID that a text could name: a run of ID characters, or its start before a full stop that ends a sentence."""
+    ids = set()
+    for run in re.findall(r"(?<![\w.-])[\w.-]+", text):
+        ids.add(run)
+        ids.update(run[:m.start()] for m in re.finditer(r"\.(?![a-z])", run))
+    return ids
+
+
 def lint(new, old, shown=None):
     """Findings for one branch.
 
@@ -153,7 +175,7 @@ def lint(new, old, shown=None):
 
 def collect(base, root=ROOT):
     base = git("merge-base", base, "HEAD", root=root).strip()
-    new, old = {}, {}
+    new, old, edited = {}, {}, {}
     for line in git("diff", "--name-status", "--no-renames", base, "--", "library/atoms", root=root).splitlines():
         status, path = line.split("\t")
         if status == "D" or not path.endswith(".yaml"):
@@ -161,15 +183,16 @@ def collect(base, root=ROOT):
         atom = yaml.load((root / path).read_text(encoding="utf-8"), Loader=LOADER)
         new[atom["id"]] = atom
         if status == "M":
-            old[atom["id"]] = yaml.load(git("show", f"{base}:{path}", root=root), Loader=LOADER)
+            edited[path] = atom["id"]
+    for path, text in earlier(base, list(edited), root).items():
+        old[edited[path]] = yaml.load(text, Loader=LOADER)
     shown = defaultdict(set)
     home = root / "library/developments"
     for page in home.glob("**/*"):
         if page.suffix in {".md", ".yaml"} and page.name != "README.md":
             text = page.read_text(encoding="utf-8")
-            for key in new:
-                if re.search(rf"(?<![\w.-]){re.escape(key)}(?![\w-]|\.[a-z])", text):
-                    shown[key].add(page.relative_to(home).parts[0].removesuffix(".md"))
+            for key in named(text) & new.keys():
+                shown[key].add(page.relative_to(home).parts[0].removesuffix(".md"))
     return new, old, shown
 
 

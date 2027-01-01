@@ -13,3 +13,13 @@ source:
   first: 139
   last: 145
 references: []
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The lemma is about words over an alphabet, their length, their prefixes and powers such as $c = z^m$.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The rotations $\mathrm{rot}_k(c)$ that the lemma studies are the ones defined there.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The set $P(c)$ of periods is claimed to be a subgroup of $\mathbb{Z}$, of the form $d\mathbb{Z}$.

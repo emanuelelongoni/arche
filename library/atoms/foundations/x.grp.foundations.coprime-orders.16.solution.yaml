@@ -35,6 +35,31 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.sylow.order-pq
 - tech.bezout-on-exponents
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The first solution uses Cauchy's theorem to obtain elements $a$ and $b$ of orders $p$ and $q$ in $G$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It gives $|ab|=pq$ from commuting elements of orders $p$ and $q$, and is also invoked when elements of the two prime orders occur in the second solution.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns an element of order $pq=|G|$ into the statement that its powers are all of $G$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes every element order in the second solution one of $1$, $p$, $q$ or $pq$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim about the constructed sets uses that $G$ is abelian to write $(hb^j)(h'b^l)=(hh')b^{j+l}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies reducing $b^{j+l}$ using $b^r=e$ and the later computation $b=b^{u(j-l)}(b^r)^v$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It is used to conclude from closure and finiteness that the set of $hb^j$ is a subgroup.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity supplies the integers $u,v$ with $u(j-l)+vr=1$ used to put $b$ into $H_i$.
 annotations:
   technique_note:
   - 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]

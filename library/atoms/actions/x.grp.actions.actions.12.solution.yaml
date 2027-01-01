@@ -14,6 +14,13 @@ solves: x.grp.actions.actions.12
 techniques: []
 references:
 - grp.actions.eg-permuting-variables
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The missing expression $f(h^{-1}\cdot(g^{-1}\cdot x))$ comes from the definition of $h\cdot f$, and the second law converts $h^{-1}\cdot(g^{-1}\cdot x)$ into $(h^{-1}g^{-1})\cdot x$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equality $h^{-1}g^{-1}=(gh)^{-1}$ is the rule for the inverse of a product in a group.
 annotations:
   technique_note:
   - None from the registry. The step is the definition, then the second law, then the rule for the inverse

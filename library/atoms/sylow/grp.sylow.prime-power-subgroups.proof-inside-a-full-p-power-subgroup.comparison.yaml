@@ -18,3 +18,22 @@ source_proof_group:
 references:
 - grp.pgroups.central-chain
 - x.grp.sylow.conjugacy-and-counting.14
+requires:
+- atom: grp.sylow.prime-power-subgroups.proof-translate-subsets-of-size-p-power
+  capability: read
+  reason: This is the subset-translation proof, whose single count works for every $k$ and needs no subgroup of order $p^n$ or facts about $p$-groups.
+- atom: grp.sylow.prime-power-subgroups.proof-inside-a-full-p-power-subgroup
+  capability: read
+  reason: This is the full-order proof that uses existence and theory of $p$-groups.
+- atom: grp.sylow.prime-power-subgroups
+  capability: state
+  reason: The comparison distinguishes what the two proofs show about the second sentence of the theorem.
+- atom: grp.pgroups.central-chain
+  capability: apply
+  reason: The full-order proof can arrange $P_0 \le P_1 \le \dots \le P_n$ when the theorem on $p$-groups is used in its chain form.
+- atom: grp.sylow.existence
+  capability: read
+  reason: The full-order proof assumes a subgroup of order $p^n$ is in hand.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The comparison contrasts needing facts about $p$-groups with needing no such fact.

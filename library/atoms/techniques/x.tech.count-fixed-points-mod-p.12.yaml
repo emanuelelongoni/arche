@@ -22,3 +22,28 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The lines use $Z(G)$ and ask when $Z(G)=G$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Line B appeals to Lagrange's theorem to say that $|Z(G)|$ is $p$ or $p^2$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Line A infers from $G/Z(G)$ having order $p$ that it is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Line F quotes the theorem on a cyclic quotient by the centre.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Line E uses that a non-trivial $p$-group has a non-trivial centre.
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: Line G uses normality of a subgroup of index $p$, the smallest prime dividing $|G|$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Line G claims that $G$ is the direct product of two subgroups of order $p$.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Line C proposes a vector-space structure over $\mathbb{F}_p$ from the order of the elements.

@@ -21,6 +21,10 @@ references:
 - grp.foundations.pair-residues-by-order-and-fractions-by-denominator
 - grp.foundations.totient-sum
 - tech.count-two-ways
+requires:
+- atom: grp.foundations.totient
+  capability: read
+  reason: The answer reads line E as counting $P$ by its first entry, that is, as the sum of $\varphi(d)$ over the divisors $d$ of $n$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]: the set $P$ is counted once by its first entry and once through the bijection with

@@ -17,3 +17,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The property in the problem is stated with the normaliser $N_G(H)$, so that subgroup must be defined.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) asks whether the specified property holds in $S_3$, so the standard data for $S_3$ are needed.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Part (a) asks whether the property holds in $A_4$, so the elements and order of $A_4$ are needed.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (a) asks whether the property holds in $D_4$, so the elements and subgroup structure of $D_4$ are needed.

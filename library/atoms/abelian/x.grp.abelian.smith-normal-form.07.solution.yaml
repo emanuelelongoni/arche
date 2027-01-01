@@ -16,6 +16,28 @@ references:
 - grp.abelian.false-order-of-product-is-lcm
 - grp.abelian.false-torsion-elements-form-subgroup-nonabelian
 - grp.abelian.torsion-subgroup
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Line D needs $A / T$ to be defined as a quotient group after $T$ is known to be a subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The quotient $A / T$ needs $T$ normal, which is automatic because $A$ is abelian.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It explains why lines A--C establish that $T$ is a subgroup once addition, negatives and the zero are checked.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The rejection of line G expands $(m + n)(x + y) = mx + nx + my + ny$ and computes $5(x + y) = x + 2y \ne 0$ in $C_2 \times C_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample lives in $C_2 \times C_3$ and adds its two coordinate elements.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counterexample uses $x$ and $y$ of orders $2$ and $3$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: Line H is rejected because all elements having finite order is the opposite of $A / T$ being torsion-free.
 annotations:
   technique_note:
   - None from the registry. The proof checks the subgroup conditions directly and reads off the definition of a

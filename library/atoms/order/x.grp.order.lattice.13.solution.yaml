@@ -33,6 +33,13 @@ references:
 - grp.order.knaster-tarski
 - x.grp.order.lattice.11
 - x.grp.order.lattice.12
+requires:
+- atom: grp.order.eg-power-set-lattice
+  capability: apply
+  reason: The argument applies the fixed-point theorem on the complete lattice $\mathcal{P}(A)$, whose order is inclusion and whose joins and meets are unions and intersections.
+- atom: grp.order.knaster-tarski
+  capability: apply
+  reason: A fixed point $X$ of the order-preserving map $\Phi(X)=A\setminus g(B\setminus f(X))$ is obtained from the Knaster-Tarski theorem.
 annotations:
   technique_note:
   - None from the registry. The move is to recast the object wanted (here the set $X$) as a fixed point

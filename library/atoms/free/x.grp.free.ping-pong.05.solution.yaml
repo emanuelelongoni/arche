@@ -28,6 +28,25 @@ references:
 - grp.free.torsion-in-free-products
 - grp.linear.sl2-over-the-integers
 - tech.reduce-to-the-identity-by-generators
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: Statement 3 makes the alternating products unique, and the relations $\overline{T}=\overline{S}\,\overline{U}$ and $\overline{L}=\overline{S}\,\overline{U}^2$ come from the same theorem.
+- atom: grp.free.psl2z-is-free-product.proof-positive-and-negative-numbers
+  capability: apply
+  reason: The solution follows the row-reduction proof to compute $T^{-2}M_1$ and $T^{-2}M_2$.
+- atom: grp.free.eg-a-matrix-as-a-word-in-the-two-generators
+  capability: apply
+  reason: The positive-entry case is reduced by the row-subtraction method illustrated there, giving $M_1=T^2 L\, T$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Matrix multiplication gives $M_2=T^2 S\, T^{-2}$ and the displayed powers of the matrices.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The inverse-of-a-product rule gives $\overline{T}^{-1}=\overline{U}^{-1}\,\overline{S}^{-1}$ from $\overline{T}=\overline{S}\,\overline{U}$.
+- atom: grp.foundations.conjugation-preserves-order
+  capability: apply
+  reason: Since $M_2=T^2 S\, T^{-2}$ and $\overline{M_2}$ are conjugates, they have the orders of $S$ and $\overline{S}$.
 annotations:
   technique_note:
   - '[[tech.reduce-to-the-identity-by-generators]].'

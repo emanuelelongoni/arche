@@ -23,6 +23,16 @@ references:
 - grp.actions.colouring-count
 - grp.actions.eg-grid-under-quarter-turns
 - tech.count-orbits-by-averaging
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The cycle counts for turns and the two kinds of reflections on the four corners and on the nine cells use the eight symmetries of the square.
+- atom: grp.actions.colouring-count
+  capability: apply
+  reason: The number of two-colourings fixed by a symmetry with a given number of cycles, averaged over the eight symmetries, gives the stated values $6$ and $102$.
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The square symmetries act on the cell colourings, and their cycles on the cells determine when a colouring is fixed.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]].'

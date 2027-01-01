@@ -26,3 +26,31 @@ references:
 - grp.products.complements-are-isomorphic
 - grp.zoo.q8
 - x.grp.products.complements-and-splitting.12
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The calculations $i^2=j^2=k^2=-I$ and $ji=-k$ make $Q=\{\pm I,\pm i,\pm j,\pm k\}$ a copy of $Q_8$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: state
+  reason: The data sheet gives the counts $1,1,8,6,8$ and the six elements of order $4$ among $\pm a,\pm b,\pm c$, so the eight elements of $Q$ are exactly those whose order divides $4$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The order formula for general linear groups gives $GL_2(\mathbb{F}_3)$ order $48$.
+- atom: grp.products.complement
+  capability: read
+  reason: The definition of a complement is used each time a subgroup is shown to meet $Q$ only in $I$ and multiply with it to the whole group.
+- atom: grp.products.conjugates-of-a-complement
+  capability: apply
+  reason: The theorem on conjugates of a complement gives the class sizes $8/2=4$ for $P$ and $[Q:C_Q(H)]=4$ and $[Q:C_Q(H')]=4$.
+- atom: grp.products.complements-and-crossed-homomorphisms
+  capability: apply
+  reason: The parametrisation $H'=H_d$ and the maps $\delta_n$ are used to show that $H$ and $H'$ cannot be conjugate.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit-stabiliser formula gives the normaliser order $48/4=12$ for the subgroup $P$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The correspondence theorem turns subgroups of the normaliser of order $6$ containing $P$ into subgroups of order $2$ of the quotient by $P$, of which there are three.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The fact that $P$ has index $2$ in $K$ makes $P$ normal in $K$, so $K$ lies in the normaliser of $P$.

@@ -12,6 +12,13 @@ source:
   last: 211
 refutes: tech.count-fixed-points-mod-p.false-only-itself-is-fixed
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The witness takes $D_4=\langle r,s\rangle$ and uses $r s r^{-1}=r^2 s$ to list the conjugates of $Q=\langle s\rangle$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: apply
+  reason: The conjugates of $Q$ are its orbit under conjugation, so the only distinct ones are $\langle s\rangle$ and $\langle r^2s\rangle$, giving two in all.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B38.lean
   declaration: Arche.Lessons.Sol.L8.B38.only_itself_witness

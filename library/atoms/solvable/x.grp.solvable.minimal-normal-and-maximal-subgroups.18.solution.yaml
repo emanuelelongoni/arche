@@ -24,6 +24,31 @@ references:
 - grp.solvable.maximal-subgroup-complements-minimal-normal
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.solvable.maximal-subgroup-complements-minimal-normal
+  capability: apply
+  reason: It turns a maximal subgroup $M$ not containing $N$ into a complement of $N$.
+- atom: grp.solvable.minimal-normal-elementary-abelian
+  capability: apply
+  reason: It supplies that $N$ is abelian, which is needed for that complement theorem.
+- atom: grp.foundations.finitely-generated-has-maximal
+  capability: apply
+  reason: In the finite group $G$, the proper subgroup $H$ lies in some maximal subgroup $M$.
+- atom: grp.products.complement
+  capability: read
+  reason: The complement gives $G = NH$, while $H \cap N = 1 \ne N$ shows $H \ne G$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The first case examines the quaternion group $Q_8$ and its element $-1$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It shows that each of $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ contains $-1$ and that every non-trivial subgroup of $Q_8$ contains $-1$.
+- atom: grp.solvable.pair-v4-in-s4-and-c7-in-affine-group
+  capability: apply
+  reason: It gives a point stabiliser $S_3$ that is a maximal complement of $V_4$ in $S_4$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The argument identifies the maximal subgroups $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and the maximal complement $S_3$.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]].'

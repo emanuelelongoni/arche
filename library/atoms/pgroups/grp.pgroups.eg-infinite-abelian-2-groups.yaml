@@ -19,3 +19,16 @@ source:
   last: 350
 references:
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.pgroups.counting-subgroups
+  capability: state
+  reason: The example tests the finiteness hypothesis needed before the number of subgroups can be reduced modulo $2$ as in this theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The claim that a subgroup of order $2^k$ consists of roots of $z^{2^k} = 1$ uses Lagrange's theorem.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: apply
+  reason: The statement that $z^{2^k} = 1$ has exactly $2^k$ complex roots forming $\mu_{2^k}$ comes from the theorem on roots of unity.
+- atom: grp.zoo.circle
+  capability: read
+  reason: The group $\mu_{2^\infty}$ of complex roots of unity of $2$-power order is defined there as the union of the $\mu_{2^n}$.

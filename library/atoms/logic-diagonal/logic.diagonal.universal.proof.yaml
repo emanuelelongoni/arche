@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: apply
+  reason: The proof codes the computable partial functions by finite expressions and then recovers $\varphi_e(x)$ by searching for the least $t$ with $T(e,x,t)>0$.
+- atom: cat.pairing.cantor
+  capability: apply
+  reason: The construction numbers the pair of expressions by a natural number $\langle a,b\rangle\ge a,b$, so it uses a coding of pairs of natural numbers.
+- atom: set.numbers.recursion
+  capability: apply
+  reason: The clock $T$ is defined by recursion on $t$ and, for fixed $t$, on $e$.
 proves: logic.diagonal.universal
 parts:
 - id: idea

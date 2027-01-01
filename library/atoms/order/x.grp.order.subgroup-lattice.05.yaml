@@ -21,3 +21,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim is about a normal subgroup $N$ of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/N$ and the sets $HN/N$ are the cosets of $N$ with the quotient group structure.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The map $\pi\colon G\to G/N$ is the quotient map, and $\pi(HN)=HN/N$ in step 2.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The sets $HN$ and $KN$ of steps 1 to 5 are products of a subgroup with $N$.
+- atom: grp.homs.preimage-of-subgroup
+  capability: read
+  reason: Step 3 uses that $H=\pi^{-1}(B)$ is a subgroup of $G$ for a subgroup $B$ of $G/N$.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step 4 quotes the correspondence theorem for subgroups of $G$ that contain $N$.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The claim concerns a map between $\operatorname{Sub}(G)$ and $\operatorname{Sub}(G/N)$.

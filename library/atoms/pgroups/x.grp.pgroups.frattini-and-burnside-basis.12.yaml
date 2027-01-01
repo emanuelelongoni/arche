@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The question uses $d=d(G)$ and the vector space $V=G/\Phi(G)$ of dimension $d$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The map $\pi:G\to V$ is the quotient map, and the lines speak of $\pi(x)$ and $\pi(x_i)$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The condition $x\notin\Phi(G)$ is central to the order of the lines.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The conclusion concerns a generating set $S$ and any other generating set $T$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Line E chooses a basis of $V$ containing the nonzero vector $\pi(x)$, and line C says that the images form a basis.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Lines C and F use that $\pi(x),\pi(x_2),\dots$ spans $V$ and that $\pi(T)$ spans $V$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Line D makes a claim about whether $x$ lies in a maximal subgroup of $G$.

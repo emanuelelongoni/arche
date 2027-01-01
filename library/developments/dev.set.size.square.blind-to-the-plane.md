@@ -108,7 +108,7 @@ What tells the line from the plane is therefore *not* the sums. It can be distan
 :::pause
 Is there at least a *continuous* injective map from the plane to the line, if it need not respect sums?
 +++
-No. In the plane two points can change places without meeting, and a continuous map would carry their walk over to the line. There [they would have to meet](/read/dev.set.size.continuum.weaving-two-decimals). In the other direction there are many, for example $t\mapsto(t,0)$.
+No. In the plane two points can change places without meeting, and a continuous map would carry their walk over to the line. There [they would have to meet](/read/dev.set.size.continuum.weaving-two-decimals), and at that moment two different points would go to one number. In the other direction there are many, for example $t\mapsto(t,0)$.
 :::
 
 :::note
@@ -125,7 +125,7 @@ With lists one comes no further. If $X$ is cut into lists, a pair of elements be
 
 So consider the parts $Y$ of $X$ that are infinite and for which there is a bijection $f$ from $Y$ to $Y\times Y$. There are such parts: every list in $X$ is one. If $Y$ with $f$ is given, one may try to continue: to enlarge $Y$, and to extend $f$. By Zorn's lemma there is again a $Y$ with an $f$ that [cannot be continued][^unite].
 
-[^unite]: What has to be checked is that one can unite a growing collection of such pairs $Y,f$, each continuing the smaller ones. Let $Y^*$ be the union of all $Y$. Each element gets its pair from any $f$ that knows it, and they all agree. No pair is used twice, since two elements lie together in one of the sets $Y$. And every pair is used: its two members lie together in one $Y$, and the $f$ of this $Y$ reaches the pair.
+[^unite]: What has to be checked is that one can unite a growing collection of such sets $Y$, each with its map $f$, where the larger ones continue the smaller ones. Let $Y^*$ be the union of all $Y$. Each element gets its pair from any $f$ that knows it, and they all agree. No pair is used twice, since two elements lie together in one of the sets $Y$. And every pair is used: its two members lie together in one $Y$, and the $f$ of this $Y$ reaches the pair.
 
 :::pause no
 Must this $Y$ be the whole of $X$?
@@ -143,13 +143,13 @@ The square over $Y\cup Z$. The dark part $Y\times Y$ is matched with $Y$ already
 
 Each piece of the border has the size of $Y\times Y$, and so the size of $Y$. Three copies of $Y$ have the size of $Y$, which is also the size of $Z$. So *the new elements can be matched with the new pairs*. This continues $f$ from $Y$ to $Y\cup Z$, although it could not be continued. So $Y$ was not smaller than $X$.
 
-Now $X$ has the size of $Y$, this has the size of $Y\times Y$, and this has the size of $X\times X$. For pairs of elements of $X$ and of $Y$ nothing more is needed: $X\times Y$ fits into $X\times X$, and contains a copy of $X$.
+Now $X$ has the size of $Y$, this has the size of $Y\times Y$, and this has the size of $X\times X$.
 
 :::atom set.size.square | An infinite set has the size of its square
 Let $X$ be infinite. Then $X\times X$ has the size of $X$. If $Y$ is not larger than $X$ and not empty, then $X$ and $Y$ together, and the set $X\times Y$ of pairs, also have the size of $X$. The set of all finite subsets of $X$ has the size of $X$ too.
 :::
 
-"Together" means two copies of $X$ at most, and we know that they are not more than one. The last assertion follows from the others too. With one fixed bijection from $X\times X$ to $X$ one turns two letters of a word into one, again and again. So for each $n\ge1$ the words of $n$ letters are not more than the letters. [All finite words together][^words] are then not more than $\mathbb N\times X$. And each finite subset is known from a word that lists its elements. (Choose one such word for each.) So these subsets are not more than $X$, and because of the sets $\lbrace x\rbrace$ they are not fewer.
+In the box $Y$ may be any set that is not empty and not larger than $X$. Then $X$ and $Y$ together fit into two copies of $X$, and these are not more than one. The set $X\times Y$ fits into $X\times X$, and it contains a copy of $X$, since $Y$ has at least one element. The last assertion follows from the others too. With one fixed bijection from $X\times X$ to $X$ one turns two letters of a word into one, again and again. So for each $n\ge1$ the words of $n$ letters are not more than the letters. [All finite words together][^words] are then not more than $\mathbb N\times X$. And each finite subset is known from a word that lists its elements. (Choose one such word for each.) So these subsets are not more than $X$, and because of the sets $\lbrace x\rbrace$ they are not fewer.
 
 [^words]: Here it matters that *one* bijection serves for all lengths. Otherwise one would have to choose a new one for each length. The empty word is one more element, and this changes nothing.
 
@@ -191,7 +191,7 @@ Match two copies of each list $x_0,x_1,x_2,\dots$ with this list: $x_n$ of the f
 
 :::note
 ![wild]
-Some points of such a graph. The large dots belong to fractions, and they lie on one straight line. The small ones belong to numbers $a+b\sqrt2$ with $b\neq0$.
+For the next problem: some points of the graph of such a function $f$. The large dots belong to fractions, and they lie on one straight line. The small ones belong to numbers $a+b\sqrt2$ with $b\neq0$.
 :::
 
 :::write wild proof | How wild a function of sums can be

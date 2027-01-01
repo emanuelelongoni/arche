@@ -90,7 +90,7 @@ What is the light part of the disc? It consists of the [four-cornered frames][^f
 
 Go once from the square to the disc, and it is the old trick of a hotel with endlessly many rooms, in which every room is taken. The four large corners are a new guest. So every frame moves inwards by one size and makes [room for one more](/read/dev.set.size.square.blind-to-the-plane). As there is no smallest frame, nobody is left without a place.
 
-[^frames]: Each frame consists of four corner pieces. Between two of them lies only the point at which the disc touches the square, and this point belongs to the disc. All squares and discs are taken with their edges. So a circle is dark, except for the four corners of the square in it, and the edge of a square is light, except for the four points at which the disc in it touches.
+[^frames]: Each frame consists of four corner pieces. Between two neighbouring ones lies only the point at which the disc touches the square, and this point belongs to the disc. All squares and discs are taken with their edges. So a circle is dark, except for the four corners of the square in it, and the edge of a square is light, except for the four points at which the disc in it touches.
 
 :::recall guess
 Were the corners what stood in the way? The square needs four large corners, and the disc has none of this size. But each part may be moved from size to size, and there the small corners help.
@@ -149,7 +149,7 @@ The second set has a smallest element, $0$. The element that goes to $0$ would h
 
 Where does the proof stop? The bijection $h$ is made of two pieces, and each piece keeps the order. But if $x$ lies in $X_1$ and $x'$ in $X_2$, then $x$ has moved by one map and $x'$ by another one, and nothing is known about the two together. The same happens with addition. (For readers who know groups: [two commutative groups](/atom/set.match.false-embed-both-ways) can each be isomorphic to a subgroup of the other without being isomorphic, since a sum may join elements of different parts.)
 
-So on the one part the bijection is as good as $f$, and on the other as good as $g$ *read backwards*. What can be checked for one element at a time survives, if it holds for $f$ and for the way back along $g$. "Nobody is moved by more than $1$" is of this kind. "Everybody is moved upwards" is not, since the way back leads down. For the figures this was all we asked. What connects two elements need not survive.
+So on the one part the bijection is as good as $f$, and on the other as good as $g$ *read backwards*. What can be checked for one element at a time survives, if it holds for $f$ and for the way back along $g$. If neither $f$ nor $g$ moves anybody by more than $1$, then $h$ does not either. But if both move everybody upwards, $h$ need not do so, since the way back along $g$ leads down. What connects *two* elements survives if they lie in the same part. For the figures this was enough, because there each part by itself had to be a copy. Between elements of different parts it need not survive.
 
 ::drills structure
 

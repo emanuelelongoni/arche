@@ -62,7 +62,7 @@ Do the real numbers fit into a list? A number between $0$ and $1$ is a row of di
 :::pause no
 Is this proof complete?
 +++
-The *row* is new. The *number* need not be. Let the list begin with $\frac12=0.1000\dots$, and let the other numbers be $\frac18,\frac1{16},\frac1{32},\dots$ Each of these has a single digit $1$, which stands to the right of the diagonal. So the diagonal reads $1,0,0,0,\dots$, and the new row is $0.0111\dots$ But this is $\frac14+\frac18+\frac1{16}+\dots=\frac12$, and it stands at the top of the list. So some numbers have two rows of digits. That is why one likes [to forbid one of them](/read/dev.set.numbers.unique.three-books).
+The *row* is new. The *number* need not be. Let the list begin with $\frac12=0.1000\dots$, and let the other numbers be $\frac18,\frac1{16},\frac1{32},\dots$ Each of these has a single digit $1$, which stands to the right of the diagonal. So the diagonal reads $1,0,0,0,\dots$, and the new row is $0.0111\dots$ But this is $\frac14+\frac18+\frac1{16}+\dots=\frac12$, and it stands at the top of the list. So some numbers have two rows of digits. It does not help [to forbid one of them](/read/dev.set.numbers.unique.three-books), for the new row may be a forbidden one.
 :::
 
 The remedy is simple. Read the same rows of zeros and ones [in base ten][^ten]. Then different rows are different numbers. For let two rows differ for the first time at the place $m$. There the one with the $1$ is ahead by $10^{-m}$. All later places together can make up for at most

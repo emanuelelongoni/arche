@@ -119,7 +119,7 @@ It is a strange picture. Only countably many members are there, and the clubs gr
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If any two different sets of a family of infinite sets of numbers have at most $n$ common members, for one fixed $n$, the family fits into a list. Look at the $n+1$ smallest members.
+- Take a family of infinite sets of natural numbers. If any two of them have at most $n$ common members, for one fixed $n$, the family fits into a list. Look at the $n+1$ smallest members.
 - If any two have only finitely many common members, without a bound, there can be as many infinite sets as real numbers: the branches of a tree, or fractions that approach a number.
 - For a question about countable sets, choose the countable set that has the best shape: words, a tree, or the fractions.
 - A chain of sets of numbers can also be as large as the line. The word "next" has to be earned.

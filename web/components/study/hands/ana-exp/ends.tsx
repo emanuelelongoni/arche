@@ -11,6 +11,9 @@ const X = (x: number) => round(X0 + x * SX);
 const Y = (y: number) => round(Y0 - y * SY);
 const [LOW, END] = [0.5, 9];
 
+/** A number with n decimals if these are all that it has, and otherwise with more and the word "about". */
+const told = (v: number, n: number, more: number) => (Math.abs(v * 10 ** n - Math.round(v * 10 ** n)) < 1e-6 ? dec(v, n) : `about ${dec(v, more)}`);
+
 /** A piece of the area under 1/x. The left end carries the whole piece with it, stretched and pressed; the right end changes it. */
 export default function Ends() {
   const [[p, k], set] = useState<[number, number]>([1, 2]); // the left end, and how many times as far from 0 the right end is
@@ -35,12 +38,12 @@ export default function Ends() {
             </text>
           ))}
           <Grip svg={svg} x={X(p)} y={Y(0)} now={p} min={LOW} max={4} says={dec(p)} kind="a" label="The left end, with the whole piece" move={(u) => left((u - X0) / SX)} nudge={(d) => left(p + d * 0.05)} />
-          <Grip svg={svg} x={X(q)} y={Y(0)} now={q} min={p} max={END} says={dec(q)} kind="b" label="The right end" move={(u) => right((u - X0) / SX)} nudge={(d) => right(q + d * 0.01)} />
+          <Grip svg={svg} x={X(q)} y={Y(0)} now={q} min={p} max={END} says={told(q, 2, 5)} kind="b" label="The right end" move={(u) => right((u - X0) / SX)} nudge={(d) => right(q + d * 0.01)} />
         </svg>
         <Said tall="11em">
           <p className="big">Area {dec(area, 3)}</p>
           <p>
-            From {dec(p)} to {dec(q)}. The right end is {dec(k, 3)} times as far from 0 as the left one.
+            From {dec(p)} to {told(q, 2, 5)}. The right end is {told(k, 2, 5)} times as far from 0 as the left one.
           </p>
           <p>{Math.abs(area - 1) < 0.0045 ? `The area is 1 up to less than 0.0045. Now ${p > 1 ? "move the left end again" : "move the left end"}, and watch the factor.` : END / p < Math.E ? "From here the curve on the paper is too short for the area 1. Bring the left end back to 1." : "The four slices are equally large, though the first is the narrowest and the highest."}</p>
         </Said>

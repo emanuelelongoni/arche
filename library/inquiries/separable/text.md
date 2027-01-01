@@ -86,7 +86,7 @@ With $p = 3$ for instance the fraction $\frac1{1+x} = \frac{(1+x)^2}{(1+x)^3} = 
 # Twice
 @ What does a slope of zero tell at a single point?
 
-The derivative can also be $0$ at one point only. On the real line the graph is level there. If it is on the axis at the same time, it touches the axis and does not cross it, or it crosses it very flatly. A root is there twice at least.
+The derivative can also be $0$ at one point only. On the real line the graph is level there. If it is on the axis at the same time, it touches the axis and does not cross it, or it crosses it very flatly. For a polynomial other than $0$ one can say it exactly: the root is then there at least twice.
 
 :::try both
 Let $f \ne 0$ be a polynomial over any field and $a$ a root of $f$. Show that $(x - a)^2$ divides $f$ exactly if $f'(a) = 0$.
@@ -181,7 +181,7 @@ The cube $8$ and the square $9$ differ by $1$. Can larger cubes and squares that
 :::piece near
 :::
 
-*Choose $a$, $b$ and $c$ such that as much as possible disappears.* Of a degree of $6$, how much is left at least?
+*Choose $a$, $b$ and $c$ such that as much as possible disappears, but not everything: $f^3 - g^2$ must not be $0$.* Which settings make its degree as small as possible, and what is this degree?
 
 Perhaps larger polynomials can come closer than small ones. There is so much more to choose. The answer hangs on a derivative, and it concerns all sums, not only cubes and squares.
 
@@ -413,15 +413,19 @@ A function $y$ is called *algebraic* if it satisfies a polynomial equation whose
 :::try algebraic
 Let $a$ be a fraction in $x$ with rational coefficients, and let $y \ne 0$ be an algebraic function with $y' = ay$ on an open interval in which no denominator of $a$ is $0$. Show that $y' = ay$ has a solution other than $0$ modulo $p$ for all primes $p$ with finitely many exceptions.
 +++ A hint
-Let $f$ be the minimal polynomial of $y$ over $\mathbb{Q}(x)$. All its roots satisfy the same differential equation. What does the product of the roots satisfy?
+On a smaller interval $y$ satisfies an irreducible equation $f(y) = 0$ with coefficients in $\mathbb{Q}(x)$. All roots of $f$ in a larger field satisfy the same differential equation. What does the product of the roots satisfy?
 +++ Another hint
 Let $c$ be this product and $d$ the number of roots. Then $c$ is in $\mathbb{Q}(x)$ and $c' = da\,c$. If the prime $p$ does not divide $d$, one can divide by $d$ modulo $p$.
 +++ Ours
-First we need a field that contains $y$. On the interval $y$ is a constant times $e^A$, where $A' = a$. So $y$ is one of the functions on the interval that are given by a power series near each point. If the product of two such functions is $0$, then one of them is $0$. So the quotients of such functions form a field. It contains $\mathbb{Q}(x)$ and $y$. In this field $y$ has a minimal polynomial $f$ over $\mathbb{Q}(x)$, and $f$ is irreducible.
+First we look for an irreducible equation for $y$. Since $y$ is continuous and not $0$ everywhere, there is a smaller open interval on which $y$ is nowhere $0$. Split the polynomial of the equation that $y$ satisfies over $\mathbb{Q}(x)$ into a fraction other than $0$ and irreducible factors with the leading coefficient $1$. Make the interval smaller again, so that none of the finitely many zeros of denominators lies in it and this fraction is not $0$ there. Now put in $y$. The product of the factors is $0$ on the interval. If the first factor is not $0$ everywhere on it, then it is nowhere $0$ on a smaller open interval, and there we go on with the other factors. At the end one factor $f$ has $f(y) = 0$ on a whole open interval $J$.
 
-Let $d$ be the degree of $f$, and let $y_1 = y, y_2, \dots, y_d$ be its roots in a larger field. As $f' \ne 0$, there is by the law of the three cases exactly one derivation on each field $\mathbb{Q}(x, y_i)$ that continues the usual one, and $Dy_i = -\frac{f^D(y_i)}{f'(y_i)}$ is the same formula for all $i$. The equation $-\frac{f^D(y)}{f'(y)} = ay$ says that $f^D(y) + ay\,f'(y) = 0$. So $f$ divides the polynomial $f^D(z) + az\,f'(z)$, and this vanishes at all $y_i$. So $Dy_i = ay_i$ for all $i$. (In the field that all the roots generate one adjoins one root after the other, and $D$ is continued in one way only.)
+If $g$ is another polynomial over $\mathbb{Q}(x)$ with $g(y) = 0$ on $J$, outside of zeros of denominators, then $f$ divides $g$. For otherwise there would be polynomials $s$ and $t$ over $\mathbb{Q}(x)$ with $sf + tg = 1$, and at nearly every point of $J$ this would say $0 = 1$.
 
-So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$. It is not $0$, for otherwise the irreducible $f$ would be $z$, and $y$ would be $0$.
+Differentiate $f(y) = 0$ on $J$. This gives $f^D(y) + y'f'(y) = 0$, where $f^D$ has the derivatives of the coefficients of $f$ as its coefficients. So $f^D(y) + ay\,f'(y) = 0$ on $J$, and $f$ divides the polynomial $f^D(z) + az\,f'(z)$.
+
+Let $d$ be the degree of $f$. Now we leave the functions and take the roots $y_1, \dots, y_d$ of $f$ in a field that contains $\mathbb{Q}(x)$. As $f' \ne 0$, there is by the law of the three cases exactly one derivation on each field $\mathbb{Q}(x, y_i)$ that continues the usual one, and $Dy_i = -\frac{f^D(y_i)}{f'(y_i)}$ is the same formula for all $i$. The polynomial $f^D(z) + az\,f'(z)$ vanishes at all $y_i$, since $f$ divides it. So $Dy_i = ay_i$ for all $i$. (In the field that all the roots generate one adjoins one root after the other, and $D$ is continued in one way only.)
+
+So $c = y_1y_2 \cdots y_d$ satisfies $c' = da\,c$. Up to its sign $c$ is the last coefficient of $f$. So it is in $\mathbb{Q}(x)$. It is not $0$, for otherwise the irreducible $f$ would be $z$, and $y$ would be $0$ on $J$.
 
 Multiply $c$ by a rational number such that $c = \frac uv$, where $u$ and $v$ have whole coefficients, and in neither of them all coefficients have a common divisor greater than $1$. Then modulo each prime $u$ and $v$ are not $0$. Let $p$ be a prime that does not divide $d$ and modulo which $a$ makes sense, that is, no denominator becomes $0$. Then $c' = da\,c$ also holds modulo $p$. Let $m$ be a whole number with $md = 1$ modulo $p$. For $Y = c^m$ we have
 $$\frac{Y'}Y = m\,\frac{c'}c = mda = a .$$
@@ -606,7 +610,7 @@ Take a system $Y' = AY$ for $n$ unknown functions, where the entries of the squa
 
 For a function on an interval of the real line it is the same, and so it is for fractions over the rational numbers. Where $p$ ones are $0$, all fractions in $x^p$ have the derivative $0$. They play the part of the constants, and over them $K(x)$ has only the dimension $p$. This is why one can decide modulo $p$ whether $y' = ay$ has a solution other than $0$ among the fractions: one begins with $u = 1$ and replaces $u$ by $u' - au$, $p$ times. There is such a solution exactly if the result is $0$.
 
-At a root it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
+At a root of a polynomial other than $0$ it means that the root is there more than once. An irreducible polynomial has such a root only if its derivative is $0$ altogether, and then all roots are repeated.
 
 Let a number $a$ be adjoined to a field $M$, and let $f$ be its *minimal polynomial over $M$*. The slopes $w$ in $M(a)$ that $a$ can have are the solutions of $f'(a)\,w = -f^D(a)$, where $D$ tells the slopes in $M$. If $f'$ is not $0$, the equation holds $a$ fast: there is exactly one slope, and if $M$ stands still, it is $0$. Then $a$ can only jump to another root, if there is one, and this may lie outside $M(a)$. If $f'$ is $0$, there are fewer places than the degree promises. Then the slopes in $M$ decide: if $f^D$ is not $0$, $a$ can have no slope at all, and if it is $0$, $a$ can have any. If $M$ stands still, the second is true, and $a$ can glide freely.
 

@@ -23,8 +23,19 @@ L.forEach((z, k) => k && assert(length(z) ** 2 - 4 * PI * area(z) < length(L[k -
 { const z = L.at(-1), c = [0, 1].map((i) => z.reduce((s, p) => s + p[i], 0) / z.length), r = z.map((p) => X.far(p, c)); assert(Math.max(...r) / Math.min(...r) < 1.02); }
 L.forEach((z, k) => near(area(z), PI * (1 - (0.985 * k) / 60), 0.01));
 
-for (const [p, q] of X.speeds(X.DISC, 12)) near(X.far(p, q), 0.09, 1e-2);
-assert.equal(X.speeds(X.STAR, 20).length, 20);
+near(X.STAR_LENGTH, 13.58537616, 1e-8);
+assert(length(X.STAR) < X.STAR_LENGTH && X.STAR_LENGTH - length(X.STAR) < 0.02);
+for (const s of X.speeds(() => [1, 0, 0], 12)) { near(s.bend, 1); near(X.far(s.p, s.to), 0.07); near(X.far(s.to, [0, 0]), 0.93); }
+{ // the star: derivatives, direction and curvature against small differences on the smooth coast
+  const at = (t) => { const r = X.starRadius(t)[0]; return [r * Math.cos(t), r * Math.sin(t)]; }, l = X.speeds(X.starRadius, 20), h = 1e-4;
+  assert.equal(l.length, 20);
+  for (const { p, bend, N } of l) {
+    const t = Math.atan2(p[1], p[0]), [a, b, c] = [at(t - h), at(t), at(t + h)], d = [(c[0] - a[0]) / (2 * h), (c[1] - a[1]) / (2 * h)], e = [(a[0] - 2 * b[0] + c[0]) / (h * h), (a[1] - 2 * b[1] + c[1]) / (h * h)], v = Math.hypot(...d);
+    near(X.far(b, p), 0, 1e-9); near((d[0] * N[0] + d[1] * N[1]) / v, 0, 1e-5); near(Math.hypot(...N), 1); near(d[0] * N[1] - d[1] * N[0], v, 1e-5);
+    near((d[0] * e[1] - d[1] * e[0]) / v ** 3, bend, 1e-4);
+  }
+  near(l[0].p[0] ** 2 + l[0].p[1] ** 2, X.starRadius(-PI / 10)[0] ** 2, 1e-4);
+}
 
 // Two coasts keep their distance.
 {
@@ -59,12 +70,13 @@ assert(Math.abs(2 ** 99 / 6.3e29 - 1) < 0.01 && Math.abs(2 ** 99 * 1e-25 - 63000
 
 // Rings: the mean number of meetings, never zero between the two radii, Bonnesen and Gage.
 for (const [name, z] of X.SHAPES) {
-  const [a, b] = X.DISCS[name], A = area(z), l = length(z);
-  for (const r of [a, (a + b) / 2, b]) assert(r * l >= A + PI * r * r - 1e-2 * (name === "disc"));
+  const [a, b] = X.DISCS[name], { A, L: l } = X.COASTS[name];
+  near(area(z), A, 2e-3); near(length(z), l, 1e-3);
+  for (const r of [a, (a + b) / 2, b]) assert(r * l >= A + PI * r * r - 1e-9);
   for (const r of [0.3, (a + b) / 2 + 0.01, 2]) {
     let sum = 0, none = 0;
-    for (let k = 0; k < 4000; k++) { const h = X.hits(z, X.thrown(z, r, rnd), r); (sum += h), (none += h === 0); assert(h % 2 === 0); }
-    near(sum / 4000, X.meanHits(z, r), 0.05);
+    for (let k = 0; k < 4000; k++) { const h = X.hits(name, X.thrown(name, r, rnd), r); (sum += h), (none += h === 0); assert(h % 2 === 0); }
+    near(sum / 4000, X.meanHits(name, r), 0.05);
     if (r > a && r < b) assert.equal(none, 0);
   }
 }
@@ -80,7 +92,10 @@ for (let n = 2; n <= 10; n++) {
   const z = X.cellPath(n, 1, 400), k = 400, a = z[k], u = [z[k + 1][0] - a[0], z[k + 1][1] - a[1]], v = [z[k - 1][0] - a[0], z[k - 1][1] - a[1]];
   near(Math.acos((u[0] * v[0] + u[1] * v[1]) / Math.hypot(...u) / Math.hypot(...v)) / PI, 2 / 3, 1e-2);
   assert(area(z) > 0);
-  near(X.cellArea(n, 0.3) - X.cellArea(n, 0.1), ((n - 6) * PI * 0.2) / 3);
+  // the area law while the cell exists
+  const end = Math.min(1, X.cellEnd(n)), [t1, t2] = [0.3 * end, 0.8 * end];
+  assert(X.cellArea(n, t1) > 0 && X.cellArea(n, t2) > 0);
+  near(X.cellArea(n, t2) - X.cellArea(n, t1), ((n - 6) * PI * (t2 - t1)) / 3);
   if (n < 6) near(X.cellArea(n, X.cellEnd(n)), 0);
 }
 assert(Math.abs(X.cellEnd(2) - 0.24) < 0.005 && Math.abs(X.cellEnd(5) - 0.95) < 0.006 && Math.abs(1 / TAU - 0.16) < 0.005);
@@ -115,9 +130,13 @@ near((50 ** 2 + 1 ** 2) / 2, 1250.5);
 // The two nearest places of polygons, a ring that touches, the difference of the loops, and the limit in the paperclip.
 near(X.nearest([[0, 0], [4, 0], [4, 1], [0, 1]], [[2, 1.5], [3, 3], [1, 3]])[0], 0.5);
 assert.deepEqual(X.nearest([[2, 1.5], [3, 3], [1, 3]], [[0, 0], [4, 0], [4, 1], [0, 1]])[2], [2, 1]);
-assert.equal(X.hits(X.SHAPES[2][1], [0, 0], 0.7), 2);
-assert.equal(X.hits(X.SHAPES[2][1], [0, 0], 1.7), 2);
-assert.equal(X.hits(X.SHAPES[0][1], [1.2, 0], 0.2), 1);
+for (const [name, c, r, n] of [["track", [0, 0], 0.7, 2], ["track", [0, 0], 1.7, 2], ["track", [0, 0], 1, 4], ["track", [1, 0.7], 0.5, 2], ["track", [1, 0], 0.6, 0], ["track", [1, 0], 0.7, Infinity],
+  ["disc", [1.2, 0], 0.2, 1], ["disc", [0.0001, 0], 1, 2], ["disc", [0, 0], 1, Infinity], ["disc", [0, 0], 0.9, 0],
+  ["oval", [0, 0], 0.8, 2], ["oval", [0, 0], 1.7, 2], ["oval", [0, 0], 1.2, 4], ["oval", [0, 0], 0.5, 0], ["oval", [1.9, 0], 0.2, 1]]) assert.equal(X.hits(name, c, r), n, `${name} ${c} ${r}`);
+for (let k = 0; k < 2000; k++) for (const [name, z] of X.SHAPES) { // the true coasts against a fine count of sign changes
+  const r = 0.2 + 1.8 * rnd(), c = X.thrown(name, r, rnd), N = 720, f = X.range(N).map((i) => { const t = (TAU * (i + 0.37)) / N, q = name === "disc" ? [Math.cos(t), Math.sin(t)] : name === "oval" ? [1.7 * Math.cos(t), 0.8 * Math.sin(t)] : null; return q && X.far(q, c) - r; });
+  if (name !== "track" && Math.min(...f.map(Math.abs)) < 1e-3 && X.hits(name, c, r) > 0) { const m = f.filter((v, i) => v * f[(i + 1) % N] < 0).length; assert(m <= X.hits(name, c, r)); }
+}
 { const [a, b] = X.loops(X.EIGHT).map((p) => Math.abs(area(p))); near(Math.abs(a - b), 1.5 * 1.2435 * 0.32 * PI, 1e-3); }
 for (const [t, z] of X.crossedLife(X.EIGHT)) assert(/It is about 1\.9\./.test(X.sayLoop("eight", [t, z])));
 for (const T of [1, 5]) for (const x of [0, 1, 1.5, 1.57]) { const g = Math.acosh(Math.max(1, Math.exp(T) * Math.cos(x))) - T; assert(g <= Math.LN2 + 1e-12 && g >= Math.log(Math.cos(x)) - 1e-12); }

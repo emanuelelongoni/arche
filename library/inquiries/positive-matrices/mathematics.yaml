@@ -6,6 +6,13 @@
   lean:
     status: open
     scope: To be written.
+- id: blocks-as-places
+  place: '"What must one remember?", after try enclosed'
+  claim: Let k >= 1 and let a rule over a finite alphabet be given by a finite list of forbidden blocks with at most k + 1 signs. For n >= k the allowed rows of n signs correspond one to one to the walks with n - k arrows,
+    where the places are the allowed blocks of k signs and the arrows are the allowed blocks of k + 1 signs.
+  lean:
+    status: open
+    scope: To be written.
 - id: crossroads
   place: try crossroads
   claim: For a finite directed graph the number of walks with n steps grows exponentially exactly if some place has two different first returns; otherwise
@@ -56,8 +63,8 @@
     scope: To be written.
 - id: converse
   place: try no_better
-  claim: If a machine with finitely many places writes p bits as q signs of a rule with the growth lambda, and the bits are determined by the signs and
-    the first and last place, then p <= q log2(lambda).
+  claim: Let a machine with finitely many places write p bits as q signs in each step, so that the rows are allowed by a rule with the growth lambda. If for every m >= 1 all pm bits are determined by the
+    qm signs and by the first and the last place of the whole run, then p <= q log2(lambda).
   lean:
     status: open
     scope: To be written.
@@ -140,9 +147,15 @@
   lean:
     status: open
     scope: To be written.
+- id: chessboards
+  place: '"What if there are neighbours above and below?", on freezing'
+  claim: If a pattern of 0 and 1 on the squares of the plane repeats itself in two independent directions and has no neighbouring ones, at most half of its squares are ones, and exactly half only for the two chessboards.
+  lean:
+    status: open
+    scope: To be written.
 - id: even
   place: try even_ones
-  claim: The rule that between a zero and the next one there is an even number of ones, with nothing said about the ones at the ends, is given by no finite list of blocks, and its growth is the golden ratio.
+  claim: For rows of the signs 0 and 1 the rule that between two consecutive zeros there is an even number of ones, with nothing said about the ones before the first and after the last zero, is given by no finite list of blocks, and its growth is the golden ratio.
   lean:
     status: open
     scope: To be written.

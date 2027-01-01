@@ -39,14 +39,13 @@ The method has been tried on very few texts. So it is tested on texts that it ha
 | 3 | 10 | 21 | three of them |
 
 - In tests 1 and 2 each lane that starts makes the one reading named in the table and then waits. In test 3 the ten new lanes do the same, and the other eleven make the next reading of their lists.
-- In tests 2 and 3 the owner gets the text that the blind readers put lowest, and two drawn by lot (`shuf -n 2`), and is told only afterwards which is which. All this is settled when every text of the test is finished, so nobody gives a text more care because it will be read.
-- **The next test starts only with the owner's word.** Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading.
-- **Stop, and do not go on to the next test,** if more than one text has to be set aside (step 6), if the owner finds a false sentence, or if the owner names the same fault in two texts. Mend the brief or the checklist, and repeat the test with the same number of other texts.
-- After test 3 the checklist stays as it is for the large run. Only a fault that makes texts worse changes it before the end.
+- **The next test starts only with the owner's word.** What a test asks, when it is passed, how the three pages for the owner are chosen and how a finished group of readings is judged during the large run stands in [Two loops](../../quality/loops.md).
+- Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading. After test 3 the method stays as it is.
+- Before test 2 a session of its own tests the blind readers themselves, with the ten traps that [Two loops](../../quality/loops.md) describes.
+- Before the large run there is one sheet of letters for each subject. A lane follows the one of its subject.
+- After test 3 each lane gets a limit: how many readings it may open. Until it has one, it opens none.
 
-During the large run three finished readings are chosen in the same way about every six hours and shown to the owner. The lanes go on meanwhile. If the owner calls one of them not good enough, no lane opens a new reading until the reason is found.
-
-A lane stops by itself and says so in its pull request if two of its readings in a row had to be set aside.
+If the owner refuses a page during the large run, no lane opens a new reading until the reason is found. A lane stops by itself, and says so in its pull request, if two of its readings in a row had to be set aside.
 
 ## Before the first reading
 
@@ -59,12 +58,12 @@ A lane stops by itself and says so in its pull request if two of its readings in
 The checklist is young and will change while the lanes run. Before you open a reading, fetch `origin/claude/inquiry-uniform-fibres`, merge it if `docs/quality/` changed, and work by the newest version. How many rounds a text gets is said in step 6. Better than the old version is not the goal. The goal is a text that could not be bettered.
 
 1. `python3 tools/quality.py status <id>` says which passes are left. Audit no whole lane first: depth goes before breadth.
-2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out. The order is design, lift, spark, comparison, check. Every reading under "First" begins with a [design](../../quality/briefs/design.md), because so many others rest on it. For the others the leading session decides: would this be the best page on its question if every sentence were perfect? If not, it gets a design too.
+2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out. The order is design, lift, spark, comparison, check. Every reading under "First" begins with a [design](../../quality/briefs/design.md), because so many others rest on it. For the others a fresh reader decides, not the leading session: would this be the best page on its question if every sentence were perfect? If not, it gets a design too.
 3. Keep what is good. There is no limit on length: a text may grow if what comes in earns its place. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
 4. Keep the ID, the names of `:::write` questions and the keys of stored answers: a reader's answers hang on them.
 5. Look at the page at 1440 and 390 pixels. A development server shows changed texts only after a restart.
-6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark. The reader must prefer the new one with at least 65 per cent. If not, there is one second round of lift and spark. If that fails too, set the text aside: note why, keep the old version, and go on with the next reading. Work in what the reader says at the end keeps the page from being the best there is, where you agree.
-7. The check comes after the comparison, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
+6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark, and record it with `python3 tools/quality.py note <id> compare --won new|old|tie --sure <per cent> …`. The reader must prefer the new one with at least 65 per cent; below 80 a second reader, who gets the two in the other order, has to agree. Work in what the reader says at the end keeps the page from being the best there is, where you agree. If the gate stays shut, there is one second round of lift and spark. If it is shut again, set the text aside: the old version goes back, the attempt stays in the history of the branch, and a note says why.
+7. The check comes after the comparison, by a subagent that changed nothing. If the argument, the opening or the end changes after the comparison, compare again. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
 8. After the last edit of each pass, run `python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"`, then commit and push. Without it the record is out of date.
 9. Note what the text taught: after the check, the leading session writes one to three notes with `python3 tools/quality.py learned <id> …`, as [What one text teaches the others](../../quality/README.md#what-one-text-teaches-the-others) says. Then commit and push.
 

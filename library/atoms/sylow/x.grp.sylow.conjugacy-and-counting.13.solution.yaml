@@ -19,19 +19,20 @@ source:
 solves: x.grp.sylow.conjugacy-and-counting.13
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
-    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]
+    in (b).'
 - atom: tech.count-fixed-points-mod-p
-  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
-    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]
+    in (b).'
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in
-    (a); [[tech.count-fixed-points-mod-p]] in (b).'
+  citation: '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]
+    in (b).'
 references:
 - grp.actions.fixed-point-congruence
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.stabilisers-conjugate
 - grp.sylow.containment
+- grp.sylow.first-facts
 - grp.sylow.maximal-has-full-order
 - grp.sylow.sylow-of-sn
 - tech.compare-sizes-to-force-equality
@@ -67,6 +68,12 @@ annotations:
   - '[[tech.restrict-the-action-to-a-subgroup]] and [[tech.compare-sizes-to-force-equality]] in (a); [[tech.count-fixed-points-mod-p]]
     in (b).'
   related_uses:
-  - Part (a) for $G = S_{p^k}$ acting on $p^k$ points says that a Sylow $p$-subgroup of that symmetric
-    group is transitive, as the explicit description in [[grp.sylow.sylow-of-sn]] shows. Part (b) for
-    $X$ the set of cosets of a subgroup of index prime to $p$ is the fixed-coset proof of [[grp.sylow.containment]].
+  - Part (a) for $G = S_{p^k}$ acting on $p^k$ points says that a Sylow $p$-subgroup of that symmetric group is
+    transitive, as the explicit description in [[grp.sylow.sylow-of-sn]] shows. Part (b) for $X$ the set of left
+    cosets of a Sylow $p$-subgroup $S$ gives [[grp.sylow.containment]]. A given $p$-subgroup $H$ lies in some Sylow
+    $p$-subgroup $P$ ([[grp.sylow.first-facts]] (a)), and $P$ fixes a coset. The fixed-coset proof of that theorem
+    lets $H$ act itself.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.transitiveSylow
+  scope: Both parts for every finite group, every set with a transitive action and every Sylow p-subgroup.

@@ -9,13 +9,13 @@ body: |-
 
   By part 2 of [[grp.sylow.stabiliser-of-a-subset]] the stabiliser of a subset $S$ of size $4$ has order $1$, $2$ or $4$; by [[grp.actions.orbit-stabiliser-finite-count]] the orbit then has $12$, $6$ or $3$ elements.
 
-  *Stabiliser of order $4$.* Then the stabiliser is $V_4$ and $S$ is a right coset of $V_4$ (part 3 of the lemma). There are three, and they form one orbit of size $3$.
+  *Stabiliser of order $4$.* Then the stabiliser is $V_4$ and $S$ is a right coset of $V_4$ (part 3 of the lemma). There are three. As the only subgroup of its order, $V_4$ is normal, so its right cosets are its left cosets, and these form one orbit of size $3$.
 
-  *Stabiliser of order $2$.* Let $H = \langle t \rangle$ with $t$ of order $2$. By part 2 of the lemma, a subset $S$ of size $4$ whose stabiliser contains $H$ is a union of two of the six right cosets of $H$: $\binom{6}{2} = 15$ subsets. The stabiliser of such an $S$ contains $H$ and has order $2$ or $4$; it has order $4$ exactly when $S$ is one of the three cosets of $V_4$, each of which is a union of two right cosets of $H$ because $H \le V_4$. So $15 - 3 = 12$ subsets have stabiliser exactly $H$. Over the three choices of $H$, that is $36$ subsets, in $36 / 6 = 6$ orbits of size $6$.
+  *Stabiliser of order $2$.* Let $H = \langle t \rangle$ with $t$ of order $2$. The stabiliser of a subset $S$ contains $H$ exactly when $S$ is a union of right cosets of $H$. For if $HS = S$, then $Hs \subseteq S$ for every $s \in S$; and conversely $h(Hs) = Hs$ for every $h \in H$. So the subsets of size $4$ whose stabiliser contains $H$ are the unions of two of the six right cosets of $H$: $\binom{6}{2} = 15$ subsets. The stabiliser of such an $S$ contains $H$ and has order $2$ or $4$; it has order $4$ exactly when $S$ is one of the three cosets of $V_4$, each of which is a union of two right cosets of $H$ because $H \le V_4$. So $15 - 3 = 12$ subsets have stabiliser exactly $H$. Over the three choices of $H$, that is $36$ subsets, in $36 / 6 = 6$ orbits of size $6$.
 
   *Trivial stabiliser.* The remaining $495 - 3 - 36 = 456$ subsets form $456 / 12 = 38$ orbits of size $12$.
 
-  The number of orbits of odd size is $1$, the number of subgroups of order $4$; and $495$ is odd, as $m = 3$ is.
+  The number of orbits of odd size is $1$, the number of subgroups of order $4$; and $495$ is odd, as it must be: $12 = 2^2 m$ with $m = 3$, and $495 \equiv 3 \pmod 2$.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 542
@@ -47,8 +47,17 @@ requires:
   reason: The count of unions of two of the six right cosets is the binomial coefficient $\binom{6}{2}=15$.
 annotations:
   technique_note:
-  - None from the registry. The action is given; the lemma sorts the subsets by their stabilisers, and
-    the orbit–stabiliser theorem turns each count of subsets into a count of orbits.
+  - None from the registry. The action is given; the lemma sorts the subsets by their stabilisers, and the orbit–stabiliser
+    theorem turns each count of subsets into a count of orbits.
   related_uses:
-  - '[[grp.sylow.eg-subsets-of-s4]] is the same count in $S_4$; Exercise 18 asks why the number of orbits
-    of size prime to $p$ is the number of subgroups of order $p^n$.'
+  - '[[grp.sylow.eg-subsets-of-s4]] is the same count in $S_4$; Exercise 18 asks why, for the full power $p^n$
+    of a prime $p$ in $|G|$, the number of orbits of size prime to $p$ on the subsets with $p^n$ elements is the number of
+    subgroups of order $p^n$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.a4Orbits
+  scope: The orbit numbers 1, 6 and 38 of sizes 3, 6 and 12 and no other sizes, that each element of A4 has order 1, 2 or 3 (without the numbers of elements
+    by cycle type), the unique
+    and normal subgroup of order 4, three subgroups of order 2, the counts 3, 36 and 456 of subsets by stabiliser
+    order, 15 and 12 for each subgroup of order 2, and that a stabiliser of order 4 is V4 with the subset a right
+    coset of it.

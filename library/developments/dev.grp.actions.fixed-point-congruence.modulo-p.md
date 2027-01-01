@@ -9,6 +9,8 @@ purpose: >-
   power of a prime p, every orbit of more than one point disappears modulo p, and only the fixed points
   remain. That can be read in three directions, and there is a fourth reading for groups of any
   finite order. What the congruence does not say is shown as well.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbits-partition, capability: apply}
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
@@ -73,6 +75,8 @@ Whatever the group does to the other points, the prime does not see it. It sees 
 The modulus is $p$ and not the order of the group: the square turns under a group of order $4$, and $16 - 2$ is not a multiple of $4$, because one of the orbits had only two colourings in it. And the order has to be a power of $p$. That $p$ divides it is not enough: in the third example the order is $6$, and $7$ and $2$ do not leave the same remainder modulo $2$.
 
 ::drills which-modulus
+
+::live grp-actions/own-cycles
 
 ## Three ways to read it
 
@@ -143,6 +147,8 @@ Let a finite group $G$ act on a finite set $X$, and let $p^n$ be the largest pow
 The cube has $24 = 2^3 \cdot 3$ rotations. They permute the three lines that join the centres of opposite faces, and $2$ does not divide three. So for some line the number of rotations that keep it is a multiple of eight. The rotations also permute the four long diagonals, and $3$ does not divide four. So for some diagonal the number of rotations that keep it is a multiple of three.
 
 ::drills large-stabiliser
+
+::live grp-actions/own-cycles show=large
 
 With this statement one can show that large subgroups exist, knowing little about the group except its order. What one needs is an action on a set whose size $p$ does not divide. If no point is fixed by the whole group, the subgroup is not the whole group.
 

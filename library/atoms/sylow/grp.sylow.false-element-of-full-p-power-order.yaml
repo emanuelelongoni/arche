@@ -7,17 +7,17 @@ gist: The existence theorem gives a subgroup of the full power of $p$, and that 
 body: |-
   *The false claim*
 
-  If $|G| = p^n m$ with $p \nmid m$, then $G$ has an element of order $p^n$.
+  If $G$ is a finite group and $p$ a prime, and $|G| = p^n m$ with $p \nmid m$, then $G$ has an element of order $p^n$.
 
   *Why it is tempting*
 
-  For $n = 1$ it is Cauchy's theorem ([[grp.actions.cauchy]]). The existence theorem ([[grp.sylow.existence]]) gives a subgroup of order $p^n$, and in the first examples ($C_{p^n}$, the rotations of a polygon) that subgroup is cyclic.
+  For $n = 1$ it follows from Cauchy's theorem ([[grp.actions.cauchy]]). The existence theorem ([[grp.sylow.existence]]) gives a subgroup of order $p^n$, and in the first examples ($C_{p^n}$, the rotations of a polygon) that subgroup is cyclic.
 parts:
 - id: claim
   title: The false claim
 - id: temptation
   title: Why it is tempting
-  reason: The claim is true for $n = 1$ and in every cyclic example, which are the cases met first.
+  reason: The claim is true for $n \le 1$ and in every cyclic group, which are the cases met first.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 388
@@ -36,4 +36,4 @@ relations:
     not the second.
 - relation: contrasts-with
   target: grp.actions.cauchy
-  reason: For $n = 1$ the claim is Cauchy's theorem and is true; it fails from $n = 2$ on.
+  reason: For $n = 1$ the claim follows from Cauchy's theorem. For each $n \ge 2$ it can fail, as it does for a product of $n$ groups of order $p$.

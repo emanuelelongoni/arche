@@ -3,7 +3,7 @@ kind: proof
 cluster: pgroups
 status: draft
 title: Reducing the class equation modulo $p$
-gist: The class equation of a group of order $p^n$, $n \ge 1$, has every term except $|Z(G)|$ divisible
+gist: For a prime $p$ and $n \ge 1$ the class equation of a group of order $p^n$ has every term except $|Z(G)|$ divisible
   by $p$, which forces $p$ to divide $|Z(G)|$.
 body: |-
   *The idea*
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Every conjugacy class of $G$ has size $p^k$ for some $k \ge 0$. The class of $x$ has $[G : C_G(x)]$ elements by [[grp.actions.orbit-stabiliser-index]] applied to conjugation, and this number divides $p^n$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $p^k$ for some $k \ge 0$.
 
-  *Step 3.* The classes of size $1$ are the central elements. The class of $x$ has size $1$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x \in Z(G)$. So the central elements are the classes of size $1$, and every other class has size $p^k$ with $k \ge 1$.
+  *Step 3.* The classes of size $1$ are the sets $\lbrace x \rbrace$ with $x \in Z(G)$. The class of $x$ has size $1$ exactly when $g x g^{-1} = x$ for every $g$, that is, when $x \in Z(G)$. So there are $|Z(G)|$ classes of size $1$, one for each central element, and every other class has size $p^k$ with $k \ge 1$.
 
   *Step 4.* The order of $G$ is $|Z(G)|$ plus a sum of positive powers of $p$. The classes partition $G$. Adding up the class sizes ([[grp.actions.class-equation]]):
 
@@ -148,7 +148,7 @@ requires:
     : C_G(x)] elements.'
 - atom: grp.cosets.centre
   capability: read
-  reason: A class of one element is recognised as a central element.
+  reason: A class with one element consists of a central element.
 relations:
 - relation: uses
   target: grp.pgroups.p-group-iff-prime-power-order
@@ -158,6 +158,6 @@ lean:
   path: lean/Arche/Lessons/PGroups/PCentre.lean
   declaration: Arche.Lessons.PGroups.PCentre.centreClasses
   scope: >-
-    For a group of order p^n with n ≥ 1, the centraliser indices and class equation give
+    For p prime and a group of order p^n with n ≥ 1, the centraliser indices and class equation give
     divisibility of the centre order by p, at least p central elements and at least p minus one
     nonidentity central elements. A p-group given by the orders of its elements is not treated.

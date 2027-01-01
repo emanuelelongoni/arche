@@ -6,6 +6,8 @@ commission: involution in docs/proposals/levels/designs/no-simple-order.yaml
 purpose: >-
   For a reader who knows class sizes and actions on cosets: why the order of a finite simple group is bounded as soon
   as one knows how many elements commute with one involution, and why this suggested a way to find all of them.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.class-size-is-centraliser-index, capability: apply}
   - {atom: grp.actions.coset-action, capability: apply}
@@ -63,6 +65,8 @@ So all possible $x$ lie in one coset of the centraliser of $g$. And $y = x^{-1}g
 
 ::drills pairs
 
+::live grp-small-simple/own-pairs show=ways
+
 Here are the two sides of the count. If there are many involutions, there are very many pairs. If all centralisers $C_G(g)$ with $g \neq e$ are small, each $g$ takes only [few of the pairs][^pairs]. If the pairs are more than the products can take, one of the two is wrong.
 
 [^pairs]: ![pairs]
@@ -102,6 +106,8 @@ And $\frac{|G|}{c}$ is the index of the centraliser of the $g$ for which $c$ is 
 For $m = 4$ the bound is $31!$. This is a number with $34$ digits. So one cannot search through all groups up to there. It is not the value of the bound that matters. What matters is that there is one. We asked whether there is any limit. There is, and it depends only on $m$.
 
 ::drills bound
+
+::live grp-small-simple/own-pairs show=bound
 
 :::recall guess
 Did you expect a limit? What did the one element know after all: something about its own size, or about how many others there are like it?

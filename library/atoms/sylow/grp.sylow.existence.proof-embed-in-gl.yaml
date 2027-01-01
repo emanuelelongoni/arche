@@ -28,7 +28,7 @@ body: |-
 
   *Remarks*
 
-  The field must have the characteristic $p$ of the theorem, apart from trivial cases. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime. So $e$ is its only element of $p$-power order, and it does not supply a subgroup of order $p^n$ when $n \ge 1$ ([[grp.sylow.false-unitriangular-for-other-primes]]).
+  For the unitriangular matrices to give a Sylow $p$-subgroup other than $\lbrace e \rbrace$, the number of elements of the field must be a power of the prime $p$ of the theorem. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime, so it contains no $p$-subgroup except $\lbrace e \rbrace$. If $p$ divides $|GL_N(\mathbb{F}_q)|$, this is not a subgroup of the full $p$-power order ([[grp.sylow.false-unitriangular-for-other-primes]]).
 parts:
 - id: idea
   title: The idea
@@ -80,15 +80,17 @@ techniques:
 relations:
 - relation: uses
   target: grp.sylow.sylow-descends-to-subgroup
-  reason: After Cayley's theorem has put G among the matrices, the subgroup is found in the descent step from GL_N(F_p), where U_N(F_p) has
-    the full p-power order, to the image of G.
+  reason: After Cayley's embedding and the count of the orders of GL_N(F_p) and U_N(F_p), the descent step gives the subgroup in the image of G.
 requires:
 - atom: grp.permutations.cayley
   capability: apply
   reason: The left regular permutation action embeds the finite group in the group of permutation matrices.
-- atom: grp.sylow.sylow-of-gl
+- atom: grp.linear.order-of-gl
   capability: apply
-  reason: The upper unitriangular matrices have the full p-part of the order of the ambient general linear group.
+  reason: The order of the general linear group shows how often p divides it. Step 3 counts it again.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the upper unitriangular matrices, whose number is the full power of p.
 - atom: grp.sylow.sylow-descends-to-subgroup
   capability: apply
   reason: Intersecting the embedded group with a conjugate of the upper unitriangular subgroup gives a subgroup

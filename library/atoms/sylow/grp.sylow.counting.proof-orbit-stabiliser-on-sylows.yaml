@@ -32,19 +32,19 @@ source:
   last: 311
 cited_uses:
 - atom: grp.actions.orbit-stabiliser-index
-  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser-index]],
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (its part 1, for part 2), [[grp.actions.orbit-stabiliser-index]],
     [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
     (part 3, for $[G:S] = m$).'
 - atom: grp.cosets.index-multiplicative
-  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (its part 1, for part 2), [[grp.actions.orbit-stabiliser]],
     [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
     (part 3, for $[G:S] = m$).'
 - atom: grp.sylow.conjugacy
-  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (its part 1, for part 2), [[grp.actions.orbit-stabiliser]],
     [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
     (part 3, for $[G:S] = m$).'
 - atom: grp.sylow.maximal-has-full-order
-  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser]],
+  citation: '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (its part 1, for part 2), [[grp.actions.orbit-stabiliser]],
     [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
     (part 3, for $[G:S] = m$).'
 proves: grp.sylow.counting
@@ -61,7 +61,7 @@ references:
 - grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
 annotations:
   uses_note:
-  - '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (part 2), [[grp.actions.orbit-stabiliser-index]],
+  - '[[grp.sylow.conjugacy]] (part 1), [[grp.sylow.normaliser-p-elements]] (its part 1, for part 2), [[grp.actions.orbit-stabiliser-index]],
     [[grp.actions.fixed-point-congruence]], [[grp.cosets.index-multiplicative]], [[grp.sylow.maximal-has-full-order]]
     (part 3, for $[G:S] = m$).'
   packaging:
@@ -69,11 +69,10 @@ annotations:
 requires:
 - atom: grp.sylow.conjugacy
   capability: apply
-  reason: The conjugation action on the Sylow subgroups is transitive.
+  reason: The conjugation action on the set of Sylow p-subgroups is transitive.
 - atom: grp.sylow.first-facts
   capability: apply
-  reason: Conjugation by an element of G carries a Sylow p-subgroup to a Sylow p-subgroup, and so is an
-    action on their set.
+  reason: Conjugation satisfies the two laws of an action and carries a Sylow p-subgroup to a Sylow p-subgroup, so the action restricts to their set.
 - atom: grp.actions.orbit-stabiliser-index
   capability: apply
   reason: The number of conjugates is the index of the normaliser.
@@ -97,7 +96,7 @@ parts:
   title: The idea
 - id: argument
   title: The argument
-  reason: Only the first step calls the conjugacy theorem; the third takes the index that it produces and the theorem that $S$ has full order.
+  reason: Only the first step uses conjugacy directly; the third is arithmetic on the index it produces.
 - id: remarks
   title: Remarks
   reason: The third step cites a theorem that could be suspected of resting on this one.

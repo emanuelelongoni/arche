@@ -6,11 +6,14 @@ cluster: permutations
 status: draft
 body: |-
   $A_4$ has order $12$, and no subgroup of $A_4$ has order $6$. Equivalently, $A_4$ has no subgroup of index $2$. So the converse of Lagrange's theorem is false: a divisor of the order of a finite group need not be the order of a subgroup.
+
+  *Remark.* No smaller group shows this. A prime divisor of the order is always the order of a subgroup, by Cauchy's theorem ([[grp.actions.cauchy]]). Below $12$ the only other case, apart from $1$ and the order itself, is the divisor $4$ of $8$. In a group of order $8$ an element of order $4$, or the square of an element of order $8$, generates a subgroup of order $4$. If there is no such element, then $x^2 = e$ for every $x$. So $xy = (xy)^{-1} = y^{-1}x^{-1} = yx$, and for two different elements $x, y$ other than $e$ the set $\lbrace e, x, y, xy \rbrace$ is a subgroup of order $4$.
 source:
   path: lessons/groups/permutations/09-s4-and-a4.md
   first: 212
   last: 214
-references: []
+references:
+- grp.actions.cauchy
 requires:
 - atom: grp.permutations.alternating-group
   capability: read

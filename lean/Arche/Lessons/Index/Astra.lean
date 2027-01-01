@@ -549,11 +549,20 @@ import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet3.Heights
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Carry
 import Arche.Lessons.Astra.ClaimsDevGeoMotionsInvariantsRubberSheet4.Median
 import Arche.Lessons.Astra.ClaimsDevGeoProjectiveOrderOnePictureInCommon1.Tables
+import Arche.Lessons.Astra.ClaimsDevGrpActionsCosetActionEveryTransitiveAction1.RightCosets
+import Arche.Lessons.Astra.ClaimsDevGrpActionsCosetSpacesConjugateSubgroups1.Maps
+import Arche.Lessons.Astra.ClaimsDevGrpActionsDecompositionIntoOrbitsPieces1.Actions
 import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads1.Beads
+import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads2.Columns
+import Arche.Lessons.Astra.ClaimsDevGrpActionsLucasCongruenceRingsOfBeads2.Tours
+import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingColourings1.Beads
 import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting1.Commuting
 import Arche.Lessons.Astra.ClaimsDevGrpClassificationOrderStatisticsCountingOrders1.Counts
 import Arche.Lessons.Astra.ClaimsDevGrpClassificationSimpleUpToWhichResist1.Index
 import Arche.Lessons.Astra.ClaimsDevGrpClassificationSimpleUpToWhichResist1.Union
+import Arche.Lessons.Astra.ClaimsDevGrpActionsOrbitCountingCommuting2.Classes
+import Arche.Lessons.Astra.ClaimsDevGrpActionsRegularTwoTranslations1.Rows
+import Arche.Lessons.Astra.ClaimsDevGrpActionsTorsorPointsWithoutOrigin1.Line
 import Arche.Lessons.Astra.ClaimsDevGrpCosetsIndexTwoOneOtherCoset1.Squares
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Carry
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsGroupFromCocycleOneEquationIsEnough1.Classes
@@ -570,8 +579,13 @@ import Arche.Lessons.Astra.ClaimsDevGrpOrderClosureOperatorRubberBand1.Union
 import Arche.Lessons.Astra.ClaimsDevGrpExtensionsPrimePowerClassTwoPrimes1.Product
 import Arche.Lessons.Astra.ClaimsDevGrpPermutationsAverageNumberOfCyclesHundredBoxes1.Cutoff
 import Arche.Lessons.Astra.ClaimsDevGrpProductsHomsFromSumCommutingImagesSwitches1.Switches
+import Arche.Lessons.Astra.ClaimsDevGrpSmallSimpleOneSixEightEightPoints1.Parity
+import Arche.Lessons.Astra.ClaimsDevGrpSylowExistenceFullPowerSubgroup1.Cosets
 import Arche.Lessons.Astra.ClaimsDevGrpSylowNormaliserSelfNormalisingBackInside1.Factorization
 import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderPqHowManyGroups1.Words
+import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderPqHowManyGroups2.Affine
+import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderPqHowManyGroups2.Collapse
+import Arche.Lessons.Astra.ClaimsDevGrpSylowOrderSixtyOnlyOneSimpleGroup1.Orders
 import Arche.Lessons.Astra.ClaimsDevGrpSylowSimpleOrdersWhatANumberForbids1.Left
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks1.Central
 import Arche.Lessons.Astra.ClaimsDevLinCanonicalChainsImpossibleRanks1.Complement
@@ -1673,6 +1687,10 @@ import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Orders
 import Arche.Lessons.Astra.SolvableSupersolvableGroups1.PGroups
 import Arche.Lessons.Astra.SolvableSupersolvableGroups1.Tower
 import Arche.Lessons.Astra.SylowConjugacyAndCounting1.Fusion
+import Arche.Lessons.Astra.SylowExistence1.Order360
+import Arche.Lessons.Astra.SylowSylowSubgroups1.Transpositions
+import Arche.Lessons.Astra.SylowSylowSubgroups2.Exercises
+import Arche.Lessons.Astra.SylowSylowSubgroups3.Roots
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bott
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Bundle
 import Arche.Lessons.Astra.TopBundlesLTopologyCategories1.Characteristic
@@ -1825,4 +1843,5 @@ import Arche.Lessons.Astra.ZooSymmetricGroupS41.Normal
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Pairings
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Six
 import Arche.Lessons.Astra.ZooSymmetricGroupS41.Sylow
+
 -- Certificates by GPT-6.3 Astra from its batches (issue 1686). `tools/lean_accept.py --attach Astra` writes the imports.

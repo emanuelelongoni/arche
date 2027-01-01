@@ -2,15 +2,18 @@
 - part: Outside and inside
   ask: How does one see that the turn by $45°$ gives a symmetry of the group of the square that does not come from inside?
   say: Conjugation by it leaves the turns alone and exchanges the reflections in the diagonals with those in the other axes. So it permutes the eight motions, and it respects products. A motion of the square carries diagonals to diagonals, so conjugation by one never makes this exchange.
-- part: The pentagon has no such neighbour
+- part: Does a larger figure always help?
   ask: Number the corners of a regular pentagon $0, 1, 2, 3, 4$ in their order round the edge, and let $r(x) = x + 1$ modulo $5$. Which permutation $u$ that leaves the corner $0$ alone satisfies $uru^{-1} = r^2$?
-  say: $x \mapsto 2x$ modulo $5$. It turns the pentagon into a star and is no motion.
+  say: $x \mapsto 2x$ modulo $5$. It turns the pentagon into a star and is no motion of the plane.
 - part: Every group
-  ask: In which group of permutations is every symmetry of $G$ a conjugation?
-  say: 'In the permutations of the set $G$: $f\lambda_gf^{-1} = \lambda_{f(g)}$, where $\lambda_g(x) = gx$.'
-- part: A symmetry that moves no class
+  ask: Why is every symmetry $f$ of a group $G$ a conjugation in a group of permutations, and what conjugates?
+  say: 'The elements of $G$ are the points. Each $g$ permutes them by $\lambda_g(x) = gx$, and $f$ permutes them, too. Then $f\lambda_gf^{-1} = \lambda_{f(g)}$, so $f$ itself conjugates.'
+- part: Glass with enough room
+  ask: No motion of the plane gives the symmetry that carries the turn $r$ of the pentagon to $r^2$. In which space does a motion give it, and why?
+  say: In four dimensions. There five points can all have the same distance from one another, so every permutation of them is a motion, and $x \mapsto 2x$ is one. In the same way every symmetry of a group with $n$ elements is a motion in $n - 1$ dimensions.
+- part: Is it enough to look at the classes?
   ask: A symmetry carries each element to one of its conjugates. Must it be conjugation by a single element of the group?
-  say: No. In the group of the permutations that move only finitely many of the numbers $1, 2, 3, \dots$, conjugation by an endless exchange carries each element to a conjugate. For each element there is a helper in the group, and none for all.
-- part: What is left over
-  ask: What is $\operatorname{Out}(G)$?
-  say: All symmetries, where two count as equal if they differ by a conjugation from inside.
+  say: No. In the group of the permutations that move only finitely many of the numbers $1, 2, 3, \dots$, conjugation by the endless exchange of neighbours carries each element to a conjugate. For each element there is a helper in the group, and none for all.
+- part: How much comes from outside?
+  ask: The octagon gives four symmetries of the square's group that do not come from inside. Why does one count them as one, and which group counts in this way?
+  say: Any two of them differ by a conjugation from inside. The group is $\operatorname{Out}(G) = \operatorname{Aut}(G)/\operatorname{Inn}(G)$. For the square it has two elements.

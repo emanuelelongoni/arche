@@ -46,13 +46,13 @@ piles:
     options:
     - Because $q$ spoils a number only if it occurs an odd number of times, and a multiple of $q$ may contain it twice.
     - Because the Chinese remainder theorem needs squares as moduli.
-    - Because $n + i$ would otherwise be larger than $q$.
+    - Because this fixes which multiple of $q$ one gets. A multiple of $q$ would be spoiled in any case.
     - Because $q$ and $q^2$ have a common factor.
     notes:
     - ''
-    - It needs only moduli without common factors, and the primes themselves have none.
-    - The size does not matter.
-    - This is true, but it is no reason.
+    - The squares stand in our congruences, and so this is tempting. But the theorem needs only moduli without common factors, and the primes themselves have none.
+    - One believes this after $6$, $21$ and $33$. But $9$ and $18 = 3^2 + 3^2$ are multiples of $3$ too. Look at the multiples of $q^2$.
+    - This is true for every prime. A reason has to say what goes wrong if one asks only for a multiple of $q$.
     answer: 0
     explanation: $45$ is a multiple of $3$, and $45 = 6^2 + 3^2$. With the remainder $q$ modulo $q^2$ the prime $q$ occurs exactly once. The remainder $2q$
       modulo $q^2$ would do as well, or $q^3$ modulo $q^4$, where $q$ occurs three times. (Another prime can also spoil the number, as $7$ does with $63 = 3^2 \cdot
@@ -114,33 +114,33 @@ piles:
       a near one, and not the nearest one.
     lean:
       status: open
-  - id: dev.nt.squares.next.fifteen-steps/order-of-the-bound
+  - id: dev.nt.squares.next.fifteen-steps/third-square
     marks:
-      purpose: read-the-bound
-      capability: explain
+      purpose: repair-once-more
+      capability: apply
       about:
       - nt.counting-squares.next
       needs: []
-      world: large numbers
+      world: sums of three squares
       load: 2
-      belief: The rest can be as large as the square root, so the step can be too.
+      belief: Each further square takes the same amount off the error.
     form: choice
-    question: In the construction the rest $r$ can be nearly $2\sqrt n$. Why can the excess never be much larger
-      than $2\sqrt2\sqrt[4]n$?
+    question: Now three squares are allowed. Take the largest square that fits, then the largest one that fits into the rest, and then the first one that is
+      large enough for what is still left. Which is the smallest of these sizes that the excess never exceeds by more than a constant factor?
     options:
-    - Because the squares near $r$ are only about $2\sqrt r$ apart.
-    - Because $r$ is on average much smaller.
-    - Because $x$ can be chosen differently.
-    - Because most numbers are not sums of two squares.
+    - of the size of $\sqrt[8]n$
+    - of the size of $\sqrt[6]n$
+    - of the size of $\sqrt[4]n$
+    - of the size of $\sqrt[3]n$
     notes:
     - ''
-    - The promise holds for every $n$, also for the largest rest.
-    - In the construction $x$ is fixed.
-    - This would make the steps longer.
+    - Two and four look like the beginning of $2, 4, 6$. But each square leaves about the *root* of the error before it. Do the third step alone.
+    - The second square leaves an error of this size. The third one repairs that.
+    - Three squares do not mean a third root. Follow the error from step to step.
     answer: 0
-    explanation: The excess is the distance from $r$ to the first square that is at least $r$. This is less than $2\sqrt r + 1$, and it is $0$ if $r$ is
-      a square. As $r \le 2\sqrt n$, it is less than $2\sqrt2\sqrt[4]n + 1$.
-      The error of the first square is corrected by the second one, and only the error of the second remains.
+    explanation: The first rest is at most $2\sqrt n$, and the second one at most $2\sqrt{2\sqrt n}$, of the size of $\sqrt[4]n$. Near such a number the squares lie only
+      about twice its root apart, and this is of the size of $\sqrt[8]n$. The construction does not see how good three squares really are. For every $n \ge 1$ one of the
+      three numbers $n$, $n + 1$, $n + 2$ is a sum of three squares. This follows from [the list of the numbers that need a fourth square](/read/dev.nt.squares.three.a-line-through-a-sphere).
     lean:
       status: open
   - id: dev.nt.squares.next.fifteen-steps/two-kinds

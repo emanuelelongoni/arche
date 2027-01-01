@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { along, alternating, crossings, factors, firstGap, partner, reach, remainders, solutions, spoil, step, twoSquares, way, type Multiple, type Point } from "../../components/study/hands/nt-squares/squares.ts";
+import { along, alternating, crossings, factors, neighbours, partner, reach, remainders, solutions, step, twoSquares, way, type Multiple, type Point } from "../../components/study/hands/nt-squares/squares.ts";
 
 const down = (v: Multiple) => {
   const all = [v];
@@ -22,11 +22,12 @@ test("comes down from a multiple to the prime", () => {
 test("stays where it is, if the number is not a prime", () => {
   assert.ok(down({ m: 4, p: 12, x: [6, 2, 2, 2] }).every((v) => v.m === 4 && right(v)));
 });
-test("spoils neighbours", () => {
-  assert.equal(spoil([3, 7]), 299);
-  assert.equal(spoil([7, 3]), 55);
-  assert.deepEqual([1, 2, 3, 4, 5].map((i) => twoSquares(spoil([3, 7, 11, 19, 23]) + i)), Array(5).fill(false));
-  assert.equal(firstGap(14), 1493);
+test("finds the empty rings", () => {
+  const rings = neighbours(75 * 75);
+  assert.deepEqual(rings.slice(0, 4), [[0, 1], [1, 2], [2, 4], [4, 5]].map(([from, to]) => ({ from, to })));
+  const records = rings.filter(({ from, to }, i) => rings.slice(0, i).every((g) => g.to - g.from < to - from));
+  assert.deepEqual(records.slice(-2), [{ from: 1493, to: 1508 }, { from: 5165, to: 5184 }]);
+  assert.equal(rings.findLast(({ from, to }) => Math.sqrt(to) - Math.sqrt(from) >= 0.1)?.from, 5165);
   assert.deepEqual(factors(300), [[2, 2], [3, 1], [5, 2]]);
 });
 test("reaches all points of a circle", () => {

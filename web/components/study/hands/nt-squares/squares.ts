@@ -36,18 +36,10 @@ export function factors(n: number): [number, number][] {
   return n > 1 ? [...out, [n, 1]] : out;
 }
 
-/** The smallest n ≥ 0 with n + i + 1 ≡ q modulo q² for the i-th prime q. */
-export function spoil(primes: number[]): number {
-  let [n, m] = [0, 1];
-  primes.forEach((q, i) => {
-    while (mod(n + i + 1, q * q) !== q) n += m;
-    m *= q * q;
-  });
-  return n;
-}
-/** The smallest n ≥ 1 for which none of n + 1, …, n + k is a sum of two squares. */
-export function firstGap(k: number): number {
-  for (let n = 1, run = 0; ; n++) if ((run = twoSquares(n) ? 0 : run + 1) === k) return n - k;
+/** The neighbours in the list of the sums of two squares, from 0 up to the square number n. */
+export function neighbours(n: number): { from: number; to: number }[] {
+  const sums = Array.from({ length: n + 1 }, (_, s) => s).filter(twoSquares);
+  return sums.slice(1).map((to, i) => ({ from: sums[i], to }));
 }
 
 type Z = [number, number];

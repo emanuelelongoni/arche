@@ -95,25 +95,47 @@
   inset: 0;
   background: linear-gradient(to top right, transparent 47%, var(--other) 47% 53%, transparent 53%);
 }
-.sq__gap {
-  margin: 0 0 14px;
-  padding: 0;
-  list-style: none;
-  font-variant-numeric: tabular-nums;
+.sq__sheet {
+  max-width: 440px;
 }
-.sq__gap li > span {
-  display: block;
-  padding: 3px 0;
+.sq__empty {
+  fill: var(--other);
+  stroke: var(--other);
+  stroke-width: 0.3;
 }
-.sq__gap button {
-  padding: 2px 10px;
-  font: inherit;
-  font-size: 14px;
+.sq__bars {
+  fill: none;
+  stroke: var(--canopy);
+  stroke-width: 0.8;
+}
+.sq__mark {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 1.6;
+}
+.sq__open {
+  width: 100%;
+  height: 40px;
+  accent-color: var(--canopy);
+}
+.sq__note {
+  font-size: 15px;
   color: var(--ink-3);
+}
+.sq__one button,
+.sq__to {
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 15px;
+  color: inherit;
   background: none;
   border: 1px solid var(--sage);
   border-radius: 999px;
   cursor: pointer;
+}
+.sq__one button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 .sq__sols {
   display: flex;
@@ -175,14 +197,6 @@
   left: 83.33%;
   width: 2px;
   background: var(--ink);
-}
-.sq__gap sup {
-  font-size: 0.7em;
-  line-height: 0;
-}
-.sq__gap b {
-  font-weight: 650;
-  color: var(--other);
 }
 .sq__names {
   margin: 0 0 4px 2.6em;

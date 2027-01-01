@@ -7,9 +7,14 @@
   say: Take $k$ different primes $q_i \equiv 3$ modulo $4$, one for each neighbour. There are enough, since there are infinitely many. Ask for $n + i \equiv q_i$
     modulo $q_i^2$. No two of the squares have a common factor, so there is such an $n$.
 - part: A promise in three lines
-  ask: How does one build a sum of two squares near a positive integer $n$?
-  say: Take the largest square $x^2 \le n$ and then the first square $y^2 \ge n - x^2$. The sum is less than $2\sqrt2\sqrt[4]n + 1$ larger than $n$.
+  ask: How does one build a sum of two squares near a positive integer $n$, and why is the error so small?
+  say: Take the largest square $x^2 \le n$ and then the first square $y^2 \ge n - x^2$. The second square repairs the error of the first. This error is at most
+    $2\sqrt n$, and squares of that size lie only about $2\sqrt{2\sqrt n}$ apart. So the sum is less than $2\sqrt2\sqrt[4]n + 1$ larger than $n$.
+- part: Large and thin
+  ask: An empty ring may cover a million squares. Why can it not be a tenth of a square wide far out?
+  say: The step from $s$ to the next sum $t$ is at most of the size of $\sqrt[4]s$. The ring is $\frac{t - s}{\sqrt t + \sqrt s}$ wide, and below stands a number of the size of
+    $\sqrt s$. So the width tends to $0$.
 - part: What nobody knows
   ask: What is not known about the steps?
-  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough. One knows only that infinitely many steps are longer than a fixed
+  say: Whether a smaller power of $n$ than $\sqrt[4]n$ is enough. From below one knows only that infinitely many steps are longer than a fixed positive
     constant times $\log n$.

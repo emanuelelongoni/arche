@@ -1,8 +1,14 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: step-fifteen
   place: The opening
-  claim: No integer $n$ with $1493 < n < 1508$ is a sum of two squares, while $1493 = 38^2+7^2$ and $1508 = 38^2+8^2$. The largest difference of neighbouring
-    sums of two squares up to $2000000$ is $48$, from $1853866$ to $1853914$.
+  claim: No integer $n$ with $1493 < n < 1508$ is a sum of two squares, while $1493 = 38^2+7^2$ and $1508 = 38^2+8^2$. So no point with integer coordinates
+    lies strictly between the circles around $0$ with the radii $\sqrt{1493}$ and $\sqrt{1508}$, and the area between them is $15\pi$.
+  lean:
+    status: open
+    scope: To be written.
+- id: longest-step
+  place: What nobody knows, the first paragraph and its note
+  claim: The largest difference of neighbouring sums of two squares up to $2000000$ is $48$, from $1853866$ to $1853914$.
   lean:
     status: open
     scope: To be written.
@@ -25,10 +31,73 @@
   lean:
     status: open
     scope: To be written.
+- id: forty-two-digits
+  place: As many as one likes, the last paragraph
+  claim: Let $q_1 < \dots < q_{14}$ be the first $14$ primes that are $3$ modulo $4$, from $3$ to $103$. The smallest positive $n$ with $n+i \equiv q_i$ modulo $q_i^2$ for
+    $i = 1, \dots, 14$ has $42$ digits.
+  lean:
+    status: open
+    scope: To be written.
 - id: promise
   place: A promise in three lines
   claim: For each integer $n \ge 1$ let $x^2$ be the largest square $\le n$ and $y^2$ the smallest square $\ge n - x^2$, both squares of integers. Then $n \le x^2+y^2 < n + 2\sqrt2\sqrt[4]n +
     1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: million-squares
+  place: As many as one likes, after the theorem
+  claim: There are real numbers $0 < a < b$ with $\pi(b^2-a^2) > 10^6$ such that no point $(x,y)$ with integer coordinates satisfies $a^2 < x^2+y^2 < b^2$.
+  lean:
+    status: open
+    scope: To be written.
+- id: thin-rings
+  place: Large and thin, the question and the sentence after it
+  claim: If $1 \le s < t$ are neighbouring sums of two squares and $r = \sqrt s$, then $\sqrt t - \sqrt s < \frac{\sqrt2\,\sqrt[4]{r^2+1}+1}r$.
+    The right side falls when $r$ grows, and tends to $0$. So for each $w > 0$ only finitely many pairs of neighbouring sums of two squares have
+    $\sqrt t - \sqrt s \ge w$.
+  lean:
+    status: open
+    scope: To be written.
+- id: last-tenth
+  place: Large and thin, after the guess
+  claim: If $s < t$ are neighbouring sums of two squares with $\sqrt t - \sqrt s \ge \frac1{10}$, then $s \le 5165$. The sums $5165$ and $5184 = 72^2$ are
+    neighbours, and $\sqrt{5184} - \sqrt{5165} > 0.13$. No neighbours with $\sqrt s \ge 220$ have $\sqrt t - \sqrt s \ge \frac1{10}$.
+  lean:
+    status: open
+    scope: To be written.
+- id: as-far-as-the-sun
+  place: Large and thin, the paragraph on the way of the earth
+  claim: For each real $r \ge 1.5\cdot10^{13}$ there is a point with integer coordinates whose distance $d$ from $0$ satisfies $r < d < r + 4\cdot10^{-7}$.
+    The area of this ring is larger than $3.7\cdot10^7$.
+  lean:
+    status: open
+    scope: To be written.
+- id: fifty-five-kilometres
+  place: Large and thin, the last question, its answer and the figure "column"; What nobody knows, the second paragraph
+  claim: For real $r \ge 1$ let $x$ be the largest integer $\le r$ and $y$ the smallest integer $\ge 0$ with $x^2+y^2 > r^2$. Then $1 \le y < \sqrt{2r+1}+1$ and
+    $r < \sqrt{x^2+y^2} < r + \frac{2y-1}{2r}$. For $1.5\cdot10^{13} \le r \le 1.51\cdot10^{13}$ this gives $y < 5.5\cdot10^6$, and for all $r \ge 1.5\cdot10^{13}$ it gives $\sqrt{x^2+y^2} < r + 4\cdot10^{-7}$. For $r = \sqrt{1493}$
+    it gives $x = 38$ and $y = 8$, with $38^2+7^2 = 1493$ and $38^2+8^2 = 1508$.
+  lean:
+    status: open
+    scope: To be written.
+- id: ring-and-discs
+  place: Large and thin, the note on the rule for large discs
+  claim: Exactly $4709$ points with integer coordinates satisfy $x^2+y^2 \le 1493$, and exactly $4709$ satisfy $x^2+y^2 < 1508$. Moreover $18 < 4709-1493\pi < 19$ and
+    $28 < 1508\pi-4709 < 29$.
+  lean:
+    status: open
+    scope: To be written.
+- id: third-repair
+  place: The drill third-square
+  claim: For $n \ge 1$ let $x^2$ be the largest square $\le n$, $y^2$ the largest square $\le n - x^2$, and $z^2$ the smallest square $\ge n - x^2 - y^2$.
+    Then $n \le x^2+y^2+z^2 < n + 2\sqrt{2\sqrt2}\,\sqrt[8]n + 1$.
+  lean:
+    status: open
+    scope: To be written.
+- id: three-squares-within-two
+  place: The explanation of the drill third-square
+  claim: For each integer $n \ge 1$ one of $n$, $n+1$, $n+2$ is a sum of three squares of integers.
   lean:
     status: open
     scope: To be written.

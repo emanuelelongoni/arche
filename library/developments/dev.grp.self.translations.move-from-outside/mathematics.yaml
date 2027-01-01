@@ -1,19 +1,55 @@
 # The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
 - id: m1
-  place: '"The pentagon has no such neighbour"'
+  place: '"Does a larger figure always help?"'
   claim: The regular decagon's group consists of the pentagon's group and its products with the central half turn, so conjugation by its elements gives only inner automorphisms of D_5; every automorphism of D_5 that sends r to r or r^{-1} is inner, so each of the ten others sends r to r^2 or r^{-2}; no isometry of the plane conjugates a rotation by 72 degrees to one by 144 degrees.
   lean:
     status: open
     scope: To be written.
 - id: m2
-  place: '"What is left over"'
+  place: '"How much comes from outside?"'
   claim: Out(D_4) and Out(D_5) have two elements, Out(Q_8) has six, Out(S_3) is trivial.
   lean:
     status: open
     scope: To be written.
 - id: m3
-  place: The problem "Semitones and fifths"
-  claim: Conjugation by x -> 7x is an automorphism of the group D of maps x -> ±x + b modulo 12 that is not inner; the 48 maps x -> ax + b with a in {±1, ±5} form a group that normalises D, and they induce exactly 24 automorphisms of D; {0,4,7} goes to {0,1,4}, and multiplication by 7 carries none of the 24 major and minor chords to a major or minor chord.
+  place: 'The problem "Semitones and fifths"'
+  claim: 'Conjugation by x -> 7x is an automorphism of the group D of maps x -> ±x + b modulo 12 that is not inner; the 48 maps x -> ax + b with a in {±1, ±5} form a group that normalises D, and they induce exactly 24 automorphisms of D; {0,4,7} goes to {0,1,4}; with D acting by the same formulas on the 24 numbers 0, 1/2, 1, ... modulo 12, conjugation by the shift by one half is an automorphism of D that fixes each x -> x + b and sends -x + b to -x + b + 1, and no permutation of the twelve remainders induces it.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: '"Does a larger figure always help?", the arrows'
+  claim: 'For n >= 3, a permutation u of the remainders modulo n with u(x+1) - u(x) = a for all x has the form u(x) = ax + u(0) with a invertible modulo n; for n = 5 the solutions of uru^{-1} = r^2 are the five maps 2x + b, and conjugation by 2x sends -x + b to -x + 2b, so it preserves D_5 and is not inner; u(x) = 2x exchanges the pentagon and the star; for n = 6 there is no u with uru^{-1} = r^2; for n = 8 there is one with uru^{-1} = r^3.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m5
+  place: '"Every group", the corners named after turns'
+  claim: 'If u is the permutation x -> 2x of the remainders modulo 5 and f is conjugation by u on D_5, then f(r^x) = r^{2x}; so under the bijection x -> r^x the permutation u is the restriction of f to the turns.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m6
+  place: '"Every group", "One needs the condition" and the note beside it'
+  claim: 'Let G be a group. Every permutation pi of the set G with pi lambda(G) pi^{-1} = lambda(G) is lambda_g f with g = pi(e) and f an automorphism of G; lambda_g normalises lambda(G) and is no automorphism if g is not e; an automorphism f other than the identity does not lie in lambda(G).'
+  lean:
+    status: open
+    scope: To be written.
+- id: m7
+  place: '"How much comes from outside?", the turn by 135 degrees'
+  claim: 'Each of the eight motions of the regular octagon that do not belong to the group D_4 of the square is t d with d in D_4, where t is the turn by 45 degrees; so conjugation by it is conjugation by t after an inner automorphism, and it is not inner.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m8
+  place: 'The drill what-proves-outer'
+  claim: 'If G has more than one element and an automorphism f fixes only e, then f is not inner.'
+  lean:
+    status: open
+    scope: To be written.
+- id: m9
+  place: '"Glass with enough room"'
+  claim: 'Let G be a finite group with n elements, placed at the n unit vectors of R^n. They have pairwise distance sqrt(2) and lie in the hyperplane with coordinate sum 1, of dimension n - 1. Every permutation of them is induced by an isometry of this hyperplane, so every lambda_g and every automorphism f is one, f fixes the point e, and f lambda_g f^{-1} = lambda_{f(g)}. For V_4 on a regular tetrahedron lambda_a, lambda_b, lambda_c are the half turns about the lines through the middles of opposite edges, and the automorphism a -> b -> c -> a is a turn by 120 degrees about the axis through e. Five points with equal distances do not exist in R^3. An isometry of R^3 of order five is a rotation by 72 or 144 degrees, and its square has the other angle, so no isometry of R^3 conjugates it to its square.'
   lean:
     status: open
     scope: To be written.

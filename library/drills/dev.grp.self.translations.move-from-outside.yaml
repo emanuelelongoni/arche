@@ -3,7 +3,7 @@ piles:
 - name: from-outside
   title: Move it
   show: 2
-  place: after the bench with the star
+  place: after the question on six corners
   note: '*$ugu^{-1}$ does the same as $g$, with other names.* Rename the points.'
   items:
   - id: dev.grp.self.translations.move-from-outside/heptagon-move
@@ -25,10 +25,10 @@ piles:
     - no turn at all
     answer: 1
     notes:
-    - ''
+    - So it would be if $u$ commuted with $r$, as the turns do with one another. But $u(r(0)) = 3$ and $r(u(0)) = 1$.
     - ''
     - This is $u^{-1}ru$, since $3 \cdot 5 = 15$ leaves the remainder $1$.
-    - ''
+    - The map $u$ is no motion of the heptagon, and so one expects that it spoils the motions. Follow the arrows from $x$ to $x + 1$. They all become equally long.
     explanation: '$u(r(u^{-1}(x))) = 3(u^{-1}(x) + 1) = x + 3$, and this is $r^3$. In other words, every step from $x$ to $x + 1$ becomes the step from $3x$ to $3x + 3$. The map $u$ is not a motion of the heptagon, but conjugation by it carries every motion to a motion: $x \mapsto \pm x + b$ goes to $x \mapsto \pm x + 3b$.'
     lean:
       status: open
@@ -89,7 +89,7 @@ piles:
       needs: []
       world: any group
       load: 3
-      belief: A symmetry of a large order cannot be a conjugation.
+      belief: A symmetry that moves many elements cannot be a conjugation, and only a moved class proves that it is none.
     form: choice
     many: true
     question: Which of these facts proves that a symmetry $f$ of $G$ is not a conjugation by an element of $G$?
@@ -98,16 +98,19 @@ piles:
     - $f(x) \ne x$ for some $x$.
     - $G$ is commutative and $f$ is not the identity.
     - $f(z) \ne z$ for some $z$ in the centre.
+    - $G$ has more than one element, and $f(x) \ne x$ for all $x$ except $e$.
     answer:
     - 0
     - 2
     - 3
+    - 4
     notes:
     - ''
     - A conjugation from inside can do this, too. In $S_3$ conjugation by $(1\,2)$ carries $(2\,3)$ to $(1\,3)$.
     - ''
     - Conjugations leave the centre alone.
-    explanation: A conjugation $x \mapsto gxg^{-1}$ keeps every class and leaves every element of the centre alone.
+    - Conjugation by $g$ leaves $g$ itself alone. So only $g = e$ would be possible, and conjugation by $e$ moves nothing.
+    explanation: A conjugation $x \mapsto gxg^{-1}$ keeps every class, and it leaves alone every element of the centre and also $g$. That some elements move proves nothing, for this happens from inside in every group that is not commutative.
     lean:
       status: open
       scope: To be written.

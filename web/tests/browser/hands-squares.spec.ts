@@ -21,11 +21,14 @@ test("the primes that are 3 modulo 4 explain the empty numbers", async ({ page }
   await expect(plate).toContainText("Every empty number is struck, and no filled one.");
 });
 
-test("another order of the primes gives another number", async ({ page }) => {
+test("the compass finds a larger empty ring", async ({ page }) => {
   const plate = await at(page, "next.fifteen-steps");
-  await expect(plate).toContainText("n = 299");
-  await plate.getByRole("button", { name: "Exchange the primes 3 and 7" }).click();
-  await expect(plate).toContainText("n = 55");
+  await expect(plate).toContainText("covers as much as 47.1 squares");
+  await plate.getByRole("slider", { name: "Opening of the compass" }).focus();
+  await page.keyboard.press("End");
+  await expect(plate).toContainText("The largest of them covers 59.7 squares.");
+  await plate.getByRole("button", { name: "go there" }).click();
+  await expect(plate).toContainText("Between the radii √5165 and √5184");
 });
 
 test("the switches reach new points of the circle", async ({ page }) => {

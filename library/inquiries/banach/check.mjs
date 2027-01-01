@@ -64,6 +64,8 @@ for (const A of [[[40, 180], [390, 140], [350, 200]], [[25, 25], [35, 25], [25, 
     assert(abs(X.total(at, A) - l) < 1e-6, `${JSON.stringify(A)} ${X.total(at, A) - l}`), assert(abs(X.along([100, 180], A, arrows) - l) < 1e-9);
   }
   const A = [[25, 25], [25, 25 + 1e-10], [675, 25]], { at, arrows } = X.best(A); assert(X.total(at, A) - X.shadow(A, arrows) < 1e-6 && X.shadow(A, arrows) > 650 - 1e-6);
+  // 4.625 kilometres both ways, and the computer misses one of them by a hair
+  const H = [[50, 50], [250, 260], [250, 340]], h = X.best(H); assert.deepEqual(words(X.townWords(H[1], H, h.arrows, 80)).match(/\d\.\d\d/g), ["4.63", "4.63"]);
   const B = [[25, 25], [40, 45], [55, 65]], e = X.best(B).arrows, last = (P) => X.townWords(P, B, e, 80).split("Measured")[1]; for (let y = 25; y <= 415; y++) assert.equal(last([100, y]), last([100, 175]));
 }
 

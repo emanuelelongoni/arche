@@ -15,7 +15,7 @@ Call a field $(i, j)$ if it lies $i$ steps to the right of the corner and $j$ st
 :::piece clones
 :::
 
-*Press a clone, and it splits. First let a single clone begin in the corner. Then let three begin, one on each marked field.*
+*Press a clone to split it. If it cannot split, the picture says why. First let a single clone begin in the corner. Then let three begin, one on each marked field.*
 
 :::try corner
 One clone in the corner: can the three marked fields be emptied? And if three clones begin, one on each marked field? If you find a way, write it down. If you find none, write down how sure you are.
@@ -36,11 +36,11 @@ Give every clone a weight that depends only on its field, so that no move change
 +++ A hint
 Look at a single move. What must be true of the three weights in it?
 +++ Another hint
-One clone is replaced by two. If you treat above and right alike, how much must each of the two weigh?
+One clone is replaced by two. Try to give the two new clones the same weight at every split. How much must each of them weigh?
 +++ Ours
-The two new clones must weigh together as much as the one that split. If above and right are treated alike, each of them weighs half as much. So a clone on the field $(i, j)$ weighs
+The two new clones must weigh together as much as the one that split. If the two weigh the same at every split, each of them weighs half as much as the one that split. So a clone on the field $(i, j)$ weighs
 $$\frac1{2^{i + j}} .$$
-There are others, for instance $\frac1{3^i}\bigl(\frac23\bigr)^j$, if right and above are not treated alike.
+There are others, for instance $\frac1{3^i}\bigl(\frac23\bigr)^j$, if the two new clones need not weigh the same.
 :::
 
 From now on a clone on the field $(i, j)$ weighs $\frac1{2^{i + j}}$. Now weigh the board, not only the clones.
@@ -215,7 +215,7 @@ Three arrows are the witness. They do not see where the well is. Whoever moves t
 :::piece arrows
 :::
 
-*This picture begins again with the villages of the first one, wherever you have moved them. The yellow line under the picture measures the three ways along the arrows. All three arrows are drawn in the same scale. An arrow that is too short to be seen is not drawn, but it is counted.*
+*This picture begins with the villages where they stood at first. What you have moved in the other picture does not count here. The yellow line under the picture measures the three ways along the arrows. All three arrows are drawn in the same scale. An arrow that is too short to be seen is not drawn, but it is counted.*
 
 Do such arrows always exist? If one angle of the triangle is very wide, there is no place with three equal angles.
 
@@ -264,7 +264,7 @@ How much rain falls on the net? How much can fall on one square metre of it?
 Nothing of the rain is lost and nothing is added on the way. Take a thread of rain through a point of the disc. If the point lies on the net, the thread meets the net there. If not, one side of the disc is enclosed at this point. On that side the thread runs in a bounded part of space. It must leave this part somewhere, and not through the disc, which it meets only once. So it leaves through the net. Hence each thread that would hit the disc meets the net at least once, and at least as much rain falls on the net as on the disc. If in each second one litre falls on each square metre of level ground, it is one litre for each square metre of the disc. But a square metre of the net gets at most one litre, and less if it stands at a slant. So the net has at least as many square metres as the disc.
 :::
 
-The rain is a witness against all nets. If a net has a fold, a thread passes it several times, and some of these times from the wrong side. If one counts these as negative, the amount is the same for every net into which the flat one can be pulled. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
+The rain is a witness against all nets. If a net folds back over itself, a thread can pass it several times, and some of these times from the wrong side. If one counts these as negative, the amount is the same for every net into which the flat one can be pulled. For a flat frame straight rain is enough. If the frame is bent, one looks for a stream that is bent as well. It must cross the best net everywhere at a right angle with the speed $1$, it must nowhere be faster, and on the way nothing may be lost or added.
 
 :::try stream
 Let a net be given by the height $z = u(x, y)$ over a region $D$ of the plane, and let $W = \sqrt{1 + u_x^2 + u_y^2}$. In the whole column over $D$ let water flow with the velocity
@@ -281,7 +281,7 @@ The length of $(-u_x, -u_y, 1)$ is $W$, so the speed is $1$. The products with $
 
 The velocity does not depend on $z$, so what arises in a unit of volume is $-\bigl(\frac{u_x}W\bigr)_x - \bigl(\frac{u_y}W\bigr)_y$, and this is $0$ by assumption. Now take another net in the column with the same rim, and look at the bounded parts of space that the two enclose. Because no water arises there, as much flows in as out. (This is [the divergence theorem](A:ana.forms.divergence). It is proved there for a ball, and we use it for a region with finitely many smooth pieces as its surface.)
 
-The water crosses the first net upwards. So into an enclosed part *above* the first net it flows through the first net, and it can get out only through the other one. In an enclosed part *below* the first net it is the other way round: it comes in through the other net and leaves through the first. In both cases as much water passes through the other net as through that piece of the first. Through the first net it is exactly the area of the piece, for the water crosses it at a right angle with the speed $1$. Through the other it is at most the area. Where the two nets lie on each other, the areas are equal. So the first net has the smallest area.
+The water crosses the first net upwards. So into an enclosed part *above* the first net it flows through the first net, and it can get out only through the other one. In an enclosed part *below* the first net it is the other way round: it comes in through the other net and leaves through the first. If the other net folds back over itself, the water can cross it several times, in and out. Then count what flows the right way as positive and what flows back as negative: for a part above the first net the right way is out of the part, for a part below it is into the part. Counted so, in both cases as much water passes through the other net as through that piece of the first. Through the first net it is exactly the area of the piece, for the water crosses it at a right angle with the speed $1$. Through the other it is at most the area, for the speed is $1$ and what flows back only makes the amount smaller. Where the two nets lie on each other, the areas are equal. So the first net has the smallest area.
 :::
 
 :::law The stream as a witness
@@ -368,7 +368,7 @@ A mixed plan of yours has a list of results, one number for each column. Look at
 +++ Another hint
 If not, there is a wall. Why can none of the numbers in its vector $w$ be negative? Then divide by their sum.
 +++ Ours
-For a mixed plan $p$ let $r(p)$ be the list of its averages against the columns. Let $C$ be the set of all lists $y$ with $y \le r(p)$ in each place, for some $p$. It contains with two lists all that lie between them. It is closed: if lists $y_k \le r(p_k)$ go to $y$, one can choose a part of the sequence for which the $p_k$ go to a plan $p$, since the plans form a closed and bounded set. Then $y \le r(p)$.
+For a mixed plan $p$ let $r(p)$ be the list of its averages against the columns. Let $C$ be the set of all lists $y$ with $y \le r(p)$ in each place, for some $p$. With two lists $y$ and $z$ it contains the whole segment between them. For if $y \le r(p)$ and $z \le r(q)$ in each place, and $0 \le t \le 1$, then $ty + (1 - t)z \le r(tp + (1 - t)q)$. It is closed: if lists $y_k \le r(p_k)$ go to $y$, one can choose a part of the sequence for which the $p_k$ go to a plan $p$, since the plans form a closed and bounded set. Then $y \le r(p)$.
 
 If $(v, \dots, v)$ is in $C$, you have the plan that was promised. If not, let $q$ be the point of $C$ nearest to it. There is one: take any point of $C$; only the points of $C$ that are not farther away matter, and they form a closed and bounded set. Let $w = (v, \dots, v) - q$. As with the bottles, $w \cdot y \le w \cdot q < w\cdot(v, \dots, v)$ for all $y$ in $C$.
 
@@ -409,7 +409,9 @@ Which lot do you choose if the other one knows it? How much can you promise your
 +++ A hint
 A lot over the whole numbers gives each number a chance, and all chances together are $1$. How large is the chance that your number lies above a very large $N$?
 +++ Ours
-Whatever lot you take, the chances add up to $1$. So for each $\varepsilon > 0$ there is an $N$ such that your number lies above $N$ with a chance less than $\varepsilon$. The other one writes $N + 1$ and wins with a chance larger than $1 - \varepsilon$. So you can promise yourself nothing more than the worst, $-1$.
+Whatever lot you take, the chances add up to $1$. So for each $\varepsilon > 0$ there is an $N$ such that your number lies above $N$ with a chance less than $\varepsilon$. The other one writes $N + 1$ and wins with a chance larger than $1 - \varepsilon$. So you can promise yourself nothing more than the worst, $-1$, and in this respect all lots are equally bad.
+
+Still there is a difference. If your lot uses only finitely many numbers, the other one writes a larger one and wins for certain. If it uses numbers as large as you like, for instance $n$ with the chance $\frac1{2^n}$, you win with a positive chance against every answer, also against a lot. So if you also want that nobody can beat you for certain, choose such a lot. The other one can come as near to $+1$ on average as they like, but never reach it.
 
 But the other one is no better off. Whatever lot *they* take, you can answer in the same way, and so they cannot hold you to anything less than $+1$.
 :::
@@ -491,7 +493,7 @@ For the chosen part, $P_n(1) = 1$ and $P_n(g) \ge 0$ if $g \ge 0$. Both remain t
 If both sides choose a number from $0$ to $1$ and the win $f(x, y)$ is continuous, there is a value $v$, and both sides have a lot that reaches it.
 :::
 
-The fact that was used is [the theorem of Banach and Alaoglu](A:ana.duality.alaoglu). For continuous functions on the road it says: if infinitely many measurements never show more than the largest size of the function, one can choose a part of them that settles down at every single question. Look at the game with the *root* of the distance in the piece. There all places are used, and with more places the needles become lower. But nothing escapes, for the road has two ends. The pictures suggest a lot that is spread over the whole road, thicker at the ends than in the middle. We have not proved this.
+The fact that was used is [the theorem of Banach and Alaoglu](A:ana.duality.alaoglu). For continuous functions on the road it gives this: let $L_1, L_2, \dots$ be measurements that are *linear*, and let none of them ever show more than the largest size of the function, $|L_n(g)| \le \max|g|$. Then one can choose a part of the sequence that settles down at every single question $g$. One makes it settle down first on a list of functions that come near to all others, here the polynomials with rational coefficients. Look at the game with the *root* of the distance in the piece. There all places are used, and with more places the needles become lower. But nothing escapes, for the road has two ends. The pictures suggest a lot that is spread over the whole road, thicker at the ends than in the middle. We have not proved this.
 
 :::read R:dev.ana.duality.alaoglu.one-question-at-a-time | One question at a time
 How a sequence can settle down for every single question, and yet not for all questions together.

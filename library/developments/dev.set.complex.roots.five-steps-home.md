@@ -46,10 +46,10 @@ One begins at $0$, and $0$ is not the centre. After $m$ steps the point $0$ has 
 One can calculate it, too. Let $s=1+u+\dots+u^{m-1}$. Then $us=s-1+u^m$, so $(1-u)s=1-u^m$. This is the formula for the sum of a geometric series.
 :::
 
-So if $u\ne1$, home is reached exactly when the *direction* of the first step comes back. (For $u=1$ one goes straight on, always in the same direction, and is never home.) A number of length $1$ whose angle is $\frac kn$ of a whole turn has the $m$-th power $1$ exactly if $m\cdot\frac kn$ is a whole number.
+So if $u\ne1$, home is reached exactly when the *direction* of the first step comes back. (For $u=1$ one goes straight on, always in the same direction, and is never home.) A number of length $1$ whose angle is $\frac kn$ of a whole turn has the $m$-th power $1$ exactly if $m\cdot\frac kn$ is a whole number. (Here and below, $n$ and $m$ are positive whole numbers, $k$ is any whole number, and $\gcd(k,n)$ is the greatest common divisor of $k$ and $n$.)
 
 :::pause
-Now find the answer for three eighths. And in general: what is the smallest $m\ge1$ such that $\frac{mk}n$ is a whole number?
+Now find the answer for three eighths. And in general: what is the smallest positive whole number $m$ such that $\frac{mk}n$ is a whole number?
 +++
 $\frac{3m}8$ is a whole number only if $8$ divides $m$, because $3$ and $8$ have no common divisor greater than $1$. So one needs eight steps, and meanwhile one has turned round three times.
 
@@ -69,13 +69,13 @@ Now take the angle of $3+4i$, that is $u=\frac{3+4i}5$. The centre of this walk 
 One is home after $m$ steps exactly if $u^m=1$. As $u^m$ is $(3+4i)^m$ divided by $5^m$, this means $(3+4i)^m=5^m$. So whole numbers can decide.
 
 :::write never proof | A remainder that stays
-Calculate $(3+4i)^2$, and look at the remainders of the two parts on division by $5$. Then show that no power of $3+4i$ with an exponent $m\ge1$ is a real number.
+Calculate $(3+4i)^2$, and look at the remainders of the two parts on division by $5$. Then show that no power of $3+4i$ with a positive whole exponent $m$ is a real number.
 +++ hint
 $(3+4i)^2=-7+24i$. Which remainders have $-7$ and $24$?
 +++
 $-7=-10+3$ and $24=20+4$. The remainders are $3$ and $4$ again. And this goes on: if $x+yi$ has parts with the remainders $3$ and $4$, then
 $$(x+yi)(3+4i)=(3x-4y)+(4x+3y)i$$
-has parts with the remainders of $9-16=-7$ and $12+12=24$, so $3$ and $4$. So the imaginary part of every power leaves the remainder $4$ on division by $5$. It is never $0$, and no power is real.
+has parts with the remainders of $9-16=-7$ and $12+12=24$, so $3$ and $4$. So the imaginary part of every power with a positive whole exponent leaves the remainder $4$ on division by $5$. It is never $0$, and no power is real.
 :::
 
 So the walk never comes home, neither after $61$ steps nor after a million. The angle $53.13010\ldots°$ of the triangle with the sides $3$, $4$, $5$ is no fraction of a whole turn. [For which whole coordinates this happens](/read/dev.ring.gauss.directions.never-again) is known: for all except those on the two axes and the two diagonals.
@@ -128,8 +128,6 @@ Let $w$ be any number other than $0$. Which $z$ have $z^5=w$? The length of $z$ 
 On the left the five solutions of $z^5=1$. On the right the five solutions of $z^5=w$ for another number $w$. The angle of $w$ is divided by five once, and then one goes on by fifths of a whole turn.
 :::
 
-Below, $n$ and $m$ are positive whole numbers, $k$ is any whole number, and $\gcd(k,n)$ is the greatest common divisor of $k$ and $n$.
-
 :::atom set.complex.roots | Every number has all its roots
 Let $n\ge1$, let $w\ne0$ have the angle $\varphi$, and let $\zeta$ be the number of length $1$ whose angle is an $n$-th of a whole turn.
 
@@ -137,7 +135,7 @@ Let $n\ge1$, let $w\ne0$ have the angle $\varphi$, and let $\zeta$ be the number
 
 (b) The solutions of $z^n=1$ are $1,\zeta,\dots,\zeta^{n-1}$. For $n\ge2$ their sum is $0$.
 
-(c) The smallest $m\ge1$ with $(\zeta^k)^m=1$ is $\frac n{\gcd(k,n)}$.
+(c) For every whole number $k$ the smallest positive whole number $m$ with $(\zeta^k)^m=1$ is $\frac n{\gcd(k,n)}$.
 
 (d) For complex numbers $a\ne0$, $b$, $c$ the equation $az^2+bz+c=0$ has the solutions $\frac{-b\pm s}{2a}$, where $s$ is a number with $s^2=b^2-4ac$. There is always such an $s$.
 :::

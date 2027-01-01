@@ -15,7 +15,7 @@ export function Ballot({ votes, on, mark, show }: { votes: Votes; on: (a: number
   });
   const pairs = votes.flatMap((_, a) => votes.flatMap((_, b) => (a < b ? [[a, b]] : [])));
   return (
-    <svg viewBox="0 0 320 320" className="art ballot" role="group" aria-label="The things and the votes of their pairs">
+    <svg viewBox="-12 -12 344 344" className="art ballot" role="group" aria-label="The things and the votes of their pairs">
       {pairs.map(([a, b]) => {
         const [win, lose] = votes[a][b] ? [a, b] : [b, a];
         const [[x, y], [u, v]] = [at[lose], at[win]];
@@ -48,7 +48,7 @@ export function Ballot({ votes, on, mark, show }: { votes: Votes; on: (a: number
           <text x={x} y={y + 7}>
             {show(i)}
           </text>
-          <text className="ballot__name" x={160 + (x - 160) * (n === 4 ? 1.29 : 1.27)} y={(n === 3 ? 182 : 160) + (y - (n === 3 ? 182 : 160)) * (n === 4 ? 1.29 : 1.27) + 6}>
+          <text className="ballot__name" x={160 + (x - 160) * (n === 4 ? 1.4 : 1.33)} y={(n === 3 ? 182 : 160) + (y - (n === 3 ? 182 : 160)) * (n === 4 ? 1.4 : 1.33) + 6}>
             {NAMES[i]}
           </text>
         </g>

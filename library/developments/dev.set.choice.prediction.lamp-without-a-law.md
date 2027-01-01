@@ -19,7 +19,7 @@ Is there a method with which you are right at most moments, *whatever* the lamp 
 
 One would say that the past is of no use here. It contains no hint. If there are two colours, one might hope to be right half of the time by luck, and an enemy will spoil that too.
 
-## The enemy on the stairs
+## One step after the other
 
 Let us first look at a lamp that changes only at the moments $0,1,2,\dots$ Here common sense is right. The enemy knows your method. At the moment $0$ the method names a colour, and the lamp takes another one. At the moment $1$ you know what was at $0$, your method names a colour, and the lamp takes another one. So it goes on. You are wrong *at every moment*.
 
@@ -37,7 +37,7 @@ A *history* says for every moment which colour the lamp has. There is a huge set
 
 Now decide, once and for all, *which histories you prefer to believe*. Put them all in a row. And then always believe the first history in the row that fits what you have seen. At the moment $t$ name the colour that this history has at $t$.
 
-Here is a small case, in which one can carry it out. There are $24$ moments and two “colours”, on and off. In the row stand first the simplest histories: always off, always on, then those that change after every moment, and so on. The longer one needs to describe a history, the later it stands. Choose what the lamp does, and then go through the moments.
+Here is a small case, in which one can do it. There are $24$ moments and two “colours”, on and off. In the row stand first the simplest histories: always off, always on, then those that change after every moment, and so on. The longer one needs to describe a history, the later it stands. Choose what the lamp does. Then go through the moments, by dragging the number of the moment.
 
 ::live choice/forecast
 
@@ -46,7 +46,7 @@ Try to annoy the forecaster. You will succeed, since these are moments with a ne
 [Let us see why.][^beliefs] Let $h$ be the true history. At the moment $s$ you believe $h_s$, and at a later moment $t$ you believe $h_t$. The history $h_t$ agrees with the truth before $t$, and so also before $s$. So at the moment $s$ it would have fitted too. But you believed the *first* one that fits. So $h_s$ stands before $h_t$ in the row, or they are the same. And if you were wrong at $s$, they are not the same. For $h_t$ has at the moment $s$ the true colour, and $h_s$ has not.
 
 [^beliefs]: ![beliefs]
-  Below is the true lamp, and above it are the beliefs, one for each error. Each belief follows the truth up to its cross. The next one follows it further, and so it would have fitted before too. It was not taken, because it stands later in the row.
+  Below is the true lamp, and above it are the beliefs, one for each of the first four errors. Each belief follows the truth up to its cross. The next one follows it further, and so it would have fitted before too. It was not taken, because it stands later in the row.
 
 > If you are wrong at $s$, every belief that you have later stands later in the row than $h_s$.
 
@@ -58,7 +58,7 @@ Now look at the set of all moments at which you are wrong, and take any non-empt
 
 So *the set of your errors is itself well-ordered*, by time. It may be infinite. But every non-empty part of it has a first moment.
 
-What does such a set of moments look like on the line? After each error, except perhaps a last one, there is a *next* error. Between the two lies [an interval without any][^gaps]. In this interval there are fractions. Take the one that comes first in a fixed list of all fractions, and nothing has to be chosen. Different errors have different intervals, which do not overlap, and so different fractions. But the fractions fit into a list, and so the errors do too.
+What does such a set of moments look like on the line? After each error, except perhaps a last one, there is a *next* error, for the later ones have a first. Between the two lies [an interval without any][^gaps]. In this interval there are fractions. Take the one that comes first in a fixed list of all fractions, and nothing has to be chosen. Different errors have different intervals, which do not overlap, and so different fractions. But the fractions fit into a list, and so the errors do too.
 
 [^gaps]: ![gaps]
   Errors on the line of time. After each one comes a stretch without errors. They may crowd together towards a moment from the left, but never from the right.
@@ -67,7 +67,7 @@ What does such a set of moments look like on the line? After each error, except 
 Let $W$ be a set of real numbers that is well-ordered by the usual order. Then $W$ is countable. The axiom of choice is not used.
 :::
 
-So you are wrong at countably many moments at most. The line has [more than countably many](/read/dev.set.match.missing-set.never-on-the-list). In every hour, and in every second, you are right at nearly all moments. *And this holds for every history, without any law.*
+So you are wrong at countably many moments at most, that is, at no more than fit into a list. The line has [more than countably many](/read/dev.set.match.missing-set.never-on-the-list). In every hour, and in every second, you are right at nearly all moments. *And this holds for every history, without any law.*
 
 How can this be, if the past says nothing about the present? The past does not say what is true. It says which histories are *refuted*. Each error refutes one more belief, and the beliefs move only forwards in the row. Forwards in a well-ordered row, and forwards in time: on the real line there is not enough room for more than countably many such steps.
 
@@ -84,7 +84,7 @@ Assume the axiom of choice.
 Christopher Hardin and Alan Taylor proved this [in 2008](https://doi.org/10.1080/00029890.2008.11920502). The number of colours does not matter. There may be as many as you like, one for each real number, say.
 
 :::recall guess
-Countably many errors in the worst case, and often fewer. Compare this with the lamp on the stairs, where you can be wrong always. There too the set of errors is well-ordered. But in $0,1,2,\dots$ this says nothing, for there every set of moments is well-ordered.
+Countably many errors in the worst case, and often fewer. Compare this with the lamp that changes only at the moments $0,1,2,\dots$, where you can be wrong always. There too the set of errors is well-ordered. But in $0,1,2,\dots$ this says nothing, for there every set of moments is well-ordered.
 :::
 
 ::drills beliefs
@@ -111,9 +111,15 @@ Look at the order of the words. What is fixed in the theorem, and what is fixed 
 The theorem fixes a *history* and speaks of nearly all *moments*. The sentence about the coins fixes a *moment* and speaks of the chance over all *histories*. These are two different things. The one does not contradict the other.
 :::
 
-But one would like to go from the one to the other. Take all pairs of a history and a moment between $0$ and $1$, and ask for the share of those pairs in which the forecaster is wrong. If one goes through the histories first, one finds for each of them the share $0$, since countably many moments have the length $0$. If one goes through the moments first, one finds one half each time, if anything at all. For turn the coin of this one moment to its other side. The past does not notice, the forecast is the same, and right becomes wrong. But for every set that can be measured both ways of counting give the same. (This is Fubini's theorem, which we quote.)
+But one would like to go from the one to the other. Take all pairs of a history and a moment between $0$ and $1$, and ask for the share of those pairs in which the forecaster is wrong.
 
-So the set of these pairs cannot be measured, since $0$ is not $\frac12$. We have met such sets before. [The left socks](/read/dev.set.choice.socks-of-numbers.which-is-the-left-sock) have no length, and here certain errors have no chance. Once more the axiom of choice has made something that is there and that nobody can show. Nobody will ever grow rich with this forecaster. To carry out the method, one would need a row of all histories, and nobody has one.
+If one goes through the *histories* first, one finds for each of them the share $0$, since countably many moments have the length $0$.
+
+If one goes through the *moments* first, one finds one half each time, provided that the histories with an error at this moment have a chance at all. For turn the coin of this one moment to its other side. The past does not notice, the forecast is the same, and right becomes wrong.
+
+But for every set that can be measured both ways of counting give the same. (This is Fubini's theorem, which we quote.)
+
+So the set of these pairs cannot be measured, since $0$ is not $\frac12$. We have met such sets before. [The left socks](/read/dev.set.choice.socks-of-numbers.which-is-the-left-sock) have no length, and the set of these pairs has none either. It is not that it has the length $0$. No length can be given to it. Once more the axiom of choice has made something that is there and that nobody can show. Nobody will ever grow rich with this forecaster. To carry out the method, one would need a row of all histories, and nobody has one.
 
 You may remember [the people with hats](/read/dev.set.maps.choice.hats-in-a-line), who see all hats ahead of them and do not know their own. They too are right with finitely many exceptions, and nobody can write their plan down. It is the same theorem, with the line of people read backwards. The last problem shows this. And there the forecaster on the real line gets even more than the present: at nearly every moment also a little piece of the future.
 

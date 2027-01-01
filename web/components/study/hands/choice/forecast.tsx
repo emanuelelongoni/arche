@@ -66,7 +66,7 @@ export default function Forecast() {
         </div>
       </div>
       <div className="lamps__refuted">
-        <span>Refuted so far, one after the other. What is underlined is repeated.</span>
+        <span>Refuted so far, one after the other. The part that is underlined is repeated for ever.</span>
         <div>{refuted.length ? refuted.map((h, i) => <Short key={i} {...h} />) : "none"}</div>
       </div>
       <div className="duo__say" aria-live="polite" style={{ "--say": "5.4em" } as React.CSSProperties}>

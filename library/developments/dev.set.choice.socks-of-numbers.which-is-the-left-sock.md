@@ -35,12 +35,12 @@ Each of the two sets contains positive and negative numbers.
 
 One thing we know already. [At the round table](/read/dev.set.choice.fair-rule.rock-paper-scissors) no rule could name a winner, because a turn left the picture as it was and nobody in place. Here *the mirror* does the same. It carries every pair to itself and exchanges its two socks. So a rule that treats left and right alike has no chance, not even for a single pair. But our line has a left and a right, and a rule may use them. Is this enough?
 
-Let us try it with larger steps. Add to $x$ not all fractions, but only the *integers*. The set $x+\mathbb Z$ also has its mirror image $-x+\mathbb Z$. But now there is a rule. The numbers of the set stand at the distance $1$ from each other. So there is a first one to the right of $0$, and in the mirror image too. Of the two sets take the one that [comes first][^first]. For irrational $x$ they never come at the same time.
+Let us try it with larger steps. Add to $x$ not all fractions, but only the *integers*. The set $x+\mathbb Z$ also has its mirror image $-x+\mathbb Z$. But now there is a rule. Neighbouring numbers of the set have the distance $1$. So there is a first one to the right of $0$, and in the mirror image too. Of the two sets take the one that [comes first][^first]. For irrational $x$ they never come at the same time.
 
 [^first]: ![first]
   The set $x+\mathbb Z$ has one number $r$ between $0$ and $1$, and its mirror image has the number $1-r$ there. The left sock is the one whose number is smaller than $\frac12$. The number $\frac12$ itself does not occur, since $x$ is irrational.
 
-The same works with half steps, with thirds, and with the steps $\frac1n$ for every $n$. So let the steps become finer and finer. All fractions together are what comes in the end. Look at what becomes of the left sock, for $n=1,2,3,\dots$ and then for $n=1,2,4,8,\dots$
+The same works with half steps, with thirds, and with the steps $\frac1n$ for every $n$. So let the steps become finer and finer. Every fraction is a multiple of some step $\frac1n$, and so all steps together give all fractions. Look at what becomes of the left sock, for $n=1,2,3,\dots$ and then for $n=1,2,4,8,\dots$
 
 ::live choice/left-sock
 
@@ -72,7 +72,7 @@ So $A$ would fill exactly one half of each interval, of each long one and of eac
 
 The same is true for all sets that have a length at all. We [use a theorem for this][^crowded], which says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
 
-[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). "To have a length" means here: to be *Lebesgue measurable*. All intervals are of this kind, and with sets of this kind also their complements and the unions of countably many of them.
+[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). There it is said of Borel sets, and every measurable set contains a Borel set of the same length. "To have a length" means here: to be *Lebesgue measurable*. All intervals are of this kind, and with sets of this kind also their complements and the unions of countably many of them.
 
 So let us suppose that $A$ has a length.
 
@@ -121,7 +121,7 @@ There is no function $\lambda$ that assigns to every subset of $\mathbb R$ a num
 (c) $\lambda(A_0\cup A_1\cup\cdots)=\lambda(A_0)+\lambda(A_1)+\cdots$ for all disjoint sets $A_0,A_1,\ldots$
 :::
 
-In analysis one draws a modest conclusion. One keeps the three properties and gives a length to some sets only, the measurable ones. All sets that one meets there are of this kind.
+In analysis one draws a modest conclusion. One keeps the three properties and gives a length to some sets only, the measurable ones. Nearly all sets that one meets there are of this kind.
 
 In space something still stranger happens. There one can cut a ball into *finitely many* pieces, move these, and put them together to two balls, each as large as the first one. This is a theorem of Stefan Banach and Alfred Tarski from 1924, and we do not prove it here. The pieces are made with choices of this kind, and they cannot all have a volume. Otherwise the volumes of the pieces would add up to one ball and also to two.
 
@@ -129,13 +129,13 @@ In space something still stranger happens. There one can cut a ball into *finite
 
 Nobody can show you the set of the left socks. What exactly does this mean? Three statements are easily mixed up.
 
-1. *No rule is known.* This is a report about what people have found. It could change tomorrow.
+1. *No rule is known.* This is a report about what people have found. Such a report alone could change tomorrow.
 2. *No rule gives a set that has a length.* This we have proved. So no rule that is built from intervals by complements and countable unions will do. This will not change.
 3. *Without an axiom of choice one cannot prove that there is such a set.* This is a statement about axioms, and it is much harder. We quote it.
 
 The third one goes back to [Robert Solovay][^solovay]. He showed: even with dependent choice, which is enough for nearly all of analysis, the usual axioms do not prove that there is a set without a length.
 
-[^solovay]: His theorem appeared in 1970. He assumes that a certain stronger list of axioms is free of contradictions. So under this assumption dependent choice does not give a choice from all our pairs.
+[^solovay]: His theorem appeared in 1970. He assumes that a certain stronger list of axioms is free of contradictions. So under this assumption dependent choice does not give a choice from all our pairs. He also showed, under the same assumption: even with the axiom of choice one cannot prove of any definition that it gives a set without a length.
 
   For our socks one can even do without the stronger list. Saharon Shelah showed in 1984: if the usual axioms are free of contradictions, then with dependent choice they do not prove that there is a set without the *property of Baire*. This is a cousin of having a length. A set of left socks never has this property either, as one shows with [Baire's theorem](/read/dev.set.choice.spanning-tree.railway).
 
@@ -163,7 +163,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A rule for pairs must depend on the pair only, and not on the element with which one happened to begin.
 - Each irrational $x$ gives a pair of sets, $x+\mathbb Q$ and $-x+\mathbb Q$. Whoever chooses one from each pair has made a set without a length.
 - The reason is symmetry. The set and its mirror image would both fill one half of every interval, and a set that has a length fills some interval almost completely, or its length is $0$.
-- No notion of length for *all* sets of real numbers is unchanged by shifts, adds up over countably many pieces and gives the unit interval the length $1$.
+- With the axiom of choice there is no notion of length for *all* sets of real numbers that is unchanged by shifts, adds up over countably many pieces and gives the unit interval the length $1$.
 - "No rule is known", "no rule gives something measurable" and "it cannot be proved without an axiom" are three different statements.
 :::
 

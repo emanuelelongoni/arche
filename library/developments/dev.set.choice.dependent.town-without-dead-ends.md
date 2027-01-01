@@ -38,13 +38,13 @@ No. Whoever leaves $a$ has chosen a lane, say the one with $n$ steps, and after 
 
 So "walks of every length" and "an endless walk" are two things. The walks for different $n$ need not continue each other. The walk with a thousand steps may begin in a wholly different direction from the one with ten.
 
-This town has dead ends, and ours has none. So it refutes only the *argument*, and not the claim. In a town without dead ends every walk can be continued. But our induction has not become any stronger by this. It still proves, for each $n$, that there is some walk with $n$ steps. To get an endless one, somebody must decide on every square which street to take. And these are infinitely many decisions.
+This town has dead ends, and ours has none. So it refutes only the *argument*, and not the claim. In a town without dead ends every walk can be continued. But our induction has not become any stronger by this. It still proves, for each $n$, that there is some walk with $n$ steps. To get an endless one, somebody must decide, on each square to which the walk comes, which street to take. And these are infinitely many decisions.
 
 ::drills lengths
 
 ## A rule for the next step
 
-Suppose that the streets of the town have numbers. Then there is no difficulty. Take on every square the street with the smallest number. Now the next square is a *function* of the square on which you stand, and a function that says what comes next [defines one sequence](/read/dev.set.numbers.recursion.postman), all of it, for all $n$.
+Suppose that on every square the streets that leave it have different numbers from $0,1,2,\dots$ Then there is no difficulty. Take on every square the street with the smallest number. Now the next square is a *function* of the square on which you stand, and a function that says what comes next [defines one sequence](/read/dev.set.numbers.recursion.postman), all of it, for all $n$.
 
 :::pause
 The squares of a town are the fractions. From $x$ a street leads to each larger fraction whose distance from $x$ is less than $1$. Write down an endless walk.
@@ -146,10 +146,10 @@ With this theorem we could [make room](/read/dev.set.size.square.blind-to-the-pl
 
 From now on you will see these small payments everywhere.
 
-- "For each $n$ choose a point $x_n$ of the set at a distance less than $\frac1n$." Here all choices can be made at once. This is countable choice.
+- "For each $n$ choose a point $x_n$ of the set at a distance less than $\frac1n$ from $a$." Here all choices can be made at once. This is countable choice.
 - "Write a list of each of the countable sets $X_0,X_1,X_2,\dots$" This is how one shows that [all their elements fit into one list](/read/dev.set.match.next-fraction.no-fraction-twice). For each set some list has to be taken, and this can be done at once. It is countable choice again, and it is easily overlooked.
 - "Take a point, then a smaller ball inside the ball, then a smaller one inside that." Here each choice waits for the one before. This is dependent choice, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this.
-- "If a partial order has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.
+- "If a partial order is not empty and has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.
 - "Take the smallest number that does it." Here nothing is paid.
 
 Neither of the two weaker axioms gives the next stronger one. [This is quoted][^quoted] and not proved here. So there are four steps on the stair: no choice, countable choice, dependent choice, and the full axiom.
@@ -183,6 +183,6 @@ Let $x\mathrel Ry$ mean that $x<y$. No $x$ is maximal, so for every $x$ there is
 If the elements of $X$ fit into a list, fix such a list. Let $x_0$ be its first element, and let $x_{n+1}$ be the first element in the list that is larger than $x_n$. This is a rule, and no axiom of choice is used.
 :::
 
-In the last problem the squares are the real numbers. They fit into no list, and still there is often a rule. Use that a closed and bounded set of real numbers that is not empty [has a least element](/read/dev.ana.line.equivalent-forms.six-promises), since it contains its greatest lower bound.
+In the last problem the squares are the real numbers. They fit into no list, and still there is often a rule. Use that a closed and bounded set of real numbers that is not empty has a least element. For it has [a greatest lower bound](/read/dev.ana.line.equivalent-forms.six-promises), and as it is closed, this bound belongs to it.
 
 ::problem x.set.choice.streets

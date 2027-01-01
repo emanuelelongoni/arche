@@ -62,7 +62,7 @@ piles:
       Yes. Call a square *good* if walks of every length begin on it. So $a$ is good. And from a good square a street
       leads to another good one, or to itself. Otherwise each of the finitely many next squares would have a greatest
       length, and the greatest of these, plus $1$, would bound the walks from the good square. So among the good squares
-      that one reaches from $a$ there is no dead end, and dependent choice gives the walk. This is *König's lemma*. In the town with the lanes
+      that one reaches from $a$ there is no dead end, and dependent choice gives an endless walk. If it does not begin at $a$, put a finite walk from $a$ to its first square in front. This is *König's lemma*. In the town with the lanes
       infinitely many streets leave $a$, and there is no greatest among infinitely many lengths. So look at how many
       streets leave a square, and not only at the dead ends.
     lean:
@@ -80,7 +80,7 @@ piles:
       belief: If every walk can be continued, induction gives an endless one.
     form: fault
     question: >-
-      A town without dead ends, and its squares are any set at all. Somebody wants to prove without any axiom of
+      A town without dead ends, and its squares are any set that is not empty. Somebody wants to prove without any axiom of
       choice that there is an endless walk. Which is the first line that does not follow?
     lines:
     - There is a walk with $0$ steps.
@@ -273,7 +273,7 @@ piles:
     explanation: >-
       The ten letters are $c,a,c,c,a,b,b,d,a,c$. New are $c$ at place $1$, $a$ at place $2$, $b$ at place $6$ and
       $d$ at place $8$. These are four letters, as many as the last list has. The second list adds one, the third
-      one, the fourth one. But it may happen that a list adds nothing, if later ones are as long as necessary.
+      one, the fourth one. But it may happen that a list adds nothing, namely if all its letters have occurred in earlier lists.
     lean:
       status: open
       scope: To be written.

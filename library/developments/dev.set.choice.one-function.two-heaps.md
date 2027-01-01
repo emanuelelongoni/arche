@@ -112,7 +112,7 @@ Let $(X_i)_{i\in I}$ be a family of non-empty sets. Get a choice function from Z
 Order the *unfinished* choices. Such a choice takes one element from each of *some* of the sets $X_i$, and none from the others. One lies below another if the other one chooses the same and perhaps from more sets.
 
 1. To have chosen from no set at all is an unfinished choice. So the order is not empty.
-2. In a chain no two members contradict each other. So all of them together are an unfinished choice, and it is an upper bound.
+2. The empty chain has the choice from no set as an upper bound. In any other chain no two members contradict each other. So all of them together are an unfinished choice, and it is an upper bound.
 3. Take a maximal one. If a set $X_i$ were still without a choice, one could take an element of it, since it is not empty, and add it. This is *one* choice, and for one choice nobody needs an axiom. So no set is left.
 
 It is the matching of the two heaps once more: what cannot be continued is finished.
@@ -141,7 +141,7 @@ So there are at least four forms. They do not sound alike at all.
 - *Comparison.* Of two sets one fits into the other.
 - *The well-ordering theorem.* Every set can be put in a row in which every non-empty part has a first element.
 
-Jerry Bona has said about three of them: *The axiom of choice is obviously true, the well-ordering theorem obviously false, and who can tell about Zorn's lemma?* It is a joke, and it is a good one, because all three are equivalent. What one finds obvious says something about the wording.
+Jerry Bona has said about three of them: *The axiom of choice is obviously true, the well-ordering principle obviously false, and who can tell about Zorn's lemma?* It is a joke, and it is a good one, because all three are equivalent. What one finds obvious says something about the wording.
 
 There are many more. Two of them are near relatives of Zorn's lemma: that in a partial order every chain lies in a maximal chain, by Felix Hausdorff, and a form for families of sets that are decided by their finite parts, which is called *Tukey's lemma*. Others come from far away. Each non-empty set can be made into a group: [this too is the axiom](/read/dev.grp.order.every-set-a-group.some-operation). In [the next part](/read/dev.set.choice.spanning-tree.railway) we look for it in graphs and in spaces.
 
@@ -186,7 +186,7 @@ For the union of a chain you have to show that nobody gets two partners.
 +++
 A partial matching is a set $g$ of pairs $(x,y)$ with $x\in X$ and $y\in Y$ in which no $x$ and no $y$ occurs in two different pairs. Order the partial matchings by inclusion.
 
-The empty set is a partial matching. Let a chain of partial matchings be given that is not empty, and let $g$ be its union. Two pairs of $g$ lie in two members of the chain, and one of these contains the other. So both pairs lie in one partial matching, and if they are different, they have neither $x$ nor $y$ in common. So $g$ is a partial matching, and an upper bound of the chain.
+The empty set is a partial matching, and so the empty chain has an upper bound too. Let a chain of partial matchings be given that is not empty, and let $g$ be its union. Two pairs of $g$ lie in two members of the chain, and one of these contains the other. So both pairs lie in one partial matching, and if they are different, they have neither $x$ nor $y$ in common. So $g$ is a partial matching, and an upper bound of the chain.
 
 By Zorn's lemma there is a maximal partial matching $g$. Suppose that some $x\in X$ and some $y\in Y$ did not occur in it. Then $g$ together with $(x,y)$ would be a larger partial matching. So all $x\in X$ occur, and then $g$ is an injective map $X\to Y$. Or all $y\in Y$ occur, and then $g$ read backwards is an injective map $Y\to X$.
 :::

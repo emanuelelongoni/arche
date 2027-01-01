@@ -27,7 +27,7 @@ It matters that I may look at one number before I name the next set. If I had to
 
   Three looks are not enough either, however cleverly one asks. A computer that tries all ways of asking finds this at once.
 
-## The next set is the old one and its name
+## The next set is the old one and its number
 
 First I look at the empty set. You have written $2$, say. Then I look at $\lbrace2\rbrace$. Beside it you have written $3$, and I look at $\lbrace2,3\rbrace$. *I always add the number that I have just read.*
 
@@ -53,15 +53,21 @@ Take this rule for sets of natural numbers. [It names the smallest even number t
 
 Begin with the empty set. The rule names $0$, then $2$, then $4$. This goes on for ever, and I never come to an odd number. Is that the end?
 
-It is not, if one asks the right question. Do not ask what comes after the last step. There is no last step. Ask what the rule says to *everything that has been collected so far*. This is a set, the set of all even numbers, and the rule knows a name for every set. Here it is $1$.
+It is not, if one asks the right question. Do not ask what comes after the last step. There is no last step. Ask what the rule says to *everything that has been collected so far*. This is a set, the set of all even numbers, and the rule names a number for every set. Here it is $1$.
 
-So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over. So here too there are two sets with the same name, $\varnothing$ and the set of *all* natural numbers.
+So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over. So here too there are two sets with the same number, or, as we shall say, with the same *name*, $\varnothing$ and the set of *all* natural numbers.
 
 Below is the same climb, and two others. The third rule brings one endless row after the other, and the rows have no end either. Where does it stop?
 
 ::live choice/past-the-end
 
-It does not matter how wild the climb has become. What has been collected is always one set, and the rule has a name for it. In the third climb infinitely many rows are full, and only $0$ is missing. So $0$ comes, and then the climb is over.
+:::pause
+Where does the third climb stop?
++++
+After infinitely many endless rows only $0$ is missing. So $0$ comes, and then the climb is over.
+:::
+
+It does not matter how wild a climb has become. What has been collected is always one set, and the rule has a name for it.
 
 [^past]: ![past]
   The climb for this rule. The number $1$ comes directly after no single number. It comes directly after a *set*.
@@ -101,12 +107,12 @@ The first is one, in the order $0,2,4$, and the third is one too, with $1$ at th
 The second is none. In it $1$ would have to stand after *all* even numbers, for only then does the rule name $1$. The climbs with this rule are exactly the beginnings of the row $0,2,4,\dots,1,3,5,\dots$
 :::
 
-Suppose that two people climb by the same rule, each for themselves. Both begin with $f(\varnothing)$. As long as they have collected the same things in the same order, the rule tells both of them the same. They could part only at a first place, and at a first place they cannot part. So [one of the two climbs is the beginning of the other][^parallel].
+Suppose that two people climb by the same rule, each for themselves. Both begin with $f(\varnothing)$. As long as they have collected the same things in the same order, the rule tells both of them the same. They could part only at a first place, since the orders are well-orderings, and at a first place they cannot part. So [one of the two climbs is the beginning of the other][^parallel].
 
 [^parallel]: ![parallel]
   Two climbs with the same rule. What they have in common is a beginning $C$ of both. If both went on after $C$, both would go on with $f(C)$, and then this element too would be common to both.
 
-Let us say this exactly, since it is the heart of the matter. Let $A$ and $B$ be climbs, and let $C$ be the set of all $x$ that lie in both and have the same elements before them, in the same order. Then $C$ is an initial part of $A$ and of $B$. Suppose that it is neither the whole of $A$ nor the whole of $B$. Let $a$ be the first element of $A$ outside $C$, and $b$ the first element of $B$ outside $C$. Then
+Let us say this exactly, since it is the heart of the matter. Let $A$ and $B$ be climbs, and let $C$ be the set of all $x$ that lie in both and have the same elements before them, in the same order. Then $C$ is an initial part of $A$ and of $B$, for whoever stands before an element of $C$ has the same elements before it in both climbs too. Suppose that it is neither the whole of $A$ nor the whole of $B$. Let $a$ be the first element of $A$ outside $C$, and $b$ the first element of $B$ outside $C$. Then
 $$a=f(C)=b,$$
 and before this element there stands in both climbs the same, namely $C$. So it belongs to $C$, against its choice.
 
@@ -155,7 +161,7 @@ If you have read about [the sets that are missing in every list](/read/dev.set.m
 So far the rule was given. Now let us choose one that serves us.
 
 Let $X$ be a non-empty set, and suppose that we have a choice function $c$ that picks an element from every non-empty subset of $X$. Let the rule name *the chosen element of what is left*:
-$$f(A)=c(X\setminus A)\quad\text{if }A\ne X,\qquad f(X)=c(X).$$
+$$\begin{aligned}f(A)&=c(X\setminus A)\quad\text{if }A\ne X,\\f(X)&=c(X).\end{aligned}$$
 
 :::pause
 Where does this climb end?

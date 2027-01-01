@@ -17,7 +17,7 @@ With these decisions, and nothing else, I must take one thing out of every set o
 Four things, or three? Say it before you try, and give a reason if you can.
 :::
 
-[When is a rule needed at all?](/read/dev.set.maps.choice.hats-in-a-line) For one set, or for finitely many, no rule is necessary. There one takes an element and is done. For infinitely many sets one needs a rule, or else an axiom which says that the choices can be made all the same. The coins have given us such choices for the pairs. We want to know how far they reach.
+[When is a rule needed at all?](/read/dev.set.maps.choice.hats-in-a-line) For one set, or for finitely many, no rule is necessary. There one takes an element and is done. For infinitely many sets one needs a rule, or else an axiom, the *axiom of choice*, which says that the choices can be made all the same. If one element has been chosen from each set of a family, this is called a *choice function* of the family. The coins have given us one for the pairs. We want to know how far they reach.
 
 ## A knockout
 
@@ -31,7 +31,7 @@ Now let rock and paper play first. And what if rock and scissors begin? Who is t
 Paper beats rock, and then scissors beat paper. So scissors are taken. If rock and scissors begin, rock wins and then loses against paper. *Each time the one that stays out of the first match is taken.*
 :::
 
-So the knockout decides nothing. It only hands the question back: who stays out of the first match? For a single set of three somebody says it, and all is well. For infinitely many sets it has to be said infinitely often. This is a choice from every set of three, and that is exactly what we do not have.
+So in this case the knockout decides nothing. It only hands the question back: who stays out of the first match? For a single set of three somebody says it, and all is well. For infinitely many sets it has to be said infinitely often. This is a choice from every set of three, and that is exactly what we do not have.
 
 Be careful with the names, too. "Take the rock" is no rule for all sets of three things, because in the other sets there is no rock. A rule may use everything that is there. It may not use names that somebody would first have to give.
 
@@ -52,7 +52,7 @@ Look at those that have the *most* votes. There are one, two or three of them, b
 The last line looks unfair. The thing that is taken has fewer votes than the others, and [in fact none at all][^scores]. But nobody has asked for the best. We need *one* that the rule can point to, and here this is the loser.
 
 [^scores]: ![types]
-  The four ways in which six votes can fall, apart from the letters. In each picture the dark thing is the one that the rule takes. In the third the three others form a circle.
+  The four ways in which six votes can fall, apart from the letters. In each picture the dark thing is the one that the rule takes. In the second and in the third the three others form a circle.
 
 I have a rule for all sets of four at once. No axiom is used, except that somebody has chosen from the pairs.
 
@@ -89,7 +89,7 @@ Seat the three at [a round table][^table], so that each is taken from the pair w
 
 A rule that does not know names gives the same answer if the picture is the same. Suppose that it takes the thing on a certain seat. After the turn the picture is unchanged, so it takes the thing on the same seat again. But another thing sits there now. And yet all votes are as they were, for each pair the same as before. So the rule has taken two different things from one and the same set with the same votes.
 
-This deserves a name. A *vote* on a finite set chooses one element from each of its pairs. A rule that gives for each vote on $n$ things one of them, the winner, is called *fair* if it respects every renaming: if a bijection carries one vote to another, it carries the winner to the winner. Our rule for four things is fair, since it speaks only of the numbers of votes and of the choice from a pair.
+This deserves a name. A *vote* on a finite set chooses one element from each of its pairs. A rule that gives for each vote on $n$ things one of them, the winner, is called *fair* if it respects every renaming: if a bijection carries one vote to another, it carries the winner to the winner. A renaming that carries a vote to itself is a *symmetry* of this vote, like the turn of the table. Our rule for four things is fair, since it speaks only of the numbers of votes and of the choice from a pair.
 
 *If some renamings carry a vote to itself, and together they leave nobody in place, there is no fair rule.* For the winner would have to stay in place under each of them.
 
@@ -98,12 +98,12 @@ Look for such votes yourself. Below, somebody is marked as soon as no renaming t
 ::live choice/nobody
 
 :::pause yes
-With four things some votes have symmetries too. In the third picture in the margin above, three things form a circle that can be turned. Does our rule survive this?
+With four things some votes have symmetries too. In the third picture of the votes above, three things form a circle that can be turned. Does our rule survive this?
 +++
 Yes. The turn leaves the fourth thing in place, and it is this one that the rule takes. For four things every vote has somebody who stays in place under all its symmetries. With three things there need not be anybody.
 :::
 
-For five things there is again a round table. Each is taken against the two that sit next on its left. This works for every odd number of things from three on.
+For five things there is again a round table. Each is taken against the two that sit next on its left. With seven things one takes the three that sit next on the left, and in the same way this works for every odd number from three on.
 
 :::pause
 Now seat six at one round table, and again let each be taken against the two next on its left. Which pairs have no vote yet? Can you give them one, so that the table can still be turned by one seat?
@@ -113,10 +113,10 @@ The three pairs that sit opposite each other. After half a turn such a pair sits
 But there is a way out. Turn by *two* seats. Number the seats round the table from $1$ to $6$, and from each pair of opposite ones take the one with the odd number. This survives the turn, and nobody stays in place.
 :::
 
-*No symmetry of a vote exchanges two things*, because something has been chosen from the pair that they form. So six things cannot move in one circle. But they can in two circles of three. It is easiest to see with *two* tables that have three seats each. From two things at different tables take always the one at the first table. [Each table can be turned by itself][^two], and every vote stays as it was. Try it above with six things. If you turn round the right two arrows, all marks are gone.
+*No symmetry of a vote exchanges two things*, because something has been chosen from the pair that they form. So six things cannot move in one circle either. For if one goes half way round, opposite ones are exchanged. But they can in two circles of three. It is easiest to see with *two* tables that have three seats each. From two things at different tables take always the one at the first table. [Each table can be turned by itself][^two], and every vote stays as it was. Try it above with six things. At first everybody is marked. Turn round the arrow between A and C and the one between D and F, and all marks are gone.
 
 [^two]: ![two]
-  Nine more arrows lead from each thing on the right to each on the left. They do not change if one of the tables is turned.
+  The arrow in the middle stands for nine. They lead from each thing on the right to each on the left, and they do not change if one of the tables is turned.
 
 :::atom set.choice.fair-rule | When do the votes of all pairs name one element?
 For $n\ge1$ there is a fair rule for $n$ elements if and only if $n$ is $1$, $2$ or $4$.

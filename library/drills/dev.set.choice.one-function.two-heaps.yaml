@@ -58,10 +58,10 @@ piles:
     form: numbers
     question: >-
       Order the subsets of $\lbrace1,2,3,4,5\rbrace$ that do not contain two neighbours $n,n+1$ by inclusion. How
-      many maximal elements are there, and how many elements has the smallest of these sets?
+      many maximal elements are there, and how many elements has the smallest of these maximal sets?
     rows:
     - number of maximal elements
-    - elements of the smallest one
+    - elements of the smallest maximal one
     answer:
     - 4
     - 2
@@ -93,8 +93,7 @@ piles:
     - So there is a maximal one by Zorn's lemma.
     answer: 1
     explanation: >-
-      No set contains both $0$ and $1$ and no two neighbours. The family is empty. In an empty family every chain
-      is empty, and the first step is the only one that notices it. So it is not a formality.
+      No set contains both $0$ and $1$ and no two neighbours. The family is empty. The argument speaks only of chains that are not empty, and here there are none. So only the first step notices that the family is empty. It is not a formality.
     lean:
       status: open
       scope: To be written.
@@ -104,7 +103,7 @@ piles:
   place: after the pause on sequences
   note: >-
     *Is there something above everything so far?* As long as there is, the climb goes on. An upper bound of some
-    chain need not be maximal. Only the whole climb has this property.
+    chain need not be maximal. For the whole climb every upper bound is maximal.
   items:
   - id: dev.set.choice.one-function.two-heaps/climb-divisors
     marks:

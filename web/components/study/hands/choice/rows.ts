@@ -2,9 +2,9 @@
 export type Rule = { name: string; says: string; rows: number; at: (row: number, place: number) => number };
 
 export const RULES: Rule[] = [
-  { name: "the smallest", says: "It names the smallest number that is missing.", rows: 1, at: (_, m) => m },
-  { name: "first the even ones", says: "It names the smallest even number that is missing, and if there is none, the smallest odd one.", rows: 2, at: (k, m) => 2 * m + k },
-  { name: "first the odd ones, then their doubles", says: "Of the numbers that are missing it names one that can be halved least often, and of these the smallest. The number 0 can be halved for ever, so it comes last.", rows: Infinity, at: (k, m) => 2 ** k * (2 * m + 1) },
+  { name: "the smallest", says: "It names the smallest number that is missing. If nothing is missing, it names 0.", rows: 1, at: (_, m) => m },
+  { name: "first the even ones", says: "It names the smallest even number that is missing, and if there is none, the smallest odd one. If nothing is missing, it names 0.", rows: 2, at: (k, m) => 2 * m + k },
+  { name: "first the odd ones, then their doubles", says: "Of the numbers that are missing it names one that can be halved least often, and of these the smallest. The number 0 can be halved for ever, so it comes last. If nothing is missing, it names 0.", rows: Infinity, at: (k, m) => 2 ** k * (2 * m + 1) },
 ];
 
 /** How far the climb is: so many whole rows, and so many numbers of the next one. Only the third rule has a number, 0, after all rows. */

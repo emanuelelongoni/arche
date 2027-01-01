@@ -102,7 +102,7 @@ export const squareWords = (k, A, B) => {
   }
   if (!k) return "Left nothing pulls, and the point goes on evenly on a line. Right it bends around the Sun and is pulled.";
   const m = dot(B, B) - dot(A, A), a = say(len(A), 2), b = say(len(B), 2), none = Math.abs(m) < 1e-9;
-  return `Left the point is pushed away from the centre. The first distance is $${a}$ and the first speed is ${none ? "the same number" : a === b ? `a little ${m > 0 ? "greater" : "less"}` : `$${b}$`}. ${none ? "Right the Sun has no strength. The point runs on a straight line, and it runs evenly if one counts the time by the small dots." : m > 0 ? "Right it bends around the Sun and is pulled." : "Right it is pushed away by the Sun and bends the other way. No planet does this."}`;
+  return `Left the point is pushed away from the centre. The first distance is $${a}$ and the first speed is ${none ? "the same number" : a === b ? `a little ${m > 0 ? "greater" : "less"}` : `$${b}$`}. ${none ? "Right the Sun has no strength. The point runs on a straight line, and it runs evenly if one counts the time by the small dots on the right." : m > 0 ? "Right it bends around the Sun and is pulled." : "Right it is pushed away by the Sun and bends the other way. No planet does this."}`;
 };
 
 /* The fountain. On Earth H = 1. Around the Sun at 0 the thrower is at (2, 0), and all orbits have a = 2, μ = 1. */

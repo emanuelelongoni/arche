@@ -347,7 +347,7 @@ For $\eta = \varepsilon\cos n\theta$ we have $\eta + \eta'' = (1 - n^2)\varepsil
 $\frac{d\varepsilon}{dR} = \frac{\varepsilon'}{R'} = (n^2 - 1)\frac\varepsilon R$. So $\varepsilon = c\,R^{n^2 - 1}$ with a constant $c$.
 :::
 
-What counts is the height of the teeth compared with the island, $\frac\varepsilon R = c\,R^{n^2 - 2}$. For $n = 5$ the exponent is $23$. When the radius has fallen by only a tenth, the teeth are relatively eleven times lower. For an oval, $n = 2$, the exponent is only $2$. *The finer the teeth, the faster they get low compared with the island.* The oval is the slowest, but it gets lower, too. (In this calculation no teeth are ever quite gone.) (And $n = 1$? A circle with $\varepsilon\cos\theta$ is, to first order, the same circle, shifted a little. It keeps its shift.)
+What counts is the height of the teeth compared with the island, $\frac\varepsilon R = c\,R^{n^2 - 2}$. For $n = 5$ the exponent is $23$. When the radius has fallen by only a tenth, the teeth are relatively eleven times lower. For an oval, $n = 2$, the exponent is only $2$. For $n \ge 2$ this says: *the finer the teeth, the faster they get low compared with the island.* The oval is the slowest of these, but it gets lower, too. (In this calculation no teeth are ever quite gone.) (And $n = 1$? A circle with $\varepsilon\cos\theta$ is, to first order, the same circle, shifted a little. It keeps its shift.)
 
 :::piece ripples
 :::

@@ -84,7 +84,7 @@ The points of the circle stay, the outside goes in and the inside goes out. The 
 A reflection in a circle carries circles and lines to circles and lines. It keeps the size of all angles. Done twice, it moves nothing.
 :::
 
-This has [a short proof](A:geo.inversion.circles), for angles at points other than the centre and $\infty$. What is an angle at $\infty$? Take the points of the plane as complex numbers. Close to $\infty$ we measure with the number $v = \frac1{x - c}$, which is $0$ at $\infty$. Close to the centre we measure with $u = x - c$. The reflection sends the point with the number $u$ to the one with $v = \frac{\bar u}{r^2}$, and the point with the number $v$ to the one with $u = r^2\bar v$. Both are a flat reflection and a change of scale. So these angles keep their size, too.
+This has [a short proof](A:geo.inversion.circles), for angles at points other than the centre and $\infty$. What is an angle at $\infty$? Take the points of the plane as complex numbers. Close to $\infty$ we measure with the number $v = \frac1{x - c}$, which is $0$ at $\infty$. (Another point $c'$ in the place of $c$ gives the same angles. For $\frac1{x - c'} = \frac v{1 - (c' - c)v}$, and this map has the derivative $1$ at $v = 0$.) Close to the centre we measure with $u = x - c$. The reflection sends the point with the number $u$ to the one with $v = \frac{\bar u}{r^2}$, and the point with the number $v$ to the one with $u = r^2\bar v$. Both are a flat reflection and a change of scale. So these angles keep their size, too.
 
 We want one thing more. Flat mirrors have shown us that a mirror in a mirror is a mirror. Is it so for round ones?
 

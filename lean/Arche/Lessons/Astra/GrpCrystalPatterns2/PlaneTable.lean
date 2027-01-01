@@ -77,7 +77,7 @@ def HasReflection (Γ : Group2) := ∃ A ∈ pointGroup Γ, dt A = -1
 def CyclicData (Γ : Group2) (n : ℕ) : Prop :=
   pointGroup Γ = C n ∧ Nat.card (pointGroup Γ) = n ∧
   ∃ φ : Multiplicative (ZMod n) →* MulAut (Multiplicative (ℤ × ℤ)),
-    Nonempty (Γ ≃* Multiplicative (ℤ × ℤ) ⋊[φ] Multiplicative (ZMod n))
+    ActsByRotations n φ ∧ Nonempty (Γ ≃* Multiplicative (ℤ × ℤ) ⋊[φ] Multiplicative (ZMod n))
 
 def HasPoint (Γ : Group2) (k : Kind) : Prop :=
   allowed (order k) ∧ orderOf (R (order k)) = order k ∧

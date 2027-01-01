@@ -73,8 +73,12 @@
   lean: {scope: To be written., status: open}
 - id: two-digits
   place: 'The section "Still open"'
-  claim: 'For $b\ge 1$ let $C_b$ be the largest value of $b^{-4}\,|\{(p,q)\in S^2:p+q\in S\}|$ over all sets $S\subset\mathbb Z^2$ that contain exactly one element of each class modulo $b\mathbb Z^2$. For $b=4$ and $S=\{-1,0,1,2\}^2$ there are $144$ such pairs, and if $(2,-1)$ and $(-1,2)$ are replaced by $(-2,-1)$ and $(-1,-2)$, there are $150$. If $S_b$ contains from each class an element for which $x^2+xy+y^2$ is smallest, whichever is taken if there are several, the shares for $S_b$ tend to $\frac7{12}$, so $\liminf_b C_b\ge\frac7{12}>\frac9{16}$.'
-  lean: {scope: To be written., status: open}
+  claim: 'For $b\ge 1$ let $C_b$ be the largest value of $b^{-4}\,|\{(p,q)\in S^2:p+q\in S\}|$ over all sets $S\subset\mathbb Z^2$ that contain exactly one element of each class modulo $b\mathbb Z^2$. For $b=4$ and $S=\{-1,0,1,2\}^2$ there are $144$ such pairs, and if $(2,-1)$ and $(-1,2)$ are replaced by $(-2,-1)$ and $(-1,-2)$, there are $150$. If $S_b$ contains from each class an element for which $x^2+xy+y^2$ is smallest, whichever is taken if there are several, the shares for $S_b$ tend to $\frac7{12}$, so $\liminf_b C_b\ge\frac7{12}>\frac9{16}$. If $c_b$ is the largest share for one digit, that is, for $b\mathbb Z\subset\mathbb Z$, then $c_b^2$ tends to $\frac9{16}$, and $C_b>c_b^2$ for $b=4$ and for all large $b$.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/DigitPairs/Main.lean
+    declaration: Arche.Lessons.DigitPairs.Main.two_digits
+    scope: "The whole claim, with the definitions of arXiv 1309.0434 written additively in lean/Arche/Lessons/DigitPairs/Defs.lean. A pair has no carry if its sum is one of the chosen points, and best is the supremum of the shares, which is shown to be attained. Also proved: smallest representatives exist for every b, the square of the best share for one digit tends to 9/16, the best share for pairs does not, and it is greater than that square for all large b and for b = 4. So both forms of the conjecture in section 7 of that paper fail. Limit.lean replaces the covering argument by a direct inequality for points inside the hexagon, and Volume.lean computes the volume 7/12 with another order of integration than the text. Not formalised are the bound of Shao and the remark that a product of two sets of digits has the product of their shares"
 - id: one-carry-away
   place: 'The closing answer'
   claim: 'Let $E$ be an abelian group, $A$ a subgroup and $c,d\in E/A$. There is a map $s:E/A\to E$ with $s(u)\in u$ for all $u$ and $s(c)+s(d)=s(c+d)$.'

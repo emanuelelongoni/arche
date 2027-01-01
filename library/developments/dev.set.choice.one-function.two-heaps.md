@@ -32,7 +32,7 @@ A *partial matching* lays some elements of $X$ side by side with some elements o
 
 All that we need is a partial matching that cannot be continued. Is there one?
 
-Think of all partial matchings of $X$ and $Y$ at once. Of some two of them one is a part of the other, and of others not. This is [a partial order](/read/dev.grp.order.complete-lattice.wall-of-lamps). In it we look for an element above which there is no other. One calls it *maximal*. It need not be above all others. There is only nothing above it.
+Think of all partial matchings of $X$ and $Y$ at once, and let one of them lie below another if it is a part of it. Two matchings need not be comparable, for instance if they give the same stone different partners. This is [a partial order](/read/dev.grp.order.complete-lattice.wall-of-lamps). In it we look for an element above which there is no other. One calls it *maximal*. It need not be above all others. There is only nothing above it.
 
 A *chain* is a part of the order in which any two elements can be compared, and an *upper bound* of it is an element $u$ such that each member of the chain lies below $u$ or is equal to $u$.
 
@@ -57,10 +57,10 @@ The first idea is to climb. Take an element $x_0$. If it is not maximal, there i
 :::pause
 Try this with the numbers from $0$ to $1$ and the chain $\frac12-\frac13<\frac12-\frac14<\frac12-\frac15<\cdots$ What is wrong?
 +++
-The chain has the upper bound $\frac12$, and $\frac12$ is not maximal. An upper bound of *this* chain is above its members, and not above everything. One has to go on from there, again and again, and perhaps past infinitely many such places.
+The chain has the upper bound $\frac12$, and $\frac12$ is not maximal. An upper bound of a chain need not be maximal: here $1$ lies above $\frac12$. Whoever has come to such a bound has to go on from there, perhaps again and again, and perhaps past infinitely many such places.
 :::
 
-So the climb is longer than every row $0,1,2,\dots$ But you have seen [how one goes on past every limit](/read/dev.set.choice.climb.four-numbers-at-most). One needs a rule that names an element of $P$ for every *subset* of $P$. With such a rule there is exactly one climb. It is a well-ordered set $W$, each element of $W$ is the one that the rule names for all before it, and the rule names for $W$ itself something that lies in $W$ already.
+So a climb may have to go on after infinitely many steps. But you have seen [how one goes on past every limit](/read/dev.set.choice.climb.four-numbers-at-most). One needs a rule that names an element of $P$ for every *subset* of $P$. With such a rule there is exactly one climb that is finished. It is a well-ordered set $W$, each element of $W$ is the one that the rule names for all before it, and the rule names for $W$ itself something that lies in $W$ already.
 
 Last time the rule took anything that was left. Now it takes only what lies *above*. Let $c$ be a choice function for the non-empty subsets of $P$. To a subset $A$ the rule looks for elements that are larger than all elements of $A$. If there are any, it names the one that $c$ chooses among them. At the very beginning $A$ is empty. Then nothing has to be surpassed, every element of $P$ will do, and the rule names $c(P)$. With this element the climb begins. If later on nothing is larger than all of $A$, the rule names $c(P)$ once more, and this is there already.
 
@@ -109,11 +109,11 @@ From Zorn's lemma there is a shorter way back. You know everything that it needs
 :::pause
 Let $(X_i)_{i\in I}$ be a family of non-empty sets. Get a choice function from Zorn's lemma, in the three steps. What do you order?
 +++
-Order the *unfinished* choices. Such a choice takes one element from each of *some* of the sets $X_i$, and none from the others. One lies below another if the other one chooses the same and perhaps from more sets.
+Order the *partial* choices. Such a choice takes one element from each of *some* of the sets $X_i$, and none from the others. To take one from all of them, or from none, is allowed too. One lies below another if the other one chooses the same and perhaps from more sets.
 
-1. To have chosen from no set at all is an unfinished choice. So the order is not empty.
-2. The empty chain has the choice from no set as an upper bound. In any other chain no two members contradict each other. So all of them together are an unfinished choice, and it is an upper bound.
-3. Take a maximal one. If a set $X_i$ were still without a choice, one could take an element of it, since it is not empty, and add it. This is *one* choice, and for one choice nobody needs an axiom. So no set is left.
+1. To have chosen from no set at all is a partial choice. So the order is not empty.
+2. The empty chain has the choice from no set as an upper bound. In any other chain no two members contradict each other. So all of them together are a partial choice, and it is an upper bound.
+3. Take a maximal one. If a set $X_i$ were still without a choice, one could take an element of it, since it is not empty, and add it. This is *one* choice, and for one choice nobody needs an axiom. So no set is left, and the maximal partial choice is a choice from all sets.
 
 It is the matching of the two heaps once more: what cannot be continued is finished.
 :::
@@ -172,7 +172,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - It is proved by a climb with the rule "choose something above everything so far". The climb can end only at a chain with nothing above it.
 - Upper bounds for sequences are not enough, since the climb may be longer than every sequence.
 - The axiom of choice, Zorn's lemma, the well-ordering theorem and the comparison of any two sets are equivalent. Each is a statement about *all* sets or *all* orders.
-- To prove the axiom of choice from a statement about all sets, look for one object from which all choices can be read off: a well-ordering of the union, or an unfinished choice that cannot be continued.
+- To prove the axiom of choice from a statement about all sets, look for one object from which all choices can be read off: a well-ordering of the union, or a partial choice that cannot be continued.
 :::
 
 ## Problems
@@ -190,5 +190,7 @@ The empty set is a partial matching, and so the empty chain has an upper bound t
 
 By Zorn's lemma there is a maximal partial matching $g$. Suppose that some $x\in X$ and some $y\in Y$ did not occur in it. Then $g$ together with $(x,y)$ would be a larger partial matching. So all $x\in X$ occur, and then $g$ is an injective map $X\to Y$. Or all $y\in Y$ occur, and then $g$ read backwards is an injective map $Y\to X$.
 :::
+
+In the solution of the last problem a "chain" is a chain that is not empty. The empty chain has an upper bound too: the order that is given.
 
 ::problem x.grp.order.zorn-equivalents.14

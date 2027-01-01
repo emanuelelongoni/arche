@@ -33,12 +33,8 @@ requires:
   reason: Limit properties take $d(a_n,b_n)\to0$ and $d(f(a_n),f(b_n))<\varepsilon$ to the limits, yielding $d(F(x),F(y))\le\varepsilon$.
 - atom: ana.near.sequences
   capability: apply
-  reason: The sequential test for continuity forces any continuous extension to take the value $\lim f(a_n)$ at $x$.
+  reason: A uniformly continuous map sends Cauchy sequences to Cauchy sequences, and the sequential test for continuity forces any continuous extension to take the value $\lim f(a_n)$ at $x$.
 proves: top.compact.extension
-requires:
-- atom: ana.near.sequences
-  capability: apply
-  reason: A uniformly continuous map sends Cauchy sequences to Cauchy sequences.
 parts:
 - id: idea
   title: The idea

@@ -30,6 +30,8 @@ python3 tools/render_development.py library/developments/<id>.md
 
 This writes `<id>.html` beside the source. The page loads its typesetting from a CDN, so it needs a network connection; with `--assets DIR` (holding marked 12.0.2 and KaTeX 0.16.11 files, see the tool's docstring) it inlines them and works offline. The HTML is a build product and is not committed.
 
+**How good it has to be, and how it gets there.** Three passes by three sessions, draft, lift and spark, and then a check: [docs/quality](../../docs/quality/README.md). Its checklist is the bar. This file describes the form.
+
 ## The new form (prototype)
 
 The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first two are `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A reading"; read it in the web app, since `tools/render_development.py` does not know these forms.

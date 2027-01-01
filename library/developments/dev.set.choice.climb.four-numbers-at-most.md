@@ -39,7 +39,7 @@ Beside $\varnothing$ stands $2$, beside $\lbrace2\rbrace$ stands $3$, and beside
 The sets $\varnothing$ and $\lbrace2,3\rbrace$. Beside both stands $2$, and $2$ lies in the second and not in the first. I have looked at three numbers only.
 :::
 
-For three numbers this is a game. Let us now take *all natural numbers*, or all real numbers, and write beside every set of them one of them. Are there again two sets, one inside the other, with the same name? With finitely many numbers I could rely on the fact that they run out. With infinitely many I can add a new number in each of the steps $0,1,2,\dots$, and perhaps I never read one that I have already.
+For three numbers this is a game. Let us now take *all natural numbers*, or all real numbers, and write beside every set of them one of them. Are there again two sets, one inside the other, with the same number, or, as we shall say, with the same *name*? With finitely many numbers I could rely on the fact that they run out. With infinitely many I can add a new number in each of the steps $0,1,2,\dots$, and perhaps I never read one that I have already.
 
 Or so it seems.
 
@@ -55,7 +55,7 @@ Begin with the empty set. The rule names $0$, then $2$, then $4$. This goes on f
 
 It is not, if one asks the right question. Do not ask what comes after the last step. There is no last step. Ask what the rule says to *everything that has been collected so far*. This is a set, the set of all even numbers, and the rule names a number for every set. Here it is $1$.
 
-So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over. So here too there are two sets with the same number, or, as we shall say, with the same *name*, $\varnothing$ and the set of *all* natural numbers.
+So after infinitely many steps the number $1$ comes, and then $3$, and $5$. [And after these too][^past] one can ask again. Now everything has been collected, and the rule names $0$. This is there already, and the climb is over. So here too there are two sets with the same name, $\varnothing$ and the set of *all* natural numbers.
 
 Below is the same climb, and two others. The third rule brings one endless row after the other, and the rows have no end either. Where does it stop?
 

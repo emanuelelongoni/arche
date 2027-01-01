@@ -146,7 +146,7 @@ With this theorem we could [make room](/read/dev.set.size.square.blind-to-the-pl
 
 From now on you will see these small payments everywhere.
 
-- "For each $n$ choose a point $x_n$ of the set at a distance less than $\frac1n$ from $a$." Here all choices can be made at once. This is countable choice.
+- Let a set have points as near to $a$ as you like. "For each $n\ge1$ choose a point $x_n$ of the set at a distance less than $\frac1n$ from $a$." Here all choices can be made at once. This is countable choice.
 - "Write a list of each of the countable sets $X_0,X_1,X_2,\dots$" This is how one shows that [all their elements fit into one list](/read/dev.set.match.next-fraction.no-fraction-twice). For each set some list has to be taken, and this can be done at once. It is countable choice again, and it is easily overlooked.
 - "Take a point, then a smaller ball inside the ball, then a smaller one inside that." Here each choice waits for the one before. This is dependent choice, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this.
 - "If a partial order is not empty and has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.

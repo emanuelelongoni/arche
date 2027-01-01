@@ -103,7 +103,7 @@ With four things some votes have symmetries too. In the third picture of the vot
 Yes. The turn leaves the fourth thing in place, and it is this one that the rule takes. For four things every vote has somebody who stays in place under all its symmetries. With three things there need not be anybody.
 :::
 
-For five things there is again a round table. Each is taken against the two that sit next on its left. With seven things one takes the three that sit next on the left, and in the same way this works for every odd number from three on.
+For five things there is again a round table. Each is taken against the two that sit next on its left. With seven things each is taken against the three that sit next on its left, and in the same way this works for every odd number from three on.
 
 :::pause
 Now seat six at one round table, and again let each be taken against the two next on its left. Which pairs have no vote yet? Can you give them one, so that the table can still be turned by one seat?

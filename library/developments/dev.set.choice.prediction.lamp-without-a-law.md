@@ -119,7 +119,7 @@ If one goes through the *moments* first, one finds one half each time, provided 
 
 But for every set that can be measured both ways of counting give the same. (This is Fubini's theorem, which we quote.)
 
-So the set of these pairs cannot be measured, since $0$ is not $\frac12$. We have met such sets before. [The left socks](/read/dev.set.choice.socks-of-numbers.which-is-the-left-sock) have no length, and the set of these pairs has none either. It is not that it has the length $0$. No length can be given to it. Once more the axiom of choice has made something that is there and that nobody can show. Nobody will ever grow rich with this forecaster. To carry out the method, one would need a row of all histories, and nobody has one.
+So the set of these pairs cannot be measured, since $0$ is not $\frac12$. We have met such sets before. [The left socks](/read/dev.set.choice.socks-of-numbers.which-is-the-left-sock) have no length, and in the same sense the set of these pairs has no share. This does not mean that its share is $0$. No number agrees with both ways of counting. Once more the axiom of choice has made something that is there and that nobody can show. Nobody will ever grow rich with this forecaster. To carry out the method, one would need a row of all histories, and nobody has one.
 
 You may remember [the people with hats](/read/dev.set.maps.choice.hats-in-a-line), who see all hats ahead of them and do not know their own. They too are right with finitely many exceptions, and nobody can write their plan down. It is the same theorem, with the line of people read backwards. The last problem shows this. And there the forecaster on the real line gets even more than the present: at nearly every moment also a little piece of the future.
 

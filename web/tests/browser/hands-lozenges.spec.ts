@@ -3,7 +3,7 @@ import { open } from "./plates";
 
 test("random tilings: the triangle for a point, and a tiling drawn by lot", async ({ page }) => {
   await open(page, "/read/dev.comb.lozenges.triangle.no-one-arranged");
-  const [triangle, lot] = [page.locator(".plate").nth(1), page.locator(".plate").nth(2)];
+  const [triangle, lot] = [page.locator(".plate").nth(2), page.locator(".plate").nth(4)];
 
   await expect(triangle).toContainText("of 1000 lozenges near this point");
   const point = page.getByRole("slider", { name: "Point in the hexagon" });

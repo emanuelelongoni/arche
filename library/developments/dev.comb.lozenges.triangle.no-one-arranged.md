@@ -10,7 +10,7 @@ raised: 2026-12-28
 mathematics-changed: yes
 ---
 
-Cut a regular hexagon with the side $20$ into small triangles with the side $1$. Two triangles with a common side form a *lozenge*. The hexagon can be covered with lozenges in very many ways. The number of these tilings has $137$ digits. Put all of them into an urn, shake it, and draw one.
+Cut a regular hexagon with the side $20$ into small triangles with the side $1$. Two triangles with a common side form a *lozenge*. The hexagon can be covered with lozenges in very many ways. [The number of these tilings][^count] has $137$ digits. Put all of them into an urn, shake it, and draw one.
 
 :::figure lot
 A tiling drawn by lot. The three shades are the three directions in which a lozenge can lie.
@@ -21,6 +21,8 @@ Nobody has arranged anything here. And yet the corners are in order. Near each c
 :::write guess line | The border
 Suppose the side of the hexagon is not $20$ but a million. Between the quiet corners and the busy middle there is a border. What shape does it have?
 :::
+
+[^count]: Percy MacMahon found a formula for it, in the language of [boxes full of cubes](/atom/comb.paths.macmahon).
 
 ## Three ways to lie
 
@@ -54,7 +56,17 @@ So we ask for the places of the walkers. Number the segments of the line from be
 
 [^number]: From one line to the next, up to the middle, the lower end of the hexagon drops by half a unit. So half a unit down means the same number, and half a unit up means the next one.
 
-How many tilings have their walkers on the line $t$ exactly at the places $x_1 < \cdots < x_n$? The walkers begin side by side at $0, 1, \ldots, n - 1$. For a single walker who begins at $i$, the number of ways to $x$ in $t$ steps is $\binom t{x - i}$. For several walkers we must leave out the ways on which two of them meet. [A classical trick][^swap] does this. Call one choice of ways for all walkers a *family*. Allow the walkers to arrive in any order, and count each family with the sign of this permutation, as in a determinant. If two of them meet, let them exchange the rest of their ways. This changes the sign. So the families with a meeting cancel, and a determinant of binomial coefficients remains. This determinant can be calculated.
+How many tilings have their walkers on the line $t$ exactly at the places $x_1 < \cdots < x_n$? The walkers begin side by side at $0, 1, \ldots, n - 1$. For a single walker who begins at $i$, the number of ways to $x$ in $t$ steps is $\binom t{x - i}$. For several walkers we must leave out the ways on which two of them meet. [A classical trick][^swap] does this. Call one choice of ways for all walkers a *family*. Allow the walkers to arrive in any order, and count each family with the sign of this permutation, as in a determinant. If two of them meet, let them exchange the rest of their ways. This changes the sign. So the families with a meeting cancel, and a determinant of the numbers $\binom t{x_j - i}$ remains.
+
+Look at one of its entries. As long as $0 \le x \le t + n - 1$, it is
+
+$$\binom t{x - i} = \frac{t!}{x!\,(t + n - 1 - x)!} \cdot q_i(x) ,$$
+
+where [$q_i$ is a polynomial][^entry] of the degree $n - 1$. The fraction contains no $i$. It belongs to the place alone and comes out of the determinant as a factor. What remains is a determinant of $n$ polynomials of a degree less than $n$. Each of them is a combination of $1, x, x^2, \ldots, x^{n - 1}$. So [up to a constant][^combine] we have the determinant of these powers, and that is [the product of all differences](/atom/lin.exterior.vandermonde) $x_j - x_i$. The constant follows from a single case: if all walkers stay all the time, there is exactly one way.
+
+[^entry]: It is $x(x - 1)\cdots(x - i + 1)$ times $(t + n - 1 - x)\cdots(t - x + i + 1)$. Together these are $n - 1$ factors.
+
+[^combine]: Adding a multiple of one row to another does not change a determinant. Multiplying a row by a number multiplies the determinant by it.
 
 [^swap]: It is due to Lindström, Gessel and Viennot. [Ways that do not meet](/atom/comb.tableaux.paths).
 
@@ -92,9 +104,7 @@ So a walker is at the place $0$ in $6$ of $20$ tilings, and at the place $1$ in 
 
 The formula is exact. But for a side of a million it has a product of $5 \cdot 10^{11}$ squares, and we want to know a single number: the chance that somebody is at the place $x$.
 
-The product of the differences is a determinant, that of the powers $x_i^k$ with $0 \le k < n$. One may [replace the powers][^combine] by any other $n$ polynomials that span the same space, those of a degree less than $n$. The determinant is then only multiplied by a constant. So let us choose polynomials that fit the weight. Put $\varphi(x) = \sqrt{w(x)}\,p(x)$, let $p$ run through the polynomials of a degree less than $n$, and call $V$ the space of these functions $\varphi$ on the places of the line. Choose an orthonormal basis $\varphi_0, \ldots, \varphi_{n - 1}$ of $V$.
-
-[^combine]: Adding a multiple of one row to another does not change a determinant.
+The product of the differences came from a determinant of polynomials, and there only one thing mattered: that they span the space of all polynomials of a degree less than $n$. Any other $n$ polynomials that span it change the determinant only by a constant. So let us choose polynomials that fit the weight. Put $\varphi(x) = \sqrt{w(x)}\,p(x)$, let $p$ run through the polynomials of a degree less than $n$, and call $V$ the space of these functions $\varphi$ on the places of the line. Choose an orthonormal basis $\varphi_0, \ldots, \varphi_{n - 1}$ of $V$.
 
 :::atom prob.finite.subspace-set | Points chosen by a space
 Let $\varphi_0, \ldots, \varphi_{n - 1}$ be an orthonormal basis of a space $V$ of functions on a finite set. The numbers $\bigl(\det(\varphi_k(x_i))\bigr)^2$, one for each set of $n$ places $x_1, \ldots, x_n$, have the sum $1$. If a set of $n$ places is drawn with these chances, then
@@ -103,17 +113,23 @@ $$P(\text{somebody is at } x) = \sum_{k = 0}^{n - 1}\varphi_k(x)^2 .$$
 
 Our walkers are of this kind. For multiply the column of the place $x_i$ by $\sqrt{w(x_i)}$. Then the square of the determinant is, up to a constant, exactly the product in the law on one line.
 
-The sum of the squares has a meaning. Take the function that is $1$ at the place $x$ and $0$ elsewhere, an arrow of length $1$. The sum is the square of the length of its [shadow in $V$][^shadow]. So a product of far too many factors has become a question about one space: how much of the place $x$ lies in $V$?
+The sum of the squares has a meaning. Take the function that is $1$ at the place $x$ and $0$ elsewhere, an arrow of length $1$. The sum is the square of the length of its [shadow in $V$][^shadow]. So a product of far too many factors has become a question about one space: how much of the place $x$ lies in $V$? (Random points of this kind are called a *determinantal process*.)
 
-[^shadow]: The arrow has the coordinate $\varphi_k(x)$ in the direction $\varphi_k$. The shadow keeps the coordinates with $k < n$.
+[^shadow]: The arrow has the coordinate $\varphi_k(x)$ in the direction $\varphi_k$. The shadow keeps the coordinates with $k < n$. See [How is the shadow of a vector computed?](/read/dev.lin.nearest.shadow.stick-and-table)
 
-But which functions $\varphi_k$ should we take? We look for a matrix that has them as eigenvectors. It should be simple, and it should respect the degree of a polynomial. For a function $p$ on the places $x$ let
+But which functions $\varphi_k$ should we take? If they were the eigenvectors of a *symmetric* matrix, they would be perpendicular by themselves. So we look for a symmetric matrix that respects the degree of a polynomial. Differences of neighbouring values lower the degree, so let us compare each place with its two neighbours. For a function $p$ on the places let
 
-$$\begin{aligned}Dp(x) = {}&B(x)\bigl(p(x) - p(x + 1)\bigr)\\&+ E(x)\bigl(p(x) - p(x - 1)\bigr) ,\end{aligned}$$
+$$\begin{aligned}Dp(x) = {}&B(x)\bigl(p(x) - p(x + 1)\bigr)\\&+ E(x)\bigl(p(x) - p(x - 1)\bigr) .\end{aligned}$$
+
+Which factors $B$ and $E$ are the right ones? If we pass from $p$ to $\sqrt w\,p$, then $D$ becomes a symmetric matrix exactly if $w(x)\,B(x) = w(x + 1)\,E(x + 1)$. So $B(x)$ and $E(x + 1)$ must have the same quotient as $w(x + 1)$ and $w(x)$. The factorials tell us this quotient:
+
+$$\frac{w(x + 1)}{w(x)} = \frac{(n + t - 1 - x)(2n - 1 - x)}{(x + 1)(n - t + x + 1)} .$$
+
+We take the numerator for $B(x)$ and the denominator for $E(x + 1)$:
 
 $$\begin{aligned}B(x) &= (n + t - 1 - x)(2n - 1 - x) ,\\E(x) &= x\,(n - t + x) .\end{aligned}$$
 
-These two factors are not a guess. They satisfy $w(x + 1)\,E(x + 1) = w(x)\,B(x)$. Because of this, $D$ becomes a *symmetric* matrix $J$ if one passes from $p$ to $\sqrt w\,p$. It has $B(x) + E(x)$ on the diagonal, $-\sqrt{B(x)\,E(x + 1)}$ beside it, and $0$ everywhere else. (At the lower end of the line $E = 0$, and at the upper end $B = 0$. So one never needs a value of $p$ outside of the line.)
+The symmetric matrix $J$ has $B(x) + E(x)$ on the diagonal, $-\sqrt{B(x)\,E(x + 1)}$ beside it, and $0$ everywhere else. (At the lower end of the line $E = 0$, and at the upper end $B = 0$. So one never needs a value of $p$ outside of the line.)
 
 :::pause
 Apply $D$ to the polynomial $x$. What do you get? What does $D$ do to the degree?
@@ -123,7 +139,9 @@ $$D(x^k) = k\,(4n - 1 - k)\,x^k + \cdots ,$$
 where the dots stand for lower powers.
 :::
 
-So $J$ has the eigenvalues $\lambda_k = k\,(4n - 1 - k)$ for $k = 0, 1, \ldots, n + t - 1$, one for each place of the line. In this range they increase with $k$. And since $D$ never raises the degree, the eigenvectors for the lowest $n$ eigenvalues span exactly the space $V$.
+So $J$ has the eigenvalues $\lambda_k = k\,(4n - 1 - k)$ for $k = 0, 1, \ldots, n + t - 1$, one for each place of the line. In this range they increase with $k$. And since $D$ never raises the degree, the eigenvectors for the lowest $n$ eigenvalues span exactly the space $V$. The polynomials that belong to them are the [*polynomials of Hahn*][^hahn].
+
+[^hahn]: Named after Wolfgang Hahn. We need no formula for them.
 
 :::atom comb.lozenges.low-modes | The walkers fill the lowest eigenvectors
 Let $\varphi_0, \varphi_1, \ldots$ be eigenvectors of $J$ of length $1$ for the eigenvalues $\lambda_0 < \lambda_1 < \cdots$ Then the chance that a walker is at the place $x$ on the line $t$ is
@@ -155,6 +173,12 @@ $$(d - 2h\cos\theta)^m$$
 [^share]: ![waves]
   The numbers $d - 2h\cos\omega$ for the angles $\omega$ from $0$ to $\pi$. They reach $\ell$ at the angle $\theta$. So the share $\frac\theta\pi$ of all angles lies below.
 
+:::pause
+Up to $3$ the eigenvalues are filled. What does it mean for our place if all the numbers $d - 2h\cos\theta$ are greater than $3$? And if all of them are less than $3$?
++++
+In the first case nothing of its unit belongs to filled eigenvalues, in the limit. So the chance that a walker is there tends to $0$. In the second case the whole unit does, and the chance tends to $1$.
+:::
+
 :::atom lin.spectral.slow-band | A matrix that changes slowly
 Let $J_n$ be symmetric matrices, bounded in all their entries, with $0$ outside of the diagonal and the two lines beside it. Let $x_n$ be places whose distance from both ends tends to infinity. Near $x_n$ let the entries tend to $d$ on the diagonal and to $-h$ beside it, with $h > 0$. Then the part of the unit at $x_n$ that belongs to eigenvalues up to $\ell$ tends to
 $$\frac\theta\pi \quad\text{with}\quad \cos\theta = \frac{d - \ell}{2h} .$$
@@ -163,9 +187,21 @@ If this fraction is greater than $1$, the part tends to $0$. If it is less than 
 
 ::drills share
 
+Now look at the vertical line through the centre, from the lowest corner of the hexagon to the highest. There $t = n$, so $\beta = (2 - \xi)^2$ and $\eta = \xi^2$. At the height $\xi$ the numbers $d - 2h\cos\theta$ run from $(2 - 2\xi)^2$ to $4$.
+
+:::figure valley
+Left: the tiling from the beginning. Right: for each height on its middle line the numbers $d - 2h\cos\theta$ that belong to it. The part up to $3$ is filled. At the two broken lines the numbers begin at $3$, and above the upper one and below the lower one nothing is filled.
+:::
+
+In the middle these numbers begin at $0$. Towards a corner they begin higher and higher, and where $(2 - 2\xi)^2 > 3$ all of them are greater than $3$. In the limit nobody walks there, and each segment is the diagonal of an upright lozenge. No rule forbids a walker to go there: if the highest one goes up at every step, this walker comes to the highest place of this line. But the chance that somebody is at such a place tends to $0$.
+
+*Here is the reason for the order in the corners: near a corner even the lowest of these numbers lies above all that is filled, or even the highest lies below.* And because a cosine is never greater than $1$, the order does not come nearer and nearer without ever being reached. It begins at a definite point.
+
+On our line this point has the distance $\frac{\sqrt3}2$ from the centre, if the side of the hexagon is $1$. By turning the hexagon we get six points of the border, one on the way to each corner. What lies between them?
+
 ## Six distances
 
-This gives the chance $\frac\theta\pi$ for a walker, with $\ell = 3$. The chance that nobody is there, and the segment is the diagonal of an upright lozenge, is $p = 1 - \frac\theta\pi$. So, wherever this fraction lies between $-1$ and $1$,
+For a walker we have the chance $\frac\theta\pi$ with $\ell = 3$. The chance that nobody is there, and the segment is the diagonal of an upright lozenge, is $p = 1 - \frac\theta\pi$. So, wherever this fraction lies between $-1$ and $1$,
 
 $$\cos(\pi p) = \frac{3 - \beta - \eta}{2\sqrt{\beta\eta}} .$$
 
@@ -188,6 +224,8 @@ Have you seen a formula like this before?
 It is the law of cosines. In a triangle with the sides $\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3}$ the right side is the cosine of the angle opposite to $\sqrt{u_1}$. So $\pi p$ is this angle.
 :::
 
+So the law of cosines turns the formula into a triangle with the sides $\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3}$, and the chance $p$ is one of its angles, divided by $\pi$.
+
 If we turn the hexagon, the falling and the rising segments get the same formula with the numbers $u_i$ exchanged. So one triangle knows all three chances. That the three chances have the sum $1$ is the theorem on the sum of the angles in a triangle.
 
 :::atom comb.lozenges.triangle | The triangle behind a random tiling
@@ -198,6 +236,8 @@ Take a point inside the regular hexagon, and let $u_1, u_2, u_3$ be the products
 
 The same holds for a hexagon with the sides $a, b, c, a, b, c$, if these grow in fixed proportions.
 :::
+
+So the border is where the triangle stops. Look for places without a triangle, and mark enough of them to see how the border runs between the six points.
 
 ::live comb-lozenges/triangle
 
@@ -210,41 +250,55 @@ In the centre the three products are equal. The triangle has equal sides, and ea
 
 ## Where the triangle breaks
 
-So the border is the set of the points where the triangle is flat. Measure lengths such that the centre has the distance $1$ from each side. Draw the line through the centre that is parallel to a pair of sides. If a point has the distance $z$ from it, its distances from the two sides are $1 - z$ and $1 + z$. So the product is $1 - z^2$. Let $z_1, z_2, z_3$ belong to the three directions, with signs such that
+The marks look as if they kept to a circle. But a curve with six slight bulges would look nearly the same, and the grid has only three directions. Why should the border treat all directions alike?
+
+Measure lengths such that the centre has the distance $1$ from each side. Draw the line through the centre that is parallel to a pair of sides. If a point has the distance $z$ from it, its distances from the two sides are $1 - z$ and $1 + z$. So the product is $1 - z^2$. Let $z_1, z_2, z_3$ belong to the three directions, with signs such that
 
 $$z_1 + z_2 + z_3 = 0 .$$
 
-[This is possible][^sum], and if $r$ is the distance of the point from the centre, then $z_1^2 + z_2^2 + z_3^2 = \frac32r^2$.
+This is possible, for [the three numbers are the components][^sum] of one arrow, the one of the length $r$ from the centre to the point, along three directions that form angles of $120^\circ$.
 
-[^sum]: The $z_i$ are the components of one arrow along three directions that form angles of $120^\circ$, so $r\cos\varphi$, $r\cos(\varphi + 120^\circ)$ and $r\cos(\varphi + 240^\circ)$.
+[^sum]: They are $r\cos\varphi$, $r\cos(\varphi + 120^\circ)$ and $r\cos(\varphi + 240^\circ)$. The sum of their squares is $\frac32r^2$.
 
-There is a triangle with the sides $\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3}$ exactly if
-
-$$\begin{aligned}F = {}&2\,(u_1u_2 + u_2u_3 + u_3u_1)\\&- u_1^2 - u_2^2 - u_3^2\end{aligned}$$
-
-is positive. This is [Heron's formula][^heron]: for a triangle $F$ is $16$ times the square of the area.
-
-[^heron]: With $a = \sqrt{u_1}$ and so on, $F$ is the product $(a + b + c)(-a + b + c)(a - b + c)(a + b - c)$. The sum of any two of the last three factors is positive, so at most one of them is not. All three are positive exactly if there is a triangle.
+Our triangle has the sides $\sqrt{1 - z_1^2}$, $\sqrt{1 - z_2^2}$ and $\sqrt{1 - z_3^2}$. Such a root is a side of a right triangle: the other short side is $z_i$, and the long one is $1$.
 
 :::pause
-Put $u_i = 1 - z_i^2$ into $F$. You may use that $(z_1^2 + z_2^2 + z_3^2)^2 = 2\,(z_1^4 + z_2^4 + z_3^4)$ if $z_1 + z_2 + z_3 = 0$. What becomes of the fourth powers?
+Lay the triangle on a table and walk around it once. On the first side climb by $z_1$, on the second by $z_2$, on the third by $z_3$, where a negative number means going down. At which height do you arrive? And how long are the three sloping ways?
 +++
-Let $S = z_1^2 + z_2^2 + z_3^2$. We have $F = (u_1 + u_2 + u_3)^2 - 2\,(u_1^2 + u_2^2 + u_3^2)$. The first sum is $3 - S$. The second is $3 - 2S$ plus the fourth powers, which are $\frac12S^2$. So
-$$\begin{aligned}F &= 9 - 6S + S^2 - 6 + 4S - S^2\\&= 3 - 2S = 3\,(1 - r^2) .\end{aligned}$$
-The fourth powers cancel.
+At the height where you began, since $z_1 + z_2 + z_3 = 0$. So the three sloping ways close up to a triangle in the air. By Pythagoras each of them has the length $\sqrt{(1 - z_i^2) + z_i^2} = 1$.
 :::
 
-$F$ is positive exactly for $r < 1$. So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle.
+So the sloping ways close up. Above our triangle hangs another one, and its three sides all have the length $1$. Wherever a point has a triangle, this triangle is the shadow of one and the same equilateral triangle, cut out of cardboard and tilted, with the light falling straight down.
+
+:::figure tilt
+Above: the cardboard triangle and its shadow on the table, for a point in the centre, for one at $r = 0.8$ and for one on the border. Below: the same shadows, seen from above. Their angles are the proportions of the three kinds.
+:::
+
+How steep is the cardboard? If it is tilted by the angle $\alpha$, a way of length $1$ straight up the slope climbs by $\sin\alpha$. A way in another direction on the cardboard climbs by the component of this steepest climb along it. So the climbs $z_1, z_2, z_3$ along the three sides are the components of an arrow of the length $\sin\alpha$ along three directions with angles of $120^\circ$. They are also the components of the arrow from the centre to our point, of the length $r$. And the three components determine the length. So
+
+$$r = \sin\alpha .$$
+
+The distance from the centre says how steeply the cardboard is tilted, and the direction says to which side. In the centre it lies flat, and the shadow has three equal angles. For each point with $r < 1$ there is such a position of the cardboard, and its shadow is the triangle we look for. At $r = 1$ the cardboard stands upright, and its shadow is only a line segment: the triangle is flat. For $r > 1$ there is no triangle, since no sine is greater than $1$.
+
+So the border is a circle. It is the circle inscribed in the hexagon, which touches each side in its middle. *Hold an equilateral triangle over the table and tilt it: the angles of its shadow are the proportions of the three kinds, and where it stands upright, the order begins.*
 
 :::recall guess
-And now the border is a circle, and nothing in it depends on the size of the hexagon.
+Compare your guess with the circle.
 :::
 
+If the hexagon is turned by $60^\circ$, nothing changes. So any shape with this symmetry was a sensible guess, a smaller hexagon or a star with six points. But the circle is more symmetric than the hexagon. This comes from the cardboard: one can tilt it towards every side, and always it stands upright after a quarter turn.
+
 This circle is not in the grid, which knows only three directions. Nor is it in the rules of tiling. The circle appears only when one asks what *most* tilings do.
+
+If the hexagon has other sides, one only needs other cardboard.
 
 :::atom comb.lozenges.ellipse | The curve that touches six sides
 For a hexagon with the sides $a, b, c, a, b, c$ and all angles $120^\circ$, the points where the triangle is flat form an ellipse. It lies in the hexagon and touches each of the six sides in one point. In the interior of the ellipse there is a triangle. Outside, in each of the six corners, one kind wins: the one whose diagonal has the direction of neither of the two sides at this corner. For $a = b = c$ the ellipse is the inscribed circle.
 :::
+
+Here one cuts out the triangle with the sides $\frac{a + b}2$, $\frac{b + c}2$ and $\frac{c + a}2$. Any two of them are together longer than the third, so there always is one. They are [the distances of the centre][^other] from the three pairs of sides. Again the cardboard is tilted in all directions, until it stands upright. But now its sides do not form equal angles, and this stretches the circle into an ellipse.
+
+[^other]: Counted in rows of the grid. If a point lies $z$ rows away from the line through the centre, the product of its two distances is $\bigl(\frac{a + b}2\bigr)^2 - z^2$ for the first pair, and so on. With suitable signs the three numbers $z$ have the sum $0$ again. They depend linearly on the arrow up the slope, and so does the point. A linear map takes a circle to an ellipse.
 
 ::live comb-lozenges/lot
 
@@ -267,7 +321,9 @@ Take a regular hexagon with its inscribed circle, and let the grid become finer 
 - *Mixture inside.* In $U$ all three kinds occur, each in the proportion that the triangles prescribe, up to an error of $\varepsilon n^2$ lozenges.
 :::
 
-Henry Cohn, Michael Larsen and James Propp proved this in 1998. Their theorem speaks about whole regions. They left it as a conjecture that the chance at each single place, too, tends to the share that belongs to this point. Vadim Gorin proved that in 2008, and much more about what one sees close to a point. He also starts from a difference operator that does not raise the degree of polynomials, and then takes another way to the cosine than the closed walks.
+Henry Cohn, Michael Larsen and James Propp proved this in 1998. Such a border is called an [*arctic circle*][^arctic]: outside of it nearly everything is frozen. Their theorem speaks about whole regions. They left it as a conjecture that the chance at each single place, too, tends to the share that belongs to this point. Vadim Gorin proved that in 2008, and much more about what one sees close to a point. He also starts from a difference operator that does not raise the degree of polynomials, and then takes another way to the cosine than the closed walks.
+
+[^arctic]: The name comes from William Jockusch, James Propp and Peter Shor. In 1995 they found such a circle for tilings with dominoes, in a shape that is called the Aztec diamond.
 
 :::pause no
 Let the side of the hexagon be a million. Does *every* tiling of it respect the circle?
@@ -290,15 +346,32 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Follow the pieces of a tiling along one direction, and they become walkers. Many objects are easier to count as ways that do not meet.
 - A product of differences is a determinant, and its square belongs to a space of functions. The chance to find somebody at a place is the part of this place that lies in the space.
 - If a matrix changes slowly, one place of it sees only constant numbers. Closed walks show this, since a short walk does not get far.
-- If a cosine comes out of a calculation, look for the triangle.
+- Sharp order can come from a simple comparison: at some places everything lies above what is filled.
+- If a cosine comes out of a calculation, look for the triangle. If roots $\sqrt{1 - z^2}$ come out, look for a shadow.
 - An average says something about a single draw only if one knows that the deviations are small.
 - What nearly all do can have a shape that no rule prescribes, and a very small share can ignore it.
 :::
 
 ## Problems
 
+:::write no-shadow proof | The circle by calculation
+Let $a, b, c > 0$ and $F = 2\,(a^2b^2 + b^2c^2 + c^2a^2) - a^4 - b^4 - c^4$.
+
+1. Show that there is a triangle with the sides $a, b, c$ exactly if $F > 0$.
+2. Let $a^2 = 1 - z_1^2$, $b^2 = 1 - z_2^2$, $c^2 = 1 - z_3^2$ with $z_1 + z_2 + z_3 = 0$ and $z_1^2 + z_2^2 + z_3^2 = \frac32r^2$. Show that $F = 3\,(1 - r^2)$. So the border is a circle, and no shadow was needed.
+3. By Heron's formula $F$ is $16$ times the square of the area of the triangle. Explain with the shadow why the area must be $\frac{\sqrt3}4\sqrt{1 - r^2}$.
++++ hint
+For the first part, $F = (a + b + c)(-a + b + c)(a - b + c)(a + b - c)$. For the second, $(z_1^2 + z_2^2 + z_3^2)^2 = 2\,(z_1^4 + z_2^4 + z_3^4)$ if $z_1 + z_2 + z_3 = 0$.
++++
+1. Multiplying out gives the product in the hint. Its first factor is positive. The sum of any two of the other three is positive, for example $(-a + b + c) + (a - b + c) = 2c$. So at most one of them is not positive, and $F > 0$ holds exactly if all three are positive. That is the condition for a triangle.
+2. Let $S = z_1^2 + z_2^2 + z_3^2$. Then $F = (a^2 + b^2 + c^2)^2 - 2\,(a^4 + b^4 + c^4)$. The first sum is $3 - S$. The second is $3 - 2S$ plus the fourth powers, which are $\frac12S^2$. So
+$$\begin{aligned}F &= 9 - 6S + S^2 - 6 + 4S - S^2\\&= 3 - 2S = 3\,(1 - r^2) .\end{aligned}$$
+The fourth powers cancel.
+3. The cardboard has three sides of length $1$ and so the area $\frac{\sqrt3}4$. In the shadow all lengths in the direction of the slope are multiplied by $\cos\alpha$, and those at right angles to it stay. So the area is multiplied by $\cos\alpha = \sqrt{1 - \sin^2\alpha} = \sqrt{1 - r^2}$. The calculation agrees: $16 \cdot \frac3{16}\,(1 - r^2) = 3\,(1 - r^2)$.
+:::
+
 :::write touch proof | Why the curve touches each side only once
-Take a hexagon with the sides $a, b, c, a, b, c$, in the order of the clock, and all angles $120^\circ$. Let $u_1, u_2, u_3$ be the products of the distances of a point from the three pairs of opposite sides, counted in rows of the grid, and $F = 2\,(u_1u_2 + u_2u_3 + u_3u_1) - u_1^2 - u_2^2 - u_3^2$.
+Take a hexagon with the sides $a, b, c, a, b, c$, in the order of the clock, and all angles $120^\circ$. Let $u_1, u_2, u_3$ be the products of the distances of a point from the three pairs of opposite sides, counted in rows of the grid, and $F = 2\,(u_1u_2 + u_2u_3 + u_3u_1) - u_1^2 - u_2^2 - u_3^2$. Inside the hexagon the triangle with the sides $\sqrt{u_1}, \sqrt{u_2}, \sqrt{u_3}$ is flat exactly where $F = 0$.
 
 1. Show that $F \le 0$ on each of the six sides.
 2. Show that each side has exactly one point with $F = 0$. How far is it from the lower end of the left side, whose length is $c$?

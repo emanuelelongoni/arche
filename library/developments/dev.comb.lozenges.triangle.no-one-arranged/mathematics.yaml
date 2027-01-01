@@ -47,7 +47,7 @@
     declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Geometry.six_distances
     scope: "Both product identities and sum of all three clipped opposite angles for positive products."
 - id: m6
-  place: '"Where the triangle breaks"'
+  place: '(i) and (ii) the problem "The circle by calculation", (iii) "Where the triangle breaks"'
   claim: (i) For real a, b, c > 0 the number 2(a^2 b^2 + b^2 c^2 + c^2 a^2) - a^4 - b^4 - c^4 is positive if and only if a < b+c, b < c+a and c < a+b. (ii)
     If z1 + z2 + z3 = 0 and ui = 1 - zi^2, then 2(u1 u2 + u2 u3 + u3 u1) - u1^2 - u2^2 - u3^2 = 3 - 2(z1^2 + z2^2 + z3^2). (iii) If the zi are the components
     of a vector of length r along three directions with angles of 120 degrees between them, then z1 + z2 + z3 = 0 and z1^2 + z2^2 + z3^2 = 3 r^2 / 2.
@@ -102,3 +102,46 @@
     path: lean/Arche/Lessons/Astra/ClaimsDevCombLozengesTriangleNoOneArranged1/Enumeration.lean
     declaration: Arche.Lessons.Astra.ClaimsDevCombLozengesTriangleNoOneArranged1.Enumeration.count
     scope: "For arbitrary positive a,b,c the full tiling type of H(a,b,c) is finite and nonempty with the stated double-product cardinal. The coordinate map (t,x) ↦ (t−b,x−t+b) identifies it with IsTiling a c b."
+- id: m12
+  place: '"Walkers who avoid each other", the entry of the determinant'
+  claim: >-
+    Let n >= 1, t >= 0, 0 <= i <= n-1 and 0 <= x <= t+n-1 be integers. Then C(t, x-i) x! (t+n-1-x)! = t! q_i(x), where q_i(x) = x(x-1)...(x-i+1) (t+n-1-x)...(t-x+i+1) is a
+    polynomial of degree n-1, and C(t, m) = 0 for m < 0 and for m > t.
+  lean:
+    status: open
+    scope: To be written.
+- id: m13
+  place: '"Close to one place", the vertical line through the centre'
+  claim: >-
+    For 0 <= x <= 2 put beta = (2-x)^2, eta = x^2, d = beta + eta and h = sqrt(beta eta). The values of d - 2h cos(u) for 0 <= u <= pi are exactly the numbers from (2-2x)^2 to 4.
+    All of them are greater than 3 if and only if |x-1| > sqrt(3)/2.
+  lean:
+    status: open
+    scope: To be written.
+- id: m14
+  place: '"Where the triangle breaks", the cardboard triangle'
+  claim: >-
+    Let P be a vector of length r in the plane and z1, z2, z3 its components along three unit vectors with angles of 120 degrees between them, all in absolute value less than 1.
+    (i) If r < 1, there is an equilateral triangle with the side 1 in space, in a plane whose angle a with the horizontal plane has sin a = r, along whose sides, walked around
+    once, the height changes by z1, z2, z3. Its orthogonal projection to the horizontal plane is a triangle with the sides sqrt(1-zi^2) and has the area sqrt(3)/4 sqrt(1-r^2).
+    (ii) If r = 1, one of the three numbers sqrt(1-zi^2) is the sum of the two others. (iii) If r > 1, there is no triangle with these sides, also no flat one.
+  lean:
+    status: open
+    scope: To be written.
+- id: m15
+  place: '"Where the triangle breaks", the hexagon with other sides'
+  claim: >-
+    Let a, b, c > 0 and let P be a point of the interior of the hexagon H(a,b,c) with u1, u2, u3 as in comb.lozenges.triangle. There are real z1, z2, z3 with the sum 0, affine functions of P,
+    with u1 = ((a+b)/2)^2 - z1^2, u2 = ((a+c)/2)^2 - z2^2, u3 = ((b+c)/2)^2 - z3^2. There is a triangle with the sides (a+b)/2, (a+c)/2, (b+c)/2. There is a triangle with the sides
+    sqrt(u1), sqrt(u2), sqrt(u3) if and only if it is the orthogonal projection of the first triangle in some tilted position, not upright, with the heights z1, z2, z3 along its sides.
+  lean:
+    status: open
+    scope: To be written.
+- id: m16
+  place: The drill equal-distance
+  claim: >-
+    Let P and Q be two points at the same distance r < 1 from the centre of a regular hexagon with the inradius 1. The triangles with the sides sqrt(1-zi^2) for P and for Q have
+    the same area. Their angles need not be the same, and neither need their perimeters or their longest sides.
+  lean:
+    status: open
+    scope: To be written.

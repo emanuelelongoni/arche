@@ -170,3 +170,52 @@ with df.Fig("profile", 214) as f:
 with df.Fig("room", 268) as f:
     n = 8
     Hexagon(f, n, 128, 134, 15.6).tiles([[i + min(t, n) for i in range(n)] for t in range(2 * n + 1)])
+
+with df.Fig("valley", 440, 720) as f:
+    # The tiling of the opening, and for each height on its middle line the numbers from (2 - 2ξ)² to 4, filled up to 3.
+    n, one, cy = 20, 10, 206
+    h = Hexagon(f, n, 186, cy, one)
+    h.tiles(by_lot(n, "nobody"))
+    X, Y = (lambda v: 416 + 64 * v), (lambda xi: cy - one * n * (xi - 1))
+    floor = lambda top: [(X((2 - 2 * xi) ** 2), Y(xi)) for xi in (1 - math.sqrt(top) / 2 + math.sqrt(top) * i / 80 for i in range(81))]
+    way = lambda points: "M" + "L".join(f"{n1(u)} {n1(v)}" for u, v in points) + "Z"
+    f.raw(f'<path d="{way(floor(4))}" style="fill:var(--moss);opacity:.28"/>')
+    f.raw(f'<path d="{way(floor(3))}" style="fill:var(--canopy)"/>')
+    f.line(186, cy - n * one, 186, cy + n * one, "x")
+    for s in (1, -1):
+        y = cy - s * one * n * H
+        f.path(f"M30 {n1(y)}H{n1(X(4))}", "l", ' stroke-dasharray="5 5"')
+    f.line(X(0), cy + n * one, X(4), cy + n * one, "h")
+    for v in (0, 3, 4):
+        f.text(X(v), cy + n * one + 26, str(v), size=20)
+
+with df.Fig("tilt", 350, 720) as f:
+    # An equilateral triangle with the side 1, tilted by the angle with the sine r, above its shadow, and the shadow seen from above.
+    K, UP, KIND_OF = 128, math.radians(72), (0, 1, 2)
+    for k, r in enumerate((0, .8, 1)):
+        cx, cos = 120 + 240 * k, math.sqrt(1 - r * r)
+        g = (math.cos(UP), math.sin(UP))  # the direction up the slope
+        low, high = [(0.0, 0.0)], [0.0]
+        for i in range(3):
+            e = (math.cos(2 * math.pi * i / 3), math.sin(2 * math.pi * i / 3))
+            along = e[0] * g[0] + e[1] * g[1]
+            low.append(tuple(low[-1][j] + e[j] - (1 - cos) * along * g[j] for j in (0, 1)))
+            high.append(high[-1] + r * along)
+        assert max(map(abs, (*low[3], high[3]))) < 1e-9
+        for i in range(3):
+            assert abs(math.dist(low[i], low[i + 1]) ** 2 + (high[i + 1] - high[i]) ** 2 - 1) < 1e-9
+        mid = [sum(p[j] for p in low[:3]) / 3 for j in (0, 1)]
+        low = [(p[0] - mid[0], p[1] - mid[1]) for p in low]
+        lift = .62 - sum(high[:3]) / 3
+        flat = [(cx + K * (x + .25 * y), 172 - K * .34 * y) for x, y in low]
+        air = [(u, v - K * (z + lift)) for (u, v), z in zip(flat, high)]
+        true = [(cx + K * x, 290 - K * y) for x, y in low]
+        way = lambda points: "M" + "L".join(f"{n1(u)} {n1(v)}" for u, v in points) + "Z"
+        f.raw(f'<path d="{way(flat[:3])}" style="fill:var(--ink-4);stroke:var(--ink-4);stroke-width:2;opacity:.45"/>')
+        for (u, v), (_, top) in zip(flat[:3], air):
+            f.path(f"M{n1(u)} {n1(v)}V{n1(top)}", "h", ' stroke-dasharray="3 4"')
+        f.raw(f'<path d="{way(air[:3])}" style="fill:var(--sun-soft);stroke:none;opacity:.9"/>')
+        for points in (air, true):
+            for i in KIND_OF:
+                (a, b), (c, d) = points[i], points[i + 1]
+                f.raw(f'<path d="M{n1(a)} {n1(b)}L{n1(c)} {n1(d)}" stroke-linecap="round" style="fill:none;stroke:{LINE[i]};stroke-width:3.4"/>')

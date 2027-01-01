@@ -19,6 +19,7 @@
   say: The entry of the $m$-th power at $(x, x)$ is a sum over closed walks of $m$ steps from $x$. Such a walk does not come farther
     than $m$ places, and there the entries are nearly constant. So all moments of the spread of the place $x$ over the eigenvalues have
     the same limits as for constant entries $d$ and $-h$. There the spread is that of $d - 2h\cos\theta$ for a random angle $\theta$.
+    If all these numbers lie above the filled eigenvalues, the chance of a walker at this place tends to $0$.
 - part: Six distances
   ask: A very large regular hexagon is covered with lozenges by lot, and all tilings have the same chance. How does one find the proportions
     of the three kinds near a point of the hexagon?
@@ -28,9 +29,11 @@
     belongs to the longest side takes nearly all.
 - part: Where the triangle breaks
   ask: Why is the border in a regular hexagon a circle?
-  say: If the centre has the distance $1$ from each side, the three products are $1 - z_i^2$ with $z_1 + z_2 + z_3 = 0$. There is a
-    triangle with their roots as sides exactly if $F > 0$, where $F$ is the expression in Heron's formula. In $F$ the fourth powers
-    of the $z_i$ cancel, and $3\,(1 - r^2)$ remains, where $r$ is the distance from the centre.
+  say: If the centre has the distance $1$ from each side, the three products are $1 - z_i^2$, and the $z_i$ are the components of the
+    arrow from the centre to the point along three directions with angles of $120^\circ$. So their sum is $0$. Climb by $z_i$ along
+    the sides of the triangle, and one gets a closed triangle in the air with three sides of length $1$. So the triangle is the shadow
+    of a tilted equilateral triangle, and the distance $r$ from the centre is the sine of the angle of the tilt. At $r = 1$ the equilateral
+    triangle stands upright and its shadow is flat. This happens at the same distance in every direction.
 - part: Nearly all, but not all
   ask: Near each point one knows the chance of each kind of lozenge. Why does nearly every tiling of a large regular hexagon look as
     these chances say, and why not every one?

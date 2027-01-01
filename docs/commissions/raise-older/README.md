@@ -18,7 +18,7 @@ Eight lanes, one session each. Together they hold the 427 mathematical readings 
 ## Before the first reading
 
 1. Read `AGENTS.md`, `docs/quality/README.md` with its checklist and its briefs, and [Raising a reading](../../agents/raising-readings.md). Where this page and the quality documents differ on how a pass is done, they win.
-2. Start from `origin/claude/inquiry-uniform-fibres`. If the merge commit "Join #2480" is not in it, start from `origin/claude/project-thread-72l01l`, which holds the newest wording of all these readings. Never start from `main`.
+2. Start from `origin/claude/inquiry-uniform-fibres`. Never start from `main`.
 3. Push your branch and open a draft pull request into `claude/inquiry-uniform-fibres`, titled "Raise: <lane>". It claims the lane. If one is open with that title, take it up or choose another lane.
 
 ## One reading
@@ -26,12 +26,12 @@ Eight lanes, one session each. Together they hold the 427 mathematical readings 
 The checklist is young and will change while the lanes run. Before you open a reading, fetch `origin/claude/inquiry-uniform-fibres`, merge it if `docs/quality/` changed, and work by the newest version. One lift and one spark may not be enough: if the quality documents ask for a second round, or the blind comparison shows that the text can still be much better, do lift and spark again before the check. Better than the old version is not the goal. The goal is a text that could not be bettered.
 
 1. `python3 tools/quality.py status <id>` says which passes are left. Audit no whole lane first: depth goes before breadth.
-2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out: lift, then spark, then check.
-3. The check comes last, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again.
-4. Keep what is good. There is no limit on length: a text may grow if what comes in earns its place. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
-5. Keep the ID, the names of `:::write` questions and the keys of stored answers: a reader's answers hang on them.
-6. Look at the page at 1440 and 390 pixels. A development server shows changed texts only after a restart.
-7. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md). If the old one wins or ties, the lift goes back.
+2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out. The order is design, lift, spark, comparison, check. Every reading under "First" begins with a [design](../../quality/briefs/design.md), because so many others rest on it. For the others the leading session decides: would this be the best page on its question if every sentence were perfect? If not, it gets a design too.
+3. Keep what is good. There is no limit on length: a text may grow if what comes in earns its place. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
+4. Keep the ID, the names of `:::write` questions and the keys of stored answers: a reader's answers hang on them.
+5. Look at the page at 1440 and 390 pixels. A development server shows changed texts only after a restart.
+6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark. If the old one wins or ties, the lift goes back. Work in what the reader says at the end keeps the page from being the best there is, where you agree.
+7. The check comes after the comparison, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
 8. After the last edit of each pass, run `python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"`, then commit and push. Without it the record is out of date.
 
 Each pass is a commit of its own that names the reading and the pass. **Commit and push after every pass.**

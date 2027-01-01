@@ -1,0 +1,50 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: endless-puzzles
+  title: Puzzles without an edge
+  question: |-
+    Take a kind of puzzle with local rules. Examples: square tiles with coloured edges, where touching edges must have the same colour; three guards for an endless calendar with rules on the days; knights and liars, where each of infinitely many people says something about finitely many others.
+
+    1. Choose two kinds of puzzle, and add one of your own. For each say what the places are, what one may put in each place, and what one rule is.
+    2. Suppose that every finite part of the puzzle can be solved. Prove that the whole can. Write one theorem that covers all your puzzles.
+    3. Change the puzzle until the theorem fails: infinitely many choices at one place, or one rule that speaks about infinitely many places. Give an example for each.
+    4. The proof does not produce a solution. For one of your puzzles find a procedure that does, step by step, and say what one must know to carry it out. Where is the difference between a list of places and a set of places that no list contains?
+    5. Can one tell by tests on all finite collections of rules that the whole has exactly one solution? Is one finite collection ever enough for this? Now let the places be the integers. First let a whole number $p > 0$ be given. Can one tell by such tests whether there is a solution that repeats itself after $p$ places? Then let nobody give a number. Can one tell whether there is a solution that repeats itself after *some* number $p > 0$ of places?
+  good:
+    - "It is said which topology is used, and why each rule is a closed set."
+    - "The theorem has assumptions that a reader can check in a new puzzle within a minute."
+    - "Each counterexample breaks exactly one assumption."
+    - "The procedure is honest: it says which questions must be answered along the way, and by whom."
+  why: |-
+    *Compactness as a promise.* The theorem says that something exists that nobody has seen. Whoever compares it with a procedure notices what kind of knowledge this is.
+- id: lost-in-the-limit
+  title: What is lost in the limit
+  question: |-
+    Many problems ask for the best object of a kind: the shortest curve, the largest polygon, the function that costs least. One takes objects that are better and better, and hopes for a limit.
+
+    1. Collect six such problems from geometry and from calculus. In each, describe the space of all candidates and the quantity that is to be smallest or largest.
+    2. For three of them prove that there is a best object. Which topology on the candidates makes the space compact? Is the quantity still continuous, or at least not worse in the limit?
+    3. For the other three try to find candidates that get better and better and have no limit among the candidates. What happens to them? Do they run away, become thin, or oscillate faster and faster?
+    4. Repair one of the bad problems by adding new objects, as one adds a point to a line. What do the new objects mean?
+    5. Write one page for a friend: "Why it is not enough to know that something gets better all the time."
+  good:
+    - "At least one of the six has no best object, and this is proved."
+    - "The topology is chosen for the problem, and it is said what one gains and what one loses with fewer open sets."
+    - "In the repaired problem the old objects are still there, near to the new ones."
+  why: |-
+    *Two wishes against each other.* With few open sets it is easy to be compact, and hard for a function to be continuous. Many existence proofs in analysis look for the middle.
+- id: names-for-points
+  title: Names for points
+  question: |-
+    An endless list of zeros and ones names a number, a point of a square, or a point of any compact space with a distance that is not empty. For such a space is made up of finitely many nonempty closed pieces of diameter at most $\frac12$. Let the first few signs name one of them, each piece at least once. Each piece is made up of finitely many nonempty closed pieces of diameter at most $\frac14$, and the next few signs name one of these, and so on. The pieces that a list names have exactly one common point. A point may have several names. In such a system of names every list names a point, every point has a name, and lists that agree for long name points that are near to each other.
+
+    1. Invent three ways to name the numbers between $0$ and $1$ by endless lists of two or three signs, and compare them. How many names has each number? Which numbers have most?
+    2. Do the same for a triangle and for a circle. Draw the pieces for the first few signs. Is there a way in which neighbouring lists of signs, in the order of a dictionary, always belong to pieces that touch? What does this have to do with a curve?
+    3. Show that for the interval from $0$ to $1$ some number must have at least two names, whatever such a system is. For the square with its border, can one manage with at most two names for each point? Try with three, and explain your drawings.
+    4. For which compact parts of the line can one manage with exactly one name for each point?
+    5. The lists can also be read as programs, as games, or as walks in a tree. Choose one of these and carry a question about points over to it.
+  good:
+    - "Every system is described so exactly that a computer could find the first ten signs of a name for a given point. It is said how the point is given, for example by two fractions, and which comparisons of numbers are taken for granted."
+    - "The number of names of a point is found from the drawing of the pieces, and not only from examples."
+    - "It is clear which claims are proved and which are only supported by drawings."
+  why: |-
+    *Dimension, seen through names.* How many names some point must have at least depends on the space, and not on the cleverness of the system. For the interval it is two. For the square some point always has at least three. This follows from a theorem of Lebesgue: if finitely many closed sets cover a square, and none of them meets two opposite sides, then some point lies in at least three of them. For the names it is used in this way. The lists form a compact space, so there is a number $n$ such that points whose names agree in the first $n$ signs are always nearer to each other than the side of the square. For each beginning of $n$ signs the points that have a name with this beginning form a closed set. To see this, fix the beginning and let the rest of the list run over all lists. For a point outside the set, its distance to the named point is a positive continuous function of the rest. As the lists form a compact space, this function has a smallest value, and it is positive. So all points nearer than this to the outside point lie outside the set too. These finitely many sets cover the square, and none of them meets two opposite sides. So some point lies in three of them, and it has three names with different beginnings.

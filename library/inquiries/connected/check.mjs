@@ -118,7 +118,12 @@ assert.equal(tested, 222);
 
 // the moth
 close(Math.hypot(...X.moth(1)), 2), close(Math.hypot(...X.moth(2)), 1.5);
-assert(X.mothWords(1).startsWith("0 rounds") && X.mothWords(2).startsWith("1 round "));
+assert.equal(X.mothWords(1), "0 rounds flown. Time left: 1.00. The moth is 100 cm outside the circle.");
+assert.equal(X.mothWords(2), "1 round flown. Time left: 0.50. The moth is 50 cm outside the circle.");
+assert.equal(X.mothWords(1.99), "0.99 rounds flown. Time left: about 0.50. The moth is about 50 cm outside the circle.");
+assert.equal(X.mothWords(11), "10 rounds flown. Time left: 1/1 024. The moth is about 9.1 cm outside the circle.");
+// four clear signs, but one is too near to 0 for the drawing: the row is not lit
+assert.equal(X.row([[-90, -70], [80, -95], [35, 60], [10, 35]]), "++++"); assert(X.row([[-90, -70], [80, -95], [35, 60], [10, 35]], 250).includes("0"));
 close([1, 2, 3, 4, 5, 6].reduce((t, n) => t + 2 ** -n, 0), 1 - 2 ** -6);
 
 // thirteen points: the same table, the third weight formula, the way never leaves out one half

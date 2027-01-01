@@ -36,9 +36,9 @@
 - id: own-topology
   title: Decide what is near
   question: |-
-    On the positive whole numbers one can choose which sets are to be called open. One choice is known: a set is open if with each number $a$ in it there is a row $a, a + b, a + 2b, \dots$ inside the set, with $b$ having no common factor with $a$. A neighbourhood of a number is then a set that contains an open set around it. With this choice the positive whole numbers are in one piece, and any two of them have disjoint open sets around them. [The proof is here.](/read/dev.top.connected.golomb.what-colour-has-thirty)
+    On the positive whole numbers one can choose which sets are to be called open. One choice is known: a set is open if with each number $a$ in it there is a positive whole number $b$ that has no common factor with $a$ and for which the whole row $a, a + b, a + 2b, \dots$ lies inside the set. A neighbourhood of a number is then a set that contains an open set around it. With this choice the positive whole numbers are in one piece, and any two of them have disjoint open sets around them. [The proof is here.](/read/dev.top.connected.golomb.what-colour-has-thirty)
 
-    1. Leave out the condition on $b$. Is the space still in one piece?
+    1. Let $b$ be any positive whole number, also one that has a common factor with $a$. Is the space still in one piece?
     2. Return to the known choice and demand more: $b$ has no common factor with $a$, and $b$ is not divisible by the square of any number greater than $1$. What stays true? Go through the proof that you know and mark each place at which the condition on $b$ is used.
     3. You now have three spaces: the one with the known choice, the one of question 1 and the one of question 2. For each of them, which of the following maps from the space to itself are continuous? Try $n \mapsto n + 1$, $n \mapsto 2n$, $n \mapsto n^2$ and two of your own choice.
     4. Invent a rule of your own for the whole numbers, for the points of a grid, or for words. Is it a topology? Is the space in one piece? Can any two points be separated? Change the rule until both answers are yes, or explain what stands in the way.

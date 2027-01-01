@@ -74,10 +74,10 @@ Take a fourth point $D$, with the same rule: no three of the four points may eve
 :::piece sixteen
 :::
 
-*Here you may cross the lines.* Each row that you have seen is lit. How many can you light?
+*Here you may cross the lines.* The drawing lights a row when it sees all four signs clearly. It skips pictures in which three points are on one line, or very nearly. How many rows can you light?
 
 :::try seven
-Two rows stay dark, whatever one does. How many kinds of pictures are there, if two pictures are of the same kind when there is a way from one to the other? Do two pictures with the same row always belong to the same kind?
+Two rows stay dark, whatever one does. Now forbid again that three points lie on one line, at every moment of a way. How many kinds of pictures are there, if two pictures are of the same kind when there is a way from one to the other? Do two pictures with the same row always belong to the same kind?
 +++ A hint
 Bring $A$, $B$ and $C$ to their places as before, and let the whole plane move with them, $D$ included. Then only $D$ is left. Where may it go?
 +++ Another hint
@@ -169,7 +169,7 @@ Add the first two, and $2b < 2d$ follows. Add the first and the third, and $b < 
 :::
 
 :::law Two circuits or one
-Let four sticks form a closed frame in the plane, and let the frame never be completely flat. Its shapes form two separate circuits if the shortest and the longest stick are together shorter than the other two, and otherwise one single circuit. In the first case there is no way from a shape to its mirror image, and in the second there always is.
+Let four sticks with the lengths $a, b, c, d > 0$ form a closed frame in the plane, and let none of the sums $\pm a \pm b \pm c \pm d$ be $0$, so that the frame can never lie completely flat. Its shapes form two separate circuits if the shortest and the longest stick are together shorter than the other two, and otherwise one single circuit. In the first case there is no way from a shape to its mirror image, and in the second there always is.
 :::
 
 Engineers call the condition after Franz Grashof.
@@ -313,7 +313,7 @@ There Brouwer's theorem is proved, by counting how often a point goes round.
 One can also turn the story round. Suppose that two wagons with loads of radius $11$ metres have passed each other on these roads. Then no two friends with a rope of $20$ metres can go together from $A$ to $B$. *A way in one task is a proof that there is no way in the other.* Nobody has to look for a hidden difference.
 
 :::try boards
-Four towns lie on the outer rim of a board, in the order $A, B, C, D$. One road is to join $A$ to $C$, and another one $B$ to $D$, without a crossing. On a round board this is impossible, by the law. (Move the points of the rim along the rim until the board can be laid on a square with one town on each side, and let each point inside move with its radius.) Is it possible on a round board with a hole in the middle? On the surface of a ring, a torus, from which a small disc has been cut out, with the towns on the rim of the cut?
+Four towns lie on the outer rim of a board, in the order $A, B, C, D$. One road is to join $A$ to $C$, and another one $B$ to $D$, and the two must have no point in common. On a round board this is impossible, by the law. (Move the points of the rim along the rim until the board can be laid on a square with one town on each side, and let each point inside move with its radius.) Is it possible on a round board with a hole in the middle? On the surface of a ring, a torus, from which a small disc has been cut out, with the towns on the rim of the cut?
 +++ A hint
 On the board with a hole, forget the hole.
 +++ Ours
@@ -321,7 +321,7 @@ On the board with a hole, forget the hole.
 
 *On the torus it is possible.* Take a square whose opposite sides are glued, and cut a small disc out of the middle. Let $A$ be on the right of the disc, $B$ above, $C$ on the left and $D$ below. The road from $A$ goes to the right until it reaches the side of the square, appears on the left side, and comes to $C$ from the left. The road from $B$ goes up, appears below, and comes to $D$ from below. The first stays on the horizontal line through the middle, the second on the upright line, and these two lines meet only in the middle, where the disc is missing.
 
-If the towns stand elsewhere on the rim, in the same order, look at the surface from the side on which this order runs against the clock. Then push the points of the rim along the rim until the towns are at the four places, and let the push die out in a narrow strip around the rim. The rest of the surface stays as it is, and no crossing comes or goes.
+If the towns stand elsewhere on the rim, in the same order, look at the surface from the side on which this order runs against the clock. Then push the points of the rim along the rim until the towns are at the four places, and let the push die out in a narrow strip around the rim. The rest of the surface stays as it is, and roads without a common point stay without one.
 
 A hole gives a road more to go around, but no more freedom than there was without the hole. A handle gives something new. So the law of the crossing is a statement about the board and not about roads.
 :::
@@ -377,7 +377,7 @@ Let $X$ be in one piece, and let $f$ be a continuous real function on $X$. If $f
 
 *Proof.* If not, paint $x$ red if $f(x) < c$ and blue if $f(x) > c$. All points are painted, both colours are used, and near each point $f$ stays on the same side of $c$. This cannot be in a set in one piece. $\square$
 
-This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For on the equator, a set in one piece, the difference between the temperature here and the one at the opposite point changes its sign when one goes to the other side.
+This is the wall once more, and now $X$ may be any set in one piece. If the temperature changes along the equator without jumps, there are at each moment two opposite points with the same temperature. For take the difference between the temperature here and the one at the opposite point. At the opposite point it is the negative of what it is here. If it is $0$ here, we are done. Otherwise it is below $0$ at one of the two points and above $0$ at the other, and the equator is in one piece. So somewhere it is $0$.
 
 :::try drum
 Let $G$ be an open set in the plane, in one piece. Let $u$ be a continuous real function on $G$ such that for each point $x$ the value $u(x)$ is the average of $u$ over each small circle about $x$. (The temperature inside a plate is like this when it no longer changes, if the plate conducts heat equally well everywhere and in every direction, and gets or loses heat only at its rim. The height of a soap film that is nearly flat is so nearly.) Show: if $u$ has a greatest value somewhere in $G$, then $u$ is constant.
@@ -670,7 +670,7 @@ Suppose that each $K_n$ has a point $z_n$ outside $U$ and $V$. A part of the seq
 - The fourteen pieces of the pictures of four points
 - When four sticks form one circuit of shapes and when two
 - How roots move, and that real ones leave the line in pairs
-- Two ways across a square meet, and what a pair of friends says about a pair of wagons
+- In a square a way from left to right meets every way from the lower to the upper side, and what a pair of friends says about a pair of wagons
 - What spreads in a set in one piece, and that a continuous real function there takes every value between two of its values
 - Where near points are joined by ways, there is a way or a difference, and for the moth there is neither
 - Two pictures with the same table and no way between them

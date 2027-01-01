@@ -174,9 +174,12 @@ export const moth = (turns) => {
   return [r * Math.cos(w), r * Math.sin(w)];
 };
 export const mothWords = (turns) => {
-  const n = Math.floor(turns - 1 + 1e-9), left = 2 ** (1 - turns), cm = 100 / turns;
-  const time = left > 0.01 ? left.toFixed(2) : `1/${Math.round(1 / left).toLocaleString("en-GB").replace(/,/g, " ")}`;
-  return `${n === 1 ? "1 round" : `${n} rounds`} flown. Time left: ${time}. The moth is ${cm >= 10 ? Math.round(cm) : cm.toFixed(1)} cm outside the circle.`;
+  // The slider moves in hundredths of a round. What is rounded is called so.
+  const n = Number((turns - 1).toFixed(2)), left = 2 ** -n, cm = 100 / (1 + n);
+  const about = (x, shown) => (Math.abs(x - shown) < 1e-9 ? "" : "about ");
+  const parts = Math.round(1 / left), time = left > 0.01 ? about(left, +left.toFixed(2)) + left.toFixed(2) : `${about(1 / left, parts)}1/${parts.toLocaleString("en-GB").replace(/,/g, " ")}`;
+  const far = cm >= 10 ? String(Math.round(cm)) : cm.toFixed(1);
+  return `${n === 1 ? "1 round" : `${Number.isInteger(n) ? n : n.toFixed(2)} rounds`} flown. Time left: ${time}. The moth is ${about(cm, +far)}${far} cm outside the circle.`;
 };
 
 // ---- thirteen points, by their weights on the corners 1, 2, 3

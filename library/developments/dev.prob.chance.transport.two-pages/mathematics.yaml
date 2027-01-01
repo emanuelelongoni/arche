@@ -25,7 +25,7 @@
     scope: To be written.
 - id: ten-or-less
   place: '"Forgetting is a freedom", the average of a die and the pause on three dice'
-  claim: If X and c - X have the same law on a finite probability space, then E(X) = c/2. For a fair die E(X) = 7/2. For the sum S of three fair dice S and 21 - S have the same law, and P(S <= 10) = P(S >= 11) = 1/2.
+  claim: If X and c - X have the same law on a finite probability space, then E(X) = c/2. For a fair die E(X) = 7/2. For the sum S of three independent fair dice S and 21 - S have the same law, and P(S <= 10) = P(S >= 11) = 1/2.
   lean:
     status: open
     scope: To be written.
@@ -37,7 +37,7 @@
     scope: To be written.
 - id: coupled-coins
   place: '"Forgetting is a freedom"'
-  claim: Let 0 <= p <= q <= 1, let A be the number of heads in n independent tosses of a coin with the chance p of heads, and B the same for q. Then P(A >= k) <= P(B >= k) for every k. For p < q and 1 <= k <= n the inequality is strict. For p = 2/5 and q = 3/5 both can be realised on {1, ..., 10}^n with the uniform probability, as the number of places with a number at most 4 and at most 6, and there A <= B for every outcome.
+  claim: Let 0 <= p <= q <= 1, let A be the number of heads in n independent tosses of a coin with the chance p of heads, and B the same for q. Then P(A >= k) <= P(B >= k) for every k. For p < q and 1 <= k <= n the inequality is strict. For p = 2/5 and q = 3/5 both can be realised on {1, ..., 10}^n with the uniform probability, as the number of places with a number at most 4 and at most 6, and there A <= B for every outcome. Proof for all p and q. At each step independently let both coins show heads with the weight p, only the second one with the weight q - p, and none with the weight 1 - q. Then A <= B always. If p < q, only the second coin shows heads in all n steps with the chance (q - p)^n > 0, and then A = 0 < k <= n = B.
   lean:
     status: open
     scope: To be written.
@@ -49,7 +49,7 @@
     scope: To be written.
 - id: tool
   place: The tool under "Two pages side by side"
-  claim: Let x_1, ..., x_6 be integers and let Y run through the variables y_i = x_s(i) for the permutations s of {1, ..., 6}, on six outcomes of equal weight. The mean of X + Y is always 2 E(X). The variance of X + Y is least if the largest x_i meets the smallest one, the second largest the second smallest, and so on, and it is greatest for Y = X.
+  claim: Let x_1, ..., x_6 be integers and let Y run through the variables y_i = x_s(i) for the permutations s of {1, ..., 6}, on six outcomes of equal weight. The mean of X + Y is always 2 E(X). The variance of X + Y is least if the largest x_i meets the smallest one, the second largest the second smallest, and so on, and it is greatest for Y = X. Proof. The mean and the sums of the squares of the x_i and of the y_i are fixed, so only the sum of the products x_i y_i counts. For a <= b and u <= v we have (au + bv) - (av + bu) = (b - a)(v - u) >= 0. So with the x_i in order, each exchange of two neighbours among the y_i that puts them in order does not make the sum smaller. The sum is greatest when the y_i are in the same order, and least when they are in the opposite one.
   lean:
     status: open
     scope: To be written.

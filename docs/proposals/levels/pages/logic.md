@@ -149,6 +149,57 @@ From counting. There is a first element, every element has a successor, differen
    - *Leads to* [If finitely many demands can always be met, can all of them be met at once?](#compactness): There a structure is built that satisfies every sentence about single numbers that is true of $0,1,2,\dots$, and yet has an element above all of these. Our one line leaves no such freedom, because it speaks of sets of numbers.
    - *For the writer:* Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is known from the fractions below it. Square roots are needed at its end, to see that a one-to-one map from all the numbers onto all the numbers that respects sums and products also respects the order, since the positive numbers are exactly the squares of the numbers other than zero. This is an idea that returns: what looks like an additional structure may be hidden in the calculation. Problem to use: `x.set.numbers.two-decimals`.
 
+<a id="quarter-turns"></a>
+
+### What is a number whose square is $-1$?
+
+A quarter turn. Multiplying by $-1$ turns the number line half round, so a number that does half of this must leave the line. The numbers $a+bi$ are the points of the plane, and to multiply by one of them is to turn the plane and to stretch it. So lengths are multiplied and angles are added. With them every number other than $0$ has exactly $n$ roots of order $n$, and for $n\ge3$ they stand at the corners of a regular polygon. What is lost is the order: no number of the plane can be called positive in a way that fits the products.
+
+*What belongs here.* A reading belongs if it makes the complex numbers, or shows what their arithmetic does in the plane, with school geometry alone. The exponential function and the measure of an angle belong with growing. That every polynomial has a root needs a limit and belongs to analysis, and whole complex numbers belong with gaussian.
+
+1. **What is a number that turns the plane?** **Exists:** `dev.set.complex.field.two-quarter-turns`. 2 atoms.
+   - *Answer:* A point $a+bi$ of the plane, where $i$ stands for the quarter turn. To multiply by it means to take $a$ times an arrow and add $b$ times the arrow turned by a right angle. Two such instructions, one after the other, are one again, and this is the product. All laws of calculation hold, one can divide by everything except $0$, and lengths are multiplied. Only the order is lost.
+   - *Opening:* Multiply every number on the line by $-1$. The line is turned half round about $0$. Do it twice and nothing has happened. Is there a number that does half of this, so that done twice it gives the half turn? On the line there is none, because no square is negative. But nobody has said that one must stay on the line.
+   - *Afterwards the reader can* add, multiply and divide complex numbers
+   - *Afterwards the reader can* say what multiplying by $a+bi$ does to an arrow, without a formula
+   - *Afterwards the reader can* explain why the rule for the product is forced
+   - *Afterwards the reader can* find the mistake in a calculation with roots of negative numbers
+   - *Needs* [What is a negative number, and what is a fraction?](#numbers): New numbers are made from pairs of old ones, and the rules for them have to be checked.
+   - *Helped by* [What is missing between the fractions, and how is it added?](#numbers): The numbers on the line are the real numbers.
+   - *Helped by* [When can a map be undone?](#maps): Two instructions one after the other are a composite, and composites need no brackets.
+   - *Leads to* [Why do angles add when numbers are multiplied?](#quarter-turns): Multiplying by a number turns the plane. By which angle, and what happens to the angles if one multiplies twice?
+   - *Leads to* [What does it mean that a ring acts?](rings.md#ring-actions): Pairs multiplied place by place obey nearly all laws too, but two of them that are not zero can have the product zero.
+   - *Leads to* [What commutes with a matrix?](groups.md#gl): The complex numbers are the tables that do not mind whether a quarter turn comes before or after them.
+   - *For the writer:* Begin with the half turn and do not write $\sqrt{-1}$ before the end. The fork is the product of pairs. Place by place looks natural and fails, since $(1,0)$ and $(0,1)$ have the product $0$. The good way is to read $a+bi$ as an instruction, "$a$ times the arrow and $b$ times the turned arrow". Then the brackets may be moved because instructions are carried out one after the other, and the order does not matter because all of them are made from the one quarter turn. This replaces the usual page of calculation. The division comes from $(a+bi)(a-bi)=a^2+b^2$. The last part asks what was lost. An order that fits the products makes every square of a number other than $0$ positive, also $i^2=-1$. End with the false rule $\sqrt a\sqrt b=\sqrt{ab}$, which proves $-1=1$.
+2. **Why do angles add when numbers are multiplied?** **Exists:** `dev.set.complex.turn.three-squares`. 2 atoms.
+   - *Answer:* Because the point $zw$ lies in the cross made of the arrow $z$ and its quarter turn exactly as $w$ lies in the cross made of $1$ and $i$. So to go from $1$ to $w$ and to go from $z$ to $zw$ is the same turn and the same stretching. The formulas for the cosine and the sine of a sum say the same in coordinates.
+   - *Opening:* Three equal squares stand side by side. From the lower left corner one draws the diagonal of the first square, of the first two together, and of all three. Each line makes an angle with the ground. How large are the three angles together? One can measure, and one can multiply three numbers.
+   - *Afterwards the reader can* read a product from a drawing, and a sum of angles from a product
+   - *Afterwards the reader can* find the formulas for the cosine and the sine of a sum again when they are forgotten
+   - *Afterwards the reader can* describe a turn about any point by a formula, and find what two turns make together
+   - *Afterwards the reader can* prove a statement on squares or turns in the plane by calculating with points
+   - *Needs* [What is a number that turns the plane?](#quarter-turns): The product as an instruction for arrows, and that lengths are multiplied.
+   - *Helped by* [Which maps keep distances?](geometry.md#plane-motions): Multiplying by a number of length $1$ keeps all distances.
+   - *Leads to* [Which numbers come back to $1$?](#quarter-turns): If a number is multiplied by itself again and again, its angle is added again and again. When is one back at the start?
+   - *Leads to* [Why are tables multiplied in this strange way?](linear.md#tables): The turns are tables of four numbers. Their product gives the addition formulas once more.
+   - *Leads to* [If one turns again and again by the angle of $a+bi$, does one ever look in the first direction again?](rings.md#gaussian): Points with whole coordinates have angles too. Which of them add up to whole turns?
+   - *For the writer:* The three squares are the thread. $(1+i)(2+i)(3+i)=10i$, so the sum is a right angle, once one has seen that it is less than a whole turn. Prove the main fact with the picture of the turned cross and not with the addition formulas, which are then a consequence. Angles are the angles of school here. That one can measure them without a drawing is shown in growing. Angles are only known up to whole turns, and the page must say so before it adds three of them. Then the plane as a place for proofs: a turn about the point $c$ is $z\mapsto c+u(z-c)$. The gallows of triangle/why-strange-triangles-come-out drop out of this formula in one line, and that page is linked for the reason. The tool is squared paper with arrows whose angles are added, where the product decides exactly what a protractor cannot. Close with Machin’s formula as x.set.complex.machin.
+3. **Which numbers come back to $1$?** **Exists:** `dev.set.complex.roots.five-steps-home`. 1 atoms.
+   - *Answer:* Those of length $1$ whose angle is a fraction of a whole turn. The solutions of $z^n=1$ are the $n$ corners of a regular polygon, their sum is $0$ for $n\ge2$, and every number other than $0$ has $n$ roots of order $n$, which form such a polygon too. So every quadratic equation has solutions, and even real solutions of a cubic equation may have to be fetched from outside the line.
+   - *Opening:* Walk one step, turn left by a fifth of a whole turn, walk one step, and so on. After five steps you are home. Turn by two fifths each time and you are home after five steps again, but on another way. Turn by $53.13010\ldots$ degrees, the angle of $3+4i$. Will you ever be home?
+   - *Afterwards the reader can* find all $n$-th roots of a number and draw them
+   - *Afterwards the reader can* say how many steps a turn by $\frac kn$ of a whole turn needs until it returns
+   - *Afterwards the reader can* explain why the corners of a regular polygon round $0$ have the sum $0$
+   - *Afterwards the reader can* find the exact cosine of a fifth of a turn
+   - *Afterwards the reader can* solve a quadratic equation with complex coefficients
+   - *Needs* [Why do angles add when numbers are multiplied?](#quarter-turns): Angles add and lengths are multiplied.
+   - *Helped by* [Which counts betray a cyclic group?](groups.md#cyclic): A turn returns after as many steps as its order says.
+   - *Leads to* [Why is an imaginary power a turn?](analysis.md#growing): The corners of the polygon with $n$ corners are the powers $e^{2\pi ik/n}$. What has growth to do with turning?
+   - *Leads to* [If one turns again and again by the angle of $a+bi$, does one ever look in the first direction again?](rings.md#gaussian): There it is decided for every number with whole coordinates whether its direction ever returns.
+   - *Leads to* [How does one make any polygon regular?](geometry.md#triangle): Every polygon is a sum of regular ones.
+   - *Leads to* [Which lengths are out of reach?](fields.md#constructible): The pentagon can be drawn since its cosine needs only a square root.
+   - *For the writer:* The walk and the polygon round $0$ are two pictures of one thing, because the sums of the powers are the corners of the walk. The sum is $0$ since a fifth of a turn leaves the whole star as it is, and the only point that a turn leaves in its place is $0$. For $3+4i$ use the short argument that its powers leave the remainders $3$ and $4$ modulo $5$, so no power is $5^n$. The number of steps for $\frac kn$ is $\frac n{\gcd(k,n)}$. The golden ratio comes from $x=\zeta+\zeta^4$ with $x^2+x-1=0$. The last part is Bombelli's equation $x^3=15x+4$, x.set.complex.bombelli, with the three cube roots of $2+11i$. A second problem is the product of the lines from one corner of the polygon to the others, x.set.complex.chords. This is the historical reason why these numbers were taken seriously.
+
 <a id="sentences"></a>
 
 ### What is a sentence, and when is it true?
@@ -500,7 +551,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 2. **What is a type?** 4 atoms.
    - *Needs, traced:* [Can sentences tell the size of a world?](#compactness) · [Can infinitely many structures vote on what is true?](#compactness) · [What is a point if there are no smallest pieces?](algebra.md#lattices)
 3. **Which theories have one countable model?** 2 atoms.
-   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness)
+   - *Needs, traced:* [What is a type?](#categorical) · [Can sentences tell the size of a world?](#compactness) · [What can a language say about the elements of a structure?](#sentences) · [What fits into a list?](#sizes)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
    - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [Does an infinite crowd contain infinitely many people of one kind?](combinatorics.md#ramsey)
 5. **When does one uncountable size decide all the others?** 2 atoms.
@@ -543,7 +594,7 @@ Demands that never clash in finite number do not clash at all, because a clash w
 ### What would infinitesimals be?
 
 1. **How does one calculate with them?** 3 atoms.
-   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
+   - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness) · [What replaces sequences when sequences are not enough?](topology.md#opens)
 2. **How does counting give measure?** 2 atoms.
    - *Needs, traced:* [How few sets decide a measure?](analysis.md#measure) · [What is length for a complicated set?](analysis.md#measure) · [How does one calculate with them?](#nonstandard)
 
@@ -558,6 +609,7 @@ Proofs as objects.
 1. **Can every detour be removed?** 3 atoms.
    - *Needs, traced:* [Can infinitely many structures vote on what is true?](#compactness)
 2. **What does an intuitionistic proof give?** 4 atoms.
+   - *Needs, traced:* [In how many ways can one choose?](combinatorics.md#counting-means) · [How many rounds does it take if some things must wait for others?](#order-laws)
 
 <a id="proofs-programs"></a>
 
@@ -573,6 +625,7 @@ Proofs as objects.
 ### How is the strength of a theory measured?
 
 1. **Which processes end for a reason that arithmetic cannot give?** 9 atoms.
+   - *Needs, traced:* [What comes after infinitely many steps?](#ordinals)
 2. **Which orders have no infinite bad sequence?** 5 atoms.
 
 ## What can be computed at all
@@ -1121,9 +1174,9 @@ One names a step by everything that comes before it. Then there is a first step 
 ### Which sets of real numbers behave well, and why?
 
 1. **How are Borel sets made?** 4 atoms.
-   - *Needs, traced:* [Is there a line that is too long for every list, or for any given set?](#ordinals)
+   - *Needs, traced:* [Can countably many thin sets fill the plane?](topology.md#baire) · [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [Is there a line that is too long for every list, or for any given set?](#ordinals)
 2. **Do they have the size one hopes for?** 4 atoms.
-   - *Needs, traced:* [How are two injections turned into a bijection?](#sizes) · [Has a square more points than its side?](#sizes)
+   - *Needs, traced:* [What does it cost that every product of compact spaces is compact?](topology.md#compact) · [What is length for a complicated set?](analysis.md#measure) · [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [When are there enough opens to tell points apart?](topology.md#opens) · [How are Borel sets made?](#real-sets) · [How are two injections turned into a bijection?](#sizes) · [What fits into a list?](#sizes) · [Has a square more points than its side?](#sizes)
 3. **What do infinite games decide?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 
@@ -1132,7 +1185,7 @@ One names a step by everything that comes before it. Then there is a first step 
 ### How can a new set be added to a universe?
 
 1. **What do dense sets ask of a filter?** 4 atoms.
-   - *Needs, traced:* [What does choice make that nobody can show?](#choice)
+   - *Needs, traced:* [What does choice make that nobody can show?](#choice) · [Is a limit of solvable problems solvable?](topology.md#compact) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is missing between the fractions?](analysis.md#line-gaps) · [Is there a line that is too long for every list, or for any given set?](#ordinals) · [What fits into a list?](#sizes) · [Can a few axioms answer every question?](#truth)
 2. **What does Martin's axiom decide?** 4 atoms.
    - *Needs, traced:* [What does choice make that nobody can show?](#choice) · [How does a condition decide a formula?](#forcing) · [What do dense sets ask of a filter?](#forcing) · [What is length for a complicated set?](analysis.md#measure)
 3. **How does a condition decide a formula?** 6 atoms.

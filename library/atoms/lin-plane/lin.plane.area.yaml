@@ -1,0 +1,24 @@
+id: lin.plane.area
+kind: statement
+cluster: lin-plane
+status: draft
+title: The factor for areas
+gist: One number says how much a table enlarges areas, whether it turns the plane over, and whether it can be undone.
+body: |-
+  Let $T$ be the map of the table $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with real entries. The number $ad-bc$ is called the *determinant* of the table.
+
+  (a) $T$ multiplies the area of every polygon by $|ad-bc|$. In particular the unit square goes to a parallelogram with the area $|ad-bc|$, which is flat if this number is $0$.
+
+  (b) If $ad-bc\ne0$, then $T$ can be undone, by the table
+  $$\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+  If $ad-bc=0$, then all images lie on one line through $0$, some arrow other than $0$ goes to $0$, and $T$ cannot be undone.
+
+  (c) Let $ad-bc\ne0$. The shorter turn from the direction of $T(1,0)$ to that of $T(0,1)$ goes to the left if $ad-bc>0$, and to the right if $ad-bc<0$.
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+requires:
+- atom: lin.plane.tables
+  capability: read
+  reason: The columns of a table are the images of two arrows.

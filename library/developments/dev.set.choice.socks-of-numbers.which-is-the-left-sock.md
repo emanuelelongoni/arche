@@ -13,7 +13,7 @@ Add every fraction to $\sqrt2$, the negative fractions too. This gives a set of 
 
 The two sets have no number in common. And both are everywhere. However short an interval is, it contains numbers of the first and numbers of the second.
 
-In the same way each irrational number $x$ gives [two sets][^two], $x+\mathbb Q$ and $-x+\mathbb Q$. They are a pair, like two socks.
+In the same way each irrational number $x$ gives [two sets][^two], $x+\mathbb Q$ and $-x+\mathbb Q$. They are a pair, like two socks. (A set $x+\mathbb Q$ is also called a *class*.)
 
 [^two]: If they had a number in common, we should have $x+p=-x+q$ with fractions $p,q$, and then $x=\frac{q-p}2$ would be a fraction. And if $y$ lies in one of the two sets, $y$ gives the same pair. So each irrational number belongs to exactly one pair.
 
@@ -33,7 +33,7 @@ It depends on the number with which one begins, and not only on the pair. The nu
 Each of the two sets contains positive and negative numbers.
 :::
 
-One thing we know already. [At the round table](/read/dev.set.choice.fair-rule.rock-paper-scissors) no rule could name a winner, because a turn left the picture as it was and nobody in place. Here *the mirror* does the same. It carries every pair to itself and exchanges its two socks. So a rule that treats left and right alike has no chance, not even for a single pair. But our line has a left and a right, and a rule may use them. Is this enough?
+One thing we know already. [At the round table](/read/dev.set.choice.fair-rule.rock-paper-scissors) no rule could name a winner, because a turn left the picture as it was and nobody in place. Here *the mirror* does the same. It carries every pair to itself and exchanges its two socks. So a rule that treats left and right alike has no chance, not even for a single pair. (Whoever says "the set that contains $\sqrt2$" does not treat them alike, for the mirror makes $-\sqrt2$ of $\sqrt2$.) But our line has a left and a right, and a rule may use them. Is this enough?
 
 Let us try it with larger steps. Add to $x$ not all fractions, but only the *integers*. The set $x+\mathbb Z$ also has its mirror image $-x+\mathbb Z$. But now there is a rule. Neighbouring numbers of the set have the distance $1$. So there is a first one to the right of $0$, and in the mirror image too. Of the two sets take the one that [comes first][^first]. For irrational $x$ they never come at the same time.
 
@@ -68,15 +68,15 @@ The mirror image has in the interval from $-1$ to $0$ the same share as $A$ has 
 The same holds for *every* interval whose ends are fractions.
 :::
 
-So $A$ would fill exactly one half of each interval, of each long one and of each short one. This is no set that one can draw. Take any set made of intervals. Where there is an interval, it has the whole, and where there is a gap, it has nothing. Nowhere does it have one half of *everything* however closely one looks.
+So $A$ and its mirror image have the same share of each interval whose ends are fractions, and together they have everything except the fractions, which have the length $0$. This means that $A$ would fill exactly one half of each of these intervals, of each long one and of each short one. This is no set that one can draw. Take any set made of intervals. Where there is an interval, it has the whole, and where there is a gap, it has nothing. Nowhere does it have one half of *everything* however closely one looks.
 
-The same is true for all sets that have a length at all. We [use a theorem for this][^crowded], which says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
+The same is true for all sets that have a length at all. Analysis gives a length to the intervals and to all sets that one can make from them with complements and countable unions, and also to every set that differs from one of these only inside a set of length $0$. For sets with a length we [borrow a theorem][^crowded], which we do not prove here. It says: *if a set has a length and this is not $0$, then there is some interval of which the set fills more than three quarters.* Coarsely speaking, one comes near to such a set by intervals, and one of these must be nearly full.
 
-[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). There it is said of Borel sets, and every measurable set contains a Borel set of the same length. "To have a length" means here: to be *Lebesgue measurable*. All intervals are of this kind, and with sets of this kind also their complements and the unions of countably many of them.
+[^crowded]: It is the theorem that [a set of positive measure almost fills some interval](/atom/ana.measure.crowded). There it is said of Borel sets, and every measurable set contains a Borel set of the same length. "To have a length" means here: to be *Lebesgue measurable*.
 
 So let us suppose that $A$ has a length.
 
-- It is not $0$. Otherwise the mirror image would have the length $0$ too, and both together would contain all irrational numbers.
+- It is not $0$. Otherwise the mirror image would have the length $0$ too, and the fractions have the length $0$ as well. But these three together are the whole line.
 - So there is an interval $I$ of which $A$ fills more than three quarters.
 - Then $-A$ fills more than three quarters of the mirrored interval $-I$.
 - Move $-I$ by a fraction until it [lies nearly on][^over] $I$. The set $-A$ does not change by this. So $-A$ also fills more than one half of $I$.
@@ -183,6 +183,6 @@ Suppose that this holds for finitely many $n$ only. Then there is some $n$ such 
 For the other case put $-x$ in place of $x$. Then the two sets exchange their parts.
 :::
 
-In the last problem switches take the place of numbers, and coins the place of length. You need from the theory of chance what an event is, and that a fair coin is fair.
+In the last problem switches take the place of numbers, and coins the place of length. For part (b) you need from the theory of chance what an event is and that a fair coin is fair. The solution of this part uses a theorem on chances, to which it gives a link.
 
 ::problem x.set.choice.infinite-switch

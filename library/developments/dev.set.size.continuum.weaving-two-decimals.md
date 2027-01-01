@@ -52,7 +52,7 @@ Both numbers can be read off, so the square has no more points than its side. Th
 :::
 
 :::note
-*And what is kept?* Pull the mark to $0.37$, and $37$ of the hundred fields are filled. To each hundredth of the segment belongs one field, a hundredth of the square. With more digits the pieces are smaller, and the same is true. So weaving tears neighbours apart, but it turns length into area.
+*And what is kept?* In the picture of the square above, pull the mark to $0.37$, and $37$ of the hundred fields are filled. To each hundredth of the segment belongs one field, a hundredth of the square. With more digits the pieces are smaller, and the same is true. So weaving tears neighbours apart, but it turns length into area.
 :::
 
 ::drills weaving
@@ -103,7 +103,9 @@ $$\mathbb R,\quad\mathcal P(\mathbb N),\quad\mathbb N^{\mathbb N},\quad\mathbb R
 have the same size. Here $\mathbb N^{\mathbb N}$ and $\mathbb R^{\mathbb N}$ consist of the sequences, and $C(\mathbb R)$ of the continuous functions $\mathbb R\to\mathbb R$. The set of all functions $\mathbb R\to\mathbb R$ is larger.
 :::
 
-The set $\mathbb R^n$ contains a copy of $\mathbb R$ and fits into $\mathbb R^{\mathbb N}$. Only $\mathbb N^{\mathbb N}$ is left. It contains the rows of zeros and ones, and it is a part of $\mathbb R^{\mathbb N}$. So one of two sets of the same size fits into it, and it fits into the other. And there are so many *subsets* of $\mathbb N$ that one wonders [how well they can keep apart](/read/dev.set.size.almost-disjoint.room-for-one-more-club).
+The set $\mathbb R^n$ contains a copy of $\mathbb R$ and fits into $\mathbb R^{\mathbb N}$. Only $\mathbb N^{\mathbb N}$ is left. It contains the rows of zeros and ones, and it is a part of $\mathbb R^{\mathbb N}$. The rows are as many as the real numbers, and so are the sequences in $\mathbb R^{\mathbb N}$. What lies between two sets of the same size has this size too.
+
+So $\mathbb N$ has as many subsets as there are real numbers. Can one find just as many *infinite* subsets of which any two [share only finitely many numbers](/read/dev.set.size.almost-disjoint.room-for-one-more-club)?
 
 :::note
 *Is there anything in between?* This size is called the *cardinality of the continuum*. It is larger than that of the natural numbers. Is there a set of real numbers that is larger than $\mathbb N$ and smaller than $\mathbb R$? Cantor believed that there is none, and this is called the *continuum hypothesis*. Kurt Gödel showed in 1938 that it cannot be refuted from the usual axioms of set theory, and Paul Cohen in 1963 that it cannot be proved from them, provided that these axioms contain no contradiction.
@@ -113,13 +115,15 @@ The set $\mathbb R^n$ contains a copy of $\mathbb R$ and fits into $\mathbb R^{\
 
 ## Why a square is not a line all the same
 
-If all that counts is the number of points, a square, its side and space are the same. Yet nobody would take one for the other. Weaving tore neighbours apart. Could a cleverer map avoid this? Let us ask for a map from the square to the line that is injective *and* continuous. Think of it as a height that is given to each point of the square. Then no two points may be equally high.
+If all that counts is the number of points, a square, its side and space are the same. Yet nobody would take one for the other. Weaving tore neighbours apart. Could a cleverer map avoid this? Let us ask for a map from the square to the line that is injective *and* continuous. Think of it as a height that is given to each point of the square. Then no two points may be equally high. Is there such a height?
 
-Here is such a country. Two walkers want to change places.
+Take any height that changes continuously, for example this one. Each curve joins points that are equally high, and the line below shows the heights. Two walkers want to change places, and *at no moment may they be equally high.*
 
 ::live set-size/walkers
 
 At the beginning one walker is higher than the other. At the end, when they have changed places, it is the other way round. Let $h$ be the height of the second minus the height of the first. It changes continuously, [without skipping a value](/read/dev.ana.cont.universal-chord.kilometre-nobody-ran), and at the end it is the negative of what it was. So at some moment it was $0$. Then both were equally high, *and they stood at two different points*, if they never met.
+
+(For the space $X$ think of a part of the plane, such as our square.)
 
 :::atom ana.cont.changing-places | Two points that change places
 Let $f$ be a continuous function on a space $X$ with real values. If two points of $X$ can change places by continuous ways without ever being at the same point, then $f$ takes some value at two different points.
@@ -133,10 +137,10 @@ In a square two points can change places without meeting: let both run [half way
 :::pause
 There is a continuous map from the segment that [reaches every point of the square](/read/dev.top.compact.peano-curve.yes-and-no). Does this contradict what we have found?
 +++
-No. That map goes in the other direction, and it comes to some points of the square more than once. If it came to each point only once, its inverse would be a bijection from the square to the segment. This inverse would even be continuous, because the segment is compact, and that we have just excluded.
+No. That map goes in the other direction, and it comes to some points of the square more than once. If it came to each point only once, its inverse would be a bijection from the square to the segment. This inverse would even be continuous. (That is a theorem about maps from a segment with its two ends, which we quote.) And that we have just excluded.
 :::
 
-This was Dedekind's answer to Cantor in 1877. The matching must be discontinuous, he wrote, and he expected that a bijection which is continuous in both directions never leads from one dimension to another. He was right. For the dimensions $1$ and $2$ we have proved it. For all dimensions it was first proved by L. E. J. Brouwer in 1911, and this is much harder.
+That counting is not all was Dedekind's answer to Cantor in 1877. The matching of the segment with the square must be discontinuous, he wrote, and he expected that a bijection which is continuous in both directions never leads from one dimension to another. He was right. For the dimensions $1$ and $2$ we have proved it. For all dimensions it was first proved by L. E. J. Brouwer in 1911, and this is much harder.
 
 ::drills places
 
@@ -170,7 +174,9 @@ The set $\mathcal P(\mathbb N)$ fits into $\mathbb R$: send $A$ to the number wh
 
 :::write mended proof | Weaving without a fault
 Now let the side consist of the numbers $t$ with $0<t\le1$, and the square of the pairs of such numbers. Write each number with the decimal that does *not* end in zeros for ever, so $\frac12=0.4999\dots$ and $1=0.999\dots$ Cut each decimal into blocks: a block ends at each digit that is not $0$. For example
-$$0.300407\,1\dots\quad\text{is cut into}\quad3\;|\;004\;|\;07\;|\;1\;|\dots$$
+$$0.3004071\dots$$
+is cut into
+$$3\;|\;004\;|\;07\;|\;1\;|\dots$$
 Weave the *blocks* of two numbers. Show that this is a bijection from the square to its side.
 +++ hint
 Can every such decimal be cut into endlessly many blocks? And what do you get if you put any endless row of blocks together?
@@ -179,7 +185,9 @@ A decimal that does not end in zeros for ever has endlessly many digits that are
 
 Weaving makes one row of blocks $c_1,c_2,c_3,\dots$ from two, $a_1,a_2,\dots$ and $b_1,b_2,\dots$, namely $a_1,b_1,a_2,b_2,\dots$ This can be undone for *every* row: $a_k=c_{2k-1}$ and $b_k=c_{2k}$ are again endless rows of blocks. So it is a bijection.
 
-With single digits this went wrong because the digits at the odd places, or those at the even places, could be zeros from some place on. Blocks cannot be used up in this way, since each brings a digit that is not $0$.
+Single digits went wrong above, where endless nines were forbidden, because the digits at the even places could all be nines. Here endless zeros are forbidden, and single digits would go wrong in the same way, because the digits at the even places could all be zeros. Blocks cannot be used up in this way, since each brings a digit that is not $0$.
 :::
+
+In the last problem a set of real numbers is called *open* if around each of its points a whole interval lies in it.
 
 ::problem x.set.match.how-many

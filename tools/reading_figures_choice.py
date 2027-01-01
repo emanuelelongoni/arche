@@ -174,14 +174,14 @@ with Fig("circle", 236) as f:
 # ---------------------------------------------------------------- Which theorems of other fields are choice in disguise?
 reading("dev.set.choice.spanning-tree.railway")
 
-with Fig("hidden", 120) as f:
+with Fig("hidden", 124) as f:
     X = [18 + 24.5 * i for i in range(10)]
     way = [0, 3, 1, 5, 8]
     for i, x in enumerate(X):
         f.dot(x, 66, "a" if i in way else "b", 5.4 if i in way else 4.2)
     for a, b in zip(way, way[1:]):
-        f.arrow(X[a], 66, X[b], 66, bend=-.95 * abs(b - a) * 16 if b > a else -34, cut=(9, 9))
-    f.text(X[0], 92, "_s_₀"); f.text(X[1], 92, "_s_₁"); f.text(X[2], 92, "_s_₂"); f.text(252, 70, "…")
+        f.arrow(X[a], 66, X[b], 66, bend=-.95 * abs(b - a) * 16 if b > a else -26, cut=(9, 9))
+    f.text(X[0], 110, "_s_₀"); f.text(X[1], 110, "_s_₁"); f.text(X[2], 110, "_s_₂"); f.text(252, 70, "…")
 
 
 # ---------------------------------------------------------------- What does choice make that nobody can show?
@@ -207,7 +207,7 @@ with Fig("over", 140) as f:
             g = 1 - g if flip else g
             f.raw(f'<rect x="{n1(x + w * g - 2.4)}" y="{y}" width="4.8" height="30" style="fill:var(--air)"/>')
     assert 9 * 4.8 / w < .25
-    strip(x0, 18, False, "moss-soft"); strip(x0 + 13, 62, True, "canopy")
+    strip(x0, 18, False, "ink-3"); strip(x0 + 13, 62, True, "canopy")
     f.line(x0, 112, x0 + w, 112); f.line(x0, 107, x0, 117); f.line(x0 + w, 107, x0 + w, 117); f.text(x0 + w / 2, 134, "_I_")
     f.text(x0 - 13, 38, "_A_"); f.text(x0 - 9, 82, "−_A_")
 

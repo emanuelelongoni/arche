@@ -17,7 +17,7 @@ const KINDS = ["w0", "w1", "w2", "w3"];
 export default function Weave() {
   const svg = useRef<SVGSVGElement>(null);
   const seg = useRef<SVGSVGElement>(null);
-  const [[x, y], put] = useState([333, 142]);
+  const [[x, y], put] = useState([300, 142]);
   const [pulled, setPulled] = useState(false); // whether the mark was moved last, and not the point
   const go = (a: number, b: number) => {
     put([clamp(Math.round(a), 0, 999), clamp(Math.round(b), 0, 999)]);

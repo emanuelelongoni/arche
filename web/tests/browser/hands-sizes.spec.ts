@@ -46,18 +46,18 @@ test("two figures of one's own are cut anew", async ({ page }) => {
 test("a small square across a line of the board is torn into parts", async ({ page }) => {
   await open(page, read("size.continuum.weaving-two-decimals"));
   const plate = page.locator(".plate").first();
-  await expect(plate.locator(".weave__both")).toHaveText("0.313432");
+  await expect(plate.locator(".weave__both")).toHaveText("0.310402");
   await plate.getByRole("slider", { name: "The point of the square" }).focus();
-  for (let i = 0; i < 2; i++) await page.keyboard.press("ArrowRight");
+  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("lies in one of the hundred fields");
-  await expect(plate.locator(".weave__both")).toHaveText("0.315432");
+  await expect(plate.locator(".weave__both")).toHaveText("0.315402");
   // The mark of the segment leads back into the square: a hundredth more is one field higher, or the foot of the next column.
   await plate.getByRole("slider", { name: "The mark on the segment" }).focus();
   for (let i = 0; i < 8; i++) await page.keyboard.press("ArrowRight");
   await expect(plate).toContainText("39 of 100 fields");
   await page.keyboard.press("ArrowRight");
-  await expect(plate.locator(".weave__both")).toHaveText("0.405432");
-  await expect(plate.locator(".weave__digits")).toContainText("x = 0.453");
+  await expect(plate.locator(".weave__both")).toHaveText("0.405402");
+  await expect(plate.locator(".weave__digits")).toContainText("x = 0.450");
 });
 
 test("the walkers are equally high before they have changed places", async ({ page }) => {

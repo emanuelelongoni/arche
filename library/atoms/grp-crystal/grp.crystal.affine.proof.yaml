@@ -52,8 +52,8 @@ steps:
   - s1
 - id: s3
   title: What is left depends on the linear part
-  output: There is a map $t:P\to\mathbb R^n$ with $F^{-1}\varphi(A,a)F=(A,\,a+t(A))$ for all $(A,a)\in\Gamma$, and $t(AB)=t(A)+A\,t(B)$
-    for $A,B\in P$.
+  output: There is a map $t:P\to\mathbb R^n$ with $F^{-1}\varphi(A,a)F=(A,\,a+t(A))$ for all $(A,a)\in\Gamma$, and
+    $t(AB)=t(A)+A\,t(B)$ for $A,B\in P$.
   after:
   - s1
   - s2
@@ -83,8 +83,14 @@ hypotheses:
   - s3
 techniques:
 - atom: tech.average-over-the-group
-  citation: The translation parts that do not fit are given by a function on the finite point group. Its mean value is
-    the vector by which the origin has to move.
+  citation: The translation parts that do not fit are given by a function on the finite point group. Its mean value
+    is the vector by which the origin has to move.
   distance: 1
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GrpCrystalPatterns2/Affine.lean
+  declaration: Arche.Lessons.Astra.GrpCrystalPatterns2.Affine.certificate
+  scope: Every given abstract isomorphism in a finite-dimensional real Euclidean space is conjugation by x ↦ F(x+s).
+    Includes the equivalence for Fx+c, the square and 1-by-4 translation groups, shortest vectors, the explicit
+    stretch and impossibility of any distance similarity.

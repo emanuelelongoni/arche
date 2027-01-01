@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-crystal
 status: draft
 title: Finitely many actions, finitely many shifts for each
-gist: The point group acts on the lattice in one of finitely many ways, and after a good choice of the origin all translation
-  parts are fractions with a fixed denominator.
+gist: The point group acts on the lattice in one of finitely many ways, and after a good choice of the origin all
+  translation parts are fractions with a fixed denominator.
 body: |-
   *The idea*
 
@@ -39,13 +39,13 @@ parts:
 steps:
 - id: s1
   title: A good origin
-  output: After a change of the origin the translation part of every element of $\Gamma$ lies in $\frac1NL$, where $N$
-    is the order of the point group.
+  output: After a change of the origin the translation part of every element of $\Gamma$ lies in $\frac1NL$, where
+    $N$ is the order of the point group.
 - id: s2
   title: Integer coordinates
   output: $\Gamma$ is isomorphic to a group $\Gamma^*$ of maps $x\mapsto gx+a$ whose matrices $g$ form one of finitely
-    many groups $G_i\subseteq GL_n(\mathbb Z)$, whose translations are those by $\mathbb Z^n$, and in which all $a$ lie
-    in $\frac1N\mathbb Z^n$ with $N=|G_i|$.
+    many groups $G_i\subseteq GL_n(\mathbb Z)$, whose translations are those by $\mathbb Z^n$, and in which all
+    $a$ lie in $\frac1N\mathbb Z^n$ with $N=|G_i|$.
   after:
   - s1
 - id: s3
@@ -65,3 +65,10 @@ techniques:
   distance: 1
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/Astra/GrpCrystalPatterns2/Third.lean
+  declaration: Arche.Lessons.Astra.GrpCrystalPatterns2.Third.certificate
+  scope: In every positive dimension a finite family of actual crystallographic groups suffices up to isomorphism
+    and affine conjugacy. The normalization uses the true point-group order N, proves the full translation lattice
+    and one coset per linear part, and counts at most (N^n)^N choices per action. The historical numerical counts
+    are quoted only in the text.

@@ -3,8 +3,8 @@ kind: proof
 cluster: grp-crystal
 status: draft
 title: Shrink the directions without shortest vectors
-gist: As long as the shortest vectors span too little, one shrinks everything perpendicular to them until a new vector
-  becomes as short.
+gist: As long as the shortest vectors span too little, one shrinks everything perpendicular to them until a new
+  vector becomes as short.
 body: |-
   *The idea*
 
@@ -45,8 +45,8 @@ steps:
   output: There is a squared length $q$ with (a) and (b) for which some $x\in\mathbb Z^n$ has $q(x)=1$.
 - id: s2
   title: Shrinking keeps the symmetry
-  output: The function $q_t$ is the squared length of a scalar product, it has the property (a), and it agrees with $q$
-    on $E$.
+  output: The function $q_t$ is the squared length of a scalar product, it has the property (a), and it agrees with
+    $q$ on $E$.
   after:
   - s1
 - id: s3
@@ -83,8 +83,14 @@ techniques:
   span:
   - s1
 - atom: tech.choose-an-extremal-object
-  citation: The smallest factor of shrinking is taken for which no integer vector is too short. If no new vector had
-    the length one there, one could shrink a little more.
+  citation: The smallest factor of shrinking is taken for which no integer vector is too short. If no new vector
+    had the length one there, one could shrink a little more.
   distance: 1
   span:
   - s4
+lean:
+  path: lean/Arche/Lessons/Astra/GrpCrystalPatterns2/RoundLattice.lean
+  declaration: Arche.Lessons.Astra.GrpCrystalPatterns2.RoundLattice.certificate
+  scope: For all finite integral matrix groups a symmetric positive definite real bilinear form with all three properties.
+    Orthogonal squeezing, the ellipsoid volume and first contact are explicit. Includes the diagonal sign group
+    at c=4, c=1 and c<1.

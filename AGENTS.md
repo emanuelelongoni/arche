@@ -31,6 +31,8 @@ This table decides which model holds a role. The skills mostly name the role; wh
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
 
+**Three passes before any verification** (the owner, 1 January 2027): a reading is drafted, lifted by a second session and given to a third one for its spark. Astra verifies it only after that. The briefs, the checklist and the record are in [docs/quality](docs/quality/README.md).
+
 Since 25 December 2026 the owner leaves missing Lean certificates, of old and new proofs, and the extensive reviews to GPT-6.3 Astra's batches, so that sessions here can give their time to ideas, designs and explanation. Where a piece of work cannot wait, Opus 5.6 subagents still write its Sage replay and its Lean certificate. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.

@@ -139,7 +139,7 @@ Choose a number $s$ between $|f'(p)|$ and $1$. How near to $p$ is the factor sma
 +++ Another hint
 Why may one use the same $s$ again in the next step?
 +++ Ours
-Let $|f'(p)| < s < 1$. The factor tends to $f'(p)$ as $x$ comes near $p$. So there is a distance $r$ such that the factor is at most $s$ in size for all $x \ne p$ that are nearer than $r$. Take such an $x$. After one step the error is at most $s$ times as large, so it is smaller than before. The new point is again nearer than $r$. So the same is true for the next step, and for each one after it. After $n$ steps the error is at most $s^nr$, and this tends to $0$.
+Let $|f'(p)| < s < 1$. The factor tends to $f'(p)$ as $x$ comes near $p$. So there is a distance $r$ such that the factor is at most $s$ in size for all $x \ne p$ that are nearer than $r$. Take such an $x$. After one step the error is at most $s$ times as large. If the new point is $p$ itself, all later errors are $0$. If not, it is again nearer than $r$, and the same is true for the next step, and so on. In both cases the error after $n$ steps is at most $s^nr$, and this tends to $0$.
 :::
 
 It is a trap that closes itself: *the first step makes sure that the second one is allowed.* If the multiplier is larger than $1$ in size, the same argument shows that the error grows as long as one is near. So every start near $p$, except $p$ itself, has to leave the neighbourhood at some time.
@@ -181,7 +181,7 @@ $$-\frac1{\varphi^2}\cdot\frac{x - \varphi}{x + \frac1\varphi} = -\frac1{\varphi
 Exactly, for every $x$ except $0$ and $-\frac1\varphi$.
 :::
 
-In the new names the step is a multiplication, nothing else. And with this we see at once what we have only observed. The names $\left(-\frac1{\varphi^2}\right)^n u$ tend to $0$, whatever $u$ is. And one can go back from the names to the numbers: solving for $x$ gives $x - \varphi = \sqrt5\,\frac u{1 - u}$, and this tends to $0$ if $u$ does. *So every walk comes in to $\varphi$, from however far away*, with two exceptions. One is the walk that begins at $-\frac1\varphi$ and stays there. The others are the walks that meet the number $x = 0$, where the calculator refuses. Where do they begin? For $y \ne 1$ the only number that goes to $y$ is $\frac1{y - 1}$, and no number goes to $1$. So go backwards from $0$: before it comes $-1$, then $-\frac12$, $-\frac23$, $-\frac35$ and so on. This never ends, since all of them are negative. These are $0$ and the quotients of neighbouring Fibonacci numbers with a minus sign, because $\frac1{-\frac ab - 1} = -\frac b{a + b}$.
+In the new names the step is a multiplication, nothing else. And with this we see at once what we have only observed. The names $\left(-\frac1{\varphi^2}\right)^n u$ tend to $0$, whatever $u$ is. And one can go back from the names to the numbers: solving for $x$ gives $x - \varphi = \sqrt5\,\frac u{1 - u}$, and this tends to $0$ if $u$ does. *So every walk comes in to $\varphi$, from however far away*, with two exceptions. One is the walk that begins at $-\frac1\varphi$ and stays there. The others are the walks that meet the number $x = 0$, where the calculator refuses. Where do they begin? For $y \ne 1$ the only number that goes to $y$ is $\frac1{y - 1}$, and no number goes to $1$. So go backwards from $0$: before it comes $-1$, then $-\frac12$, $-\frac23$, $-\frac35$ and so on. This never ends, since all of them are negative. Apart from $0$, each of these numbers is a Fibonacci number divided by the next one, with a minus sign, and all such quotients occur. For before $-\frac ab$ comes $\frac1{-\frac ab - 1} = -\frac b{a + b}$.
 
 :::try fibonacci
 The names know the Fibonacci numbers. Let $F_1 = F_2 = 1$ and let each one be the sum of the two before it. Show that
@@ -208,18 +208,18 @@ For $a = 1$ begin with $2$. You get $\frac12$, then $-1$, then $2$ again. And wi
 :::piece mill
 :::
 
-*The line of all numbers is bent into a circle, with $0$ at the bottom and the infinitely large numbers at the top. On the right are the same points under new names that suit the step, as far as they fit into the picture. Which names these are, we shall find out. For* $a > 2$ *there are two lines, for names above and below* $0$*. The scale there is one of powers of ten, so the names* $0$ *and* $\infty$ *have no place on it. Take a few steps for each* $a$*, and go slowly with* $a$ *over* $2$*.*
+*The line of all numbers is bent into a circle, with $0$ at the bottom and the infinitely large numbers at the top. On the right are the same points under new names that suit the step, as far as they fit into the picture. Which names these are, we shall find out. For* $a > 2$ *there are two lines, for names above and below* $0$*. The scale there is one of powers of ten, so the names* $0$ *and* $\infty$ *have no place on it. Take a few steps for each* $a$*, and go slowly with* $a$ *over* $2$*. The numbers and angles in the words are rounded, so they do not decide whether a walk ever comes back.*
 
 If $x = 0$, the step gives $\infty$, and from $\infty$ it goes to $a$. On the circle this is a place like the others. So here every walk can go on for ever.
 
 :::try three
-Show that for $a = 1$ every number is back after three steps. Find an $a$ for which every number is back after four steps, and not before.
+Show that for $a = 1$ every number is back after three steps. Find an $a$ for which every number is back after four steps, and none of them before.
 +++ A hint
 Calculate two steps of $a - \frac1x$ as one fraction. If four steps are to change nothing, two steps are undone by two steps.
 +++ Ours
 For $a = 1$ one step gives $\frac{x - 1}x$, the second one $1 - \frac x{x - 1} = -\frac1{x - 1}$, and the third one $1 + (x - 1) = x$.
 
-In general two steps give $a - \frac x{ax - 1} = \frac{(a^2 - 1)x - a}{ax - 1}$. For $a = \sqrt2$ this is $y = \frac{x - \sqrt2}{\sqrt2\,x - 1}$. Solve this for $x$: from $\sqrt2\,xy - y = x - \sqrt2$ we get $x = \frac{y - \sqrt2}{\sqrt2\,y - 1}$, the same formula. So two steps are undone by two steps, and four steps change nothing. And not before: the number $0$ goes to $\infty$, to $\sqrt2$, to $\frac1{\sqrt2}$, and only then to $0$.
+In general two steps give $a - \frac x{ax - 1} = \frac{(a^2 - 1)x - a}{ax - 1}$. For $a = \sqrt2$ this is $y = \frac{x - \sqrt2}{\sqrt2\,x - 1}$. Solve this for $x$: from $\sqrt2\,xy - y = x - \sqrt2$ we get $x = \frac{y - \sqrt2}{\sqrt2\,y - 1}$, the same formula. So two steps are undone by two steps, and four steps change nothing. And no number is back before. If one were back after one step, it would be back after two. If it were back after three and after four, it would be back after one. So it is enough to look at two steps. They take $\infty$ to $\frac1{\sqrt2}$. And a number $x$ that is back after two steps satisfies $\sqrt2\,x^2 - x = x - \sqrt2$, that is $x^2 - \sqrt2\,x + 1 = 0$. But this is $\bigl(x - \frac1{\sqrt2}\bigr)^2 + \frac12 = 0$, which is impossible.
 
 Where a denominator is $0$, follow the circle. For $a = 1$ the places $0$, $\infty$ and $1$ follow each other in a ring.
 :::

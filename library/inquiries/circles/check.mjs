@@ -92,6 +92,7 @@ for (const n of [2, 3, 4, 7]) { // crossing with the angle 180°/n outside: the 
   const t = Math.PI / (2 * n), D = 2 * Math.cos(t), l = X.charges(D, 2 * n - 2);
   l.forEach(([, q], k) => near(1 / Math.abs(q), Math.sin((k + 1) * t) / Math.sin(t)));
   at(l.at(-1), [D, 1], 1e-6);
+  l.forEach(([x], k) => { near(x, Math.sin(k * t) / Math.sin((k + 1) * t)); assert(!k || x > l[k - 1][0]); });
   // one chain holds all charges; on the outer part of both spheres they give 1
   const V = (u) => l.reduce((s, [x, q], k) => s + q / X.far(u, [k % 2 ? D - x : x, 0]), 0);
   for (const w of [2, 3, 4]) { near(V([Math.cos(w), Math.sin(w)]), 1); near(V([D - Math.cos(w), Math.sin(w)]), 1); }
@@ -142,6 +143,12 @@ for (let q = 2; q < 60; q++) for (let p = 1; p < q; p++) {
   const rule = a.map((n, k) => (k % 2 ? "R" : "L").repeat(n - (k ? 0 : 1))).join("");
   assert.equal(word, rule.slice(0, -1));
 }
+// 7/5 lies in strip 1: its address is the one of 3/5, and the exchange of L and R gives the one of 2/5.
+assert.equal(X.address(3 / 5, 9).word, "RL");
+assert.equal(X.address(2 / 5, 9).word, "LR");
+assert.equal(X.address(5 / 6, 9).word, "RRRR");
+assert.equal(X.address(1 / 6, 9).word, "LLLL");
+assert.deepEqual(X.walls(1), [[0, 1, 1, 1]]);
 for (const [p, q, r, s] of X.walls(0.0005)) {
   assert.equal(q * r - p * s, 1);
   // the room above and the room below are images in the wall: the corner of the upper one goes to the mediant
@@ -205,7 +212,7 @@ assert(3 * Math.sqrt(8) * 100 < 1200);
   assert(l.every((_, j) => !j || X.left(l.slice(0, j + 1)) < X.left(l.slice(0, j))));
 }
 
-// Zaremba: all denominators up to 5000 with the digits at most 5.
+// Zaremba: for each denominator from 2 to 5000 a fraction between 0 and 1 in lowest terms with all digits at most 5.
 for (let q = 2; q <= 5000; q++) {
   let ok = false;
   for (let p = 1; p < q && !ok; p++) if (gcd(p, q) === 1) { let a = q, b = p; ok = true; while (b) { if (Math.floor(a / b) > 5) { ok = false; break; } [a, b] = [b, a % b]; } }
@@ -227,8 +234,17 @@ for (let q = 2; q <= 5000; q++) {
 // The sentences of the pieces.
 assert.match(X.sayWedge(100, 30, 1), /are 3 raisins/);
 assert.match(X.sayTwo(2, [1, 1], 0), /touch/);
-assert.match(X.sayTwo(2.04, [1.2, 1.1], 40), /is less than 0\.00000005 away/);
-assert.doesNotMatch(X.small(5.0001e-8), /0\.0000000$/);
+assert.match(X.sayTwo(2.04, [1.2, 1.1], 40), /is less than 0\.0000001 away/);
+assert.match(X.sayTwo(2.13, [1.0662033496096854, 0.3663653495064758], 23), /is less than 0\.0000001 away/);
+for (const x of [0, 4.9e-8, 5e-8, 5.0001e-8, 9.99e-8]) assert.equal(X.small(x), "less than 0.0000001");
+assert.equal(X.small(1e-7), "0.0000001");
+{ // six steps to a very small height, which is not 0
+  let z = [0.311, 0.013];
+  for (const k of [1, 0, 2, 1, 0, 2]) z = X.reflect(X.THREE[k], z);
+  assert(z[1] > 3.79e-5 && z[1] < 3.8e-5);
+  assert.match(X.sayRoom(z, 6, ""), /its height is greater than 0 and less than 0\.0001\./);
+  assert.equal(X.sayHeight(1e-4), "0.0001");
+}
 assert.match(X.sayTwo(1.5, [1, 1.3], 5), /82\.8°/);
 assert.match(X.sayDust(3, 1), /There are 3 discs/);
 console.log("circles: all numbers agree");

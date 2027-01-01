@@ -172,7 +172,9 @@ Take the maps $f(x)=x$ from $(0,1)$ to $[0,1]$ and $g(x)=\frac{1+x}3$ from $[0,1
 It is easier to ask who has a line of ancestors that begins in $[0,1]$. Which elements of $[0,1]$ have no parent?
 +++
 Elements of $[0,1]$ without a parent are those that are not in $(0,1)$, that is, $0$ and $1$. So going back is needed only for those whose line begins with $0$ or $1$. These are
-$$g(0)=\tfrac13,\quad g(\tfrac13)=\tfrac49,\quad g(\tfrac49)=\tfrac{13}{27},\ \dots\qquad\text{and}\qquad g(1)=\tfrac23,\quad g(\tfrac23)=\tfrac59,\quad g(\tfrac59)=\tfrac{14}{27},\ \dots$$
+$$g(0)=\tfrac13,\quad g(\tfrac13)=\tfrac49,\quad g(\tfrac49)=\tfrac{13}{27},\ \dots$$
+and
+$$g(1)=\tfrac23,\quad g(\tfrac23)=\tfrac59,\quad g(\tfrac59)=\tfrac{14}{27},\ \dots$$
 So $\frac13$ goes to $0$, $\frac49$ to $\frac13$, and so on, and $\frac23$ goes to $1$, $\frac59$ to $\frac23$, and so on.
 
 There is one line without a beginning, that of $\frac12$, since $g(\frac12)=\frac12$. Our rule sends $\frac12$ back, and so it stays where it is, as it does with $f$. All other numbers use $f$ and do not move. Every number except $\frac12$ comes closer to $\frac12$ with each $g$, so it leaves the interval after finitely many steps back.

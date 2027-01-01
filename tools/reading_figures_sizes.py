@@ -179,3 +179,147 @@ with Fig("third", 100) as f:
     f.line(X(0) + 5, 74, X(1) - 5, 74); ring(f, X(0), 74, 4.6, "l"); ring(f, X(1), 74, 4.6, "l")
     f.path(f"M{n1(X(1/3))} 74H{n1(X(2/3))}", "l", ' style="stroke-width:5;stroke:var(--b)"')
     f.text(X(0), 12, "0"); f.text(X(1), 12, "1"); f.text(X(1/3), 97, "⅓"); f.text(X(2/3), 97, "⅔")
+
+
+# ---------------------------------------------------------------- Has a square more points than its side?
+reading("dev.set.size.continuum.weaving-two-decimals")
+
+with Fig("squeeze", 122) as f:
+    U = lambda x: 128 + 21 * x                      # the line
+    V = lambda x: 128 + 100 * x / (1 + abs(x))      # its place between -1 and 1
+    f.line(8, 28, 248, 28); f.line(V(0) - 97, 88, V(0) + 97, 88)
+    for x in range(-5, 6):
+        f.line(U(x), 34, V(x), 82, "h"); f.dot(U(x), 28, "a", 3.4); f.dot(V(x), 88, "a", 3.4)
+    for s in (-1, 1):
+        ring(f, 128 + 100 * s, 88, 4, "l")
+        f.text(128 + 100 * s, 113, "1" if s > 0 else "−1")
+    f.text(128, 14, "0"); f.text(128, 113, "0"); f.text(U(5), 14, "5"); f.text(U(-5), 14, "−5")
+
+with Fig("table", 176) as f:
+    X, Y = lambda k: 76 + 36 * k, lambda m: 24 + 36 * m
+    ans = ["10110", "01101", "11010", "00101"]
+    walk = [(s - k, k) for s in range(5) for k in range(s + 1) if s - k < 4]
+    for (m, k), (p, q) in zip(walk, walk[1:]):
+        if m + k == p + q:
+            f.line(X(k) + 9, Y(m) - 9, X(q) - 9, Y(p) + 9)
+    for m, r in enumerate(ans):
+        f.text(30, Y(m) + 5, f"_x_{'₀₁₂₃'[m]}")
+        for k, c in enumerate(r):
+            f.text(X(k), Y(m) + 5, c)
+    f.text(X(4) + 26, Y(0) + 5, "…"); f.text(X(0), Y(3) + 30, "⋮")
+
+with Fig("circle", 150) as f:
+    ring(f, 128, 75, 52)
+    a = math.radians(205)
+    p, q = (128 + 52 * math.cos(a), 75 + 52 * math.sin(a)), (128 - 52 * math.cos(a), 75 - 52 * math.sin(a))
+    dashed(f, *p, *q, "h")
+    for t in (a, a + math.pi):                       # both a little more than a third of a turn, in the same sense
+        pts = [(128 + 64 * math.cos(t + s), 75 + 64 * math.sin(t + s)) for s in [.18 + .055 * i for i in range(41)]]
+        curve(f, pts); (x, y), (u, v) = pts[-4], pts[-1]
+        l = math.hypot(u - x, v - y); tx, ty = (u - x) / l, (v - y) / l
+        for s in (1, -1):
+            f.line(u, v, u - 5.5 * tx + 4 * s * ty, v - 5.5 * ty - 4 * s * tx)
+    f.dot(*p, "a", 6); f.dot(*q, "b", 6)
+
+
+# ---------------------------------------------------------------- How many infinite sets of natural numbers can have almost nothing in common?
+reading("dev.set.size.almost-disjoint.room-for-one-more-club")
+
+with Fig("approach", 104) as f:
+    # Two real numbers, each with fractions n-th nearer than 1/n; drawn are floor(2^n x) / 2^n without repetition.
+    X = lambda t: 128 + 104 * (t - 1.5)
+    f.line(8, 52, 248, 52, "h")
+    for v, k, name in ((math.sqrt(2) / 2, "a", "_x_"), (math.sqrt(5), "b", "_y_")):
+        f.box(X(v) - 27, 34, 54, 36, "wash", 18)
+        for q in sorted({math.floor(2 ** n * v) / 2 ** n for n in range(1, 12)} | {math.ceil(3 ** n * v) / 3 ** n for n in range(0, 7)}):
+            if 12 < X(q) < 244: f.dot(X(q), 52, k, 3.2)
+        f.path(f"M{n1(X(v))} 40V64"); f.text(X(v), 90, name)
+
+with Fig("cut", 92) as f:
+    f.line(8, 34, 248, 34, "h")
+    f.path("M8 34H176", "l", ' style="stroke-width:13;stroke:var(--moss-soft)"')
+    f.path("M8 34H104", "l", ' style="stroke-width:13;stroke:var(--moss)"')
+    f.path("M104 22V46M176 22V46")
+    f.text(104, 68, "_x_"); f.text(176, 68, "_y_")
+
+with Fig("strips", 236) as f:
+    ox, oy, u = 128, 118, 18
+    for m, k in ((.5, "a"), (-1.3, "b")):
+        w = math.hypot(1, m) * u                     # the vertical half width of a strip of distance 1
+        t = 104 if abs(m) < 1 else 66
+        f.path(f"M{n1(ox - t)} {n1(oy + m * t - w)}L{n1(ox + t)} {n1(oy - m * t - w)}L{n1(ox + t)} {n1(oy - m * t + w)}L{n1(ox - t)} {n1(oy + m * t + w)}Z", "wash")
+        f.line(ox - t, oy + m * t, ox + t, oy - m * t)
+    n = 0
+    for i in range(-6, 7):
+        for j in range(-6, 7):
+            a, b = abs(j - .5 * i) / math.hypot(1, .5) < 1, abs(j + 1.3 * i) / math.hypot(1, 1.3) < 1
+            n += a and b
+            f.dot(ox + u * i, oy - u * j, "c" if a and b else "a" if a and abs(i) < 6 else "b" if b and abs(i) < 4 else "c", 5 if a and b else 3.4 if (a and abs(i) < 6) or (b and abs(i) < 4) else 1.3)
+    print("common houses", n)
+
+
+# ---------------------------------------------------------------- When do endless sequences make a set larger?
+reading("dev.set.size.konig-sum.tower-of-sets")
+
+with Fig("step", 168) as f:
+    pts = []
+    for i, (h, s) in enumerate(((116, 62), (92, 40), (128, 76), (104, 30))):
+        x = 34 + 63 * i
+        f.box(x - 15, 138 - h, 30, h, "h", 10)
+        f.raw(f'<rect class="wash" x="{x - 15}" y="{138 - s}" width="30" height="{s}" rx="10"/>')
+        y = 138 - s * .55 if i == 2 else 138 - (h + s) / 2
+        assert (y > 138 - s) == (i == 2)
+        pts.append((x, y))
+        f.text(x, 160, f"_Y_{'₁₂₃₄'[i]}")
+    for p, q in zip(pts, pts[1:]):
+        f.line(*p, *q)
+    for i, (x, y) in enumerate(pts):
+        f.dot(x, y, "b" if i == 2 else "a")
+    f.text(pts[2][0] + 25, pts[2][1] + 14, "_x_"); f.text(pts[0][0] + 24, pts[0][1] - 6, "_z_₁")
+
+with Fig("tower", 188) as f:
+    for n in range(4):
+        w = 44 + 48 * n
+        f.box(112 - w / 2, 138 - 36 * n, w, 32, "wash", 8)
+        f.text(112, 159 - 36 * n, f"_X_{'₀₁₂₃'[n]}")
+        if n < 3:
+            f.arrow(112 + w / 2 + 2, 152 - 36 * n, 112 + w / 2 + 26, 124 - 36 * n, 9, "h", cut=(3, 3))
+    f.text(112, 20, "⋮")
+
+
+# ---------------------------------------------------------------- Are two copies of an infinite set more than one?
+reading("dev.set.size.square.blind-to-the-plane")
+
+with Fig("copies", 170) as f:
+    # Some marks that stand for the unknown set B; the same ones three times.
+    marks = [-.86, -.47, -.2, .31, .55, .93]
+    f.line(20, 24, 236, 24, "h")
+    for m in marks: f.dot(128 + 100 * m, 24, "a")
+    f.text(128, 50, "the line")
+    f.line(52, 104, 204, 104, "h"); f.line(128, 62, 128, 146, "h")
+    for m in marks: f.dot(128 + 70 * m, 104, "a"); f.dot(128, 104 - 38 * m, "b")
+    f.text(128, 166, "the plane")
+
+with Fig("shift", 92) as f:
+    X = lambda n: 30 + 38 * n
+    f.box(50, 22, 212, 62, "h", 20)
+    for n in range(5):
+        f.arrow(X(n), 42, X(n + 1), 42, -12, cut=(7, 8))
+        f.text(X(n), 64, "_y_" if n == 0 else f"_x_{'₀₁₂₃'[n - 1]}")
+        f.dot(X(n), 42, "b" if n == 0 else "a")
+    f.text(X(5) + 8, 46, "…")
+    for x, y in ((112, 77), (150, 74), (196, 78)):
+        f.dot(x, y, "c", 2.8)
+
+with Fig("border", 276, 640) as f:
+    x, y, a, b = 208, 14, 140, 82
+    y0 = y + a + b                                   # the lower left corner is (x, y0)
+    f.raw(f'<rect x="{x}" y="{y0 - a}" width="{a}" height="{a}" style="fill:var(--canopy)"/>')
+    for u, v, w, h in ((x + a + 3, y0 - a, b, a), (x, y0 - a - b - 3, a, b), (x + a + 3, y0 - a - b - 3, b, b)):
+        f.raw(f'<rect x="{u}" y="{v}" width="{w}" height="{h}" style="fill:var(--moss-soft)"/>')
+    for (u, v), t in (((x + a / 2, y0 - a / 2), "_Y_ × _Y_"), ((x + a + 3 + b / 2, y0 - a / 2), "_Z_ × _Y_"), ((x + a / 2, y0 - a - b / 2 + 2), "_Y_ × _Z_"), ((x + a + 3 + b / 2, y0 - a - b / 2 + 2), "_Z_ × _Z_")):
+        if t == "_Y_ × _Y_": f.raw('<g style="--ink:var(--air)">')
+        f.text(u, v + 5, t, size=17)
+        if t == "_Y_ × _Y_": f.raw("</g>")
+    f.text(x + a / 2, y0 + 26, "_Y_", size=18); f.text(x + a + b / 2, y0 + 26, "_Z_", size=18)
+    f.text(x - 20, y0 - a / 2 + 5, "_Y_", size=18); f.text(x - 20, y0 - a - b / 2 + 5, "_Z_", size=18)

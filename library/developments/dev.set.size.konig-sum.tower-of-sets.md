@@ -1,0 +1,155 @@
+---
+id: dev.set.size.konig-sum.tower-of-sets
+title: When do endless sequences make a set larger?
+status: draft
+commission: the reading "do-sequences-make-larger" of the inquiry "sizes" in docs/proposals/levels
+mathematics: dev.set.size.konig-sum.tower-of-sets/mathematics.yaml
+raised: 2027-01-01
+mathematics-changed: yes
+assumes: []
+---
+
+There are more sequences of natural numbers than natural numbers. This is [Cantor's diagonal](/read/dev.set.match.missing-set.never-on-the-list). But there are only [as many sequences of real numbers as real numbers](/read/dev.set.size.continuum.weaving-two-decimals), because a list of lists is again a list.
+
+So endless sequences make the one set larger and the other not. Which is the rule, and which the exception?
+
+:::write guess line | Room enough
+Think of a set that is larger than the line, or much larger still. Has it room enough for all its own sequences, as the line has? Are the natural numbers an exception, because they are so few?
+:::
+
+To decide this we need a new kind of diagonal. So far each *row* had a place of its own, at which it was contradicted. Now a whole *crowd* of rows will share one place.
+
+## A place for each family
+
+Six people belong to three families. Persons $1$ and $2$ form the first family, person $3$ alone the second, and $4,5,6$ the third. Each person writes down a word of three letters. The first letter must be $a$, $b$ or $c$, the second $d$ or $e$, and the third $u$, $v$, $w$ or $x$. Can the families arrange it so that every possible word is written?
+
+Of course not, since there are $3\cdot2\cdot4=24$ words. But forget the counting, and look for a word that nobody writes, *with one glance at each family*.
+
+::live set-size/columns
+
+The first family has two members, and there are three first letters. So one of the first letters is written by nobody *in this family*. Others may write it, but that does not matter. In the same way the second family leaves out a second letter, and the third family a third letter. Put these three letters together. The word differs from those of the first family in the first letter, from that of the second family in the second letter, and from those of the third family in the third.
+
+Nothing in this needs six people or three families. It only needs that each family is *too small for its own column*.
+
+:::pause
+For infinite sets, "too small" needs a word. Let $|X|<|Y|$. This means that there is an injective map $X\to Y$ and no bijection. Why is there no *surjective* map $X\to Y$ either?
++++
+Suppose that $s:X\to Y$ is surjective. For each $y$ [choose](/read/dev.set.maps.choice.hats-in-a-line) one $x$ with $s(x)=y$. This is a map $Y\to X$, and it is injective, since $y$ can be found again as $s(x)$. Now each set fits into the other, so by the theorem of [Cantor, Schröder and Bernstein](/read/dev.set.match.two-parts.disc-and-square) there is a bijection, against the assumption.
+:::
+
+Let $I$ be any set, finite or infinite. For each $i\in I$ let two sets with $|X_i|<|Y_i|$ be given. The *sum* of the sets $X_i$ puts them all side by side, [without common elements][^side]. The *product* of the $Y_i$ consists of all ways to choose one element from each $Y_i$, one for each $i$.
+
+[^side]: If the sets have common elements, take copies. An element of the sum is then a pair $(i,x)$ with $x\in X_i$.
+
+:::atom set.size.konig-sum | König's inequality
+If $|X_i|<|Y_i|$ for all $i\in I$, then the sum of all $X_i$ is smaller than the product of all $Y_i$.
+:::
+
+*Proof.* First, *no map from the sum reaches the whole product.* Let $F$ be any map from the sum to the product. For each $i$ look only at the elements of $X_i$ and at their choices in the column $Y_i$. This is a map $X_i\to Y_i$, and it is not surjective. So [choose][^ac] an element $y_i\in Y_i$ that it leaves out. All these $y_i$ together are one element of the product, and it is not a value of $F$. For an element of $X_i$ disagrees with it in the column $i$.
+
+Secondly, *the sum fits into the product*. We may think of $X_i$ as a part of $Y_i$, and not the whole. Choose $z_i\in Y_i$ outside this part. Send $x\in X_i$ to the choice that takes $x$ in the column $i$ and $z_j$ [in all other columns][^step]. From this choice one can read off $i$, since only there it does not take the $z$. And then one reads off $x$.
+
+So there is an injective map from the sum to the product, and no bijection.
+
+[^ac]: Here infinitely many choices are made at once, without a rule. This is allowed by the *axiom of choice*.
+
+[^step]: ![step]
+  Four columns $Y_1,\dots,Y_4$ with their parts $X_1,\dots,X_4$ shaded. The element $x$ of $X_3$ goes to the choice that leaves the shaded parts in every column except the third.
+
+The inequality bears the name of the Hungarian mathematician Julius König.
+
+:::pause
+What does the theorem say if every $X_i$ has exactly one element and every $Y_i$ exactly two?
++++
+The sum has one element for each $i$, so it has the size of $I$. An element of the product says yes or no to each $i$, so the product has the size of $\mathcal P(I)$. The theorem says that $|I|<|\mathcal P(I)|$. This is Cantor's theorem, and the proof becomes his proof: every element of $I$ is a family of one, and it is contradicted at its own place.
+:::
+
+::drills columns
+
+## What the line is not made of
+
+A list of countable sets makes [only a countable set](/read/dev.set.match.next-fraction.no-fraction-twice). So the line is not a union of countably many countable sets. But perhaps there are sets that are larger than any list and still smaller than the line. Could countably many of *these* make up the line?
+
+Suppose that $\mathbb R=X_0\cup X_1\cup X_2\cup\dots$ and that every $X_n$ is smaller than $\mathbb R$. Give *the line itself* to each of them as a partner: $Y_n=\mathbb R$. By König's inequality the sum of the $X_n$ is smaller than the product $\mathbb R\times\mathbb R\times\dots$, which consists of the sequences of real numbers. But these are as many as the real numbers. So the sum is smaller than $\mathbb R$, and yet it should cover $\mathbb R$. This is impossible.
+
+> If the line is cut into countably many parts, one of the parts is as large as the line.
+
+[It does not matter][^ch] whether there are sizes between the list and the line. If there are none, the assertion follows from the first sentence of this section. If there are some, the line still cannot be put together from countably many such sets.
+
+[^ch]: Whether there are any cannot be decided from the usual axioms. They forbid some possibilities, however. This is one of them.
+
+::drills line
+
+## A tower
+
+In the last proof only one thing was special to the line: that it has no more sequences than elements. Turn the argument round.
+
+> Let the infinite set $X$ be a union of countably many sets that are all smaller than $X$. Then $X$ has more sequences than elements.
+
+For the proof give $X$ itself as a partner to every part. The sum of the parts covers $X$, and it is smaller than the product $X\times X\times\dots$, the set of the sequences.
+
+The natural numbers are such a union, of sets with one element each. So this is the true reason why sequences enlarge $\mathbb N$. It is not that $\mathbb N$ is small. Are there large sets of this kind? One can build them. Let
+$$X_0=\mathbb N,\quad X_1=\mathcal P(X_0),\quad X_2=\mathcal P(X_1),\quad\dots$$
+Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the union of all storeys. No storey is as large as the tower, since the next storey is larger and also belongs to it.
+
+[^tower]: ![tower]
+  Every storey consists of all subsets of the one below. The second storey, $X_1$, is as large as the line. There is no top storey.
+
+So $T$ is a union of countably many smaller sets, and it has *more sequences than elements*. It is also much larger than the line, because already $X_2$ is.
+
+:::atom set.match.eg-tower | A set with more sequences than elements
+Let $X_0=\mathbb N$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $T$ be the union of all $X_n$, taken without common elements. Then $T$ is larger than $\mathbb R$, and there are more sequences in $T$ than elements of $T$.
+:::
+
+:::recall guess
+It is not a matter of being large. One can begin the tower with any set, as large as one likes. So beyond every size there are sets that have no room for their own sequences. The last problem shows that beyond every size there are also sets that have.
+:::
+
+With *pairs* in place of sequences nothing of this kind can happen. An infinite set is never enlarged [by a second copy or by all its pairs](/read/dev.set.size.square.blind-to-the-plane).
+
+:::pause no
+Does it follow that *every* set with more sequences than elements is a union of countably many smaller ones?
++++
+No. We have shown one direction only. The other one does not follow, and one cannot prove it from the usual axioms, if these are free of contradictions. If there are sizes between $\mathbb N$ and the line, the smallest uncountable one is a counterexample. It has more sequences than elements, because the rows of zeros and ones are already more. But a union of countably many smaller, that is, countable sets is countable.
+:::
+
+::drills tower
+
+## What to take with you
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
+- If each family is too small for its own column, there is a choice from all columns that nobody has made. This is Cantor's diagonal with families in place of single rows.
+- König's inequality: if every $X_i$ is smaller than its partner $Y_i$, then all $X_i$ together are smaller than the product of all $Y_i$.
+- If the line is cut into countably many parts, one of them is as large as the line.
+- A union of countably many sets that are all smaller than it has more sequences than elements. The tower of the sets of subsets is an example, and it is larger than the line.
+:::
+
+## Problems
+
+:::write memory proof | From memory
+The real numbers are divided into countably many sets $X_0,X_1,X_2,\dots$ Prove that one of them has the size of $\mathbb R$. You may use that there is a bijection between $\mathbb R$ and the set of all sequences of real numbers.
++++ hint
+Suppose that none has. Then no map $X_n\to\mathbb R$ is surjective.
++++ hint
+By the bijection, each real number *is* a sequence. Look for a sequence that is in no $X_n$.
++++
+Let $F$ be a bijection from $\mathbb R$ to the set of all sequences of real numbers. Suppose that no $X_n$ has the size of $\mathbb R$. Then $X_n$ is smaller than $\mathbb R$, and there is no surjective map $X_n\to\mathbb R$.
+
+For each $n$ consider the map that sends $x\in X_n$ to the $n$-th member of the sequence $F(x)$. It is not surjective. So choose a real number $y_n$ that is not a value. Let $y=(y_0,y_1,y_2,\dots)$. As $F$ is surjective, there is a real number $x$ with $F(x)=y$. This $x$ lies in some $X_n$. Then $y_n$ is the $n$-th member of $F(x)$, although $y_n$ was no such value. This is a contradiction.
+:::
+
+:::write two-parts proof | A square in two colours
+Every point of a square is coloured red or blue, in any way. Show without König's inequality that there are as many red points as points of the line, or as many blue points as points of the line.
++++ hint
+Is there a vertical line on which all points of the square are red?
++++
+If on some vertical line all points of the square are red, then the red points contain a whole segment. So there are at least as many as points of the line. And there are at most as many, since the square has only as many points as the line.
+
+If there is no such vertical line, then on each vertical line there is a blue point. Choose one on each. Different vertical lines have different blue points. So there are at least as many blue points as vertical lines that meet the square, and these are as many as the points of its side. Again there are not more.
+
+This is König's proof with two families. A sequence takes the place of the pair $(x,y)$ if there are countably many colours.
+:::
+
+::problem x.set.match.calm

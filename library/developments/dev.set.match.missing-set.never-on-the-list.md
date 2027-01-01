@@ -82,7 +82,7 @@ $$D=\lbrace n: n\notin\varphi(n)\rbrace.$$
 
 [^subset]: That a subset is a map to a set with two elements is told in [What does a map do to the subsets of a set?](/read/dev.set.maps.there-and-back.questions-at-a-distance)
 
-Now read this again and look for the place where it is used that the $n$ are *numbers*. There is none. No table is needed, no order, no list. There are only elements, and each has a subset attached to it. So let $X$ be any set at all.
+Where in all this is it used that the $n$ are *numbers*? Nowhere. No table is needed, no order, no list. There are only elements, and each has a subset attached to it. So let $X$ be any set at all.
 
 :::atom set.match.missing-set | The missing set
 Let $X$ be a set, and to each $x\in X$ let a subset $\varphi(x)$ of $X$ be attached. Then the set

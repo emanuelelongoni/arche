@@ -877,6 +877,12 @@ import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Larger
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.MatrixSize
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Modulo
 import Arche.Lessons.Astra.ClaimsDevRingRootsResultantNobodyFindsThem2.Resultant
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Actions
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Lamp
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Mixed
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames1.Pairs
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames2.Names
+import Arche.Lessons.Astra.ClaimsDevSetChoiceSymmetryFinitelyManyNames2.Overlook
 import Arche.Lessons.Astra.ClaimsDevTopFiltersFirstCountableALampForEveryNumber1.Bidual
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Filling
 import Arche.Lessons.Astra.ClaimsDevTopSheavesNerveImpossibleTriangle1.Ratios
@@ -1204,6 +1210,7 @@ import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Levels
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Orders
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Series
 import Arche.Lessons.Astra.LinearUnitriangularAndHeisenberg1.Solvable
+import Arche.Lessons.Astra.LogicSymmetricChoice1.OnePrime
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Characteristic
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Products
 import Arche.Lessons.Astra.NilpotentCentralSeries1.Upper
@@ -1435,6 +1442,8 @@ import Arche.Lessons.Astra.SeriesSubnormalSeries1.Chains
 import Arche.Lessons.Astra.SeriesSubnormalSeries1.Core
 import Arche.Lessons.Astra.SeriesSubnormalSeries1.Product
 import Arche.Lessons.Astra.SeriesSubnormalSeries1.Unique
+import Arche.Lessons.Astra.SetChoiceChoice1.HatsChance
+import Arche.Lessons.Astra.SetChoiceChoice1.Overlook
 import Arche.Lessons.Astra.SolvableClosureProperties1.Components
 import Arche.Lessons.Astra.SolvableClosureProperties1.Extensions
 import Arche.Lessons.Astra.SolvableClosureProperties1.Radical

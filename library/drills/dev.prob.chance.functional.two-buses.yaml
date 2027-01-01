@@ -1,0 +1,112 @@
+owner: dev.prob.chance.functional.two-buses
+piles:
+- name: weights
+  title: Find the weights
+  show: 2
+  note: '*Ask about one outcome at a time.* Whatever a rule does with complicated lists, a linear one has told you everything once you know what it does with a single one among zeros.'
+  items:
+  - id: dev.prob.chance.functional.two-buses/recover
+    marks: {purpose: find-the-weights, capability: apply, about: [prob.chance.functional], needs: [], world: lists of three numbers, load: 2}
+    form: numbers
+    question: 'An averaging rule $L$ for lists of three numbers respects sums, multiples and order, and gives $1$ to $(1, 1, 1)$. You find $L(1, 0, 0) = 0.2$ and $L(1, 1, 0) = 0.5$. What are $L(0, 0, 1)$ and $L(10, 20, 30)$?'
+    rows:
+    - L(0, 0, 1)
+    - L(10, 20, 30)
+    answer:
+    - 0.5
+    - 23
+    explanation: 'The weights are the values at the lists with a single one. The first is $0.2$. As $(0, 1, 0) = (1, 1, 0) - (1, 0, 0)$, the second is $0.3$. The sum of all three is $1$, so the third is $0.5$. Then $L(10, 20, 30) = 2 + 6 + 15 = 23$. Two questions were enough for three weights, because the sum of the weights was known.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.functional.two-buses/which-rules
+    marks: {purpose: find-the-weights, capability: recognise, about: [prob.chance.functional], needs: [], world: lists of three numbers, load: 2, belief: Every reasonable mean comes from weights.}
+    form: choice
+    many: true
+    question: 'Each of these rules gives a number to every list $(x, y, z)$ of three real numbers. Which are expectations for some fixed weights?'
+    options:
+    - 'The first number, $x$.'
+    - 'Half way between the largest and the smallest number.'
+    - '$\frac{x + z}2$.'
+    - '$x + y - z$.'
+    notes:
+    - ''
+    - 'It gives $\frac12$ to each of $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$, but $1$ to their sum. It does not respect sums.'
+    - ''
+    - 'It respects sums and is $1$ for $(1, 1, 1)$. But it gives $-1$ to $(0, 0, 1)$, a list without negative numbers.'
+    answer:
+    - 0
+    - 2
+    explanation: 'The first number has the weights $1, 0, 0$, and $\frac{x + z}2$ has $\frac12, 0, \frac12$. A weight may be $0$. The other two rules fail for different reasons, one with sums and one with the order. So the wishes about sums and about the order are both needed. The one about constants is needed too: $x + y + z$ respects sums, multiples and order, but gives $3$ to $(1, 1, 1)$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: inside
+  title: The view from inside
+  show: 3
+  note: '*Who was asked?* Before you calculate, say in words what is chosen at random: a group, or a member of a group. Half of all quarrels about averages end there.'
+  items:
+  - id: dev.prob.chance.functional.two-buses/classes
+    marks: {purpose: change-the-weights, capability: apply, about: [prob.chance.asking-inside], needs: [], world: three classes, load: 1, belief: The average over groups is the average over members.}
+    form: numbers
+    question: 'A school has three classes, with $10$, $10$ and $40$ pupils. No pupil is in two classes. What is the average size of a class, as the school counts? And what is the average of the answers if every pupil is asked for the size of their class?'
+    rows:
+    - the school
+    - the pupils
+    answer:
+    - 20
+    - 30
+    explanation: 'The school calculates $\frac{10 + 10 + 40}3 = 20$. Of the $60$ pupils $20$ answer $10$ and $40$ answer $40$. This gives $\frac{200 + 1600}{60} = 30$. The variance of the sizes is $\frac{100 + 100 + 400}3 = 200$, and $20 + \frac{200}{20} = 30$. The large class is one class for the school, and two thirds of the world for the pupils.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.functional.two-buses/spread
+    marks: {purpose: change-the-weights, capability: apply, about: [prob.chance.asking-inside], needs: [], world: households, load: 2}
+    form: numbers
+    question: 'In a town the average household has $2.5$ persons. If one asks every person in the town how many persons live in their household, the average answer is $3.3$. What is the variance of the size of a household?'
+    rows:
+    - variance
+    answer:
+    - 2
+    explanation: 'The difference of the two averages is the variance divided by the smaller average. So the variance is $2.5 \cdot (3.3 - 2.5) = 2.5 \cdot 0.8 = 2$. Nobody had to look at a single household. If all households had the same size, both averages would be equal.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.functional.two-buses/equal
+    marks: {purpose: read-the-equality, capability: explain, about: [prob.chance.asking-inside], needs: [], world: buses, load: 1}
+    form: choice
+    question: 'A company says that its buses carried $40$ passengers today on average, and it counted every bus in the same way. All passengers were asked how many passengers were on their bus, and the average answer was $40$ too. Which of these sentences says the most that follows?'
+    options:
+    - Every bus carried $40$ passengers.
+    - Most buses carried about $40$ passengers.
+    - Every bus carried $40$ passengers or none.
+    - Nothing follows, since averages say nothing about single buses.
+    notes:
+    - ''
+    - This is true, but one can say more. One bus with $41$ passengers would already make the second average larger than the first.
+    - This is true, but one can say more. An empty bus is counted by the company. With one, the variance would not be $0$, and the passengers would report more than the company. So there was none.
+    - One average alone need not tell the number for any bus. But two averages of the same number, with these two kinds of weights, do say something here.
+    answer: 0
+    explanation: 'The difference of the two averages is the variance divided by the first one. It is $0$ only if the number is the same for all buses that the company counts. So there was no empty bus either. That two averages agree can be stronger than any single average.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chance.functional.two-buses/most
+    marks: {purpose: average-is-not-most, capability: recognise, about: [x.prob.chance.friends], needs: [], world: a town with one star, load: 2, belief: What holds on average holds for most.}
+    form: choice
+    question: 'On a street of ten houses nine families own $1$ book each, and one owns $1001$. The average is $101$ books. Which sentence is false?'
+    options:
+    - Nine of ten families own less than the average.
+    - A book of the street, chosen uniformly, most probably belongs to a family with $1001$ books.
+    - At least one family owns at least $101$ books.
+    - About half of the families own more than the average.
+    notes:
+    - It is true. One large number can pull the average above all others.
+    - It is true. Of the $1010$ books $1001$ belong to this family.
+    - It is true. If all values were below $101$, the average would be below it.
+    - ''
+    answer: 3
+    explanation: 'The average is the point where the beam balances, and not the place that cuts the families into two halves. One family far away balances nine that are near. From an average one can conclude that somebody is not below it, and that somebody is not above it. But it does not tell how many are above it.'
+    lean:
+      status: open
+      scope: To be written.

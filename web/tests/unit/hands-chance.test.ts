@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { ends as extremes, hour, orbits, shares } from "../../components/study/hands/prob-chance/pairs.ts";
 import { alike, law, mixed, opposed } from "../../components/study/hands/prob-chance/variable.ts";
 import { between, play, right } from "../../components/study/hands/prob-chance/cards.ts";
-import { views } from "../../components/study/hands/prob-chance/buses.ts";
+import { stack, views } from "../../components/study/hands/prob-chance/buses.ts";
 import { ahead, best, ends, mean } from "../../components/study/hands/prob-chance/stakes.ts";
 import { answer, many, START, step, stops } from "../../components/study/hands/prob-chance/dart.ts";
 import { blocks, dust, weight } from "../../components/study/hands/prob-chance/dust.ts";
@@ -11,6 +11,23 @@ import { blocks, dust, weight } from "../../components/study/hands/prob-chance/d
 const near = (a: number, b: number, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} is not ${b}`);
 const no = { red: false, green: false, both: false, swap: false };
 const count = (t: object) => new Set(orbits({ ...no, ...t })).size;
+
+test("no two buses on the beam overlap, and each stays at its number", () => {
+  const X = (v: number) => 20 + 3.1 * v;
+  for (let a = 0; a <= 90; a += 6)
+    for (let b = 0; b <= 90; b += 2)
+      for (let c = 0; c <= 90; c += 2) {
+        const n = [a, b, c];
+        const { all } = views(n);
+        for (const wide of [n.map(() => 44 / Math.sqrt(3)), n.map((v) => 44 * Math.sqrt(all ? v / all : 0))]) {
+          const low = stack(n.map(X), wide);
+          for (let i = 0; i < 3; i++) {
+            assert.ok(low[i] + wide[i] <= 80);
+            for (let j = 0; j < i; j++) assert.ok(!wide[i] || !wide[j] || Math.abs(X(n[i]) - X(n[j])) >= (wide[i] + wide[j]) / 2 || low[i] >= low[j] + wide[j] || low[j] >= low[i] + wide[i]);
+          }
+        }
+      }
+});
 
 test("the orbits on 36 pairs of dice", () => {
   assert.equal(count({}), 36);

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "collisions" of the inquiry "before-forces" in docs/proposals/levels, written on issue 1636
 checks: dev.phys.observers.elastic.from-a-boat/checks/
 mathematics: dev.phys.observers.elastic.from-a-boat/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -45,6 +47,8 @@ Two equal balls have the velocities $7$ and $1$. What are they after the collisi
 +++
 Take the boat from which both have the same speed. It has the velocity $4$, the mean of the two. From there one sees $3$ and $-3$, and afterwards $-3$ and $3$. Back on the bank these are $1$ and $7$. The balls have exchanged their velocities.
 :::
+
+::live phys-observers/mirror
 
 So for equal balls that lose nothing the collisions with equal and opposite speeds, together with the [principle of the ship](/read/dev.phys.observers.free-fall.below-decks), decide all others on a line: the balls exchange their velocities. This boat is not our invention. Huygens imagined a man in a boat who holds two balls on threads, and another man on the bank of the river who [takes hold of the same threads][^huygens].
 
@@ -106,6 +110,8 @@ This is a way of thinking that carries through the whole of physics: *what is th
 
 ::drills kept
 
+::live phys-observers/own-end
+
 ## Everything turns round in the right boat
 
 Back to two bodies on a line, and from now on nothing shall be lost. Which boat is the best? The one from which the total momentum is $0$. Its velocity is the [common velocity][^common]
@@ -165,6 +171,8 @@ It is never quite nine, because $c$ is always a little less than $v$. A tennis b
 [^loss]: *Estimated.* If the speed after the bounce on the floor is $0.75$ of the speed before, and the relative velocity between the balls is multiplied by $0.8$, the factor comes out as about $3.5$. The two numbers vary from ball to ball. You can measure the first: drop the basketball alone, and take the square root of the ratio of the heights. The second you can then find from the flight of the tennis ball.
 
 ::drills towers
+
+::live phys-observers/tower
 
 ## Where this ends
 

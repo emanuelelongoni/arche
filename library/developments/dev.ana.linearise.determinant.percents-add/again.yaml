@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Percents add
+  ask: Why does only the trace of $H$ count in $\det(1 + H)$, as long as $H$ is small?
+  say: Multiply out the volume of the changed box. In the terms that contain $H$ once, a single edge has been changed, and they add
+    up to $\operatorname{tr}H$. In all other terms at least two edges have been changed, and together these are at most a constant times
+    $\|H\|^2$ for $\|H\| \le 1$. Leaning costs no volume at first.
+- part: From one place to every place
+  ask: How does one find the derivative of $\det$ at any invertible $A$ from the one at $1$?
+  say: 'Undo first: $A + H = A(1 + A^{-1}H)$, and determinants of products multiply. So $D\det(A)H = \det(A)\operatorname{tr}(A^{-1}H)$.'
+- part: The drop in the stream
+  ask: Why does the trace alone decide what a stream with the velocity $Ax$ does to every volume?
+  say: 'The volume is multiplied by $u(t) = \det(e^{tA})$, and what happens in the next moment is a small change of what is there: $u^\prime(t)
+    = \operatorname{tr}(A)\,u(t)$ and $u(0) = 1$. So $u(t) = e^{t\operatorname{tr}A}$. If the trace is $0$, all volumes stay, whatever
+    becomes of the shapes.'
+- part: Sums become products
+  ask: $e^{A + B}$ and $e^Ae^B$ may be different maps. Why do they have the same determinant?
+  say: Both determinants are $e^{\operatorname{tr}A + \operatorname{tr}B}$, for $\det(e^A) = e^{\operatorname{tr}A}$ and the trace of
+    a sum is the sum of the traces. The determinant sees only what happens to volumes.

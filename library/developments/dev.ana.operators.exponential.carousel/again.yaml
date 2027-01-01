@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Steps at right angles
+  ask: How does the series of $e^{tJ}$, for the quarter turn $J$, become a turn by the angle $t$?
+  say: Its pieces stand at right angles to each other, one after the other. Since $J^2 = -1$, the pieces in the direction of $x$ add
+    up to $\cos t$ and those in the direction of $Jx$ to $\sin t$. So $e^{tJ}x = \cos t \cdot x + \sin t \cdot Jx$.
+- part: Maps with a length
+  ask: What makes it possible to speak of limits of linear maps, and which space must be complete?
+  say: The norm, the least factor of a bounded linear map. Two maps are close if they do nearly the same to all vectors of length at
+    most $1$. It satisfies $\|ST\| \le \|S\|\,\|T\|$. If the space where the values live is complete, the bounded linear maps into it
+    form a complete space.
+- part: Three old tools
+  ask: Why is $e^{tA}p$ the only motion with $x^\prime = Ax$ and $x(0) = p$?
+  say: 'Let $A$ be a bounded linear map of a complete normed space, and let $y$ be any such motion. Undo it: $e^{-tA}y(t)$ has the slope
+    $0$ everywhere, so it stays at $p$. Apply $e^{tA}$. Here one uses that $e^{-tA}$ undoes $e^{tA}$, which is true because $A$ and
+    $-A$ commute.'
+- part: First the one, then the other
+  ask: What does $e^{A + B} = e^Ae^B$ claim about two laws, and why is it false in general?
+  say: That following first $B$ and then $A$, each for one unit of time, leads to the same place as following both at once. After $B$
+    one stands somewhere else, and there $A$ may do something else. If $AB = BA$ the claim is true.

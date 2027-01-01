@@ -1,0 +1,47 @@
+# Two proofs that the change is the area under the slope. Every strut is a true dependence.
+alt: >-
+  At the top the area under the slope f from a to b is F of b minus F of a. Two proofs lead there. On the left, for a continuous slope, the area up to x is F of x minus F of a. This rests on the milometer, that is, the area up to x has the slope f, and on the statement that a function with slope 0 is constant. On the right the changes on all pieces are added, and all that is inside cancels. This rests on the mean value theorem and on the integral as the only number between all sums.
+caption: 'Two proofs of one statement. The left one builds the milometer and needs a continuous slope. The right one adds up changes, and an integrable slope is enough.'
+height: {wide: 540, narrow: 600}
+ground: {wide: 392, narrow: 430}
+rooms:
+  goal:
+    text: '$\int_a^b f(x)\,dx = F(b) - F(a)$'
+    wide: [50, 72, 42, 84]
+    narrow: [50, 74, 70, 96]
+    tone: goal
+  build:
+    text: 'The area up to $x$<br>is $F(x) - F(a)$'
+    wide: [24, 258, 32, 96]
+    narrow: [25, 280, 45, 112]
+  pieces:
+    text: 'Add the changes:<br>the inside cancels'
+    wide: [76, 258, 32, 96]
+    narrow: [77, 280, 43, 112]
+  zero:
+    text: 'Slope $0$:<br>constant'
+    wide: [10, 476, 18, 106]
+    narrow: [11.5, 526, 21, 130]
+    tone: ground
+  milometer:
+    text: 'Its slope<br>is $f$'
+    wide: [35, 476, 24, 106]
+    narrow: [36, 526, 20, 130]
+    tone: ground
+  enclose:
+    text: 'One number<br>between<br>all sums'
+    wide: [64, 476, 22, 116]
+    narrow: [61.5, 526, 21, 130]
+    tone: ground
+  mean:
+    text: 'The mean<br>value<br>theorem'
+    wide: [89, 476, 19, 116]
+    narrow: [87.5, 526, 21, 130]
+    tone: ground
+struts:
+  - [zero, build, 13, 0]
+  - [milometer, build, 13, 0]
+  - [enclose, pieces, 13, 0]
+  - [mean, pieces, 13, 0]
+  - [build, goal, 14, 0]
+  - [pieces, goal, 14, 0]

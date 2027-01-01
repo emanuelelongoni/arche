@@ -5,6 +5,8 @@ status: draft
 commission: the reading "enough-to-check-axes" of the inquiry "best-linear" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.linearise.partials.fog-on-the-mountain/checks/
 mathematics: dev.ana.linearise.partials.fog-on-the-mountain/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -112,6 +114,8 @@ $\frac{f(t, y) - f(0, y)}t = \frac{y}{t^2 + y^2} \to \frac1y$. So $\partial_xf(0
 :::
 
 The test is enough, but [it is not necessary][^sine]. If the partial derivatives exist at the point, but the test fails, it decides nothing, and one may have to go back to the definition.
+
+::live ana-linearise/fog
 
 [^sine]: Already on the line: $x^2\sin\frac1x$, with the value $0$ at $0$, has the slope $0$ at $0$ and the slope $2x\sin\frac1x - \cos\frac1x$ at every $x \ne 0$. This has no limit for $x \to 0$.
 

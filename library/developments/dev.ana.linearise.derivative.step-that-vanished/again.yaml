@@ -1,0 +1,21 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Sort by size
+  ask: Why can no number, and no single matrix, be the slope of squaring at a matrix $A$? What takes their place?
+  say: A step $H$ comes out as $AH + HA$, up to the tiny $H^2$. This is a rule that takes steps to steps, and at the mirror it takes
+    some steps to $0$ and doubles others. The derivative of $f$ at $a$ is the bounded linear map $A$ with $f(a + h) = f(a) + Ah + r(h)$,
+    where $\frac{\|r(h)\|}{\|h\|} \to 0$ as $h \to 0$.
+- part: Is it enough to look along lines?
+  ask: Every line through a point gives the right slope. Why may the function still have no derivative there?
+  say: Each line has its own safe distance, and these distances may shrink to $0$ as the line turns, as with a wall of height $1$ over
+    the parabola $y = x^2$ that leaves out $0$. The derivative asks for one distance, for each bound on the error, that serves all directions
+    at once.
+- part: Steps through two machines
+  ask: What becomes of the product of two slopes when derivatives are maps, and why do the errors stay small?
+  say: 'One does the maps one after the other: $D(g \circ f)(a) = Dg(f(a)) \circ Df(a)$. The error of $f$ goes through a bounded map.
+    The error of $g$ is small in comparison with the step that comes out of $f$, and this step is at most a constant times $\|h\|$,
+    for small $h$.'
+- part: Products keep their order
+  ask: Why does the derivative of the inverse have a factor on each side of the step?
+  say: In a product each factor has its turn, and nothing changes places. So from $A \cdot A^{-1} = 1$ one gets $H A^{-1} + A\,Df(A)H
+    = 0$ for $f(A) = A^{-1}$, and $Df(A)H = -A^{-1}HA^{-1}$. For numbers the two factors stand together as $\frac1{a^2}$. That there
+    is a derivative needs an argument of its own.

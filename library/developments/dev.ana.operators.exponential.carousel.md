@@ -5,6 +5,8 @@ status: draft
 commission: the reading "maps-as-points" of the inquiry "operators" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.operators.exponential.carousel/checks/
 mathematics: dev.ana.operators.exponential.carousel/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -53,6 +55,8 @@ The second is [the series of the sine](/read/dev.ana.deriv.taylor.wandering-cent
 :::recall guess
 $e^{tJ}$ turns the plane by the angle $t$. For the first time everybody is back after $t = 2\pi$.
 :::
+
+::live ana-operators/pieces
 
 So $e$ to the power of a quarter turn, $e^J$, is a turn by the angle $1$, a little less than a sixth of a round. One full round is $e^{2\pi J} = 1$, and half a round is $e^{\pi J} = -1$. If one writes $i$ for the quarter turn, this is [the famous formula][^euler] $e^{\pi i} = -1$.
 
@@ -116,6 +120,8 @@ For a bounded linear map $A$ of a complete normed space $V$ let $e^A = 1 + A + \
 
 One series solves every law $x' = Ax$ with a bounded linear map $A$ that does not change in time. It does not matter whether $V$ is a plane or a space of functions.
 
+::live ana-operators/pieces show=own
+
 :::write exchanges proof | Three tools
 Prove the last three points. All that you need are tools that you know. Say each time which one you use, and why it may be used.
 
@@ -159,6 +165,8 @@ If the claim were true, both would be $e^{A + B} = e^{B + A}$. But they are diff
 One can see what the claim forgets. $e^A$ is what the law $x' = Ax$ does in one unit of time. So $e^Ae^B$ says: first follow the law $B$ for one unit, and then the law $A$ for one unit. But $e^{A + B}$ says: follow *both at once*. After following $B$ you stand at another place. If $AB \ne BA$, what $A$ does there need not fit with what it would have done before.
 
 And yet, what if one changes between the two very often, always for a very short time? The problem "A little of each" has the answer.
+
+::live ana-operators/in-turn
 
 ::drills order
 

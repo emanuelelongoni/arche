@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-if-subspace-counts-as-zero" of the inquiry "operators" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.operators.quotient.free-rides/checks/
 mathematics: dev.ana.operators.quotient.free-rides/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -19,7 +21,7 @@ On the map it is $\sqrt{10}$. But nobody walks this way. You take the tram to $(
 And now suppose that the town has not two dimensions but infinitely many, and that very many rides are free. Can it happen that no ride leads from one place to another, and that still you get there with as little walking as you like? Guess in one line.
 :::
 
-Two places that are joined by a tram are the same place, if one counts only the walking. So we do what [the quotient of a vector space][^quotient] does: we count a subspace $U$, here the line of the tram, as zero. The town becomes a set of parallel lines, and these can be added and stretched. New is only the question of this page. *How long is such a line?*
+Two places that are joined by a tram are the same place, if one counts only the walking. So we do what [the quotient of a vector space][^quotient] does: we count a subspace $U$, here the line of the tram, as zero. The town becomes a set of parallel lines, and these can be added and stretched. Only one question is new. *How long is such a line?*
 
 [^quotient]: [The quotient](/read/dev.lin.spaces.quotient.make-it-zero) $V/U$. Its elements are the sets $x + U$ of all $x + u$ with $u$ in $U$, called *cosets* or *classes*. One calculates with representatives.
 
@@ -36,6 +38,8 @@ This is the distance of $x$ from $U$. We write *inf*, the greatest lower bound, 
 For the house at $(1, 3)$ it depends on how one walks. Straight across, the shortest walk is $\sqrt5$. Along the grid the length of $(a, b)$ is $|a| + |b|$, and here it is best to get off at $(1, \tfrac12)$ and to go straight north, by $\tfrac52$. If one could walk in both directions at the same time, with the larger of $|a|$ and $|b|$ as length, $\tfrac53$ would be enough. (You can check all three in *One equation* below.)
 
 ::drills tram
+
+::live ana-operators/tram
 
 Is this a length for the classes? Let us look at the three laws.
 
@@ -78,6 +82,8 @@ In the space of all bounded lists, with the least upper bound of the $|x_n|$ as 
 :::
 
 So let now $U$ be the space of all lists with $x_n \to 0$. What is the length of a class? The first million entries say nothing, for they can be changed for nothing. A single large entry says nothing. What remains is [the greatest height][^fade] to which the sizes $|x_n|$ come back again and again, as closely as one likes. (It is called the *upper limit* of the $|x_n|$. You can prove this in the problem *What remains of a list*.)
+
+::live ana-operators/tail
 
 [^fade]: ![fade]
   A list with a wild beginning. The strip reaches equally far up and down from $0$, and this is the length of the class. The dots come back to its edges again and again.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-calculated" of the inquiry "riemann-integral" in docs/proposals/levels, written in the lane "analysis" of docs/commissions/first-readings/README.md
 checks: dev.ana.integral.gaussian.under-the-bell/checks/
 mathematics: dev.ana.integral.gaussian.under-the-bell/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -124,6 +126,8 @@ $2r\,e^{-r^2}$ is the slope of $-e^{-r^2}$. So the volume of the rings is $\pi\,
 $$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi .$$
 :::
 
+::live ana-integral/round
+
 This is a proof if one knows what a volume over the whole plane is, and that slices and rings may both be used. We do not know this yet. Can the idea be saved with what we have?
 
 ## The same idea on a line
@@ -198,6 +202,8 @@ One thousandth. At $x = \frac12$ the function is $\frac1{256} \cdot \frac45$, ab
 :::
 
 ::drills test
+
+::live ana-integral/stairs
 
 ## What to take with you
 

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-three-theorems" of the inquiry "limit-integral" in docs/proposals/levels, written in the lane "c2" of issue 1645
 checks: dev.ana.measure.dominated.moving-block/checks/
 mathematics: dev.ana.measure.dominated.moving-block/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -70,6 +72,8 @@ What if the functions may be negative? Take the block that goes away with a minu
 
 ::drills lost
 
+::live ana-measure/own-block
+
 ## One roof over all
 
 When can nothing be lost? Look at the three blocks and ask what they need. The first needs endless height. The second and the third need endless room on the line. Put a roof over everything, a function $g$ that is never less than any of the blocks. What must the area under the roof be?
@@ -119,6 +123,8 @@ What happens on a set of size $0$ does not matter for an integral. So it is enou
 Now the three theorems are together. All functions are measurable and tend to a limit. They are *nowhere negative and grow*: nothing is lost. They are only *nowhere negative*: something may be lost, but nothing is won. Their absolute values lie under *one integrable roof*: nothing is lost and nothing is won.
 
 ::drills roof
+
+::live ana-measure/own-block show=roof
 
 ## The roof over a single function
 

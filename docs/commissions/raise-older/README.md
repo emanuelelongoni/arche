@@ -42,8 +42,8 @@ The method has been tried on very few texts. So it is tested on texts that it ha
 - **The next test starts only with the owner's word.** What a test asks, when it is passed, how the three pages for the owner are chosen and how a finished group of readings is judged during the large run stands in [Two loops](../../quality/loops.md).
 - Nothing in the checklist or the briefs changes during a test. Between two tests, one session that raises no text makes the next version from the notes, and every lane merges it before its next reading. After test 3 the method stays as it is.
 - Before test 2 a session of its own tests the blind readers themselves, with the ten traps that [Two loops](../../quality/loops.md) describes.
-- Before the large run there is one sheet of letters for each subject. A lane follows the one of its subject.
-- After test 3 each lane gets a limit: how many readings it may open. Until it has one, it opens none.
+- Before the large run there is one sheet of letters for each subject, `docs/quality/letters/<subject>.md`. A lane follows the one of its subject.
+- After test 3 the price of a page is known, and the owner names **one lowest load for all lanes**. A lane opens no reading below it. So the run spends its strength on the pages on which most others rest, in every subject at once. Until the number is there, no lane opens another reading.
 
 If the owner refuses a page during the large run, no lane opens a new reading until the reason is found. A lane stops by itself, and says so in its pull request, if two of its readings in a row had to be set aside.
 

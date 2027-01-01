@@ -9,12 +9,17 @@ export const START: Dart = { a: 0, b: 1, tosses: 0, word: "" };
 /** Yes if the piece is to the left of p, no if it is to the right, null as long as p is in it. */
 export const answer = (d: Dart, p: number) => (d.b <= p ? true : d.a > p ? false : null);
 
+/** Up to here all ends of pieces are exact numbers in the machine. A dart that is still open then (a chance of one in 2^50) is given up, and it does not count. */
+export const LIMIT = 50;
+
 /** Many darts at once: how often yes, and how many tosses in all. */
 export function many(p: number, runs: number, coin: () => boolean) {
   let [yes, tosses] = [0, 0];
-  for (let i = 0; i < runs; i++) {
+  for (let i = 0; i < runs; ) {
     let d = START;
-    while (answer(d, p) === null) d = step(d, coin());
+    while (answer(d, p) === null && d.tosses < LIMIT) d = step(d, coin());
+    if (answer(d, p) === null) continue;
+    i++;
     if (answer(d, p)) yes++;
     tosses += d.tosses;
   }

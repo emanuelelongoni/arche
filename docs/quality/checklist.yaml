@@ -1,0 +1,221 @@
+# The checklist. How it is used, and how it may change, is in README.md.
+#
+# floor:   what every text has. An item asks one question. `see` says how to find out, and `seen` shows a case.
+#          `where` limits an item to the texts that have such a thing; elsewhere the verdict is `none`.
+# palette: ideas. Nobody has to use one, and an audit never counts them.
+# `since` is the version in which an item came in or last changed its meaning. The id never changes.
+
+version: 1
+date: 2027-01-01
+
+floor:
+- id: pull
+  since: 1
+  asks: Does the text begin with something that one can see and that does not fit, so that one wants to know the answer before any theory comes?
+  see: Read up to the first heading and stop. Write down the question that you now have. It must be the question that the text answers, and not one about words or about what comes next.
+  seen: >-
+    dev.prob.independence.room.the-lamp began with two coins and a lamp. Now two friends each hold a sheet
+    of noise, and a picture appears when the sheets are compared. The theorem is the same, but now one wants it.
+
+- id: one-thing
+  since: 1
+  asks: Is there one idea that a reader would tell a friend at dinner, and does the text earn it and say it once in a sentence that stays?
+  see: Close the page and write that sentence. Then look for it. If you find several that compete, or only the statement of the theorem, the verdict is `short`.
+  seen: >-
+    dev.prob.chance.one-coin.three-friends says at its turning point that what was impossible in advance has
+    become a price, and that the price is two tosses.
+
+- id: need
+  since: 1
+  asks: Does each definition, each step and each construction come when the reader feels that it is missing?
+  see: Stop at each new word, letter, auxiliary function and heading. Ask "why this, why now?" The lines before it must answer. "Let us consider" and "we ask for three things" are not answers.
+  seen: >-
+    In dev.ana.exp.powers.lilies-at-noon the demand that the function never falls used to be announced. Now
+    somebody claims "three square metres", the rule alone cannot refute it, and the reader asks what can.
+
+- id: why
+  since: 1
+  asks: After the proof, does the reader know why it is true, and not only that it is?
+  see: Say the reason in one or two sentences without letters. The text must have said it too, in the open and not only behind a fold. A proof that checks cases or turns a formula round needs such a sentence most.
+  seen: >-
+    dev.prob.independence.conditioning.two-hosts had a right formula for each host. Now it says what forbids a
+    host who always brings good news. Before the news, a chance is the average of what it can become.
+
+- id: asked-first
+  since: 1
+  asks: Is the reader asked before being told, at each place where the idea can be found, and is there enough on the page to find it?
+  see: Mark the two or three decisive steps. Before each of them stands a question, a guess or something to move. Try to answer with what the page has given so far. Each guess is taken up again, and the page says what was right about it.
+  seen: >-
+    dev.prob.chance.functional.two-buses used to say that the weights can be read from the averages. Now it asks
+    what you would type into the machine, and it gives two averages from which you find the buses yourself.
+
+- id: not-shown
+  since: 1
+  asks: Is every question still a question when the reader comes to it?
+  see: Look at the built page, not at the source. No figure, margin note, caption, heading, drill or first state of a tool near a question shows its answer.
+  seen: >-
+    dev.lin.plane.tables.letter-on-rubber asked where the tip of the letter goes, and the figure beside it showed
+    the tip. Now the letter is missing in the figure.
+
+- id: edge
+  since: 1
+  asks: Does the reader see where the idea ends?
+  see: For each main statement, find what it used, and an example in which this is missing and the conclusion fails. "Need not" is not written as "does not".
+  seen: >-
+    dev.prob.chance.one-coin.three-friends ends its trick with the bent coin at a machine whose tosses influence
+    one another, where the trick fails. Then it finds something in the machine that does not.
+
+- id: further
+  since: 1
+  asks: Does the reader take something further with the idea than the question at the beginning?
+  see: After the main proof the text does at least one thing with it that could not have been done before. It may be a calculation, a second surprise, or an older matter that now looks different. A list of applications is not enough.
+  seen: >-
+    dev.prob.chance.no-equal-weights.mine-or-yours ended with "there is no such draw". Now a game follows that does
+    exist, in which one wins more than half of the time because of what was just proved.
+
+- id: weight
+  since: 1
+  asks: Does every sentence carry something?
+  see: Cross out each sentence that announces, praises, comments on the text or says again what stands above. If nothing is lost, it goes. Do the same with each example, drill, picture and tool. Look hardest at the ends of paragraphs.
+  seen: >-
+    The second passes of 31 December 2026 took out "This is the whole answer", "There is nothing new in it", "One
+    has to get used to one thing" and many more like them. The pages became clearer, not poorer.
+
+- id: no-loose-ends
+  since: 1
+  asks: Is every question that the text raises answered, or said to be open, with the place where it goes on?
+  see: List the questions, promises and "we shall see" of the text, and the question that a good reader has at the end. Tick each one off.
+  seen: >-
+    dev.ana.exp.circle.no-circle-inside defines π as twice a zero. It did not say how large that is. Now two steps
+    by hand give thirteen digits.
+
+- id: names
+  since: 1
+  asks: Can the reader look everything up afterwards?
+  see: Each idea that has a usual name gets it once, after the idea. People and years are right. What is quoted without a proof is called quoted, with a source.
+  seen: >-
+    "One calls this the one-time pad", "the law of total expectation", "countable cofinality". A beginner who
+    had understood the page could not search for any of them before.
+
+- id: woven
+  since: 1
+  asks: Does the text know its neighbours?
+  see: At least one link stands where the thought touches another text, and its sentence says what the two have in common. At least one other text links here. What a neighbour has done is recalled, not done again.
+  seen: >-
+    The clock with one honest die, in dev.prob.chance.symmetry.nine-or-ten, comes back two readings later as the
+    message that one can shout across the street.
+
+- id: drawn
+  since: 1
+  asks: Is what can be seen drawn, and does each picture say one thing?
+  see: Look at every passage that asks the reader to imagine. Look at every picture at 1440 and at 390 px without its caption, and say what it shows. Nothing is cut off, covered or untrue. Long formulas are broken before they leave the column.
+  seen: >-
+    dev.set.match.two-parts.disc-and-square draws the sets inside one another as rings. Whoever remembers the
+    picture remembers the proof.
+
+- id: wrong-beliefs
+  since: 1
+  asks: Does the practice meet the errors that people really make?
+  see: For each drill, name the wrong belief that it is for. Each wrong option tempts somebody, and the explanation says what tempts and what to look at next time. The problems test what the reading promised, and one of them goes further than the text.
+  seen: >-
+    "Wrong, because the order is 4" tells nobody why they thought of 2.
+
+- id: plain
+  since: 1
+  asks: Is it written in short, plain, exact sentences, by somebody who is patient and does not show off?
+  see: Read three paragraphs aloud. The rules are in docs/releases/house-style.md, and tools/house_style.py and tools/lint_readings.py find part of what breaks them.
+  seen: >-
+    "Nobody can draw the whole of such a function. To get it one needs an infinite number of choices for which there
+    is no rule."
+
+- id: true-between
+  since: 1
+  asks: Is every sentence between the theorems true, as it stands, for a reader who takes it literally?
+  see: Try each one on the example of the page, and on the trivial case (empty, zero, one, equal, finite, infinite). Begin with the sentences in italics, the takeaways, the captions, the answers in again.yaml and the words of the tools. The sentence that stays in the mind is the one that most often says too much.
+  seen: >-
+    "News speaks for a possibility as strongly as this possibility would have brought the news" was good to remember
+    and false. "The more likely a possibility makes the news, the more strongly the news speaks for it" is true.
+
+- id: tool-finds
+  since: 1
+  where: The text has something that the reader can move.
+  asks: Does the reader find out something with the tool that the text has not said yet?
+  see: Use it before you read on. It opens in a state in which something happens, one can fail with it, and what one finds is what the text then explains. If it only shows again what was said, it goes.
+  seen: >-
+    In dev.set.match.two-parts.disc-and-square you repair one clash and cause the next. After four of them you
+    know the proof, and the text has only to write it down.
+
+- id: two-proofs
+  since: 1
+  where: The text proves something twice.
+  asks: Does it say what each proof sees that the other does not?
+  see: There is a map of the proofs, and a sentence that compares what they use and what they give besides the statement.
+  seen: >-
+    The usual proof finds one sequence that is missing from the list. The coin finds that nearly everything is missing,
+    but it has to know that endless tossing has chances at all (dev.prob.chance.endless.whatever-comes).
+
+palette:
+- id: price
+  since: 1
+  idea: Something is impossible. Ask what it costs to come as near as one can. Often the proof of the impossibility already tells the price.
+  seen: dev.prob.chance.one-coin.three-friends
+- id: after-the-no
+  since: 1
+  idea: After a proof that something does not exist, show what does exist in its place, and let the reader use it.
+  seen: dev.prob.chance.no-equal-weights.mine-or-yours
+- id: backwards
+  since: 1
+  idea: Read the result backwards, as a detective does. The reader gets the output and finds the input.
+  seen: dev.prob.chance.functional.two-buses
+- id: change-sides
+  since: 1
+  idea: Let the reader play the opponent and try to break the theorem. They feel at which place they lose, and that place is the proof.
+  seen: dev.set.match.missing-set.never-on-the-list
+- id: false-claim
+  since: 1
+  idea: Somebody claims a definite false thing with confidence. The reader refutes it, and finds out which of the assumptions does the work.
+  seen: dev.ana.exp.powers.lilies-at-noon
+- id: easiest-case
+  since: 1
+  idea: If a number is the same for a whole class of things, let the reader choose the member of the class for which nothing is left to calculate.
+  seen: dev.prob.independence.only-sums.ten-million-hats
+- id: picture-is-proof
+  since: 1
+  idea: Find one picture of which one can say that whoever remembers it remembers the proof. Draw it large, and draw nothing beside it.
+  seen: dev.set.match.two-parts.disc-and-square
+- id: uninvited
+  since: 1
+  idea: Show the idea at a place where nobody has asked for it, and let the reader recognise it before it is named.
+  seen: dev.ana.exp.logarithm.two-strips
+- id: astonishing-number
+  since: 1
+  idea: Use the theorem for a calculation by hand that gives far more than one expects, or for a size that one can picture.
+  seen: dev.ana.exp.circle.no-circle-inside
+- id: common-secret
+  since: 1
+  idea: Two texts do the same thing in different clothes. Say so at the moment when the reader can see it, in the second of them.
+  seen: dev.prob.independence.product.sum-seven
+- id: own-thing
+  since: 1
+  idea: The reader makes an example early, and it comes back at each theorem, also where the theorem says nothing about it.
+  seen: dev.ana.contract.banach.repeating-a-step
+- id: what-it-counts
+  since: 1
+  idea: A row of numbers has come up in passing. Ask what else these numbers count, as a problem at the end.
+  seen: dev.set.match.next-fraction.no-fraction-twice
+- id: two-tests
+  since: 1
+  idea: A statement about infinitely many things is decided by two well chosen ones. Let the reader choose them.
+  seen: dev.lin.plane.product.mirror-then-turn
+- id: history-turns
+  since: 1
+  idea: A true story in which somebody was wrong, stuck or overtaken at just this step. Two or three sentences, with a source. Not a portrait.
+  seen: dev.set.size.continuum.weaving-two-decimals
+- id: take-away
+  since: 1
+  idea: Take out the best known example, and look for one that people do not expect and that needs the same idea. The well known one can become a drill.
+  seen: dev.prob.independence.only-sums.ten-million-hats
+- id: frontier
+  since: 1
+  idea: End at a question near this page that nobody can answer yet, if the reader can understand it now. Look up first whether it is still open.
+  seen: dev.prob.independence.room.the-lamp

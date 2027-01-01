@@ -29,7 +29,8 @@ requires:
   reason: Writing $c^2=[x,y^2]=[x^2,y]$ uses the meaning of the commutator bracket.
 - atom: grp.solvable.commutator-identities
   capability: apply
-  reason: The second and first product rules $[a,uv]=[a,u](u[a,v]u^{-1})$ and $[uv,w]=(u[v,w]u^{-1})[u,w]$ drive both computations.
+  reason: The second and first product rules $[a,uv]=[a,u](u[a,v]u^{-1})$ and $[uv,w]=(u[v,w]u^{-1})[u,w]$ drive
+    both computations.
 - atom: grp.foundations.commuting-elements
   capability: apply
   reason: The reductions $ycy^{-1}=c$ and $xcx^{-1}=c$ use the hypothesis that $c$ commutes with $y$ and with $x$.
@@ -37,6 +38,9 @@ annotations:
   technique_note:
   - '[[tech.expand-a-commutator-of-products]].'
   related_uses:
-  - The same expansion at a general exponent is Exercise 6; with every commutator central it gives the
-    rules of [[grp.solvable.central-commutator-powers]] and the computations in groups of order $p^3$
-    ([[grp.pgroups.order-p-cubed]]).
+  - The same expansion at a general exponent is Exercise 6; with every commutator central it gives the rules of
+    [[grp.solvable.central-commutator-powers]] and the computations in groups of order $p^3$ ([[grp.pgroups.order-p-cubed]]).
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CommutatorSquares.lean
+  declaration: Arche.Lessons.EasyPieces.CommutatorSquares.main
+  scope: Both equalities, in every group.

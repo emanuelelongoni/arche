@@ -13,11 +13,11 @@ source:
 solves: x.grp.solvable.hall-theorems.12
 techniques:
 - atom: tech.narrow-the-sylow-count
-  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$
-    is the next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the next
+    group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$
-    is the next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+  citation: '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the next
+    group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
 references:
 - grp.solvable.burnside-paqb
 - grp.solvable.hall-converse.proof-minimal-counterexample-from-burnside
@@ -29,19 +29,30 @@ references:
 requires:
 - atom: grp.zoo.s4
   capability: read
-  reason: The counterexample used is $S_4$, whose order $2^3 \cdot 3$ shows that the quoted lemma fails in a group of that shape.
+  reason: The counterexample used is $S_4$, whose order $2^3 \cdot 3$ shows that the quoted lemma fails in a group
+    of that shape.
 - atom: grp.zoo.s4-sylow-subgroups
   capability: apply
   reason: The solution needs the fact that $S_4$ has three Sylow $2$-subgroups and four Sylow $3$-subgroups.
 - atom: grp.sylow.normal-iff-unique
   capability: apply
-  reason: Since there are three Sylow $2$-subgroups and four Sylow $3$-subgroups, neither can be normal by the uniqueness criterion.
+  reason: Since there are three Sylow $2$-subgroups and four Sylow $3$-subgroups, neither can be normal by the uniqueness
+    criterion.
 - atom: grp.solvable.burnside-paqb
   capability: read
-  reason: The solution separates the false lemma from the true conclusion by naming Burnside's $p^aq^b$ theorem, which proves that conclusion.
+  reason: The solution separates the false lemma from the true conclusion by naming Burnside's $p^aq^b$ theorem,
+    which proves that conclusion.
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the
-    next group to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
+  - '[[tech.search-the-small-groups-first]]: $S_3$ and $A_4$ satisfy the false lemma, and $S_4$ is the next group
+    to try; [[tech.narrow-the-sylow-count]] gives its Sylow numbers.'
   related_uses:
   - '[[grp.sylow.false-not-simple-means-normal-sylow]]; [[x.grp.solvable.hall-theorems.13]].'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/HallConverseSteps.lean
+  declaration: Arche.Lessons.EasyPieces.HallConverseSteps.main
+  scope: 'S4 refutes step 2. For the converse of Hall''s theorem: complements pass to normal subgroups and quotients,
+    a minimal counterexample is simple, and a group with at least three prime divisors is solvable if all smaller
+    groups with complements are. Burnside''s theorem, which the text cites for at most two primes, is neither proved
+    nor assumed, so the unconditional converse is not stated. In step 3 the inclusion of N in H_j is shown up to
+    conjugacy and then assumed where the conjugates are treated.'

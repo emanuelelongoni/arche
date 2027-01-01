@@ -35,7 +35,8 @@ requires:
   reason: It supports the assertion that a solution $x$ of $x^2\equiv -1$ is coprime to $p$ and hence a unit.
 - atom: grp.foundations.order-of-element
   capability: read
-  reason: The proof speaks of the order of $-1$ and of $x$, with $x^4\equiv 1$ and $x^2\not\equiv 1$ forcing order $4$.
+  reason: The proof speaks of the order of $-1$ and of $x$, with $x^4\equiv 1$ and $x^2\not\equiv 1$ forcing order
+    $4$.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: It says a cyclic group has only one subgroup of order $2$, so $-1$ is its only element of order $2$.
@@ -52,6 +53,11 @@ annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'
   related_uses:
-  - The same argument shows that $(\mathbb{Z}/p)^\times$ contains an element of order $d$ exactly when
-    $d$ divides $p - 1$, which is used in [[grp.sylow.order-pq]] to decide when $C_q$ has an automorphism
-    of order $p$; the uniqueness of the element of order $2$ in a cyclic group also drives [[grp.abelian.unique-subgroup-of-order-p-cyclic]].
+  - The same argument shows that $(\mathbb{Z}/p)^\times$ contains an element of order $d$ exactly when $d$ divides
+    $p - 1$, which is used in [[grp.sylow.order-pq]] to decide when $C_q$ has an automorphism of order $p$; the
+    uniqueness of the element of order $2$ in a cyclic group also drives [[grp.abelian.unique-subgroup-of-order-p-cyclic]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/MinusOneSquare.lean
+  declaration: Arche.Lessons.EasyPieces.MinusOneSquare.main
+  scope: The equivalence for every odd prime and every exponent at least 1, and the remark on p = 2. The steps through
+    the cyclic unit group are not separate parts of the statement.

@@ -30,13 +30,15 @@ references:
 requires:
 - atom: grp.solvable.closure-properties
   capability: apply
-  reason: Parts (a) and (b) are the subgroup and quotient bounds of the closure theorem, and the final summary uses its extension bound.
+  reason: Parts (a) and (b) are the subgroup and quotient bounds of the closure theorem, and the final summary uses
+    its extension bound.
 - atom: grp.solvable.eg-s4-from-v4-and-s3
   capability: apply
   reason: Part (c) uses the description of $S_4/V_4$ as $S_3$ and the fact that this quotient is metabelian.
 - atom: grp.solvable.eg-derived-series-of-s4
   capability: apply
-  reason: Both counterexamples use the facts $A_4'=V_4$, $V_4'=1$ and $\operatorname{dl}(S_4)=3$ from the derived series of $S_4$.
+  reason: Both counterexamples use the facts $A_4'=V_4$, $V_4'=1$ and $\operatorname{dl}(S_4)=3$ from the derived
+    series of $S_4$.
 - atom: grp.permutations.alternating-group
   capability: apply
   reason: The quotient $S_4/A_4$ has order $2$ because $A_4$ has index $2$ in $S_4$.
@@ -53,6 +55,10 @@ annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]].'
   related_uses:
-  - The same pattern, closed under subgroups and quotients but not extensions, holds for abelian groups
-    ([[grp.solvable.false-extension-of-abelian-is-abelian]]), for nilpotent groups ([[grp.nilpotent.nilpotent-group]])
-    and for supersolvable groups ([[grp.solvable.supersolvable-group]]).
+  - The same pattern, closed under subgroups and quotients but not extensions, holds for abelian groups ([[grp.solvable.false-extension-of-abelian-is-abelian]]),
+    for nilpotent groups ([[grp.nilpotent.nilpotent-group]]) and for supersolvable groups ([[grp.solvable.supersolvable-group]]).
+lean:
+  path: lean/Arche/Lessons/EasyPieces/MetabelianClosure.lean
+  declaration: Arche.Lessons.EasyPieces.MetabelianClosure.main
+  scope: Subgroups and quotients of metabelian groups, for all groups; the two extension claims fail for S4 with
+    V4 and with A4; the derived length of S4 is 3, and 3 is an upper bound for both kinds of extension.

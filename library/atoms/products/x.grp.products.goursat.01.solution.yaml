@@ -37,16 +37,24 @@ requires:
   reason: The subgroups of $\mathbb{Z}/3$ are $0$ and $\mathbb{Z}/3$.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: The sections $0/0$, $(\mathbb{Z}/3)/0$ and $(\mathbb{Z}/3)/(\mathbb{Z}/3)$ are quotient groups of orders $1,3,1$.
+  reason: The sections $0/0$, $(\mathbb{Z}/3)/0$ and $(\mathbb{Z}/3)/(\mathbb{Z}/3)$ are quotient groups of orders
+    $1,3,1$.
 - atom: grp.products.goursat
   capability: apply
-  reason: Goursat's lemma says a subgroup is a pair of sections with isomorphic quotients and an isomorphism between them.
+  reason: Goursat's lemma says a subgroup is a pair of sections with isomorphic quotients and an isomorphism between
+    them.
 - atom: grp.homs.aut-of-cyclic
   capability: apply
-  reason: The two maps $x\mapsto x$ and $x\mapsto 2x=-x$ are the automorphisms of $\mathbb{Z}/3$ used for the two graphs.
+  reason: The two maps $x\mapsto x$ and $x\mapsto 2x=-x$ are the automorphisms of $\mathbb{Z}/3$ used for the two
+    graphs.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]].'
   related_uses:
   - '[[grp.products.eg-subgroups-of-c2-times-c4]]; [[grp.products.subgroups-of-cp-squared.proof-graphs-and-one-vertical-line]];
     Exercise 16.'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/SubgroupsOfC3C3.lean
+  declaration: Arche.Lessons.EasyPieces.SubgroupsOfC3C3.main
+  scope: The six subgroups, and for each its projections, axis parts and the map between the quotients; the four
+    subgroups of order 3; the two automorphisms of Z/3.

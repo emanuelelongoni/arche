@@ -17,7 +17,8 @@ references:
 requires:
 - atom: grp.linear.heisenberg-group
   capability: apply
-  reason: The product rule for $gh$ and $hg$ gives the equality of the first two coordinates and the condition $ab' - a'b = 0$.
+  reason: The product rule for $gh$ and $hg$ gives the equality of the first two coordinates and the condition $ab'
+    - a'b = 0$.
 - atom: grp.linear.determinant-laws
   capability: read
   reason: The vanishing condition $ab' - a'b = 0$ is the determinant criterion supplied there.
@@ -28,6 +29,11 @@ annotations:
   technique_note:
   - None from the registry. The missing step compares two triples entry by entry.
   related_uses:
-  - That the commutator pairing on the quotient by the centre is a non-degenerate alternating form is
-    the starting point of Exercise 4 and Exercise 11, and of the study of extraspecial groups through
-    [[grp.extensions.central-extension]].
+  - That the commutator pairing on the quotient by the centre is a non-degenerate alternating form is the starting
+    point of Exercise 4 and Exercise 11, and of the study of extraspecial groups through [[grp.extensions.central-extension]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/HeisenbergCommuting.lean
+  declaration: Arche.Lessons.EasyPieces.HeisenbergCommuting.main
+  scope: 'Over every field: the product rule, commuting as the vanishing of ab'' - a''b, as a determinant and as
+    linear dependence of the two images in F^2, the commutator and its dependence on the images alone, and the quotient
+    by the centre as F^2. Matrices are replaced by their three coordinates (a, b, c).'

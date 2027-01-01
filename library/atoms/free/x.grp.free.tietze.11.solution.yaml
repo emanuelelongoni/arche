@@ -28,18 +28,25 @@ references:
 requires:
 - atom: grp.foundations.generalised-associativity
   capability: apply
-  reason: The rearrangements $\Delta a = (bab)a = b(aba) = b\Delta$ and $\Delta b = (aba)b = a(bab) = a\Delta$ use associativity.
+  reason: The rearrangements $\Delta a = (bab)a = b(aba) = b\Delta$ and $\Delta b = (aba)b = a(bab) = a\Delta$ use
+    associativity.
 - atom: grp.homs.conjugation-automorphism
   capability: apply
-  reason: Conjugation by $\Delta$ is a homomorphism, so after the displayed identities it sends $a^4$ to $b^4$ and $b^5$ to $a^5$.
+  reason: Conjugation by $\Delta$ is a homomorphism, so after the displayed identities it sends $a^4$ to $b^4$ and
+    $b^5$ to $a^5$.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: A homomorphism carries the equation $a^4 = b^5$ to $b^4 = a^5$ by preserving powers.
 annotations:
   technique_note:
-  - None from the registry. The step finds an element whose conjugation exchanges the two generators and
-    applies that symmetry to the second relation.
+  - None from the registry. The step finds an element whose conjugation exchanges the two generators and applies
+    that symmetry to the second relation.
   related_uses:
-  - The element $\Delta$ is the element $a$ of $T$ in [[grp.free.trefoil-two-presentations]] (there $xyx$),
-    and $\Delta^2$ is the central element of [[x.grp.free.tietze.07]]. Another trivial group in disguise
-    is [[grp.free.eg-a-trivial-group-in-disguise]]; a presentation of the trivial group whose derivation is much longer is [[grp.free.higman-three-generators-trivial]].
+  - The element $\Delta$ is the element $a$ of $T$ in [[grp.free.trefoil-two-presentations]] (there $xyx$), and
+    $\Delta^2$ is the central element of [[x.grp.free.tietze.07]]. Another trivial group in disguise is [[grp.free.eg-a-trivial-group-in-disguise]];
+    a presentation of the trivial group whose derivation is much longer is [[grp.free.higman-three-generators-trivial]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/TrivialBraidQuotient.lean
+  declaration: Arche.Lessons.EasyPieces.TrivialBraidQuotient.Exercise35.main
+  scope: The missing step and steps 3 to 6 in the presented group, and the same for the relation a^n = b^(n+1) for
+    every n at least 1.

@@ -28,22 +28,31 @@ requires:
   reason: For 27,33 and 75 the prime 3 is the smallest dividing the order, so a subgroup of index 3 is normal.
 - atom: grp.cosets.normal-subgroup
   capability: apply
-  reason: Showing a conjugate of the exhibited subgroup lies outside it proves, by the definition of normality, that the subgroup is not normal.
+  reason: Showing a conjugate of the exhibited subgroup lies outside it proves, by the definition of normality,
+    that the subgroup is not normal.
 - atom: grp.zoo.s3
   capability: read
   reason: The witness for order $6$ uses the group $S_3$ and its elements $(1\,2)$, $(1\,3)$ and $(2\,3)$.
 - atom: grp.permutations.conjugation-relabels
   capability: apply
-  reason: The calculation (1\,3)(1\,2)(1\,3)=(2\,3) is the rule that conjugation carries a permutation to the same action under relabelling.
+  reason: The calculation (1\,3)(1\,2)(1\,3)=(2\,3) is the rule that conjugation carries a permutation to the same
+    action under relabelling.
 - atom: grp.zoo.d4
   capability: apply
-  reason: The subgroup $D_4=\langle(1\,2\,3\,4),(1\,3)\rangle$ is identified inside $S_4$ using the symmetries of the square.
+  reason: The subgroup $D_4=\langle(1\,2\,3\,4),(1\,3)\rangle$ is identified inside $S_4$ using the symmetries of
+    the square.
 - atom: grp.products.direct-product
   capability: apply
-  reason: The witness of order $48$ is the direct product $S_4 \times C_2$, with subgroup $D_4 \times C_2$ and componentwise conjugation.
+  reason: The witness of order $48$ is the direct product $S_4 \times C_2$, with subgroup $D_4 \times C_2$ and componentwise
+    conjugation.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]].'
   related_uses:
-  - '[[grp.actions.false-prime-index-is-normal]] for the witness of order $6$; [[x.grp.cosets.lagrange.16]];
-    [[grp.pgroups.maximal-subgroups]], for the order $27$.'
+  - '[[grp.actions.false-prime-index-is-normal]] for the witness of order $6$; [[x.grp.cosets.lagrange.16]]; [[grp.pgroups.maximal-subgroups]],
+    for the order $27$.'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/IndexThreeOrders.lean
+  declaration: Arche.Lessons.EasyPieces.IndexThreeOrders.main
+  scope: Normality of every subgroup of index 3 in every group of order 27, 33 and 75, and the two witnesses of
+    orders 6 and 48 with the conjugations of the text.

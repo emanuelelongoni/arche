@@ -31,7 +31,8 @@ requires:
   reason: The equality $A(BK)=(AB)K=HK=G$ uses reassociation of subgroup products.
 - atom: grp.products.direct-factor
   capability: apply
-  reason: Normality of $A$ and $BK$, the product $A(BK)=G$ and $A\cap BK=\lbrace e\rbrace$ give that $G$ is their internal direct product.
+  reason: Normality of $A$ and $BK$, the product $A(BK)=G$ and $A\cap BK=\lbrace e\rbrace$ give that $G$ is their
+    internal direct product.
 - atom: grp.cosets.index-two-normal
   capability: apply
   reason: Since $V$ has index $2$ in $D_4$, this theorem makes $V$ normal.
@@ -43,11 +44,16 @@ requires:
   reason: The conjugate $r s r^{-1}=r^2s\notin T$ shows that $T$ is not normal in $D_4$.
 - atom: grp.products.eg-d6-centre-times-s3
   capability: apply
-  reason: It records that $D_4$ is not the internal direct product of two proper subgroups, so normality of $V$ alone does not make it a direct factor.
+  reason: It records that $D_4$ is not the internal direct product of two proper subgroups, so normality of $V$
+    alone does not make it a direct factor.
 annotations:
   technique_note:
-  - None from the registry. Part (a) checks the three conditions of the definition, and part (b) computes
-    one conjugate.
+  - None from the registry. Part (a) checks the three conditions of the definition, and part (b) computes one conjugate.
   related_uses:
-  - The same passage of normality through a factor gives [[grp.products.quotient-of-internal-product]];
-    for semidirect products the analogue is [[grp.products.semidirect-iterated]].
+  - The same passage of normality through a factor gives [[grp.products.quotient-of-internal-product]]; for semidirect
+    products the analogue is [[grp.products.semidirect-iterated]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/DirectFactorOfFactor.lean
+  declaration: Arche.Lessons.EasyPieces.DirectFactorOfFactor.main
+  scope: (a) for all groups, and every fact on D4, V and T in (b), including that V is no direct factor and that
+    D4 has no decomposition into two proper subgroups.

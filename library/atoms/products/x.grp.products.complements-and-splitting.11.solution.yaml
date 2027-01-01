@@ -35,7 +35,8 @@ references:
 requires:
 - atom: grp.linear.heisenberg-group
   capability: recognise
-  reason: The witness group is the integer Heisenberg group of matrices $M(a,b,c)$, with the product rule quoted in the solution.
+  reason: The witness group is the integer Heisenberg group of matrices $M(a,b,c)$, with the product rule quoted
+    in the solution.
 - atom: grp.homs.homomorphism
   capability: read
   reason: To check that $\theta$ is a homomorphism one compares products using $M(a,b,c)M(a',b',c')=M(a+a',b+b',c+c'+ab')$.
@@ -44,17 +45,25 @@ requires:
   reason: The first isomorphism theorem turns the kernel $N$ into a normal subgroup with $G/N\cong\mathbb{Z}\times\mathbb{Z}$.
 - atom: grp.products.complement
   capability: read
-  reason: The assumption that $K$ is a complement is what lets the proof choose $x=M(1,0,c)$ and $y=M(0,1,c')$ in $K$ from the required cosets.
+  reason: The assumption that $K$ is a complement is what lets the proof choose $x=M(1,0,c)$ and $y=M(0,1,c')$ in
+    $K$ from the required cosets.
 - atom: grp.products.complements-are-isomorphic
   capability: apply
-  reason: The cited theorem says a complement is isomorphic to the quotient, so $K$ would be abelian because $G/N\cong\mathbb{Z}\times\mathbb{Z}$ is.
+  reason: The cited theorem says a complement is isomorphic to the quotient, so $K$ would be abelian because $G/N\cong\mathbb{Z}\times\mathbb{Z}$
+    is.
 - atom: grp.products.direct-product
   capability: read
-  reason: The quotient $\mathbb{Z}\times\mathbb{Z}$ is a direct product and hence is abelian, which forces the contradiction with $xy\ne yx$.
+  reason: The quotient $\mathbb{Z}\times\mathbb{Z}$ is a direct product and hence is abelian, which forces the contradiction
+    with $xy\ne yx$.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'
   related_uses:
   - The commutator of lifts that cannot be removed is the commutator pairing of a central extension, [[grp.extensions.commutator-pairing]];
-    the same group with entries in $\mathbb{F}_p$ is the Heisenberg group [[grp.zoo.heisenberg-p]], where
-    the same computation shows that the centre has no complement.
+    the same group with entries in $\mathbb{F}_p$ is the Heisenberg group [[grp.zoo.heisenberg-p]], where the same
+    computation shows that the centre has no complement.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/NoComplementHeisenberg.lean
+  declaration: Arche.Lessons.EasyPieces.NoComplementHeisenberg.main
+  scope: 'The statement is false: the integer Heisenberg group with its projection to Z x Z, each step of the contradiction,
+    and the commutator that no choice of preimages changes. The last remark, on free groups of rank 2, is not covered.'

@@ -36,7 +36,8 @@ requires:
   reason: Every subgroup $K$ of $G' = \langle c \rangle$ has the form $\langle c^m \rangle$.
 - atom: grp.foundations.laws-of-exponents
   capability: apply
-  reason: The identification of $\langle c^m \rangle$ with the $m$-th powers uses $x^m = (c^m)^k$ and $(c^m)^k = (c^k)^m$ for $x = c^k$.
+  reason: The identification of $\langle c^m \rangle$ with the $m$-th powers uses $x^m = (c^m)^k$ and $(c^m)^k =
+    (c^k)^m$ for $x = c^k$.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: For an automorphism $\beta$, the step $\beta(x^m) = \beta(x)^m$ preserves $m$-th powers.
@@ -50,6 +51,12 @@ annotations:
   technique_note:
   - '[[tech.pass-through-a-characteristic-subgroup]].'
   related_uses:
-  - The same move gives that each $G^{(i)}$ is normal in [[grp.solvable.derived-series-functorial]], and
-    it is the first step in proving that a minimal normal subgroup of a solvable group is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]).
+  - The same move gives that each $G^{(i)}$ is normal in [[grp.solvable.derived-series-functorial]], and it is the
+    first step in proving that a minimal normal subgroup of a solvable group is abelian ([[grp.solvable.minimal-normal-elementary-abelian]]).
     Groups with $G'$ cyclic include the dihedral groups, where $D_n' = \langle r^2 \rangle$.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CyclicDerivedSubgroup.lean
+  declaration: Arche.Lessons.EasyPieces.CyclicDerivedSubgroup.main
+  scope: 'For every group with cyclic derived subgroup: metabelian, and every subgroup of the derived subgroup is
+    normal; the counterexample in A4. That the subgroup is characteristic in the derived subgroup is not a separate
+    part of the statement.'

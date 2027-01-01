@@ -20,7 +20,8 @@ references:
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: The answer rejects step (3) because the congruence applies only when the acting group has prime-power order, whereas $K$ has order $6$.
+  reason: The answer rejects step (3) because the congruence applies only when the acting group has prime-power
+    order, whereas $K$ has order $6$.
 - atom: grp.pgroups.eg-s3-in-s4
   capability: apply
   reason: It supplies that $K$ has order $6$, index $4$, and is its own normaliser.
@@ -32,11 +33,19 @@ requires:
   reason: It shows that left multiplication on the four left cosets really is the action described in step (1).
 - atom: grp.actions.orbits-partition
   capability: apply
-  reason: The answer speaks of the orbits of $K$ on the four cosets, so the notion of an orbit and the partition of a set into orbits are needed.
+  reason: The answer speaks of the orbits of $K$ on the four cosets, so the notion of an orbit and the partition
+    of a set into orbits are needed.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against its stated reason.
   related_uses:
-  - The correct form of the argument is [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]],
-    which needs the acting subgroup to be a $p$-group; with $K$ replaced by a $2$-subgroup of $S_4$ of
-    index divisible by $2$, it works ([[grp.actions.p-subgroup-normaliser-congruence]]).
+  - The correct form of the argument is [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]], which needs
+    the acting subgroup to be a $p$-group; with $K$ replaced by a $2$-subgroup of $S_4$ of index divisible by $2$,
+    it works ([[grp.actions.p-subgroup-normaliser-congruence]]).
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FixedCosetsInS4.lean
+  declaration: Arche.Lessons.EasyPieces.FixedCosetsInS4.main
+  scope: 'K is the stabiliser of the last of four points in S4. Each of the numbered steps is decided for its four
+    cosets: one fixed coset, the false congruence, the valid implications with a false conclusion, K equal to its
+    normaliser, and the two orbits. The congruence for p-groups is proved for all finite p-groups acting on finite
+    sets.'

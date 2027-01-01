@@ -21,7 +21,8 @@ requires:
   reason: Step 2 writes $f^{2n}(x)=f^n(f^n(x))$ and uses the definition of the kernels of the powers of a homomorphism.
 - atom: grp.homs.kernel-image-subgroups
   capability: apply
-  reason: The restriction is made to the subgroup $\operatorname{im} f^n$, whose being a subgroup comes from the image of a homomorphism.
+  reason: The restriction is made to the subgroup $\operatorname{im} f^n$, whose being a subgroup comes from the
+    image of a homomorphism.
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: The final sentence concludes injectivity from the fact that the kernel of the restriction is $1$.
@@ -31,3 +32,8 @@ annotations:
   related_uses:
   - Part 4 (b) of [[grp.series.endomorphism-chains-stabilise]]; part 1 of [[grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase]],
     where the same step is taken with $f$ surjective.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FittingSecondStep.lean
+  declaration: Arche.Lessons.EasyPieces.FittingSecondStep.main
+  scope: 'For every group G, every endomorphism f and every n with ker f^n = ker f^(2n): f^(2n) is f^n applied twice,
+    the restriction of f^n to its image is a homomorphism with trivial kernel, and it is injective.'

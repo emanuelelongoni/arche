@@ -25,15 +25,22 @@ references:
 requires:
 - atom: grp.foundations.group
   capability: read
-  reason: The checks of associativity, of the zero sequence $0=(0,0,\dots)$ and of the negatives $-x=(-x_1,-x_2,\dots)$ use the group laws of each $G_n$.
+  reason: The checks of associativity, of the zero sequence $0=(0,0,\dots)$ and of the negatives $-x=(-x_1,-x_2,\dots)$
+    use the group laws of each $G_n$.
 - atom: grp.foundations.abelian-group
   capability: read
-  reason: Commutativity in each place is verified by $x_n + y_n = y_n + x_n$, which is the condition that every $G_n$ is abelian.
+  reason: Commutativity in each place is verified by $x_n + y_n = y_n + x_n$, which is the condition that every
+    $G_n$ is abelian.
 annotations:
   technique_note:
-  - None from the registry. The axioms are checked place by place, and closure compares the points beyond
-    which the two sequences vanish.
+  - None from the registry. The axioms are checked place by place, and closure compares the points beyond which
+    the two sequences vanish.
   related_uses:
-  - Exercise 2 is the same statement for any index set and any groups; [[grp.products.direct-sum]] uses
-    it; for vector spaces the same argument shows that sequences with finitely many non-zero terms form
-    a subspace of all sequences.
+  - Exercise 2 is the same statement for any index set and any groups; [[grp.products.direct-sum]] uses it; for
+    vector spaces the same argument shows that sequences with finitely many non-zero terms form a subspace of all
+    sequences.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FiniteSupportSequences.lean
+  declaration: Arche.Lessons.EasyPieces.FiniteSupportSequences.main
+  scope: 'For every sequence of abelian groups: finite support as vanishing from some point on, closure, each group
+    law, and the isomorphism with the direct sum.'

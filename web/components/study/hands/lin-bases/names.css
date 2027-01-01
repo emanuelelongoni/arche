@@ -1,0 +1,54 @@
+.art .letter {
+  fill: var(--moss);
+  fill-opacity: 0.55;
+  stroke: var(--canopy);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.asked {
+  font-size: 1.25em;
+}
+.page .plate .asked p {
+  margin: 0;
+  padding: 11px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.page .plate .asked p:first-child {
+  border: 0;
+}
+.page .plate .news {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.page .plate .news li {
+  display: grid;
+  grid-template-columns: 11em minmax(0, 1fr);
+  gap: 4px 20px;
+  align-items: center;
+  margin: 0;
+  color: var(--ink-3);
+}
+.news button {
+  min-height: 44px;
+  font: inherit;
+  font-feature-settings: "lnum";
+  color: inherit;
+  background: none;
+  border: 1.5px dashed var(--ink-4);
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.news [data-new] button {
+  color: var(--air);
+  background: var(--canopy);
+  border: 1.5px solid var(--canopy);
+}
+@media (max-width: 720px) {
+  .page .plate .news li {
+    grid-template-columns: 8.4em minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+}

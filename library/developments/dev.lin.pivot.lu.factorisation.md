@@ -3,6 +3,8 @@ id: dev.lin.pivot.lu.factorisation
 title: When is elimination a factorisation?
 status: draft
 mathematics: dev.lin.pivot.lu.factorisation/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 commission: factorisation in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can eliminate and knows determinants: how the steps of an elimination become a triangular factor,
@@ -101,6 +103,8 @@ For which $t$ does the matrix with the rows $(1, 2, 1)$, $(2, t, 3)$, $(1, 1, 1)
 The minors are $1$, $t - 4$ and $1$. So it has one for all $t$ except $4$.
 :::
 
+::live lin-pivot/own-lu
+
 ::drills corner-blocks
 
 ## Exchange rows
@@ -131,6 +135,8 @@ There are two orders of the rows $(1, 0)$ and $(1, 1)$. Which of them have an LU
 +++
 Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work with real numbers one takes, among the entries that are still available in the column, the one with the largest absolute value, because small pivots make rounding errors grow.
 :::
+
+::live lin-pivot/own-lu show=orders
 
 ## The determinant is a by-product
 

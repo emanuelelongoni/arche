@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-map-computed-from-another" of the inquiry "rank" in docs/proposals/levels (issue 1297)
 checks: dev.lin.rank.factor.from-what-you-know/checks/
 mathematics: dev.lin.rank.factor.from-what-you-know/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ Let $\ker T \subseteq \ker S$. We have to answer: what is $R(y)$?
 
 And if $S$ does *not* forget all that $T$ forgets? Then there is a $v$ with $T(v) = 0$ and $S(v) \ne 0$. So $v$ and $0$ are a pair of cases: you are told the same, and the answers differ. There is always either a formula or such a pair, and nothing third.
 
+::live lin-rank/own-factor
+
 :::pause
 We looked only for *linear* maps $R$. Could a cleverer function, with squares and case distinctions, find $S(v)$ from $T(v)$ where no linear one can?
 +++
@@ -78,6 +82,8 @@ Choose only for the members $z_i$ of a *basis* of $Z$: some $v_i$ with $T(v_i) =
 :::
 
 How many plans are there? If $R$ is one, then so is $R + N$, for every linear $N : Z \to V$ with values in $\ker T$. And there are no others, since two plans differ by something that $T$ does not notice.
+
+::live lin-rank/own-factor show=reach
 
 Compare the two theorems. [Turn all arrows round][^partners], exchange the names $V$ and $Y$, and exchange "kernel" with "image" and "is contained in" with "contains". Then one theorem becomes the other. Two theorems for the price of one idea: this is called *duality*, and you will meet it again.
 

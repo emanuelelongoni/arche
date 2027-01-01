@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-there-basis-eigenvectors" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.diagonal.twice-is-nothing/checks/
 mathematics: dev.lin.invariant.diagonal.twice-is-nothing/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -38,6 +40,8 @@ Only one thing was used about the numbers: one must be able to divide by $2$. Ov
 The same trick works for [functions][^functions]. Let $T$ send $f(x)$ to $f(-x)$. Then every function from $\mathbb{R}$ to $\mathbb{R}$ is the sum of an even one and an odd one.
 
 [^functions]: For $e^x$ the two parts are $\frac12(e^x + e^{-x})$ and $\frac12(e^x - e^{-x})$. They are called $\cosh x$ and $\sinh x$.
+
+::live lin-invariant/own-mirror
 
 ::drills twice
 
@@ -73,6 +77,8 @@ So there are exactly two things that can go wrong, and you know an example of ea
 
 - *Roots are missing.* The quarter turn of the real plane has the polynomial $t^2 + 1$. Over $\mathbb{C}$ it has the roots $i$ and $-i$.
 - *An eigenspace is too small.* The shear has the polynomial $(t - 1)^2$, but its eigenspace is only a line. Here a larger field does not help.
+
+::live lin-invariant/own-room
 
 ::drills counting
 
@@ -116,6 +122,8 @@ So $T$ is diagonalisable as soon as $(T - \lambda_1)\cdots(T - \lambda_k) = 0$ f
 For the converse, let there be a basis of eigenvectors, and multiply the factors $T - \lambda$ for all different eigenvalues. The product sends each vector of the basis to $0$. And the last sentence of the box holds because an equation for $T$ holds on every invariant subspace too.
 
 The word "different" is essential. The shear satisfies $(T - 1)(T - 1) = 0$.
+
+::live lin-invariant/own-room show=equation
 
 ::drills equation
 

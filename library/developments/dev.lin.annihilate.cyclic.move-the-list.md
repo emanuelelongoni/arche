@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-one-vector-carry-whole" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.cyclic.move-the-list/checks/
 mathematics: dev.lin.annihilate.cyclic.move-the-list/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -52,6 +54,8 @@ Let $K$ be a field, let $k \ge 1$ and $f = t^k + a_{k-1}t^{k-1} + \dots + a_0$ i
 Let $e \in W$ be the solution that begins with $k - 1$ zeros and then a $1$. Then $e, Se, \dots, S^{k-1}e$ is a basis of $W$. The minimal polynomial and the characteristic polynomial of $S$ on $W$ are both $f$.
 :::
 
+::live lin-annihilate/own-list
+
 ::drills recurrence
 
 ## What one vector reaches
@@ -92,6 +96,8 @@ The heart is (b). Think of an operator with the eigenvalues $1$ and $2$ on the p
 
 ::proofs sum-of-witnesses
 
+::live lin-annihilate/own-reach
+
 ::drills reach
 
 ## The matrix that belongs to one vector
@@ -114,6 +120,8 @@ where $e_1, \dots, e_k$ are the unit columns. It is called the *companion matrix
 The reason is again one vector. The columns $e_1, Ce_1, \dots, C^{k-1}e_1$ are the unit columns, so $e_1$ is cyclic, and its smallest equation is $f$. It divides $\mu_C$, which divides $\chi_C$. All three are monic, and $\chi_C$ has the degree $k$ too. So they are equal.
 
 For $f = t^3 - t - 1$ this is the matrix that stood at the beginning of [Which triangles can be reached?](/read/dev.lin.invariant.flag.point-line-plane) So *every* polynomial with highest coefficient $1$ and degree at least $1$ is the characteristic polynomial of some matrix, and one can write this matrix down at once.
+
+::live lin-annihilate/own-reach show=matrix
 
 ::drills companion
 

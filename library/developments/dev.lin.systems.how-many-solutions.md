@@ -5,6 +5,8 @@ status: draft
 commission: reading 5 in docs/vision/maps/iteration-1.md
 checks: dev.lin.systems.how-many-solutions/checks/
 mathematics: dev.lin.systems.how-many-solutions/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: lin.pivot.product, capability: apply}
   - {atom: lin.pivot.invertible, capability: read}
@@ -54,6 +56,8 @@ Let $Av_0 = b$. Then the solutions of $Av = b$ are exactly the columns $v_0 + k$
 :::
 
 A system therefore has no solution, or as many as $N$ has elements. The set $N$ does not depend on $b$.
+
+::live lin-systems/own-system
 
 :::note
 ![shift]
@@ -185,6 +189,8 @@ Take any matrix over a field with $q$ elements, and choose the right side at ran
 +++
 Each of the $q^n$ columns $v$ solves exactly one system, the one with the right side $Av$. So [the average is $q^n / q^m = q^{n-m}$](/atom/lin.systems.average-solutions), whatever the matrix is. With as many equations as unknowns it is $1$.
 :::
+
+::live lin-systems/own-system show=all
 
 ::drills count
 

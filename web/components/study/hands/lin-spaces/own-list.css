@@ -1,0 +1,58 @@
+.art .bar--two {
+  fill: var(--moss);
+}
+.art .bar--none {
+  fill: none;
+  stroke: var(--ink-4);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.rounds {
+  margin: 4px 0 20px;
+}
+.rounds__row {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr) 2.6em;
+  gap: 0 14px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.rounds__head {
+  padding: 0 0 4px;
+  border: 0;
+}
+.rounds__head b,
+.rounds__row > span:first-child {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-3);
+}
+.rounds__list {
+  display: flex;
+  flex-wrap: wrap;
+  font-feature-settings: "tnum", "lnum";
+}
+.rounds__list i {
+  width: 1.75em;
+  font-style: normal;
+  text-align: right;
+}
+.rounds__row b {
+  text-align: right;
+  font-feature-settings: "lnum";
+}
+.rounds [data-home] {
+  color: var(--canopy-deep);
+}
+@media (max-width: 720px) {
+  .rounds__row {
+    grid-template-columns: minmax(0, 1fr) 2.6em;
+  }
+  .rounds__row > span:first-child {
+    grid-column: 1 / -1;
+  }
+  .rounds__list i {
+    width: 1.58em;
+  }
+}

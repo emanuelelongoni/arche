@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'How to store a table'
+  ask: 'What has the rank of a table to do with the numbers that one needs to store it?'
+  say: 'A matrix is a product $BC$ of width $k$ exactly if its rank is at most $k$. For the rank $r$ let the columns of $B$ be a basis of the span of the columns, and write the coefficients into $C$. An $m$ by $n$ table then takes $r(m + n)$ numbers.'
+- part: 'One product, read twice'
+  ask: 'How does one see from $A = BC$ that the row rank is at most the column rank? Why are they then equal?'
+  say: 'The rows of $BC$ are combinations of the rows of $C$. If $r$ is the column rank, one can choose $C$ with $r$ rows, so the row rank is at most $r$. This holds for every matrix, so for the transpose too, and there rows and columns are exchanged.'
+- part: 'The rows as measurements'
+  ask: 'The rows of $A$ are functionals. Which functionals are combinations of them?'
+  say: 'Exactly those that vanish on the kernel of $v \mapsto Av$. For the combinations of the rows are the functionals $v \mapsto y(Av)$, that is, the image of the dual map. This space has the dimension $n - \dim \ker T$, which is the rank.'
+- part: 'Three proofs side by side'
+  ask: 'What does each of the three proofs give that the others do not?'
+  say: 'The pivots give a method: calculate and count. The product gives the reason in one line, since $A = BC$ and $A^{\mathsf T} = C^{\mathsf T}B^{\mathsf T}$ have the same width. The measurements say what the rows span, and for linear maps they need no table.'

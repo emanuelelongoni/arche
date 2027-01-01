@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-operator-satisfy-own-polynomial" of the inquiry "annihilate" in docs/proposals/levels (issue 1297)
 checks: dev.lin.annihilate.own.four-zeros/checks/
 mathematics: dev.lin.annihilate.own.four-zeros/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -17,6 +19,8 @@ For $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ this is
 $$\begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix} - \begin{pmatrix} 5 & 10 \\ 15 & 20 \end{pmatrix} - \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} .$$
 
 You get four zeros. Try your own numbers: it is always so.
+
+::live lin-annihilate/own-zeros
 
 And $t^2 - s\,t + d$ is the [characteristic polynomial][^charpoly] $\chi_A(t) = \det(tI - A)$. So the matrix is a root of its own polynomial.
 
@@ -100,6 +104,8 @@ Put $t = 2$ and $t = 3$ into $t^m = q\,\chi_A + at + b$. At both numbers $\chi_A
 
 $$A^m = (3^m - 2^m)A + (3 \cdot 2^m - 2 \cdot 3^m)I .$$
 :::
+
+::live lin-annihilate/own-zeros show=use
 
 ::drills use
 

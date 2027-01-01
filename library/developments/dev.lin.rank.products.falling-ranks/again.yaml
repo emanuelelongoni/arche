@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What a map kills in a subspace'
+  ask: 'Why can a map not lose more dimensions on a subspace $U^\prime$ of $U$ than on $U$ itself?'
+  say: 'On a subspace $U$ of finite dimension the map $A$ loses $\dim(U \cap \ker A)$ dimensions. For $U^\prime \subseteq U$ the part $U^\prime \cap \ker A$ lies in $U \cap \ker A$. So it is not larger.'
+- part: 'The ranks of the powers'
+  ask: 'Why do the drops in the list of the ranks of $I, A, A^2, \dots$ never grow?'
+  say: 'The image of $A^{k+1}$ lies in the image of $A^k$. So in it $A$ cannot kill more. In particular, once a step loses nothing, no later step does.'
+- part: 'Two factors'
+  ask: '$A$ has $n$ columns and $B$ has $n$ rows. Why is the rank of $AB$ at least $\operatorname{rank} A + \operatorname{rank} B - n$, and what does $n$ do there?'
+  say: '$A$ can kill at most its whole kernel in the image of $B$, and this has dimension $n - \operatorname{rank} A$. The number $n$ is the dimension of the space in the middle. If it is large and the ranks are given, the kernel of $A$ has room for much of the image of $B$.'
+- part: 'A sum'
+  ask: 'How does the lower bound for the rank of a sum follow from the upper one?'
+  say: 'Write $A = (A + B) + (-B)$. The matrix $-B$ has the rank of $B$, so $\operatorname{rank} A \le \operatorname{rank}(A + B) + \operatorname{rank} B$. Then exchange $A$ and $B$. So a change by a matrix of rank $1$ changes the rank by at most $1$.'

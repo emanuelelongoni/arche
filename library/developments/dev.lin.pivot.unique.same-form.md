@@ -3,6 +3,8 @@ id: dev.lin.pivot.unique.same-form
 title: Why does every road lead to the same reduced matrix?
 status: draft
 mathematics: dev.lin.pivot.unique.same-form/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 commission: same-form in docs/proposals/levels/designs/elimination.yaml
 purpose: >-
   For a reader who can bring a matrix into reduced form: why the result does not depend on the steps, because it can be
@@ -22,6 +24,8 @@ These do not look alike. The two go on, each in their own way, and in the end bo
 $$\begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & 2 \end{pmatrix} .$$
 
 Was that luck? There are infinitely many ways to go on, and nobody can try them all. If the end is always the same, it should be possible to describe it without the road. So let us look for something that no step changes, and then try to recover the reduced matrix from it.
+
+::live lin-pivot/own-road
 
 :::write guess short | A guess
 The rows change at each step. What stays the same? Name something that belongs to the matrix at the beginning and also to the matrix at the end.
@@ -77,6 +81,8 @@ Let $R$ be reduced, with the pivot columns $p_1 < \cdots < p_r$. Which vectors o
 Only the first row $R_1$. The entry of $c_1R_1 + \cdots + c_rR_r$ in column $p_k$ is $c_k$, so $c_1 = 1$ and all other $c_k$ are $0$.
 :::
 
+::live lin-pivot/own-road show=combine
+
 This is what we were looking for. For $i \le r$, the $i$-th row of $R$ is the only vector of the row space that has a $1$ in the $i$-th pivot column and a $0$ in the other pivot columns. The other rows are zero. So the space and the shape describe the matrix, and there is no word in this about steps.
 
 :::atom lin.pivot.unique | The row space decides
@@ -112,6 +118,8 @@ If the column has no pivot in $R$, look at a row $S_i$. It is a combination of t
 
 So there is no first difference.
 :::
+
+::proofs two-proofs
 
 The first proof answers the question what the reduced matrix *is*. The second does not. But its method, to look at the first place where two things differ, needs no idea of what they are. It is a good tool when you suspect that something is unique and cannot yet describe it.
 

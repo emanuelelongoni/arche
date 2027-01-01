@@ -5,6 +5,8 @@ status: draft
 commission: the reading "which-lines-map-keep" of the inquiry "invariant" in docs/proposals/levels (issue 1297)
 checks: dev.lin.invariant.lines.ten-times/checks/
 mathematics: dev.lin.invariant.lines.ten-times/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -36,6 +38,8 @@ This points almost exactly along $(1, 1)$. The part along $(1, 1)$ has grown muc
 
 [^parts]: ![parts]
   The vector $(1, 0)$ and its image $(4, 2)$. The dots show the parts: each vector is the sum of a part along $(1, 1)$ and a part along $(1, -2)$. The map multiplies the first part by $5$ and the second by $2$.
+
+::live lin-invariant/own-walk
 
 In the basis $(1, 0), (0, 1)$ the map has the matrix $\begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$. If somebody had given us only this matrix, we should hardly have seen all that. In the basis of the two special vectors it is $\begin{pmatrix} 5 & 0 \\ 0 & 2 \end{pmatrix}$. So it is worth while to look for such vectors.
 
@@ -111,6 +115,8 @@ Let $T$ be an operator on a vector space $V$ over a field $K$, of any dimension,
 :::
 
 This is false. On the polynomials $K[t]$ let $T$ multiply by $t$. The polynomial $1$ is not reached, so $T - 0$ is not bijective. But $tf = 0$ only for $f = 0$, so $0$ is not an eigenvalue. In fact this map has no eigenvector at all, since $tf = \lambda f$ is impossible for $f \ne 0$: the degrees are different.
+
+::live lin-invariant/own-numbers
 
 ::drills numbers
 

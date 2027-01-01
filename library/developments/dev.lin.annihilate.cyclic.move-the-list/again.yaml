@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'Moving is an operator'
+  ask: 'The lists with $x_{m + 2} = 5x_{m + 1} - 6x_m$: which space do they form, and how does one get a formula for them?'
+  say: 'They are the kernel of $S^2 - 5S + 6$, where $S$ moves a list one place to the left. It has dimension $2$. From $(S - 2)(S - 3)$ one gets the basis $2^m$, $3^m$. So $e_m = 3^m - 2^m$.'
+- part: 'What one vector reaches'
+  ask: 'What do $v, Tv, T^2v, \dots$ span? When do they span the whole space, of finite dimension?'
+  say: 'The smallest kept subspace that contains $v$. Its dimension is the degree of $\mu_v$, the smallest equation of $v$. Some vector has the whole $\mu_T$ as its equation. So there is a $v$ that reaches everything exactly if $\mu_T = \chi_T$.'
+- part: 'The matrix that belongs to one vector'
+  ask: 'What does the matrix of $T$ look like in the basis $v, Tv, \dots, T^{n - 1}v$?'
+  say: 'Each basis vector goes to the next one. Only the last goes back, and its column holds the coefficients of $\mu_v$ with the other sign. So every monic polynomial of degree at least $1$ is the characteristic polynomial of a matrix that one can write down.'
+- part: 'Who commutes with it?'
+  ask: '$T$ has a cyclic vector $v$. Which operators commute with $T$?'
+  say: 'Only the polynomials in $T$. For such an operator is known from the one vector $Av = f(T)v$. Without a cyclic vector this can fail: the identity commutes with everything.'

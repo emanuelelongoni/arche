@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-is-reached" of the inquiry "adding-scaling" in docs/proposals/levels (issue 1297)
 checks: dev.lin.spaces.span.what-is-reached/checks/
 mathematics: dev.lin.spaces.span.what-is-reached/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ Three lamps stand in a triangle, and [between any two of them there is a switch]
 
 Try it for a minute. You will get no lamp or two, however long you press.
 
+::live lin-spaces/lamps
+
 Now replace each switch by a dial, and let the brightness of each lamp be a number, at first $0$. A dial raises both of its lamps by the same amount, or lowers them by the same amount. A lamp may even go below zero for a while. Can you now bring one lamp to $1$ and leave the others at $0$?
 
 :::pause yes
@@ -22,6 +26,8 @@ Is it possible with dials?
 +++
 Raise the two dials beside your lamp by $\tfrac12$ each. Your lamp stands at $1$ and the others at $\tfrac12$. Now lower the third dial, the one between the others, by $\tfrac12$.
 :::
+
+::live lin-spaces/lamps show=dials
 
 The same three lamps, and the same three connections. What makes the difference?
 
@@ -63,6 +69,8 @@ Count the lamps that are lit. Each switch changes this number by $2$, by $0$ or 
 > If a linear map is zero on all vectors of $S$ and not zero on $v$, then $v$ is not in the span of $S$.
 
 Such a map is a *witness*. It proves in one line what would otherwise need a trial of all combinations. Is there a witness for every vector that is out of reach? This is a good question, and the answer is yes, but we do not have the means yet to prove it.
+
+::live lin-spaces/lamps show=network
 
 ::drills lamps
 

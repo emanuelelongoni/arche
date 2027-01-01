@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-one-basis-exchanged-for" of the inquiry "dimension" in docs/proposals/levels (issue 1297)
 checks: dev.lin.dimension.size.changing-places/checks/
 mathematics: dev.lin.dimension.size.changing-places/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -48,6 +50,8 @@ A basis has to be independent too. Why is the new family independent, if $a_k \n
 Suppose that $cv + \sum_{i \neq k} c_i b_i = 0$. Write $v$ in the old basis. Then the vector $b_k$ has the coefficient $c a_k$, and nothing else contributes to it. So $c a_k = 0$, and $c = 0$. What remains is a relation of the old vectors, and so all $c_i$ are $0$.
 :::
 
+::live lin-dimension/chairs
+
 ::drills swap
 
 ## There are only so many places
@@ -75,6 +79,8 @@ So any two finite bases of $V$ have the same number of vectors. And a space that
 For any two finite bases this theorem can be used twice. The first is independent and the second spans, so the first is not longer. Then change the roles.
 
 And the fourth polynomial? Three polynomials span the space, so four are never independent. It is not you. One could have searched for ever, and *one sentence* takes care of all the cases that nobody tried.
+
+::live lin-dimension/chairs show=all
 
 ::drills places
 

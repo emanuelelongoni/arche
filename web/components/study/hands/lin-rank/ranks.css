@@ -1,0 +1,39 @@
+.ranks {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 340px;
+}
+.ranks > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.ranks__dots {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  height: 146px;
+}
+.ranks__dots span {
+  box-sizing: border-box;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  background: var(--canopy);
+  border: 3px solid var(--canopy);
+  border-radius: 50%;
+}
+.ranks__dots [data-killed] {
+  background: none;
+  border-color: var(--other);
+}
+.ranks .scrub {
+  min-width: 2em;
+  padding-block: 6px;
+  text-align: center;
+}
+.ranks__chain {
+  white-space: nowrap;
+}

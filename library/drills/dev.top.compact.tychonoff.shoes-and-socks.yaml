@@ -1,0 +1,196 @@
+owner: dev.top.compact.tychonoff.shoes-and-socks
+piles:
+- name: strips
+  title: What do strips cover?
+  show: 2
+  place: after the pause on replacing sets by strips
+  note: '*Coordinate by coordinate.* Strips cover a product only if those of a single direction already do it, when no factor
+    is empty. So look at each coordinate for itself, and forget the others.'
+  items:
+  - id: dev.top.compact.tychonoff.shoes-and-socks/strips-cover
+    marks:
+      purpose: strips-cover-a-product
+      capability: apply
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: plane
+      load: 1
+      belief: Strips in different directions can help each other to cover.
+    form: choice
+    many: true
+    question: A square is the set of all $(x, y)$ with $x$ and $y$ in $[0, 1]$. Which families of strips cover it?
+    options:
+    - $x < \frac23$ and $x > \frac13$
+    - $x < \frac23$ and $y > \frac13$
+    - $x < \frac23$, $y > \frac12$ and $x > \frac12$
+    - $x < \frac12$, $x > \frac12$, $y < \frac12$ and $y > \frac12$
+    - $x \ne \frac12$, $y \ne \frac13$
+    notes:
+    - ''
+    - Which point has a large $x$ and a small $y$?
+    - ''
+    - Look at the middle.
+    - Where do the two missing lines meet?
+    answer:
+    - 0
+    - 2
+    explanation: 'In the first and the third family the strips for $x$ alone are enough. In the others there is a gap for
+      $x$ and a gap for $y$: the points $(1, 0)$, $(\frac12, \frac12)$ and $(\frac12, \frac13)$ are not covered.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tychonoff.shoes-and-socks/empty-factor
+    marks:
+      purpose: strips-cover-a-product
+      capability: explain
+      about:
+      - top.compact.tychonoff
+      needs: []
+      world: products
+      load: 2
+      belief: An empty factor has to be excluded.
+    form: yesno
+    question: In the proof for strips we chose a point $x_i$ in each factor $X_i$ that the sets of $\mathcal C_i$ leave out.
+      Is the theorem still true if one of the factors is empty?
+    answer: true
+    explanation: 'Then the product is empty, since no list can have an entry in the empty set. The empty space is compact:
+      no set at all is needed to cover it. In the proof the empty family covers the empty factor.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tychonoff.shoes-and-socks/choose-element
+    marks:
+      purpose: kelley-trick
+      capability: reconstruct
+      about:
+      - top.compact.tychonoff-choice
+      needs: []
+      world: products
+      load: 2
+      belief: A compact space has a point.
+    form: fault
+    question: Someone proves the axiom of choice from Tychonoff's theorem, but in a simpler way. Which is the first line that
+      does not follow?
+    lines:
+    - Let $X_i$ be nonempty sets. Call only the empty set and $X_i$ itself open in $X_i$. Then each $X_i$ is compact.
+    - By Tychonoff's theorem the product of all $X_i$ is compact.
+    - A compact space is not empty, so the product contains a list.
+    - This list is a choice of an element of each $X_i$.
+    answer: 2
+    explanation: 'The empty space is compact, and whether the product is empty is just the question. This is why one adds
+      new points: with them one knows a list, and the closed conditions lead from it to the wanted one.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tychonoff.shoes-and-socks/one-new-point-open
+    marks:
+      purpose: kelley-trick
+      capability: explain
+      about:
+      - top.compact.tychonoff-choice
+      needs: []
+      world: products
+      load: 3
+      belief: It is enough that the enlarged sets are compact.
+    form: yesno
+    question: In our version of Kelley's proof we made $\lbrace *_i \rbrace$ an open set. Would the proof work if only the empty set, $X_i$
+      and $Y_i$ were open?
+    answer: false
+    explanation: Then $Y_i$ is still compact, but the complement of $X_i$ is not open, so the wish that $y_i$ lies in $X_i$
+      is not a closed condition. The compact space promises nothing for such wishes.
+    lean:
+      status: open
+      scope: To be written.
+- name: orders
+  title: Compact orders
+  show: 2
+  place: after the theorem on ordered sets
+  note: '*Look for a gap or an open end.* In a nonempty compact order nothing is missing: there is a first element, a last
+    one, and every subset has a least upper bound.'
+  items:
+  - id: dev.top.compact.tychonoff.shoes-and-socks/which-orders
+    marks:
+      purpose: decide-order-compact
+      capability: recognise
+      about:
+      - top.finite.order
+      needs: []
+      world: ordered sets
+      load: 2
+      belief: A set of real numbers that is not closed is not compact in any order topology.
+    form: choice
+    many: true
+    question: Which ordered sets are compact with the open sets that come from their rays?
+    options:
+    - the numbers $0, 1, 2, \dots, 100$
+    - the numbers $1, 2, 3, \dots$ with one more element $\infty$ greater than all
+    - the numbers $\dots, -2, -1, 0, 1, 2, \dots$ with one more element $\infty$ greater than all
+    - all real numbers $x$ with $0 \le x < 1$ or $5 \le x < 6$
+    - all real numbers $x$ with $0 \le x < 1$, and the number $5$
+    notes:
+    - ''
+    - ''
+    - Has the empty subset a least upper bound?
+    - What is the least upper bound of the empty set, and of the whole set?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: In the first every nonempty subset has a greatest element. In the second a set that contains $\infty$ has
+      $\infty$ as its greatest element. A nonempty set of numbers has a greatest element if some number is an upper bound
+      of it. If no number is one, $\infty$ is its only upper bound and so the least one. In the last one take a nonempty set
+      of numbers less than $1$. If its least upper bound on the line is less than $1$, this serves, and if it is $1$, the
+      number $5$ takes its place. The order knows nothing of the space between. A set that contains $5$ has $5$ as its greatest
+      element. In these three orders the first element is the least upper bound of the empty set. In the third there is no
+      smallest element, so the empty set has no least upper bound. In the fourth the whole set has none.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tychonoff.shoes-and-socks/words-order
+    marks:
+      purpose: decide-order-compact
+      capability: apply
+      about:
+      - top.finite.order
+      needs: []
+      world: ordered sets
+      load: 3
+      belief: Such an order is too long to be compact.
+    form: yesno
+    question: 'Take all pairs $(x, y)$ with $x$ and $y$ in $[0, 1]$, ordered as in a dictionary: first compare $x$, and only
+      if these are equal compare $y$. Is this ordered set compact?'
+    answer: true
+    explanation: Let $A$ be a nonempty subset and $s$ the least upper bound of all first entries. If $s$ occurs as a first
+      entry in $A$, let $t$ be the least upper bound of the second entries that occur with it. Then $(s, t)$ is the least
+      upper bound of $A$. If $s$ does not occur, it is $(s, 0)$. For the empty set it is $(0, 0)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.tychonoff.shoes-and-socks/two-rays
+    marks:
+      purpose: decide-order-compact
+      capability: apply
+      about:
+      - top.finite.order
+      needs: []
+      world: real line
+      load: 2
+      belief: One needs many of the rays.
+    form: numbers
+    question: The interval $[0, 1]$ is covered by the rays $x < a$ for all $a$ in $A = \lbrace \frac12, \frac23, \frac34,
+      \frac45, \dots \rbrace$ and by the ray $x > \frac{9}{10}$.
+    rows:
+    - What is the least upper bound of $A$?
+    - Which is the smallest $a$ in $A$ whose ray covers $[0, 1]$ together with $x > \frac9{10}$?
+    answer:
+    - '1'
+    - 10/11
+    explanation: The members of $A$ are $\frac{n}{n+1} = 1 - \frac1{n+1}$. They are less than $1$ and tend to $1$, so no smaller
+      number is an upper bound, and $1$ is the least one. The number $1$ lies in no ray $x < a$, but it lies in $x > \frac9{10}$.
+      We need $a > \frac9{10}$, for otherwise the number $\frac9{10}$ is not covered. For $a = \frac9{10}$ it is missing,
+      and the next one is $\frac{10}{11}$.
+    lean:
+      status: open
+      scope: To be written.

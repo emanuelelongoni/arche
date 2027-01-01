@@ -499,6 +499,34 @@ def test_what_the_owner_judges_never_reaches_astra(desk, github):
     assert w.to_review(w.Library(kept=["dev.a"]), [], ([], set(), [])) is None
 
 
+def test_a_reading_waits_for_its_three_passes(desk, github, monkeypatch):
+    held = {"passes": ["reading:dev.", "drills:dev."]}
+    nothing = ([], set(), [])
+    answered = {"name": "ReadDevA1", "kind": "review", "units": ["reading:dev.a"], "state": "done", "turn": w.ASTRA,
+                "comment": 8, "at": w.now().isoformat()}
+    todo = {"asked": []}
+
+    def record(*passes):
+        path = desk / "library/quality/dev.a.yaml"
+        path.parent.mkdir(exist_ok=True)
+        path.write_text("text: dev.a\npasses:\n" + "".join(f"- pass: {p}\n" for p in passes))
+        git(desk, "add", "library")
+        git(desk, "commit", "-qm", "record")
+        git(desk, "push", "-q", "origin", "HEAD:main", f"HEAD:{astra.AHEAD.removeprefix('origin/')}")
+        astra.git("fetch", "-q", "origin")
+        return w.Library(**held)
+
+    assert set(w.review_queue(w.Library(), [], nothing)) == {"reading:dev.a", "drills:dev.a"}
+    assert not w.review_queue(w.Library(**held), [], nothing)
+    for passes in (["draft", "lift"], ["draft", "spark", "lift"], ["draft", "spark"]):
+        library = record(*passes)
+        assert not w.review_queue(library, [], nothing)
+        assert w.choose("review", [answered], library, todo, nothing) is None
+    library = record("lift", "spark", "check")
+    assert set(w.review_queue(library, [], nothing)) == {"reading:dev.a", "drills:dev.a"}
+    assert w.choose("review", [answered], library, todo, nothing)["round"] == 2
+
+
 def test_a_claim_added_to_a_finished_file_is_new_work(desk, github, tmp_path, monkeypatch, capsys):
     page = desk / "library/pages/grp.x.mathematics.yaml"
     page.parent.mkdir()

@@ -51,7 +51,7 @@ export default function LeftSock() {
         <p className="big">
           {n === 1 ? "With whole steps" : `With steps of 1⁄${n}`} the set of <span className={own ? "socks__name-own" : "socks__name-mirror"}>{own ? name : `−${name}`}</span> comes first.
         </p>
-        <p>Its first number stands {(own ? r * n : 1 - r * n).toFixed(2)} of a step after 0.</p>
+        <p>Its first number stands about {(own ? r * n : 1 - r * n).toFixed(3)} of a step after 0.</p>
         <p>Above the line stand the numbers of the set of {name}, and below it those of the set of −{name}. The small squares keep who was first for the steps so far.</p>
       </div>
     </>

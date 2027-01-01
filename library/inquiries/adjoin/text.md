@@ -154,7 +154,7 @@ So whoever begins with rational numbers and the key, only adds, subtracts, multi
 But a sheet of paper has a *size*. One cannot build with the length $-\sqrt2$. Is this of any importance, if nobody mentions it?
 
 :::try paper
-Suppose that a square with side $1$ is covered with finitely many sheets with sides in the ratio $1 : \sqrt2$, and let all their sides first be numbers in $\mathbb{Q}(\sqrt2)$. For a rectangle of width $w$ and height $h$ look at $\hat w\,\hat h$ instead of the area. Find a contradiction.
+Suppose that a square with side $1$ is put together from finitely many sheets with sides in the ratio $1 : \sqrt2$. The edges of the sheets are parallel to those of the square. The sheets fill the square and overlap at most along their edges. Let all their sides first be numbers in $\mathbb{Q}(\sqrt2)$. For a rectangle of width $w$ and height $h$ look at $\hat w\,\hat h$ instead of the area. Find a contradiction.
 +++ A hint
 Lengthen all the lines of the cutting right across the square. What do the areas of the small pieces add up to, and what do the new numbers add up to?
 +++ Another hint
@@ -472,7 +472,7 @@ Take the product of the $15$ factors $x - (a_i + a_j)$, one for each pair $i < j
 +++ A hint
 What happens to this polynomial if one numbers the $a_i$ in another way? You may let $f$ have the leading coefficient $1$.
 +++ Ours
-Divide $f$ by its leading coefficient first. The coefficients of the new polynomial are polynomials in $a_1, \dots, a_6$ that stay the same if one exchanges the $a_i$. Every such polynomial can be [written with the coefficients of $f$](A:fld.equation.symmetric), only by adding and multiplying. So they are real. The polynomial has the odd degree $15$. So it has a real root, and this root is one of the $a_i + a_j$. So the sum of two numbers that nobody has seen is a real number.
+Divide $f$ by its leading coefficient. Then put letters $t_1, \dots, t_6$ in place of the $a_i$. Now the coefficients of the product are polynomials in the $t_i$ with *integer* coefficients, and they stay the same if one exchanges the $t_i$. Every such polynomial can be [written as a polynomial with integer coefficients in the elementary symmetric ones](A:fld.equation.symmetric). If one puts in the $a_i$ again, the elementary symmetric polynomials become, up to signs, the coefficients of $f$, and these are real. So the coefficients of the product are real. The polynomial has the odd degree $15$. So it has a real root, and this root is one of the $a_i + a_j$. So the sum of two numbers that nobody has seen is a real number.
 :::
 
 :::try realpair
@@ -480,7 +480,7 @@ With the sum alone we do not have $a_i$ and $a_j$. We need the product too. Show
 +++ A hint
 There are only $15$ pairs, and infinitely many $k$.
 +++ Ours
-The product of the $15$ factors $x - (a_i + a_j + k\,a_ia_j)$ has real coefficients for the same reason, and degree $15$. So for each $k$ a pair gives a real number. As there are only $15$ pairs, some pair does it for two different numbers $k$ and $k'$. The difference $(k - k')\,a_ia_j$ is real, so the product is real, and so is the sum.
+The product of the $15$ factors $x - (a_i + a_j + k\,a_ia_j)$ has real coefficients for the same reason, now with polynomials in the $t_i$ whose coefficients are real, since $k$ is real. Its degree is $15$. So for each $k$ a pair gives a real number. As there are only $15$ pairs, some pair does it for two different numbers $k$ and $k'$. The difference $(k - k')\,a_ia_j$ is real, so the product is real, and so is the sum.
 
 So $a_i$ and $a_j$ are the roots of a quadratic polynomial with real coefficients. These roots are complex numbers. So a root of $f$ is a complex number.
 :::
@@ -613,11 +613,11 @@ Everybody who goes round will bring home the same thing: all numbers with a pric
 $$\sqrt{10} + \sqrt{11} \quad\text{and}\quad \sqrt5 + \sqrt{18} .$$
 That they are different one knows at once, without any decimals: $\sqrt{10}$, $\sqrt{11}$, $\sqrt5$ and $3\sqrt2$ are independent. Which one is larger? The decimals are $6.4789\dots$ and $6.4787\dots$. One can also square, since all these numbers are positive. Then the first sum is larger exactly if $\sqrt{110} > 1 + \sqrt{90}$, that is, if $19 > 2\sqrt{90}$, that is, if $361 > 360$. For the first question equations are enough. For the second one must also know which numbers are positive.
 
-*Not whether a number can be drawn.* Begin with rational points. Each step with ruler and compass solves equations of degree $1$ or $2$. So for each drawing all its coordinates lie together in one field whose price is $2^k$ for some $k$, and the price of each of them divides $2^k$. But a price $2^k$ is not enough. The largest root of $x^4 - x - 1$ has the price $4$ and cannot be drawn. [A cubic polynomial tells it](R:dev.fld.reach.quartic-test.two-ladders), here $y^3 + 4y - 1$. It has no rational root, for $1$ and $-1$ are none.
+*Not whether a number can be drawn.* Begin with rational points. Each step with ruler and compass solves equations of degree $1$ or $2$. So for each drawing all its coordinates lie together in one field whose price is $2^k$ for some $k$, and the price of each of them divides $2^k$. But a price $2^k$ is not enough. The polynomial $x^4 - x - 1$ is $-1$ at $1$ and $13$ at $2$, so it has a real root between them. The largest of its real roots has the price $4$ and cannot be drawn. [A cubic polynomial tells it](R:dev.fld.reach.quartic-test.two-ladders), here $y^3 + 4y - 1$. It has no rational root, for $1$ and $-1$ are none.
 
 Why is the price $4$? A rational root of $x^4 - x - 1$ could only be $1$ or $-1$, and these are none. If the polynomial were $(x^2 - sx + u)(x^2 + sx + v)$ with rational numbers, then $u + v = s^2$, $s(v - u) = 1$ and $uv = -1$. For $y = u + v$ this gives $y^2 + 4 = (v - u)^2 = \frac1y$, so $y$ would be a rational root of the cubic.
 
-What counts is the price of all roots of the irreducible polynomial together. A real number with a price can be drawn [exactly if this price is a power of $2$](A:fld.reach.galois-criterion). The cubic is irreducible, so one root costs $3$. For real $y$ the values of $y^3 + 4y - 1$ grow all the time. So there is only one real root. Buy it, and all numbers are still real, so the two other roots cost $2$ more. So all roots of the cubic cost $6$. From this one finds that all roots of $x^4 - x - 1$ [cost $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
+What counts is the price of all roots of the irreducible polynomial together. A real number with a price can be drawn [exactly if all roots of its irreducible polynomial together cost a power of $2$](A:fld.reach.galois-criterion). The cubic is irreducible, so one root costs $3$. For real $y$ the values of $y^3 + 4y - 1$ grow all the time. So there is only one real root. Buy it, and all numbers are still real, so the two other roots cost $2$ more. So all roots of the cubic cost $6$. From this one finds that all roots of $x^4 - x - 1$ [cost $24$](R:dev.fld.inverse-galois.resolvent.three-colours).
 
 *Not much, if one cannot divide.* Modulo $8$ the equation $x^2 = 1$ has the four roots $1, 3, 5, 7$.
 
@@ -630,7 +630,7 @@ Square $bi + cj + dk$.
 +++ Ours
 In the square of $bi + cj + dk$ the mixed products cancel, since $ij = -ji$ and so on. What is left is $-(b^2 + c^2 + d^2)$. So every point of the sphere $b^2 + c^2 + d^2 = 1$ is a root.
 
-The usual proof puts a second root into $f(x) = (x - a)g(x)$ and says: the product is $0$, so one factor is $0$. But to *put in* a number means that one may exchange it with the coefficients. From $x^2 + 1 = (x - i)(x + i)$ one would get $(j - i)(j + i) = j^2 + ji - ij - i^2 = -2k$ for $x = j$, and not $j^2 + 1 = 0$. So here the product of the polynomials says nothing about the product of the values.
+The usual proof puts a second root into $f(x) = (x - a)g(x)$ and says: the product is $0$, so one factor is $0$. One can put $j$ into a polynomial whose coefficients stand on the left: $\sum c_kx^k$ becomes $\sum c_kj^k$. But to show that the value of a product is the product of the values, one moves the powers of $j$ past the coefficients of the second factor. Here $ji \ne ij$, and this step fails. From $x^2 + 1 = (x - i)(x + i)$ one would get $(j - i)(j + i) = j^2 + ji - ij - i^2 = -2k$ for $x = j$, and not $j^2 + 1 = 0$. So here the product of the polynomials says nothing about the product of the values.
 :::
 
 So the proofs above used both: that one can divide, and that the order does not matter.

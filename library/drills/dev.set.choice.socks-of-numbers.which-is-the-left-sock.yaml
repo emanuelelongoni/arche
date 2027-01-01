@@ -114,7 +114,7 @@ piles:
   place: after the box on the socks
   note: >-
     *Nearly all of some interval.* A set with a length larger than $0$ fills some interval nearly completely. So
-    a set that treats all places alike must have the length $0$ or contain nearly everything.
+    if a set has a length and shifts by fractions do not change it, its length is $0$ or what it lacks has the length $0$.
   items:
   - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/invariant-sets
     marks:
@@ -140,8 +140,11 @@ piles:
     - What about the set of the fractions?
     answer: 1
     explanation: >-
-      If its length is not $0$, it fills nearly all of some interval, and by the shifts nearly all of every interval
-      of the same size. This can be done with every share below $1$, and then what is missing has the length $0$.
+      Suppose that its length is not $0$, and let $\varepsilon>0$ be small. Then there is an interval of which less than
+      the share $\varepsilon$ is missing. One can choose it so that its length $h$ is a fraction smaller than $\varepsilon$.
+      Shifts by fractions carry it side by side along the interval from $0$ to $1$, up to two rests at the ends that are
+      shorter than $\varepsilon$. So less than $3\varepsilon$ is missing there. This holds for each $\varepsilon$, so what
+      is missing from $0$ to $1$ has the length $0$, and by the shifts the same is true everywhere.
       Examples are the set of the fractions, with the length $0$, and the set of the irrational numbers, for which
       only a set of length $0$ is missing. One half is not possible.
     lean:
@@ -159,19 +162,20 @@ piles:
       belief: For the contradiction one needs nearly the whole interval.
     form: numbers
     question: >-
-      In an interval of the length $100$ a set $A$ has at least $76$. The mirrored interval is moved over it and
-      misses by $12$. At least how much of $-A$ lies in the interval? And by how much do the two parts together
-      exceed the interval at least?
+      In an interval $I$ of the length $100$ a set $A$ has at least $76$. Mirror both, $A$ and $I$, and then move both
+      by the same number, so that $12$ of the moved interval lie outside $I$. Let $B$ be the set that $A$ has become.
+      At least how much of $B$ lies in $I$? Add this to the length of the part of $A$ in $I$. By how much is
+      the sum of the two lengths larger than $100$, at least?
     rows:
-    - part of −A in the interval
-    - excess
+    - part of B in the interval
+    - excess of the sum over 100
     answer:
     - 64
     - 40
     explanation: >-
-      In the moved interval $-A$ has at least $76$. At most $12$ of this lie outside, so at least $64$ lie in the
-      interval. Together they have at least $76+64=140$, and this is $40$ too much for two sets without a common
-      element.
+      In the moved interval $B$ has at least $76$. At most $12$ of this lie outside, so at least $64$ lie in the
+      interval. The two lengths have at least the sum $76+64=140$. But $I$ has only the length $100$, so $A$ and $B$ have a
+      common part of the length $40$ at least. For the left socks $B$ is $-A$ itself, if one moves by a fraction.
     lean:
       status: open
       scope: To be written.
@@ -204,8 +208,8 @@ piles:
     answer: 2
     explanation: >-
       If $V$ had the length $0$, countably many shifts of it would together have the length $0$. But the shifts
-      by all fractions between $-1$ and $1$ cover the interval from $0$ to $1$. That $V$ has “few” numbers is no
-      reason, and it is not even true: $V$ has as many numbers as the line.
+      by all fractions between $-1$ and $1$ cover everything between $0$ and $1$. That $V$ has only one number from
+      each class is no reason for the length $0$.
     lean:
       status: open
       scope: To be written.
@@ -250,7 +254,8 @@ piles:
       belief: Every infinite choice from pairs is as hard as the socks.
     form: choice
     many: true
-    question: For which of these families of pairs can one choose without any axiom?
+    question: For which of these families of pairs can one prove without any axiom of choice that there is a choice from all the
+      pairs? (Take Solovay's assumption for granted.)
     options:
     - all sets of two different real numbers
     - all pairs $x+\mathbb Z$ and $-x+\mathbb Z$ with irrational $x$
@@ -268,8 +273,8 @@ piles:
     explanation: >-
       From two different numbers take the smaller one. That is a rule for every family, however large. For the sets
       $x+\mathbb Z$ and $-x+\mathbb Z$ we have found a rule. For finitely many pairs no axiom is needed. For the
-      sets with all fractions every choice gives a set without a length, and under Solovay's assumption not even
-      dependent choice is enough.
+      sets with all fractions every choice gives a set without a length, and under Solovay's assumption one cannot
+      prove that there is one, not even with dependent choice.
     lean:
       status: open
       scope: To be written.

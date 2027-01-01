@@ -73,10 +73,26 @@ near(X.rho(0), PHI); near(X.rho(1), 2); near(X.priced(1).pairs, 0.25);
   const z = X.pricedRow(t, 300000); near(z.filter((s, i) => s && z[i + 1]).length / z.length, 0.1, 0.01);
 }
 
+// Rows with at most a tenth of pairs: no list of blocks describes them.
+assert.equal(all(10).filter((w) => [...w].filter((s, i) => s === "1" && w[i + 1] === "1").length <= 1).length, 379);
+// Places and arrows by blocks: as many rows of n signs as walks with n - k arrows, also with three signs.
+for (const [k, off] of [[1, ["2"]], [1, []], [2, ["00", "121"]], [3, ["11", "2"]], [2, ["012", "1"]]]) {
+  const ok = (w) => !off.some((b) => w.includes(b)), v = all(k, 3).filter(ok), e = all(k + 1, 3).filter(ok);
+  let w = v.map(() => 1);
+  for (let n = k; n < 9; n++) { assert.equal(w.reduce((a, b) => a + b, 0), all(n, 3).filter(ok).length); w = v.map((p) => e.reduce((a, x) => a + (x.startsWith(p) ? w[v.indexOf(x.slice(1))] : 0), 0)); }
+}
+// Without 00 the rule of the last problem falls to the golden ratio.
+{ const a = (n) => all(n, 3).filter((s) => !/2[01]|00/.test(s)).length; near(a(11) / a(10), PHI, 0.01); }
+
 // Brackets.
 for (let n = 1; n < 8; n++) { const a = all(n, 4).filter((w) => X.fits([...w].map((c) => "()[]"[c]))).length; assert(a >= 3 ** n && a <= (n + 1) * 3 ** n); }
 for (let s = 1; s < 30; s++) for (const m of [false, true]) { const w = X.brackets(200, s, m); assert(X.fits(w)); }
 { const f = (m) => X.brackets(60000, 5, m).filter((c) => "([".includes(c)).length / 60000; near(f(false), 2 / 3, 0.01); near(f(true), 1 / 3, 0.01); }
+{ // one stream of dice for many texts: the first decision is fair, and the mirror turns back
+  const r = X.dice(20270101), N = 30000, c = { "(": 0, "[": 0, ")": 0, "]": 0 };
+  for (let k = 0; k < N; k++) { const w = X.brackets(72, r); c[w[0]]++; if (k < 50) { assert(X.fits(X.mirrored(w))); assert.deepEqual(X.mirrored(X.mirrored(w)), w); } }
+  near(c["("] / N, 1 / 3, 0.01); near(c["["] / N, 1 / 3, 0.01); near(c[")"] / N, 1 / 6, 0.01);
+}
 assert(X.fits([...")]("]) && X.fits([..."([])"]) && !X.fits([..."(]"]) && !X.fits([..."([)]"]) && !X.fits([..."([]]"]));
 
 // Sheets.

@@ -14,7 +14,7 @@ const half = ([a, b]: Pair): Pair => [-b, a];
 const plain = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? dec(v, 0) : dec(v, 1));
 const say = (p: Pair) => written(p, plain);
 
-/** Where to go from 2 + i, and how large one step is drawn. Each address on the paper of 2 + i is a number of fifths. */
+/** Where to go from 2 + i, and how large one step is drawn. Each flag has whole coordinates, so dividing by 2 + i gives an address in fifths. */
 const FLAGS: { to: Pair; one: number }[] = [{ to: [0, 5], one: 40 }, { to: [-4, 3], one: 40 }, { to: [1, 0], one: 80 }];
 const FROM: Pair = [2, 1];
 

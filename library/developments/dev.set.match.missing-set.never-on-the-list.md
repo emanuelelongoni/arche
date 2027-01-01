@@ -71,7 +71,7 @@ and this is not enough. So a list of all real numbers would contain a list of al
 
 [^ten]: We do not get all numbers in this way, only those with the digits $0$ and $1$. That is no loss. If a part of the numbers does not fit into a list, all of them do not fit either.
 
-The numbers that we have used lie between $0$ and $\frac19$. If $h$ is one of them, then $\frac{1+h}2$ lies strictly between $0$ and $1$, for $h=0$ too. So $a+(b-a)\frac{1+h}2$ lies between $a$ and $b$, and different $h$ give different numbers.
+The numbers that we have used lie between $0$ and $\frac19$. If $h$ is one of them, then $\frac{1+h}2$ lies strictly between $0$ and $1$, for $h=0$ too. So $a+(b-a)\frac{1+h}2$ lies between $a$ and $b$, and different $h$ give different numbers. (By an *interval* we always mean one that contains more than one number.)
 
 :::atom top.trace.interval-uncountable | Every interval is uncountable
 Let $a<b$ be real numbers. No list contains all numbers between $a$ and $b$.
@@ -122,10 +122,10 @@ Here $D$ is the set of all sets that do not contain themselves. The contradictio
 
 A real number is called *algebraic* if it is a root of a polynomial with integer coefficients, not all of them $0$. All fractions are algebraic, and so are $\sqrt2$ and $\sqrt[3]{5}-1$. Are all real numbers algebraic? For a given number, such as $\pi$, this is a hard question. But we need not look at any given number.
 
-An algebraic number has a name. Write down a polynomial of which it is a root. This polynomial has [only finitely many roots](/read/dev.ring.free.values.do-values-decide), so add which one is meant: the smallest, the second, and so on. The name consists of finitely many signs, and as only finitely many different signs are used, there are only finitely many names of each length. So one can write down first the shortest names, then the next ones, and so on. The algebraic numbers fit into one list, and the numbers of an interval do not. If only countably many of these were not algebraic, one could merge the two lists into one.
+A real algebraic number has a name. Write down a polynomial with integer coefficients, not the zero polynomial, of which it is a root. This polynomial has [only finitely many roots](/read/dev.ring.free.values.do-values-decide), so add which of its real roots is meant: the smallest, the second, and so on. The name consists of finitely many signs, and as only finitely many different signs are used, there are only finitely many names of each length. So one can write down first the shortest names, then the next ones, and so on. The algebraic numbers fit into one list, and the numbers of an interval do not. If only countably many of these were not algebraic, one could merge the two lists into one.
 
 :::atom nt.approx.transcendental-count | Most real numbers are transcendental
-The real algebraic numbers form a countable set. So between any two real numbers there are uncountably many numbers that are not algebraic. They are called *transcendental*.
+The real algebraic numbers form a countable set. So between any two different real numbers there are uncountably many numbers that are not algebraic. They are called *transcendental*.
 :::
 
 This is a new kind of proof. To show that a thing of some kind exists, it is enough to know that there are too few of the other kind.
@@ -135,7 +135,7 @@ Joseph Liouville had built the first transcendental numbers in 1844, for this ve
 :::pause
 Does this proof name a transcendental number, or does it only say that there are some?
 +++
-As it stands, it names none. But one can make it name one. Write down a definite list of the algebraic numbers between $0$ and $1$, for example by the length of their names, and in decimals. Then change the diagonal by a definite rule: write $1$ where the diagonal has not a $1$, and $2$ where it has. The result differs from every number in the list, and as it has only the digits $1$ and $2$, it has only one row of digits. So it is a definite transcendental number, and a program could compute its digits.
+As it stands, it names none. But one can make it name one. Write down a definite list of the algebraic numbers between $0$ and $1$: take the names in the order of their length, and names of the same length in the order of a dictionary. Write each number in decimals, and if it has two such rows of digits, take the one that ends in zeros. Then change the diagonal by a definite rule: write $1$ where the diagonal has not a $1$, and $2$ where it has. The result differs from every number in the list, and as it has only the digits $1$ and $2$, it has only one row of digits. So it is a definite transcendental number: every one of its digits is fixed by the rule.
 :::
 
 :::note

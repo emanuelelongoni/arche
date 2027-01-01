@@ -9,7 +9,7 @@ mathematics-changed: yes
 assumes: [dev.set.maps.composite.the-way-back]
 ---
 
-Three dice are thrown. You win if the sum is $9$, I win if it is $10$, and otherwise we throw again. Is this a fair game? You write down all the ways to make each sum.
+Three dice are thrown. You win if the sum is $9$, I win if it is $10$, and otherwise we throw again. Each new throw has the same chances, whatever has come before. Is this a fair game? You write down all the ways to make each sum.
 
 | the sum $9$ | the sum $10$ |
 |---|---|
@@ -20,7 +20,7 @@ Three dice are thrown. You win if the sum is $9$, I win if it is $10$, and other
 | $2 + 3 + 4$ | $2 + 4 + 4$ |
 | $3 + 3 + 3$ | $3 + 3 + 4$ |
 
-Six ways for you and six ways for me. Both lists are complete. And yet, if we play for long enough, I win more often than you. Players noticed this four hundred years ago. It puzzled them so much that Galileo was asked to explain it.
+Six ways for you and six ways for me. Both lists are complete. And yet I am more likely to win than you. Players noticed this four hundred years ago. It puzzled them so much that Galileo was asked to explain it.
 
 :::write guess line | Your guess
 Are all twelve lines of the table worth the same? If not, which one is worth least?
@@ -30,12 +30,12 @@ Are all twelve lines of the table worth the same? If not, which one is worth lea
 
 The three dice look alike. So paint one red, one green and one blue. The paint does not change how they fall, but now we can say more about a throw: red shows $r$, green shows $g$, blue shows $b$. Such a complete report $(r, g, b)$ is called an *outcome*. There are $6 \cdot 6 \cdot 6 = 216$ of them.
 
-Now take the red die between two fingers, just before the throw, and turn it so that another side is on top. Would you pay more for your bet after this turn, or less? If the die is a good cube, and the hand and the table don't care which number is painted where, the turn changes nothing. Imagine the same movement of the hand once without the turn and once with it. Where red would have shown $1$, it now shows $3$, say, and the other dice show what they showed before. *So two outcomes have the same chance if a turn of the red die carries one to the other.*
+Now take the red die between two fingers, just before the throw, and turn it so that another side is on top. Would you pay more for your bet after this turn, or less? *We assume that the turn changes no chance.* This says something about the die and also about the throw. The die is a good cube, and it is thrown so wildly that it does not matter how it lay in the hand. (If you let it drop from a small height without a spin, it does matter.) Now imagine the same movement of the hand once without the turn and once with it. Where red would have shown $1$, it now shows $3$, say, and the other dice show what they showed before. *So two outcomes have the same chance if a turn of the red die carries one to the other.*
 
 :::pause
 A turn can bring any side of a cube to the place of any other side. Which outcomes can you reach from $(1, 4, 4)$ if you may turn the red die, the green die and the blue die, one after the other?
 +++
-All of them. To reach $(3, 3, 3)$, turn the red die so that the $3$ comes to the place of the $1$. Then turn the green die, and then the blue one, so that a $3$ comes to the place of the $4$. In the same way one reaches every triple. No turn has changed a chance, so all $216$ triples have the same one. Together they have the chance $1$, so each has $\frac1{216}$.
+All of them. To reach $(3, 3, 3)$, turn the red die so that the $3$ comes to the place of the $1$. Then turn the green die, and then the blue one, so that a $3$ comes to the place of the $4$. In the same way one reaches every triple. By our assumption no turn changes a chance, so all $216$ triples have the same one. Together they have the chance $1$, so each has $\frac1{216}$.
 :::
 
 Think of the whole chance as one unit of sand. It lies on $216$ places in $216$ equal grains. That is all we know, and it is enough to count.
@@ -50,13 +50,13 @@ Three different numbers can be given to the three dice in $6$ ways, two equal on
 $$\begin{aligned} 9 &: \quad 6 + 6 + 3 + 3 + 6 + 1 = 25, \\ 10 &: \quad 6 + 6 + 3 + 6 + 3 + 3 = 27 . \end{aligned}$$
 :::
 
-[The heaps on the lines are not equally high.][^sand] The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average. Of the throws that decide the game, I win $27$ in $52$.
+[The heaps on the lines are not equally high.][^sand] The chances are $\frac{25}{216} \approx 0.116$ and $\frac{27}{216} = 0.125$. Out of a thousand throws, that is about nine more for me on average. And the game? That $n$ throws in a row decide nothing has the chance $\left(\frac{164}{216}\right)^n$, and this goes to $0$. So the game comes to an end with the chance $1$. Of the $52$ outcomes that end it $27$ are good for me, and so I win with the chance $\frac{27}{52}$.
 
 [^sand]: ![heaps]
   Three lines of the table, with the outcomes that belong to them. Without colours the outcomes over one line look alike. So their grains fall on one heap.
 
 :::recall guess
-The line worth least is $3 + 3 + 3$. It has a single grain, and $1 + 2 + 6$ has six. The sum $10$ has no such line. You wrote:
+The line worth least is $3 + 3 + 3$. It has a single grain. No line for the sum $10$ has only one, for $10$ is not three times a whole number. You wrote:
 :::
 
 :::pause no
@@ -67,7 +67,7 @@ No. The dice are three things, whether we can tell them apart or not, and each o
 But this is a fact about dice, and one has to look at the world to know it. [For light it is not so.][^bose]
 :::
 
-[^bose]: *Other dice.* Let three photons spread over six states of equal energy, in a box that has one temperature everywhere. There physics does find that the $56$ lists without order are equally likely, and not the $216$ outcomes with colours. Bose saw this in 1924. Photons cannot be painted, not even in thought.
+[^bose]: *Other dice.* Let light be in equilibrium with the walls of a warm box, and suppose that exactly three photons are in six states of equal energy. There physics does find that the lists without order are equally likely, and not the $216$ outcomes with colours. A list says how many photons are in each state. Write three marks in a row, with five strokes that separate the six states. Of the $8$ places one chooses $3$ for the marks, and so there are $\frac{8\cdot7\cdot6}{3\cdot2\cdot1}=56$ lists. All have the same energy, and in equilibrium all have the same weight. Bose saw this in 1924. If two photons change places, this is no new state of the light. So there is nothing that a colour could tell us.
 
 Why did the table mislead us? Try to turn one die in it. What does a turn of the red die do to the line $1 + 4 + 4$? One cannot say, because the line does not tell which number is on the red die. The turn is a map on the outcomes, but not on the lines. *Six lines are six names. The turns of one die do not act on them, and no symmetry carries a line with six grains to a line with three or with one.*
 
@@ -75,12 +75,12 @@ Why did the table mislead us? Try to turn one die in it. What does a turn of the
 
 ## What a symmetry says, and what it leaves open
 
-For the dice the symmetries told us everything. Must it be so? Take a thick coin, thick enough to stand on its edge once in a while. It has three outcomes: heads, tails, edge. You trust one symmetry, to turn the coin over before the throw.
+For the dice the symmetries told us everything. Must it be so? Take a thick coin that might come to stand on its edge. It has three outcomes: heads, tails, edge. You trust one symmetry, to turn the coin over before the throw, and you know nothing else.
 
 :::pause
 Which chances for heads, tails and edge are still possible?
 +++
-Heads and tails have the same chance $p$, because the turn exchanges them. The edge keeps what is left, $1 - 2p$. Here $p$ can be any number from $0$ to $\frac12$. About the edge the symmetry says nothing at all, and thin coins and thick ones do have different chances.
+Heads and tails have the same chance $p$, because the turn exchanges them. The edge keeps what is left, $1 - 2p$. Here $p$ can be any number from $0$ to $\frac12$. (Whoever has seen the coin stand on its edge will exclude $\frac12$. But this comes from looking, and not from the symmetry.) About the edge the symmetry says nothing at all, and thin coins and thick ones do have different chances.
 :::
 
 So the outcomes fall into [families][^coin], here $\{\text{heads}, \text{tails}\}$ and $\{\text{edge}\}$. *Inside a family everything is shared equally. How much a family gets is open.* Let us say this in general, for it is always so.
@@ -134,13 +134,15 @@ For the sum $6$ this holds as long as green shows at most $5$. If green shows $6
 
 $$P(A) = w_1 \cdot \frac{|A \cap \Omega_1|}{n_1} + \dots + w_k \cdot \frac{|A \cap \Omega_k|}{n_k} .$$
 
-This is a mean of the shares, weighted with the chances of the orbits, and these chances are free. *So the chance of $A$ lies between the smallest and the largest share, and every number between them is possible. The symmetries fix the chance of $A$ exactly if $A$ takes the same share of each orbit.*
+This is a mean of the shares, weighted with the chances of the orbits, and these chances are free. *So the chance of $A$ lies between the smallest and the largest share, and every number between them is possible. For if the smallest share is $a$ and the largest is $b$, give all the weight to one orbit with the share $a$ and one with the share $b$. Moving weight from the first to the second, one passes through all numbers from $a$ to $b$. The symmetries fix the chance of $A$ exactly if $A$ takes the same share of each orbit.*
 
-Choose for yourself what you trust. You can also add round a clock with six hours, where $1$ comes after $6$. Which symmetries are enough, each by itself, to know the chance of every hour?
+Choose for yourself what you trust. One of the four changes turns both dice as if they were glued together, with equal numbers to the same side. You can also add round a clock with six hours, where $1$ comes after $6$. Which symmetries are enough, each by itself, to know the chance of every hour?
 
 ::live prob-chance/own-symmetries
 
-On the clock, turning both dice glued together is not enough. If they are glued so that equal numbers look the same way, two equal numbers stay equal, and they lead only to the hours $2$, $4$ and $6$. Exchanging the dice is not enough either, for it leaves $(1, 1)$ where it is. But one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
+On the clock, turning both dice glued together is not enough. Two equal numbers [stay equal][^glued], and they lead only to the hours $2$, $4$ and $6$. Exchanging the dice is not enough either, for it leaves $(1, 1)$ where it is. But one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
+
+[^glued]: The glued dice have three orbits. Turn them until red shows a given number. If green shows the same number as red, it always will, and if it shows the opposite one, this stays so too. That makes $6$ and $6$ outcomes. Otherwise green shows one of the four sides beside red's, and quarter turns that leave red's number on top bring each of these four to every other. That is one orbit with $24$ outcomes. But if one may exchange the dice as well as turn red alone, one can also turn green alone: exchange, turn red, exchange again. Then every outcome leads to every other.
 
 [^clock]: ![clock]
   The other dice have brought the hand to $4$. The six numbers of my die, on the arrows, lead from there to six different hours.
@@ -148,14 +150,14 @@ On the clock, turning both dice glued together is not enough. If they are glued 
 :::pause
 Six people want to choose one of them by lot. Each has brought a die, and nobody trusts any die except their own. How can they choose so that all six are content?
 +++
-They take the numbers from $1$ to $6$ as names. Each throws under a cup, so that nobody can choose a number after seeing another one. Then all cups are lifted, and the six numbers are added round the clock. The hour is the name of the one who is chosen.
+They take the numbers from $1$ to $6$ as names. Each throws for themselves under a cup, so that no throw has an influence on another one, and nobody can choose a number after seeing another. Then all cups are lifted, and the six numbers are added round the clock. The hour is the name of the one who is chosen.
 
-Ask me why I am content. I trust my die. Whatever the other five show, its six numbers lead to six different people. So each of us is chosen with the chance $\frac16$, even if the other five dice are loaded and their owners have made a plot against me. Ask the next one, and you hear the same reason about another die.
+Ask me why I am content. I trust my die, and I know that my throw was independent of the others. Whatever the other five show, its six numbers lead to six different people. So each of us is chosen with the chance $\frac16$, even if the other five dice are loaded and their owners have made a plot against me. Ask the next one, and you hear the same reason about another die.
 :::
 
-*Six people who do not agree about a single die agree about the result.* One honest die is enough, and nobody has to know [which one it is][^pad].
+*Six people who do not agree about a single die agree about the result.* One honest die is enough if it is thrown independently of all others, and nobody has to know [which one it is][^pad]. (That each die alone is fair would not be enough. If six fair dice always showed the same number, the hour would always be $6$.)
 
-[^pad]: *The same idea hides a secret.* Add a fair die, thrown in secret, to a secret number from $1$ to $6$, round the clock. Whatever the number was, all six results are equally likely. So whoever sees the result learns nothing. This cipher is called the *one-time pad*, because each throw may be used only once.
+[^pad]: *The same idea hides a secret.* Add a fair die, thrown in secret and independently of everything else, to a secret number from $1$ to $6$, round the clock. Whatever the number was, all six results are equally likely. So whoever sees the result learns nothing. This cipher is called the *one-time pad*, because each throw may be used only once.
 
 ## Which symmetry do you mean?
 
@@ -164,11 +166,11 @@ Toss a coin twice. How likely is it that heads comes at least once? D'Alembert a
 :::pause
 Say what is wrong, without calculating the right number first. Which symmetry would d'Alembert need?
 +++
-One that carries "heads" to "tails, then heads". The symmetries that we trust turn the coin over before the first toss, or before the second one. They act on the four outcomes $HH$, $HT$, $TH$, $TT$ and carry each to every other. The case "heads" consists of two of them, and each of the other two cases is a single one. So the chance is $\frac34$.
+Symmetries that carry each of his three cases to every other. But there is not even one that carries "heads" to "tails, then heads". The symmetries that we trust turn the coin over before the first toss, or before the second one. They act on the four outcomes $HH$, $HT$, $TH$, $TT$ and carry each to every other. The case "heads" consists of two of them, and each of the other two cases is a single one. So the chance is $\frac34$.
 :::
 
 :::atom prob.chance.false-equal-cases | Three results are not three thirds
-*It is false* that a quantity which takes $n$ values, each with a positive chance, takes each of them with the chance $\frac1n$. The number of heads in two tosses of a fair coin takes the values $0$, $1$, $2$ with the chances $\frac14$, $\frac12$, $\frac14$.
+*It is false* that a quantity which takes $n$ values, each with a positive chance, takes each of them with the chance $\frac1n$. The number of heads in two independent tosses of a fair coin takes the values $0$, $1$, $2$ with the chances $\frac14$, $\frac12$, $\frac14$.
 :::
 
 So a list of cases is never an argument, however complete it is. If two people quarrel about a chance, ask each of them: *which change do you believe to make no difference?* Often the quarrel ends there, because one of them has no answer. If both have one, and both have counted correctly, they disagree about the world, not about mathematics. That a turn of a die doesn't matter is no theorem. It is false for a loaded die, and one has to look and try. The theorem only says what follows if it is true.
@@ -204,8 +206,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - Before counting cases, look for the outcomes behind them: reports so complete that a symmetry acts on them.
 - Symmetries that change no chance make the weights equal within each orbit. How much each orbit gets, they leave open.
-- To know the chance of one event, it is enough that it takes the same share of each orbit. So one honest die among many can make a whole lottery honest.
-- "Equally likely" needs a reason, and the reason is a change that makes no difference. Whether it makes none is a question about the world.
+- To know the chance of one event, it is enough that it takes the same share of each orbit. So one honest die among many, thrown independently of the others, makes a whole lottery honest.
+- "Equally likely" needs a reason. The best one is a change of which one knows that it makes no difference, and whether it makes none is a question about the world. Sometimes one finds the weights first, by looking, and the symmetry only afterwards.
 :::
 
 ## Problems

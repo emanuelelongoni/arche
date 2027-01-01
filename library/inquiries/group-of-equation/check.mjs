@@ -60,7 +60,7 @@ assert(range(201).map((i) => +((i - 160) / 10).toFixed(1)).filter((t) => X.caugh
 for (const e of X.known) {
   const T = X.table(e), n = T.roots.length;
   assert.equal(T.list.length, n === 3 ? 6 : 24), assert.equal(T.list.filter((v) => v.factor === 0).length, e.box.length);
-  // the product over one class has whole coefficients, and over a part of it not: so the classes are the irreducible factors
+  // the product over one class has whole coefficients, and over a part of it not (for each way to split a class in two, the part with the first value is tested): so the classes are the irreducible factors
   const poly = (l) => l.reduce((f, v) => { const g = Array(f.length + 1).fill(0); f.forEach((c, i) => ((g[i] += c), (g[i + 1] -= c * v))); return g; }, [1]), whole = (f) => f.every((c) => Math.abs(c - Math.round(c)) < 1e-3);
   const classes = [...new Set(T.list.map((v) => v.factor))].map((k) => T.list.filter((v) => v.factor === k).map((v) => v.V));
   for (const c of classes) { assert(whole(poly(c)), e.name); for (const m of range(2 ** c.length - 1).slice(1)) if (m & 1) assert(!whole(poly(c.filter((_, i) => (m >> i) & 1))), `${e.name} splits further`); }

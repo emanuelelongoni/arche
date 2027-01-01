@@ -49,14 +49,14 @@ It would go to twice $(1,1)$, so to $(2,2)$. In fact it goes to $(2,4)$. This ma
 
 ## Four numbers
 
-So an even pull is known from two arrows, and two arrows are four numbers. One writes the arrows as columns beside each other:
+So an even pull is known from the images of $(1,0)$ and $(0,1)$, and two arrows are four numbers. One writes the arrows as columns beside each other:
 $$\begin{pmatrix}2&-1\\1&1\end{pmatrix}.$$
 
 *This is all that a matrix is: a list of where the arrows of the grid go.* The rule by which it acts on a point need not be learnt. Take $x$ times the first column and $y$ times the second.
 
 ::live lin-plane/rubber show=find
 
-Whoever has done this a few times no longer tries. The stem of the F is three times the image of $(0,1)$, and its upper stroke is twice the image of $(1,0)$. *One can read the table from the letter.*
+Whoever has done this a few times no longer tries. The stem of the F is three times the image of $(0,1)$, and its upper stroke is twice the image of $(1,0)$. *One can read the table from the letter*, as long as it is not pressed so flat that the strokes cannot be told apart.
 
 :::atom lin.plane.tables | A table moves the plane
 A table of four real numbers, also called a *matrix* with two rows and two columns, moves the points of the plane by the rule
@@ -85,7 +85,7 @@ Take the last row of the list. Why does multiplying by $a+bi$ have this table, w
 +++
 Ask where the two arrows go. The arrow $(1,0)$ is the number $1$, and it goes to $a+bi$, so to $(a,b)$. The arrow $(0,1)$ is the number $i$, and it goes to $(a+bi)\,i=-b+ai$, so to $(-b,a)$.
 
-The second column is the first one after a quarter turn. So [these special tables](/read/dev.set.complex.field.two-quarter-turns) turn the plane and stretch it by the same factor in all directions, and two numbers are enough for them.
+The second column is the first one after a quarter turn. So [these special tables](/read/dev.set.complex.field.two-quarter-turns) [turn the plane by the angle of $a+bi$ and stretch it by its length](/atom/set.complex.turn), the same in all directions, if $a+bi\ne0$. And two numbers are enough for them.
 :::
 
 ::drills read-the-columns
@@ -114,7 +114,9 @@ If $d-\frac{bc}a$ is not $0$, a multiple of this upright arrow added to $p$ turn
 If $d-\frac{bc}a=0$, then $q$ was a multiple of $p$. The parallelogram is flat, and its area is $0=|ad-bc|$.
 :::
 
-Every square of the grid is enlarged by this factor. So is every triangle, and every polygon, because it can be cut into triangles. A curved figure lies between polygons that are nearly as large as it is, so it has no choice either. If $ad-bc\ne0$, a circle with the area $\pi$ becomes an ellipse with the area $|ad-bc|\,\pi$.
+Every square of the grid is enlarged by this factor. So is every triangle, and every polygon, because it can be cut into triangles. A disc lies between an inner and an outer polygon whose areas differ as little as one likes, so it has no choice either. The same is true of every figure that can be caught between polygons in this way. If $ad-bc\ne0$, a disc with the area $\pi$ becomes [a filled ellipse][^ellipse] with the area $|ad-bc|\,\pi$.
+
+[^ellipse]: Let the centre of the disc be $0$, and let $(X,Y)$ be the image of $(x,y)$. The way back, which is found below, turns $x^2+y^2\le1$ into $(dX-bY)^2+(aY-cX)^2\le(ad-bc)^2$. The left side is $0$ only at the origin, since there is a way back. Now turn the axes until the mixed term is gone. This is possible, since its coefficient changes continuously and has the opposite sign after a quarter turn. Then the inequality reads $\alpha U^2+\beta V^2\le(ad-bc)^2$ with positive $\alpha$ and $\beta$, and this is a filled ellipse. If the disc is moved, its image is only moved, too.
 
 ## What the sign says
 
@@ -168,7 +170,7 @@ Adding the equations gives $3x=6$, so $x=2$ and $y=-1$. The point was $(2,-1)$.
 The table in part (b) says the same. Here the table of the way back is $\frac13\begin{pmatrix}1&1\\-1&2\end{pmatrix}$, and it carries $(5,1)$ to $\frac13(5+1,\;-5+2)=(2,-1)$. The $3$ by which one divides is the factor for areas.
 :::
 
-So to solve two equations with two unknowns is to ask for the place from which a point has come. If the plane was not pressed flat, there is always exactly one answer. [If it was, there is none, or there are infinitely many](/read/dev.lin.systems.how-many-solutions).
+So to solve two linear equations with two real unknowns is to ask for the place from which a point has come. If the plane was not pressed flat, there is always exactly one answer. [If it was, there is none, or there are infinitely many](/read/dev.lin.systems.how-many-solutions).
 
 ::drills the-way-back
 
@@ -181,7 +183,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - A matrix is a list of where the arrows $(1,0)$ and $(0,1)$ go. They are its columns.
 - The point $(x,y)$ goes to $x$ times the first column plus $y$ times the second. This is so because a linear map respects sums and multiples.
-- All areas are multiplied by $|ad-bc|$. One sees it by sliding, because a slide changes neither the area nor the number.
+- The areas of polygons and discs, and of everything that polygons can enclose closely, are multiplied by $|ad-bc|$. One sees it by sliding, because a slide changes neither the area nor the number.
 - If $ad-bc$ is negative, the plane was turned over. If it is $0$, the plane was pressed flat, and there is no way back.
 :::
 

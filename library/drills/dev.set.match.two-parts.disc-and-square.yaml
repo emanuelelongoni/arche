@@ -84,7 +84,7 @@ piles:
       is a bijection?
     options:
     - >-
-      Because $f$ and $g$ need not be surjective, and a bijection is a third map that must first be made.
+      Because $f$ and $g$ need not be surjective, and so one must first prove that there is a bijection.
     - Because $X$ and $Y$ might be uncountable, and for uncountable sets the theorem is false.
     - >-
       Because one would have to choose a partner for each element, and this needs the axiom of choice.
@@ -95,7 +95,8 @@ piles:
     answer: 0
     explanation: >-
       The signs $\le$ and $=$ for sizes are only abbreviations. One says that there is an injective map, the other
-      that there is a bijection. That they behave like the signs for numbers is exactly what the theorem says. For
+      that there is a bijection. For numbers, $a\le b$ and $b\le a$ give $a=b$. That the same
+      holds for sizes is exactly what the theorem says. For
       ordered sets with maps that keep the order it is false. A set can have an injective map to itself that is
       not surjective, so one of the two maps alone need not be a bijection.
     lean:
@@ -248,8 +249,11 @@ piles:
     - 2
     explanation: >-
       "$f(x)-x$ is rational" is a statement on one element, and if it holds for $f$ and for $g$, it holds for $h$ on both parts, since $g$ backwards moves each element by the same amount as $g$, in the other direction. The same goes for "$f$ does not move $x$ by more than $1$". To keep the order means something
-      for two elements, which may lie in different parts. So does continuity, since the elements near $x$ may lie
-      in the other part.
+      for two elements, which may lie in different parts. In the reading there is
+      an example for that and for the last property too. Let $f(x)=x$ from $(0,1)$ to $[0,1]$ and $g(x)=\frac{1+x}3$
+      back. Both are continuous and keep the order. But $h(\frac13)=0$, because $\frac13$ goes back, and $h(x)=x$
+      for $0<x<\frac13$. So $\frac14<\frac13$, but $h(\frac14)>h(\frac13)$. And as $x$ comes to $\frac13$ from the
+      left, $h(x)$ comes to $\frac13$ and not to $0$.
     lean:
       status: open
       scope: To be written.
@@ -269,8 +273,9 @@ piles:
       There are injective maps in both directions that keep the order. Is there a bijection that keeps it?
     answer: false
     explanation: >-
-      $Q$ has a largest element and $P$ has none. A bijection that keeps the order carries a largest element to
-      a largest element. The maps are $x\mapsto x$ from $P$ to $Q$ and $x\mapsto\frac x2$ back. As sets without
+      $Q$ has a largest element and $P$ has none. Suppose that a bijection from $P$ to $Q$ keeps the order, and
+      let $p$ be the element that goes to $1$. Then $\frac{p+1}2$ is a larger element of $P$, and it would have to go to
+      something larger than $1$. The maps are $x\mapsto x$ from $P$ to $Q$ and $x\mapsto\frac x2$ back. As sets without
       order $P$ and $Q$ have the same size, of course: both are countably infinite.
     lean:
       status: open

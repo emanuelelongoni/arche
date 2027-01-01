@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { decide, direct, levels, open, order, type Order } from "./ordering";
+import { decide, direct, lane, levels, open, order, places, type Order } from "./ordering";
 import "./choice.css";
 
 const THINGS = ["shirt", "trousers", "socks", "belt", "shoes"];
@@ -19,10 +19,7 @@ export default function IntoLine() {
   const now = way[way.length - 1];
   const left = open(now);
   const level = levels(now);
-  const at = THINGS.map((_, i) => {
-    const row = THINGS.map((_, j) => j).filter((j) => level[j] === level[i]);
-    return [62 + 129 * level[i], 105 + 66 * (row.indexOf(i) - (row.length - 1) / 2)];
-  });
+  const at = places(now);
   const put = (a: number, b: number) => {
     const next = decide(now, a, b);
     const more = many(next) - many(now) - 1;
@@ -35,11 +32,11 @@ export default function IntoLine() {
         {direct(now).map(([a, b]) => {
           const [[x, y], [u, v]] = [at[a], at[b]];
           const [p, q] = [x + 48, u - 50];
-          const m = (p + q) / 2;
+          const turn = (from: number, h: number, to: number, k: number) => `C${(from + to) / 2} ${h} ${(from + to) / 2} ${k} ${to} ${k}`;
           // An arrow over more than one step goes round what stands between.
-          const far = level[b] - level[a] > 1 && Math.abs(v - y) < 20;
-          const bow = far ? -58 : 0;
-          return <path key={`${a}${b}`} className="inline__arrow" d={`M${p} ${y}C${m} ${y + bow} ${m} ${v + bow} ${q} ${v}M${q - 9} ${v - 6}L${q} ${v}L${q - 9} ${v + 6}`} />;
+          const h = lane(now, a, b);
+          const way = level[b] - level[a] > 1 ? `${turn(p, y, p + 34, h)}H${q - 32}${turn(q - 32, h, q, v)}` : turn(p, y, q, v);
+          return <path key={`${a}${b}`} className="inline__arrow" d={`M${p} ${y}${way}M${q - 9} ${v - 6}L${q} ${v}L${q - 9} ${v + 6}`} />;
         })}
         {THINGS.map((t, i) => (
           <g key={t}>

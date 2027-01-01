@@ -7,7 +7,7 @@
     scope: To be written.
 - id: no-friend
   place: '"A host of your own"'
-  claim: The prize is behind one of the doors 1, 2, 3, uniformly. A host opens door 3 with the chances h1, h2, h3 in [0, 1] if the prize is behind door 1, 2, 3, and door 2 otherwise. What is seen is the number of the open door and whether the prize is behind it. Then the conditional chances of door 1 after the sights that have a positive chance, weighted by these chances, have the sum 1/3. So they are not all larger than 1/3. For h = (1/2, 1, 0) each of the two possible sights leaves door 1 the chance 1/3. For h = (1/2, 1/2, 1/2) the prize is seen with the chance 1/3, and after each other sight door 1 has the chance 1/2.
+  claim: The prize is behind one of the doors 1, 2, 3, uniformly. A host opens door 3 with the chances h1, h2, h3 in [0, 1] if the prize is behind door 1, 2, 3, and door 2 otherwise. What is seen is the number of the open door and whether the prize is behind it. The two sights of the prize may be counted as one, since neither can occur if the prize is behind door 1. If this one sight has a positive chance, door 1 has the chance 0 after it. Then the conditional chances of door 1 after the sights that have a positive chance, weighted by these chances, have the sum 1/3. So they are not all larger than 1/3. For h = (1/2, 1, 0) each of the two possible sights leaves door 1 the chance 1/3. For h = (1/2, 1/2, 1/2) the prize is seen with the chance 1/3, and after each other sight door 1 has the chance 1/2.
   lean:
     status: open
     scope: To be written.
@@ -25,7 +25,7 @@
     scope: To be written.
 - id: guard
   place: The problem "The guard's answer"
-  claim: In the game of the three prisoners with the parameter h in [0, 1], the chance of a after the answer "b" is h/(1+h), and after the answer "c" it is (1-h)/(2-h). The average over the two answers is 1/3.
+  claim: Exactly one of three prisoners a, b, c will be freed, each with the chance 1/3. The guard always names exactly one of b and c, and only one who stays, and names b with the chance h in [0, 1] if a is freed. Then the chance of a after the answer "b" is h/(1+h), and after the answer "c" it is (1-h)/(2-h). The average over the two answers is 1/3.
   lean:
     status: open
     scope: To be written.

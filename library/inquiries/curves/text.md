@@ -34,7 +34,7 @@ An island has the shape of a running track: two straight beaches of length $a$, 
 +++ A hint
 In a short time $h$ a piece of coast of length $\ell$ with the speed $v$ loses a strip. How large is it?
 +++ Ours
-A piece of length $\ell$ that moves with the speed $v$ takes about $\ell v h$ from the island in a short time $h$. The beaches have the speed $0$ at this moment. The two half circles have together the length $2\pi r$ and the speed $\frac1r$. So the area falls with the speed $2\pi r \cdot \frac1r = 2\pi$. (At the four places where a beach meets a half circle the bend jumps. Single places have no length, so they do not count here. In the next moment they are smoothed out, and the ends of the beaches begin to bend.) *Neither $a$ nor $r$ is in the result.*
+A piece of length $\ell$ that moves with the speed $v$ takes about $\ell v h$ from the island in a short time $h$. The beaches have the speed $0$ at this moment. The two half circles have together the length $2\pi r$ and the speed $\frac1r$. So the area falls with the speed $2\pi r \cdot \frac1r = 2\pi$. (At the four places where a beach meets a half circle the bend jumps. Single places have no length, so they do not count in the sum. How these places themselves move we do not ask here.) *Neither $a$ nor $r$ is in the result.*
 :::
 
 Again $2\pi$. A chance?
@@ -46,7 +46,7 @@ How long is the arc, and what is its speed?
 +++ Another hint
 Walk once around the island. By how much do you turn in all, if turns to the right are counted negative?
 +++ Ours
-The arc has the length $r|\alpha|$ and the speed $\frac1r$ at a cape and $-\frac1r$ in a bay. So this corner takes $\alpha$ from the area in each unit of time, with its sign, and the radius cancels. A bay gives back its angle. The straight beaches have the speed $0$ at this moment, and the places where they meet the arcs have no length. Together the loss is the sum of all turns, where those in the bays count negative. Whoever walks once around an island has turned by one full turn, $2\pi$. *So the area falls with the speed $2\pi$, for a star as for a disc.*
+The arc has the length $r|\alpha|$ and the speed $\frac1r$ at a cape and $-\frac1r$ in a bay. So at this moment the corner adds $\alpha$, with its sign, to the speed at which the area falls, and the radius cancels. (Later its share is the angle by which it turns then.) A bay gives back its angle. The straight beaches have the speed $0$ at this moment, and the places where they meet the arcs have no length. Together the loss is the sum of all turns, where those in the bays count negative. Whoever walks once around an island has turned by one full turn, $2\pi$. *So the area falls with the speed $2\pi$, for a star as for a disc.*
 :::
 
 What is true for corners is true for every smooth coast. As $\kappa$ says how fast the direction turns on each unit of length, the loss in a unit of time is $\int\kappa\,ds$, the sum of all turns, and [a closed line without crossings makes exactly one full turn](A:geo.curves.rotation-index).
@@ -174,7 +174,7 @@ The places $(x, f(x))$ and $(x, d + g(x))$ lie on the two coasts, so their dista
 Where a graph $y = f(x)$ is level, it moves upwards with the speed $f''$. (If $f''(0) > 0$, the coast bends upwards and moves upwards, on whatever side the land is. The curvature $\kappa$ is $f''$ or $-f''$ there, but the direction $N$ changes its sign along with it.) *So $Q$ runs away from $P$ at least as fast as $P$ follows.*
 :::
 
-The two nearest places never come nearer. Does this mean that the smallest distance never falls? The pair of nearest places can change from moment to moment. One has to look more closely, and it is worth doing it once.
+At the moment at which two places are the nearest ones, their distance does not fall. Does this mean that the smallest distance never falls? The pair of nearest places can change from moment to moment. One has to look more closely, and it is worth doing it once.
 
 :::try first_time
 Let $d(t)$ be the smallest distance of the two coasts at the time $t$. Suppose that $d(b) < d(a)$ for some $a < b$, and lead this to a contradiction.
@@ -206,7 +206,7 @@ An island contains a disc of radius $r$ in its inside, and it lies inside a disc
 +++ A hint
 Let the two circles shrink too.
 +++ Ours
-The three coasts do not touch at the beginning, so they never do. The large circle is gone at the time $\frac{R^2}2$, and the island is always inside it. So the island is gone or has broken its smoothness by then. Up to the time $\frac{r^2}2$ the small disc is still there and inside the island. So the area cannot be used up before.
+The three coasts do not touch at the beginning, so they never do. The large circle is gone at the time $\frac{R^2}2$, and the island is always inside it. So the island is gone or has broken its smoothness by then. As long as the coast is smooth and the time is less than $\frac{r^2}2$, the small disc is still there and inside the island. So the area cannot be used up before. That the coast does not break before either is a part of the theorem of Gage, Hamilton and Grayson, to which we come soon.
 :::
 
 :::try spiral
@@ -214,7 +214,7 @@ A narrow island winds around like a clock spring, a thousand times, inside a dis
 +++ A hint
 One bound comes from the disc and one from the area.
 +++ Ours
-By the disc it lives at most for the time $\frac12$. By the area at most $\frac A{2\pi}$, and the area is at most half of $\pi$ if the water covers at least half of the disc, so then the time is at most $\frac14$. *In this time the whole spiral must have unwound.*
+By the disc it lives at most for the time $\frac12$. By the area at most $\frac A{2\pi}$, and the area is at most half of $\pi$ if the water covers at least half of the disc, so then the time is at most $\frac14$. These are bounds for the time in which its coast is smooth. The theorem of Gage, Hamilton and Grayson, to which we come soon, says more: the coast does not break before the area is used up, and it becomes round. *So in this short time the whole spiral unwinds.*
 :::
 
 And one coast with itself? The trick with the nearest places does not work at once, because each place has neighbours on the same coast as near as one likes. In 1998 Gerhard Huisken found what to look at. Take two places of the coast with the straight distance $d$, and let $\ell$ be the way between them along the coast. On a circle of the same length $L$ two such places would have the distance $\frac L\pi\sin\frac{\pi\ell}L$. He compared $d$ with this number. The quotient is $1$ for every pair on a circle, and it is small where a coast nearly touches itself. If two places of a smooth coast come together, it tends to $1$, everywhere equally well, because the direction of the coast changes continuously. So with the value $1$ for two equal places it is a continuous function of the pair, and positive if the coast does not cross itself. The pairs of places form a closed and bounded set, so there is a smallest quotient, and it is positive. *He proved that the smallest quotient never falls.* The proof looks at the worst pair, as we did, with second derivatives. One finds it in the [lectures of Robert Haslhofer](https://arxiv.org/abs/2604.01981), Section 5.
@@ -228,7 +228,7 @@ Every island with a smooth coast lives exactly for the time $\frac A{2\pi}$. At 
 *So the star and the disc are gone at the same moment, and just before it both are nearly round.* We do not prove this theorem here. But we can see much of it with our own means, and also where it ends.
 
 :::found
-Two coasts never meet, because the nearest places run in step. So a circle can be a watchman for any island.
+Two coasts never meet, because at each moment the distance of the two nearest places has no tendency to fall. So a circle can be a watchman for any island.
 :::
 
 # A shape on its way
@@ -253,7 +253,7 @@ How fast does the tip of a cape of the width $w$ retreat, if it has this shape? 
 +++ A hint
 Enlarge the whole picture by the factor $\lambda$. How do speeds change if the rule stays the same?
 +++ Ours
-If all lengths are multiplied by $\lambda$, the curvature is divided by $\lambda$, and so are the speeds. For the width $w$ we need $\lambda = \frac w\pi$. So the speed is $\frac\pi w$. *A cape half as wide retreats twice as fast.* In a unit of time a piece of the length $\frac\pi w$ and the width $w$ is lost, so the area $\pi$, for every width.
+If all lengths are multiplied by $\lambda$, the curvature is divided by $\lambda$, and so are the speeds. For the width $w$ we need $\lambda = \frac w\pi$. So the speed is $\frac\pi w$. *A cape half as wide retreats twice as fast.* In a unit of time the graph rises by $\frac\pi w$ at each $x$. So over each $x$ in the strip of the width $w$ an upright piece of the length $\frac\pi w$ is lost, and together this is the area $\pi$, for every width.
 :::
 
 This is half of $2\pi$, and one sees why: at the tip the direction makes only half a turn. A long narrow island has two ends. If both look nearly like this curve, each of them takes about $\pi$, and together this is the $2\pi$.
@@ -286,7 +286,7 @@ moves by the rule for all $t < 0$.
 +++ A hint
 Let $F(x, y, t) = \cosh y - e^{-t}\cos x$. The curve is the set $F = 0$, and the land is where $F < 0$. How fast does the curve move outwards, in terms of $F_t$ and the length of $\nabla F = (F_x, F_y)$?
 +++ Another hint
-The curvature of a curve $F = 0$ around the set $F < 0$ is $\frac{F_{xx}F_y^2 - 2F_{xy}F_xF_y + F_{yy}F_x^2}{|\nabla F|^3}$. Use that $e^{-t}\cos x = \cosh y$ on the curve.
+Where $\nabla F \ne 0$, the curvature of a curve $F = 0$ around the set $F < 0$ is $\frac{F_{xx}F_y^2 - 2F_{xy}F_xF_y + F_{yy}F_x^2}{|\nabla F|^3}$. (Differentiate $F(\gamma(s)) = 0$ twice, with $\gamma_{ss} = \kappa N$ and $N = -\frac{\nabla F}{|\nabla F|}$.) Use that $e^{-t}\cos x = \cosh y$ on the curve.
 +++ Ours
 If a place of the curve moves outwards with the speed $v$, then $F$ stays $0$ along it, so $F_t + v|\nabla F| = 0$. Here $F_t = e^{-t}\cos x$, and on the curve this is $\cosh y$. So $v = -\frac{\cosh y}{|\nabla F|}$.
 
@@ -329,7 +329,7 @@ There are islands whose whole life one can write down. The time to the end depen
 # Rounder
 @ Is the end always round?
 
-Take an island that is nearly round. Its coast is a circle with small waves, $r = R + \varepsilon\cos n\theta$, where $\varepsilon$ is much smaller than $R$. The number $n$ says how many teeth there are.
+Take an island that is nearly round. Its coast is a circle with small waves, $r = R + \varepsilon\cos n\theta$, where $\varepsilon$ is much smaller than $R$. The number $n$ says how many teeth there are. It is a whole number, at least $1$, and it stays fixed.
 
 :::try waves
 Calculate with $\varepsilon$ only to first order, so leave out everything with $\varepsilon^2$. In polar coordinates a curve $r(\theta)$ has the curvature $\frac{r^2 + 2r'^2 - rr''}{(r^2 + r'^2)^{3/2}}$. Show that for $r = R + \eta(\theta)$ this is $\frac1R - \frac{\eta + \eta''}{R^2}$ to first order. Then show that the rule keeps the form of the coast, with
@@ -342,12 +342,12 @@ Divide $\varepsilon'$ by $R'$.
 +++ Ours
 Without the squares of $\eta$, $\eta'$ and $\eta''$ the numerator is $R^2 + 2R\eta - R\eta''$ and the denominator $R^3 + 3R^2\eta$. The quotient is $\frac1R\bigl(1 + \frac{2\eta - \eta''}R - \frac{3\eta}R\bigr) = \frac1R - \frac{\eta + \eta''}{R^2}$.
 
-For $\eta = \varepsilon\cos n\theta$ we have $\eta + \eta'' = (1 - n^2)\varepsilon\cos n\theta$. So $\kappa = \frac1R + \frac{n^2 - 1}{R^2}\varepsilon\cos n\theta$. The coast has a slope against the circle, but this changes the speed along the radius only in second order. So $R' + \varepsilon'\cos n\theta = -\kappa$, and this gives both equations.
+For $\eta = \varepsilon\cos n\theta$ we have $\eta + \eta'' = (1 - n^2)\varepsilon\cos n\theta$. So $\kappa = \frac1R + \frac{n^2 - 1}{R^2}\varepsilon\cos n\theta$. The coast has a slope against the circle, but this changes the speed along the radius only in second order. So $R' + \varepsilon'\cos n\theta = -\kappa$ for every $\theta$. As $n \ge 1$, the mean over all $\theta$ gives the first equation, and what is left gives the second. (For $n = 0$ there would be no teeth, only another radius.)
 
 $\frac{d\varepsilon}{dR} = \frac{\varepsilon'}{R'} = (n^2 - 1)\frac\varepsilon R$. So $\varepsilon = c\,R^{n^2 - 1}$ with a constant $c$.
 :::
 
-What counts is the height of the teeth compared with the island, $\frac\varepsilon R = c\,R^{n^2 - 2}$. For $n = 5$ the exponent is $23$. When the radius has fallen by only a tenth, the teeth are relatively eleven times lower. For an oval, $n = 2$, the exponent is only $2$. *The fine teeth go first and the oval last,* but it goes, too. (And $n = 1$? A circle with $\varepsilon\cos\theta$ is, to first order, the same circle, shifted a little. It keeps its shift.)
+What counts is the height of the teeth compared with the island, $\frac\varepsilon R = c\,R^{n^2 - 2}$. For $n = 5$ the exponent is $23$. When the radius has fallen by only a tenth, the teeth are relatively eleven times lower. For an oval, $n = 2$, the exponent is only $2$. For $n \ge 2$ this says: *the finer the teeth, the faster they get low compared with the island.* The oval is the slowest of these, but it gets lower, too. (In this calculation no teeth are ever quite gone.) (And $n = 1$? A circle with $\varepsilon\cos\theta$ is, to first order, the same circle, shifted a little. It keeps its shift.)
 
 :::piece ripples
 :::
@@ -378,7 +378,7 @@ The whole island has less area than $8$.
 +++ Ours
 On the straight shores $\kappa = 0$. The two round coasts give at most $2 \cdot 2\pi = 4\pi$, and the four arcs less than $4 \cdot \frac\pi2 \cdot 4 = 8\pi$. So $\int\kappa^2\,ds < 12\pi$, however long the tongue is.
 
-The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4 \ge 12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length falls at a speed below $12\pi$, however long it is. So for a large $\ell$ it loses only a tiny share of its length, for nearly the whole coast is straight and has the speed $0$ at first. (If one wants a smooth coast, one rounds off the jumps of the bend a little. The inequality is strict, so it stays true.)
+The discs have together the area $2\pi$, the tongue at most $1$, and what is filled in at the four corners is less than the four squares over the radius $\frac14$, so less than $\frac14$. So $A < 8$. And $L > 2\ell$, since each of the two shores of the tongue is shorter than $\ell$ by less than $1$, and the round coasts are longer than that. So $\frac{\pi L}A > \frac{\pi\ell}4 \ge 12\pi$ for $\ell \ge 48$. *So such an island gets less round at first:* its area falls evenly, and its length falls at a speed below $12\pi$, however long it is. So for a large $\ell$ it loses only a tiny share of its length, for nearly the whole coast is straight and has the speed $0$ at first. (The bend of this coast jumps at some places, and our rule was for smooth coasts. So let $\gamma(s)$ run through it with the speed $1$, and replace each place $\gamma(s)$ by a mean of the places $\gamma(s + u)$ with $|u| < \delta$, with a fixed smooth weight that is made narrower with $\delta$. The new coast is smooth. If $\delta$ goes to $0$, its places and directions go to the old ones, everywhere equally well, so it has no crossings for small $\delta$. Its second derivatives stay bounded and go to the old ones except at the jumps. So $L$, $A$ and $\int\kappa^2\,ds$ go to their old values. The inequality is strict, so it holds for a small $\delta$, too, and there $\frac{L^2}A$ really grows at first.)
 :::
 
 :::piece tongue
@@ -466,7 +466,7 @@ For a convex island that is symmetric about a point the number $\frac{L^2}A$ nev
 Michael Gage proved in 1983 that this is true for all convex islands, without symmetry, and in 1984 that $\frac{L^2}A$ really goes to $4\pi$, the number of the disc.
 
 :::answer 2
-You have seen that coasts do not meet, that small teeth vanish first, and that a convex island becomes rounder. **How does a shrinking coast come to its end?** Which part of your answer uses that the coast is one closed line without corners?
+You have seen that coasts do not meet, that on a nearly round island fine teeth get low faster than coarse ones, and that a convex island becomes rounder. **How does a shrinking coast come to its end?** Which part of your answer uses that the coast is one closed line without corners?
 :::
 
 :::found
@@ -480,7 +480,7 @@ Press soap foam between two plates of glass, so that only one layer of bubbles i
 
 In the net three walls meet at each corner. Each wall pulls with the same force, as each is as eager to be short as the others. *So they stand at $120^\circ$ to each other,* for only then three forces of the same size hold the balance. (In a triangle whose angles are all smaller than $120^\circ$, one sees the three sides under the same angle from [the point with the smallest sum of distances](A:geo.plane.fermat).)
 
-Let each wall move by our rule, with the speed of its bend, and let the corners go along in such a way that the three angles stay at $120^\circ$. A cell has $n$ walls. We suppose that it has no hole.
+Let each wall move by our rule, with the speed of its bend, and let the corners go along in such a way that the three angles stay at $120^\circ$. We look at a cell that is bounded and has no hole: its edge is one closed chain of $n$ smooth walls without crossings, and at each of its $n$ corners the inner angle is $120^\circ$.
 
 :::try cell_rate
 How fast does the area of a cell with $n$ walls change?
@@ -500,7 +500,7 @@ In such a net the area of a cell with $n$ walls changes with the speed $\frac\pi
 
 *Neither the size of the bubble counts nor its shape, but only the number of its walls.* A tiny bubble with seven walls grows, and a huge one with five shrinks. And our island is the case $n = 0$, without a single corner: it loses $2\pi$.
 
-John von Neumann said this in 1952 about foam. There the walls do not follow our rule: they are arcs of circles, and air goes slowly through them. In the ideal model the amount that goes through a piece of wall in a unit of time is its length times the difference of the pressures on its two sides, up to a fixed factor. And this difference is the curvature, again up to a fixed factor. So the wall itself obeys another law. But in suitable units of time a cell loses the sum of $\kappa\,ds$ over its walls here, too, and this is the same balance. In 1956 Mullins found it for the grains in a metal.
+John von Neumann said this in 1952 about foam. There the walls do not follow our rule: they are arcs of circles, and air goes slowly through them. In the ideal model one measures the air by the area that it fills, and one supposes: the area that passes through a piece of wall in a unit of time is its length times the difference of the pressures on its two sides, up to a factor that is the same for all walls. And this difference is the curvature, with its sign, again up to a common factor. So the wall itself obeys another law. But in suitable units of time a cell of this model loses the area $\int\kappa\,ds$ over its walls, too, and this is the same law. In 1956 Mullins found it for the grains in a metal.
 
 :::piece cell
 :::
@@ -510,7 +510,7 @@ A foam covers a sheet that is closed up like the screen of an old computer game:
 +++ A hint
 How many walls end at a corner, and how many cells lie at a wall?
 +++ Ours
-Three walls end at each corner, and each wall has two ends, so $3V = 2E$. Each wall belongs to two cells (or twice to the same one), so the numbers of walls of all cells add up to $2E$. From $F = E - V = E - \frac23E = \frac13E$ we get the average $\frac{2E}F = 6$.
+Three walls end at each corner, and each wall has two ends, so $3V = 2E$. Each wall belongs to two cells (or twice to the same one, and then it counts twice for this cell, as one passes it twice on the way around), so the numbers of walls of all cells add up to $2E$. From $F = E - V = E - \frac23E = \frac13E$ we get the average $\frac{2E}F = 6$.
 
 By the law the areas of all cells change together with the speed $\frac\pi3\sum(n - 6) = 0$. This must be so, since the sheet does not grow. *One could have found the six in this way without counting corners.*
 :::
@@ -522,7 +522,7 @@ A cell with three walls and the area $A$ keeps its three walls until its end, an
 +++ A hint
 How many walls does each neighbour lose?
 +++ Ours
-It loses $\frac\pi3 \cdot 3 = \pi$ in each unit of time, so it is gone after $\frac A\pi$. At this moment its three walls vanish, and the three outer walls meet in one new corner. So each neighbour has one wall less. *Each has moved one step down in the law:* one that had seven walls and was growing stands still now, and one with six begins to shrink.
+It loses $\frac\pi3 \cdot 3 = \pi$ in each unit of time, so it is gone after $\frac A\pi$. At this moment its three walls vanish, and the three outer walls meet in one new corner. So each neighbour has one wall less. *Each has moved one step down in the law:* one that had seven walls and was growing now keeps its area, and one with six begins to shrink.
 :::
 
 This is why foam becomes coarser and coarser. The vanishing of one cell takes walls from its neighbours, and those that are left with fewer than six begin to shrink, too. There are fewer and fewer cells, and those that are left are larger on average.
@@ -536,7 +536,7 @@ The time is $\frac{3}{\pi(6 - n)}$. For $n = 2$ it is $\frac3{4\pi} \approx 0.24
 In space the question was open for a long time. There the number of neighbours is not enough. In 2007 Robert MacPherson and David Srolovitz [found the right law](https://www.nature.com/articles/nature05745) for grains in three and more dimensions.
 
 :::found
-The full turn of $360^\circ$ was the reason that every island dies at a fixed speed. A corner of $120^\circ$ takes a sixth of it on itself. With six corners nothing is left to do.
+The full turn of $360^\circ$ was the reason that every island dies at a fixed speed. A corner of $120^\circ$ takes a sixth of it on itself. Six corners take all of it. Then the turns of the walls add up to zero, and the area stays as it is, even if the walls still move.
 :::
 
 # Where it breaks
@@ -555,7 +555,7 @@ Walk around one loop from the crossing point back to it. At the crossing there i
 +++ Another hint
 What happens to $A_1 - A_2$?
 +++ Ours
-One loop is a closed line without crossings, with one corner of the inner angle $\varphi$, where one turns by $\pi - \varphi$. With this corner the full turn is $2\pi$, as for the cells. So for the smooth part $\int\kappa\,ds = 2\pi - (\pi - \varphi) = \pi + \varphi$. Both loops have the same angle, because it lies between the same two lines. So at each moment both areas fall with the same speed $\pi + \varphi$, and $A_1 - A_2$ does not change. (The angle $\varphi$ itself changes in time, unlike the $120^\circ$ of a foam. So the speed is not constant.)
+One loop is a closed line without crossings, with one corner of the inner angle $\varphi$, where one turns by $\pi - \varphi$. With this corner the full turn is $2\pi$, as for the cells. So for the smooth part $\int\kappa\,ds = 2\pi - (\pi - \varphi) = \pi + \varphi$. Both loops have the same angle, because it lies between the same two lines. So at each moment both areas fall with the same speed $\pi + \varphi$, and $A_1 - A_2$ does not change. (The angle $\varphi$ can change in time, unlike the $120^\circ$ of a foam. For example, let the two branches near the crossing be $y = \pm(x + x^3)$, closed smoothly into two unequal loops. A graph $y = f(x)$ moves with $f_t = \frac{f_{xx}}{1 + f_x^2}$. At $x = 0$ we have $f_{xx} = 0$, so the crossing rests at this moment, and the slope $f_x = 1$ changes with the speed $\frac{f_{xxx}}{1 + f_x^2} = \frac62 = 3$. So $\varphi = 2\arctan f_x$ grows with the speed $3$. Then the speed of the loss is not constant either.)
 
 The speed is more than $\pi$. So the smooth motion with its one crossing ends before the time $\frac{A_2}\pi$, for otherwise the smaller loop would lose more than it has. As long as it lasts, the larger loop has an area greater than $A_1 - A_2 > 0$. *So the line does not shrink to a point.*
 :::
@@ -664,7 +664,7 @@ You have two islands, a cape, a ring, a foam and a globe. **How does a shrinking
 :::ours
 It comes to its end at a time that one can read from its area, and in a shape that comes as close to a disc as one likes, however it began. The time comes from a count: along the coast the direction turns by $360^\circ$, and this is what the area loses in each unit of time, at the capes more and in the bays less than nothing. The wish to be short gives the best shape. The square of the length falls at least as fast as $4\pi$ times the area, and since the area is used up at the end, the length has at the beginning at least what a circle needs. That the end is round needs more: $\frac{L^2}A$ has to go down to $4\pi$, too. On the way it may even grow for a while, if the island has bays.
 
-For this the coast has to come through to the end, and here it is the plane that helps. The nearest places of two coasts run in step, a cape retreats from its tip and does not tear, and teeth vanish the faster, the finer they are. Take away the plane and a neck can tear. Allow a crossing and a small loop is strangled. Let three lines meet in corners, and the corners take over a part of the turning, so that a cell with more than six walls even grows.
+For this the coast has to come through to the end, and here it is the plane that helps. The smallest distance of two coasts never falls, a cape retreats from its tip and does not tear, and on a nearly round island fine teeth get low faster than coarse ones. Take away the plane and a neck can tear. Allow a crossing and a small loop is strangled. Let three lines meet in corners, and the corners take over a part of the turning, so that a cell with more than six walls even grows.
 
 That every island in the plane comes through was proved by Gage, Hamilton and Grayson. What we have proved is what one gets for it: the time, the best shape, and for symmetric convex islands that they become rounder all the way.
 :::

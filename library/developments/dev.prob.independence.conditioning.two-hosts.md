@@ -40,13 +40,13 @@ Now the news comes. It [crosses out every outcome that would not have brought it
 [^hosts]: ![hosts]
   A column for each place of the prize. Each cell says what the host does. The dark cells are left when door $3$ is opened and empty. Yesterday their areas are as $1$ to $2$, today they are equal.
 
-*The same sight, and two different chances.* Yesterday, whoever changed won twice as often as whoever stayed. That game is known as the *Monty Hall problem*.
+*The same sight, and two different chances.* With yesterday's host the chance to win is twice as large for whoever changes as for whoever stays. That game is known as the *Monty Hall problem*.
 
 ## Why everything grows by the same factor
 
 We enlarged the two weights by the same factor. Is this only a convention?
 
-Suppose that $\omega$ had twice the weight of $\omega'$, and that the news fits both. What the news says about them, it says about both alike: they are still possible. So it gives no reason to change the proportion. If we accept only this, there is no choice left. In part (b) below, $E(X \mid B_j)$ is the average of $X$ for the new weights, after the news $B_j$. On a finite set every random variable has an expectation.
+Suppose that $\omega$ had twice the weight of $\omega'$, and that the news fits both. What the news says about them, it says about both alike: they are still possible. So it gives no reason to change the proportion. If we accept only this, there is no choice left. In part (b) below, $E(X \mid B_j)$ is the average of $X$ for the new weights, after the news $B_j$. On a finite set every random variable has an expectation. On a countable set the weights are numbers $\ge 0$ with the sum $1$, and $X$ has an expectation if the sum of all $|X(\omega)|P(\omega)$ is finite.
 
 :::atom prob.independence.conditioning | What learning an event does to the weights
 Let $P$ be a probability on a countable set $\Omega$, and let $B$ be an event with $P(B) > 0$.
@@ -68,7 +68,7 @@ And these weights do what we want: they are not negative, their sum is $\frac{P(
 
 The number $\frac{P(A \cap B)}{P(B)}$ is called the *conditional probability* of $A$ given $B$, and one writes $P(A \mid B)$. We also say "the chance of $A$ given $B$". 
 
-The formula for $E(X)$ is called the *law of total expectation*. In $P(B_j)\,E(X \mid B_j)$ the factor $P(B_j)$ cancels, and the sum of $X(\omega)P(\omega)$ over $B_j$ is left. Together these sums go over all of $\Omega$. Think of [the two buses](/read/dev.prob.chance.functional.two-buses), and let every child name a number, say its age. The average over all children is the average of the averages in the buses, weighted by the numbers of children. Here the events $B_j$ are the buses. It looks harmless. It will soon forbid something that every guest of a game show would like to have.
+The formula for $E(X)$ is called the *law of total expectation*. In $P(B_j)\,E(X \mid B_j)$ the factor $P(B_j)$ cancels, and the sum of $X(\omega)P(\omega)$ over $B_j$ is left. Together these sums go over all of $\Omega$. (For infinitely many outcomes one may group the terms in this way because the sum of all $|X(\omega)|P(\omega)$ is finite.) Think of [the two buses](/read/dev.prob.chance.functional.two-buses), and let every child name a number, say its age. The average over all children is the average of the averages in the buses, weighted by the numbers of children. Here the events $B_j$ are the buses. It looks harmless. It will soon forbid something that every guest of a game show would like to have.
 
 ## A host of your own
 
@@ -82,7 +82,7 @@ The third one is of no use. Outcomes with the prize behind door $3$ are crossed 
 Let the first two be $h_1$ and $h_2$. The weights that are left are $\frac13h_1$ and $\frac13h_2$. So the chances of the doors $1$ and $2$ are as $h_1$ to $h_2$. Only this proportion matters.
 :::
 
-The lower field shows everything that such a host might let you see. Make a host for whom it is better to stay. Then look for a true friend: a host with whom *every* sight, whatever it is, raises the chance of your door.
+The lower field shows everything that such a host might let you see. If the prize itself is seen, this is drawn there as one case, behind whichever door it is. Make a host for whom it is better to stay. Then look for a true friend: a host with whom *every* sight, whatever it is, raises the chance of your door.
 
 ::live prob-independence/own-host
 
@@ -96,7 +96,7 @@ The one with the buses. Let $X$ be $1$ if the prize is behind your door, and $0$
 
 Yesterday you were sure to see an empty door. It could be door $2$ or door $3$, and with the fair coin these two sights treat your door alike. So both leave it the same chance. The average is $\frac13$, and so each of them is $\frac13$.
 
-Today a third sight was possible: the prize itself, in one game of three. Then the chance of your door falls to $0$. The coin treats the doors $2$ and $3$ alike, so an empty door $2$ and an empty door $3$ leave your door the same chance. In these two other games it has to rise to $\frac12$, or the average would be wrong.
+Today you might also have seen the prize itself, behind door $2$ or door $3$. We count this as one case, for both ways leave your door without a chance. It has the chance $\frac13$. Then the chance of your door falls to $0$. The coin treats the doors $2$ and $3$ alike, so an empty door $2$ and an empty door $3$ leave your door the same chance. In these two other games it has to rise to $\frac12$, or the average would be wrong.
 
 *Yesterday the empty door was promised to you. Today you were lucky to see one.*
 
@@ -129,7 +129,7 @@ $$\frac{P(B_1 \mid A)}{P(B_2 \mid A)} = \frac{P(A \mid B_1)}{P(A \mid B_2)} \cdo
 if none of the three numbers below a line is zero. The proportion before the news is multiplied by one number. For the doors it was $h_1$ to $h_2$. For the test it is $0.99$ to $0.02$, and that is $49.5$.
 
 :::pause
-Before the test the chances for "ill" and "healthy" are as $1$ to $999$. How are they after a positive test? And after a second positive test, if its errors have nothing to do with those of the first?
+Before the test the chances for "ill" and "healthy" are as $1$ to $999$. How are they after a positive test? And how are they if the same test is positive a second time? Suppose that among the ill, and also among the healthy, the second result is independent of the first.
 +++
 After the first they are as $49.5$ to $999$, and this is the small chance from above. The second test multiplies once more by $49.5$. Then they are as $2450.25$ to $999$, and the chance of being ill is about $71$ per cent.
 :::
@@ -204,7 +204,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 ::problem x.prob.independence.two-children
 
 :::write prisoners proof | The guard's answer
-Three prisoners $a$, $b$ and $c$ sit in separate cells. One of them will be set free tomorrow, chosen with equal chances, and the guard knows which one. Prisoner $a$ says to the guard: "At least one of $b$ and $c$ will stay. So you tell me nothing about myself if you name one of them who will stay." The guard answers truthfully: "$b$ will stay." Now $a$ thinks: "Only $c$ and I are left. So my chance has risen from $\frac13$ to $\frac12$."
+Three prisoners $a$, $b$ and $c$ sit in separate cells. One of them will be set free tomorrow, chosen with equal chances, and the guard knows which one. Prisoner $a$ says to the guard: "At least one of $b$ and $c$ will stay. So you tell me nothing about myself if you name one of them who will stay." The guard always answers by naming exactly one of $b$ and $c$, and only one who will stay. Prisoner $a$ knows this. The guard says: "$b$ will stay." Now $a$ thinks: "Only $c$ and I are left. So my chance has risen from $\frac13$ to $\frac12$."
 
 (a) If both $b$ and $c$ stay, let the guard name $b$ with the chance $h$. What is the chance of $a$ after this answer, and what is that of $c$?
 

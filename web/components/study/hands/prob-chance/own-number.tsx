@@ -7,12 +7,13 @@ import "./chance.css";
 
 const MINE = [1, 3, 7, 50, 1000, 1_000_000];
 const name = (v: number) => v.toLocaleString("en").replaceAll(",", " ");
-/** A share of the whole as a percentage: never rounded to 0 or to 100. */
+/** A share of the whole as a percentage: exact if ten decimals are enough, and otherwise never rounded to 0 or to 100. */
 const per = (part: number, whole: number) => {
   const v = (100 * part) / whole;
+  for (let d = 0; d <= 10; d++) if (Math.abs(Number(v.toFixed(d)) - v) < 1e-13) return `${v.toFixed(d)} per cent`;
   for (let d = 0; d < 14; d++) {
     const t = v.toFixed(d);
-    if ((Number(t) > 0 || part === 0) && (Number(t) < 100 || part === whole)) return `${t} per cent`;
+    if ((Number(t) > 0 || part === 0) && (Number(t) < 100 || part === whole)) return `about ${t} per cent`;
   }
   return "nearly all";
 };

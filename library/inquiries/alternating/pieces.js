@@ -143,13 +143,13 @@ export const pieces = {
 
   random(box) {
     const says = line(), rows = el('<div class="tallies" aria-live="polite"></div>');
-    const kinds = [["all", "every arrangement"], ["even", "every even one"], ["less", "less"]];
+    const kinds = [["all", "every arrangement"], ["even", "exactly the even ones"], ["less", "less"]];
     let n = 4, sum = {}, tries = 0, last;
     const pair = line(), show = (p) => (X.moved(p).length ? X.rings(p).map((r) => `(${r.map((i) => i + 1).join(" ")})`).join("") : "nothing");
     const draw = () => {
       rows.innerHTML = kinds.map(([k, t]) => `<div class="tallies__row"><span>${t}</span><i style="--part:${tries ? (sum[k] || 0) / tries : 0}"></i><b>${sum[k] || 0}</b></div>`).join("");
-      const part = tries ? Math.round((100 * ((sum.all || 0) + (sum.even || 0))) / tries) : 0;
-      says.textContent = tries ? `${tries} pairs of shuffles of ${n} things. In ${part} of 100 cases they make everything, or everything even.` : `${n} things. Two shuffles are drawn by lot. What do they make together?`;
+      const all = sum.all || 0, good = all + (sum.even || 0);
+      says.textContent = tries ? `Of ${tries} pairs of shuffles of ${n} things, ${good} can make every even shuffle, and ${all} of these can make every shuffle.` : `${n} things. Two shuffles are drawn by lot. What do they make together?`;
       pair.textContent = last ? `The last pair that made less: first ${show(last[0])}, second ${show(last[1])}.` : tries ? "No pair made less." : "";
     };
     const go = () => {
@@ -205,7 +205,7 @@ export const pieces = {
       seg([0, 0, 1], "axis axis--first");
       const t = (v.c * Math.PI) / 180;
       seg([Math.sin(t), 0, Math.cos(t)], "axis axis--second");
-      rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle, r.nothing).replace("<", "&lt;")}</b></div>`).join("");
+      rows.innerHTML = list.map((r, k) => `<div class="tallies__row"><span>${k ? `after ${k} time${k > 1 ? "s" : ""}` : "second turn"}</span><i style="--part:${r.angle / top}"></i><b>${X.showAngle(r.angle, r.nothing, X.places(list)).replace("<", "&lt;")}</b></div>`).join("");
       says.textContent = `First turn ${v.a}°, second turn ${v.b}°, angle between the axes ${X.showInput(v.c)}. ${X.sayBall(list)}${X.sayMissing(list)}`;
     };
     for (const [k, label, lo, hi, st] of [["a", "First turn", 5, 180, 1], ["b", "Second turn", 5, 180, 1], ["c", "Angle between the axes", 0, 90, "any"]]) sliders[k] = slider(label, lo, hi, st, v[k], (x) => ((v[k] = x), draw()));

@@ -3,7 +3,7 @@ piles:
 - name: beginnings
   title: Ask the beginnings
   show: 2
-  note: '*How many tosses decide it?* If finitely many are enough, count words. If not, find longer and longer beginnings that must all go right.'
+  note: '*How many tosses decide it?* If finitely many are enough, count words. If not, is there something that must hold for every beginning? Then each beginning gives a bound. Otherwise cut the event into simpler ones.'
   items:
   - id: dev.prob.chance.endless.whatever-comes/finite
     marks: {purpose: chance-of-a-beginning, capability: apply, about: [prob.chance.endless], needs: [], world: endless tosses, load: 1}
@@ -85,7 +85,7 @@ piles:
     form: choice
     question: 'A stick from $0$ to $1$ is hit by a dart. Each piece is hit with a chance equal to its length. So each single point has the chance $0$. Somebody concludes that the dart cannot hit the stick at all. Which reply meets the mistake?'
     options:
-    - The points of the stick cannot be listed, and chances add only along lists.
+    - The points of the stick cannot be listed, and the rule for adding chances speaks only of lists of events that exclude one another.
     - A single point has a very small chance, and not exactly $0$.
     - The sum of infinitely many zeros can be $1$.
     - The dart has a thickness, so it never hits a single point.

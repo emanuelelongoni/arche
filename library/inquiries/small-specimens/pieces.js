@@ -97,12 +97,13 @@ export const pieces = {
 
   bisectors(box) {
     const svg = picture(box, "0 0 720 440", "A triangle with the folds u of P and Q and v of Q and R. The fold w of P and R can be added"), under = S("g", {}, svg), says = line();
-    const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [];
+    const at = { P: [180, 330], Q: [330, 90], R: [560, 340] }, grips = [], told = svg.getAttribute("aria-label");
     let third = false, way = false;
     const draw = () => {
       under.replaceChildren();
       const { P, Q, R } = at, u = X.middleLine(P, Q), v = X.middleLine(Q, R), O = X.crossing(u, v), apart = Math.min(X.far(P, Q), X.far(Q, R), X.far(P, R)) > 12;
       poly(under, [P, Q, R, P], "tri");
+      svg.setAttribute("aria-label", apart ? (third ? "A triangle with the folds u of P and Q, v of Q and R, and w of P and R" : told) : "The corners P, Q and R, without folds");
       const far = O && Math.hypot(O[0] - 360, O[1] - 220) > 6000, flat = !O || far;
       if (apart) long(under, u, "mid mid--u"), long(under, v, "mid mid--v"), third && long(under, X.middleLine(P, R), "mid mid--w");
       if (apart && O && way && X.far(O, P) > 1) long(under, [P, [O[0] - P[0], O[1] - P[1]]], "mid mid--d");
@@ -114,7 +115,7 @@ export const pieces = {
       if (apart) name(u, "u", P, Q), name(v, "v", Q, R), third && name(X.middleLine(P, R), "w", P, R);
       grips.forEach((g) => g.draw());
       const out = !flat && (O[0] < 0 || O[0] > 720 || O[1] < 0 || O[1] > 440) ? " O lies outside the picture." : "";
-      says.textContent = !apart ? "Two corners lie almost on each other." : far ? `The folds meet in a point O very far outside the picture.${way ? " The line through O and P is drawn all the same." : ""}` : flat ? "The corners lie on one line, as far as the computer can tell. So the folds are parallel and do not meet." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
+      says.textContent = !apart ? "Two corners lie almost on each other, so no folds are drawn. Move these corners farther apart to see them again." : far ? `The folds meet in a point O very far outside the picture.${way ? " The line through O and P is drawn all the same." : ""}` : flat ? "The corners lie on one line, as far as the computer can tell. So the folds are parallel and do not meet." : (third ? "u carries P to Q, v carries Q to R, and w carries P to R. The three folds meet in O." : "u carries P to Q, and v carries Q to R. They meet in O.") + out;
     };
     for (const k of ["P", "Q", "R"]) {
       const g = grip(svg, { cls: "grip--corner", step: 12, label: () => `Corner ${k}`, at: () => at[k], to: ([x, y]) => ((at[k] = [held(x, 20, 700), held(y, 20, 420)]), draw()) });
@@ -181,7 +182,7 @@ export const pieces = {
   },
 
   caught(box) {
-    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint. After a right choice the chosen half stands below it, enlarged"), says = line();
+    const svg = picture(box, "0 0 760 300", "A piece of the line of numbers with its midpoint. After each of the first 18 right choices the chosen half stands below it, enlarged"), says = line();
     let list = [[3, 4]], no = false;
     const put = (x) => num(x, 6).replace(/\.?0+$/, ""), draw = () => {
       svg.replaceChildren();
@@ -195,16 +196,18 @@ export const pieces = {
         for (const [x, at] of [[a, 70], [(a + b) / 2, 380], [b, 690]]) seg(svg, [at, y - 16], [at, y + 16], "tick"), text(svg, [at, y + 48], "tick__name", put(x));
       }
       const room = 2 ** (k - 1);
-      says.textContent = no ? `π = 3.14159265… is not in this half. The midpoint is ${put((now[0] + now[1]) / 2)}.` : `f(π) lies between ${put(now[0])} and ${put(now[1])}. ${k === 1 ? "The room is 1." : `The room is 1/${room}.`}${k === 19 ? " And so on, without end: no room at all is left." : ""}`;
+      says.textContent = no ? `π = 3.14159265… is not in this half. The midpoint is ${put((now[0] + now[1]) / 2)}.` : `f(π) lies between ${put(now[0])} and ${put(now[1])}. ${k === 1 ? "The room is 1." : `The room is 1/${room}.`}${k === 19 ? " The picture stops here, but one can go on halving without end, and no room at all is left." : ""}`;
+      row.children[0].disabled = row.children[1].disabled = k === 19;
       if (k > 6) says.textContent += " (The numbers are rounded to six places.)";
     };
     const go = (j) => () => {
       const [a, b] = list.at(-1), m = (a + b) / 2;
       no = Math.PI < m ? j === 1 : j === 0;
-      if (!no && list.length < 19) list.push(j ? [m, b] : [a, m]);
+      if (!no) list.push(j ? [m, b] : [a, m]);
       draw();
     };
-    box.append(side(says, buttons([["π is in the left half", go(0)], ["π is in the right half", go(1)], ["Begin again", () => ((list = [[3, 4]]), (no = false), draw())]])));
+    const row = buttons([["π is in the left half", go(0)], ["π is in the right half", go(1)], ["Begin again", () => ((list = [[3, 4]]), (no = false), draw())]]);
+    box.append(side(says, row));
     draw();
   },
 

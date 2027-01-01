@@ -46,12 +46,12 @@ One begins at $0$, and $0$ is not the centre. After $m$ steps the point $0$ has 
 One can calculate it, too. Let $s=1+u+\dots+u^{m-1}$. Then $us=s-1+u^m$, so $(1-u)s=1-u^m$. This is the formula for the sum of a geometric series.
 :::
 
-So home is reached exactly when the *direction* of the first step comes back. A number of length $1$ whose angle is $\frac kn$ of a whole turn has the $m$-th power $1$ exactly if $m\cdot\frac kn$ is a whole number.
+So if $u\ne1$, home is reached exactly when the *direction* of the first step comes back. (For $u=1$ one goes straight on, always in the same direction, and is never home.) A number of length $1$ whose angle is $\frac kn$ of a whole turn has the $m$-th power $1$ exactly if $m\cdot\frac kn$ is a whole number. (Here and below, $n$ and $m$ are positive whole numbers, $k$ is any whole number, and $\gcd(k,n)$ is the greatest common divisor of $k$ and $n$.)
 
 :::pause
-Now find the answer for three eighths. And in general: what is the smallest $m\ge1$ such that $\frac{mk}n$ is a whole number?
+Now find the answer for three eighths. And in general: what is the smallest positive whole number $m$ such that $\frac{mk}n$ is a whole number?
 +++
-$\frac{3m}8$ is a whole number only if $8$ divides $m$, because $3$ and $8$ have no common divisor. So one needs eight steps, and meanwhile one has turned round three times.
+$\frac{3m}8$ is a whole number only if $8$ divides $m$, because $3$ and $8$ have no common divisor greater than $1$. So one needs eight steps, and meanwhile one has turned round three times.
 
 In general one shortens the fraction first. If $d$ is the greatest common divisor of $k$ and $n$, then $\frac kn=\frac{k/d}{n/d}$, and one needs $\frac nd$ steps. With two sixths one is home after three. (If $n$ divides $k$, one never turns and goes straight on.)
 :::
@@ -64,18 +64,18 @@ In general one shortens the fraction first. If $d$ is the greatest common diviso
 
 ## Never home
 
-Now take the angle of $3+4i$, that is $u=\frac{3+4i}5$. The centre of this walk is $\frac1{1-u}=\frac12+i$. After $61$ steps one has turned by $61\cdot53.13010\ldots°$. This is nine whole turns and not quite one degree, and one stands less than a fiftieth of a step from the beginning. On a drawing the walk is closed. Is one home? Or will it happen later?
+Now take the angle of $3+4i$, that is $u=\frac{3+4i}5$. The centre of this walk is $\frac1{1-u}=\frac12+i$. After $61$ steps one has turned by $61\cdot53.13010\ldots°$. This is nine whole turns and not quite one degree, and one stands [less than a fiftieth of a step][^fiftieth] from the beginning. On a drawing the walk is closed. Is one home? Or will it happen later?
 
 One is home after $m$ steps exactly if $u^m=1$. As $u^m$ is $(3+4i)^m$ divided by $5^m$, this means $(3+4i)^m=5^m$. So whole numbers can decide.
 
 :::write never proof | A remainder that stays
-Calculate $(3+4i)^2$, and look at the remainders of the two parts on division by $5$. Then show that no power of $3+4i$ with an exponent $m\ge1$ is a real number.
+Calculate $(3+4i)^2$, and look at the remainders of the two parts on division by $5$. Then show that no power of $3+4i$ with a positive whole exponent $m$ is a real number.
 +++ hint
 $(3+4i)^2=-7+24i$. Which remainders have $-7$ and $24$?
 +++
 $-7=-10+3$ and $24=20+4$. The remainders are $3$ and $4$ again. And this goes on: if $x+yi$ has parts with the remainders $3$ and $4$, then
 $$(x+yi)(3+4i)=(3x-4y)+(4x+3y)i$$
-has parts with the remainders of $9-16=-7$ and $12+12=24$, so $3$ and $4$. So the imaginary part of every power leaves the remainder $4$ on division by $5$. It is never $0$, and no power is real.
+has parts with the remainders of $9-16=-7$ and $12+12=24$, so $3$ and $4$. So the imaginary part of every power with a positive whole exponent leaves the remainder $4$ on division by $5$. It is never $0$, and no power is real.
 :::
 
 So the walk never comes home, neither after $61$ steps nor after a million. The angle $53.13010\ldots°$ of the triangle with the sides $3$, $4$, $5$ is no fraction of a whole turn. [For which whole coordinates this happens](/read/dev.ring.gauss.directions.never-again) is known: for all except those on the two axes and the two diagonals.
@@ -88,9 +88,11 @@ But one comes *as near as one likes*. The circle has room only for finitely many
 
 ::drills steps
 
+[^fiftieth]: The circle has the radius $\left|\frac12+i\right|=\frac{\sqrt5}2$. One stands there at the end of an arc of less than one degree, and its length is less than $\frac{\sqrt5}2\cdot\frac\pi{180}<0.0196$. The straight way is shorter than the arc.
+
 ## The star round 0
 
-Add the arrows from $0$ to the five corners of a regular pentagon. The sum is $0$, because the walk comes home. But one can see it without a walk.
+Take a regular pentagon with the centre $0$, and add the arrows from $0$ to its five corners. The sum is $0$, because the walk comes home. But one can see it without a walk.
 
 :::pause
 Turn the whole star of the five arrows by a fifth of a whole turn. What happens to the star? What happens to the sum? What follows?
@@ -98,7 +100,7 @@ Turn the whole star of the five arrows by a fifth of a whole turn. What happens 
 The star is the same as before. Only the names of the arrows have changed. So the sum is the same as before. But the sum is an arrow that has been turned by a fifth of a turn together with the others. The only arrow that a turn leaves as it is is $0$. *(A whole turn leaves everything as it is. This is why the statement is wrong for $n=1$.)*
 :::
 
-Nothing was calculated. What is made in a symmetrical way has the symmetry too, and if the symmetry leaves only $0$ in its place, it is $0$.
+Nothing was calculated. A turn about $0$ that only exchanges the arrows leaves their sum in its place, for the sum of the turned arrows is the turned sum. And if the turn leaves no arrow but $0$ in its place, the sum is $0$.
 
 Laboratories need such sums every day. A centrifuge is a ring with places for tubes, and it turns very fast. It does not shake if the equal tubes in it are *balanced*: the arrows from the middle to the tubes have the sum $0$.
 
@@ -126,8 +128,6 @@ Let $w$ be any number other than $0$. Which $z$ have $z^5=w$? The length of $z$ 
 On the left the five solutions of $z^5=1$. On the right the five solutions of $z^5=w$ for another number $w$. The angle of $w$ is divided by five once, and then one goes on by fifths of a whole turn.
 :::
 
-Below, $\gcd(k,n)$ is the greatest common divisor of $k$ and $n$.
-
 :::atom set.complex.roots | Every number has all its roots
 Let $n\ge1$, let $w\ne0$ have the angle $\varphi$, and let $\zeta$ be the number of length $1$ whose angle is an $n$-th of a whole turn.
 
@@ -135,7 +135,7 @@ Let $n\ge1$, let $w\ne0$ have the angle $\varphi$, and let $\zeta$ be the number
 
 (b) The solutions of $z^n=1$ are $1,\zeta,\dots,\zeta^{n-1}$. For $n\ge2$ their sum is $0$.
 
-(c) The smallest $m\ge1$ with $(\zeta^k)^m=1$ is $\frac n{\gcd(k,n)}$.
+(c) For every whole number $k$ the smallest positive whole number $m$ with $(\zeta^k)^m=1$ is $\frac n{\gcd(k,n)}$.
 
 (d) For complex numbers $a\ne0$, $b$, $c$ the equation $az^2+bz+c=0$ has the solutions $\frac{-b\pm s}{2a}$, where $s$ is a number with $s^2=b^2-4ac$. There is always such an $s$.
 :::
@@ -180,13 +180,13 @@ Why did people begin to take these numbers seriously? Not because of $z^2=-1$. O
 
 $x^3=15x+4$ is solved by $x=4$. In the 16th century there was a formula for such equations. Here it says
 $$x=\sqrt[3]{2+11i}+\sqrt[3]{2-11i} ,$$
-if one writes it with $i$. The solution lies on the line, but the formula leaves the line to reach it. Bombelli noticed in 1572 that $(2+i)^3=2+11i$. So one may take $2+i$ and $2-i$ as the cube roots, and their sum is $4$.
+if one writes it with $i$. The solution lies on the line, but the formula leaves the line to reach it. Bombelli noticed in 1572 that $(2+i)^3=2+11i$. So one may take $2+i$ and $2-i$ as the cube roots, and their sum is $4$. (The two roots must belong together. If $u$ is the first one, the second is $\frac5u$, and this is the mirror image of $u$.)
 
 And every number other than $0$ has *three* cube roots.
 
 ::problem x.set.complex.bombelli
 
-[That one cannot avoid the way through the plane](/read/dev.fld.radical.real.no-shortcut), if an equation of degree three with whole coefficients has three real solutions and none of them is a whole number or a fraction, is a theorem of its own.
+Can one avoid the way through the plane? Let an equation of degree three with whole coefficients have three real solutions, none of them a whole number or a fraction. [Then none of them can be written with fractions, the four kinds of calculation and roots of real numbers that are real themselves.](/read/dev.fld.radical.real.no-shortcut) This is a theorem of its own. (With a cosine one can write them without leaving the line.)
 
 The powers $1,\zeta,\zeta^2,\dots$ grow by the same factor at each step, as an amount of money with interest does. But they do not become larger, they turn. [What has growing to do with turning?](/read/dev.ana.exp.euler.imaginary-interest)
 
@@ -195,9 +195,9 @@ The powers $1,\zeta,\zeta^2,\dots$ grow by the same factor at each step, as an a
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- The solutions of $z^n=1$ are the $n$ corners of a regular polygon, the powers of one number $\zeta$.
+- The equation $z^n=1$ has $n$ solutions, the powers of one number $\zeta$. For $n\ge3$ they are the corners of a regular polygon.
 - Their sum is $0$ for $n\ge2$, because the star has a symmetry that leaves only $0$ in its place.
-- All corners of a walk with equal steps and equal turns lie on one circle, because $z\mapsto uz+1$ is a turn if $u\ne1$.
+- If one really turns after each step, always by the same angle, all corners of the walk lie on one circle, because $z\mapsto uz+1$ is a turn for $u\ne1$.
 - If $n$ does not divide $k$, a walk with turns by $\frac kn$ of a whole turn is home after $\frac n{\gcd(k,n)}$ steps. The direction of $3+4i$ never returns.
 - Every number other than $0$ has exactly $n$ roots of order $n$. An angle can be divided by $n$ in $n$ ways, because whole turns do not show.
 - $\cos72°=\frac{\sqrt5-1}4$, found by collecting mirror images.

@@ -82,11 +82,12 @@ export const pieces = {
     const at = plane(165, -82.5, 15), web = S("g", {}, svg);
     S("path", { d: `M${at([0, 1.4])}L${at([0, 0])}A82.5 82.5 0 0 1 ${at([1, 0])}L${at([1, 1.4])}Z`, class: "rm-room" }, web);
     for (const shift of [-2, -1, 0, 1, 2]) for (const [p, q, r, s] of X.walls(0.02)) S("path", { d: half(at, p / q + shift, r / s + shift), class: "rm-hair" }, web);
+    for (const x of [-1, 2]) seg(web, at([x, 0]), at([x, 1.4]), "rm-hair");
     for (const x of [0, 1]) seg(web, at([x, 0]), at([x, 1.4]), "rm-mirror");
     S("path", { d: half(at, 0, 1), class: "rm-mirror rm-open" }, web);
     seg(web, at([-1.5, 0]), at([2.5, 0]), "rm-edge");
     const track = S("g", {}, svg);
-    const hand = grip(svg, { cls: "raisin", step: 4, label: () => `The point, at ${z.map((x) => X.say(x)).join(", ")}`, at: () => at(z), to: (p) => { const v = at.back(p); if (v[1] > 0.006 && v[1] < 1.36 && v[0] > -1.48 && v[0] < 2.48) (z = v), (steps = 0), (trail = [{ z }]), track.replaceChildren(), show("Moved. "); } });
+    const hand = grip(svg, { cls: "raisin", step: 4, label: () => `The point, at ${X.say(z[0])} on the line, its height is ${X.sayHeight(z[1])}`, at: () => at(z), to: (p) => { const v = at.back(p); if (v[1] > 0.006 && v[1] < 1.36 && v[0] > -1.48 && v[0] < 2.48) (z = v), (steps = 0), (trail = [{ z }]), track.replaceChildren(), show("Moved. "); } });
     const show = (last = "") => (hand.draw(), say(says, X.sayRoom(z, steps, last)));
     const go = (k) => {
       if (X.behind(z) < 0) return show("There is nothing more to do. ");

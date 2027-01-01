@@ -23,7 +23,8 @@ export default function OwnPrimes() {
   const out = new Set(bad.map((b) => b.n));
   const [least, most] = room(points, x);
   const far = Math.log2(N);
-  const place = (p: (typeof points)[number]) => [X0 + (W * Math.log2(p.n)) / far, Y0 + (H * depth(p, x, y)) / (far * -Math.log2(x))];
+  const deep = Math.max(...points.map((p) => depth(p, x, y)));
+  const place = (p: (typeof points)[number]) => [X0 + (W * Math.log2(p.n)) / far, Y0 + (0.94 * H * depth(p, x, y)) / deep];
   return (
     <>
       <p>
@@ -35,7 +36,6 @@ export default function OwnPrimes() {
           <path className="pc-floor" d={`M${X0} ${Y0 - 8}V${Y0 + H + 8}H${X0 + W + 8}`} />
           {points.map((p) => {
             const [u, v] = place(p);
-            if (v > Y0 + H + 5) return null;
             return (
               <g key={p.n}>
                 <circle className={out.has(p.n) ? "pi-early" : "pc-dot"} cx={u} cy={v} r={at === 2 ? 3 : at ? 3.8 : 5} />

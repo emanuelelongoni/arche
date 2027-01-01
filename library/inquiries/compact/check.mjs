@@ -64,12 +64,15 @@ for (const [name, kind] of Object.entries(X.sizes)) for (let size = 0.2; size < 
   close(list.reduce((s, p) => s + p.v - p.u, 0), 1);
   for (const { u, v, by } of list) if (by) assert(by.x >= u && by.x <= v && by.x - by.r < u && by.x + by.r > v && Math.abs(by.r - size * kind.r(by.x)) < 1e-12);
   assert.equal(list.some((p) => !p.by), name === "none", `${name} ${size}`);
+  if (name === "none") assert.equal(list.filter((p) => !p.by && p.u < 1 / 3 && p.v > 1 / 3).length, 1);
   if (name === "third") assert(list.some((p) => p.by.x === 1 / 3));
 }
 
 // the hinge
 assert(range(101).every((i) => X.triangle(50 + i) <= X.triangle(90)));
-assert(X.hingeWords(90).includes("100 %") && !X.hingeWords(89).includes(" 100 %"));
+assert(X.hingeWords(90).includes("has 100 %") && X.hingeWords(70).includes("has about 94.0 %"));
+for (let deg = 50; deg <= 135; deg++) assert.equal(/has about (?!100)/.test(X.hingeWords(deg)), deg !== 90);
+assert.equal(X.partWords(26), "about 37 %"), assert.equal(X.partWords(35), "50 %");
 
 // squared paper: the same table, and then the distance is at most the diagonal
 {
@@ -114,6 +117,9 @@ for (let k = 0; k < 500; k++) {
 }
 for (const e of [1, 0.3, 0.01]) close(X.cost(-e, e, false), (2 * e) / 3);
 close(X.cost(-1, 1, true), 2);
+assert(X.roadWords(-1, 1, true, 2).startsWith("This road costs exactly 2. "));
+assert(X.roadWords(-1, 0.99999, true, X.cost(-1, 0.99999, true)).startsWith("This road costs a little above 2. Your cheapest so far: a little above 2."));
+assert(X.roadWords(-0.8, 0.7, true, 2).startsWith("This road costs about 2.6667. Your cheapest so far: exactly 2."));
 
 // the product, unavoidable words
 for (let k = 0; k < 2000; k++) {

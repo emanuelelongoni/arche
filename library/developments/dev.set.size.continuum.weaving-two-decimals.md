@@ -71,7 +71,7 @@ Now this is a test. *A set of things is not larger than the line if one fixed ru
 Take the sequences $(x_0,x_1,x_2,\dots)$ of real numbers. Each member is known from a list of answers. So the sequence is known from a list of lists, that is, from [a table][^table]. And the places of a table fit into one list. So one list of answers is enough for the whole sequence, and there are no more sequences of real numbers than real numbers.
 
 [^table]: ![table]
-  Row $m$ holds the answers about $x_m$. Walk through the table along the slanting lines, and write down all answers in this order. From this list one can fill in the table again.
+  Row $m$ holds the answers about $x_m$. Here the questions are asked for the fractions $0, 1, -1, -\frac12, 2$ first, and then for all others. The four rows can begin like this for $x_0=\frac12$, $x_1=-\frac34$, $x_2=\frac32$ and $x_3=-\frac14$. Walk through the table along the slanting lines, and write down all answers in this order. From this list one can fill in the table again.
 
 :::pause
 Did the numbers $x_m$ have to be real numbers?

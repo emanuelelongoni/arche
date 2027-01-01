@@ -51,9 +51,9 @@ Look at what I did *not* do. I never thought about the whole number. At each tur
 The plan did not use anything about fractions except that they fit on a list. Take the numbers that solve an equation such as $x^5 - 3x + 1 = 0$, with integers as coefficients that are not all $0$. They [fit on a list too](A:nt.approx.transcendental-count). So I can also prevent the number from solving any such equation. It has been much harder to show this for a number that one knows, for $\pi$ for instance.
 
 :::try alone
-Suppose that you always write a single $5$. The list has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. At each of my turns I take the first fraction on the list that can still come out, and I write the smallest digit that rules it out. (If it has two rows and both are still possible, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
+Suppose that you always write a single $5$. The list has the reduced fractions in the order of their denominators, and for equal denominators in the order of their numerators. At each of my turns I take the first fraction on the list that has a row beginning with the digits already on the page. I do not use that I know your future fives. Then I write the smallest digit that rules this fraction out. (If it has two rows and both begin with these digits, the digit has to rule out both.) Which number comes out? Is it a number that one can *know*?
 +++ Ours
-Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. At my first four turns the first fractions that can still come out are $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too.
+Everybody can calculate it, digit after digit, as far as they like. The list of the fractions is given, your digits are given, and my digits follow from a rule. At my first four turns I find the fractions $\frac12$, $\frac{17}{33}$, $\frac{154}{299}$ and $\frac{1249}{2425}$, and I write $1$, $0$, $1$ and $0$. So the number begins with $0.51505150$. This looks as if it repeated itself, but it cannot go on like this for ever. For $0.51505150\dots$ would be the fraction $\frac{5150}{9999}$, and that is on the list too. What is ruled out stays ruled out, and at each turn I rule out the first fraction that is left. So after my turn number $n$ at least the first $n$ fractions are gone, and the number is not a fraction.
 
 So the plan is more than a proof that there are numbers which are not fractions. It is a recipe for one, although the number will never have a name of its own.
 :::
@@ -65,7 +65,7 @@ Find a wish that sounds much bolder than "the $7$ comes again and again" and tha
 +++ A hint
 You have infinitely many turns too.
 +++ Ours
-For instance: "Every finite row of digits occurs in it." Put all finite rows on a list, $0, 1, \dots, 9, 00, 01, \dots$, and at your turn number $n$ write the row number $n$. Then your birthday occurs in the number, and so does each novel that was ever written, with numbers in place of letters, and I can do nothing about it. Each of them even occurs infinitely often. For with a row $w$ the longer rows $w0$, $w00$, $w000, \dots$ occur too.
+For instance: "Every finite row of digits occurs in it." Put all finite rows on a list, $0, 1, \dots, 9, 00, 01, \dots$, and at your turn number $n$ write the row number $n$. Then your birthday occurs in the number, and so does each novel that was ever written, with numbers in place of letters, and I can do nothing about it. Each of them even occurs infinitely often. For take a row $w$ of at least one digit. For each $m$ the row that consists of $m$ copies of $w$, one after the other, is on the list too. So $w$ occurs at $m$ different places at least, for each $m$.
 :::
 
 So the same trick serves us both. To write more digits is no advantage as such. To begin is one, for you can settle the first digits. Everything else depends on the wish.
@@ -194,7 +194,7 @@ Take the simplest plan of all: *write the last digit once more.* It spoils the w
 :::piece plan
 :::
 
-*Write a row. Under each digit you see what the plan would have answered at this moment, and whether your row goes on in this way.*
+*Write a row of up to 14 digits. Under each digit you see what the plan would have answered at this moment, the first three digits at most. Gold means that your row went on with the whole answer. A dotted line means that there are too few digits to tell, and a solid grey line that your row went on differently.*
 
 :::try miss
 The plan writes the last digit once more. Find a row that never goes on as the plan says. Then find one that does so exactly once. Finally, let the plan be "write once more everything that stands there". Can you avoid it, too?
@@ -249,7 +249,7 @@ And you? Show that you have a plan that always fulfils your wish if and only if 
 +++ A hint
 After your first turn the parts are exchanged. Now I am the one who begins, and you are the one who answers.
 +++ Ours
-*If there is such a $p$*, write it at your first turn (and any digit more if $p$ is empty). From now on you play as I did: at each turn you deal with one of the thin sets that contain the bad rows. In the end the row begins with $p$ and is not bad.
+*If there is such a $p$*, write it at your first turn (and any digit more if $p$ is empty). Choose a list of thin sets that together contain all bad rows. From now on you play as I did: at your $n$th turn after this one you deal with the $n$th set on the list. In the end the row begins with $p$ and is not bad.
 
 *If you have a plan*, let $p$ be what it writes at the first turn. From there on I begin, you answer, and by the plan the row is never one of the bad rows, those that begin with $p$ and that you do not wish for. So in the game after $p$ you spoil the wish for a bad row. By the theorem the bad rows form a small set in the game after $p$. They do so in the whole game, for a set of rows that all begin with $p$, and that is thin after $p$, is thin. For a beginning that does not fit with $p$ already leads out of the set. Any other can be continued, if it is too short, until it begins with $p$, and from there a way leads out.
 :::
@@ -397,7 +397,7 @@ Here a small change of the stride is the room. A whole interval of strides hits 
 :::try nowhere
 What does such a series do at a single point, for instance at $x = \frac12$? For which $x$ does it converge?
 +++ Ours
-Let $0 < x_0 \le 1$, and let $c$ be any number. The function $f(x) = c\,\frac x{x_0}$ has the value $c$ at $x_0$. So the sums come as near to $c$ as one likes at $x_0$, again and again, and that for *each* $c$. They do not converge there. And a power series that converged at some positive or negative number of the size $r$ [would also converge](A:ana.series.radius) at all positive numbers below $r$. For its terms $a_nr^n$ would be bounded, by $C$ say, and then $|a_nx^n| \le C\bigl(\frac xr\bigr)^n$. So it converges only at $x = 0$.
+Let $0 < x_0 \le 1$, and let $c$ be any number. The function $f(x) = c\,\frac x{x_0}$ has the value $c$ at $x_0$. So the sums come as near to $c$ as one likes at $x_0$, again and again, and that for *each* $c$. They do not converge there. And a power series that converged at some number $z$ with $|z| = r > 0$ [would also converge](A:ana.series.radius) at all positive numbers $x$ below $r$. For its terms $a_nz^n$ would tend to $0$, so there would be a number $C$ with $|a_n|r^n \le C$ for all $n$, and then $|a_nx^n| \le C\bigl(\frac xr\bigr)^n$. So it converges only at $x = 0$.
 
 It is the worst power series that one can think of, if one asks for convergence. And it knows more than all the good ones.
 :::
@@ -440,7 +440,7 @@ A union of infinitely many closed sets need not be closed. So there is still hop
 :::piece cut
 :::
 
-*Press on a gap and lay a piece into it. Can you close a gap?*
+*Press on a gap and lay a piece into it. Only the eight widest gaps can be pressed one by one. Can you close a gap?*
 
 :::try gap
 What do you see? Why does this not yet prove that it is impossible?
@@ -580,9 +580,9 @@ If there is no size in between, the question has no object: a smaller collection
 The most important limit is the simplest one. I can write a number in which every finite row of digits occurs. Nearly every number, in the sense of the game and in the sense of the die, is of this kind. But show me a number that was not made for the purpose, $\pi$ or $\sqrt2$. Is it of this kind? The theorem is silent. It speaks about what one can force while one is writing, and $\pi$ has been written already.
 
 :::try wrong
-Somebody says: "Most numbers contain my telephone number. So $\pi$ probably does." Somebody else says: "Most numbers contain my telephone number. So there is one that does, does not begin with $0.3$, and is no root of a polynomial with integer coefficients that are not all $0$." Which of the two has a proof?
+Somebody says: "Most numbers contain my telephone number. So $\pi$ probably does." Somebody else says: "Most numbers contain my telephone number. So there is one that does, does not begin with $0.3$, and is no root of a polynomial with integer coefficients that are not all $0$." Which of the two conclusions follows from what is said about most numbers and from our results, if nobody looks at the digits of $\pi$?
 +++ Ours
-The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them. The first has a good guess about $\pi$, and nothing more. From "most" one learns that something exists. If one knows only that most numbers have a property, one does not know whether a given number such as $\pi$ has it.
+The second. Each of the three demands can be met: the first by writing the telephone number at some turn, the second by the first digit, the third by going through a list. So there is a number that meets all of them. The first conclusion does not follow. Perhaps one finds a particular telephone number in $\pi$ by looking, and then one knows it. But what is said about most numbers gives no probability for this one fixed number. From "most" one learns that something exists. If one knows only that most numbers have a property, one does not know whether a given number such as $\pi$ has it.
 :::
 
 # Your turn
@@ -655,9 +655,9 @@ At the same turn I see to it that the number $n$ has a red and a blue arrow that
 
 What can be forced may be very precise. With rings, with lines or with points in a row, one of the two decides everything but the names. And what cannot be put on a list may still be forced, if each wish lies near to one on a list and being near is enough.
 
-Two things are needed: a turn for each demand, and a world in which what is written step by step is there at the end. In a complete world a list of closed sets that contain no ball never fills a ball. When nobody plays, this is what remains. If a list of closed sets does fill a complete world that is not empty, one of them contains a ball. And one can look for this ball in every closed part of the world that is not empty, even in a dust.
+Two things are needed: a turn for each demand, and a world in which what is written step by step is there at the end. In a complete world a list of closed sets that contain no ball never fills a ball. When nobody plays, this is what remains. If a list of closed sets does fill a complete world that is not empty, one of them contains a ball. The same holds for every closed part $D$ of the world that is not empty, even for a dust: one of the sets contains a ball *of $D$*, that is, all points of $D$ that are nearer than some distance to a point of $D$. It may be a different set for a different $D$.
 
-One learns in this way that things exist, and often how to calculate one. But that most things have a property does not tell whether a given one has it.
+One learns in this way that things exist, and often how to calculate one. But if one knows only that most real numbers have a property, one does not know whether a given number has it.
 :::
 
 :::found

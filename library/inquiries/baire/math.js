@@ -37,18 +37,26 @@ export const firstLeft = (digits) => {
   const a = BigInt(`0${digits.join("")}`), t = 10n ** BigInt(digits.length);
   return simplest(a, t, a + 1n, t);
 };
-const HALF = "70710678118654752440084436210484903928483593768847403658833986899536623923105351942519376716382078636750692311545614851246241802792536860632206074854996791570661133296375279637789997525057639103028573505477998580298513726729843100736425870932044459930477616461524215435716072541988130181399762570399484362669827316590441482031030762917619752737287514";
 export const wishes = {
   fraction: "a fraction",
   seven: "no $7$ in the written row",
   root: "its square is $\\frac12$",
   again: "the $7$ again and again",
 };
+/** The next digit of the root of 1/2 after `digits`, or null if these are not its first digits. Exact, for any number of digits. */
+const nextOfRoot = (digits) => {
+  const n = BigInt(`0${digits.join("")}`), one = 100n ** BigInt(digits.length), below = (x, whole) => 2n * x * x < whole;
+  if (!below(n, one) || below(n + 1n, one)) return null;
+  return [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].find((d) => below(10n * n + BigInt(d), 100n * one));
+};
 /** What I write after `digits`, as a list of digits. */
 export const reply = (wish, digits) => {
   const k = digits.length;
   if (wish === "seven") return [7];
-  if (wish === "root") return [digits.every((d, i) => d === +HALF[i]) ? (+HALF[k] + 1) % 10 : 0];
+  if (wish === "root") {
+    const next = nextOfRoot(digits);
+    return [next === null ? 0 : (next + 1) % 10];
+  }
   if (wish === "again") return [3, 3, 3];
   const [p, q] = firstLeft(digits), a = BigInt(`0${digits.join("")}`), t = p * 10n ** BigInt(k + 1), one = t / q;
   // the one or two rows of p/q, one place further than the digits that stand there
@@ -156,8 +164,10 @@ export const drawings = {
   digits: { joined: byDigits, points: function* () { for (let n = 0; ; n++) yield n; } },
   primes: { joined: bySquares, points: function* () { for (let n = 5; ; n += 4) if (isPrime(n)) yield n; } },
 };
+/** The first `n` points of a drawing, for a whole number n from 0 on. */
 export const firstPoints = (side, n) => {
   const out = [];
+  if (n === 0) return out;
   for (const p of drawings[side].points()) if (out.push(p) === n) return out;
 };
 /** The first partner on the other side for `x`; `pairs` is a list of [digits, prime]. */

@@ -14,6 +14,7 @@ export default function Game() {
   const [open, setOpen] = useState(0);
   const [past, setPast] = useState<{ m: number; t: number }[]>([]);
   const m = TILES.reduce((v, q, i) => (on[i] ? v * q : v), 1);
+  const n = (m * m - 1) / 4;
   const end = useMemo(() => lost(m), [m]);
   const hit = open === end ? meets(m, end) : null;
   const go = (t: number) => {
@@ -74,13 +75,16 @@ export default function Game() {
             </li>
           ))}
         </ol>
+        <p className="sq__note">
+          In the list of the integers they test {n + 1}, {n + 2}, {n + 3} and so on.
+        </p>
         <p aria-live="polite">
           {hit ? (
             <>
-              <b>Lost at {end}.</b> The crossing {hit[0]} to the right and {hit[1]} above lies on the circle. {before === 1 ? "One chance has" : `${before || "No"} ${before ? "chances have" : "chance has"}`} passed before.
+              <b>Lost at {end}:</b> {n + (end + 1) / 4} = {hit[0]}² + {hit[1]}². The crossing {hit[0]} to the right and {hit[1]} above lies on the circle. {before === 1 ? "One chance has" : `${before || "No"} ${before ? "chances have" : "chance has"}`} passed before.
             </>
           ) : open ? (
-            `At ${open} the circle meets no crossing. The chance has passed.`
+            `At ${open} the circle meets no crossing, for ${n + (open + 1) / 4} is not a sum of two squares. The chance has passed.`
           ) : (
             "Nothing is opened yet."
           )}

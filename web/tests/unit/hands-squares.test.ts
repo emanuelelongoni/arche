@@ -38,6 +38,7 @@ test("in twelve rows only the chances stay that the factors make safe", () => {
   const stay = (m: number) => Array.from({ length: 16 }, (_, i) => 4 * i + 3).filter((t) => Array.from({ length: 12 }, (_, i) => 2 * i + 1).every((c) => !meets(m * c, t)));
   assert.deepEqual(stay(207), [3, 15, 23, 27, 39, 51]);
   assert.deepEqual(stay(21), [3, 7, 15, 35, 39, 51, 63]);
+  assert.ok(stay(209).includes(15) && meets(209 * 25, 15)); // luck for twelve rows
 });
 test("the last column hits at the latest at the chance that the proof names", () => {
   for (let m = 1; m < 4000; m += 2) {

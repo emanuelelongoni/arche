@@ -151,8 +151,9 @@ def both():
         stairs += [(fx(m), low), (fx(m), fy(k))]
         low = fy(k)
     out.append(path("l", (fx(1), fy(1)), *stairs, (fx(end), low)))
-    for i in range(0, 14 * 9):
-        m = int(10 ** (i / 9)) // 2 * 2 + 1
+    diameters = sorted({int(10 ** (i / 9)) // 2 * 2 + 1 for i in range(14 * 9)})
+    assert len(diameters) == 121
+    for m in diameters:
         j = chance(m)
         assert j <= column(m) + 1e-9
         out.append(dot("c", fx(m), fy(j), 3))

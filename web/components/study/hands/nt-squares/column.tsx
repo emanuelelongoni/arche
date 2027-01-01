@@ -12,8 +12,9 @@ const W = 320;
 /** The paper looks for a crossing in one column only. The reader chooses the column and sees at which chance it hits. */
 export default function Column() {
   const mine = own.use().m;
-  const all = mine && mine >= 21 && mine <= 4389 && !GIVEN.includes(mine) ? [...GIVEN, mine] : GIVEN;
   const [m, setM] = useState(GIVEN[0]);
+  // A chosen diameter stays in the list while the reader plays on with another one.
+  const all = [...new Set([...GIVEN, m, ...(mine && mine >= 21 && mine <= 4389 ? [mine] : [])])];
   const h = (m - 1) / 2;
   const first = (v: number) => Math.round(0.35 * v);
   const [x, setX] = useState(first(GIVEN[0]));
@@ -56,14 +57,14 @@ export default function Column() {
           In the column <b>{x}</b> the first crossing outside has the height {y}. There the paper hits at {t}, after <b>{chances(before(x))}</b>.
         </p>
         <p>
-          {seen[0] === seen[1] ? "Is there a column in which it hits sooner?" : `Your best column so far is ${best}, with ${chances(before(best))} before the hit. `}
+          {seen[0] === seen[1] ? "Is there a column in which it hits sooner?" : `The best column between those that you have tried is ${best}, with ${chances(before(best))} before the hit. `}
           {best !== x && (
             <button type="button" className="sq__to" onClick={() => go(best)}>
               go there
             </button>
           )}
         </p>
-        <p className="sq__note">Below the quarter circle: the number of chances before the hit, for each column that you have tried.</p>
+        <p className="sq__note">Below the quarter circle: the number of chances before the hit, for all columns between those that you have tried.</p>
       </div>
     </div>
   );

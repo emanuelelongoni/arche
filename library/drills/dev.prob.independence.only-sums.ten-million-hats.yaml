@@ -1,0 +1,103 @@
+owner: dev.prob.independence.only-sums.ten-million-hats
+piles:
+- name: ones
+  title: Count with ones
+  show: 2
+  note: '*Where may it happen?* Give each place a $0$ or a $1$, find the chance of one place, and add. Do not ask how the places hang together.'
+  items:
+  - id: dev.prob.independence.only-sums.ten-million-hats/changes
+    marks: {purpose: count-with-ones, capability: apply, about: [prob.finite.expectation], needs: [], world: a row of tosses, load: 1}
+    form: numbers
+    question: 'A fair coin is tossed $101$ times, and the tosses are independent. How often does the result differ from the one just before it, on average?'
+    rows:
+    - average
+    answer:
+    - 50
+    explanation: 'There are $100$ places between two neighbouring tosses. At each of them the two differ with the chance $\frac12$. So the average is $100 \cdot \frac12$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.only-sums.ten-million-hats/couples
+    marks: {purpose: count-with-ones, capability: apply, about: [prob.finite.expectation], needs: [], world: a round table, load: 2, belief: One has to know all seatings in order to find an average.}
+    form: numbers
+    question: 'Ten couples, $20$ people, sit down at a round table with $20$ chairs, all orders being equally likely. How many couples sit next to each other on average? Answer with a fraction.'
+    rows:
+    - average
+    answer:
+    - 20/19
+    explanation: 'Look at one couple. Wherever the first of them sits, the other one has one of the $19$ other chairs, all equally likely, and two of them are neighbours. So the chance is $\frac2{19}$, and $10 \cdot \frac2{19} = \frac{20}{19}$. The couples are in each other''s way, and it does not matter.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.only-sums.ten-million-hats/days
+    marks: {purpose: count-the-other-side, capability: apply, about: [prob.finite.expectation], needs: [], world: throws of a die, load: 2, belief: In six throws of a die nearly all six numbers come.}
+    form: choice
+    question: 'A fair die is thrown six times, and the throws are independent. How many different numbers come on average, roughly?'
+    options:
+    - about $4$
+    - about $5$
+    - about $6$
+    - about $3$
+    notes:
+    - ''
+    - 'Give a $1$ to each of the six numbers that comes at least once. What is its chance?'
+    - 'All six come only with the chance $\frac{720}{46656}$, less than two per cent.'
+    - 'Each number comes with a chance of more than one half.'
+    answer: 0
+    explanation: 'A given number is missing with the chance $\left(\frac56\right)^6 \approx 0.335$. So it comes with a chance of about $0.665$, and the average is about $3.99$. One adds over the six numbers and not over the six throws.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.only-sums.ten-million-hats/collector
+    marks: {purpose: a-wait-is-a-sum, capability: apply, about: [prob.finite.coupons], needs: [], world: pictures in packets, load: 2, belief: With six kinds of pictures six packets or a few more are enough on average.}
+    form: numbers
+    question: 'In every packet there is one of $6$ pictures, each with the same chance, whatever was in the packets before. You buy packets one by one until you have all six pictures. How many packets do you buy on average?'
+    rows:
+    - average
+    answer:
+    - 14.7
+    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, whatever came before. So one waits for more than $j$ packets with the chance $\left(1 - \frac m6\right)^j$, and the sum of these chances over $j = 0, 1, 2, \dots$ is the average wait. For a wait of $w$ packets is longer than $j$ for exactly $w$ numbers $j$, namely $0, 1, \dots, w - 1$. So in the sum the chance of a wait of $w$ packets is counted $w$ times, and since no term is negative, the order of adding does not matter. The sum is $\frac6m$. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
+    lean:
+      status: open
+      scope: To be written.
+- name: corners
+  title: Are the two laws enough?
+  show: 2
+  note: '*Move a grain round four corners.* If the average of $g(X,Y)$ notices it, the two laws are not enough.'
+  items:
+  - id: dev.prob.independence.only-sums.ten-million-hats/which-free
+    marks: {purpose: are-the-laws-enough, capability: recognise, about: [prob.independence.only-sums], needs: [], world: two dice, load: 2, belief: Only for independent variables can an average be found from the two laws.}
+    form: choice
+    many: true
+    question: '$X$ and $Y$ take the values $1, \dots, 6$. You know the law of $X$ and the law of $Y$, and nothing else. Which of these averages can you calculate?'
+    options:
+    - '$E(3X - Y)$'
+    - '$E(X^2 + Y^2)$'
+    - '$E\bigl((X + Y)^2\bigr)$'
+    - the average of the larger one of the two numbers
+    notes:
+    - 'This is $3E(X) - E(Y)$.'
+    - 'This is $E(X^2) + E(Y^2)$, a function of $X$ plus a function of $Y$.'
+    - 'This contains $2E(XY)$.'
+    - 'Let both have the law of a fair die. If $X = Y$ always, it is $3.5$. If $Y = 7 - X$ always, it is $5$.'
+    answer:
+    - 0
+    - 1
+    explanation: 'The functions must have the form $a(x) + b(y)$. For the square of the sum look at the corners: $(1+1)^2 + (2+2)^2 = 20$, but $(1+2)^2 + (2+1)^2 = 18$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.independence.only-sums.ten-million-hats/variance
+    marks: {purpose: pairs-for-the-variance, capability: recognise, about: [prob.finite.expectation], needs: [], world: a wrong proof, load: 2, belief: The variance of a sum is always the sum of the variances.}
+    form: fault
+    question: 'A fair coin is tossed once. Let $X$ be $1$ for heads and $0$ for tails, and $Y = 1 - X$. Which is the first line that is false?'
+    lines:
+    - $E(X + Y) = E(X) + E(Y) = 1$.
+    - $\operatorname{Var}(X) = \operatorname{Var}(Y) = \frac14$.
+    - $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) = \frac12$.
+    - So $X + Y$ is sometimes different from $1$.
+    answer: 2
+    explanation: '$X + Y$ is always $1$, so its variance is $0$. The averages may always be added, and the variances only if $E(XY) = E(X)E(Y)$. Here $E(XY) = 0$ and $E(X)E(Y) = \frac14$. The one variable makes good what the other one lacks.'
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Keep the record of how each text was written, lifted, sparked and checked.
+
+    python3 tools/quality.py                          check the checklist and all records
+    python3 tools/quality.py status [<id or prefix> …] what each text has, and what comes next
+    python3 tools/quality.py files <id>               the files of a text, and the mark of their state
+    python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"
+                                                      enter a pass: draft, lift, spark, check or audit
+
+An audit brings its verdicts in a file: --verdicts audit.yaml, in the form of docs/quality/briefs/audit.md.
+docs/quality/README.md explains it all. The record says what was done, and not that the text is good.
+"""
+import argparse
+import datetime
+import hashlib
+import pathlib
+import re
+import sys
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+PASSES = ("draft", "lift", "spark", "check", "audit")
+ORDER = ("draft", "lift", "spark", "check")
+VERDICTS = ("meets", "slip", "short", "none")
+LIVE = re.compile(r"^:{2,3}live\s+([a-z0-9-]+/[a-z0-9-]+)", re.M)
+
+
+def read(path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def checklist(root=ROOT):
+    return read(root / "docs/quality/checklist.yaml")
+
+
+def files(text, root=ROOT):
+    """What a reader meets in a reading, and the claims behind it."""
+    source = root / f"library/developments/{text}.md"
+    if not source.exists():
+        raise SystemExit(f"{text}: there is no reading of this name")
+    found = [source, root / f"library/drills/{text}.yaml"]
+    found += sorted(p for p in (root / f"library/developments/{text}").rglob("*") if p.is_file())
+    found += [root / f"web/components/study/hands/{name}.tsx"
+              for name in sorted(set(LIVE.findall(source.read_text(encoding="utf-8"))))]
+    return [p for p in found if p.exists()]
+
+
+def without_certificates(x):
+    if isinstance(x, dict):
+        return {k: without_certificates(v) for k, v in x.items() if k != "lean"}
+    return [without_certificates(v) for v in x] if isinstance(x, list) else x
+
+
+def state(text, root=ROOT):
+    """A short mark of what a reader sees. A new certificate or a line of the front matter does not change it."""
+    mark = hashlib.sha256()
+    for path in files(text, root):
+        if path.name == "mathematics.yaml" or path.suffix == ".html":
+            continue
+        content = path.read_text(encoding="utf-8", errors="replace")
+        if path.suffix == ".md":
+            content = re.sub(r"\A---\n.*?\n---\n", "", content, flags=re.S)
+        elif path.suffix == ".yaml":
+            content = repr(without_certificates(yaml.safe_load(content)))
+        mark.update(f"{path.name}\0{content}\0".encode())
+    return mark.hexdigest()[:12]
+
+
+def newer(version, items):
+    return [i["id"] for i in items["floor"] if i["since"] > version]
+
+
+def ready_for_astra(text, root=ROOT):
+    """Astra reads a text only after all three passes of Opus (the owner, 1 January 2027).
+
+    True if a lift and after it a spark are on record. A spark that changed nothing is entered too. The draft need
+    not be on record, since the readings from before that day have none, and there is no lift without a text.
+    """
+    path = root / f"library/quality/{text}.yaml"
+    last = {p["pass"]: n for n, p in enumerate(read(path)["passes"])} if path.exists() else {}
+    return "lift" in last and last["lift"] < last.get("spark", -1)
+
+
+def situation(record, now, items):
+    """(what was done, what comes next)"""
+    passes = record["passes"] if record else []
+    last = {p["pass"]: n for n, p in enumerate(passes)}
+    done = " ".join(p for p in PASSES if p in last) or "-"
+    short = slips = []
+    if "audit" in last:
+        verdicts = passes[last["audit"]]["verdicts"]
+        short, slips = ([k for k, v in verdicts.items() if v["is"] == kind] for kind in ("short", "slip"))
+    if "lift" not in last:
+        if "audit" in last and not short and passes[last["audit"]]["state"] == now:
+            return done, f"mend the slips: {', '.join(slips)}" if slips else "nothing: an audit found no gap"
+        return done, "lift" + (f" ({', '.join(short)})" if short else "")
+    if last.get("spark", -1) < last["lift"]:
+        return done, "spark"
+    if last.get("check", -1) < last["spark"]:
+        return done, "check"
+    check = passes[last["check"]]
+    if check["state"] != now:
+        return done, "check (the text has changed since)"
+    if late := newer(check["checklist"], items):
+        return done, f"look at the new items: {', '.join(late)}"
+    return done, "nothing"
+
+
+def problems(root=ROOT):
+    bad, items = [], checklist(root)
+    ids = [i["id"] for part in ("floor", "palette") for i in items[part]]
+    bad += [f"checklist: {i} stands twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for part, keys in (("floor", ("asks", "see", "seen")), ("palette", ("idea", "seen"))):
+        for item in items[part]:
+            bad += [f"checklist: {item['id']} has no `{k}`" for k in (*keys, "since") if not item.get(k)]
+            if item.get("since", 0) > items["version"]:
+                bad.append(f"checklist: {item['id']} is newer than the checklist")
+            bad += [f"checklist: {item['id']} names {name}, which does not exist"
+                    for name in re.findall(r"dev\.[a-z0-9.-]*[a-z0-9]", str(item.get("seen")))
+                    if not (root / f"library/developments/{name}.md").exists()]
+    floor = {i["id"]: i for i in items["floor"]}
+    for path in sorted((root / "library/quality").glob("*.yaml")):
+        name, record = path.stem, read(path)
+        if record.get("text") != name or not (root / f"library/developments/{name}.md").exists():
+            bad.append(f"{path.name}: `text` must be the name of the file and of a reading")
+        for n, entry in enumerate(record.get("passes") or [], 1):
+            where = f"{path.name}, entry {n}"
+            bad += [f"{where}: `{k}` is missing" for k in ("pass", "by", "date", "checklist", "state", "says")
+                    if not entry.get(k)]
+            if entry.get("pass") not in PASSES:
+                bad.append(f"{where}: {entry.get('pass')} is no pass")
+            if not 1 <= entry.get("checklist", 0) <= items["version"]:
+                bad.append(f"{where}: there is no version {entry.get('checklist')} of the checklist")
+            if entry.get("pass") == "audit":
+                bad += [f"{where}: {b}" for b in wrong_verdicts(entry, floor)]
+    return bad
+
+
+def wrong_verdicts(entry, floor):
+    given, bad = entry.get("verdicts") or {}, []
+    bad += [f"no verdict on {i}" for i, item in floor.items()
+            if i not in given and item["since"] <= entry.get("checklist", 0)]
+    for i, v in given.items():
+        if v.get("is") not in VERDICTS:
+            bad.append(f"{i}: the verdict is meets, slip, short or none")
+        elif v["is"] == "none" and "where" not in floor.get(i, {"where": ""}):
+            bad.append(f"{i} holds for every text, so `none` is no verdict on it")
+        elif v["is"] != "none" and not v.get("at"):
+            bad.append(f"{i}: a verdict needs a quotation or a place")
+        elif v["is"] in ("slip", "short") and not v.get("mend"):
+            bad.append(f"{i}: say what would mend it")
+    return bad
+
+
+def note(args, root=ROOT):
+    items, path = checklist(root), root / f"library/quality/{args.text}.yaml"
+    entry = {"pass": args.kind, "by": args.by, "date": datetime.date.today(), "checklist": items["version"],
+             "state": state(args.text, root), "says": args.says}
+    if args.kind == "audit":
+        if not args.verdicts:
+            raise SystemExit("an audit needs --verdicts")
+        entry["verdicts"] = read(pathlib.Path(args.verdicts))["verdicts"]
+        if bad := wrong_verdicts(entry, {i["id"]: i for i in items["floor"]}):
+            raise SystemExit("\n".join(bad))
+    record = read(path) if path.exists() else {"text": args.text, "passes": []}
+    record["passes"].append(entry)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
+    print(f"{args.text}: {args.kind} entered. Next: {situation(record, entry['state'], items)[1]}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="command")
+    sub.add_parser("status").add_argument("names", nargs="*")
+    sub.add_parser("files").add_argument("text")
+    n = sub.add_parser("note")
+    n.add_argument("text")
+    n.add_argument("kind", choices=PASSES)
+    n.add_argument("--by", required=True)
+    n.add_argument("--says", required=True)
+    n.add_argument("--verdicts")
+    args = ap.parse_args()
+    if args.command == "files":
+        print(*(p.relative_to(ROOT) for p in files(args.text)), sep="\n")
+        print("state", state(args.text))
+    elif args.command == "note":
+        note(args)
+    elif args.command == "status":
+        items = checklist()
+        records = {p.stem: read(p) for p in (ROOT / "library/quality").glob("*.yaml")}
+        texts = sorted(p.stem for p in (ROOT / "library/developments").glob("dev.*.md")
+                       if (any(p.stem.startswith(n) for n in args.names) if args.names else p.stem in records))
+        for text in texts:
+            done, after = situation(records.get(text), state(text), items)
+            print(f"{text}\n    done: {done}\n    next: {after}")
+        if not texts:
+            print("no text with a record" if not args.names else "no reading of this name")
+    else:
+        bad = problems()
+        print("\n".join(bad) or f"checklist {checklist()['version']} and the records are in order")
+        return bool(bad)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

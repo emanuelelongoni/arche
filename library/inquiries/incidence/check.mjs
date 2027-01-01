@@ -136,10 +136,19 @@ for (let i = 0; i < 3000; i++) {
   const l = X.through(a, b, true);
   for (const p of [a, b]) assert(Math.abs(X.height(l, p[0]) - p[1]) < 1e-9);
   const xs = [pick(21, 3), pick(21, 3)].map((r) => r.map((x) => x - 10).sort((x, y) => x - y)), m = X.miss(xs, false);
-  if (m && X.pappus(xs, false).last.every((p) => Math.hypot(...p) < 100)) assert(Math.abs(m.gap) < 1e-6, `${JSON.stringify(xs)} ${m.gap}`);
+  if (m) assert(m.on, JSON.stringify(xs));
+  // the decision with fractions and the rounded distance agree where the crossings are not far away, with coins on half steps
+  for (const bent of [false, true]) {
+    const half = xs.map((r) => r.map((x) => x / 2)), h = X.miss(half, bent), { last } = X.pappus(half, bent);
+    assert.equal(h === null, last.some((p) => !p));
+    if (h && last.every((p) => Math.hypot(...p) < 100)) assert.equal(h.on, X.away(h.ln, last[1]) < 1e-8, JSON.stringify([half, bent]));
+  }
 }
 assert(Math.abs(X.miss(X.bentStart, false).gap) < 1e-9);
 assert(Math.abs(X.miss(X.bentStart, true).gap) > 0.5);
+// crossings that are thousands of steps away: rounding alone would report a miss here
+assert.equal(X.miss([[10, 6.5, 8.5], [-9, -3, -6.5]], true).on, true);
+assert.equal(X.bentWords([[10, 6.5, 8.5], [-9, -3, -6.5]], true), "For these positions the ninth row is there with broken lines, too. Not all of the three crossings lie in the picture.");
 // the distance to a broken line, compared with many points of it; and nine rows although all six lines are broken between the coins
 for (const xs of [X.bentStart, [[-7, 0, 2], [-4, 0, 8]], [[-9, 0, 5], [-8, 1, 7]]]) {
   const { ln, gap } = X.miss(xs, true), [x, y] = X.pappus(xs, true).last[1];

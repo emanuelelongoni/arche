@@ -1,0 +1,45 @@
+id: lin.plane.product.proof
+kind: proof
+cluster: lin-plane
+status: draft
+title: Follow the columns
+gist: A table is known from what it does to the simplest lists.
+body: |-
+  *The argument*
+
+  *Step 1.* The product does one thing after the other. The map $x\mapsto Ax$ respects sums and multiples, and $Bx=x_1b^{(1)}+\cdots+x_kb^{(k)}$, where $b^{(j)}$ is the $j$-th column of $B$. So $A(Bx)=x_1Ab^{(1)}+\cdots+x_kAb^{(k)}$, and this is $(AB)x$, because $Ab^{(j)}$ is the $j$-th column of $AB$. If a table $D$ has $Dx=A(Bx)$ for all $x$, take for $x$ the list with a $1$ at the place $j$ and zeros elsewhere. Then $Dx$ is the $j$-th column of $D$, and it is $Ab^{(j)}$.
+
+  *Step 2.* The brackets may be moved. Both $((AB)C)x$ and $(A(BC))x$ are $A(B(Cx))$ by Step 1. Two tables that do the same with every list are equal. The two rules for sums follow from the formula for the entries.
+
+  *Step 3.* A product is undone backwards. By (b) $(B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B$, and this does nothing. The same is true for the other order.
+
+  *Step 4.* The determinants are multiplied. For arrows $p,q$ of the plane put $[p,q]=p_1q_2-q_1p_2$. Multiplying out gives $[Ap,Aq]=\delta\,[p,q]$, where $\delta$ is the determinant of $A$. Take for $p$ and $q$ the columns of $B$. Then $[p,q]$ is the determinant of $B$, and $[Ap,Aq]$ is that of $AB$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/tables.yaml
+  original: true
+references: []
+proves: lin.plane.product
+requires:
+- atom: lin.plane.tables
+  capability: apply
+  reason: A table is known from its columns, which are images.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: First one, then the other
+  output: The product does one thing after the other.
+- id: s2
+  title: Brackets
+  output: The brackets may be moved.
+  after:
+  - s1
+- id: s3
+  title: Undoing
+  output: A product is undone backwards.
+  after:
+  - s2
+- id: s4
+  title: Determinants
+  output: The determinants are multiplied.

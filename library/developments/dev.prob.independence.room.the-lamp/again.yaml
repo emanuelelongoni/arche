@@ -7,7 +7,7 @@
   say: For each set of coins that is not empty, ask whether the number of heads in it is odd. For two different sets, turn over a coin that lies in only one of them. This exchanges equally likely results, and it changes one answer and not the other.
 - part: How much room independence needs
   ask: How many outcomes of positive weight do $n$ variables need, none of them constant with the chance $1$?
-  say: At least $2^n$ if they are independent, one for each choice of two values. At least $n + 1$ if every two are independent. For each variable choose a value with a chance strictly between $0$ and $1$, write $1$ where it is taken and $0$ elsewhere, and subtract the average. These lists of numbers are at right angles to each other and to the constant $1$.
+  say: Fix for each variable two values with a positive chance. If the variables are independent, each of the $2^n$ ways to pick one of its two values for every variable needs an outcome of its own. So they need at least $2^n$. At least $n + 1$ if every two are independent. For each variable choose a value with a chance strictly between $0$ and $1$, write $1$ where it is taken and $0$ elsewhere, and subtract the average. These lists of numbers are at right angles to each other and to the constant $1$.
 - part: The safe way
   ask: How can one prove step by step that many variables are independent?
   say: Show that each new variable is independent of the list of all earlier ones. Independence of each single earlier one is not enough.

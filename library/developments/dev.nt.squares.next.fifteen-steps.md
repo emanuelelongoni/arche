@@ -71,7 +71,7 @@ They all have a factor in common with the diameter. But this is not the whole ru
 
 ## Why some chances always pass
 
-[A positive integer is a sum of two squares exactly if each prime that is $3$ modulo $4$ occurs in it an even number of times](/read/dev.nt.squares.which.three-comes-twice). Call these primes, $3, 7, 11, 19, 23, 31, \dots$, the *bad* primes. They [come only in pairs][^pairs]. So a chance passes as soon as one bad prime occurs in $m^2 + t$ an odd number of times. The division by $4$ changes nothing in this.
+[A positive integer is a sum of two squares exactly if each prime that is $3$ modulo $4$ occurs in it an even number of times](/read/dev.nt.squares.which.three-comes-twice). Call these primes, $3, 7, 11, 19, 23, 31, \dots$, the *bad* primes. In a sum of two squares they [come only in pairs][^pairs]. So a chance passes as soon as one bad prime occurs in $m^2 + t$ an odd number of times. The division by $4$ changes nothing in this.
 
 [^pairs]: If a bad prime $q$ divides $x^2 + y^2$, it divides $x$ and $y$, for otherwise $-1$ would be a square modulo $q$. So $q^2$ can be taken out, again and again.
 
@@ -105,7 +105,7 @@ So with a diameter divisible by $3, 7, 11, \dots, 4k - 1$ the first $k$ chances 
 For each $k \ge 1$ there are infinitely many positive integers $n$ such that none of the numbers $n + 1, \dots, n + k$ is a sum of two squares.
 :::
 
-There are infinitely many, since each odd multiple of such a diameter will do as well. The step across this gap, from one sum of two squares to the next, has at least the length $k + 1$. More generally, [the Chinese remainder theorem](/read/dev.ring.crt.family.many-ideals) can give each of finitely many neighbours, before $n$ or after it, a bad prime of its own. The problem “Lonely numbers” needs this.
+There are infinitely many, since each odd multiple of such a diameter will do as well. The step across this gap, from one sum of two squares to the next, has at least the length $k + 1$. More generally, [the Chinese remainder theorem](/read/dev.ring.crt.family.many-ideals) can give each of finitely many neighbours, before $n$ or after it, a bad prime of its own, which divides it exactly once. The problem “Lonely numbers” needs this.
 
 :::recall guess
 This was your guess:
@@ -231,16 +231,16 @@ It lets $26$ pass: after the $16$ safe ones ten more, by luck. Until the paper h
 Which of the two promises is nearer to the truth?
 
 :::figure both
-To the right the diameter, and upwards how many chances the paper needs until it hits. On both scales each power of ten takes the same room. The light dots are $121$ odd diameters, at about equal distances on this scale. Above the curve the last column lets nothing pass. Up to the stairs, from the diameter $3$ on, a well-built diameter of this size makes the chances safe. Most of the light dots are not built, so many lie lower. The dark dot is the way of the earth.
+To the right the diameter, and upwards how many chances the paper needs until it hits. On both scales each power of ten takes the same room. The light dots are $121$ odd diameters, from $7$ on at about equal distances on this scale. Above the curve the last column lets nothing pass. Up to the stairs, from the diameter $3$ on, a well-built diameter of this size makes the chances safe. Most of the light dots are not built, so many lie lower. The dark dot is the way of the earth.
 :::
 
 The dots stay low, but each speaks of one circle, and the question is about the worst one. What should one expect? About $16$ of a hundred numbers up to $10^{10}$ are sums of two squares. Toss a coin instead, once for each number, that falls on the good side in $16$ of a hundred cases. Then the longest wait should be [about $120$][^coin]. The longest step up to $10^{10}$ really has the length $105$, and it begins at $6067500388$. The column promises only that no step there is longer than about $900$, and design gives us a step of at least $7$.
 
 [^coin]: A computer counted $1637624157$ sums of two squares from $0$ to $10^{10}$, a share of $p \approx 0.164$. With the coin a wait is longer than $\ell$ in a share $(1 - p)^\ell$ of the cases. From $\ell = 119$ on, one expects less than one such case.
 
-So the truth seems to lie far below the fourth root. Landau showed in $1908$ that [the share of sums of two squares falls very slowly to $0$](/read/dev.nt.squares.which.three-comes-twice), like a constant times $\frac1{\sqrt{\log n}}$. With such a coin the longest steps would grow only like $(\log n)^{3/2}$. This is a guess from chance and not a theorem, for the sums of two squares are not drawn by lot.
+So the truth seems to lie far below the fourth root. Landau showed in $1908$ that [the share of sums of two squares falls very slowly to $0$](/read/dev.nt.squares.which.three-comes-twice), like [a constant times $\frac1{\sqrt{\log n}}$](https://arxiv.org/abs/1712.07243). With such a coin the longest steps would grow only like $(\log n)^{3/2}$. This is a guess from chance and not a theorem, for the sums of two squares are not drawn by lot.
 
-Where is the proof missing? Ours uses one column, and there are about $\sqrt n$ of them. In each of them the first crossing outside has an $a^2 + b^2$ that is too large by something between $0$ and, at most, about $2\sqrt n$. These amounts look random, and with so many columns some should miss by very little. But *should* is not *must*. In the last column the miss is small because the step is small. Of the others nobody can exclude that on some circle far out they all miss widely at once.
+Where is the proof missing? Ours uses one column, and there are about $\sqrt n$ of them. In each of them the first crossing outside has an $a^2 + b^2$ that is too large by something between $0$ and, at most, about $2\sqrt n$. These amounts look random, and with so many columns some should miss by very little. But *should* is not *must*. In the last column the miss is small because the step is small. Nobody can exclude that on some circles far out none of the others comes much nearer.
 
 So no smaller power of $n$ has been proved since [$1947$][^bambah], and [it is not even known whether the longest steps become small compared with $\sqrt[4]n$](https://arxiv.org/abs/1706.07380). Ben Green has the question in [his list of a hundred open problems](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf): *is there always a sum of two squares between $X - \frac1{10}\sqrt[4]X$ and $X$?* (For small $X$ it fails, so ask it for large ones.)
 
@@ -267,7 +267,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 :::write both-sides proof | Lonely numbers
 Show that for each $k \ge 1$ there is a sum of two squares $s$ such that none of the $k$ numbers after $s$ and none of the $k$ numbers before $s$ is a sum of two squares.
 +++ hint
-Here the diameter does not help: inside the circle its square has to shrink by $1, 5, 9, 13, 17, \dots$, and these numbers have no bad prime to hand on. So give each of the $2k$ neighbours a bad prime of its own, which divides it exactly once. [Remainders for several moduli may be prescribed at will, if no two of the moduli have a common factor](/read/dev.ring.crt.family.many-ideals). Which remainder modulo $q^2$ makes sure that $q$ occurs exactly once? And which numbers are surely sums of two squares? (Squares will not do, for $t^2 + 1^2$ comes right after $t^2$.)
+Here the diameter does not help: inside the circle its square has to shrink by $1, 5, 9, 13, 17, \dots$, and the first of these numbers, up to $17$, have no bad prime to hand on. So give each of the $2k$ neighbours a bad prime of its own, which divides it exactly once. [Remainders for several moduli may be prescribed at will, if no two of the moduli have a common factor](/read/dev.ring.crt.family.many-ideals). Which remainder modulo $q^2$ makes sure that $q$ occurs exactly once? And which numbers are surely sums of two squares? (Squares will not do, for $t^2 + 1^2$ comes right after $t^2$.)
 +++ hint
 Let $s$ be a prime that is $1$ modulo $4$. By a theorem of Dirichlet there are infinitely many primes that leave a given remainder modulo a number $M$, if this remainder and $M$ have no common factor. Which $M$ do you need?
 +++

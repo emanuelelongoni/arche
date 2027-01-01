@@ -142,7 +142,7 @@ def both():
     # Diameters that are safe by their factors for the first k chances, the smallest ones by the rule of the text.
     need = lambda m, t: any(q % 4 == 3 and all(q % r for r in range(2, math.isqrt(q) + 1)) and (e := power(t, q)) % 2 and 2 * power(m, q) > e for q in range(3, t + 1, 4) if t % q == 0)
     safe, m = [], 1
-    for q in (3, 7, 11, 19, 23, 3, 31, 43, 47, 59):
+    for q in (3, 7, 11, 19, 23, 3, 31, 43, 47, 59, 67):
         m *= q
         k = next(k for k in range(1, 99) if not need(m, 4 * k - 1)) - 1
         safe.append((m, k))

@@ -351,7 +351,7 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     const of = wanted.has("proof") && doc.kind === "proof" ? byId(x).get(doc.id.replace(/\.proof.*$/, "")) : undefined;
     let s = score[i] + 0.9 * (of ? Math.max(name, ...ways.map((w) => named(x, of.called, w, whole, false))) : name);
     // Its own name still counts, and an exercise written for the thing itself counts more than one that uses it.
-    if (things && doc.kind === "problem") s += Math.max(0, ...(doc.trains ?? []).map((t) => (things.get(t) ?? 0) * (doc.id.startsWith(`x.${t}.`) ? 0.7 : 0.45)));
+    if (things && doc.kind === "problem") s += Math.max(0, ...(doc.trains ?? []).map((t, k) => (things.get(t) ?? 0) * (doc.id.startsWith(`x.${t}.`) ? 0.7 : k < (doc.most ?? 0) ? 0.6 : 0.45)));
     if (share && n < 120) s += 1.2 * written(x.rows()[i], wantedFormulas);
     return { doc, score: s * worth(doc), at: i };
   });

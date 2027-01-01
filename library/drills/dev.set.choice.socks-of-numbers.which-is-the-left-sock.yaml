@@ -1,0 +1,280 @@
+owner: dev.set.choice.socks-of-numbers.which-is-the-left-sock
+piles:
+- name: rules
+  title: Is it a rule for the pair?
+  show: 2
+  place: after the remark on all fractions at once
+  note: >-
+    *Does it depend on the number with which I begin?* If one may take another number of the same set and gets another
+    answer, it is no rule for the pair.
+  items:
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/same-pair
+    marks:
+      purpose: same-pair
+      capability: recognise
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: sets of the form x plus the fractions
+      load: 1
+      belief: Numbers that look different belong to different pairs.
+    form: choice
+    many: true
+    question: >-
+      Which of these numbers belong to the same pair as $\sqrt2$, that is, lie in $\sqrt2+\mathbb Q$ or in $-\sqrt2+\mathbb
+      Q$?
+    options:
+    - $\sqrt2-\frac13$
+    - $2\sqrt2$
+    - $5-\sqrt2$
+    - $\frac{\sqrt2}2$
+    notes:
+    - ''
+    - Take away $\sqrt2$, and then add it.
+    - ''
+    - Take away $\sqrt2$, and then add it.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      $\sqrt2-\frac13$ differs from $\sqrt2$ by a fraction, and $5-\sqrt2$ differs from $-\sqrt2$ by one. But $2\sqrt2-\sqrt2$
+      and $2\sqrt2+\sqrt2$ are $\sqrt2$ and $3\sqrt2$, and neither is a fraction. So $2\sqrt2$ belongs to another
+      pair. And $\frac{\sqrt2}2$ does as well.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/which-rule
+    marks:
+      purpose: rule-for-pairs
+      capability: select
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: proposed rules
+      load: 2
+      belief: A rule that gives an answer for each number is a rule for the pairs.
+    form: choice
+    many: true
+    question: >-
+      For the sets $x+\mathbb Z$ and $-x+\mathbb Z$ with irrational $x$: which of these say for every pair which
+      one is the left sock?
+    options:
+    - the one that has a number between $0$ and $\frac12$
+    - the one that contains a positive number
+    - the one whose negative numbers come nearer to $0$
+    - the one of which the numbers have an even digit before the point
+    notes:
+    - ''
+    - Does not the other one have such a number too?
+    - ''
+    - Add $1$ to a number.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      In the first, the number between $0$ and $1$ is one for each set, and the two are $r$ and $1-r$. They are
+      never equal. The third says the same about the first numbers to the left of $0$. They are $r-1$ and $-r$,
+      and again one is nearer to $0$. In the second every set has positive and negative numbers. In the fourth the
+      first digit depends on the number that one takes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/which-first
+    marks:
+      purpose: steps-first
+      capability: apply
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: steps of one over n
+      load: 2
+      belief: Who is first with whole steps is first with finer steps too.
+    form: choice
+    question: >-
+      Let $x=0.3\dots$ be an irrational number between $0.30$ and $0.31$. Which set is first to the right of $0$
+      with whole steps, and which with steps of $\frac12$?
+    options:
+    - both times the set of $x$
+    - first that of $x$, then that of $-x$
+    - first that of $-x$, then that of $x$
+    notes:
+    - What is $\frac12-x$?
+    - ''
+    - What is $1-x$?
+    answer: 1
+    explanation: >-
+      With whole steps the first numbers are $x\approx0.3$ and $1-x\approx0.7$, so the set of $x$ is first. With
+      half steps the first numbers are $x\approx0.3$ and $\frac12-x\approx0.2$. Now the set of $-x$ is first.
+    lean:
+      status: open
+      scope: To be written.
+- name: halves
+  title: One half of everything
+  show: 2
+  place: after the box on the socks
+  note: >-
+    *Nearly all of some interval.* A set with a length larger than $0$ fills some interval nearly completely. So
+    if a set has a length and shifts by fractions do not change it, its length is $0$ or what it lacks has the length $0$.
+  items:
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/invariant-sets
+    marks:
+      purpose: no-share
+      capability: reconstruct
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: sets that fractions do not move
+      load: 3
+      belief: A set that fractions do not move can have any share.
+    form: choice
+    question: >-
+      A set $A$ of real numbers does not change if it is moved by any fraction, and it has a length, perhaps an
+      infinite one. What can be said about it?
+    options:
+    - It fills one half of every interval.
+    - Its length is $0$, or what it lacks has the length $0$.
+    - It is empty or the whole line.
+    notes:
+    - Does it fill some interval nearly completely?
+    - ''
+    - What about the set of the fractions?
+    answer: 1
+    explanation: >-
+      Suppose that its length is not $0$, and let $\varepsilon>0$ be small. Then there is an interval of which less than
+      the share $\varepsilon$ is missing. One can choose it so that its length $h$ is a fraction smaller than $\varepsilon$.
+      Shifts by fractions carry it side by side along the interval from $0$ to $1$, up to two rests at the ends that are
+      shorter than $\varepsilon$. So less than $3\varepsilon$ is missing there. This holds for each $\varepsilon$, so what
+      is missing from $0$ to $1$ has the length $0$, and by the shifts the same is true everywhere.
+      Examples are the set of the fractions, with the length $0$, and the set of the irrational numbers, for which
+      only a set of length $0$ is missing. One half is not possible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/three-quarters
+    marks:
+      purpose: enough-overlap
+      capability: apply
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: two sets in an interval
+      load: 2
+      belief: For the contradiction one needs nearly the whole interval.
+    form: numbers
+    question: >-
+      In an interval $I$ of the length $100$ a set $A$ has at least $76$. Mirror both, $A$ and $I$, and then move both
+      by the same number, so that $12$ of the moved interval lie outside $I$. Let $B$ be the set that $A$ has become.
+      At least how much of $B$ lies in $I$? Add this to the length of the part of $A$ in $I$. By how much is
+      the sum of the two lengths larger than $100$, at least?
+    rows:
+    - part of B in the interval
+    - excess of the sum over 100
+    answer:
+    - 64
+    - 40
+    explanation: >-
+      In the moved interval $B$ has at least $76$. At most $12$ of this lie outside, so at least $64$ lie in the
+      interval. The two lengths have at least the sum $76+64=140$. But $I$ has only the length $100$, so $A$ and $B$ have a
+      common part of the length $40$ at least. For the left socks $B$ is $-A$ itself, if one moves by a fraction.
+    lean:
+      status: open
+      scope: To be written.
+- name: kinds
+  title: What has been shown?
+  show: 2
+  place: after the recall on the left sock
+  note: >-
+    *Known, possible, provable.* These words are not the same. Ask of each sentence whether it speaks of what people
+    have found, of what there is, or of what axioms give.
+  items:
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/vitali-fault
+    marks:
+      purpose: vitali-step
+      capability: explain
+      about:
+      - set.size.vitali
+      needs: []
+      world: shifts of a set
+      load: 2
+      belief: Vitali's set has the length 0, because it has so few numbers.
+    form: fault
+    question: >-
+      Somebody wants to give a length to Vitali's set $V$. Here $V$ has exactly one number from each class $x+\mathbb
+      Q$, and all its numbers lie between $0$ and $1$. Which is the first line that is false?
+    lines:
+    - The sets $V+q$ for different fractions $q$ have no number in common.
+    - All of them have the same length, if they have one.
+    - As $V$ has only one number from each class, its length is $0$.
+    answer: 2
+    explanation: >-
+      If $V$ had the length $0$, countably many shifts of it would together have the length $0$. But the shifts
+      by all fractions between $-1$ and $1$ cover everything between $0$ and $1$. That $V$ has only one number from
+      each class is no reason for the length $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/which-proved
+    marks:
+      purpose: three-statements
+      capability: state
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: statements about rules
+      load: 2
+      belief: That no rule is known is the same as that there is none.
+    form: choice
+    question: >-
+      Somebody announces a rule for the left socks that uses only intervals, complements and unions of countably
+      many sets. What do you know without having read it?
+    options:
+    - It may be right. Until now only no rule was known.
+    - It is wrong.
+    - It is right if one accepts the axiom of choice.
+    notes:
+    - Has the set that it gives a length?
+    - ''
+    - Does the axiom give a length to the set?
+    answer: 1
+    explanation: >-
+      Every set that is made in this way from intervals has a length, and no set of left socks has one. So there
+      must be a mistake. This does not depend on whether rules are known, and it is no question of axioms.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.socks-of-numbers.which-is-the-left-sock/listed-pairs
+    marks:
+      purpose: list-of-pairs
+      capability: select
+      about:
+      - set.choice.socks-of-numbers
+      needs: []
+      world: families of pairs
+      load: 3
+      belief: Every infinite choice from pairs is as hard as the socks.
+    form: choice
+    many: true
+    question: For which of these families of pairs can one prove without any axiom of choice that there is a choice from all the
+      pairs? (Take Solovay's assumption for granted.)
+    options:
+    - all sets of two different real numbers
+    - all pairs $x+\mathbb Z$ and $-x+\mathbb Z$ with irrational $x$
+    - all pairs $x+\mathbb Q$ and $-x+\mathbb Q$ with irrational $x$
+    - a thousand pairs of socks
+    notes:
+    - ''
+    - ''
+    - What would the chosen sets be together?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: >-
+      From two different numbers take the smaller one. That is a rule for every family, however large. For the sets
+      $x+\mathbb Z$ and $-x+\mathbb Z$ we have found a rule. For finitely many pairs no axiom is needed. For the
+      sets with all fractions every choice gives a set without a length, and under Solovay's assumption one cannot
+      prove that there is one, not even with dependent choice.
+    lean:
+      status: open
+      scope: To be written.

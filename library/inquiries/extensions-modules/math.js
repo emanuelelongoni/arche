@@ -53,7 +53,7 @@ export const addWords = (a, b) => {
 export const over = (t, a, c, d) => t[c] + t[d] - t[(c + d) % t.length] + (c + d >= t.length ? a : 0);
 export const bad = (t, a) => range(t.length).flatMap((c) => range(t.length).filter((d) => over(t, a, c, d))).length;
 export const opinion = (t, a, c, u) => t[(c + u) % t.length] - t[u] - (c + u >= t.length ? a : 0);
-/** The most frequent opinion on the place c, how many places have it, and whether another one is as frequent. Then the height nearer to 0 wins, and after that the opinion that is read first, in the order of the places. */
+/** The most frequent opinion on the place c, how many places have it, and whether another one is as frequent. Then the opinion with the smallest offset wins, that is, the one nearest to c times the screw, and after that the one that is read first, in the order of the places. */
 export const poll = (t, a, c) => {
   const n = new Map();
   for (const u of range(t.length)) n.set(opinion(t, a, c, u), (n.get(opinion(t, a, c, u)) ?? 0) + 1);
@@ -67,7 +67,7 @@ export const shareWords = (t, a) => {
 };
 export const voteWords = (t, a) => {
   const v = vote(t, a), r = v.map((x) => x[0]), n = bad(r, a), least = Math.min(...v.map((x) => x[1])), ties = v.filter((x) => x[2]).length;
-  return `The places have voted. The weakest winner has ${least} of ${t.length} votes. ${ties ? `For ${ties} ${ties === 1 ? "place" : "places"} several opinions were equally frequent. Then the height nearer to the thick line was taken, and if both are equally near, the one that was read first. ` : ""}${n ? `The new choice has a carry in ${n} pairs.` : "The new choice has no carry at all."}`;
+  return `The places have voted. The weakest winner has ${least} of ${t.length} votes. ${ties ? `For ${ties} ${ties === 1 ? "place" : "places"} several opinions were equally frequent. Then the height nearest to the thick line was taken, and among those equally near the one that was read first. ` : ""}${n ? `The new choice has a carry in ${n} pairs.` : "The new choice has no carry at all."}`;
 };
 
 // ribbons: a motion is [sign of x, sign of y, shift in quarters of a step]
@@ -81,7 +81,7 @@ export const closure = (names) => {
   }
   return all;
 };
-export const kinds = ["shifts only", "with the long reflection", "with a glide", "with upright mirrors", "with half turns", "with everything", "with everything but the pure long reflection"];
+export const kinds = ["shifts only", "with the long reflection", "with a glide", "with upright mirrors", "with half turns", "with all four places and a pure long reflection", "with all four places and only glides over “long”"];
 /** The number of the kind, from 0 to 6, and whether half a step was a shift too. */
 export const kind = (names) => {
   const all = closure(names), place = (e, d) => all.some((g) => g[0] === e && g[1] === d), pure = all.some((g) => g[0] === 1 && g[1] === -1 && g[2] === 0), half = all.some((g) => g[0] === 1 && g[1] === 1 && g[2] === 2);

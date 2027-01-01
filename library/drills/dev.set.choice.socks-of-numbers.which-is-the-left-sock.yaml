@@ -164,18 +164,18 @@ piles:
     question: >-
       In an interval $I$ of the length $100$ a set $A$ has at least $76$. Mirror both, $A$ and $I$, and then move both
       by the same number, so that $12$ of the moved interval lie outside $I$. Let $B$ be the set that $A$ has become.
-      At least how much of $B$ lies in $I$? And by how much do the parts of $A$ and $B$ in $I$ together exceed the
-      length of $I$ at least?
+      At least how much of $B$ lies in $I$? Add this to the length of the part of $A$ in $I$. By how much is
+      the sum of the two lengths larger than $100$, at least?
     rows:
     - part of B in the interval
-    - excess
+    - excess of the sum over 100
     answer:
     - 64
     - 40
     explanation: >-
       In the moved interval $B$ has at least $76$. At most $12$ of this lie outside, so at least $64$ lie in the
-      interval. Together they have at least $76+64=140$, and this is $40$ too much for two sets without a common
-      element. For the left socks $B$ is $-A$ itself, if one moves by a fraction.
+      interval. The two lengths have at least the sum $76+64=140$. But $I$ has only the length $100$, so $A$ and $B$ have a
+      common part of the length $40$ at least. For the left socks $B$ is $-A$ itself, if one moves by a fraction.
     lean:
       status: open
       scope: To be written.

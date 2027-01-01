@@ -29,7 +29,7 @@ All four are Opus 5.6. Each pass is usually shorter than the one before. The che
 **2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Use it in two ways:
 
 - *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
-- *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner may name another one or several.
+- *text against reference*, to see where a text stands. There are two references. `dev.nt.squares.next.fifteen-steps` was judged by the owner (1 January 2027). `dev.prob.chance.one-coin.three-friends` is the writer's choice, and the owner has not judged it.
 
 ## The record
 
@@ -90,10 +90,10 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 **1, 1 January 2027.** Made from what the second pass changed in the 37 readings of the night before (pull requests 3775, 3776, 3778, 3779), and from 394 findings of Astra on 36 of them. The trial:
 
-- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs a human reader too.
+- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs human readers too. The owner compared one pair, the sums of two squares, and not blindly: "Superior in all respects. Not too long."
 - *Is an audit reliable?* Two pairs of auditors worked on the same text without knowing of each other. They agreed on 18 of 18 and on 15 of 18 verdicts, and both pairs named the same best change.
 - *Does the floor find real gaps?* A reading about the Gibbs phenomenon never used this name. A page asked a question to which its tool opened on the answer.
 - *What was changed?* At first there was only `meets` and `short`, and every text came out short in about ten items, good ones too. So `slip` was added. With it a lifted text had no `short` left at its check.
 - *Against the reference* an older reading lost clearly (85 per cent), and after lift and spark narrowly (66 per cent).
 - *What the passes broke:* the check of the two readings found one false sentence and twelve places that mislead or do not work, two of them older than the lift. The false sentence, a takeaway, had lost a condition of its theorem. This is the commonest fault in Astra's findings as well, and the item `copies` comes from it.
-- *What is not solved:* length. Both texts grew, one from 2,400 to 3,600 words, although the brief asks for cuts, and the blind readers found both heavier towards the end. The next version should deal with this.
+- *Length.* Both texts grew, one from 2,400 to 3,600 words, and the blind readers found both heavier towards the end. The owner did not find the one on squares too long. So the brief for the lift has no limit any more, and only asks that each part earns its place. The owner has not judged the longer one.

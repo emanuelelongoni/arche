@@ -36,6 +36,8 @@ export interface Doc {
   called: string[];
   /** For a problem: the entries on whose pages it stands as an exercise. */
   trains?: string[];
+  /** How many of them, from the first, it really trains. */
+  most?: number;
   /** How much rests on it. */
   used: number;
   /** What must stand before the name, because the name alone would read as true: "Not true:", "Counterexample to:", or FROM. */
@@ -167,6 +169,8 @@ function* entries(): Generator<Entry> {
   }
   const trains = new Map<string, string[]>();
   const train = (p: string, id: string) => trains.set(p, [...new Set([...(trains.get(p) ?? []), id])]);
+  // What it trains comes first; the rest it only uses.
+  for (const [p, a] of heads) if (a.kind === "problem") for (const t of incoming(p).practises) train(p, t);
   for (const id of heads.keys()) for (const p of incoming(id).problems) train(p, id);
   // The exercises of a lesson have its name: x.grp.cosets.lagrange.01.
   for (const [p, a] of heads) if (a.kind === "problem" && heads.has(p.replace(/^x\.(.+)\.[^.]+$/, "$1"))) train(p, p.replace(/^x\.(.+)\.[^.]+$/, "$1"));
@@ -182,7 +186,7 @@ function* entries(): Generator<Entry> {
     const name = oneLine(heading.replace(/\*+/g, "")).replace(/^[a-z]/, (c) => c.toUpperCase());
     const main = a.kind !== "problem" && a.kind !== "explanation" && !/\.(?:proof|comparison|witness)/.test(id);
     yield {
-      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(a.kind === "problem" && trains.has(id) && { trains: trains.get(id) }), ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
+      doc: { href: `/atom/${id}`, id, kind: a.kind, name, plain: plainText(name), says: a.gist ? oneLine(nameless(a.gist)) : titled ? opening(a.body, 130) : "", where: place.get(a.cluster) ?? familyTitle(a.cluster), used: x.usedBy.filter((u) => !u.startsWith("x.")).length + x.proofs.length, ...(a.kind === "problem" && trains.has(id) && { trains: trains.get(id), ...(x.practises.length && { most: x.practises.length }) }), ...(untrue && (a !== about ? { lead: untrue.cut ? "Counterexample to a claim that begins:" : "Counterexample to:" } : "said" in untrue ? { lead: untrue.cut ? FROM : "Not true:" } : untrue.claim && { claim: untrue.claim, ...(untrue.cut && { cut: untrue.cut }) })) },
       names: [...(names[id] ?? []), ...(untrue && a === about && titleOf(id) ? [nameless(titleOf(id)!)] : []), ...(main ? [tail(id), ...(told.get(id) ?? [])] : [])],
       texts: textsOf(a),
     };

@@ -1,0 +1,394 @@
+/* The five views (DESIGN.md, "The views"). Each has the paper and the ink of its picture; the names are those of the
+   rest of the site, so that the line at the top follows. */
+.view {
+  --hot: #a86f0c;
+  --soft: #f3e3bd;
+  --card: #fbfdf6;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--air);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.42;
+}
+.view[data-view="rests-on"] {
+  --air: #f4f8ec;
+  --air-2: #fbfdf6;
+  --ink: #1f3327;
+  --ink-3: #4d5e51;
+  --ink-4: #58695c;
+  --rule-strong: #c9d6bd;
+}
+.view[data-view="throws-light-on"] {
+  color-scheme: dark;
+  --air: #0c1d22;
+  --air-2: #12282e;
+  --card: #12282eee;
+  --ink: #f3ecd9;
+  --ink-3: #a3b8b3;
+  --ink-4: #a3b8b3;
+  --rule-strong: #2f4a50;
+  --sign: #f3ecd9;
+  --hot: #ffd27a;
+  --soft: #3b3a26;
+}
+.view[data-view="is-a-case-of"] {
+  --air: #ffffff;
+  --air-2: #ffffff;
+  --card: #fffffff2;
+  --ink: #161616;
+  --ink-3: #5a5a5a;
+  --ink-4: #5a5a5a;
+  --rule-strong: #d9d9d9;
+  --hot: #cc2a1e;
+  --soft: #fbe0dc;
+}
+.view[data-view="is-made-of"] {
+  --air: #efcf82;
+  --air-2: #fdf6e2;
+  --card: #fdf6e2f5;
+  --ink: #2b2411;
+  --ink-3: #594b27;
+  --ink-4: #655630;
+  --rule-strong: #d3b970;
+  --hot: #1d5c8f;
+  --soft: #cfe2ee;
+}
+.view[data-view="is-proved-by"] {
+  color-scheme: dark;
+  --air: #7c2628;
+  --air-2: #6a1e21;
+  --card: #6a1e21;
+  --ink: #fff3e2;
+  --ink-3: #eac9b4;
+  --ink-4: #eac9b4;
+  --rule-strong: #a34d49;
+  --sign: #fff3e2;
+  --hot: #ffd27a;
+  --soft: #93393a;
+}
+.view .top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: var(--ink);
+}
+.view .quiet {
+  color: var(--ink-4);
+  font-size: 15.5px;
+}
+.view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--air);
+  color: var(--ink);
+  font-family: var(--font-body);
+  touch-action: none;
+  cursor: grab;
+}
+.view canvas:active {
+  cursor: grabbing;
+}
+.view :focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 2px;
+}
+.view canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+/* ── Beside the picture, the same in words ──────────────────────────────────────────────── */
+.view__side {
+  position: absolute;
+  z-index: 4;
+  left: 16px;
+  top: 72px;
+  width: 368px;
+  max-height: calc(100% - 88px);
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 18px 20px 20px;
+  background: var(--card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+}
+.view__side h1 {
+  margin: 0 0 6px;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 30px;
+  line-height: 1.08;
+}
+.view__side h2 {
+  margin: 0 0 4px;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.2;
+}
+.view__side h3 {
+  margin: 18px 0 2px;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-4);
+}
+.view__side p {
+  margin: 0 0 10px;
+}
+.view__side input {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  margin: 6px 0 4px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 22px;
+}
+.view__side input::placeholder {
+  color: var(--ink-4);
+  opacity: 1;
+}
+.view__side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.view__side li {
+  padding: 7px 0;
+  border-top: 1px solid var(--rule-strong);
+}
+.view__side li button,
+.view__side li a {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.3;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.view__side li button:hover,
+.view__side li a:hover {
+  color: var(--hot);
+}
+.view__side small {
+  display: block;
+  color: var(--ink-4);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.view__side summary {
+  padding: 8px 0;
+  color: var(--ink-4);
+  font-size: 15.5px;
+  cursor: pointer;
+}
+.view__said {
+  margin-top: 16px;
+}
+.view__close {
+  float: right;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -10px 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.view__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.view__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.view__side .view__row {
+  margin: 8px 0;
+}
+.view__row > * {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 20px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15.5px;
+  line-height: 1.35;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.view__row--small > * {
+  min-height: 34px;
+  padding: 5px 11px;
+}
+.view__side .view__row a:hover {
+  color: inherit;
+}
+.view__side summary::marker {
+  color: var(--ink-4);
+}
+.view__row > :hover,
+.view__row > [aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--hot);
+}
+
+/* ── The cloth ──────────────────────────────────────────────────────────────────────────── */
+.loom {
+  --warp: linear-gradient(90deg, transparent calc(50% - 1px), #fff3e238 0 calc(50% + 1px), transparent 0);
+  position: absolute;
+  inset: 56px 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 24px 60px 404px;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.loom table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+.loom th {
+  font-weight: 400;
+}
+.loom button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.loom thead > tr > * {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 160px;
+  padding: 0 0 6px;
+  vertical-align: bottom;
+  background: var(--air);
+}
+.loom thead button {
+  display: block;
+  margin: auto;
+  padding: 10px 4px;
+  font-style: italic;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.loom tbody td {
+  height: 30px;
+  padding: 0;
+  background: var(--warp);
+}
+.loom td[data-thread] {
+  background:
+    var(--warp),
+    linear-gradient(transparent calc(50% - 1px), var(--dye) 0 calc(50% + 1px), transparent 0);
+}
+.loom td i {
+  display: block;
+  width: var(--knot);
+  height: var(--knot);
+  margin: auto;
+  border-radius: 50%;
+  background: var(--dye);
+}
+.loom tbody th {
+  max-width: 310px;
+  padding: 0 12px 0 0;
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom tbody button {
+  padding: 4px 0;
+}
+.loom [data-dye="0"] { --dye: #f7dfb8; }
+.loom [data-dye="1"] { --dye: #f2a65e; }
+.loom [data-dye="2"] { --dye: #e9c7d3; }
+.loom [data-dye="3"] { --dye: #9fd0c3; }
+.loom [data-dye="4"] { --dye: #f6c945; }
+.loom tbody tr {
+  scroll-margin: 170px 0 60px;
+}
+.loom [data-on] {
+  --dye: var(--hot);
+}
+.loom [data-on] th button,
+.loom tr:hover th button,
+.loom [aria-pressed="true"] {
+  color: var(--hot);
+}
+
+/* The bar has a line of its own. */
+@media (max-width: 1239px) {
+  .view__side {
+    top: 114px;
+    max-height: calc(100% - 130px);
+  }
+  .loom {
+    top: 102px;
+  }
+}
+@media (max-width: 760px) {
+  .view {
+    font-size: 16px;
+  }
+  .view__side {
+    left: 8px;
+    right: 8px;
+    top: auto;
+    bottom: 8px;
+    width: auto;
+    max-height: 40%;
+    padding: 14px 16px;
+  }
+  .view__side h1 {
+    font-size: 25px;
+  }
+  /* What is chosen needs the little room there is. */
+  .view__side:has(.view__said) > :is(h1, p) {
+    display: none;
+  }
+  .loom {
+    padding: 0 8px 44vh;
+  }
+  .loom table {
+    min-width: 680px;
+  }
+  .loom tbody th,
+  .loom thead td {
+    left: 0;
+    background: var(--air);
+  }
+  .loom tbody th {
+    position: sticky;
+    z-index: 1;
+    max-width: 150px;
+  }
+  .loom thead td {
+    z-index: 3;
+  }
+}

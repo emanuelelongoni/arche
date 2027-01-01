@@ -34,7 +34,8 @@ const TAKES = [0.4, 0.8];
 /** Particles, and the steps in which somebody comes far in a subject. */
 const MANY = 1200;
 const STEPS = 11;
-const TURNS = 14;
+/** How often all sets are shaken at the end. */
+const SHAKES = 6;
 
 const chance = (e: Evidence, held: boolean) => {
   const g = Math.min(0.6, Math.max(0.12, e.guess));
@@ -77,155 +78,198 @@ export interface Belief {
   edge: number[];
 }
 
+/** How likely it is that somebody has come to each step in a subject, by what they said (0 to 1), or null where they said nothing. */
+const reached = (f: number | null) =>
+  Float64Array.from({ length: STEPS }, (_, t) => {
+    const x = t / (STEPS - 1);
+    // Whoever has not begun is at the first step. Few who say so have come farther, and most of whom nothing was asked.
+    if (!f) return t ? (f === null ? 0.3 * Math.exp(-2.5 * x) : 0.15 * Math.exp(-4 * x) + 0.01) : 1;
+    return Math.exp(-(((x - f) / 0.35) ** 2) / 2) + 0.05;
+  });
+
 /**
  * Sets of readings that fit the answers. A set is likely when each reading in it stands on what it needs, and when
  * it reaches about as far in each subject as the reader said (`from`, 0 to 1, or null where they said nothing; one
- * number serves for all). An answer changes the weights of the sets. When few of them carry most of the weight they
- * are drawn anew and shaken, so that they do not become all alike.
+ * number serves for all). The sets are built reading by reading, each choice weighed by the answers about that
+ * reading. When few sets carry most of the weight they are drawn anew. At the end all are shaken, so that they do not
+ * stay alike: reading by reading, and one subject after the other as a whole. Without the second a set that has come
+ * far in a subject hardly ever finds back, and with some hundred readings the outcome hung on the luck of the draw.
  *
  * What was held before and what was learned here are kept apart. Somebody who reads one page after the other and
  * answers well has learned those pages; it does not show that they knew the pages around them already. So the sets are
  * first of what was there before, and what was read here is added at the end.
  */
-export function believe(nodes: Node[], from: number | (number | null)[], evidence: Evidence[], many = MANY): Belief {
+export function believe(nodes: Node[], from: number | (number | null)[], evidence: Evidence[], many = MANY, seed = 20261224): Belief {
   const N = nodes.length;
-  const random = dice(20261224);
+  const random = dice(seed);
   const deep = depths(nodes);
   const tree = nodes.map((n) => n.tree ?? 0);
   const T = Math.max(0, ...tree) + 1;
   const members = Array.from({ length: T }, (_, k) => tree.flatMap((x, i) => (x === k ? [i] : [])));
   const above: number[][] = nodes.map(() => []);
   nodes.forEach((n, i) => n.needs.forEach((j) => above[j].push(i)));
+  // For each subject, the readings of others that need one of its own.
+  const abroad = members.map((own, k) => [...new Set(own.flatMap((i) => above[i].filter((u) => tree[u] !== k)))]);
   // chances[t * N + i]: reading i is held by somebody who has come as far as t and has what it needs. After it the
   // logarithms of the four cases: held or not, and what it needs there or not.
   const chances = new Float64Array(STEPS * N);
   const logs = new Float64Array(4 * STEPS * N);
   for (let t = 0; t < STEPS; t++)
     deep.forEach((d, i) => {
-      const c = Math.min(0.96, Math.max(0.04, 1 / (1 + Math.exp(-7 * ((t / (STEPS - 1)) * 1.3 - 0.15 - d)))));
+      // At the first step one has not begun, and what somebody has is there by chance.
+      const c = t ? Math.min(0.96, Math.max(0.04, 1 / (1 + Math.exp(-7 * ((t / (STEPS - 1)) * 1.3 - 0.15 - d))))) : 0.04;
       chances[t * N + i] = c;
       [1 - c * LOOSE, 1 - c, c * LOOSE, c].forEach((p, k) => (logs[(i * 4 + k) * STEPS + t] = Math.log(p)));
     });
-  // Where nothing was said, most people have not begun.
-  const far = Array.from({ length: T }, (_, k) => {
-    const f = typeof from === "number" ? from : (from[k] ?? null);
-    return Float64Array.from({ length: STEPS }, (_, t) => (f === null ? Math.exp((-2.5 * t) / (STEPS - 1)) : Math.exp(-(((t / (STEPS - 1) - f) / 0.35) ** 2) / 2) + 0.05));
-  });
-  const draw = (w: Float64Array) => {
-    let sum = 0;
-    for (let i = 0; i < w.length; i++) sum += w[i];
+  const far = members.map((_, k) => reached(typeof from === "number" ? from : (from[k] ?? null)));
+  const total = far.map((f) => f.reduce((a, b) => a + b, 0));
+  const draw = (w: Float64Array, sum: number) => {
     let x = random() * sum;
     for (let i = 0; i < w.length; i++) if ((x -= w[i]) < 0) return i;
     return w.length - 1;
   };
+  const byReading: Evidence[][] = nodes.map(() => []);
+  const learned: Evidence[][] = nodes.map(() => []);
+  for (const e of evidence) (e.after ? learned : byReading)[e.of].push(e);
+  // What the answers say about each reading, as chances if it is held and if it is not.
+  const yes = Float64Array.from(byReading, (es) => es.reduce((p, e) => p * chance(e, true), 1));
+  const no = Float64Array.from(byReading, (es) => es.reduce((p, e) => p * chance(e, false), 1));
+
   let sets = new Uint8Array(many * N);
   let reach = new Uint8Array(many * T);
-  const stands = (at: number, needs: number[]) => {
-    for (let k = 0; k < needs.length; k++) if (!sets[at + needs[k]]) return false;
-    return true;
+  // How many of its needs each reading lacks, in each set.
+  let lacks = new Uint8Array(many * N);
+  const flip = (at: number, i: number, to: number) => {
+    if (sets[at + i] === to) return;
+    sets[at + i] = to;
+    const up = above[i];
+    for (let u = 0; u < up.length; u++) lacks[at + up[u]] += to ? -1 : 1;
   };
   for (let s = 0; s < many; s++) {
-    for (let k = 0; k < T; k++) reach[s * T + k] = draw(far[k]);
-    for (let i = 0; i < N; i++) sets[s * N + i] = random() < chances[reach[s * T + tree[i]] * N + i] * (stands(s * N, nodes[i].needs) ? 1 : LOOSE) ? 1 : 0;
+    for (let k = 0; k < T; k++) reach[s * T + k] = draw(far[k], total[k]);
+    for (let i = 0; i < N; i++) lacks[s * N + i] = nodes[i].needs.length;
   }
-  // What the answers so far say about each reading, as chances if it is held and if it is not.
-  const says = nodes.map(() => [1, 1]);
-  const w = new Float64Array(STEPS);
-  const shake = () => {
-    for (let s = 0; s < many; s++) {
-      const at = s * N;
-      const r = s * T;
-      for (let i = 0; i < N; i++) {
-        const p = chances[reach[r + tree[i]] * N + i] * (stands(at, nodes[i].needs) ? 1 : LOOSE);
-        let yes = p * says[i][0];
-        let no = (1 - p) * says[i][1];
-        const up = above[i];
-        for (let u = 0; u < up.length; u++) {
-          const k = up[u];
-          const needs = nodes[k].needs;
-          let others = true;
-          for (let q = 0; q < needs.length; q++)
-            if (needs[q] !== i && !sets[at + needs[q]]) {
-              others = false;
-              break;
-            }
-          // Without the others it does not matter whether this one is there.
-          if (!others) continue;
-          const c = chances[reach[r + tree[k]] * N + k];
-          yes *= sets[at + k] ? c : 1 - c;
-          no *= sets[at + k] ? c * LOOSE : 1 - c * LOOSE;
-        }
-        sets[at + i] = random() * (yes + no) < yes ? 1 : 0;
-      }
-      for (let k = 0; k < T; k++) {
-        w.fill(0);
-        for (const i of members[k]) {
-          const row = (i * 4 + (sets[at + i] ? 2 : 0) + (stands(at, nodes[i].needs) ? 1 : 0)) * STEPS;
-          for (let t = 0; t < STEPS; t++) w[t] += logs[row + t];
-        }
-        const most = Math.max(...w);
-        for (let t = 0; t < STEPS; t++) w[t] = Math.exp(w[t] - most) * far[k][t];
-        reach[r + k] = draw(w);
-      }
-    }
-  };
   const weight = new Float64Array(many).fill(1);
   /** Draws the sets anew, evenly spaced, by their weights. */
   const renew = () => {
-    const total = weight.reduce((a, b) => a + b, 0);
-    const next = new Uint8Array(sets.length);
-    const nextReach = new Uint8Array(reach.length);
+    const all = weight.reduce((a, b) => a + b, 0);
+    const [oldSets, oldReach, oldLacks] = [sets, reach, lacks];
+    sets = new Uint8Array(many * N);
+    reach = new Uint8Array(many * T);
+    lacks = new Uint8Array(many * N);
     const start = random();
     let sum = 0;
     let s = -1;
     for (let k = 0; k < many; k++) {
-      const goal = ((k + start) / many) * total;
+      const goal = ((k + start) / many) * all;
       while (s < many - 1 && sum <= goal) sum += weight[++s];
-      next.set(sets.subarray(s * N, (s + 1) * N), k * N);
-      nextReach.set(reach.subarray(s * T, (s + 1) * T), k * T);
+      sets.set(oldSets.subarray(s * N, (s + 1) * N), k * N);
+      reach.set(oldReach.subarray(s * T, (s + 1) * T), k * T);
+      lacks.set(oldLacks.subarray(s * N, (s + 1) * N), k * N);
     }
-    sets = next;
-    reach = nextReach;
     weight.fill(1);
   };
-  const byReading: Evidence[][] = nodes.map(() => []);
-  const learned: Evidence[][] = nodes.map(() => []);
-  for (const e of evidence) (e.after ? learned : byReading)[e.of].push(e);
-  // With many answers several are taken in at once, so that the page need not wait for more than TURNS shakes.
-  const told = byReading.flatMap((es, i) => (es.length ? [i] : []));
-  const batch = Math.ceil(told.length / TURNS);
-  told.forEach((i, turn) => {
-    const es = byReading[i];
-    says[i] = [es.reduce((p, e) => p * chance(e, true), 1), es.reduce((p, e) => p * chance(e, false), 1)];
+  for (let i = 0; i < N; i++) {
     let sum = 0;
     let squares = 0;
-    const top = Math.max(...says[i]);
     for (let s = 0; s < many; s++) {
-      weight[s] *= says[i][sets[s * N + i] ? 0 : 1] / top;
+      const p = chances[reach[s * T + tree[i]] * N + i] * (lacks[s * N + i] ? LOOSE : 1);
+      const all = p * yes[i] + (1 - p) * no[i];
+      if (random() * all < p * yes[i]) flip(s * N, i, 1);
+      weight[s] *= all;
       sum += weight[s];
       squares += weight[s] ** 2;
     }
-    if ((turn + 1) % batch || (sum * sum) / squares > many / 2) return;
-    renew();
-    shake();
-  });
+    if ((sum * sum) / squares < many / 2) renew();
+    else for (let s = 0; s < many; s++) weight[s] /= sum;
+  }
   renew();
-  for (let k = Math.max(2, Math.min(8, told.length / 8)); k > 0; k--) shake();
+
+  const w = new Float64Array(STEPS);
+  const was = new Uint8Array(N);
+  /** How well the readings of other subjects fit to what a set holds of this one. */
+  const outside = (s: number, k: number) => {
+    let p = 1;
+    for (const u of abroad[k]) {
+      const c = chances[reach[s * T + tree[u]] * N + u] * (lacks[s * N + u] ? LOOSE : 1);
+      p *= sets[s * N + u] ? c : 1 - c;
+    }
+    return p;
+  };
+  const shake = () => {
+    for (let s = 0; s < many; s++) {
+      const at = s * N;
+      const r = s * T;
+      for (let k = 0; k < T; k++) {
+        // The subject as a whole: drawn anew as in the beginning, and taken if it fits better, or by chance.
+        const own = members[k];
+        const t0 = reach[r + k];
+        let ratio = 1 / outside(s, k);
+        for (const i of own) {
+          const c = chances[t0 * N + i] * (lacks[at + i] ? LOOSE : 1);
+          ratio /= c * yes[i] + (1 - c) * no[i];
+          was[i] = sets[at + i];
+        }
+        const t1 = draw(far[k], total[k]);
+        reach[r + k] = t1;
+        for (const i of own) {
+          const c = chances[t1 * N + i] * (lacks[at + i] ? LOOSE : 1);
+          const all = c * yes[i] + (1 - c) * no[i];
+          flip(at, i, random() * all < c * yes[i] ? 1 : 0);
+          ratio *= all;
+        }
+        if (random() >= ratio * outside(s, k)) {
+          reach[r + k] = t0;
+          for (const i of own) flip(at, i, was[i]);
+        }
+      }
+      for (let i = 0; i < N; i++) {
+        const p = chances[reach[r + tree[i]] * N + i] * (lacks[at + i] ? LOOSE : 1);
+        let have = p * yes[i];
+        let not = (1 - p) * no[i];
+        const mine = sets[at + i] ? 0 : 1;
+        const up = above[i];
+        for (let u = 0; u < up.length; u++) {
+          const k = up[u];
+          // Without the others it does not matter whether this one is there.
+          if (lacks[at + k] !== mine) continue;
+          const c = chances[reach[r + tree[k]] * N + k];
+          have *= sets[at + k] ? c : 1 - c;
+          not *= sets[at + k] ? c * LOOSE : 1 - c * LOOSE;
+        }
+        flip(at, i, random() * (have + not) < have ? 1 : 0);
+      }
+      for (let k = 0; k < T; k++) {
+        w.fill(0);
+        for (const i of members[k]) {
+          const row = (i * 4 + (sets[at + i] ? 2 : 0) + (lacks[at + i] ? 0 : 1)) * STEPS;
+          for (let t = 0; t < STEPS; t++) w[t] += logs[row + t];
+        }
+        let most = -Infinity;
+        for (let t = 0; t < STEPS; t++) if (w[t] > most) most = w[t];
+        let sum = 0;
+        for (let t = 0; t < STEPS; t++) sum += w[t] = Math.exp(w[t] - most) * far[k][t];
+        reach[r + k] = draw(w, sum);
+      }
+    }
+  };
+  for (let k = 0; k < SHAKES; k++) shake();
+
   const read = learned.flatMap((es, i) => (es.length ? [i] : []));
   const after = nodes.map((_, i) => [true, false].map((h) => learned[i].reduce((p, e) => p * chance(e, h), 1)));
   for (let s = 0; s < many; s++)
     for (const i of read) {
       // Whoever had it before has it still; otherwise the reading brought it or did not.
-      const p = sets[s * N + i] ? 0.97 : TAKES[stands(s * N, nodes[i].needs) ? 1 : 0];
-      const yes = p * after[i][0];
-      sets[s * N + i] = random() * (yes + (1 - p) * after[i][1]) < yes ? 1 : 0;
+      const p = sets[s * N + i] ? 0.97 : TAKES[lacks[s * N + i] ? 0 : 1];
+      const have = p * after[i][0];
+      flip(s * N, i, random() * (have + (1 - p) * after[i][1]) < have ? 1 : 0);
     }
   const held = nodes.map(() => 0);
   const edge = nodes.map(() => 0);
   for (let s = 0; s < many; s++)
     for (let i = 0; i < N; i++) {
       if (sets[s * N + i]) held[i] += 1 / many;
-      else if (stands(s * N, nodes[i].needs)) edge[i] += 1 / many;
+      else if (!lacks[s * N + i]) edge[i] += 1 / many;
     }
   return { nodes, sets, many, held, edge };
 }

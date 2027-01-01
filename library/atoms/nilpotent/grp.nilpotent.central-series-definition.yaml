@@ -14,3 +14,13 @@ source:
   last: 109
 references:
 - grp.nilpotent.eg-abelian-factors-not-central
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The condition on the chain is written with commutators.
+- atom: grp.nilpotent.central-modulo-n
+  capability: apply
+  reason: It translates that condition into centres of quotients.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: It shows that every term of the chain is normal.

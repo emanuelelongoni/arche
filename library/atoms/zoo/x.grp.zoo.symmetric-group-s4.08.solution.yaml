@@ -21,8 +21,14 @@ references:
 - grp.zoo.s4-cube
 annotations:
   technique_note:
-  - None from the registry. The solution computes in the model and uses the injectivity of the action
-    proved in the theorem.
+  - None from the registry. The solution computes in the model and uses the injectivity of the action proved in
+    the theorem.
   related_uses:
-  - The pair [[grp.zoo.pair-diagonals-and-pairings]]; [[grp.linear.finite-subgroups-of-so3]]; the tetrahedron
-    model of [[grp.zoo.a4]], in which the three half turns about face axes form $V$.
+  - The pair [[grp.zoo.pair-diagonals-and-pairings]]; [[grp.linear.finite-subgroups-of-so3]]; the tetrahedron model
+    of [[grp.zoo.a4]], in which the three half turns about face axes form $V$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.cubeHalfTurns
+  scope: The matrix g is an involution of SO(3) whose fixed line is spanned by (0,1,1) and which swaps d1 and d2
+    and fixes d3 and d4; an element of SO(3) acts as (12)(34) on the diagonals exactly when it is the half turn
+    about the x-axis. Rotations of the cube are taken as elements of SO(3) carrying each diagonal to a diagonal.

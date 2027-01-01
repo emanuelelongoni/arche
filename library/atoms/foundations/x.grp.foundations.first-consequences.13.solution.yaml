@@ -18,12 +18,12 @@ solves: x.grp.foundations.first-consequences.13
 techniques:
 - atom: tech.ask-what-the-proof-used
   citation: '[[tech.ask-what-the-proof-used]]: (b) is read off from the left-sided proof of [[grp.foundations.division-characterisation]],
-    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
-    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one $a_0S$
+    and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
 - atom: tech.drop-a-hypothesis
   citation: '[[tech.ask-what-the-proof-used]]: (b) is read off from the left-sided proof of [[grp.foundations.division-characterisation]],
-    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
-    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one $a_0S$
+    and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
 references:
 - grp.foundations.division-characterisation
 - grp.foundations.false-one-sided-division
@@ -35,11 +35,16 @@ references:
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: (b) is read off from the left-sided proof of [[grp.foundations.division-characterisation]],
-    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one
-    $a_0S$ and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
+    which used $aS = S$ for one element only. [[tech.drop-a-hypothesis]]: (a) drops the condition on one $a_0S$
+    and (c) weakens the condition on every $Sa$ to one $Sa_0$, and each finds a witness.'
   related_uses:
-  - The same economy appears in [[grp.foundations.finite-cancellative-monoid]], where only left cancellation
-    was used, and in the theorem on one-sided axioms, where a left identity and left inverses replace
-    the two-sided ones. The witnesses $x \ast y = x$ and $x \ast y = y$ are the smallest non-empty semigroups
-    that are not groups and have no zero element (an element $z$ with $zx = xz = z$ for every $x$); they
-    are standard first tests for any claim about semigroups.
+  - The same economy appears in [[grp.foundations.finite-cancellative-monoid]], where only left cancellation was
+    used, and in the theorem on one-sided axioms, where a left identity and left inverses replace the two-sided
+    ones. The witnesses $x \ast y = x$ and $x \ast y = y$ are the smallest non-empty semigroups that are not groups
+    and have no zero element (an element $z$ with $zx = xz = z$ for every $x$); they are standard first tests for
+    any claim about semigroups.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.firstConsequences13
+  scope: All three verdicts with witnesses for (a) and (c), a proof of (b) for every semigroup, and the facts aS=S
+    in a group and eS=Se=S in a monoid.

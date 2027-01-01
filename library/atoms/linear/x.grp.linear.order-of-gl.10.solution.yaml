@@ -31,8 +31,14 @@ annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'
   related_uses:
-  - The argument of (b) shows that every element of order $p$ in $GL_n(\mathbb{F}_p)$ fixes a non-zero
-    vector, the first case of [[grp.linear.p-subgroups-fix-a-vector]]. The automorphism in (c) generates
-    a group $C_4$ acting on $C_3^2$ with no non-trivial fixed points, from which a semidirect product
-    $C_3^2 \rtimes C_4$ of order $36$ is built ([[grp.products.semidirect-product]]). The number of automorphisms
-    of order $2$ is found in Exercise 17.
+  - The argument of (b) shows that every element of order $p$ in $GL_n(\mathbb{F}_p)$ fixes a non-zero vector, the
+    first case of [[grp.linear.p-subgroups-fix-a-vector]]. The automorphism in (c) generates a group $C_4$ acting
+    on $C_3^2$ with no non-trivial fixed points, from which a semidirect product $C_3^2 \rtimes C_4$ of order $36$
+    is built ([[grp.products.semidirect-product]]). The number of automorphisms of order $2$ is found in Exercise
+    17.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B28.lean
+  declaration: Arche.Lessons.Sol.L4.B28.automorphisms_c3c3
+  scope: All three parts for C3 x C3 written as a product of two cyclic groups, including that every automorphism
+    of order 3 fixes at least three elements, and the marking remark that GL_2(F_3) has 12 involutions other than
+    -I, each fixing three vectors. The marking remark on part (c) is left out.

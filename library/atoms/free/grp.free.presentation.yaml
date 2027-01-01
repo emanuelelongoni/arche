@@ -32,3 +32,19 @@ relations:
   reason: A presentation imposes only equations w = e and names one group, the largest satisfying them;
     a template may also impose exact orders (inequations) and the order of the group, and names a class
     of groups.
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The presented group is a quotient of the free group on the generators.
+- atom: grp.free.word
+  capability: read
+  reason: The relators are words, and a word has a value in the presented group.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: It extends the choice of the generators to a homomorphism from the free group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The presented group is defined as a quotient group.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns a homomorphism with the right kernel onto a group into a presentation of that group.

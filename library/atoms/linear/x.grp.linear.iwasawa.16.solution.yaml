@@ -38,21 +38,21 @@ source:
 solves: x.grp.linear.iwasawa.16
 techniques:
 - atom: tech.blocks-are-unions-of-suborbits
-  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]]
-    in (c), where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d)
-    and (e); [[tech.write-generators-as-commutators]] for $S_n'' = A_n$.'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c),
+    where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d) and (e); [[tech.write-generators-as-commutators]]
+    for $S_n'' = A_n$.'
 - atom: tech.iwasawa-criterion
-  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]]
-    in (c), where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d)
-    and (e); [[tech.write-generators-as-commutators]] for $S_n'' = A_n$.'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c),
+    where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d) and (e); [[tech.write-generators-as-commutators]]
+    for $S_n'' = A_n$.'
 - atom: tech.reach-a-known-generating-set
-  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]]
-    in (c), where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d)
-    and (e); [[tech.write-generators-as-commutators]] for $S_n'' = A_n$.'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c),
+    where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d) and (e); [[tech.write-generators-as-commutators]]
+    for $S_n'' = A_n$.'
 - atom: tech.write-generators-as-commutators
-  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]]
-    in (c), where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d)
-    and (e); [[tech.write-generators-as-commutators]] for $S_n'' = A_n$.'
+  citation: '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c),
+    where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d) and (e); [[tech.write-generators-as-commutators]]
+    for $S_n'' = A_n$.'
 references:
 - grp.actions.orbits-on-pairs
 - grp.linear.a5-by-iwasawa
@@ -66,10 +66,26 @@ references:
 - tech.write-generators-as-commutators
 annotations:
   technique_note:
-  - '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in
-    (c), where maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d)
-    and (e); [[tech.write-generators-as-commutators]] for $S_n'' = A_n$.'
+  - '[[tech.blocks-are-unions-of-suborbits]] in (b) and (e); [[tech.reach-a-known-generating-set]] in (c), where
+    maximality is shown by producing all transpositions; [[tech.iwasawa-criterion]] in (d) and (e); [[tech.write-generators-as-commutators]]
+    for $S_n'' = A_n$.'
   related_uses:
-  - '[[grp.permutations.normal-subgroups-of-sn]]; [[grp.linear.primitive-iff-maximal-stabiliser]]
-    applied to the subgroups $S_k \times S_{n-k}$ of $S_n$; orbits of a point stabiliser as orbits on
-    pairs, [[grp.actions.orbits-on-pairs]].'
+  - '[[grp.permutations.normal-subgroups-of-sn]]; [[grp.linear.primitive-iff-maximal-stabiliser]] applied to the
+    subgroups $S_k \times S_{n-k}$ of $S_n$; orbits of a point stabiliser as orbits on pairs, [[grp.actions.orbits-on-pairs]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B26.lean
+  declaration: Arche.Lessons.Sol.L4.B26.iwasawa_16_all
+  scope: 'Part (a), for any 2-subset P of four points. Part (b) for n at least 5: the three orbits of the stabiliser
+    with their sizes, and primitivity (from Mathlib). Part (c) in full: for 1 at most k at most n-1 the action on
+    k-subsets is primitive exactly unless n = 2k with k at least 2. Closing remarks: orbits on pairs of k-subsets
+    are given by the intersection size, there are min(k, n-k) sizes besides equality, and the action is 2-transitive
+    exactly for k = 1 or n-1. Part (d) for n at least 5: the hypotheses of the criterion, S_n'' = A_n and the list
+    of normal subgroups of S_n. The list is proved using simplicity of A_n from Mathlib, not by the criterion. The
+    identity [(a b), (a c)] = (a b c). For n = 4 the action on 2-subsets is not primitive and some non-trivial normal
+    subgroup does not contain the derived subgroup. Part (e) for n at least 5: A_n on 2-subsets is primitive and
+    faithful, its stabiliser has the same three orbits, and A_n is simple (from Mathlib). A_5: the stabiliser has
+    order 6, the 3-cycle on the other three points generates an abelian normal subgroup of it with conjugates generating
+    A_5, and A_5 is perfect and simple. A_6: the stabiliser has order 24 and normalises an abelian four-group whose
+    conjugates contain all double transpositions and generate A_6, which is perfect and simple. The identity (a
+    b)(d e)(b c)(d e) = (a b c). For n at least 4 the stabiliser of a point in S_n has no abelian normal subgroup
+    whose conjugates generate S_n.'

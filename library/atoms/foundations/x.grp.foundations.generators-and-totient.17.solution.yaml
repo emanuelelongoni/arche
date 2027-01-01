@@ -29,11 +29,11 @@ source:
 solves: x.grp.foundations.generators-and-totient.17
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
-    where the group $\mu_n$ is sorted by order and each class is identified.'
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
+    group $\mu_n$ is sorted by order and each class is identified.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2,
-    where the group $\mu_n$ is sorted by order and each class is identified.'
+  citation: '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
+    group $\mu_n$ is sorted by order and each class is identified.'
 references:
 - grp.foundations.elements-of-order-d-in-cyclic
 - grp.foundations.generators-of-cyclic
@@ -43,8 +43,13 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the
-    group $\mu_n$ is sorted by order and each class is identified.'
+  - '[[tech.tabulate-and-guess]] for (a) and (b); [[tech.count-elements-by-order]] in Step 2, where the group $\mu_n$
+    is sorted by order and each class is identified.'
   related_uses:
-  - The order-sorting proof of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise 16;
-    [[grp.zoo.circle]], whose finite-order elements are the roots of unity.
+  - The order-sorting proof of [[grp.foundations.totient-sum]], which is Step 2 counted instead of summed; Exercise
+    16; [[grp.zoo.circle]], whose finite-order elements are the roots of unity.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B21.lean
+  declaration: Arche.Lessons.Sol.L1.B21.ex_totient17
+  scope: The values of S(n) for n from 1 to 12, the sum of all n-th roots of unity, its decomposition into the sums
+    S(d), and S(n) equal to the Moebius function for every positive n. The closing remarks are left out.

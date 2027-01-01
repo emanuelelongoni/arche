@@ -13,8 +13,8 @@ source:
 solves: x.grp.zoo.symmetric-group-s4.04
 techniques:
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in
-    $e$, and the product of the orders.'
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in $e$, and
+    the product of the orders.'
 references:
 - grp.products.internal-semidirect-product
 - grp.zoo.f20
@@ -22,8 +22,14 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in $e$, and
-    the product of the orders.'
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup, a subgroup meeting it only in $e$, and the product
+    of the orders.'
   related_uses:
   - The complement proof of [[grp.zoo.s4-quotient-by-v4]]; [[grp.products.internal-semidirect-product]]; the affine
     group of $\mathbb{F}_p$ as translations extended by a point stabiliser ([[grp.zoo.f20]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B33.lean
+  declaration: Arche.Lessons.Sol.L8.B33.stabiliserMeetsKlein
+  scope: 'The missing step: the stabiliser of 4 meets V trivially and the non-identity elements of V move every
+    point. Also that it complements V, maps isomorphically onto S4/V, and S4/V is isomorphic to S3. The remarks
+    on which later step needs what are left out.'

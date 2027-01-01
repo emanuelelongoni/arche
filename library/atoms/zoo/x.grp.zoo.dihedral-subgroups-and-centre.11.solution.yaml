@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.11
 techniques:
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup
-    that meets it only in $e$ and whose product with it is the whole group.'
+  citation: '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets
+    it only in $e$ and whose product with it is the whole group.'
 references:
 - grp.classification.order-12
 - grp.products.crt
@@ -31,8 +31,14 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets
-    it only in $e$ and whose product with it is the whole group.'
+  - '[[tech.recognise-a-product-from-inside]]: a normal subgroup and a second normal subgroup that meets it only
+    in $e$ and whose product with it is the whole group.'
   related_uses:
-  - $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]); the group of the regular hexagon, $D_6 \cong C_2
-    \times S_3$; [[grp.classification.order-12]], where this group appears in the list.
+  - $C_6 \cong C_2 \times C_3$ ([[grp.products.crt]]); the group of the regular hexagon, $D_6 \cong C_2 \times S_3$;
+    [[grp.classification.order-12]], where this group appears in the list.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B20.lean
+  declaration: Arche.Lessons.Sol.L8.B20.split_centre
+  scope: 'Proved: for odd m, D_2m is isomorphic to C2 x D_m, with the stated properties of Z = <r^m> (the centre
+    when m is at least 3) and K = <r^2, s>; for even m at least 2, r^m lies in K, D_2m has an element of order 2m,
+    C2 x D_m has none, and the two are not isomorphic.'

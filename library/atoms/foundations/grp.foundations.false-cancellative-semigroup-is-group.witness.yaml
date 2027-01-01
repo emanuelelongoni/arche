@@ -2,9 +2,9 @@ id: grp.foundations.false-cancellative-semigroup-is-group.witness
 kind: witness
 cluster: foundations
 status: draft
-body: Positive integers under addition form a nonempty associative semigroup. Adding the same integer
-  on either side is injective. An identity would satisfy 1 + e = 1, forcing e = 0, outside the semigroup.
-  Hence it is not a group.
+body: Positive integers under addition form a nonempty associative semigroup. Adding the same integer on either
+  side is injective. An identity would satisfy 1 + e = 1, forcing e = 0, outside the semigroup. Hence it is not
+  a group.
 source:
   path: migration/source/blueprint/grp.foundations.yaml
   first: 183
@@ -15,3 +15,8 @@ requires:
 - atom: grp.foundations.neutral-element
   capability: apply
   reason: Testing an identity at the element 1 forces the only possible candidate to be zero.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B01.lean
+  declaration: Arche.Lessons.Sol.L1.B01.cancellative_semigroup_not_group
+  scope: The positive integers under addition are a non-empty associative cancellative semigroup with no identity
+    element, so not every non-empty cancellative semigroup is a group.

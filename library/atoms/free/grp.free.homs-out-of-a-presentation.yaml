@@ -23,3 +23,10 @@ relations:
   target: grp.solvable.abelianisation-universal-property
   reason: Statement 3 computes G/G' from a presentation by adding the commutators of generators; homomorphisms
     to abelian groups then factor through it, which is the universal property of the abelianisation.
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The homomorphisms start in a presented group.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The last part describes the quotient by this subgroup.

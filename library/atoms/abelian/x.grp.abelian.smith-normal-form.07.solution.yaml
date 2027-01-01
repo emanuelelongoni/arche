@@ -18,10 +18,16 @@ references:
 - grp.abelian.torsion-subgroup
 annotations:
   technique_note:
-  - None from the registry. The proof checks the subgroup conditions directly and reads off the definition
-    of a quotient.
+  - None from the registry. The proof checks the subgroup conditions directly and reads off the definition of a
+    quotient.
   related_uses:
-  - This is the proof of parts 1 and 2 of [[grp.abelian.torsion-subgroup]]; the step in B is exactly what
-    fails in the infinite dihedral group ([[grp.abelian.false-torsion-elements-form-subgroup-nonabelian]]).
-    The computation in B shows that the order of $x + y$ divides $mn$, indeed $\operatorname{lcm}(m, n)$;
-    it need not equal $\operatorname{lcm}(m, n)$ ([[grp.abelian.false-order-of-product-is-lcm]]).
+  - This is the proof of parts 1 and 2 of [[grp.abelian.torsion-subgroup]]; the step in B is exactly what fails
+    in the infinite dihedral group ([[grp.abelian.false-torsion-elements-form-subgroup-nonabelian]]). The computation
+    in B shows that the order of $x + y$ divides $mn$, indeed $\operatorname{lcm}(m, n)$; it need not equal $\operatorname{lcm}(m,
+    n)$ ([[grp.abelian.false-order-of-product-is-lcm]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.snf07
+  scope: For every abelian group the elements of finite order form a subgroup T with A/T torsion-free; the expansion
+    of (m+n)(x+y), the counterexample to line G in C2 x C3, and A = Z with A/T infinite against line H. The ordering
+    of the lines is a matter of presentation and is not formalised.

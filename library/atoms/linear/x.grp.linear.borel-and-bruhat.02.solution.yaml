@@ -40,13 +40,13 @@ source:
 solves: x.grp.linear.borel-and-bruhat.02
 techniques:
 - atom: tech.reduce-to-the-identity-by-generators
-  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change
-    under $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
-    in (b).'
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under $B$
+    on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]] in
+    (b).'
 - atom: tech.separate-orbits-by-an-invariant
-  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change
-    under $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
-    in (b).'
+  citation: '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under $B$
+    on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]] in
+    (b).'
 references:
 - grp.linear.bruhat
 - grp.linear.bruhat-normal-form
@@ -58,9 +58,15 @@ references:
 - tech.separate-orbits-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under
-    $B$ on either side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]]
-    in (b).'
+  - '[[tech.separate-orbits-by-an-invariant]] (proposed) in (a): the corner ranks do not change under $B$ on either
+    side, and on a permutation matrix they count ones. [[tech.reduce-to-the-identity-by-generators]] in (b).'
   related_uses:
   - '[[grp.linear.bruhat.proof-ranks-of-corner-submatrices]]; the worked case over $\mathbb{F}_5$ in [[grp.linear.eg-reduce-a-matrix-over-f5]];
     for another invariant that separates orbits, the collinearity of a triple in [[grp.linear.collinear-triples]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B15.lean
+  declaration: Arche.Lessons.Sol.L4.B15.solution02
+  scope: The cells of h1 and h2 with uniqueness of w, the lengths, the orders of B and of the cells, the corner
+    ranks of h1 as counts, the intermediate matrices of the reduction, and h2 = u P_w b with u in U_w, b in B, unique.
+    The ranks of h1 are obtained from the factorisation, not by the column-by-column computation; the lists of inversions
+    and of free places are not stated separately.

@@ -27,7 +27,7 @@ const config: NextConfig = {
   // What the server reads at run time, for a deployment that has only the files it is given.
   // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/inquiries/*/text.md", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/techniques/*.yaml", "../library/index/**/*.json"],
+    "/**": [".pack/{atoms.bin,index.json,plan.json,welcome.json}", "../library/developments/*.md", "../library/developments/*/figures/*", "../library/pages/*", "../library/pages/figures/*", "../library/placement/*", "../library/paths/*", "../library/inquiries/*.yaml", "../library/inquiries/*/text.md", "../library/rubrics/*.yaml", "../library/drills/*.yaml", "../library/mistakes/*.yaml", "../library/drills/families/*", "../library/drills/figures/*", "../library/techniques/*.yaml", "../library/index/**/*.json"],
     "/mcp": ["lib/mcp/skills/**/*", ...SEARCH],
     "/api/find": SEARCH,
   },
@@ -41,8 +41,12 @@ const config: NextConfig = {
   async headers() {
     return [
       ...(SEARCH_ENGINES_MAY_LIST ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]),
+      // Nobody may lay these pages under a button of their own.
+      { source: "/connect/:path*", headers: [{ key: "Content-Security-Policy", value: "frame-ancestors 'none'" }, { key: "Referrer-Policy", value: "same-origin" }] },
       // An atom, or a name, changes only with a deployment, and each deployment starts with an empty cache.
-      ...["/atom/:id", "/api/find"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
+      ...["/atom/:id", "/api/find", "/next/to/:id"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
+      // Letters keep their names for as long as they stay the same.
+      ...["/fonts/:file", "/treatise/:file(.*\\.woff2)"].map((source) => ({ source, headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] })),
     ];
   },
   devIndicators: false,

@@ -17,8 +17,8 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.11
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the
-    generator $1$, which must satisfy $my = 0$; then each candidate is tested.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator
+    $1$, which must satisfy $my = 0$; then each candidate is tested.'
 references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.zoo.cn-automorphisms
@@ -28,9 +28,14 @@ references:
 - x.grp.zoo.cyclic-groups-and-integers.09
 annotations:
   technique_note:
-  - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator
-    $1$, which must satisfy $my = 0$; then each candidate is tested.'
+  - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator $1$, which
+    must satisfy $my = 0$; then each candidate is tested.'
   related_uses:
-  - '[[grp.zoo.cn-automorphisms]], the case $m = n$ restricted to bijections; [[grp.zoo.z-automorphisms]];
-    [[grp.products.semidirect-isomorphism-criterion]], where homomorphisms from a cyclic group into an
-    automorphism group are listed the same way.'
+  - '[[grp.zoo.cn-automorphisms]], the case $m = n$ restricted to bijections; [[grp.zoo.z-automorphisms]]; [[grp.products.semidirect-isomorphism-criterion]],
+    where homomorphisms from a cyclic group into an automorphism group are listed the same way.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.count_homs_zmod
+  scope: There are 6 homomorphisms from Z/12 to Z/18, with images of 1 equal to 0, 3, 6, 9, 12, 15; for all positive
+    m, n a homomorphism is fixed by y = f(1), the possible y are exactly those with my = 0, and there are gcd(m,n)
+    of them.

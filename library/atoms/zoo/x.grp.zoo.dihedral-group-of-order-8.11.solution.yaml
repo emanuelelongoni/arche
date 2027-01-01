@@ -19,11 +19,11 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.11
 techniques:
 - atom: tech.identify-a-quotient-by-a-surjection
-  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where
-    sets for $D_4$ to act on are tried in turn.'
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets
+    for $D_4$ to act on are tried in turn.'
 - atom: tech.let-the-group-act
-  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where
-    sets for $D_4$ to act on are tried in turn.'
+  citation: '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets
+    for $D_4$ to act on are tried in turn.'
 references:
 - grp.homs.first-isomorphism
 - grp.zoo.d4-automorphisms
@@ -35,13 +35,19 @@ references:
 - tech.let-the-group-act
 annotations:
   technique_note:
-  - '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets
-    for $D_4$ to act on are tried in turn.'
+  - '[[tech.identify-a-quotient-by-a-surjection]] in (b); [[tech.let-the-group-act]] in (c), where sets for $D_4$
+    to act on are tried in turn.'
   related_uses:
-  - For a rectangle that is not a square the same two actions show much less. Its symmetry group is $\lbrace
-    I, -I, \mathrm{diag}(-1, 1), \mathrm{diag}(1, -1) \rbrace \cong V_4$ ([[grp.zoo.v4]]); every one of
-    these maps each mid-line to itself, so the action on the mid-lines is trivial, and on the diagonals
-    $-I$ fixes each while the two reflections swap them, so that action has kernel $\lbrace I, -I \rbrace$.
-    The combined map to $S_2 \times S_2$ has kernel $\lbrace I, -I \rbrace$ and an image of order $2$
-    only. The smallest degree of a faithful permutation action of $Q_8$ is $8$ ([[grp.zoo.q8]]), a sharp
-    contrast with $4$ here.
+  - For a rectangle that is not a square the same two actions show much less. Its symmetry group is $\lbrace I,
+    -I, \mathrm{diag}(-1, 1), \mathrm{diag}(1, -1) \rbrace \cong V_4$ ([[grp.zoo.v4]]); every one of these maps
+    each mid-line to itself, so the action on the mid-lines is trivial, and on the diagonals $-I$ fixes each while
+    the two reflections swap them, so that action has kernel $\lbrace I, -I \rbrace$. The combined map to $S_2 \times
+    S_2$ has kernel $\lbrace I, -I \rbrace$ and an image of order $2$ only. The smallest degree of a faithful permutation
+    action of $Q_8$ is $8$ ([[grp.zoo.q8]]), a sharp contrast with $4$ here.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B16.lean
+  declaration: Arche.Lessons.Sol.L8.B16.diagonalsMidLinesCornersSides
+  scope: Kernels of the actions on diagonals and mid-lines, the combined surjection with kernel the centre and quotient
+    C2 x C2, faithfulness on corners and sides, no faithful action on fewer than 4 points, 4 is the least degree,
+    and the final remarks on inequivalence and the swapping automorphism. Symmetries are modelled as permutations
+    of corners, so the midpoint-coordinates argument is replaced by a finite check.

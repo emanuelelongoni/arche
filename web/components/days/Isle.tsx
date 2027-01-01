@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onCopy, scaleFor, TURN } from "../../lib/days/isle";
 import { Stage, type PostProps } from "./Stage";
 
-// The copy is smaller by this factor and turned by this angle.
-const SCALE = 0.42;
-const TURN = -0.42;
-const COS = SCALE * Math.cos(TURN);
-const SIN = SCALE * Math.sin(TURN);
 /** Smooth hills: where, how wide, how high. */
 const HILLS = [[0.3, 0.4, 0.22, 1], [0.56, 0.62, 0.25, 1.05], [0.74, 0.34, 0.17, 0.95], [0.45, 0.26, 0.12, 0.5], [0.86, 0.66, 0.13, 0.6], [0.18, 0.72, 0.12, 0.55], [0.62, 0.2, 0.1, 0.35], [0.36, 0.78, 0.1, 0.4]];
 const TINTS = [[205, 224, 222], [221, 234, 230], [238, 241, 222], [221, 231, 205], [196, 214, 172], [160, 187, 136], [122, 155, 102], [84, 119, 72], [58, 88, 50]];
@@ -71,11 +67,15 @@ function lay(canvas: HTMLCanvasElement) {
   let at = canvas.clientWidth > 820 ? [0.68, 0.46] : [0.5, 0.5];
   const draw = () => {
     // The copy stays on the map.
+    const scale = scaleFor(W, H);
+    const COS = scale * Math.cos(TURN);
+    const SIN = scale * Math.sin(TURN);
     const hx = (W * Math.abs(COS) + H * Math.abs(SIN)) / 2 + 4;
     const hy = (W * Math.abs(SIN) + H * Math.abs(COS)) / 2 + 4;
     const X = Math.min(W - hx, Math.max(hx, at[0] * W));
     const Y = Math.min(H - hy, Math.max(hy, at[1] * H));
     at = [X / W, Y / H];
+    canvas.dataset.at = at.map((v) => v.toFixed(4)).join(" ");
     const e = X - (COS * W - SIN * H) / 2;
     const f = Y - (SIN * W + COS * H) / 2;
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -86,8 +86,8 @@ function lay(canvas: HTMLCanvasElement) {
       m = m.multiply(once);
       g.setTransform(m);
       g.shadowColor = "rgba(21,36,27,.35)";
-      g.shadowBlur = 22 * D * SCALE ** i;
-      g.shadowOffsetY = 8 * D * SCALE ** i;
+      g.shadowBlur = 22 * D * scale ** i;
+      g.shadowOffsetY = 8 * D * scale ** i;
       g.drawImage(map, 0, 0);
       g.shadowColor = "transparent";
     }
@@ -122,25 +122,36 @@ function lay(canvas: HTMLCanvasElement) {
   const watch = new ResizeObserver(size);
   watch.observe(canvas);
   size();
-  let grab: number[] | null = null;
-  const point = (e: PointerEvent) => {
+  let grab: { id: number; x: number; y: number } | null = null;
+  const point = (e: { clientX: number; clientY: number }) => {
     const r = canvas.getBoundingClientRect();
     return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
   };
+  const holds = ([x, y]: number[]) => onCopy((x - at[0]) * W, (y - at[1]) * H, W, H);
   canvas.onpointerdown = (e) => {
+    if (grab) return;
     const p = point(e);
-    grab = [at[0] - p[0], at[1] - p[1]];
-    if (Math.hypot(grab[0], grab[1]) > 0.3) (at = p), (grab = [0, 0]);
+    if (!holds(p)) {
+      // A finger beside the copy scrolls the page. A mouse fetches the copy.
+      if (e.pointerType === "touch") return;
+      at = p;
+    }
+    grab = { id: e.pointerId, x: at[0] - p[0], y: at[1] - p[1] };
     canvas.setPointerCapture(e.pointerId);
     draw();
   };
   canvas.onpointermove = (e) => {
-    if (!grab) return;
+    if (grab?.id !== e.pointerId) return;
     const p = point(e);
-    at = [p[0] + grab[0], p[1] + grab[1]];
+    at = [p[0] + grab.x, p[1] + grab.y];
     draw();
   };
-  canvas.onpointerup = canvas.onpointercancel = () => (grab = null);
+  canvas.onpointerup = canvas.onpointercancel = (e) => {
+    if (grab?.id === e.pointerId) grab = null;
+  };
+  // A finger on the copy moves it, up and down too, and does not scroll the page.
+  const hold = (e: TouchEvent) => (grab || holds(point(e.changedTouches[0]))) && e.cancelable && e.preventDefault();
+  canvas.addEventListener("touchstart", hold, { passive: false });
   canvas.onkeydown = (e) => {
     const by = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!by) return;
@@ -148,7 +159,7 @@ function lay(canvas: HTMLCanvasElement) {
     at = [at[0] + by[0] * 0.02, at[1] + by[1] * 0.03];
     draw();
   };
-  return () => watch.disconnect();
+  return () => (watch.disconnect(), canvas.removeEventListener("touchstart", hold));
 }
 
 export default function Isle({ post }: PostProps) {

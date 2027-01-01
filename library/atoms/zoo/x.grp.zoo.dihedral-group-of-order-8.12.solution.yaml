@@ -19,14 +19,19 @@ references:
 - grp.zoo.q8-automorphisms
 annotations:
   technique_note:
-  - None from the registry. The solution reads off which properties an automorphism preserves (being central,
-    the order of an element) and exhibits one automorphism.
+  - None from the registry. The solution reads off which properties an automorphism preserves (being central, the
+    order of an element) and exhibits one automorphism.
   related_uses:
-  - 'Characteristic subgroups are the subject of [[grp.homs.characteristic-subgroup]]; the fact that a
-    characteristic subgroup of a normal subgroup is normal cannot be applied to $\langle s \rangle \le
-    K_1 \trianglelefteq D_4$ in [[grp.zoo.false-normal-in-normal-is-normal]], because its hypothesis fails:
-    $\langle s \rangle$ is normal in $K_1$ but not characteristic, since conjugation by $r$ maps $K_1$
-    onto itself and moves $s$ to $r^2 s$. In $Q_8$ the picture is different: its automorphisms permute
-    the three cyclic subgroups of order $4$ in all six possible ways ([[grp.zoo.q8-automorphisms]]), so
-    none of the three is characteristic, whereas in $D_4$ the automorphisms fix $\langle r \rangle$ and
-    can only swap $K_1$ and $K_2$.'
+  - 'Characteristic subgroups are the subject of [[grp.homs.characteristic-subgroup]]; the fact that a characteristic
+    subgroup of a normal subgroup is normal cannot be applied to $\langle s \rangle \le K_1 \trianglelefteq D_4$
+    in [[grp.zoo.false-normal-in-normal-is-normal]], because its hypothesis fails: $\langle s \rangle$ is normal
+    in $K_1$ but not characteristic, since conjugation by $r$ maps $K_1$ onto itself and moves $s$ to $r^2 s$. In
+    $Q_8$ the picture is different: its automorphisms permute the three cyclic subgroups of order $4$ in all six
+    possible ways ([[grp.zoo.q8-automorphisms]]), so none of the three is characteristic, whereas in $D_4$ the automorphisms
+    fix $\langle r \rangle$ and can only swap $K_1$ and $K_2$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.ex12
+  scope: 'In D4: the centre and the rotation subgroup are characteristic, the elements of order 4 are r and r^3,
+    and the two Klein subgroups are normal of index 2, swapped by an automorphism with r to r and s to rs, so neither
+    is characteristic. D4 is taken as Mathlib''s DihedralGroup 4.'

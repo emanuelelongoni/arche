@@ -21,11 +21,11 @@ source:
 solves: x.grp.linear.iwasawa.08
 techniques:
 - atom: tech.frattini-argument
-  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a
-    normal subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal subgroup
+    and a complement is [[tech.recognise-a-product-from-inside]].'
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a
-    normal subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+  citation: '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal subgroup
+    and a complement is [[tech.recognise-a-product-from-inside]].'
 references:
 - grp.actions.regular-is-the-group-itself
 - grp.products.affine-group
@@ -36,9 +36,15 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   technique_note:
-  - '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal
-    subgroup and a complement is [[tech.recognise-a-product-from-inside]].'
+  - '[[tech.frattini-argument]] for $G = NG_x$; the recognition of a semidirect product from a normal subgroup and
+    a complement is [[tech.recognise-a-product-from-inside]].'
   related_uses:
   - '[[grp.actions.regular-is-the-group-itself]] is statement (b) without the stabiliser; [[grp.zoo.s4-quotient-by-v4]]
     reads the same decomposition of $S_4$ from the quotient; the affine groups of [[grp.products.affine-group]]
     are built this way, with the translations as $N$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B25.lean
+  declaration: Arche.Lessons.Sol.L4.B25.regularNormal
+  scope: Parts (a) and (b) for any action of any group, with the unique factorisation and an isomorphism from the
+    semidirect product of N by G_x. Part (c) for S4 on four points with V4 (conjugation permutes its involutions
+    as the points) and for the affine maps of F5, with the translations C5 and the stabiliser C4.

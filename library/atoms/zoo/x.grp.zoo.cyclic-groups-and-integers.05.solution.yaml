@@ -17,13 +17,11 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.05
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$,
-    and $U_{15}$ has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing
-    order.'
+  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$, and $U_{15}$
+    has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing order.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$,
-    and $U_{15}$ has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing
-    order.'
+  citation: '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$, and $U_{15}$
+    has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing order.'
 references:
 - grp.foundations.cyclic-classification
 - grp.zoo.cn-automorphisms
@@ -35,8 +33,14 @@ references:
 - x.grp.zoo.cyclic-groups-and-integers.13
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$, and $U_{15}$
-    has three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing order.'
+  - '[[tech.count-elements-by-order]]: a cyclic group has $\varphi(2) = 1$ element of order $2$, and $U_{15}$ has
+    three. [[tech.search-the-small-groups-first]]: the odd $n$ are tested in increasing order.'
   related_uses:
   - The same count of elements of order $2$ shows that $U_8$ and $U_{12}$ are not cyclic ([[grp.zoo.false-aut-of-cyclic-is-cyclic]]);
     the full answer is in [[grp.zoo.units-mod-n]] and in Exercise [[x.grp.zoo.cyclic-groups-and-integers.13]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.smallest_odd_noncyclic_aut
+  scope: Aut(Z/15) is not cyclic and Aut(Z/n) is cyclic for every odd n below 15; also Aut(Z/n) is isomorphic to
+    the units mod n, a cyclic group has at most one element of order 2, and the listed units, squares, totients,
+    element orders and powers of 2 mod 13 are checked.

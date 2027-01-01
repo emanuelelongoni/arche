@@ -17,16 +17,16 @@ source:
 solves: x.grp.cosets.index-two.21
 techniques:
 - atom: tech.act-on-cosets
-  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
-    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is rerun,
+    and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
     in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
-    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is rerun,
+    and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
     in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
 - atom: tech.use-the-smallest-prime-divisor
-  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof
-    is rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+  citation: '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is rerun,
+    and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
     in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
 references:
 - grp.actions.false-normal-only-if-smallest-prime
@@ -37,8 +37,8 @@ references:
 - tech.use-the-smallest-prime-divisor
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is
-    rerun, and the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
+  - '[[tech.drop-a-hypothesis]]: the hypothesis "index $2$" is weakened to "index $n$", each proof is rerun, and
+    the witness shows the hypothesis is needed. [[tech.act-on-cosets]], in (c). [[tech.use-the-smallest-prime-divisor]],
     in (c): no prime factor of $|G|$ is smaller than $p$, which forces $[K:N] = 1$.'
   related_uses:
   - '[[grp.cosets.false-index-three-normal]] and Exercise 9 use the same witness; [[grp.actions.false-normal-only-if-smallest-prime]]
@@ -47,3 +47,10 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The order of the image in S_p divides p!.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B39.lean
+  declaration: Arche.Lessons.Sol.L1.B39.ex21
+  scope: The failing facts in S3, the answer n equals 1 or 2, the stabiliser witness (conjugation by a transposition
+    carries the stabiliser of one of n at least 3 points to that of another, so it is not normal, and it has index
+    n), the index p argument, and that the complement is one coset only in index two. The commentary on which sentence
+    of each proof breaks is stated only through these facts.

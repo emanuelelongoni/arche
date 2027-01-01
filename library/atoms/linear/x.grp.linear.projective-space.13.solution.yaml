@@ -18,12 +18,10 @@ solves: x.grp.linear.projective-space.13
 techniques:
 - atom: tech.reach-a-known-generating-set
   citation: '[[tech.transport-structure-along-an-isomorphism]] in (a): conjugation by $g$ carries "transvection
-    with direction $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]]
-    in (b).'
+    with direction $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]] in (b).'
 - atom: tech.transport-structure-along-an-isomorphism
   citation: '[[tech.transport-structure-along-an-isomorphism]] in (a): conjugation by $g$ carries "transvection
-    with direction $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]]
-    in (b).'
+    with direction $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]] in (b).'
 references:
 - grp.linear.a5-by-iwasawa
 - grp.linear.conjugacy-of-transvections
@@ -37,11 +35,15 @@ references:
 - tech.transport-structure-along-an-isomorphism
 annotations:
   technique_note:
-  - '[[tech.transport-structure-along-an-isomorphism]] in (a): conjugation by $g$ carries "transvection
-    with direction $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]]
-    in (b).'
+  - '[[tech.transport-structure-along-an-isomorphism]] in (a): conjugation by $g$ carries "transvection with direction
+    $x$" to "transvection with direction $g \cdot x$". [[tech.reach-a-known-generating-set]] in (b).'
   related_uses:
-  - The pair "an abelian normal subgroup of a point stabiliser whose conjugates generate the group" is
-    the hypothesis of Iwasawa's criterion ([[grp.linear.iwasawa]]), and this exercise is the verification
-    of it used for the simplicity of $PSL_n(F)$ ([[grp.linear.psl-simple]]); in $A_5$ the role of $Q_x$
-    is played by a Klein four-group ([[grp.linear.a5-by-iwasawa]]).
+  - The pair "an abelian normal subgroup of a point stabiliser whose conjugates generate the group" is the hypothesis
+    of Iwasawa's criterion ([[grp.linear.iwasawa]]), and this exercise is the verification of it used for the simplicity
+    of $PSL_n(F)$ ([[grp.linear.psl-simple]]); in $A_5$ the role of $Q_x$ is played by a Klein four-group ([[grp.linear.a5-by-iwasawa]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B35.lean
+  declaration: Arche.Lessons.Sol.L4.B35.stabiliserTransvections
+  scope: 'All three parts for every field and n at least 2: gQ_x g^-1 = Q_{gx} for g in GL_n, the SL_n-conjugates
+    of Q_x generate SL_n, and Q_x is not normal. The closing remark that (b) does not use conjugacy of transvections
+    is left out.'

@@ -18,16 +18,13 @@ solves: x.grp.cosets.poincare.14
 techniques:
 - atom: tech.bound-the-index-of-an-intersection
   citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
-    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
-    the bound.'
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for the bound.'
 - atom: tech.check-well-definedness
   citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
-    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
-    the bound.'
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for the bound.'
 - atom: tech.combine-all-conjugates
   citation: '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
-    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
-    the bound.'
+    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for the bound.'
 references:
 - grp.actions.n-factorial
 - grp.cosets.conjugate-subgroup
@@ -39,13 +36,11 @@ references:
 - tech.combine-all-conjugates
 annotations:
   technique_note:
-  - '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]],
-    in showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for
-    the bound.'
+  - '[[tech.combine-all-conjugates]], to make a normal subgroup out of $H$; [[tech.check-well-definedness]], in
+    showing that $gHg^{-1}$ depends only on $gH$; [[tech.bound-the-index-of-an-intersection]], for the bound.'
   related_uses:
-  - $N$ is the core of $H$ ([[grp.cosets.core]]); [[grp.actions.n-factorial]] improves the bound to $n!$
-    by letting $G$ act on the cosets of $H$; Exercise 16 uses the same pattern of a finite family closed
-    under conjugation.
+  - $N$ is the core of $H$ ([[grp.cosets.core]]); [[grp.actions.n-factorial]] improves the bound to $n!$ by letting
+    $G$ act on the cosets of $H$; Exercise 16 uses the same pattern of a finite family closed under conjugation.
 requires:
 - atom: grp.cosets.conjugate-subgroup
   capability: apply
@@ -56,3 +51,7 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: Conjugation is a bijection, so it carries intersections to intersections.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B53.lean
+  declaration: Arche.Lessons.Sol.L1.B53.core_bound
+  scope: The statement for every group and every subgroup of finite index n.

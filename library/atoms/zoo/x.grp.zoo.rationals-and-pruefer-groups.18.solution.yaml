@@ -22,10 +22,17 @@ references:
 - grp.zoo.v4
 annotations:
   technique_note:
-  - None from the registry. Each part compares a property that isomorphisms preserve (orders of elements,
-    the shape of the subgroup lattice) or quotes the list of subgroups.
+  - None from the registry. Each part compares a property that isomorphisms preserve (orders of elements, the shape
+    of the subgroup lattice) or quotes the list of subgroups.
   related_uses:
-  - Exercise 10 separates $\mathbb{Q}$ from $\mathbb{Q} \times \mathbb{Q}$ by a preserved property in
-    the same way; the failure in (b) is the failure in [[grp.zoo.v4]], a product of two cyclic groups
-    of order $2$ with three subgroups of order $2$. (A group whose subgroups form a chain is a cyclic
-    group of prime-power order or a Prüfer group; that is not proved here.)
+  - Exercise 10 separates $\mathbb{Q}$ from $\mathbb{Q} \times \mathbb{Q}$ by a preserved property in the same way;
+    the failure in (b) is the failure in [[grp.zoo.v4]], a product of two cyclic groups of order $2$ with three
+    subgroups of order $2$. (A group whose subgroups form a chain is a cyclic group of prime-power order or a Prüfer
+    group; that is not proved here.)
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B29.lean
+  declaration: Arche.Lessons.Sol.L8.B29.pruefer_true_false
+  scope: 'All four verdicts, with the Prüfer group taken as the p-primary part of Q/Z and, in (b), as the p-power
+    roots of unity: the two subgroups of order 2 in the product are not comparable while each factor has its subgroups
+    in a chain. In (c) infinitude of the quotient by a proper subgroup is proved from divisibility, not from the
+    list of layers, and the isomorphism of the quotient by a layer with the whole group is left out.'

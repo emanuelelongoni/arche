@@ -13,8 +13,8 @@ source:
 solves: x.grp.zoo.dicyclic-groups.07
 techniques:
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the
-    two subgroups meet only in the identity.'
+  citation: '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the two subgroups
+    meet only in the identity.'
 references:
 - grp.products.complement
 - grp.products.crt
@@ -22,8 +22,14 @@ references:
 - tech.recognise-a-product-from-inside
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the two subgroups
-    meet only in the identity.'
+  - '[[tech.recognise-a-product-from-inside]]; the flaw is in checking its hypothesis that the two subgroups meet
+    only in the identity.'
   related_uses:
   - The same check decides whether $C_{mn}$ is the product of its subgroups of orders $m$ and $n$ ([[grp.products.crt]])
     and whether a normal subgroup has a complement at all ([[grp.products.complement]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.sol07
+  scope: 'For every n at least 2: a^n is a power of a^2 exactly when n is even, the other steps hold as inferences,
+    for even n the intersection is e and a^n, the product has 2n elements and there is no semidirect product, and
+    for odd n the intersection is trivial and the two subgroups are complements.'

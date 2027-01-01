@@ -15,8 +15,8 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.02
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting
-    with all eight elements.'
+  citation: '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with
+    all eight elements.'
 references:
 - grp.zoo.d4-realisations
 - grp.zoo.dn
@@ -24,8 +24,14 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with
-    all eight elements.'
+  - '[[tech.check-on-generators]] in (a): commuting with $r$ and $s$ is tested instead of commuting with all eight
+    elements.'
   related_uses:
-  - The centre of every $D_n$ is found the same way ([[grp.zoo.dn]]); the centre of the unitriangular
-    group over $\mathbb{F}_p$ is found as in (b) ([[grp.zoo.heisenberg-p]]).
+  - The centre of every $D_n$ is found the same way ([[grp.zoo.dn]]); the centre of the unitriangular group over
+    $\mathbb{F}_p$ is found as in (b) ([[grp.zoo.heisenberg-p]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B15.lean
+  declaration: Arche.Lessons.Sol.L8.B15.centres
+  scope: The centre of the dihedral group of order 8 is {1, r^2}; the unitriangular 3 by 3 matrices over F_2 commuting
+    with all such matrices are I and U(0,0,1), and U(1,1,0)^2 = U(0,0,1). The isomorphism between the two groups
+    cited from another atom is not restated.

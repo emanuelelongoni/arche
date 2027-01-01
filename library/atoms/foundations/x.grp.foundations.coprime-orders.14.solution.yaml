@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.coprime-orders.14
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements
-    whose cyclic subgroups meet only in the identity.'
+  citation: '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic
+    subgroups meet only in the identity.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-commuting-product
@@ -26,8 +26,13 @@ references:
 - tech.compute-order-as-lcm
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic
-    subgroups meet only in the identity.'
+  - '[[tech.compute-order-as-lcm]]: an element of a product is a sum of two commuting elements whose cyclic subgroups
+    meet only in the identity.'
   related_uses:
-  - '[[grp.products.direct-product]], where this is the rule for orders in any product of two groups;
-    [[grp.products.crt]]; Exercise 15.'
+  - '[[grp.products.direct-product]], where this is the rule for orders in any product of two groups; [[grp.products.crt]];
+    Exercise 15.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.productOfCyclic
+  scope: For all m, n at least 1, the order of a pair is the lcm of the orders, the largest order is lcm(m,n), and
+    Z/m x Z/n is cyclic exactly when gcd(m,n) = 1.

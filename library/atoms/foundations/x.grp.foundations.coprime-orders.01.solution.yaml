@@ -24,8 +24,8 @@ source:
 solves: x.grp.foundations.coprime-orders.01
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located
-    between $L / \gcd(m, n)$ and $L$ and then found by computing.'
+  citation: '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located between
+    $L / \gcd(m, n)$ and $L$ and then found by computing.'
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.eg-sums-in-z12-against-the-bounds
@@ -35,8 +35,14 @@ references:
 - tech.compute-order-as-lcm
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located between
-    $L / \gcd(m, n)$ and $L$ and then found by computing.'
+  - '[[tech.compute-order-as-lcm]], used as a pair of bounds: the order of the product was located between $L /
+    \gcd(m, n)$ and $L$ and then found by computing.'
   related_uses:
-  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]]; [[grp.permutations.order-from-cycle-type]],
-    where the upper bound is always attained; Exercise 10.'
+  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]]; [[grp.permutations.order-from-cycle-type]], where the
+    upper bound is always attained; Exercise 10.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.orders_of_six_pairs
+  scope: 'All six pairs: the orders of both elements and of the sum or product, the lcm and lcm over gcd, and that
+    10 is the inverse of 4 mod 13. Units mod 13 are taken with the given residues. The intermediate powers are left
+    out.'

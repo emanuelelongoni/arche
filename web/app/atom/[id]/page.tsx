@@ -8,6 +8,7 @@ import { ComeBack, Part } from "../../../components/ComeBack";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
@@ -265,6 +266,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </p>
           )}
         </header>
+        <Veil />
         {again.size ? <ComeBack>{taught}</ComeBack> : taught}
         {page?.reading && (
           <p className="taught__from">
@@ -410,7 +412,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             <ul>
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
-                  <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
+                  <Link href={`/library/${shelf.name}/${chapter.key}#${entry.id}`} prefetch={false}>
                     {shelf.title}: {chapter.title}
                   </Link>
                 </li>

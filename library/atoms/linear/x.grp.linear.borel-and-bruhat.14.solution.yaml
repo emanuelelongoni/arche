@@ -15,8 +15,8 @@ source:
 solves: x.grp.linear.borel-and-bruhat.14
 techniques:
 - atom: tech.pass-through-a-characteristic-subgroup
-  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$,
-    so whatever normalises $B$ normalises $U$.'
+  citation: '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever
+    normalises $B$ normalises $U$.'
 references:
 - grp.linear.borel-self-normalising
 - grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup
@@ -25,8 +25,14 @@ references:
 - tech.pass-through-a-characteristic-subgroup
 annotations:
   technique_note:
-  - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever
-    normalises $B$ normalises $U$.'
+  - '[[tech.pass-through-a-characteristic-subgroup]]: $U$ is the only Sylow $p$-subgroup of $B$, so whatever normalises
+    $B$ normalises $U$.'
   related_uses:
-  - '[[grp.sylow.normaliser-self-normalising]]; that a normal Sylow subgroup is the only subgroup of its
-    order rests on [[grp.sylow.conjugacy]]; the proof by flags is in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]].'
+  - '[[grp.sylow.normaliser-self-normalising]]; that a normal Sylow subgroup is the only subgroup of its order rests
+    on [[grp.sylow.conjugacy]]; the proof by flags is in [[grp.linear.borel-self-normalising.proof-recover-the-flag-from-the-subgroup]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.borelNormaliser
+  scope: 'For GL_n over a finite field of characteristic p: U is the only subgroup of B of the same order as U,
+    B is its own normaliser, and for every finite group the normaliser of a subgroup of p-part order is its own
+    normaliser. The remark about infinite fields is not formalised.'

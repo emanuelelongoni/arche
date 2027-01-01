@@ -14,3 +14,16 @@ source:
   last: 196
 references:
 - grp.linear.unitriangular-normal-in-triangular
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: It defines the triangular, unitriangular and diagonal groups.
+- atom: grp.linear.complete-flag
+  capability: read
+  reason: The triangular group is the stabiliser of the standard flag.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The first part describes the group as a stabiliser.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The second part splits the group in this way.

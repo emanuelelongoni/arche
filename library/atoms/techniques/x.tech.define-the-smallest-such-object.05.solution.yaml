@@ -3,15 +3,15 @@ kind: solution
 cluster: techniques
 status: draft
 body: |-
-  *How the choice could be made.* The target is abelian. A homomorphism into an abelian group kills every commutator, so it factors through the largest abelian quotient. That quotient exists by the move, but the move was made once and for all in Problem 2; here its result is used, and the work is in the quotient.
+  *How the choice could be made.* The target is abelian. A homomorphism into an abelian group kills every commutator, so it factors through the largest abelian quotient. That quotient exists by the move, but the move was made once and for all in the proof that $G/G'$ is that quotient; here its result is used, and the work is in the quotient.
 
   **Answer.** $3$ and $2$.
 
-  Every homomorphism $G \to C_6$ has an abelian image, so its kernel $N$ has $G/N$ abelian and contains $G'$ (Problem 2). By [[grp.solvable.abelianisation-universal-property]] the homomorphisms $G \to C_6$ correspond one to one to the homomorphisms $G/G' \to C_6$.
+  Every homomorphism $G \to C_6$ has an abelian image, so its kernel $N$ has $G/N$ abelian and contains $G'$. By [[grp.solvable.abelianisation-universal-property]] the homomorphisms $G \to C_6$ correspond one to one to the homomorphisms $G/G' \to C_6$.
 
   For $A_4$: $A_4' = V$, and $A_4/V$ has order $3$, so it is cyclic of order $3$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]). A homomorphism from a cyclic group of order $3$ to $C_6$ is fixed by the image of a generator, which can be any element $y$ with $y^3 = e$; $C_6$ has three such elements. So there are $3$.
 
-  For $S_4$: $S_4' = A_4$ (Problem 2), and $S_4/A_4$ has order $2$. The image of its generator can be any $y$ with $y^2 = e$, and $C_6$ has two. So there are $2$: the trivial one, and the one that sends odd permutations to the element of order $2$.
+  For $S_4$: $S_4' = A_4$ ([[grp.solvable.eg-derived-subgroup-of-symmetric-groups]]), and $S_4/A_4$ has order $2$. The image of its generator can be any $y$ with $y^2 = e$, and $C_6$ has two. So there are $2$: the trivial one, and the one that sends odd permutations to the element of order $2$.
 source:
   path: lessons/techniques/define-the-smallest-such-object.md
   first: 313

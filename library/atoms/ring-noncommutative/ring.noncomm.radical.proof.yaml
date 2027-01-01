@@ -55,3 +55,7 @@ lean:
   declaration: Arche.Lessons.NoncommutativeRings.Radical.certificate
   scope: The maximal-ideal, left-inverse and simple-module tests imply one another cyclically. Closure under sandwiches
     gives the unit test and hence the right-handed tests by passage to the opposite ring.
+requires:
+- atom: ring.noncomm.simple-module
+  capability: apply
+  reason: A nonzero element generates a simple module, and the quotient by a maximal left ideal is simple.

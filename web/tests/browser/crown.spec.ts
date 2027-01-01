@@ -27,21 +27,39 @@ test("every subject has its name on the first page, on a screen and on a phone",
 test("each level is one press away", async ({ page }) => {
   await page.goto("/map");
   await still(page);
-  for (const name of ["Treatises", "Inquiries", "Readings", "Subjects"]) {
+  for (const name of ["Inquiries", "Readings", "Subjects"]) {
     await level(page, name).click();
     await expect(level(page, name)).toHaveAttribute("aria-pressed", "true");
   }
-  await level(page, "Ideas").click();
+  await level(page, "Arcs").click();
   await said(page).getByRole("button", { name: "Taking apart and putting back" }).click();
   await expect(said(page).locator("ol > li").first()).toContainText("Direct products");
   await expect(page).toHaveURL(/idea=apart-together/);
-  await level(page, "Questions").click();
+  await level(page, "Atlas").click();
   await said(page).getByRole("button", { name: "What becomes small when this becomes large?" }).click();
   await still(page);
   expect(await crown(page, (c) => c.middle)).not.toBeNull();
   await page.keyboard.press("Escape");
   await still(page);
   expect(await crown(page, (c) => c.middle)).toBeNull();
+});
+
+test("the pages above the inquiries that are written are on the map", async ({ page }) => {
+  await page.goto("/map");
+  await still(page);
+  await level(page, "Treatises").click();
+  await expect(said(page).getByRole("link", { name: "What does a loop remember?" })).toHaveAttribute("href", "/treatise/loops");
+  await said(page).getByRole("listitem").filter({ hasText: "Loops and coverings" }).getByRole("button", { name: "On the map" }).click();
+  await expect(page).toHaveURL(/in=loops/);
+  await expect(said(page).getByRole("link", { name: "Read: What does a loop remember?" })).toBeVisible();
+  await level(page, "Arcs").click();
+  await expect(said(page).locator('a[href="/arc/best"]')).toBeVisible();
+  await level(page, "Atlas").click();
+  await expect(said(page).locator('a[href="/atlas/lists"]')).toBeVisible();
+  // A part of a subject is not called a treatise unless there is one to read.
+  await page.goto("/map?in=groups");
+  await expect(said(page).locator('a[href="/subject/groups"]')).toBeVisible();
+  await expect(said(page).getByRole("heading", { name: "Its parts" })).toBeVisible();
 });
 
 test("on a sharp screen an inquiry answers where it stands, and leads to its readings and its neighbours", async ({ browser }) => {

@@ -45,5 +45,12 @@ annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]].'
   related_uses:
-  - The same count proves that every finite subgroup of the multiplicative group of a field is cyclic
-    ([[grp.abelian.finite-subgroup-of-field-cyclic]]) and is the main step of [[grp.foundations.cyclic-by-counting]].
+  - The same count proves that every finite subgroup of the multiplicative group of a field is cyclic ([[grp.abelian.finite-subgroup-of-field-cyclic]])
+    and is the main step of [[grp.foundations.cyclic-by-counting]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.units_mod_prime_orders
+  scope: The orders of all units modulo 5, 7, 11, 13; for every prime the number of elements of each order d dividing
+    p-1 is the totient of d, the count is 0 or that, the group is cyclic, -1 is the only involution for odd p, the
+    smallest primitive roots, and the claims modulo 15. The general counts use the cyclicity and totient results
+    of Mathlib rather than the route of the text.

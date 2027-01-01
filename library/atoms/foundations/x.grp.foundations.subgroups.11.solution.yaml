@@ -22,8 +22,8 @@ source:
 solves: x.grp.foundations.subgroups.11
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to
-    look, by (b).'
+  citation: '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by
+    (b).'
 references:
 - grp.cosets.false-product-is-subgroup
 - grp.cosets.lagrange
@@ -31,8 +31,12 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by
-    (b).'
+  - '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by (b).'
   related_uses:
   - When $HK$ is a subgroup is settled in [[grp.cosets.product-is-subgroup]], and this witness is [[grp.cosets.false-product-is-subgroup]].
     Here $|HK| = 4$ does not divide $6$, which is another proof that it is not a subgroup ([[grp.cosets.lagrange]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.subgroupsProduct
+  scope: Proves the S3 example with HK listed, the abelian case for all groups, that finite groups with fewer than
+    six elements are abelian so HK is a subgroup, the bound of six for any example and that S3 has six elements.

@@ -25,9 +25,9 @@ source:
 solves: x.grp.foundations.coprime-orders.20
 techniques:
 - atom: tech.argue-one-prime-at-a-time
-  citation: None from the registry exactly. The solution compares the exponent of one prime at a time
-    in $k$ and $L$, which is close to [[tech.argue-one-prime-at-a-time]] but splits no group; the move
-    inside (a) is the one of Exercise 4, raising to a power that kills one factor.
+  citation: None from the registry exactly. The solution compares the exponent of one prime at a time in $k$ and
+    $L$, which is close to [[tech.argue-one-prime-at-a-time]] but splits no group; the move inside (a) is the one
+    of Exercise 4, raising to a power that kills one factor.
 references:
 - grp.abelian.primary-decomposition
 - grp.foundations.eg-element-of-order-12-from-orders-4-and-6
@@ -37,10 +37,15 @@ references:
 - tech.argue-one-prime-at-a-time
 annotations:
   technique_note:
-  - None from the registry exactly. The solution compares the exponent of one prime at a time in $k$ and
-    $L$, which is close to [[tech.argue-one-prime-at-a-time]] but splits no group; the move inside (a)
-    is the one of Exercise 4, raising to a power that kills one factor.
+  - None from the registry exactly. The solution compares the exponent of one prime at a time in $k$ and $L$, which
+    is close to [[tech.argue-one-prime-at-a-time]] but splits no group; the move inside (a) is the one of Exercise
+    4, raising to a power that kills one factor.
   related_uses:
   - '[[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]]; the largest-order proof of [[grp.foundations.element-of-lcm-order]],
-    which also works at one prime; [[grp.abelian.primary-decomposition]], which explains the result: the
-    product of the $p$-parts of $a$ and $b$ has the larger of the two orders when these orders differ.'
+    which also works at one prime; [[grp.abelian.primary-decomposition]], which explains the result: the product
+    of the $p$-parts of $a$ and $b$ has the larger of the two orders when these orders differ.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.order_of_commuting_product_primewise
+  scope: Parts (a) to (d) for arbitrary groups and commuting elements of finite order, with examples of (d) written
+    additively.

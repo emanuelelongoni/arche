@@ -27,15 +27,15 @@ source:
 solves: x.grp.foundations.mixed-sheet.22
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]:
-    an element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i
-    b^j$. (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality
-    is assumed, and the counting of Step 2 does its work.)'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]: an element
+    outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i b^j$. (The registry
+    states the first for a normal subgroup $\langle a \rangle$; here no normality is assumed, and the counting of
+    Step 2 does its work.)'
 - atom: tech.take-an-outside-element-and-find-its-relations
-  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]:
-    an element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i
-    b^j$. (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality
-    is assumed, and the counting of Step 2 does its work.)'
+  citation: '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]: an element
+    outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i b^j$. (The registry
+    states the first for a normal subgroup $\langle a \rangle$; here no normality is assumed, and the counting of
+    Step 2 does its work.)'
 references:
 - grp.classification.order-up-to-7
 - grp.foundations.commuting-coprime-orders
@@ -47,11 +47,16 @@ references:
 - x.grp.foundations.first-consequences.10
 annotations:
   technique_note:
-  - '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]: an
-    element outside $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i b^j$.
-    (The registry states the first for a normal subgroup $\langle a \rangle$; here no normality is assumed,
-    and the counting of Step 2 does its work.)'
+  - '[[tech.take-an-outside-element-and-find-its-relations]] and [[tech.rewrite-to-a-normal-form]]: an element outside
+    $\langle a \rangle$ is chosen, and $b^2$ and $ba$ are forced into the shape $a^i b^j$. (The registry states
+    the first for a normal subgroup $\langle a \rangle$; here no normality is assumed, and the counting of Step
+    2 does its work.)'
   related_uses:
-  - '[[grp.classification.order-up-to-7]], which classifies the groups of order at most $7$ with Lagrange''s
-    theorem; [[x.grp.foundations.first-consequences.10]], which completes a table of order $6$ from a
-    few entries; [[grp.foundations.eg-relation-forces-a-fifth-power]].'
+  - '[[grp.classification.order-up-to-7]], which classifies the groups of order at most $7$ with Lagrange''s theorem;
+    [[x.grp.foundations.first-consequences.10]], which completes a table of order $6$ from a few entries; [[grp.foundations.eg-relation-forces-a-fifth-power]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B23.lean
+  declaration: Arche.Lessons.Sol.L1.B23.sheet22
+  scope: A group of order 6 is cyclic or has a, b with the stated relations and normal form, any two non-cyclic
+    ones are isomorphic and non-abelian, Z/6 is cyclic and S_3 is not. The proof uses Cauchy and the dihedral group,
+    not the route of the prose.

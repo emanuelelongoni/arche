@@ -30,8 +30,12 @@ references:
 - grp.foundations.primitive-root-mod-p
 annotations:
   technique_note:
-  - None from the registry. The solution applies the test of [[grp.foundations.generator-test]] to successive
-    candidates and then the list of generators of a cyclic group.
+  - None from the registry. The solution applies the test of [[grp.foundations.generator-test]] to successive candidates
+    and then the list of generators of a cyclic group.
   related_uses:
-  - '[[grp.foundations.eg-generators-mod-small-primes]]; [[grp.foundations.eg-units-mod-19-by-order]];
-    [[grp.abelian.eg-units-mod-11]].'
+  - '[[grp.foundations.eg-generators-mod-small-primes]]; [[grp.foundations.eg-units-mod-19-by-order]]; [[grp.abelian.eg-units-mod-11]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.primitiveRoots
+  scope: The least primitive roots mod 29, 31, 37 and 41, the numbers of primitive roots, and the full list mod
+    31. Primitive roots are tested against all proper divisors of p-1.

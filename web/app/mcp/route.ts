@@ -1,16 +1,23 @@
 // The connector: Archē for a reader's own assistant, over MCP. It gives everybody what the pages give everybody,
-// without an account, and knows nothing of who asks. Our server asks no model; the assistant is the reader's.
+// without an account. Who asks is looked at only for `my_study`, which needs the reader's sign-in and their yes.
+// Our server asks no model; the assistant is the reader's.
 import { createMcpHandler } from "@modelcontextprotocol/server";
 import { loadSkills } from "@modelcontextprotocol/server/ext/skills/node";
 import path from "node:path";
-import { archeServer } from "../../lib/mcp/server";
+import { door, PRIVATE, whose } from "../../lib/account/assistants";
+import { studyOf } from "../../lib/account/study";
+import { archeServer, type Desk } from "../../lib/mcp/server";
 
 export const maxDuration = 30;
 
 let skills: ReturnType<typeof loadSkills> | undefined;
-const handler = createMcpHandler(async () => archeServer(null, [await (skills ??= loadSkills(path.join(/*turbopackIgnore: true*/ process.cwd(), "lib", "mcp", "skills")))]), {
-  // A question is short, and nothing here changes while somebody listens.
-  maxRequestBodySize: 64 * 1024,
+/** A question is short. */
+const LONGEST = 64 * 1024;
+/** Stands in the list of tools before anybody has signed in, so that an assistant knows what it could ask for. */
+const closed: Desk = { study: () => Promise.reject(new Error("Nobody is signed in.")) };
+const handler = createMcpHandler(async ({ authInfo }) => archeServer(authInfo ? { study: () => studyOf(authInfo.extra!.reader as string) } : door() ? closed : null, [await (skills ??= loadSkills(path.join(/*turbopackIgnore: true*/ process.cwd(), "lib", "mcp", "skills")))]), {
+  maxRequestBodySize: LONGEST,
+  // Nothing here changes while somebody listens.
   maxSubscriptions: 0,
   onerror: (e) => console.error("mcp", e.name),
 });
@@ -31,5 +38,26 @@ function tooMany(request: Request): boolean {
   return n > MOST;
 }
 
-const answer = (request: Request) => (tooMany(request) ? new Response("Too many requests. Try again in a minute.", { status: 429, headers: { "retry-after": "60" } }) : handler.fetch(request));
+/** Whether a request calls a tool that is about a reader. */
+function asksForReader(body: string): boolean {
+  try {
+    const all = [JSON.parse(body)].flat() as { method?: unknown; params?: { name?: unknown } }[];
+    return all.some((m) => m?.method === "tools/call" && PRIVATE.has(m.params?.name as string));
+  } catch {
+    return false;
+  }
+}
+
+async function answer(request: Request): Promise<Response> {
+  if (tooMany(request)) return new Response("Too many requests. Try again in a minute.", { status: 429, headers: { "retry-after": "60" } });
+  const at = door();
+  if (!at || request.method !== "POST" || Number(request.headers.get("content-length")) > LONGEST) return handler.fetch(request);
+  const body = await request.text();
+  const again = new Request(request.url, { method: "POST", headers: request.headers, body });
+  if (!asksForReader(body)) return handler.fetch(again);
+  // An assistant offers to sign in only when the request itself is refused, so this comes before the protocol.
+  const reader = await whose(request, at);
+  if (reader instanceof Response) return reader;
+  return handler.fetch(again, { authInfo: { token: "", clientId: "", scopes: [], extra: { reader } } });
+}
 export { answer as DELETE, answer as GET, answer as POST };

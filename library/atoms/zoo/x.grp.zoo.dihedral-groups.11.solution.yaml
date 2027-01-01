@@ -32,8 +32,14 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.rewrite-to-a-normal-form]] for the upper bound $2d$; [[tech.compare-sizes-to-force-equality]]
-    to turn $|G| = 2n$ into the exact order of $z$.'
+  - '[[tech.rewrite-to-a-normal-form]] for the upper bound $2d$; [[tech.compare-sizes-to-force-equality]] to turn
+    $|G| = 2n$ into the exact order of $z$.'
   related_uses:
   - 'The order of a group pinning down the orders of its generators in the same way: [[grp.classification.order-8]],
     where a group of order $8$ with an element of order $4$ is cut down to two presentations; [[grp.free.metacyclic-by-generators]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B18.lean
+  declaration: Arche.Lessons.Sol.L8.B18.order_pins_down
+  scope: 'All n at least 1, so including n = 1: normal forms, the order of z, w outside its powers, both orders
+    2, their product and generation, and an isomorphism from D_n sending the reflection to w and the rotation to
+    z. The remark on where the order hypothesis is used is not formalised.'

@@ -29,17 +29,14 @@ source:
 solves: x.grp.linear.projective-space.19
 techniques:
 - atom: tech.act-by-conjugation-on-subgroups
-  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
-    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
-    normalising $K$ must fix what $K$ alone fixes).'
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]
+    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone fixes).'
 - atom: tech.compute-order-by-orbit-and-stabiliser
-  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
-    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
-    normalising $K$ must fix what $K$ alone fixes).'
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]
+    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone fixes).'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser;
-    [[tech.act-by-conjugation-on-subgroups]] in (c); [[tech.interpret-the-fixed-points]] (a permutation
-    normalising $K$ must fix what $K$ alone fixes).'
+  citation: '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]
+    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone fixes).'
 references:
 - grp.cosets.conjugates-of-subgroup-count
 - grp.actions.orbit-stabiliser-finite-count
@@ -54,10 +51,15 @@ references:
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]], used to count the orbit from the stabiliser; [[tech.act-by-conjugation-on-subgroups]]
-    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone
-    fixes).'
+    in (c); [[tech.interpret-the-fixed-points]] (a permutation normalising $K$ must fix what $K$ alone fixes).'
   related_uses:
-  - Counting the labellings of a structure as $n!$ divided by the order of its symmetry group is also
-    how the $5!/20 = 6$ labellings behind the outer automorphism of $S_6$ are counted ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]); the two classes of $15$ subgroups of $A_7$ of index
-    $15$ bear on [[grp.permutations.small-index-in-an]]; part (a) is the triangle-counting proof of [[grp.linear.fano-plane]]
-    run without coordinates.
+  - Counting the labellings of a structure as $n!$ divided by the order of its symmetry group is also how the $5!/20
+    = 6$ labellings behind the outer automorphism of $S_6$ are counted ([[grp.linear.s6-outer-automorphism-from-pgl2-f5]]);
+    the two classes of $15$ subgroups of $A_7$ of index $15$ bear on [[grp.permutations.small-index-in-an]]; part
+    (a) is the triangle-counting proof of [[grp.linear.fano-plane]] run without coordinates.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B35.lean
+  declaration: Arche.Lessons.Sol.L4.B35.planeStructures
+  scope: (a) for every 7-element set, 30 plane structures, N(K) = K with 30 conjugates, K of order 168 inside A_7,
+    orbits and subgroup classes of size 15 under A_7 with two classes. The intermediate facts on three lines through
+    a point and on the orbits of K on 3-element subsets are not stated.

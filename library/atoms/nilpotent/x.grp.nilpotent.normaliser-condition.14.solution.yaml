@@ -5,7 +5,11 @@ status: draft
 body: |-
   Write $n = 2^k$, the order of $r$, and $K_m = \langle s, r^{2^m} \rangle$ for $0 \le m \le k$; its elements are the $r^{2^m t}$ and the $r^{2^m t} s$, so $|K_m| = 2 \cdot 2^{k-m}$. Then $K_0 = D_{2^k}$ and $K_k = H$.
 
-  (a) By $(\ast)$ the conjugates of $s$ are the $r^{\pm 2v} s$ with $v$ an integer, that is, the reflections $r^{2u} s$ with $u$ taken modulo $2^{k-1}$; there are $2^{k-1}$ of them, and each generates a different subgroup of order $2$.
+  (a) Since $s r s = r^{-1}$, every integer $v$ satisfies
+
+  $$s^{r^v} = r^{-2v} s, \qquad s^{r^v s} = r^{2v} s. \qquad (\ast)$$
+
+  So the conjugates of $s$ are the $r^{\pm 2v} s$ with $v$ an integer, that is, the reflections $r^{2u} s$ with $u$ taken modulo $2^{k-1}$; there are $2^{k-1}$ of them, and each generates a different subgroup of order $2$.
 
   (b) Let $1 \le m \le k$. The rotations $\langle r^{2^m} \rangle$ are normalised by every element. So $g$ normalises $K_m$ exactly when $s^g$ is a reflection of $K_m$, that is $s^g = r^{2^m t} s$ for some $t$. By $(\ast)$, for $g = r^v$ or $g = r^v s$ this holds exactly when $2^m$ divides $2v$, that is $2^{m-1}$ divides $v$. So $N(K_m) = K_{m-1}$. Starting from $K_k = H$, the $j$-th normaliser is $K_{k-j}$, of order $2^{j+1}$.
 

@@ -37,3 +37,16 @@ relations:
   target: grp.abelian.surjection-onto-free-splits
   reason: The torsion-splitting proof of the structure theorem splits the quotient map G -> G/T(G), which is a surjection
     onto a free abelian group of finite rank.
+requires:
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: It is the finite part of the group.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The other part is free abelian.
+- atom: grp.abelian.invariant-factors
+  capability: state
+  reason: It describes the finite part by a chain of orders.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is isomorphic to a product of cyclic groups.

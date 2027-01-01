@@ -22,7 +22,7 @@ body: |-
 
   In both cases $x$ is a unit (as $x^2 \equiv 1$) with $x^2 = 1$, different from $1$ and from $n - 1$, and $1 \ne n - 1$ since $n \ge 3$. So $(\mathbb{Z}/n)^\times$ has at least three solutions of $x^2 = 1$ and is not cyclic.
 
-  *The other half.* That the unit group is cyclic for $n = p^j$ and $2p^j$ needs a generator modulo every odd prime power. For $j = 1$ this is [[grp.foundations.primitive-root-mod-p]], proved in [[lesson.grp.foundations.cyclic-by-counting]]; the passage to $p^j$ and $2p^j$ is in [[grp.zoo.units-mod-n]]. A reader might also notice that in every row of the table the number of solutions of $x^2 = 1$ is a power of $2$; that holds for every $n$, by the Chinese remainder theorem ([[grp.products.crt]]), and is not proved here.
+  *The other half.* That the unit group is cyclic for $n = p^j$ and $2p^j$ needs a generator modulo every odd prime power. For $j = 1$ this is [[grp.foundations.primitive-root-mod-p]], proved in [[lesson.grp.foundations.cyclic-by-counting]]; the passage to $p^j$ and $2p^j$ is in [[grp.zoo.units-mod-n]]. A reader might also notice that for every $n$ in the data the number of solutions of $x^2 = 1$ is a power of $2$; that holds for every $n$, by the Chinese remainder theorem ([[grp.products.crt]]), and is not proved here.
 source:
   path: lessons/groups/foundations/10-cyclic-groups.md
   first: 917
@@ -30,11 +30,11 @@ source:
 solves: x.grp.foundations.cyclic-groups.19
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]:
-    a cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic
+    group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]:
-    a cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  citation: '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic
+    group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
 references:
 - grp.foundations.cyclic-iff-unique-subgroups
 - grp.foundations.false-units-mod-n-cyclic
@@ -48,7 +48,14 @@ references:
 - tech.tabulate-and-guess
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a
-    cyclic group has at most two solutions of $x^2 = e$, so three solutions rule it out.'
+  - '[[tech.tabulate-and-guess]] for the data and the conjecture. [[tech.count-elements-by-order]]: a cyclic group
+    has at most two solutions of $x^2 = e$, so three solutions rule it out.'
   related_uses:
   - '[[grp.foundations.false-units-mod-n-cyclic]]; [[grp.foundations.unique-involution-central]]; [[grp.foundations.cyclic-iff-unique-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.units_mod_cyclic
+  scope: Which unit groups modulo n are cyclic for n from 1 to 30, the conjecture proved in both directions for
+    all n at least 1 (via Mathlib), three square roots of 1 in every non-cyclic case, at most two in a finite cyclic
+    group, the six new generators, and the listed square roots of 1. The closing remark that the number of square
+    roots of 1 is always a power of 2, which the answer does not prove, is left out.

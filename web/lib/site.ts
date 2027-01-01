@@ -6,3 +6,9 @@
  * must not list it, and may then list the bare address.
  */
 export const SEARCH_ENGINES_MAY_LIST: boolean = false;
+
+/**
+ * Who answers for what readers entrust to the site, as the law wants it named (GDPR, Article 13), and the
+ * address for questions. Only the owner fills this in, since it is public. While it is null the notice says that it is missing.
+ */
+export const ANSWERS_FOR_IT: { name: string; contact: string } | null = null;

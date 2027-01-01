@@ -28,7 +28,7 @@ The prize is not behind door $3$. So doors $1$ and $2$ are left, and they were e
 What you have learned is not only *that door $3$ is empty*. You have learned that *the host opened door $3$, and it was empty*. This is news about a host, too, and what the host does depends on chance. So an outcome must say both: where the prize is, and which door is opened.
 
 :::pause
-Lay out one unit of sand on these pairs for yesterday, and then for today. How much lies on "prize behind $1$, door $3$ opened"? How much on "prize behind $2$, door $3$ opened"?
+Think of the whole chance $1$ as one unit of sand. Spread it over these pairs for yesterday, and then for today. How much lies on "prize behind $1$, door $3$ opened"? How much on "prize behind $2$, door $3$ opened"?
 +++
 Each place of the prize has $\frac13$. *Yesterday:* if the prize is behind door $1$, both other doors are empty, and door $3$ is opened with the chance $\frac12$. So this pair has the weight $\frac16$. If it is behind door $2$, the host *must* open door $3$. This pair has the whole $\frac13$.
 
@@ -38,15 +38,15 @@ Each place of the prize has $\frac13$. *Yesterday:* if the prize is behind door 
 Now the news comes. It [crosses out every outcome that would not have brought it][^hosts], and it says nothing more. Yesterday $\frac16$ and $\frac13$ are left for the doors $1$ and $2$, one to two. Today $\frac16$ and $\frac16$ are left, one to one. What is left has to be one whole unit again. So yesterday your door had the chance $\frac13$ and the other one $\frac23$. Today each has $\frac12$.
 
 [^hosts]: ![hosts]
-  A column for each place of the prize. In the lower part door $3$ is opened. The dark cells are left when it is opened and empty. Yesterday their areas are as $1$ to $2$, today they are equal.
+  A column for each place of the prize. Each cell says what the host does. The dark cells are left when door $3$ is opened and empty. Yesterday their areas are as $1$ to $2$, today they are equal.
 
-*The same sight, and two different chances.* Yesterday, whoever changed won twice as often as whoever stayed.
+*The same sight, and two different chances.* Yesterday, whoever changed won twice as often as whoever stayed. That game is known as the *Monty Hall problem*.
 
 ## Why everything grows by the same factor
 
 We enlarged the two weights by the same factor. Is this only a convention?
 
-Suppose that $\omega$ had twice the weight of $\omega'$, and that the news fits both. What the news says about them, it says about both alike: they are still possible. So it gives no reason to change the proportion. If we accept only this, there is no choice left.
+Suppose that $\omega$ had twice the weight of $\omega'$, and that the news fits both. What the news says about them, it says about both alike: they are still possible. So it gives no reason to change the proportion. If we accept only this, there is no choice left. In part (b) below, $E(X \mid B_j)$ is the average of $X$ for the new weights, after the news $B_j$. On a finite set every random variable has an expectation.
 
 :::atom prob.independence.conditioning | What learning an event does to the weights
 Let $P$ be a probability on a countable set $\Omega$, and let $B$ be an event with $P(B) > 0$.
@@ -66,9 +66,9 @@ On the left we get $Q(\omega)P(B)$, and on the right $Q(B)P(\omega) = P(\omega)$
 And these weights do what we want: they are not negative, their sum is $\frac{P(B)}{P(B)} = 1$, and they keep the proportions. The weights in $A$ have the sum $\frac{P(A \cap B)}{P(B)}$.
 :::
 
-The number $\frac{P(A \cap B)}{P(B)}$ is called the *conditional probability* of $A$ given $B$, and one writes $P(A \mid B)$. We also say "the chance of $A$ given $B$". The average of $X$ for the new weights is $E(X \mid B)$.
+The number $\frac{P(A \cap B)}{P(B)}$ is called the *conditional probability* of $A$ given $B$, and one writes $P(A \mid B)$. We also say "the chance of $A$ given $B$". 
 
-The formula for $E(X)$ is an old friend, called the *law of total expectation*. [The average over all children is the average of the averages in the buses, weighted by the numbers of children.](/read/dev.prob.chance.functional.two-buses) Here the events $B_j$ are the buses. It looks harmless. It will soon forbid something that every guest of a game show would like to have.
+The formula for $E(X)$ is called the *law of total expectation*. In $P(B_j)\,E(X \mid B_j)$ the factor $P(B_j)$ cancels, and the sum of $X(\omega)P(\omega)$ over $B_j$ is left. Together these sums go over all of $\Omega$. Think of [the two buses](/read/dev.prob.chance.functional.two-buses), and let every child name a number, say its age. The average over all children is the average of the averages in the buses, weighted by the numbers of children. Here the events $B_j$ are the buses. It looks harmless. It will soon forbid something that every guest of a game show would like to have.
 
 ## A host of your own
 
@@ -94,13 +94,13 @@ The one with the buses. Let $X$ be $1$ if the prize is behind your door, and $0$
 
 *Before the news, a chance is the average of what it can become.* This gives both answers once more, and now one sees why.
 
-Yesterday an empty room was sure to come. It could be room $2$ or room $3$, and with the fair coin these two sights treat your door alike. So both leave it the same chance. The average is $\frac13$, and so each of them is $\frac13$.
+Yesterday you were sure to see an empty door. It could be door $2$ or door $3$, and with the fair coin these two sights treat your door alike. So both leave it the same chance. The average is $\frac13$, and so each of them is $\frac13$.
 
-Today a third sight was possible: the prize itself, in one game of three. Then the chance of your door falls to $0$. In the two other games it has to rise to $\frac12$, or the average would be wrong.
+Today a third sight was possible: the prize itself, in one game of three. Then the chance of your door falls to $0$. The coin treats the doors $2$ and $3$ alike, so an empty door $2$ and an empty door $3$ leave your door the same chance. In these two other games it has to rise to $\frac12$, or the average would be wrong.
 
-*Yesterday the empty room was promised to you. Today you were lucky to see one.*
+*Yesterday the empty door was promised to you. Today you were lucky to see one.*
 
-And how strongly does the empty room $3$ speak for door $2$ against door $1$? As $h_2$ to $h_1$. *News speaks for a possibility as strongly as this possibility would have brought the news.* That is good for more than doors.
+And how strongly does the empty door $3$ speak for door $2$ against door $1$? As $h_2$ to $h_1$. *The more likely a possibility makes the news, the more strongly the news speaks for it.* That is good for more than doors.
 
 ::drills news
 
@@ -114,7 +114,7 @@ Guess first. Then think of $100\,000$ people, and count all those who are tested
 There are $100$ ill people among them, and $99$ of these are tested positive. There are $99\,900$ healthy ones, and $2$ per cent of them, $1998$, get a false alarm. So of $2097$ people with a positive test only $99$ are ill. That is less than $5$ per cent.
 :::
 
-The test is good, and still it is nearly always wrong when it says "ill", because there are so many healthy people. Written as a rule, it is this.
+The test is good, and still it is nearly always wrong when it says "ill", because there are so many healthy people. Written as a rule, it is this. Its equation for $P(A)$ is called the *law of total probability*.
 
 :::atom prob.finite.bayes | Bayes' formula
 Let $B_1, \dots, B_n$ be disjoint events with positive chances whose union is $\Omega$, and let $A$ be an event with $P(A) > 0$. Then
@@ -126,7 +126,7 @@ The weight of "cause $i$ and effect $A$" is $P(A \mid B_i)P(B_i)$, and the effec
 
 $$\frac{P(B_1 \mid A)}{P(B_2 \mid A)} = \frac{P(A \mid B_1)}{P(A \mid B_2)} \cdot \frac{P(B_1)}{P(B_2)} ,$$
 
-if the last number below each line is not zero. The proportion before the news is multiplied by one number. For the doors it was $h_1$ to $h_2$. For the test it is $0.99$ to $0.02$, and that is $49.5$.
+if none of the three numbers below a line is zero. The proportion before the news is multiplied by one number. For the doors it was $h_1$ to $h_2$. For the test it is $0.99$ to $0.02$, and that is $49.5$.
 
 :::pause
 Before the test the chances for "ill" and "healthy" are as $1$ to $999$. How are they after a positive test? And after a second positive test, if its errors have nothing to do with those of the first?
@@ -148,7 +148,7 @@ Two treatments for kidney stones were compared, and $350$ patients got each of t
 | large stones | $192$ of $263$, $73\,\%$ | $55$ of $80$, $69\,\%$ |
 | all | $273$ of $350$, $78\,\%$ | $289$ of $350$, $83\,\%$ |
 
-$A$ is better for small stones and better for large ones, and $B$ is better for all. There is no error in the table.
+$A$ is better for small stones and better for large ones, and $B$ is better for all. There is no error in the table. This is called *Simpson's paradox*.
 
 :::pause
 Each total rate is an average of the two rates above it. With which weights?
@@ -169,10 +169,10 @@ With equal weights nothing can turn round, for then the better rate in each part
 
 So should one never trust the total? That would be wrong, too. Suppose that a fair coin decides who gets a drug, that the drug works by lowering the blood pressure, and that somebody sorts the patients by their pressure *after* the treatment. Then the drug itself has put people into the better group, and the comparison within the groups hides just what it does. Here one should look at the total.
 
-The same numbers could stand in both tables. So no calculation tells which of the two cases it is. One has to ask, as with the host, *how the table came about, and who chose the weights.*
+A table for the drug could show exactly the same numbers as the one for the stones. So no calculation tells which of the two cases it is. One has to ask, as with the host, *how the table came about, and who chose the weights.*
 
 :::recall guess
-Your door had the chance $\frac13$ yesterday and has $\frac12$ today. Whoever wrote the same number twice has looked at the room and not at the host. You wrote:
+Your door had the chance $\frac13$ yesterday and has $\frac12$ today. Whoever wrote the same number twice has looked at the door and not at the host. You wrote:
 :::
 
 News can move a chance up or down, but nobody can know beforehand that it will go up. It can also leave it exactly as it was. [When does one observation say nothing about another?](/read/dev.prob.independence.product.sum-seven)
@@ -193,7 +193,7 @@ Conversely, define $Q$ by these weights. They are not negative, and their sum is
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - News crosses out the outcomes that would not have brought it, and enlarges all others by the same factor. This is the only way to keep their proportions.
-- If chance had a part in which news you would hear, this chance belongs to the outcomes. Ask how you came to know.
+- If chance helped to decide which news you would hear, each outcome must also say how that chance fell. Ask how you came to know.
 - Before the news, a chance is the average of what it can become. If one possible sight raises it, another one lowers it.
 - For two possible causes, the proportion of their chances is multiplied by the proportion in which they would have brought the news.
 - A total rate is an average with weights. Before you compare two totals, ask where their weights come from.
@@ -208,7 +208,7 @@ Three prisoners $a$, $b$ and $c$ sit in separate cells. One of them will be set 
 
 (a) If both $b$ and $c$ stay, let the guard name $b$ with the chance $h$. What is the chance of $a$ after this answer, and what is that of $c$?
 
-(b) For which $h$ has the answer told $a$ nothing? For which $h$ is $a$ right about $\frac12$?
+(b) For which $h$ has the answer told $a$ nothing about their own chance? For which $h$ is $a$ right about $\frac12$?
 
 (c) Prisoner $a$ thinks on: "If the guard had named $c$, my chance would have risen to $\frac12$ as well. So I only have to ask, and I am better off." How does one see without any calculation that this is wrong? Then calculate the chance of $a$ after the answer "$c$", and check it.
 +++ hint

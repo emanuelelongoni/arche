@@ -72,7 +72,7 @@ It is [the same thought that gave all sides of a die the same chance](/read/dev.
 [^tree]: ![tree]
   The width of a branch is the sand that runs through it. At each height the widths have the sum $1$. Every single way down gets thinner and thinner, and its limit is $0$. (The thinnest branches are drawn a little too wide, so that one can see them.)
 
-From the beginnings one comes to nearly all other questions that one would like to ask. *Does heads come infinitely often? Does the share of heads tend to one half?* Such an event is made from beginnings, by "not" and by "or" along a sequence, as often as one likes. For example, "heads comes after toss $N$" is an "or" over the places $N + 1, N + 2, \dots$ And heads comes infinitely often if it is *not* so that this fails for $N = 1$, *or* for $N = 2$, and so on. We take all sets that can be made like this, and call them events. Such a collection is called a *$\sigma$-algebra*.
+From the beginnings one comes to nearly all other questions that one would like to ask. *Does heads come infinitely often? Does the share of heads tend to one half?* Such an event is made from beginnings, by "not" and by "or" along a sequence, as often as one likes. For example, "heads comes after toss $N$" is an "or" over the places $N + 1, N + 2, \dots$ And heads comes infinitely often if it is *not* so that this fails for $N = 1$, *or* for $N = 2$, and so on. We take all sets that can be made like this, and call them events. With "not", and with "or" along a sequence, one never gets out of this collection. A collection of sets with this property that is not empty is called a *$\sigma$-algebra*.
 
 :::atom prob.chance.endless | The chances of endless tossing
 Let $C$ be the set of all sequences of zeros and ones, and let the events be all sets in the smallest collection that contains the sets $[w]$ for all finite words $w$ and that is closed under complements and under unions of sequences of sets.
@@ -125,7 +125,7 @@ With the longer blocks something is forbidden for ever, too, and every remaining
 An event of chance $1$ is said to happen *almost surely*. The word "almost" is there for a reason. That heads comes infinitely often happens almost surely, but the sequence without any heads is one of the outcomes. Nothing in it breaks the rules. One can only say that it has no weight.
 
 :::pause no
-You write down "tails for ever". A friend takes care to write down a sequence that looks really wild. Is your friend more likely to be right?
+Before the coin is tossed for ever, you and a friend each write down a guess of the whole sequence. You write "tails for ever". Your friend takes care to write something that looks really wild. Is your friend more likely to be right?
 +++
 No. Both have the chance $0$, and already for the first ten tosses both have the chance $\frac1{1024}$. It is true that the coin will almost surely look wild. But very many sequences look wild, and your friend has chosen only one of them.
 :::
@@ -184,7 +184,7 @@ Toss a fair coin for ever, and cut the tosses into blocks of the lengths $2, 3, 
 
 (b) Show that $A$ is an event, and that $P(A) > \frac12$.
 
-(c) With the tool above, forbidding just one of the four pairs in every place made the chance zero. Now let something be forbidden in each block that has the chance $p_k$ in the block number $k$, and let $p_1 + p_2 + \cdots < 1$. Show in the same way that with a positive chance nothing forbidden ever comes. Why does this not apply to the pairs?
+(c) With the tool above, forbidding just one of the four pairs in every place made the chance zero. Now cut the tosses into blocks in any way you like. In the block number $k$ some words are forbidden, and one of them comes with the chance $p_k$. Let $p_1 + p_2 + \cdots < 1$. Show in the same way that with a positive chance nothing forbidden ever comes. Why does this not apply to the pairs?
 +++ hint
 (b) How likely is it that at least one of the blocks consists of heads only? If events overlap, take from each the earlier ones away before you add.
 +++
@@ -192,5 +192,5 @@ Toss a fair coin for ever, and cut the tosses into blocks of the lengths $2, 3, 
 
 (b) Let $B_k$ be the event that the block of length $k$ shows heads only, for $k = 2, 3, \dots$ It depends on finitely many tosses, and $P(B_k) = \frac1{2^k}$. The union $B$ of all $B_k$ is an event, and so is $A$, its complement. Let $B_k'$ consist of the sequences in $B_k$ that are in none of the earlier ones. The $B_k'$ exclude one another and have the same union, so $P(B) = \sum_k P(B_k') \le \sum_k P(B_k) = \frac14 + \frac18 + \frac1{16} + \cdots = \frac12$. And the first two blocks overlap: both show only heads with the chance $\frac1{32}$, so $P(B_3')$ is smaller than $P(B_3)$ by $\frac1{32}$. Hence $P(B) \le \frac12 - \frac1{32}$ and $P(A) > \frac12$.
 
-(c) As in (b), the chance that something forbidden comes is at most $p_1 + p_2 + \cdots < 1$. For the pairs each $p_k$ is $\frac14$, and the sum is infinite. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. *What gets a new chance again and again, however often it has failed, and always the same positive one, happens almost surely. If the chances shrink so fast that they have a finite sum, and none of them is $1$, it may fail to happen, for ever, and with a positive chance.*
+(c) As in (b), the chance that something forbidden comes is at most $p_1 + p_2 + \cdots < 1$. For the pairs each $p_k$ is $\frac14$, and the sum is infinite. After $m$ pairs $\left(\frac34\right)^m$ is left, and this tends to $0$. *What gets a new chance again and again, however often it has failed, and always the same positive one, happens almost surely. If the chances shrink so fast that their sum is below $1$, it may fail to happen, for ever, and with a positive chance.*
 :::

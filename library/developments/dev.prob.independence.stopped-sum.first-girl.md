@@ -68,7 +68,7 @@ The total is $X_1Z_1 + \dots + X_nZ_n$. Round $t$ is played if one has not stopp
 [Expectations may be added](/read/dev.prob.independence.only-sums.ten-million-hats), and $P(\tau \ge 1) + \dots + P(\tau \ge n) = E(\tau)$ is [the mean of a waiting time](/read/dev.prob.chance.tail-sum.double-until-you-win).
 :::
 
-This is known as *Wald's identity*. *A rule for stopping can choose how long one plays. It cannot choose what a round is worth.* If a round is worth nothing on average, then so is every rule.
+This is known as *Wald's identity*. *A rule for stopping can choose how long one plays. It cannot choose what a round is worth.* If a round is worth nothing on average, then so is every rule with a last round.
 
 Do not believe it at once. Here are all the ways in which four tosses can go. Heads wins one coin, tails loses one. Click where you would go home.
 
@@ -98,7 +98,7 @@ So *the chance of reaching the goal is $\frac aN$.* Who wants to make a hundred 
 
 [^long]: The [theorem on the gambler's ruin](/atom/prob.finite.ruin) says it, for the fair game. With one coin and the goal $1000$ one plays $999$ rounds on average, although half of these games end after the first round.
 
-And if the game is just a little unfair? At roulette one wins a bet on red with the chance $\frac{18}{37}$. Then the chance of making $100$ out of $10$, one coin at a time, is about $\frac1{309}$. *A disadvantage that one hardly feels in a single round decides nearly everything in a long game.* Whoever puts down all ten coins in each round, until there are $100$ or none, plays a much shorter game. This succeeds [about once in $13$ times][^ruin].
+And if the game is just a little unfair? At roulette one wins a bet on red with the chance $\frac{18}{37}$. Then the chance of making $100$ out of $10$, one coin at a time, is about $\frac1{309}$. *A disadvantage that one hardly feels in a single round decides nearly everything in a long game.* Whoever always puts down ten coins at once, until there are $100$ or none, plays a much shorter game. This succeeds [about once in $13$ times][^ruin].
 
 [^ruin]: With $r = \frac{1-p}p$ the chance is $\frac{1 - r^a}{1 - r^N}$ for $p \ne \frac12$. Here $r = \frac{19}{18}$, with $a = 10$ and $N = 100$. With ten coins as the unit one has $a = 1$ and $N = 10$. It is again a fair game in disguise: $r$ to the power of one's fortune keeps its average.
 

@@ -1,4 +1,4 @@
-/** What a player ends with who bets these stakes on heads, one after the other, and goes home after the first win. The last outcome is that heads never comes. */
+/** What a player ends with who bets these stakes on heads, one after the other, and goes home as soon as heads comes. The last outcome is that heads never comes. */
 export function ends(stakes: number[]) {
   let lost = 0;
   const out = stakes.map((s, i) => {

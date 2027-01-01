@@ -69,7 +69,7 @@ export default function OwnHost() {
         </svg>
         <Say tall={13} narrow={20}>
           {all === 0 ? (
-            <p className="big">This host never shows you an empty room behind door 3.</p>
+            <p className="big">This host never shows you an empty door 3.</p>
           ) : (
             <>
               <p className="big">{h[0] === h[1] ? "Stay or change, it is all the same." : h[0] < h[1] ? "Better change." : "Better stay."}</p>
@@ -78,7 +78,8 @@ export default function OwnHost() {
               </p>
             </>
           )}
-          <p>{other.chance ? <>After an empty room 2 your door would have <Part n={other.yours} d={other.chance} />.</> : "This host never shows you an empty room behind door 2."}{seen[2].chance ? <> And with the chance <Part n={seen[2].chance} d={30} /> you would have seen the prize.</> : ""}</p>
+          <p>{other.chance ? <>After an empty door 2 your door would have <Part n={other.yours} d={other.chance} />.</> : "This host never shows you an empty door 2."}{seen[2].chance ? <> And with the chance <Part n={seen[2].chance} d={30} /> you would have seen the prize.</> : ""}</p>
+          <p>The lower field shows each sight as wide as it is likely, filled up to the chance of your door after it. The dashed line is at one third.</p>
           <p>On average over all this your door has <Part n={seen.reduce((a, s) => a + s.yours, 0)} d={30} />.</p>
         </Say>
       </div>

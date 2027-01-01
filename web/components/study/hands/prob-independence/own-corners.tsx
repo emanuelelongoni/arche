@@ -36,11 +36,11 @@ export default function OwnCorners() {
       <div className="duo">
         <div>
           <div className="pi-grid">
-            <span>Y</span>
-            {[1, 2, 3].map((x) => <span key={x}>{x}</span>)}
+            <span />
+            {[1, 2, 3].map((x) => <span key={x}>X = {x}</span>)}
             <span aria-hidden="true">Σ</span>
             {[2, 1, 0].map((y) => [
-              <span key={`r${y}`}>{y + 1}</span>,
+              <span key={`r${y}`}>Y = {y + 1}</span>,
               ...[0, 1, 2].map((x) => {
                 const on = from?.[0] === x && from[1] === y;
                 return (
@@ -53,7 +53,7 @@ export default function OwnCorners() {
             ])}
             <span>Σ</span>
             {[0, 1, 2].map((x) => <span key={x}>{t.reduce((a, r) => a + r[x], 0)}</span>)}
-            <span>X</span>
+            <span />
           </div>
           <div className="hands__acts">
             <button type="button" className="btn" onClick={() => { lay(START); note([START]); pick(null); }}>Begin again</button>

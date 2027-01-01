@@ -140,7 +140,7 @@ Choose for yourself what you trust. You can also add round a clock with six hour
 
 ::live prob-chance/own-symmetries
 
-Turning both dice glued together is not enough, for two equal numbers stay equal, and they lead only to the hours $2$, $4$ and $6$. But on the clock one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
+On the clock, turning both dice glued together is not enough. If they are glued so that equal numbers look the same way, two equal numbers stay equal, and they lead only to the hours $2$, $4$ and $6$. Exchanging the dice is not enough either, for it leaves $(1, 1)$ where it is. But one trusted die settles everything. Whatever green shows, the six red numbers lead to the six hours, [each of them once][^clock]. And this settles more than a game.
 
 [^clock]: ![clock]
   The other dice have brought the hand to $4$. The six numbers of my die, on the arrows, lead from there to six different hours.

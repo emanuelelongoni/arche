@@ -15,7 +15,7 @@ Now they compare the sheets, square by square, and mark the places where the two
 
 *How can two observations that say nothing say something together?*
 
-Here is the whole secret. Toss two fair coins that do not influence each other. A lamp lights if they show the same side. Each coin alone tells you nothing about the lamp, for the other one may still agree with it or not. And the coins tell you nothing about each other.
+Here is the whole secret. Toss two fair coins that do not influence each other. A lamp lights if they show the same side. Each coin alone tells you nothing about the lamp, for the other one still agrees with it with the chance $\frac12$. And the coins tell you nothing about each other.
 
 How far does this go? Toss ten fair coins, independently of each other. You may ask questions about the result that are answered by yes or no. Each question should have the chance one half for yes. And no answer should say anything about any other single answer.
 
@@ -50,7 +50,7 @@ Now the two sheets are easy to make. The first friend tosses a coin for each squ
 
 ::live prob-independence/own-sheets
 
-A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
+A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw, as long as you do not look at the first sheet to decide what to draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
 
 [^pad]: The first sheet is the key, and the second one is the message in cipher. No computer can read the cipher alone, since every picture gives this sheet with the same chance. But use the key only once! Two ciphers with the same key agree exactly where the two pictures agree.
 
@@ -119,11 +119,9 @@ In general, for each $X_i$ choose a value that it takes with a chance $p_i$ stri
 
 [^right]: If $c_0Z_0 + c_1Z_1 + \dots + c_nZ_n = 0$, multiply by $Z_j$ and take the average. Only $c_jE(Z_j^2) = 0$ is left, so $c_j = 0$. This is the other meaning of *independent*: it speaks of sums of lists, and not of products of chances.
 
-Nothing in this speaks of coins. Draw one of twelve cards, all alike. Are there eleven questions with the chance $\frac12$, any two of them independent? [There are.][^twelve] With six cards there are not even two, for two such questions divide the cards into four equal parts. So let the number of cards be a multiple of four. Is there always a full list, with only one question less than there are cards? Its table of signs is called a *Hadamard matrix*. *The question is old, and nobody knows the answer.*
+Nothing in this speaks of coins. Draw one of twelve cards, all alike. Are there eleven questions with the chance $\frac12$, any two of them independent? [There are.][^twelve] With six cards there are not even two, for two such questions divide the cards into four equal parts. So let the number of cards be a multiple of four. Is there always a full list, with only one question less than there are cards? Its table of signs, together with the row "always one", is called a *Hadamard matrix*. *The question is old, and nobody knows the answer.*
 
-[^twelve]: Number the cards $0, 1, \dots, 10$, and let the last one be a joker. Question $j$, for $j = 0, \dots, 10$: is the card the joker, or does its number plus $j$ have one of the remainders $1, 3, 4, 5, 9$ for division by $11$? These are the remainders of the squares. Each question gets yes from six cards, and any two of them get yes from three in common.
-
-::drills sets
+[^twelve]: Number the cards $0, 1, \dots, 10$, and let the last one be a joker. Question $j$, for $j = 0, \dots, 10$: is the card the joker, or does its number plus $j$ have one of the remainders $1, 3, 4, 5, 9$ for division by $11$? These are the remainders of the squares of $1, 2, \dots, 10$. Each question gets yes from six cards, and any two of them get yes from three in common.
 
 ## The safe way
 
@@ -148,6 +146,8 @@ Yes. Question $k + 1$ contains a coin that none of the earlier ones contains. Tu
 Part (b) is used every day: what is made from some tosses is independent of what is made from others. [The proof][^blocks] only adds the weights that belong together.
 
 [^blocks]: Let $U$ be the first list and $V$ the second one. They are independent: in the product for all $n$ variables, the first $k$ factors give $P(U = u)$ and the others $P(V = v)$. Now add $P(U = u)P(V = v)$ over all $u$ with $f(u) = a$ and all $v$ with $g(v) = b$.
+
+::drills sets
 
 ## What pairs are good for
 
@@ -199,7 +199,7 @@ Ten coins have room for ten independent questions. [Is there a draw with room fo
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Two observations can each say nothing and say everything together. So variables can be independent in pairs, and still two of them may determine a third.
-- Independence of $n$ variables that are not constant needs at least $2^n$ outcomes. Independence in pairs needs at least $n + 1$, because it means right angles.
+- Independence of $n$ variables that are not constant needs at least $2^n$ outcomes. Independence in pairs needs at least $n + 1$, because it gives right angles.
 - To prove full independence, add the variables one by one. Each new one must say nothing about all earlier ones together.
 - Look first whether your argument uses only pairs. Averages of sums need no independence at all, and variances need the pairs.
 :::

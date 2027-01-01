@@ -39,7 +39,7 @@ export default function OwnPrimes() {
             return (
               <g key={p.n}>
                 <circle className={out.has(p.n) ? "pi-early" : "pc-dot"} cx={u} cy={v} r={at === 2 ? 3 : at ? 3.8 : 5} />
-                {!at && p.n > 1 && <text className="pc-tick" x={u + (out.has(p.n) ? 0 : -11)} y={v + (out.has(p.n) ? -10 : 14)}>{p.n}</text>}
+                {!at && <text className="pc-tick" x={u + (p.n === 1 ? 13 : out.has(p.n) ? 0 : -11)} y={v + (p.n === 1 ? 4 : out.has(p.n) ? -10 : 14)}>{p.n}</text>}
               </g>
             );
           })}
@@ -50,7 +50,7 @@ export default function OwnPrimes() {
           <p className="big">{bad.length ? `${word(bad[0].n)} is more likely than ${word(bad[0].than)}.` : "Small numbers come first."}</p>
           <p>{bad.length ? "The 2 and the 3 ignore each other, but the order is wrong." : `So it is for all numbers made of 2 and 3, up to ${word(N)}.`}</p>
           <p>
-            Up to here the 3 has room from {about(least, 4)} to {about(most, 4)}.
+            Only numbers made of 2 and 3 are shown, and equal steps are equal factors. Up to here the 3 has room from {about(least, 4)} to {about(most, 4)}.
           </p>
         </Say>
       </div>

@@ -78,7 +78,7 @@ If the weights are not equal, the road can be endless without any trouble. [Lay 
 [^heaps]: ![heaps]
   Above: heaps that halve. All the sand finds a place. Below: equal heaps on the first $5$, the first $10$ and the first $20$ numbers. The more numbers, the thinner the layer, and in the limit nothing is left at any single place.
 
-This is a real draw. Toss a fair coin until heads comes for the first time, and let the number of tosses be the outcome. Its law is called the *geometric distribution*. The first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only.
+This is a real draw. Toss a fair coin until heads comes for the first time, and let the number of tosses be the outcome. The first $n$ tosses can show $2^n$ words, all equally likely, and exactly one of them has heads in the last place only. So the number $n$ has the chance $\frac1{2^n}$. These weights are called the *geometric distribution*.
 
 :::pause
 We play our game with this draw, and now I look at my number and it is $k$. How likely is it that yours is larger, if no toss of yours depends on mine? For which $k$ would I give up?

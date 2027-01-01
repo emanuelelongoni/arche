@@ -59,7 +59,7 @@ export default function OwnStakes() {
             <p>You bet nothing, so nothing happens.</p>
           ) : (
             <p>
-              In the worst case you lose {loss} {loss === 1 ? "coin" : "coins"}. With such a loss no plan with whole coins wins more often than <Fr n={loss} d={loss + 1} /> of the time. {reached ? "Yours does it. Nobody can do better." : "Can you come closer?"}
+              In the worst case you lose {loss} {loss === 1 ? "coin" : "coins"}. With such a loss no plan with whole coins wins more often than <Fr n={loss} d={loss + 1} /> of the time. {reached ? "Yours does it. With whole coins nobody can do better." : "Can you come closer?"}
             </p>
           )}
           <p>Each bar begins where the one above it ends. Whatever you stake, the last one ends in the middle, where the first began.</p>

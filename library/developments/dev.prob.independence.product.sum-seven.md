@@ -54,7 +54,7 @@ Nothing at all. The red numbers $1$ to $5$ each have one white partner for the s
 
 In the same way $2$ or $8$ is silent, $3$ or $9$, $4$ or $10$, $5$ or $11$. So the friend may always tell you the remainder of the sum modulo $6$, and the red die is still a secret, even a loaded one.
 
-This is how one sends a secret. Let the red number be your message, and throw the white die where only your partner sees it. Then shout the remainder across the street. The partner takes away the white number, modulo $6$, and has the message. Everybody else has learned nothing. It is the cipher of [the honest die among the loaded ones](/read/dev.prob.chance.symmetry.nine-or-ten), the *one-time pad*.
+This is how one sends a secret. Let the red number be your message, and throw the white die where only you and your partner see it. Then shout the remainder across the street. The partner takes away the white number, modulo $6$, and has the message. Everybody else has learned nothing. It is the cipher of [the honest die among the loaded ones](/read/dev.prob.chance.symmetry.nine-or-ten), the *one-time pad*.
 
 ## Columns cut alike
 
@@ -237,5 +237,5 @@ The random variables $X$ and $Y$ take the values $1, 2, 3$ only. Somebody tells 
 
 All rows and columns have the sum $\frac13$, and $E(X) = E(Y) = 0$. In the average of $XY$ the two corners on the right cancel each other, and so do the two on the left. So $E(XY) = 0 = E(X)\,E(Y)$. But the columns are not divided alike.
 
-Now add $2$ to both variables. Their values are $1, 2, 3$, and $E((X+2)(Y+2)) = E(XY) + 2E(X) + 2E(Y) + 4 = 4$ is still the product of the averages. The dependence shows if one takes for $f$ the function that is $1$ at $3$ and $0$ elsewhere, and for $g$ the one that is $1$ at $2$ and $0$ elsewhere. *The fourth form asks for all functions, and one pair of them proves nothing.*
+Now add $2$ to both variables. Their values are $1, 2, 3$, and $E((X+2)(Y+2)) = E(XY) + 2E(X) + 2E(Y) + 4 = 4$ is still the product of the averages. The dependence shows if one takes for $f$ the function that is $1$ at $3$ and $0$ elsewhere, and for $g$ the one that is $1$ at $2$ and $0$ elsewhere. *The fourth form asks for all functions. One pair for which it fails proves dependence, but one pair for which it holds does not prove independence.*
 :::

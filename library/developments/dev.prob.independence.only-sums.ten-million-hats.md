@@ -33,10 +33,10 @@ With three guests there are only six orders. Write each as a row, and put a $1$ 
 :::pause
 The average number of right hats is the sum of the last column, divided by $6$. Find this sum without the last column.
 +++
-Count the ones by columns. Each guest gets the own hat in two of the six orders. So there are $2 + 2 + 2 = 6$ ones, and the average is $1$.
+Count the ones by columns. Each guest gets their own hat in two of the six orders. So there are $2 + 2 + 2 = 6$ ones, and the average is $1$.
 :::
 
-By rows this soon becomes hopeless. By columns there is almost nothing to know. With $n$ guests, guest $i$ gets each of the $n$ hats equally often. So the own hat comes with the chance $\frac1n$, and there are $n$ guests: $n \cdot \frac1n = 1$.
+By rows this soon becomes hopeless. By columns there is almost nothing to know. With $n$ guests, guest $i$ gets each of the $n$ hats equally often. So it is their own with the chance $\frac1n$, and there are $n$ guests: $n \cdot \frac1n = 1$.
 
 *One hat, for ten guests and for ten million.*
 
@@ -57,10 +57,10 @@ Let $X, Y, X_1, \dots, X_n$ be random variables with real values on a finite pro
 
 (b) If $X$ and $Y$ are independent, then $E(XY) = E(X)\,E(Y)$.
 
-(c) If any two of $X_1, \dots, X_n$ are independent, then $\operatorname{Var}(X_1 + \dots + X_n) = \operatorname{Var}(X_1) + \dots + \operatorname{Var}(X_n)$.
+(c) If every two of $X_1, \dots, X_n$ are independent, then $\operatorname{Var}(X_1 + \dots + X_n) = \operatorname{Var}(X_1) + \dots + \operatorname{Var}(X_n)$.
 :::
 
-Part (a) is one line: $\sum_\omega \bigl(aX(\omega) + bY(\omega)\bigr)P(\omega) = a\sum_\omega X(\omega)P(\omega) + b\sum_\omega Y(\omega)P(\omega)$. So to find an average number, try to write the number as a sum of many small ones, best of zeros and ones, one for each place where something may happen. Then only their single chances are needed.
+Part (a) is called the *linearity of expectation*, and it is one line: $\sum_\omega \bigl(aX(\omega) + bY(\omega)\bigr)P(\omega) = a\sum_\omega X(\omega)P(\omega) + b\sum_\omega Y(\omega)P(\omega)$. So to find an average number, try to write the number as a sum of many small ones, best of zeros and ones, one for each place where something may happen. Such a variable is called an *indicator*. Then only their single chances are needed. Part (b) was shown [where independence was defined](/read/dev.prob.independence.product.sum-seven), and part (c) speaks of the variance, which comes in the next section.
 
 To see how little the rule cares, change the party. The ten million guests now sit round an enormous table, each in front of their own hat. The table top is turned by a random number of places, all equally likely.
 
@@ -94,13 +94,13 @@ So $E(X^2) = n \cdot \frac1n + n(n-1) \cdot \frac1{n(n-1)} = 2$, and the varianc
 
 The number of right hats hardly ever goes far from $1$. In [about $37$ of $100$ evenings][^none] nobody has the right one. At the round table $X^2$ is $n^2$ with the chance $\frac1n$ and $0$ otherwise. So the variance is $n - 1$, and that is enormous.
 
-[^none]: The chance that nobody gets the own hat is $1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!}$. This comes very fast to $\frac1e \approx 0.368$. For ten guests it is already right to seven decimal places.
+[^none]: The chance that nobody gets their own hat is $1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!}$. This comes very fast to $\frac1e \approx 0.368$. For ten guests it is already right to seven decimal places.
 
 If any two of the variables are independent, then $E(X_iX_j) = E(X_i)E(X_j)$ for $i \ne j$, and everything mixed cancels. So the variances may be added, and this needs only the pairs. [Are pairs always enough?](/read/dev.prob.independence.room.the-lamp)
 
 ## Only sums
 
-For sums one needs to know nothing about how two variables hang together. Are there other calculations with this gift? Try a product. Let $X$ and $Y$ be $0$ or $1$, each with the chance $\frac12$. If always $X = Y$, the average of $XY$ is $\frac12$. If always $Y = 1 - X$, it is $0$. Both times $X$ has the same law, and so has $Y$. So a product has to know more.
+For sums one needs to know nothing about how two variables hang together. Are there other calculations with this gift? Try a product. Let $X$ and $Y$ be $0$ or $1$, each with the chance $\frac12$. If always $X = Y$, the average of $XY$ is $\frac12$. If always $Y = 1 - X$, it is $0$. Both times $X$ has the same *law*, the same values with the same chances, and so has $Y$. So a product has to know more.
 
 The $18$ grains lie on a table for $X$ and $Y$, both with the values $1, 2, 3$. You may move grains, but so that no row and no column notices it. How large can you make the average of $X \cdot Y$, and how small?
 
@@ -109,10 +109,10 @@ The $18$ grains lie on a table for $X$ and $Y$, both with the values $1, 2, 3$. 
 :::pause
 Where do the grains lie when the average of $XY$ is largest? Use $(X - Y)^2 \ge 0$ to show that no one can do better.
 +++
-On the diagonal, where $X = Y$. Always $XY = \frac12\bigl(X^2 + Y^2 - (X - Y)^2\bigr)$. The average of $X^2 + Y^2$ does not notice any move, because it is $E(X^2) + E(Y^2)$. So $E(XY)$ is largest when $(X - Y)^2$ is always $0$, and then it is $\frac{1 + 4 + 9}3 = \frac{14}3$. The smallest value is $\frac{10}3$, on the other diagonal.
+On the diagonal, where $X = Y$. Always $XY = \frac12\bigl(X^2 + Y^2 - (X - Y)^2\bigr)$. The average of $X^2 + Y^2$ does not notice any move, because it is $E(X^2) + E(Y^2)$. So $E(XY)$ is largest when $(X - Y)^2$ is always $0$, and then it is $\frac{1 + 4 + 9}3 = \frac{14}3$. The smallest value is $\frac{10}3$, on the other diagonal. For there $X + Y$ is always $4$. In general $X + Y$ has the average $4$, so the average of $(X + Y)^2$ is at least $16$, and $XY = \frac12\bigl((X + Y)^2 - X^2 - Y^2\bigr)$.
 :::
 
-*One grain moves from each of two opposite corners to the two others.* This is the smallest change that nobody can see who looks at $X$ alone or at $Y$ alone. If the average of $g(X, Y)$ does not notice it either, then
+*Each move takes one grain from $(s, t)$ to $(s, t')$ and one from $(s', t')$ to $(s', t)$.* Somebody who looks only at $X$, or only at $Y$, sees no change. If the average of $g(X, Y)$ does not change either, then
 $$g(s,t) + g(s',t') = g(s,t') + g(s',t) .$$
 
 :::atom prob.independence.only-sums | Which averages ignore how two variables hang together
@@ -131,16 +131,13 @@ We have (a) implies (b), by moving weight round four corners. Why does (b) imply
 Fix $s_0 \in S$ and $t_0 \in T$, and solve (b) with $s' = s_0$, $t' = t_0$ for the first term: $g(s,t) = g(s,t_0) + g(s_0,t) - g(s_0,t_0)$. The first number depends only on $s$, and the rest depends only on $t$. And (c) implies (a) by adding expectations.
 :::
 
-Compare this with [the four corners of independence](/read/dev.prob.independence.product.sum-seven). There one multiplies along the corners, and here one adds. *Products of weights belong to independence, and sums of values need nothing. And nothing but sums has this freedom.*
+Compare this with [the four corners of independence](/read/dev.prob.independence.product.sum-seven). There one multiplies along the corners, and here one adds. *Averages of the form $E(a(X) + b(Y))$ need no independence, and no other averages have this freedom.*
 
 ::drills corners
 
-## A needle and a ring
+## A needle and a bent wire
 
-Parallel lines are drawn on a wide floor, each at the distance $d$ from the next. A thin needle of the length $d$ falls on it at random. All directions are equally likely, and so are all distances from the lines, whatever the direction is. How likely is it that the needle [lies across a line][^needle]?
-
-[^needle]: ![needle]
-  A needle, a bent wire and a ring with the diameter $d$. The dots are the crossings.
+Parallel lines are drawn on a wide floor, each at the distance $d$ from the next. A thin needle of the length $d$ falls on it at random. All directions are equally likely, and so are all distances from the lines, whatever the direction is. How likely is it that the needle lies across a line?
 
 This looks like a calculation with angles. But let us ask for the average *number of crossings*, and throw any wire made of straight pieces, bent as you like.
 
@@ -158,7 +155,10 @@ Choose a shape for which chance has nothing left to decide.
 A ring with the diameter $d$. Wherever it falls, it meets the lines in exactly two points. Its length is $\pi d$. So $2 = c \cdot \pi d$, and $c = \frac2{\pi d}$.
 :::
 
-The needle of the length $d$ crosses at most one line, except with the chance $0$. So its average is a chance, and it is $\frac2\pi \approx 0.64$. *Throw a needle often enough, and it will tell you $\pi$, roughly.* This is *Buffon's needle*, and [the bent wires](/atom/geo.integral.buffon) are an idea of Barbier.
+[The needle][^needle] of the length $d$ crosses at most one line, except with the chance $0$. So its average is a chance, and it is $\frac2\pi \approx 0.64$. *Throw a needle often enough, and it will tell you $\pi$, roughly.* This is *Buffon's needle*, and [the bent wires](/atom/geo.integral.buffon) are an idea of Barbier.
+
+[^needle]: ![needle]
+  A needle, a bent wire and a ring with the diameter $d$. The dots are the crossings.
 
 [^monotone]: The average for a straight piece does not fall when it gets longer, and for two pieces the averages add up. Only multiples of the length do this. The ring is not straight anywhere, but it lies between two polygons with many sides. The inner one meets the lines at most twice, except with the chance $0$, and the outer one at least twice. Both lengths come as near to $\pi d$ as one likes. The throws cannot be listed, but averages may be added here as well.
 
@@ -189,10 +189,10 @@ The $n$ hats of $n \ge 2$ guests are handed out at random, all orders being equa
 +++ hint
 Write the number as a sum of variables that are $0$ or $1$.
 +++
-Let $X_i$ be $1$ if guest $i$ gets the own hat, and $0$ otherwise, and $X = X_1 + \dots + X_n$. There are $(n-1)!$ orders in which guest $i$ has the own hat, so $E(X_i) = \frac{(n-1)!}{n!} = \frac1n$ and $E(X) = n \cdot \frac1n = 1$.
+Let $X_i$ be $1$ if guest $i$ gets their own hat, and $0$ otherwise, and $X = X_1 + \dots + X_n$. There are $(n-1)!$ orders in which guest $i$ has their own hat, so $E(X_i) = \frac{(n-1)!}{n!} = \frac1n$ and $E(X) = n \cdot \frac1n = 1$.
 
 We have $X_i^2 = X_i$, and for $i \ne j$ there are $(n-2)!$ orders in which both have their own hats, so $E(X_iX_j) = \frac1{n(n-1)}$. Hence
-$$E(X^2) = \sum_i E(X_i) + \sum_{i \ne j} E(X_iX_j) = 1 + n(n-1) \cdot \frac1{n(n-1)} = 2 ,$$
+$$\begin{aligned} E(X^2) &= \sum_i E(X_i) + \sum_{i \ne j} E(X_iX_j) \\ &= 1 + n(n-1) \cdot \frac1{n(n-1)} = 2 , \end{aligned}$$
 and $\operatorname{Var}(X) = 2 - 1^2 = 1$.
 
 Independence was never used, and it would be false: $\frac1{n(n-1)} \ne \frac1{n^2}$.
@@ -229,7 +229,7 @@ A hundred cooked noodles lie in a bowl. You close your eyes, take two loose ends
 
 (b) Each of the $k$ pieces has two loose ends. Of the $2k$ ends you hold one. Among the $2k - 1$ others just one belongs to the same piece. So the chance is $\frac1{2k-1}$.
 
-(c) Each knot leaves one piece with loose ends less, whether two pieces become one or a loop is closed. So the knots are made with $k = 100, 99, \dots, 1$ pieces. Give each knot a $1$ if it closes a loop. The average number of loops is the sum of the chances,
+(c) After each knot there is one piece fewer with loose ends, whether two pieces become one or a loop is closed. So the knots are made with $k = 100, 99, \dots, 1$ pieces. Give each knot a $1$ if it closes a loop. The average number of loops is the sum of the chances,
 $$1 + \tfrac13 + \tfrac15 + \dots + \tfrac1{199} .$$
 
 This is about $3.28$. *A hundred noodles, and hardly more than three loops. And we never asked whether the knots are independent.*

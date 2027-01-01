@@ -13,7 +13,7 @@
   lean: { status: open, scope: To be written. }
 - id: bell-quotient
   place: 'Try bell'
-  claim: 'For even $n = 2m$, $p_k = \binom nk2^{-n}$ and $0 \le j \le m$ one has $p_{m+j}/p_m \le e^{-j^2/n}$. If $j/\sqrt n \to x$, the quotient tends to $e^{-2x^2}$.'
+  claim: 'For even $n = 2m \ge 2$, $p_k = \binom nk2^{-n}$ and integers $0 \le j \le m$ one has $p_{m+j}/p_m \le e^{-j^2/n}$. If $j/\sqrt n \to x$, the quotient tends to $e^{-2x^2}$.'
   lean: { status: open, scope: To be written. }
 - id: height
   place: 'Try height'
@@ -57,7 +57,7 @@
   lean: { status: open, scope: To be written. }
 - id: rings
   place: 'Try rings'
-  claim: '$|\int_{E_N}e^{ias}ds| = \frac{2N}a$, where $E_N$ is the union of the intervals $[2j\frac\pi a, (2j+1)\frac\pi a]$ for $0 \le j < N$.'
+  claim: 'For $a > 0$ and an integer $N \ge 0$ let $E_N$ be the union of the intervals $[2j\frac\pi a, (2j+1)\frac\pi a]$ for the integers $0 \le j < N$. Then $|\int_{E_N}e^{ias}ds| = \frac{2N}a$.'
   lean: { status: open, scope: To be written. }
 - id: no-standstill
   place: 'Law "Where nothing stands still", try parts'
@@ -97,9 +97,22 @@
   lean: { status: open, scope: To be written. }
 - id: planet-bounds
   place: 'Try best'
-  claim: 'With $Q(\lambda) = |F(\lambda)/F(0)|$ one has $Q(\lambda) < 10^{-5}$ for all $\lambda \ge 633$ if $f(x) = 1 - |x|$, for all $\lambda \ge 120$ if $f(x) = (1 - x^2)^2$, and for all $\lambda \ge 24.2$ if $f(x) = e^{-25x^2/2}$, each on $[-1, 1]$.'
+  claim: 'With $Q(\lambda) = |F(\lambda)/F(0)|$ one has $Q(\lambda) < 10^{-5}$ for all $\lambda \ge 100000$ if $f = 1$, for all $\lambda \ge 300000$ if $f(x) = e^{-1/(1-x^2)}$ inside and $0$ at $\pm1$, for all $\lambda \ge 633$ if $f(x) = 1 - |x|$, for all $\lambda \ge 120$ if $f(x) = (1 - x^2)^2$, and for all $\lambda \ge 24.2$ if $f(x) = e^{-25x^2/2}$, each on $[-1, 1]$.'
+  lean: { status: open, scope: To be written. }
+- id: bell-transform
+  place: 'Text before the law "No opening is too good", try back'
+  claim: 'For $\sigma > 0$ and real $\lambda$: $\int_{-\infty}^\infty e^{-x^2/2\sigma^2}e^{i\lambda x}dx = \sqrt{2\pi}\,\sigma\,e^{-\sigma^2\lambda^2/2}$.'
+  lean: { status: open, scope: To be written. }
+- id: border-decay
+  place: 'Try third'
+  claim: 'Let $w$ be infinitely often differentiable on the line and $0$ outside a bounded interval, and $I_r(\lambda) = \int w(u)e^{i\lambda(1 - ru)\sqrt{1 + u^2}}du$. For $r = 1/\sqrt8$ the limit of $\lambda^{1/3}|I_r(\lambda)|$ for $\lambda \to \infty$ is $c\,|w(1/\sqrt2)|$ with a number $c > 0$ that does not depend on $w$. For $0 < r < 1/\sqrt8$ one has $I_r(\lambda) = O(\lambda^{-1/2})$.'
+  lean: { status: open, scope: To be written. }
+- id: root-moment
+  place: 'Try moment'
+  claim: '$E(\sqrt{M_n}) = (\frac{\sqrt{1.5} + \sqrt{0.6}}2)^n$, and the part of it that comes from exactly $k$ heads, divided by it, is $\binom nkp^k(1-p)^{n-k}$ with $p = \frac{\sqrt{1.5}}{\sqrt{1.5} + \sqrt{0.6}}$.'
   lean: { status: open, scope: To be written. }
 - id: slice-formula
+
   place: 'Try slice'
   claim: 'For $n \ge 2$ the $(n-1)$-dimensional volume of $\{x \in [-\frac12, \frac12]^n : \sum x_j = 0\}$ is $\frac{\sqrt n}\pi\int_{-\infty}^\infty(\frac{\sin u}u)^ndu$.'
   lean: { status: open, scope: To be written. }

@@ -83,18 +83,18 @@ With $t=\frac\pi9$ the first three terms give $0.34202027$. The error is less th
 :::
 
 :::recall guess
-Three terms are enough. One needs a dozen multiplications and divisions, and the number $\pi$.
+Three terms are enough. One needs a dozen multiplications and divisions, and the number $\pi$. Where that comes from is still open.
 :::
 
 ::drills digits
 
 ## Throw the drawing away
 
-All this rests on the picture of a running point. The picture uses the length of an arc, and a point that has such a length at every time. Do we know that so exactly? What *is* the length of an arc? And where does one get $\pi$ from?
+All this rests on the picture of a running point. The picture uses the length of an arc, and a point that has such a length at every time. What *is* the length of an arc? And where does one get $\pi$ from?
 
-There is a way out that at first looks like a trick. Turn everything round. Forget the circle. *Define* two functions by the sums,
-$$C(t)=1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots,\qquad S(t)=t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots$$
-Then look what can be proved about them. Now we know nothing of triangles and angles. We have only the sums.
+There is a way out that at first looks like a trick. Forget the circle. *Define* two functions by the sums,
+$$\begin{aligned}C(t)&=1-\frac{t^2}{2!}+\frac{t^4}{4!}-\cdots\\S(t)&=t-\frac{t^3}{3!}+\frac{t^5}{5!}-\cdots\end{aligned}$$
+Now we know nothing of triangles and angles. We have only the sums.
 
 :::pause
 Take the slopes term by term, [which is allowed here][^term]. What do you get for $C'$ and $S'$? And what is the slope of $C^2+S^2$?
@@ -114,7 +114,7 @@ Let $s$ be fixed. Show that $C(s+t)=C(s)C(t)-S(s)S(t)$ and $S(s+t)=S(s)C(t)+C(s)
 Call the differences of the left and the right sides $f(t)$ and $g(t)$. What are $f'$ and $g'$? What is the slope of $f^2+g^2$?
 +++
 Put $f(t)=C(s+t)-C(s)C(t)+S(s)S(t)$ and $g(t)=S(s+t)-S(s)C(t)-C(s)S(t)$. Then
-$$\begin{aligned}f'(t)&=-S(s+t)+C(s)S(t)+S(s)C(t)=-g(t),\\g'(t)&=C(s+t)+S(s)S(t)-C(s)C(t)=f(t) .\end{aligned}$$
+$$\begin{aligned}f'(t)&=-S(s+t)+C(s)S(t)+S(s)C(t)\\&=-g(t),\\g'(t)&=C(s+t)+S(s)S(t)-C(s)C(t)\\&=f(t) .\end{aligned}$$
 So $(f^2+g^2)'=-2fg+2gf=0$, and $f^2+g^2$ is constant. At $t=0$ we have $f(0)=C(s)-C(s)=0$ and $g(0)=S(s)-S(s)=0$. So $f^2+g^2=0$ for all $t$, and both functions are $0$.
 :::
 
@@ -138,6 +138,19 @@ This time is called $\frac\pi2$. *This is a definition of $\pi$ without any draw
 
 And then? The formulas for a sum give $C\!\left(t+\frac\pi2\right)=-S(t)$ and $S\!\left(t+\frac\pi2\right)=C(t)$. The next quarter of the way is the first one, turned by a right angle. After four of them the point is at $(1,0)$, and everything repeats.
 
+But how large *is* this number $\pi$? The zero lies near $1.5$, for there the sum gives $C(1.5)=0.0707372\ldots$ Near the top of the circle the point runs almost straight to the left, with the speed $1$, and $C$ says how far it still has to go. So add what is missing: $1.5+0.0707372=1.5707372$.
+
+:::pause
+Let $\delta=\frac\pi2-t$ be the error of a number $t$ a little below $\frac\pi2$. Show that the better number $t+C(t)$ is still too small, but by at most $\frac{\delta^3}6$. What do you get if you do the step once more?
++++
+By the formulas for a sum, $C\!\left(\frac\pi2-\delta\right)=S(\delta)$. So the new error is $\delta-S(\delta)$, and by the bounds for the sine it lies between $0$ and $\frac{\delta^3}6$.
+
+At the beginning $\delta$ is about $0.07$. After one step the error is less than $0.00006$, and after two less than $0.0000000000001$. The second step gives $1.57079632679486$, and the double of this is
+$$\pi=3.1415926535897\ldots$$
+:::
+
+*Two steps, and thirteen digits after the point are right.* No polygon was drawn, and no circle was measured.
+
 :::atom ana.exp.circle | Cosine and sine from two sums
 Let $C$ and $S$ be the two sums.
 
@@ -150,7 +163,7 @@ Let $C$ and $S$ be the two sums.
 So $C(t)$ and $S(t)$ are the cosine and the sine of the angle $t$, if angles are measured by the length of the arc.
 :::
 
-It is remarkable what one can read from these sums and what one cannot. Nobody sees in $1-\frac{t^2}2+\frac{t^4}{24}-\cdots$ that the function never leaves the space between $-1$ and $1$. For $t=100$ there are terms with more than forty digits before the point. And yet they cancel down to $0.862\ldots$
+Nobody sees in $1-\frac{t^2}2+\frac{t^4}{24}-\cdots$ that the function never leaves the space between $-1$ and $1$. For $t=100$ there are terms with more than forty digits before the point. And yet they cancel down to $0.8623\ldots$ Nobody has to calculate this, because now we have the circle. Take away sixteen whole rounds: $100-32\pi=-0.53096\ldots$ The point is at the same place, and there three terms give $0.8623$. *There is a circle inside the calculator after all. It saves the work.*
 
 ::drills laws
 
@@ -164,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - A point that runs round the circle with the radius $1$ at the speed $1$ has as velocity its own place, turned by a quarter. So $\cos'=-\sin$ and $\sin'=\cos$. For this one measures angles by arcs.
 - From these slopes and the beginning $1,0$ all the terms of the two sums follow, one after the other, and each partial sum is a bound for $t\ge0$.
 - The sums can be taken as the definition. Then $C^2+S^2=1$ and the formulas for a sum follow from the slopes, because a function with the slope $0$ is constant.
-- $\frac\pi2$ is the first positive zero of the cosine.
+- $\frac\pi2$ is the first positive zero of the cosine. If $t$ is near it, $t+\cos t$ is much nearer.
 :::
 
 ## Problems

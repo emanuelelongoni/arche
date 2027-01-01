@@ -13,11 +13,11 @@ Two strips of paper lie beside each other, with the same marks on both. Push the
 
 Push the $1$ to the $3$, and they multiply by three. For more than three hundred years engineers calculated in this way, with wood instead of paper.
 
-::live ana-exp/strips
-
 :::write guess line
-Where must the marks stand so that this works? Say the $1$ is at the left end and the $10$ at the right end. Which number stands in the middle? Guess.
+Where must the marks stand so that this works? Say the $1$ is at the left end and the $10$ at the right end. Which number stands in the middle? Guess before you look at the strips.
 :::
+
+::live ana-exp/strips
 
 ## Where the marks stand
 
@@ -53,17 +53,21 @@ Let $a>0$, $a\ne1$ and $x>0$. The *logarithm* $\log_ax$ is the exponent $y$ with
 (d) The functions $L$ on the positive numbers that never fall or never rise and turn products into sums are exactly the functions $c\log x$.
 :::
 
-[A word about the signs.][^ln] And a word about why there are so many logarithms and yet only one: (a) says that $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. To take another base is to make the strips longer or shorter. The marks keep their proportions. So it does not matter for the strips which logarithm one takes.
+[So there are many logarithms][^ln] and yet only one: $\log_ax$ and $\log x$ differ only by the fixed factor $\frac1{\log a}$. Another base makes the strips longer or shorter, and the marks keep their proportions.
 
 [^ln]: On this page $\log$ is the natural logarithm. Many books and most calculators write $\ln$ for it, and $\log$ for $\log_{10}$. Napier published the first table of this kind in 1614.
 
 The law (a) is the rule of the powers, read backwards. If $x=a^u$ and $y=a^v$, then $xy=a^{u+v}$. So the exponent of $xy$ is $u+v$.
 
+The logarithm shows itself where nobody has asked for it. Write down the powers of two, $2,4,8,16,32,64,128,256,512,1024$ and so on, and look only at the first digit. The $1$ comes often and the $9$ hardly ever.
+
 :::pause
-How many digits has the number $2^{100}$? Use $\log_{10}2=0.30103$.
+The number $2^{100}$ has $31$ digits. How many of the numbers $2^1,2^2,\ldots,2^{100}$ begin with a $1$? Look at the first one of each new length.
 +++
-$\log_{10}2^{100}=30.103$. So $2^{100}$ lies between $10^{30}$ and $10^{31}$. The number $10^{30}$ has $31$ digits, and so has every whole number from there up to $10^{31}$, this one excluded. So there are $31$ digits.
+Each time the powers reach a new length, the first one begins with a $1$, because its half is still shorter. The next one is its double and begins with $2$ or $3$, and the later ones of this length are larger still. So each of the lengths from $2$ to $31$ has exactly one power that begins with $1$. That makes $30$ of a hundred.
 :::
+
+And $\log_{10}2=0.30103\ldots$ This is no accident. The number $2^n$ has one digit more than the whole part of $\log_{10}2^n=n\log_{10}2$ says. So among the first million powers of two $301\,029$ begin with a $1$. *Who only counts the ones measures the logarithm of two.* On the strip the powers of two walk to the right in equal steps, and the way from $1$ to $2$ takes up three tenths of it.
 
 ::drills laws
 
@@ -105,7 +109,13 @@ Stretch the first piece three times to the side. The point $x$ goes to $3x$. The
 The area from $1$ to $6$ consists of the area from $1$ to $3$ and the area from $3$ to $6$. So it is $\log3+\log2$.
 :::
 
-So whoever knows only the curve $\frac1x$ and its areas can find the law $\log(xy)=\log x+\log y$ without ever having heard of powers. This is how it was first noticed, [around the middle of the 17th century][^sarasa].
+So whoever knows only the curve $\frac1x$ and its areas can find the law $\log(xy)=\log x+\log y$ without ever having heard of powers. This is how it was first noticed for areas, [around the middle of the 17th century][^sarasa].
+
+And where must the right end stand so that the area is exactly $1$?
+
+::live ana-exp/ends
+
+If the piece begins at $1$, its right end must be the number with the logarithm $1$. This is $e=2.718\ldots$ If it begins at $2$, the end is $2e$, for it is only the first piece, stretched and pressed. *The number of the bank that pays interest at every moment stands on this curve*, and nobody has spoken of money.
 
 [^sarasa]: Grégoire de Saint-Vincent described the equal areas in 1647, and Alphonse Antonio de Sarasa saw soon after that they behave like logarithms.
 
@@ -113,7 +123,7 @@ So whoever knows only the curve $\frac1x$ and its areas can find the law $\log(x
 
 ## Slowly, but without end
 
-The logarithm grows. $\log2^n=n\log2$ becomes as large as one likes, so there is no ceiling. But it takes its time. On our strip ten centimetres lead from $1$ to $10$. How long would it have to be for the number of all atoms of the earth, which is roughly $10^{50}$? Five metres.
+The logarithm has no ceiling, for $\log2^n=n\log2$ becomes as large as one likes. But it takes its time. On our strip ten centimetres lead from $1$ to $10$. How long would it have to be for the number of all atoms of the earth, which is roughly $10^{50}$? Five metres.
 
 *It goes to infinity, and it is in no hurry.* Every power of $x$, be it the hundredth root, wins against the logarithm in the end.
 

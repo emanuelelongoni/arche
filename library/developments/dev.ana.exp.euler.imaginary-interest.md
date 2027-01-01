@@ -118,7 +118,9 @@ and this is $\frac{\cos3t+3\cos t}4$. [This is how one takes a sound apart into 
 
 On the line $e^x$ takes no value twice. In the plane it repeats: $e^{z+2\pi i}=e^z$. Who walks upwards in the plane of the exponents sees the values run round and round.
 
-So a complex number has not one logarithm but infinitely many, one above the other at distances of $2\pi$. The logarithms of $1$ are $0$, $2\pi i$, $-2\pi i$, $4\pi i$ and so on. The logarithms of $-1$ are $\pi i$, $-\pi i$, $3\pi i$ and so on. That a negative number has "no logarithm" was only true as long as one stayed on the line.
+::live ana-exp/storeys
+
+So a complex number has not one logarithm but infinitely many, one above the other at distances of $2\pi$, like the storeys of a tower. The logarithms of $1$ are $0$, $2\pi i$, $-2\pi i$, $4\pi i$ and so on. The logarithms of $-1$ are $\pi i$, $-\pi i$, $3\pi i$ and so on. That a negative number has "no logarithm" was only true as long as one stayed on the line.
 
 :::pause
 Where is the mistake? $e^{2\pi i}=1$. Raise both sides to the power $i$. On the left stands $(e^{2\pi i})^i=e^{2\pi i\cdot i}=e^{-2\pi}=0.0018\ldots$, and on the right $1^i=1$.
@@ -131,6 +133,12 @@ One cannot define powers $c^b$ for all complex $c\ne0$ and $b$ in such a way tha
 :::
 
 If $b$ is a whole number, there is no danger, because then $e^{ab}$ is a product of factors $e^a$, or its inverse. For other exponents one has to say which logarithm of $c$ is meant. One may choose one for each number, but not without a jump somewhere: [who follows the angle once round $0$ and comes back](/read/dev.top.loops.degree-homotopy.four-bearings) stands one storey higher.
+
+:::pause
+What can $i^i$ mean? Write $i=e^a$ with each possible $a$, and take $e^{a\cdot i}$. Is anything imaginary left?
++++
+The logarithms of $i$ are $a=i\left(\frac\pi2+2\pi k\right)$ with whole numbers $k$. So $a\cdot i=-\frac\pi2-2\pi k$, and this is real. The possible values are $e^{-\pi/2}=0.2078\ldots$ for $k=0$, $e^{3\pi/2}=111.3\ldots$ for $k=-1$, and so on. *There are infinitely many, and all of them are real and positive.* An imaginary power turns what grows, and it makes grow or shrink what turns.
+:::
 
 ::drills storeys
 

@@ -47,13 +47,23 @@ In the same way *every* fraction $\frac pq$ has exactly one possible value, $\le
 
 ## Between the fractions
 
-Now for the area after $\sqrt2$ days. [The number $\sqrt2$ is no fraction][^gap], so the rule alone says nothing about it.
+Now for the area after $\sqrt2$ days. [The number $\sqrt2$ is no fraction][^gap], so no number of equal parts of it makes a whole number of days. Somebody claims boldly: *three square metres*. Can we refute this?
 
 [^gap]: [What is missing between the fractions?](/read/dev.ana.line.supremum.the-missing-border)
 
-But the lilies never retreat. After $1.41$ days there are fewer than after $\sqrt2$ days, and after $1.42$ days there are more. So
+:::pause
+Suppose $f(1)=2$ and $f(\sqrt2)=3$. What does the rule say about $f(2\sqrt2)$, about $f(\sqrt2-1)$, and about $f(m+n\sqrt2)$ with whole numbers $m$ and $n$? Does it contradict itself?
++++
+The values are $9$, $\frac32$ and $2^m3^n$. There is no contradiction. A time can be written as $m+n\sqrt2$ in one way only, since $\sqrt2$ is no fraction. And if two such times are added, the exponents are added too, just as the rule demands.
+:::
+
+So the rule has no objection to $3$, and none to any other positive number. But look at the lilies. After $\sqrt2-1=0.414\ldots$ days they would cover $1.5$ square metres, and at noon, which is later, only $1.41\ldots$ They would have gone back. *Lilies never retreat.* This is what we have to use.
+
+::live ana-exp/cloud
+
+Every wrong claim is caught, sooner or later. For $1.41$ days are less than $\sqrt2$ days, and $1.42$ days are more. So
 $$2^{1.41}\le f(\sqrt2)\le2^{1.42} ,$$
-and with more digits one gets closer bounds. Do they close in on one number?
+that is, the area lies between $2.657$ and $2.676$. With more digits one gets closer bounds. Do they close in on one number?
 
 :::pause
 The bounds belong to times that differ by $\frac1n$ of a day. By which factor do the areas differ? Show that this factor tends to $1$ for $n\to\infty$. *(Bernoulli's inequality says $(1+u)^n\ge1+nu$ for $u\ge0$.)*
@@ -61,9 +71,9 @@ The bounds belong to times that differ by $\frac1n$ of a day. By which factor do
 The factor is $\sqrt[n]2=1+u$ with $u>0$. From $2=(1+u)^n\ge1+nu$ we get $u\le\frac1n$. So the factor lies between $1$ and $1+\frac1n$.
 :::
 
-So the upper and the lower bounds leave room for *one* number and no more. This number is called $2^{\sqrt2}$. It is $2.6651\ldots$
+So the bounds leave room for *one* number and no more. This number is called $2^{\sqrt2}$. It is $2.6651\ldots$
 
-So there is only one candidate. That it does what we want has to be shown as well: the numbers $a^x$ which we have found between the fractions obey the rule again. This is so because $a^xa^y$ and $a^{x+y}$ lie between the same bounds, and these bounds differ by a factor as close to $1$ as one likes.
+In this way every time $x$ gets one value, $a^x$. Do these values obey the rule again? They do, because $a^xa^y$ and $a^{x+y}$ lie between the same bounds, and these differ by a factor as close to $1$ as one likes.
 
 :::atom ana.exp.powers | One function for each value at 1
 Let $a>0$. There is exactly one function $f$ on the real line that never falls or never rises, with $f(1)=a$ and
@@ -81,9 +91,9 @@ At noon there are $\sqrt2$ square metres. After $\sqrt2$ days there are as many 
 
 ## Without the demand
 
-We have used that lilies do not retreat. Is that necessary? Perhaps the rule alone is enough, if one only thinks hard.
+The false claims about $\sqrt2$ days were refuted by the lilies, and not by the rule. But so far they speak only of the times $m+n\sqrt2$. Perhaps the rule refutes them at some other time, if one only thinks hard.
 
-It is not enough.
+It does not.
 
 :::atom ana.exp.false-only-powers | Not true
 From $f(x+y)=f(x)f(y)$ for all real $x,y$ and $f(1)=2$ it does not follow that $f(x)=2^x$ for all $x$.
@@ -91,7 +101,11 @@ From $f(x+y)=f(x)f(y)$ for all real $x,y$ and $f(1)=2$ it does not follow that $
 
 To see this, put a function $g$ with $g(x+y)=g(x)+g(y)$ into the exponent, $f(x)=2^{g(x)}$. If $g$ respects sums, $f$ turns sums into products. Now $g(x)=x$ is not the only choice. [There is such a $g$](/read/dev.lin.bases.maps.any-values) with $g(1)=1$ and $g(\sqrt2)=0$. Then $f$ agrees with $2^x$ at all fractions, and at $\sqrt2$ it has the value $1$.
 
-Nobody can draw this function. Near every point it comes as close as one likes to every positive height. One gets it only by an infinite number of choices for which there is no rule. It shows what the harmless words "never retreats" have done: *they excluded monsters.*
+:::figure wild
+The claim "three square metres after √2 days", drawn for many of the times *m* + *n*√2. The line is $2^x$. The cloud obeys the rule as faithfully as the line does.
+:::
+
+Nobody can draw the whole of such a function. Near every point it comes as close as one likes to every positive height. To get it one needs an infinite number of choices for which there is no rule. This is what the harmless words "never retreats" have done: *they excluded monsters.*
 
 :::write wild proof | How wild it must be
 Let $f$ obey the rule with $f(1)=2$, and suppose that $f(c)\ne2^c$ for some $c$. Show that in every interval, however short, $f$ takes values larger than one million.
@@ -157,8 +171,8 @@ Two things are left open here. The rule may be read backwards: [what turns produ
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - Equal spans bring equal factors: $f(x+y)=f(x)f(y)$. The value at $1$ then decides the values at all fractions.
-- If $f$ never falls or never rises, or if it is continuous, it decides all values. This is what $a^x$ means for a real number $x$.
-- Without such a demand there are other solutions, and they are wild in every interval.
+- At $\sqrt2$ the rule alone allows every positive value. Only one of them fits if $f$ never falls or never rises, or if it is continuous. This is what $a^x$ means for a real number $x$.
+- All other solutions are wild in every interval.
 - The series $1+z+\frac{z^2}{2!}+\cdots$ obeys the rule, because the binomial theorem adds up the table of products along its slanting lines. On the real line it is $e^x$.
 - To show that two expressions are equal, show that both do what only one thing can do.
 :::

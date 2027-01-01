@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { Choose, Grip } from "../kit";
-import { clamp, dec } from "../numbers";
+import { clamp } from "../numbers";
 import { graph, round, Said } from "../ana-shared/plot";
-import { doubling, factor, type Point } from "./growing";
+import { doubling, factor, short, type Point } from "./growing";
 
 const [W, H, X0, Y0, SX, SY] = [560, 400, 120, 350, 96, 40];
 const X = (x: number) => X0 + x * SX;
@@ -21,7 +21,7 @@ export default function Pond() {
     const p: Point = [clamp(Math.round(u * 4) / 4, 0.5, 4), clamp(Math.round(v * 4) / 4, 0.25, 8)];
     if (p[0] !== x || p[1] !== y) set(p);
   };
-  const named = (v: number) => (v < 10 ? dec(v, 2) : dec(v, 1));
+  const exact = (v: number) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   const spot = [x / 2, 2 * x].filter((u) => a ** u < 8.4 && u <= 4.4);
   return (
     <>
@@ -51,18 +51,18 @@ export default function Pond() {
               {i}
             </text>
           ))}
-          <Grip svg={svg} x={X(x)} y={Y(y)} now={y} min={0.25} max={8} says={`${dec(y)} square metres after ${dec(x)} days`} kind="b" label="The measurement" move={(u, v) => put((u - X0) / SX, (Y0 - v) / SY)} nudge={(d, up) => (up ? put(x, y + d / 4) : put(x + d / 4, y))} />
+          <Grip svg={svg} x={X(x)} y={Y(y)} now={y} min={0.25} max={8} says={`${short(y)} square metres after ${short(x)} days`} kind="b" label="The measurement" move={(u, v) => put((u - X0) / SX, (Y0 - v) / SY)} nudge={(d, up) => (up ? put(x, y + d / 4) : put(x + d / 4, y))} />
         </svg>
         <Said tall="14em">
           <p className="big">
-            After {dec(x)} days {dec(y)} m².
+            After {short(x)} {x === 1 ? "day" : "days"} {short(y)} m².
           </p>
           <p>
-            After half this time the area is √{dec(y)} = {named(Math.sqrt(y))}, for √{dec(y)} · √{dec(y)} = {dec(y)}. After twice this time it is {dec(y)}² = {named(y * y)}.
+            After half this time the area is √{short(y)}, {exact(Math.sqrt(y)) ? "that is" : "nearly"} {short(Math.sqrt(y))}. After twice this time it is {short(y)}², {exact(y * y) ? "that is" : "nearly"} {short(y * y)}.
           </p>
           <p>
-            One day brings the factor {named(a)}.{" "}
-            {T === null ? "With the factor 1 nothing ever changes." : a > 1 ? `The area doubles in ${dec(T)} days, wherever one begins.` : `Half of the area is gone after ${dec(T)} days, wherever one begins. It never reaches 0.`}
+            One day brings the factor {short(a)}.{" "}
+            {T === null ? "With the factor 1 nothing ever changes." : a > 1 ? `The area doubles in ${short(T)} ${T === 1 ? "day" : "days"}, wherever one begins.` : `Half of the area is gone after ${short(T)} ${T === 1 ? "day" : "days"}, wherever one begins. It never reaches 0.`}
           </p>
         </Said>
       </div>

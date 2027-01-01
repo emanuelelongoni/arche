@@ -30,7 +30,7 @@ export default function Path() {
   return (
     <>
       <p>
-        Take only the first <Scrub value={n} min={1} max={16} px={18} label="How many terms" on={terms} /> terms of both sums together, and let the time run from 0 to <Scrub value={now} min={0} max={126} px={5} label="The time" show={(v) => dec(v / 10, 1)} on={go} />.
+        How many terms bring the point once round and home? Take the first <Scrub value={n} min={2} max={40} px={10} label="How many terms" on={terms} /> terms of both sums together, and let the time run from 0 to <Scrub value={now} min={0} max={126} px={5} label="The time" show={(v) => dec(v / 10, 1)} on={go} />.
       </p>
       <Choose names={["a quarter round", "half round", "once round", "twice round"]} at={[16, 31, 63, 126].indexOf(now)} on={(i) => go([16, 31, 63, 126][i])} label="How far" />
       <div className="duo">
@@ -49,7 +49,7 @@ export default function Path() {
             The ring is the point that runs on the circle with the speed 1. At the time {dec(t, 1)} the distance from it is {small}.
           </p>
           <p>
-            With {n} {n === 1 ? "term" : "terms"} the distance stays below one hundredth up to the time {dec(Math.floor(till * 10) / 10, 1)}. {n < 16 ? "Take one more term." : "Every further term carries it farther, and there is no last one."}
+            With {n} terms the distance stays below one hundredth up to the time {dec(Math.floor(till * 10) / 10, 1)}. {n < 40 ? "Take one more." : "More terms carry it still farther, and no number of terms is enough for all times."}
           </p>
         </Said>
       </div>

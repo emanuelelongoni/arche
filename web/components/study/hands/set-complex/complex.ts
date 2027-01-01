@@ -5,6 +5,9 @@ export type Pair = [number, number];
 export const times = ([a, b]: Pair, [c, d]: Pair): Pair => [a * c - b * d, a * d + b * c];
 export const degrees = ([a, b]: Pair) => (Math.atan2(b, a) * 180) / Math.PI;
 
+/** Whether w, given in fifths, leads from one whole point to another. */
+export const lead = (w5: Pair, from: Pair, to: Pair) => times(w5, from).every((v, i) => v === 5 * to[i]);
+
 /** A product of three whole points in the closed first quarter: the sum of their angles, and which multiple of 45° it is, if it is one. */
 export function measured(z: [Pair, Pair, Pair]) {
   const product = times(times(z[0], z[1]), z[2]);
@@ -27,6 +30,16 @@ export function walk(turn: number, m: number): Pair[] {
     out.push([x + Math.cos(a), y + Math.sin(a)]);
   }
   return out;
+}
+
+/** The one point that z ↦ uz + 1 leaves in its place, if u has the length 1 and is not 1. All corners of the walk are equally far from it. */
+export const centre = (turn: number): Pair | null => (turn % 360 ? [0.5, 0.5 / Math.tan((turn * Math.PI) / 360)] : null);
+
+/** The arrows from the middle of a ring with n places to the loaded ones, one after the other. The ring is balanced if the last point is 0 again. */
+export function load(places: number[], n: number) {
+  const ends = places.reduce<Pair[]>((w, k) => [...w, [w[w.length - 1][0] + Math.cos((2 * Math.PI * k) / n), w[w.length - 1][1] + Math.sin((2 * Math.PI * k) / n)]], [[0, 0]]);
+  const [x, y] = ends[ends.length - 1];
+  return { ends, sum: [x, y] as Pair, balanced: places.length > 0 && Math.hypot(x, y) < 1e-9 };
 }
 
 const sign = (v: number) => (v < 0 ? "−" : "") + Math.abs(v);

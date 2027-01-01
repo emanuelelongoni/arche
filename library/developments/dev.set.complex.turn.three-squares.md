@@ -51,9 +51,9 @@ Turn the first cross until the arrow $1$ has the direction of $z$, and stretch i
 Turning and stretching the whole drawing changes no angle in it. The angle from $1$ to $w$ has become the angle from $z$ to $wz$.
 :::
 
-So who multiplies $z$ by $w$ turns it further by the angle of $w$. *The product $wz$ stands to $z$ as $w$ stands to $1$.*
+So one single movement does it all. It carries $1$ to $z$. Then it must carry $i$ to $iz$, because a quarter turn stays a quarter turn. And then it carries every point that is described by steps along $1$ and $i$ to the point with the same steps along $z$ and $iz$. *The product $wz$ stands to $z$ as $w$ stands to $1$.*
 
-Now follow the angle from the beginning. From $1$ to $z$ one turns by the angle of $z$, and from there to $wz$ by the angle of $w$. So the angle of the product is the sum.
+Now follow the angle from the beginning. From $1$ to $z$ one turns by the angle of $z$, and from there to $wz$ once more, by the angle of $w$. So the angle of the product is the sum.
 
 :::atom set.complex.turn | To multiply is to turn and to stretch
 The *angle* of a number $z\ne0$ is the angle by which one turns from the direction of $1$ to the left until one has the direction of $z$. It is only determined up to whole turns.
@@ -74,18 +74,22 @@ The angle is also called the *argument* of $z$. The remark on whole turns is not
 The three lines point to $1+i$, $2+i$ and $3+i$. The product of these numbers is $10i$, and this points straight up. So the sum of the three angles is a right angle, up to whole turns.
 
 :::pause
-One must still exclude a right angle and one or more whole turns. Why is that easy here? And what does $(2+i)(3+i)=5+5i$ say about the drawing?
+One must still exclude a right angle and one or more whole turns. Why is that easy here?
 +++
 Each of the three angles is larger than $0$ and at most half a right angle. So the sum is less than two right angles, and a whole turn does not fit in.
-
-$5+5i$ has the angle $45°$. So the second and the third angle together are equal to the first one.
 :::
 
 :::recall guess
 The three angles together are *exactly* one right angle.
 :::
 
-A protractor never could have said this. It knows angles only nearly. The product of whole numbers is known exactly, and a number points straight up if its real part *is* zero and not only small.
+Now that the reason is known, one can see it on squared paper. The first angle is half a right angle. So the two others must make the other half.
+
+:::figure on-paper
+Walk three steps with the arrow $2+i$. Then turn to the left by a right angle and walk one step of the same length. Seen from the slanted way, you have gone three along and one up. So you have added the angle of $3+i$. And you stand on the diagonal.
+:::
+
+A protractor could never have told us this. It knows angles only nearly. But the product of whole numbers is known exactly, and a number lies on the upright axis only if its real part *is* zero and not merely small.
 
 ::live set-complex/protractor
 
@@ -95,11 +99,23 @@ The angles of $6+5i$, $7+4i$ and $8+3i$ add up to almost $90°$. What does the p
 $(6+5i)(7+4i)=22+59i$, and $(22+59i)(8+3i)=-1+538i$. The real part is $-1$ and not $0$. So the sum is a little more than a right angle, by about a tenth of a degree. No drawing on this paper would show it.
 :::
 
+Is the row of squares at the beginning one of many, or is it something special?
+
+:::write only proof | Is there another row?
+Take a longer row, and draw lines from the lower left corner to any three upper corners $a+i$, $b+i$, $c+i$ with whole $a,b,c\ge1$. Two of them may be equal. For which choices do the three angles make exactly a right angle?
++++ hint
+What is the real part of $(a+i)(b+i)(c+i)$?
++++
+The real part is $abc-a-b-c$. Each angle is larger than $0°$ and at most $45°$, so the sum is larger than $0°$ and at most $135°$. In this range only $90°$ belongs to a number with the real part $0$. So the question is: *which three whole numbers have a sum that is equal to their product?*
+
+Let $a\le b\le c$. Then $abc=a+b+c\le3c$, so $ab\le3$. If $a=b=1$, we would have $c=2+c$. If $a=1$ and $b=2$, then $2c=3+c$, so $c=3$. If $a=1$ and $b=3$, then $3c=4+c$, so $c=2$, but $c$ should not be smaller than $b$. *So $1,2,3$ is the only choice.*
+:::
+
 ::drills exact
 
 ## Formulas that one may forget
 
-At school one learns how the cosine and the sine of a sum are calculated. Many people forget these formulas, and few know why they hold. Now we need not remember them.
+Many people learn formulas for the cosine and the sine of a sum and forget them again. Now we need not remember them.
 
 A number of length $1$ with the angle $\alpha$ is $\cos\alpha+i\sin\alpha$, because its point lies on the circle round $0$ with the radius $1$. Such numbers only turn.
 
@@ -108,7 +124,7 @@ Multiply $\cos\alpha+i\sin\alpha$ by $\cos\beta+i\sin\beta$ in two ways: with th
 +++
 With the angles: the product has length $1$ and the angle $\alpha+\beta$, so it is $\cos(\alpha+\beta)+i\sin(\alpha+\beta)$. Multiplied out, with $i\cdot i=-1$, it is
 $$\begin{aligned}&(\cos\alpha\cos\beta-\sin\alpha\sin\beta)\\&+i\,(\sin\alpha\cos\beta+\cos\alpha\sin\beta) .\end{aligned}$$
-Two complex numbers are equal only if their real parts are equal and their imaginary parts are equal.
+Two complex numbers are equal only if both parts agree.
 :::
 
 :::atom set.complex.addition | The cosine and the sine of a sum
@@ -164,6 +180,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ::problem x.set.complex.machin
 
+Machin used this in 1706 to calculate a hundred decimal places of $\pi$. The two angles are small, and a small angle can be calculated quickly from its tangent, here $\frac15$ and $\frac1{239}$.
+
 :::write halfway proof | Half of an angle
 1. Let $z$ be a number of length $1$ other than $-1$. Show that $1+z$ points in the direction that halves the angle between $1$ and $z$.
 2. Let $p$ and $q$ be two different points of the circle round $0$ with the radius $1$, and let $r$ be a third point of it. How does $\left(\frac{q-r}{p-r}\right)^2$ depend on $r$?
@@ -171,7 +189,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++ hint
 For the first part look at the parallelogram with the corners $0,1,1+z,z$. For the second part use $\bar p=\frac1p$, and calculate $\frac w{\bar w}$ for $w=\frac{q-r}{p-r}$.
 +++
-1. The sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation: $(1+z)^2=z\,(\bar z+2+z)$, and in the bracket is twice $1$ plus the real part of $z$. This is a positive real number. So the square of $1+z$ has the direction of $z$.
+1. The sides $1$ and $z$ of the parallelogram are equally long. So it is a rhombus, and its diagonal halves the angle. By calculation: $(1+z)^2=z\,(\bar z+2+z)$, and the bracket is $2+2x$, where $x$ is the real part of $z$. Since $x>-1$, this is a positive real number. So the square of $1+z$ has the direction of $z$.
 
 2. Put $w=\frac{q-r}{p-r}$. For points of the circle $\bar p=\frac1p$, so
 $$\bar w=\frac{\frac1q-\frac1r}{\frac1p-\frac1r}=\frac{(r-q)\,p}{(r-p)\,q}=\frac pq\,w .$$

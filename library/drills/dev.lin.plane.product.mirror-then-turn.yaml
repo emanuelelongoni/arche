@@ -113,7 +113,7 @@ piles:
     options:
     - Two turns about $0$
     - A turn by $30°$ and the mirror in the first axis
-    - Any table and the half turn
+    - Any table and its own square
     - Two slides to the side
     notes:
     - ''
@@ -124,8 +124,8 @@ piles:
     - 0
     - 2
     - 3
-    explanation: Turns add their angles, and slides to the side add their amounts. The half turn is $\begin{pmatrix}-1&0\\0&-1\end{pmatrix}$,
-      which multiplies everything by $-1$, and linear maps respect multiples.
+    explanation: Turns add their angles, and slides to the side add their amounts. A table and
+      its square do the same move three times in both orders. In the second pair the mirror reverses the sense of the turn.
     lean:
       scope: To be written.
       status: open
@@ -148,9 +148,9 @@ piles:
     - $AB$
     notes:
     - ''
-    - Here the order was not reversed.
+    - Both were undone, but in the old order. What was done last must be undone first.
     - 'This is another table: $A$ was not undone.'
-    - Nothing was undone here.
+    - Only the small sign was taken away. Nothing was undone here.
     answer: 0
     explanation: 'The product is undone backwards: $(B^{-1})^{-1}A^{-1}=BA^{-1}$.'
     lean:
@@ -206,8 +206,8 @@ piles:
     - $\begin{pmatrix}0&1\\1&0\end{pmatrix}$
     notes:
     - ''
-    - This is the power $100$.
-    - This is the power $101$.
+    - This would be right for the power $100$, which is a multiple of $4$. Two quarter turns are left.
+    - This is the power $101$. One more quarter turn is missing.
     - This is a mirror, and no power of a turn.
     answer: 0
     explanation: It is a quarter turn, $102$ times. Four of them do nothing, and $102=4\cdot25+2$. So half a turn is left.

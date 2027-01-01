@@ -76,6 +76,12 @@ with f_ as f:
     P = plane(210, 286, 53)
     f.line(30, 286, 700, 286, "h"); f.line(210, 20, 210, 316, "h")
     q = 3 * z
+    for along in (False, True):  # the squared paper of z, cut at the edges of the drawing
+        for n in range(-8, 9):
+            line = [P(z * (complex(t / 40, n) if along else complex(n, t / 40))) for t in range(-400, 401)]
+            line = [(x, y) for x, y in line if 30 <= x <= 700 and 8 <= y <= 322]
+            if len(line) > 1:
+                f.path(way([line[0], line[-1]]), "h", ' style="stroke:var(--canopy);stroke-opacity:.4"')
     arrow(f, P(0), P(1j * z), ' style="stroke:var(--ink-4);stroke-width:1.8"', 11)
     for i in range(3):
         arrow(f, P(i * z), P((i + 1) * z), ' style="stroke:var(--canopy);stroke-width:3"', 13)
@@ -88,6 +94,20 @@ with f_ as f:
     f.text(P(q)[0] + 18, P(q)[1] + 26, "3_z_", "start", 24)
     f.text(P(q + 1j * z)[0] + 18, P(q + 1j * z)[1] + 8, "+ 2_iz_", "start", 24)
     f.text(P(w * z)[0] - 16, P(w * z)[1] - 12, "(3 + 2_i_)_z_", "end", 24)
+
+with Fig("four-squares", 240) as f:
+    P = plane(74, 138, 17)
+    c = [0, 5 + .4j, 3.9 + 2.9j, .7 + 2.1j]
+    mid = []
+    for p, q in zip(c, c[1:] + c[:1]):
+        out = -1j * (q - p)
+        f.path(way([P(p), P(q), P(q + out), P(p + out)], True), "h")
+        mid.append((p + q) / 2 + out / 2)
+    f.path(way([P(p) for p in c], True), "l")
+    assert abs(mid[3] - mid[1] - 1j * (mid[2] - mid[0])) < 1e-12 or abs(mid[3] - mid[1] + 1j * (mid[2] - mid[0])) < 1e-12
+    f.path(way([P(mid[0]), P(mid[2])]), "l", BOLD); f.path(way([P(mid[1]), P(mid[3])]), "l", RED)
+    for m in mid:
+        f.dot(*P(m), "a", 4)
 
 # ================================================================ angles
 folder("set.complex.turn.three-squares")
@@ -114,6 +134,25 @@ with Fig("cross", 330, 720) as f:
         else:
             f.text(P(base)[0] + 18, P(base)[1] + 22, n1, size=24); f.text(P(1j * base)[0] - 24, P(1j * base)[1] + 4, n2, size=24); f.text(P(w * base)[0] + 18, P(w * base)[1] + 4, n3, "start", 24)
 
+with Fig("on-paper", 330, 720) as f:
+    P, z = plane(190, 300, 54), 2 + 1j
+    assert z * (3 + 1j) == 5 + 5j
+    for n in range(-1, 8):
+        f.path(way([P(n), P(n + 5j)]), "h")
+    for n in range(6):
+        f.path(way([P(-1 + 1j * n), P(7 + 1j * n)]), "h")
+    f.path(way([P(c) for c in (0, 3 * z, 5 + 5j, 1j * z)], True), "wash", SOFT)
+    f.path(way([P(0), P(5 + 5j)]), "l", ' style="stroke:var(--canopy);stroke-width:2.4;stroke-dasharray:5 6"')
+    for i in range(3):
+        arrow(f, P(i * z), P((i + 1) * z), ' style="stroke:var(--canopy);stroke-width:3"', 13)
+    arrow(f, P(3 * z), P(5 + 5j), ' style="stroke:var(--other);stroke-width:3"', 13)
+    b = math.degrees(cmath.phase(z))
+    arc(f, P(0), 80, 0, b, more=' style="stroke:var(--ink-3);stroke-width:2"'); arc(f, P(0), 92, b, 45, more=' style="stroke:var(--ink-3);stroke-width:2"')
+    f.dot(*P(5 + 5j), "a", 7)
+    f.text(P(z)[0] + 4, P(z)[1] + 30, "2 + _i_", "start", 22)
+    f.text(P(3 * z)[0] + 14, P(3 * z)[1] + 8, "3(2 + _i_)", "start", 22)
+    f.text(P(5 + 5j)[0] + 16, P(5 + 5j)[1] + 10, "5 + 5_i_", "start", 22)
+
 # ================================================================ roots
 folder("set.complex.roots.five-steps-home")
 with Fig("walks", 150) as f:
@@ -129,6 +168,21 @@ with Fig("walks", 150) as f:
         for a, b in zip(pts, pts[1:]):
             arrow(f, P(a), P(b), ' style="stroke-width:1.4"', 7)
         f.dot(*P(0), "a", 4.6)
+with Fig("same-circle", 196) as f:
+    u = (3 + 4j) / 5
+    c, r = 1 / (1 - u), 5 ** .5 / 2
+    assert abs(c - (.5 + 1j)) < 1e-12
+    P = plane(128 - .5 * 76, 98 + 76, 76)
+    f.raw(f'<circle class="h" cx="{P(c)[0]:.1f}" cy="{P(c)[1]:.1f}" r="{r * 76:.1f}"/>')
+    p = 0
+    for i in range(5):
+        q = p + u ** i
+        assert abs(abs(q - c) - r) < 1e-12
+        f.path(way([P(c), P(p)]), "h")
+        arrow(f, P(p), P(q), BOLD, 8)
+        p = q
+    f.dot(*P(c), "b", 4); f.dot(*P(0), "a", 4.6)
+    f.text(P(c)[0] + 12, P(c)[1] - 6, "_c_"); f.text(P(0)[0] - 12, P(0)[1] + 8, "0")
 w = cmath.rect(2.2, math.radians(65))
 with Fig("five-roots", 330, 720) as f:
     for cx, r0, a0, ends in ((175, 1, 0, False), (530, 2.2 ** .2, 13, True)):
@@ -166,6 +220,20 @@ with Fig("pentagon", 190) as f:
         f.text(P(t)[0], 118, n, size=15)
 
 # ================================================================ growing and turning
+folder("ana.exp.powers.lilies-at-noon")
+with Fig("wild", 330, 720) as f:
+    X, Y = lambda x: 50 + 210 * x, lambda y: 290 - 33 * y
+    f.line(28, 290, 708, 290, "h"); f.line(50, 14, 50, 302, "h")
+    f.path(way([(X(3 * i / 120), Y(2 ** (3 * i / 120))) for i in range(121)]), "l", ' style="stroke:var(--canopy);stroke-width:3"')
+    for n in range(-40, 41):
+        for m in range(-60, 61):  # with the value 3 at √2 the time m + n√2 has the value 2^m · 3^n
+            x, y = m + n * math.sqrt(2), 2.0 ** m * 3.0 ** n
+            if 0 <= x <= 3 and y < 8.2:
+                f.dot(X(x), Y(y), "b", 3)
+    for n in range(4):
+        f.text(X(n), 320, str(n), size=20)
+    for n in (1, 2, 4, 8):
+        f.text(36, Y(n) + 6, str(n), "end", 20)
 folder("ana.exp.logarithm.two-strips")
 with Fig("stretch", 330, 720) as f:
     X, Y = lambda x: 40 + 98 * x, lambda y: 290 - 240 * y
@@ -225,38 +293,57 @@ def letter(f, P, t, width=6, size=1):
 
 STILL, SHEET, TURN, MIRROR = [[1, 0], [0, 1]], [[2, -1], [1, 1]], [[0, -1], [1, 0]], [[-1, 0], [0, 1]]
 folder("lin.plane.tables.letter-on-rubber")
-with Fig("letter", 350, 720) as f:
-    for cx, cy, s, t in ((52, 262, 62, STILL), (430, 318, 48, SHEET)):
+with Fig("given", 340, 720) as f:
+    for cx, cy, s, t in ((62, 276, 74, STILL), (452, 276, 74, SHEET)):
         P = plane(cx, cy, s)
-        for n in range(4):
-            f.path(way([P(move(t, (n if n < 3 else 2, 0))), P(move(t, (n if n < 3 else 2, 3)))]), "h")
-            f.path(way([P(move(t, (0, n))), P(move(t, (2, n)))]), "h")
+        if t is STILL:
+            for n in range(4):
+                f.path(way([P(min(n, 2)), P(complex(min(n, 2), 3))]), "h"); f.path(way([P(1j * n), P(2 + 1j * n)]), "h")
         f.path(way([P(move(t, p)) for p in ((0, 0), (1, 0), (1, 1), (0, 1))], True), "wash", SOFT)
-        letter(f, P, t, 7)
-        arrow(f, P(0), P(move(t, (1, 0))), ' style="stroke:var(--canopy);stroke-width:3"', 13)
-        arrow(f, P(0), P(move(t, (0, 1))), ' style="stroke:var(--other);stroke-width:3"', 13)
-        u, v, tip = (move(t, p) for p in ((1, 0), (0, 1), (2, 3)))
+        if t is STILL:
+            letter(f, P, t, 8)
+            f.text(P(2 + 3j)[0] + 12, P(3j)[1] + 7, "(2, 3)", "start", 20)
+        arrow(f, P(0), P(move(t, (1, 0))), ' style="stroke:var(--canopy);stroke-width:3.4"', 14)
+        arrow(f, P(0), P(move(t, (0, 1))), ' style="stroke:var(--other);stroke-width:3.4"', 14)
+        u, v = move(t, (1, 0)), move(t, (0, 1))
         say = lambda z: f"({z.real:.0f}, {z.imag:.0f})".replace("-", "−")
-        f.text(P(u)[0] + 8, P(u)[1] + 28, say(u), "start", 20)
-        f.text(P(v)[0] - 10, P(v)[1] + (4 if t is SHEET else -4), say(v), "end", 20) if t is SHEET else None
-        f.text(P(tip)[0] + 12, P(tip)[1] + 6, say(tip), "start", 20)
+        f.text(P(u)[0] + 12, P(u)[1] + (28 if t is STILL else 6), say(u), "start", 20)
+        if t is SHEET:
+            f.text(P(v)[0] - 12, P(v)[1] + 2, say(v), "end", 20)
         f.dot(*P(0), "a", 6)
+with Fig("letter", 214) as f:
+    P = plane(112, 196, 34)
+    for n in range(4):
+        f.path(way([P(move(SHEET, (min(n, 2), 0))), P(move(SHEET, (min(n, 2), 3)))]), "h"); f.path(way([P(move(SHEET, (0, n))), P(move(SHEET, (2, n)))]), "h")
+    f.path(way([P(move(SHEET, p)) for p in ((0, 0), (1, 0), (1, 1), (0, 1))], True), "wash", SOFT)
+    letter(f, P, SHEET, 5)
+    arrow(f, P(0), P(move(SHEET, (1, 0))), ' style="stroke:var(--canopy);stroke-width:2.6"', 10)
+    arrow(f, P(0), P(move(SHEET, (0, 1))), ' style="stroke:var(--other);stroke-width:2.6"', 10)
+    f.text(P(1 + 5j)[0] + 9, P(5j)[1] + 4, "(1, 5)", "start")
 with Fig("bend", 190) as f:
     P = plane(118, 130, 42)
-    for n in range(-2, 3):
-        f.path(way([P(complex(n, -1 + n * n)), P(complex(n, 2 + n * n))]), "h")
+    for n in (-1, 0, 1):
+        f.path(way([P(complex(n, -1 + n * n)), P(complex(n, min(3, 2 + n * n)))]), "h")
     for m in (-1, 0, 1, 2):
         pts = [(x / 20, m + (x / 20) ** 2) for x in range(-44, 45)]
         f.path(way([P(complex(x, y)) for x, y in pts if y < 3]), "l")
     f.dot(*P(0), "a", 4.6)
-with Fig("slide", 130) as f:
-    P = plane(48, 100, 50)
-    p, q, r = 2 + 0j, 1.1 + 1.4j, 0 + 1.4j
-    f.path(way([P(z) for z in (0, p, p + q, q)], True), "wash", PALE)
-    f.path(way([P(z) for z in (0, p, p + r, r)], True), "wash", SOFT)
-    f.path(way([P(z) for z in (0, p, p + q, q)], True), "l")
-    f.path(way([P(z) for z in (0, p, p + r, r)], True), "l", BOLD)
-    arrow(f, (P(q)[0], P(q)[1] - 14), (P(r)[0] + 4, P(r)[1] - 14))
+with Fig("slides", 250, 720) as f:
+    p, q = 2 + 1j, -1 + 1j
+    r = q + p / 2
+    e = p - r * 2 / 3
+    assert abs(r - 1.5j) < 1e-9 and abs(e - 2) < 1e-9
+    for cx, (u, v), old in ((88, (p, q), None), (322, (p, r), (p, q)), (572, (e, r), (p, r))):
+        P = plane(cx, 196, 58)
+        if old:
+            f.path(way([P(z) for z in (0, old[0], sum(old), old[1])], True), "wash", PALE)
+        f.path(way([P(z) for z in (0, u, u + v, v)], True), "wash", SOFT)
+        f.path(way([P(u), P(u + v), P(v)]), "l")
+        arrow(f, P(0), P(u), ' style="stroke:var(--canopy);stroke-width:3.2"', 13)
+        arrow(f, P(0), P(v), ' style="stroke:var(--other);stroke-width:3.2"', 13)
+        f.dot(*P(0), "a", 5)
+    P = plane(572, 196, 58)
+    f.text(P(1)[0], 224, "2", size=19); f.text(P(0)[0] - 14, P(.75j)[1] + 7, "1½", "end", 19)
 folder("lin.plane.product.mirror-then-turn")
 with Fig("orders", 370, 720) as f:
     for row, (s, t) in enumerate(((MIRROR, TURN), (TURN, MIRROR))):
@@ -264,12 +351,31 @@ with Fig("orders", 370, 720) as f:
         for i, m in enumerate((STILL, t, after(s, t))):
             P = plane(118 + 242 * i, y, 42)
             f.path(way([P(-2.1), P(2.1)]), "h"); f.path(way([P(-1.95j), P(1.95j)]), "h")
-            letter(f, P, m, 7, .62)
+            if row and i == 2:
+                f.text(P(-.6 - .5j)[0], P(-.6 - .5j)[1] + 12, "?", size=44)
+            else:
+                letter(f, P, m, 7, .62)
         for i in (0, 1):
             x = 239 + 242 * i
             arrow(f, (x - 22, y), (x + 22, y), ' style="stroke:var(--canopy);stroke-width:2.4"', 12)
             f.text(x, y - 16, ("turn", "mirror")[(i + row) % 2], size=17)
     assert after(MIRROR, TURN) == [[-v for v in r] for r in after(TURN, MIRROR)]
+with Fig("half-turn", 190) as f:
+    P = plane(128, 95, 42)
+    f.path(way([P(-2.6), P(2.6)]), "h"); f.path(way([P(-2j), P(2j)]), "h")
+    letter(f, P, after(MIRROR, TURN), 5, .62); letter(f, P, after(TURN, MIRROR), 5, .62)
+    arc(f, P(0), 70, 50, 213, "l", BOLD)
+    z = P(0)[0] + 70 * math.cos(math.radians(213)), P(0)[1] - 70 * math.sin(math.radians(213))
+    w = math.radians(213 - 8)
+    arrow(f, (P(0)[0] + 70 * math.cos(w), P(0)[1] - 70 * math.sin(w)), z, BOLD, 9)
+with Fig("buses", 150) as f:
+    town = {1: (50, 75), 2: (200, 32), 3: (200, 118)}
+    for i, j, bow in ((1, 2, 9), (2, 1, 9), (2, 3, 0), (3, 1, -10)):
+        (x, y), (u, v) = town[i], town[j]
+        d = math.dist((x, y), (u, v)); g, h = (u - x) / d, (v - y) / d
+        arrow(f, (x + 17 * g - bow * h, y + 17 * h + bow * g), (u - 17 * g - bow * h, v - 17 * h + bow * g), BOLD, 9)
+    for n, (x, y) in town.items():
+        f.text(x, y + 6, str(n), size=17)
 folder("lin.plane.scalar.shopping-list")
 with Fig("baskets", 370, 720) as f:
     P = plane(150, 330, 46)
@@ -282,5 +388,16 @@ with Fig("baskets", 370, 720) as f:
                 f.dot(*P(complex(x, y)), "b" if c != 12 else "a", 6)
         f.text(P(c / 3)[0], 358, str(c), size=19)
     arrow(f, P(0), P(3 + 2j), ' style="stroke:var(--other);stroke-width:3.4"', 15)
-    f.text(P(3 + 2j)[0] + 14, P(3 + 2j)[1] - 2, "(3, 2)", "start", 21)
+    f.text(P(3 + 2j)[0] + 9, P(3 + 2j)[1] + 25, "(3, 2)", "start", 20)
     f.text(P(4.9)[0], 120, "a basket is a point,", "start", 18); f.text(P(4.9)[0], 146, "the prices are an arrow", "start", 18)
+with Fig("wall", 206) as f:
+    P = plane(40, 178, 32)
+    f.path(way([P(-.6), P(6.4)]), "h"); f.path(way([P(-.6j), P(5.2j)]), "h")
+    f.path(way([P(4.35 - .525j), P(.6 + 5.1j)]), "l", BOLD)
+    q = 5 + 4j
+    foot = q - 11 / 13 * (3 + 2j)
+    assert abs(3 * foot.real + 2 * foot.imag - 12) < 1e-9
+    f.path(way([P(q), P(foot)]), "l", ' style="stroke:var(--ink-3);stroke-dasharray:4 4"')
+    arrow(f, P(0), P(3 + 2j), RED)
+    f.dot(*P(q), "a", 4.6)
+    f.text(P(q)[0] + 4, P(q)[1] - 10, "(5, 4)"); f.text(P(1.2 + .8j)[0] + 8, P(1.2 + .8j)[1] + 16, "_p_")

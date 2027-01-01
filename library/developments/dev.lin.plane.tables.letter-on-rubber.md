@@ -12,22 +12,26 @@ The letter F is printed on a sheet of rubber, and with it a grid of squares. The
 
 You are told only two things. The arrow $(1,0)$, one square to the right, has gone to $(2,1)$. The arrow $(0,1)$, one square up, has gone to $(-1,1)$.
 
-:::write guess line
-The tip of the F was at $(2,3)$. Where is it now? Guess first, and then find a way to be sure.
+:::figure given
+Before and after. One square is shaded, and so is what has become of it. The pulled letter is missing.
 :::
 
-:::figure letter
-Before and after. One square of the grid is shaded, and so is what has become of it.
+:::write guess line
+The tip of the F was at $(2,3)$. Where is it now? Guess first, and then find a way to be sure.
 :::
 
 ## Two arrows are enough
 
 To get from the pin to the tip one went two squares to the right and three squares up. The grid was pulled along with the letter. So one now goes two *new* sides in the one direction and three new sides in the other:
 $$2\cdot(2,1)+3\cdot(-1,1)=(1,5).$$
+[There is the tip][^letter], and nobody had to look at the pulled letter for this.
 
 :::recall guess
-The tip is at $(1,5)$. Nobody had to look at the F for this.
+Was your guess high enough? The side $(-1,1)$ is used three times, and each time it lifts the tip by one.
 :::
+
+[^letter]: ![letter]
+  The pulled letter, drawn from two arrows.
 
 The same works for every point, also between the crossings of the grid. The point $(x,y)$ is $x$ times the one arrow and $y$ times the other, so it goes to
 $$x\cdot(2,1)+y\cdot(-1,1).$$
@@ -37,7 +41,7 @@ What have we used? The word "evenly". Said exactly, it means two things: the sum
 :::pause
 [Another sheet][^bend] is moved by the rule $(x,y)\mapsto(x,\;y+x^2)$. Here $(1,0)$ goes to $(1,1)$, and $(0,1)$ stays. Where would $(2,0)$ go if two arrows were enough? Where does it go?
 +++
-It would go to twice $(1,1)$, so to $(2,2)$. In fact it goes to $(2,4)$. This map bends the level lines into parabolas. It was not pulled evenly, and two arrows tell nothing about the rest.
+It would go to twice $(1,1)$, so to $(2,2)$. In fact it goes to $(2,4)$. This map bends the level lines into parabolas. It was not pulled evenly, and two arrows do not decide about the rest.
 :::
 
 [^bend]: ![bend]
@@ -50,9 +54,13 @@ $$\begin{pmatrix}2&-1\\1&1\end{pmatrix}.$$
 
 *This is all that a matrix is: a list of where the arrows of the grid go.* The rule by which it acts on a point need not be learnt. Take $x$ times the first column and $y$ times the second.
 
+::live lin-plane/rubber show=find
+
+Whoever has done this a few times no longer tries. The stem of the F is three times the image of $(0,1)$, and its upper stroke is twice the image of $(1,0)$. *One can read the table from the letter.*
+
 :::atom lin.plane.tables | A table moves the plane
 A table of four real numbers, also called a *matrix* with two rows and two columns, moves the points of the plane by the rule
-$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=x\begin{pmatrix}a\\c\end{pmatrix}+y\begin{pmatrix}b\\d\end{pmatrix}=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}.$$
+$$\begin{aligned}\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}&=x\begin{pmatrix}a\\c\end{pmatrix}+y\begin{pmatrix}b\\d\end{pmatrix}\\&=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}.\end{aligned}$$
 So its first column is the image of the arrow $(1,0)$, and its second column is the image of $(0,1)$. Let $T$ be the map that belongs to a table.
 
 (a) $T(p+q)=T(p)+T(q)$ and $T(tp)=t\,T(p)$ for all arrows $p,q$ and all real numbers $t$. A map with these two properties is called *linear*.
@@ -82,18 +90,15 @@ The second column is the first one after a quarter turn. So [these special table
 
 ::drills read-the-columns
 
-Now pull yourself.
-
-::live lin-plane/rubber
-
 ## How much larger?
 
-In the figure the shaded square had the area $1$. Which area has the parallelogram with the sides $(2,1)$ and $(-1,1)$?
+The shaded square had the area $1$. Which area has the parallelogram with the sides $(2,1)$ and $(-1,1)$?
 
-One could measure a side and a height. There is a better way: *change the parallelogram until its area can be seen.* If one side slides along its own line, the parallelogram keeps its base and [its height][^slide]. So it keeps its area.
+One could measure a side and a height. There is a better way: *change the parallelogram until its area can be seen.* If one side slides along its own line, the parallelogram keeps its base and its height. So it keeps its area.
 
-[^slide]: ![slide]
-  The same base, the same height, the same area. Here the upper side slides until the other side stands upright.
+:::figure slides
+Two slides, and three parallelograms with the same area. The pale one is the one before.
+:::
 
 Add half of $(2,1)$ to $(-1,1)$. This slides the second side to $(0,\frac32)$. Now slide the first side straight down, by a multiple of $(0,\frac32)$, until it is $(2,0)$. A rectangle stands there, with the sides $2$ and $\frac32$. The area is $3$.
 
@@ -125,6 +130,12 @@ Both keep all areas. But the turned F can be turned back on the table, and the m
 
 *The sign says if the plane was turned over.* This is why the letter is an F. An A would look the same in a mirror, and you would not notice anything.
 
+But rubber is patient. Perhaps one can pull the F until it is its own mirror image, little by little, and never press the sheet flat?
+
+::live lin-plane/rubber show=over
+
+It cannot be done. While one pulls slowly, $ad-bc$ changes slowly too. Who wants to get from $1$ to $-1$ must pass $0$, and there the whole sheet lies on one line.
+
 :::atom lin.plane.area | The factor for areas
 Let $T$ be the map of the table $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ with real entries. The number $ad-bc$ is called the *determinant* of the table.
 
@@ -137,7 +148,9 @@ If $ad-bc=0$, then all images lie on one line through $0$, some arrow other than
 (c) Let $ad-bc\ne0$. The shorter turn from the direction of $T(1,0)$ to that of $T(0,1)$ goes to the left if $ad-bc>0$, and to the right if $ad-bc<0$.
 :::
 
-One can see (c) without calculating. Pull the two arrows slowly. The number $ad-bc$ changes slowly too. To become negative it must pass through $0$, and there the sheet is pressed flat. So nobody gets from the F to its mirror image by pulling, without pressing the sheet flat on the way. [Why an area wants a sign at all](/read/dev.lin.det.sign.two-squares), and what happens in space, is a question of its own.
+Why does the sign know left from right? Slide again. Let $q=(b,d)$ slide along the direction of $p=(a,c)$ until it stands at a right angle to $p$. It stays on its side of the line of $p$. The number stays too, because $a(d+sc)-(b+sa)c=ad-bc$. Now $q$ is a multiple $t\,(-c,a)$ of the arrow that one gets from $p$ by a quarter turn to the left, and the number is
+$$a\cdot ta-(-tc)\cdot c=t\,(a^2+c^2).$$
+It is positive exactly if $t$ is, so exactly if $q$ stands to the left of $p$. [Why an area wants a sign at all](/read/dev.lin.det.sign.two-squares), and what happens in space, is a question of its own.
 
 ::drills areas
 
@@ -190,7 +203,7 @@ The answer: exactly if $ad-bc$ is $1$ or $-1$.
 
 Now let every crossing be hit. Then the images do not all lie on one line, so $ad-bc\ne0$ and there is a way back. It carries $(1,0)$ and $(0,1)$ to crossings, so its table $S$ consists of whole numbers as well. Its factor for areas is $\frac1{|ad-bc|}$, because going there and back changes no area. But the factor of a table of whole numbers is a whole number. So $\frac1{|ad-bc|}$ and $|ad-bc|$ are both whole numbers, and $|ad-bc|=1$.
 
-So the grid can be very long and thin and still have all the old crossings. Only its area counts.
+So the new squares may be very long and thin, and still their corners are all the old crossings. Only the area counts.
 :::
 
 :::write field proof | The area of a field
@@ -203,7 +216,7 @@ For points $p=(p_1,p_2)$ and $q=(q_1,q_2)$ write $[p,q]=p_1q_2-q_1p_2$.
 For the first part look at the arrows $q-p$ and $r-p$. For the third part: what kind of number is the area according to the first part, and what kind is it according to Pythagoras?
 +++
 1. The triangle is half of the parallelogram with the sides $q-p$ and $r-p$. Multiplying out gives
-$$[q-p,\,r-p]=[q,r]-[q,p]-[p,r]+[p,p]=[q,r]+[p,q]+[r,p],$$
+$$\begin{aligned}&[q-p,\,r-p]\\&=[q,r]-[q,p]-[p,r]+[p,p]\\&=[q,r]+[p,q]+[r,p],\end{aligned}$$
 because $[p,p]=0$ and $[q,p]=-[p,q]$.
 
 2. Cut the field from $p$ to $r$ into the triangles $p,q,r$ and $p,r,s$. Both are gone round in the same sense, so the numbers of both have the same sign, and the area is half of the absolute value of their sum. In the sum $[r,p]$ and $[p,r]$ cancel. What remains is

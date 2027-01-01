@@ -13,22 +13,27 @@ Take the letter F. Turn it by a quarter turn to the left, and then hold a mirror
 
 Now take a fresh F and do it in the other order: first the mirror, then the turn.
 
-:::write guess line
-Do the two letters look alike at the end? If not, how does one get from the one to the other? Guess, or try it with a piece of paper.
-:::
-
 :::figure orders
 Above: first the turn, then the mirror. Below: first the mirror, then the turn.
 :::
 
-:::recall guess
-They are not alike. Each of them is the other one after half a turn.
+:::write guess line
+What stands at the place of the question mark? Is it the same letter as above? If not, how does one get from the one to the other?
 :::
+
+It is another letter. [Each of the two is the other one after half a turn.][^half]
+
+:::recall guess
+If you expected the same letter, you were thinking of numbers, where $3\cdot5$ and $5\cdot3$ are the same. Moves are not like that.
+:::
+
+[^half]: ![half-turn]
+  Both letters in one picture. Half a turn carries the one to the other.
 
 [Each of these moves has a table of four numbers.](/read/dev.lin.plane.tables.letter-on-rubber) The quarter turn and the mirror are
 $$A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad B=\begin{pmatrix}-1&0\\0&1\end{pmatrix}.$$
 
-We want a product of tables such that $AB$ is the table of both moves together. Whatever its rule is, *it cannot obey $AB=BA$.* The two letters forbid it.
+We want a product of tables such that $AB$ is the table of both moves together. *Whatever its rule is, it cannot obey $AB=BA$.*
 
 ## The obvious rule
 
@@ -42,7 +47,7 @@ Two quarter turns are half a turn. It carries $(1,0)$ to $(-1,0)$ and $(0,1)$ to
 Entry by entry one gets $\begin{pmatrix}0&1\\1&0\end{pmatrix}$. This table exchanges the two arrows, so it is a mirror. But whoever only turns never gets into the mirror.
 :::
 
-The obvious rule is a rule. One may multiply so, and [for some purposes one does][^hadamard]. But it does not say what happens if one thing is done after another.
+One may multiply so, and [for some purposes one does][^hadamard]. But this rule does not say what happens if one thing is done after another.
 
 [^hadamard]: The product entry by entry is named after Hadamard. It makes sense if both tables are lists for the same places, for example amounts and prices of the same goods.
 
@@ -59,28 +64,22 @@ $B$ carries $(1,0)$ to $(p,r)$, and $A$ carries this to $p$ times its first colu
 $$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}p&q\\r&s\end{pmatrix}=\begin{pmatrix}ap+br&aq+bs\\cp+dr&cq+ds\end{pmatrix}.$$
 :::
 
-There it is, the strange rule from school: *row times column.* Nobody chose it. It comes out as soon as the product means one thing after the other. (What a single [row times a column](/read/dev.lin.plane.scalar.shopping-list) measures has a meaning of its own.) For remembering, one sentence is enough: **the columns of $AB$ are $A$ applied to the columns of $B$.**
+There it is, the strange rule: *row times column.* Nobody chose it. (What a single [row times a column](/read/dev.lin.plane.scalar.shopping-list) measures has a meaning of its own.) For remembering, one sentence is enough: **the columns of $AB$ are $A$ applied to the columns of $B$.**
 
-One has to get used to one thing. In $AB$ the table $B$ acts first, because it stands next to the point: $(AB)x=A(Bx)$. One reads from the right.
-
-::live lin-plane/moves
+In $AB$ the table $B$ acts first, because it stands next to the point: $(AB)x=A(Bx)$. One reads from the right.
 
 ::drills multiply
 
 ## Rolls, flour and shops
 
-Tables need not be square. A bakery knows how much flour and butter goes into a roll, a plait and a cake. That is a table with two rows and three columns. Two shops have ordered rolls, plaits and cakes by the day. That is a table with three rows and two columns.
-
-:::pause
-How much butter does the first shop need for a day? One roll takes $5$ grams, one plait $40$ and one cake $100$. The shop orders $100$ rolls, $10$ plaits and $5$ cakes.
-+++
-$5\cdot100+40\cdot10+100\cdot5=1400$ grams. You have gone along a *row* of the one table, which says "butter", and down a *column* of the other one, which says "first shop".
-:::
+Tables need not be square. A bakery notes in one table what goes into its rolls, plaits and cakes, and in another one what two shops have ordered. What does the product say?
 
 :::atom lin.plane.eg-bakery | A bakery with two tables
 A bakery makes rolls, plaits and cakes from flour and butter. One roll takes $50$ grams of flour and $5$ of butter, one plait $300$ and $40$, one cake $200$ and $100$. Two shops order by the day: the first $100$ rolls, $10$ plaits and $5$ cakes, the second $60$ rolls, $20$ plaits and $10$ cakes.
 
-$$A=\begin{pmatrix}50&300&200\\5&40&100\end{pmatrix},\qquad B=\begin{pmatrix}100&60\\10&20\\5&10\end{pmatrix},$$
+$$A=\begin{pmatrix}50&300&200\\5&40&100\end{pmatrix},$$
+
+$$B=\begin{pmatrix}100&60\\10&20\\5&10\end{pmatrix},$$
 
 $$AB=\begin{pmatrix}9000&11000\\1400&2100\end{pmatrix}.$$
 
@@ -89,7 +88,7 @@ $B$ turns the numbers of days for which the two shops are supplied into numbers 
 $BA$ is a table too, with three rows and three columns. It adds up orders and grams without a meaning.
 :::
 
-The output of the one table must be the input of the other one. Here both are amounts of rolls, plaits and cakes. So the number of columns of $A$ must be the number of rows of $B$, and no more is needed.
+Who calculates the $1400$ goes along the *row* "butter" of the one table and down the *column* "first shop" of the other one. The output of the one table must be the input of the other one. Here both are amounts of rolls, plaits and cakes. So the number of columns of $A$ must be the number of rows of $B$, and no more is needed.
 
 :::atom lin.plane.product | One table after another
 A table $A$ of real numbers with $m$ rows and $n$ columns and the entries $a_{ij}$ carries a list $x=(x_1,\ldots,x_n)$, written as a column, to the list $Ax$ with the $m$ entries $a_{i1}x_1+\cdots+a_{in}x_n$. Let $B$ be a table with $n$ rows and $k$ columns. The *product* $AB$ is the table with $m$ rows and $k$ columns and the entries
@@ -107,16 +106,20 @@ Its $j$-th column is $A$ applied to the $j$-th column of $B$.
 
 ## What one gets for nothing
 
-Look at the law $(AB)C=A(BC)$. Whoever wants to check it with entries fills half a page with sums. But what does it say?
+Flour costs $\frac1{10}$ of a cent for a gram, and butter $1$ cent. These prices are a table with one row, $P=\begin{pmatrix}\frac1{10}&1\end{pmatrix}$.
 
 :::pause
-Say in words what $(AB)C$ and $A(BC)$ do with a list $x$. Why is there nothing to calculate?
+What do the flour and butter for the first shop cost in a day? There are two ways to find out. Calculate both, and say which products of tables they are.
 +++
-Both say: first $C$, then $B$, then $A$. In $(AB)C$ one has thought of the last two steps as one, and in $A(BC)$ of the first two. What is done is the same.
+One can ask first what goes into each thing. The flour and butter for a roll cost $5+5=10$ cents, for a plait $30+40=70$, and for a cake $20+100=120$. That is $PA$. With the orders this makes $10\cdot100+70\cdot10+120\cdot5=2300$ cents. That is the first entry of $(PA)B$.
+
+Or one asks first for the amounts. The shop needs $9000$ grams of flour and $1400$ of butter. That is the first column of $AB$. They cost $900+1400=2300$ cents. That is the first entry of $P(AB)$.
 :::
 
-This is the reward for the meaning. A law that is laborious for numbers is clear for movements. In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. So $(AB)^{-1}=B^{-1}A^{-1}$, and [the same is true for all maps](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. Written with entries, the same statement is
-$$(ad-bc)(ps-qr)=(ap+br)(cq+ds)-(aq+bs)(cp+dr),$$
+It is the same bill. *The law $(PA)B=P(AB)$ says that it does not matter which two of three steps one takes together.* Whoever wants to check it with entries fills half a page with sums. But both sides do the same with every list: first $B$, then $A$, then $P$.
+
+In the same way one sees how a product is undone. Who has put on first the socks and then the shoes takes off first the shoes. So $(AB)^{-1}=B^{-1}A^{-1}$, and [the same is true for all maps](/read/dev.set.maps.composite.the-way-back). And if $A$ multiplies all areas by $3$ and $B$ by $5$, then both together multiply them by $15$. Written with entries, the same statement is
+$$\begin{aligned}&(ad-bc)(ps-qr)\\&\quad=(ap+br)(cq+ds)\\&\qquad-(aq+bs)(cp+dr),\end{aligned}$$
 and who would have seen that?
 
 :::pause
@@ -133,14 +136,28 @@ To get $AB$ one applies $A$ to each of the thousand columns of $B$. That is a th
 It is not true that $AB=BA$ for all tables $A$ and $B$ of real numbers with two rows and two columns.
 :::
 
-The two letters at the beginning have shown it. But sometimes the order does not matter, and mostly one sees why.
+The two letters at the beginning have shown it. But were they an exception, or is this the rule?
 
-- Two turns about the same point: the angles add, in either order.
-- Two stretchings along the axes: each of the two directions has its own factors, and for numbers the order is indifferent.
-- A stretching by the same factor in all directions, with any table: who enlarges the whole picture may do so before or after.
+::live lin-plane/moves
 
-Write the first one down with tables, and you get something for it. To turn by $\beta$ and then by $\alpha$ is to turn by $\alpha+\beta$:
-$$\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix}=\begin{pmatrix}\cos(\alpha+\beta)&\cdots\\\sin(\alpha+\beta)&\cdots\end{pmatrix}.$$
+Where the order does not matter, one sees why.
+
+- Half a turn multiplies every arrow by $-1$, and enlarging multiplies it by $\frac32$. Every linear map respects multiples. So these two can be exchanged with everything.
+- The stretch and the mirror work along the axes. Each of the two directions has its own factors, and for numbers the order is indifferent.
+- Turns about the same point add their angles, in either order.
+
+:::pause
+Half a turn and enlarging can be exchanged with *every* table. Which other tables can? Let $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ be one. It must get along with the mirror and with the quarter turn. What does this say about $a$, $b$, $c$ and $d$?
++++
+The mirror first and then $M$ gives $\begin{pmatrix}-a&b\\-c&d\end{pmatrix}$. The other order gives $\begin{pmatrix}-a&-b\\c&d\end{pmatrix}$. So $b=c=0$.
+
+Now follow $(1,0)$. The quarter turn and then $M$ carry it to $(0,d)$. The other order carries it to $(0,a)$. So $a=d$.
+
+Only the tables $\begin{pmatrix}a&0\\0&a\end{pmatrix}$ are left. They multiply every arrow by the same number $a$, and they can indeed be exchanged with everything. *Two tests have decided about infinitely many tables.*
+:::
+
+Write the turns down with tables, and you get something for it. To turn by $\beta$ and then by $\alpha$ is to turn by $\alpha+\beta$:
+$$\begin{aligned}&\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\begin{pmatrix}\cos\beta&-\sin\beta\\\sin\beta&\cos\beta\end{pmatrix}\\&\quad=\begin{pmatrix}\cos(\alpha+\beta)&\cdots\\\sin(\alpha+\beta)&\cdots\end{pmatrix}.\end{aligned}$$
 
 :::pause
 Multiply the first column out. Which formulas do you get?
@@ -148,7 +165,7 @@ Multiply the first column out. Which formulas do you get?
 $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ and $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$. They are [the same formulas that came out of the product of two complex numbers](/read/dev.set.complex.turn.three-squares), because these tables are those numbers.
 :::
 
-[Which tables can be exchanged with a given one](/read/dev.grp.linear.commuting.three-lamps) is a longer question. And tables of numbers have more in common with numbers than one might think after the two letters, [though one thing fewer than most people expect][^zero].
+[Which tables can be exchanged with a given one](/read/dev.grp.linear.commuting.three-lamps) is a longer question. And there is one more habit of numbers that one has to give up: [a product can be zero although no factor is][^zero].
 
 [^zero]: If a product of two numbers is $0$, one of them is $0$. But $\begin{pmatrix}0&1\\0&0\end{pmatrix}$ times itself is the table of zeros.
 
@@ -159,6 +176,16 @@ $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ and $\sin(\alpha+\b
 If a rule is a table, then to follow the rule ten times is to take the tenth power of the table. So whoever can calculate powers can look ahead without going through every day between. [Which web page comes first](/read/dev.lin.positive.links.thousand-pages) is found in this way, and the first problem below does it with the numbers of Fibonacci.
 
 To look a thousand steps ahead one does not need a thousand products. Squaring ten times gives $A^{1024}$.
+
+And sometimes a power is a surprise.
+
+:::pause
+A turn by $120°$, done three times, does nothing. Its table contains $\frac{\sqrt3}2$. Is there also a table of *whole* numbers, other than $\begin{pmatrix}1&0\\0&1\end{pmatrix}$, whose third power does nothing? Do not calculate. Decide where the arrows shall go.
++++
+Let three arrows go round in a ring: $(1,0)$ to $(0,1)$, then $(0,1)$ to some $r$, and $r$ back to $(1,0)$. We may choose $r$, and then the table is known. But then $r$ has no choice any more.
+
+Take $r=(-1,-1)$, so that the three arrows have the sum $0$. A linear map carries $r=-(1,0)-(0,1)$ to $-(0,1)-r=(1,0)$. The ring is closed. The table is $\begin{pmatrix}0&-1\\1&-1\end{pmatrix}$, and its third power does nothing to $(1,0)$ and $(0,1)$, so it does nothing at all.
+:::
 
 ::drills powers
 
@@ -180,6 +207,11 @@ What would you take with you? Say it to yourself in a few words, and then compar
 
 ::problem x.lin.plane.mirrors
 
+:::note
+![buses]
+  Three towns and four bus lines.
+:::
+
 :::write rides proof | In exactly five rides
 In a small country there are three towns. Buses run from $1$ to $2$, from $2$ to $1$, from $2$ to $3$ and from $3$ to $1$, and nowhere else. Let $A$ be the table with a $1$ in row $i$ and column $j$ if a bus runs from $j$ to $i$, and a $0$ otherwise.
 
@@ -192,7 +224,7 @@ Who goes from $j$ to $i$ in two rides changes the bus somewhere, in the town $k$
 1. The entry is $a_{i1}a_{1j}+a_{i2}a_{2j}+a_{i3}a_{3j}$. The term with $k$ is $1$ if a bus runs from $j$ to $k$ and one from $k$ to $i$, and otherwise it is $0$. So the entry counts the journeys from $j$ to $i$ with exactly two rides. In the same way, step by step, the entries of $A^n$ count the journeys with exactly $n$ rides.
 
 2. We have $A=\begin{pmatrix}0&1&1\\1&0&0\\0&1&0\end{pmatrix}$, and it carries $(x,y,z)$ to $(y+z,\;x,\;y)$. Begin with $(1,0,0)$, which means one way to be in town $1$ without any ride. Then
-$$(1,0,0)\to(0,1,0)\to(1,0,1)\to(1,1,0)\to(1,1,1)\to(2,1,1).$$
+$$\begin{aligned}(1,0,0)&\to(0,1,0)\to(1,0,1)\\&\to(1,1,0)\to(1,1,1)\\&\to(2,1,1).\end{aligned}$$
 So there are two ways. They are $1,2,1,2,3,1$ and $1,2,3,1,2,1$.
 
 3. One looks for a power of $A$ without zeros. Who begins in $1$ can be anywhere after four rides, as the line above shows, and also after five, since $(2,1,1)$ has no zero. From $2$ the first ride leads to $(1,0,1)$, so four rides lead to $(2,1,1)$. From $3$ the first ride leads to town $1$, so after five rides one can be anywhere. Once all entries are positive they stay so, because from each town a bus arrives in each town. So five rides are enough: $A^5=\begin{pmatrix}2&2&1\\1&2&1\\1&1&1\end{pmatrix}$. Four are not enough, because from $3$ four rides lead to $(1,1,0)$.

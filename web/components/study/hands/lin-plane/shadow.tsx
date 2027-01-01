@@ -18,6 +18,7 @@ const RANGE = Array.from({ length: 17 }, (_, i) => i - 8);
 export default function Shadow() {
   const [p, price] = useState<Point>([3, 2]);
   const [q, fill] = useState<Point>([1, 4]);
+  const [been, keep] = useState<Point[]>([]);
   const svg = useRef<SVGSVGElement>(null);
   const { dot, long, t, length } = shadow(p, q);
   const u: Point = [-p[1] / long, p[0] / long];
@@ -28,11 +29,16 @@ export default function Shadow() {
   const levels = Array.from({ length: 21 }, (_, i) => 6 * (i - 10));
   const putP = (x: number, y: number) => {
     const n: Point = [clamp(Math.round(x), -4, 4), clamp(Math.round(y), -4, 4)];
-    if ((n[0] || n[1]) && (n[0] !== p[0] || n[1] !== p[1])) price(n);
+    if ((n[0] || n[1]) && (n[0] !== p[0] || n[1] !== p[1])) {
+      price(n);
+      keep([]);
+    }
   };
   const putQ = (x: number, y: number) => {
     const n: Point = [clamp(Math.round(x), -6, 6), clamp(Math.round(y), -5, 5)];
-    if (n[0] !== q[0] || n[1] !== q[1]) fill(n);
+    if (n[0] === q[0] && n[1] === q[1]) return;
+    keep((b) => [...b.filter((v) => (v[0] !== q[0] || v[1] !== q[1]) && (v[0] !== n[0] || v[1] !== n[1])), q]);
+    fill(n);
   };
   const real = (f: (x: number, y: number) => void) => (x: number, y: number) => f((x - W / 2) / UNIT, (H / 2 - y) / UNIT);
   const foot = by(t, p);
@@ -40,7 +46,7 @@ export default function Shadow() {
   return (
     <>
       <p>
-        Pull the basket <i>q</i>, and pull the prices <i>p</i>. Negative numbers are allowed: whoever gives back apples gets money.
+        Pull the basket <i>q</i>. Each basket leaves its price behind. Find two more that cost as much as the first one. Then pull the prices <i>p</i>, and look again. Negative numbers are allowed: whoever gives back apples gets money.
       </p>
       <div className="duo">
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="art art--square ln-clip" role="group" aria-label="The basket q, the prices p, the lines of equal cost and the shadow">
@@ -49,6 +55,14 @@ export default function Shadow() {
           <path className="ln-level ln-level--now" d={across(dot)} />
           <path className="ln-fall" d={`M${at(by(-12 / long, p)).join(" ")}L${at(by(12 / long, p)).join(" ")}`} />
           {dot !== 0 && <path className="ln-shadow" d={`M${at([0, 0]).join(" ")}L${at(foot).join(" ")}`} />}
+          {been.map((b) => {
+            const cost = shadow(p, b).dot;
+            return (
+              <text key={b.join()} className={cost === dot ? "ln-tag ln-tag--same" : "ln-tag"} x={at(b)[0]} y={at(b)[1] + 7}>
+                {plain(cost)}
+              </text>
+            );
+          })}
           <Arrow from={at([0, 0])} to={at(p)} kind="b" short={9} />
           <Arrow from={at([0, 0])} to={at(q)} short={9} />
           <text className="cx-name" x={at(p)[0] + 22} y={at(p)[1] + 26}>

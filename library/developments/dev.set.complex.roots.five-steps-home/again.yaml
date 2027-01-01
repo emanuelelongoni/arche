@@ -1,7 +1,8 @@
 - part: A walk made of powers
-  ask: Why is a walk with equal steps and equal turns home exactly when the first direction returns?
-  say: After $m$ steps one stands at $s=1+u+\dots+u^{m-1}$, and $(u-1)s=u^m-1$. For $u\ne1$ this is $0$ exactly if $u^m=1$.
-    With the angle $\frac kn$ of a whole turn the smallest such $m\ge1$ is $\frac n{\gcd(k,n)}$.
+  ask: Why do all corners of a walk with equal steps and equal turns lie on one circle, and when is one home?
+  say: 'From $p$ one comes to $1+up$: turn the whole walk and put one step before it. For $u\ne1$ this map is a turn by the
+    angle of $u$ about $\frac1{1-u}$. So one is home after $m$ steps exactly if $u^m=1$. With the angle $\frac kn$ of a
+    whole turn the smallest such $m\ge1$ is $\frac n{\gcd(k,n)}$.'
 - part: Never home
   ask: How does one know that the direction of $3+4i$ never returns, without calculating infinitely many powers?
   say: The two parts of every power $(3+4i)^m$ with $m\ge1$ leave the remainders $3$ and $4$ on division by $5$. So the

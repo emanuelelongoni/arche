@@ -16,12 +16,12 @@ Mark all baskets that cost $12$ on squared paper: $(4,0)$, $(2,3)$, $(0,6)$ and 
 
 Now draw one more thing into the same picture, the arrow $(3,2)$. It is no basket. It is the list of the prices.
 
-:::write guess line
-How does the arrow of the prices stand to these lines? Is this a coincidence? Say what you believe.
-:::
-
 :::figure baskets
 The baskets that cost $6$, $12$ and $18$ coins, and the arrow of the prices.
+:::
+
+:::write guess line
+The arrow seems to stand at a right angle to the lines. Is this so because of the numbers $3$ and $2$, or would it be so with any prices? Say what you believe, and why.
 :::
 
 ## Two goods for one price
@@ -30,8 +30,10 @@ Go from one basket to another that costs the same. Give back two pounds of apple
 
 Now compare the step $(-2,3)$ with the arrow $(3,2)$. The two numbers have changed places, and one has got a minus sign. [This is a quarter turn.](/read/dev.set.complex.field.two-quarter-turns)
 
+So the arrow stands at a right angle to the lines. And $3$ and $2$ have nothing to do with it: with the prices $a$ and $b$ the step $(-b,a)$ costs $-ab+ba=0$, whatever the prices are.
+
 :::recall guess
-The arrow stands at a right angle to the lines, and it is no coincidence. With the prices $a$ and $b$ the step $(-b,a)$ costs $-ab+ba=0$, whatever the prices are.
+If you have named a reason, compare it: a quarter turn of the prices is a step that costs nothing.
 :::
 
 So a list of prices knows something about right angles. How much more does it know? Let us give the calculation a name. For two lists $p=(p_1,p_2)$ and $q=(q_1,q_2)$ the number
@@ -40,9 +42,9 @@ is called their *scalar product*. It is an odd kind of product: two arrows go in
 
 ## The shadow
 
-Take a basket $q$ and let it slide along its line of equal cost. The price does not change. So the price cannot depend on everything in $q$. *It depends only on how far the line is away from $0$.* Let light fall along these lines. Then every basket throws a shadow on the line of the arrow $p$, and all baskets of the same cost have the same shadow.
+Take a basket $q$ and let it slide along its line of equal cost. The price does not change. So the price cannot depend on everything in $q$. *It depends only on the line on which $q$ lies.* Let light fall along these lines. Then every basket throws a shadow on the line of the arrow $p$, and all baskets of the same cost have the same shadow.
 
-Pull the basket, and pull the prices.
+Go shopping, and watch the prices of the baskets that you leave behind.
 
 ::live lin-plane/shadow
 
@@ -56,7 +58,11 @@ $p\cdot tp=t(p_1^2+p_2^2)=t\,|p|^2$ by Pythagoras. The arrow $tp$ is its own sha
 
 This is already the whole proof. Slide any basket $q$ along its line of equal cost until it reaches the line of $p$. The price stays the same, the shadow stays the same, and at the end the pause has told us what the price is.
 
-If the shadow falls on the other side of $0$, its length counts as negative. And since the shadow of $q$ has the length $|q|\cos\theta$, where $\theta$ is the angle between the two arrows, we get
+If the shadow falls on the other side of $0$, its length counts as negative. Now let the basket keep its length, and change only its direction.
+
+::live lin-plane/round
+
+The curve is that of the cosine. If $\theta$ is the angle between the two arrows, the shadow of $q$ has the signed length $|q|\cos\theta$. So
 $$p\cdot q=|p|\,|q|\cos\theta .$$
 
 On the left are four numbers that anybody can multiply. On the right is an angle.
@@ -71,7 +77,7 @@ $p\cdot q=5$, $|p|=\sqrt{10}$ and $|q|=\sqrt5$. So $\cos\theta=\frac5{\sqrt{50}}
 
 ## In space, and by distances
 
-Our proof has used a quarter turn, and in space there is none: many directions stand at a right angle to $p$. But there is a second way to the same number that does not care about this.
+Our proof has used a quarter turn. In space there is not one line at a right angle to $p$, but a whole plane of them. A second way to right angles does not care about this.
 
 :::write distances proof | Lengths are enough
 For three coordinates let $p\cdot q=p_1q_1+p_2q_2+p_3q_3$. Show that
@@ -85,7 +91,9 @@ By Pythagoras, used twice in space, $|p-q|^2=(p_1-q_1)^2+(p_2-q_2)^2+(p_3-q_3)^2
 The arrows $p$ and $q$ are two sides of a triangle, and $|p-q|$ is the length of the third. By the theorem of Pythagoras and its converse there is a right angle between $p$ and $q$ exactly if $|p-q|^2=|p|^2+|q|^2$. So exactly if $p\cdot q=0$.
 :::
 
-This formula says more than it seems to. On the left and on the right stand lengths, and one scalar product. So whoever can measure lengths can find the scalar product *without any coordinates*:
+With this the shadow is saved as well. Let $f$ be the end of the shadow of $q$. Then $q=f+(q-f)$, and the second part stands at a right angle to $p$. So it costs nothing, and $p\cdot q=p\cdot f$, as in the plane.
+
+The formula with the three lengths says even more. Whoever can measure lengths can find the scalar product *without any coordinates*:
 $$p\cdot q=\tfrac12\left(|p|^2+|q|^2-|p-q|^2\right).$$
 The sum $p_1q_1+p_2q_2+p_3q_3$ seemed to depend on the cross in which one writes the arrows down. It does not. [Whatever keeps distances keeps it too](/read/dev.geo.motions.isometry.seven-trees).
 
@@ -96,7 +104,7 @@ A real shopping list has twenty lines, and so has the list of prices. The bill i
 :::pause
 There is a danger. What must be true of this fraction, so that there is such an angle?
 +++
-It must lie between $-1$ and $1$, for a cosine is never larger. In the plane this is clear because the shadow of an arrow is not longer than the arrow. With twenty coordinates there is no picture that says so. It needs a proof.
+It must lie between $-1$ and $1$, as every cosine does. In the plane this is clear: on its way round the circle no basket cost more than the one in the direction of $p$, because a shadow is not longer than its arrow. With twenty coordinates there is no picture that says so. It needs a proof.
 :::
 
 The proof does in numbers what one would do in the picture. It looks for the point of the line of $p$ that is nearest to $q$, and uses nothing but the fact that squares are not negative.
@@ -125,7 +133,7 @@ Prove $|p\cdot q|\le|p|\,|q|$ for lists of $n$ numbers. Look at $|q-tp|^2$, whic
 $|q-tp|^2=|q|^2-2t\,p\cdot q+t^2|p|^2$. For which $t$ is this smallest? In the plane, which point is $tp$ then?
 +++
 If $p=0$, both sides are $0$. Otherwise put $t=\frac{p\cdot q}{|p|^2}$. In the plane $tp$ would be the end of the shadow. Then
-$$0\le|q-tp|^2=|q|^2-2\,\frac{(p\cdot q)^2}{|p|^2}+\frac{(p\cdot q)^2}{|p|^2}=|q|^2-\frac{(p\cdot q)^2}{|p|^2}.$$
+$$\begin{aligned}0\le|q-tp|^2&=|q|^2-2\,\frac{(p\cdot q)^2}{|p|^2}+\frac{(p\cdot q)^2}{|p|^2}\\&=|q|^2-\frac{(p\cdot q)^2}{|p|^2}.\end{aligned}$$
 So $(p\cdot q)^2\le|p|^2|q|^2$. Equality holds only if $q-tp=0$, so if $q$ is a multiple of $p$.
 :::
 
@@ -145,21 +153,26 @@ Every list has the length $\sqrt{4+1+1+4}=\sqrt{10}$. Ada and Ben have the produ
 Recommend it to Ada, and warn Cleo.
 :::
 
+In statistics this cosine is called the *correlation* of two lists.
+
 [^taste]: So somebody who gives the same mark to every film gets the list $(0,0,0,0)$. It has no direction, and it tells nothing about a taste.
 
 ::drills many-goods
 
 ## An equation is a wall
 
-Turn the question round. Let $p$ be given, and ask for all points $x$ with $p\cdot x=12$. In the plane they form a line, in space a plane, and $p$ stands upright on it. *So every linear equation describes a wall, and its coefficients are the arrow that stands at a right angle to the wall.* One can read it off without drawing anything.
+Turn the question round. Let $p$ be given, and ask for all points $x$ with $p\cdot x=12$, where $p\ne0$. In the plane they form a line, in space a plane, and $p$ stands upright on it. *So a linear equation describes a wall, and its coefficients are the arrow that stands at a right angle to the wall.* One can read it off without drawing anything.
 
 :::pause
-How far is the basket $(5,4)$ from the line of all baskets that cost $12$? Apples cost $3$, pears $2$.
+[How far is the basket $(5,4)$][^wall] from the line of all baskets that cost $12$? Apples cost $3$, pears $2$.
 +++
 The basket costs $23$, so $11$ coins too much. Going one unit of length in the direction of $p$ raises the price by $|p|=\sqrt{13}$. So the distance is $\frac{11}{\sqrt{13}}=3.05\ldots$
 
 In general the distance of $q$ from the wall $p\cdot x=c$ is $\frac{|p\cdot q-c|}{|p|}$.
 :::
+
+[^wall]: ![wall]
+  The shortest way to the line goes in the direction of $p$.
 
 With this an old rule gets a second meaning. [In a product of two tables](/read/dev.lin.plane.product.mirror-then-turn) each entry is a row of the one times a column of the other, so it is a scalar product. A table measures an arrow with all its rows, one after the other. And a system of equations asks for a point that stands on several walls at once.
 
@@ -187,7 +200,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 Let $a,b,c,d$ be four points in the plane, in space, or lists of $n$ numbers.
 
 1. Show that
-$$(a-d)\cdot(b-c)+(b-d)\cdot(c-a)+(c-d)\cdot(a-b)=0 .$$
+$$\begin{aligned}(a-d)\cdot(b-c)&+(b-d)\cdot(c-a)\\&+(c-d)\cdot(a-b)=0 .\end{aligned}$$
 2. Conclude that the three heights of a triangle pass through one point.
 3. What does the equation say about a pyramid with four triangular sides?
 +++ hint

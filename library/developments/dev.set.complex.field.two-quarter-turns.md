@@ -17,7 +17,7 @@ Is there a number that does *half* of this, so that multiplying by it twice make
 
 On the line there is none. Twice this number would be once $-1$, so its square would be $-1$. But a positive number has a positive square, a negative number has a positive square too, and $0\cdot0=0$.
 
-This looks like the end. It is the end only for somebody who stays on the line.
+This is the end only for somebody who stays on the line.
 
 ## Off the line
 
@@ -54,35 +54,37 @@ So let us ask what a number does. $3$ says to an arrow: "Become three times as l
 
 > Take three times the arrow, and add twice the turned arrow.
 
-That is all.
-
 :::atom set.complex.numbers | Complex numbers
 A *complex number* is a point $w=(a,b)$ of the plane, written $a+bi$. It is multiplied by an arrow $z$ like this:
 $$w\cdot z=a\,z+b\,(\text{$z$ after a quarter turn to the left}).$$
 In coordinates $(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i$, and so $i\cdot i=-1$. The numbers $a+0i$ are the real numbers. The set of all complex numbers is called $\mathbb C$.
 :::
 
+One picture holds all of this. On ordinary squared paper one step along is $1$, and one step up is $i$. Now draw squared paper on which one step along is $z$, and one step up is the turned $z$. On this paper $a+bi$ is an *address*: $a$ steps along and $b$ steps up. *The product $(a+bi)z$ is the point that has this address.*
+
 :::figure recipe
-The number $3+2i$ acts on an arrow $z$. Three times $z$, then twice the turned $z$. The way ends at $(3+2i)z$, whatever arrow one takes for $z$.
+The squared paper of an arrow $z$. Three steps along and two steps up lies $(3+2i)z$, whatever arrow one takes for $z$.
 :::
 
+Below is the paper of $2+i$. Each flag has one address on it. For the third flag you will need parts of a step.
+
+::live set-complex/recipe
+
 :::pause
-Let $3+2i$ act on $1+i$, with a pencil and without the formula. Then let $1+i$ act on $3+2i$.
+Let $3+2i$ act on $1+i$, with a pencil and without the formula. Then let $1+i$ act on $3+2i$. Should one have expected the result?
 +++
 The arrow $1+i$ is $(1,1)$, and after a quarter turn it is $(-1,1)$. So the first result is $3(1,1)+2(-1,1)=(1,5)$, that is $1+5i$.
 
-The other way round: $(3,2)$ and, turned, $(-2,3)$. Once the one and once the other gives $(1,5)$ again. The two ways through the plane are quite different, and yet they end at the same point.
+The other way round: $(3,2)$ and, turned, $(-2,3)$. Once the one and once the other gives $(1,5)$ again. Two papers, two ways, and the same point. This calls for a reason.
 :::
-
-::live set-complex/recipe
 
 ::drills multiply
 
 ## Why the laws hold
 
-Did we have a choice? If the laws are to hold that everybody knows from the line, then $(a+bi)z$ must be $az+b(iz)$. And $iz$ was to be the quarter turn. So the product is forced. This does not yet say that the laws *do* hold. We have only used that they should.
+Did we have a choice with the product? If the laws are to hold that everybody knows from the line, then $(a+bi)z$ must be $az+b(iz)$. And $iz$ was to be the quarter turn. So the product is forced. But this only says: if there is a good product, it is this one. Do the laws hold?
 
-The usual way to check them is to multiply out three brackets twice and to compare eight terms with eight terms. This convinces, but it does not explain. Try it with instructions.
+One can multiply out three brackets twice and compare eight terms with eight terms. This convinces, but it does not explain. Try it with instructions.
 
 :::write laws proof | The brackets and the order
 1. Why is $w(vz)=(wv)z$ for all complex numbers $w,v,z$?
@@ -101,16 +103,16 @@ So the brackets do not matter because *carrying out instructions one after anoth
 
 ## Dividing
 
-To divide by $w$ means to undo what $w$ did. Suppose that $w=3+4i$. Which number leads back to $1$?
+To divide $t$ by $w$ means to look for the number that leads from $w$ to $t$. It is the address of $t$ on the squared paper of $w$. If $w$ is not $0$, this paper covers the whole plane, and every point has exactly one address on it. *So one can divide by every number except $0$.* (For $0$ there is no paper. All its squares have shrunk to one point.)
 
-[The mirror image helps.][^mirror] Take $\bar w=3-4i$, which lies as far below the line as $w$ lies above it. Then
+How does one read the address without drawing? It is enough to know how one comes back to $1$. From $2+i$ the way back is $\frac25-\frac15i$, and this arrow points down as steeply as $2+i$ points up. So let us try [the mirror image][^mirror]. For $w=3+4i$ it is $\bar w=3-4i$. It lies as far below the line as $w$ lies above it, and
 $$(3+4i)(3-4i)=9+16=25 .$$
 Only a real number is left, and by real numbers we can divide. So $\frac1{3+4i}=\frac{3-4i}{25}$.
 
 [^mirror]: ![mirror]
   $w=3+4i$ and its mirror image $\bar w$. Both have the length $5$, and $w\bar w=25$.
 
-In the same way $(a+bi)(a-bi)=a^2+b^2$ for every number $a+bi$. This is positive if $a$ and $b$ are not both $0$. By the theorem of Pythagoras it is the square of the length of the arrow. One calls $\bar w$ the *conjugate* of $w$, and the length $|w|$ its *absolute value*, so that $w\bar w=|w|^2$.
+In the same way $(a+bi)(a-bi)=a^2+b^2$ for every number $a+bi$. By the theorem of Pythagoras this is the square of the length of the arrow, and it is positive if the arrow is not $0$. One calls $\bar w$ the *conjugate* of $w$, and the length $|w|$ its *absolute value*, so that $w\bar w=|w|^2$.
 
 :::atom set.complex.field | All laws but one
 All the laws for adding and multiplying real numbers hold for complex numbers as well, and every number $w=a+bi$ other than $0$ has exactly one inverse, $\frac1w=\frac{a-bi}{a^2+b^2}$.
@@ -118,10 +120,10 @@ All the laws for adding and multiplying real numbers hold for complex numbers as
 But there is no order that fits the calculation: one cannot call some complex numbers positive so that the rules for positive numbers hold.
 :::
 
-The second part is still to come. First a gift. The mirror image of a product is the product of the mirror images, because $ac-bd$ does not notice if $b$ and $d$ both change their sign, and $ad+bc$ changes its own. So we may put the factors in another order:
+The second part is still to come. First, the mirror image gives us something else for nothing. The mirror image of a product is the product of the mirror images, because $ac-bd$ does not notice if $b$ and $d$ both change their sign, and $ad+bc$ changes its own. So we may put the factors in another order:
 $$|zw|^2=zw\,\bar z\,\bar w=z\bar z\,w\bar w=|z|^2|w|^2 .$$
 
-*The length of a product is the product of the lengths.*
+*The length of a product is the product of the lengths.* The squares on the paper of $z$ have sides of the length $|z|$, so this could be expected.
 
 :::pause
 Let $z=2+i$ and $w=3+2i$. What does the formula say about the numbers $5$, $13$ and $65$? And what does it say if you take $3-2i$ in place of $3+2i$?
@@ -135,13 +137,13 @@ $$|zw|=|z|\,|w| .$$
 Further $|z+w|\le|z|+|w|$, and equality holds exactly if one of the two is a multiple of the other by a real number $t\ge0$.
 :::
 
-The last line is about a triangle with the sides $z$, $w$ and $z+w$: a detour is not shorter than the straight way. One can calculate this too. In $|z+w|^2=|z|^2+z\bar w+\bar zw+|w|^2$ the two numbers in the middle are mirror images of each other. Their sum is twice the real part of $z\bar w$, and no real part is larger than the length, which is $|z||w|$ here. So $|z+w|^2\le(|z|+|w|)^2$. If there is equality, $z\bar w$ lies on the positive half of the line or is $0$, and then $z$ and $w$ do not point in different directions.
+In a triangle with the sides $z$, $w$ and $z+w$ a detour is not shorter than the straight way. One can calculate this too. In $|z+w|^2=|z|^2+z\bar w+\bar zw+|w|^2$ the two numbers in the middle are mirror images of each other. Their sum is twice the real part of $z\bar w$, and no real part is larger than the length, which is $|z||w|$ here. So $|z+w|^2\le(|z|+|w|)^2$. If there is equality, $z\bar w$ lies on the positive half of the line or is $0$, and then $z$ and $w$ do not point in different directions.
 
 ::drills divide
 
 ## What is lost
 
-On the line one can compare. Which of $i$ and $1$ is the larger one? One could of course invent some order for the points of the plane, for example by the alphabet: first compare the real parts, and if they agree the imaginary parts. The question is if an order can fit the calculation, as it does on the line.
+On the line one can compare. Which of $i$ and $1$ is the larger one? One could of course invent some order for the points of the plane, for example by the alphabet: first compare the real parts, and if they agree the imaginary parts. The question is whether an order can fit the calculation, as it does on the line.
 
 What do we need? For each $z\ne0$ exactly one of $z$ and $-z$ is positive. Sums and products of positive numbers are positive.
 
@@ -168,10 +170,12 @@ At the second sign of equality. For $a,b\ge0$ the rule $\sqrt a\sqrt b=\sqrt{ab}
 It is not possible to choose one square root $\sqrt a$ for every complex number $a$ in such a way that $\sqrt a\sqrt b=\sqrt{ab}$ always holds.
 :::
 
-This is why we have not written $\sqrt{-1}$ until now. "The" root of $-1$ does not exist. There are two.
+This is why we have not written $\sqrt{-1}$ until now. "The" root of $-1$ does not exist. There are two, for the quarter turn to the *right* does half of the half turn as well: $(-i)(-i)=-1$. There are no others. For $z^2=-1$ says $(z-i)(z+i)=0$, and since one can divide by every number other than $0$, one of the two factors is $0$.
+
+And no calculation with real numbers can tell the two apart, because the mirror image respects sums and products and exchanges them. That $i$ is above the line and not below it is our choice.
 
 :::recall guess
-The number that does half of the half turn is $i$, one step above $0$. But the quarter turn to the *right* does it as well: $(-i)(-i)=-1$. There are no others. For $z^2=-1$ says $(z-i)(z+i)=0$, and since one can divide by every number other than $0$, one of the two factors is $0$. No calculation can tell the two apart, because the mirror image respects sums and products and exchanges them. That $i$ is above the line and not below it is our choice.
+If you went one step up from $0$, or one step down, you were right. If you found only one of the two, you have met the reason why the sign $\sqrt{\phantom x}$ leads astray here.
 :::
 
 ::drills lost
@@ -186,9 +190,10 @@ The number that does half of the half turn is $i$, one step above $0$. But the q
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - A complex number $a+bi$ is a point of the plane and an instruction: $a$ times the arrow, and $b$ times the arrow turned by a quarter.
+- So $wz$ is the point with the address $w$ on the squared paper of $z$, and to divide is to read an address.
 - $i^2=-1$ says that two quarter turns are a half turn.
 - The product is forced by the laws. The brackets do not matter since instructions are carried out one after another. The order does not matter since all of them are made from one turn.
-- $w\bar w=|w|^2$. This is how one divides, and it is why lengths are multiplied.
+- $w\bar w=|w|^2$. This is how one calculates a quotient, and it is why lengths are multiplied.
 - No order fits the calculation, and one cannot choose square roots that respect products.
 :::
 
@@ -208,13 +213,17 @@ In the second part write the numbers as $a+bi$ and $c+di$. When is the sum real?
 3. If they were real, one of them would be at least $5$ and the other one $10$ minus this, and $(5+t)(5-t)=25-t^2$ is never $40$. So by the second part they are mirror images, and these have the same length. It is $\sqrt{40}$, as the product is $z\bar z$.
 :::
 
-:::write four proof | The parallelogram and its diagonals
-Show that $|z+w|^2+|z-w|^2=2|z|^2+2|w|^2$ for all complex numbers $z$ and $w$. Say it in words for a parallelogram. Which parallelograms have two diagonals of the same length?
+:::write aubel proof | Squares on a crooked quadrilateral
+[Draw any quadrilateral][^four] with the corners $a,b,c,d$, in this order, and put a square on each side, always on the right of somebody who walks from $a$ to $b$ to $c$ to $d$ and back to $a$. Let $p,q,r,s$ be the centres of the squares on $ab$, $bc$, $cd$ and $da$. Show that the line from $p$ to $r$ and the line from $q$ to $s$ are equally long and stand at a right angle.
 +++ hint
-$|z+w|^2=(z+w)(\bar z+\bar w)$.
+From $a$ one comes to $p$ by half the side $b-a$ and then by the same arrow turned to the right. What does the quarter turn do to the arrow $r-p$?
 +++
-$$\begin{aligned}|z+w|^2&=|z|^2+z\bar w+\bar zw+|w|^2,\\|z-w|^2&=|z|^2-z\bar w-\bar zw+|w|^2 .\end{aligned}$$
-Add the two lines. In a parallelogram the squares of the two diagonals have the same sum as the squares of the four sides.
-
-The diagonals are equally long exactly if $z\bar w+\bar zw=0$. This is twice the real part of $z\bar w$, so $z\bar w=ti$ with a real $t$. If $w\ne0$, multiply by $w$ and divide by $|w|^2$: $z$ is a real multiple of $iw$. So $z$ is perpendicular to $w$, and *the parallelogram is a rectangle.*
+To turn to the right is to multiply by $-i$. So
+$$p=a+\frac{b-a}2-i\,\frac{b-a}2=\frac{a+b}2-i\,\frac{b-a}2,$$
+and in the same way for $q$, $r$ and $s$. Therefore
+$$\begin{aligned}2(r-p)&=(c+d-a-b)-i\,(a+d-b-c),\\2(s-q)&=(a+d-b-c)-i\,(a+b-c-d).\end{aligned}$$
+Multiply the first line by $i$. It becomes $i\,(c+d-a-b)+(a+d-b-c)$, and this is the second line. So $s-q=i\,(r-p)$: *the one arrow is the other one after a quarter turn.* The quadrilateral may be as crooked as you like, and it may even cross itself. (If $r=p$, then $s=q$ too, and both lines are points.) The theorem is called after van Aubel. [And if one goes on with the centres?](/read/dev.geo.triangle.rounds.crooked-quadrilateral)
 :::
+
+[^four]: ![four-squares]
+  Four squares on the sides of a quadrilateral, and the two lines between opposite centres.

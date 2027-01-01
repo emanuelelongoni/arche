@@ -42,3 +42,29 @@ export function coins(t: number, n: number): Point[] {
 }
 /** Length and angle in radians of the coin at the end. */
 export const last = (t: number, n: number) => ({ length: (1 + (t * t) / (n * n)) ** (n / 2), angle: n * Math.atan(t / n) });
+
+const ROOT = Math.SQRT2;
+/** A claim for the area after √2 days settles the area after m + n√2 days: 2^m · b^n. All such times from 0 to 3 with |n| ≤ N, in their order. */
+export function cloud(b: number, N: number): Point[] {
+  const out: Point[] = [];
+  for (let n = -N; n <= N; n++) for (let m = Math.ceil(-n * ROOT - 1e-9); m + n * ROOT <= 3 + 1e-9; m++) out.push([m + n * ROOT, 2 ** m * b ** n]);
+  return out.sort((p, q) => p[0] - q[0]);
+}
+/** The neighbours in time between which the area falls most, as a factor. Null: it never falls. */
+export function retreat(dots: Point[]): [Point, Point] | null {
+  let [worst, at] = [1 - 1e-12, 0];
+  for (let i = 1; i < dots.length; i++) if (dots[i][1] / dots[i - 1][1] < worst) [worst, at] = [dots[i][1] / dots[i - 1][1], i];
+  return at ? [dots[at - 1], dots[at]] : null;
+}
+
+/** All z = x + iy with |y| ≤ top whose value e^z has this length and this angle. */
+export function places(length: number, angle: number, top: number): Point[] {
+  const out: Point[] = [];
+  for (let k = Math.ceil((-top - angle) / (2 * Math.PI)); angle + 2 * Math.PI * k <= top; k++) out.push([Math.log(length), angle + 2 * Math.PI * k]);
+  return out;
+}
+/** e^(x + iy) */
+export const exp = ([x, y]: Point): Point => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)];
+
+/** A number with as many decimals as it needs, at most n. */
+export const short = (v: number, n = 2) => String(Number(v.toFixed(n))).replace("-", "−");

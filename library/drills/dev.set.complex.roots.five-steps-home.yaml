@@ -34,30 +34,34 @@ piles:
     lean:
       scope: To be written.
       status: open
-  - id: dev.set.complex.roots.five-steps-home/smallest-power
+  - id: dev.set.complex.roots.five-steps-home/centre-of-the-walk
     marks:
-      purpose: order-of-a-root
+      purpose: circle-of-a-walk
       capability: apply
       about:
-      - set.complex.roots
+      - set.complex.turn
       needs: []
-      world: roots of unity
+      world: walks
       load: 2
-      belief: Every sixth root of unity needs six factors to become $1$.
-    form: numbers
-    question: Let $\zeta$ have the length $1$ and the angle $60°$. What is the smallest $m\ge1$ for which the $m$-th power
-      is $1$?
-    rows:
-    - $\zeta$
-    - $\zeta^2$
-    - $\zeta^3$
-    - $\zeta^5$
-    answer:
-    - 6
-    - 3
-    - 2
-    - 6
-    explanation: 'Divide $6$ by the greatest common divisor of $6$ and the exponent: $\frac61$, $\frac62$, $\frac63$, $\frac61$.'
+      belief: The corners of a walk lie on a circle round the point where it begins.
+    form: choice
+    question: One walks from $0$ to $1$, turns to the left by $60°$, walks a step of the same length, and so on. On which
+      circle do all corners of the walk lie?
+    options:
+    - Round $\frac12+\frac{\sqrt3}2i$ with the radius $1$
+    - Round $0$ with the radius $1$
+    - Round $\frac12+\frac12i$ with the radius $\frac1{\sqrt2}$
+    - Round $\frac12$ with the radius $\frac12$
+    notes:
+    - ''
+    - There lie the ends of the steps if all of them begin at $0$. But the walk itself begins at $0$, so $0$ is one of its
+      corners.
+    - This belongs to a turn by $90°$ after each step.
+    - This belongs to a turn by $180°$. Then one walks to and fro between $0$ and $1$.
+    answer: 0
+    explanation: From one corner to the next leads $z\mapsto uz+1$, where $u=\frac12+\frac{\sqrt3}2i$. This is a turn about
+      $\frac1{1-u}$. Here $1-u=\frac12-\frac{\sqrt3}2i$ is the mirror image of $u$, so $\frac1{1-u}=u$. The walk is a regular
+      hexagon with the side $1$, and its radius is $1$ too.
     lean:
       scope: To be written.
       status: open
@@ -179,6 +183,41 @@ piles:
     answer: 0
     explanation: Write each corner as $c$ and an arrow from the centre. The five arrows form a star, and a star has the
       sum $0$. So $5c$ is left.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/ten-places
+    marks:
+      purpose: sum-of-roots
+      capability: explain
+      about:
+      - set.complex.roots
+      needs: []
+      world: a centrifuge
+      load: 3
+      belief: Every number of tubes except $1$ and one less than all can be balanced.
+    form: choice
+    many: true
+    question: A centrifuge has ten places at equal distances. Equal tubes are balanced if the arrows from the middle to them
+      have the sum $0$. Which numbers of tubes can be balanced?
+    options:
+    - $3$
+    - $5$
+    - $6$
+    - $7$
+    notes:
+    - Three arrows of the same length have the sum $0$ only if they form an equilateral triangle, and $10$ is not divisible
+      by $3$.
+    - ''
+    - ''
+    - Then the three empty places would be balanced too, and this is impossible with ten places.
+    answer:
+    - 1
+    - 2
+    explanation: Every second place gives a regular pentagon, and three pairs of opposite places give $6$. For $3$ look at the
+      three arrows as a walk. It comes home after three steps of the same length, so it is an equilateral triangle, and the
+      directions differ by thirds of a whole turn. For $7$ look at the three empty places, because all ten arrows have the
+      sum $0$.
     lean:
       scope: To be written.
       status: open

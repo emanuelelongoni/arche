@@ -41,10 +41,64 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.art .ln-letter--old {
-  stroke: var(--ink-5);
-  stroke-width: 7;
-  stroke-opacity: 0.55;
+.art .ln-aim {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 19;
+  stroke-opacity: 0.38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .ln-aim--there {
+  stroke: var(--canopy);
+  stroke-opacity: 0.75;
+}
+.art text.ln-tag {
+  font-size: 21px;
+  fill: var(--ink-3);
+}
+.art text.ln-tag--same {
+  fill: var(--canopy);
+  font-weight: 700;
+}
+.art .ln-round {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1.6;
+}
+.art .ln-trace {
+  fill: var(--canopy);
+  fill-opacity: 0.6;
+  stroke: none;
+}
+.ln-board__row {
+  display: grid;
+  grid-template-columns: 6.2em repeat(6, minmax(0, 2.4em));
+  align-items: center;
+}
+.plate .ln-board button {
+  background: none;
+  color: inherit;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 2px;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font-size: 1.1em;
+  line-height: 1;
+  justify-content: center;
+}
+.plate .ln-board button[data-known="same"] {
+  background: var(--moss-soft);
+  color: var(--canopy);
+}
+.plate .ln-board button[data-known="not"] {
+  color: var(--other);
+}
+.plate .ln-board button[aria-pressed="true"] {
+  outline: 2px solid var(--canopy);
 }
 .art .ln-shadow {
   stroke: var(--other);
@@ -90,5 +144,8 @@
 @media (max-width: 640px) {
   .art text.ln-row {
     font-size: 34px;
+  }
+  .art text.ln-tag {
+    font-size: 27px;
   }
 }

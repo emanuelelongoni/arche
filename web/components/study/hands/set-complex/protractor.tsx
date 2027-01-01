@@ -9,8 +9,8 @@ import { degrees, measured, written, type Pair } from "./complex";
 import "./complex.css";
 
 type Three = [Pair, Pair, Pair];
-const BEGIN: Three[] = [[[1, 1], [2, 1], [3, 1]], [[6, 5], [7, 4], [8, 3]], [[3, 1], [3, 1], [7, 1]]];
-const NAMES = ["three squares", "almost", "one arrow twice"];
+const BEGIN: Three[] = [[[1, 1], [2, 1], [3, 1]], [[6, 5], [7, 4], [8, 3]], [[2, 1], [4, 1], [8, 1]]];
+const NAMES = ["three squares", "almost", "half as much"];
 const S = 46; // one square of the paper
 const at = ([x, y]: Pair): [number, number] => [20 + x * S, 266 - y * S];
 const [CX, CY, R] = [220, 180, 150];
@@ -22,6 +22,7 @@ const EXACT: Record<number, string> = { 0: "no angle at all", 45: "half a right 
 export default function Protractor() {
   const [z, set] = useState<Three>(BEGIN[0]);
   const svg = useRef<SVGSVGElement>(null);
+  const low = z.every((p) => p[1] === 1);
   const chosen = BEGIN.findIndex((b) => b.join() === z.join());
   const put = (i: number, x: number, y: number) => {
     let p: Pair = [clamp(Math.round(x), 0, 8), clamp(Math.round(y), 0, 5)];
@@ -35,7 +36,7 @@ export default function Protractor() {
   const name = (i: number) => z.map((p, k) => (p.join() === z[i].join() ? k + 1 : 0)).filter(Boolean).join(", ");
   return (
     <>
-      <p>Three arrows on squared paper. Pull their ends from crossing to crossing. On the right their angles are laid one after the other.</p>
+      <p>Three arrows on squared paper. Pull their ends from crossing to crossing. In the second drawing their angles are laid one after the other.</p>
       <Choose names={NAMES} at={chosen} on={(i) => set(BEGIN[i])} label="Three arrows to begin with" />
       <div className="duo duo--even">
         <svg ref={svg} viewBox="0 0 420 290" className="art art--square" role="group" aria-label="Three arrows on squared paper">
@@ -87,7 +88,9 @@ export default function Protractor() {
                 : "The two parts have the same size. So the product points along a diagonal of the squares."
             : m.close
               ? `The protractor shows ${dec(m.sum, 2)}°. The product is known exactly, and it does not ${m.near % 90 ? "lie on a diagonal" : m.near % 180 ? "point straight up or down" : "lie on the line"}.`
-              : "Pull until the sum is a multiple of 45°, and see how the product tells you."}
+              : low
+                ? "Keep the arrows at the height 1, and pull them to exactly half a right angle. There are two ways on this paper."
+                : "Pull until the sum is a multiple of 45°, and see how the product tells you."}
         </p>
       </Said>
     </>

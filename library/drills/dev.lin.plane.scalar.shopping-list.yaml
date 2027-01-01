@@ -61,8 +61,12 @@ piles:
     explanation: '$p\cdot q=15$, and both arrows have the length $5$. So both shadows have the length $\frac{15}5=3$. For
       the second one this is also clear without calculating: it is the first coordinate of $p$.'
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ShoppingList.lean
+      declaration: Arche.Drills.Items.ShoppingList.length_of_a_shadow
+      scope: "In the Euclidean plane p·q = 15 and both shadows have the length 3. The shadow is the point of the line for
+        which the rest is perpendicular to the line, and that it exists and is unique is proved. Also that
+        both lengths are 5, and that the shadow of p is (3,0)."
   - id: dev.lin.plane.scalar.shopping-list/from-three-lengths
     marks:
       purpose: scalar-product-from-lengths
@@ -84,8 +88,11 @@ piles:
     - 1/2
     explanation: $49=25+64-2\,p\cdot q$, so $p\cdot q=20$. The cosine is $\frac{20}{40}$, and the angle is $60°$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/ShoppingList.lean
+      declaration: Arche.Drills.Items.ShoppingList.from_three_lengths
+      scope: "For vectors p, q of any real inner product space with |p| = 5, |q| = 8 and |p-q| = 7, the product p·q is 20,
+        the cosine of the angle is 20/40 = 1/2, and the angle is π/3. Such a triangle exists in the plane."
 - name: many-goods
   title: Lists of any length
   show: 2

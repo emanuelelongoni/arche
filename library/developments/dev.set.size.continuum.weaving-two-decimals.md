@@ -26,7 +26,7 @@ In 1877 Georg Cantor sent Richard Dedekind a proof of what we are going to show.
 
 ## Two maps instead of one
 
-Let the square consist of the points $(x,y)$ with $0\le x<1$ and $0\le y<1$, and let the side be the set of the numbers $t$ with $0\le t<1$. Some numbers have [two decimals](/read/dev.set.numbers.unique.three-books), such as $0.5000\dots=0.4999\dots$ We forbid those that end in nines for ever. Then each number has exactly one.
+Let the square consist of the points $(x,y)$ with $0\le x<1$ and $0\le y<1$, and let the side be the set of the numbers $t$ with $0\le t<1$. Some numbers have two decimals, such as $0.5000\dots=0.4999\dots$ We [forbid those that end in nines for ever](/read/dev.set.numbers.unique.three-books). Then each number has exactly one.
 
 Can the *number* that we have woven come from another pair? Its decimal does not end in nines for ever, for then those of $x$ and of $y$ would do so too. So it is the one decimal of this number that is allowed. Its digits at the odd places give $x$ back, and the others give $y$. So different points of the square go to different points of the side. *The square is not larger than its side.*
 
@@ -48,7 +48,7 @@ And the whole line? By $x\mapsto\frac{x}{1+|x|}$ it is squeezed [between $-1$ an
   The numbers $0,\pm1,\pm2,\dots$ and their places between $-1$ and $1$. If $x$ is positive, its place is $1-\frac1{1+x}$, so it grows with $x$ and never reaches $1$.
 
 :::recall guess
-Both numbers can be read off, so the square has no more points than its side. The price is *nearness*. When you pulled the mark a little further, the point jumped from the top of one column to the foot of the next. And the small square around a point was torn into pieces that lie far apart on the segment.
+Both numbers can be read off, so the square has no more points than its side. The price is *nearness*. When you pulled the mark a little further, the point jumped from the top of one column to the foot of the next. And the small square around a point was torn into pieces, and some of them lie far apart on the segment.
 :::
 
 :::note
@@ -103,7 +103,7 @@ $$\mathbb R,\quad\mathcal P(\mathbb N),\quad\mathbb N^{\mathbb N},\quad\mathbb R
 have the same size. Here $\mathbb N^{\mathbb N}$ and $\mathbb R^{\mathbb N}$ consist of the sequences, and $C(\mathbb R)$ of the continuous functions $\mathbb R\to\mathbb R$. The set of all functions $\mathbb R\to\mathbb R$ is larger.
 :::
 
-Only $\mathbb N^{\mathbb N}$ has not been mentioned. It contains the rows of zeros and ones, and it is a part of $\mathbb R^{\mathbb N}$. So one of two sets of the same size fits into it, and it fits into the other. And there are so many *subsets* of $\mathbb N$ that one wonders [how well they can keep apart](/read/dev.set.size.almost-disjoint.room-for-one-more-club).
+The set $\mathbb R^n$ contains a copy of $\mathbb R$ and fits into $\mathbb R^{\mathbb N}$. Only $\mathbb N^{\mathbb N}$ is left. It contains the rows of zeros and ones, and it is a part of $\mathbb R^{\mathbb N}$. So one of two sets of the same size fits into it, and it fits into the other. And there are so many *subsets* of $\mathbb N$ that one wonders [how well they can keep apart](/read/dev.set.size.almost-disjoint.room-for-one-more-club).
 
 :::note
 *Is there anything in between?* This size is called the *cardinality of the continuum*. It is larger than that of the natural numbers. Is there a set of real numbers that is larger than $\mathbb N$ and smaller than $\mathbb R$? Cantor believed that there is none, and this is called the *continuum hypothesis*. Kurt Gödel showed in 1938 that it cannot be refuted from the usual axioms of set theory, and Paul Cohen in 1963 that it cannot be proved from them, provided that these axioms contain no contradiction.
@@ -179,7 +179,7 @@ A decimal that does not end in zeros for ever has endlessly many digits that are
 
 Weaving makes one row of blocks $c_1,c_2,c_3,\dots$ from two, $a_1,a_2,\dots$ and $b_1,b_2,\dots$, namely $a_1,b_1,a_2,b_2,\dots$ This can be undone for *every* row: $a_k=c_{2k-1}$ and $b_k=c_{2k}$ are again endless rows of blocks. So it is a bijection.
 
-With single digits this went wrong because the digits at the odd places could be zeros only. Blocks cannot be used up in this way, since each brings a digit that is not $0$.
+With single digits this went wrong because the digits at the odd places, or those at the even places, could be zeros from some place on. Blocks cannot be used up in this way, since each brings a digit that is not $0$.
 :::
 
 ::problem x.set.match.how-many

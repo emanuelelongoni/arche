@@ -63,7 +63,7 @@ export default function Walkers() {
         <p>
           {met
             ? "At some moment both stood on one line of equal height. Below, the two points then lay on top of each other. Is there a way without that?"
-            : "Each walker is to end in the ring of the other colour. Walk one after the other, in any order and by any ways. They must never be equally high."}
+            : "Each walker is to end in the ring of its own colour. Walk one after the other, in any order and by any ways. They must never be equally high."}
         </p>
       </div>
       <div className="hands__acts">

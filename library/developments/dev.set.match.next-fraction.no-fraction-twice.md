@@ -39,10 +39,11 @@ But one can write the fractions into a table, with $\frac pq$ in column $p$ and 
 [^table]: ![table]
   Row by row one would never leave the first row. Along the diagonals one comes to every place.
 
-The walk meets $\frac12$ and later $\frac24$, which is the same number. This does no harm. Strike out whatever has occurred before, and the places are still finite, only smaller.
+The walk meets $\frac12$ and later $\frac24$, which is the same number. This does no harm. Strike out whatever has occurred before, and the places are still finite, and none becomes larger.
 
 :::atom set.size.same-size | Countable sets
-Two sets have the *same size* if there is a [bijection](/read/dev.set.maps.composite.the-way-back) from one to the other. A set is *countable* if it is finite or has the same size as $\mathbb N=\lbrace 0,1,2,\dots\rbrace$. Every subset of a countable set is countable. A non-empty set $X$ is countable as soon as there is a surjective map $\mathbb N\to X$, that is, a list in which every element of $X$ occurs, perhaps more than once.
+Two sets have the *same size* if there is a [bijection](/read/dev.set.maps.composite.the-way-back) from one to the other. A set is *countable* if it is finite or has the same size as $\mathbb N=\lbrace 0,1,2,\dots\rbrace$. Two facts make this handy. Every subset of a countable set is countable: go through the list and leave out what does not belong to it. And a non-empty set $X$ is countable as soon as there is a surjective map $\mathbb N\to X$, that is, a list in which every element of $X$ occurs, perhaps more than once. (Leave out the repetitions.)
+
 :::
 
 So the positive fractions fit into one list. Is our question settled? Only half of it. The rule of the opening needs no table and strikes out nothing, and it finds each number from the one before. Does it, too, come to every fraction?
@@ -77,12 +78,14 @@ It works for every fraction. Let $\frac ab$ be in lowest terms and different fro
 
 [^euclid]: This is Euclid's algorithm, one subtraction at a time. A [division with remainder](/read/dev.nt.division.linear-equation.reached-from-two) does several of these steps at once.
 
-And nobody stands in the tree twice. The way back never forks: the fraction itself says whether it is a left or a right child, and which fraction is its parent. If the same fraction stood at two places, then the two parents, too, would be the same fraction at two places. Going on, we should find $\frac11$ at two places. But only at the top is the sum of the two numbers $2$. For a child it is always larger.
+And nobody stands in the tree twice. The way back never forks: the fraction itself says whether it is a left or a right child, and which fraction is its parent. If the same fraction stood at two places, then their parents, too, would be one and the same fraction. And they would stand at two places, because the two children of one parent are different: one is smaller than $1$, and the other is larger. Going on, we should find $\frac11$ at two places. But only at the top is the sum of the two numbers $2$. For a child it is always larger.
+
+And all fractions in the tree are in lowest terms. At the top this is so. And a common divisor of $a$ and $a+b$ divides $b$ as well, so it goes on from parent to child.
 
 :::pause
 What happens if one walks back from $\frac{10}4$?
 +++
-One comes to $\frac64$, $\frac24$, $\frac22$, and there it ends, with two equal numbers that are not $1$. They are the greatest common divisor of $10$ and $4$. No child has equal numbers, so $\frac{10}4$ *in this form* does not stand in the tree. All fractions in the tree are in lowest terms, because a common divisor of $a$ and $a+b$ divides $b$ as well.
+One comes to $\frac64$, $\frac24$, $\frac22$, and there it ends, with two equal numbers that are not $1$. They are the greatest common divisor of $10$ and $4$. No child has equal numbers, so $\frac{10}4$ *in this form* does not stand in the tree.
 :::
 
 :::atom set.size.calkin-wilf | The tree of Calkin and Wilf
@@ -108,7 +111,7 @@ So if the rule leads from each parent to its right neighbour, it does the same [
 [^next]: ![next]
   If $s$ leads from $x$ to $y$, it leads from the left child of $x$ to the right one, and from there to the left child of $y$.
 
-*At the end of a row.* The row number $k$ begins with $\frac1k$ and ends with $k$. And $s(k)=\frac1{2k+1-k}=\frac1{k+1}$ is where the next row begins.
+*At the end of a row.* The row number $k$ begins with $\frac1k$, for one has always gone left, and ends with $k$, for one has always gone right. And $s(k)=\frac1{2k+1-k}=\frac1{k+1}$ is where the next row begins.
 
 :::atom set.match.next-fraction | One rule that walks through all fractions
 Let $x_1=1$ and $x_{n+1}=\frac1{2\lfloor x_n\rfloor+1-x_n}$. This walk reads the tree row by row, each row from left to right. So it comes to every positive fraction exactly once.
@@ -118,7 +121,7 @@ Let $x_1=1$ and $x_{n+1}=\frac1{2\lfloor x_n\rfloor+1-x_n}$. This walk reads the
 Every fraction comes, and none comes twice. If you doubted the second half, that was reasonable: the walk jumps up and down, and nothing in the formula seems to forbid that it returns.
 :::
 
-(The tree is due to Neil Calkin and Herbert Wilf, who published it [in 2000](https://doi.org/10.1080/00029890.2000.12005205), and the rule to Moshe Newman.)
+(The tree is named after Neil Calkin and Herbert Wilf, who wrote about it [in 2000](https://doi.org/10.1080/00029890.2000.12005205). Others had described it before. The rule was found by Moshe Newman.)
 
 :::pause
 Read only the denominators of the walk, one after the other. Then read only the numerators. What do you notice?
@@ -130,13 +133,13 @@ This is in lowest terms if $\frac ab$ is, since a common divisor of $b$ and $(2m
 
 So behind all the fractions there is one single row of whole numbers,
 $$1,1,2,1,3,2,3,1,4,3,5,2,5,3,4,1,5,\dots,$$
-and the walk reads in it each number together with its right neighbour. Every fraction comes exactly once. This now says: *take any two positive integers without a common divisor except $1$, in any order, and there is exactly one place in this row where they stand side by side in this order.* The row is called *Stern's diatomic sequence*, after Moritz Stern, who studied it in 1858. Its numbers also count something, and nobody would guess this from the walk. One of the problems at the end asks what it is.
+and the walk reads in it each number together with its right neighbour. Every fraction comes exactly once. This now says: *take any two positive integers without a common divisor except $1$, in any order, and there is exactly one place in this row where they stand side by side in this order.* The row is called *Stern's diatomic sequence*, after Moritz Stern, who found this in 1858. Its numbers also count something, and nobody would guess this from the walk. One of the problems at the end asks what it is.
 
 ## The way is a name
 
-How can one know that $\frac{22}7$ comes at place $519$? Nobody has walked there. Read its way from the top: six times to the left, then three times to the right. Write $0$ for left and $1$ for right, and it becomes the word $000000111$. Every fraction has such a word, and every word leads to one fraction.
+How can one know that $\frac{22}7$ comes at place $519$? We have not walked there. Read its way from the top: six times to the left, then three times to the right. Write $0$ for left and $1$ for right, and it becomes the word $000000111$. Every fraction has such a word, and every word leads to one fraction.
 
-Now number the places row by row. In the row number $k$ stand $2^{k-1}$ fractions, and before this row there are $2^{k-1}-1$. So the row has the numbers from $2^{k-1}$ to $2^k-1$. If $n=2^{k-1}+j$ is one of them, then $j$ fractions stand to the left of it, and their $2j$ children stand to the left of its own. So its children have the numbers $2^k+2j=2n$ and $2n+1$. *In base two, a step to the left puts a $0$ behind the number and a step to the right puts a $1$.* At the top stands $1$. So the place of $\frac{22}7$ is a $1$ followed by its word: $1000000111$ in base two, and this is $512+7=519$.
+Now number the places row by row, and look at the children first. The number $5$ has the children $10$ and $11$, and the number $6$ has $12$ and $13$. It is always so: the children of $n$ are $2n$ and $2n+1$. In the row number $k$ stand $2^{k-1}$ fractions, and before this row there are $2^{k-1}-1$. So the row has the numbers from $2^{k-1}$ to $2^k-1$. If $n=2^{k-1}+j$ is one of them, then $j$ fractions stand to the left of it, and their $2j$ children stand to the left of its own. So its children have the numbers $2^k+2j=2n$ and $2n+1$. *In base two, a step to the left puts a $0$ behind the number and a step to the right puts a $1$.* At the top stands $1$. So the place of $\frac{22}7$ is a $1$ followed by its word: $1000000111$ in base two, and this is $512+7=519$.
 
 Try a fraction of your own. Then look for the one that comes last, among all those with numerator and denominator up to $40$.
 
@@ -252,5 +255,7 @@ Now look at the fractions $y_n=\frac{b(n-1)}{b(n)}$. At the top stands $y_1=\fra
 $$\begin{aligned}y_{2n}&=\frac{b(2n-1)}{b(2n)}=\frac a{a+b},\\[4pt]y_{2n+1}&=\frac{b(2n)}{b(2n+1)}=\frac{a+b}b,\end{aligned}$$
 because $2n-1=2(n-1)+1$. These are the two children, and they stand at the places $2n$ and $2n+1$. So $y_n$ stands at place $n$ for every $n$, and the walk reads the places in their order.
 :::
+
+For the question about circles you may use that the positive real numbers do not fit into a list. [The next step](/read/dev.set.match.missing-set.never-on-the-list) proves it.
 
 ::problem x.set.size.figure-eights

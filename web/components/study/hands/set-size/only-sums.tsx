@@ -58,7 +58,7 @@ export default function OnlySums() {
               ({sign([h[0], 0])}, {sign([h[1], 0])})
             </dd>
             <dd>
-              {sign(h)} = {value(h).toFixed(3).replace("-", "−")}
+              {sign(h)} = {(Math.trunc(value(h) * 1000) / 1000).toFixed(3).replace("-", "−")}
               {h[1] ? "…" : ""}
             </dd>
           </div>

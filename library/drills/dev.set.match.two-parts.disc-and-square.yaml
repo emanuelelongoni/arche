@@ -213,7 +213,7 @@ piles:
   show: 2
   place: after the part on what the bijection forgets
   note: >-
-    *One element or two?* A property that can be checked for each element by itself, or on each piece, survives.
+    *One element or two?* A property of single elements survives if $f$ has it and $g$ backwards has it too.
     A property that connects two elements can be lost where the pieces meet.
   items:
   - id: dev.set.match.two-parts.disc-and-square/which-survive
@@ -247,8 +247,7 @@ piles:
     - 0
     - 2
     explanation: >-
-      "$f(x)-x$ is rational" is a statement on one element, and if it holds for $f$ and for $g$, it holds for $h$
-      on both parts. The same goes for "$f$ does not move $x$ by more than $1$". To keep the order means something
+      "$f(x)-x$ is rational" is a statement on one element, and if it holds for $f$ and for $g$, it holds for $h$ on both parts, since $g$ backwards moves each element by the same amount as $g$, in the other direction. The same goes for "$f$ does not move $x$ by more than $1$". To keep the order means something
       for two elements, which may lie in different parts. So does continuity, since the elements near $x$ may lie
       in the other part.
     lean:

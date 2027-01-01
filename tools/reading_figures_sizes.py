@@ -197,7 +197,7 @@ with Fig("squeeze", 122) as f:
 
 with Fig("table", 176) as f:
     X, Y = lambda k: 76 + 36 * k, lambda m: 24 + 36 * m
-    ans = ["10110", "01101", "11010", "00101"]
+    ans = ["10110", "00100", "11110", "00110"]
     walk = [(s - k, k) for s in range(5) for k in range(s + 1) if s - k < 4]
     for (m, k), (p, q) in zip(walk, walk[1:]):
         if m + k == p + q:
@@ -335,7 +335,7 @@ with Fig("shift", 92) as f:
         f.dot(x, y, "c", 2.8)
 
 with Fig("border", 276, 640) as f:
-    x, y, a, b = 208, 14, 140, 82
+    x, y, a, b = 208, 14, 111, 111
     y0 = y + a + b                                   # the lower left corner is (x, y0)
     f.raw(f'<rect x="{x}" y="{y0 - a}" width="{a}" height="{a}" style="fill:var(--canopy)"/>')
     for u, v, w, h in ((x + a + 3, y0 - a, b, a), (x, y0 - a - b - 3, a, b), (x + a + 3, y0 - a - b - 3, b, b)):

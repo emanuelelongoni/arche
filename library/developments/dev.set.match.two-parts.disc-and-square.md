@@ -90,7 +90,7 @@ What is the light part of the disc? It consists of the [four-cornered frames][^f
 
 Go once from the square to the disc, and it is the old trick of a hotel with endlessly many rooms, in which every room is taken. The four large corners are a new guest. So every frame moves inwards by one size and makes [room for one more](/read/dev.set.size.square.blind-to-the-plane). As there is no smallest frame, nobody is left without a place.
 
-[^frames]: Each frame consists of four corner pieces that touch at the points where the disc touches the square. To which part belong the circles and the edges of the squares? The rule has decided it: a point of the disc that is in the small square belongs to it, with its edge.
+[^frames]: Each frame consists of four corner pieces. Between two of them lies only the point at which the disc touches the square, and this point belongs to the disc. All squares and discs are taken with their edges. So a circle is dark, except for the four corners of the square in it, and the edge of a square is light, except for the four points at which the disc in it touches.
 
 :::recall guess
 Were the corners what stood in the way? The square needs four large corners, and the disc has none of this size. But each part may be moved from size to size, and there the small corners help.
@@ -117,10 +117,10 @@ What was special about discs and squares? Only that each can be fitted into the 
 If somebody gives us one element $x$ and asks to which part it belongs, must we compute all the sets $A_n$? No, we can ask $x$ itself. Call $y$ the *parent* of $g(y)$, and $x$ the parent of $f(x)$. Everybody has at most one parent, because the maps are injective. So follow [the line of ancestors][^lines]: from $x$ back to its parent in $Y$, from there to the parent in $X$, and so on.
 
 [^lines]: ![lines]
-  Three kinds of lines: one begins above, one begins below, one has no beginning. (A line may also run in a circle. Then it has no beginning either.)
+  Three kinds of lines, with $X$ on the left and $Y$ on the right of each: one begins in $X$, one begins in $Y$, one has no beginning. (A line may also run in a circle. Then it has no beginning either.)
 
-- *The line begins in $X$*, with somebody who has no parent. Then $x$ lies in some $A_n$, and uses $f$.
-- *The line begins in $Y$*. Then $x$ goes back.
+- *The line begins in $X$*, with somebody who has no parent. Then $x$ lies in some $A_n$, and uses $f$. So every member in $X$ meets the member in $Y$ just after it. Going back would be impossible for the first one.
+- *The line begins in $Y$*. Then $x$ has a parent, and goes back to it. So every member in $X$ meets the member in $Y$ just before it, and nobody in $Y$ is left alone.
 - *The line has no beginning.* Then both maps would do. On such lines $f$ alone is a bijection, and so is going back.
 
 This is a second proof of the theorem. Each line of ancestors is a world of its own, with its own bijection, and one puts them together. It [makes the same cut][^same], up to the lines without a beginning, about which one may decide as one likes.
@@ -147,9 +147,9 @@ Is there a bijection from $(0,1)$ to $[0,1]$ that keeps the order, so that a lar
 The second set has a smallest element, $0$. The element that goes to $0$ would have to be the smallest one of $(0,1)$, and there is none: half of it is smaller still.
 :::
 
-Where does the proof stop? The bijection $h$ is made of two pieces, and each piece keeps the order. But if $x$ lies in $X_1$ and $x'$ in $X_2$, then $x$ has moved by one map and $x'$ by another one, and nothing is known about the two together. The same happens with addition. [Two commutative groups](/atom/set.match.false-embed-both-ways) can each be isomorphic to a subgroup of the other without being isomorphic, since a sum may join elements of different parts.
+Where does the proof stop? The bijection $h$ is made of two pieces, and each piece keeps the order. But if $x$ lies in $X_1$ and $x'$ in $X_2$, then $x$ has moved by one map and $x'$ by another one, and nothing is known about the two together. The same happens with addition. (For readers who know groups: [two commutative groups](/atom/set.match.false-embed-both-ways) can each be isomorphic to a subgroup of the other without being isomorphic, since a sum may join elements of different parts.)
 
-So the bijection is as good as the given maps *on each part*. Whatever can be checked for one element at a time, or part by part, survives. For the figures this was all we asked. What connects two elements need not survive.
+So on the one part the bijection is as good as $f$, and on the other as good as $g$ *read backwards*. What can be checked for one element at a time survives, if it holds for $f$ and for the way back along $g$. "Nobody is moved by more than $1$" is of this kind. "Everybody is moved upwards" is not, since the way back leads down. For the figures this was all we asked. What connects two elements need not survive.
 
 ::drills structure
 
@@ -161,7 +161,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To show that two sets have the same size, find an injective map in each direction.
 - If a repair causes the next mistake, and so on without end, collect everything that is ever concerned and repair it at once.
 - To find out to which part an element belongs, follow its line of ancestors back to the beginning.
-- The bijection consists of two pieces, one of each map. It keeps what can be checked on each piece. It need not keep an order or a sum.
+- The bijection consists of two pieces, one of each map. It keeps what can be checked for each element by itself, if $f$ and the way back along $g$ both have it. It need not keep an order or a sum.
 :::
 
 ## Problems

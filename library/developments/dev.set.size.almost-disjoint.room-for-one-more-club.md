@@ -89,7 +89,7 @@ Found a club for *every real number* $x$. Its members are [endlessly many fracti
 
 ::proofs two-ways
 
-The two proofs are near relatives. Cut off a row of binary digits after $1,2,3,\dots$ places, and you get fractions that approach a number. But each proof can do something that the other cannot. The first needs [no choice][^choice], and it says exactly which members two clubs have in common. The second does not need digits, only a list of points that comes near every point. So it works in the plane and in space as well.
+The two proofs are near relatives. Cut off a row of binary digits after $1,2,3,\dots$ places, and you get fractions that approach a number. But each proof has something of its own. The first needs [no choice][^choice], and it says exactly which members two clubs have in common. The second does not need digits, only a list of points that comes near every point. So it works in the plane and in space as well.
 
 [^choice]: In the second one, a fraction has to be chosen again and again. But here, too, a rule can choose: put the fractions into a list, and always take the first one that will do.
 
@@ -110,7 +110,7 @@ And the assertion is wrong too. Let again the members be fractions. For every re
 [^cut]: ![cut]
   Two clubs of the chain. The larger one contains everything in the smaller one, and between the two there is one club for every number between $x$ and $y$.
 
-It is a strange picture. Only countably many members are there, and the clubs grow through uncountably many stages. This is possible because no stage has a next one.
+It is a strange picture. Only countably many members are there, and the clubs grow through uncountably many stages. If every stage had a next one, this would be impossible.
 
 ::drills chains
 
@@ -119,7 +119,7 @@ It is a strange picture. Only countably many members are there, and the clubs gr
 :::pause
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
-- If two different sets of numbers have at most $n$ common members, for one fixed $n$, the sets fit into a list. Look at the $n+1$ smallest members.
+- If any two different sets of a family of infinite sets of numbers have at most $n$ common members, for one fixed $n$, the family fits into a list. Look at the $n+1$ smallest members.
 - If any two have only finitely many common members, without a bound, there can be as many infinite sets as real numbers: the branches of a tree, or fractions that approach a number.
 - For a question about countable sets, choose the countable set that has the best shape: words, a tree, or the fractions.
 - A chain of sets of numbers can also be as large as the line. The word "next" has to be earned.

@@ -65,7 +65,7 @@ export default function Weave() {
           <div className="duo__say" aria-live="polite" style={{ "--say": "8em" } as React.CSSProperties}>
             <p>
               {pulled
-                ? `As much of the square is filled as of the segment: ${full} of 100 fields. ${row === 9 ? "The next field lies at the foot of the next column." : "Each column is filled from its foot to its top."}`
+                ? `As much of the square is filled as of the segment: ${full} of 100 fields. ${full === 99 ? "Each column is filled from its foot to its top." : row === 9 ? "After the field that is being filled, one goes on at the foot of the next column." : "Each column is filled from its foot to its top."}`
                 : at.length === 1
                 ? "The small square around the point lies in one of the hundred fields. So all its points come into one hundredth of the segment. Move it across a line."
                 : `The small square around the point lies in ${at.length === 2 ? "two" : "four"} fields. Its parts, each in its own colour, come into ${at.length === 2 ? "two" : "four"} different hundredths of the segment.`}

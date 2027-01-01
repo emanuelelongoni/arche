@@ -84,7 +84,7 @@ For each $n$ look only at the sequences of the colour $n$, and only at their mem
 
 We knew already that not all parts can be countable, since a list of countable sets makes [only a countable set](/read/dev.set.match.next-fraction.no-fraction-twice). But perhaps there are sets that are larger than any list and still smaller than the line. [It does not matter][^ch]. The line cannot be put together from countably many of these either.
 
-[^ch]: Whether there are any cannot be decided from the usual axioms. They forbid some possibilities, however. This is one of them.
+[^ch]: Whether there are any cannot be decided from the usual axioms, if these are free of contradictions. They forbid some possibilities, however. This is one of them.
 
 ::drills line
 

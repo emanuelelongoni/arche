@@ -51,7 +51,7 @@ That is a new list, and it misses another row. One can go on in this way for eve
 Must it be the diagonal? What matters is that [each row has a place of its own][^others], at which your row disagrees with it. If two rows had to share one place, a sign might be needed there that is $0$ for the one and $1$ for the other.
 
 [^others]: ![others]
-  Another choice of one place in each row that uses no column twice. The marked signs are exchanged, and the rest of the new row is as you like.
+  Another choice of one place in each row that uses no column twice. The marked signs are exchanged. If some columns were not used, the new row could have any signs there.
 
 ::drills game
 
@@ -62,7 +62,7 @@ Do the real numbers fit into a list? A number between $0$ and $1$ is a row of di
 :::pause no
 Is this proof complete?
 +++
-The *row* is new. The *number* need not be. Let the list begin with $\frac12=0.1000\dots$, and let the other numbers be $\frac18,\frac1{16},\frac1{32},\dots$ Each of these has a single digit $1$, which stands to the right of the diagonal. So the diagonal reads $1,0,0,0,\dots$, and the new row is $0.0111\dots$ But this is $\frac14+\frac18+\frac1{16}+\dots=\frac12$, and it stands at the top of the list. [Some numbers have two rows of digits](/read/dev.set.numbers.unique.three-books).
+The *row* is new. The *number* need not be. Let the list begin with $\frac12=0.1000\dots$, and let the other numbers be $\frac18,\frac1{16},\frac1{32},\dots$ Each of these has a single digit $1$, which stands to the right of the diagonal. So the diagonal reads $1,0,0,0,\dots$, and the new row is $0.0111\dots$ But this is $\frac14+\frac18+\frac1{16}+\dots=\frac12$, and it stands at the top of the list. So some numbers have two rows of digits. That is why one likes [to forbid one of them](/read/dev.set.numbers.unique.three-books).
 :::
 
 The remedy is simple. Read the same rows of zeros and ones [in base ten][^ten]. Then different rows are different numbers. For let two rows differ for the first time at the place $m$. There the one with the $1$ is ahead by $10^{-m}$. All later places together can make up for at most
@@ -130,7 +130,7 @@ The real algebraic numbers form a countable set. So between any two real numbers
 
 This is a new kind of proof. To show that a thing of some kind exists, it is enough to know that there are too few of the other kind.
 
-In 1873 Charles Hermite had proved, with great effort, that the one number $e$ is transcendental. A year later Cantor showed in a few lines that there are transcendental numbers in every interval, and he did not look at any of them. This was his [first paper on the sizes of infinite sets](https://doi.org/10.1515/crll.1874.77.258). He did not yet have the diagonal and used another proof that an interval does not fit into a list.
+Joseph Liouville had built the first transcendental numbers in 1844, for this very purpose. In 1873 Charles Hermite proved, with great effort, that the one number $e$ is transcendental. A year later Cantor showed in a few lines that there are transcendental numbers in every interval, and he did not look at any of them. This was his [first paper on the sizes of infinite sets](https://doi.org/10.1515/crll.1874.77.258). He did not yet have the diagonal and used another proof that an interval does not fit into a list.
 
 :::pause
 Does this proof name a transcendental number, or does it only say that there are some?
@@ -180,7 +180,7 @@ Does the new row have finitely many ones?
 
 2. Nothing is wrong. The new row is indeed not on the list. But it was never promised to be there, since it has infinitely many ones. For if it had only finitely many, it would be one of the rows of which the list has all.
 
-The same happens with the fractions. If one lists the fractions between $0$ and $1$ in decimals and changes the diagonal, the new number is not on the list. This proves that it is no fraction, and not that the fractions are uncountable.
+The same happens with the fractions. List the fractions between $0$ and $1$ in decimals, and change the diagonal with the digits $1$ and $2$, as above. The new number is not on the list. This proves that it is no fraction, and not that the fractions are uncountable.
 :::
 
 ::problem x.set.match.row-game

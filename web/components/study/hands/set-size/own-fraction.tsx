@@ -48,7 +48,7 @@ export default function OwnFraction() {
             "It stands at the top. Its word is empty, and nothing comes before it."
           ) : (
             <>
-              It is {steps} step{steps === 1 ? "" : "s"} below the top. Its word is <span className="digits">{word(low)}</span>. Before it comes <Frac n={prev[0]} d={prev[1]} />,
+              It is {steps} step{steps === 1 ? "" : "s"} below the top. Its word is <span className="digits">{word(low)}</span>, read from the top down, with 0 for left and 1 for right. Before it comes <Frac n={prev[0]} d={prev[1]} />,
             </>
           )}{" "}
           {steps === 0 ? "After it comes " : "and after it "}

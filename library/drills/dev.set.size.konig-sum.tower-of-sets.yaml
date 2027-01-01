@@ -49,8 +49,7 @@ piles:
     form: choice
     many: true
     question: >-
-      For which families, with $n=1,2,3,\dots$, are the assumptions of König's inequality fulfilled, so that the
-      sum of all $X_n$ is smaller than the product of all $Y_n$?
+      For which families, with $n=1,2,3,\dots$, are the assumptions of König's inequality fulfilled?
     options:
     - $X_n$ has $n$ elements and $Y_n$ has $n+1$.
     - $X_n$ has $1$ element and $Y_n$ has $n$.
@@ -65,8 +64,7 @@ piles:
     - 0
     - 2
     explanation: >-
-      One needs $|X_n|<|Y_n|$ for *every* $n$. In the second family this fails for $n=1$, since $1<1$ is false,
-      and in the last one all sizes are equal. In the third each $X_n$ is countable and each $Y_n$ is not.
+      One needs $|X_n|<|Y_n|$ for *every* $n$. In the second family this fails for $n=1$, since $1<1$ is false. (The sum is smaller than the product all the same. One sees it by leaving out $n=1$.) In the last family all sizes are equal. In the third each $X_n$ is countable and each $Y_n$ is not.
     lean:
       status: open
       scope: To be written.
@@ -167,7 +165,7 @@ piles:
   place: after the pause on the converse
   note: >-
     *Is it a union of few small sets?* If an infinite set is a union of countably many sets that are all smaller
-    than it, sequences enlarge it. If each element is itself a sequence, they do not.
+    than it, sequences enlarge it. If the set consists of *all* sequences in some infinite set, they do not.
   items:
   - id: dev.set.size.konig-sum.tower-of-sets/which-enlarge
     marks:

@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* The waves cancel exactly if $R=0$. This means that $\frac{nt}2$ is a multiple of $\pi$ and $t$ is not a multiple of $2\pi$. For $n\ge2$ and $t=\frac{2\pi}n$ the arrows are the corners of a regular polygon, or two opposite points.
 
-  *Step 4.* Two tones make one that swells. With $m=\frac{a+b}2$ and $d=\frac{a-b}2$ we have $e^{iat}+e^{ibt}=e^{imt}\bigl(e^{idt}+e^{-idt}\bigr)=2\cos dt\;e^{imt}$. The real part is $2\cos dt\,\cos mt$. As $a$ and $b$ are positive and nearly equal, $|d|$ is small in comparison with $m$, and the factor $2\cos dt$ changes slowly. It has the period $\frac{2\pi}{|d|}$, because $d\ne0$, and its size is largest twice in each period. So the sound swells $\frac{|d|}\pi=\frac{|a-b|}{2\pi}$ times in a unit of time. (For $a=b$ it would be one tone that never fades.) $\blacksquare$
+  *Step 4.* The sum is a quick wave times a factor that changes slowly, and the size of this factor is largest $\frac{|a-b|}{2\pi}$ times in a unit of time. With $m=\frac{a+b}2$ and $d=\frac{a-b}2$ we have $e^{iat}+e^{ibt}=e^{imt}\bigl(e^{idt}+e^{-idt}\bigr)=2\cos dt\;e^{imt}$. The real part is $2\cos dt\,\cos mt$. As $a$ and $b$ are positive and nearly equal, $|d|$ is small in comparison with $m$, and the factor $2\cos dt$ changes slowly. It has the period $\frac{2\pi}{|d|}$, because $d\ne0$, and its size is largest twice in each period. So the sound swells $\frac{|d|}\pi=\frac{|a-b|}{2\pi}$ times in a unit of time. (For $a=b$ it would be one tone that never fades.) $\blacksquare$
 source:
   path: docs/proposals/levels/designs/growing.yaml
   original: true
@@ -48,6 +48,6 @@ steps:
   - s2
 - id: s4
   title: Beats
-  output: Two tones make one that swells.
+  output: The sum is a quick wave times a factor that changes slowly, and the size of this factor is largest $\frac{|a-b|}{2\pi}$ times in a unit of time.
   after:
   - s1

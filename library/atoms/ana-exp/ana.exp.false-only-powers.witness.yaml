@@ -1,0 +1,22 @@
+id: ana.exp.false-only-powers.witness
+kind: witness
+cluster: ana-exp
+status: draft
+title: Two directions grow at different rates
+gist: An additive function that is no multiple gives a law of growth that is no power.
+body: |-
+  By [[lin.bases.additive-not-linear]] there is a function $g\colon\mathbb R\to\mathbb R$ with $g(x+y)=g(x)+g(y)$ for all $x,y$, and with $g(1)=1$ and $g(\sqrt2)=0$. Put $f(x)=2^{g(x)}$. Then $f(x+y)=2^{g(x)+g(y)}=f(x)f(y)$ and $f(1)=2$. But $f(\sqrt2)=2^0=1$, and $2^{\sqrt2}>1$.
+
+  At every fraction $r$ we have $f(r)=2^r$. So the tempting argument is right for fractions, and it breaks where one passes to the numbers between them. This step needs that $f$ is monotone or continuous.
+source:
+  path: docs/proposals/levels/designs/growing.yaml
+  original: true
+references: []
+refutes: ana.exp.false-only-powers
+requires:
+- atom: lin.bases.additive-not-linear
+  capability: apply
+  reason: There is an additive function that is not a multiple of $x$.
+- atom: ana.exp.powers
+  capability: apply
+  reason: Use the rules for powers of $2$.

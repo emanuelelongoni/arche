@@ -36,6 +36,6 @@ Told without proof: Arkhipov's theorem and the theorems of Slofstra. No task lea
 
 ## What was checked
 
-`check.mjs` tests by numbers: all signs for the table and the star, all trees for the party, the ghost for five and seven people with every product, the actions of each row and each column in all six orders, all pairs of actions, all $32$ states of the cards that can be reached, the identities with squares, the vector that reaches $2\sqrt2$, the remainders up to $400$, and the pigeons for two holes.
+`check.mjs` tests by numbers: all signs for the table and the star, all trees for the party, the ghost for five and seven people with every product, the actions of each row and each column in all six orders, all pairs of actions, all $32$ states of the cards that can be reached, the identities with squares (the polynomial of degree $4$ with its remainder, the four cards, the product of two sums of two squares, the three people), the vector that reaches $2\sqrt2$, the remainders up to $400$, and the pigeons for two holes.
 
 Not checked by a machine: the general proofs. No certificate exists for any claim.

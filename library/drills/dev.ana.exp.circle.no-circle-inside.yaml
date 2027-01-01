@@ -125,8 +125,12 @@ piles:
     answer: 0
     explanation: For $a\sin3t$ the slope is $3a\cos3t$ and the second slope is $-9a\sin3t$. The slope at $0$ is $3a=6$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/NoCircleInside.lean
+      declaration: Arche.Drills.Items.NoCircleInside.slopes_with_a_factor
+      scope: "2 sin 3t meets all three conditions and each other option fails one. Also the first and second slope of a·sin
+        3t for every a, the slope 18 of 6 sin 3t at 0, and the other notes. Not proved is that 2 sin 3t is the
+        only function with the three conditions."
   - id: dev.ana.exp.circle.no-circle-inside/constant-combination
     marks:
       purpose: constant-because-slope-zero
@@ -157,5 +161,9 @@ piles:
     explanation: The slopes are $2ff'+2f'f''=0$, then $f'\cos t-f\sin t-f''\sin t-f'\cos t=0$, and $f'\sin t+f\cos t+f''\cos
       t-f'\sin t=0$. The second and the third constant are $f(0)$ and $f'(0)$. This gives $f=f(0)\cos t+f'(0)\sin t$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/NoCircleInside.lean
+      declaration: Arche.Drills.Items.NoCircleInside.constant_combination
+      scope: "For every real f with f'' = -f everywhere, the first three functions are constant, with the slopes of the
+        explanation, the constants f(0) and f'(0), and f = f(0) cos t + f'(0) sin t. The fourth need not be
+        constant. For f = sin it is 0 at 0 and 1/2 at π/4."

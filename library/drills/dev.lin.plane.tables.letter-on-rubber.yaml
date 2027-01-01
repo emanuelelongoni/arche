@@ -27,8 +27,11 @@ piles:
     - 0
     explanation: $2\cdot(3,1)-1\cdot(-2,2)=(6+2,\;2-2)=(8,0)$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.image_of_a_point
+      scope: "Every linear map of the real plane with the two given values carries (2,-1) to (8,0), by the calculation of
+        the explanation, and such a map exists. An even pull is taken to mean a linear map."
   - id: dev.lin.plane.tables.letter-on-rubber/table-of-a-diagonal-mirror
     marks:
       purpose: write-a-table
@@ -233,8 +236,13 @@ piles:
     explanation: $2\cdot2-4\cdot1=0$ and $1\cdot0-0\cdot0=0$. In the first table the second column is twice the first one.
       The third table throws every point straight onto the first axis.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Drills/Items/LetterOnRubber.lean
+      declaration: Arche.Drills.Items.LetterOnRubber.pressed_flat
+      scope: "The first and the third table cannot be undone, the second and the fourth can. For every real 2 by 2 table, to
+        be undone by some table on both sides is proved equivalent to ad-bc ≠ 0 and to the map of the plane
+        being bijective. Also the four values of ad-bc and what the notes and the explanation say of the
+        tables."
   - id: dev.lin.plane.tables.letter-on-rubber/what-goes-to-zero
     marks:
       purpose: flat-tables

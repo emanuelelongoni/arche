@@ -33,7 +33,7 @@ This page says what the passes are. [Two loops](loops.md) says how often they ar
 
 **1. The floor**, in [checklist.yaml](checklist.yaml). It finds what is missing and says what to do. It does not say how good a text is, and the number of its gaps is not a mark. In the trial a draft and its lifted version had nearly the same number of gaps, while blind readers preferred the lifted one every time.
 
-**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. The same reader then says what keeps the better one from being the best there is. Use it in three ways:
+**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Whoever prepares the two takes out the front matter, the IDs, the dates and the comments, and gives the folders names that say nothing. The same reader then says what keeps the better one from being the best there is. Use it in three ways:
 
 - *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
 - *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner has not judged it. Better than the old version is not yet good enough.
@@ -136,7 +136,7 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 - *Why the first round fell short.* The text then met nearly all of the floor. But its two theorems were proved by two standard methods that had nothing to do with each other, and no item of the floor asks for that. Editing had improved every part and left the plan as it was.
 - *What the second round did.* One session looked for the best expositions, and three designed the page from nothing. Two of the three found, without knowing of each other, a proof of three lines in place of the Chinese remainder theorem. It also says how far out the long gaps lie, which the old page could only quote.
-- *Is the result better?* Two blind readers preferred it to the first lift (84 and 82 per cent), one to the best essay on the same question that we could take from the web (93), and one to the reference (66, where the first round had 66 as well). All judges were Opus 5.6. The owner has not judged it yet. Until they have, the new page is only in pull request 3826, and the working branch still holds the older one.
+- *Is the result better?* Two blind readers preferred it to the first lift (84 and 82 per cent), one to the best essay on the same question that we could take from the web (93), and one called it about equal to the reference (66, and the first round had 66 as well). All judges were Opus 5.6. The owner has not judged it yet. Until they have, the new page is only in pull request 3826, and the working branch still holds the older one.
 - *What the severe question brought.* The reader who preferred the page named eight things that kept it from being the best. Most of them were right, and the last section was written anew because of them, without the page growing.
 - *What broke.* The check found one false caption and eleven smaller points, and the reading of the corrections two more false sentences. So the second reading is not a formality.
 - *What we do not know.* This is one text. Whether a design is worth its price for every text is open, and so is whether one or two designs would do. Write down what you see.
@@ -147,6 +147,6 @@ A change of meaning raises `version` by one, and the item gets this number as it
 - *Is an audit reliable?* Two pairs of auditors worked on the same text without knowing of each other. They agreed on 18 of 18 and on 15 of 18 verdicts, and both pairs named the same best change.
 - *Does the floor find real gaps?* A reading about the Gibbs phenomenon never used this name. A page asked a question to which its tool opened on the answer.
 - *What was changed?* At first there was only `meets` and `short`, and every text came out short in about ten items, good ones too. So `slip` was added. With it a lifted text had no `short` left at its check.
-- *Against the reference* an older reading lost clearly (85 per cent), and after lift and spark narrowly (66 per cent).
+- *Against the reference* an older reading lost clearly (85 per cent), and after lift and spark it was about equal to it (66 per cent).
 - *What the passes broke:* the check of the two readings found one false sentence and twelve places that mislead or do not work, two of them older than the lift. The false sentence, a takeaway, had lost a condition of its theorem. This is the commonest fault in Astra's findings as well, and the item `copies` comes from it.
 - *Length.* Both texts grew, one from 2,400 to 3,600 words, and the blind readers found both heavier towards the end. The owner did not find the one on squares too long. So the brief for the lift has no limit any more, and only asks that each part earns its place. The owner has not judged the longer one.

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-there-enough-opens-tell" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.separation.compact.enough-opens/checks/
 mathematics: dev.top.separation.compact.enough-opens/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -113,6 +115,8 @@ Let $X$ be a Hausdorff space, $K$ a compact subset and $x$ a point outside $K$. 
 :::
 
 The proof is our first attempt, repaired. Choose $U_y$ and $V_y$ for each $y$ in $K$. The sets $V_y$ cover $K$, so [finitely many of them][^finitely], say for $y_1, \dots, y_n$, cover $K$ as well. Let $V$ be the union of these, and $U$ the intersection of $U_{y_1}, \dots, U_{y_n}$. Now $U$ is open. (If $K$ is empty, no pair is needed, and $U$ is the whole space.)
+
+::live top-separation/own-cover
 
 [^finitely]: ![finitely]
   Three pairs are enough. A circle around $x$ has to avoid only its partner on the right. What lies in all three avoids them all.

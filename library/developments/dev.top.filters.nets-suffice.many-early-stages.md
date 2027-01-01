@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-does-one-converge-without-counting" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.nets-suffice.many-early-stages/checks/
 mathematics: dev.top.filters.nets-suffice.many-early-stages/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -90,6 +92,8 @@ Let $(x_i)$ be a net in a space $X$. A point $x$ is a *cluster point* of the net
 :::
 
 To converge to $x$ means: *from some stage on, always* in $U$. To have the cluster point $x$ means: *after each stage, once more* in $U$. A net that converges to $x$ has the cluster point $x$, since any stage and the one from which on it stays in $U$ have a common later one.
+
+::live top-filters/own-return
 
 In the example one can leave out all the $-1$, and what remains converges to $1$. Is that always possible? Let us try it with any net and a cluster point $x$ of it. Take an open set $U$ around $x$. We keep the stages $i$ at which $x_i$ is in $U$, and leave out the others. After each stage there is one that we have kept. But now what remains is always in $U$, and that is all we know. For a smaller open set $V$ we should perhaps have kept fewer stages. If we ask for *all* open sets at once, perhaps no stage is left, for the net need never be exactly at $x$.
 

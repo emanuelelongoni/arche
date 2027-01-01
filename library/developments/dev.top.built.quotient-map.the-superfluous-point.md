@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-points-are-glued" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.quotient-map.the-superfluous-point/checks/
 mathematics: dev.top.built.quotient-map.the-superfluous-point/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -69,6 +71,8 @@ Let $q : X \to X / {\sim}$ send each point to its class. Let $f : X \to Z$ be a 
 :::
 
 There is no choice for $g$. The class of $x$ has to go to $f(x)$, and this is allowed, because all points of the class have the same value. Now let $W$ be an open set of $Z$. The points of $X$ behind $g^{-1}(W)$ are the points that $f$ sends into $W$, and they form an open set. So $g^{-1}(W)$ is open, by the definition of the quotient. And if $g$ is any continuous map on the quotient, then $x \mapsto g(q(x))$ is continuous and takes the same value at equivalent points.
+
+::live top-built/own-function
 
 If you have divided a group by a normal subgroup, or a ring by an ideal, you know this theorem. A homomorphism out of the quotient is a homomorphism on the old group or ring that sends [the normal subgroup to $1$, or the ideal to $0$][^groups]. Only one word has been exchanged.
 

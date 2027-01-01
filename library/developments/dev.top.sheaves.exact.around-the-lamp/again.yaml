@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The mistake that moves
+  ask: 'Three friends write the direction from a lamp as numbers, each on one sector. Why can they never all agree, although nobody made a mistake?'
+  say: 'A friend can add only whole turns, the same on the whole sector. If they add $n_0$, $n_1$ and $n_2$ turns, the differences change by $n_1 - n_0$, $n_2 - n_1$ and $n_2 - n_0$. So $c_{01} + c_{12} - c_{02}$ does not change. It is $-1$, and if all agreed it would be $0$.'
+- part: What the friends have in common
+  ask: 'In an exact sequence $0 \to F \to G \to H \to 0$ of sheaves, why is nothing lost on the left, on the sections over an open set? Where can something be lost?'
+  say: 'A section of $G$ that goes to $0$ comes near each point from $F$. Since $\iota$ is one-to-one, these pieces agree and come from one section of $F$. With $\pi$ this does not work. Two preimages near different points can differ, and so a section of $H$ need not come from one of $G$.'
+- part: The rule for the differences
+  ask: 'Lifts $g_i$ of one section are chosen on the sets of a cover. Which rule do their differences satisfy, and what do other choices change?'
+  say: 'The difference $g_j - g_i$ comes from a section $f_{ij}$ of $F$. Where three sets meet, $f_{ij} + f_{jk} = f_{ik}$. Other lifts are $g_i + \iota(s_i)$ with sections $s_i$ of $F$, and then $s_j - s_i$ is added to $f_{ij}$. Cocycles modulo such corrections form the first cohomology group of the cover.'
+- part: What the class knows
+  ask: 'Let a section $h$ of $H$ have lifts on the sets of a finite open cover. Why does it have a lift on the whole exactly if the class of the differences is $0$?'
+  say: 'If $f_{ij} = s_j - s_i$, the lifts $g_i - \iota(s_i)$ agree where two sets meet. Since $G$ is a sheaf, they come from one section, and this is a lift of $h$. Conversely, compare each $g_i$ with a lift $g$ of the whole. Then $g_i - g = \iota(s_i)$, and $f_{ij} = s_j - s_i$.'
+- part: The lamp once more
+  ask: 'What is the first cohomology group of the three sectors for whole turns, and what does the class of a direction say?'
+  say: 'Every triple $c_{01}$, $c_{12}$, $c_{02}$ is a cocycle, since no place lies in all three sectors. It is a correction exactly if $c_{01} + c_{12} = c_{02}$. So the group is $\mathbb{Z}$. Up to the sign, the class says how often the direction turns while one walks once around the lamp.'

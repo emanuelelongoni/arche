@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Each point has a smallest open set
+  ask: 'Why does every point of a finite space have a smallest open set? What may fail in an infinite space?'
+  say: 'There are only finitely many open sets around the point, so their intersection is open. With infinitely many the intersection need not be open. On the real line it is a single point.'
+- part: And back again
+  ask: 'How does one get the arrows from the open sets of a finite space, and the open sets from the arrows?'
+  say: 'There is an arrow from $x$ to $y$, written $x \le y$, if every open set that contains $x$ contains $y$. A set is open if it goes up: with $x$ it contains every $y$ with $x \le y$. The two steps undo each other, so the topologies on a finite set are its preorders.'
+- part: Continuous means monotone
+  ask: 'What are the continuous maps between finite spaces, in the language of arrows? To which points does a sequence converge that always stays at $y$?'
+  say: 'The monotone maps: from $x \le y$ follows $f(x) \le f(y)$. The sequence converges to all $x$ with $x \le y$, and there may be several.'
+- part: Twenty-nine
+  ask: 'How does one count the topologies on three points without looking at unions and intersections?'
+  say: 'Put points that no open set tells apart into one class. The classes are partially ordered. With three classes there are $19$ orders, with two classes $9$, with one class $1$.'
+- part: Where the arrows fall silent
+  ask: 'Why do the arrows not describe the topology of the real line?'
+  say: 'On the line $x \le y$ holds only for $x = y$, and the topology in which every set is open has the same arrows. The arrows know only the intersection of all open sets around a point, and on the line this is not open. They determine the topology whenever every intersection of open sets is open.'

@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Large and small
+  ask: 'A limit for all bounded sequences shall respect sums and products. Why must it decide about every set of places?'
+  say: 'Take the sequence that is $1$ at the places of a set and $0$ elsewhere. Each term is its own square, so the limit is $0$ or $1$. The sets with limit $1$ form a proper filter, and of a set and its complement exactly one belongs to it. That is an ultrafilter.'
+- part: Deciding one set after the other
+  ask: 'Why does every family of sets, any finitely many of which have a common point, lie in an ultrafilter? Why does nobody show it to you?'
+  say: 'The family lies in a proper filter. By Zorn''s lemma this lies in a proper filter to which no set can be added. If a set meets all members, it could be added, so it is in already. If it does not, its complement is in. The lemma says that such a filter exists, and not which one it is.'
+- part: Asking the way to the limit
+  ask: 'Why does every ultrafilter on a compact space converge? And why is the space compact if they all do?'
+  say: 'If it converged to no point, each point would have an open set around it that is not large. Finitely many of them cover a compact space, and then one of them would be large. Conversely, if no finitely many sets of an open cover are enough, some ultrafilter contains all their complements, and it cannot converge.'
+- part: 'And without ultrafilters?'
+  ask: 'What do nets do in a compact space? Why must a sequence there not have a convergent subsequence?'
+  say: 'Every net has a cluster point, and a subnet that converges to it. A subnet of a sequence may need more stages than $1, 2, 3, \dots$ In the space of pictures with a lamp for each real number there is a sequence such that for each choice of places some lamp goes on and off without end. In a compact space with a distance this cannot happen.'
+- part: The limit as an operation
+  ask: 'In what sense is a compact Hausdorff space known by the limits of its ultrafilters?'
+  say: 'Each ultrafilter has exactly one limit there. The closure of a set $A$ consists of the limits of the ultrafilters that contain $A$. And a function between two such spaces is continuous if and only if it does not matter whether one takes the limit first or applies the function first.'

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-can-sequences-see" of the inquiry "convergence" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.filters.first-countable.a-lamp-for-every-number/checks/
 mathematics: dev.top.filters.first-countable.a-lamp-for-every-number/mathematics.yaml
+raised: 2026-12-28
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -77,6 +79,8 @@ $$V_1 = B_1, \qquad V_2 = B_1 \cap B_2, \qquad V_3 = B_1 \cap B_2 \cap B_3, \qua
 [^shrink]: ![shrink]
   Each set lies in the one before. A point is chosen from each, and the points have no choice but to arrive.
 
+::live top-filters/own-choice
+
 Now the three statements are quickly shown.
 
 *Closure.* If $x$ touches $A$, each $V_n$ contains a point of $A$. Choose these points. Conversely, if a sequence in $A$ converges to $x$, then every open set around $x$ contains points of it, and so points of $A$.
@@ -96,6 +100,8 @@ If $f$ is continuous at $x$, then $f(x_n) \to f(x)$ whenever $x_n \to x$, in eve
 ## A function that deceives every sequence
 
 In the space with a lamp for every real number there is no countable local base at $u$. This follows from the proof of the first statement. It uses the list only at the point $x$ itself, so with a list at $u$ some sequence in $A$ would converge to $u$. It is good to see it directly as well. Suppose that somebody gives you a list $B_1, B_2, \dots$ of open sets around $u$. For each $B_n$ there are finitely many lamps such that $B_n$ contains all pictures in which these are on. All these lamps together can be listed. So there is a lamp $t$ that is not among them. The pictures in which the lamp $t$ is on form an open set around $u$. But it contains none of the $B_n$. For in $B_n$ there is a picture in which only the finitely many lamps for $B_n$ are on, and there the lamp $t$ is off.
+
+::proofs two-proofs
 
 This makes it possible to deceive all sequences at once. Take only the pictures in $A$ and the one picture $u$, as a part $Y$ of $X$. Define a real function $f$ on $Y$ by
 
@@ -186,5 +192,5 @@ The number $\cos(m!\,\pi t)$ is $1$ or $-1$ if $m!\,t$ is an integer, and otherw
 
 If $t = \frac pq$ with an integer $p$ and a positive integer $q$, then $m!\,t$ is an integer for all $m \ge q$, since $q$ divides $m!$. So $g_m(t) = 1$ from there on. If $t$ is not rational, then $m!\,t$ is never an integer, and $g_m(t) = 0$ for all $m$. So $g_m \to g$.
 
-So $g$ is reached from the continuous functions in two steps. It is a theorem, which we do not prove here, that no single sequence of continuous functions converges to $g$. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
+So $g$ is reached from the continuous functions in two steps. But [no single sequence of continuous functions converges to $g$](/atom/top.most.false-one-limit.witness): the limit of such a sequence is continuous at some point, and $g$ is continuous nowhere. With sequences it can make a difference whether one goes once or twice. With the closure it makes none: the closure of a closure is the closure.
 :::

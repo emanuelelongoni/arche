@@ -5,6 +5,8 @@ status: draft
 commission: the reading "how-gluing-matching-work-with" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.limits.pushout.factor.two-climbers/checks/
 mathematics: dev.top.limits.pushout.factor.two-climbers/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -43,6 +45,8 @@ Twice each. The first one climbs to the height $\frac 32$, goes back down to $\f
 The picture shows something else that one would hardly have guessed. There is an island. At its points too both climbers are at the same height. But two climbers who start at the foot and keep their promise never get there.
 
 It is [a theorem][^theorem] that this always works for ways of finitely many straight pieces, none of them level, if both feet are at the same height, both ways end on the summit, and nowhere on either way one is lower than the foot or higher than the summit. We do not prove it here.
+
+::live top-limits/own-climb
 
 [^theorem]: It is known as the mountain climbing problem. The idea is that $P$ is a net of finitely many roads. From the first point and from the last only one road leads away. At every other crossing the number of roads is even. So a walk that uses no road twice and starts at the first point can only get stuck at the last.
 

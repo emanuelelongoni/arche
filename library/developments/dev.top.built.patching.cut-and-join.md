@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-a-part-inherits" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.patching.cut-and-join/checks/
 mathematics: dev.top.built.patching.cut-and-join/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -90,6 +92,8 @@ Moreover, if on each part a continuous map into the same space $Y$ is given, and
 :::
 
 The last sentence adds only one thing: the value at a point does not depend on the part in which we look, so there is a function on $X$, and only one.
+
+::live top-built/own-joint
 
 :::pause
 The parts $(-\infty, 0)$ and $[0, \infty)$ cover the line, and they do not even overlap. Why does the theorem say nothing about them?

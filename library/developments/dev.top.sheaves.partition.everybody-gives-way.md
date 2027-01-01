@@ -5,6 +5,8 @@ status: draft
 commission: the reading "when-there-nothing-obstruct" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.partition.everybody-gives-way/checks/
 mathematics: dev.top.sheaves.partition.everybody-gives-way/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.cech, capability: apply}
   - {atom: top.choices.classes, capability: apply}
@@ -114,6 +116,8 @@ Let $X$ be a metric space with a finite open cover $\mathcal U = (U_1, \dots, U_
 :::
 
 Here $\mathbb{Z}$ stands for the sheaf of the functions with whole values that are constant near each point. So for such spaces the obstructions with whole numbers are nothing mysterious. They are the ways to assign directions to the points, with angles over each set of the cover, if one does not count those that come from an angle on the whole. *What the average destroys as a solution, it gives back as a problem.*
+
+::live top-sheaves/own-weights
 
 ## The same proof with fractions
 

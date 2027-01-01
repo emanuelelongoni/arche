@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-replaces-sequences-when-sequences" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.net.recover.stages/checks/
 mathematics: dev.top.net.recover.stages/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -35,6 +37,8 @@ A sequence has a first, a second and a third term, and so on. Which of its prope
 For the polygons a *stage* is a finite set $F$ of points on the circle, not empty. A stage $G$ is later than $F$ if $F \subseteq G$. At each stage $F$ we have a number $\ell(F)$, the length of the polygon. (For two points it is the chord there and back, for one point it is $0$.) And that $\ell(F)$ tends to $c$ shall mean: for each $\varepsilon > 0$ there is a stage $F$ such that $|\ell(G) - c| < \varepsilon$ for *every* stage $G$ later than $F$.
 
 Is it true here? Yes, if $c$ is the length of the circle, for [this length is][^length] the least number that is not smaller than any $\ell(F)$. So some $\ell(F)$ is greater than $c - \varepsilon$, and all later ones lie between $\ell(F)$ and $c$.
+
+::live top-net/polygons
 
 [^length]: This is how one defines the length of a curve. A polygon becomes no shorter when a point is added, because the way over the new point is no shorter than the direct one.
 

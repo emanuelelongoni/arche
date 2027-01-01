@@ -5,6 +5,8 @@ status: draft
 commission: the reading "where-surjectivity-lost" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.sheaves.exact.around-the-lamp/checks/
 mathematics: dev.top.sheaves.exact.around-the-lamp/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.stalks, capability: apply}
@@ -103,6 +105,10 @@ For sections $s_i$ of $F$ over $U_i$ the family $s_j - s_i$ is a cocycle. Let us
 The group of all cocycles modulo the subgroup of the corrections is written $\check H^1(\mathcal U, F)$. It is called the *first cohomology group* of the cover (this $\check H$ has nothing to do with a sheaf called $H$), and the coset of a cocycle is its *class*.
 :::
 
+:::aloud
+$\check H^1(\mathcal U, F)$ | H check one of the cover U with values in F
+:::
+
 :::note
 *Two equal indices.* For $i = j = k$ the rule gives $f_{ii} = 0$, and for $k = i$ it gives $f_{ji} = -f_{ij}$. So for three sets it is enough to know $f_{01}$, $f_{12}$ and $f_{02}$. In other books a correction is called a *coboundary*.
 :::
@@ -148,6 +154,8 @@ So $c \mapsto c_{01} + c_{12} - c_{02}$ is a homomorphism to $\mathbb{Z}$ that s
 :::
 
 On a sector every continuous function of directions has a lift, as in the case of the friends. So for each such function on $X$ the obstruction is a single whole number. Up to the sign, which comes from our way of counting, it says how often the direction turns around while one walks once around the lamp against the clock; turns with the clock count as negative. For a function of directions that makes two turns on the way it would be $-2$, and for one that turns forward and then back again it would be $0$.
+
+::live top-sheaves/own-friends
 
 ::drills directions
 

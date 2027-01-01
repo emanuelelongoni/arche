@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: What arriving asks
+  ask: 'The taxi, the crow and the king have balls of different shapes. Why do they call the same sets open?'
+  say: 'Every ball of one of them contains a ball of each of the others with the same centre. So a set contains a ball around $p$ for all of them or for none. A set is open if this holds at each of its points, and convergence can be said with open sets alone.'
+- part: Continuity without epsilon
+  ask: 'Why does one pull open sets back along $f$? And where does one need that a ball is open?'
+  say: 'If $V$ is open and $f$ is continuous at $p$ with $f(p) \in V$, then $f$ sends a whole ball around $p$ into $V$. So $f^{-1}(V)$ is open. For the converse one takes for $V$ the ball around $f(p)$ with radius $\varepsilon$. It has to be open, so that $f^{-1}(V)$ is open and contains a ball around $p$.'
+- part: 'What do we have to keep?'
+  ask: 'Why may one intersect only finitely many open sets, but form the union of as many as one likes?'
+  say: 'A point of a union lies in one of the sets, and that one already contains a ball around it. For an intersection one needs a radius that is small enough for all the sets. Finitely many positive radii have a smallest one. Infinitely many need not, and the sets of all $x$ with $|x| < \frac1n$ have only $0$ in common.'
+- part: What is lost
+  ask: 'Why can nobody see from the open sets whether a space is bounded, or complete?'
+  say: 'The line and the numbers between $-1$ and $1$ match by a homeomorphism, so their open sets match. But the line is complete and unbounded, and the interval is neither. One can even give the real numbers a second distance with the same open sets in which $1, 2, 3, \dots$ is a Cauchy sequence.'
+- part: What is gained
+  ask: 'What is the space $S$ with two points good for, if no distance gives its open sets?'
+  say: 'Its open sets are $\varnothing$, $\{1\}$ and $S$. A map $f$ from a space $X$ to $S$ is continuous exactly if the set where it is $1$ is open. So the open sets of $X$ are the continuous maps from $X$ to $S$, and a map $g : X \to Y$ is continuous if and only if $f \circ g$ is continuous for every continuous $f : Y \to S$.'

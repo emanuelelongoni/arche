@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-open-sets-keep" of the inquiry "opens" in docs/proposals/levels, written as one of four sample readings (docs/proposals/courses/README.md)
 checks: dev.top.limits.continuity.open-sets-only/checks/
 mathematics: dev.top.limits.continuity.open-sets-only/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -53,6 +55,8 @@ Yes, and [the triangle inequality shows it][^inner]. Let $q$ be in $B(p, r)$, an
 [^inner]: ![inner]
   The nearer $q$ is to the rim, the smaller the ball. There is always one.
 
+::live top-limits/ball-in-ball
+
 Now the distance can leave the sentence.
 
 > A sequence converges to $p$ exactly when every open set that contains $p$ contains all its terms from some place on.
@@ -73,6 +77,8 @@ Suppose this holds at every point, and let $V$ be an open set in $Y$. [Where doe
 Conversely, suppose that $f^{-1}(V)$ is open for each open $V$. Given $p$ and $\varepsilon$, let $V$ be the ball $B(f(p), \varepsilon)$. A ball is open, so $f^{-1}(V)$ is open, and it contains $p$, so it contains a ball around $p$. Its radius is the $\delta$ we were asked for.
 
 > $f$ is continuous exactly when $f^{-1}(V)$ is open for every open $V$.
+
+::live top-limits/own-curve
 
 The new sentence is shorter, and it is easier to use. Suppose $f : X \to Y$ and $g : Y \to Z$ are continuous, and $W$ is open in $Z$. Then $(g \circ f)^{-1}(W) = f^{-1}(g^{-1}(W))$ is open. So $g \circ f$ is continuous, and nobody had to choose a $\delta$.
 

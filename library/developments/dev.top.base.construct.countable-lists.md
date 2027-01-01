@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-countable-lists-buy" of the inquiry "opens" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.base.construct.countable-lists/checks/
 mathematics: dev.top.base.construct.countable-lists/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -99,6 +101,8 @@ Choose $n$ with $\tfrac2n \le \varepsilon$, and let $r = \tfrac1n$. The ball $B(
 $$d(y, x) \le d(y, a) + d(a, x) < 2r \le \varepsilon .$$
 
 So $x \in B(a, r) \subseteq U$, as we wanted.
+
+::live top-base/two-tasks
 
 :::atom top.base.construct | A countable base from a countable dense set
 Let $X$ be a space with a distance, and $D$ a countable dense subset. The balls $B(a, \tfrac1n)$ with $a$ in $D$ and $n = 1, 2, 3, \dots$ form a countable base of $X$.

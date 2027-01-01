@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-topology-construction-deserve" of the inquiry "gluing-spaces" in docs/proposals/levels, lane topology of docs/commissions/first-readings/README.md
 checks: dev.top.built.initial.every-open-set-has-a-price/checks/
 mathematics: dev.top.built.initial.every-open-set-has-a-price/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -15,6 +17,8 @@ Free? Take the real line as your set. Now try to arrive there. The map $t \mapst
 One can also spend nothing. If only the empty set and the whole are open, then every function *into* your set is continuous. But now a real function on your set is continuous only if it is constant.
 
 Every open set has a price. It makes it easier to leave, and harder to arrive.
+
+::live top-built/own-price
 
 When we build a new space, which open sets should we buy? We have answered this question four times, [with four different rules][^four]. Were they four different ideas?
 

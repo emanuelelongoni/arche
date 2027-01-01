@@ -5,6 +5,8 @@ status: draft
 commission: the reading "what-local-choices-make" of the inquiry "sheaves" in docs/proposals/levels, asked for in issue 1582
 checks: dev.top.choices.classes.paper-rings/checks/
 mathematics: dev.top.choices.classes.paper-rings/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: top.sheaves.sheaf, capability: apply}
   - {atom: top.sheaves.cech, capability: apply}
@@ -33,6 +35,8 @@ Number the strips $0$, $1$, $2$. Turn strip $1$ if it does not fit to strip $0$.
 :::
 
 The even ways give the plain ring: one can choose an upper side for the whole ring. The odd ways give the [*Möbius strip*][^mobius]. Each part of it has an upper side, if one takes only a short part. But no choice of an upper side fits everywhere.
+
+::live top-sheaves/own-ring
 
 [^mobius]: ![mobius]
   A strip whose two ends are to be glued so that the arrows fit. One end needs a half turn. If one walks along the strip once around, one comes back on the other side of the paper.

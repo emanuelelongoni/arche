@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Three ways to tell two points apart
+  ask: 'Which three conditions ask open sets to tell two points apart? Why is the railway with two platforms not Hausdorff, though each platform has an open set that avoids the other?'
+  say: '$T_0$ asks for one open set with exactly one of the two points, $T_1$ for one around each that avoids the other, and Hausdorff for two such sets without a common point. Any open set around a platform contains all numbers $x \ne 0$ that are near enough to $0$. So two of them always overlap.'
+- part: What disjoint sets buy
+  ask: 'Two continuous maps $f, g : X \to Y$ agree on a dense set. Why do they agree everywhere if $Y$ is Hausdorff, and why not in general?'
+  say: 'If $f(x) \ne g(x)$, take disjoint open sets around the two values. The points that $f$ sends into the one and $g$ into the other form an open set around $x$, so it contains a point of the dense set, where the maps agree. That cannot be. With the two platforms as values there are two maps that differ at one point only.'
+- part: From a point to a set
+  ask: 'In a Hausdorff space one wants to separate a point $x$ from a set $K$ by open sets. Where does the simple attempt fail, and why does it succeed for a compact $K$?'
+  say: 'For each $y$ in $K$ take disjoint open sets $U_y$ around $x$ and $V_y$ around $y$. The union of the $V_y$ is open, but the intersection of infinitely many $U_y$ need not be. If $K$ is compact, finitely many $V_y$ cover it, and the intersection of the finitely many $U_y$ that belong to them is open.'
+- part: The same step once more
+  ask: 'How does one get from points to two closed sets in a compact Hausdorff space?'
+  say: 'Closed subsets of a compact space are compact. Each point of the one set can be separated from the whole of the other, which is compact. Finitely many of these open sets around points cover the first set, and the finitely many partners have an open intersection. So two disjoint closed sets have disjoint open sets around them.'

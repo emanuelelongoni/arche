@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: All around
+  ask: 'What is a neighbourhood of $x$? How does one recognise the open sets, if one knows all neighbourhoods?'
+  say: 'A set $N$ is a neighbourhood of $x$ if some open set $U$ has $x \in U \subseteq N$. It need not be open itself. The open sets are exactly those that are neighbourhoods of each of their points.'
+- part: Three rules, and a fourth
+  ask: 'The pixels obey three plain rules for neighbourhoods, and still they come from no space. What do they do wrong?'
+  say: 'If $N$ is around $x$, there must be a set $M$ around $x$ such that $N$ is around every point of $M$. The set $\lbrace -1, 0, 1 \rbrace$ is around $0$ only. With this fourth rule the points around which $N$ lies form an open set inside $N$, and the neighbourhoods come from exactly one topology.'
+- part: Where the room comes from
+  ask: 'Why does the fourth rule hold when a distance is given? Why does it not help the pixels that they have a distance too?'
+  say: 'If $y$ is in the ball $B(x, r)$, then the ball around $y$ with radius $r - d(y, x)$ lies in $B(x, r)$, by the triangle inequality. The pixels insisted on one fixed radius. Each set around $x$ has to be allowed a radius of its own.'
+- part: One point at a time
+  ask: 'How does one say that a map is continuous at a single point $x$? Why can one not say it with open sets around $f(x)$ and open sets of points?'
+  say: 'For every neighbourhood $N$ of $f(x)$ the points that $f$ sends into $N$ form a neighbourhood of $x$. These points need not form an open set, because $f$ may jump at other points. A map is continuous if and only if it is continuous at every point.'

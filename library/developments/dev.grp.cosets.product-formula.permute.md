@@ -7,6 +7,8 @@ purpose: >-
   For a reader who knows when a product of two subgroups is a subgroup, and what a normal subgroup is: what the equality
   of the two products says and does not say, how a subgroup between two others splits, and how near to normality
   permuting comes.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.product-is-subgroup, capability: apply}
   - {atom: grp.cosets.product-formula, capability: apply}
@@ -48,6 +50,8 @@ Let $H$ and $K$ be subgroups of $G$. If $hK = Kh$ for every $h$ in $H$, then $HK
 For $HK$ is the union of the sets $hK$, and $KH$ the union of the $Kh$. If $K$ is normal, then $hK = Kh$. If $H$ is normal, exchange the letters.
 
 ::drills sets-not-elements
+
+::live grp-cosets/own-pair show=orders begin=2
 
 :::pause
 Is this also necessary? In $S_4$ take the $8$ symmetries $D$ of the square and the $6$ permutations $S$ that leave $4$ in place. Two elements are common to both, $e$ and $(1\,3)$. Do $D$ and $S$ permute? And is $hS = Sh$ for $h = (1\,2\,3\,4)$?
@@ -96,6 +100,8 @@ Find $H$, $K$ and $L$ among the subgroups of $D_4$ for which $H(K \cap L) \neq H
 We need an $L$ that does not contain $H = \lbrace e, s \rbrace$. We know that $HK = \lbrace e, s, sr, r \rbrace$ contains $r$. So let $L$ be the rotations $R$. Then $HK \cap L = \lbrace e, r \rbrace$. But $K \cap L = \lbrace e \rbrace$, so $H(K \cap L) = \lbrace e, s \rbrace$.
 :::
 
+::live grp-cosets/own-pair show=third begin=2
+
 ## The law in the integers
 
 In $\mathbb{Z}$ the subgroups are the multiples of one number. Sums are given by the greatest common divisor, $a\mathbb{Z} + b\mathbb{Z} = \gcd(a, b)\mathbb{Z}$, and intersections by the least common multiple.
@@ -112,6 +118,8 @@ One can see it for each prime by itself. Let the prime occur $\alpha$ times in $
 
 [^clamp]: ![clamp]
   The dark dot is $\min(\alpha, \max(\beta, \gamma))$, and also $\max(\min(\alpha, \beta), \gamma)$. It does not matter which end one looks at first.
+
+::proofs law-and-primes
 
 ::drills push-to-the-end
 

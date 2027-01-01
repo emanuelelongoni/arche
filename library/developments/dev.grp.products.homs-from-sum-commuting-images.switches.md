@@ -6,6 +6,8 @@ commission: infinitely-many in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows how homomorphisms into and out of a product of two groups are made: why with infinitely many
   factors the product still receives freely, and why another group, the direct sum, must take over the sending.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.product-universal-property, capability: apply}
   - {atom: grp.products.homs-out-of-product, capability: apply}
@@ -37,6 +39,8 @@ The direct sum [grows step by step][^steps]. The sequences that are $e$ after th
 
 [^steps]: ![steps]
   For the switches: the $2$ states in which at most the first switch is on, the $4$ states in which only the first two may be on, and so on. Together they form $W$. In $P$ there is more.
+
+::live grp-products/switches
 
 ::drills finitely-many
 
@@ -135,6 +139,8 @@ Two states give the same element exactly when they [differ in only finitely many
 
 [^long-run]: ![long-run]
   Two states that give the same element of $P/W$, if they also agree at all places that are not drawn. After the line there is no difference.
+
+::live grp-products/switches show=long
 
 ::drills long-run
 

@@ -1,0 +1,30 @@
+.pack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pack span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 46px;
+  font-size: 15px;
+  font-feature-settings: "lnum";
+  color: var(--ink);
+  background: color-mix(in oklab, #f3cf9f var(--shade), #a9c98b);
+  border-radius: 6px;
+}
+.pack span[data-one] {
+  outline: 3px solid var(--ink);
+}
+@media (max-width: 720px) {
+  .pack {
+    gap: 4px;
+  }
+  .pack span {
+    width: 27px;
+    height: 36px;
+    font-size: 13px;
+  }
+}

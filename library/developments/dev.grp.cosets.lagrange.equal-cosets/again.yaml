@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The sizes are the easy half
+  ask: 'Why has $gH$ as many elements as $H$? What must one know about $H$ for this?'
+  say: 'The map $h \mapsto gh$ is undone by multiplying by $g^{-1}$, so it pairs the elements off. About $H$ one needs nothing: it works for every subset.'
+- part: 'When are two cosets the same?'
+  ask: 'By which elements can the coset $aH$ of a subgroup $H$ be named, and why?'
+  say: 'By its own elements, and by no others. If $aH = bH$, then $b \in bH = aH$. And if $b = ah$ with $h \in H$, then $bH = a(hH) = aH$, because $hH = H$. This is where one needs that $H$ is a subgroup.'
+- part: Two ways to see the cut
+  ask: 'A map gives a cut for nothing, and so does an equivalence relation. What is still to be shown?'
+  say: 'That the pieces are the cosets. The piece that contains $a$ is the set of all $g$ with $gH = aH$, and the criterion for equal cosets says that this set is $aH$.'
+- part: Counting
+  ask: 'How does Lagrange''s theorem come out of the two halves? What does it not say?'
+  say: 'The cosets cut the finite group $G$ into $[G:H]$ pieces, and each has $|H|$ elements. So $|G| = [G:H] \cdot |H|$. It does not give a subgroup for each divisor: $A_4$ has order $12$ and no subgroup of order $6$.'
+- part: When the group is infinite
+  ask: 'What remains of the theorem when nothing can be counted?'
+  say: 'Coordinates. Choose one element in each left coset of $H$, and let $T$ be the set of these. Then every $g$ is $th$ with $t \in T$ and $h \in H$ in one way only.'
+- part: Cutting the pieces again
+  ask: 'For $K \le H \le G$, why is each coset of $H$ cut into the same number of cosets of $K$?'
+  say: 'Multiplying by $g$ carries $H$ to $gH$, and it carries the cosets of $K$ in $H$ to cosets of $K$ in $gH$. So $[G:K] = [G:H]\,[H:K]$.'

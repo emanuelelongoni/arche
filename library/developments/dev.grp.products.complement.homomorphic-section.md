@@ -7,6 +7,8 @@ checks: dev.grp.products.complement.homomorphic-section/checks/
 purpose: >-
   For a reader who knows what a complement is: the same choice of representatives written as a map from the quotient,
   how this turns the search for a complement into equations for a few elements, and a quick reason why there may be none.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.complement-is-transversal-subgroup, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
@@ -87,6 +89,8 @@ Instead of $81$ choices there are three elements to test: $4 \cdot 1 = 4$, $4 \c
 
 The same works for every finite cyclic quotient. If $xN$ generates $G/N$ and has order $m$, then for each element $g$ of the coset $xN$ with $g^m = e$ there is exactly one homomorphic section that sends $xN$ to $g$, and there are no others.
 
+::live grp-cosets/own-points show=carry groups=z12,z8,d4,q8
+
 ::drills one-equation
 
 If the quotient is an infinite cyclic group, no positive power of a generator is the identity. So there is no equation to test, and every element of the coset will do.
@@ -150,6 +154,8 @@ This is a group: the inverse of $(a, b, c)$ is $(-a, -b, -c + ab)$, and in a pro
 
 Suppose that there were a complement $H$. It is isomorphic to $G/N$, and there one only adds the pairs $(a, b)$, so $H$ is abelian. Since $N$ commutes with everything, $G = NH$ would be abelian too. But $(1, 0, 0)(0, 1, 0) = (1, 1, 1)$, and in the other order the product is $(1, 1, 0)$.
 :::
+
+::live grp-cosets/own-points show=orders groups=z12,q8z,d4z,h27
 
 ## What to take with you
 

@@ -6,6 +6,8 @@ commission: in-and-out in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows direct products and homomorphisms: how homomorphisms into and out of a product are made from
   homomorphisms of the factors, where a condition is needed, and why the projections determine the product.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.direct-product, capability: apply}
   - {atom: grp.homs.homomorphism, capability: apply}
@@ -119,6 +121,8 @@ homomorphisms from $C_m \times C_n$ to $C_k$. For instance there are $4 \cdot 2 
 
 This fails even for the group $C_2 \times C_2$. Send the generator of the first factor to $(1\,2)$ and that of the second to $(1\,3)$, in $S_3$. Write the group with addition, so that these generators are $(1, 0)$ and $(0, 1)$. Their sum $(1, 1)$ has order two. But it would have to go to $(1\,2)(1\,3)$, which has order three. The image of an element of order two has order one or two.
 :::
+
+::live grp-products/joined
 
 ::drills sending
 

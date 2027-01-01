@@ -6,6 +6,8 @@ commission: testing-normality in docs/proposals/levels/designs/quotient-group.ya
 purpose: >-
   For a reader who knows what a normal subgroup is: how to prove normality from a few conjugates, how to recognise a
   normal subgroup by its classes, its order or the way it is made, and why normality depends on the group around it.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.normal-subgroup, capability: apply}
   - {atom: grp.cosets.normal-subgroup-equivalences, capability: apply}
@@ -79,6 +81,8 @@ All of them lie in $V$. So $V$ is normal in $S_4$.
 Four checks in place of ninety-six. But we used that $S_4$ is finite. That $V$ is finite would have been enough.
 :::
 
+::live grp-cosets/own-sub show=checks
+
 ## Do not forget the inverses
 
 In an infinite group the checks with $t^{-1}$ can be needed.
@@ -129,6 +133,8 @@ The sums only tell us where to look. One still has to see that each candidate is
 
 In the residues modulo $4$ under addition each class has one element, since the group is abelian. The set $\lbrace 0, 1 \rbrace$ contains $0$, and $2$ divides $4$. But $1 + 1 = 2$ is not in it.
 :::
+
+::live grp-cosets/own-sub show=classes
 
 ::drills classes
 
@@ -222,6 +228,8 @@ Find the normal closure of $s$ in $D_4$, and the normal closure of $(1\,2)$ in $
 +++
 The conjugates of $s$ are $s$ and $r^2s$, since $r^ksr^{-k} = r^{2k}s$. They are the reflections in the two diagonals. They generate $\lbrace e, r^2, s, r^2s \rbrace$. The conjugates of $(1\,2)$ are all transpositions, and they generate $S_4$, since each cycle is a product of transpositions. In both cases the element itself generates only a subgroup of order $2$.
 :::
+
+::live grp-cosets/own-sub show=closure begin=1
 
 ::drills making
 

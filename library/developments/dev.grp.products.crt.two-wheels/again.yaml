@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The order of a pair
+  ask: 'For which $m$ and $n$ is $C_m \times C_n$ cyclic, and why?'
+  say: 'Exactly when they have no common divisor except $1$. The pair $(1, 1)$ has order $\operatorname{lcm}(m, n)$, and this kills every pair. It is $mn$ exactly when $\gcd(m, n) = 1$.'
+- part: Several factors
+  ask: 'When is a product of several finite groups cyclic?'
+  say: 'When all of them are cyclic and no two of the orders have a common divisor except $1$. One must look at every two: $6$, $10$ and $15$ have no common divisor except $1$, but $C_6 \times C_{10} \times C_{15}$ is not cyclic.'
+- part: Splitting
+  ask: 'How does an element $a$ of order $12$ split into parts of the orders $3$ and $4$? Can one split a cyclic group of order $p^k$, for a prime $p$?'
+  say: 'Write $1 = 4 - 3$. Then $a = a^4 \cdot a^{-3}$. A cyclic group of order $p^k$ with $k \ge 1$ cannot be split into two groups with more than one element each, since it has only one subgroup of order $p$.'
+- part: Wheels that do not see everything
+  ask: 'When is there an $x$ with $x \equiv a \pmod m$ and $x \equiv b \pmod n$, for any $m, n \ge 1$?'
+  say: 'Exactly when $a \equiv b$ modulo $g = \gcd(m, n)$. That it is necessary is clear, and counting shows that nothing else is asked: there are $\operatorname{lcm}(m, n)$ such pairs, and as many positions are seen.'

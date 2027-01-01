@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: One element, written twice
+  ask: 'Let $hk = h''k''$ with letters from two subgroups. How are the two ways of writing connected?'
+  say: 'Sort the letters: $h^{-1}h'' = k\,k''^{-1}$ lies in $H$ and in $K$. Call it $x$. Then $h'' = hx$ and $k'' = x^{-1}k$. Each $x$ in $H \cap K$ gives a way, and different $x$ give different ways.'
+- part: The count
+  ask: 'Why may one divide $|H| \cdot |K|$ by $|H \cap K|$ to get $|HK|$, for finite subgroups?'
+  say: 'Because every element of $HK$ is written equally often, in $|H \cap K|$ ways. It does not matter whether $HK$ is a subgroup.'
+- part: What the set looks like
+  ask: 'Of what is $HK$ made, and how many pieces are there?'
+  say: 'Of whole cosets $hK$. Two elements $h$ and $h''$ of $H$ give the same coset exactly when they lie in one coset of $H \cap K$. So there are $[H : H \cap K]$ of them, also when the groups are infinite.'
+- part: Why it had to be even
+  ask: 'How can $HK$ be seen as an orbit, and what does this explain?'
+  say: 'The pairs $(h, k)$ act on $G$ by $g \mapsto hgk^{-1}$. The orbit of $e$ is $HK$, and the stabiliser of $e$ consists of the pairs $(x, x)$ with $x \in H \cap K$. Within one orbit each point is reached equally often.'
+- part: Something in the middle
+  ask: 'What takes the place of $H \cap K$ when $g$ stands between $h$ and $k$, and why?'
+  say: '$H \cap gKg^{-1}$. When one sorts the letters of $hgk = h''gk''$, those of $K$ have to be carried past $g$, and this conjugates them. Within one double coset the count is even, and from one to another it may change.'

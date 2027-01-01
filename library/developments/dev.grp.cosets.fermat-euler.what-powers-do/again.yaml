@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Who comes back
+  ask: 'For which $a$ do the powers of $a$ come back to $1$ modulo $m$, and why for no others?'
+  say: 'Exactly for those that are coprime to $m$. If $a^k \equiv 1$ with $k \ge 1$, then $a^{k-1}$ is an inverse of $a$. Conversely, two powers must agree at some time, and if $a$ is coprime to $m$ one may cancel until $1$ is left.'
+- part: 'At the latest after how many steps?'
+  ask: 'Why is $a^{\varphi(m)} \equiv 1 \pmod m$ if $a$ is coprime to $m$? How is the least such exponent related to $\varphi(m)$?'
+  say: 'Multiplying by $a$ only rearranges the $\varphi(m)$ classes with an inverse. So their product stays the same, and it is also multiplied by $a^{\varphi(m)}$. Cancel it. The least positive exponent divides every exponent that gives $1$, and so it divides $\varphi(m)$.'
+- part: 'How to calculate $\varphi$'
+  ask: 'How does one find $\varphi(m)$ from the prime factors of $m$?'
+  say: '$\varphi(p^k) = p^k - p^{k-1}$ for a prime $p$ and $k \ge 1$, since only the multiples of $p$ fall out. And $\varphi(mn) = \varphi(m)\,\varphi(n)$ if $m$ and $n$ are coprime, because the pairs of remainders fill a rectangle.'
+- part: 'Instead of rearranging: pairing'
+  ask: 'Why is $(p-1)! \equiv -1 \pmod p$ for a prime $p$?'
+  say: 'Put each class together with its inverse. Only $1$ and $-1$ are their own inverses, because $p$ divides $(x-1)(x+1)$ only if it divides one of the factors. So $1 \cdot (-1)$ is left.'
+- part: A test that needs no factor
+  ask: 'What does Fermat''s test prove about $n$, and what does it not prove?'
+  say: 'If $n$ does not divide $a$ and $a^{n-1}$ is not $1$ modulo $n$, then $n$ is certainly not prime, and one has not seen a factor. If it is $1$, nothing is proved: $341 = 11 \cdot 31$ passes with the base $2$, and $561$ with every base that is coprime to it.'

@@ -6,6 +6,8 @@ commission: the entry "lagrange" in docs/vision/level-2-map.md (level-2 unit "un
 checks: dev.grp.cosets.lagrange.equal-cosets/checks/
 mathematics: dev.grp.cosets.lagrange.equal-cosets/mathematics.yaml
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.order.equivalence-and-partition, capability: apply}
@@ -79,7 +81,7 @@ About $H$ we used nothing at all: the same line works for the translates $gS$ of
 
 Choose a set of your own, and see where it goes when it is moved.
 
-::live translates n=12 set=0,4,8
+::live grp-cosets/own-set
 
 ::drills tiles
 
@@ -117,6 +119,8 @@ Until now all we had asked of $H$ was that it contain $e$. Here, for the first t
 
 ::drills criterion
 
+::live grp-cosets/own-set show=names
+
 :::note
 ![circles]
 *See, do not only compare.* A test for two given cosets is useful. Whoever knows the subject sees more in it: at once, what all the cosets are.
@@ -153,6 +157,10 @@ Send each element to its coset:
 $$\pi : G \to G/H, \qquad \pi(g) = gH,$$
 
 where $G/H$ is the set of all left cosets. Now forget groups for a moment. *Any* map cuts the set it starts from into pieces, by [collecting the points that go to the same place][^fibres]. Every point goes somewhere, so none is left out; no point goes to two places, so none is in two pieces. The pieces are called the *fibres* of the map: one for each value that it takes.
+
+:::aloud
+$G/H$ | G modulo H, or G over H
+:::
 
 [^fibres]: ![fibres]
   Three fibres of $\pi$, each above the point it is sent to.

@@ -1,0 +1,16 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A test that is not fair to inverses
+  ask: 'Let $x$ pass for $H$ if $xHx^{-1} \subseteq H$. What do the elements that pass form, and what can be missing?'
+  say: 'They contain $e$ and are closed under products. But the inverse of an element that passes need not pass: doubling carries the shifts by integers into themselves, and halving does not. So they form a monoid, and not always a group.'
+- part: If both ways are open
+  ask: 'Which elements pass together with their inverse?'
+  say: 'Those with $xHx^{-1} = H$. They are the units of the monoid, and they form the normaliser $N_G(H)$.'
+- part: The same thing in cosets
+  ask: 'What does it say about $xH$ and $Hx$ that $x$ passes?'
+  say: 'That $xH \subseteq Hx$. So a left coset may lie properly inside a right coset of the same subgroup. For a finite $H$ this is impossible, since both have as many elements as $H$.'
+- part: When it cannot happen
+  ask: 'Name three assumptions, each of which makes $xHx^{-1} \subseteq H$ an equality.'
+  say: '$H$ is finite: count elements. $H$ has finite index in $G$: count cosets. $x$ has finite order $n$: then $x^{-1} = x^{n-1}$ passes too, as a product of elements that pass.'
+- part: A test that is safe
+  ask: 'How does one test on generators that $H$ is normal, without any assumption of finiteness?'
+  say: 'Test the generators and their inverses. Those for which both pass lie in the normaliser, and this is a subgroup. If it contains generators of $G$, it is $G$.'

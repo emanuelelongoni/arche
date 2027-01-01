@@ -6,6 +6,8 @@ commission: same-twist in docs/proposals/levels/designs/complements.yaml
 purpose: >-
   For a reader who can multiply in a semidirect product: when two actions give isomorphic products, why for a finite
   cyclic acting group only the image of the action counts, and when the action can be recovered from the group.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.semidirect-product, capability: apply}
   - {atom: grp.products.semidirect-structure, capability: apply}
@@ -128,6 +130,8 @@ Three. The powers of $2$ and the powers of $3$ are the same, namely all four num
 ![images]
 *Three images.* The automorphisms of $C_5$ are the multiplications by $1, 2, 4, 3$, here as the powers of $2$ around a circle. The dark ones occur if the generator of $C_4$ acts by $1$, by $4$, and by $2$ or $3$.
 :::
+
+::live grp-products/cyclic-twist show=orders
 
 ::drills images
 

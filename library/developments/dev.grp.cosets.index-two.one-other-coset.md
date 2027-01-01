@@ -6,6 +6,8 @@ commission: index-two in docs/proposals/levels/designs/index.yaml
 purpose: >-
   For a reader who knows left and right cosets: why two cosets leave no choice, how a subgroup of index two sorts the
   elements into even and odd ones, and what follows for squares, for other subgroups and for a second such subgroup.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.cosets.left-cosets-partition, capability: apply}
   - {atom: grp.cosets.coset-equality, capability: apply}
@@ -122,6 +124,8 @@ One can also count signs. If $g$ were odd, then $g^k$ would be a product of an o
 
 (So an element of odd order is always even in our sense.)
 
+::proofs square-and-signs
+
 If more than half of the elements of a finite group are squares, there is no room for a subgroup of index $2$.
 
 :::pause no
@@ -166,6 +170,8 @@ In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$
 :::
 
 ::drills half-or-all
+
+::live grp-cosets/half
 
 ## Two such subgroups give a third
 

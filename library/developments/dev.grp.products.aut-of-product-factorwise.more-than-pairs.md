@@ -6,6 +6,8 @@ commission: symmetries in docs/proposals/levels/designs/direct.yaml
 purpose: >-
   For a reader who knows how homomorphisms into and out of a product are made: which automorphisms a product has beside
   those of its factors, when there are no others, and how to write and count them as matrices.
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.products.homs-out-of-product, capability: apply}
   - {atom: grp.products.product-universal-property, capability: apply}
@@ -113,7 +115,7 @@ The only shear is then the identity. But for $G = H = S_3$ there is the exchange
 Let $G$ be a group that is not abelian and has no normal subgroup except $\lbrace e \rbrace$ and $G$. Then every automorphism of $G^n = G \times \cdots \times G$ permutes the $n$ entries and applies an automorphism of $G$ to each, which may be different ones. If $G$ is finite, there are $|\operatorname{Aut}(G)|^n \cdot n!$ of them.
 :::
 
-For $n = 2$ one can see this quickly, if one knows the normal subgroups of $G \times G$. There are only four: the trivial one, the two factors, and the whole group. So an automorphism either keeps both factors or exchanges them. For larger $n$ it is known that every normal subgroup of $G^n$ is the product of some of the factors. So the factors are the smallest normal subgroups except the trivial one, and an automorphism permutes them. If one undoes the permutation, every factor is carried to itself.
+For $n = 2$ one can see this quickly, if one knows the normal subgroups of $G \times G$. There are only four: the trivial one, the two factors, and the whole group. So an automorphism either keeps both factors or exchanges them. For larger $n$ it is also true that [every normal subgroup of $G^n$ is the product of some of the factors](/atom/grp.series.normal-subgroups-of-products-of-simple-groups). So the factors are the smallest normal subgroups except the trivial one, and an automorphism permutes them. If one undoes the permutation, every factor is carried to itself.
 
 For other groups this list need not be complete. It names what one should look for first.
 
@@ -185,6 +187,8 @@ Conversely, if both conditions hold, only $(0, 0)$ goes to $(0, 0)$: let $(s, t)
 
 [^orders]: ![orders]
   The elements $(s, t)$ of $C_4 \times C_2$, with $s$ to the right and $t$ upwards. The four of order $4$ are dark. Twice each of them is $(2, 0)$, which has a frame.
+
+::live grp-products/shears
 
 ::drills squares
 

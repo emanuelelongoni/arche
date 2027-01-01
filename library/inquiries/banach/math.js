@@ -12,7 +12,7 @@ export function split(set, at) {
   if (set.has(up) && set.has(right)) return "This clone cannot split. The fields above and to the right of it are both taken.";
   if (set.has(up)) return "This clone cannot split. The field above it is taken.";
   if (set.has(right)) return "This clone cannot split. The field to the right of it is taken.";
-  if (i + 1 >= SIZE || j + 1 >= SIZE) return "The board goes on for ever, but the picture ends here. Split another clone.";
+  if (i + 1 >= SIZE || j + 1 >= SIZE) return "The board goes on for ever, but the picture ends here. Try another clone, take a move back, or begin again.";
   const next = new Set(set);
   next.delete(at), next.add(up), next.add(right);
   return next;
@@ -117,10 +117,13 @@ function balanced(e) {
 export const along = (P, A, arrows) => A.reduce((s, a, i) => s + dot(arrows[i], sub(a, P)), 0);
 /** The same for every well, since the arrows have the sum 0. Here it is worked out without the well. */
 export const shadow = (A, arrows) => A.reduce((s, a, i) => s + dot(arrows[i], sub(a, A[0])), 0);
-/** P and A in the units of the picture, `unit` of them to a kilometre. */
+/** Two decimals, a half rounded up, also if the computer misses the half by a hair. */
+const hundredths = (x) => show(Math.floor(x * 100 + 0.5 + 1e-7) / 100);
+/** P and A in the units of the picture, `km` of them to a kilometre. At the best place both lengths are equal, and they are shown so. */
 export const townWords = (P, A, arrows, km = 1) => {
-  const w = arrows ? shadow(A, arrows) : 0, s = `The three pipes together are $${show(Math.max(w, total(P, A)) / km)}$ kilometres long.`;
-  return arrows ? `${s} Measured along the arrows it is $${show(w / km)}$ kilometres.` : s;
+  const w = arrows ? shadow(A, arrows) : 0, all = Math.max(w, total(P, A)), same = arrows && all - w < 1e-7 * km;
+  const s = `The three pipes together are about $${hundredths((same ? w : all) / km)}$ kilometres long.`;
+  return arrows ? `${s} Measured along the arrows it is about $${hundredths(w / km)}$ kilometres.` : s;
 };
 
 // rain: a net from the side, a line through points; the frame goes from the first to the last

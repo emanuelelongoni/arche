@@ -100,8 +100,9 @@ piles:
   show: 2
   place: after the recall on the map
   note: >-
-    *Could all choices be made at the same moment?* Then countable choice is enough. Is there a rule? Then nothing
-    is needed. Look for the rule first, for it is easily overlooked.
+    *Is there a rule?* Then nothing is needed. Look for it first, for it is easily overlooked. Otherwise ask whether
+    the sets from which one chooses are given beforehand, one for each natural number. Then countable choice is enough.
+    If each step only has to follow the one before, and there is always a next one, dependent choice is enough.
   items:
   - id: dev.set.choice.dependent.town-without-dead-ends/which-need-none
     marks:
@@ -152,25 +153,29 @@ piles:
       belief: Every sequence of choices is a case of dependent choice only.
     form: choice
     many: true
-    question: In which of these arguments is countable choice enough, as they stand?
+    question: >-
+      Let $A$ be a set of real numbers, $a$ a number outside $A$, and let there be points of $A$ as near to $a$ as
+      you like. In which of these instructions are the sets from which one chooses given beforehand, one for each
+      number, so that countable choice can be used as it stands?
     options:
-    - For each $n$ choose a point $x_n\in A$ with $|x_n-a|<\frac1n$.
+    - For each $n\ge1$ choose a point $x_n\in A$ with $|x_n-a|<\frac1n$.
     - >-
       Choose $x_0\in A$, and then, for each $n$, some $x_{n+1}\in A$ with $|x_{n+1}-a|<\frac12|x_n-a|$.
-    - For each $n$ choose a list of all elements of the countable set $A_n$.
-    - Choose a ball, then a ball inside it with half the radius, and so on.
+    - Countable sets $A_0,A_1,A_2,\dots$ are given. For each $n$ choose a list of all elements of $A_n$.
+    - In a town without dead ends, of which nothing else is known, choose a square, then a next one, and so on.
     notes:
     - ''
     - Which $x_{n+1}$ are allowed?
     - ''
-    - Which balls are allowed?
+    - Which squares are allowed?
     answer:
     - 0
     - 2
     explanation: >-
       In the first and the third all choices can be made at the same moment, for what is allowed for $n$ does not
-      depend on the other choices. In the second $x_{n+1}$ has to know $x_n$, and in the last each ball has to lie
-      in the one before.
+      depend on the other choices. In the second $x_{n+1}$ has to know $x_n$, and in the last each square has to follow
+      the one before. These are dependent choices as they stand. (For the second the next question shows a detour that
+      needs countable choice only.)
     lean:
       status: open
       scope: To be written.
@@ -200,8 +205,9 @@ piles:
     explanation: >-
       Choose $y_n\in A$ with $|y_n-a|<\frac1{n+1}$, all at once. Then go through this *list* with a rule: let $x_0=y_0$,
       and let $x_{n+1}$ be the first $y_k$ with $|y_k-a|<\frac12|x_n-a|$. There is one, since $x_n\ne a$ and the
-      distances of the $y_k$ become as small as one likes. The points $y_n$ themselves need not do it: the distances
-      $\frac1{n+1}$ do not halve, and $y_1$ may even be farther from $a$ than $y_0$.
+      distances of the $y_k$ become as small as one likes. The points $y_n$ themselves need not do it: the bounds
+      $\frac1{n+1}$ only say how large the distances may be at most. With $a=0$ and $y_0=\frac1{10}$, $y_1=\frac14$
+      both bounds are kept, and $y_1$ is farther from $a$ than $y_0$.
     lean:
       status: open
       scope: To be written.
@@ -329,8 +335,8 @@ piles:
       Writing down first the elements of $S_1$, then those of $S_2$, and so on, we get a list of all its elements.
     answer: 3
     explanation: >-
-      From a *set* with $n$ elements there is no first element, and nobody has said in which order they are to be
-      written. To order infinitely many finite sets is again an infinite number of choices. For finite sets of numbers
+      A *set* with $n\ge2$ elements does not say which of them is the first, and nobody has said in which order they
+      are to be written. To order infinitely many finite sets is again an infinite number of choices. For finite sets of numbers
       the usual order would do it. With lists the order has been chosen together with the elements. (Countable choice
       pays for this as well. So the proof can be saved, but not the payment.)
     lean:

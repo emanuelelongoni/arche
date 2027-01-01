@@ -101,7 +101,7 @@ Now draw as a car drives. The pencil never stands still, and its speed and its d
 :::piece turn
 :::
 
-*Send the pencil round.* The arrow shows where it is going, and the dial how far the arrow has turned. Can you draw a line with the turning number $3$? And one with $-1$?
+*Send the pencil round.* The arrow shows where it is going, and the dial how far the arrow has turned. At the end the whole way is marked. Can you draw a line with the turning number $3$? And one with $-1$?
 
 :::try kinds
 Find for each whole number a smooth closed line with this turning number. What does a small loop add to a line?
@@ -199,9 +199,9 @@ A year has about $365\frac14$ days, counted from noon to noon. How often does th
 +++ A hint
 How many days would there be in a year if the earth did not turn at all?
 +++ Ours
-Think of the half plane that begins at the axis of the earth and contains the place. It is noon there when the sun is in this half plane. We measure all directions against the distant stars. The direction from the earth to the sun turns once in a year, in the same sense in which the earth itself turns. If the earth turns $T$ times, the half plane overtakes the sun $T - 1$ times. So $T - 1 = 365\frac14$, and the earth turns about $366\frac14$ times. One turn is about four minutes shorter than a day.
+Choose a place that is not one of the poles. Think of the half plane that begins at the axis of the earth and contains the place. It is noon there when the sun passes through this half plane. We measure all directions against the distant stars, and we count parts of a turn too. The direction from the earth to the sun turns once in a year, in the same sense in which the earth itself turns. If the earth makes $T$ turns in a year, the half plane gains $T - 1$ turns on the sun. So $T - 1$ is about $365\frac14$, and the earth makes about $366\frac14$ turns. One turn is about four minutes shorter than a day.
 
-If it turned in the opposite sense just as fast, there would be $T + 1 = 367\frac14$ days.
+If it turned in the opposite sense just as fast, the half plane and the sun would move towards each other. Together they would make $T + 1$ turns, so there would be about $367\frac14$ days.
 
 The moon does turn, once on each way round the earth. If it did not turn, we would see all its sides one after the other, just as you see all sides of a person who walks round you and always looks to the north.
 :::
@@ -232,7 +232,7 @@ And nothing else is remembered. Let two closed lines have the same two numbers. 
 :::piece field
 :::
 
-*Choose two numbers for each line, and count how often the lines meet.* Then bend the dark line. Can you make them meet less often?
+*Choose two numbers for each line, and count how often the lines meet.* Each mark counts as one meeting. If there is a number beside it, such as ×2, the lines meet so many times there, too close together for separate marks. Then bend the dark line. Can you make them meet less often?
 
 :::try parallel
 Two lines have the numbers $(3, 1)$ and $(1, 2)$ and are straight. How often do they meet? Find two lines that never meet, although neither of them can be pulled together to a point.
@@ -397,7 +397,7 @@ Draw its shadow on the table. At each crossing leave a gap in the line that runs
 
 *Touch an arc to change its colour.* At each crossing two pieces of the rope cross. Look at three colours there: that of the piece above, and those at the two ends of the gap below it. The rule: *at each crossing these are either three equal colours or three different ones.* With a single colour this always works. On which of the three ropes can you use more than one colour?
 
-Now the rope is pulled about. What is allowed? It is not enough that the rope never meets itself. For one could pull a knot in it tighter and tighter, until it shrinks to a point and is gone. So let all the space round the rope move along with it. At the beginning everything is in its place. At each moment the whole space is carried to itself, so that different points stay different, without jumps, and also without jumps on the way back. And all this changes with the time without jumps. If this is so, we say that the rope is *moved*.
+Now the rope is pulled about. What is allowed? It is not enough that the rope never meets itself. For one could pull a knot in it tighter and tighter, until it shrinks to a point and is gone. At each moment before the end the knot would sit on a short piece of the rope, and this piece would get shorter and shorter until nothing is left of it. The rope would never meet itself, and it would never jump. So let all the space round the rope move along with it. At the beginning everything is in its place. At each moment the whole space is carried to itself, so that different points stay different, without jumps, and also without jumps on the way back. And all this changes with the time without jumps. If this is so, we say that the rope is *moved*.
 
 The shadow changes all the time. But one can also come from the first shadow to the last one by deforming the picture on the table and by finitely many steps of three kinds. A small loop is made or straightened. A piece is pushed over another one, or drawn back. A piece is pushed across a crossing, above it, below it, or between its two lines.
 
@@ -527,7 +527,7 @@ Whoever comes to a tip with the angle $\alpha$ turns by $180^\circ - \alpha$.
 +++ Ours
 At a tip with the angle $\alpha$ one turns by $180^\circ - \alpha$. Together this is $q \cdot 360^\circ$. So
 $$p \cdot 180^\circ - (\text{sum of the angles}) = q \cdot 360^\circ ,$$
-and the sum of the angles is $(p - 2q) \cdot 180^\circ$. For $q = 1$ this is the known sum of the angles in a polygon that bends only to the left. The star with five tips has $q = 2$, so the sum is $180^\circ$, as in a triangle, and it does not matter how it is distorted. A star with seven tips may have $q = 2$ or $q = 3$, with the sums $540^\circ$ and $180^\circ$.
+and the sum of the angles is $(p - 2q) \cdot 180^\circ$. For $q = 1$ this is the known sum of the angles in a polygon that bends only to the left. Join every second corner of a regular pentagon. This gives the star with five tips and five turns of $144^\circ$, so $q = 2$, and the sum is $180^\circ$, as in a triangle. It stays the same if the star is distorted without jumps, as long as each turn to the left stays between $0^\circ$ and $180^\circ$. For then the whole number $q$ cannot jump. A star with seven tips may have $q = 2$ or $q = 3$, with the sums $540^\circ$ and $180^\circ$.
 :::
 
 :::try parity
@@ -590,8 +590,8 @@ Graham Higman [invented these rules in 1951](https://en.wikipedia.org/wiki/Higma
 - Two smooth lines can be ironed into each other exactly if they have the same turning number, and for a line that does not meet itself it is $1$ or $-1$
 - A small coin that rolls along a smooth closed line with the turning number $k$ makes $k$ rounds more than on a straight line if it rolls on the right side, and $k$ fewer on the left side
 - On a screen without edges two whole numbers are remembered, and they can force two lines to meet
-- Between two nails a short word is remembered, and a row of cards proves it
-- Three colours prove that a knot is a knot, and that there are infinitely many of them
+- Between two nails a line whose beginning is held fast remembers a short word, and a row of cards can prove that two such words are different
+- Three colours prove that the simplest knot is a knot, and that there are infinitely many different knots. They do not show every knot: for the third rope it took five colours
 - There are spaces in which no procedure tells which lines are loose
 :::
 
@@ -604,5 +604,5 @@ A closed line that may be moved remembers what no permitted move can change. So 
 
 To know completely what is remembered one needs two proofs that go in opposite directions. The one shows how lines with the same memory can be moved into each other, by taking means, by pulling up or by crossing out. The other one shows that lines with different memories cannot be moved into each other, and for this one needs a witness that no move can deceive, such as a whole number or a shuffle of cards. For the ropes the colours are only a witness, and two different knots may have equally many.
 
-It is not always possible to read the memory. For the table with nails there is a method that always comes to an end. There are other spaces for which no method can decide of every line whether it is loose, although for each single line only one of the two is true.
+It is not always possible to read the memory. For the table with nails there is a method that always comes to an end, if the line consists of straight pieces and is given by the finite list of its corners. There are other spaces for which no method can decide of every line whether it is loose, although for each single line only one of the two is true.
 :::

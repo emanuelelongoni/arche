@@ -58,7 +58,7 @@ The circle with the radius $a$ has the area $\pi a^2$. Pressing multiplies this 
 
 The boundary belongs to the region, so corners may lie on it. In the circle a largest triangle exists, because the area depends continuously on the three corners, and these vary in a closed and bounded region. (Without the boundary there would be none.) Its corners lie on the circle, for a corner inside could be moved away from the opposite side. If two corners $A$, $B$ are held fast, the area is largest when the third is as far as possible from the line $AB$, and there it has equal distances from $A$ and $B$. This holds for each corner. So a largest triangle has three equal sides, and its area is $\frac{3\sqrt3}4a^2$. In the ellipse the largest area is $\frac{3\sqrt3}4ab$.
 
-In the circle one may turn the largest triangle as one likes. So in the ellipse there are infinitely many largest triangles, *one with a corner at each point of the curve*. If $a \ne b$, one cannot turn the ellipse in itself, except by a half turn, and these triangles do not all have the same shape. But all have the same area.
+In the circle one may turn the largest triangle as one likes. So in the ellipse there are infinitely many largest triangles, *one with a corner at each point of the curve*. All have the same area. But if $a \ne b$, they do not all have the same shape. Let $a > b$, and let the heights be pressed. In the circle take one largest triangle with a level side and another one without. All their sides have the length $\sqrt3a$. Pressing leaves the level side as long as it is and makes each other side shorter. So the longest side of the first triangle is longer than every side of the second. As their areas are equal, they cannot be similar.
 :::
 
 :::try centre
@@ -331,7 +331,7 @@ $$\ddot z = \tfrac12\Bigl(\tfrac12|w'|^2 - \frac\mu r\Bigr)z = \tfrac E2\,z .$$
 
 So behind each planet there is a point $z$ with the simplest of all laws, and the energy $E$ decides which one. Let the planet not run on a line through $0$. Then $z$ does not either.
 
-- $E < 0$: a spring, only stronger or weaker than ours. With $k = -\frac E2$ and the time $\sqrt k\,t$ it is ours. The point $z$ runs on an ellipse around $0$.
+- $E < 0$: a spring. It can be stronger or weaker than ours, and for $E = -2$ it is just ours. With $k = -\frac E2$ and the time $\sqrt k\,t$ it is ours. The point $z$ runs on an ellipse around $0$.
 - $E = 0$: no pull at all. The point $z$ runs evenly on a straight line.
 - $E > 0$: a spring that pushes, $\ddot z = \kappa^2z$ with $\kappa = \sqrt{E/2}$. Then $x = \dot z + \kappa z$ and $y = \dot z - \kappa z$ obey $\dot x = \kappa x$ and $\dot y = -\kappa y$. So $xe^{-\kappa t}$ and $ye^{\kappa t}$ are constant, and $z = \frac{x - y}{2\kappa}$ has the form $Ae^{\kappa t} + Be^{-\kappa t}$.
 
@@ -352,7 +352,11 @@ $XY = AB$ at every time. Compare $w - 4XY$ with $(X - Y)^2$.
 +++ Ours
 $w - 4AB = (X + Y)^2 - 4XY = (X - Y)^2$. So
 $$\begin{aligned}|w - 4AB| - |w| &= |X - Y|^2 - |X + Y|^2\\ &= -4\langle X, Y\rangle .\end{aligned}$$
-The lengths of $X$ and $Y$ change by opposite factors and their directions do not change. So $\langle X, Y\rangle = \langle A, B\rangle$ is constant. If $A$ and $B$ are not perpendicular, the curve lies on a branch of a *hyperbola* with the foci $0$ and $4AB$. If they are perpendicular, the difference is $0$, and the curve is the straight line in the middle between $0$ and $4AB$. It is the whole line: after a turn $z = ae^{\kappa t} + ibe^{-\kappa t}$ with real $a, b \ne 0$, so $w = a^2e^{2\kappa t} - b^2e^{-2\kappa t} + 2iab$, and the real part takes every value.
+The lengths of $X$ and $Y$ change by opposite factors and their directions do not change. So $\langle X, Y\rangle = \langle A, B\rangle$ is constant. If $A$ and $B$ are not perpendicular, all points $w$ lie on one branch of a *hyperbola* with the foci $0$ and $4AB$. If they are perpendicular, the difference is $0$, and all points lie on the straight line in the middle between $0$ and $4AB$.
+
+*It is the whole branch, or the whole line.* Put $R = |AB|$, let $\delta$ be the angle of $A$ minus the angle of $B$, and let $u = 2\kappa t + \ln\frac{|A|}{|B|}$. Turn the picture so that $4AB$ lies on the positive real axis. As $|X| = \sqrt R\,e^{u/2}$ and $|Y| = \sqrt R\,e^{-u/2}$, the point $w = X^2 + Y^2 + 2XY$ goes to
+$$2R\,\bigl(1 + \cos\delta\cosh u + i\sin\delta\sinh u\bigr) .$$
+Here $\sin\delta \ne 0$, and $u$ takes all real values. So the second coordinate takes every value. On the branch, and on the line, there is only one point for each second coordinate. So no point is missing.
 
 For a planet this cannot happen, for there the difference is positive. We have $\dot z = \kappa(X - Y)$ and $w' = \frac{2\dot z}{\bar z}$, so $\frac12|w'|^2 = 2\kappa^2\frac{|X - Y|^2}{|X + Y|^2}$. With $r = |X + Y|^2$ and $E = 2\kappa^2$ this gives
 $$\begin{aligned}\frac\mu r &= \tfrac12|w'|^2 - 2\kappa^2\\ &= \frac{2\kappa^2}r\bigl(|X - Y|^2 - |X + Y|^2\bigr) .\end{aligned}$$
@@ -376,7 +380,7 @@ Let $w$ move by the law $w'' = -\mu\frac w{|w|^3}$ with $\mu > 0$, and not on a 
 The library has another proof [with vectors](A:ana.ode.kepler) for the ellipse, and one [with the velocities](A:geo.mechanics.velocity-circle) for all three. In this one the three curves have three plain ancestors: a pull, a push, and nothing at all.
 
 :::try third
-Let $E < 0$ and let $a$ be the half length of the ellipse of the planet. Show that $E = -\frac\mu{2a}$ and that the planet needs the time
+Let $E < 0$ and let $a$ be half the length of the long axis of the planet's ellipse. Show that $E = -\frac\mu{2a}$ and that the planet needs the time
 $$T = 2\pi\sqrt{\frac{a^3}\mu}$$
 for one round.
 +++ A hint
@@ -384,7 +388,7 @@ Let $\ddot z = -kz$ with $k = -\frac E2$. The ball $z = \alpha e^{i\sqrt kt} + \
 +++ Another hint
 The planet is home when $z$ has become $-z$, after the time $t = \frac\pi{\sqrt k}$. How much is this on the clock $s$?
 +++ Ours
-Begin to count the time $t$ when $z$ is at an end of the long axis. Turn the picture so that this end lies on the positive real axis, and mirror it in this axis, if necessary, so that $z$ runs counterclockwise. Then $\alpha > \beta \ge 0$. Then $|z|^2 = \alpha^2 + \beta^2 + 2\alpha\beta\cos(2\sqrt kt)$, and $|\dot z|^2 = k\bigl(\alpha^2 + \beta^2 - 2\alpha\beta\cos(2\sqrt kt)\bigr)$. The half length of the planet's ellipse is $a = \alpha^2 + \beta^2$. So $k|z|^2 + |\dot z|^2 = 2ka$. And from $w' = \frac{2\dot z}{\bar z}$ and $E = -2k$ we get
+Begin to count the time $t$ when $z$ is at an end of the long axis. Turn the picture so that this end lies on the positive real axis, and mirror it in this axis, if necessary, so that $z$ runs counterclockwise. Then $\alpha > \beta \ge 0$. Then $|z|^2 = \alpha^2 + \beta^2 + 2\alpha\beta\cos(2\sqrt kt)$, and $|\dot z|^2 = k\bigl(\alpha^2 + \beta^2 - 2\alpha\beta\cos(2\sqrt kt)\bigr)$. Half the long axis of the planet's ellipse is $a = \alpha^2 + \beta^2$. So $k|z|^2 + |\dot z|^2 = 2ka$. And from $w' = \frac{2\dot z}{\bar z}$ and $E = -2k$ we get
 $$\begin{aligned}\frac\mu{|z|^2} &= \frac{2|\dot z|^2}{|z|^2} + 2k ,\\ \mu &= 2\bigl(|\dot z|^2 + k|z|^2\bigr) = 4ka .\end{aligned}$$
 So $k = \frac\mu{4a}$ and $E = -\frac\mu{2a}$. The clock of the planet shows
 $$\begin{aligned}T &= \int_0^{\pi/\sqrt k}|z|^2\,dt = \frac{\pi a}{\sqrt k}\\ &= \pi a\sqrt{\frac{4a}\mu} = 2\pi\sqrt{\frac{a^3}\mu} ,\end{aligned}$$
@@ -398,7 +402,7 @@ A spring that pulls more and more strongly and a Sun that pulls more and more we
 :::
 
 :::found
-Squaring the plane carries the ellipse around its centre to the ellipse around its focus. With the clock that the law of areas demands, the spring becomes gravity. Each planet with $E < 0$ comes from a spring, each with $E = 0$ from a free line, and each with $E > 0$ from a push. Around a given Sun the energy of a planet alone decides the length of its ellipse and its time. What is then left for the direction in which it starts?
+Squaring the plane carries the ellipse around its centre to the ellipse around its focus. With the clock that the law of areas demands, the spring becomes gravity. Each planet with $E < 0$ comes from a spring, each with $E = 0$ from a free line, and each with $E > 0$ from a push. Around a given Sun the energy of a planet alone decides the length of the long axis of its ellipse and its time. (The way along the whole ellipse can be longer or shorter, for it also depends on the width.) What is then left for the direction in which it starts?
 :::
 
 # As far as it goes
@@ -449,7 +453,7 @@ For $x = 0$ there is no parabola to throw along. To a point straight above one t
 
 ## The same around a Sun
 
-Now throw stones from a point $P$ at the distance $r_0$ from a Sun, all with the same speed, in all directions except straight at the Sun and straight away from it. Let that speed be too small to escape. Then $E = \frac12v^2 - \frac\mu{r_0}$ is the same for all of them and negative. So all stones run on ellipses of the same length $2a$ with $a = \frac\mu{2|E|}$, whatever the direction. (The size of the Sun is left out. It is a point here.)
+Now throw stones from a point $P$ at the distance $r_0$ from a Sun, all with the same speed, in all directions except straight at the Sun and straight away from it. Let that speed be too small to escape. Then $E = \frac12v^2 - \frac\mu{r_0}$ is the same for all of them and negative. So all stones run on ellipses whose long axes have the same length $2a$ with $a = \frac\mu{2|E|}$, whatever the direction. Their rounds also take the same time, but the ways that they travel in a round can differ. (The size of the Sun is left out. It is a point here.)
 
 :::try farther
 Where can the other focus of such an ellipse be? Which points $Q$ can be reached? Try it with $r_0 = 2$ and $a = 2$, and then in general.
@@ -464,7 +468,7 @@ This is every point of the circle except $(2a, 0)$. For that point the distance 
 
 Now let $Q$ not lie on the ray from $S$ through $P$. The stone passes $Q$ if also $|QF| = 2a - |QS|$. The two circles meet if
 $$|PQ| \le (2a - r_0) + (2a - |QS|) ,$$
-for the other condition, that $|PQ|$ is at least the difference $\bigl||QS| - r_0\bigr|$ of the radii, is always true. That $|QS| \le 2a$ follows: $|QS| \le |PQ| + r_0$, and together with the inequality this gives $2|QS| \le 4a$. And the left-out point $(2a, 0)$ is never needed, because its distances from $S$ and $Q$ have the sum $2a$ only if $Q$ lies on the segment from $S$ to it. So the points in reach outside the ray are those with
+for the other condition, that $|PQ|$ is at least the difference $\bigl||QS| - r_0\bigr|$ of the radii, is always true. That $|QS| \le 2a$ follows: $|QS| \le |PQ| + r_0$, and together with the inequality this gives $2|QS| \le 4a$. And the left-out point $F = (2a, 0)$ is never needed. If it were on the circle around $Q$, we would have $|SQ| + |QF| = 2a = |SF|$. Then $Q$ would lie on the segment from $S$ to $F$, and so on the ray. So the points in reach outside the ray are those with
 $$|QS| + |QP| \le 4a - r_0 .$$
 *The outer edge is an ellipse, and its foci are the Sun and the place of the thrower.* For $r_0 = 2$ and $a = 2$ the sum is $6$, so this ellipse has the half axes $3$ and $\sqrt8$. On the ray from the Sun through $P$ an ellipse around $S$ has only one point, and that is $P$. So the other points of this ray are not reached. The region has a slit there, because we have left out the straight throws.
 :::
@@ -474,7 +478,7 @@ The fountain is a limit of this. Move the Sun farther and farther away, $r_0 \to
 And with a fixed Sun and a fixed $P$ the number $4a - r_0$ grows without a limit when $E$ comes near $0$ from below. What happens at $E = 0$? This needs $v^2 = \frac{2\mu}{r_0}$, just $\sqrt2$ times the speed of a circle through $P$. Then the stones run on parabolas with the focus $S$, and *every point $Q$ outside the ray from $S$ through $P$ is in reach*. For draw the circles around $P$ and around $Q$ that go through $S$. Neither lies inside the other, since $\bigl||PS| - |QS|\bigr| < |PQ|$ outside the ray. So they have a common tangent with both circles on the same side. It does not go through $S$. The parabola with the focus $S$ and this line as its directrix goes through $P$ and through $Q$. Now throw a stone from $P$ along the *tangent* of this parabola, with the speed of escape, to the side on which its arc leads to $Q$. Its orbit is a parabola with the focus $S$ and the same tangent at $P$, and there is only one: by [the law of the mirror](A:geo.conics.reflection-parabola) the mirror image $G$ of $S$ in the tangent lies on the directrix, and the directrix is the line through $G$ perpendicular to $PG$. So the stone runs along our parabola. The thread sweeps over the area between $P$ and $Q$ at a constant rate that is not $0$, so the stone reaches $Q$ after a finite time.
 
 :::found
-On Earth all throws with the same speed have the same directrix, and around a Sun, below the speed of escape, all have the same length of orbit. Here the throws along the vertical line and along the line through the Sun are left out. The direction only moves a focus on a circle around the thrower. So the region in reach has a conic as its outer edge. On Earth it is a parabola around the thrower, and around a Sun an ellipse around both. But how do speed and direction change on the way?
+On Earth all throws with the same speed have the same directrix, and around a Sun, below the speed of escape, all orbits have a long axis of the same length. Here the throws along the vertical line and along the line through the Sun are left out. The direction only moves a focus on a circle around the thrower. So the region in reach has a conic as its outer edge. On Earth it is a parabola around the thrower, and around a Sun an ellipse around both. But how do speed and direction change on the way?
 :::
 
 # A circle of speeds
@@ -526,7 +530,7 @@ If $F \ne S$, then [for every tangent of the ellipse](A:geo.table.focal-product)
 +++ Ours
 The planet runs along the tangent at $P$. This is the crease, and the crease is perpendicular to the segment $FG$. At each moment the thread sweeps over area at the rate $\frac12|D(w, w')| = \frac12h|w'|$, because $h$ is the height over the side $w'$. This rate is $\frac L2$, so $h|w'| = L$. The crease halves $FG$, so $|FG| = 2h'$. And $hh' = b^2$. (If $F = S$, the ellipse is a circle, each crease halves a radius of the disc and is perpendicular to it, and $h = h' = a = b$.) So
 $$|w'| = \frac Lh = \frac{Lh'}{b^2} = \frac L{2b^2}\,|FG| .$$
-So the arrow from $F$ to $G$, a quarter turn further and in another scale, *is* the velocity. When the planet goes round, $G$ goes round the edge. *The edge of the paper disc is the circle of velocities, and the second focus is the point from which the arrows start.*
+Two arrows are perpendicular to $FG$ and have this length. Which of them is the velocity? Write $w = ru$ with $|u| = 1$, so $G = 2au$. Then $D(w, i(G - F)) = \langle w, G - F\rangle = r\bigl(2a - \langle u, F\rangle\bigr) > 0$, because $|F| < 2a$. And $D(w, w') = L$ is positive, too. So $w'$ points in the direction of $i(G - F)$. So the arrow from $F$ to $G$, a quarter turn further (counterclockwise) and in another scale, *is* the velocity. When the planet goes round, $G$ goes round the edge. *The edge of the paper disc is the circle of velocities, and the second focus is the point from which the arrows start.*
 :::
 
 The empty nail has a task after all: seen from it, the edge of the disc shows how fast the planet is. Richard Feynman went this way backwards in a lecture on 13 March 1964. He began with the circle of velocities, turned it by a right angle and folded the ellipse out of it.
@@ -591,7 +595,7 @@ As $r \le \frac q{1 - |e|} = a(1 + |e|) < 2a$, we get $|w - f| = 2a - r$, the st
 
 We have looked at the shadow on the table. What about the cut itself, up in the board? The shadow is the cut, pressed in the direction in which the board rises. So the cut is the shadow, stretched by the factor $\sqrt{1 + |e|^2}$. Take the $x$-axis in this direction. The shadow is symmetric to it. So its equation is $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$, or $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ with $x \ge a$, or $y^2 = cx$, if the zero of $x$ is put in the right place. (The condition $x \ge a$ picks one branch. On the other one the board would be below the table, and no pole has a negative height.) The stretching by $m = \sqrt{1 + |e|^2}$ changes only the numbers $a$ and $c$. So the cut is an ellipse, a branch of a hyperbola or a parabola as well. [Balls in the cone](R:dev.geo.conics.cone.same-at-both-ends) show the foci of the cut itself: two balls for an ellipse, one for a parabola, and for a hyperbola one in each half of the double cone.
 
-If the board is not level, these foci are not the points of the board above the foci of the shadow. For the ellipse the shadow has $b^2 = a^2(1 - |e|^2)$, and its foci have the distance $|e|a$ from its centre. The points above them have the distance $m|e|a$ from the centre of the cut. But the cut has the half axes $ma$ and $b$, so its own foci have the distance $\sqrt{m^2a^2 - b^2} = \sqrt2\,|e|a$ from its centre, and $m < \sqrt2$. For the hyperbola the same calculation with $b^2 = a^2(|e|^2 - 1)$ gives again $\sqrt2\,|e|a$, and there $m > \sqrt2$. For the parabola $y^2 = 4fx$ the cut is $y^2 = \frac{4f}mX$ with $X = mx$. Its focus is at $X = \frac fm$, and the point above the focus of the shadow is at $X = mf$.
+If the board is not level, these foci are not the points in which the vertical lines through the foci of the shadow meet the plane of the board. (For a hyperbola one of these points lies below the table.) For the ellipse the shadow has $b^2 = a^2(1 - |e|^2)$, and its foci have the distance $|e|a$ from its centre. The points of the plane on the vertical lines through them have the distance $m|e|a$ from the centre of the cut. But the cut has the half axes $ma$ and $b$, so its own foci have the distance $\sqrt{m^2a^2 - b^2} = \sqrt2\,|e|a$ from its centre, and $m < \sqrt2$. For the hyperbola the same calculation with $b^2 = a^2(|e|^2 - 1)$ gives again $\sqrt2\,|e|a$, and there $m > \sqrt2$. For the parabola $y^2 = 4fx$ the cut is $y^2 = \frac{4f}mX$ with $X = mx$. Its focus is at $X = \frac fm$, and the point on the vertical line through the focus of the shadow is at $X = mf$.
 
 ## Three looks at the sky
 
@@ -602,7 +606,7 @@ A planet has been seen at $(3, 4)$, at $(-3, 4)$ and at $(0, -2)$. The Sun is at
 +++ A hint
 How high are the three poles? Look for $h = q + e_1x + e_2y$.
 +++ Ours
-The poles have the heights $5$, $5$ and $2$. So $q + 3e_1 + 4e_2 = 5$, $q - 3e_1 + 4e_2 = 5$ and $q - 2e_2 = 2$. The first two give $e_1 = 0$. Then $6e_2 = 3$, so $e_2 = \frac12$ and $q = 3$. The orbit is $r = 3 + \frac y2$. On the axis: upwards $y = r$ gives $y = 6$, and downwards $y = -r$ gives $y = -2$. So the planet comes as near as $2$ and as far as $6$. The orbit is $8$ long, its centre is $(0, 2)$, and the other focus is $(0, 4)$.
+The poles have the heights $5$, $5$ and $2$. So $q + 3e_1 + 4e_2 = 5$, $q - 3e_1 + 4e_2 = 5$ and $q - 2e_2 = 2$. The first two give $e_1 = 0$. Then $6e_2 = 3$, so $e_2 = \frac12$ and $q = 3$. The orbit is $r = 3 + \frac y2$. On the axis: upwards $y = r$ gives $y = 6$, and downwards $y = -r$ gives $y = -2$. So the planet comes as near as $2$ and as far as $6$. The long axis of the orbit is $8$ long, its centre is $(0, 2)$, and the other focus is $(0, 4)$.
 :::
 
 :::try twice
@@ -623,7 +627,7 @@ Everything has fitted together so well that one may begin to believe that all pu
 :::
 
 :::try more
-Show that $r'' = \frac{L^2 - \nu}{r^3} - \frac\mu{r^2}$, where $L = r^2\theta'$. Suppose $\nu < L^2$. Look at a second point with the same distance $r$ but with the angle $\kappa\theta$. How must one choose $\kappa$ such that this point moves like an ordinary planet? What does the first one draw?
+Show that $r'' = \frac{L^2 - \nu}{r^3} - \frac\mu{r^2}$, where $L = r^2\theta'$. Suppose $\nu < L^2$. Look at a second point with the same distance $r$ but with the angle $\kappa\theta$. (Let $\theta$ change continuously, and count whole turns, too.) For which $\kappa$ does this point move like an ordinary planet? What does the first one draw?
 +++ A hint
 From $w = ru$ follows $w'' = (r'' - r\theta'^2)u + (2r'\theta' + r\theta'')n$. The second bracket is $\frac1r(r^2\theta')'$.
 +++ Another hint
@@ -631,11 +635,11 @@ The second point has the constant $\kappa L$ in place of $L$.
 +++ Ours
 The pull points to the Sun. So $r^2\theta' = L$ is constant, and $r'' - r\theta'^2 = -\frac\mu{r^2} - \frac\nu{r^3}$. With $r\theta'^2 = \frac{L^2}{r^3}$ this is the claim.
 
-For the second point $r^2(\kappa\theta)' = \kappa L$ is constant as well. It is an ordinary planet if $r'' - \frac{\kappa^2L^2}{r^3} = -\frac\mu{r^2}$. So take $\kappa^2L^2 = L^2 - \nu$, that is, $\kappa = \sqrt{1 - \frac\nu{L^2}}$. This is less than $1$, and only a little less if $\nu$ is small compared with $L^2$.
+For the second point $r^2(\kappa\theta)' = \kappa L$ is constant as well. It is an ordinary planet if $r'' - \frac{\kappa^2L^2}{r^3} = -\frac\mu{r^2}$. This means $\kappa^2L^2 = L^2 - \nu$, so $\kappa = \pm\sqrt{1 - \frac\nu{L^2}}$. Both signs are right: they give two possible second points, which are mirror images of each other. We take the positive root. Then the second point goes round in the same sense as the first. This $\kappa$ is less than $1$, and only a little less if $\nu$ is small compared with $L^2$.
 
 So the second point runs on a conic with a focus at the Sun, $r = q + \langle e, \cdot\rangle$, which means
 $$r = \frac q{1 - |e|\cos(\kappa\theta)} ,$$
-if one measures the angle from the direction of $e$. The first point has the same $r$ at the angle $\theta$. Let the conic be an ellipse that is not a circle. The second point is home when $\kappa\theta$ has grown by $2\pi$. Then the first one has the same distance as at the beginning, but $\theta$ has grown by $\frac{2\pi}\kappa$, more than a full round. So it is not home yet, except when $\frac1\kappa$ is a whole number. If $\nu$ is small compared with $L^2$, *the orbit is an ellipse that turns slowly*, a rosette. It closes exactly if $\kappa$ is a fraction of whole numbers. (If $e = 0$, the distance never changes, and the orbit is a circle.)
+if one measures the angle from the direction of $e$. Here $q = \frac{\kappa^2L^2}\mu = \frac{L^2 - \nu}\mu$. The first point has the same $r$ at the angle $\theta$. Let the conic be an ellipse that is not a circle. The second point is home when $\kappa\theta$ has grown by $2\pi$. Then the first one has the same distance as at the beginning, but $\theta$ has grown by $\frac{2\pi}\kappa$, more than a full round. So it is not home yet, except when $\frac1\kappa$ is a whole number. If $\nu$ is small compared with $L^2$, *the orbit is an ellipse that turns slowly*, a rosette. It closes exactly if $\kappa$ is a fraction of whole numbers. (If $e = 0$, the distance never changes, and the orbit is a circle. This can also happen to a planet that would run on an ellipse without the second pull: $e$ belongs to the second point and not to the old orbit.)
 :::
 
 So the curve that comes back is a guest and not the rule. In 1873 Joseph Bertrand proved how rare it is. Take the pulls towards a centre that depend smoothly on the distance alone, and among them those that allow stable circular orbits, that is, a small push changes such a circle only a little. There are only two of them for which *every* orbit closes that stays within bounds and does not run into the centre. They are the spring and the Sun.
@@ -651,11 +655,11 @@ The ladder, the shadow and the spring show a circle through a *linear map*. Two 
 
 The Sun, the fountain, the folded disc and the cone all say that *a distance is equal to a constant plus a linear function*. The distance from one place, drawn as a height, is a cone, which has a circle at each level above the tip. A constant plus a linear function is a flat board, and the curve lies where they meet. Here the special place becomes a focus.
 
-And $z \mapsto z^2$ leads from the first picture to the second. The centre becomes the focus and the spring becomes the Sun. That the same curve comes back is not an accident. But it does so only where one of these pictures is hidden, and most laws have none.
+And $z \mapsto z^2$ leads from the first picture to the second. The centre becomes the focus and the spring becomes the Sun. That the same curve comes back is not an accident. The square carries every orbit of the spring that is not on a line through the centre to an orbit of the Sun, and every orbit of the Sun with $E < 0$ that is not on a line through the Sun comes from a spring in this way. So it joins the two laws and not only single orbits. Other pulls can also have single orbits that are circles or ellipses. But if the pull depends smoothly on the distance alone and allows stable circles, then by Bertrand's theorem only the spring and the Sun make *every* orbit close that stays within bounds and away from the centre.
 :::
 
 :::found
-Over the plane of the planets stands one cone, and each orbit that is not on a line through the Sun lies under a flat cut of it. So three different places on it and the Sun fix such an orbit, and two different ones have at most two common points. A small change of the law destroys this: an ellipse that is not a circle begins to turn.
+Over the plane of the planets stands one cone, and each orbit that is not on a line through the Sun lies under a flat cut of it. So three different places on it and the Sun fix such an orbit, and two different ones have at most two common points. A small change of the law destroys this: if a second pull $\frac\nu{r^3}$ is added, with $\nu > 0$ small compared with $L^2$, an orbit that stays within bounds and is no circle is an ellipse that turns. From one farthest point to the next it needs a little more than a full round.
 :::
 
 # Your turn
@@ -663,7 +667,7 @@ Over the plane of the planets stands one cone, and each orbit that is not on a l
 
 ## Four problems
 
-Nothing says here which picture helps: the two turns, the square, the length of the orbit, the circle of speeds or the board.
+Nothing says here which picture helps: the two turns, the square, the long axis of the orbit, the circle of speeds or the board.
 
 :::try ring
 A ring lies fixed on the table, with an inner radius of $5$. A disc with the radius $\frac52$ rolls inside it along the edge without slipping. It has holes for a pen. What can one draw with it? What does a point on the rim of the disc draw?
@@ -682,13 +686,13 @@ What do all the orbits have in common, although they have different shapes?
 +++ Ours
 All pieces start at the same distance with the same speed. So they have the same energy, and by $E = -\frac\mu{2a}$ the same $a$ as the circle, $a = 3$. So all need the same time $T = 2\pi\sqrt{\frac{27}\mu}$ for one round. After this time each piece is back at the place of the explosion, *all at the same moment*, and so again after each further round. In between they are spread over ellipses that are fat or thin. Some pairs meet earlier, too: the piece that flies on like the satellite and the one that flies back along the same circle meet after half a round, on the other side of the Sun.
 
-A piece reaches $Q$ only if $|QS| + |QP| \le 4a - r_0 = 9$. So no piece ever leaves the ellipse with the foci $S$ and $P$, the Sun and the place of the explosion, that is $9$ long. As $|SP| = 3$, its half axes are $4.5$ and $\sqrt{18}$. (For pieces that fly out of the plane the same inequality holds. Then the region is the body that this ellipse fills if one turns it about the line $SP$.)
+A piece reaches $Q$ only if $|QS| + |QP| \le 4a - r_0 = 9$. So no piece ever leaves the ellipse with the foci $S$ and $P$, the Sun and the place of the explosion, whose long axis is $9$ long. As $|SP| = 3$, its half axes are $4.5$ and $\sqrt{18}$. (For pieces that fly out of the plane the same inequality holds. Then the region is the body that this ellipse fills if one turns it about the line $SP$.)
 :::
 
 :::try transfer
 Two planets run on circles with the radii $1$ and $4$ in the same plane and the same direction. The inner one needs one year. A ship leaves the inner planet, runs along half an ellipse that touches both circles, and meets the outer planet. How long is it under way? How much faster than the inner planet must it be at the start? (The pull of the planets themselves is neglected.) Where must the outer planet be when the ship leaves?
 +++ A hint
-Where is the Sun in this ellipse, and how long is the ellipse?
+Where is the Sun in this ellipse, and how long is its long axis?
 +++ Another hint
 For the speed use $\frac12v^2 - \frac\mu r = -\frac\mu{2a}$.
 +++ Ours
@@ -729,7 +733,7 @@ Edward Kasner and later Vladimir Arnold found the rule. The spring has $A = 1$, 
 
 Here an ellipse was found where nobody had put it. Two questions of this kind are still without a full answer.
 
-A ball on a table with an elliptic edge [never crosses a certain smaller ellipse](R:dev.geo.conics.table.never-forgets), or always passes between the foci, or always runs through a focus. The smaller ellipses are *caustics*: a path that touches one of them once touches it again after every bounce. One inside the other, they fill the whole table up to the segment between the foci. *Is the ellipse, with the circle, the only smooth table, curved everywhere to the same side, for which convex caustics fill a whole strip along the edge in this way?* George David Birkhoff is said to have asked this, about a hundred years ago. Vadim Kaloshin and Alfonso Sorrentino proved in 2016: if one changes an ellipse only a little and smoothly enough, and if for *every* whole number $q \ge 3$ the new table still has a convex caustic whose tangents belong to paths that close after $q$ bounces and one round, then it is an ellipse again. A thin strip along the edge promises such caustics only for large $q$. Misha Bialy and Andrey Mironov proved it for tables with a centre of symmetry, if the strip reaches from the edge at least as far as the caustic of the paths that close after four bounces. Without such a condition it is open.
+A ball on a table with an elliptic edge [never crosses a certain smaller ellipse](R:dev.geo.conics.table.never-forgets), or always passes between the foci, or always runs through a focus. The smaller ellipses with the same two foci as the table are *caustics*: a path that touches one of them touches it again after every bounce. One inside the other, they fill the whole table up to the segment between the foci. *Is the ellipse, with the circle, the only smooth table, curved everywhere to the same side, for which convex caustics fill a whole strip along the edge in this way?* George David Birkhoff is said to have asked this, about a hundred years ago. Vadim Kaloshin and Alfonso Sorrentino proved in 2016: if one changes an ellipse only a little and smoothly enough, and if for *every* whole number $q \ge 3$ the new table still has a convex caustic whose tangents belong to paths that close after $q$ bounces and one round, then it is an ellipse again. A thin strip along the edge promises such caustics only for large $q$. Misha Bialy and Andrey Mironov proved it for tables with a centre of symmetry, if the strip reaches from the edge at least as far as the caustic of the paths that close after four bounces. Without such a condition it is open.
 
 Two bodies that attract each other by Newton's law run on conics around each other, unless they move straight towards or away from each other. For more than two there are still special motions in which they do so: the shape of the whole group stays the same, and only its size and direction change. *For given masses in a plane, are there only finitely many such shapes?* For four bodies the answer is yes. For five, Alain Albouy and Vadim Kaloshin proved it in 2012 for nearly all masses. In October 2026 preprints appeared that claim the rest for five bodies and a part for six.
 

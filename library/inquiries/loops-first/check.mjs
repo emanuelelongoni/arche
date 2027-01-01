@@ -35,7 +35,8 @@ for (let k = 0; k < 12; k++) {
 // a stroke there and back has no turning number, and through the nails it has no word
 {
   const stroke = X.fromFinger(range(61).map((i) => [0.1 + (0.8 * i) / 60, 0.52])).map((p) => p.map((v) => Math.round(v * 1e4) / 1e4));
-  assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).startsWith("Here the direction is not clear"));
+  assert(X.unclear(stroke) < Infinity && X.turnWords(stroke, 240).includes("not clear how far"));
+  assert(X.turnWords(stroke, X.unclear(stroke)).startsWith("Here the pencil turns back sharply") && X.turnWords(stroke, 180).startsWith("The arrow shows the direction here. But"));
   assert(X.noWord(stroke).startsWith("The line runs into a nail"));
   // no number stands on a line that is drawn there and back
   const paper = (p) => p.map((q) => q.map((v) => Math.round(v * 1e4) / 1e4));
@@ -79,11 +80,32 @@ assert(tested > 30, `only ${tested} smooth lines`);
 // a line that has shrunk to a point has no direction, from the very beginning on
 {
   const paper = (p) => X.fromFinger(p).map((q) => q.map((v) => Math.round(v * 1e4) / 1e4)), point = paper(range(240).map((i) => [i % 2 ? 0.9 : 0.1, 0.52]));
-  assert(X.unclear(point) === 0 && X.turnWords(point, 0).startsWith("The pencil is standing still") && X.still(point, 0));
+  assert(X.unclear(point) === 0 && X.turnWords(point, 0).startsWith("The line has become too small") && X.still(point, 0));
   // sixteen narrow rounds: smoothing takes them off the nail, and this is said
   const rounds = range(240).map((i) => [0.2 + 0.18 * Math.cos((2 * Math.PI * i) / 15), 0.52 + 0.18 * Math.sin((2 * Math.PI * i) / 15)]);
   assert(X.word(rounds) === "a".repeat(16) && X.word(paper(rounds)) === "" && X.wordChange(rounds, paper(rounds)).includes("Smoothing has changed the short word"));
   assert.equal(X.wordChange(X.cords.one.points, X.cords.one.points), "");
+}
+// few points are enough for a line, and a line that has become tiny has no direction to show
+{
+  const six = [[0.5, 0.9], [0.1, 0.9], [0.1, 0.2], [0.9, 0.2], [0.9, 0.9], [0.5, 0.9]];
+  assert(X.enough(six) && X.word(X.fromFinger(six)) === "ab" && !X.enough([[0.5, 0.5], [0.6, 0.5]]));
+  const sixty = X.fromFinger(range(240).map((i) => [[0.1, 0.1], [0.9001, 0.1], [0.9001, 0.9001], [0.1, 0.9001]][i % 4]));
+  assert(X.tiny(sixty) && [0, 100, 240].every((i) => X.turnWords(sixty, i).startsWith("The line has become too small")));
+  for (const l of [...Object.values(X.lines), ...Object.values(X.cords)]) assert(!X.tiny(l.points));
+}
+// every meeting is counted by a mark
+for (const a of X.pairs) for (const b of X.pairs.slice(0, -1)) for (let k = 0; k <= 20; k++) {
+  const [p, q] = [X.numbers(a), X.numbers(b)];
+  assert.equal(X.marks(p, q, k / 20).reduce((s, m) => s + m.n, 0), X.meetings(p, q, k / 20).length);
+}
+assert(X.meetings([0, 0], [3, 1], 0.6).length === 8 && X.marks([0, 0], [3, 1], 0.6).some((m) => m.n === 2));
+// one piece over another: the gap is cut only when the piece between the crossings can be seen
+for (let k = 0; k <= 100; k++) {
+  const [y, x] = X.move("over", k / 100), two = Math.max(...x.points.map((p) => p[0])) > 35;
+  assert.equal(two, X.moveWords("over", k / 100).includes("two crossings"), k);
+  assert.equal(x.gap === "all", two && !X.moveWords("over", k / 100).includes("too close"));
+  assert(!y.gap);
 }
 // the gap of the little loop lies at its crossing
 for (let k = 0; k < 50; k++) {
@@ -96,6 +118,13 @@ for (let k = 0; k < 50; k++) {
 {
   const pts = range(480).map((i) => X.bean(i / 480));
   assert.equal(X.crossings(pts).length, 0);
+  close(X.sight([0, 0]), 0, 1e-4);
+  assert(range(20001).every((i) => X.bean(i / 20000)[1] > -1e-12));
+  assert(X.pairWords("short", 0.48).endsWith("turned by about 0.37 rounds.") && X.pairWords("long", 0.5).endsWith("turned by 0.5 rounds.") && X.pairWords("short", 1).endsWith("turned by 1 round."));
+  for (const way of ["short", "long"]) for (let k = 0; k <= 100; k++) {
+    const pair = X.pairAt(way, k / 100), a = X.sight(pair), [x, y] = X.bean(pair[0]), p = [150 + 92 * x, 235 - 92 * y], v = [Math.cos(a), -Math.sin(a)], l = 58;
+    assert(p[0] + l * v[0] >= 12 && p[1] + l * v[1] >= -28 && p[1] + l * v[1] <= 268, `${way} ${k} ${l}`);
+  }
   close(X.sightTurned("short", 1), 1, 1e-3);
   close(X.sightTurned("long", 1), 1, 1e-3);
   close(X.sightTurned("long", 0.5), 0.5, 1e-3);

@@ -10,9 +10,17 @@ export const area = ([a, b], [c, d]) => a * d - b * c;
 export const range = (n) => Array.from({ length: n }, (_, i) => i);
 const TAU = 2 * Math.PI;
 export const say = (x, d = 1) => {
-  const s = x.toFixed(d).replace(/\.0+$/, "");
-  return (/^-0?(\.0+)?$/.test(s) ? "0" : s).replace("-", "−");
+  const s = d ? x.toFixed(d).replace(/\.?0+$/, "") : x.toFixed(d);
+  return (s === "-0" ? "0" : s).replace("-", "−");
 };
+const NIL = 1e-12;
+/** A number in words: d decimals, or more if it is small, so that two digits say something. Only what is 0 up to errors of the calculation is called 0. */
+const digits = (x, d) => (Math.abs(x) < 10 ** (1 - d) ? Math.ceil(-Math.log10(Math.abs(x))) + 1 : d);
+const rounded = (x, d) => Math.abs(x) >= NIL && Math.abs(Number(x.toFixed(digits(x, d))) - x) > 1e-9 * Math.abs(x);
+const shown = (x, d) => (Math.abs(x) < NIL ? "0" : say(x, digits(x, d)));
+export const val = (x, d = 1) => `${rounded(x, d) ? "about " : ""}$${shown(x, d)}$`;
+/** The same after a letter in a formula: "= 2" or "≈ 1.73". */
+export const eq = (x, d = 1) => `${rounded(x, d) ? "\\approx" : "="} ${shown(x, d)}`;
 
 /* The ladder: its length, and a dot at the distance q from the foot along the line of the ladder. */
 export const LADDER = 5;
@@ -22,7 +30,7 @@ export const ladder = (phi, q) => {
 };
 export const ladderWords = (q, [x, y]) => {
   const rest = LADDER - q;
-  return `The dot is $${say(Math.abs(q))}$ from the foot and $${say(Math.abs(rest))}$ from the top${q < 0 ? ", beyond the foot" : rest < 0 ? ", beyond the top" : ""}. Now it is $${say(Math.abs(x))}$ ${x < -0.05 ? "behind the wall" : "from the wall"} and $${say(Math.abs(y))}$ ${y < -0.05 ? "below" : "above"} the floor.`;
+  return `The dot is $${say(Math.abs(q))}$ from the foot and $${say(Math.abs(rest))}$ from the top${q < 0 ? ", beyond the foot" : rest < 0 ? ", beyond the top" : ""}. Now it is ${val(Math.abs(x))} ${x < -NIL ? "behind the wall" : "from the wall"} and ${val(Math.abs(y))} ${y < -NIL ? "below" : "above"} the floor.`;
 };
 
 /* A board on a ladder with the length 2α. */
@@ -35,8 +43,8 @@ export const clampBoard = (w) => w.map((x, i) => Math.max(-BOARD[i], Math.min(BO
 export const boardAxes = (w) => [ALPHA + len(w), Math.abs(ALPHA - len(w))];
 export const boardWords = (w) => {
   const [a, b] = boardAxes(w), r = len(w);
-  const what = r < 0.06 ? "It draws a circle" : b < 0.06 ? "It runs to and fro on a segment" : `Its curve is $${say(2 * a)}$ long and $${say(2 * b)}$ wide`;
-  return `The pen is $${say(r)}$ from the middle of the ladder. ${what}.`;
+  const what = r < 0.06 ? "It draws a circle" : b < 0.06 ? "It runs to and fro on a segment" : `Its curve is ${val(2 * a)} long and ${val(2 * b)} wide`;
+  return `The pen is ${val(r)} from the middle of the ladder. ${what}.`;
 };
 
 /* A ball on a spring with z'' = −k z, for k = 1, 0, −1. */
@@ -58,7 +66,8 @@ const isFlat = (A, B) => Math.abs(area(A, B)) < 1e-9;
 const still = (A, B) => len(A) + len(B) < 1e-9;
 export const springWords = (A, B, t) => {
   const z = place(1, A, B, t), v = speed(1, A, B, t), [a, b] = halves(A, B);
-  return `$|z|^2 = ${say(dot(z, z), 2)}$ and $|z'|^2 = ${say(dot(v, v), 2)}$. ${still(A, B) ? "The ball stays in the centre." : isFlat(A, B) ? "The ball swings on a segment." : b < 0.03 ? "The ball runs round a very thin ellipse." : `The curve is $${say(2 * a, 2)}$ long and $${say(2 * b, 2)}$ wide.`}`;
+  const sum = dot(A, A) + dot(B, B);
+  return `$|z|^2 ${eq(dot(z, z), 2)}$ and $|z'|^2 ${eq(dot(v, v), 2)}$. Their sum is always ${val(sum, 2)}. ${still(A, B) ? "The ball stays in the centre." : isFlat(A, B) ? "The ball swings on a segment." : b < 0.03 * a ? "The ball runs round a very thin ellipse." : `The curve is ${val(2 * a, 2)} long and ${val(2 * b, 2)} wide.`}`;
 };
 
 /* The square of it, with the clock ds = |z|² dt. */
@@ -89,11 +98,11 @@ export const squareWords = (k, A, B) => {
   if (isFlat(A, B)) return "The point runs on a line through the centre, and its square on a line through the Sun.";
   if (k > 0) {
     const [a, b] = halves(A, B);
-    return `Left the ellipse has the half axes $${say(a, 2)}$ and $${say(b, 2)}$, and the pull comes from its centre. Right they are $${say((a * a + b * b) / 2, 2)}$ and $${say(a * b, 2)}$, and the Sun is $${say((a * a - b * b) / 2, 2)}$ away from the centre.`;
+    return `Left the ellipse has the half axes ${val(a, 2)} and ${val(b, 2)}, and the pull comes from its centre. Right they are ${val((a * a + b * b) / 2, 2)} and ${val(a * b, 2)}, and the Sun is ${val((a * a - b * b) / 2, 2)} away from the centre.`;
   }
   if (!k) return "Left nothing pulls, and the point goes on evenly on a line. Right it bends around the Sun and is pulled.";
   const m = dot(B, B) - dot(A, A), a = say(len(A), 2), b = say(len(B), 2), none = Math.abs(m) < 1e-9;
-  return `Left the point is pushed away from the centre. The first distance is $${a}$ and the first speed is ${none ? "the same number" : a === b ? `a little ${m > 0 ? "greater" : "less"}` : `$${b}$`}. ${none ? "Right the Sun has no strength, and the point runs evenly on a straight line." : m > 0 ? "Right it bends around the Sun and is pulled." : "Right it is pushed away by the Sun and bends the other way. No planet does this."}`;
+  return `Left the point is pushed away from the centre. The first distance is $${a}$ and the first speed is ${none ? "the same number" : a === b ? `a little ${m > 0 ? "greater" : "less"}` : `$${b}$`}. ${none ? "Right the Sun has no strength. The point runs on a straight line, and it runs evenly if one counts the time by the small dots on the right." : m > 0 ? "Right it bends around the Sun and is pulled." : "Right it is pushed away by the Sun and bends the other way. No planet does this."}`;
 };
 
 /* The fountain. On Earth H = 1. Around the Sun at 0 the thrower is at (2, 0), and all orbits have a = 2, μ = 1. */
@@ -131,7 +140,7 @@ export const crease = ({ M, d }) => {
   const u = by(1 / len(d), [-d[1], d[0]]), m = dot(M, u), R = 2 * DISC.a, s = Math.sqrt(m * m - dot(M, M) + R * R);
   return [add(M, by(-m - s, u)), add(M, by(-m + s, u))];
 };
-export const foldWords = (f, n) => `${n === 1 ? "One fold" : `${n} folds`}. The planet is $${say(f.r)}$ from the Sun. Its speed is $${say(len(f.v), 2)}$, if it is $1$ at the nearest point.`;
+export const foldWords = (f, n) => `${n === 1 ? "One fold" : `${n} folds`}. The planet is ${val(f.r)} from the Sun. Its speed is ${val(len(f.v), 2)}, if it is $1$ at the nearest point.`;
 
 /* The board on the cone h = |w|: h = q + e·x. */
 export const lidR = (q, e, t) => { const d = 1 - e * Math.cos(t); return d > 1e-6 ? q / d : Infinity; };
@@ -139,11 +148,11 @@ export const lidR = (q, e, t) => { const d = 1 - e * Math.cos(t); return d > 1e-
 export const lidWords = (q, e, top) => {
   const near = q / (1 + e), more = e >= 1 || q / (1 - e) > top + 1e-9 ? ` Only the part up to the height $${say(top)}$ is drawn.` : "";
   if (e < 1e-6) return `The board is level, $${say(q, 2)}$ above the Sun.`;
-  return `The board rises by $${say(e, 2)}$ for each unit. ${e < 1 ? `Its cut is closed. The shadow comes as near as $${say(near, 2)}$ to the Sun and goes as far as $${say(q / (1 - e), 2)}$.` : `The cut runs away and does not close. The shadow comes as near as $${say(near, 2)}$ to the Sun.`}${more}`;
+  return `The board rises by $${say(e, 2)}$ for each unit. ${e < 1 ? `Its cut is closed. The smallest distance of the shadow from the Sun is ${val(near, 2)}, and the greatest is ${val(q / (1 - e), 2)}.` : `The cut runs away and does not close. The smallest distance of the shadow from the Sun is ${val(near, 2)}.`}${more}`;
 };
 
 /* The ellipse that turns: r = q / (1 − e cos κθ), with κ = m/100. */
 export const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 export const rosette = (m, t) => 1 / (1 - 0.6 * Math.cos((m / 100) * t));
 export const rounds = (m) => 100 / gcd(m, 100);
-export const rosetteWords = (m, n) => (m === 100 ? "No second pull. The orbit is an ellipse and closes after one round." : `From one farthest point to the next the thread turns by $${say(36000 / m, 1)}^\\circ$. ${n >= rounds(m) ? `The orbit has closed after ${rounds(m)} rounds.` : `${n === 1 ? "One round is" : `${n} rounds are`} drawn, and it has not closed yet.`}`);
+export const rosetteWords = (m, n) => (m === 100 ? "No second pull. The orbit is an ellipse and closes after one round." : `From one farthest point to the next the thread turns by ${val(36000 / m, 1)} degrees. ${n >= rounds(m) ? `The orbit has closed after ${rounds(m)} rounds.` : `${n === 1 ? "One round is" : `${n} rounds are`} drawn, and it has not closed yet.`}`);

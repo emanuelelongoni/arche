@@ -9,7 +9,7 @@ export const say = (x, d = 3) => {
   return (/^-0\.?0*$/.test(s) ? s.slice(1) : s).replace("-", "−");
 };
 /** A small distance in words: never 0.0000000. */
-export const small = (x) => (x < 5e-8 ? "less than 0.00000005" : say(x, x < 1e-3 ? 7 : 4));
+export const small = (x) => (x < 1e-7 ? "less than 0.0000001" : say(x, x < 1e-3 ? 7 : 4));
 export const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 
 // Mirrors: a circle { c, r }, or the line of all x with x·n = h, for a vector n of length 1.
@@ -109,7 +109,7 @@ export function wayHome(z, most = 500) {
   for (let k = behind(z); k >= 0 && way.length < most; k = behind(z)) (way.push(k), (z = reflect(THREE[k], z)));
   return way;
 }
-/** All walls over the interval from 0 to 1: pairs of neighbours p/q, r/s, as long as the wall is wider than e. */
+/** All walls over the interval from 0 to 1: pairs of neighbours p/q, r/s, each wall with a width of at least e. */
 export function walls(e, p = 0, q = 1, r = 1, s = 1) {
   return 1 / (q * s) < e ? [] : [[p, q, r, s], ...walls(e, p, q, p + r, q + s), ...walls(e, p + r, q + s, r, s)];
 }
@@ -118,9 +118,11 @@ export const rise = (k, z) => { const t = 1 - 4 * ((z[0] - 0.5) ** 2 + z[1] ** 2
 /** A way from a first point [{ z }], with the mirror k as the next one. The same mirror twice leads back to the very point before, without new rounding. */
 export const go = (way, k) => (way.at(-1).k === k ? way.slice(0, -1) : [...way, { k, z: reflect(THREE[k], way.at(-1).z) }]);
 export const NAMES = ["the left line", "the right line", "the circle"];
+/** A positive height in words: never 0.0000. */
+export const sayHeight = (h) => (h < 1e-4 ? "greater than 0 and less than 0.0001" : say(h, 4));
 export const sayRoom = (z, steps, last) => {
   const b = behind(z);
-  return `${last}The point is at ${say(z[0])} ${z[1] < 5e-4 ? "+ a little i" : `+ ${say(z[1])}i`}, at the height ${say(z[1], 4)}. ${b < 0 ? `It is at home after ${many(steps, "reflection")}.` : `It is behind ${NAMES[b]}.`}`;
+  return `${last}The point is at ${say(z[0])} ${z[1] < 5e-4 ? "+ a little i" : `+ ${say(z[1])}i`}, and its height is ${sayHeight(z[1])}. ${b < 0 ? `It is at home after ${many(steps, "reflection")}.` : `It is behind ${NAMES[b]}.`}`;
 };
 
 // Addresses. An interval is [p, q, r, s] for p/q < r/s.

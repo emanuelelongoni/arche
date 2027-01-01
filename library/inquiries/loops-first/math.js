@@ -5,6 +5,8 @@ export const say = (x, n = 2) => {
   const t = n ? x.toFixed(n).replace(/\.?0+$/, "") : x.toFixed(0);
   return (t === "-0" ? "0" : t).replace("-", "−");
 };
+/** With "about" before it, if it had to be rounded to two places. */
+const told = (x) => `${Math.abs(x * 100 - Math.round(x * 100)) > 1e-6 ? "about " : ""}${say(x)}`;
 const mod = (a, n) => ((a % n) + n) % n;
 
 // ---- closed lines, as lists of points of the square from 0 to 1, with y upwards
@@ -41,7 +43,14 @@ export const smooth = (pts, times = 14) => {
   for (let k = 0; k < times; k++) out = out.map((p, i) => [0, 1].map((c) => (out[(i + n - 1) % n][c] + 2 * p[c] + out[(i + 1) % n][c]) / 4));
   return out;
 };
-export const fromFinger = (pts) => even(smooth(even(pts)));
+export const fromFinger = (pts) => even(smooth(even(pts))).map((p) => p.map((v) => Math.round(v * 1e7) / 1e7));
+/** Can one make a line of this stroke? It needs three different points. */
+export const enough = (pts) => new Set(pts.map(String)).size > 2;
+/** Is the line too small on the sheet to show its direction? */
+export const tiny = (pts) => {
+  const wide = [0, 1].map((c) => Math.max(...pts.map((p) => p[c])) - Math.min(...pts.map((p) => p[c])));
+  return Math.max(...wide) < 0.05 || pts.reduce((s, p, i) => s + Math.hypot(p[0] - pts[(i + 1) % pts.length][0], p[1] - pts[(i + 1) % pts.length][1]), 0) < 0.25;
+};
 
 /** How often the line goes round the dot a. */
 export const around = (pts, a) => {
@@ -138,10 +147,13 @@ export const unclear = (pts) => {
 };
 export const turning = (pts) => Math.round(turned(pts).at(-1));
 export const turnWords = (pts, i) => {
+  if (tiny(pts)) return "The line has become too small to show its direction. Draw a larger one.";
   if (still(pts, i)) return "The pencil is standing still here, so it has no direction. Draw a line without stops.";
-  if (i >= unclear(pts)) return "Here the direction is not clear. Draw a line without stops and without sharp turns back.";
+  const bad = unclear(pts);
+  if (i === bad) return "Here the pencil turns back sharply, so it is not clear to which side the direction turns. Draw a line without stops and without sharp turns back.";
+  if (i > bad) return `${i >= pts.length ? "The pencil is back. " : ""}The arrow shows the direction here. But at an earlier place the pencil stopped or turned back sharply, so it is not clear how far the direction has turned in all.`;
   const t = turned(pts), end = i >= pts.length;
-  return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${say(t[i])} rounds.`;
+  return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${told(t[i])} ${["1", "−1"].includes(say(t[i])) ? "round" : "rounds"}.`;
 };
 /** How often the line crosses itself. */
 export const crossings = (pts) => {
@@ -165,7 +177,7 @@ export const roll = (R, way, inside) => {
 };
 export const coinWords = (R, way, inside) => {
   const { rounds } = roll(R, way, inside);
-  return `${way >= 1 ? "It is back, and the coin has turned" : "So far the coin has turned"} ${say(rounds)} ${rounds === 1 ? "time" : "times"}.`;
+  return `${way >= 1 ? "It is back, and the coin has turned" : "So far the coin has turned"} ${told(rounds)} ${rounds === 1 ? "time" : "times"}.`;
 };
 
 // ---- the screen: two lines with whole numbers, the dark one bent
@@ -188,6 +200,15 @@ export const meetings = (one, two, bend, n = 6000) => {
     const now = h(i / n), lo = Math.min(old, now), hi = Math.max(old, now);
     for (let k = Math.ceil(lo); k < hi; k++) out.push((i - 1 + (hi > lo ? Math.abs((k - old) / (now - old)) : 0)) / n);
     old = now;
+  }
+  return out;
+};
+/** The meetings as marks on the screen of the width 1: those too close together for two marks share one. */
+export const marks = (one, two, bend, close = 0.015) => {
+  const out = [];
+  for (const t of meetings(one, two, bend)) {
+    const at = dark(one, bend, t).map((v) => v - Math.floor(v)), old = out.find((m) => Math.hypot(m.at[0] - at[0], m.at[1] - at[1]) < close);
+    old ? old.n++ : out.push({ at, n: 1 });
   }
   return out;
 };
@@ -310,6 +331,9 @@ export const knotWords = (R, colours) => {
 const steps = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 /** Up to here the little loop is large enough to show which of its two strands is above. */
 export const SEEN = 0.25;
+/** In the move "over": how far x reaches to the right, and how far beyond y it must reach so that the piece of y between the crossings is seen. */
+export const tip = (at) => -65 + 150 * at;
+export const ROOM = 27;
 export const move = (kind, at) => {
   if (kind === "loop") {
     // The two halves cross at u = -√p and u = √p. The gap is cut 18 to each side of this place.
@@ -321,8 +345,8 @@ export const move = (kind, at) => {
     return [{ points: part(-1.7, 0), colour: "x" }, { points: part(0, 1.7), colour: "x", gap: at <= SEEN ? part(u - d, u + d) : null }];
   }
   if (kind === "over") return [
-    { points: steps(1, (h) => [35, -105 + 210 * h]), colour: "y", gap: "all", name: ["y", [52, -92]] },
-    { points: steps(80, (h) => [-95 + (30 + 150 * at) * Math.exp(-(((h - 0.5) * 5) ** 2)), -105 + 210 * h]), colour: "x", gap: "all", name: ["x", [-112, -92]] },
+    { points: steps(1, (h) => [35, -105 + 210 * h]), colour: "y", name: ["y", [52, -92]] },
+    { points: steps(80, (h) => [-95 + (30 + 150 * at) * Math.exp(-(((h - 0.5) * 5) ** 2)), -105 + 210 * h]), colour: "x", gap: tip(at) >= 35 + ROOM ? "all" : null, name: ["x", [-112, -92]] },
   ];
   const y = 48 - 96 * at;
   return [
@@ -333,13 +357,22 @@ export const move = (kind, at) => {
 };
 export const moveWords = (kind, at) => {
   if (kind === "loop") return at <= SEEN ? "The piece crosses itself once." : at < 0.5 ? "The piece still crosses itself once. The little loop is now too small to show which strand is above." : "There is no crossing any more.";
-  if (kind === "over") return -65 + 150 * at < 35 ? "The two pieces do not cross in the picture." : "The piece x lies over y, with two crossings.";
-  return at === 0.5 ? "All three cross at one place. Go on." : `The lowest piece z runs on one side of the crossing of x and y${at > 0.5 ? ", now on the other one" : ""}.`;
+  if (kind === "over") return tip(at) < 35 ? (tip(at) < 25 ? "The two pieces do not cross in the picture." : "The two pieces do not cross yet. They are only drawn so thick that they touch.") : tip(at) < 35 + ROOM ? "The piece x lies over y, now with two crossings. They are still too close together to see the piece of y between them." : "The piece x lies over y, with two crossings.";
+  return at === 0.5 ? "All three cross at one place. Go on." : `${Math.abs(at - 0.5) < 0.25 ? "The three crossings are so close together that the picture does not show all pieces between them. " : ""}The lowest piece z runs on one side of the crossing of x and y${at > 0.5 ? ", now on the other one" : ""}.`;
 };
 
 // ---- a smooth line that does not meet itself, run through against the clock from its lowest point
 const beanAt = (a) => { const r = 1 + 0.3 * Math.cos(3 * a + 0.5) + 0.12 * Math.sin(2 * a); return [r * Math.cos(a), r * Math.sin(a)]; };
-const lowest = Array.from({ length: 7200 }, (_, i) => (TAU * i) / 7200).reduce((m, a) => (beanAt(a)[1] < beanAt(m)[1] ? a : m), 0);
+const sampled = Array.from({ length: 7200 }, (_, i) => (TAU * i) / 7200).reduce((m, a) => (beanAt(a)[1] < beanAt(m)[1] ? a : m), 0);
+// the lowest of these places is not yet the lowest of the line: there the height has the derivative 0
+const lowest = (() => {
+  let a = sampled;
+  for (let k = 0; k < 20; k++) {
+    const f = (b) => (-0.9 * Math.sin(3 * b + 0.5) + 0.24 * Math.cos(2 * b)) * Math.sin(b) + (1 + 0.3 * Math.cos(3 * b + 0.5) + 0.12 * Math.sin(2 * b)) * Math.cos(b);
+    a -= (f(a) * 2e-5) / (f(a + 1e-5) - f(a - 1e-5));
+  }
+  return a;
+})();
 export const bean = (s) => { const [x, y] = beanAt(lowest + TAU * s), [, low] = beanAt(lowest); return [x, y - low]; };
 export const pairAt = (way, u) => (way === "short" ? [u, u] : u <= 0.5 ? [0, 2 * u] : [2 * u - 1, 1]);
 /** The direction from the earlier place to the later one, and on the side s = t the direction of the pencil. */
@@ -355,4 +388,8 @@ export const sightTurned = (way, u, n = 800) => {
     old = now;
   }
   return sum / TAU;
+};
+export const pairWords = (way, at) => {
+  const [s, t] = pairAt(way, at), turn = sightTurned(way, at), v = Math.abs(turn - Math.round(turn * 100) / 100) < 1e-5 ? Math.round(turn * 100) / 100 : turn;
+  return `s = ${s.toFixed(2)}, t = ${t.toFixed(2)}. So far the arrow has turned by ${told(v)} ${say(v) === "1" ? "round" : "rounds"}.`;
 };

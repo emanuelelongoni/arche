@@ -147,6 +147,33 @@ assert.equal(X.reduce(X.MIRROR[0].slice(1) + X.MIRROR[1].slice(1)), ""); assert.
 // chapter 7: one free cell
 // (thirteen rows take some minutes: see notes.md)
 for (const n of [4, 7, 10]) { const free = X.tray(n).filter((h) => X.cover(n, X.BARS, X.tray(n).filter((c) => X.key(c) !== X.key(h)))); assert.deepEqual(free, [[(2 * (n - 1)) / 3, (n - 1) / 3]]); }
+{ // only the middle: the steps of the proof
+  const kinds = [[1, 0], [1, 1], [0, 1]], x = (w, p) => { const l = X.walk(w, p); return X.flat(l.at(-1))[0] - X.flat(p)[0]; }, near = (p, q) => assert(Math.abs(p - q) < 1e-9);
+  for (const c of "ab") assert.deepEqual(kinds.map((p) => x(c, p)).sort(), [-1, 0.5, 0.5]);
+  for (const w of ["A", "B", "ab", "ba"]) assert(kinds.every((p) => x(w, p) <= 1));
+  for (const p of kinds) { assert.deepEqual(X.walk("aBaBA", p).at(-1), X.walk("ba", p).at(-1)); assert.deepEqual(X.walk("bAbAB", p).at(-1), X.walk("ab", p).at(-1)); }
+  range(7).forEach((j) => near(x("aB".repeat(j), [1, 0]), j % 3 ? 1.5 : 0));
+  const down = X.flat(X.walk("abAB").at(-1)); near(down[0], 1); near(down[1], 2 * Math.sqrt(3)); // straight down from (1, 0)
+  for (const s of X.BARS) assert.deepEqual(about(word(s)), { a: 0, b: 0, six: 0 });
+  assert.deepEqual([about("AAA").a, about("bbb").b, about("aBaBaB").six], [1, 1, 1]);
+  for (const k of [1, 2, 3]) {
+    const n = 3 * k + 1, W = word(X.tray(n)), t = X.cover(n, X.BARS, X.tray(n).filter((c) => X.key(c) !== X.key([2 * k, k]))), of = new Map(t.flatMap((b, i) => b.map((c) => [X.key(c), i])));
+    const same = (c, d) => of.has(X.key(c)) && of.get(X.key(c)) === of.get(X.key(d));
+    let c = [2 * k, k], way = "";
+    while (c[0] < n - 1) {
+      const [i, j] = c, l = [i + 1, j], r = [i + 1, j + 1], u = [i + 2, j + 1];
+      if (!same(l, r)) { const left = !same(l, u); assert(left || !same(r, u)); way += left ? "A" : "B"; c = left ? l : r; }
+      else if (same(r, [i + 1, j + 2])) { way += "aBaBA"; c = [i + 1, j + 2]; }
+      else { assert(same(l, [i + 1, j - 1])); way += "bAbAB"; c = [i + 1, j - 1]; }
+    }
+    const P = X.reduce("aB".repeat(c[1]) + X.inverse(way)); // from the corner o to the free cell
+    near(x(P, [1, 0]), -k);
+    assert.deepEqual(about(W + P + X.inverse("abAB") + X.inverse(P)), { a: 0, b: 0, six: 0 });
+    const T = X.tray(n), free = new Set(T.map(X.key)); free.delete(X.key([2 * k, k]));
+    const ways = () => { const d = T.find((e) => free.has(X.key(e))); if (!d) return 1; let m = 0; for (const s of X.BARS) { const b = X.at(s, d).map(X.key); if (b.every((e) => free.has(e))) { b.forEach((e) => free.delete(e)); m += ways(); b.forEach((e) => free.add(e)); } } return m; };
+    assert.equal(ways(), 2 ** k);
+  }
+}
 { // with borrowed bars the cell at the tip can stay free on ten rows
   const list = [[4, 0, 1, 1], [4, 3, 2, 1], [3, 1, 1, 1], [5, 4, 1, 1], [8, 3, 0, 1], [8, 6, 0, 1], [1, 0, 1, 1], [6, 2, 1, 1], [5, 3, 1, 1], [9, 1, 0, 1], [9, 7, 0, 1], [9, 4, 0, 1], [2, 1, 2, 1], [6, 1, 1, 1], [7, 0, 1, 1], [3, 2, 1, 1], [3, 2, 2, -1], [4, 4, 2, 1], [1, 1, 2, 1], [7, 5, 0, 1]], sum = new Map();
   for (const [i, j, s, m] of list) for (const c of X.at(X.BARS[s], [i, j])) sum.set(X.key(c), (sum.get(X.key(c)) ?? 0) + m);

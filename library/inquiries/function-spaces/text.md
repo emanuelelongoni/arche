@@ -229,7 +229,7 @@ At the time $0$ the speed is $\frac{\sqrt k}2$, and this grows beyond all bounds
 We needed the speed only to know that nobody gets farther than $\frac\varepsilon4$ during a short part. For this the parts may be at most $\frac{\varepsilon^2}{16}$ long here. So this is enough: *for each $\varepsilon > 0$ there is one $\delta > 0$, the same for all movements of the list and for all times, such that nobody gets farther than $\varepsilon$ in a time shorter than $\delta$.*
 :::
 
-Such a list is called *equicontinuous*. In a compact room this demand is enough. It is also necessary, if not only the list itself but each endless part of it is to have a part that tends to a movement. This is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli).
+Such a list is called *equicontinuous*. In a compact room this demand is enough. It is also necessary, if not only the list itself but each endless part of it is to have a part that tends to a movement. This is [the theorem of Ascoli and Arzelà](A:top.mapping.ascoli), which speaks of all sequences whose members are taken from the list, in any order and with repetitions. Such a sequence has the property too. Either one member of the list occurs in it infinitely often, and then these places form a part that does not change at all. Or one can choose members from it that stand later and later in the list. They form an endless part of the list, and it has a part that tends to a movement.
 
 :::read R:dev.top.mapping.ascoli.notes-in-a-grid | When must some functions of a sequence crowd together?
 What one must demand if there is no speed, and why nothing less will do.
@@ -581,7 +581,7 @@ Divide the region into $9^d$ equal cells with the side $\frac19$. On each cell p
 So there are $2^{9^d}$ functions. Two different ones differ at the middle of some cell, by $\frac1{18} + \frac1{18} = \frac19$. This is more than $\frac2{20}$. So no two of them can share a report. For $d = 2$ one needs at least $2^{81}$ reports. For $d = 10$ one needs at least $9^{10} = 3\,486\,784\,401$ answers yes or no.
 :::
 
-So whoever wants to learn an unknown quantity that depends on ten numbers, and knows about it only that its values lie between two given bounds and that it is not steep, has a hopeless task. Yet finitely many reports are enough: one notes rounded values at the points of a fine grid. *Crowding is a promise without a date.*
+So it can be hopeless to learn an unknown quantity that depends on ten numbers, if one knows about it only that its values lie between $-1$ and $1$ and that it is nowhere steeper than $1$. Already for the error $\frac1{20}$ one may need more than three thousand million answers. This also depends on how far apart the bounds are. If the values lay between $0$ and $\frac1{10}$, the single report "always $\frac1{20}$" would be enough, without any answer. And finitely many reports are always enough: one notes rounded values at the points of a fine grid. *Crowding is a promise without a date.*
 
 # Your turn
 @ What would you take as an attempt?
@@ -655,7 +655,7 @@ Now let the lake be the square of all points with coordinates between $-2$ and $
 - Attempts, crowding, and a limit that keeps the demand: in this way one finds a best way out, a shortest leash, and a movement that obeys a law
 - If the movements have no end, the gap must be small during each bounded time, and this is the only meaning for which exactly the right families change without jumps
 - If one looks only at the times that are fractions, there is no right meaning at all
-- With too much room there need be no crowding, and with many variables it comes too late to be of use
+- With too much room there need be no crowding, and with many variables the number of reports that one needs can be very large
 :::
 
 :::answer 3

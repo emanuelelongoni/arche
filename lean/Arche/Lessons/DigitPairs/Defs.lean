@@ -38,8 +38,8 @@ def multiples₂ (b : ℕ) : AddSubgroup (ℤ × ℤ) := (multiples b).prod (mul
 /-- The quantity `x² + xy + y²`. -/
 def size (p : ℤ × ℤ) : ℤ := p.1 ^ 2 + p.1 * p.2 + p.2 ^ 2
 
-/-- `X` contains from each class modulo `b` one element for which `x² + xy + y²` is smallest,
-whichever is taken if there are several. -/
+/-- `X` consists of exactly one element of each class modulo `b`, one for which `x² + xy + y²`
+is smallest, whichever is taken if there are several. -/
 def IsHexagonal (b : ℕ) (X : Set (ℤ × ℤ)) : Prop :=
   IsReps (multiples₂ b) X ∧ ∀ p ∈ X, ∀ q, -p + q ∈ multiples₂ b → size p ≤ size q
 

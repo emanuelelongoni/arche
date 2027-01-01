@@ -104,18 +104,19 @@ export const pieces = {
 
   brackets(box) {
     const svg = picture(box, "-270 -150 540 300", "Opening brackets minus closing brackets, along the row, beginning with 0"), says = line(), n = 72;
-    let mirror = false, seed = 7;
+    const dice = X.dice(20270101);
+    let mirror = false, text0 = X.brackets(n, dice);
     const g = S("g", {}, svg);
     const show = () => {
       g.replaceChildren();
-      const row = X.brackets(n, seed, mirror), h = X.heights(row), lo = Math.min(...h), hi = Math.max(...h), k = Math.min(9, 190 / (hi - lo));
+      const row = mirror ? X.mirrored(text0) : text0, h = X.heights(row), lo = Math.min(...h), hi = Math.max(...h), k = Math.min(9, 190 / (hi - lo));
       const at = (i, y) => [-252 + 7 * i, 50 - k * (y - lo)];
       S("line", { x1: -252, x2: 252, y1: at(0, 0)[1], y2: at(0, 0)[1], class: "pm-hair" }, g);
       curve(g, h.map((y, i) => at(i, y)), "pm-curve");
       [0, 1].forEach((l) => text(g, 0, 92 + 34 * l, row.slice(36 * l, 36 * (l + 1)).join(""), "pm-row"));
       say(says, X.sayBrackets(row, mirror));
     };
-    box.append(says, choice([[false, "From the left"], [true, "From the right"]], mirror, (v) => ((mirror = v), show())), buttons([["Another text", () => ((seed = (seed * 31 + 17) % 99991), show())]]));
+    box.append(says, choice([[false, "From the left"], [true, "From the right"]], mirror, (v) => ((mirror = v), show())), buttons([["Another text", () => ((text0 = X.brackets(n, dice)), show())]]));
     show();
   },
 

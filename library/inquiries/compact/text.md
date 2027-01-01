@@ -139,16 +139,18 @@ A street is one kilometre long. At *each* of its points stands somebody with an 
 :::piece umbrellas
 :::
 
-*Choose the sizes.* The street is cut in halves, the halves again, and so on, until in each piece stands somebody whose umbrella covers the piece.
+*Choose the sizes.* The street is cut in halves, the halves again, and so on, as long as there is a piece in which nobody stands whose umbrella covers the whole piece. In the last choice the person at one third has no umbrella.
 
 :::try halves
-Why does the cutting always stop?
+In the three choices where everybody has an umbrella, why does the cutting always stop? And in "Nobody at one third", which piece still needs cutting after every round?
 +++ A hint
-What would happen if it did not stop? You know the endless branch.
+What would happen if it did not stop? You know the endless branch. For the second question, look at who could keep the point $\frac13$ dry.
 +++ Ours
-Each piece that is not yet covered by one of its people is cut into two. So the pieces are a family with at most two children each. If the cutting never stopped, there would be an endless line of pieces, each one half of the piece before, and none covered by somebody in it.
+First let everybody have an umbrella. Each piece that is not yet covered by one of its people is cut into two. So the pieces are a family with at most two children each. If the cutting never stopped, there would be an endless line of pieces, each one half of the piece before, and none covered by somebody in it.
 
 The left ends of these pieces never go back and stay on the street. So they have a limit $c$, and $c$ lies in each of the pieces. At $c$ stands somebody too, and their umbrella reaches a distance $r > 0$ to both sides. But one of the pieces is shorter than $r$, and it contains $c$. So it lies under this umbrella, and there was no reason to cut it. This is a contradiction.
+
+In "Nobody at one third" it is the piece with the point $\frac13$. Halving never cuts at $\frac13$, so after each round this point lies in exactly one piece. Whoever else stands in this piece has an umbrella that reaches less far than to $\frac13$, and the person at $\frac13$ has none. So nobody covers this piece, however often it is cut. The proof above breaks down at $c = \frac13$, where there is no $r > 0$.
 :::
 
 :::law Umbrellas
@@ -506,7 +508,7 @@ If one applies $f_1$ to $k + 1$ in all $k$ times, one gets $f_2(k) = 2k + 1$. Ap
 $$f_3(k) = 2^k(k + 2) - 1 .$$
 The game begins with step $1$. From a $3$ we get $f_3(1) = 5$, that is four steps. From a $4$ we get $f_4(1) = f_3(2) = 15$, that is fourteen steps. From a $5$ we get
 $$f_5(1) = f_4(2) = f_3(f_3(3)) = f_3(39) = 2^{39} \cdot 41 - 1 = 22\,539\,988\,369\,407 .$$
-So one can play for more than twenty-two million million steps. With a step in each second this takes more than seven hundred thousand years.
+So the game that begins with a $5$ lasts exactly $f_5(1) - 1 = 22\,539\,988\,369\,406$ steps, more than twenty-two million million. With a step in each second this takes more than seven hundred thousand years.
 :::
 
 And with a $6$? Then $f_6(1) = f_5(2) = f_4(f_4(3))$. We have $f_3(4) = 95$, and $f_3(95) = 97 \cdot 2^{95} - 1$ is larger than $10^{30}$. If one applies $f_3$ once more, one gets $f_4(3)$, so this number is larger than $2^{10^{30}}$. And $f_6(1)$ is larger than $2$ to the power $f_4(3)$. So it has far more than $10^{60}$ digits. The earth has about $10^{50}$ atoms, so one digit on each atom would not be enough. The game still ends, and there is still one number for all games. It is the *same law* that promises a bound in both cases. For the ten balls and a $3$ it is $111$. Here each bound is at least $f_6(1) - 1$, for the game of the hint has so many steps.

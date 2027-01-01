@@ -34,16 +34,19 @@ references:
 requires:
 - atom: grp.zoo.d4
   capability: apply
-  reason: It determines the products and conjugate cosets in $D_4$, such as $rN=\lbrace r,r^3\rbrace$ and $sN=\lbrace s,r^2s\rbrace$.
+  reason: It determines the products and conjugate cosets in $D_4$, such as $rN=\lbrace r,r^3\rbrace$ and $sN=\lbrace
+    s,r^2s\rbrace$.
 - atom: grp.cosets.quotient-group
   capability: apply
-  reason: It defines the quotient group $D_4/N$, whose elements are the cosets used as images, and gives its order formula $|D_4/N|=|D_4|/|N|$.
+  reason: It defines the quotient group $D_4/N$, whose elements are the cosets used as images, and gives its order
+    formula $|D_4/N|=|D_4|/|N|$.
 - atom: grp.homs.canonical-projection
   capability: apply
   reason: It says $\pi$ sends $g$ to $gN$, so the image of a subgroup is the set of cosets it meets.
 - atom: grp.homs.image-and-preimage
   capability: apply
-  reason: It is used for $\pi(A)$ and $\pi^{-1}(\pi(A))$, the image and preimage through which the common-image rows are described.
+  reason: It is used for $\pi(A)$ and $\pi^{-1}(\pi(A))$, the image and preimage through which the common-image
+    rows are described.
 - atom: grp.homs.image-preimage-formulas
   capability: apply
   reason: It gives $\pi^{-1}(\pi(A))=AN$ and the fact that all subgroups in a row have the same image as $AN$.
@@ -51,7 +54,12 @@ annotations:
   technique_note:
   - '[[tech.multiply-by-a-normal-subgroup]].'
   related_uses:
-  - The five images are all the subgroups of $D_4/N$, a group of order $4$ with every element of order
-    at most $2$, that is a copy of $V_4$; that every subgroup of a quotient is an image of a subgroup
-    containing $N$ is [[grp.homs.correspondence]]. Multiplying a subgroup by a normal subgroup to reach
-    the largest subgroup with the same image is the step that starts [[grp.homs.second-isomorphism]].
+  - The five images are all the subgroups of $D_4/N$, a group of order $4$ with every element of order at most $2$,
+    that is a copy of $V_4$; that every subgroup of a quotient is an image of a subgroup containing $N$ is [[grp.homs.correspondence]].
+    Multiplying a subgroup by a normal subgroup to reach the largest subgroup with the same image is the step that
+    starts [[grp.homs.second-isomorphism]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ImagesInD4ModCentre.lean
+  declaration: Arche.Lessons.EasyPieces.ImagesInD4ModCentre.main
+  scope: All ten subgroups and their images, the five classes with the largest member of each, and the facts on
+    AN of the last paragraph, for D4. The elements r and s are those of the abstract dihedral group, not permutations.

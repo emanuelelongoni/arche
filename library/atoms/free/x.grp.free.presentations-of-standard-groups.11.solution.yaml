@@ -25,11 +25,16 @@ references:
 requires:
 - atom: grp.free.coset-count-bound
   capability: apply
-  reason: The answer locates the error in the missing value of $6 \cdot b$, so the listed cosets fail the lemma's hypothesis of being closed under every generator.
+  reason: The answer locates the error in the missing value of $6 \cdot b$, so the listed cosets fail the lemma's
+    hypothesis of being closed under every generator.
 annotations:
   technique_note:
   - '[[tech.count-cosets-of-a-subgroup]].'
   related_uses:
   - The same hypothesis, checked in full, is cases (i) to (iv) of [[grp.free.symmetric-group-presentation.proof-count-cosets-of-the-previous-group]].
-    A table with an empty entry is exactly the state in which [[grp.free.coset-enumeration]] defines a
-    new coset.
+    A table with an empty entry is exactly the state in which [[grp.free.coset-enumeration]] defines a new coset.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CosetCountGap.lean
+  declaration: Arche.Lessons.EasyPieces.CosetCountGap.Exercise30.main
+  scope: Steps 2 to 4 and the table of step 5 hold, the six cosets are not closed because 6b is a seventh coset,
+    eight cosets are closed, and G has 24 elements with S4 as an image.

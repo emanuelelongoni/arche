@@ -13,8 +13,8 @@ source:
 solves: x.grp.free.reduced-words.13
 techniques:
 - atom: tech.track-a-parity-invariant
-  citation: '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried
-    through the product, since cancellation removes letters two at a time.'
+  citation: '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through the
+    product, since cancellation removes letters two at a time.'
 references:
 - grp.free.reduced-product-length
 - grp.permutations.sign
@@ -22,7 +22,8 @@ references:
 requires:
 - atom: grp.free.reduced-product-length
   capability: apply
-  reason: The formula $\ell(\rho(uv))=\ell(u)+\ell(v)-2\ell(c)$ gives the parity in the even case and the length $3+3-2=4$ in the counterexample.
+  reason: The formula $\ell(\rho(uv))=\ell(u)+\ell(v)-2\ell(c)$ gives the parity in the even case and the length
+    $3+3-2=4$ in the counterexample.
 - atom: grp.free.words-over-an-alphabet
   capability: apply
   reason: The argument compares parities of lengths and uses words of length $3$ in the counterexample.
@@ -31,13 +32,20 @@ requires:
   reason: A word is reduced if no two neighbouring letters are formal inverses, and this is checked for $u^{-1}$.
 - atom: grp.free.word
   capability: apply
-  reason: The inverse word $u^{-1}$ is formed by inverting and reversing the letters of $u$, and the solution argues from those inverted pairs.
+  reason: The inverse word $u^{-1}$ is formed by inverting and reversing the letters of $u$, and the solution argues
+    from those inverted pairs.
 annotations:
   technique_note:
-  - '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through
-    the product, since cancellation removes letters two at a time.'
+  - '[[tech.track-a-parity-invariant]]: the parity of the length of a reduced word is carried through the product,
+    since cancellation removes letters two at a time.'
   related_uses:
-  - In the free group the words of even length form a subgroup, of index $2$ when $X$ is non-empty (for
-    empty $X$ the free group is trivial and the index is $1$), the kernel of the homomorphism onto a group
-    of order $2$ that sends every letter to the element other than $e$; the sign of a permutation is a
-    parity of the same kind, in [[grp.permutations.sign]], and Exercise 6(b) uses the same parity.
+  - In the free group the words of even length form a subgroup, of index $2$ when $X$ is non-empty (for empty $X$
+    the free group is trivial and the index is $1$), the kernel of the homomorphism onto a group of order $2$ that
+    sends every letter to the element other than $e$; the sign of a permutation is a parity of the same kind, in
+    [[grp.permutations.sign]], and Exercise 6(b) uses the same parity.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ReducedEvenLength.lean
+  declaration: Arche.Lessons.EasyPieces.ReducedEvenLength.main
+  scope: 'Reduced words over every alphabet: even length is kept by reduced product and inverse, divisibility by
+    3 by the inverse only, with the witness of the text and its longest cancelling block. The general length formula
+    appears as a drop by an even number, without naming the cancelling block.'

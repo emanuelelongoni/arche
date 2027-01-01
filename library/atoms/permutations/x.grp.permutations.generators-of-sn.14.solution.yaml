@@ -38,7 +38,8 @@ requires:
   reason: The product rule for a homomorphism is used on products and powers in $S_n$ and on the chosen $g$.
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: It supplies the value at the identity and the relation between the value at an inverse and the inverse value.
+  reason: It supplies the value at the identity and the relation between the value at an inverse and the inverse
+    value.
 - atom: grp.foundations.abelian-group
   capability: apply
   reason: Commutativity of $A$ makes the conjugate of the value $u$ equal to $u$.
@@ -49,6 +50,10 @@ annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]], [[tech.conjugate-by-relabelling]].'
   related_uses:
-  - This is the proof of uniqueness in [[grp.permutations.sign-is-unique]]; the same two moves show that
-    the abelianisation of $S_n$ has order at most $2$ ([[tech.abelianise]]), and pin down the automorphisms
-    of a cyclic group in [[grp.homs.aut-of-cyclic]].
+  - This is the proof of uniqueness in [[grp.permutations.sign-is-unique]]; the same two moves show that the abelianisation
+    of $S_n$ has order at most $2$ ([[tech.abelianise]]), and pin down the automorphisms of a cyclic group in [[grp.homs.aut-of-cyclic]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/HomsFromSnToAbelian.lean
+  declaration: Arche.Lessons.EasyPieces.HomsFromSnToAbelian.main
+  scope: 'For every n at least 2 and every abelian group: one value u on all transpositions, u^2 = e, the image
+    {e, u}, and that the value at (1 2) determines the homomorphism.'

@@ -23,10 +23,16 @@ references:
 requires:
 - atom: grp.sylow.counting
   capability: apply
-  reason: The fact that an allowed value $k$ divides $m$ and that the allowed values of $n_3$ for $72$ are $1$ and $4$ comes from the counting theorem.
+  reason: The fact that an allowed value $k$ divides $m$ and that the allowed values of $n_3$ for $72$ are $1$ and
+    $4$ comes from the counting theorem.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]].'
   related_uses:
-  - '[[grp.sylow.false-factorial-converse]] is another converse that fails in the same family of tests;
-    [[grp.sylow.false-every-test-passed-means-simple]] shows that passing all of them proves nothing.'
+  - '[[grp.sylow.false-factorial-converse]] is another converse that fails in the same family of tests; [[grp.sylow.false-every-test-passed-means-simple]]
+    shows that passing all of them proves nothing.'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FactorialTests.lean
+  declaration: Arche.Lessons.EasyPieces.FactorialTests.main
+  scope: (a) for all n, the failure of (b) with the witness 72 and its numbers, and that no smaller n at any prime
+    is a witness.

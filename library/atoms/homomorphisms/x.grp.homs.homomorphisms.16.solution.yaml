@@ -21,8 +21,8 @@ source:
 solves: x.grp.homs.homomorphisms.16
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved,
-    and finiteness gives surjectivity.'
+  citation: '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness
+    gives surjectivity.'
 references:
 - grp.actions.orbit-stabiliser.proof-count-fibres
 - grp.foundations.even-order-has-involution
@@ -32,7 +32,8 @@ references:
 requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
-  reason: Step 1 uses $\alpha(yx^{-1})=\alpha(y)\alpha(x)^{-1}$, and Step 3 uses preservation of inverses together with $\alpha(\alpha(x))=x$.
+  reason: Step 1 uses $\alpha(yx^{-1})=\alpha(y)\alpha(x)^{-1}$, and Step 3 uses preservation of inverses together
+    with $\alpha(\alpha(x))=x$.
 - atom: grp.order.finite-injective-iff-surjective
   capability: apply
   reason: Step 2 passes from an injective map on the finite set $G$ to itself to surjectivity.
@@ -47,14 +48,20 @@ requires:
   reason: Step 5 uses that a finite group of even order has an element of order $2$, so $|G|$ must be odd.
 - atom: grp.homs.inversion-automorphism
   capability: apply
-  reason: 'Step 4 uses part 1: inversion, which equals the homomorphism $\alpha$, is a homomorphism only for abelian groups.'
+  reason: 'Step 4 uses part 1: inversion, which equals the homomorphism $\alpha$, is a homomorphism only for abelian
+    groups.'
 annotations:
   technique_note:
-  - '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness
-    gives surjectivity.'
+  - '[[tech.compare-sizes-to-force-equality]], in Step 2: injectivity of $\varphi$ is proved, and finiteness gives
+    surjectivity.'
   related_uses:
   - The existence of an element of order $2$ in a group of even order is [[grp.foundations.even-order-has-involution]].
-    Automorphisms that fix only $e$ are studied with [[grp.homs.automorphism-group]]; a finite group with
-    such an automorphism of prime order is nilpotent (Thompson's theorem), far beyond this lesson. The
-    count uses $\varphi$ as a map of sets, as in [[grp.actions.orbit-stabiliser.proof-count-fibres]].
-    The conclusions give $\varphi(x)=x^{-2}$ in the abelian group $G$, so $\varphi$ is a homomorphism.
+    Automorphisms that fix only $e$ are studied with [[grp.homs.automorphism-group]]; a finite group with such an
+    automorphism of prime order is nilpotent (Thompson's theorem), far beyond this lesson. The count uses $\varphi$
+    as a map of sets, as in [[grp.actions.orbit-stabiliser.proof-count-fibres]]. The conclusions give $\varphi(x)=x^{-2}$
+    in the abelian group $G$, so $\varphi$ is a homomorphism.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/FixedPointFreeInvolution.lean
+  declaration: Arche.Lessons.EasyPieces.FixedPointFreeInvolution.main
+  scope: 'The three conclusions for every finite group: the automorphism is inversion, the group is abelian, its
+    order is odd. The steps with the map x^-1 alpha(x) are not separate parts of the statement.'

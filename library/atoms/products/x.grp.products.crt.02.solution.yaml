@@ -26,15 +26,23 @@ requires:
   reason: The theorem decides cyclicity of the products from the common divisors of the factor orders.
 - atom: grp.products.order-in-product
   capability: apply
-  reason: It gives the order of $(1,1)$ and the upper bound on element orders as the least common multiple of the factor orders.
+  reason: It gives the order of $(1,1)$ and the upper bound on element orders as the least common multiple of the
+    factor orders.
 - atom: grp.products.lcm-equals-product
   capability: apply
-  reason: The lemma identifies the least common multiple with the product when no prime is shared, as in the cyclic cases.
+  reason: The lemma identifies the least common multiple with the product when no prime is shared, as in the cyclic
+    cases.
 - atom: grp.zoo.zn-is-a-group
   capability: apply
-  reason: The factor orders $2$, $3$, $4$, $5$, $6$, $9$, $10$ and $15$, and the order of the entry $1$, come from the description of $\mathbb{Z}/n$ as cyclic of order $n$.
+  reason: The factor orders $2$, $3$, $4$, $5$, $6$, $9$, $10$ and $15$, and the order of the entry $1$, come from
+    the description of $\mathbb{Z}/n$ as cyclic of order $n$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'
   related_uses:
   - '[[grp.products.eg-four-factors]]; Exercise 7; [[grp.permutations.order-from-cycle-type]].'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/CyclicProductsCrt.lean
+  declaration: Arche.Lessons.EasyPieces.CyclicProductsCrt.main
+  scope: 'Each of the five groups: cyclic with the named generator and its order, or not cyclic with the largest
+    order; and the general facts on coprime orders and least common multiples.'

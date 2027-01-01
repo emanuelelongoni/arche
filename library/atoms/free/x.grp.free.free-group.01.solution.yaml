@@ -35,10 +35,16 @@ requires:
   reason: The products $uv$, $vu$, $uvu^{-1}$ and $v^2$ are computed by multiplying the corresponding reduced words.
 - atom: grp.free.free-group
   capability: read
-  reason: The elements $u$ and $v$ and the products $uv$ and $vu$ are elements of the free group whose words are being reduced.
+  reason: The elements $u$ and $v$ and the products $uv$ and $vu$ are elements of the free group whose words are
+    being reduced.
 annotations:
   technique_note:
   - None from the registry; each part applies the definition of the product in $F(X)$.
   related_uses:
   - '[[grp.free.reduced-product-length]] gives the length of each product from the cancelled block; [[grp.free.eg-computing-in-f2]]
     does the same computations.'
+lean:
+  path: lean/Arche/Lessons/EasyPieces/ReducedWordsInF2.lean
+  declaration: Arche.Lessons.EasyPieces.ReducedWordsInF2.Exercise19.main
+  scope: The reduced word of each of the products (a) to (e), as an equation in the free group and as a reduced
+    list of letters.

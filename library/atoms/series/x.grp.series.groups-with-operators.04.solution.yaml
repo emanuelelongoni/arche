@@ -13,8 +13,8 @@ source:
 solves: x.grp.series.groups-with-operators.04
 techniques:
 - atom: tech.lift-from-a-quotient
-  citation: '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images
-    of normal subgroups of $G$ between $K$ and $H$).'
+  citation: '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images of normal
+    subgroups of $G$ between $K$ and $H$).'
 references:
 - grp.homs.correspondence
 - grp.series.chief-series
@@ -24,7 +24,8 @@ references:
 requires:
 - atom: grp.series.special-cases-of-operators
   capability: apply
-  reason: Part 2 tells us that the normal $G$-subgroups of $N$ are exactly the normal subgroups of $G$ contained in $N$.
+  reason: Part 2 tells us that the normal $G$-subgroups of $N$ are exactly the normal subgroups of $G$ contained
+    in $N$.
 - atom: grp.series.operator-composition-series
   capability: read
   reason: The terms $G$-simple and $G$-simple quotient used in both parts are defined there.
@@ -33,11 +34,17 @@ requires:
   reason: Part (b) works in the quotient groups $H/K$ and $G/K$ and with conjugation by $gK$.
 - atom: grp.homs.correspondence
   capability: apply
-  reason: It translates the condition that $H/K$ have no proper nontrivial subgroup normal in $G/K$ into the absence of a normal subgroup of $G$ strictly between $K$ and $H$.
+  reason: It translates the condition that $H/K$ have no proper nontrivial subgroup normal in $G/K$ into the absence
+    of a normal subgroup of $G$ strictly between $K$ and $H$.
 annotations:
   technique_note:
-  - '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images of
-    normal subgroups of $G$ between $K$ and $H$).'
+  - '[[tech.lift-from-a-quotient]] (part (b): normal subgroups of $G/K$ inside $H/K$ are the images of normal subgroups
+    of $G$ between $K$ and $H$).'
   related_uses:
-  - Chief factors are minimal normal subgroups of quotients in [[grp.series.chief-series]]; minimal normal
-    subgroups are studied in [[grp.series.minimal-normal-subgroup]].
+  - Chief factors are minimal normal subgroups of quotients in [[grp.series.chief-series]]; minimal normal subgroups
+    are studied in [[grp.series.minimal-normal-subgroup]].
+lean:
+  path: lean/Arche/Lessons/EasyPieces/OperatorSimpleMinimalNormal.lean
+  declaration: Arche.Lessons.EasyPieces.OperatorSimpleMinimalNormal.main
+  scope: Both equivalences for all groups, the action on H/K as conjugation in G/K, its invariant subgroups as the
+    subgroups normal in G/K, and the chief factor condition.

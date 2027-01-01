@@ -19,6 +19,7 @@ const SHOWS: Record<FaceId, ComponentType> = {
   line: dynamic(() => import("./Line"), { ssr: false }),
   spiral: dynamic(() => import("./Spiral"), { ssr: false }),
   stripes: dynamic(() => import("./Stripes"), { ssr: false }),
+  hinge: dynamic(() => import("./Hinge"), { ssr: false }),
 };
 
 /** Reference as it looks on one day, without a word above it (its name is there for whoever hears the page), and the ways from here. It stands under the page of the day and is fetched once that is there. `touch`: somebody is busy with it. */

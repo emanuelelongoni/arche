@@ -124,3 +124,11 @@ test("whoever asks why gets theorems, and whoever asks whether may get a false c
   assert.ok(kinds("is every abelian group cyclic").slice(0, 4).includes("refuted-claim"));
   assert.equal(kinds("counterexamples about continuous functions")[0], "refuted-claim");
 });
+
+test("the star of a C*-algebra stays in a title that is found", () => {
+  const found = index().docs.find((d) => d.id === "ana.cstar.representation")!;
+  assert.match(found.plain, /^Every C\*-algebra/);
+  assert.match(found.name, /^Every C\*-algebra/);
+  assert.ok(first("C*-algebra operators", 10).includes("ana.cstar.representation"));
+  assert.deepEqual(index().docs.filter((d) => /\*\*/.test(d.plain)).map((d) => d.id), []);
+});

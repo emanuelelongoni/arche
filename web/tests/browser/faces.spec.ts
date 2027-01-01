@@ -268,3 +268,71 @@ test("the spiral and the line fit a window that becomes lower, and the right but
     expect(left).toBeLessThan(200);
   }).toPass();
 });
+
+test("titles turn on a word, by hand and by keyboard, and the word leads to the entry", async ({ page }) => {
+  const face = await open(page, "hinge");
+  const rows = face.locator(".hinge li");
+  await expect(rows.first()).toBeVisible();
+  for (const w of await rows.locator("a").allInnerTexts()) expect(w.toLowerCase()).toBe("never");
+  // The same word stands on the axis in every title, and no title is cut off.
+  await expect(async () => {
+    const places = await rows.evaluateAll((all) => all.map((li) => ({ word: li.querySelector("a")!.getBoundingClientRect().left, left: li.getBoundingClientRect().left, right: li.getBoundingClientRect().right })));
+    for (const p of places) {
+      expect(Math.abs(p.word - places[0].word)).toBeLessThan(1);
+      expect(p.left).toBeGreaterThanOrEqual(0);
+      expect(p.right).toBeLessThanOrEqual(1280);
+    }
+  }).toPass();
+  // A press on another word keeps its title and turns the others.
+  const other = face.locator(".hinge [data-at]").nth(6);
+  const word = (await other.innerText()).toLowerCase();
+  const id = await other.evaluate((e) => (e.closest("[data-id]") as HTMLElement).dataset.id!);
+  await other.click();
+  await expect(rows.locator("a").first()).toHaveText(new RegExp(`^${word}$`, "i"));
+  await expect(face.locator(`[data-id="${id}"] a`)).toHaveText(new RegExp(`^${word}$`, "i"));
+  await expect(face.getByRole("status")).toHaveText(word);
+  // From the keyboard: along a title, and the focus stays on it.
+  await face.getByRole("button", { name: "without" }).click();
+  await rows.locator("a").first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(rows.locator("a").nth(1)).toBeFocused();
+  const now = await rows.nth(1).getAttribute("data-id");
+  await page.keyboard.press("ArrowRight");
+  const turned = face.locator(`[data-id="${now}"] a`);
+  await expect(turned).toBeFocused();
+  await expect(turned).not.toHaveText("without");
+  expect((await page.request.get((await turned.getAttribute("href"))!)).status()).toBe(200);
+});
+
+test("on a phone the title that was pressed stays and can be read, whatever word it was", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, timezoneId: "Europe/Rome" });
+  const page = await context.newPage();
+  const face = await open(page, "hinge");
+  const words = face.locator(".hinge [data-at]");
+  await expect(words.first()).toBeVisible();
+  for (let i = 0; i < 12; i++) {
+    const word = words.nth((i * 7) % (await words.count()));
+    const id = await word.evaluate((e) => (e.closest("[data-id]") as HTMLElement).dataset.id!);
+    await word.evaluate((e) => (e as HTMLElement).click());
+    const title = face.locator(`[data-id="${id}"]`);
+    await expect(async () => {
+      const box = (await title.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(391);
+    }).toPass();
+    expect(await title.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(11.9);
+  }
+  await context.close();
+});
+
+test("where the library has no titles for the hinge, the page is whole", async ({ page }) => {
+  await page.route("**/faces/hinge.json", (r) => r.fulfill({ json: { words: [], titles: [] } }));
+  await page.clock.setSystemTime(new Date(`${plus(FIRST_FACE, FACE_PLAN.indexOf("hinge"))}T12:00:00+01:00`));
+  const answer = page.waitForResponse("**/faces/hinge.json");
+  await page.goto("/");
+  await page.locator(".face").scrollIntoViewIfNeeded();
+  await answer;
+  await page.waitForTimeout(300);
+  await expect(page.locator(".face footer").getByRole("link", { name: "Reference" })).toBeVisible();
+  await expect(page.locator(".hinge")).toHaveCount(0);
+});

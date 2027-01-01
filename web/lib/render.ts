@@ -191,7 +191,16 @@ export function texText(s: string): string {
     .replace(/\\/g, "");
 }
 
-export const plainTitle = (id: string) => texText(label(id).replace(/\*+/g, ""));
+/** Takes the stars of Markdown away, which stand in pairs around words or begin a line, and leaves the star of a C*-algebra and those in formulas. */
+export const unstarred = (s: string) => {
+  const formulas: string[] = [];
+  return s
+    .replace(/\$\$[^]+?\$\$|\$[^$]+\$/g, (f) => `\uE000${formulas.push(f) - 1}\uE001`)
+    .replace(/^\s*\*\s+/gm, "")
+    .replace(/(?<![\p{L}\p{N}*])(\*{1,3})(?=[^\s*])((?:(?!\n\s*\n)[^])*?[^\s*])\1(?![\p{L}\p{N}*])/gu, "$2")
+    .replace(/\uE000(\d+)\uE001/g, (_, i: string) => formulas[Number(i)]);
+};
+export const plainTitle = (id: string) => texText(unstarred(label(id)));
 
 /** Markdown as plain text, for what is read aloud. */
-export const plainText = (s: string) => texText(s.replace(REF, (_, id: string, w?: string) => w ?? plainTitle(id)).replace(/\*+/g, ""));
+export const plainText = (s: string) => texText(unstarred(s.replace(REF, (_, id: string, w?: string) => w ?? plainTitle(id))));

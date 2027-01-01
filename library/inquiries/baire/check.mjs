@@ -58,9 +58,9 @@ for (let g = 0; g < 60; g++) {
   assert(!"70710678118654752440".startsWith(d.join("")));
   // the digits of the root, asked for one at a time: the wrong digit is the right one plus 1
   const right = [];
-  for (let k = 0; k < 60; k++) right.push((X.reply("root", right)[0] + 9) % 10);
+  for (let k = 0; k < 400; k++) right.push((X.reply("root", right)[0] + 9) % 10);
   const s = right.reduce((v, x) => v * 10n + BigInt(x), 0n);
-  const lim = 10n ** 120n / 2n;
+  const lim = 10n ** 800n / 2n;
   assert(s * s <= lim && (s + 1n) * (s + 1n) > lim);
 }
 for (const w in X.wishes) for (const n of [0, 1, 5]) words(X.penWords(w, [7, 3], n));
@@ -117,6 +117,7 @@ for (const [n, k] of [[1, 2], [3, 2], [2, 2], [4, 3], [6, 4]]) {
 
 // digits and primes: symmetric, obliging, and partners keep the lines
 assert(X.byDigits(1, 6) && X.byDigits(2, 6) && !X.byDigits(0, 6));
+assert.deepEqual([X.firstPoints("digits", 0), X.firstPoints("primes", 0), X.firstPoints("digits", 1)], [[], [], [0]]);
 const primes = X.firstPoints("primes", 40);
 assert.deepEqual(primes.slice(0, 5), [5, 13, 17, 29, 37]);
 for (const p of primes) for (const q of primes) if (p !== q) {
@@ -141,7 +142,24 @@ for (let g = 0; g < 60; g++) {
 }
 console.log(`   partners: ${none} of 60 games met a partner above the bound`);
 
-// the series: the sums keep their past and come within the margin; the same with twice as many points
+// the series: what is added is x^(m+1) times a polynomial, so the coefficients up to x^m stay as they are
+{
+  const { at, wt } = X.points(400), m = 2, s = at.map((x) => 0.3 * x - 0.2 * x * x);
+  const added = (f, eps) => {
+    const r = X.follow(at, wt, s, f, m, eps, 60), free = r.m - m, far = at.map((x, i) => [x, (r.sum[i] - s[i]) / x ** (m + 1)]).filter(([x]) => x > 0.2);
+    // a polynomial with `free` coefficients is known from `free` of its points
+    const on = range(free).map((k) => far[Math.round(((k + 0.5) * (far.length - 1)) / free)]);
+    for (const [x, y] of far) {
+      const z = on.reduce((a, [u, v], i) => a + on.reduce((p, [t], j) => (i === j ? p : (p * (x - t)) / (u - t)), v), 0);
+      assert(Math.abs(y - z) < 1e-6, `the powers up to ${m} were touched: ${y} ${z}`);
+    }
+    return r.m;
+  };
+  assert.equal(added(at.map((x, i) => s[i] + x ** 3 - 2 * x ** 4 + x ** 6), 1e-9), 6);
+  const last = added(at.map((x) => x), 0.1);
+  assert(last > 4 && last < 20, `${last}`);
+}
+// the sums come within the margin; the same with more points
 {
   const run = (n) => {
     const { at, wt } = X.points(n);
@@ -153,8 +171,6 @@ console.log(`   partners: ${none} of 60 games met a partner above the bound`);
       assert(c(0) === 0 && h.every((y, i) => Math.abs(c((i + 1) / 5) - y) < 1e-9));
       const f = at.map(c), r = X.follow(at, wt, s, f, m, X.EPS, X.MOST);
       assert(r && r.m > m && r.sum.every((v, i) => Math.abs(v - f[i]) <= X.EPS));
-      // what was added is tiny near 0, as x^(m+1) is
-      if (m > 100) at.forEach((x, i) => x < 0.05 && assert(Math.abs(r.sum[i] - s[i]) < 1e-6));
       out.push([m + 1, r.m]), (s = r.sum), (m = r.m), words(X.seriesWords(out));
     }
     return out;

@@ -37,7 +37,7 @@ Imagine a rod between $x$ and $y$.
 The distance of $x$ and $y$ stays the same. So $|x - y|^2 = (x-y)\cdot(x-y)$ has the derivative $0$, and this derivative is $2\,(v(x) - v(y)) \cdot (x - y)$.
 :::
 
-We shall see that two velocities determine all the others. Suppose that some point $c$ has velocity $0$. Then every other point $x$ has a velocity perpendicular to $x - c$. This looks like a turn about $c$, and it is one:
+We shall see that two velocities determine all the others. Suppose that some point $c$ has velocity $0$. Then every other point $x$ has a velocity perpendicular to $x - c$. If not all points have the velocity $0$, this looks like a turn about $c$, and it is one:
 
 :::try centre
 Let $J$ be the quarter turn to the left, $J(x_1, x_2) = (-x_2, x_1)$. Show that for every velocity of the plate there are a vector $t$ and a number $\omega$ with $v(x) = t + \omega J x$ for all $x$. Then show: either all points have the same velocity, or exactly one point of the plane has velocity $0$. (Choose the origin and the unit so that $0$, $(1,0)$ and $(0,1)$ lie on the plate, and imagine the plate continued to the whole plane.)
@@ -58,27 +58,27 @@ So at each instant a plate that moves either **shifts** or **turns about one poi
 Now the rods can be asked one at a time. When does a rod allow a turn about $c$? The pin at $a$ moves perpendicular to $a - c$. The rod allows this exactly if $a - c$ has the direction of the rod, or if $a = c$. *In words: the rod does not notice a turn about any point of its own line.* A shift is not noticed if it is perpendicular to the rod.
 
 :::law Three rods for a plate
-Three rods hold a plate exactly if their lines have no common point and are not all parallel.
+Three rods hold a plate exactly if their lines have no common point and do not all have the same direction. (Lines with the same direction are parallel, or they are the same line.)
 :::
 
 :::try threelines
 Prove this. Then explain why two rods never hold a plate.
 +++ Ours
-If the rods allow a velocity that is not $0$, it is a turn about some point $c$ or a shift. In the first case all three lines run through $c$. In the second case all three are perpendicular to the shift, so they are parallel. Conversely, if the lines have a common point, a turn about it is allowed, and if they are parallel, a shift perpendicular to them is allowed.
+If the rods allow a velocity that is not $0$, it is a turn about some point $c$ or a shift. In the first case all three lines run through $c$. In the second case all three are perpendicular to the shift, so they all have the same direction. Conversely, if the lines have a common point, a turn about it is allowed, and if they all have the same direction, a shift perpendicular to it is allowed.
 
-Two lines always have a common point or are parallel.
+Two lines always have a common point or the same direction.
 :::
 
-In your hands the three lines had to be brought to one point, or all had to become parallel. That is a rare accident, and it is easy to build by mistake: three rods that all point to the middle look very orderly.
+In your hands the three lines had to be brought to one point, or all had to get the same direction. That is a rare accident, and it is easy to build by mistake: three rods that all point to the middle look very orderly.
 
 :::answer 0
-**When do rods hold a thing still?** For a plate three rods can do it, if their lines have no common point and are not all parallel. What do you expect for a block in space? How many rods, and what must not happen? Write down a guess.
+**When do rods hold a thing still?** For a plate three rods can do it, if their lines have no common point and do not all have the same direction. What do you expect for a block in space? How many rods, and what must not happen? Write down a guess.
 :::
 
 # Six rods for a block
 @ How many numbers does it take to say how a block moves?
 
-A block hangs in space. Now a velocity can point in three directions, and there are more ways to turn. We need to know all velocities that a stiff body can have. The rule is the same as before: $(v(x) - v(y)) \cdot (x-y) = 0$.
+A block hangs in space. In space a velocity has three components, and there are more ways to turn. We need to know all velocities that a stiff body can have. The rule is the same as before: $(v(x) - v(y)) \cdot (x-y) = 0$.
 
 :::try motions
 Show that for every velocity of a body in space there are two vectors $t$ and $\omega$ with
@@ -229,7 +229,7 @@ The line runs in the direction $x$. It has to meet the two rods in the direction
 :::piece door
 :::
 
-*These are the six rods.* The arrows show how the block turns. Take one rod away and put another one in its place, until the block is held with six.
+*These are the six rods.* The arrows show the velocities of this turn. Take one rod away and put another one in its place, until the block is held with six.
 
 There is a second kind of failure. If all points have the same velocity $t \ne 0$, we have a **shift**, $\omega = 0$. A rod allows it exactly if it is perpendicular to $t$. For instance no choice of rods in the directions $x$ and $y$ alone stops the block from going up. This too can be seen. One may think of a shift as a turn about a line that is infinitely far away.
 
@@ -250,13 +250,13 @@ $$\begin{array}{ll} \text{along } x: & (y,z) = (0,0),\,(0,1) \\ \text{along } y:
 The block is not held. But whoever looks for a line that meets all six rods will look for a long time.
 
 :::try hidden
-Solve the six equations. Which motions are left? Does any point stand still?
+Solve the six equations. Which motions are left? Does any point stand still in a motion that is left and is not $0$?
 +++ A hint
 The two rods in the direction $x$ give $\omega_2 = 0$ and $t_1 = 0$.
 +++ Ours
 The first two say $t_1 = 0$ and $t_1 + \omega_2 = 0$, so $t_1 = \omega_2 = 0$. The next two say $t_2 = 0$ and $t_2 + \omega_3 - \omega_1 = 0$, so $\omega_3 = \omega_1$. The last two say $t_3 + \omega_1 = 0$, and once more $t_3 + \omega_1 - \omega_2 = 0$. So all motions that are left are multiples of
 $$\omega = (1, 0, 1), \qquad t = (0, 0, -1) .$$
-The velocity at $(x,y,z)$ is $t + \omega \times (x,y,z) = (-y,\; x - z,\; y - 1)$. If the first coordinate is $0$, then $y = 0$, and the last one is $-1$. So no point stands still. And it is no shift, since $\omega \ne 0$.
+The velocity at $(x,y,z)$ is $t + \omega \times (x,y,z) = (-y,\; x - z,\; y - 1)$. If the first coordinate is $0$, then $y = 0$, and the last one is $-1$. So no point stands still, and the same holds for every multiple except $0$. And it is no shift, since $\omega \ne 0$.
 :::
 
 So there is a third kind of motion. To understand it, look at a motion with $\omega$ pointing straight up to us, and look down on it from above.
@@ -397,7 +397,7 @@ It is $0$ exactly for turns, for shifts and for the motion $0$.
 Now count the solutions other than $p = q = 0$, up to a common factor, if not all three coefficients are $0$. For $q \ne 0$ divide by $q^2$. Then $r = \frac pq$ satisfies $\alpha r^2 + \beta r + \gamma = 0$. If $\alpha \ne 0$, there are at most two such $r$, and $q = 0$ is no solution. If $\alpha = 0$, then $q = 0$ is one solution, and $\beta r + \gamma = 0$ has at most one more. So there are at most two. If all three coefficients are $0$, every motion except $0$ is a turn or a shift.
 :::
 
-[That at most two lines meet four lines in general](R:dev.lin.wedge.four.edges-of-a-cube) is an old theorem of geometry. Here it says what a block can still do. If the equation has only the solution $p = q = 0$, no line meets all four rods. Two independent motions are left all the same, and all their combinations except $0$ are real screws. The other extreme exists too. Let two of the rods run through a point $P$ and let the two others lie in a plane that contains $P$. Then every line of this plane through $P$ meets each of the four rods or is parallel to it. For $u$ parallel to the plane the turn about the line through $P$ in the direction $u$ is $(u,\; P \times u)$. These pairs form a space of dimension two. If the four rods are independent, no other motions are left. So every motion except $0$ that is left is a turn, and none is a shift.
+[That at most two lines meet four lines in general](R:dev.lin.wedge.four.edges-of-a-cube) is an old theorem of geometry. Here it says what a block can still do. If the equation has only the solution $p = q = 0$, no line meets all four rods. Two independent motions are left all the same, and all their combinations except $0$ are real screws. The other extreme exists too. Let two of the rods run through a point $P$ and let the two others lie in a plane that contains $P$. Then every line of this plane through $P$ meets each of the four rods or is parallel to it. For each vector $u \ne 0$ parallel to the plane, the turn about the line through $P$ in the direction $u$ is $(u,\; P \times u)$. Together with the motion $0$ these pairs form a space of dimension two. If the four rods are independent, no other motions are left. So every motion except $0$ that is left is a turn, and none is a shift.
 
 :::try sense
 Let $c = 1$. The motions that are left have
@@ -459,7 +459,9 @@ The table with the rows $(d_i,\; a_i \times d_i)$ has as many independent rows a
 +++ Ours
 The loads that can be carried are the combinations of the rows. They are all of six-dimensional space exactly if there are six independent rows. On the other hand the rods hold the block exactly if the equations have only the solution $0$, so if the rank of the table is six. These are the same condition. If there are exactly six rows and they are independent, each vector is a combination in one way only.
 
-Let the rods allow the motion $(\omega, t)$. Then every row satisfies $d \cdot t + (a \times d) \cdot \omega = 0$. So every load that can be carried satisfies $F \cdot t + M \cdot \omega = 0$. This expression is the power with which the load would drive the motion. *What can still move cannot be supported against a load that pushes it.*
+Let the rods allow the motion $(\omega, t)$. Then every row satisfies $d \cdot t + (a \times d) \cdot \omega = 0$. So every load that can be carried satisfies $F \cdot t + M \cdot \omega = 0$. This expression is the power with which the load would drive the motion. *What can still move cannot be supported against a load that pushes it.* And there always is such a load. For if the motion is not $0$, some point $a$ of the block has a velocity $v(a) \ne 0$. Let the single force $F = v(a)$ act there. With $M = a \times F$ we get
+$$F \cdot t + M \cdot \omega = F \cdot (t + \omega \times a) = |v(a)|^2 > 0 ,$$
+so the rods cannot carry this load.
 :::
 
 :::try table
@@ -556,7 +558,7 @@ Let the corners of the platform not lie in one line, and let no $B_i$ lie on the
 One can see this without a determinant: *prolong the three planes that contain a pair of rods, and look where they cut the plane of the platform.*
 
 :::try quarter
-Now let both triangles be equilateral and horizontal, with their centres on one upright line. Seen from above, let $B_1, B_2, B_3$ follow each other in the same sense as $A_1, A_2, A_3$. In the **usual position**, the one at the beginning of the piece, $B_1$ stands on the side of the edge $A_2A_3$. By which angles must one turn the platform to make it loose? Does it matter how high it stands or how large it is?
+Now let both triangles be equilateral and horizontal, with their centres on one upright line. Seen from above, let $B_1, B_2, B_3$ follow each other in the same sense as $A_1, A_2, A_3$. In the **usual position**, the one at the beginning of the piece, each $B_i$ stands, seen from above, exactly opposite to $A_i$: the arrow from the centre $T$ of the platform to $B_i$ points against the arrow from the centre of the base to $A_i$. By which angles must one turn the platform to make it loose? Does it matter how high it stands or how large it is?
 +++ A hint
 By symmetry the three lines in the plane of the platform go over into each other by a third of a turn. When do they run through one point?
 +++ Another hint
@@ -566,12 +568,12 @@ A third of a turn about the upright line carries the three lines into each other
 
 $E_1$ cuts the floor in the line $A_2A_3$ and the horizontal plane of the platform in a parallel line through $B_1$. It runs through $T$ exactly if $TB_1$ is parallel to $A_2A_3$.
 
-In the usual position $TB_1$ is perpendicular to the edge $A_2A_3$. So the platform is loose exactly after *a quarter of a turn* from the usual position, to the left or to the right. The height and the size do not matter.
+In the usual position $TB_1$ has the direction of the line from $A_1$ through the centre of the base, so it is perpendicular to the edge $A_2A_3$. So the platform is loose exactly after *a quarter of a turn* from the usual position, to the left or to the right. The height and the size do not matter.
 
 The sense was important. If $B_1, B_2, B_3$ follow each other in the opposite sense, the three lines always have a common point, and the platform is loose in every position. Here is why. Let $u_1,u_2,u_3$ be the unit vectors from the centre of the base to $A_1,A_2,A_3$, seen from above, at the angles $\alpha_1,\alpha_2,\alpha_3$. The line number $i$ runs through $B_i$ perpendicular to $u_i$. Seen from $T$, it consists of the $x$ with $x\cdot u_i=B_i\cdot u_i$. In the opposite sense $B_i$ stands at an angle $\theta-\alpha_i$, with one $\theta$ for all three, and at the same distance $r$ from $T$. So $B_i\cdot u_i=r\cos(\theta-2\alpha_i)$. The angles $2\alpha_i$ differ by thirds of a turn as the $\alpha_i$ do, so these three numbers have the sum $0$. The three $u_i$ have the sum $0$ too. So a point on two of the lines lies on the third.
 :::
 
-Turn the piece to $90$ degrees and look at it once more. The arrows show how the platform can begin to move: it turns and rises or sinks at the same time. One can calculate it. Let the base have the radius $s$ and the platform the radius $r$ and the height $h$, and let $u_i$ be the horizontal vector of length $1$ from the centre of the base to $A_i$. After the quarter turn to the left $B_i$ stands at $-r\,Ju_i$ in the height $h$, where $J$ is the quarter turn. If the platform turns to the left with the speed $1$, $B_i$ gets the velocity $r u_i$. Add a sinking with the speed $\frac{rs}{2h}$. For a rod from $A_j$ to $B_i$ with $j \ne i$ we have $u_i \cdot u_j = -\frac12$. So the product of the velocity with the rod is $\frac{rs}2 - \frac{rs}{2h}\,h = 0$. If the platform turns to the right, it rises. Three rods have become long and three short, as after any smaller turn. No rod looks wrong. Only the three planes give a warning. And since the height does not matter, no engineer can escape by building the platform higher.
+Turn the piece to $90$ degrees and look at it once more. The arrows show one motion that the six equations allow: the platform turns to the right and rises. With the opposite sign it turns to the left and sinks. In this instant no length changes. (With these six lengths there is still no second position near this one. We shall see why, when the same happens to a plate.) One can calculate the motion. Let the base have the radius $s$ and the platform the radius $r$ and the height $h$, and let $u_i$ be the horizontal vector of length $1$ from the centre of the base to $A_i$. After the quarter turn to the left $B_i$ stands at $-r\,Ju_i$ in the height $h$, where $J$ is the quarter turn. If the platform turns to the left with the speed $1$, $B_i$ gets the velocity $r u_i$. Add a sinking with the speed $\frac{rs}{2h}$. For a rod from $A_j$ to $B_i$ with $j \ne i$ we have $u_i \cdot u_j = -\frac12$. So the product of the velocity with the rod is $\frac{rs}2 - \frac{rs}{2h}\,h = 0$. If it turns to the right, it rises. Compared with the usual position, three rods have become long and three short, as after any smaller turn. No rod looks wrong. Only the three planes give a warning. And since the height does not matter, no engineer can escape by building the platform higher.
 
 # Does it really hold?
 @ What does the first instant say about what comes later?
@@ -595,7 +597,7 @@ For two points the distance stays the same, so
 $$\begin{aligned} 0 &= |a_1' - a_2'|^2 - |a_1 - a_2|^2 \\ &= 2\,(u_1 - u_2) \cdot (m_1 - m_2) . \end{aligned}$$
 :::
 
-These are exactly the two rules for velocities! No approximation was made. If the second position is near enough to the first one, different points have different middles. Then the middle points form a block that lies between the two positions, slightly squeezed, and in this middle block the *differences* $u$ behave as velocities. (After a half turn it would be otherwise: all points of a line across the axis have the same middle.)
+These are exactly the two rules for velocities! No approximation was made. Let $a' = Ra + s$ with a rotation $R$ and a vector $s$. Then the middle of $a$ and $a'$ is $\frac{I + R}2\,a + \frac s2$, where $I$ is the map that changes nothing. If the second position is near enough to the first one, $R$ is close to $I$, so the determinant of $\frac{I+R}2$ is close to $1$ and not $0$. So different points have different middles. Then the middle points form a block that lies between the two positions, slightly squeezed, and in this middle block the *differences* $u$ behave as velocities. (After a half turn it would be otherwise: all points of a line perpendicular to the axis have the same middle.)
 
 :::try finish
 Finish the proof. Suppose that there were such second positions as near as one likes to the first one.
@@ -629,7 +631,13 @@ $$3|t|^2 + 3(r^2 + s^2 - 2rs\cos\theta) .$$
 At the beginning it is $3(s-r)^2$. It is larger as soon as $t \ne 0$ or $\cos\theta < 1$. So there is no other position with the same lengths.
 :::
 
-So this plate is *not* held in our sense, and it cannot move at all. Is our definition too strict, then? Build the plate, with rods that are not quite perfect.
+The platform after the quarter turn is of the same kind. Let $B_i$ go to $B_i + \delta_i$, with all six rods as long as before. For the two rods at $B_i$, from $A_j$ and $A_k$, this says
+$$2\,\delta_i \cdot (B_i - A_j) + |\delta_i|^2 = 0 ,$$
+and the same with $A_k$. Subtract: $\delta_i \cdot (A_j - A_k) = 0$. Here $u_i$ is again, as for the platform, the horizontal vector of length $1$ from the centre of the base to $A_i$, and not a displacement. The edge $A_jA_k$ is perpendicular to $u_i$, so it has the direction of $Ju_i$ or the opposite one. So $\delta_i \cdot Ju_i = 0$. The sides of the platform keep their lengths too. Add the changes of their three squares:
+$$\begin{aligned} 0 &= 2\sum_{i<j} (B_i - B_j) \cdot (\delta_i - \delta_j) \\ &\quad + \sum_{i<j} |\delta_i - \delta_j|^2 . \end{aligned}$$
+As before, $B_i$ stands at $-r\,Ju_i$ in the height $h$, where $r$ is the radius of the platform. As the $Ju_i$ have the sum $0$, the first sum is $-3r\sum_i Ju_i \cdot \delta_i = 0$. So all $\delta_i$ are the same vector $\delta$. It is perpendicular to all $Ju_i$, so it is upright, and the first equation leaves only $\delta = 0$ or a shift down by $2h$. The second is the mirror image below the floor, and far away.
+
+So the plate with the three rods to its middle is *not* held in our sense, and it cannot move at all. Is our definition too strict, then? Build the plate, with rods that are not quite perfect.
 
 :::piece play
 :::
@@ -652,7 +660,7 @@ $$l^2 + 2r^2(1 - \cos\theta) - 2rl\sin\theta .$$
 For a small $\theta$ the length is about $l - r\theta$. So the rods become longer if the plate turns to the right, by about $r|\theta|$. With this $|\theta|$ is about $\frac{0.01}{10} = 0.001$, or $0.06$ degrees.
 :::
 
-*That is what the first instant knows.* If a thing is held in our sense, small errors have small effects near its place, at most in proportion to the error. The middle points show it. Let the rod number $i$ of the length $L_i$ become longer by $e_i$, which may be negative, and let the thing go to a position near the first one. Then $u_i \cdot (m_i - b_i) = L_i e_i + \frac{e_i^2}2$ instead of $0$. Choose six independent rods, or three for the plate. Near the first position their rows, taken at the middle points, are nearly the original ones. So they are still independent, and the inverse of their table stays bounded. So the numbers $\omega$ and $t$ with $u = t + \omega \times m$, and with them all shifts $u$ of points of the thing, are at most a constant times the largest $|e_i|$. If the thing is not held, an error of the size $\varepsilon$ may have an effect of the size $\sqrt\varepsilon$, which is much larger, or the thing really moves. Three parallel rods of the same length that go away to the same side are an example of the last case: the plate swings on them like a seat, and all lengths stay the same.
+*That is what the first instant knows.* If a thing is held in our sense, small errors have small effects near its place, at most in proportion to the error. The middle points show it. Let the rod number $i$ of the length $L_i$ become longer by $e_i$, which may be negative, and let the thing go to a position near the first one. Then $u_i \cdot (m_i - b_i) = L_i e_i + \frac{e_i^2}2$ instead of $0$. For a block choose six independent rods. Here $u = t + \omega \times m$, and the rows are $(m_i - b_i,\; m_i \times (m_i - b_i))$. For a plate choose three. There $u = t + \omega Jm$ with a number $\omega$, and the rows for $(t, \omega)$ are $(m_i - b_i,\; Jm_i \cdot (m_i - b_i))$. Near the first position these rows are nearly the original ones. So they are still independent, and the inverse of their table stays bounded. So $\omega$ and $t$ are at most a constant times the largest $|e_i|$. The thing is bounded, so its middle points stay in a bounded region, and all displacements $u$ of its points are at most a constant times the largest $|e_i|$ as well. If the thing is not held, an error of the size $\varepsilon$ may have an effect of the size $\sqrt\varepsilon$, which is much larger, or the thing really moves. Three parallel rods of the same length that go away to the same side are an example of the last case: the plate swings on them like a seat, and all lengths stay the same.
 
 ## Four problems
 

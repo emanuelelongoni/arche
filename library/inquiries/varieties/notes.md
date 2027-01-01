@@ -19,7 +19,7 @@ Opened on 30 December 2026.
 | Bulatov 2017, Zhuk 2017; the conjecture is by Feder and Vardi, and the border by algebraists | [arXiv 1703.03021](https://arxiv.org/abs/1703.03021), [arXiv 1704.01914](https://arxiv.org/abs/1704.01914), abstracts |
 | A fast method for the winner's rule and its relatives, by Bulatov | [arXiv 1104.4993](https://arxiv.org/abs/1104.4993) by Chen, Dalmau and Grußien credits him; his own paper of 2006 was not seen; it also follows from the theorem of 2017 |
 | Five colours for a map that can be coloured with three | [arXiv 1811.00970](https://arxiv.org/abs/1811.00970), abstract |
-| Six colours are open | [arXiv 2602.05904](https://arxiv.org/abs/2602.05904) of February 2026 says in its introduction that five colours remain the best known hardness result assuming only P ≠ NP; opened on 30 December 2026. Look again before the page goes online |
+| Six colours: not known in February 2026, claimed in September 2026 | [arXiv 2602.05904](https://arxiv.org/abs/2602.05904) of February 2026 says in its introduction that five colours remain the best known hardness result assuming only P ≠ NP; opened on 30 December 2026. The manuscript of September 2026 that the text links claims the result for every fixed number of colours. In December 2026 we knew of no independent confirmation, so the page calls the question neither open nor settled. Look again before the page goes online |
 | The law "Made or prevented" | known since the end of the 1960s; no name is given in the text, since the first papers were not seen |
 
 ## Theorems

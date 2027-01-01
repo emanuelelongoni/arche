@@ -325,7 +325,6 @@ None, if a colouring or a wave finds an imbalance. If there are some, a determin
    - *Helped by* [Everybody has a list of candidates. When can all choose at once, each a different one?](#matching-c): The exact condition for dominoes. A set of squares with too few neighbours is the only obstacle.
    - *Leads to* [How does a determinant count tilings?](#tilings): Black and white squares that are paired. If it can be done at all, in how many ways?
    - *For the writer:* The wrong turn is to believe that equally many squares of both colours are enough. Cut off the two neighbours of a corner and two squares of the other colour far away. Then come the corner pieces, so that the reader meets a region where nothing stands in the way and an induction builds the tiling. For the bars show the proof by colours first and let the reader look for the colour that occurs too often. The proof by roots of unity is then the same colouring, and one need not look any more. The integral is that sum on a rectangle whose sides need not be whole numbers. Two proofs of one statement need a map of proofs, here for the bars.
-   - *Needs, traced:* [What does one learn by counting the same thing twice?](#counting-means)
 2. **How does a determinant count tilings?** 7 atoms.
    - *Answer:* A determinant is a sum over all pairings with signs. If the signs can be arranged so that all tilings count alike, its absolute value is their number. For dominoes in a region without holes the entry i for upright neighbours does it. For walks that must not meet the signs do the opposite work, and all families with a meeting cancel. So the dominoes on a chessboard, the Aztec diamond and the boxes full of cubes are counted by products.
    - *Opening:* A chessboard can be covered with 32 dominoes in 12 988 816 ways. This number is a square, $3604^2$. One can hardly write them all down. How could one know the number without a list?
@@ -369,7 +368,6 @@ None, if a colouring or a wave finds an imbalance. If there are some, a determin
    - *Helped by* [How is the shadow of a vector computed?](linear.md#nearest): The part of a vector that lies in a space.
    - *Leads to* [What does a variance promise?](probability.md#averages-settle): The number of walkers in a set of places behaves like a sum of independent coins, although the walkers avoid each other.
    - *For the writer:* The wrong turn is to expect that the mixture is the same everywhere, because all tilings have the same chance. Show the drawn tiling without the circle, and let the reader guess the shape of the border. The law on one line must be tried on the hexagon with twenty tilings before it is used. The heart is the closed walk: a short one does not see that the matrix changes. Do not name the circle before the triangle is flat. In the end keep the chance of a single segment apart from the look of a whole tiling, and show the empty room.
-   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension) · [When do differences come from heights?](#graph-means)
 
 <a id="closed-forms"></a>
 

@@ -14,6 +14,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: Part (a) asks to show that the maps $x\mapsto x\cdot u$ form a group with $km$ elements, so the group axioms must be known.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (b) asks for which odd $m$ the group is commutative, so the notion of commuting elements is needed.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The maps are indexed by all words $u$ over $\{0,1\}$, so the notion of a word over an alphabet is needed.
 exercises:
 - atom: logic.finite.syntactic
   capability: apply

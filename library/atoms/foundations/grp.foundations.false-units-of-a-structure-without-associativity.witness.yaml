@@ -22,6 +22,16 @@ source:
 refutes: grp.foundations.false-units-of-a-structure-without-associativity
 references:
 - grp.foundations.units-of-a-monoid
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: Checking that $e$ is a two-sided neutral element in the displayed table uses the definition of neutral element.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The witness checks that $e$, $a$ and $b$ are their own inverses while $z$ is not, for which the definition of an inverse is needed.
+- atom: grp.foundations.group
+  capability: read
+  reason: The failure of the invertible elements to be closed under the operation shows that they cannot form a group under the group definition.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B09.lean
   declaration: Arche.Lessons.Sol.L1.B09.units_without_associativity

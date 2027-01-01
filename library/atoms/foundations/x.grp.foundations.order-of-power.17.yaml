@@ -19,3 +19,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: All five parts ask about involutions, that is elements of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for exactly one element of order $4$, and the other parts also use element orders.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (d) use not abelian and commutes with every element.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (e) restricts to a finite group.

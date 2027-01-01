@@ -26,6 +26,16 @@ references:
 - grp.zoo.elementary-abelian-automorphisms
 - grp.zoo.psl2-f7
 - tech.count-by-successive-choices
+requires:
+- atom: grp.zoo.elementary-abelian-automorphisms
+  capability: apply
+  reason: The answer starts from this theorem that the automorphisms of $\mathbb{F}_p^n$ are the invertible matrices over $\mathbb{F}_p$.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The condition that each column $c_{i+1}$ is outside the span of the earlier ones uses the span of a set of vectors, whose size here is $p^i$.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The characterisation of an invertible matrix by columns outside the span of earlier columns uses that its columns form a basis of $\mathbb{F}_p^n$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

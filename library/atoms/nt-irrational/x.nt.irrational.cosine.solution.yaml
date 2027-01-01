@@ -24,6 +24,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: The quantity $R_m$ is defined as an infinite sum of the terms after the $m$-th, so its meaning comes from the definition of a series.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: Part (b) makes the alternating tail converge and bounds its absolute value by its first term, so after multiplying by $(2m)!$ it gives $|R_m|\le\frac1{(2m+1)(2m+2)}$.
 solves: x.nt.irrational.cosine
 relations:
 - relation: uses

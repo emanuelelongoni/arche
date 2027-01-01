@@ -11,3 +11,10 @@ source:
   first: 480
   last: 488
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The statement uses the derived subgroup $G'$ in the product $HG'$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equality $HG'=G$ is read as a product of subgroups.

@@ -29,6 +29,34 @@ references:
 - tech.commute-with-an-irreducible-action
 - x.grp.extensions.representations-and-maschke.11
 - x.grp.extensions.representations-and-maschke.13
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: It defines the centre $Z=Z(G)$, so the proof knows that every $z\in Z$ commutes with every element of $G$.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: Schur's lemma makes $\rho(z)$ a scalar $\mu(z)$ on the irreducible space $V$.
+- atom: grp.extensions.character-orthogonality
+  capability: apply
+  reason: It gives $\sum_{g\in G}|\chi(g)|^2=|G|$, whose split into $Z$ and its complement yields the bound.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: recognise
+  reason: It supplies the centres $\lbrace e,r^2\rbrace$ of $D_4$, $\lbrace 1,-1\rbrace$ of $Q_8$ and the trivial centre of $S_3$ used in the examples.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The symmetries of a square give the two-dimensional representation whose character takes the values $2,-2$ on the centre and $0$ elsewhere.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matrix definition of $Q_8$ gives the two-dimensional representation with character values $2,-2$ on $\lbrace 1,-1\rbrace$ and $0$ elsewhere.
+- atom: grp.extensions.eg-standard-representation-of-s3
+  capability: read
+  reason: It supplies the irreducible degree $2$ representation needed to see that the degrees for $S_3$ are $1,1,2$.
+- atom: grp.permutations.sign
+  capability: read
+  reason: The sign homomorphism supplies the second degree-one character of $S_3$, alongside the trivial character.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The degree-square identity confirms that the squares $1,1,4$ account for all irreducible characters of $S_3$.
 annotations:
   technique_note:
   - '[[tech.commute-with-an-irreducible-action]].'

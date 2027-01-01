@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis uses the quotient $G/N$ and the direct product $N\times(G/N)$.
+- atom: grp.cosets.abelian-all-normal
+  capability: read
+  reason: Since $G$ is abelian and only a subgroup $N$ is given, the quotient $G/N$ exists because every subgroup of an abelian group is normal.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The hypothesis is an isomorphism $G\cong N\times(G/N)$ with the external direct product.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis says that $G$ is isomorphic to $N\times(G/N)$ by some unspecified isomorphism.
+- atom: grp.products.complement
+  capability: read
+  reason: The assertion to prove is that $N$ has a complement in $G$.
+- atom: grp.products.internal-direct-product
+  capability: read
+  reason: The conclusion is that $G=N\times K$ internally, so the recognition criterion for an internal direct product is needed.

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: The matrix product expands $(P^k)_{xy}$ as the sum of $p_{x_0x_1}\cdots p_{x_{k-1}x_k}$ over sequences with $x_0=x$ and $x_k=y$.
+- atom: prob.chains.chain
+  capability: apply
+  reason: The weight of $(x_0,\ldots,x_{m+k})$ is the product of the weights of its two parts, as prescribed by the Markov chain.
 proves: prob.chains.steps
 parts:
 - id: idea

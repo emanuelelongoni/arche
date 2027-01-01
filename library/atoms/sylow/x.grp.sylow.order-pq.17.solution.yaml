@@ -21,6 +21,37 @@ references:
 - grp.actions.cauchy
 - grp.foundations.cyclic-by-counting
 - grp.sylow.false-same-group-for-composite-modulus
+requires:
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The identity $(u^k)^p=(u^p)^k=1$ shows that powers of an element of $R$ again lie in $R$.
+- atom: ring.reduction.root
+  capability: read
+  reason: An element $u \in R$ satisfies $u^p=1$, and hence is a root of $X^p-1$.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Since $X^p-1$ has degree $p$, the root bound shows that $R$ has at most $p$ elements.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: The polynomial $X^p-1$ is taken over the field $\mathbb{Z}/q$, so the root bound applies.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The equation $u^p=1$ makes the order of a non-identity $u$ divide the prime $p$, so it is $p$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Then $\langle u\rangle$ has exactly $p$ elements because $u$ has order $p$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The equality $R=\langle u\rangle$ asserts that $u$ generates the whole set of roots.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The group $(\mathbb{Z}/q)^\times$ has order $q-1$, and its elements of order $p$ are the elements of $R$ other than $1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem shows that an element of order $p$ in $(\mathbb{Z}/q)^\times$ forces $p$ to divide $q-1$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If $p$ divides $q-1$, Cauchy's theorem applied to $(\mathbb{Z}/q)^\times$ gives an element of order $p$.
 annotations:
   technique_note:
   - None from the registry. The solution bounds the number of roots of the polynomial $X^p - 1$ by its

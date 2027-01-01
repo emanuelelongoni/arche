@@ -14,6 +14,28 @@ source:
   first: 159
   last: 166
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The theorem is about how matrices move the points of $P^1(F)$ by Möbius maps.
+- atom: grp.linear.psl-inside-pgl
+  capability: read
+  reason: The group $H = \pi(SL_2(F))$ is the copy of $PSL_2(F)$ inside $PGL_2(F)$ described there.
+- atom: grp.permutations.k-transitive
+  capability: read
+  reason: The claims are that $H$ is $2$-transitive and they determine exactly when it is $3$-transitive.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The invariant $\delta(g)$ is the square class of $\det A$ for a matrix $A$ representing $g$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The values of $\delta$ lie in the quotient group $F^\ast/(F^\ast)^2$ of non-zero elements modulo squares.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $\delta$ is asserted to be a homomorphism whose kernel is $H$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Parts 3 and 4 classify and count the orbits of $H$ on ordered triples of distinct points.
 relations:
 - relation: uses
   target: grp.linear.psl-inside-pgl

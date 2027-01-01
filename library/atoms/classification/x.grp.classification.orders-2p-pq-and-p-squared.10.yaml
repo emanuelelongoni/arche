@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group $H$ in the question is the group of upper triangular matrices with diagonal entries $1$ described there.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the quotient by the centre, so the notion of a central element is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of $H$ by its centre is a quotient group in the sense of that entry.

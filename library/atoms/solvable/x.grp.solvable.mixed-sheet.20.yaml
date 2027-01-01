@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The ambient group $G$ is assumed finite solvable.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed non-trivial and normal.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Part (a) asks for an elementary abelian $p$-subgroup $E$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: Part (a) asks that $E$ be characteristic in $N$, and normality in $G$ is deduced from it.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part (b) asks whether a minimal normal subgroup of $G$ inside $N$ has the stated properties.

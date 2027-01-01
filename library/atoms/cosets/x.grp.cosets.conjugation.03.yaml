@@ -18,3 +18,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The formula is stated in an arbitrary group and the missing step uses associativity and $g^{-1}g=e$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The notations $(gxg^{-1})^k$ and $x^k$, and the extension of the formula to negative $k$, are defined there.

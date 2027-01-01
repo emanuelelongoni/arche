@@ -33,3 +33,28 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case
 - grp.sylow.counting
 - grp.sylow.order-pq
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $7$-subgroups divides $6$ and is $1$ modulo $7$, which forces the unique subgroup $P$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique Sylow $7$-subgroup $P$ is normal because a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.solvable.schur-zassenhaus
+  capability: apply
+  reason: Since $P$ is a normal Hall subgroup of coprime index, it has a complement $H$ of order $6$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The normal subgroup $P$ together with its complement $H$ is recognised as allowing the group to be written as a semidirect product.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: The complement $H$ of order $6$ is one of the two groups $C_6$ or $S_3$ by the classification of groups whose order is a product of two primes.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of $P$ is isomorphic to $(\mathbb{Z}/7)^\times$ and has order $6$, the group into which the action maps.
+- atom: grp.products.semidirect-isomorphism-criterion
+  capability: apply
+  reason: The treatment of homomorphisms up to automorphisms of $H$ uses the criterion for equivalent actions to give isomorphic semidirect products.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The last argument uses that $A_3$ is the derived subgroup of $S_3$, so a homomorphism from $S_3$ to an abelian group kills it.

@@ -15,6 +15,13 @@ references:
 - grp.linear.bruhat
 - grp.linear.permutation-matrices-and-inversions
 - x.grp.linear.borel-and-bruhat.16
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The witness takes an invertible matrix over a field, which is an element of a general linear group.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: An invertible triangular matrix has non-zero diagonal entries, so the top left entry $L_{11}U_{11} \ne 0$ of the product is forced.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B9.lean
   declaration: Arche.Lessons.Sol.L4.B9.swapHasNoLU

@@ -23,6 +23,19 @@ techniques: []
 references:
 - grp.permutations.landau-function
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: By this theorem the possible orders are the lcms of the partitions of $10$, and the three changes are applied directly to those partitions.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed permutation $(1\,2\,3\,4\,5)(6\,7\,8)(9\,10)$ and the cycle lengths summed in the reductions are read in the cycle notation defined there.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Repeatedly taking a prime divisor explains why every part can be broken into powers of distinct primes, the form reached after the three changes.
+- atom: grp.products.lcm-equals-product
+  capability: apply
+  reason: For pairwise coprime powers of distinct primes, this lemma identifies their lcm with the product whose size is then compared under the sum bound.
 annotations:
   technique_note:
   - None from the registry. The solution reduces a partition to powers of distinct primes without changing

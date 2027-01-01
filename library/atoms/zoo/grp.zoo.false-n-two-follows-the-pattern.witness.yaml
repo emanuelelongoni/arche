@@ -12,6 +12,22 @@ source:
   last: 456
 refutes: grp.zoo.false-n-two-follows-the-pattern
 references: []
+requires:
+- atom: grp.zoo.eg-d1-and-d2
+  capability: read
+  reason: The computation starts from $D_2 = V_4$, so the convention for the dihedral group of order four is needed.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The identification with $V_4$ supplies an abelian group of order $4$ with three involutions.
+- atom: grp.zoo.dn-centre
+  capability: state
+  reason: This theorem states $Z(D_2)=D_2$ of order $4$ and gives the formula $\lbrace e, r\rbrace$ that fails at $n=2$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: Since $D_2=V_4$, the permutations of its three involutions give $\mathrm{Aut}(V_4)$ of order $6$.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: The formula $n\varphi(n)$ evaluates to $2$ here, which is compared with the order $6$ just found.
 lean:
   path: lean/Arche/Lessons/Sol/L8/B3.lean
   declaration: Arche.Lessons.Sol.L8.B3.n_two_exceptional

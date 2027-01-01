@@ -16,3 +16,10 @@ source_proof_group:
 references:
 - grp.abelian.power-and-torsion-subgroups
 - grp.pgroups.elementary-abelian
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: Each quotient $P[p^k]/P[p^{k-1}]$ and $P^{p^{k-1}}/P^{p^k}$ has exponent dividing $p$, so it is a vector space over the field with $p$ elements.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The kernels $P[p^k]$, the powers $P^p$ and the identity $|P^n|=|P|/|P[n]|$ come from the $n$-th powers and $n$-torsion of an abelian group.

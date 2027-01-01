@@ -19,3 +19,13 @@ source:
 references:
 - grp.permutations.cycle-as-transpositions
 - grp.permutations.minimal-transposition-length
+requires:
+- atom: grp.permutations.cycle-as-transpositions
+  capability: apply
+  reason: The first formula produces $(1\,5\,3\,6)=(1\,6)(1\,3)(1\,5)$, and the same two formulas produce the first two four-transposition factorisations of $(1\,2\,3\,4\,5)$.
+- atom: grp.permutations.minimal-transposition-length
+  capability: apply
+  reason: The claim that four is least uses the value $5-c(\rho)=5-1$ for the number of transpositions.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The displayed products make sense in cycle notation and show the points $2,4,7$ fixed as well as the identity $(1\,2)(1\,2)$.

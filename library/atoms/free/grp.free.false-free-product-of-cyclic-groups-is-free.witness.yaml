@@ -13,3 +13,13 @@ source:
 refutes: grp.free.false-free-product-of-cyclic-groups-is-free
 references:
 - grp.free.free-groups-torsion-free
+requires:
+- atom: grp.free.free-product-factors-embed
+  capability: apply
+  reason: The witness needs that the $C_2$ and $C_3$ factors embed in $C_2 \ast C_3$, so that their elements of order $2$ and $3$ remain elements of the product.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: The theorem that a free group has no element of finite order other than $e$ gives the contradiction with the finite-order elements of $C_2 \ast C_3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison is between elements of order $2$ or $3$ and $e$, so the definition of order of an element is needed.

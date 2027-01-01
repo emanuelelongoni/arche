@@ -27,3 +27,19 @@ source_proof_group:
 - grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger
 - grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
 references: []
+requires:
+- atom: grp.series.two-maximal-normal-subgroups.proof-product-is-normal-and-larger
+  capability: read
+  reason: The comparison says this proof first finds $G = MN$ by maximality and then uses the second isomorphism theorem on each side of the diamond.
+- atom: grp.series.two-maximal-normal-subgroups.proof-embed-in-the-product-of-quotients
+  capability: read
+  reason: The comparison says this proof starts from the map into the product of the two simple quotients and shows that the map is onto.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: The key step compares the image of $M$ in the simple quotient with $1$ or the whole quotient, using maximal normal subgroups and simple quotients.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The product proof is described as using the second isomorphism theorem on each side of the diamond.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both descriptions place the quotients in a product and use its coordinates when the image contains one whole coordinate.

@@ -16,6 +16,16 @@ references:
 - grp.linear.bruhat-cell-size
 - grp.linear.eg-gl2-f2-is-s3
 - grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3
+requires:
+- atom: grp.linear.pair-double-cosets-in-gl2-f2-and-gl2-f3
+  capability: apply
+  reason: The four products $b\,w\,b'$ in this computation give the quoted sizes $|B|=2$ and $|BP_sB|=4$ over $\mathbb{F}_2$.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The notation $BP_sB$ and the place of the double coset $B$ among the cells come from this Bruhat decomposition.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The comparison of $|B|$ with $|BP_sB|$ concerns sizes of double cosets as defined there.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B7.lean
   declaration: Arche.Lessons.Sol.L4.B7.doubleCosetSizes

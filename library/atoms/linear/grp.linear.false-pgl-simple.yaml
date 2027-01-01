@@ -11,3 +11,10 @@ source:
   first: 589
   last: 599
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Both $PSL_n(\mathbb{F}_q)$ and $PGL_n(\mathbb{F}_q)$ occur in the implication being refuted.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis and conclusion both assert simplicity, so the definition of a simple group is required to read the claim.

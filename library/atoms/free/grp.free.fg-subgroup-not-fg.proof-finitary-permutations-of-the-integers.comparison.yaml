@@ -24,3 +24,16 @@ source_proof_group:
 - grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
 references:
 - grp.free.fg-chain-criterion
+requires:
+- atom: grp.free.fg-subgroup-not-fg.proof-dyadic-translations
+  capability: read
+  reason: The affine-map proof is one of the two proofs compared, and its obstruction is the unbounded denominator in translations by multiples of $1/2^J$.
+- atom: grp.free.fg-subgroup-not-fg.proof-finitary-permutations-of-the-integers
+  capability: read
+  reason: The finitary-permutation proof is the other proof compared, and its obstruction is the growing support of permutations.
+- atom: grp.free.fg-chain-criterion
+  capability: apply
+  reason: The comparison says the two increasing unions give exactly the obstruction that the chain criterion makes into an equivalence, so that theorem is used.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The comparison notes that the affine group is a group of $2 \times 2$ matrices and that composition corresponds to matrix multiplication.

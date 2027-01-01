@@ -28,6 +28,25 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The sets $C_1\cap D$ and $C_2\cap D$ are unions of cosets of $H_1$ and $H_2$, which the proof calls rows and columns.
+- atom: grp.cosets.cosets-same-size
+  capability: apply
+  reason: Every row, column, and intersection coset of $N$ has the same size as the corresponding subgroup, in particular size $|N|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives $m_1=\frac{|H_1|}{|N|}$ and $m_2=\frac{|H_2|}{|N|}$ as the numbers of cosets of the larger subgroups in the grid.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The coset $D=x+H_1+H_2$ consists of $m_2$ cosets of $H_1$ and of $m_1$ cosets of $H_2$.
+- atom: grp.cosets.intersection-of-cosets
+  capability: apply
+  reason: Each row meets each column in a coset of $N=H_1\cap H_2$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: Counting the common cosets gives $|C_1\setminus C_2|\ge u(m_1-v)|N|$ and $|C_2\setminus C_1|\ge v(m_2-u)|N|$.
 proves: nt.sumsets.kneser
 parts:
 - id: idea

@@ -25,6 +25,40 @@ references:
 - grp.products.semidirect-direct-iff-trivial-action
 - grp.products.semidirect-structure
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In an abelian group every subgroup is normal, so each conjugacy class of subgroups has one member and cannot have different sizes.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: This classification supplies the non-abelian group $S_3$ in the list below order $12$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: This classification supplies the non-abelian groups $D_4$ and $Q_8$ in the list below order $12$.
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: This classification supplies the non-abelian dihedral group $D_5$ in the list below order $12$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: In $S_3$, $A_3$ has exactly three complements, which form one conjugacy class.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: The list of all ten subgroups identifies the normal subgroups of $D_4$ and the subgroups that can be complements to them.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: This subgroup list explains why $Q_8$ has no complement to any of the normal subgroups occurring in the comparison.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_5$ the five reflections form one conjugacy class, giving one class of five complements to $\langle r\rangle$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Groups of order $4$ or $9$ are abelian, so the possible values $|G|=|N|^2$ below $16$ force every subgroup to be normal.
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: That entry identifies the two coordinate subgroups $\widehat N$ and $\widehat H$ as the normal factor and a complement in $C_4\rtimes_{-1}C_4$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: Because the inversion action is not trivial, the complement $\widehat H$ is not normal in the order-$16$ witness.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

@@ -16,6 +16,22 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: The endless independent dice are described by probabilities with multiplying independent events.
+- atom: prob.finite.space
+  capability: read
+  reason: A fair die assigns the same probability to each of the six values.
+- atom: prob.chains.chain
+  capability: read
+  reason: Part (a) asks one to recognise $X_1,X_2,\ldots$ as a Markov chain and give its matrix.
+- atom: lin.positive.markov
+  capability: read
+  reason: Part (b) asks for the only stationary distribution of the chain on six states.
+- atom: ana.near.limits
+  capability: read
+  reason: Part (c) asks for the limit as $n$ tends to infinity of the probability that place $n$ is read.
 exercises:
 - atom: prob.mixing.forgets
   capability: apply

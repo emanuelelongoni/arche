@@ -15,6 +15,16 @@ source:
   first: 329
   last: 337
 references: []
+requires:
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The first failure is that $(u,v)\mapsto u\times v$ is not commutative.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The second failure uses the associativity law for a binary operation.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The third failure shows that the cross product has no neutral element on either side.
 relations:
 - relation: example-of
   target: grp.foundations.operation

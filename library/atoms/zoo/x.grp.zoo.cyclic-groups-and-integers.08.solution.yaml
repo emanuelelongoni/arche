@@ -23,6 +23,19 @@ references:
 - grp.zoo.z-subgroups
 - tech.compute-order-as-lcm
 - x.grp.zoo.cyclic-groups-and-integers.04
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The step uses that in $\mathbb{Z}/m$ and $\mathbb{Z}/n$ the condition $kx = (0, 0)$ is exactly that $m$ divides $k$ and $n$ divides $k$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: Bézout's identity is used in the form $an + bm = 1$, from which $j = anj + b(mj)$ is a multiple of $n$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $n$ divides $mj$ to $n$ divides $j$, when $n$ is prime to $m$, is Euclid's lemma.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that the least positive $k$ with $kx = (0, 0)$ is $mn$ is what the order of $x$ means.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]]: $x = (1, 0) + (0, 1)$ is a sum of commuting elements of orders $m$ and $n$ whose

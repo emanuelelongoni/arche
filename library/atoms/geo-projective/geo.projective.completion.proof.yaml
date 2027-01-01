@@ -20,6 +20,13 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: grp.order.equivalence-and-partition
+  capability: read
+  reason: The construction uses that being parallel is an equivalence relation and passes to its classes to add one new point per class.
+- atom: geo.projective.plane
+  capability: state
+  reason: The three incidence checks verify exactly the conditions in the definition of a projective plane.
 proves: geo.projective.completion
 parts:
 - id: idea

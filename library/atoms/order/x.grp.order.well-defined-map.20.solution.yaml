@@ -29,6 +29,31 @@ references:
 - grp.order.well-defined-map.proof-graph-is-single-valued
 - grp.permutations.sign
 - tech.check-well-definedness
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: The opening observation is that a function $q$ on the set $C$ of admissible choices must induce a map on the one-element quotient.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Part (a) describes the choice-free dimension as the greatest number of linearly independent vectors or the least number that span.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: Part (b) cites that any two bases of a free abelian group have the same size.
+- atom: grp.abelian.free-abelian-group
+  capability: apply
+  reason: The count $|A/2A|=2^n$ uses a basis of $n$ elements and unique integer combinations in a free abelian group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) forms the quotient $A/2A$ and counts its elements modulo $2A$.
+- atom: grp.cosets.abelian-all-normal
+  capability: recognise
+  reason: The quotient $A/2A$ uses that $2A$ is a normal subgroup in the abelian group $A$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Part (c) cites the parity theorem that the parity of $m$ is the same for every factorisation into transpositions.
+- atom: grp.cosets.left-right-bijection
+  capability: apply
+  reason: Part (d) compares left and right cosets by the bijection $gH\mapsto Hg^{-1}$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]].'

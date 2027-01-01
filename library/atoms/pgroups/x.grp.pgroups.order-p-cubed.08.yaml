@@ -21,3 +21,37 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The argument uses the contrast between abelian and non-abelian in steps 4 and 6, so the commuting condition must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Step 1 argues that $G/Z(G)$ is of order $4$ and not cyclic, so the meaning of a cyclic group is needed.
+- atom: grp.classification.order-4
+  capability: read
+  reason: It says a group of order $4$ is either cyclic or $V_4$, which is why the non-cyclic group $G/Z(G)$ in step 1 is $V_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Step 1 and the homomorphism in step 2 involve $Z(G)$, the centre of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 1 forms the quotient group $G/Z(G)$ and its order.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Step 6 calls $\langle x \rangle$ a normal subgroup of $G$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Steps 1 and 2 write commutators and the symbol $[y,x]$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Step 2 claims that $x\mapsto x^2$ is a homomorphism, and step 3 uses its kernel and image.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Step 1 identifies $G/Z(G)$ with $V_4$, whose squaring and commutators supply the central elements.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The claimed conclusion of the argument is $G\cong D_4$, so the group named there must be known.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: Step 7 writes $G = \langle x\rangle\rtimes\langle y\rangle$, the internal semidirect product of two subgroups.

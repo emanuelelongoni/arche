@@ -24,6 +24,25 @@ source:
   first: 233
   last: 250
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The maps in $V_k$ are Möbius maps of the projective line over $\mathbb{F}_5$, including their values at $\infty$.
+- atom: grp.linear.psl-inside-pgl
+  capability: state
+  reason: It lets $PSL_2(\mathbb{F}_5)$ be regarded as a subgroup of $PGL_2(\mathbb{F}_5)$, which the isomorphism $\rho$ sends onto $A_5$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The theorem identifies $PGL_2(\mathbb{F}_5)$ with the group $S_5$ of permutations of five labels.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Under that identification $PSL_2(\mathbb{F}_5)$ corresponds to the alternating group $A_5$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The images of $z \mapsto z + 1$, $z \mapsto -1/z$ and $z \mapsto 2z$ are written in cycle notation.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The claim is that $\rho$ and $\varphi$ are isomorphisms of groups.
 relations:
 - relation: uses
   target: grp.sylow.simple-of-order-60

@@ -17,6 +17,22 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: The question treats $C_n$ as an algebra with one unary operation and asks about its subalgebras, congruences and homomorphisms.
+- atom: alg.structures.quotient
+  capability: read
+  reason: Part (b) asks which equivalence relations are congruences whose classes can form the quotient algebra.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The underlying set is $\mathbb Z/n$ and its named operation $f(x)=x+1$ is understood on the residue classes.
+- atom: nt.division.congruence
+  capability: read
+  reason: The congruences are stated as the relations $x\equiv y\pmod d$.
+- atom: nt.division.divides
+  capability: read
+  reason: The possible moduli $d$ and the condition for a homomorphism are described by divisibility.
 exercises:
 - atom: alg.universal.variety
   capability: apply

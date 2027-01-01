@@ -28,6 +28,31 @@ references:
 - grp.linear.special-linear-group
 - grp.linear.translations-normal-in-euclidean-group
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.linear.o2-rotations-and-reflections
+  capability: apply
+  reason: Part 3 gives that a reflection has determinant $-1$, while $\mathrm{Rot}(\pi) = -I$ has order $2$ and is not a reflection.
+- atom: grp.linear.translations-normal-in-euclidean-group
+  capability: apply
+  reason: It supplies the linear-part homomorphism $L$ from $E_2$ to $O_2$.
+- atom: grp.linear.rotation-reflection-rules
+  capability: apply
+  reason: It makes determinant a homomorphism on $O_2$ and gives $\mathrm{Rot}(-\theta)\mathrm{Rot}(\theta) = I$ in the rotation computation.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: It ensures that the composite $\delta$ of $L$ and determinant is a homomorphism from $E_2$ to $\lbrace 1, -1 \rbrace$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It says that the kernel of $\delta$, the isometries whose linear part is a rotation, is a normal subgroup.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: Since $\delta(\mathrm{Ref}(0)) = -1$, surjectivity makes the quotient have two elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: It defines the index as the number of cosets, so a kernel whose quotient has two elements has index $2$.
+- atom: grp.linear.eg-rotation-about-another-point
+  capability: apply
+  reason: It writes the half turn about $e_1$ as $t_{e_1 - \mathrm{Rot}(\pi)e_1}\, \mathrm{Rot}(\pi)$ and yields the witness $t_{2e_1}$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] in (b).'

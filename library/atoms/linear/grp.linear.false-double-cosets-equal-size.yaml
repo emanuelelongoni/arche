@@ -11,3 +11,13 @@ source:
   first: 747
   last: 755
 references: []
+requires:
+- atom: grp.linear.bruhat
+  capability: read
+  reason: The double cosets $BP_wB$ appearing in the claim are the cells of the Bruhat decomposition stated there.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ in $BP_wB$ is the upper triangular matrix group described there.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: It tells the reader what set a double coset such as $BP_wB$ is, so its number of elements makes sense.

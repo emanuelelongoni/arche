@@ -21,6 +21,16 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: The value of the Gaussian integral is used to compute $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ from $\frac1{\sqrt{2\pi}}\int e^{-(1-2s)x^2/2}dx$.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Substitution and integration by parts give $E(e^{sZ_1^2})=(1-2s)^{-1/2}$ and $E(Z_1^2)=1$.
+- atom: ana.measure.probability
+  capability: apply
+  reason: Independence and the product formula for expectations make $E(e^{sQ})$ the product of the $k$ means $E(e^{sZ_i^2})$, giving the factor $(1-2s)^{-k/2}$.
 proves: prob.concentration.chi-square
 parts:
 - id: idea

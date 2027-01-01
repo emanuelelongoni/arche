@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.character
+  capability: read
+  reason: The task is to list the characters of each group, so the meaning of character and irreducible character on conjugacy classes is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The quaternion group is only named by its elements $\pm 1, \pm i, \pm j, \pm k$, so its relations and squares are needed to determine its classes and characters.

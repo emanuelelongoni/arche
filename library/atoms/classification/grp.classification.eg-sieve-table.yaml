@@ -31,3 +31,16 @@ source:
   last: 301
 references:
 - grp.sylow.eg-order-56-both-ways
+requires:
+- atom: grp.classification.order-sieve
+  capability: read
+  reason: The table sorts orders by the first of T2, T3 and T4 that each fails, so the definitions of the four tests are needed.
+- atom: grp.sylow.arithmetic-condition
+  capability: read
+  reason: T3 says an order is forced at some prime, so the definition of being forced at a prime is needed.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The allowed values of $n_p$ in the tables come from the Sylow divisibility and congruence conditions.
+- atom: grp.sylow.eg-a5
+  capability: state
+  reason: The actual values $n_2=5$, $n_3=10$, $n_5=6$ for $A_5$ are quoted from the Sylow computation for $A_5$.

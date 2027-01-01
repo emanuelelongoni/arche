@@ -16,3 +16,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: Parts (a) and (d) concern collinearity of points in $P^2(\\mathbb{F}_3)$ and points in a plane in $P^3(\\mathbb{F}_2)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Parts (b) and (c) work with elements of $PGL_3(\\mathbb{F}_3)$ fixing or moving projective points.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (b) asks how many elements fix each of $\\langle e_1\\rangle,\\langle e_2\\rangle,\\langle e_3\\rangle$.

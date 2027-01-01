@@ -11,6 +11,13 @@ source:
   first: 396
   last: 406
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim asks every finite group to possess a normal series whose successive factors are simple.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The condition on every factor is that it is a simple group, with no proper nontrivial normal subgroup.
 relations:
 - relation: contrasts-with
   target: grp.series.chief-series-exists

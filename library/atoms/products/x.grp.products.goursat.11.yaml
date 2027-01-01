@@ -20,3 +20,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and the quoted proof use that $N$ is a normal subgroup of $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The set $L_N$ is a subset of pairs in $G \times G$ and its subgroup property uses the product in the direct product.
+- atom: grp.foundations.subgroup-tests
+  capability: read
+  reason: The displayed proof checks the identity, inverses and closure in order to conclude that $L_N$ is a subgroup.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Step 2 uses $g(g^{-1}h)^{-1}g^{-1} = gh^{-1}$ to see that $(g^{-1}, h^{-1}) \in L_N$.

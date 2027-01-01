@@ -21,3 +21,25 @@ references:
 - grp.homs.false-monoid-map-preserves-identity
 - grp.homs.hom-preserves-structure
 - grp.homs.injective-iff-trivial-kernel
+requires:
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The opening says that for groups the product condition forces preservation of inverses and $e$, which is this theorem.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The field bullet concludes injectivity from the additive kernel being $\lbrace 0\rbrace$ by this criterion.
+- atom: ring.commutative
+  capability: read
+  reason: The bullets on rings and fields use the ring operations and the commutative ring structure.
+- atom: ring.forced.map
+  capability: read
+  reason: The convention that a ring homomorphism sends $1$ to $1$ and preserves both operations is used in the rings bullet.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The vector-space bullet uses the vector space laws and scalar multiplication by elements of $F$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The map $h$ in the vector-space bullet preserves sums and multiples and is therefore a linear map.
+- atom: grp.foundations.monoid
+  capability: read
+  reason: The closing bullet about monoid homomorphisms needs the definition of a monoid and its identity.

@@ -20,6 +20,28 @@ references:
 - grp.order.distributive-lattice
 - grp.order.eg-chains-in-a4
 - grp.order.modular-lattice
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: apply
+  reason: The computations identify meets with intersections and joins with generated subgroups in the subgroup lattice.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Orders of intersections and of subgroups containing elements of specified orders are forced by the order-divisibility part of Lagrange's theorem.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: Part (a) concludes that the join is all of $A_4$ because $A_4$ has no subgroup of order $6$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Part (b) uses the complete list of subgroups of $Q_8$ and their intersections.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: Part (a) uses that the normal four-group $V$ has four elements and lies in $A_4$.
+- atom: grp.order.eg-divisors-as-exponent-vectors
+  capability: apply
+  reason: Part (c) computes the join and meet in $D(30)$ as least common multiple and greatest common divisor.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: The calculations use how powers of an element generate its cyclic subgroup.
 annotations:
   technique_note:
   - None from the registry. Each part computes meets and joins from their definitions; part (a) bounds

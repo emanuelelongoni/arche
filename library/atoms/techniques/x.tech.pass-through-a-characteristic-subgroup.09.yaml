@@ -17,3 +17,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both parts ask for a subgroup normal in $G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The hypothesis and part (b) speak of subgroups isomorphic to $D_4$ and to $V_4$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The group $D_4$ named in the hypothesis must be known before statements about its subgroups can be considered.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks for a cyclic subgroup of order $4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (b) asks for a subgroup isomorphic to the Klein four-group $V_4$.

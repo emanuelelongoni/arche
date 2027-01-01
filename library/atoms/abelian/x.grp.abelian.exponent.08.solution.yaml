@@ -19,6 +19,13 @@ references:
 - grp.abelian.false-order-of-product-is-lcm
 - tech.choose-an-extremal-object
 - tech.split-off-an-element-of-maximal-order
+requires:
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: It justifies line A, where the orders of $a^{p^j}$ and $b^v$ are read off as $u$ and $p^i$.
+- atom: grp.foundations.commuting-coprime-product-order
+  capability: apply
+  reason: It justifies line D, which combines the commuting elements of coprime orders into one of order $p^i u$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]].'

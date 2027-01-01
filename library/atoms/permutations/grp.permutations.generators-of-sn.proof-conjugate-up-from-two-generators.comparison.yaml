@@ -29,3 +29,16 @@ references:
 - grp.permutations.adjacent-length-is-inversions
 - grp.permutations.an-generated-by-3-cycles
 - grp.permutations.k-transitive-by-stabilisers
+requires:
+- atom: grp.permutations.generators-of-sn.proof-split-each-cycle
+  capability: read
+  reason: The comparison calls this the transposition-trading proof, the shortest one, which needs the cycle decomposition and then the relabelling rule once in each of parts (ii) and (iii).
+- atom: grp.permutations.generators-of-sn.proof-sort-by-adjacent-swaps
+  capability: read
+  reason: The comparison calls this the row-sorting proof, which avoids the cycle decomposition and builds a permutation from adjacent transpositions by sorting its row.
+- atom: grp.permutations.generators-of-sn.proof-fill-the-cosets-of-a-point-stabiliser
+  capability: read
+  reason: The comparison says the stabiliser proof uses cosets in place of cycles and shows that a subgroup containing a full point stabiliser and moving that point everywhere is $S_n$.
+- atom: grp.permutations.generators-of-sn.proof-conjugate-up-from-two-generators
+  capability: read
+  reason: The comparison observes about this proof of parts (iv) and (v) that it cannot avoid conjugation, since with two generators the conjugates of one by powers of the other are the products easiest to control.

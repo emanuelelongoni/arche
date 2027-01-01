@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s4
+  capability: read
+  reason: The problem asks for subgroups $K$ of $S_4$ containing the normal Klein four subgroup.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Every listed subgroup $K$ must contain $V_4$, whose elements and order are needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The phrase 'every subgroup $K$ of $S_4$' uses the subgroup definition.
+- atom: grp.products.complement
+  capability: read
+  reason: For each $K$ the question asks for complements of $V_4$ in $K$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The complements must be counted up to conjugacy inside $K$.

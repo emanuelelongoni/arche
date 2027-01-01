@@ -18,6 +18,10 @@ references:
 - grp.extensions.equivalence-is-isomorphism
 - grp.extensions.twisted-classes
 - grp.homs.injective-iff-trivial-kernel
+requires:
+- atom: grp.extensions.extension
+  capability: apply
+  reason: The assertions $\ker \pi = \iota(N)$ and $\ker \pi' = \iota'(N)$, together with injectivity of $\iota'$, are the defining properties used in lines G, B and A.
 annotations:
   technique_note:
   - None from the registry. The proof is an element chase through the two kernels and the two images.

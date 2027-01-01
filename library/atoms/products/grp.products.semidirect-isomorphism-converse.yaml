@@ -23,6 +23,22 @@ source:
 references:
 - grp.products.false-isomorphic-forces-equivalent-actions
 - grp.solvable.schur-zassenhaus-conjugacy
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups $G=N \rtimes_\varphi H$ and $G'=N \rtimes_\psi H$, together with the copies $\widehat{N}$ and $\widehat{H}$, are defined there.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: Parts 1 and 3 use the relation $\varphi \sim \psi$ and the equation $(\mathrm{E})$ for the automorphisms $\alpha$ and $\beta$ of the two actions.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 1 and 3 speak of conjugating $\theta(\widehat{H})$ and of complements that are conjugate in $G'$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part 3 assumes that all complements of $\widehat{N}$ in $G'$ are conjugate, which requires the notion of a complement of a normal subgroup.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion of part 3 is the assertion $N \rtimes_\varphi H \cong N \rtimes_\psi H$ for two groups.
 relations:
 - relation: uses
   target: grp.sylow.conjugacy

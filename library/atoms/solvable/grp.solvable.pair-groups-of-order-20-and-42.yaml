@@ -50,3 +50,28 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.zoo.affine-group-of-fp
 - grp.zoo.f20
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Each case counts Sylow subgroups using that $n_7$ or $n_5$ divides the index and is $1$ modulo the prime.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The unique Sylow subgroup found by counting is declared normal using the theorem that a Sylow subgroup is normal exactly when it is unique.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The normal Sylow subgroup of prime order is stated to be cyclic and abelian, which is the theorem on groups of prime order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient orders $4$ and $6$, and the order $21$ of $M$, are obtained by Lagrange's theorem from the subgroup orders.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient of order $4=2^2$ is asserted abelian, which is the theorem that groups of order a prime square are abelian.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: In Case 2 the subgroup $M$ with $M/P=R$ is obtained from subgroups of the quotient $G/P$ by the correspondence theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Quotients such as $G/P$, $G/M$ and $Q=G/P$ occur throughout, so quotient groups must be known.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both cases assemble an abelian series and conclude solvability, so the definition of solvable group by an abelian series is needed.

@@ -16,3 +16,22 @@ source:
 references:
 - grp.homs.aut-of-cyclic
 - grp.pgroups.aut-acts-on-frattini-quotient
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The definition of a finite $p$-group supplies the class of groups and the order condition at least $p^2$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The automorphism group supplies $\operatorname{Aut}(G)$ and the meaning of an automorphism of order $p$ in it.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The definition of inner automorphisms supplies $\operatorname{Inn}(G)$ in the statement about its order.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: apply
+  reason: The theorem on the action on the Frattini quotient supplies the kernel $K$ containing every inner automorphism that acts trivially on $G/\Phi(G)$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The definition of the quotient group is needed to make sense of $G/\Phi(G)$ and of an automorphism inducing the identity on it.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The definition of the order of an element gives the assertion that $G$ has an automorphism of order $p$ and that $p$ divides $\lvert \operatorname{Aut}(G) \rvert$.

@@ -22,6 +22,19 @@ source:
 references:
 - grp.free.false-any-transversal-gives-a-basis
 - grp.free.schreier-lemma
+requires:
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The theorem starts from a Schreier transversal $T$ of $H$ and uses the representative $\overline{ty}$ of the coset of $ty$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion is that the Schreier generators other than $e$ form a free basis of $H$ inside $F(X)$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The elements $\gamma(t, y)$ are written with letters $y \in X^{\pm}$, and part 2 concatenates $t$, $y$ and the formal inverse of the word $s$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Part 2 claims that the word $t\, y\, s^{-1}$ is reduced as written.
 relations:
 - relation: specialises
   target: grp.free.free-action-implies-free

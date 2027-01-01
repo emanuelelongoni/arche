@@ -33,8 +33,8 @@ piles:
     answer:
     - 0
     - 1
-    explanation: Intervals have the middle one, and boxes have it in each coordinate. For discs three can meet in pairs around
-      a gap. Sets with two elements are the example with the days.
+    explanation: Intervals have the middle one, and boxes have it in each coordinate. For discs take radius $1$ and the centres $(-0.9, 0)$, $(0.9, 0)$ and $(0, 1.6)$. Any two centres are less than $2$ apart, so
+      any two discs meet. A point in the first two has $x^2 + y^2 \le 0.19$, and a point in the third has $y \ge 0.6$. Sets with two elements are the example with the days.
     lean:
       scope: To be written.
       status: open
@@ -123,7 +123,7 @@ piles:
     answer:
     - 0
     - 2
-    explanation: They are the sets that are closed under the vote. In the first and the third one can write down the conditions.
+    explanation: They are the sets that are closed under the vote. The first is given by $x \le y$ and $y \le z$. The third says that no two places are both $1$, one condition for each pair of places.
       For "exactly one" the three rows $100$, $010$, $001$ have the vote $000$. For "not all three equal to $1$" the rows
       $110$, $101$, $011$ have the vote $111$.
     lean:
@@ -156,8 +156,8 @@ piles:
     - 0
     - 2
     explanation: In lattices, and so in distributive lattices, $(x \wedge y) \vee (y \wedge z) \vee (z \wedge x)$ is one,
-      and the subsets have $\cap$ and $\cup$. In groups the triples with sum $0$ show that there is none, and this works with
-      commutative groups too.
+      and the subsets have $\cap$ and $\cup$. Both classes of groups contain the group $\{0, 1\}$ with addition modulo $2$. Its triples with sum
+      $0$ form a subgroup that has all pairs at any two places, but $(1, 1, 1)$ is missing. So there is no majority term.
     lean:
       scope: To be written.
       status: open

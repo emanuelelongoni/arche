@@ -15,3 +15,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-subgroups
+  capability: read
+  reason: The groups in which the subgroups are sought are $U_n(\mathbb F_2)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part one asks for a subgroup isomorphic to $C_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part two asks for a subgroup isomorphic to $Q_8$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Both parts ask for a subgroup isomorphic to one of these named groups.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The marking says the answer is checked by whether the subgroup the matrices generate is isomorphic to $C_4$ or $Q_8$.

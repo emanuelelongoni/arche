@@ -15,3 +15,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.core
+  capability: read
+  reason: The quoted statement names $N$ as the core of $H$, so the reader must know this subgroup before filling the equality.
+- atom: grp.cosets.index
+  capability: read
+  reason: The blank asks for $[G:N]$, and the text also uses $[G:H]$ and $[H:N]$, so the meaning of index is required.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quoted argument forms the quotient $G/N$ and compares it with a subgroup of $S_n$, so the quotient-group construction is used.
+- atom: grp.actions.n-factorial
+  capability: state
+  reason: The quoted assertion that $G/N$ is isomorphic to a subgroup of $S_n$ and that $[G:N]$ divides $n!$ is the content of the $n!$ theorem that must be examined.

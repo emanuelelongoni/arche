@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.coprime
+  capability: apply
+  reason: Having no multiple root makes $f$ and $f'$ relatively prime, so the last nonzero member of the division chain is a constant.
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: A common zero of $f$ and $f'$ would propagate through all remainders, contradicting the nonzero constant at the end of the Euclidean chain.
+- atom: ring.multiple.test
+  capability: apply
+  reason: At a root $c$ of $f$ the absence of multiple roots gives $f'(c)\ne0$, which determines the signs of $f$ near $c$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Each $f_i$ keeps its sign near a point where it is nonzero, so the sign list can change only at zeros of some $f_i$.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: If $f'(c)>0$, then $f$ is negative before $c$ and positive after $c$, and the opposite holds if $f'(c)<0$.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: The polynomials $f_0,\ldots,f_r$ have only finitely many zeros between $a$ and $b$, so $V$ is constant between neighbouring zeros.
 proves: ring.roots.sturm
 parts:
 - id: idea

@@ -19,3 +19,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: Each given chain is a chief series whose factors $H/K$ are to be examined.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: read
+  reason: The question asks for $C_G(H/K)$ and whether each factor is central.
+- atom: grp.zoo.dn-normal-form
+  capability: read
+  reason: Part (a) uses the notation $\langle r \rangle$ in the dihedral group $D_5$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: Part (b) describes $F_{20}$ as the affine group of maps $x \mapsto cx + k$ of $\mathbb{F}_5$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) uses the direct product $S_3 \times C_3$ and its subgroups.

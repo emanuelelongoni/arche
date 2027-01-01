@@ -21,6 +21,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: The proof evaluates $\langle f,f\rangle$ by integrating with respect to $\mu$ and uses that $\langle f,f\rangle>0$ for every nonzero polynomial.
+- atom: ring.poly.degree
+  capability: read
+  reason: The polynomials $p_n$ have degree $n$ and leading coefficient $1$, so $xp_n-p_{n+1}$ has degree at most $n$ and the remainder $q$ has smaller degree.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: A polynomial of degree $n+1$ cannot have more than $n+1$ zeros, so a sign change in each of the $n+1$ intervals gives exactly one zero in each.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: In each interval where $p_{n+1}$ changes sign, the intermediate value theorem supplies a zero.
 proves: ana.orthogonal.recurrence
 parts:
 - id: idea

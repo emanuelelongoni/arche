@@ -13,7 +13,7 @@ mathematics-changed: yes
 The function $\cos2\pi x$ is made of two waves, $e_1$ and $e_{-1}$, each with the share $\frac12$. Now [cut off the lower half][^cut]: where the cosine is negative, put $0$. Call the new function $f$.
 
 [^cut]: ![cut]
-  Above, the function $f$ (dark) and its partial sum $S_1f$ (red). Below, $S_4f$. Where $f$ is not $0$, it is still the cosine (dashed: how the cosine goes on).
+  Above, the function $f$ (with two corners) and its partial sum $S_1f$ (red). Below, $S_4f$. Where $f$ is not $0$, it is still the cosine (dashed: how the cosine goes on).
 
 Near $x = 0$ nothing has happened. But a [share][^share] is an integral over the whole circle. Now all even frequencies have a share, and infinitely many waves are needed. Add them up at $x = 0$. The partial sums $S_1f(0)$, $S_2f(0)$, $S_4f(0)$ and $S_6f(0)$ are
 

@@ -19,3 +19,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The displayed proof concerns a Sylow $p$-subgroup $P$ and appeals to its maximality in step 5.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Step 5 calls $H$ a $p$-subgroup properly containing $P$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Step 1 and step 2 use the index $[G:P]$ and identify it with the order of $G/P$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof begins with the left cosets of $P$ before any normality is known, so the notion of a coset is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Step 2 assumes that the left cosets of $P$ form a group under coset multiplication, which is the quotient-group construction being examined.
+- atom: grp.actions.cauchy
+  capability: read
+  reason: Step 3 invokes Cauchy's theorem for the group $G/P$ whose order is divisible by $p$.
+- atom: grp.homs.correspondence
+  capability: read
+  reason: Step 4 invokes the correspondence theorem to obtain $H/P$ from a subgroup of $G/P$.

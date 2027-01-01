@@ -11,3 +11,10 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: read
+  reason: The claim is about a polytope $P$, a solid that can be given by corners or by walls.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: The vertices and edges of $P$ at which edges arrive are its faces, and a linear function reaches its largest values on faces.

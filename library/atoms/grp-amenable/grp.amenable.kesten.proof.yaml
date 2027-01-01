@@ -26,6 +26,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.geometric.amenable
+  capability: apply
+  reason: The proof takes a Følner set $F$ and in Step 4 turns the level set $F_t$ into a finite set satisfying the defining condition of amenability.
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The step $\langle Mf,h\rangle=\langle f,Mh\rangle$ and the inequalities for $\|M^nf\|$ work in the scalar-product space $\ell^2(G)$.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: The bound $p_{2n}(z)=\langle M^n\delta_1,M^n\delta_z\rangle\le\|M^n\delta_1\|\,\|M^n\delta_z\|$ is the Cauchy–Schwarz inequality applied in $\ell^2(G)$.
+- atom: ana.operators.bounded
+  capability: read
+  reason: The proof uses the operator $M$ and the norm bound $p_{2n}=\langle M^{2n}\delta_1,\delta_1\rangle\le\|M\|^{2n}$.
+- atom: ana.integrate.layers
+  capability: apply
+  reason: The identities $\sum_gh(g)=\int_0^\infty|F_t|\,dt$ and $\sum_g|h(sg)-h(g)|=\int_0^\infty|s^{-1}F_t\,\triangle\,F_t|\,dt$ are the layer-cake formula for the superlevel sets $F_t$.
+- atom: ana.line.supremum
+  capability: read
+  reason: The proof uses the least upper bound $\sup p_{2n}^{1/2n}$ and the lower limit formed from suprema and infima of the scalar sequence.
 proves: grp.amenable.kesten
 parts:
 - id: idea

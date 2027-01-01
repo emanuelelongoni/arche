@@ -26,6 +26,31 @@ references:
 - grp.series.counting-composition-series
 - grp.series.subnormal-subgroup
 - grp.zoo.d4
+requires:
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It lists the subgroups $1, A_1, A_2, A_3, V_4$ between which the four series of $V_4$ run.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V_4$ and every order-$4$ subgroup $K$ of $D_4$ are abelian, all their subgroups are normal in them.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It supplies the subgroups $1$, the three of order $2$, $A_3$ and $S_3$ used in the $S_3$ count.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: In $S_3$ it restricts a proper subgroup containing an order-$2$ subgroup to order $6$, since $2$ and $6$ are the only even divisors of $6$ that are at least $2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It shows that $A_3$ in $S_3$ and every order-$4$ subgroup of $D_4$ are normal.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The list is of subnormal series without repetition, so each consecutive term must be normal in the preceding one.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Each subgroup $K$ of order $4$ in $D_4$ is abelian, so $L$ is automatically normal in $K$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It lists the ten subgroups of $D_4$ and which are normal, including that only $\langle r^2 \rangle$ among the order-$2$ subgroups is normal.
 annotations:
   technique_note:
   - None from the registry. The series are listed from the subgroup lattice, using that orders of terms

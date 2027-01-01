@@ -18,6 +18,13 @@ references:
 - grp.cosets.coset
 - grp.cosets.false-left-coset-is-right-coset
 - grp.cosets.normal-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is characterised by $gH=Hg$ for every $g$, which is exactly what the proof establishes.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The right-coset part of the equality criterion turns $g\in Hk$ into $Hg=Hk$.
 annotations:
   technique_note:
   - None from the registry. The solution reads off the fact that two right cosets with an element in common

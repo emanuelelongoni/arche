@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The maps $V_{G,H}$, $V_{H,K}$ and $V_{G,K}$ appearing in the statement are transfers, so their definition is required.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The targets $H/H'$ and $K/K'$ use the derived subgroups of $H$ and $K$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The finite numbers $[G:H]=n$ and $[H:K]=m$ are indices that govern where the transfers are defined.

@@ -22,3 +22,10 @@ source_proof_group:
 references:
 - grp.actions.cauchy
 - grp.cosets.lagrange
+requires:
+- atom: grp.foundations.even-order-has-involution.proof-pair-each-element-with-its-inverse
+  capability: read
+  reason: The description that inversion leaves the solutions of $g^2=e$ fixed and pairs the rest comes from this inverse-pairing proof.
+- atom: grp.foundations.even-order-has-involution.proof-pair-x-with-ax
+  capability: read
+  reason: The description that left multiplication by $a$ pairs the elements into the sets $\lbrace x, ax \rbrace$ comes from this translation-pairing proof.

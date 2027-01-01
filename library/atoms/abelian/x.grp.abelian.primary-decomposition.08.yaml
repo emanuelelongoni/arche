@@ -17,3 +17,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The subgroups $A_p$ in the assertion are the primary components for the primes dividing $|A|$.
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The assertion that $H$ is the internal direct product of the subgroups $H\cap A_p$ uses the recognition of a product with several factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The products $H_1\times H_2$ in the two smaller questions are external direct products inside the given product groups.

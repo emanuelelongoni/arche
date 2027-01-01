@@ -28,6 +28,25 @@ references:
 - grp.cosets.centraliser
 - grp.cosets.normal-subgroup
 - tech.check-on-generators
+requires:
+- atom: grp.abelian.character
+  capability: apply
+  reason: Part (a) uses part 2 of the character entry to turn an element of order dividing $6$ into $z^6=1$, and part (e) uses the same value condition on elements of order $2$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic-count
+  capability: apply
+  reason: Every element of $C_6$ has order dividing $6$, which is the cyclic-group count that supplies the orders in part (a).
+- atom: grp.abelian.dual-of-cyclic
+  capability: apply
+  reason: For $C_{12}=\langle g\rangle$ it supplies that every $z\in\mu_{12}$ is a possible $\chi(g)$ and that all values are powers of $\chi(g)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The set where $\chi(g)=\psi(g)$ is the kernel of $\chi\psi^{-1}$ and therefore a subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: A subgroup containing a generating set is all of $G$, which finishes part (c).
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4$ every element $x$ has $x^2=e$, so a character value $z$ satisfies $z^2=1$ and $(-i)^2=-1$ rules out $-i$.
 annotations:
   technique_note:
   - '[[tech.check-on-generators]], in (c).'

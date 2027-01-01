@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: lin.turn.fields
+  capability: read
+  reason: The functions are considered for complex $z$ with $|z|<1$, so the arithmetic of complex numbers is used.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: The first step calls the quotient of the two infinite products holomorphic on $|z|<1$ and notes that its denominator has no zero there.
+- atom: ana.conformal.products
+  capability: apply
+  reason: The assertion that both products converge uniformly on $|z|$ at most $r<1$ is the convergence statement for infinite products.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Step 2 writes the holomorphic function as a power series with coefficients $c_n$, and Step 3 does the same for the second product.
 proves: nt.q-series.binomial
 parts:
 - id: idea

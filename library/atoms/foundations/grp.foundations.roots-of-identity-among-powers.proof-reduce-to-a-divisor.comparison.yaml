@@ -18,3 +18,22 @@ source_proof_group:
 - grp.foundations.roots-of-identity-among-powers.proof-count-multiples
 - grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor
 references: []
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers.proof-count-multiples
+  capability: reconstruct
+  reason: This is the direct proof that works with exponents and needs the coprimality lemma.
+- atom: grp.foundations.roots-of-identity-among-powers.proof-reduce-to-a-divisor
+  capability: reconstruct
+  reason: This is the divisor-replacing proof that trades $m$ for its gcd with $n$ using Bézout's identity.
+- atom: nt.division.euclid
+  capability: read
+  reason: The comparison says the divisor-replacing proof uses Bézout's identity on $x$ with $x^m=e$ and $x^n=e$.
+- atom: nt.division.coprime-divisor
+  capability: read
+  reason: The comparison names the coprimality lemma that cancels $m'$ from the divisibility $n'$ divides $j m'$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison uses the finite order $n$ of $g$ and exponent equations for powers of $g$.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: The comparison says the exponent $n$ is free inside powers of $g$, so $m$ may be traded for $um+vn$.

@@ -20,3 +20,43 @@ source:
 references:
 - grp.linear.order-of-gl
 - grp.products.internal-direct-product
+requires:
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The counts of subgroups of orders $5$, $9$, $25$ and $3$ come from the Sylow divisibility and congruence conditions.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The conclusion that the unique Sylow subgroups of orders $5$ and $9$ are normal uses the uniqueness criterion.
+- atom: grp.cosets.coprime-orders-meet-trivially
+  capability: apply
+  reason: The Sylow subgroups of coprime orders $9$ and $5$ meet only at $e$, so the coprime-intersection theorem is used.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The order-$45$ group is then their direct product, as the recognition theorem for internal direct products states.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The groups of orders $9$ and $25$ are $C_9$ or $C_3\times C_3$ and $C_{25}$ or $C_5\times C_5$, from the prime-square classification.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identifications $C_{45}$ and $C_{15}\times C_3$ from the products of the Sylow subgroups use the decomposition of cyclic groups of coprime orders.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The sentence that the two groups are told apart by an element of order $45$ uses the order formula for pairs in the product $C_{15}\times C_3$.
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: read
+  reason: The sentences about run 1 and run 2 for orders $45$ and $75$ use the scheme for groups of order $p^2q$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The order $20$ of $\mathrm{Aut}(C_{25})$ and the triviality of an action by $C_3$ use the automorphisms of a cyclic group.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: The equality $\mathrm{Aut}(N)=GL_2(\mathbb{F}_5)$ and the matrices acting on it use the description of automorphisms of $C_p^n$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The quoted order $480$ of $GL_2(\mathbb{F}_5)$ comes from this theorem.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The non-abelian group $(C_5\times C_5) \rtimes C_3$ and the calculation $(v,c)^3=(0,e)$ use the semidirect product multiplication.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: apply
+  reason: The assertion that $M-I$ is invertible because its determinant is $3\ne0$ in $\mathbb{F}_5$ uses the determinant criterion for invertibility.

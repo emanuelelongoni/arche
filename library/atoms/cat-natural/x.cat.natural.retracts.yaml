@@ -16,6 +16,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: top.built.subspace
+  capability: read
+  reason: A retract is defined for a subspace $A$ of a space $X$, so the subspace topology is needed to understand the setting.
+- atom: top.limits.continuity
+  capability: read
+  reason: The map $r:X\to A$ in the definition of retract is required to be continuous.
+- atom: top.loops.group
+  capability: read
+  reason: Part (c) uses the group $\pi_1(A,b)$ and its elements, supplied by the definition of loops and their products.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks when $\pi_1(A,b)$ is abelian, so the definition of a commuting family in a group is used.
 exercises:
 - atom: cat.natural.fundamental-group
   capability: apply

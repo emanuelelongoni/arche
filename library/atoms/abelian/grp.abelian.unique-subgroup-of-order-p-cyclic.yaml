@@ -17,6 +17,16 @@ source:
 references:
 - grp.abelian.false-unique-subgroup-of-order-p-infinite
 - grp.abelian.false-unique-subgroup-of-order-p-nonabelian
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The theorem is about a non-trivial finite abelian $p$-group $A$, whose $p$-group condition is defined there.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The subgroup $A[p]$ and its order are defined in that entry.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the equivalent conditions is that $A$ is cyclic, using the definition given there.
 relations:
 - relation: specialises
   target: grp.pgroups.unique-subgroup-of-order-p

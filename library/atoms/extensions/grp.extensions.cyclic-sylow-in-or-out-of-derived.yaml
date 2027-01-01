@@ -14,6 +14,22 @@ source:
   last: 167
 references:
 - grp.extensions.false-in-or-out-without-cyclic
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup $P$ is assumed cyclic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $P$ is a Sylow $p$-subgroup of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroup $G'$ in both alternatives is the derived subgroup.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The condition compares $N_G(P)$ with the centraliser.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Equality with $C_G(P)$ requires the centraliser of the subgroup $P$.
 relations:
 - relation: uses
   target: grp.extensions.burnside-normal-complement

@@ -35,6 +35,31 @@ references:
 - grp.products.goursat
 - tech.map-into-a-product-by-components
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: The first bijection sends a homomorphism out of $A\times B$ to its two restrictions, which is the maps-out-of-a-product theorem with abelian target $C$.
+- atom: grp.products.product-universal-property
+  capability: apply
+  reason: The bijection for maps into $B\times C$ takes the two components, as in the universal property of the product.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: A homomorphism $C_m\to C_n$ is fixed by the image of a generator, and every image satisfying $y^m=e$ occurs.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The number of such images is $|C_n[m]|=\gcd(m,n)$.
+- atom: grp.abelian.p-group-product-of-cyclics
+  capability: apply
+  reason: The general case writes $G\cong C_{m_1}\times\cdots\times C_{m_r}$ and likewise $H$, using the product of cyclic groups.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The count is transported along isomorphisms of $G$ and $H$, using that an inverse of a bijective homomorphism is again a homomorphism.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The failure of symmetry uses that $S_3$ has three transpositions, so $\lbrace e\rbrace$ plus those three gives four images of the generator of $C_2$.
+- atom: grp.abelian.false-dual-has-order-of-group-nonabelian.witness
+  capability: apply
+  reason: The count $|\mathrm{Hom}(S_3,C_2)|=2$ is carried over from the argument of this witness with $C_2$ replacing the circle.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]], [[tech.pin-down-a-map-by-generator-images]].'

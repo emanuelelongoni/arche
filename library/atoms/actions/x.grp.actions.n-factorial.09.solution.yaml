@@ -29,6 +29,19 @@ references:
 - grp.sylow.order-pq
 - tech.compare-sizes-to-force-equality
 - tech.use-the-smallest-prime-divisor
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: The ordered proof invokes the criterion on a subgroup whose index is the smallest prime dividing the order of the group.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The exclusion of intersection order $1$ uses the product formula to count the elements of the set $HK$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The index calculation and the two possible orders of $H\cap K$ rest on Lagrange's theorem.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The rebuttal of line C uses that $S_3$ is not abelian, and the counterexample to line H also lies in $S_3$.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]] (lines E, B, G); [[tech.compare-sizes-to-force-equality]]

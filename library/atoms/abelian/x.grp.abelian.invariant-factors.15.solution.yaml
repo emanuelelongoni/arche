@@ -23,6 +23,13 @@ techniques:
 references:
 - grp.abelian.number-of-abelian-groups
 - tech.count-by-successive-choices
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The bound uses $N(n) = \prod_{i=1}^{k} P(a_i)$ from the count of abelian groups and the positivity of its factors for the equality case.
+- atom: tech.count-by-successive-choices
+  capability: apply
+  reason: Choosing which of the $a - 1$ gaps to cut is a successive two-way choice and gives the $2^{a-1}$ compositions.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]].'

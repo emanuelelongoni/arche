@@ -19,3 +19,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The question uses the classes of congruence modulo $4$, that is $\mathbb{N}/4$.
+- atom: grp.order.well-defined-operation
+  capability: read
+  reason: It asks whether an operation such as $(x,y)\mapsto xy$ passes to the classes by the rule on representatives.
+- atom: grp.foundations.operation
+  capability: read
+  reason: The question speaks of operations on $\mathbb{N}$ and on $\mathbb{N}/4$, including the map $x\mapsto x^y$ regarded as a map rather than an operation.

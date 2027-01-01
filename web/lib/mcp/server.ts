@@ -2,8 +2,10 @@
 // nothing of how it is reached or who asks; `desk` stands for the reader, if one is known.
 // app/mcp/route.ts serves it on the site, scripts/mcp.mjs on one computer.
 // About it: docs/proposals/connector/README.md.
-import { McpServer, type ServerExtension } from "@modelcontextprotocol/server";
+import { McpServer, type ServerContext, type ServerExtension } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import type { Tool } from "../diagnostics/aggregate";
+import { begin, failure } from "../diagnostics/probe";
 import { KIND } from "../repo";
 import { connections, find, key, open } from "./tell";
 
@@ -20,13 +22,33 @@ const NOT_THERE = "The library has nothing by that id. Use find to look for it; 
 const id = z.string().describe("The id as find or another tool gave it, such as grp.cosets.lagrange");
 const READ = { readOnlyHint: true, openWorldHint: false };
 
+// Time the complete callback, including construction of the answer. Names come from the
+// registration below. Neither protocol arguments nor the result go to the observer.
+async function respond(tool: Tool, ctx: ServerContext, run: () => string | null | Promise<string>) {
+  const end = begin(tool);
+  try {
+    const text = await run();
+    const result = text === null ? fail(NOT_THERE) : say(text);
+    if (end) {
+      try { end(ctx.mcpReq?.signal?.aborted ? "cancelled" : text === null ? "failed" : "ok"); }
+      catch { end("unknown"); }
+    }
+    return result;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
+}
+
 export function archeServer(desk: Desk | null, extensions: ServerExtension[] = []): McpServer {
   const server = new McpServer(
     { name: "arche", title: "Archē", version: "0.1.0" },
     {
       extensions,
+      // The lists change only with a deployment. If this says otherwise, assistants ask to be told, and ask again each time it is refused.
+      capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
       instructions:
-        "Archē is a library of mathematics made of small linked records (atoms) and of readings built from them. Its texts are drafts. Tools give their text with ids and addresses, so that the person can go on reading on the site. The library is large but has gaps.",
+        "Archē is a library of mathematics made of small linked records (atoms) and of readings built from them. Its texts are drafts. Tools give their text with ids and addresses, so that the person can go on reading on the site. The library is large but has gaps. Before you help with an exercise, also when the person is only stuck, call answer_key and go by the library's answer. Then guide with questions and hints, and do not give the answer away unless the person asks for the solution.",
     },
   );
 
@@ -42,20 +64,17 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       }),
       annotations: READ,
     },
-    async ({ query, kind, most }) => say(await find(query, kind, most)),
+    ({ query, kind, most }, ctx) => respond("find", ctx, () => find(query, kind, most)),
   );
   server.registerTool(
     "read",
     {
       title: "Read an atom or a reading",
-      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Solutions to exercises are left out, and it says where.",
+      description: "Gives the text of one atom or one reading, in Markdown with LaTeX. Where an atom has a page that teaches it, that page comes with it. Solutions to exercises are left out; it says where, and how answer_key gives them.",
       inputSchema: z.object({ id }),
       annotations: READ,
     },
-    async (a) => {
-      const text = open(a.id);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    (a, ctx) => respond("read", ctx, () => open(a.id)),
   );
   server.registerTool(
     "connections",
@@ -65,23 +84,20 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ id }),
       annotations: READ,
     },
-    async (a) => {
-      const text = connections(a.id);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    (a, ctx) => respond("connections", ctx, () => connections(a.id)),
   );
   server.registerTool(
     "answer_key",
     {
-      title: "Get what is needed to review an answer",
-      description: "For reviewing an answer that the person has already written: the exercise, one good answer, what any correct answer must establish, what may be used without proof, and likely mistakes. It contains the solution.",
-      inputSchema: z.object({ exercise: z.string().describe("The id of a problem, or <reading>/<name> as read gives it, such as grp.cosets.lagrange/below-six") }),
+      title: "Get the library's answer to an exercise",
+      description:
+        "Call this before you help with an exercise from Archē, also when the person is only stuck, and before you review an answer. Gives the exercise, hints and the answer from the library, and for many written ones what any correct answer must establish, what may be used without proof, and likely mistakes. It is for you: guide the person without giving it away, unless they ask for the solution.",
+      inputSchema: z.object({
+        exercise: z.string().describe("As read gives it: the id of a problem, <page>/<name> for one exercise, such as grp.cosets.lagrange/below-six, or <page>#<name> for a pile of exercises with fixed answers"),
+      }),
       annotations: READ,
     },
-    async ({ exercise }) => {
-      const text = key(exercise);
-      return text === null ? fail(NOT_THERE) : say(text);
-    },
+    ({ exercise }, ctx) => respond("answer_key", ctx, () => key(exercise)),
   );
   if (!desk) return server;
 
@@ -94,7 +110,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({}),
       annotations: READ,
     },
-    async () => say(await desk.study()),
+    (_, ctx) => respond("my_study", ctx, () => desk.study()),
   );
   const { keep } = desk;
   if (!keep) return server;
@@ -106,7 +122,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ title: z.string().min(1).max(120), text: z.string().min(1).max(20_000).describe("Markdown, with LaTeX between dollar signs") }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ title, text }) => say(await keep(title, text)),
+    ({ title, text }, ctx) => respond("keep_note", ctx, () => keep(title, text)),
   );
   return server;
 }

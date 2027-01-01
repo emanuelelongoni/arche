@@ -35,6 +35,34 @@ references:
 - grp.homs.image-preimage-formulas
 - grp.homs.image-preimage-set-rules
 - tech.dualise-the-statement
+requires:
+- atom: grp.homs.image-preimage-set-rules
+  capability: apply
+  reason: Part (a) uses $f(f^{-1}(Y))=Y$ on subsets of $\operatorname{im} f$ and that preimages commute with intersections; part (c) uses part 4 for $f(A\cap B)=f(A)\cap f(B)$.
+- atom: grp.homs.image-preimage-formulas
+  capability: apply
+  reason: It gives $f^{-1}(f(A))=AK$, reducing the condition to $(A\cap B)K=AK\cap BK$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The counterexamples use the sign on $S_3$ and on $S_4$, where the two transposition subgroups map onto $\lbrace 1,-1\rbrace$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: It supplies the elements $s$ and $r^2s$ and their orders in $D_4$, which the counterexample uses.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: Every subgroup of $Q_8$ other than $\lbrace 1\rbrace$ contains $-1$, which is why $Q_8\to Q_8/Z(Q_8)$ is intersection-preserving.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The maps in (b) are quotients by the centres $Z(D_4)$ and $Z(Q_8)$.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The maps $D_4\to D_4/Z(D_4)$ and $Q_8\to Q_8/Z(Q_8)$ are the quotient projections whose images of subgroups are compared.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The reductions $\mathbb{Z}/4\mathbb{Z}\to\mathbb{Z}/2\mathbb{Z}$ and the two from $\mathbb{Z}/6\mathbb{Z}$ are maps between residue-class groups.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: In a finite cyclic group the subgroups are indexed by their orders, with $|A\cap B|=\gcd(|A|,|B|)$ and the product $AB$ having order $\operatorname{lcm}(|A|,|B|)$, which decides the $\mathbb{Z}/6\mathbb{Z}$ case and gives the chain for $\mathbb{Z}/4\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]], in the last paragraph: having settled when images preserve intersections,

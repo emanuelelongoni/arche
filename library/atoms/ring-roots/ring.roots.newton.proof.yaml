@@ -22,6 +22,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: read
+  reason: The proof differentiates $f$ repeatedly and uses the coefficient formula obtained from the formal derivative.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Rolle's theorem gives a root of $f'$ between any two neighbouring different real roots of $f$.
+- atom: ring.multiple.remove.proof
+  capability: apply
+  reason: A root of multiplicity $s\ge2$ contributes a root of multiplicity $s-1$ of $f'$, completing the count of $m-1$ real roots.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial of degree $m$ has at most $m$ roots counted with multiplicity, so $f'$ has precisely $m-1$ real roots.
+- atom: ring.free.roots
+  capability: apply
+  reason: The definition of a root, $p(a)=0$, shows that the roots of $X^n f(1/X)$ are $1/\alpha$ for the nonzero roots $\alpha$ of $f$, and also $0$ when $n>\deg f$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The derivative coefficients are collected using $k\binom nk=n\binom{n-1}{k-1}$.
+- atom: ring.poly.quadratic-formula
+  capability: apply
+  reason: For a good quadratic $p_{k-1}X^2+2p_kX+p_{k+1}$ with real roots, the quadratic formula forces $4p_k^2-4p_{k-1}p_{k+1}\ge0$.
 proves: ring.roots.newton
 parts:
 - id: idea

@@ -19,3 +19,22 @@ references:
 - grp.free.conjugates-free-of-infinite-rank
 - grp.free.eg-conjugates-of-x-by-positive-powers-of-y
 - grp.free.free-group-small-rank
+requires:
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: 'It identifies $F(\varnothing)$ as the trivial group and $F(x)$ as the infinite cyclic group $\lbrace x^n : n \in \mathbb{Z} \rbrace$.'
+- atom: grp.free.free-group
+  capability: read
+  reason: It defines the free group and its reduced-word elements, so the $4 \cdot 3^{k-1}$ reduced words of length $k$ count its elements.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: It defines the reduced words whose first letter and later letters are counted as $4$ and $3$ choices.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: It says what it means for the subgroup of $F(a, b)$ to fail to be finitely generated.
+- atom: grp.free.eg-conjugates-of-x-by-positive-powers-of-y
+  capability: apply
+  reason: It supplies the subgroup of conjugates of one letter by positive powers that is not finitely generated.
+- atom: grp.free.conjugates-free-of-infinite-rank
+  capability: apply
+  reason: It supplies a subgroup of $F(a, b)$ that is free on infinitely many elements.

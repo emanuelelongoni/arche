@@ -23,3 +23,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The object to be classified is a subgroup $H$ of $\mathbb{Z}$, and the lines use closure under addition and negatives.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The notation $n\mathbb{Z}$ and the statement being reconstructed are the ones about the subgroups of the integers.

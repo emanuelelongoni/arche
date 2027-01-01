@@ -11,6 +11,13 @@ source:
   first: 204
   last: 208
 references: []
+requires:
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The theorem's assertion is about when the binary operation is associative, so the definition of associativity is required.
+- atom: grp.free.associativity-on-generators
+  capability: apply
+  reason: The second paragraph combines the rows test with this theorem to reduce checking $\lambda_x\circ\lambda_s$ to generators $s\in T$.
 relations:
 - relation: same-idea-as
   target: grp.permutations.cayley

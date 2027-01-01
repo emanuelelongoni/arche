@@ -32,6 +32,22 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.identify-a-quotient-by-a-surjection
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The model takes $G=\mathbb{T}$, described as the complex numbers of modulus $1$, and uses its elements $\cos x+i\sin x$ and its abelian multiplication.
+- atom: grp.zoo.complex-nth-roots-form-cyclic-group
+  capability: apply
+  reason: For $n=2$ this says that the complex second roots of unity form a cyclic group of order $2$; the kernel of $q$ is the set of those roots.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The map $q(z)=z^2$ is checked to be a homomorphism by the equality $(zw)^2=z^2w^2$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $\lbrace 1,-1\rbrace$ is normal because kernels are normal subgroups.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The final isomorphism $\mathbb{T}/\lbrace 1,-1\rbrace\cong\mathbb{T}$ is obtained from the first isomorphism theorem for $q$.
 annotations:
   technique_note:
   - '[[tech.identify-a-quotient-by-a-surjection]], [[tech.test-against-infinite-groups]].'

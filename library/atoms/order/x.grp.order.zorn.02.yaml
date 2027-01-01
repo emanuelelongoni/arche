@@ -22,3 +22,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.poset
+  capability: read
+  reason: The families are ordered by inclusion and the question asks whether every chain has an upper bound in the family.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The question quantifies over chains in each family of subgroups or subsets.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: Part (c) names the finite subgroups of the Prüfer $2$-group $P$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) asks about the abelian subgroups of a group $G$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (e) asks about the cyclic subgroups of $\mathbb{Q}$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Part (g) asks about the finitely generated subgroups of $\mathbb{Q}$.
+- atom: grp.linear.linear-independence
+  capability: read
+  reason: Part (h) asks about the linearly independent subsets of a vector space.

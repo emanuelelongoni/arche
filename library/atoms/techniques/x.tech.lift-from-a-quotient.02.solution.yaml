@@ -33,6 +33,31 @@ references:
 - grp.sylow.order-12
 - tech.multiply-by-a-normal-subgroup
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The argument begins with a Sylow $3$-subgroup $P$ of order $3$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The count $n_3\in\lbrace 1,4\rbrace$ follows because $n_3$ divides $8$ and is congruent to $1$ modulo $3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: In the case $n_3=1$, the uniqueness criterion makes $P$ normal.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element $t$ of order $2$ in $G$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Because $P$ is normal, the product $P\langle t\rangle$ is a subgroup of $G$.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups $P$ and $\langle t\rangle$ have coprime orders, so $P\cap\langle t\rangle=\lbrace e\rbrace$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersection the product $P\langle t\rangle$ has order $3\cdot2=6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: When $n_3=4=[G:N_G(P)]$, Lagrange gives that the normaliser $N_G(P)$ has order $6$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.multiply-by-a-normal-subgroup]] in the second case.'

@@ -24,6 +24,13 @@ references:
 - grp.solvable.commutator
 - grp.solvable.derived-subgroup
 - tech.expand-a-commutator-of-products
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: Its convention fixes $[a,b]$ and $a^b$, the notation expanded in every one of the six verifications.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: It justifies rewriting products such as $(xy)^{-1}$ and $(yz)^{-1}$ in the cancellations for (C2) and (C3).
 annotations:
   technique_note:
   - None from the registry. Each rule is checked by writing out both sides as words and cancelling.

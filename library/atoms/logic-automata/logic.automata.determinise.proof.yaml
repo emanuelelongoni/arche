@@ -16,6 +16,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: The proof forms subsets of $Q$, defines $S\cdot a$ and checks by induction that $I\cdot u$ is the set of ends of all paths labelled by $u$, using the transition rule of an automaton.
 proves: logic.automata.determinise
 parts:
 - id: idea

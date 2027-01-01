@@ -19,3 +19,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The set $Z(G)$ and fact (iii) about elements conjugate only to themselves require the definition of the centre.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The words conjugacy class and conjugate in facts (i) and (iii) require the definition of conjugate elements and classes.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The final step uses Lagrange's theorem for the subgroup $Z(G)$.

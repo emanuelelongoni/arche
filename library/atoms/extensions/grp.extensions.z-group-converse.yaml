@@ -15,3 +15,19 @@ source:
 references:
 - grp.extensions.false-converse-without-fixed-point-condition
 - grp.extensions.false-cyclic-derived-and-quotient-suffice
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The theorem uses the group $G(m,n,r)$ and the term Z-group, both introduced there.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The statement that all Sylow subgroups of $G$ are cyclic uses the notion of a Sylow subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The conclusion identifies $G'=\langle a\rangle$ and speaks of the derived subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $G/G'$ and its order $n$ require the quotient group construction.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both $G'$ and $G/G'$ are asserted to be cyclic, so the meaning of a cyclic group is needed.

@@ -21,3 +21,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The question asks whether each rule defines a map on the named classes, which is the well-definedness of a rule on representatives.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Parts (d), (e) and (g) are stated on left and right cosets of a subgroup.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Parts (e) and (f) use conjugacy classes of $S_3$ and $S_4$.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Part (d) uses $\operatorname{sgn}(\sigma)$ as the target of the rule.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (f) maps a class to $|\sigma|$, the order of the permutation $\sigma$.

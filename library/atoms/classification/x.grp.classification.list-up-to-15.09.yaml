@@ -18,3 +18,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.classification.order-up-to-15
+  capability: read
+  reason: The phrase the list of the $28$ groups of order at most $15$ refers to this classification.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (b) ask whether groups are abelian, so the definition of an abelian group is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks about the index $[G:Z(G)]$, so the definition of the index of a subgroup is needed.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The notation $Z(G)$ in part (b) requires the definition of the centre of a group.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (c) asks whether a divisor occurs as the order of a subgroup, so the subgroup notion is required.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) counts elements of order $2$, so the definition of the order of an element is required.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (d) asks whether the group is cyclic, so the definition of a cyclic group is needed.

@@ -18,3 +18,28 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The group $H(\mathbb{F}_p)$ and its element notation are introduced by the Heisenberg group definition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The symbol $Z=Z(H)$ in the question denotes the centre of the group, as defined there.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The objects $\mathrm{Aut}(H)$ and automorphisms of $H$ are introduced by the definition of the automorphism group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question speaks of a homomorphism $\mathrm{Aut}(H)\to GL_2(\mathbb{F}_p)$ and its kernel.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The target group $GL_2(\mathbb{F}_p)$ in the induced homomorphism is defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $H/Z$ in the question is read with the quotient group construction defined there.
+- atom: lin.maps.linear
+  capability: read
+  reason: The induced map $\bar\varphi$ is required to be linear on $H/Z\cong\mathbb{F}_p^2$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The kernel is described as the group of inner automorphisms, whose meaning is given by the definition of inner automorphisms.

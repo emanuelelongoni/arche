@@ -13,6 +13,19 @@ source:
   first: 208
   last: 214
 references: []
+requires:
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_i(G)$ occurring in the inclusion are terms of the lower central series.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The terms $Z_j(G)$ in the displayed inclusion are terms of the upper central series.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: read
+  reason: The bracket $[\gamma_i(G), Z_j(G)]$ is the commutator of two subgroups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The final case $i=2$ says that $Z_2(G)$ centralises the derived subgroup $G'$.
 relations:
 - relation: generalises
   target: grp.nilpotent.central-series

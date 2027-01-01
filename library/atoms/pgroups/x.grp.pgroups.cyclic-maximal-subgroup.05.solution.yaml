@@ -35,6 +35,25 @@ references:
 - grp.pgroups.two-groups-of-maximal-class-data
 - tech.count-elements-by-order
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.pgroups.modular-group-properties
+  capability: apply
+  reason: It gives $w=x^{p^{n-2}}$, $M'=\langle w\rangle$, the powers of $r^i$, and the orders and counts in the modular group.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: It defines $Q_{2^n}$ and the dihedral, quaternion and other $2$-group families used in the statements.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Subgroups and intersections inside the cyclic subgroup $A$ are cyclic.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'With $HA=Q$, it gives $[H: H\cap A]=[Q:A]=2$.'
+- atom: grp.pgroups.two-groups-of-maximal-class-data
+  capability: apply
+  reason: It gives that every element outside $A$ has square $z$ and gives the orders of those elements in the four families, hence the counts of elements of order $4$.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The data $(-1,2^{k-2})$ identifies the subgroup $H$ with $Q_{2^k}$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]] in (b). [[tech.count-elements-by-order]]

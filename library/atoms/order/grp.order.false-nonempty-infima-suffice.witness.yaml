@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-nonempty-infima-suffice
 references:
 - grp.order.eg-empty-join
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: The witness reads the least element of a non-empty subset of $\mathbb{N}$ as its infimum and points to the missing supremum of $\mathbb{N}$ itself, so the reader needs the definitions of infimum and supremum.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: The refutation is that $\mathbb{N}$ has infima for its non-empty subsets but no supremum for $\mathbb{N}$ itself, so the reader needs to know that a complete lattice requires bounds of every subset.

@@ -18,3 +18,25 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Parts (a) and (d) ask about maps and homomorphisms on $G/N$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) asks about left cosets of $H=\lbrace e,(1\,2)\rbrace$ in $S_3$.
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: The question asks when $gN\mapsto g^kN$ and $gH\mapsto g^kH$ are well defined by a rule on representatives.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (d) asks for which $k$ the map $gN\mapsto g^kN$ is a homomorphism of $G/N$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) takes $G=S_3$ and $H=\lbrace e,(1\,2)\rbrace$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (c) writes $C_5$ additively in the product $S_3\times C_5$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) uses the direct product $S_3\times C_5$ and its subgroup $H\times\lbrace0\rbrace$.

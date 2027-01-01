@@ -24,6 +24,28 @@ references:
 - grp.free.psl2z-is-free-product
 - grp.free.torsion-in-free-products
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: It gives $S^4=I$ and $U^6=I$, generation by $S$ and $U$, and the equality $S^2 U^3=(-I)(-I)=I$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The equalities $S^4=I$ and $U^6=I$ show that the assignments $s\mapsto S$ and $u\mapsto U$ define homomorphisms from the cyclic factors.
+- atom: grp.free.free-product
+  capability: apply
+  reason: The universal property of the free product produces $F$ from the maps on the two cyclic factors, and reduced sequences describe its elements.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: It shows that $[s^2,u^3]$ is a non-empty reduced sequence and hence is not the identity of $C_4\ast C_6$.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Statement 5 says that the centre of a free product of two non-trivial groups is trivial.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The element $-I$ is a non-identity central element of $SL_2(\mathbb{Z})$, so the centre of $SL_2(\mathbb{Z})$ is not trivial.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: An isomorphism carries the centre onto the centre, so triviality of the centre separates $SL_2(\mathbb{Z})$ from a free product.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: the centre.'

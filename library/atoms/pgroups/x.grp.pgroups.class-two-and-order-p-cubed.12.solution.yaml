@@ -26,6 +26,31 @@ references:
 - grp.pgroups.extraspecial-group
 - grp.pgroups.false-abelian-subgroup-of-index-p
 - grp.solvable.derived-subgroup-functorial
+requires:
+- atom: grp.pgroups.central-quotient-of-order-p-squared
+  capability: apply
+  reason: Part 2 of this theorem is exactly the proof of statement (a).
+- atom: grp.products.direct-product
+  capability: read
+  reason: The counterexample is built as the direct product $D=D_4 \times D_4$ and its commutators are computed coordinatewise.
+- atom: grp.zoo.d4-quotient-by-centre
+  capability: apply
+  reason: It supplies the centre and derived subgroup of $D_4$, namely the elements $e$ and $r^2$, used in the coordinates of $D'$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G=D/N$ and the central cosets $(a,b)N$ are quotient-group objects.
+- atom: grp.solvable.derived-subgroup-functorial
+  capability: apply
+  reason: The image of $D'$ under the quotient map is $G'$, and since $D'$ contains $N$ this gives $|G'|=4/2=2$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The centrality test $([a,c],[b,d])$ lying in $N$ and the deduction $[a,c]=e$ use that a commutator is $e$ exactly when its arguments commute.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The computation of $Z(G)$ uses the definition of the centre and its known value in $D_4$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The final line computes $[G:Z(G)]=16$ for the subgroup $Z(G)$, so the notion of index is used.
 annotations:
   technique_note:
   - None from the registry. The solution builds a quotient of a direct product and computes its centre

@@ -33,6 +33,22 @@ references:
 - grp.order.false-join-of-normal-abelian
 - grp.order.normal-subgroup-lattice
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: In (a) and (b) the join $H\vee K$ contains $H$ and $K$ and lies in every subgroup, such as $L$, that contains both.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: In (c) each $x\in L$ gives the automorphism $c_x\colon h\mapsto xhx^{-1}$ of $G$, and $H$ is normalised by $L$ exactly when $c_x(H)=H$ for all of them.
+- atom: grp.order.normal-subgroup-lattice
+  capability: apply
+  reason: It gives that subgroups carried onto themselves by the $c_x$, and likewise the normal subgroups of $G$, are closed under intersections and joins.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: In (e) and (f) the subgroups $T_{12}$ and $T_{13}$ are abelian of order $2$, and their join is $S_3$, of order $6$ and not abelian.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In (g) the cyclic subgroups $\langle a\rangle$ and $\langle b\rangle$ have join $V_4$, which is not cyclic.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the witnesses for (e), (f) and (g) are found in $S_3$ and

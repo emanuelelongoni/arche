@@ -30,6 +30,25 @@ references:
 - grp.foundations.subgroups-of-cyclic
 - grp.sylow.elements-of-order-p
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It supplies the $\varphi(d)$ generators of $\langle b\rangle$ that cannot lie in $\langle a\rangle$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: It makes $D=\langle a\rangle\cap\langle b\rangle$ a subgroup of $\langle a\rangle$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part 2 gives that the order $k$ of $D$ divides $d$, and that $k=d$ forces $D=\langle a\rangle$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The final comparison uses that $\varphi(d)$ counts the numbers in $1,\dots,d$ coprime to $d$, so the $d/p$ multiples of $p$ give $\varphi(d)\le d-d/p$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: It gives a prime divisor of $d/k>1$, which must be at least the least prime $p$ dividing $d$, hence $d/k\ge p$.
+- atom: grp.foundations.at-most-phi-elements-of-order-d.proof-solutions-fill-one-cyclic-subgroup
+  capability: apply
+  reason: It shows that if $a$ has order $d$, then every power of $a$ satisfies $x^d=e$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] in (a); (b) measures the overlap of two cyclic subgroups by the order of their

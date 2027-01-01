@@ -18,3 +18,28 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks about groups that are not cyclic, so the definition of a cyclic group is needed.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (a) names $V_4$ as one of the two possible non-cyclic groups of order less than $8$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) names $S_3$ as the other possible non-cyclic group of order less than $8$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part (a) asks whether a group is isomorphic to $V_4$ or to $S_3$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Parts (b) and (c) count subgroups of order $3$ and of order $2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (d) speaks of a non-abelian group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (d) asks for an element that is not in the centre.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (d) speaks of an element of order greater than $2$.

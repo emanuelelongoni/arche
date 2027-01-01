@@ -15,3 +15,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.extensions.focal-subgroup
+  capability: read
+  reason: The question asks to compute $\mathrm{Foc}_{S_4}(P)$ and $\mathrm{Foc}_{S_4}(Q)$ from the definition.
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The last part asks for the order of the image of the transfer from $S_4$ to $P/P'$ and to $Q$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The subgroups $P'$ and $S_4' = A_4$ are derived subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroups $P$ and $Q$ are introduced as Sylow $2$ and Sylow $3$ subgroups of $S_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $P/P'$ is the quotient group formed from the derived subgroup $P'$.

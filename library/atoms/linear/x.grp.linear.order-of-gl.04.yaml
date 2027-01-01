@@ -17,3 +17,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The group $SL_2(\mathbb{F}_q)$ is defined by the determinant condition used in the displayed proof.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: The equation $ad - bc = 1$ is the determinant formula for a $2 \times 2$ matrix.

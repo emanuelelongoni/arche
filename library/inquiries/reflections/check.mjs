@@ -14,6 +14,7 @@ for (let c = 0; c < 2000; c++) {
   assert.equal(sort(p.pressed), sort(h.flatMap((a, j) => h.slice(j + 1).flatMap((b) => (b < a ? [b - a] : [])))));
 }
 assert.equal(same(X.row(4), [3, -4, 1, -2]).pressed.length, 7), assert.equal(sort(same(X.row(4), [-1, -1, -1, -1]).pressed), sort([-1, -1, -1, -1, -2, -2, -2, -3, -3, -4]));
+{ const words = (x) => { const l = X.bad(x); return l.length ? l.flatMap((v) => words(X.press(X.row(3), x, v)).map((w) => v + 1 + w)) : [""]; }, half = ["121321", "123121", "123212", "132132", "132312", "212321", "213213", "213231"]; assert.deepEqual(words([-1, -1, -1]).sort(), [...half, ...half.map((w) => [...w].map((c) => 4 - c).join(""))].sort()); }
 // rings
 for (let c = 0; c < 1500; c++) {
   const m = 3 + rnd(4), x = Array.from({ length: m }, () => rnd(11) - 5), s = sum(x);
@@ -34,7 +35,7 @@ for (const kind of ["row", "ring"]) for (let c = 0; c < 400; c++) {
 // two numbers in the plane, and the drawing of the six
 for (const [name, [x, y]] of X.orders) { const h = { a: 0, b: x, c: x + y }; assert.equal(["a", "b", "c"].sort((p, q) => h[p] - h[q]).join(" < "), name); }
 for (const k of X.six) { k.P.forEach(([, , w], v) => assert.equal(2 * w, sum(X.beside(k, v)))); }
-assert.equal(X.planeSay([-1, -1]), "The heights are 0, −1, −2. 3 walls separate the point from home.");
+assert.equal(X.planeSay([-1, -1]), "Counted from the first one, the heights are 0, −1, −2. 3 walls separate the point from home.");
 // the park
 const list = X.rooms(X.walls, [[0, 0], [640, 0], [640, 440], [0, 440]]);
 assert.equal(new Set(list.map((r) => r.sign)).size, list.length);
@@ -50,6 +51,9 @@ for (let c = 0; c < 2000; c++) {
 }
 assert.equal(X.between([-2.5, 7.2, -3.7]), 14);
 for (let k = 0; k < 9; k++) { let c = 0; for (let a = -k - 1; a <= k + 1; a++) for (let b = -k - 1; b <= k + 1; b++) for (const s of [0, -1]) c += Math.abs(a) + Math.abs(b) + Math.abs(s - a - b) === k; assert.equal(c, k ? 3 * k : 1); }
+assert.deepEqual([[0.2, 0.3, 0.5], [0, 0.5, 0.5], [-1 / 276, 0.5, 0.5 + 1 / 276]].map((t) => X.foldSay(t, 0).split(".")[0]), ["The point is at home", "The point is on the edge of home", "1 wall between the point and home"]);
+assert.deepEqual([-1 / 276, 0, 1 / 276, -0.75, 3.3].map(X.distance), ["a little less than 0", "0", "a little more than 0", "−0.75", "3.30"]);
+assert.equal(X.view([[320, 240], [400, 100]]), "0 0 640 480"), assert.equal(X.view([[226.36, 579.14]]), "-164.2 -123.1 968.4 726.3");
 // arms
 const ones = (...a) => { const p = same(X.arms(...a), X.arms(...a).map(() => -1), 1500); return p && p.pressed.length; };
 assert.deepEqual([[1, 1, 1], [1, 1, 3], [1, 2, 2], [1, 2, 3], [1, 2, 4], [1, 2, 5], [2, 2, 2], [1, 3, 3]].map((a) => ones(...a)), [12, 30, 36, 63, 120, null, null, null]);
@@ -78,4 +82,12 @@ const rising = (s) => { const l = s.map(() => 1); s.forEach((a, i) => s.slice(0,
 { const m = 5, far = new Map([["1,2,3,4,5", 0]]); let now = [[1, 2, 3, 4, 5]]; for (let k = 1; now.length; k++) now = now.flatMap(moves).filter((t) => !far.has(String(t)) && far.set(String(t), k)); assert.equal(far.size, 120); for (const [s, d] of far) assert.equal(d, m - rising(s.split(",").map(Number))); }
 // votes
 { const run = (a, b, c) => (a > 3 || b > 2 || c > 1 || a < b || b < c ? 0 : a + b + c === 6 ? 1 : run(a + 1, b, c) + run(a, b + 1, c) + run(a, b, c + 1)); assert.equal(run(0, 0, 0), 16); }
+{ // the pairs of the proof: exchange two names up to the last moment when A = B or B = C, with the vote that led to it
+  const lines = []; const go = (s, w) => { if (String(s) === "5,3,1") lines.push(w); for (const i of [0, 1, 2]) if (s[i] < [5, 3, 1][i]) go(s.map((a, j) => a + (i === j)), [...w, i]); };
+  for (const b of X.orders.length ? [[2, 1, 0], [1, 2, 0], [2, 0, 1], [0, 2, 1], [1, 0, 2], [0, 1, 2]] : []) if (b[2] <= 1) go(b, [b]);
+  const states = ([b, ...w]) => w.reduce((l, i) => [...l, l.at(-1).map((a, j) => a + (i === j))], [b]), flip = (c) => { const l = states(c), t = l.findLastIndex(([a, b, c]) => a === b || b === c); if (t < 0) return null; const [p, q] = l[t][0] === l[t][1] ? [0, 1] : [1, 2], f = (i) => (i === p ? q : i === q ? p : i); return [[0, 1, 2].map((i) => c[0][f(i)]), ...c.slice(1, t + 1).map(f), ...c.slice(t + 1)]; };
+  assert.equal(lines.length, 116); const keys = new Set(lines.map(String)); let alone = 0;
+  for (const c of lines) { const d = flip(c); if (!d) { alone++, assert.equal(String(c[0]), "2,1,0"); continue; } assert(keys.has(String(d))), assert.notEqual(String(d), String(c)), assert.equal(String(flip(d)), String(c)); }
+  assert.equal(alone, 16);
+}
 console.log("reflections: all right");

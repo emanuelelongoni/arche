@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns the groups $GL_n(\mathbb{F}_2)$ of invertible matrices, so the general linear group and its matrix multiplication must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The task asks for elements of order $7$ and order $5$, so the order of an element is the quantity being sought.

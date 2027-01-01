@@ -11,3 +11,13 @@ source:
   first: 423
   last: 433
 references: []
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim starts from two subnormal series without repeated terms, so the definition of a subnormal series is needed.
+- atom: grp.series.refinement
+  capability: read
+  reason: The claim speaks of the grid refinements of those two series, so the notion of a refinement of a series is used.
+- atom: grp.series.butterfly-grid
+  capability: read
+  reason: The term grid refinements refers to the refinement grid built from two series in the grid theorem.

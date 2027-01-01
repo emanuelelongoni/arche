@@ -20,3 +20,10 @@ source_proof_group:
 - grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong
 references:
 - grp.free.ping-pong-for-free-products
+requires:
+- atom: grp.free.infinite-dihedral-as-free-product.proof-compare-presentations
+  capability: read
+  reason: The presentation proof is one of the two proofs compared, and it uses the presentation theorem and the earlier determination of $\langle s, t \mid s^2, t^2 \rangle$.
+- atom: grp.free.infinite-dihedral-as-free-product.proof-reflections-play-ping-pong
+  capability: read
+  reason: The reflection proof is the other proof compared, and it uses two regions of the line and a point outside both without computing word values.

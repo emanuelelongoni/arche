@@ -25,3 +25,16 @@ source:
   first: 596
   last: 614
 references: []
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The matrix $A$ is treated as a relation matrix, and its row and column operations are the elementary operations leading to Smith normal form.
+- atom: grp.abelian.aligned-bases
+  capability: apply
+  reason: The rows of $Q^{-1}$ give the aligned basis $f_1=(1,2,2)$, $f_2=(0,1,0)$, $f_3=(0,0,1)$, and $R(A)$ has basis $2f_1$, $6f_2$.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The diagonal entries $2,6,0$ and the map $(x,y,z)\mapsto(x\bmod 2,(y-2x)\bmod 6,z-2x)$ give $G\cong C_2\times C_6\times\mathbb{Z}$.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The check $\Delta_1(A)=2$, $\Delta_2(A)=12$, $\Delta_3(A)=0$ uses the determinantal divisors of the Smith normal form.

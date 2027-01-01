@@ -20,6 +20,25 @@ references:
 - grp.zoo.eg-roots-of-unity
 - tech.pin-down-a-map-by-generator-images
 - x.grp.zoo.cyclic-groups-and-integers.11
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: Every $k \in \mathbb{Z}/4$ is $k \cdot 1$ and the addition in $\mathbb{Z}/4$ is reduction $r_4$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $k \mapsto w^k$ is checked by $w^{r_4(j + k)} = w^{j + k} = w^j w^k$ to be a homomorphism.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: A map that is a bijective homomorphism is an isomorphism, which is what the two maps are shown to be.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements of $\mu_4$ of order $4$ are $i$ and $-i$, while $-1$ has order $2$ and $1$ order $1$.
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: '$\mu_4$ is the group of complex fourth roots of unity under multiplication.'
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof speaks of the generator $1$ of $\mathbb{Z}/4$ and of $i$ and $-i$ as generators of $\mu_4$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: the image of $1$ must have order $4$, which leaves two candidates,

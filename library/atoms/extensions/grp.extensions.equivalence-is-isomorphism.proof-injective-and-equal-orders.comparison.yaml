@@ -20,3 +20,13 @@ source_proof_group:
 - grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders
 references:
 - grp.extensions.count-classes-on-a-middle-group
+requires:
+- atom: grp.extensions.equivalence-is-isomorphism.proof-chase-kernel-and-image
+  capability: read
+  reason: The description of the element-chasing proof working for all groups and using $\ker \pi' = \iota'(N)$ is a statement about this proof.
+- atom: grp.extensions.equivalence-is-isomorphism.proof-injective-and-equal-orders
+  capability: read
+  reason: The description of the counting proof using finiteness and obtaining surjectivity from injectivity refers to this proof.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The comparison says explicitly that the counting proof uses finiteness and Lagrange's theorem.

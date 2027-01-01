@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: Each item is a rewriting system on words, and the question asks about termination, local confluence and irreducible words.
+- atom: grp.order.poset
+  capability: read
+  reason: Parts (i) and (iii) ask whether $u\to^{\ast}v$ is a partial order on words.

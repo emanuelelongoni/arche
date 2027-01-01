@@ -13,3 +13,10 @@ source:
 refutes: grp.homs.false-two-plus-one-pattern
 references:
 - grp.homs.powers-near-one
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The witness considers $3$ as a unit modulo $8$, so the group of invertible residue classes modulo $8$ is the setting for its order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: From $3^2 = 9 \equiv 1 \pmod 8$ one reads that $3$ has order $2$ and not $4$, using the definition of order.

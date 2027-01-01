@@ -13,3 +13,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypotheses say that $N$ and $M$ are normal subgroups of $G$.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: The phrase $N$ is a proper subgroup of $M$ uses the proper-subgroup notation.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The groups $G/N$ and $G/M$ compared in the question are quotient groups.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $G/N$ and $G/M$ can be isomorphic.

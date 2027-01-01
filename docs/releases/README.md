@@ -11,6 +11,25 @@ The owner decided this on 28 December 2026.
 - Before 22:00 the release is prepared and tested, but `online` stays where it is.
 - A text that changed after the yes, or shows something that is not finished, stays behind and is taken up on a later evening. Tell the owner which ones, and why.
 
+## Compare a prepared commit before publishing
+
+Confirm the actual live commit on Vercel. Use a clean local object store containing both commits.
+Run one of these read-only comparisons from the repository root. Save the JSON with the release notes.
+
+```sh
+python3 tools/compare_release.py LIVE CANDIDATE --feature FEATURE_BASE FEATURE_TIP
+python3 tools/compare_release.py LIVE CANDIDATE --expected APPROVED_TREE --handoff desk.md
+```
+
+For a website-only change, supply the feature’s original base and tip. The selection includes only their web paths.
+Inspect any file changed on both sides. Pin its reviewed result with `--resolved path=FULL_BLOB_ID` for each such file.
+For a mixed release, use the tree from the independently approved assembly. Preserve the Desk handoff with its
+approved fingerprints. Using the candidate as its own expected tree defeats the selection check.
+
+Every deletion needs a separate `--remove exact/path` and must also belong to the selection. Resolve each mismatch
+until the command exits zero. It checks the sole parent, paths, modes, objects and, for mixed releases, changed text
+fingerprints. It cannot grant approval, validate the provenance of the inputs or replace the release checks below.
+
 ## The path of a text
 
 1. **Written and merged** into the working branch, `claude/inquiry-uniform-fibres`, when the checks pass. That needs no approval and puts nothing online. While Astra is reviewing, the writer keeps the pull request open and answers there.
@@ -104,6 +123,22 @@ The command stops if an approved text shows or links to something that is held b
 1. Check out the commit in a worktree, `npm ci`, `npm run build`, `npm start`, and `npm run check:pages`. It must end with 0 faults. The mixture is tested, not its two sources.
 2. Try the log: `python3 tools/release.py log --release <commit> --yes <file> --dry-run`.
 3. At 22:00, move `online` to the commit, once for the whole release. When the site is up, write the log and merge it into `main`.
+
+### The target
+
+Texts, tools and certificates also go online from open pull requests, so the working branch lacks some of what is online. A release made from it alone would take that away. Make the target like this, with the whole history in the checkout (`git fetch --unshallow`):
+
+```sh
+python3 tools/release.py target --work <the working branch with main merged>    # prints the commit; --list names each file
+```
+
+It compares both sides with the commit where they parted. What only the site has stays, and what only one side changed comes from that side. Where both changed a file, the side that went on from the other's version counts. If neither did, a text stays as it is online, and everything else comes from the working branch. The command names what deserves a look: entries where the working branch has words of its own (take one with `--ours <path>`), and files of the site that were changed online by themselves. A certificate never moves to other words by itself.
+
+Give the same commit to `groups` and `prepare` twice, as `--target` and as `--site`. `prepare` stops if a tool that is online would vanish, and names every other file of the site that would.
+
+### Without all certificates
+
+Only if the owner says so for one release, in their own words: `prepare --unproved "<why>"` lets the atoms without a certificate go online too, and `log --unproved "<why>"` writes the reason and the number of these atoms into the log. The yes of a text then says that it was given before proofs and reviews were complete, and the texts go into the register of what is still to verify. The next release holds such atoms back again.
 
 ## What comes besides texts
 

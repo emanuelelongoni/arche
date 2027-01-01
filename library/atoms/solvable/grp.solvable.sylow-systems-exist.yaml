@@ -18,6 +18,25 @@ source:
   last: 182
 references:
 - grp.solvable.hall-converse
+requires:
+- atom: grp.solvable.sylow-system
+  capability: read
+  reason: The whole theorem concerns Sylow systems and their defining family of subgroups.
+- atom: grp.solvable.p-complement
+  capability: read
+  reason: The families $(H_p)$ in part (a) are families of $p$-complements of $G$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Parts (b) and (c) assume that the finite group $G$ is solvable.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The product of the $S_q$ with $q\in\pi$ is asserted to be a Hall $\pi$-subgroup.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The definitions of the subgroups $S_q$ and $H_p$ use intersections and products of subgroup subsets.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) says the constructions commute with conjugation, and part (c) says Sylow systems and complement families are conjugate.
 relations:
 - relation: uses
   target: grp.solvable.hall-subgroups-from-p-complements

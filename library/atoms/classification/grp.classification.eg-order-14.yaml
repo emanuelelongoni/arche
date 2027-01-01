@@ -2,12 +2,33 @@ id: grp.classification.eg-order-14
 kind: example
 cluster: classification
 status: draft
-body: '**Example (order 14).** The same with $p = 7$: the twist satisfies $t^2 \equiv 1 \pmod 7$, whose
-  solutions are $t \equiv 1$ and $t \equiv 6 \equiv -1$ (the squares of $1, \dots, 6$ modulo $7$ are $1,
-  4, 2, 2, 4, 1$). So a group of order $14$ is $C_{14}$ or $D_7$. $C_{14}$ has one element of order $2$,
-  six of order $7$ and six of order $14$; $D_7$ has seven of order $2$ and six of order $7$.'
+body: '**Example (order 14).** The same with $p = 7$: the twist satisfies $t^2 \equiv 1 \pmod 7$, whose solutions
+  are $t \equiv 1$ and $t \equiv 6 \equiv -1$ (the squares of $1, \dots, 6$ modulo $7$ are $1, 4, 2, 2, 4, 1$).
+  So a group of order $14$ is $C_{14}$ or $D_7$. $C_{14}$ has one element of order $2$, six of order $7$ and six
+  of order $14$; $D_7$ has seven of order $2$ and six of order $7$.'
 source:
   path: lessons/groups/classification/04-orders-2p-pq-and-p-squared.md
   first: 326
   last: 328
 references: []
+requires:
+- atom: grp.classification.order-2p
+  capability: apply
+  reason: The conclusion that a group of order $14$ is $C_{14}$ or $D_7$ comes from the classification of groups of order $2p$.
+- atom: grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+  capability: apply
+  reason: The twist of an involution satisfies $t^2\equiv 1\pmod 7$, whose solutions the entry computes.
+- atom: grp.classification.twist-determines-the-group
+  capability: apply
+  reason: The solutions $t\equiv 1$ and $t\equiv 6\equiv -1$ give $C_{14}$ and $D_7$ through the twist that determines the group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction between $C_{14}$ and $D_7$ is made by counting elements of each order.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The group $D_7$ is the dihedral group of the regular heptagon.
+lean:
+  path: lean/Arche/Lessons/EasyPieces/OrderFourteen.lean
+  declaration: Arche.Lessons.EasyPieces.OrderFourteen.main
+  scope: The squares mod 7, the condition on the twist, that every group of order 14 is cyclic or dihedral, and
+    the numbers of elements of each order in the two groups.

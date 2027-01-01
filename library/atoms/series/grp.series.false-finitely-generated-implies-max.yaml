@@ -11,6 +11,13 @@ source:
   first: 482
   last: 490
 references: []
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim says that a finitely generated group satisfies Max, so finite generation is the hypothesis.
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: Max is the ascending chain condition on subgroups, whose meaning is the other half of the claim.
 relations:
 - relation: contrasts-with
   target: grp.abelian.subgroups-of-n-generated

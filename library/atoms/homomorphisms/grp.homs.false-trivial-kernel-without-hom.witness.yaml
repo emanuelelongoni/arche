@@ -21,6 +21,10 @@ source:
 refutes: grp.homs.false-trivial-kernel-without-hom
 references:
 - grp.homs.injective-iff-trivial-kernel.proof-kernel-test
+requires:
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The witness is a map on $\mathbb{Z}/3$ and checks the values at $0$, $1$ and $2$, so the group $\mathbb{Z}/3$ with its addition is used.
 title: A map of $\mathbb{Z}/3$ that merges two residues
 gist: Only $0$ goes to $0$ and two other residues collide; the map fails the product rule, and no group
   smaller than $\mathbb{Z}/3$ carries such a map.

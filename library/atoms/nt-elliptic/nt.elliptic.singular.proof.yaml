@@ -34,6 +34,25 @@ source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: apply
+  reason: The proof uses that three points of the cubic on one line have sum $O$ and keeps their intersection multiplicities.
+- atom: ring.free.roots
+  capability: apply
+  reason: The parametrisations are checked by comparing polynomials in their roots, for which a root gives a linear factor and a cubic has at most three roots.
+- atom: ring.multiple.simple
+  capability: read
+  reason: The opening comparison identifies the multiplicity of a point on a line with the multiplicity of a root.
+- atom: ring.poly.degree
+  capability: read
+  reason: In the final comparison, two proportional polynomials of the same degree and with leading coefficient 1 have the same scalar factor and hence are equal.
+- atom: fld.extensions.quadratic
+  capability: apply
+  reason: When $c$ is not a square, the formulas are read in $K(\sqrt c)$ with the conjugate $\overline u$ satisfying $u\overline u=1$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Showing that each parametrisation is a bijection converting the operation on the curve into addition or multiplication is exactly what an isomorphism of the claimed groups requires.
 proves: nt.elliptic.singular
 parts:
 - id: idea

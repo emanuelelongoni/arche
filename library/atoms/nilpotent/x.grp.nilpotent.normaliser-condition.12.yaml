@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (a) asks whether each proper subgroup is properly contained in its normaliser, so the normaliser must be defined.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Part (b) asks whether every maximal subgroup is normal, so the meaning of maximal subgroup is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (b) asks whether maximal subgroups are normal, so the conjugate condition for normality must be understood.

@@ -21,3 +21,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The problem concerns $C_8$ built from the symbols $a^0,\dots,a^7$ with $a^k$ naming $a^{k \bmod 8}$, so this construction must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (e) asks for the order of $a^6$.

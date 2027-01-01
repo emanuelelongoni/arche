@@ -15,3 +15,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.roots-in-free-groups
+  capability: read
+  reason: The question asks for the root and the exponent of each element, which this theorem's statement defines.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The question asks for the centraliser of each element, so this definition of centraliser is needed.

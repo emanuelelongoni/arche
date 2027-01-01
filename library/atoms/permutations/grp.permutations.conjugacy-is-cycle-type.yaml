@@ -13,6 +13,22 @@ source:
   first: 137
   last: 143
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The theorem decides when $\sigma \tau \sigma^{-1} = \rho$ for some $\sigma \in S_n$, that is, when $\tau$ and $\rho$ are conjugate.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The criterion for conjugacy is that $\tau$ and $\rho$ have the same cycle type.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Part 2 writes both permutations as products of disjoint cycles and places one under the other.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part 3 describes all conjugating permutations using $C_{S_n}(\tau)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The set of all conjugators is the left coset $\sigma\, C_{S_n}(\tau)$.
 relations:
 - relation: uses
   target: grp.cosets.conjugation-preserves-structure

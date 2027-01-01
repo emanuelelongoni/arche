@@ -12,6 +12,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: geo.convex.hull
+  capability: apply
+  reason: Each $C_i$ is defined as the convex hull of all simplex corners except $e_i$.
+- atom: geo.affine.independent
+  capability: read
+  reason: The corners $e_0,\dots,e_n$ that do not lie in one hyperplane form an affine frame by the definition of independent points.
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: 'The final contradiction uses barycentric coordinates: every point of $C_i$ has coordinate $0$ at $e_i$, whereas the coordinates of a point sum to $1$.'
 refutes: geo.helly.false-pairs
 relations:
 - relation: contrasts-with

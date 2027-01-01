@@ -41,3 +41,25 @@ source:
   first: 74
   last: 108
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question is about maximal $p$-subgroups and their normal ones, so the maximal $p$-subgroup notion is required.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible orders of $2$- and $3$-subgroups are restricted by Lagrange's theorem.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The elements of $S_3$ and their transpositions and $3$-cycles are listed as permutations.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ and its even permutations are used in the second case.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Terms such as transposition, $3$-cycle and product of two disjoint transpositions are cycle notions.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $2$ and $3$ of the listed permutations are read from their cycle lengths.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final table and the remark on normality require the definition of a normal subgroup.

@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The assertion to prove includes $\Phi(G)=Z(G)$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z(G)$ occurs in the claimed chain of equalities.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The derived subgroup $G'$ is the third term in $\Phi(G)=Z(G)=G'$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The final claim is that $d(G)=2$ for the non-abelian group of order $p^3$.

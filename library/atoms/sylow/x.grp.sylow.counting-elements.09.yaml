@@ -22,3 +22,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: state
+  reason: The numbers $n_2=3$ and $n_3=4$ use the Sylow counting notation.
+- atom: grp.sylow.elements-of-order-p
+  capability: state
+  reason: Step (1)'s assertion that two Sylow $3$-subgroups meet in $e$ and yield $8$ elements of order $3$ is the theorem on elements of prime order.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Step (2)'s claim that every element of a Sylow $2$-subgroup has order $2$, $4$ or $8$ uses the definition of a $p$-group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof speaks repeatedly of elements of order $2$, $3$, $4$ or $8$, so the order of an element must be understood.

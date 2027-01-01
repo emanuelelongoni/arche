@@ -12,3 +12,28 @@ source:
   last: 579
 refutes: grp.classification.false-same-parts-same-group
 references: []
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The witness uses $\mathrm{Dic}_3$, and this definition supplies the generators and relations needed to see its normal subgroup of order $3$ and cyclic subgroup of order $4$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: For $C_{12}$ this theorem supplies the subgroups of orders $3$ and $4$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Both normal subgroups have order $3$ and both complements are cyclic of order $4$, so this classification gives isomorphisms between the two parts.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The subgroup of $C_{12}$ of order $3$ is normal because cyclic groups are abelian, as this theorem states.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The first part named in the witness is a normal subgroup of order $3$, so the reader needs the definition of a normal subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The second part is a cyclic subgroup of order $4$, so the reader needs the definition of a cyclic group.
+- atom: grp.classification.order-12-five-distinct
+  capability: apply
+  reason: The witness refutes the claim only if $C_{12}$ and $\mathrm{Dic}_3$ are not isomorphic, which this theorem states.
+- atom: grp.cosets.coprime-order-intersection
+  capability: apply
+  reason: The subgroups of orders $3$ and $4$ have coprime orders, so they meet only in $e$.

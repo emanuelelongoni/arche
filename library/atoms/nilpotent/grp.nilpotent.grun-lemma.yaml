@@ -9,6 +9,19 @@ source:
   first: 163
   last: 165
 references: []
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The hypothesis $G=G'$ defining a perfect group is expressed through the derived subgroup.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The terms $Z_2(G)$ and $Z_i(G)$ in the lemma are terms of the upper central series.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centre $Z(G)$ is identified with $Z_2(G)$ in the conclusion.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assertion that $G/Z(G)$ has trivial centre requires the quotient group $G/Z(G)$.
 relations:
 - relation: specialises
   target: grp.nilpotent.lower-centralises-upper

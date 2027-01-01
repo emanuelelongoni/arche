@@ -18,3 +18,16 @@ references:
 - grp.actions.complement-of-index-two-is-one-class
 - grp.zoo.dn
 - x.grp.actions.class-equation.07
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: 'The presentation of $D_n = \lbrace r^i, r^i s : 0 \le i < n \rbrace$ supplies the reflections and the relation $s r s^{-1} = r^{-1}$ used in the conjugation.'
+- atom: grp.actions.class-in-normal-subgroup-of-prime-index
+  capability: apply
+  reason: Part (b) gives the splitting of the class of $r^j$ inside the index-$2$ subgroup $R = \langle r \rangle$ when $r^j \ne r^{-j}$.
+- atom: grp.actions.complement-of-index-two-is-one-class
+  capability: apply
+  reason: Condition (i) is checked in the odd case and fails when $r^{n/2}$ is central, deciding whether the reflections form one class or two.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The notation $C_{D_n}(r^j) = R$ records the elements commuting with $r^j$ in the odd case.

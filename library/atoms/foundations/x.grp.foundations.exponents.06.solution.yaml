@@ -28,6 +28,22 @@ references:
 - grp.foundations.order-of-conjugate
 - grp.foundations.order-of-conjugate.proof-conjugation-is-an-automorphism
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.eg-invertible-matrices
+  capability: read
+  reason: The products $PD$ and $(PD)P^{-1}$ and the verification of $B$ are computed in the group of invertible $2 \times 2$ real matrices defined there.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equality $B^n=(PDP^{-1})^n=PD^nP^{-1}$ and the description of $D^n$ for every integer $n$ use integer powers, including $n=-1$.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The step $(PDP^{-1})^n=PD^nP^{-1}$ is the statement that conjugation carries powers to powers, applied to $P$ and $D$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The quoted calculation $1 \cdot 2 - 1 \cdot 1 = 1$ for the determinant of $P$ uses the determinant defined there.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: From the value $1 \cdot 2 - 1 \cdot 1 = 1$ the displayed $P^{-1}$ is obtained with the adjugate matrix of $P$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]]: conjugation by $P$ carries the powers of $D$, which are

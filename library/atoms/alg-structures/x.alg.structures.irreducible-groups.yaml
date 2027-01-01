@@ -15,6 +15,25 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: alg.structures.subdirect
+  capability: read
+  reason: The question asks when the $K$-module $V$ and the group $\mathbb Z$ are subdirectly irreducible, so the definition of subdirect irreducibility is needed.
+- atom: mod.balance.linear
+  capability: read
+  reason: Reading $V$ as a $K$-module uses the notion of a module and its linear structure.
+- atom: lin.further.basis-size
+  capability: read
+  reason: The condition $\dim V=1$ needs the fact that all bases of $V$ have the same size.
+- atom: grp.abelian.finite-structure
+  capability: read
+  reason: Part (b) asks which finite abelian groups are subdirectly irreducible, for which their primary cyclic decomposition is the relevant structure.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) speaks about being isomorphic to a product of two groups that both have more than one element.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The contrast in part (c) is between not being subdirectly irreducible and not being isomorphic to a nontrivial product.
 exercises:
 - atom: alg.structures.irreducible-pieces
   capability: apply

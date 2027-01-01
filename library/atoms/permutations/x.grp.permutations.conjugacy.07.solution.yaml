@@ -23,6 +23,25 @@ references:
 - grp.permutations.sign-of-a-cycle
 - grp.permutations.splitting-by-centraliser.proof-repair-the-conjugator-with-an-odd-centralising-element
 - grp.permutations.three-cycles-conjugate-in-an
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Seeing that step 3 is wrong depends on a $3$-cycle in $S_4$ moving three points and fixing only one.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Step 1 is justified by the theorem that conjugacy in $S_n$ is cycle type.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: Step 4 is justified because transpositions on disjoint supports commute.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: Steps 2 and 6 use the parity laws for products of even and odd permutations, in particular that a permutation is even or odd.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The parity facts stated in the question are that a transposition is odd and a $3$-cycle is even.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: apply
+  reason: The witness uses that the centraliser of $(1\,2\,3)$ in $S_4$ has only the three powers of $(1\,2\,3)$, all even, so no odd centralising element exists.
 annotations:
   technique_note:
   - None from the registry. The flaw is found by counting the points that a $3$-cycle leaves unmoved in

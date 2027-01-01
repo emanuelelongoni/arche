@@ -29,6 +29,34 @@ references:
 - grp.zoo.q8-versus-d4
 - tech.abelianise
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Part (a) uses the presentation $D_4=\langle a,b\mid a^4,b^2,baba\rangle$ and its standard generators.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: Part (a) uses the presentation $Q_8=\langle a,b\mid a^4,a^2b^{-2},bab^{-1}a\rangle$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The assignment extends from the first presentation because its relators hold, and fails for the second because $a^2b^{-2}$ maps to $\rho^2\ne e$.
+- atom: grp.classification.order-8
+  capability: recognise
+  reason: Every non-abelian group of order $8$ is isomorphic to $D_4$ or $Q_8$, which reduces part (b) to those two presentations.
+- atom: grp.free.eg-largest-abelian-quotients
+  capability: apply
+  reason: It gives that both $D_4$ and $Q_8$ have largest abelian quotient isomorphic to $V_4$.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: From the generating elements $\bar a,\bar b$ of $P$ it gives that $\pi(\bar a),\pi(\bar b)$ generate $P/P'$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: A homomorphism from $P$ into the abelian group $H$ kills $P'$, so $\pi(\bar a)^2=e$ and $\pi(\bar b)^2=e$ force $2h_1=2h_2=0$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4$ the four elements are distinct and each squares to $e$, which permits the map on $P/P'$ sending $\pi(\bar a)$ and $\pi(\bar b)$ to $h_1$ and $h_2$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Composing the homomorphism $P/P'\to H$ with the quotient map $\pi \colon P\to P/P'$ produces the required homomorphism from $P$.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]], [[tech.abelianise]].'

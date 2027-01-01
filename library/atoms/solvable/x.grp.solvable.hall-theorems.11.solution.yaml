@@ -29,6 +29,28 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case
 - tech.lift-from-a-quotient
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The example takes $\pi=\lbrace 2\rbrace$, so the reader must see that the two subgroups of order $2$ are Hall subgroups of $S_3$.
+- atom: grp.products.complement
+  capability: read
+  reason: Step 4 is wrong because two complements of the same normal subgroup need not be equal, which is exactly the notion being tested.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The data for $S_3$ supply its normal subgroup of order $3$, its three transpositions and the products showing that $H$ and $K$ are different.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The classification shows that every group of order less than $6$ is abelian, so the example of order $6$ is smallest.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: In those smaller abelian groups every subgroup is normal, so every subgroup is fixed by conjugation.
+- atom: grp.solvable.orders-pq-p2q-pqr-solvable
+  capability: apply
+  reason: The theorem on orders $pq$ shows that $S_3$, of order $6$, is solvable and therefore lies within the claim's hypotheses.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula confirms that $HM$ and $KM$ both equal $S_3$ because the intersections with $M$ are trivial.
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the flaw is to treat lifting as if it determined a subgroup not containing

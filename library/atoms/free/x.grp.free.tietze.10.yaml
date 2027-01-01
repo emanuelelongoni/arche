@@ -20,3 +20,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The two groups are given by presentations and the lines describe operations on such presentations.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question assumes an isomorphism sending $\bar a \mapsto \bar b \bar c$ between the two presented groups.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The six lines are proposed as Tietze moves of types (T1) through (T4).

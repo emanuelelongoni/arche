@@ -25,3 +25,10 @@ references:
 - grp.linear.order-of-gl
 - grp.linear.order-of-sl
 - grp.linear.psl2-f7-is-gl3-f2
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The product formula for $|GL_n(\mathbb{F}_q)|$ gives every entry in the $GL_n$ column of the table.
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: The formula for $|SL_n(\mathbb{F}_q)|$ gives every entry in the $SL_n$ column and explains the coincidence over $\mathbb{F}_2$.

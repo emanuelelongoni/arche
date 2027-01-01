@@ -28,6 +28,25 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The conclusions $n_3=7$ in (a) and that only $n_7=1$ is possible in (c) use the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: The three Sylow $2$-subgroups of $C_7 \times S_3$ correspond to the three elements of order $2$ by the theorem on elements of prime order.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The orders of $(c,\sigma)$ in $C_7 \times S_3$ are read as least common multiples by the theorem on the order of an element of a product.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factor $C_7$ has no element of order $2$, since in a group of prime order $7$ every nontrivial element has order $7$.
+- atom: grp.products.affine-group
+  capability: read
+  reason: The affine group used in (a) consists of the maps $x \mapsto ax+b$ modulo $7$ with $a \ne 0$.
+- atom: grp.zoo.s3-exponent
+  capability: apply
+  reason: The theorem on the exponent of $S_3$ gives that $S_3$ has exactly three elements of order $2$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]], [[tech.narrow-the-sylow-count]].'

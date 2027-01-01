@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis is that $G$ is simple.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The statement concerns every transitive action of $G$ on a set with at least two points.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The question asks whether such an action is primitive, so the block definition is needed.

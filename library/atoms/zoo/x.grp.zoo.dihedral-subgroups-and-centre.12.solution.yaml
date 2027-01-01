@@ -28,6 +28,22 @@ references:
 - grp.zoo.dn-centre
 - grp.zoo.s3
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.zoo.dn
+  capability: apply
+  reason: The solution uses $D_n$ of order $2n$ and computes its quotient by $Z(D_n)$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The order of the inner automorphism group is computed from $\operatorname{Inn}(D_n) \cong D_n / Z(D_n)$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The centre theorem supplies the values of $|Z|$ used in $2n / |Z(D_n)|$ for odd and even $n$.
+- atom: grp.zoo.dn-automorphisms
+  capability: apply
+  reason: For $n \ge 3$ this theorem gives $|\mathrm{Aut}(D_n)| = n\varphi(n)$, which is compared with the inner automorphism order.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: Euler's function is needed to solve $\varphi(n) = 2$ and $\varphi(n) = 1$ in the comparison of the two orders.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: the inner automorphisms are identified by the images

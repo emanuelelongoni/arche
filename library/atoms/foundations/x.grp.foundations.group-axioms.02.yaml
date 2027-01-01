@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The question concerns the residue classes of $\mathbb{Z}/12$ under multiplication, so their definition and representatives are needed.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: The first task is to list the invertible elements of $\mathbb{Z}/12$ under multiplication, so the definition of an inverse is needed.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The second task asks for the multiplication table of the group they form, so the definition of the table of a finite group is needed.

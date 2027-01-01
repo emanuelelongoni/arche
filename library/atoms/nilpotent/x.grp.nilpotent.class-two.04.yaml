@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis of both parts uses class at most $2$, so the meaning of nilpotency class is required.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The marker condition for part (b) asks for elements of order $2$, whose meaning is the order of an element.

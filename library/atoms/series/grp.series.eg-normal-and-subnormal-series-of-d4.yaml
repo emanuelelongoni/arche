@@ -16,3 +16,16 @@ source:
 references:
 - grp.cosets.index-two-normal
 - grp.zoo.d4
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Both series are built from the quarter turn $r$ and the reflection $s$ of the square.
+- atom: grp.series.subnormal-subgroup
+  capability: recognise
+  reason: You need to tell a normal series of $D_4$ from one that is only subnormal.
+- atom: grp.series.refinement
+  capability: read
+  reason: The example says that the two series are equivalent.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroups $\langle r \rangle$ and $\langle s, r^2 \rangle$ are normal in $D_4$ because they have index $2$.

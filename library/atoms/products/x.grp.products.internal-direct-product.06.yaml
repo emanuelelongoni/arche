@@ -21,3 +21,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroups $H_1, \dots, H_n$ are assumed to be normal in $G$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Line D and the map $\mu$ use the direct product $H_1 \times \dots \times H_n$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim is that $\mu$ is an isomorphism onto $G$.
+- atom: grp.products.independent-family
+  capability: read
+  reason: Line F speaks of the $H_i$ being independent.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: read
+  reason: Line A states that a product of normal subgroups is a normal subgroup of $G$.
+- atom: grp.products.internal-direct-product-multiplication-isomorphism
+  capability: read
+  reason: 'Line D states that the multiplication map $\nu : M \times H_n \to G$ is an isomorphism.'
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The products $H_1 \cdots H_n$ and $H_1 \cdots H_{k-1}$ are products of several subsets of $G$.

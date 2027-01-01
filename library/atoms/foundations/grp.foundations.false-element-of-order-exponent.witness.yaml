@@ -20,6 +20,16 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.foundations.order-divides-group-order
 - grp.foundations.order-of-cyclic-group
+requires:
+- atom: grp.foundations.eg-exponents-of-small-groups
+  capability: apply
+  reason: The first witness uses the computed fact that $S_3$ has exponent $6$ and no element of order $6$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statement that $S_3$ has elements of orders $1$, $2$, $3$ only uses the definition of the order of an element.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The value $\operatorname{lcm}(1, 2, 3) = 6$ is read as the exponent of $S_3$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B03.lean
   declaration: Arche.Lessons.Sol.L1.B03.element_of_order_exponent_witness

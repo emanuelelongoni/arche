@@ -23,3 +23,22 @@ source:
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.order-of-element
+requires:
+- atom: grp.foundations.commuting-coprime-orders
+  capability: read
+  reason: Its two hypotheses $ab=ba$ and $gcd(|a|,|b|)=1$ are what the two converses keep separately.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It turns $(ab)^L=e$ into $|ab|$ dividing $L$, and then $|ab|=|a||b|$ forces $gcd(|a|,|b|)=1$.
+- atom: nt.division.exponents
+  capability: apply
+  reason: It lets the formula $L=|a||b|/gcd(|a|,|b|)$ be read from the prime exponents.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: It fixes the cycle notation for $a=(5 6)$, $b=(1 2 3)(4 5 6)$ and for the products $ab$ and $ba$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives $|a|=2$, $|b|=3$ and $|ab|=6$ from their cycle forms.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Since $ab=ba$, part 4 gives $(ab)^L=a^L b^L$.

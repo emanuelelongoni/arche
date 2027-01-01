@@ -24,6 +24,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: The definitions of $F_k$ and the extraction of $[X^{n-k}]\varphi^n$ work with formal power series and their coefficients.
+- atom: comb.partitions.substitution
+  capability: apply
+  reason: Writing $F_1=X\varphi(F_1)$ and $F_k=F_1^k$ substitutes the series $F_1$ and its powers into $\varphi$.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The comparison of $n$ times the weight of $k$-climbing sequences with $k$ times the total weight counts the same pairs in two ways.
 proves: comb.partitions.lagrange
 parts:
 - id: idea

@@ -12,3 +12,10 @@ source:
   last: 628
 refutes: grp.series.false-subgroups-of-indecomposable-groups-are-indecomposable
 references: []
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The witness needs the contrast between $D_4$ being indecomposable and its subgroup being a copy of the decomposable group $V_4$.
+- atom: grp.series.decomposition-of-dihedral-groups
+  capability: apply
+  reason: This theorem shows that $D_4$ is indecomposable, which is the first half of the counterexample.

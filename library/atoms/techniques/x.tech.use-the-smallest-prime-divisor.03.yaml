@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both questions concern normal subgroups of order 3 in groups of the stated orders.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The assertion to test is whether the normal subgroup of order 3 lies in the centre.

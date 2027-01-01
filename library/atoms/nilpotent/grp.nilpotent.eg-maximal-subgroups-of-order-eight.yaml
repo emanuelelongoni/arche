@@ -15,3 +15,28 @@ source:
   first: 397
   last: 405
 references: []
+requires:
+- atom: grp.nilpotent.maximal-subgroups-normal
+  capability: apply
+  reason: It says that maximal subgroups of a nilpotent group are normal and contain $G'$, as checked for these groups.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The groups $G'$ and the quotients $G/G'$ in the example are read from the derived subgroup.
+- atom: grp.nilpotent.eg-order-p-cubed
+  capability: apply
+  reason: It gives $Q_8'=D_4'=Z$ of order $2$, so that $G/G'$ has order $4$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It explains why $G/G'$ of order $4$ is not cyclic for $D_4$ and $Q_8$, hence is $C_2\times C_2$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: It identifies the non-cyclic quotient of order $4$ as $C_2\times C_2$, with three subgroups of order $2$.
+- atom: grp.homs.correspondence-for-surjections
+  capability: apply
+  reason: It identifies the maximal subgroups of these groups with the preimages of the maximal subgroups of $G/G'$.
+- atom: grp.zoo.d4-subgroup-lattice
+  capability: apply
+  reason: It provides the three listed maximal subgroups of $D_4$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It provides the three listed maximal subgroups of $Q_8$.

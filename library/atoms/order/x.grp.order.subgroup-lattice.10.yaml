@@ -17,3 +17,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: All three parts speak of normal subgroups and of subgroups that are required to be normal.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (b) asks for a group that is not cyclic.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (b) asks for four normal subgroups that form a chain.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Part (c) writes the products $HN$ and $KN$ of a subgroup with $N$.

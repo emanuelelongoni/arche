@@ -16,3 +16,10 @@ source:
   last: 505
 references:
 - grp.order.knaster-tarski
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The first witness takes $\mathbb{N}$ in its usual order to be a lattice, so the definition of a lattice, also covering the complete case in the second assertion, is required.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: The map $n \mapsto n + 1$ is checked to be order-preserving before it is used as a fixed-point-free counterexample.

@@ -26,6 +26,28 @@ references:
 - grp.series.length-additive
 - grp.series.order-from-factors
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: Part (a) uses that the order of a finite group is the product of the orders of its composition factors.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It gives the composition series and factors of the cyclic groups $C_4$ and $C_6$ used in parts (b) and (d).
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: In $V_4$ the three subgroups of order $2$ give the three composition series used to refute (b).
+- atom: grp.series.composition-factors
+  capability: read
+  reason: Part (c) uses $l(G/N)=0$, and part (d) uses the factors $C_2,C_3$.
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (b) and (d) count composition series, so the meaning of such a series is in use.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: Part (c) uses $l(G)=l(N)+l(G/N)$ for a normal subgroup $N$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factors of order $2$ in the examples are cyclic groups $C_2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for (b) and (d).'

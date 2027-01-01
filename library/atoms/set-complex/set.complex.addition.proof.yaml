@@ -1,0 +1,33 @@
+id: set.complex.addition.proof
+kind: proof
+cluster: set-complex
+status: draft
+title: Multiply two numbers of length one
+gist: Compute one product in two ways, by angles and by coordinates.
+body: |-
+  *The argument*
+
+  *Step 1.* The formulas for a sum hold. The numbers $\cos\alpha+i\sin\alpha$ and $\cos\beta+i\sin\beta$ have length $1$ and the angles $\alpha$ and $\beta$. By [[set.complex.turn]] their product has length $1$ and the angle $\alpha+\beta$, so it is $\cos(\alpha+\beta)+i\sin(\alpha+\beta)$. Multiplied out, it is $(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i(\sin\alpha\cos\beta+\cos\alpha\sin\beta)$. Two complex numbers are equal only if their real parts are equal and their imaginary parts are equal.
+
+  *Step 2.* The formula of de Moivre holds. For $n\ge0$ multiply by $\cos\varphi+i\sin\varphi$ once more in each step of an induction. The number $\cos n\varphi-i\sin n\varphi$ has length $1$ and the angle $-n\varphi$, so its product with $\cos n\varphi+i\sin n\varphi$ is $1$. This gives the formula for $-n$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+proves: set.complex.addition
+requires:
+- atom: set.complex.turn
+  capability: apply
+  reason: The product of two numbers of length $1$ has the sum of their angles.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two angles
+  output: The formulas for a sum hold.
+- id: s2
+  title: Many equal angles
+  output: The formula of de Moivre holds.
+  after:
+  - s1

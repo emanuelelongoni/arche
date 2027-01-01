@@ -13,3 +13,25 @@ source:
   first: 368
   last: 374
 references: []
+requires:
+- atom: grp.sylow.existence.proof-class-equation-induction
+  capability: recognise
+  reason: The phrases 'Case 1 applies' and 'Case 2 applies' in the computations refer to the two cases of this inductive proof, so the reader must recognize which conditions each case requires.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The two groups are tested by writing the class equations $12=1+3+4+4$ and $24=6+9\cdot 2$, so the class-equation decomposition is used.
+- atom: grp.actions.class-size-is-centraliser-index
+  capability: apply
+  reason: The centraliser orders $12/3=4$ and $12/4=3$ are obtained by dividing the group order by the class size.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The quoted sizes $1,3,4,4$ and the decomposition $24=6+9\cdot 2$ are sizes of conjugacy classes, so the notion of a conjugacy class is used.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The subgroups $C=C_{A_4}((1\,2)(3\,4))$ and $C=C_{A_4}((1\,2\,3))$ are identified as $V_4$ and a cyclic subgroup, which uses the definition of a centraliser.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is written $G=D_4\times C_3$ and its centre as $\langle r^2\rangle\times\langle c\rangle$, so the direct-product construction is being used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second case passes to $G/\langle z\rangle$, so the reader needs the construction of a quotient group and the meaning of its cosets.

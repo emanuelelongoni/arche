@@ -43,6 +43,13 @@ references:
 - grp.linear.finite-subgroups-of-so3
 - tech.choose-an-extremal-object
 - tech.strengthen-the-statement-to-induct
+requires:
+- atom: grp.actions.unit-fraction-equation-finite.proof-bound-the-smallest-denominator
+  capability: apply
+  reason: The smallest-denominator argument supplies the inequality $m\le k/q=kb/a\le kb$ for the least denominator.
+- atom: grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators
+  capability: apply
+  reason: Its proof gives the solution $1=1/m_1+\cdots+1/m_k$ formed by the centraliser orders and containing $|G|$.
 annotations:
   technique_note:
   - '[[tech.strengthen-the-statement-to-induct]]: the claim is made for every positive rational with a

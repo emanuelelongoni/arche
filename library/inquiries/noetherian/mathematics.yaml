@@ -37,11 +37,11 @@
   lean: {scope: To be written., status: open}
 - id: plane-game
   place: 'Try plane'
-  claim: 'For $n = 2$ and each $m \ge 0$ there is such a sequence of length $2^{m+2} - m - 3$. For $m \le 4$ none is longer.'
+  claim: 'Let $m \ge 0$ be an integer. Consider sequences $a_1, a_2, \dots$ in $\mathbb N^2$ with $|a_i| \le m + i - 1$ for each $i$ and no $a_i \le a_j$ for $i < j$. There is one of length $2^{m+2} - m - 3$. For $m \le 4$ none is longer.'
   lean: {scope: To be written., status: open}
 - id: space-game
   place: 'Try three'
-  claim: 'For $n = 3$ there is such a sequence of length $65531$ if $m = 2$, and one of length at least $2^{65536}$ if $m = 3$.'
+  claim: 'Consider sequences $a_1, a_2, \dots$ in $\mathbb N^3$ with $|a_i| \le m + i - 1$ for each $i$ and no $a_i \le a_j$ for $i < j$. There is one of length $65531$ if $m = 2$, and one of length $2^{65536} - 6$ if $m = 3$.'
   lean: {scope: To be written., status: open}
 - id: backwards
   place: 'The law "Backwards it ends"'
@@ -78,4 +78,16 @@
 - id: every-length
   place: 'Try chain'
   claim: 'For every $r \ge 1$ there are a polynomial map of $\mathbb R^2$ and a polynomial for which exactly $r$ looks are needed, and a linear map of $K^r$ and a linear form with the same property.'
+  lean: {scope: To be written., status: open}
+- id: points-on-a-line
+  place: 'Try hidden'
+  claim: 'Let $K$ be a field and let five different points of $K^2$ lie on the line $y = 0$. Every polynomial of degree at most $4$ that vanishes at them is a multiple of $y$, so no $x^k$ is a leading monomial of an element of the ideal of such polynomials.'
+  lean: {scope: To be written., status: open}
+- id: linear-times
+  place: 'Coming back'
+  claim: 'Let $F: \mathbb Q^n \to \mathbb Q^n$ be given by polynomials of degree at most $1$, $p$ a polynomial with rational coefficients and $v \in \mathbb Q^n$. From some time $s$ on the numbers $p(F^k(v))$ are $0$, or they satisfy a linear recurrence with constant rational coefficients whose last coefficient is not $0$.'
+  lean: {scope: To be written., status: open}
+- id: run-without-end
+  place: 'Back from the accident'
+  claim: 'With $2A \to B$ and $B \to 3A$ there is an endless run from one $B$ in which there are never more than four $A$ and the number of $B$ is not bounded.'
   lean: {scope: To be written., status: open}

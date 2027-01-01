@@ -22,6 +22,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: The proof works throughout with finite $L$-structures, their substructures and embeddings.
+- atom: logic.sentences.isomorphism
+  capability: read
+  reason: It speaks of isomorphic structures, isomorphisms between finite substructures and automorphisms of $F$, which are the isomorphisms defined there.
+- atom: logic.sentences.language
+  capability: read
+  reason: Step 4 forms the sentences $\forall x\,(\delta_A(x)\to\exists y\,\delta_B(x,y))$ from the relation symbols of $L$.
+- atom: logic.sentences.truth
+  capability: read
+  reason: Step 4 checks that these constructed sentences are true in $F$ and in a countable model.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The list of all triples over all stages is a countable union of finite sets.
 proves: logic.types.fraisse
 parts:
 - id: idea

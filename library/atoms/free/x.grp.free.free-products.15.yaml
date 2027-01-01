@@ -23,3 +23,16 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The pairs $(P,j_G,j_H)$ and $(P',j'_G,j'_H)$ and line E refer to what it means to be a free product of $G$ and $H$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Lines A, E and F work with homomorphisms $\theta$ and $\theta'$ and with their values on the images of $G$ and $H$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: read
+  reason: Lines F and G use the composites $\theta' \circ \theta$ and $\theta \circ \theta'$ as objects to be compared with identity homomorphisms.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Line B and the concluding claim $P \cong P'$ require the definition of a group isomorphism.

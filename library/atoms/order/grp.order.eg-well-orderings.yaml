@@ -16,3 +16,16 @@ source:
 references:
 - grp.order.disjoint-and-ordinal-sum
 - grp.order.false-total-order-with-least-element
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The examples use the notions of a total order and of incomparable elements, as in the product order on pairs of natural numbers.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: The definition of well-ordering is what each listed order is checked against, and what the usual order of the integers fails.
+- atom: grp.order.disjoint-and-ordinal-sum
+  capability: read
+  reason: The third well-ordering is built as the ordinal sum of the natural numbers with one more element on top.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: Order isomorphism is the notion behind the claim that the third well-ordering is not isomorphic to the natural numbers.

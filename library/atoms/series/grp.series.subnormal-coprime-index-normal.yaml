@@ -13,6 +13,19 @@ source:
 references:
 - grp.series.false-coprime-normal-without-subnormal
 - grp.series.false-subnormal-prime-power-index-normal
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The hypothesis says that $H$ is a subnormal subgroup of the finite group $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The coprimality hypothesis is between $|H|$ and the index $[G:H]$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion asserts that $H \trianglelefteq G$, using the notion of a normal subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The strengthened conclusion says that $H$ is characteristic in $G$.
 relations:
 - relation: uses
   target: grp.homs.characteristic-subgroup

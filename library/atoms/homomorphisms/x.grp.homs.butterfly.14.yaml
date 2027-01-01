@@ -16,3 +16,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The subgroups $C$, $K$, $L$, $L_0$, $R$, $R_0$, its wings and its body are those of a butterfly configuration.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The map $\delta$ takes values in $L/L_0 \times R/R_0$, a product of quotient groups whose elements are cosets.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $L/L_0 \times R/R_0$ is the direct product of two groups with componentwise multiplication.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the kernel $\ker\delta$ of the map $\delta$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: 'The conclusion asks that $\theta : L/L_0 \to R/R_0$ be an isomorphism.'
+- atom: grp.homs.butterfly-normality
+  capability: read
+  reason: This is the normality theorem the question allows one to use, which tells how the six subgroups of a butterfly configuration are groups and normal in one another.
+- atom: grp.homs.butterfly-body-meets-wings
+  capability: read
+  reason: This is the lemma on the body and the wings that the question allows one to use, which describes the body inside each wing.

@@ -66,6 +66,31 @@ references:
 - tech.complete-the-table-from-the-regular-character
 - tech.tabulate-and-guess
 - x.grp.extensions.representations-and-maschke.13
+requires:
+- atom: grp.zoo.dn-derived-subgroup-and-quotients
+  capability: apply
+  reason: It identifies $\langle r^2\rangle$ as the derived subgroup of $D_n$, so its index gives the number of linear characters.
+- atom: grp.extensions.linear-characters
+  capability: apply
+  reason: It turns the index of $\langle r^2\rangle$ into $2$ or $4$ linear characters.
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The degree-square identity gives the sum of the squares of the degrees as $2n$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It writes every element as $r^j$ or $r^js$ and gives $sr^j=r^{-j}s$, on which the multiplication rule and the maps $\varphi_k$ rest.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: Its irreducibility criterion turns $\langle\chi_k,\chi_k\rangle=1$ into irreducibility of $\rho_k$.
+- atom: grp.extensions.character
+  capability: apply
+  reason: The computation of $\langle\chi_k,\chi_k\rangle$ uses the character inner product, and traces give the stated values of $\chi_k$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It identifies $D_n$ with the symmetries of a regular $n$-gon, allowing $r$ and $s$ to act as the rotation and reflection matrices used for $\rho_1$.
+- atom: grp.chars.abelian-index
+  capability: apply
+  reason: The statement bounds the dimension of every irreducible complex representation of a finite group by the index of any abelian subgroup, hence by $[D_n:\langle r\rangle]=2$ here.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.abelianise]], [[tech.complete-the-table-from-the-regular-character]].'

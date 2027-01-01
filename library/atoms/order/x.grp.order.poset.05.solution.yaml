@@ -25,6 +25,31 @@ references:
 - grp.pgroups.order-p-squared
 - grp.zoo.s3
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Part (b) uses the definitions of maximal and minimal elements of a poset.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (b) concludes that the posets in question are exactly the antichains.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It limits the possible subgroup orders of groups of order $1$, $2$, $3$ and $4$, ruling out proper non-trivial subgroups below order $4$ and forcing the order of every non-identity element of a group of order $4$ without elements of order $4$ to be $2$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: It provides $V_4$ and its three distinct subgroups of order $2$ none contained in another.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: It classifies the subgroups of $C_4$, of $C_6$ and of cyclic groups of order $p^k$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the meaning of cyclic used for $C_4$, $C_6$, and cyclic groups of prime-power order.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It links the order of an element to the size of the subgroup it generates, which lets an element of order $4$ generate all of $C_4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument speaks of elements of order $4$ and of order $2$, so the notion of the order of an element is needed.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

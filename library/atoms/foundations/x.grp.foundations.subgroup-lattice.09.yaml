@@ -21,3 +21,10 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: Line B states that $m\mathbb{Z} \cap n\mathbb{Z}$ is a subgroup as an intersection of two subgroups.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: Line E invokes the theorem on subgroups of $\mathbb{Z}$ that describes such a subgroup as $l\mathbb{Z}$.

@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group considered is the direct product $G=S_3 \times D_5$.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The conditions on $|H|$ and $[G:H]$ define the $\pi$-Hall subgroups whose counts are requested.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks whether subgroups of each order are conjugate.
+- atom: grp.zoo.dn
+  capability: read
+  reason: It defines the dihedral group $D_5$ that appears as the second factor.

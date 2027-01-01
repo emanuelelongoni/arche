@@ -24,6 +24,25 @@ references:
 - grp.extensions.commutator-pairing
 - grp.extensions.factor-set
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: For the trivial action, $(dc)(x,y)=c(x)+c(y)-c(xy)$ shows that coboundaries are symmetric, so $f(x,y)-f(y,x)$ is unchanged within a class.
+- atom: grp.extensions.group-from-cocycle
+  capability: apply
+  reason: It gives the product $(a,x)(b,y)=(a+b+g(x,y),xy)$ used when a symmetric cocycle produces an abelian middle group.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: It says cohomologous cocycles give equivalent extensions, so their middle groups are isomorphic and an abelian one cannot represent $Q_8$.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: read
+  reason: It supplies the centre and the central quotient of $Q_8$ needed to identify the class of $Q_8$ over its centre.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It states that $Q_8$ is not abelian, which the second reason contrasts with the abelian middle group of a symmetric cocycle.
+- atom: grp.extensions.equivalence-is-isomorphism
+  capability: apply
+  reason: 'It is the short five lemma: equivalent extensions have isomorphic middle groups, so the abelian middle group built from a symmetric cocycle cannot be $Q_8$.'
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: $f(x, y) - f(y, x)$ is unchanged within a class, and abelianness

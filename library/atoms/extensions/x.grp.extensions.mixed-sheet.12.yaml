@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The listed lines use the commutators $[g, h]$ and $[n, g]$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Lines C, F and G speak of the subgroup $G'$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Lines B, D, G and H use the centre $Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis calls $N$ a normal subgroup and the lines use normality.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $Z(G/N) = Z(G)/N$ and the group $G/N$ require the quotient group.

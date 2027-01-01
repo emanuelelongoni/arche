@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.zoo.a5-missing-subgroup-orders
+requires:
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: The property introduced in line C that the subgroup contains every square controls why C comes first and why E can follow it.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Distinguishing the elements of order $3$ from those of order $6$ in the placement of A, G and B uses the definition of element order.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The assertion that line F is true but unused depends on the Sylow count quoted in that line.
 annotations:
   technique_note:
   - None from the registry. The proof uses the statement that a subgroup of index $2$ contains every square, applied

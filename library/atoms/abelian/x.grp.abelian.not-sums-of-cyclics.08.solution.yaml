@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.abelian.eg-q-has-no-basis
 - grp.abelian.finitely-generated-subgroups-of-q
+requires:
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Line B is justified because the direct sum $\mathbb{Q}=H\oplus K$ forces $H\cap K=0$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Lines F and A put $ac$ in both $H$ and $K$ because each is an integer multiple of an element of that subgroup.
 annotations:
   technique_note:
   - None from the registry. The proof exhibits one element common to the two subgroups.

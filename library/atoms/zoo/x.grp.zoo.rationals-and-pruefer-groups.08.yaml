@@ -19,3 +19,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The quoted argument speaks of subgroups of $\mathbb{Q}$ and claims that $2S$ is a subgroup of $S$, so the subgroup condition must be understood.
+- atom: grp.zoo.q-subgroup-denominators
+  capability: read
+  reason: Choosing $z$ as the least positive integer in $S$ requires the definition of that integer for a subgroup of $\mathbb{Q}$.

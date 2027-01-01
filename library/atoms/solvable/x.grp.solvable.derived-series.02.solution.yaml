@@ -31,6 +31,34 @@ references:
 - grp.solvable.supersolvable-group
 - lesson.grp.solvable.closure-properties
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.solvable.derived-series
+  capability: apply
+  reason: The proof uses the recursion of the derived series and the meaning of derived length $3$ and $2$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: Part (a) uses $G' = 1$ when $G$ is abelian and $G'' = 1$ afterwards.
+- atom: grp.solvable.metabelian-group
+  capability: apply
+  reason: The conclusions in (a), (b) and (d) use the condition $G'' = 1$ defining a metabelian group.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: In (b) $A_3$ is abelian because it is cyclic, and in (e) a cyclic group is abelian.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The witness $S_3$ has $S_3' = A_3$ and is not abelian.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The counterexample $A_5$ is simple.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: It gives $A_5' = A_5$ for the simple non-abelian group $A_5$.
+- atom: grp.solvable.derived-series-functorial
+  capability: apply
+  reason: Part 0 gives $(G')'' = G^{(3)} = 1$ in (d).
+- atom: grp.solvable.solvable-equivalent-definitions
+  capability: apply
+  reason: In (e) formulation (b') identifies a normal series with abelian factors as a solvable group.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] for the witnesses $S_3$ and $A_5$.'

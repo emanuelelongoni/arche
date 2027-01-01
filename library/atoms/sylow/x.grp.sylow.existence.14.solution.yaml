@@ -26,6 +26,31 @@ references:
 - grp.sylow.existence.proof-maximal-subgroup-index
 - grp.sylow.existence.proof-wielandt-subsets
 - grp.sylow.prime-power-subgroups
+requires:
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: It is the element form of Lagrange's theorem used to conclude that the order of $x$ divides $p^n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It makes $y\ne e$ follow from $p^{j-1}<p^j$ and the fact that $p^j$ is the order of $x$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $y^p=e$, it gives that the order of $y$ divides $p$, which together with $y\ne e$ makes the order equal to $p$.
+- atom: grp.sylow.existence.proof-wielandt-subsets
+  capability: explain
+  reason: Inspecting its use of the binomial congruence, subset stabilisers and orbit–stabiliser shows that Wielandt's proof does not assume Cauchy's theorem.
+- atom: grp.sylow.existence.proof-embed-in-gl
+  capability: explain
+  reason: Its ingredients are Cayley's theorem, the order of $GL_N(\mathbb{F}_p)$ and the descent theorem, none of which invokes Cauchy's theorem.
+- atom: grp.sylow.existence.proof-class-equation-induction
+  capability: explain
+  reason: Its step in the centre uses Cauchy's theorem for abelian groups, so part (a) reduces the general case to the abelian case rather than proving it from nothing.
+- atom: grp.sylow.existence.proof-maximal-subgroup-index
+  capability: explain
+  reason: It rests on the normaliser lemma, so it is circular if an element of order $p$ is drawn from Cauchy's theorem inside that lemma.
+- atom: grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy
+  capability: explain
+  reason: This proof shows where an element of order $p$ is obtained from Cauchy's theorem in the quotient $N_G(S)/S$.
 annotations:
   technique_note:
   - None from the registry. Part (a) takes a power of an element; part (b) reads the *Uses* lines of the

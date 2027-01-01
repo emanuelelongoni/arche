@@ -22,3 +22,10 @@ source_proof_group:
 - grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices
 - grp.linear.unitriangular-group.proof-stabilise-the-standard-flag
 references: []
+requires:
+- atom: grp.linear.unitriangular-group.proof-powers-of-the-strictly-upper-triangular-matrices
+  capability: read
+  reason: The leading-term proof is followed for computing commutators in the matrix ring and detecting non-vanishing ones.
+- atom: grp.linear.unitriangular-group.proof-stabilise-the-standard-flag
+  capability: read
+  reason: The flag proof is followed for keeping every $V_m$ and acting trivially on each successive quotient.

@@ -25,6 +25,31 @@ references:
 - grp.homs.false-image-of-normal-is-normal
 - grp.homs.image-of-normal-subgroup
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The map in (a) starts with the sign $S_3\to\lbrace 1,-1\rbrace$, sending even permutations to $1$ and odd ones to $-1$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements $(1\,2)$, $(1\,3)$ and $(2\,3)$ are transpositions in cycle notation.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Part (a) concludes that $f$ is a homomorphism because it is a composite of the sign and the map sending $1\mapsto e$ and $-1\mapsto(1\,2)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The definition of a normal subgroup shows that $f(S_3)$ is not normal, since $(1\,3)(1\,2)(1\,3)^{-1}=(2\,3)\notin f(S_3)$, and that $N$ is not normal in $D_4$, since $r s r^{-1}=r^2 s\notin N$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: In (b), $V$ has index $2$ in $D_4$, which is why $V$ is normal.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since $V$ is abelian, its subgroup $N=\lbrace e,s\rbrace$ is normal in $V$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The calculation $r s r^{-1}=r^2 s$ and the available element $r$ use the elements and relations of $D_4$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: Part (c) uses that a surjective homomorphism carries every normal $N$ to a normal subgroup, through $y f(n) y^{-1}=f(gng^{-1})\in f(N)$.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]].'

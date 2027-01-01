@@ -18,3 +18,25 @@ source_proof_group:
 - grp.products.internal-product-of-many.proof-kernel-by-independence
 references:
 - grp.products.internal-direct-sum
+requires:
+- atom: grp.products.internal-product-of-many.proof-induction-on-factors
+  capability: read
+  reason: The inductive proof is one of the two proofs compared, and the comparison follows its reduction to two factors and its use of condition (iii).
+- atom: grp.products.internal-product-of-many.proof-kernel-by-independence
+  capability: read
+  reason: The multiplication-map proof is the other proof compared, and the comparison follows its use of independence and of the kernel of the multiplication map.
+- atom: grp.products.internal-product-of-many
+  capability: state
+  reason: The comparison concerns this theorem on $n$ factors and its cycle of equivalences.
+- atom: grp.products.internal-direct-product
+  capability: state
+  reason: The inductive proof is said to inherit whichever proof of the two-factor theorem one prefers, so that theorem must be known.
+- atom: grp.products.independent-products-nontrivial
+  capability: read
+  reason: The multiplication-map proof uses the proposition that non-trivial pieces in an independent family never cancel.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The comparison points to the internal direct sum as the setting where every element involves only finitely many members and the multiplication-map proof survives.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The comparison describes the kernel of $\mu$ being trivial as exactly the independence condition, so the kernel notion is needed.

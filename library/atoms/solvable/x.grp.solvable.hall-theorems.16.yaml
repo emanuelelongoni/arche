@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question concerns the dihedral group $D_n$ with $R = \langle r \rangle$ and reflections $r^ks$, so the definition of $D_n$ is needed.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The task is to count the Hall $\pi$-subgroups of $D_n$ for every set $\pi$ of primes, so the Hall definition is required.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part (c) asks what the formula says about the normalisers of the Hall subgroups, so normalisers must be understood.

@@ -45,6 +45,55 @@ references:
 - tech.build-normal-subgroups-from-classes
 - tech.distinguish-by-an-invariant
 - x.grp.series.jordan-holder.04
+requires:
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: It makes a normal subgroup $N$ a union of the given classes containing $I$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $N$ divides $48$, which restricts the class sums that can occur.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant identifies $S=SL_2(\mathbb{F}_3)$ as its kernel and the other determinant values as $-1$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: It gives the centre $\lbrace I,-I\rbrace$, the normal subgroup $Q$, and the classes of $u$ and $-u$, of orders $3$ and $6$.
+- atom: grp.series.eg-three-groups-of-order-24
+  capability: apply
+  reason: It gives $Q/Z\cong V_4$, so the chief factor $Q/Z$ contributes two $C_2$ composition factors.
+- atom: grp.pgroups.eg-maximal-subgroups-of-small-groups
+  capability: apply
+  reason: It gives the three maximal subgroups of $Q_8$, which enter the recursion $c(Q)=c(Q_8)=3$.
+- atom: grp.series.centraliser-of-a-chief-factor
+  capability: apply
+  reason: It decides which of the four chief factors $G/S$, $S/Q$, $Q/Z$, $Z$ are central.
+- atom: grp.zoo.gl2-f3-acts-on-four-lines
+  capability: apply
+  reason: The map $\pi:G\to S_4$ with kernel $Z$ identifies $S/Q$ and $Q/Z$ with the chief factors $A_4/V_4$ and $V_4$ of $S_4$.
+- atom: grp.series.eg-chief-factors-of-s4
+  capability: apply
+  reason: It states that $A_4/V_4$ and $V_4$ are not central chief factors of $S_4$.
+- atom: grp.series.socle
+  capability: apply
+  reason: Since every non-trivial normal subgroup contains $Z$, it makes $Z$ the only minimal normal subgroup and hence the socle.
+- atom: grp.series.indecomposability-criteria
+  capability: apply
+  reason: Part 2 makes $G$ indecomposable from the unique minimal normal subgroup, so $r(G)=1$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: The recursion gives $c(G)=c(S)=c(Q)=c(Q_8)=3$.
+- atom: grp.series.characteristic-series
+  capability: apply
+  reason: Part 4 gives $\operatorname{ch}(G)=\operatorname{cl}(G)=4$ once the chief series consists of characteristic subgroups.
+- atom: grp.homs.characteristic-subgroup
+  capability: apply
+  reason: It lets one conclude that each normal subgroup, being the only one of its order, is characteristic.
+- atom: grp.series.chief-series
+  capability: apply
+  reason: The definition of a chief series shows that, once the normal subgroups form the chain $G>S>Q>Z>1$, this chain is the only chief series.
+- atom: grp.series.composition-factors
+  capability: apply
+  reason: The composition factors $C_2,C_2,C_2,C_2,C_3$ give $l(G)=1+1+2+1=5$.
 annotations:
   technique_note:
   - '[[tech.build-normal-subgroups-from-classes]]. [[tech.distinguish-by-an-invariant]] is used in reverse:

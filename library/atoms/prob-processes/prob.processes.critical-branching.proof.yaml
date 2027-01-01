@@ -22,6 +22,31 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.independence.blocks
+  capability: apply
+  reason: Independence of the descendant families of the children gives the recursion $q_{n+1}=f(q_n)$.
+- atom: ana.exchange.termwise-derivative
+  capability: apply
+  reason: The values $f'(1)=1$ and $f''(s)$ come from differentiating $f(s)=\sum p_ks^k$ term by term.
+- atom: ana.exchange.termwise-limit
+  capability: apply
+  reason: The limits $f''(s)\to\sigma^2$ as $s\to1$ and $f(q_n)\to f(q)$ are taken termwise in the series $\sum p_ks^k$.
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Taylor's formula gives $f(s)=s+\frac{\sigma^2}2(1-s)^2+o((1-s)^2)$ near $1$.
+- atom: ana.deriv.convex
+  capability: apply
+  reason: A positive $p_k$ with $k\ge2$ makes $f$ strictly convex, hence $f(s)>s$ for $0\le s<1$.
+- atom: ana.line.monotone
+  capability: apply
+  reason: The increasing bounded sequence $q_n$ therefore has a limit $q$.
+- atom: ana.series.cesaro
+  capability: apply
+  reason: The convergent increments $\frac1{1-q_{n+1}}-\frac1{1-q_n}\to\frac{\sigma^2}2$ have averages tending to the same limit, giving $\frac1{n(1-q_n)}\to\frac{\sigma^2}2$.
+- atom: prob.martingales.conditional
+  capability: apply
+  reason: The identity $E(Z_n\mid Z_n>0)=\frac1{P(Z_n>0)}$ uses conditional expectation given the event $\{Z_n>0\}$ and the value $E(Z_n)=1$.
 proves: prob.processes.critical-branching
 parts:
 - id: idea

@@ -23,6 +23,31 @@ references:
 - grp.abelian.generators-and-invariant-factors
 - grp.abelian.number-of-abelian-groups
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Part (a) uses it to reduce $G$ to rank $2$ together with the finite group $T(G)$.
+- atom: grp.abelian.finitely-generated-invariants-unique
+  capability: apply
+  reason: It makes rank and the isomorphism type of $T(G)$ determine $G$ up to isomorphism.
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: It gives $N(72) = P(3)\,P(2) = 3 \cdot 2 = 6$.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: It states that $Q$ needs exactly $r + 2$ generators.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) considers the quotient $G / T(G)$ and part (b) passes to the finite quotient $Q$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The proof works with coordinate generators of the products $G$ and $Q$ and with their cyclic factors.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The group $T(G)$ is the torsion subgroup whose invariant factors are used in (b).
+- atom: grp.abelian.minimal-number-of-generators
+  capability: read
+  reason: The proof establishes that the least number of generators of $G$ is $2 + r$ by an upper and a lower bound.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]] in (a). Part (b) uses none from the registry: it maps

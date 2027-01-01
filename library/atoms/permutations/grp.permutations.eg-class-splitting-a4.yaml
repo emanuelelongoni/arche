@@ -13,3 +13,19 @@ source:
   first: 362
   last: 368
 references: []
+requires:
+- atom: grp.permutations.splitting-by-centraliser
+  capability: apply
+  reason: The odd permutation $(1\,2)$ commutes with $(1\,2)(3\,4)$, and by this criterion the class of $(1\,2)(3\,4)$ stays whole in $A_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The classes being computed are those of $A_4$, the group of even permutations of four points.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It shows that all permutations of one cycle type, such as the eight $3$-cycles, form a single class of $S_4$.
+- atom: grp.permutations.class-splitting-in-an
+  capability: apply
+  reason: It says which classes of $S_4$ split into two classes of $A_4$, by looking at whether the parts of the cycle type, such as $3, 1$, are odd and distinct.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It computes $(1\,2)(1\,2\,3)(1\,2)^{-1}$ by renaming the entries of the $3$-cycle.

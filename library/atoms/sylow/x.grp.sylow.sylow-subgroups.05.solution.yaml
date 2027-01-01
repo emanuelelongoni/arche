@@ -18,6 +18,37 @@ solves: x.grp.sylow.sylow-subgroups.05
 techniques: []
 references:
 - grp.sylow.first-facts
+requires:
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The identities $s r^j=r^{-j}s$ and the products of reflections are manipulated using integer powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The solution classifies elements of $D_6$ by whether their order is $1$, $2$, $3$ or $6$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: The listed rotation orders follow from the rule for the order of a power of the element $r$ of order $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts the orders of $2$-subgroups and $3$-subgroups to divisors of $12$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $3$ has two nonidentity elements, and this result says each of them has order $3$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: A $2$-subgroup has order a power of $2$ and a $3$-subgroup has order a power of $3$.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: Subgroups of order $3$ and $4$ have the full power of $p$ in $12$ and are therefore Sylow.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: Each displayed set of order $4$ is a nonempty finite subset closed under products, so this test makes it a subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The maximal $2$- and $3$-subgroups found are identified as the Sylow subgroups counted.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The final answers are the counts $n_3=1$ and $n_2=3$.
 annotations:
   technique_note:
   - None from the registry. Element orders are listed from the relation $s r s = r^{-1}$, and the maximal

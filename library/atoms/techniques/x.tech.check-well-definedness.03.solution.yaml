@@ -36,6 +36,16 @@ references:
 - tech.check-well-definedness
 - tech.define-without-choosing
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: From $gH=g'H$ the solution obtains $g'=gh$ with $h$ in $H$ using the coset equality criterion.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The conclusion uses $Hh^{-1}=H$ and the descriptions of left and right cosets such as $Hg^{-1}$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The calculation turns $(gh)^{-1}$ into $h^{-1}g^{-1}$ before multiplying by $H$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]] and [[tech.turn-coset-equality-into-membership]]; [[tech.define-without-choosing]]

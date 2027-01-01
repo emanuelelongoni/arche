@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The three claims concern subgroups of index $3$, $7$ and $2$, so the notion of index is part of the question.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each claim asserts that a subgroup is normal, so the definition of a normal subgroup is what is being asked about.

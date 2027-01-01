@@ -21,3 +21,40 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim and its steps concern simple groups and the possible normal subgroup forming an action kernel.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The claim asks whether any two simple groups of order $168$ are isomorphic.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Step 2 counts the Sylow $7$-subgroups of each group.
+- atom: grp.sylow.counting
+  capability: read
+  reason: Step 2 uses that the number of Sylow $7$-subgroups is congruent to $1$ modulo $7$ and divides $24$.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: Step 2 rules out $1$ because a unique Sylow subgroup is normal.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Step 3 acts on the eight Sylow $7$-subgroups by conjugation.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: Step 3 says the conjugation action on the Sylow $7$-subgroups is transitive.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Step 3 turns the conjugation action into an isomorphism of each group with a subgroup of $S_8$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: Step 3 concludes that the group is isomorphic to its permutation image once the kernel is trivial.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Step 4 speaks about transitive subgroups of $S_8$ and their action on eight points.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Steps 3 and 4 place the groups inside $S_8$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Steps 4 and 5 discuss when subgroups are conjugate and the relation between conjugacy and isomorphism.

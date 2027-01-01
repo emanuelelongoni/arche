@@ -41,6 +41,31 @@ references:
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
 - x.grp.abelian.smith-normal-form.20
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The proof writes $G = \mathbb{Z}^3 / R(A)$ with $A$ the displayed relation matrix and uses row and column operations.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: It reads $G \cong C_2 \times C_6 \times C_6$ from the resulting diagonal matrix.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: It gives $|G| = 72 = \lvert \det A \rvert$.
+- atom: grp.homs.induced-homomorphism
+  capability: apply
+  reason: The maps on $\mathbb{Z}^3$ that kill the rows induce homomorphisms from $G$ to $\mathbb{Z}/6$ and to $\mathbb{Z}/2$.
+- atom: grp.homs.order-of-image-element
+  capability: apply
+  reason: The image of $x$ of order $6$ in $\mathbb{Z}/6$ forces the order of $x$ to be a multiple of $6$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It turns $6x = 0$ and $2(x - y) = 0$ into the divisibilities of the orders of $x$ and $x - y$, and rules out order $4$.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: It gives $|G[2]| = \gcd(2, 2) \gcd(2, 6) \gcd(2, 6) = 8$.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The notation $G[2]$ for the elements killed by $2$ is used in counting the elements of order $2$.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]] in (a). In (b), a homomorphism to a known group gives a

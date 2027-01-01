@@ -24,6 +24,28 @@ references:
 - grp.pgroups.false-characteristic-line
 - tech.induct-through-the-centre
 - tech.let-the-group-act
+requires:
+- atom: grp.homs.automorphisms-permute-classes
+  capability: apply
+  reason: Automorphisms preserve element orders, so all elements other than $e$ have the same order $m>1$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: If $x$ has order $m$ and a prime $q$ divides $m$, then $x^{m/q}$ has order $q$, so the order formula for powers is used.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem supplies an element of order $\ell$ whenever a prime $\ell$ divides $|G|$, forcing every such prime to be $q$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: After $G$ is identified as a $q$-group, the proof applies results for finite $p$-groups to it.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The centre of the finite $q$-group $G$ is not trivial by the non-trivial centre theorem, giving $z\ne e$.
+- atom: grp.pgroups.elementary-abelian-automorphisms
+  capability: apply
+  reason: Conversely, for $C_p^n$ part 3 says that the automorphisms act transitively on the non-zero elements.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: An arbitrary finite elementary abelian $p$-group is isomorphic to some $C_p^n$, so the transitivity for $C_p^n$ transfers to it.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]]: $\operatorname{Aut}(G)$ acts on $G$, and the hypothesis says it has one

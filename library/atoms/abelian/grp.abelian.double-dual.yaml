@@ -13,6 +13,13 @@ source:
   first: 252
   last: 258
 references: []
+requires:
+- atom: grp.abelian.character
+  capability: read
+  reason: The map $\mathrm{ev}$ sends $g$ to a character of the dual group $\widehat G$, so you need characters and dual groups.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: The theorem asserts that $\mathrm{ev}$ is an isomorphism from $G$ onto its double dual.
 relations:
 - relation: contrasts-with
   target: grp.abelian.dual-group

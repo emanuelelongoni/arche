@@ -25,6 +25,34 @@ references:
 - grp.nilpotent.normal-meets-centre
 - grp.solvable.derived-subgroup
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.nilpotent.central-series-definition
+  capability: apply
+  reason: Each chain is tested by $[G_{i+1},G]\le G_i$, the criterion from this definition.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The individual brackets $[r,s]$, $[s,r]$, $[i,j]$ and $[(1\,2)(3\,4),(1\,2\,3)]$ use the commutator definition.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The equality $[s,r]=[r,s]^{-1}=r^2$ uses the inverse identity for commutators.
+- atom: grp.solvable.commutator-of-subgroups
+  capability: apply
+  reason: Brackets such as $[\langle r^2,s\rangle,D_4]$ and $[D_4,D_4]$ are commutators of subgroups as defined there.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The facts $r^2$ is central and $[D_4,D_4] = \langle r^2 \rangle$ are read from the data for $D_4$.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: The values $[i,j]=-1$ and $Q_8' = \langle -1 \rangle$ come from the structure of $Q_8$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The elements $(1\,2)(3\,4)$ and $(1\,2\,3)$ and the status of $V_4$ in $A_4$ are read from the description of $A_4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The chain uses $V_4$ with its three double transpositions as the four-group defined there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The permutations $(1\,2)(3\,4)$ and $(1\,2\,3)$ are read in $S_4$ through the symmetric group definition.
 annotations:
   technique_note:
   - '[[tech.translate-into-commutator-language]].'

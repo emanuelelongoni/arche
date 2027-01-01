@@ -14,3 +14,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The groups considered are finite abelian groups, and the question asks when their automorphism group is abelian.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The central question is whether $\operatorname{Aut}(G)$ is abelian.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The products $C_m\times C_n$ in the question are products of cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The question asks to inspect and compute $\operatorname{Aut}(C_m\times C_n)$.

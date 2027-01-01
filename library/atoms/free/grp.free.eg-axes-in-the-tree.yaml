@@ -16,3 +16,13 @@ source:
   last: 474
 references:
 - grp.free.axis-of-a-cyclically-reduced-word
+requires:
+- atom: grp.free.axis-of-a-cyclically-reduced-word
+  capability: apply
+  reason: The whole example expands the axis of $ab$ given by this lemma and computes distances from it.
+- atom: grp.free.tree-of-reduced-words
+  capability: read
+  reason: The vertices on the axis, the distance from the axis, and left multiplication by $ab$ are read in the tree of reduced words.
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The example says $b a b^{-1}$ is not cyclically reduced, that $ab$ is seen from $b^{-1}$ as its rotation $ba$, and it uses the axis of $a$.

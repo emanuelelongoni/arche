@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Both parts ask for composition series refining a given chain, so the reader needs what a composition series is.
+- atom: grp.series.refinement
+  capability: read
+  reason: The question asks for composition series that refine $S_4 > V_4 > 1$ and $D_6 > Z > 1$, so the reader needs the definition of refinement.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: Part (a) refines the chain $S_4 > V_4 > 1$, so the reader needs to know that $V_4$ is the normal four-group inside $S_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) calls $Z = \lbrace e, r^3 \rbrace$ the centre of $D_6$, so the reader needs the notion of the centre of a group.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Part (b) works in $D_6 = \langle r, s \rangle$, so the reader needs the dihedral group and its generators $r$ and $s$.

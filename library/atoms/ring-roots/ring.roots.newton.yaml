@@ -12,3 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The statement concerns a real polynomial of degree $n\ge2$ and its coefficients $p_k$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The coefficients are written using the binomial factors $\binom nk$.
+- atom: ring.splitting.complex
+  capability: read
+  reason: Saying that all complex roots are real presupposes that the real polynomial splits over the complex numbers.

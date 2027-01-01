@@ -17,6 +17,16 @@ source:
   first: 318
   last: 328
 references: []
+requires:
+- atom: grp.foundations.monoid
+  capability: recognise
+  reason: The maps $X \to X$ under composition and the $n \times n$ real matrices under multiplication are both checked to be monoids.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: The example shows with constant maps and with two matrices that neither operation is commutative.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Associativity of matrix multiplication is deduced from the fact that a product of matrices is the matrix of the composite linear map.
 relations:
 - relation: example-of
   target: grp.foundations.monoid

@@ -27,6 +27,16 @@ references:
 - grp.solvable.false-commutator-power-rule-without-centrality
 - grp.solvable.power-of-product-with-central-commutator
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It supplies the formula $[x^m,y^n]=c^{mn}$ for all integers $m,n$, which gives the first two expressions.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: It gives $(xy)^4=x^4y^4c^{-6}$ before the central factor is collected.
+- atom: grp.solvable.eg-commutators-in-heisenberg
+  capability: apply
+  reason: The matrix check uses the multiplication law $(a,b,z)(a',b',z')=(a+a',b+b',z+z'+ab')$ and the commutator formula for unitriangular matrices.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

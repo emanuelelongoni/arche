@@ -14,6 +14,19 @@ source:
   first: 413
   last: 420
 references: []
+requires:
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: The theorem says that $SL_n(\mathbb{R})$ is the kernel of the determinant and is normal in $GL_n(\mathbb{R})$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant rules give $\det(\lambda I)=\lambda^n$ and the equivalence between lying in $ZS$ and having determinant $\lambda^n$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: '$GL_n(\mathbb{R})$ is the internal direct product of $Z$ and $SL_n(\mathbb{R})$ if both are normal, $ZS = G$ and $Z \cap S = \lbrace I \rbrace$; these conditions are checked here.'
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Scalar matrices commute with every matrix, and a subgroup of the centre is normal, so $Z$ is normal in $GL_n(\mathbb{R})$.
 relations:
 - relation: same-idea-as
   target: grp.linear.false-gl-is-sl-times-scalars

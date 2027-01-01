@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_2\times C_4$ and $S_3\times C_2$, the writing $a^ib^j$ for $(a^i,b^j)$ and the subgroups $A\times B$ are those of the direct product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: '$C_2=\langle a\rangle$ and $C_4=\langle b\rangle$ are cyclic groups with the named generators.'
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (b) asks for the subgroups of the product $S_3\times C_2$ and for those of the form $A\times B$.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: Part (a) asks for the Hasse diagram of $\operatorname{Sub}(G)$, that is, for its covering relations.

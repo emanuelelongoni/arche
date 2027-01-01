@@ -32,6 +32,19 @@ references:
 - grp.pgroups.normal-meets-centre
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.extensions.maschke-converse.proof-a-complement-would-be-a-fixed-line
+  capability: apply
+  reason: The claim that a fixed vector $u=\sum_g a_ge_g$ must have all coefficients equal is taken from the fixed-vector calculation in the proof of the converse of Maschke's theorem.
+- atom: grp.modular-representations.p-groups
+  capability: apply
+  reason: A non-zero invariant subspace $U$ is a finite-dimensional representation of the $p$-group $G$ over $\mathbb{F}_p$, so it contains a non-zero fixed vector.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The text uses $\mathbb{F}_p[G]$ as the regular representation and speaks of invariant subspaces and of being reducible with the meanings given there.
+- atom: lin.maps.direct
+  capability: read
+  reason: From $V=W\oplus U$ the argument uses $W\cap U=0$ when it places $s$ in both summands.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]], through Exercise 5; [[tech.interpret-the-fixed-points]], for the

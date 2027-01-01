@@ -12,3 +12,13 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: ana.near.norm
+  capability: read
+  reason: Both $X$ and the target spaces are normed spaces, and $\|T\|$ and the bounds on $\|Tx\|$ are measured by their norms.
+- atom: ana.contract.contraction
+  capability: read
+  reason: The space $X$ is assumed to be complete, and the statement depends on this hypothesis.
+- atom: ana.operators.continuous
+  capability: state
+  reason: Continuity of a linear map is the same as boundedness, which is why $\|T\|=\sup\{\|Tx\|:\|x\|\le1\}$ is finite for each $T\in\mathcal T$.

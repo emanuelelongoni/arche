@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The question uses the presentation notation $G=\langle X\mid R\rangle$ and $\langle X\mid R\cup S\rangle$ for the two groups to be compared.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: The subgroup $N$ is defined as the normal closure in $G$ of the values $\bar s$ for $s\in S$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The desired isomorphism concerns the quotient $G/N$, so the group of cosets of the normal subgroup $N$ must be understood.

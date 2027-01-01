@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis is about a Sylow $3$-subgroup of a group of order $12$, so the reader must know what a Sylow subgroup is.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition that no Sylow $3$-subgroup is normal uses the notion of a normal subgroup.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_4$ in the conclusion is the alternating group on four letters.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion that $G$ is isomorphic to $A_4$ uses the definition of an isomorphism between groups.

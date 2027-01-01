@@ -26,6 +26,25 @@ references:
 - grp.free.generator-elimination
 - grp.free.trefoil-two-presentations.proof-substitute-and-eliminate
 - tech.change-the-presentation
+requires:
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: The theorem allows the indicated generator to be replaced by the word appearing in a relator, which is the computation performed in every part.
+- atom: grp.free.dihedral-presentation
+  capability: apply
+  reason: Statement 2 with $n = 2$ identifies the group in (a) with $D_2$.
+- atom: grp.zoo.eg-d1-and-d2
+  capability: apply
+  reason: The convention for $D_2$ identifies it with $V_4$, so the group in (a) has order $4$.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The reduced presentations $\langle b \mid b^6\rangle$ and $\langle b \mid b^2\rangle$ are identified as $C_6$ and $C_2$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The reduction from $b^{-3}b^5$ to $b^2$ uses the laws of exponents.
+- atom: grp.free.free-group
+  capability: read
+  reason: The result $\langle x, y \mid\ \rangle$ in (d) is the free group on its two generators.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]].'

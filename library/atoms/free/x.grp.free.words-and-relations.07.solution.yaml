@@ -21,6 +21,25 @@ references:
 - grp.zoo.d4-elements-and-classes
 - grp.zoo.q8-generators
 - grp.zoo.q8-versus-d4
+requires:
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: For $m=6$, $n=2$, $t=-1$ the theorem identifies the twelve distinct elements $r^is^j$ and gives $|r|=6$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The values $|r^2|=6/\gcd(6,2)=3$ and $|r^3|=6/\gcd(6,3)=2$ are instances of the formula for the order of a power.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusions that $r^2s$, $rs$, $ab$ and $a^2b$ have order $2$ or $4$ use the definition of order as the least positive exponent.
+- atom: grp.free.eg-q8-from-a-template
+  capability: apply
+  reason: In part (b) the example gives $ab=c$, $z=a^2=b^2=c^2\ne e$ commuting with $a$ and $b$, and $z^2=e$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The laws of integral exponents reduce $r^2r^{-2}$ to $e$ and, together with the commutation of $z$ and $b$, give $(zb)^2=z^2b^2$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(ab)^2=z\ne e$ while $(ab)^4=e$, the criterion forces the order of $ab$ to be $4$, and the same applies to $a^2b$.
 annotations:
   technique_note:
   - None from the registry. The solution uses the normal forms already found and the order of a power.

@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: set.choice.dependent
+  capability: apply
+  reason: The proof chooses $p_n\in D_n$ with $p_n\le p_{n-1}$ one after another, which is dependent choice.
+- atom: logic.forcing.order
+  capability: apply
+  reason: It builds the filter $G=\{q:p_n\le q\text{ for some }n\}$ and checks that finitely many members of $G$ have a common member.
+- atom: logic.models.dense-orders
+  capability: read
+  reason: The example works with countable dense linear orders $X$ and $Y$ without least or greatest element, using their density and lack of ends.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The pairs of elements of the countable sets $X$ and $Y$ give only countably many dense sets.
 proves: logic.forcing.dense
 parts:
 - id: idea

@@ -21,6 +21,22 @@ references:
 - grp.foundations.totient-sum
 - tech.count-elements-by-order
 - x.grp.abelian.primary-decomposition.07
+requires:
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: The proof uses the subgroups $G[2]$, $G[4]$ and $G[8]$ of elements killed by a power.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The values $|G[2]| = 2 \cdot 2 \cdot 2 = 8$, $|G[4]| = 2 \cdot 4 \cdot 4 = 32$ and $|G[8]| = 2 \cdot 4 \cdot 8 = 64$ come from the size formula for a product of cyclic groups.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The sentence that an element has order exactly $2^k$ when it lies in $G[2^k]$ and not in $G[2^{k-1}]$ uses the divisibility criterion for finite order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $2$ is of the form $\lbrace e, t \rbrace$ with $t$ of order $2$, as follows from the cyclic description of groups of prime order.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: The count of two generators in each cyclic subgroup of order $4$ uses that a cyclic subgroup of order $4$ has exactly its two elements of order $4$ as generators.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

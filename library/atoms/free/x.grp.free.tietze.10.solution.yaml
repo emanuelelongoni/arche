@@ -27,6 +27,28 @@ references:
 - grp.free.eg-c2-times-c3-to-c6
 - grp.free.tietze
 - tech.change-the-presentation
+requires:
+- atom: grp.free.tietze
+  capability: apply
+  reason: Tietze's theorem frames the chosen sequence as moves between finite presentations of a single group.
+- atom: grp.free.tietze-transformations
+  capability: apply
+  reason: Lines D, B, F and A are respectively instances of moves (T3), (T1), (T2) and (T4).
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The moves D, B, F and A preserve the presented group, so it remains $C_6$ at every intervening stage.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The equalities $(bc)^3 = b^3c^3 = b$ and $a^3 = b^3c^3 = b$ use the laws of exponents.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The original presentation $\langle a \mid a^6\rangle$ and the intervening groups are $C_6$, in which $\bar b = \bar a^3 \ne \bar a$.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The map to $\mathbb{Z}$ sending $a \mapsto 1$, $b \mapsto 3$, $c \mapsto 4$ exists because $b^{-1}a^3$ and $c^{-1}a^4$ get the value $0$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Under that map $a^6$ gets the value $6$, so $a^6$ cannot be a consequence of $b^{-1}a^3$ and $c^{-1}a^4$.
 annotations:
   technique_note:
   - '[[tech.change-the-presentation]].'

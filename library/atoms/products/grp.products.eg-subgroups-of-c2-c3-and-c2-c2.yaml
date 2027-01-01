@@ -15,3 +15,13 @@ source:
   last: 478
 references:
 - grp.products.false-subgroups-are-products
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: Both $\mathbb{Z}/2\times\mathbb{Z}/3$ and $\mathbb{Z}/2\times\mathbb{Z}/2$ are external direct products described by their coordinate subgroups.
+- atom: grp.order.coprime-product-subgroups-split
+  capability: apply
+  reason: The orders in $\mathbb{Z}/2\times\mathbb{Z}/3$ are coprime, so every subgroup has the form $A\times B$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The possible factors are only $0$ and the whole group because in a group of prime order every non-identity element generates it.

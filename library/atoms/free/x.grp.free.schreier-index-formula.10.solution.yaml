@@ -31,6 +31,37 @@ references:
 - grp.homs.first-isomorphism
 - grp.homs.kernel-normal
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: It makes $N=\ker f$ a normal subgroup of $F_2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It gives $F_2/N\cong G$ infinite, so $N$ has infinite index.
+- atom: grp.free.fg-normal-subgroup-finite-index
+  capability: apply
+  reason: If $N$ were finitely generated, this would make its index finite, contradicting infinite index.
+- atom: grp.free.nielsen-schreier
+  capability: apply
+  reason: It makes the subgroup $N$ of the free group $F_2$ free.
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: Since $F_2$ is countable, a basis of $N$ is countable.
+- atom: grp.free.kernel-to-z2-infinite-rank
+  capability: apply
+  reason: It gives an example of a kernel with countably infinite rank, the kernel of $\sigma\colon F(a,b)\to\mathbb{Z}\times\mathbb{Z}$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The normal closure of $a^2,b^2$ is identified as the kernel of the map to the presented group $\langle a,b\mid a^2,b^2\rangle$.
+- atom: grp.free.free-product-presentation
+  capability: apply
+  reason: It identifies the presentation $\langle a,b\mid a^2,b^2\rangle$ as the free product $C_2\ast C_2$.
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: It identifies $C_2\ast C_2$ with the infinite dihedral group, so the presented quotient is infinite and the theorem applies to the quotient map.
+- atom: grp.free.reduced-words
+  capability: apply
+  reason: It makes the reduced word $a^2$ different from the identity, so the kernel containing the relation $a^2$ is not trivial.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]] read backwards (a kernel is normal, so the theorem on normal subgroups

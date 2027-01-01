@@ -13,3 +13,16 @@ source:
 refutes: grp.extensions.false-transfer-restricts-to-projection
 references:
 - grp.extensions.transfer-into-central-subgroup
+requires:
+- atom: grp.extensions.transfer
+  capability: apply
+  reason: The value $V(2) = 2 + 2 = 0$ comes from the transfer's factor rule with the transversal $0, 1$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The list $0, 1$ is the chosen transversal used in the computation.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The quotient map lands in $H/H'$, and here $H/H' = H$ because the derived subgroup is trivial.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The other map sends $2$ to the non-trivial element of $H/H'=H$, which is the canonical quotient map.

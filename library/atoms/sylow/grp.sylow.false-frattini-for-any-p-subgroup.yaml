@@ -11,3 +11,16 @@ source:
   first: 549
   last: 557
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis says $N$ is normal in $G$, so the definition of a normal subgroup must be understood.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The phrase '$p$-subgroup' in the hypothesis on $Q$ is the notion defined for a prime $p$ in that entry.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The term $N_G(Q)$ in the claimed equality is the normaliser of $Q$ in $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The right-hand side $N\,N_G(Q)$ uses the product of two subsets, whose definition is needed to read the claim.

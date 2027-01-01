@@ -50,6 +50,55 @@ references:
 - x.grp.series.composition-factors-in-practice.10
 - x.grp.series.composition-factors-in-practice.13
 - x.grp.series.indecomposable-groups.16
+requires:
+- atom: grp.series.subnormal-closure-properties
+  capability: apply
+  reason: Part 4 makes $p(U)$ subnormal in $H$, since the projection $G\to H$ is a surjective homomorphism and $U$ is subnormal in $G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map $U\to p(U)/A$ has kernel $AB=A\times B$, giving $U/(A\times B)\cong p(U)/A$.
+- atom: grp.homs.image-of-normal-subgroup
+  capability: apply
+  reason: It makes $A=p(A)$ normal in $p(U)$ from $A=U\cap H$ normal in $U$.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: It shows that the composition factors of $p(U)/A$ are among those of $H$ and those of $q(U)/B$ among those of $K$.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: It gives a composition factor for the non-trivial quotient $U/(A\times B)$ that leads to the contradiction.
+- atom: grp.products.quotient-of-internal-product
+  capability: apply
+  reason: It gives $U_i/U_{i+1}\cong A_i/A_{i+1}\times B_i/B_{i+1}$ for the two coordinate factors.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: It gives $l(G)=l(H)+l(K)$ and describes the simple quotients along a composition series of $G$.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: It supplies the meaning of $c(G)$ and the recursion used in part (d) to get $c=1+2+1$.
+- atom: grp.zoo.a5
+  capability: apply
+  reason: It gives $c(A_5)=1$ because $A_5$ is simple.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives $c(S_3)=1$ in the calculation of $c(A_5\times S_3)$ and the count in part (d).
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The subgroup $D$ is defined using the parity of $\sigma$ through its sign.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It identifies $A_3$ as the even permutations in $S_3$, appearing in $D\cap H=A_3\times1$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Since $D$ has index $2$ in $S_3\times C_2$, it is normal.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It identifies the derived subgroup of $S_3$ with $A_3$, needed to control abelian quotients of $S_3\times C_2$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: A quotient of order $3$ would have to come from the largest abelian quotient, which has order $4$, so no maximal normal subgroup has index $3$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It gives $c(C_6)=2$, the summand needed for the subgroup $A_3\times C_2$ in $c=1+2+1$.
 annotations:
   technique_note:
   - '[[tech.project-onto-a-factor]] and [[tech.intersection-and-image-determine-the-subgroup]]: a subgroup

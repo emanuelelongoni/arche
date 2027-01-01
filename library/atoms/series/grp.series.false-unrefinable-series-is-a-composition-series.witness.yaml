@@ -12,3 +12,13 @@ source:
   last: 422
 refutes: grp.series.false-unrefinable-series-is-a-composition-series
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: To see that $C_2 \ge C_2 \ge 1$ is not a composition series one tests whether each of its factors is simple.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The factor $C_2 / C_2$ is trivial, and a trivial group is by definition not simple.
+- atom: grp.series.refinement
+  capability: apply
+  reason: One must check that every refinement of $C_2 \ge C_2 \ge 1$ only repeats terms, so that the series has no proper one.

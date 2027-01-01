@@ -14,3 +14,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $H = \langle a^2, b \rangle$ is given by generators.
+- atom: grp.free.free-group
+  capability: read
+  reason: The ambient group is the free group $F(a, b)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The requested map $\varphi \colon F(a, b) \to \mathrm{Sym}(\Omega)$ must be a group homomorphism.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The codomain is the symmetric group $\mathrm{Sym}(\Omega)$ of the finite set $\Omega$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The condition says that $\varphi(h)$ fixes $\omega$, so fixed points of permutations are needed.

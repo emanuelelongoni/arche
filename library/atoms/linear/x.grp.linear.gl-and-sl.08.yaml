@@ -16,3 +16,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The group $GL_n(F)$ acts on complete flags by $g\cdot(W_k)_k=(gW_k)_k$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: Part (a) asks to identify the stabiliser as $B_n(F)$, defined there.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Both parts ask for the stabiliser of a flag.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: The flag is written with $V_k=\langle e_1,\dots,e_k\rangle$, whose meaning is span.
+- atom: lin.further.basis-size
+  capability: read
+  reason: The condition $\dim W_k=k$ in the definition of a complete flag uses dimension and the common size of bases.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (b) asks to deduce that the opposite stabiliser is a conjugate of $B_n(F)$.

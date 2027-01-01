@@ -27,6 +27,40 @@ references:
 - grp.series.length-inequalities
 - tech.search-the-small-groups-first
 - x.grp.series.chief-series.08
+requires:
+- atom: grp.series.length-inequalities
+  capability: apply
+  reason: Part 4 gives $r(G)=\operatorname{cl}(G)$ exactly for direct products of simple groups, and part 2 gives $2^{l(G)}=|G|$ exactly for groups whose order is a power of $2$.
+- atom: grp.series.chief-series
+  capability: read
+  reason: Part (b) compares the chief length with the composition length, so chief factors and the length $\operatorname{cl}(G)$ must be understood.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The value $l(G)=3$ for $A_4$ and the final criterion use the notion of composition length.
+- atom: grp.series.eg-completely-reducible-groups-of-small-order
+  capability: apply
+  reason: It records, for every order below $60$, the completely reducible group whose existence is used to read off the answers for orders at most $15$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of prime order such as order $13$ is cyclic, and simple factors of prime order are cyclic.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It gives the normal subgroup of order $7$ in a group of order $14$ and the normal Sylow $5$-subgroup in a group of order $15$.
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: apply
+  reason: The side-by-side models of the five order-$12$ groups supply the presentations used for the displayed chains in $D_6$ and $\mathrm{Dic}_3$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The three normal subgroups of $A_4$ give a chief series with two factors, so $\operatorname{cl}(A_4)=2$ as the answer states.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It shows that $A_4$ has a composition series with three factors, so $l(A_4)=3$.
+- atom: grp.sylow.no-simple-below-60
+  capability: apply
+  reason: A simple subgroup arising from a group of order at most $15$ cannot be non-abelian, since no non-abelian simple group has order below $60$.
+- atom: grp.homs.simple-abelian-iff-cyclic-prime-order
+  capability: apply
+  reason: An abelian simple group is cyclic of prime order, so the only simple $2$-group that can occur is $C_2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]], organised by the theorems so that only order $12$ needs a

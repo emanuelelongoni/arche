@@ -18,6 +18,16 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: The number $e$ labels a program and $\varphi_e$ is the partial function whose stopping and definedness are tested in the parts; stopping within a given number of steps is defined there.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: The cases $\varphi_e(0)$ defined and $\varphi_e$ having values speak about partial computable functions, which are allowed not to stop on some inputs.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Each part asks in the negative case whether the set of numbers $e$ or its complement is listable, the notion introduced there.
 exercises:
 - atom: logic.procedures.reduction
   capability: select

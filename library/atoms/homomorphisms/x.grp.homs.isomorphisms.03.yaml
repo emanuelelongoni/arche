@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The quoted proof starts with an isomorphism $f\colon G\to H$ and concludes $H\cong G$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The missing step must establish $g(xy)=g(x)g(y)$, the product condition for $g$ to be a homomorphism.

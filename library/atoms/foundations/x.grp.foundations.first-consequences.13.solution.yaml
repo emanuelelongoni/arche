@@ -32,6 +32,19 @@ references:
 - grp.foundations.translations-are-bijections
 - tech.ask-what-the-proof-used
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.foundations.semigroup
+  capability: recognise
+  reason: The two-element operation $x \ast y=x$ is checked to be associative, so it qualifies as a semigroup for the counterexample.
+- atom: grp.foundations.group
+  capability: read
+  reason: The counterexamples using $pS\ne S$ and the element $0$ without an inverse use what it means for a semigroup to be a group.
+- atom: grp.foundations.cancellation-solve-left
+  capability: apply
+  reason: In a group the equation $ax=b$ has the solution $x=a^{-1}b$, so $b\in aS$ for every $b$ and hence $aS=S$ for every $a$; in the counterexample of part (a), $pS=\lbrace p\rbrace\ne S$.
+- atom: grp.foundations.one-sided-axioms
+  capability: apply
+  reason: Part (b) constructs a left identity and left inverses, and the one-sided-axioms theorem then gives that $S$ is a group.
 annotations:
   technique_note:
   - '[[tech.ask-what-the-proof-used]]: (b) is read off from the left-sided proof of [[grp.foundations.division-characterisation]],

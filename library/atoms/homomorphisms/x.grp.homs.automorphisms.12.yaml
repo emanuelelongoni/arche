@@ -13,3 +13,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The quantity $|Aut(D_n)|$ requires the definition of the automorphism group of a group.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The quantity $|Out(D_n)|$ requires the definition of the outer automorphism group.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The question is about $D_n$, including the case $n=2$, so the definition of the dihedral group $D_n$ is needed.

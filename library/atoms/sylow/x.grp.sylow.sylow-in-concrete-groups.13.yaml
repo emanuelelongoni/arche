@@ -12,3 +12,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: It fixes the alternating group $A_6$ whose Sylow $2$-subgroup and count are asked for.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It fixes what a Sylow $2$-subgroup of $A_6$ is.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It fixes the request to identify the subgroup up to isomorphism.

@@ -18,6 +18,13 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.foundations.subgroups-of-cyclic
 - grp.zoo.false-all-subgroups-normal-implies-abelian
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Step (5) fails because a cyclic group of order $n$ has more than one generator when $n\ge3$, and every $x^m$ with $m$ coprime to the order also generates it.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The counterexample in $Q_8$ uses $B A B^{-1}=-A=A^{-1}$, which comes from the multiplication of $Q_8$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against what the previous one gives.

@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for surjective homomorphisms from $S_3$ onto groups of order 2 and 3, so the definition is needed.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: In both parts $S_3$ is the symmetric group on three points.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The target is specified only as a group of order 2 or order 3, so group order must be known.

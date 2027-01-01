@@ -33,6 +33,34 @@ references:
 - tech.test-against-infinite-groups
 - tech.work-in-a-quotient
 - x.grp.abelian.divisible.17
+requires:
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: In (a) the non-zero subgroups of $\mathbb Z$ are identified as the subgroups $n\mathbb Z$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Part (a) uses that $\mathbb Z/n\mathbb Z$ has $n$ elements.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part (b) identifies the proper subgroups of $\mathbb Z(p^\infty)$ with the finite layers from the cited theorem.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: In (c), an element $x$ of infinite order also has $2x$ of infinite order, so $\langle 2x\rangle$ is infinite.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In (c), a non-zero $x$ of finite order generates the finite subgroup $\langle x\rangle$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: In (c), if $G/N$ is finite then the coset decomposition shows that $G$ is finite with $|G|=|N|\cdot|G/N|$.
+- atom: grp.cosets.transversal
+  capability: apply
+  reason: In (d), choosing one representative in each coset of the finite quotient gives a finite generating set together with $x$.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: Part (d) writes the resulting finitely generated group as $\mathbb Z^s\times T$ with $T$ finite.
+- atom: grp.products.direct-factor-quotient
+  capability: apply
+  reason: Part (d) uses that quotienting by $T$ or by a direct cyclic factor leaves the other factor, here $\mathbb Z^s$ or $\mathbb Z^{s-1}$.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] for the witnesses; [[tech.work-in-a-quotient]] in (c) and (d).'

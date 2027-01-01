@@ -16,3 +16,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The hypothesis is about a finite $p$-group and part (a) speaks of elements of order $p$, so the meaning of a $p$-group is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The condition on subgroups of order $p$ is that they are normal, so the question requires the definition of a normal subgroup.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a) and (b) use the order of an element when they speak of elements of order $p$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (a) asks for membership in $Z(G)$, so the reader must know how the centre is defined.
+- atom: grp.classification.order-8
+  capability: read
+  reason: Part (b) asks which of the five groups of order $8$ satisfy the hypothesis, so the classification of those five groups is needed.

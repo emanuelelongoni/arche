@@ -26,6 +26,25 @@ references:
 - grp.pgroups.eg-aut-of-heisenberg
 - grp.pgroups.false-aut-maps-onto-gl
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: The text identifies step 1 as $\Phi(G)=2G$ for an abelian $2$-group.
+- atom: grp.pgroups.burnside-basis
+  capability: apply
+  reason: Step 2 is identified as the criterion that $(u,v)$ generates $G$ exactly when its cosets form a basis of $G/\Phi(G)$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Step 3 is correct because two automorphisms agreeing on the generating pair $(x,y)$ are equal.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: No automorphism sends $x$ of order $4$ to $y$ of order $2$, since an isomorphism preserves element orders.
+- atom: tech.define-on-generators-and-check-relations
+  capability: read
+  reason: A homomorphism with $x\mapsto u$ and $y\mapsto v$ exists only when $u$ and $v$ satisfy the relations $4u=0$, $2v=0$ and $u+v=v+u$.
+- atom: grp.pgroups.aut-of-small-p-groups.proof-c4-times-c2-acts-on-a-square
+  capability: apply
+  reason: 'Its proof of part 3 counts the automorphisms: $u$ has four choices of order $4$ and $v$ two choices of order $2$ other than $2u$, and every such pair occurs.'
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: list the candidates, then test which candidates work.

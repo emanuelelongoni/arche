@@ -72,6 +72,16 @@ references:
 - tech.iterate-until-the-chain-stabilises
 - tech.solve-for-one-piece-at-a-time
 - top.hyperbolic-dynamics.shadowing.proof
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: When every distance shrinks by a fixed factor $q<1$ on a complete non-empty space, Banach's theorem supplies the limit of the repeated steps.
+- atom: ana.contract.power
+  capability: apply
+  reason: If a power $T^n$ is a contraction, the theorem gives $T$ exactly one fixed point, so it is enough that distances shrink after several steps.
+- atom: ana.near.maps
+  capability: read
+  reason: The definition of continuity for maps between metric spaces lets a convergent sequence be mapped to a convergent sequence, so $x_{n+1}=T(x_n)$ passes to the limit.
 grain: strategy
 parts:
 - id: cue

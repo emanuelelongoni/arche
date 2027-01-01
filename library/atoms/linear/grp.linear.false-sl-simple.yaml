@@ -11,3 +11,13 @@ source:
   first: 578
   last: 588
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The conclusion concerns simplicity of $SL_n(\mathbb{F}_q)$ itself.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The hypothesis concerns $PSL_n(\mathbb{F}_q)$, defined as the quotient of $SL_n$ by its scalar centre.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Both sides of the implication use the notion of a simple group.

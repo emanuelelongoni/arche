@@ -27,6 +27,22 @@ references:
 - grp.classification.pair-d6-and-dic3
 - grp.zoo.f20-not-dicyclic
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.products.semidirect-inverse-and-powers
+  capability: apply
+  reason: It gives the power formula used to compute $(x,e)^2$, $(x,b^2)^2$ and $(x,b^j)^2$ in $G$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The additions such as $2x$ and $x-x$ take place in the additive cyclic group of order three.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The argument distinguishes elements of order $2$ by whether their squares are $e$ or not, so it uses the definition of element order.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $D_6$ it gives the six reflections $r^k s$ and the rotation $r^3$ as the seven elements of order $2$.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism $G\to D_6$ would have to match elements of order $2$ bijectively.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]].'

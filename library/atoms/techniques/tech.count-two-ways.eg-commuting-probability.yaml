@@ -25,3 +25,25 @@ references:
 - grp.actions.commuting-pairs
 - grp.cosets.commuting-probability
 - grp.cosets.quotient-by-centre-cyclic
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The pairs with first entry $x$ are counted by $|C_G(x)|$, because $y$ commutes with $x$ exactly when $y\in C_G(x)$.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: 'The class of $x$ has $[G : C_G(x)] = |G| / |C_G(x)|$ elements, so the contribution of one class is $|G|$.'
+- atom: grp.cosets.centraliser-of-conjugate
+  capability: apply
+  reason: Conjugating $x$ carries $C_G(x)$ to a conjugate subgroup, so conjugate elements have centralisers of the same order.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The estimate counts the contribution of the centre $Z(G)$, the elements commuting with every element of $G$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: 'For non-abelian $G$ the quotient $G/Z(G)$ is not cyclic, which is the first step toward $[G : Z(G)]\ge4$.'
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: 'A quotient of prime order would be cyclic, so $[G : Z(G)]$ is neither $1$ nor a prime and is at least $4$.'
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The elements of $Z(G)$ are precisely the classes of size $1$, while every other class has at least two elements.

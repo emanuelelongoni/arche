@@ -12,3 +12,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The hypothesis concerns groups whose composition factors are $A_5, A_5$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The group $A_5$ in the statement is identified by its elements and order in this data sheet.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion names the direct product $A_5 \times A_5$, whose group structure must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion says the group is isomorphic to $A_5 \times A_5$, so the meaning of isomorphism is required.

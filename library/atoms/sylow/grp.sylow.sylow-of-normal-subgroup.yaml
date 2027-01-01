@@ -20,6 +20,19 @@ references:
 - grp.sylow.false-intersection-with-subgroup-is-sylow
 - grp.sylow.false-sylow-count-divides
 - grp.sylow.sylow-of-subgroup
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem assumes that $N$ is normal in $G$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It compares the Sylow $p$-subgroups of $N$ with those of $G$, and their numbers $n_p$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The formula for $n_p(G)$ involves $N_G(P \cap N)$ and $N_G(P)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The ratio of $n_p(G)$ to $n_p(N)$ is the index $[N_G(P \cap N) : N_G(P)]$.'
 relations:
 - relation: contrasts-with
   target: grp.sylow.false-intersection-with-subgroup-is-sylow

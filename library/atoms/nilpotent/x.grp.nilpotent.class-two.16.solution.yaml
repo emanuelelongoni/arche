@@ -30,6 +30,37 @@ references:
 - grp.pgroups.extraspecial-classification
 - tech.do-linear-algebra-over-fp
 - tech.translate-into-commutator-language
+requires:
+- atom: grp.homs.centre-is-characteristic
+  capability: apply
+  reason: Every automorphism carries the centre to itself, which allows $\alpha$ to induce a map on $H/Z$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The normal subgroup $Z$ has the quotient group $H/Z$, on which $\bar\alpha(gZ) = \alpha(g)Z$ is an automorphism.
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: It makes the additive groups $\mathbb{F}_p^2$, $H/Z$ and $Z$ vector spaces, so automorphisms and homomorphisms among them are linear maps.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrices $M$ with inverses $M^{-1}$ and the group $GL_2(\mathbb{F}_p)$ are those in which the construction of $\varphi_M$ is made.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: It gives the coordinates and product of $H(\mathbb{F}_p)$ used in the comparison with $H_s$.
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: With $\beta = \tfrac12\omega$ it makes $H_s$ a group and hence supplies the second model used in part (b).
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: The determinant is alternating and multilinear in the columns, giving $\omega(Mv, Mv') = \det(M)\omega(v, v')$ and so the homomorphism property of $\varphi_M$.
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: Identity 1 gives $\alpha([x, y]) = [x\chi(x), y\chi(y)] = [x, y]$, so that $\chi$ is trivial on $Z = H'$.
+- atom: cat.bidual.finite
+  capability: apply
+  reason: The dual of the two-dimensional space $\mathbb{F}_p^2$ has a dual basis and therefore order $p^2$, the order of the kernel.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies $\lvert GL_2(\mathbb{F}_p) \rvert = (p^2 - 1)(p^2 - p)$ in the product giving $\lvert\operatorname{Aut}(H)\rvert$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.translate-into-commutator-language]].'

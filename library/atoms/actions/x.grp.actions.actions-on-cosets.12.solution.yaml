@@ -23,6 +23,34 @@ references:
 - grp.actions.transitive-subgroup-factorisation.proof-correct-by-a-stabiliser-element
 - grp.products.internal-semidirect-product
 - tech.frattini-argument
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (a) uses $(hk)^{-1}=k^{-1}h^{-1}$ to turn $g^{-1}=hk$ into $g=k^{-1}h^{-1}$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Parts (a) and (b) work with the subgroup products $HK$ and $KH$.
+- atom: grp.actions.transitive-subgroup-factorisation
+  capability: apply
+  reason: Part (b) uses that $H$ is transitive on $G/K$ exactly when $G=HK$, and the same with $H$ and $K$ exchanged.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The orbit of $K$ under $H$ consists of the cosets $hK$, and the stabiliser of $gC$ in $S_4$ is the conjugate $gCg^{-1}$.
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: The action of $S_4$ on four points is identified with $S_4/K$, so transitivity of $C$ transfers to $S_4/K$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The subgroup $C$ is transitive on the four points because its generator is a four-cycle.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Orbit-stabiliser turns the six-point orbit under $K$ into stabiliser order $6/6=1$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: The argument uses $|S_4|=24$, the four-point action, and the fact that a point stabiliser $K$ has order $6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The number $24/4=6$ of cosets of $C$ comes from Lagrange's theorem for its subgroup of order $4$.
 annotations:
   technique_note:
   - '[[tech.frattini-argument]].'

@@ -12,3 +12,16 @@ source:
   last: 434
 refutes: grp.nilpotent.false-normal-meets-centre-converse
 references: []
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The witness is the group of $2 \times 2$ matrices of determinant $1$ over $\mathbb{F}_3$.
+- atom: grp.zoo.sl2-f3-data-sheet
+  capability: apply
+  reason: It gives the centre, the four normal subgroups and the quotient by the centre of $SL_2(\mathbb{F}_3)$.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The trivial centre of $G/Z(G)$ means $Z_2(G) = Z_1(G)$, so the series stops below $G$.
+- atom: grp.nilpotent.central-series
+  capability: apply
+  reason: A group whose upper central series never reaches $G$ has no central series, so it is not nilpotent.

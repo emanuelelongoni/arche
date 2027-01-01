@@ -37,6 +37,25 @@ references:
 - grp.foundations.units-mod-n-form-a-group
 - tech.drop-a-hypothesis
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The map $\rho$ sends $a$ to the residue class $[a]$ modulo $n$, so the definition of residue classes is needed.
+- atom: nt.division.congruence
+  capability: read
+  reason: Class equality such as $[r]=[c]$ and the product rule $\rho(a\odot b)=[ab]=[a][b]$ use congruence modulo $n$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: 'The closure step uses statement (c): a prime dividing both $ab$ and $n$ would divide $a$ or $b$, contrary to $\gcd(a,n)=1$ and $\gcd(b,n)=1$.'
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It gives that $\gcd(a,n)=1$ makes $[a]$ invertible and identifies the group $(\mathbb{Z}/n)^\times$ used for $\rho$.
+- atom: grp.foundations.transport-of-structure
+  capability: apply
+  reason: The final argument applies transport along $f=\rho^{-1}$ to conclude that $\odot$ is a group operation on $U$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The identification $|U|=|(\mathbb{Z}/n)^\times|=\varphi(n)$ uses that $\varphi(n)$ counts the integers coprime to $n$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] to get the axioms from the classes; [[tech.drop-a-hypothesis]]

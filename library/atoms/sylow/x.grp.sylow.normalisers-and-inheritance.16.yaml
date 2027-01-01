@@ -17,3 +17,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Both claims concern the fixed Sylow $p$-subgroup $P$ of $G$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Both $N_G(P) \le N$ and the product $N\,N_G(P)$ use the normaliser of $P$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$ in both parts.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The coprimality condition in the second part is $p \nmid [G : N]$ and the conclusions use $N\,N_G(P)$.'
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The equality $G=N\,N_G(P)$ in the second part is an equality of subgroup products as sets.

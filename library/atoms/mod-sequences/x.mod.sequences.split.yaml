@@ -18,6 +18,19 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: The question asks which of the given short exact sequences split, so exactness at every group of each chain must be understood.
+- atom: mod.exact.split
+  capability: read
+  reason: The question uses the splitting of a short exact sequence and asks for its sections, both of which are stated there.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The groups $\mathbb{Z}/2$, $\mathbb{Z}/4$, $\mathbb{Z}/12$ and $\mathbb{Z}/3$ and the remainder map modulo $3$ are read as residue-class groups under addition.
+- atom: mod.first.sum
+  capability: read
+  reason: In part (d) the group $\mathbb{Z}/2\oplus\mathbb{Z}/2$ is the direct sum of two copies of $\mathbb{Z}/2$, so the direct-sum notation must be understood.
 exercises:
 - atom: mod.sequences.sections
   capability: apply

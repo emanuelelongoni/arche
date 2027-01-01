@@ -25,6 +25,25 @@ references:
 - grp.homs.first-isomorphism
 - grp.products.aut-of-coprime-product
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It gives the image and kernel of the homomorphisms $\varphi$ whose orders are being bounded.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies the image of $\varphi$ with a quotient of the source, so the image order divides $35$ or $21$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Applied in $S_4$ it makes the image order divide $24$, and applied to the kernel it makes the image order divide the order of the source.
+- atom: grp.zoo.cn
+  capability: read
+  reason: Part (b) uses $\mathbb{Z}/21$ as the cyclic source so that $k$ is taken modulo $21$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It shows that sending $k$ to $(1 2 3)^k$ respects addition in $\mathbb{Z}/21$, so the map is a homomorphism.
+- atom: grp.zoo.s4-cycle-types
+  capability: read
+  reason: It gives the order $24$ of $S_4$ and states that the $3$-cycle $(1 2 3)$ has order $3$, which makes the map in part (b) non-trivial.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]] in (a). (b) needs no technique from the registry: it is

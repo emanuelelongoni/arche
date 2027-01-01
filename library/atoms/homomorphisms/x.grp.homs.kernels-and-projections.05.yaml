@@ -22,3 +22,19 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines use $\ker f$ and $f(xy)=f(x)f(y)$, so the definitions of kernel and homomorphism are needed.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The claim concerns the preimage $f^{-1}(L)$ of a subgroup $L$ under $f$.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: It states that a homomorphism preserves the identity and inverses, which are the facts used in lines A and D.
+- atom: grp.foundations.subgroup-tests
+  capability: read
+  reason: Line E invokes the subgroup test with its three conditions identity, products and inverses.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line H assumes $L$ is normal in $H$, so normality must be understood to see why that line does not belong.

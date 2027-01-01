@@ -17,6 +17,25 @@ source:
   first: 225
   last: 235
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group is introduced by the presentation $\langle a, b \mid a^m,\ b^n,\ b a b^{-1} a^{-t}\rangle$, and $\bar a$, $\bar b$ are its generator classes.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem names $C_d$ and $C_n$ and speaks of their generators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It states the orders of $\bar a$ and $\bar b$ in $G$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The first statement gives the order $\lvert G\rvert = nd$ of the presented group.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Statement 2 identifies $G$ with $C_d \rtimes C_n$ with an action by $u \mapsto u^t$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The identification in statement 2 is an isomorphism between the presented group and the semidirect product.
 relations:
 - relation: uses
   target: grp.free.metacyclic-by-generators

@@ -24,3 +24,25 @@ references:
 - grp.foundations.q-not-finitely-generated
 - grp.series.chain-conditions-closure
 - grp.series.max-and-min-are-independent
+requires:
+- atom: grp.series.chain-conditions
+  capability: read
+  reason: The example decides for each abelian group whether it satisfies Max and whether it satisfies Min.
+- atom: grp.series.max-and-min-are-independent
+  capability: apply
+  reason: It gives that $\mathbb{Z}$ has Max but not Min and that a Prüfer group has Min but not Max.
+- atom: grp.series.chain-conditions-closure
+  capability: apply
+  reason: It carries Max from $\mathbb{Z}^{n-1}$ and $\mathbb{Z}$ to $\mathbb{Z}^n$, and lets Max pass to subgroups such as $\mathbb{Z}(2^\infty)$ in $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.foundations.q-not-finitely-generated
+  capability: apply
+  reason: It is the reason why $\mathbb{Q}$ cannot satisfy Max.
+- atom: grp.series.max-iff-subgroups-finitely-generated
+  capability: apply
+  reason: It turns the failure of $\mathbb{Q}$ to be finitely generated into a failure of Max.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The groups $\mathbb{Z}(p^\infty)$ are among the examples and also appear as the quotient $\mathbb{Z}[\tfrac12]/\mathbb{Z}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Elements of infinite order rule out Min, and the subgroups $H_k$ of $\mathbb{Q}/\mathbb{Z}$ are defined by the orders of their elements.

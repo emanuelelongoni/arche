@@ -13,6 +13,16 @@ source:
 refutes: grp.foundations.false-few-solutions-give-an-element
 references:
 - grp.foundations.eg-q8-and-a4-by-cyclic-subgroups
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first witness is $V_4$, whose order $4$ and element orders supply the required counterexample.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness checks that no element of $V_4$ has order $4$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equation $x^4 = e$ has all four elements of $V_4$ as solutions, so integer powers are used.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B04.lean
   declaration: Arche.Lessons.Sol.L1.B04.few_solutions_witness

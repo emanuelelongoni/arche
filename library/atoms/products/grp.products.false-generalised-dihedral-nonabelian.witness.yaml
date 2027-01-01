@@ -13,3 +13,10 @@ source:
 refutes: grp.products.false-generalised-dihedral-nonabelian
 references:
 - grp.products.generalised-dihedral
+requires:
+- atom: grp.products.generalised-dihedral
+  capability: apply
+  reason: The witness evaluates $\operatorname{Dih}(C_2)$, so the construction of the generalised dihedral group is applied to the two-element cyclic group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The conclusion that $\operatorname{Dih}(C_2)$ is abelian rests on identifying it with the Klein four-group.

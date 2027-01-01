@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: Parts (a) and (b) ask which groups are supersolvable, so the defining normal series with cyclic factors is needed.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The property 'finitely generated' in parts (a) and (b) is exactly the one supplied by the definition of a finitely generated group.
+- atom: grp.solvable.supersolvable-closure
+  capability: read
+  reason: The closing question asks what $W$ says about part 3 of the closure theorem, so that part's assertion must be known.

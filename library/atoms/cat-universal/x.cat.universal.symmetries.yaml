@@ -12,6 +12,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: cat.forget.underlying
+  capability: read
+  reason: The functor $U$ in part (a) sends a group to its set of elements, so the underlying-set functor of groups is used.
+- atom: cat.bidual.iso
+  capability: read
+  reason: Both parts ask for natural isomorphisms $U\Rightarrow U$ and $F\Rightarrow F$, so the condition that every component has an inverse is used.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: In part (b) the pairs are those with $bc=cb$, so the definition of commuting elements is needed.
 exercises:
 - atom: cat.universal.represented
   capability: apply

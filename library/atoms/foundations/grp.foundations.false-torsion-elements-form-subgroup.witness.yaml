@@ -15,6 +15,10 @@ references:
 - grp.foundations.false-product-of-finite-orders-finite
 - grp.foundations.mixed-group
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.permutations.symmetric-group-group-laws
+  capability: apply
+  reason: The witness takes place in the group of bijections of the real line under composition, so the reader needs the fact that the bijections of a set form a group under composition.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B09.lean
   declaration: Arche.Lessons.Sol.L1.B09.torsion_not_subgroup

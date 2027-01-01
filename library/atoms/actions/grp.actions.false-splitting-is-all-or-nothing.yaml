@@ -11,3 +11,13 @@ source:
   first: 491
   last: 501
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes $N$ normal in $G$, so the normality condition must be understood.
+- atom: grp.cosets.index
+  capability: read
+  reason: The value $m$ and the phrase index of $N$ require the definition of index.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: It defines conjugacy classes, which are what either stay one class of $N$ or split into $m$ classes.

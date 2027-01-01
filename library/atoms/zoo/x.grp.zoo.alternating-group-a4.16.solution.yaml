@@ -29,6 +29,31 @@ references:
 - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
 - grp.zoo.index-two-subgroup-contains-squares
 - tech.reach-a-known-generating-set
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The proof uses the order of $A_n$ and the fact that $A_n$ has index $2$ in $S_n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: No subgroup of index $2$ in $A_3$ is possible since its order is $3$, and index $2$ forces equal orders in $S_n$.
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: The case $A_4$ has no subgroup of index $2$ by the complete subgroup list.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: For $A_5$ a subgroup of index $2$ would be a proper normal subgroup, which the simplicity of $A_5$ forbids.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A subgroup of index $2$ is normal, which supplies the normality of the hypothetical subgroup in $A_5$.
+- atom: grp.zoo.index-two-subgroup-contains-squares
+  capability: apply
+  reason: A subgroup of index $2$ contains every square, so $t=(t^2)^2$ lies in $H$.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Every $3$-cycle $t$ is even and $t^2$ is even, as the parity of cycles shows.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: Once $H$ contains all $3$-cycles, the generation of $A_n$ by them forces $H=A_n$.
 annotations:
   technique_note:
   - '[[tech.reach-a-known-generating-set]]: the subgroup is shown to contain a set already known to generate, the

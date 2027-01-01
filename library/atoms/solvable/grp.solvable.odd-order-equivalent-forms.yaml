@@ -17,6 +17,16 @@ source:
 references:
 - grp.solvable.false-every-simple-group-has-even-order
 - grp.solvable.feit-thompson
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Statement 1 asks that every finite group of odd order be solvable, which uses the definition of a solvable group.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Statements 2 and 3 speak of non-abelian finite simple groups, so the definition of a simple group is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Statement 3 asks for an element of order $2$, so the definition of the order of an element is needed.
 relations:
 - relation: uses
   target: grp.solvable.solvable-orders-reduce-to-simple

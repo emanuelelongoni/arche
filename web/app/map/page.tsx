@@ -57,7 +57,7 @@ export default function MapPage() {
         <section className="listing__tree">
           <h2 className="t-h1">
             <Link href="/library" prefetch={false}>
-              All subjects
+              Reference
             </Link>
           </h2>
           <p className="quiet">The whole library, with what stands in no reading yet.</p>

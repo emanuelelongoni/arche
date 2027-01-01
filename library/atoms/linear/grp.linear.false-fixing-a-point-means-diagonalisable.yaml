@@ -11,3 +11,16 @@ source:
   first: 442
   last: 450
 references: []
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The claim concerns an element of $PGL_2(F)$ as represented by a matrix, whose definition is given there.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The fixed point in the claim is a fixed point of the action of $PGL_2(F)$ on the projective line, which is set up here.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The phrase with a fixed point in the claim is the fixed-point notion for this action.
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: The word diagonalisable in the claim is read as saying that the operator has a basis of eigenvectors, as stated there.

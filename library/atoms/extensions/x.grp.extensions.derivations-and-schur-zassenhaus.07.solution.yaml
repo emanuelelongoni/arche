@@ -24,6 +24,22 @@ references:
 - grp.products.crt
 - grp.solvable.schur-zassenhaus-conjugacy
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: It makes $m=[G:P]$ prime to $p$ because $P$ is a Sylow $p$-subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that $|P\cap K|$ divides both $|P|=p^a$ and $|K|=m$, so the intersection is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: With trivial intersection it gives $|PK|=|P||K|=|G|$, so $PK=G$.
+- atom: grp.products.complement
+  capability: apply
+  reason: The conditions $|P\cap K|=1$ and $PK=G$ make $K$ a complement of $P$.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Since $P$ is abelian, normal and of order prime to its index, all its complements are conjugate.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]]: the order of $P \cap K$ divides two coprime numbers.'

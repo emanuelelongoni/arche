@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-local-confluence-suffices
 references:
 - grp.free.confluence-lemma
+requires:
+- atom: grp.free.rewriting-system
+  capability: read
+  reason: To see that the system is locally confluent and has two irreducible forms, the witness uses local confluence and irreducible forms.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The witness works with words in the four letters $a,b,c,d$ and rewrites single letters.

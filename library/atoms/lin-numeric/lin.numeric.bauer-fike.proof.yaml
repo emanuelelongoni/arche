@@ -26,6 +26,22 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: lin.svd.norm
+  capability: apply
+  reason: The proof uses the operator norm definition and its stretching bounds for $X$ and $X^{-1}$.
+- atom: lin.rail.length
+  capability: apply
+  reason: The estimate compares the Euclidean lengths of the coordinate vector, its image under the change of basis, and $y$.
+- atom: lin.turn.eigen
+  capability: read
+  reason: The proof uses the meaning of an eigenvalue and eigenvector when it starts from an eigenvalue equation for $A+E$.
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: If the columns of $X$ are orthonormal, the Pythagorean property of the length gives equal norms for $Xz$ and $z$.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: The coordinate computation uses matrix multiplication laws and cancellation of $X^{-1}X$ when it rewrites the eigenvalue equation in the $X$-basis.
 proves: lin.numeric.bauer-fike
 parts:
 - id: idea

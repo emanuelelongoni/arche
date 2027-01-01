@@ -13,3 +13,10 @@ source:
 references:
 - grp.foundations.unique-involution-central
 - grp.zoo.q8
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: The word involution in the claim carries its group-theoretic meaning, so the definition is needed to know which elements it singles out.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The phrase that the involution commutes with every element uses the definition of two elements commuting.

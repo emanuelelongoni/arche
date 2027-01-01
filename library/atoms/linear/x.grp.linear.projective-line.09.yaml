@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The group $G=PGL_2(\mathbb{F}_q)$ acts on the projective line $P^1(\mathbb{F}_q)$ whose points are being counted.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) counts elements by whether they fix exactly two points, exactly one point, or no point.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (c) asks for the two sets whose orbit numbers under $G$ are the averages computed in part (b).

@@ -13,6 +13,10 @@ source:
 references:
 - grp.foundations.false-element-with-only-its-inverse-is-central
 - grp.foundations.order-of-power
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis speaks of a unique element of order $2$, so the definition of the order of an element is needed.
 relations:
 - relation: same-idea-as
   target: grp.sylow.normal-iff-unique

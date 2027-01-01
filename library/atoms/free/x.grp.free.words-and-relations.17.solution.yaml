@@ -36,6 +36,31 @@ references:
 - grp.zoo.f20
 - tech.distinguish-by-an-invariant
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.free.metacyclic-by-generators
+  capability: apply
+  reason: The theorem says the template is consistent exactly when $t^n\equiv1\pmod m$ and supplies the uniqueness used to identify $G_t$.
+- atom: nt.division.congruence
+  capability: apply
+  reason: The lists of powers modulo $7$, $5$ and $8$ use congruence arithmetic modulo $m$.
+- atom: grp.products.commutation-rule-product
+  capability: apply
+  reason: The formula $(a^ib^j)^2=a^{\,i+t^ji}b^{2j}$ used to count involutions is the product rule for the relation $bab^{-1}=a^t$.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The number of elements of order $2$ separates the groups because isomorphisms preserve element orders.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: When $ba=ab$, the generators commute and hence $G_1$ is abelian.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The conditions $a^E=e$ and $|a|=m$ translate into divisibility conditions on the exponent used in the involution counts.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Elements of order $2$ are counted as the nonidentity solutions of $(a^ib^j)^2=e$, using the definition of order.
+- atom: grp.products.commutation-rule-powers
+  capability: apply
+  reason: The theorem gives $b^k a b^{-k}=a^{t^k}$, the conjugation formula used in the isomorphism argument.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]], [[tech.distinguish-by-an-invariant]].'

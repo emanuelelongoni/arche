@@ -14,3 +14,16 @@ refutes: grp.sylow.false-same-group-for-composite-modulus
 references:
 - grp.sylow.roots-of-one-mod-q
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.metacyclic-model-exists
+  capability: apply
+  reason: The three groups have order $16$ and distinct normal forms $a^ib^j$ because each exponent $t$ satisfies $t^2\equiv 1\pmod 8$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Counting the elements of order $2$ in each of the three groups uses the definition of the order of an element.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The test $a^{i(1+t)}=e$ exactly when $8$ divides $i(1+t)$ uses the divisibility criterion for powers equal to the identity.
+- atom: tech.distinguish-by-an-invariant
+  capability: apply
+  reason: The conclusion that no two of the groups are isomorphic comes from comparing their numbers $9$, $5$ and $3$ of elements of order $2$, an isomorphism invariant.

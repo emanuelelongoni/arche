@@ -11,3 +11,13 @@ source:
   first: 439
   last: 447
 references: []
+requires:
+- atom: grp.products.complement
+  capability: read
+  reason: The hypothesis assumes the abelian normal subgroup has a complement, so the notion of complement is required.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The condition that all complements are conjugate is about conjugate subgroups.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion compares the order of the subgroup with its index, so the index notion is needed.

@@ -14,6 +14,13 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Part (a) asks for equality of two elements from the same lower bounds in a partially ordered set, so antisymmetry of a partial order is used.
+- atom: grp.foundations.group
+  capability: read
+  reason: Parts (b) and (c) compute in a group with its neutral element and inverses, so the definition of a group is needed.
 exercises:
 - atom: cat.maps.known-by-maps
   capability: apply

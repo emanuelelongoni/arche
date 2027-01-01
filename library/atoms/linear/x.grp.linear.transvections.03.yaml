@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.transvection
+  capability: read
+  reason: It defines the transvections whose numbers and conjugates are asked for.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: It defines the groups $SL_2(\mathbb F_4)$, $SL_2(\mathbb F_5)$, $SL_3(\mathbb F_3)$, $SL_4(\mathbb F_2)$ and $SL_2(\mathbb F_q)$ in the question.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: Part (b) asks for the centraliser of $E_{12}(1)$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Part (c) asks for the number of conjugates of $E_{12}(1)$.
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: It supplies the elementary transvection $E_{12}(1)$ appearing in parts (b) and (c).

@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: cat.coequalisers.coequaliser
+  capability: apply
+  reason: The definition of a coequaliser is used to factor every $k:Y\to W$ with $kf=kg$ uniquely as $(ks)h$ through $h$.
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: For an algebra $(A,a)$ the four equations use $a\mu_A=aT(a)$, $a\eta_A=1$ and $\mu_A\eta_{TA}=1$.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Naturality of $\eta$ gives $T(a)\eta_{TA}=\eta_Aa$, the last of the four equations.
+- atom: cat.forget.functor
+  capability: apply
+  reason: Because a functor preserves identities and composites, it carries the four equations of a split coequaliser to the same equations.
 proves: cat.monads.split
 parts:
 - id: idea

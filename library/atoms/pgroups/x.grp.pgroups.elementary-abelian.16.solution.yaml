@@ -33,6 +33,19 @@ references:
 - grp.pgroups.eg-small-elementary-abelian-counts
 - grp.pgroups.hamming-code
 - tech.count-two-ways
+requires:
+- atom: grp.pgroups.eg-hamming-code-h3
+  capability: apply
+  reason: Its encoding rule by the four free positions produces the sixteen words and translates the check equations into binary sums of positions.
+- atom: grp.pgroups.hamming-code
+  capability: apply
+  reason: '$H_3$ is the kernel of the syndrome homomorphism, hence a subgroup of order $16$, and it has minimum distance $3$.'
+- atom: grp.zoo.binary-words-hamming-weight
+  capability: read
+  reason: The weight of a binary word is the number of its $1$s, as counted for the codewords.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The weight-three codewords are counted as $\binom72/3=7$ triples of positions.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]: the triples are counted through the pairs they contain.'

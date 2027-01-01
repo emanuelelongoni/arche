@@ -13,3 +13,10 @@ source:
 refutes: grp.order.false-maximal-antichain-meets-chains
 references:
 - grp.order.height-and-levels
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: It underlies the partial order on the four listed elements in which the only comparabilities are those displayed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: It defines antichain and chain, so the displayed two-element sets can be checked to be respectively maximal and disjoint.

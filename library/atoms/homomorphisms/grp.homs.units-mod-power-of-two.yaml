@@ -13,6 +13,22 @@ source:
   first: 178
   last: 184
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The theorem describes the groups $(\mathbb{Z}/2^e)^\times$ of invertible classes.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The theorem says for which $e$ the unit group is cyclic and uses the cyclic subgroups $\langle -1 \rangle$ and $\langle 5 \rangle$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Part 2 states that $(\mathbb{Z}/2^e)^\times$ is the internal direct product of $\langle -1 \rangle$ and $\langle 5 \rangle$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $C_2 \times C_{2^{e-2}}$ in part 2 is an external direct product.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Part 2 identifies the unit group with $C_2 \times C_{2^{e-2}}$ up to isomorphism.
 relations:
 - relation: contrasts-with
   target: grp.homs.units-mod-odd-prime-power

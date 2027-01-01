@@ -15,6 +15,10 @@ references:
 - grp.foundations.false-all-proper-subgroups-cyclic
 - grp.foundations.false-solutions-of-x-to-the-m-count-gcd
 - grp.foundations.subgroup-lattice-of-cyclic
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness uses the elements of the Klein four-group $V_4$ and its table, which shows that $\{e,a\}$, $\{e,b\}$ and $\{e,ab\}$ are three different subgroups of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B07.lean
   declaration: Arche.Lessons.Sol.L1.B07.one_subgroup_per_order_witness

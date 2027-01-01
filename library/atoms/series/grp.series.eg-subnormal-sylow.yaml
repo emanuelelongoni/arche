@@ -14,3 +14,19 @@ source:
   first: 282
   last: 284
 references: []
+requires:
+- atom: grp.series.subnormal-coprime-index-normal
+  capability: apply
+  reason: The opening inference that a subnormal Sylow subgroup would be normal uses the coprime-index theorem; since $P$ is not normal it follows that $P$ is not subnormal.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The conclusion is that $P$ is not subnormal in $D_6$, so the definition of a subnormal subgroup is being applied.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $P$ of order $4$ is identified as a Sylow $2$-subgroup because $4$ is the largest power of $2$ dividing $12$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality is refuted by the conjugate $r s r^{-1} = r^2 s \notin P$, so the conjugate criterion for a normal subgroup is used.
+- atom: grp.zoo.dn
+  capability: read
+  reason: '$D_6$ is the symmetry group of a regular hexagon; its rotation $r$ and reflection $s$ are the elements from which $P$ is built.'

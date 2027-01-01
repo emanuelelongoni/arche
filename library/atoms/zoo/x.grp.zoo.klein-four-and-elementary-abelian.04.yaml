@@ -18,3 +18,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: Part (d) names $V_4$ as the group whose quotients are to be tested.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: Parts (c) and (d) use the notion of an elementary abelian group.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (b) and (c) use products such as $C_2 \times C_2 \times C_2$ and $C_2 \times C_4$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (d) asks about every quotient of $V_4$ by a subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The symbols $C_2$ and $C_4$ in parts (b) and (c) denote cyclic groups.

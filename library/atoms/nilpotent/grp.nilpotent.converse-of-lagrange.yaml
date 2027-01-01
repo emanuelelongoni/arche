@@ -16,6 +16,16 @@ source:
 references:
 - grp.nilpotent.eg-a4-has-no-subgroup-of-order-6
 - grp.nilpotent.false-converse-of-lagrange-implies-nilpotent
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: Both parts characterise the finite groups that are nilpotent.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The group of order $|G|_p$ in part 2 is a Sylow $p$-subgroup, whose order and definition are given there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement asserts the existence of normal subgroups of every order, so normality is part of what is claimed.
 relations:
 - relation: generalises
   target: grp.abelian.converse-of-lagrange

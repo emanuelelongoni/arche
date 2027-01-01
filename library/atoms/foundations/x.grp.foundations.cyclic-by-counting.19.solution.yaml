@@ -45,6 +45,25 @@ references:
 - grp.homs.first-isomorphism
 - tech.fibres-are-cosets
 - tech.induct-on-the-order
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives $c = g^{|g|/p}$ order $p$ and later relates $|b^p|$ to $|b|$ and $\gcd(|b|, p)$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Since $G$ is abelian, it supplies $(xy)^p = x^p y^p$ and the inverse-power identities needed to see that $P$ is a subgroup.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The claim that $Ky$ has $|K| = p$ elements, hence that every value of $f$ has $p$ preimages, uses cancellation by $y$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: In the second case the element $c$ has order $p$ and $|b| = n/p$ is coprime to it, so this theorem gives $|bc| = n$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $n$ in a group $G$ of order $n$ generates all of $G$, so this theorem yields that $G$ is cyclic in both cases.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Part (b) uses $(ij)^2 = k^2 = -1$ against $i^2 j^2 = (-1)(-1) = 1$ and the counts of values $1$ and $-1$, which come from the multiplication of $Q_8$.
 annotations:
   technique_note:
   - '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for the count

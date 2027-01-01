@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Both parts ask for images and preimages of subsets under $s$.
+- atom: ring.residues.classes
+  capability: read
+  reason: The map $s(x)=x^2$ uses multiplication of residue classes modulo $12$, whose definition is given there.

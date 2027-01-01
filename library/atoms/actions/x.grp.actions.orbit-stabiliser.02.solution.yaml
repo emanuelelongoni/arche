@@ -24,6 +24,19 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.transitive-is-coset-action
 - grp.zoo.dn
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The acting group is $D_6$, the twelve rotations and reflections of a regular hexagon, and its symmetries are used in all three parts.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Each part determines the set of objects to which one vertex, diagonal or triangle can be carried.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Each part lists the symmetries that leave the chosen vertex, diagonal or triangle in place.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orders $2$, $4$ and $6$ of the three stabilisers are obtained by dividing the group order twelve by the orbit sizes.
 annotations:
   technique_note:
   - None from the registry. The actions are given in the statement, and the order of each stabiliser is

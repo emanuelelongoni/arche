@@ -15,3 +15,13 @@ source:
 references:
 - grp.linear.centre-of-gl
 - grp.linear.projective-groups
+requires:
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: '$PSL_2(\mathbb{F}_7)$ is the case $n = 2$ over $\mathbb{F}_7$ of the projective special linear group, a quotient of $SL_2$ whose elements are the cosets $\pm A$.'
+- atom: grp.linear.centre-of-gl
+  capability: state
+  reason: The centre of $SL_2(\mathbb{F}_7)$, which is divided out, consists of the scalar matrices $xI$ with $x^2 = 1$.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: The trace of $\pm A$, the sum of the diagonal entries of $A$, is defined only up to sign.

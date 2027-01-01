@@ -11,6 +11,19 @@ source:
   first: 434
   last: 448
 references: []
+requires:
+- atom: grp.series.schreier-refinement
+  capability: state
+  reason: The claim is a version of the refinement theorem with the hypothesis subnormal dropped, so the exact statement of Schreier's refinement theorem matters.
+- atom: grp.series.refinement
+  capability: read
+  reason: The claim concludes that all unrefinable subgroup chains have the same length, so refinement and being unrefinable must be understood.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim contrasts its arbitrary subgroup chains with a subnormal series, and speaks of the length of a series.
+- atom: grp.cosets.index
+  capability: read
+  reason: In the claimed arbitrary-subgroup version, indices of successive terms are meant to match, so the index of a subgroup is used.
 relations:
 - relation: contrasts-with
   target: grp.order.modular-chain-lengths

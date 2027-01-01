@@ -16,3 +16,13 @@ source:
   last: 732
 references:
 - grp.linear.s6-outer-automorphism-from-pgl2-f5
+requires:
+- atom: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  capability: apply
+  reason: This provides the automorphism $\alpha$ of $S_6$ whose effect on cycle types the table records.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The labels $2^3$, $3\cdot2$ and the omission of fixed points use the definition of the cycle type of a permutation.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Since conjugacy classes in $S_6$ are determined by cycle type, the table shows that three pairs of classes are exchanged.

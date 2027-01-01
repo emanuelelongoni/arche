@@ -35,6 +35,34 @@ references:
 - grp.products.homs-out-of-product
 - tech.count-by-successive-choices
 - tech.pin-down-a-map-by-generator-images
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts automorphisms, so each candidate is tested as a bijective homomorphism and the maps $\psi,\chi,\mu$ are elements of the automorphism group.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: An automorphism $\varphi$ is fixed by the pair $(\varphi(a),\varphi(b))$, so it is determined by the two generator images.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: The images $\varphi(a)$ and $\varphi(b)$ must have the same orders $4$ and $2$ as $a$ and $b$.
+- atom: grp.products.homs-out-of-product
+  capability: apply
+  reason: The rule $(s,t)\mapsto sx+ty$ is checked as a homomorphism on the product using the theorem on maps out of a direct product.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The two coordinate rules are homomorphisms from $\mathbb{Z}/4$ and $\mathbb{Z}/2$ because $4x=0$ and $2y=0$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Once the image contains more than $4$ elements, Lagrange forces it to be all of the group of order $8$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A map from the finite set $C_4\times C_2$ onto itself is bijective by the finite injective-surjective criterion.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: The non-abelian groups of order $8$ are $D_4$ and $Q_8$ by the classification.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: The classification is resolved because $Q_8$ has only one element of order $2$, whereas the automorphisms $\psi$ and $\chi$ are distinct elements of order $2$ in $\operatorname{Aut}(C_4\times C_2)$.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]] to bound the number of automorphisms by the candidates

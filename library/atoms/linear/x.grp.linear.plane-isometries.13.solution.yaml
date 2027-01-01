@@ -24,6 +24,16 @@ references:
 - grp.linear.o2-rotations-and-reflections
 - grp.zoo.infinite-dihedral
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: It is used to conclude from $r(r(x))=x$ and $s(s(x))=x$ that $r$ and $s$ have order $2$, and from the non-identity powers of $sr$ that $sr$ has infinite order.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: It defines the powers $(sr)^n$ and $(sr)^{-1}$ used to write $x\mapsto x+n$ as $(sr)^n$ also for negative $n$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It is the smallest subgroup containing $r$ and $s$, which lets every $(sr)^n$ and $(sr)^n r$ be placed in the generated group and gives the converse inclusion.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'

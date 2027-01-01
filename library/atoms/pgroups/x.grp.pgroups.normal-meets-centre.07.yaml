@@ -16,3 +16,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The task asks for $C_{D_8}(N)$, the centraliser of $N$ in $D_8$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Each $N$ in the list is normal, so conjugation by an element of $D_8$ carries $N$ to itself.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Conjugating elements such as $s r s^{-1}=r^{-1}$ is what the induced automorphisms use.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Conjugation by an element of $D_8$ is an automorphism of $D_8$ and, because $N$ is normal, restricts to an automorphism of $N$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question concerns the group of automorphisms of $N$ and its order.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question asks for the order of the group of automorphisms induced on $N$.

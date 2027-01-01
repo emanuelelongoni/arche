@@ -26,6 +26,22 @@ references:
 - grp.free.tietze
 - grp.free.von-dyck
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: After the relators are checked, von Dyck's theorem gives the homomorphisms $\alpha \colon Q \to P$ and $\beta \colon P \to Q$.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The step $(y x y^{-1})^2 = x^{-2}$ uses that conjugation carries a power to the same power of the conjugate.
+- atom: grp.free.quaternion-presentation
+  capability: apply
+  reason: The order conclusion uses $Q \cong Q_8$ from the quaternion presentation, so $P$ has $8$ elements.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The group $Q_8$ in $Q \cong Q_8$ has order $8$, which gives the order of $P$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Because the two composites fix the generators, the theorem that homomorphisms agreeing on a generating set are equal makes them identity maps.
 annotations:
   technique_note:
   - '[[tech.define-on-generators-and-check-relations]].'

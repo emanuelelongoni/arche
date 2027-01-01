@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: The proof works with a simplex $s$ on $\sigma$, its faces, and the chain complex $C_*(K)$ of the finite simplicial complex.
+- atom: top.simplicial.boundary
+  capability: apply
+  reason: The boundary property is used when the computation of $\partial c$ ends with $h(\partial\partial s)=0$.
+- atom: mod.sequences.complex
+  capability: read
+  reason: The target $D$ and each $D_\sigma$ are complexes of $R$-modules, and the conclusion is about their homology.
+- atom: mod.exact.sequence
+  capability: apply
+  reason: Exactness in the augmented complex is what turns $\varphi[v]-\psi[v]$ and $c$ into boundaries.
+- atom: top.cohomology.cochains
+  capability: apply
+  reason: The identity $f\varphi-f\psi=f\partial h+fh\partial=\delta(fh)$ identifies the two maps on the cohomology of linear functions.
 proves: top.cohomology.carriers
 parts:
 - id: idea

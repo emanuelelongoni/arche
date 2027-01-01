@@ -32,6 +32,31 @@ references:
 - tech.abelianise
 - tech.abelianise.false-same-image-means-conjugate
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.solvable.eg-derived-subgroup-of-dihedral-groups
+  capability: apply
+  reason: The dihedral example gives $D_4^{\mathrm{ab}}$ as a Klein four-group, one of the two abelianisations compared.
+- atom: grp.solvable.eg-derived-subgroup-of-q8
+  capability: apply
+  reason: The quaternion example gives $Q_8^{\mathrm{ab}}$ as a Klein four-group, the other abelianisation compared.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: The universal property reduces the homomorphisms from each group to $A$ to homomorphisms from $V_4$ to $A$.
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The structure of $V_4$ shows that its homomorphisms to $C_2$ are determined by the images of two generators, giving the four homomorphisms quoted.
+- atom: grp.zoo.q8-versus-d4
+  capability: apply
+  reason: 'The count of involutions distinguishes $Q_8$ from $D_4$: $D_4$ has five elements of order $2$ and $Q_8$ has one.'
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: The classification of groups of order at most $7$ leaves only orders $4$ and $6$ below $8$ as orders with two groups.
+- atom: grp.solvable.eg-counting-homomorphisms-to-abelian-groups
+  capability: apply
+  reason: The cyclic counting example gives the quoted $2$ homomorphisms from $C_4$ to $C_2$ and $3$ from $C_6$ to $C_3$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: The derived subgroup of the symmetric group on three points is its alternating subgroup, leaving only the trivial homomorphism from $S_3$ to $C_3$.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]], with [[tech.abelianise]] for the half that says the counts

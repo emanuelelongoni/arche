@@ -17,6 +17,19 @@ references:
 - grp.homs.conjugation-automorphism
 - grp.homs.eg-aut-of-d4
 - grp.homs.inner-automorphisms
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The element $-1$ is central and the kernel is identified as $Z(Q_8)$, so the reduction to $g=1,i,j,k$ uses the centre.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The maps $c_g$ are conjugations, and the quoted assertion that their kernel is $Z(Q_8)$ gives $c_g=\mathrm{id}$ exactly for $g=\pm1$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: The order $8/2=4$ of $\operatorname{Inn}(Q_8)$ and its elements $\lbrace\mathrm{id},c_i,c_j,c_k\rbrace$ come from the theorem on inner automorphisms.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that every non-identity element of $\operatorname{Inn}(Q_8)$ has order $2$ uses the order of an element to interpret $c_g^2=\mathrm{id}$.
 annotations:
   technique_note:
   - None from the registry. The conjugations are computed from the multiplication rules, and the theorem

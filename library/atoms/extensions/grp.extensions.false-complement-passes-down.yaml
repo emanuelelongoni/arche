@@ -12,6 +12,13 @@ source:
   last: 285
 references:
 - grp.products.complements-in-intermediate-and-quotient
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim talks about a normal subgroup $N$ and its normal subgroups, so normality is part of the hypothesis.
+- atom: grp.products.complement
+  capability: read
+  reason: Both hypothesis and conclusion concern having a complement, so the definition by trivial intersection and product equal to $G$ is required.
 relations:
 - relation: contrasts-with
   target: grp.products.complements-in-intermediate-and-quotient

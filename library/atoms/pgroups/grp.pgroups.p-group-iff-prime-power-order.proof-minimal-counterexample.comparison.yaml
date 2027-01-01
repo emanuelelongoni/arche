@@ -25,3 +25,25 @@ source_proof_group:
 - grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy
 - grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
 references: []
+requires:
+- atom: grp.pgroups.p-group-iff-prime-power-order.proof-lagrange-and-cauchy
+  capability: read
+  reason: The comparison contrasts this proof's reliance on Cauchy's theorem with the class-equation argument.
+- atom: grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
+  capability: read
+  reason: The comparison describes this proof's reduction to a smallest counterexample and its use of the class equation.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The Cauchy proof of the equivalence uses Cauchy's theorem to supply an element of order $q$.
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The minimal-counterexample proof uses the class equation to rule out a prime $q\ne p$ dividing the order.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The comparison says the argument proving Cauchy's theorem from the minimal-counterexample method uses Lagrange's theorem.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The same argument proving Cauchy's theorem uses the first isomorphism theorem.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The final step turns $|g|=qm$ into an element $g^m$ of order $q$.

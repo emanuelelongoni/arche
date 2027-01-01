@@ -14,6 +14,22 @@ refutes: grp.foundations.false-counting-criterion-infinite
 references:
 - grp.foundations.eg-torsion-of-complex-units-and-reals-mod-1
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The witness studies the group $\mathbb{Q}/\mathbb{Z}$ and its classes, which this definition constructs.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equation $d x = 0$ is about integer multiples in the additive group, whose definition is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness says every element has finite order and a generator would have finite order, so the order of an element is used.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: To show that the group is not cyclic, the witness uses what it means for an element to generate the whole group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The step from a generator of finite order to a finite group uses the statement that the powers of an element of finite order form a subgroup of exactly that many elements.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B02.lean
   declaration: Arche.Lessons.Sol.L1.B02.counting_criterion_infinite_witness

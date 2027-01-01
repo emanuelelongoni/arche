@@ -18,6 +18,19 @@ references:
 - grp.cosets.coset
 - grp.homs.first-isomorphism
 - tech.fibres-are-cosets
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Lines A and G use the action axioms, and line G explicitly invokes the second axiom of an action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Line F translates the membership condition into fixing the chosen point by the definition of the stabiliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line D speaks of $H$ being normal, so the reader must understand what normality would assert before rejecting that line.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Line C uses the criterion that $hH=gH$ exactly when $h^{-1}g\in H$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

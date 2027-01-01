@@ -12,6 +12,13 @@ source:
   last: 149
 references:
 - grp.abelian.false-squarefree-order-cyclic-nonabelian
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The theorem restricts attention to abelian groups, so the condition that all elements commute must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The property that every abelian group of order $n$ is cyclic uses the definition of a cyclic group.
 relations:
 - relation: contrasts-with
   target: grp.abelian.false-squarefree-order-cyclic-nonabelian

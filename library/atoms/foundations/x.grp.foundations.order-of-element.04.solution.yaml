@@ -21,6 +21,19 @@ techniques:
 references:
 - grp.foundations.finite-group-is-torsion
 - tech.pigeonhole-on-powers
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: 'The diagnosis of step (2) is the pigeonhole principle: $N$ powers can fill $N$ elements of $G$ distinctly, so one needs $N + 1$ to force two equal.'
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The counterexample uses the residues modulo $N$ under addition, where the multiples $1,2,\dots,N$ of the residue $1$ are all different.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The assertion that steps (3), (4) and (5) follow from step (2) uses the laws of exponents to turn an equality of two powers into a positive power equal to the identity.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The corrected argument adds $g^0 = e$ to the list before applying the counting argument.
 annotations:
   technique_note:
   - '[[tech.pigeonhole-on-powers]].'

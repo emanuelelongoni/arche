@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: The proof orders the coefficients downwards from $i_0=\deg f$ and uses the leading coefficient of $f$.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: The proof compares the sign of $f(x)$ for large $x$ with the sign of $f(0)$ without a zero of $f$ in between.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: If the signs at $0$ and at large positive $x$ differed, a positive zero of $f$ would be produced by the intermediate value theorem.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: The positive roots are removed as linear factors $(X-c_i)$, with a repeated factor whenever a root has multiplicity greater than one.
 proves: ring.roots.descartes
 parts:
 - id: idea

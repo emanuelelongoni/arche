@@ -15,6 +15,25 @@ source:
   first: 203
   last: 211
 references: []
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: It defines the normal subgroup $V$ by which $S_4$ is divided.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part 3 describes the quotient $A_4/V$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part 2 asserts that $\varphi$ is a homomorphism with kernel $V$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The theorem is about the quotient groups $S_4/V$ and $A_4/V$, whose elements are cosets such as $sV$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 2 asserts that $S_4/V$ is isomorphic to $S_3$ and to $S$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 asserts that $A_4/V$ is cyclic of order $3$.
 relations:
 - relation: equivalent-to
   target: grp.zoo.s4-quotient-by-v4

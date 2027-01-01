@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The group $F$ is the free group on $a$ and $b$.
+- atom: grp.cosets.index-two-subgroup
+  capability: read
+  reason: The question asks for a subgroup of index $2$ in $F$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: That subgroup is required to be isomorphic to $F$.

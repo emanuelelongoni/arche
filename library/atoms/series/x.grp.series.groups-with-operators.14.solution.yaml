@@ -23,6 +23,28 @@ references:
 - grp.series.operator-isomorphism-theorems
 - tech.induct-on-the-order
 - tech.take-a-maximal-normal-subgroup
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: The ordering turns on what a $W$-subgroup is, both in line (Y) and in choosing $M$ among normal $W$-subgroups.
+- atom: grp.series.operator-composition-series
+  capability: apply
+  reason: The answer checks that $M$, $G/M$ and the assembled chain produce a $W$-composition series with $W$-simple factors.
+- atom: grp.series.operator-isomorphism-theorems
+  capability: apply
+  reason: Part 6 is what gives that $G/M$ is $W$-simple when $M$ is a maximal normal $W$-subgroup.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The new top factor in line (F) is the quotient $G/M$, whose $W$-simplicity is supplied by line (D).
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Refuting line (X) requires distinguishing a maximal normal $W$-subgroup from a maximal subgroup of $G$.
+- atom: grp.series.eg-v4-under-conjugation
+  capability: apply
+  reason: It supplies the example named by the pair where a $W$-simple quotient has order four rather than prime order, so line (X) fails.
+- atom: grp.series.false-every-subgroup-is-admissible.witness
+  capability: apply
+  reason: It witnesses that not every subgroup of a $W$-group is a $W$-subgroup, which is why line (Y) does not belong.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-normal-subgroup]]; [[tech.induct-on-the-order]].'

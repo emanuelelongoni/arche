@@ -23,3 +23,19 @@ source_proof_group:
 references:
 - grp.extensions.character
 - grp.extensions.linear-representation
+requires:
+- atom: grp.extensions.transfer.proof-monomial-matrices
+  capability: read
+  reason: The comparison's description of the composite through the wreath product and the determinant that multiplies entries refers to this monomial-matrix proof.
+- atom: grp.extensions.transfer.proof-change-the-transversal-and-reindex
+  capability: read
+  reason: The comparison's description of the reindexing proof hiding the same computations refers to this proof.
+- atom: grp.products.wreath-product
+  capability: read
+  reason: The wreath product through which the monomial-matrix proof factors its map is defined there.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The symbol $H'$ in the quotient $H/H'$ is the derived subgroup defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $H/H'$ through which the determinant map is taken is the quotient group described there.

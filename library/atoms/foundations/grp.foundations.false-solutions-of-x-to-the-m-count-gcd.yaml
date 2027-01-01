@@ -12,3 +12,10 @@ source:
   last: 460
 references:
 - grp.foundations.roots-of-identity-among-powers
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The claim counts elements in a finite group against $\gcd(m, |G|)$, so the notation $|G|$ for the group order must be understood.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The equation $x^m = e$ in the claim uses integer powers of an element of the group.

@@ -17,3 +17,13 @@ source_proof_group:
 references:
 - grp.linear.iwasawa-with-solvable-subgroup
 - grp.zoo.a5-normal-subgroups
+requires:
+- atom: grp.linear.psl-simple.proof-iwasawa-on-projective-space
+  capability: read
+  reason: The Iwasawa proof is the uniform argument producing $S = NQ$ so that perfectness can finish.
+- atom: grp.linear.psl-simple.proof-a-normal-subgroup-of-sl2-contains-a-transvection
+  capability: read
+  reason: The transvection proof is the $n = 2$ computation that produces transvections in a non-central normal subgroup.
+- atom: grp.linear.psl-simple.proof-class-sizes-have-no-admissible-union
+  capability: read
+  reason: The class-size proof is followed for its arithmetic verification of simplicity for one small group at a time.

@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question asks for the number of homomorphisms from $S_n$ to several groups, so the notion of a group homomorphism is required.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The target groups $C_{12}$ and $C_m$ are the cyclic groups built from symbols.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (b) asks for homomorphisms into $C_2 \times C_2$, so the direct product must be understood.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (c) names the quaternion group $Q_8$.

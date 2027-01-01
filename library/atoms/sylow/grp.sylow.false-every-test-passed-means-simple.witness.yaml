@@ -15,3 +15,16 @@ references:
 - grp.sylow.mersenne-order
 - grp.sylow.order-30
 - grp.sylow.twice-odd-order
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The values $n_2 = 5$, $n_3 = 10$ and $n_5 = 6$ are allowed by this counting theorem for order $30$.
+- atom: grp.sylow.prime-power-factorial-test
+  capability: apply
+  reason: The statement that the prime-power test is silent at each prime refers to this test at $p = 2$, $p = 3$ and $p = 5$.
+- atom: grp.sylow.order-30
+  capability: apply
+  reason: This theorem supplies the non-simplicity of every group of order $30$ needed after the three allowed counts.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The conclusion that no group of order $30$ is simple uses the definition of a simple group.

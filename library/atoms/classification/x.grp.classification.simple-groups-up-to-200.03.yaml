@@ -21,3 +21,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The opening line assumes that $G$ is simple of order $144$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The steps concern Sylow $3$-subgroups and Sylow $2$-subgroups of $G$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: read
+  reason: Together with $144$, it makes Sylow $3$-subgroups have $9$ elements and Sylow $2$-subgroups have $16$ elements.
+- atom: grp.classification.simple-order-filters
+  capability: read
+  reason: The four tests leave the stated values $n_3=16$ and $n_2=9$.

@@ -32,6 +32,40 @@ references:
 - grp.zoo.s5-normal-subgroups-and-subgroups
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.zoo.s5-classes
+  capability: apply
+  reason: It lists the possible element orders in $S_5$ at most $6$, confirming the orders of the cyclic subgroups exhibited.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: It shows that a group of order $15$ is cyclic, so a subgroup of order $15$ would contain an element of order $15$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In a cyclic group of order $15$ the generator has order $15$, supplying the forbidden element of order $15$ in $S_5$.
+- atom: grp.zoo.a5-missing-subgroup-orders
+  capability: apply
+  reason: It states that $A_5$ has no subgroup of order $15$ or $30$ and refers to its order $60$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign homomorphism restricted to a subgroup of order $30$ gives kernel $H\cap A_5$ of index $1$ or $2$, hence of order $30$ or $15$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: It identifies the index of the kernel with the size of the image, giving the orders $30$ or $15$ for $H\cap A_5$ and the bound $|K|\ge 20$ for the homomorphism $S_5\to S_3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It turns $120$ and $|H|=40$ into index $3$, and with an index of $1$ or $2$ in $H$ gives subgroup orders $30$ or $15$ and $|K|\ge 20$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: It gives the action of $S_5$ on the three left cosets of $H$ used to produce the homomorphism $S_5\to S_3$.
+- atom: grp.zoo.s5-normal-subgroups-and-subgroups
+  capability: apply
+  reason: It says the only normal subgroups of $S_5$ are $\lbrace e\rbrace$, $A_5$, $S_5$, and it supplies the subgroup of order $20$.
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: It supplies a subgroup $D_5$ of order $10$ in $A_5$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It supplies a subgroup of order $8$ in the copy of $S_4$ fixing $5$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.list-the-possible-kernels]].'

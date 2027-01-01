@@ -17,3 +17,16 @@ source:
 references:
 - grp.foundations.elements-of-order-d-multiple-of-phi
 - grp.foundations.false-few-solutions-give-an-element
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis and the three parts concern elements of order $d$ and the equation $x^d=e$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The statements use the powers of $a$, the subgroup $\langle a\rangle$ and cyclic subgroups of order $d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Part 2 gives $\varphi(d)$ elements of order $d$ in the second case.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part 3 is about subgroups of order $d$, possibly non-cyclic, and their uniqueness.

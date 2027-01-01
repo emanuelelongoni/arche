@@ -13,3 +13,13 @@ source:
 refutes: grp.abelian.false-primary-decomposition-not-torsion
 references:
 - grp.abelian.torsion-subgroup
+requires:
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The first witness checks every primary component of the additive group of integers, so the definition of primary component is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: To see those components are trivial it uses that a non-zero integer has no finite order, which needs the definition of element order.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: Since all components are zero, the claim would make the group a direct sum of trivial subgroups, so the internal direct sum definition is needed to conclude that it would be trivial.

@@ -23,6 +23,19 @@ references:
 - grp.abelian.quotient-from-the-diagonal
 - grp.abelian.smith-normal-form-unique
 - tech.diagonalise-the-relation-matrix
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: apply
+  reason: The column and row subtractions producing the rows $(3,0)$ and $(0,-9)$ are the elementary operations used in the Smith normal form.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The diagonal entries $3,9$ give the quotient $C_3\times C_9$ by the theorem reading a quotient off a diagonal.
+- atom: grp.abelian.smith-normal-form-unique
+  capability: apply
+  reason: The check with $\Delta_1(A)=3$ and $\Delta_2(A)=\lvert 9-36\rvert=27$ uses the determinantal divisors that determine $d_1=3$ and $d_2=27/3=9$.
+- atom: grp.abelian.index-is-determinant
+  capability: apply
+  reason: The final order check $27=\lvert\det A\rvert$ uses the theorem that the index is the determinant.
 annotations:
   technique_note:
   - '[[tech.diagonalise-the-relation-matrix]].'

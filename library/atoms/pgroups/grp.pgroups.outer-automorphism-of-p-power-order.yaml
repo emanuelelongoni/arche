@@ -16,3 +16,16 @@ references:
 - grp.actions.cauchy
 - grp.pgroups.automorphism-of-order-p
 - grp.pgroups.outer-automorphism-of-p-power-order.proof-units-of-a-module
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The statement concerns automorphisms and the group $Aut(G)$ of all automorphisms of $G$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The first form requires an automorphism that is not inner.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: The second form uses the quotient $Out(G)=Aut(G)/Inn(G)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The automorphism is required to have $p$-power order, so the order of an element is part of the claim.

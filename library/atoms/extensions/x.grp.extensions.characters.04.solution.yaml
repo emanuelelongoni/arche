@@ -34,6 +34,19 @@ references:
 - grp.zoo.s4-cycle-types
 - tech.count-orbits-by-averaging
 - tech.take-inner-products-with-the-irreducible-characters
+requires:
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: It identifies $\pi(g)$ with the number of fixed points of $g$ on the four points.
+- atom: grp.zoo.s4-cycle-types
+  capability: apply
+  reason: It supplies the class sizes $1,6,3,8,6$ used in the two averages over the $24$ elements of $S_4$.
+- atom: grp.extensions.character
+  capability: apply
+  reason: The definition of the inner product gives $\langle\pi,1_G\rangle$ and $\langle\pi,\pi\rangle$ as averages over $G$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Orbit counting identifies the two averages with the numbers of orbits on the points and on the ordered pairs, respectively.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'

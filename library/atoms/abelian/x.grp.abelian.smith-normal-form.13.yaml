@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $\mathbb{Z}^n / H$ and $\mathbb{Z}^n / H'$ in the statement are quotient groups.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The statement asks when these two quotient groups are isomorphic.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The statement asks for an automorphism $\alpha$ of $\mathbb{Z}^n$ with $\alpha(H) = H'$.

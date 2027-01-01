@@ -41,6 +41,31 @@ references:
 - tech.act-on-lines
 - tech.count-fixed-points-mod-p
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.linear.projective-space-action
+  capability: read
+  reason: The proof works with the lines through the origin and with the action of a matrix on the line spanned by a vector.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The order-$p$ subgroups $U$ and $P$, and the conjugates of $U$, are Sylow $p$-subgroups of $G$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: For a Sylow $p$-subgroup $P$, the number of fixed lines is congruent to $p+1$ modulo $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The diagonal matrices form a group of order $(p-1)^2$, prime to $p$, so it has no subgroup of order $p$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate $gUg^{-1}$ has order $p$ and so is a Sylow $p$-subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $U$ is normal in $B$, it is the only Sylow $p$-subgroup of $B$.
+- atom: grp.linear.triangular-group-splits-over-diagonal
+  capability: read
+  reason: The upper triangular group $B$ and the diagonal-entry homomorphism with kernel $U$ are used to show that $U$ is normal in $B$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel $U$ of that homomorphism is therefore normal in $B$.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]], [[tech.count-fixed-points-mod-p]], [[tech.interpret-the-fixed-points]].'

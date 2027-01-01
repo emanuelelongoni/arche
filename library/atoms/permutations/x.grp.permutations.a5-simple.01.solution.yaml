@@ -32,6 +32,19 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.conjugation-relabels
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The computation composes and inverts permutations, so the symmetric-group operation by composition is used.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof reads cycles entry by entry and turns a cycle backwards to obtain $x^{-1}$, relying on the definition of a cycle.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating by $g$ is computed by applying $g$ to every entry of the cycle, which is the relabelling rule stated there.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The product is simplified using that $(2\,5)$ commutes with $(3\,4)$ because these disjoint cycles have disjoint supports.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'

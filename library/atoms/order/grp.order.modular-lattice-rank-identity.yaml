@@ -10,6 +10,19 @@ source:
   first: 255
   last: 265
 references: []
+requires:
+- atom: grp.order.modular-lattice
+  capability: read
+  reason: The opening hypothesis is a modular lattice, so the modular condition must be understood.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The statement uses meet and join and the interval from the least element $0$ in a lattice.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The hypothesis speaks of a finite maximal chain in the interval and its length $d(x)$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Maximal chain and least element are extremal notions needed to read the hypothesis.
 relations:
 - relation: specialises
   target: grp.order.modular-chain-lengths

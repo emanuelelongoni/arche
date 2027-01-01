@@ -32,6 +32,40 @@ references:
 - tech.eliminate-from-a-complete-list
 - tech.recognise-a-dihedral-group
 - x.grp.classification.order-8.01
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: In part (a) the units modulo $25$ are the residues not divisible by $5$, giving $25-5=20$ elements.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The order of $2$ in the unit group divides $20$, and later only divisors of $20$ are tested.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Once $2$ is shown to have order $20$, its powers form a subgroup of $20$ elements and hence equal the group.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The orders $10$, $2$ and $4$ of $g$ and $h$ in parts (b) and (c) come from the lengths of their disjoint cycles.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The identities $h g h^{-1}=g^{-1}$ in parts (b) and (c) are obtained by relabelling the entries of the cycles.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: In part (c), $h^2$ commutes with $g$ because the permutations move no point in common.
+- atom: grp.cosets.normality-on-generators
+  capability: apply
+  reason: Checking that $\langle g\rangle$ is normalised by $g$ and $h$ proves that it is normal in $G=\langle g,h\rangle$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: The normal cyclic subgroup $\langle g\rangle$ and the complement $\langle h\rangle$ give the product descriptions and the orders $10\cdot2$ and $5\cdot4$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: In part (b), the element of order $10$ inverted by the involution $h$ identifies $G$ with $D_{10}$.
+- atom: grp.classification.order-4p
+  capability: apply
+  reason: After excluding the other possibilities in part (c), the classification of the five groups of order $20$ leaves $\mathrm{Dic}_5$.
+- atom: grp.classification.order-4p-distinct.proof-centre-and-sylow-2
+  capability: apply
+  reason: Its element-order computations give the trivial centre of $F_{20}$ and show that $D_{10}$ and $C_{10}\times C_2$ contain no element of order $4$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]] in (b) and (c); [[tech.recognise-a-dihedral-group]] in (b); [[tech.eliminate-from-a-complete-list]]

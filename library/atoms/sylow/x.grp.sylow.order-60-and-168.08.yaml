@@ -29,3 +29,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis and several assertions concern a simple group of order $168$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The group $P$ is a Sylow $7$-subgroup and $n_7=8$, so Sylow $7$-subgroups are involved.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The supposition uses $N_G(P)$, the normaliser of the Sylow $7$-subgroup $P$.
+- atom: grp.sylow.counting
+  capability: read
+  reason: The order $168/8=21$ of the normaliser $N_G(P)$ comes from $n_7=8$ via the Sylow counting theorem.
+- atom: grp.sylow.conjugacy
+  capability: read
+  reason: The fact that the eight Sylow $7$-subgroups are conjugate makes the conjugation action nontrivial and its kernel not equal to $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The elements $x$, $y$ and $xy$ are distinguished by having orders $7$, $3$ and $21$, and permutations are discussed by order.
+- atom: grp.permutations.order-from-cycle-type
+  capability: read
+  reason: The assertion about a permutation of eight points of order $21$ needing a $7$-cycle and a disjoint cycle of length $3$ or $6$ uses the order rule from cycle type.
+- atom: grp.sylow.simple-168-first-facts
+  capability: state
+  reason: The value $n_7=8$ used in the proof is the statement about Sylow counts of a simple group of order $168$.
+- atom: grp.sylow.order-pq
+  capability: read
+  reason: To evaluate the claim that every group of order $21$ is non-abelian, the classification of groups of order $21$ is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The supposition that $N_G(P)$ is abelian, and the final assertion that it is not abelian, use the meaning of commuting elements in an abelian group.

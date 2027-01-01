@@ -23,6 +23,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: lin.rail.real
+  capability: read
+  reason: The proof writes points of the plane as real pairs and computes distances and squared lengths from their coordinates.
+- atom: grp.linear.right-angle-by-distance
+  capability: apply
+  reason: The right angles at $A$ justify computing $BD^2$ from the two perpendicular sides of the right triangle $BAD$.
+- atom: fld.draw.rules
+  capability: apply
+  reason: The points $E$, $G$ and the tangent are obtained by allowed joins and intersections of circles of radius $1$.
 proves: geo.constructions.approximate
 parts:
 - id: idea

@@ -19,3 +19,13 @@ task:
   form: compute
 references:
 - grp.order.eg-hasse-diagrams
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: Parts (b) and (c) ask for upper bounds, lower bounds, the supremum and the infimum.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: Part (a) asks for the covering pairs of the order and how many there are.
+- atom: grp.order.eg-hasse-diagrams
+  capability: read
+  reason: Part (d) asks which poset of this list of diagrams has the same diagram as the divisors of $30$.

@@ -379,6 +379,7 @@ An infinite sum is the limit of its finite beginnings. If no term is negative, t
    - *Afterwards the reader can* say which extra condition leads from a value of the function back to a value of the series
    - *Needs* [How can one see whether an infinite sum has a value?](#series): Comparison with a geometric series.
    - *Needs* [May the terms of an infinite sum be moved?](#series): Series that converge only by their signs.
+   - *Helped by* [What is a number that turns the plane?](logic.md#quarter-turns): The size of a complex number, and the plane in which the border is a circle.
    - *Helped by* [Does it matter which limit is taken first?](#exchange): The limit along the radius and the limit of the partial sums are taken in two orders.
    - *Leads to* [How far can a divergent series be summed?](#series): If averages are allowed, more series have a value. How many, and is it always the same value?
    - *Leads to* [May one differentiate a limit?](#exchange): Inside the circle a power series may be differentiated term by term.
@@ -408,6 +409,80 @@ An infinite sum is the limit of its finite beginnings. If no term is negative, t
    - *Leads to* [How does analysis return to counting?](numbers.md#pnt): Tauber's theorem goes back from a function at its border to the sum of a series. Newman's theorem does so for an integral. With the zeta function, which has no zeros on its border line, it gives the prime number theorem.
    - *Leads to* [What happens if the digits go on to the left?](numbers.md#approximations): A method that respects multiples and the removal of the first term, and that gives $1 + 2 + 4 + 8 + \cdots$ a value at all, must give $-1$. In numbers with endless digits to the left it is an ordinary limit. In base two the partial sums are $1, 11, 111, \dots$, and $\dots 111$ is the number $-1$.
    - *For the writer:* The page proves the easy direction of [[ana.tauberian.toeplitz]] and Frobenius' theorem, and quotes the ways back. Borel's method uses an integral over a ray, so this page waits for the integral if it shows more than the geometric series. The theorem on Dirichlet series is only named, as the step that leads to the prime numbers.
+
+<a id="growing"></a>
+
+### What have growing and turning in common?
+
+One rule: what happens in two spans of time together is the product of what happens in each. A growing quantity that obeys it is $a^x$, and there is one such function for every positive value at $1$. Its inverse, the logarithm, turns products into sums and measures an area under $\frac1x$. A point that runs on a circle with speed $1$ obeys the same rule in the plane. Its coordinates are the cosine and the sine, they are found from two infinite sums without any drawing, and together they are $e^{it}$.
+
+*What belongs here.* A reading belongs if it makes one of the functions that everybody uses, the exponential, the logarithm, the cosine and the sine, and proves its first laws. The number $e$ itself belongs with series, linear laws in several variables with exponential, waves with fourier-series, and the winding of a path round a point with loops-first.
+
+1. **Which functions turn sums into products?** **Exists:** `dev.ana.exp.powers.lilies-at-noon`. 2 atoms.
+   - *Answer:* Among the functions that never fall or never rise there is exactly one for each positive value $a$ at $1$, and it is called $a^x$. The value at $1$ decides the values at all fractions, and because the function keeps the order, nothing is left open in between. The infinite sum $1+x+\frac{x^2}2+\frac{x^3}6+\cdots$ obeys the rule as well, for complex $x$ too, so on the line it is $e^x$. Without the demand on the order there are other functions, and nobody can draw them.
+   - *Opening:* Lilies cover one square metre of a pond, and the area doubles every day. After one day there are two square metres, after two days four. How much is it after half a day? One and a half? And what is meant by the area after $\sqrt2$ days?
+   - *Afterwards the reader can* find the value of an exponential law at any time from two measurements
+   - *Afterwards the reader can* explain why $a^{1/2}$ must be the root of $a$, and what $2^{\sqrt2}$ means
+   - *Afterwards the reader can* prove that the exponential series turns sums into products
+   - *Afterwards the reader can* say which assumption excludes the wild solutions
+   - *Needs* [What is missing between the fractions?](#line-gaps): A number is found between two sets of fractions, because the line has no gaps.
+   - *Needs* [What is $e$?](#series): The number $e$, and the limit of compound interest as a sum.
+   - *Needs* [May the terms of an infinite sum be moved?](#series): The terms of an absolutely convergent series may be put in another order.
+   - *Helped by* [Why is $m + n = n + m$?](logic.md#numbers): The rule $a^{m+n}=a^ma^n$ for whole numbers.
+   - *Helped by* [Why is no value skipped?](#continuity): Roots of positive numbers.
+   - *Leads to* [What turns products into sums?](#growing): If sums become products, the way back makes sums from products.
+   - *Leads to* [Why is an imaginary power a turn?](#growing): The series may be fed with complex numbers. What does it do there?
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): The same series for a matrix solves laws of change in several variables.
+   - *For the writer:* The rule comes from the pond: equal spans of time bring equal factors. Show first that half a day must bring $\sqrt2$, since two such halves make a day. Then all fractions follow. For the other numbers use the order: the values at the smaller fractions lie below the values at the larger ones, and the gap closes since $a^{1/n}\to1$. For the series take a table of products $\frac{x^j}{j!}\frac{y^k}{k!}$ and add along the diagonals. The binomial theorem does the rest. This fills what the page on $e$ took for granted. The wild solutions are $2^{g(x)}$ with an additive $g$ that is not a multiple. Tell what they cost and link the proof.
+2. **What turns products into sums?** **Exists:** `dev.ana.exp.logarithm.two-strips`. 2 atoms.
+   - *Answer:* The inverse functions, the logarithms. All of them are multiples of one, the natural logarithm, whose slope at $x$ is $\frac1x$. So the logarithm of $x$ is the area under $\frac1x$ from $1$ to $x$, and one sees in the picture why areas add when numbers are multiplied. The logarithm grows without bound and more slowly than every power of $x$ with a positive exponent.
+   - *Opening:* Two strips of paper with marks lie beside each other. Push the $1$ of the upper strip to the $2$ of the lower one. Now under the $3$ of the upper strip stands a $6$, under the $4$ an $8$, under the $5$ a $10$. For more than three hundred years people calculated like this. Where must the marks stand?
+   - *Afterwards the reader can* calculate with logarithms in any base
+   - *Afterwards the reader can* find the number of digits of a large power
+   - *Afterwards the reader can* explain why the area under $\frac1x$ turns products into sums
+   - *Afterwards the reader can* compare the growth of logarithms, powers and exponentials
+   - *Needs* [Which functions turn sums into products?](#growing): The function $a^x$, its laws and the series.
+   - *Needs* [How does one calculate with slopes, and what do they force?](#derivative-first): The slope of a function and of its inverse.
+   - *Needs* [Why are area and slope inverse to each other?](#riemann-integral): The area as a function of its right end has the height as its slope.
+   - *Helped by* [What does an isomorphism keep?](groups.md#homs): The logarithm shows that multiplying positive numbers and adding real numbers are the same thing under two names.
+   - *Leads to* [Why is an imaginary power a turn?](#growing): Has a number of the plane a logarithm? It has too many.
+   - *Leads to* [How is uncertainty measured?](probability.md#entropy): To measure surprise one needs a function that makes a sum from a product of chances.
+   - *Leads to* [How is a sum compared with an integral?](#riemann-integral): The sum of the first reciprocals follows the logarithm at a bounded distance.
+   - *For the writer:* The strips are the tool, and the reader slides them. First find the place of the $2$ if the $10$ stands at $1$. From $2^{10}=1024$ it is a little more than $\frac3{10}$. The slope comes from the rule alone: $L(x+xh)-L(x)=L(1+h)$, so the slope at $x$ is the slope at $1$ divided by $x$. The picture for the area is a piece from $1$ to $a$ that is stretched $b$ times to the side and pressed down to a $b$-th of its height. Squeeze with $1+x\le e^x$. Say how the logarithm is written: $\log$ for the natural one here, $\ln$ elsewhere. History only with a source: Napier's table appeared in 1614.
+3. **How are sine and cosine found without drawing?** **Exists:** `dev.ana.exp.circle.no-circle-inside`. 1 atoms.
+   - *Answer:* From the motion. A point that runs on the circle with speed $1$ has as velocity its own place, turned by a right angle. So the slope of the cosine is minus the sine and the slope of the sine is the cosine, and this decides all the coefficients of two infinite sums. If one begins with the sums and forgets the circle, one gets the circle back: the sums of the squares are $1$, the speed is $1$, and the first zero of the cosine is a quarter of the way round. It is called $\frac\pi2$.
+   - *Opening:* Type $\sin 20^\circ$ into a calculator. It answers $0.3420201\ldots$ at once. There is no small circle inside, no ruler and no angle. What does it do?
+   - *Afterwards the reader can* calculate a sine to six digits by hand, and say how large the error is
+   - *Afterwards the reader can* explain why angles are measured by the length of the arc
+   - *Afterwards the reader can* derive the slopes of sine and cosine from the motion on a circle
+   - *Afterwards the reader can* say how $\pi$ is defined without a drawing
+   - *Needs* [Why do angles add when numbers are multiplied?](logic.md#quarter-turns): The cosine and the sine are the coordinates of a turned point, and the formulas for a sum.
+   - *Needs* [What does the sign of a slope say?](#derivative-first): A function whose slope is $0$ everywhere on an interval is constant, and one with negative slope falls.
+   - *Needs* [How well does a polynomial follow a function?](#derivative-first): The polynomials of Taylor, and their error.
+   - *Needs* [What is $e$?](#series): The series with factorials.
+   - *Helped by* [Which functions turn sums into products?](#growing): The series converges for all numbers, and its slope is itself.
+   - *Helped by* [Why is no value skipped?](#continuity): The cosine passes through $0$.
+   - *Leads to* [Why is an imaginary power a turn?](#growing): The two sums are the two halves of one, and it is the sum for $e^x$.
+   - *Leads to* [How much of each wave is in a function?](#fourier-series): Sine and cosine are the waves from which others are built.
+   - *Leads to* [Which tones does an uneven string have?](#two-ends): A string obeys the law $f''=-c^2f$, and only some of its waves fit between the ends.
+   - *For the writer:* Two halves. In the first the drawing is trusted and gives the slopes. In the second the drawing is thrown away and the sums alone give everything back. Say clearly why the second is needed: the first half assumes that the length of an arc is known. The tool draws the path of the two polynomials. It follows the circle for a while and then runs away, later with every term. For $20^\circ$ three terms give six digits. The zero lies between $0$ and $2$, because the cosine series is negative at $2$ and the sine series is positive on the way. A path with speed $1$ on the circle covers an arc of the length $t$, so the sums are the cosine and the sine of school. With degrees each slope would carry a factor $\frac\pi{180}$.
+4. **Why is an imaginary power a turn?** **Exists:** `dev.ana.exp.euler.imaginary-interest`. 1 atoms.
+   - *Answer:* Because interest that is paid at a right angle to the capital does not make it longer. The coin moves sideways at every moment, and so it runs round a circle. In formulas $e^{it}=\cos t+i\sin t$. Hence the exponential turns sums into products on the whole plane, repeats itself after $2\pi i$, and reaches every number but $0$. A complex number therefore has infinitely many logarithms, and the rule $(e^a)^b=e^{ab}$ is lost.
+   - *Opening:* A strange bank pays imaginary interest. Whoever has the coin $1$ gets $i$ times a hundred per cent, spread over the year. If it is paid once, the coin becomes $1+i$. If it is paid twice, it becomes $\left(1+\frac i2\right)^2=\frac34+i$. What does one own if it is paid at every moment? Does one get rich?
+   - *Afterwards the reader can* write a complex number as $re^{i\varphi}$ and calculate with it
+   - *Afterwards the reader can* find formulas for the cosine of a multiple angle and for a sum of waves
+   - *Afterwards the reader can* give all logarithms of a complex number
+   - *Afterwards the reader can* find the mistake in a calculation with complex powers
+   - *Needs* [Which functions turn sums into products?](#growing): The series turns sums into products, for complex numbers too.
+   - *Needs* [How are sine and cosine found without drawing?](#growing): The series of the cosine and the sine.
+   - *Needs* [Why do angles add when numbers are multiplied?](logic.md#quarter-turns): Lengths are multiplied and angles are added.
+   - *Helped by* [What turns products into sums?](#growing): A positive number has one real logarithm.
+   - *Helped by* [Which numbers come back to $1$?](logic.md#quarter-turns): The corners of a regular polygon.
+   - *Leads to* [How is a linear law of change solved?](linear.md#exponential): Growing, turning and a third thing are all that a linear law can do.
+   - *Leads to* [How much of each wave is in a function?](#fourier-series): The waves $e^{int}$ are easier to handle than cosines and sines.
+   - *Leads to* [How does one measure the angle along a path?](topology.md#loops-first): One can choose a logarithm along a path. Back at the start it may have changed.
+   - *Leads to* [What does complex differentiability say about directions?](#holomorphic): The exponential has a slope in the plane, and it is itself.
+   - *For the writer:* The polygon of the payments is the picture, and the reader chooses the number of payments. Give the length and the angle of $\left(1+\frac{it}n\right)^n$ separately. The length lies between $1$ and $e^{t^2/2n}$. The angle is $n$ times the angle of $1+\frac{it}n$ and tends to $t$. That the same limit is the series is ana.exchange.eg-exponential. So there are two reasons for one formula, and they deserve a map of proofs. $e^{i\pi}=-1$ is then half a way round and no miracle. For the false rule take $e^{2\pi i}=1$ and raise it to the power $i$. Close with a sum of waves, x.ana.exp.many-waves, by a geometric sum.
 
 <a id="continuity"></a>
 
@@ -1061,10 +1136,12 @@ Because a complex derivative allows only one kind of map in the small, and this 
    - *Afterwards the reader can* explain why the two equations between partial derivatives are not enough at a single point
    - *Afterwards the reader can* say which angles a holomorphic function keeps, and what happens where its derivative is $0$
    - *Afterwards the reader can* differentiate a power series inside its disc
+   - *Needs* [Why do angles add when numbers are multiplied?](logic.md#quarter-turns): Multiplying by a complex number turns and stretches.
    - *Needs* [What takes the place of the slope?](#best-linear): A derivative is the linear map that a map follows near a point.
    - *Needs* [Is it enough to know how a map changes along the axes?](#best-linear): Partial derivatives, and why they may exist without a derivative.
    - *Needs* [What does a power series do at its border?](#series): A power series converges inside a disc.
    - *Needs* [What can one do in a space whose points are maps?](#operators): Multiplication by $i$ is a quarter turn, and $e^{it}$ is a turn by $t$.
+   - *Helped by* [Why is an imaginary power a turn?](#growing): The exponential function in the plane.
    - *Helped by* [What does an eigenvalue depend on?](linear.md#invariant): The quarter turn and the number $i$.
    - *Leads to* [When does a round trip cost nothing?](#holomorphic): The part with $\bar h$ comes back as the area that a loop encloses.
    - *Leads to* [Why can every simply connected region become a disc?](#conformal): Which regions can be carried onto each other without squeezing small circles?
@@ -1292,6 +1369,7 @@ Think of a function that repeats after every full round of a circle. Among such 
    - *Afterwards the reader can* explain why later waves do not change the earlier shares, and what is special about the waves here
    - *Afterwards the reader can* say what the sum of squares shows and what it does not show
    - *Afterwards the reader can* find all continuous functions that a half-turn, or every shift, multiplies by a number
+   - *Needs* [Why is an imaginary power a turn?](#growing): The waves $e^{int}$ and how they are multiplied.
    - *Needs* [How is the shadow of a vector computed?](linear.md#nearest): The nearest point of a subspace, and an orthonormal basis.
    - *Needs* [What does positivity add?](linear.md#nearest): The length that belongs to a positive form, and the inequality of Cauchy and Schwarz.
    - *Needs* [Which areas can be calculated?](#riemann-integral): Integrals of continuous functions, and integration by parts.
@@ -1523,7 +1601,7 @@ On a circle the frequencies are whole numbers. On the line every real number is 
 ### Why can a function and its frequencies not both be concentrated?
 
 1. **What does it cost to be narrow?** 4 atoms.
-   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [What fills the gaps between functions?](#limit-integral) · [Where does a scaling function come from?](#wavelets)
+   - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [Which operators are almost finite?](#compact-operators) · [How does one calculate with slopes, and what do they force?](#derivative-first) · [Can a function hide from all waves?](#fourier-series) · [How is a function recovered from its transform?](#fourier-transform) · [How is a product of sums bounded?](#inequalities-ana) · [What fills the gaps between functions?](#limit-integral) · [What are the three theorems?](#limit-integral) · [Which areas can be calculated?](#riemann-integral) · [Why are area and slope inverse to each other?](#riemann-integral) · [Where does a scaling function come from?](#wavelets)
 2. **What happens on a finite group?** *(bridge)* 4 atoms.
    - *Needs, traced:* [How is a determinant computed cleverly?](linear.md#determinant) · [What if a prime divides almost all coefficients?](rings.md#polynomials)
    - Joins: [What do its maps to the circle know about an abelian group?](groups.md#duality-ab)
@@ -1883,7 +1961,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 1. **What is the exponential of an unbounded operator?** 4 atoms.
    - *Needs, traced:* [Why are area and slope inverse to each other?](#riemann-integral)
 2. **What do these motions do in the long run?** 4 atoms.
-   - *Needs, traced:* [Does such a motion exist?](probability.md#brownian) · [What is the exponential of an unbounded operator?](#evolution)
+   - *Needs, traced:* [When has one measure a density for another?](#averages) · [Does such a motion exist?](probability.md#brownian) · [What is the exponential of an unbounded operator?](#evolution) · [What remains of all this when the dimension is infinite?](linear.md#spectral)
 3. **Why do unitary motions come from self-adjoint operators?** 1 atoms.
    - *Needs, traced:* [What is the exponential of an unbounded operator?](#evolution)
 
@@ -1896,7 +1974,7 @@ A sum over the edge, with its direction, counts something inside. On a line this
 2. **Is there a best one at all?** 3 atoms.
    - *Needs, traced:* [When is a function the integral of its derivative?](#averages) · [What do ever finer stripes tend to?](#banach) · [What equation must a best function satisfy?](#best-function) · [When does a law of change fix the future?](#contraction) · [Why is uniform convergence the right notion?](#function-limits) · [What does the slope promise?](#optimise)
 3. **When does a continuous symmetry give a conserved quantity?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [What equation must a best function satisfy?](#best-function) · [When does a law of change fix the future?](#contraction)
+   - *Needs, traced:* [What equation must a best function satisfy?](#best-function) · [Does it matter in which direction one differentiates first?](#best-linear) · [What takes the place of the slope?](#best-linear) · [When does a law of change fix the future?](#contraction) · [What does the sign of a slope say?](#derivative-first)
    - Joins: [What stays constant while everything moves?](physics.md#conserved) · [Why does a motion make its action stationary?](physics.md#action)
 
 <a id="control"></a>
@@ -1915,9 +1993,10 @@ A sum over the edge, with its direction, counts something inside. On a line this
 ### How fast can one walk downhill?
 
 1. **What does the slope promise?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How is a product of sums bounded?](#inequalities-ana) · [Why are area and slope inverse to each other?](#riemann-integral)
+   - *Needs, traced:* [What can be reached from a few vectors?](linear.md#adding-scaling) · [What does a closed interval give?](#continuity) · [How is a product of sums bounded?](#inequalities-ana) · [How is a sum compared with an integral?](#riemann-integral) · [Why are area and slope inverse to each other?](#riemann-integral) · [What is the square root of a positive operator?](linear.md#spectral) · [Why has a real symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **What can be done with noise?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What does the slope promise?](#optimise)
+   - *Needs, traced:* [How well does a polynomial follow a function?](#derivative-first) · [What does the slope promise?](#optimise) · [What is $e$?](#series)
+   - *For the writer:* End with the game in ana.optimisation.weights. If one player learns from experts and the other always gives a best answer, the minimax theorem geo.convex.minimax follows, with a way to compute the value.
 
 <a id="orthogonal-polys"></a>
 
@@ -2029,6 +2108,7 @@ Then it is no longer free to begin as it likes, and there may be one solution, n
    - *Afterwards the reader can* calculate the tones of a given string by trial, by shooting from one end
    - *Afterwards the reader can* say which ends give two shapes for one tone, and why the theorem does not speak of them
    - *Afterwards the reader can* estimate high tones from the time of travel
+   - *Needs* [How are sine and cosine found without drawing?](#growing): Sine and cosine, their slopes and their zeros.
    - *Needs* [What does a push at one place do everywhere?](#two-ends): What two solutions exchange, and one solution for each start.
    - *Needs* [What does the sign of a slope say?](#derivative-first): A slope with one sign means one direction.
    - *Helped by* [What does a closed interval give?](#continuity): A continuous function that starts below a value and ends above it takes it.

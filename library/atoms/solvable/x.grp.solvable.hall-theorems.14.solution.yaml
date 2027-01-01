@@ -28,6 +28,25 @@ references:
 - tech.carry-over-by-analogy
 - tech.squeeze-by-coprime-divisibility
 - x.grp.solvable.hall-theorems.15
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The definition of a Hall subgroup gives that $|H|$ is coprime to $[G:H]$.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The proof sets $K = N_G(H)$ and uses that $H$ is normal in $K$ and that $g \in N_G(K)$ gives $gKg^{-1} = K$.
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The identity $[G:H] = [G:K][K:H]$ shows that $[K:H]$ divides $[G:H]$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives the order $|gHg^{-1}H|/|H| = |gHg^{-1}|/|gHg^{-1} \cap H|$ of the image in $K/H$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of the image in $K/H$ divide $[K:H]$ and makes it a divisor of $|H|$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The argument considers the image of $gHg^{-1}$ in $K/H$ and uses that this image is a subgroup of $K/H$.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]]: the image of $gHg^{-1}$ in $K/H$ has order dividing $|H|$

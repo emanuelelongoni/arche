@@ -37,3 +37,16 @@ references:
 - grp.foundations.false-product-of-finite-orders-finite
 - grp.foundations.order-of-commuting-product
 - grp.zoo.s3
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Every instance compares the order of a product or sum with the orders of the two elements.
+- atom: grp.foundations.eg-orders-of-residues-mod-12
+  capability: apply
+  reason: The orders in the first case are read off from the formula $12 / \gcd(12, k)$ for the order of the residue $k$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second case multiplies the transposition $(1\,2)$ and the $3$-cycle $(1\,2\,3)$ in $S_3$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The law $(ab)^k = a^k b^k$ for commuting $a$ and $b$ is what bounds the order of the product in the abelian case and is missing in $S_3$.

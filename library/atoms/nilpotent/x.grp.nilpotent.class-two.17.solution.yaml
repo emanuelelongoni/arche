@@ -18,6 +18,25 @@ references:
 - grp.actions.class-equation
 - grp.pgroups.extraspecial-classes
 - tech.commutator-map-is-a-homomorphism
+requires:
+- atom: grp.nilpotent.eg-extraspecial-from-a-dot-product
+  capability: read
+  reason: It gives the centre $Z$ of order $p$, the equality $G' = Z$ and the order $p^{2n+1}$ used in the count.
+- atom: grp.nilpotent.hall-witt
+  capability: read
+  reason: 'It fixes the commutator convention in which the class is written as $\lbrace g[g, h] : h \in G\rbrace$.'
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: 'The definition of the conjugacy class together with the commutator convention gives the class description $\lbrace g[g, h] : h \in G\rbrace$.'
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Central elements form one-element classes, so the $p$ elements of $Z$ give $p$ classes of size $1$.
+- atom: tech.commutator-map-is-a-homomorphism
+  capability: apply
+  reason: It makes $h \mapsto [g, h]$ a homomorphism into $G' = Z$ when $g \notin Z$ has central commutators.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $Z$ has prime order $p$ and the image of the nontrivial map is a subgroup, that image must be all of $Z$.
 annotations:
   technique_note:
   - '[[tech.commutator-map-is-a-homomorphism]].'

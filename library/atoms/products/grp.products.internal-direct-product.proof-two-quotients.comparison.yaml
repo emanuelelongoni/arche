@@ -21,3 +21,22 @@ source_proof_group:
 - grp.products.internal-direct-product.proof-two-quotients
 references:
 - grp.products.crt
+requires:
+- atom: grp.products.internal-direct-product.proof-multiplication-map
+  capability: read
+  reason: The multiplication-map proof is one of the two proofs compared, including its kernel computation and its use of commuting.
+- atom: grp.products.internal-direct-product.proof-two-quotients
+  capability: read
+  reason: The two-quotients proof is the other proof compared, including its maps to two quotients and its avoidance of commuting.
+- atom: grp.products.internal-direct-product
+  capability: state
+  reason: The comparison distinguishes proofs using the hypotheses $HK = G$ and $H \cap K = \lbrace e \rbrace$ of the recognition theorem.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The two-quotients proof maps $G$ to two quotient groups, so their construction must be understood.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: read
+  reason: The multiplication-map proof gets elementwise commuting from the lemma that normal subgroups meeting in the identity commute.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The comparison names the kernel of the multiplication map and writes its computation, so the kernel of a homomorphism must be understood.

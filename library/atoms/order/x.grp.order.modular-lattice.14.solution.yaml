@@ -26,6 +26,31 @@ references:
 - grp.order.ore-locally-cyclic.proof-ab-is-central-then-a-klein-quotient
 - grp.zoo.d4-quotient-by-centre
 - tech.lift-from-a-quotient
+requires:
+- atom: grp.order.eg-diamonds-among-normal-subgroups
+  capability: apply
+  reason: The diamonds listed for $V_4$, $Q_8$ and $D_4$ are the copies of $M_3$ that make their normal subgroup lattices non-distributive.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The fact that a chain is distributive supplies the positive half of part (a).
+- atom: grp.order.m3-n5-criterion
+  capability: apply
+  reason: The criterion with $M_3$ turns the absence or presence of such a sublattice into distributive or non-distributive.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The definition of a normal subgroup shows that every subgroup of the abelian group $G/N$ is normal, so correspondence gives normality in $G$.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: The correspondence theorem makes $M \mapsto M/N$ an isomorphism from the interval above $N$ onto the subgroups of $G/N$ and preserves normality.
+- atom: grp.products.subgroups-of-cp-squared
+  capability: apply
+  reason: The subgroups of $C_p \times C_p$ supply the three order-$p$ subgroups that form $M_3$ with the trivial and whole subgroups.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: The meaning of a sublattice is needed to say that the interval above $N$ is a sublattice of $\operatorname{NSub}(G)$ and contains a copy of $M_3$.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: The example gives the chains of normal subgroups of $S_3$, $A_4$ and $S_4$ used in part (a).
 annotations:
   technique_note:
   - '[[tech.lift-from-a-quotient]]: the diamond is found in $G/N$ and lifted to the subgroups containing

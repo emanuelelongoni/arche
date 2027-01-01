@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: grp.chars.induced-formula
+  capability: apply
+  reason: The proof defines the induced class function by this formula and uses it to evaluate the induced function at an element.
+- atom: grp.induction.decomposition
+  capability: apply
+  reason: Step 3 uses part (b) to rewrite $|G|\chi$ as a sum of induced products of class functions.
+- atom: grp.extensions.character
+  capability: read
+  reason: The proof works with complex characters, class functions and characters of degree $1$, for which the character entry supplies the definitions.
+- atom: grp.extensions.abelian-groups-have-only-one-dimensional-irreducibles
+  capability: apply
+  reason: Step 2 uses that an induced character of the abelian cyclic subgroup $C$ is a sum of characters of degree $1$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof sums over cyclic subgroups $C$ and speaks of the elements $x$ that generate $C$.
 proves: grp.induction.artin
 parts:
 - id: idea

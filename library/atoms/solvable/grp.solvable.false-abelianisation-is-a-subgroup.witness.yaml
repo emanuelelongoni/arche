@@ -14,6 +14,19 @@ refutes: grp.solvable.false-abelianisation-is-a-subgroup
 references:
 - grp.classification.order-8
 - grp.classification.order-up-to-7
+requires:
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: The witness speaks of the abelianisation of $Q_8$, so the quotient by its derived subgroup must be available.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It supplies that the abelianisation of $Q_8$ is a Klein four-group, the value used to test the false claim.
+- atom: grp.zoo.v4
+  capability: read
+  reason: A Klein four-group has three elements of order $2$, so having only $-1$ rules out such a subgroup inside $Q_8$.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: apply
+  reason: It states that $-I$ is the only element of order $2$ in $Q_8$, whose elements it lists, so no subgroup of $Q_8$ can have three elements of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/First/B03.lean
   declaration: Arche.Lessons.Sol.First.B03.abelianization_not_a_subgroup

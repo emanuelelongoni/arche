@@ -132,7 +132,7 @@ $$a^q = e, \qquad b^p = e, \qquad ba = a^sb .$$
 The third rule is $bab^{-1} = a^s$, written so that one sees what it is good for. It brings a letter $b$ past a letter $a$. With it [every product of the two letters can be sorted][^sorted], first the powers of $a$ and then those of $b$. The first two rules make the exponents small. So whatever two elements obey these rules, they generate at most the $pq$ elements $a^ib^j$ with $0 \le i < q$ and $0 \le j < p$.
 
 [^sorted]: ![sorted]
-  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The pale dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
+  The $21$ elements $a^ib^j$ for $q = 7$, $p = 3$ and $s = 2$, one row for each $j$ and one column for each $i$. The lower left dot is $e$. The lines join $x$ in one row with $bx$ in the next, and each step doubles $i$. The lines from the last row back to the first are not drawn.
 
 At most: but do the rules leave that many? A rule can have consequences that one did not intend.
 

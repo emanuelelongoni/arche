@@ -18,3 +18,10 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.zoo.affine-group-of-fp
+  capability: read
+  reason: The group $G_{p,d}$ in the question is the subgroup of affine maps $x \mapsto cx+k$ of $\mathbb{F}_p$ with $c^d=1$, so its place inside the affine group must be understood.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks to count conjugacy classes and to guess their sizes, so the meaning of conjugate elements and of their classes is needed.

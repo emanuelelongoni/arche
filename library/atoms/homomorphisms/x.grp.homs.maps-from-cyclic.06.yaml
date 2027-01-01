@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question concerns homomorphisms $f,g$ from the additive groups $\mathbb{Z}/12$ and $\mathbb{Z}$ into $G$, so preservation of sums is part of the notion.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The domain $\mathbb{Z}/12$ must be read as the additive group of residue classes modulo $12$, in which the elements $3$ and $4$ are compared.

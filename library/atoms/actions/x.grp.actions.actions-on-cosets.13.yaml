@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis and conclusions use the finiteness and value of the coset index $[G:H]$.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The map $f$ is between the coset spaces $G/H$ and $G/K$ with their left actions.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The question assumes an equivariant map between the two coset spaces.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (c) describes the fibre using the conjugate subgroup $aKa^{-1}$.

@@ -14,3 +14,10 @@ source:
   last: 575
 refutes: grp.nilpotent.false-jacobi-without-conjugates
 references: []
+requires:
+- atom: grp.nilpotent.hall-witt
+  capability: state
+  reason: The commutators are computed with the convention $[a,b]=a^{-1}b^{-1}ab$ of the Hall–Witt identity.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The three commutators in $S_4$ and their product are computed in cycle notation.

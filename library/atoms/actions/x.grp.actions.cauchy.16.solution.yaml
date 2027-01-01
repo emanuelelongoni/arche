@@ -24,6 +24,25 @@ references:
 - grp.actions.solutions-of-x-to-the-p
 - grp.zoo.elementary-abelian
 - tech.count-elements-by-order
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem gives that $p$ divides $|G|$ from a subgroup of order $p$.
+- atom: grp.actions.solutions-of-x-to-the-p
+  capability: apply
+  reason: Its count of subgroups of order $p$ is $1$ modulo $p$, so more than one subgroup means at least $p + 1$.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: It makes the elements of order $p$ fill blocks of $p - 1$, giving at least $(p - 1)(p + 1)$ elements earlier and $8 / 2 = 4$ subgroups in the example.
+- atom: grp.products.direct-product
+  capability: read
+  reason: It defines componentwise multiplication in $C_3 \times C_3$, which gives $(x, y)^3 = (x^3, y^3)$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: It supplies the cyclic group $C_3$ and its elements needed to evaluate $(x, y)^3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: It tells us that a non-identity element whose cube is $e$ has order $3$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

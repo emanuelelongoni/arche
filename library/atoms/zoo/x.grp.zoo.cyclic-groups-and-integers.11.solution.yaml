@@ -26,6 +26,19 @@ references:
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 - tech.pin-down-a-map-by-generator-images
 - x.grp.zoo.cyclic-groups-and-integers.09
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f$ is checked to satisfy $f(x + x') = f(x) + f(x')$, and $f(0) = 0$ is used.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: In $\mathbb{Z}/m$ every $x$ is the multiple $x \cdot 1$ and $m \cdot 1 = 0$, and in $\mathbb{Z}/n$ the operation is reduction $r_n$.
+- atom: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+  capability: apply
+  reason: Steps 1 and 2 of this proof are cited for $r_n(xy + x'y) = f(x) + f(x')$.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The number of solutions of $my = 0$ in $\mathbb{Z}/n$ is $\gcd(m, n)$, which is the count given by the theorem on how many solutions a linear congruence has.
 annotations:
   technique_note:
   - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator $1$, which

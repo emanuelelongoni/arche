@@ -12,3 +12,10 @@ source:
   last: 448
 references:
 - grp.permutations.cycle-decomposition
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim's product of cycles of lengths $k_1, \dots, k_r$ and its product of two transpositions depend on the definition of a cycle and of its length given there.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The assertion that the resulting permutation has cycles of the stated lengths uses the list of cycle lengths recorded in the cycle type defined there.

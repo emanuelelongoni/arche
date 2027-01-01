@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.eg-kernel-onto-c3
+  capability: read
+  reason: The group $K$ whose Schreier transversals are to be counted is the kernel described in this example.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The question asks how many Schreier transversals of $K$ there are.
+- atom: grp.free.schreier-basis
+  capability: read
+  reason: The number of elements in the free basis attached to each transversal is governed by the Schreier basis theorem.

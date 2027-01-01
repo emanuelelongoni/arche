@@ -18,3 +18,19 @@ task:
   form: explore
 references:
 - grp.extensions.false-commutators-fill-the-derived-subgroup
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The construction uses a vector space over $\mathbb{F}_2$ with basis $e_{ij}$, so basis and linear combinations in $W_d$ must be understood.
+- atom: grp.cosets.centre
+  capability: read
+  reason: 'Part (a) asks for $n = [G_d : Z(G_d)]$, where $Z(G_d)$ is the centre.'
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The number $n = [G_d : Z(G_d)]$ in part (a) is an index of a subgroup.'
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (a) and part (b) concern $G_d'$ and its size.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: Part (b) asks for the number of commutators of $G_d$.

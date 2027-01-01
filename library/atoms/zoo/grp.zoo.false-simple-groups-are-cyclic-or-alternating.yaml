@@ -11,3 +11,13 @@ source:
   first: 616
   last: 624
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim restricts attention to finite simple groups, so the definition of a simple group is its subject.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first alternative says the group is cyclic of prime order, so the definition of a cyclic group is needed.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The second alternative names the alternating group $A_n$ in every degree from $5$ upward, so its definition is needed.

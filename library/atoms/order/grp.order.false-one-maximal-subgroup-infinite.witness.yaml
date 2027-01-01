@@ -13,3 +13,19 @@ source:
 refutes: grp.order.false-one-maximal-subgroup-infinite
 references:
 - grp.order.false-proper-subgroup-in-maximal
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The witness works in $\mathbb{Q} \times C_2$ with $C_2 = \lbrace 0, 1 \rbrace$, so the reader needs the definition of the direct product to multiply its elements.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The witness asserts that the only maximal subgroup is $\mathbb{Q} \times \lbrace 0 \rbrace$, so the reader needs the definition of a maximal subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness shows that $\mathbb{Q} \times C_2$ is not cyclic, so the reader needs the definition of a cyclic group.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: The witness uses that a cyclic group is finite or isomorphic to $\mathbb{Z}$, which is the classification of cyclic groups.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The element $(0, 1)$ has order $2$, which $\mathbb{Z}$ does not have, so the reader needs the definition of the order of an element.

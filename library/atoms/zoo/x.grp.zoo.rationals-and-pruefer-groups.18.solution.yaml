@@ -20,6 +20,28 @@ references:
 - grp.products.direct-product
 - grp.zoo.pruefer-group-subgroups
 - grp.zoo.v4
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The four answers repeatedly use an element being of order $2$ or of infinite order, so the order of an element is needed.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Part (a) compares the order of $\overline{1/2}$ under an isomorphism, and part (d) excludes a subgroup isomorphic to $\mathbb{Z}$ because $\mathbb{Z}$ has an element of infinite order.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: Parts (a), (c) and (d) use its statements on orders, the layers $L_n$, and $\mathbb{Z}(p^\infty)/L_n \cong \mathbb{Z}(p^\infty)$.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The elements $(-1, 1)$ and $(1, -1)$ and the subgroup lists $A$ and $B$ live in the direct product, so its componentwise product is used.
+- atom: grp.products.eg-roots-of-unity
+  capability: read
+  reason: The entries $(-1, 1)$ and $(1, -1)$ belong to the multiplication factors of the product, so the identification of those factors is needed.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The class $\overline{1/2}$ in $\mathbb{Z}(2^\infty)$ and the quotient groups in the other parts need the definition of these fraction groups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (c) treats the quotient by $L_n$ and uses the displayed isomorphism $\mathbb{Z}(p^\infty)/L_n \cong \mathbb{Z}(p^\infty)$.
 annotations:
   technique_note:
   - None from the registry. Each part compares a property that isomorphisms preserve (orders of elements, the shape

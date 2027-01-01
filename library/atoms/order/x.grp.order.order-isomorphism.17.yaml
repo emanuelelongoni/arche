@@ -15,3 +15,19 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.subgroups-form-a-complete-lattice
+  capability: read
+  reason: The subgroup posets whose possible shape the question describes are the sets of subgroups ordered by inclusion.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The question speaks of a least element and a different greatest element of the poset.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The elements strictly between the ends are required to be pairwise incomparable, so the antichain condition must be understood.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) speaks of proper non-trivial subgroups, so the definition of a subgroup is used.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The question restricts to finite groups, so finiteness and the finite order of a group must be known.

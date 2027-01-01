@@ -18,3 +18,10 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The computation is in $S_3$, so the reader needs the symmetric group and its permutation products.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The factors $(1\,2)$ and $(2\,3)$ are cycles, and evaluating them on $1,2,3$ uses the cycle definition.

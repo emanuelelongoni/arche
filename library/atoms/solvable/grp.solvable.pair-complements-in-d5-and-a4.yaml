@@ -55,3 +55,28 @@ references:
 - grp.zoo.a4-normal-subgroups
 - grp.zoo.dn
 - x.grp.solvable.schur-zassenhaus.06
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Case 1 starts from the dihedral group $D_5$ with its rotations, reflections and the relation between them.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: Case 2 needs that $V$ is a normal subgroup of $A_4$.
+- atom: grp.products.complement
+  capability: read
+  reason: Both cases identify the subgroups that meet $V$ or the rotations only in the identity, so the notion of a complement is used throughout.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Case 1 computes the order of a complement and of the product of the rotations with a reflection by the subgroup product formula.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Case 2 uses Lagrange's theorem to see that a subgroup of order $3$ meets $V$ only in the identity.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Case 2 obtains the order $12/4=3$ of the stabiliser $A_{4,i}$ from the orbit-stabiliser theorem.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Case 2 identifies the conjugates of a stabiliser with the stabilisers of the moved points, so that elements of $V$ carry the complements as they carry the points.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The descriptions of reflections of order $2$ and of the cyclic subgroup of order $5$ use the definition of the order of an element.

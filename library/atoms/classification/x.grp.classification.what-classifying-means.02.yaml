@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question names $D_4$, so its description as the symmetry group of the square is needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question names $Q_8$, so its definition and multiplication are needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The task is to decide whether $D_4$ and $Q_8$ are isomorphic and to prove the answer.

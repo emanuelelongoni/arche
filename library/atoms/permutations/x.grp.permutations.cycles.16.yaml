@@ -15,3 +15,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Parts (a) and (b) ask for symmetries written in cycle notation and for the resulting elements of $S_3$ and $S_4$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part (b) says that the permutations of the square's corners coming from symmetries form a subgroup of $S_4$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (b) asks for the index of that subgroup in $S_4$.

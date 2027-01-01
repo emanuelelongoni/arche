@@ -36,6 +36,49 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.fibres-are-cosets
 - tech.interpret-the-fixed-points
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: For a $3$-cycle $c$, fixing $gH$ means $g^{-1}cg\in H$, and in (c) left multiplication gives the action on the cosets of $H'$.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: It shows that the conjugate $g^{-1}cg$ is again a $3$-cycle, as used in (a).
+- atom: grp.permutations.cycle
+  capability: read
+  reason: A $3$-cycle fixes three points, and the cycle terminology also interprets the six-point types appearing in (a) and (b).
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It writes every permutation of the six points as disjoint cycles, which licenses reading its order and fixed-point-free possibilities from the cycle lengths.
+- atom: grp.linear.fixed-points-of-mobius-maps
+  capability: apply
+  reason: It gives that an element of $H$ other than the identity fixes at most two of the six points.
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: Since $\alpha$ is an isomorphism, the image of a $3$-cycle has order $3$, and the order tests in (b) are preserved.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives that the order is the lcm of the cycle lengths, which forces a fixed-point-free permutation of order $3$ on six points to be two disjoint $3$-cycles and restricts the possible order-$2$ cycle types.
+- atom: grp.linear.s6-outer-automorphism-from-pgl2-f5
+  capability: apply
+  reason: The theorem sends the set $\mathcal{T}$ of transpositions into the set $\mathcal{T}_3$ of triple transpositions, and it also records that $H$ is transitive on the six points.
+- atom: comb.count.binomial
+  capability: read
+  reason: It supplies the count $|\mathcal{T}|=\binom{6}{2}=15$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule gives $|\mathcal{T}_3|=5\cdot3\cdot1=15$ and the count of the $30$ elements in $\mathcal{T}\cup\mathcal{T}_3$.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: An injective map between the two $15$-element sets is onto, and therefore gives $\alpha(\mathcal{T})=\mathcal{T}_3$.
+- atom: grp.permutations.unique-subgroup-of-index-two
+  capability: apply
+  reason: Because $\alpha(A_6)$ is a subgroup of index $2$ in $S_6$, it must equal $A_6$.
+- atom: grp.permutations.even-and-odd
+  capability: apply
+  reason: Parity separates the two kinds of involutions and shows that the remaining order-$2$ elements are products of two disjoint transpositions, hence even.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: In (c), the equality $gH'=g'H'$ is equivalent to $g^{-1}g'$ fixing $6$, which makes the numbering by $g(6)$ well defined.
 annotations:
   technique_note:
   - '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c) the cosets

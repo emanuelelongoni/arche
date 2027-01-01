@@ -32,6 +32,28 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.compare-sizes-to-force-equality.eg-order-pq-is-a-product
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: Cancellation on the left by $g$ completes the step from $ghg^{-1} = gh'g^{-1}$ to $h = h'$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Cancellation on the right by $g^{-1}$ is the first half of the cancellation that turns $ghg^{-1} = gh'g^{-1}$ into $h = h'$.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: The map $h \mapsto ghg^{-1}$ is onto $gHg^{-1}$ by the definition of the conjugate subset.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis gives the same finite number of left cosets in $G/H$ and $G/K$, which is what part (b) counts.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Part (b) uses the left coset sets $G/H$ and $G/K$ and the cosets $gH$, $gK$, $kH$ and $eH$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The steps from $gH=g'H$ to $g^{-1}g'$ lying in $H$ and from $kH=eH$ to $k$ lying in $H$ use the criterion for equality of left cosets.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: A surjection from the finite set $G/H$ onto the equally sized set $G/K$ is injective, which yields $kH = eH$ whenever $kK = eK$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (a) and (b); [[tech.test-against-infinite-groups]] in

@@ -12,3 +12,13 @@ source:
   last: 553
 references:
 - grp.products.centre-of-product
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The claim compares the centres $Z(N \rtimes H)$ and $Z(N) \times Z(H)$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: '$N \rtimes H$ is the semidirect product whose centre is in question.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The right-hand side $Z(N) \times Z(H)$ is an external direct product.

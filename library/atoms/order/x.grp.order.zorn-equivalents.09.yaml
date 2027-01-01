@@ -21,3 +21,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The problem states that the axiom of choice is assumed and asks whether the successive choices justify a contradiction, so the choice principle must be understood.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The claimed proof defines a set $C$ from the sequence $x_n$ and calls it a chain, so the definition of a chain is needed.
+- atom: grp.order.supremum
+  capability: read
+  reason: The hypothesis speaks of every chain having an upper bound and the proof uses an upper bound $u$, so the definition of upper bound is required.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The conclusion turns on whether $u$ is maximal, so the definition of a maximal element is needed.

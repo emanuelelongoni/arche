@@ -28,6 +28,25 @@ references:
 - grp.extensions.schur-zassenhaus-abelian-kernel
 - grp.zoo.f20-data-sheet
 - x.grp.extensions.derivations-and-schur-zassenhaus.01
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: apply
+  reason: The solution reads $G(5, 4, r)$ through the subgroup $\langle a \rangle$, the complement $\langle b \rangle$, and the action $t \cdot x = rx$.
+- atom: grp.products.complement
+  capability: read
+  reason: The first step uses that the subgroup $\langle b \rangle$ is a complement of $A = \langle a \rangle$.
+- atom: grp.extensions.complements-and-h1
+  capability: apply
+  reason: The solution uses the correspondence between complements and derivations $Q \to A$, and between their conjugacy classes and the elements of $H^1(Q, A)$.
+- atom: grp.extensions.h1-of-cyclic
+  capability: apply
+  reason: The formulas $|Z^1(Q, A)| = |\ker N|$ and $|H^1(Q, A)| = |\ker N| \,/\, |(1 - t)A|$ with $N(x) = (1 + r + r^2 + r^3)x$ give the three counts.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: The second way uses that, since $5$ and $4$ are coprime, the complements are the Sylow $2$-subgroups and are conjugate.
+- atom: grp.actions.number-of-conjugates
+  capability: apply
+  reason: It counts the complements as the index of the normaliser of $\langle b \rangle$, which is $5$ in the two non-normal cases.
 annotations:
   technique_note:
   - None from the registry. The solution applies the description of $H^1$ of a cyclic group directly.

@@ -17,6 +17,22 @@ techniques: []
 references:
 - grp.series.butterfly-grid
 - grp.series.series-on-subgroups-and-quotients
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The counterexample must show that ℤ/6 with $\langle3\rangle$ and with $\langle2\rangle$ are subnormal series in order to refute the claimed mixed insertion.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since ℤ/6 is abelian, every subgroup is normal, which makes both displayed series subnormal.
+- atom: grp.series.refinement
+  capability: apply
+  reason: The failure is that $\langle2\rangle$ does not contain $\langle3\rangle$, so the proposed inserted chain is not a descending refinement of the first series.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The assertion that (6) and (7) follow once (5) is granted uses the meaning of normality in the subgroup $H_i \cap K_{n-1}$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: Step (1), that each $H_i\cap K_j$ is a subgroup of $H_i$, rests on intersections of subgroups being subgroups.
 annotations:
   technique_note:
   - None from the registry. Each step is checked against the hypotheses, and the one that uses an unproved

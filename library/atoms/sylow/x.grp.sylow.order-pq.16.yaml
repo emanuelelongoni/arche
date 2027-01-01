@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks for the size and structure of the automorphism group of $G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It also asks that this automorphism group be isomorphic to the group $A$ of affine maps.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The maps $x \mapsto cx + d$ with $c \ne 0$ are defined on the prime field $\mathbb{Z}/q$.

@@ -14,3 +14,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The question counts tuples with $\langle x,y\rangle=G$ and triples that generate their group.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (a) counts generating pairs of $Q_8$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The groups $C_3\times C_3$ and $C_2\times D_4$ are direct products.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The cyclic groups $C_3$ and $C_2$ occur as factors in the listed products.
+- atom: grp.zoo.heisenberg-p
+  capability: read
+  reason: Part (c) counts generating pairs of the Heisenberg group of order $27$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (d) asks for generating triples of $C_2\times D_4$.

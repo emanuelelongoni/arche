@@ -16,6 +16,13 @@ source:
   last: 172
 references:
 - grp.foundations.false-closed-subset-keeps-the-neutral-element
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: Being closed is defined separately for nullary, unary and binary operations on $A$.
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: The claim says that a closed subset is a structure of the same signature and inherits the equational laws of $A$.
 relations:
 - relation: specialises
   target: grp.order.intersection-structure

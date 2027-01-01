@@ -13,3 +13,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The group is $Q_{16}=\mathrm{Dic}_4$ with standard generator satisfying $|a|=8$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The question asks for the conjugacy classes of the group.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The question asks for the class equation.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the order of the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The question asks for the order of the derived subgroup.

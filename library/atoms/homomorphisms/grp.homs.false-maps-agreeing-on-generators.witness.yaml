@@ -13,3 +13,10 @@ source:
 refutes: grp.homs.false-maps-agreeing-on-generators
 references:
 - grp.homs.determined-on-generators
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The element $a$ is the generator on which the two maps agree for $G = H = C_3 = \langle a \rangle$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The group $C_3 = \langle a \rangle$ has prime order $3$, so $e,a,a^2$ are its distinct elements and $a^2 \ne e$.

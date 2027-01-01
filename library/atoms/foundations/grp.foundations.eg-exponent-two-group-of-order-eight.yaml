@@ -16,3 +16,13 @@ source:
   last: 316
 references:
 - grp.foundations.exponent-two-order
+requires:
+- atom: grp.foundations.exponent-two-order
+  capability: apply
+  reason: The conclusion $|G|=2^3$ and the product formula are those of this theorem.
+- atom: grp.foundations.exponent-two-order.proof-each-new-generator-doubles
+  capability: apply
+  reason: The chain $H_0$, $H_1$, $H_2$, $H_3$ and the subset-product argument follow this proof.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The multiplicative group of residues coprime to $24$ in which the example runs is the unit group described there.

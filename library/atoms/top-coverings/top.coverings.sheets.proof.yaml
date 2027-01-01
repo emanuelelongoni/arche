@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
 references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: The covering definition supplies the evenly covered sets, the sheets above them and the fibres over points.
+- atom: top.connected.in-one-piece
+  capability: apply
+  reason: Connectedness forces the nonempty set $W$, which is both open and closed, to be all of $X$.
+- atom: set.size.same-size
+  capability: read
+  reason: The proof compares fibres by pairing each fibre over an evenly covered point with the set of sheets and then comparing cardinalities.
 proves: top.coverings.sheets
 parts:
 - id: idea

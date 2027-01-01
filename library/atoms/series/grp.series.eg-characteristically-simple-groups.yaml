@@ -20,3 +20,22 @@ references:
 - grp.series.characteristically-simple-group
 - grp.series.false-characteristically-simple-is-a-product-of-simple-groups
 - grp.series.minimal-normal-is-characteristically-simple
+requires:
+- atom: grp.series.characteristically-simple-group
+  capability: state
+  reason: The entries $C_p^n$ and $A_5\times A_5$ are checked against the equivalence with being a product of copies of a simple group.
+- atom: grp.homs.centre-characteristic
+  capability: apply
+  reason: The subgroup of squares of $C_4$ is characteristic by the criterion for subgroups described without choices.
+- atom: grp.series.minimal-normal-is-characteristically-simple
+  capability: apply
+  reason: The last claim uses that every minimal normal subgroup is characteristically simple.
+- atom: grp.series.normal-subgroups-of-products-of-simple-groups
+  capability: state
+  reason: It lists the normal subgroups of $A_5\times A_5$ and shows that the swap exchanges the two middle ones.
+- atom: grp.permutations.a5-simple
+  capability: state
+  reason: The factors $A_5$ are non-abelian simple groups.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: state
+  reason: The claim that $C_2\times C_2$ is a minimal normal subgroup of $A_4$ needs the normal subgroups of $A_4$.

@@ -14,3 +14,22 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: Part (a) asks for all irredundant generating sets of $V_4$ and $S_3$.
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: Part (b) asks for $d(D_4)$, $d(Q_8)$ and $d(E)$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: Part (a) asks for all irredundant generating sets of $S_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Part (b) concerns the group $D_4$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Part (b) concerns the group $Q_8$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The group $E$ is built from triples of residues modulo $2$ under coordinatewise addition.

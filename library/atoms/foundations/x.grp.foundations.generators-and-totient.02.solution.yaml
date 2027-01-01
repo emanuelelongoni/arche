@@ -26,6 +26,16 @@ references:
 - grp.foundations.totient-sum
 - lesson.grp.foundations.subgroups-of-cyclic
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Part 1 turns the condition that $g^k$ generates the group into the coprimality condition on the exponent.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Parts 2 and 3 give the count of elements of order $d$ and the exponents giving orders $5$ and $6$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: The numerical counts and the listed values of the counting function use Euler's function.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]]: the thirty elements are sorted by order, with $\varphi(d)$ in the class of

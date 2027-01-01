@@ -21,6 +21,22 @@ references:
 - grp.sylow.false-prime-power-in-place-of-prime
 - grp.sylow.order-12
 - tech.count-elements-by-order
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The index $[A_4:H]=2$ and the membership of the $3$-cycles in $A_4$ use the definition of the alternating group.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The count of the $3$-cycles as the elements of order $3$ in $A_4$ rests on their description among the elements of $A_4$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The hypothesis $[A_4:H]=2$ makes $H$ normal by the theorem on subgroups of index $2$, so that $A_4/H$ can be formed.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $A_4/H$ is a group of order $2$ whose every class squares to the identity.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: Every $x$ of order $3$ is a square and therefore lies in $H$ by the theorem on what a subgroup of index $2$ contains.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

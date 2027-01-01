@@ -22,6 +22,22 @@ references:
 - grp.cosets.centre
 - grp.permutations.an-simple
 - grp.permutations.centre-of-sn
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The small cases use the definition of $A_n$ and the orders $|A_1|=1$, $|A_2|=1$ and $|A_3|=3$ from that entry.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The last argument says an abelian group equals its centre, so it uses the meaning of abelian.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final equality $Z(A_n)={e}$ is read from the definition of the centre as the elements commuting with every element of $A_n$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The 3-cycle $g=(b\,c\,d)$ gives $g(b)=c$ and fixes $a$, since $a$ is not among its entries.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: The chosen permutation $g=(b c d)$ is asserted to be even because it is a $3$-cycle.
 annotations:
   technique_note:
   - 'None from the registry. The solution does not relabel a cycle: it evaluates $g z g^{-1}$ at one point

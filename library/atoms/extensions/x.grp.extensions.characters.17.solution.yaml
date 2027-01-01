@@ -44,6 +44,28 @@ references:
 - grp.permutations.k-transitive
 - tech.count-orbits-by-averaging
 - tech.take-inner-products-with-the-irreducible-characters
+requires:
+- atom: grp.extensions.permutation-character
+  capability: apply
+  reason: The proof uses part 1 to write $\pi(g)$ as the number of fixed points and parts 2 and 3 for $\langle \pi,1_G\rangle$ and the character $\pi-1_G$.
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: It identifies the average number of fixed points on $X\times X$ with the number of orbits there.
+- atom: grp.extensions.character
+  capability: apply
+  reason: The expansion of $\langle \pi-1_G,\pi-1_G\rangle$ uses the inner product, its additivity, and $\langle 1_G,1_G\rangle=1$.
+- atom: grp.actions.transitive-action
+  capability: apply
+  reason: Transitivity makes $X$ a single orbit, which is used to show that the diagonal is a single orbit.
+- atom: grp.actions.orbit
+  capability: apply
+  reason: The proof says that $\Delta$ and its complement are unions of orbits and that each is a single orbit.
+- atom: grp.extensions.character-determines-representation
+  capability: apply
+  reason: It says that a character is irreducible exactly when its inner product with itself is $1$, which turns $\langle \pi-1_G,\pi-1_G\rangle=t-1$ into the criterion $t=2$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: Part (c) pairs the values $4,0,0,2,0$ of $\pi$ with classes containing $1,1,2,2,2$ elements.
 annotations:
   technique_note:
   - '[[tech.count-orbits-by-averaging]], [[tech.take-inner-products-with-the-irreducible-characters]].'

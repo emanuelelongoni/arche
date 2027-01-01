@@ -18,6 +18,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Because $w_j\in L$, each $w_j$ has integer coordinates over the basis $v_1,\dots,v_n$, so the columns of $W$ are written as the integer matrix $U$ in $W=VU$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: The equality $UU'=1$ gives $\det U\det U'=1$ because determinants multiply.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: When $\det U=\pm1$, the formula for the inverse from the adjugate shows that $U^{-1}$ is again an integer matrix.
+- atom: lin.volume.scaling
+  capability: apply
+  reason: The statement that the box has volume $|\det V|$ uses that the linear map $V$ scales volume by $|\det V|$.
 proves: geo.lattice.basis-change
 parts:
 - id: idea

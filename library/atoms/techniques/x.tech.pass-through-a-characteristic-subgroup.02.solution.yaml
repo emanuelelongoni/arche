@@ -24,6 +24,19 @@ references:
 - grp.sylow.order-pq
 - tech.narrow-the-sylow-count
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: A subgroup of order $5$ is a Sylow $5$-subgroup because $5$ is the full power of $5$ dividing $45$.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Existence guarantees that the Sylow $5$-subgroups being counted actually have order $5$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives that the number of Sylow $5$-subgroups divides $9$ and is congruent to $1$ modulo $5$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since the count forces the number of Sylow $5$-subgroups to be $1$, the unique one is normal.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] and [[tech.show-normal-by-uniqueness]].'

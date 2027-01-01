@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis that $g$ has order $m$ and the required cycle length $m$ use the definition of the order of an element.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question asks for the cycles of the permutation $\lambda_g$ and for a product of disjoint $m$-cycles.
+- atom: grp.permutations.orbits-of-a-permutation
+  capability: read
+  reason: Part (b) explicitly asks what the orbits of $\lambda_g$ are.

@@ -20,3 +20,19 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: All six statements concern presentations and finite presentations, including the effect of passing to a subset $R'$ of the relators.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (d) assumes $N\trianglelefteq G$ and then forms the quotient by this normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question in (d) is whether $G/N$ is finitely presented, so the quotient group by $N$ must be understood.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Part (d) says that $N$ is generated as a subgroup by finitely many elements, and part (e) concerns a subgroup of a finitely presented group.
+- atom: set.match.names
+  capability: read
+  reason: Part (b) speaks of a countable group and of countably many generators and relators, so the definition of a countable set is needed.

@@ -15,6 +15,13 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.source-coding
+  capability: read
+  reason: The question chooses a prefix code for the messages of $S$ and compares its average length, so the notion of a prefix code and average code length is needed.
+- atom: prob.finite.entropy
+  capability: read
+  reason: Part (a) is stated with $H(p)$ and $H(p')$, the entropies of the two possible chance distributions, and part (b) compares the code with entropy.
 exercises:
 - atom: prob.codes.excess
   capability: recognise

@@ -15,3 +15,13 @@ references:
 - grp.free.false-any-map-on-generators-extends
 - grp.free.false-same-relations-same-group
 - grp.free.presentation-recognition
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The witness uses the presentation $\langle a \mid a^4 \rangle$ and the condition that its relator holds, so presentation notation and relators must be understood.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: apply
+  reason: The identification $\langle a \mid a^4 \rangle \cong C_4$ and the cyclic groups $C_2$ and $C_4$ are supplied by the theorem on cyclic presentations.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $C_4$ and $C_2$ are cyclic groups of different orders, the theorem on the order of a cyclic group shows that they cannot be isomorphic.

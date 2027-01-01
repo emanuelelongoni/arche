@@ -20,6 +20,22 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: The proof uses the Hilbert inner product and squared norm to define $F$ and completeness to obtain the minimising limit $u$.
+- atom: ana.operators.continuous
+  capability: apply
+  reason: Continuity of the linear functional $f$ gives the constant $B$ such that $|f(x)|$ is at most $B$ times the norm of $x$.
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: The Cauchy estimate for $x_n-x_m$ is obtained from the parallelogram identity.
+- atom: ana.line.supremum
+  capability: apply
+  reason: The infimum $I$ and the choice of $x_n$ with $F(x_n)$ close to $I$ use the least-upper-bound property.
+- atom: ana.near.limits
+  capability: apply
+  reason: The limit $u$ of the Cauchy sequence and the continuity step $F(u)=I$ use the behavior of convergent sequences.
 proves: ana.measure.riesz
 parts:
 - id: idea

@@ -48,6 +48,34 @@ references:
 - grp.linear.sl2-f3-structure
 - tech.distinguish-by-an-invariant
 - tech.tabulate-and-guess
+requires:
+- atom: grp.linear.projective-groups
+  capability: apply
+  reason: The order identity $|PGL_n(\mathbb{F}_q)| = |SL_n(\mathbb{F}_q)| = d\,|PSL_n(\mathbb{F}_q)|$ used in part (a) is the comparison supplied by that definition.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: In part (b) the restriction of $\pi$ to $SL_n(\mathbb{F}_q)$ has kernel $Z(SL_n(\mathbb{F}_q))$ and image of index $1$ when $d=1$, as stated there.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: A trivial kernel makes the restriction of $\pi$ injective, and with image index $1$ this gives $SL_n(\mathbb{F}_q)\cong PGL_n(\mathbb{F}_q)$.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: The assertion that $Z(SL_n(\mathbb{F}_q))$ has order $d>1$ uses the scalar description of the centre of $SL_n$.
+- atom: grp.linear.projective-groups-centreless
+  capability: apply
+  reason: '$Z(PGL_n(\mathbb{F}_q))$ is trivial, which separates $PGL_n(\mathbb{F}_q)$ from the groups with nontrivial centre in part (c).'
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The subgroup $\lbrace 1 \rbrace \times C_d$ lies in the centre of $PSL_n(\mathbb{F}_q)\times C_d$, and the projection onto $C_d$ is a homomorphism of the direct product.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: An isomorphism preserves the centre and element orders, so the distinct centres and the elements of order $2$ counted in part (c) cannot be transported.
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The conclusion $I = g^2 = -(\det g) I$ for a non-scalar $g$ with $g^2=I$ comes from the two-by-two trace-determinant identity.
+- atom: grp.linear.sl-perfect
+  capability: apply
+  reason: '$SL_n(\mathbb{F}_q)$ is perfect away from $(2,2)$ and $(2,3)$, which supplies the commutator argument separating it from $PSL_n(\mathbb{F}_q)\times C_d$ when $(n,q)=(3,4)$ or $(4,3)$.'
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.distinguish-by-an-invariant]].'

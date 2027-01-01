@@ -17,3 +17,13 @@ source_proof_group:
 references:
 - grp.free.nielsen-schreier
 - grp.free.schreier-index-formula
+requires:
+- atom: grp.free.schreier-lemma.proof-cycles-in-the-coset-graph
+  capability: read
+  reason: The comparison identifies this as the closed-walk proof, which draws prefix rewriting and shows where the generators come from.
+- atom: grp.free.schreier-lemma.proof-rewrite-prefix-by-prefix
+  capability: read
+  reason: The comparison uses this as the baseline prefix-rewriting proof that the other two repackage.
+- atom: grp.free.schreier-lemma.proof-move-representatives-to-the-left
+  capability: read
+  reason: The comparison identifies this as the mirror proof using left cosets and pushing representatives to the left.

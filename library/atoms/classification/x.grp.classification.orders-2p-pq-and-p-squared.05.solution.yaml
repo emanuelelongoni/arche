@@ -20,6 +20,28 @@ references:
 - grp.classification.simple-up-to-200
 - grp.sylow.no-simple-below-60
 - tech.count-elements-by-order
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The count of Sylow $7$-subgroups presupposes that subgroups of order $7$ exist in the group of order $21$.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The statement that the number of subgroups of order $7$ divides $3$ and is $1$ modulo $7$ is the Sylow counting theorem.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $7$ generates a subgroup of order $7$, and an element of order $21$ would generate all of $G$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: An element outside $A$ has order dividing $21$ by this corollary.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The group is not cyclic because it is non-abelian, which uses the fact that cyclic groups are abelian.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup of order $3$ has exactly two elements of order $3$, by the description of groups of prime order.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: apply
+  reason: The intersection of two subgroups of order $3$ is again a subgroup, and being proper it is trivial in a group of order $3$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

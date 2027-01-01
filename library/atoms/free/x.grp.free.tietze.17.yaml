@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The hypothesis counts homomorphisms from $G_1$ and $G_2$ into every finite group $H$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The required conclusion is that the two finite groups are isomorphic, $G_1 \cong G_2$.

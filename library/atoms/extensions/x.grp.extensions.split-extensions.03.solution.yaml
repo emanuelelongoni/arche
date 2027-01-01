@@ -30,6 +30,19 @@ references:
 - grp.zoo.q8
 - grp.zoo.sl2-f3
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The count uses that a complement $K$ of $N$ meets $N$ only in $e$ and satisfies $NK = G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The size $|K| = |G|/|N|$ follows from the product formula for $NK$ when $N \cap K = \lbrace e \rbrace$.
+- atom: grp.cosets.eg-normal-subgroup-lattices
+  capability: apply
+  reason: It lists the normal subgroups of $D_4$ and $Q_8$, including the three subgroups of order $4$ of $D_4$ and the three cyclic subgroups of order $4$ of $Q_8$.
+- atom: grp.foundations.eg-q8-and-a4-by-cyclic-subgroups
+  capability: apply
+  reason: It states that each of the six elements of $Q_8$ other than $\pm 1$ has order $4$ and squares to $-1$.
 annotations:
   technique_note:
   - '[[tech.rule-out-a-complement-by-element-orders]].'

@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: lin.spaces.functions
+  capability: read
+  reason: The answer takes the space of all sequences over a field as a vector space, which is the function-space construction given there.
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: The example ring consists of all linear maps of the sequence space to itself, and that entry says such endomorphisms form a ring.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Step 2 passes from injectivity of the map given by multiplication by $b$ on a finite-dimensional space to its surjectivity.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: The calculations with $e$, $e_n$ and $b^m$ use the ring laws and identity fixed here.
 solves: x.ring.noncomm.shift
 parts:
 - id: answer

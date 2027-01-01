@@ -18,6 +18,13 @@ references:
 - grp.foundations.finitely-generated-has-maximal.proof-union-of-chain-stays-proper
 - grp.sylow.containment
 - tech.choose-an-extremal-object
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: apply
+  reason: The chosen $M$ is shown to be maximal because no subgroup lies strictly between $M$ and $G$.
+- atom: grp.foundations.order-of-group
+  capability: apply
+  reason: Choosing a member $M$ of largest order compares orders, and the climb stays below $|G|$.
 annotations:
   technique_note:
   - '[[tech.choose-an-extremal-object]].'

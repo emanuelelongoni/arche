@@ -15,3 +15,10 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.pgroups.false-exponent-p-abelian
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The first counterexample named is $D_4$, whose square-symmetry definition supplies its elements and its noncommuting products.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To see that $D_4$ refutes the claim, one checks from the definition that its elements do not all commute.

@@ -19,3 +19,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: Step 1 is the defining identity $d(xy)=d(x)+x\cdot d(y)$ of a derivation that the missing step must complement.
+- atom: grp.extensions.two-cocycle
+  capability: read
+  reason: The proof assumes that $A$ is a $Q$-module, so the action by which $x$ acts on $A$ must be understood.

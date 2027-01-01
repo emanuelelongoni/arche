@@ -27,6 +27,43 @@ references:
 - grp.solvable.eg-normal-hall-subgroups-of-small-groups
 - grp.sylow.conjugacy
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The argument uses that a complement $K$ has order $[A_4:V]=3$ in $A_4$ and trivial intersection with $V$, and that $|VK|=24$ makes a point stabiliser a complement in $S_4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It fixes the order $3$ of a complement in $A_4$ and shows that an order-$3$ subgroup meets $V$ trivially because $3$ and $4$ are coprime.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The computations $|VK|=12$ and $|VK|=24$ use the size formula for a product of subgroups.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It supplies $|V|=4$, the three double transpositions, and the fact that $V$ is a normal abelian subgroup.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The count in $A_4$ uses that there are eight $3$-cycles and that each subgroup of order $3$ contains two of them.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Because $\gcd(4,3)=1$, it says the complements of $V$ in $A_4$ form one conjugacy class.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It gives $K\cong S_4/V$ for an order-$6$ complement $K$ in $S_4$.
+- atom: grp.permutations.s4-modulo-v4
+  capability: apply
+  reason: It identifies $S_4/V$ with $S_3$, so an order-$6$ complement is isomorphic to $S_3$.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Since $K\cong S_3$, its three elements of order $2$ are the three transpositions of $S_3$.
+- atom: grp.permutations.involution-class-sizes
+  capability: apply
+  reason: It lists the elements of order $2$ in $S_4$ as the six transpositions and the three elements of $V$.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The generation claims for $(1\,2),(1\,3),(1\,4)$ and for the transpositions on $\{a,b,c\}$ use the graph criterion for transpositions.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It shows that the four point stabilisers are conjugate because $S_4$ is transitive on the four points.
 annotations:
   technique_note:
   - '[[tech.squeeze-by-coprime-divisibility]], in the case of $A_4$: the order of $V \cap K$ divides $3$

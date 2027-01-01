@@ -23,6 +23,19 @@ references:
 - grp.foundations.order-of-element
 - grp.permutations.landau-function
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It converts $g^N=e$ for all $g$ into the condition that $N$ is a common multiple of the element orders.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It expresses the order of $\sigma\in S_n$ as the lcm of its cycle lengths, each at most $n$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: This gives every $\sigma\in S_n$ the disjoint cycles whose lengths enter the lcm.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof uses cycle lengths and the particular $k$-cycle $(1\,2\,\dots\,k)$ used to realize the possible cycle lengths.
 annotations:
   technique_note:
   - None from the registry. The solution bounds the exponent from both sides using cycles of each length.

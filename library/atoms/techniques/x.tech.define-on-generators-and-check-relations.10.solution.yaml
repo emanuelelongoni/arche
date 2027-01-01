@@ -33,6 +33,22 @@ references:
 - grp.zoo.infinite-dihedral
 - tech.define-on-generators-and-check-relations
 - tech.detect-in-a-concrete-model
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The target is the group of bijections of $\mathbb{Q}$ under composition, which is the symmetric group on that set.
+- atom: grp.free.von-dyck
+  capability: apply
+  reason: The relation $X Y X^{-1} = Y^2$ that holds for the two maps gives a homomorphism $\varphi$ out of $G$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The solution uses that $\varphi(y^n) = Y^n$ and that a homomorphism sends $e$ to the identity.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: For every $n \ge 1$, $y^n \ne e$, which is what shows that $y$ has infinite order.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The images of $xy$ and $yx$ differ, so $xy \ne yx$ and the group is not abelian.
 annotations:
   technique_note:
   - '[[tech.detect-in-a-concrete-model]], with [[tech.define-on-generators-and-check-relations]] used

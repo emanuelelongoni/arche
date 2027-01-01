@@ -36,6 +36,28 @@ references:
 - grp.free.torsion-in-free-products
 - tech.cyclically-reduce-first
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: Part (a) uses that in $C_2 \ast C_2$ the element $st$ has infinite order, so the group is infinite.
+- atom: grp.free.torsion-in-free-products
+  capability: apply
+  reason: Parts (b) and (f) use statement 3 to move a finite-order element to a conjugate of an element of one of the factors.
+- atom: grp.free.free-product
+  capability: apply
+  reason: Parts (c), (d) and (e) use that a homomorphism out of a free product is determined by homomorphisms from all the factors, and that elements are described by reduced sequences.
+- atom: grp.free.invariants-from-presentations
+  capability: apply
+  reason: Parts (c) and (d) compare the numbers of homomorphisms into a given cyclic group for isomorphic groups.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism from $C_m$ to $C_3$ is determined by an image satisfying $x^m=e$, which gives the counts $1 \times 3$ and $1 \times 1$.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Part (e) invokes statement 5 of the normal form theorem with $K=\langle g, h \rangle$ to prove the free-product claim.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (f) uses that $C_3$ has no element of order $2$, so only the element of order $2$ in $C_2$ can occur.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]] in (c) and (d); [[tech.cyclically-reduce-first]], through the

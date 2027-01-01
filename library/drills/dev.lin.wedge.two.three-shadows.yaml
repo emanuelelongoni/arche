@@ -52,13 +52,13 @@ piles:
     - $5,2,2$
     notes:
     - ''
-    - The sheet lies flat.
+    - A sheet of area $7$ that is parallel to the wall on the right.
     - The sum of the squares is $50$.
     - The sum of the squares is $33$.
     answer:
     - 0
     - 1
-    explanation: 'The squares must add up to $49$: $4+9+36$, $0+0+49$. And $9+16+25=50$ is too much. $25+4+4=33$ is too little.'
+    explanation: 'The squares must add up to $49$. The first two triples do it, and they occur: the sheet of the beginning, and a sheet parallel to one wall. But $9+16+25=50$ is too much. $25+4+4=33$ is too little.'
     lean:
       scope: To be written.
       status: open
@@ -104,7 +104,7 @@ piles:
       load: 2
       belief: Products of vectors commute.
     form: numbers
-    question: What is the coefficient of $e_1\wedge e_2$?
+    question: What is the coefficient of $e_1\wedge e_2$ in each of these products of vectors in $\mathbb R^3$?
     rows:
     - $(e_1+3e_2)\wedge(2e_1+e_2)$
     - $(e_1+e_3)\wedge(e_2-e_3)$
@@ -195,7 +195,7 @@ piles:
       belief: Equal products need equal vectors.
     form: choice
     many: true
-    question: Which pairs have the same product as $v,w$, if $v$ and $w$ are independent?
+    question: Let $v$ and $w$ be independent vectors in a real space. Which pairs have the same product as $v,w$?
     options:
     - $v+w,\;w$
     - $w,\;v$
@@ -225,7 +225,7 @@ piles:
       load: 3
       belief: A product does not show which vectors lie in its plane.
     form: numbers
-    question: For which number $t$ does the vector $x$ lie in the plane of $\omega=2\,e_1\wedge e_2+3\,e_1\wedge e_3+6\,e_2\wedge
+    question: For which real number $t$ does the vector $x\in\mathbb R^3$ lie in the plane of $\omega=2\,e_1\wedge e_2+3\,e_1\wedge e_3+6\,e_2\wedge
       e_3$?
     rows:
     - $x=(t,2,0)$
@@ -252,7 +252,7 @@ piles:
     form: yesno
     question: Can one find the angle between $v$ and $w$ from $v\wedge w$, for independent real vectors?
     answer: false
-    explanation: A slide changes the angle and not the product.
+    explanation: The pairs $e_1,e_2$ and $e_1,e_2+e_1$ have the same product. The angles are $90^\circ$ and $45^\circ$.
     lean:
       scope: To be written.
       status: open
@@ -260,7 +260,7 @@ piles:
   title: Plane or arrow?
   show: 2
   place: before "What to take with you"
-  note: '*The plane goes along with every map. The arrow does not.*'
+  note: '*An invertible linear map takes the plane of two vectors to the plane of their images. The arrow need not go along.*'
   items:
   - id: dev.lin.wedge.two.three-shadows/cross-numbers
     marks:
@@ -307,9 +307,9 @@ piles:
     - The left side does not change its sign.
     - It keeps the volume, and that is not enough.
     answer: 0
-    explanation: 'The rule is $Av\times Aw=\det A\cdot(A^{\mathsf T})^{-1}(v\times w)$. For a rotation $(A^{\mathsf T})^{-1}=A$
+    explanation: 'For an invertible $A$ the rule is $Av\times Aw=\det A\cdot(A^{\mathsf T})^{-1}(v\times w)$. For a rotation $(A^{\mathsf T})^{-1}=A$
       and the determinant is $1$. For the reflection at the origin $Av\times Aw=v\times w$, but $A$ changes the sign. The
-      third one has the determinant $1$, but it keeps no angles: for $e_1,e_2$ the left side is $2e_3$, and $Ae_3=\frac12e_3$.'
+      third one has the determinant $1$, but it changes some angles, for example the one between $e_1$ and $e_1+e_2$. For $e_1,e_2$ the left side is $2e_3$, and $Ae_3=\frac12e_3$.'
     lean:
       scope: To be written.
       status: open

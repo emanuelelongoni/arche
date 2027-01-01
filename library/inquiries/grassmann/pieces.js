@@ -88,9 +88,10 @@ export const pieces = {
     const svg = picture(box, `0 0 ${W} ${H}`, "A round plate, held by three rods"), says = line();
     svg.setAttribute("role", "group");
     const under = pane(svg, 0, 0, W, H), over = group(svg), lines = () => pins.map((p, i) => X.lineOf(p, ends[i]));
-    /** An end stays in the picture and outside the plate. */
+    /** An end stays in the picture and outside the plate. At the exact middle no direction is given, and there is no answer. */
     const allowed = (p) => {
-      const q = [Math.min(W - 18, Math.max(18, p[0])), Math.min(H - 18, Math.max(18, p[1]))], v = X.add(q, mid, -1), l = Math.hypot(...v) || 1;
+      const q = [Math.min(W - 18, Math.max(18, p[0])), Math.min(H - 18, Math.max(18, p[1]))], v = X.add(q, mid, -1), l = Math.hypot(...v);
+      if (l < 1e-6) return null;
       return l < 98 ? X.add(mid, X.times(98 / l, v)) : q;
     };
     const draw = () => {
@@ -119,7 +120,8 @@ export const pieces = {
       at: () => ends[i],
       to: (p) => {
         const q = allowed(p);
-        ends[i] = allowed(X.snap(pins[i], q, lines().filter((_, j) => j !== i)));
+        if (!q) return; // the end stays where it was, without snapping
+        ends[i] = allowed(X.snap(pins[i], q, lines().filter((_, j) => j !== i))) ?? q;
         draw();
       },
     }));
@@ -164,7 +166,7 @@ export const pieces = {
 
   still(box) {
     const W = 480, H = 480, at = ([x, y]) => [240 + 52 * x, 240 - 52 * y];
-    let c = X.still(any), l = [];
+    let c = X.still(any), l = [], last = null, presses = 0;
     const svg = picture(box, `0 0 ${W} ${H}`, "Seven times seven points of a block, seen from above"), says = line(), arrows = group(svg, { class: "still" });
     svg.setAttribute("role", "group");
     const spots = X.range(49).map((i) => {
@@ -173,6 +175,8 @@ export const pieces = {
       dot(g, p, 6);
       press(g, `The point ${x.join(", ")}`, () => {
         if (!l.some((y) => y.join() === x.join())) l.push(x);
+        last = x;
+        presses++;
         draw();
       });
       return [x, g];
@@ -185,12 +189,13 @@ export const pieces = {
         g.classList.toggle("seen", seen);
         g.classList.toggle("found", seen && x.join() === c.join());
       });
-      say(says, X.stillWords(c, l));
+      say(says, X.stillWords(c, last, presses));
     };
     box.append(says, buttons([["Another motion", () => {
       const old = c.join();
       while (c.join() === old) c = X.still(any);
       l = [];
+      presses = 0;
       draw();
     }]]));
     draw();
@@ -199,7 +204,7 @@ export const pieces = {
   four(box) {
     const W = 640, H = 430;
     let c = 1, turn = 24;
-    const svg = picture(box, `0 0 ${W} ${H}`, "Four rods in space, and the lines that meet all of them"), g = pane(svg, 0, 0, W, H), says = line();
+    const svg = picture(box, `0 0 ${W} ${H}`, "Four rods in space, and the lines that meet or are parallel to each of them"), g = pane(svg, 0, 0, W, H), says = line();
     const draw = () => {
       g.replaceChildren();
       const see = eye(turn, 22, 42, [235, 285], 2.6), rod = (a, d, s, t, cls, n) => {

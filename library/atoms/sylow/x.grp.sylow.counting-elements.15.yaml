@@ -23,3 +23,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: state
+  reason: The question asks which values of $n_q$ the counting theorem allows, so the reader needs its divisibility and congruence conditions on the number of Sylow subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The phrases normal Sylow subgroup and $n_q$ require knowing that a Sylow $q$-subgroup is a subgroup of order the full power of $q$ in $|G|$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks whether a Sylow subgroup is normal, so the reader needs the condition on a subgroup and its conjugates.

@@ -31,6 +31,40 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.commutator-identities
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The proof works with $Z = Z(G)$ and the quotient $G/Z(G)$.
+- atom: grp.cosets.index
+  capability: apply
+  reason: The index $p^2$ of $Z(G)$ gives the quotient $G/Z(G)$ order $p^2$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The calculation shows that every commutator is a power of $c$, hence $G' = \langle c \rangle$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient $G/Z(G)$ has order $p^2$, so it is abelian.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $G/Z(G)$ is abelian, the commutators of $G$ lie in $Z(G)$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A cyclic quotient by the centre would make $G$ abelian, contradicting the index $p^2$.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The non-cyclic abelian quotient of order $p^2$ is $G/Z(G) \cong C_p \times C_p$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: The product rules for commutators make the commutator central-factor-blind and multiplicative in each variable.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: With central commutators, $[x^a,y^l] = c^{al}$ and $[x^p,y] = e$ give every commutator as a power of $c$ and make $c^p = e$.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Because $c^p = e$ and $c \ne e$ while $p$ is prime, the order of $c$ is $p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The proof forms the quotient group $G/Z(G)$ from the normal subgroup $Z(G)$ and uses that this is a group of order $p^2$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

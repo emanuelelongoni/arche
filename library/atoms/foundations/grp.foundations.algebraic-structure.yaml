@@ -15,3 +15,10 @@ source:
 references:
 - grp.foundations.closed-subset
 - grp.foundations.eg-square-then-multiply
+requires:
+- atom: grp.foundations.operation
+  capability: read
+  reason: The definitions of nullary, unary and binary operation are what the signature and arity are built from.
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The bullet on the two sorts of law uses the existence of a neutral element to contrast existential laws with equations.

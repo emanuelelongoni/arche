@@ -26,6 +26,25 @@ references:
 - grp.solvable.power-of-product-with-central-commutator
 - grp.zoo.heisenberg-p-exponent
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The identity $ab=cba$ is obtained from the definition $[a,b]=aba^{-1}b^{-1}$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The hypothesis that $c$ commutes with $a$ and with $b$ lets the computation move powers of $c$ past letters $a$ and $b$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Powers such as $c^{-1}$ and $c^{-2}$ are moved past $a$ and $b$ using that powers of commuting elements commute.
+- atom: grp.foundations.integer-powers
+  capability: apply
+  reason: The products $(ab)^2$, $(ab)^3$ and the factors $c^{-1},a^2,b^2,c^{-3}$ use the laws of integer powers.
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The counterexample is formed in the group of upper unitriangular $3\times3$ integer matrices described by the Heisenberg group entry.
+- atom: grp.linear.heisenberg-power-formula
+  capability: apply
+  reason: Its power formula gives the third coordinates of $(ab)^3$, $a^3$ and $b^3$, yielding the corner entries $6$ and $9$ with the multiplication formula.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

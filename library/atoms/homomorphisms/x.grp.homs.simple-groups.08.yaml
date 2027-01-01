@@ -23,3 +23,22 @@ references:
 - grp.homs.maximal-normal-subgroup
 - grp.homs.simple-abelian
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.homs.maximal-normal-subgroup
+  capability: read
+  reason: Step 2 quotes part 1 of the theorem that a maximal normal subgroup gives a simple quotient.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Steps 2 and 3 conclude that $A/M$ is simple, so the definition of a simple group is required.
+- atom: grp.homs.simple-abelian
+  capability: read
+  reason: Step 3 uses that a simple abelian group is cyclic of prime order.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works in the quotient $A/M$ and with its elements $x + M$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis says $A$ is abelian and step 3 uses that $A/M$ is abelian, so the meaning of abelian is needed.
+- atom: grp.cosets.order-of-element-divides
+  capability: read
+  reason: In a group of order $p$, the assertion that every element $z$ satisfies $pz=0$ is the statement $g^{|G|}=e$ with $|G|=p$, written additively.

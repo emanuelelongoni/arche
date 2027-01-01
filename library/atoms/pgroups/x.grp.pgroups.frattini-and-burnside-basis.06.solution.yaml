@@ -27,6 +27,28 @@ references:
 - grp.pgroups.order-p-squared
 - grp.solvable.derived-subgroup
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: The first step uses nontriviality of the centre of a finite $p$-group to exclude $Z(G)=\{e\}$.
+- atom: grp.pgroups.centre-index-at-least-p-squared
+  capability: apply
+  reason: For the non-abelian group of order $p^3$, the bound $[G:Z(G)]\ge p^2$ gives $|Z(G)|\le p$, and together with nontriviality it forces $|Z(G)|=p$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: Since $G/Z(G)$ has order $p^2$, this theorem makes the quotient abelian.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The commutator subgroup $G'$ lies in the kernel of every homomorphism to an abelian group, so $G'\le Z(G)$, while non-abelianness gives $G'\ne\{e\}$.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: Part 1 of the theorem gives $G'\le\Phi(G)$ for the finite $p$-group $G$.
+- atom: grp.pgroups.cyclic-iff-one-maximal
+  capability: apply
+  reason: A non-abelian group is not cyclic, so the cyclic $p$-group criterion yields $d(G)\ge 2$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: apply
+  reason: The definition gives $|G/\Phi(G)|=p^{d(G)}$, hence $|\Phi(G)|=p^{3-d(G)}\le p$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: one inclusion, $G'' \le \Phi(G)$, and a count of orders

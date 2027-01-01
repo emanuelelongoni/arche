@@ -16,7 +16,7 @@ $$6x^2 + 1 = 5x .$$
 Modulo $4$ the number $3$ is a solution, for $55$ and $15$ leave the same remainder. Modulo $5$ it is $3$ again, modulo $6$ it is $5$, and modulo $100$ it is $63$. You may name any modulus, and there is a solution. No modulus forbids this equation.
 
 :::write guess line
-Is there an integer behind all these solutions? Look for it.
+Is there one single integer $x$ with $6x^2 + 1 \equiv 5x \pmod m$ for every $m \ge 1$? Look for it.
 :::
 
 It would be tempting to say: for every $m$ there is a solution $x_m$, so all of them come from one $x$. But school algebra finds the solutions in a minute. The equation says
@@ -138,16 +138,16 @@ Together they have a solution only for $c = 0$. But if somebody chooses a modulu
 Let $A$ be a matrix of integers with $m$ rows and $n$ columns, and let $b$ be in $\mathbb{Z}^m$. There is an $x$ in $\mathbb{Z}^n$ with $Ax = b$ if and only if for every $N \ge 1$ there is an $x$ in $\mathbb{Z}^n$ with $Ax \equiv b \pmod N$.
 :::
 
-It has [two proofs of its own](/atom/mod.pid.solve-integers). What we take from it here is the border: for equations of the first degree, one or many, all moduli together know the truth. From the second degree on they may not.
+It has [two proofs of its own](/atom/mod.pid.solve-integers). What we take from it here is the border: for finitely many equations of the first degree with integers on both sides, all moduli together know the truth. From the second degree on they may not.
 
 ::drills systems
 
 :::recall guess
-There is no integer. There are two fractions, and each prime power sees at least one of them.
+There is no single integer that solves it modulo every $m$. There are two fractions, and each prime power sees at least one of them.
 :::
 
 :::write whole-proof proof | One modulus, with nothing in front of you
-Let $a_1, \dots, a_k$ be integers, not all $0$, with greatest common divisor $g$. Prove: if $a_1x_1 + \cdots + a_kx_k \equiv c \pmod g$ has a solution, then $a_1x_1 + \cdots + a_kx_k = c$ has one in integers. You may use that a set of integers that contains $0$ and with two numbers their sum and their difference consists of the multiples of one number $d \ge 0$.
+Let $c$ be an integer, and let $a_1, \dots, a_k$ be integers, not all $0$, with greatest common divisor $g$. Prove: if $a_1x_1 + \cdots + a_kx_k \equiv c \pmod g$ has a solution, then $a_1x_1 + \cdots + a_kx_k = c$ has one in integers. You may use that a set of integers that contains $0$ and with two numbers their sum and their difference consists of the multiples of one number $d \ge 0$.
 +++ hint
 What is the left side modulo $g$?
 +++ hint
@@ -165,8 +165,8 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - "For every $m$ there is an $x$" is not "there is an $x$ for every $m$". The solutions for different moduli may have nothing to do with each other.
 - Remainders do not see signs, and they do not see denominators that have an inverse.
-- To solve something modulo $m$, treat the primes in $m$ separately and paste the results.
-- For a linear equation one modulus is enough, the greatest common divisor of the coefficients. For a system one asks all moduli.
+- To solve something modulo $m$, write $m$ as a product of powers of different primes. Solve it modulo each of these powers, not only modulo the primes, and paste the results with the Chinese remainder theorem.
+- For one linear equation with integers on both sides, whose coefficients are not all $0$, one modulus is enough: the greatest common divisor of the coefficients. For a system of finitely many such equations one asks all moduli.
 :::
 
 ## Problems
@@ -184,13 +184,13 @@ Let $f = (x^2 - 2)(x^2 - 3)(x^2 - 6)$.
 +++ hint
 (b) By (a) it is not a prime. Try powers of $2$.
 +++
-(a) None of $2, 3, 6$ is the square of a fraction. For $p = 2$ the number $0$ is a root, and for $p = 3$ too. Let $p \ge 5$, and suppose that neither $2$ nor $3$ is a square modulo $p$. Then $2^{(p-1)/2} = -1$ and $3^{(p-1)/2} = -1$, so $6^{(p-1)/2} = (-1)(-1) = 1$, and $6$ is a square. So one of the three factors has a root.
+(a) A root among the fractions would make one of the factors $0$. So let $\left(\frac uv\right)^2 = n$ with a reduced fraction and $n$ one of $2, 3, 6$. Then $u^2 = nv^2$, so every prime that divides $v$ divides $u$ too. There is no such prime, so $v = \pm1$ and $n = u^2$. But none of $2, 3, 6$ is the square of an integer. Now the primes. For $p = 2$ the number $0$ is a root, and for $p = 3$ too. Let $p \ge 5$, and suppose that neither $2$ nor $3$ is a square modulo $p$. Then $2^{(p-1)/2} = -1$ and $3^{(p-1)/2} = -1$, so $6^{(p-1)/2} = (-1)(-1) = 1$, and $6$ is a square. So one of the three factors has a root.
 
 (b) Take $8$. If $x$ is odd, then $x^2 \equiv 1$ and $f(x) \equiv (-1)(-2)(-5) = -10 \equiv 6$. If $x$ is even, then $x^2$ is $0$ or $4$ modulo $8$, and $f(x)$ is $(-2)(-3)(-6) = -36 \equiv 4$ or $2 \cdot 1 \cdot (-2) = -4 \equiv 4$. So $f(x)$ is never $0$ modulo $8$.
 :::
 
 :::write determinant-modulus proof | One modulus for a square system
-Let $a, b, c, d$ be integers with $D = ad - bc \ne 0$, and consider the system
+Let $a, b, c, d, r, s$ be integers with $D = ad - bc \ne 0$, and consider the system
 
 $$ax + by = r, \qquad cx + dy = s .$$
 
@@ -198,7 +198,7 @@ $$ax + by = r, \qquad cx + dy = s .$$
 
 (b) Why does this not contradict the example with $x + y = 0$ and $x + y = c$?
 +++ hint
-Let $(x, y)$ solve it modulo $D$. Then $ax + by = r + Du$ and $cx + dy = s + Dv$ with integers $u, v$. Look for the solution of $ax' + by' = Du$, $cx' + dy' = Dv$ by Cramer's rule.
+Let $(x, y)$ solve it modulo $|D|$. The multiples of $|D|$ are the multiples of $D$. So $ax + by = r + Du$ and $cx + dy = s + Dv$ with integers $u, v$. Look for the solution of $ax' + by' = Du$, $cx' + dy' = Dv$ by Cramer's rule.
 +++
 (a) Let $ax + by = r + Du$ and $cx + dy = s + Dv$. Put $x' = du - bv$ and $y' = av - cu$. Then
 

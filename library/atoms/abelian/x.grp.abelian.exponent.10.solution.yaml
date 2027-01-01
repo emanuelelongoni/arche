@@ -21,6 +21,13 @@ references:
 - grp.abelian.product-of-all-elements
 - grp.abelian.product-of-all-elements.proof-pair-with-inverse
 - tech.pair-off-with-an-involution
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The argument works in the group $(\mathbb{Z}/p)^\times$, so the reader needs the description of the invertible classes modulo $p$ and their multiplication.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The implication from $p \mid (x - 1)(x + 1)$ to $x \equiv 1$ or $x \equiv -1$ applies Euclid's lemma to the prime $p$.
 annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'

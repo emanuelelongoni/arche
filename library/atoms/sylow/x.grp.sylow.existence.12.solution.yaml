@@ -20,6 +20,28 @@ references:
 - grp.sylow.counting
 - grp.sylow.sylow-of-dihedral
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It gives the elements $r^i$ and $r^i s$ of $D_6$ and the relation $srs^{-1}=r^{-1}$ used to list orders, products and conjugates.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives that powers of $r$ have orders dividing $6$, which excludes elements of order $4$ among the rotations.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: A cyclic subgroup of order $4$ would have an element of order $4$, so the absence of such an element shows that a subgroup of order $4$ is not cyclic.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: It tests normality by conjugation, and the calculation with $r$ sends the subgroup for $i=0$ to the one for $i=2$.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: It recognises a subgroup of order $4$ in a group of order $12=4\cdot3$ as a Sylow $2$-subgroup.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It says their number divides $3$ and is odd, so it can only be $1$ or $3$, never $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the subgroup of order $4$, the order of each element divides $4$; since no element has order $4$, the three nonidentity elements have order $2$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (b).'

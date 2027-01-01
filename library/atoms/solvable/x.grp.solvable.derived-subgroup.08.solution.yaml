@@ -23,6 +23,28 @@ references:
 - grp.solvable.normal-subgroup-without-commutators-central
 - tech.trap-a-commutator-in-two-normal-subgroups
 - tech.work-in-a-quotient
+requires:
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: It expands $[n,g] = n \cdot (gn^{-1}g^{-1})$ and later $[g,x]$ in the proof.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality gives $gn^{-1}g^{-1} \in N$ for $n \in N$ and $g \in G$.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: It is the reason a commutator such as $[n,g]$ or $[g,x]$ lies in $G'$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: It turns $[n,g] \in N \cap G' = \lbrace e \rbrace$ into the statement that $n$ commutes with $g$, and later $[g,x] = e$ into centrality.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is the definition used for $N \le Z(G)$ and for checking that $(zN)(gN) = (gN)(zN)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the multiplication $(zN)(gN) = zgN$ and the identification of the identity coset in $G/N$.
+- atom: grp.solvable.commutator-identities
+  capability: apply
+  reason: It gives $[g,x]N = [gN, xN]$, so that centrality of $gN$ implies $[g,x] \in N$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.work-in-a-quotient]].'

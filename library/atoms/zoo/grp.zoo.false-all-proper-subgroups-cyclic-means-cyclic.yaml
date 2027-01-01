@@ -11,3 +11,13 @@ source:
   first: 459
   last: 467
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The claim passes from the subgroups of a group, each assumed cyclic unless it is the whole group, to the group itself, so you need to know what a subgroup is.
+- atom: grp.foundations.subgroup-conventions
+  capability: read
+  reason: Only the proper subgroups are assumed cyclic; proper means different from the whole group, and without that word the claim would be trivially true.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Both the hypothesis and the conclusion say cyclic, so the existence of a generator for the whole group is the property under discussion.

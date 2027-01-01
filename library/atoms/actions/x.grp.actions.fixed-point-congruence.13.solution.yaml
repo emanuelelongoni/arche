@@ -29,6 +29,25 @@ references:
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.06
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: It identifies $|X|$ with $\binom{p^k m}{p^k}$ by counting the subsets of $S$ of size $p^k$.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The acting group is $P=\mathbb{Z}/p^k\mathbb{Z}$, of order $p^k$.
+- atom: grp.actions.action
+  capability: read
+  reason: The induced rule on subsets of $S$ is checked as an action on $X$ because it preserves size and satisfies the axioms elementwise.
+- atom: grp.actions.orbit
+  capability: read
+  reason: A subset fixed by $P$ is exactly a union of orbits of $P$ on $S$, and those orbits are the $m$ rows.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: A subset $A$ is fixed by $P$ exactly when $t\cdot s\in A$ for every $s\in A$ and $t\in P$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It gives $\binom{p^k m}{p^k}\equiv m\pmod p$ once the fixed subsets are counted.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

@@ -18,6 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.matroids.matroid
+  capability: read
+  reason: The conclusion checks the matroid rules for $\mathcal I$, including the exchange rule that the argument derives.
+- atom: comb.matroids.greedy
+  capability: read
+  reason: The proof decides what the greedy procedure takes when $w(e)=1$ for $e\in A$ and $w(e)=t$ for $e\in B\setminus A$, so it uses the rule of taking an element whenever it still fits.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The inequality $|A\setminus B|<|B\setminus A|$ follows from $|A|<|B|$ by splitting $A$ and $B$ into their common and non-common parts.
 proves: comb.matroids.greedy-converse
 parts:
 - id: idea

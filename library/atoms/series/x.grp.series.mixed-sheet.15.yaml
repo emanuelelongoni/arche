@@ -18,3 +18,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Step 1 writes $N$ as a product of its simple factors.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Each $S_i$ in the argument is assumed simple.
+- atom: grp.series.socle
+  capability: read
+  reason: The claim asserts that $N$ lies in $\operatorname{Soc}(G)$.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Step 3 claims that each $S_i$ is a minimal normal subgroup of $G$.

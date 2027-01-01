@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The dihedral, generalised quaternion and semidihedral groups of order $2^n$ are the groups considered.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The quotient is by $Z(G)$, the centre of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The group $G/Z(G)$ is a quotient group.

@@ -20,3 +20,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The quoted argument sorts $G$ into $k$ conjugacy classes with representatives $x_1 = e, x_2, \dots, x_k$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The numbers $c_i = |C_G(x_i)|$ are centraliser orders, so that notion is used in the argument to be examined.
+- atom: grp.actions.class-size-finite-order
+  capability: read
+  reason: Step (1) uses the finite-group class-size formula $|\mathrm{cl}(x_i)|=|G|/c_i$ to write each class size as $|G|$ divided by the order of its centraliser.

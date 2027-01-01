@@ -19,3 +19,19 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The proof assumes $G$ non-solvable and concludes that its composition factors cannot all be abelian.
+- atom: grp.solvable.order-below-60-solvable
+  capability: read
+  reason: The first assertion quotes that every group of order less than $60$ is solvable.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The argument uses a composition series $G_i$ and its quotients $G_i/G_{i+1}$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The proof speaks of a non-abelian simple factor and of a simple group of order $60$.
+- atom: grp.sylow.simple-of-order-60
+  capability: read
+  reason: The final assertion says that a simple group of order $60$ is isomorphic to $A_5$.

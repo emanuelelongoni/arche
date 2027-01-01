@@ -12,3 +12,13 @@ source:
   last: 618
 references:
 - grp.pgroups.normal-of-order-p-central
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The claim constrains the derived subgroup $G'$ to have order $p$.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The claim asks whether a $p$-group whose derived subgroup has order $p$ must be extraspecial.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The stronger form of the claim assumes $G' = \Phi(G)$ of order $p$.

@@ -14,3 +14,10 @@ refutes: grp.series.false-min-implies-max
 references:
 - grp.abelian.prufer-group
 - grp.series.max-iff-subgroups-finitely-generated
+requires:
+- atom: grp.series.chain-conditions
+  capability: recognise
+  reason: Every descending chain stabilises because the proper subgroups are finite, while $\mu_1<\mu_2<\mu_4<\cdots$ never stabilises, so Min holds and Max does not.
+- atom: grp.zoo.pruefer-group-subgroups
+  capability: apply
+  reason: Part 2 states that the subgroups of the Prüfer group are exactly the layers, which in the model $\mu_{2^\infty}$ are the groups $\mu_{2^n}$, so every proper subgroup of the witness is finite.

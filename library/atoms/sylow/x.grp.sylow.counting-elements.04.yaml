@@ -17,3 +17,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The phrase that $G$ is not simple needs the definition of a simple group as having no proper nontrivial normal subgroup.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The exercise speaks of a Sylow $2$-subgroup $V$, so the notion of a Sylow subgroup is in use.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The requested conclusion that every element of $V$ other than $e$ has order $2$ uses the order of an element.

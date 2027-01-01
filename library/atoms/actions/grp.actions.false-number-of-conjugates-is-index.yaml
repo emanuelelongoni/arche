@@ -12,3 +12,10 @@ source:
   last: 371
 references:
 - grp.actions.number-of-conjugates
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim's answer $[G:H]$ and the phrase finite index are statements about the index, whose definition is needed.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim counts the conjugates of a subgroup $H$, so one needs the definition of a conjugate subgroup.

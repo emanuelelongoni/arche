@@ -13,3 +13,13 @@ source:
 refutes: grp.zoo.false-a4-maximal-subgroups-have-prime-index
 references:
 - grp.zoo.a4-subgroup-lattice
+requires:
+- atom: grp.zoo.a4-subgroup-lattice
+  capability: apply
+  reason: It gives $P_4=\langle(1\,2\,3)\rangle$ as a subgroup of $A_4$ and lists all subgroups so that maximality is visible.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Maximality of $P_4$ in $A_4$ is what the witness checks.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem converts the subgroup orders in the lattice into the stated index $4$.

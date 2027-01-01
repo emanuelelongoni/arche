@@ -27,6 +27,19 @@ references:
 - grp.order.inductive-properties-of-subgroups
 - grp.products.internal-direct-product
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.inductive-properties-of-subgroups
+  capability: apply
+  reason: Clause (d) gives a subgroup $M$ containing $0$ and maximal with respect to meeting $D$ only in $0$.
+- atom: grp.order.maximal-with-respect-to
+  capability: read
+  reason: When $M+\mathbb{Z}g$ strictly contains $M$, maximality forces its intersection with $D$ to be non-zero, as the definition of maximal avoidance says.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Step 3 uses $pD=D$ to write $d=pd'$ with $d'\in D$.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Because $p$ is prime and $0<k<p$, Bézout's identity gives integers $u,v$ with $uk+vp=1$.
 annotations:
   technique_note:
   - '[[tech.take-a-maximal-object-by-zorn]].'

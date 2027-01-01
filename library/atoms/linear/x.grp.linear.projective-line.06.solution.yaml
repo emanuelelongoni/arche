@@ -22,6 +22,31 @@ references:
 - grp.linear.stabilisers-on-the-line
 - grp.zoo.dn
 - tech.compute-order-by-orbit-and-stabiliser
+requires:
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: Parts (a) and (b) are the theorem with $q=7$, giving $q(q-1)=42$ and the group of maps $z\mapsto az+b$ or $z\mapsto az$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The stabiliser of $\{0,\infty\}$ has order $336/28=12$ because the orbit of that two-element set has size $28$.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: Sharp $3$-transitivity gives $|G|=336$ on $8$ points and makes $G$ transitive on ordered pairs, hence on two-element subsets.
+- atom: grp.actions.induced-actions
+  capability: apply
+  reason: The action of $G$ on the $28$ two-element subsets is the induced action on subsets used in the orbit–stabiliser count.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The number of two-element subsets of the eight points is $\binom{8}{2}=28$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group in (b) is identified as cyclic because the powers of $3$ run through all of $\mathbb{F}_7^\ast$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The maps $z\mapsto az$ and $z\mapsto a/z$ are read as elements of $PGL_2(\mathbb{F}_7)$ using this action on the projective line.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: For $n=6$ the normal-form theorem gives $\rho^6=e$, $\sigma^2=e$, $\sigma\rho\sigma=\rho^{-1}$, and the twelve forms $\rho^k$ and $\sigma\rho^k$, matching $r$ and $s$.
 annotations:
   technique_note:
   - '[[tech.compute-order-by-orbit-and-stabiliser]].'

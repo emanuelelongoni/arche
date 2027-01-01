@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The inequality compares $k(G)$ with $k(G/N)$, so the quotient group $G/N$ must be understood.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The number $k(G)$ counts conjugacy classes, so the conjugacy-class notion is central to the question.

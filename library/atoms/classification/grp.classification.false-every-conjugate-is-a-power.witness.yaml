@@ -12,3 +12,13 @@ source:
   last: 405
 refutes: grp.classification.false-every-conjugate-is-a-power
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The computation takes place in $S_3$, whose data sheet gives the multiplication of the two permutations used.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The expression $b a b^{-1}$ is the conjugate of $a$ by $b$, which is the notion the witness compares with the powers of $a$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The powers of the transposition $a$ are only $e$ and $a$, so the computed conjugate is not a power of $a$.

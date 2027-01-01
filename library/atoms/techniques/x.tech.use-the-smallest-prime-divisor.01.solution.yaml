@@ -22,6 +22,25 @@ references:
 - grp.pgroups.maximal-subgroups
 - tech.use-the-smallest-prime-divisor
 - x.grp.cosets.lagrange.16
+requires:
+- atom: grp.actions.smallest-prime-index
+  capability: apply
+  reason: For 27,33 and 75 the prime 3 is the smallest dividing the order, so a subgroup of index 3 is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Showing a conjugate of the exhibited subgroup lies outside it proves, by the definition of normality, that the subgroup is not normal.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness for order $6$ uses the group $S_3$ and its elements $(1\,2)$, $(1\,3)$ and $(2\,3)$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation (1\,3)(1\,2)(1\,3)=(2\,3) is the rule that conjugation carries a permutation to the same action under relabelling.
+- atom: grp.zoo.d4
+  capability: apply
+  reason: The subgroup $D_4=\langle(1\,2\,3\,4),(1\,3)\rangle$ is identified inside $S_4$ using the symmetries of the square.
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The witness of order $48$ is the direct product $S_4 \times C_2$, with subgroup $D_4 \times C_2$ and componentwise conjugation.
 annotations:
   technique_note:
   - '[[tech.use-the-smallest-prime-divisor]].'

@@ -16,3 +16,22 @@ source:
   last: 462
 references:
 - grp.classification.eg-order-16-families
+requires:
+- atom: grp.classification.eg-order-16-families
+  capability: state
+  reason: The list of the fourteen groups of order $16$ is granted in the example, so the sorting uses that list.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The headings class $1$, class $2$ and class $3$ use the notion of nilpotency class.
+- atom: grp.nilpotent.class-bound-for-p-groups
+  capability: apply
+  reason: For order $16=2^4$ it gives the stated bound that the class is at most $3$.
+- atom: grp.nilpotent.eg-groups-of-order-8-and-16
+  capability: apply
+  reason: It supplies the computed classes, centres and derived subgroups behind the sorting of these order $16$ groups.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The final criterion compares the order of the centre in the class $2$ and class $3$ cases.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The comparison also uses the order of $G'$ for the groups in the list.

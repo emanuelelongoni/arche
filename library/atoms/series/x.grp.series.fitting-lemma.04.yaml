@@ -19,3 +19,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question begins with an automorphism of $G$ and asks when it is a normal endomorphism.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question also asks that the map $z$ be a homomorphism from $G$ to $Z(G)$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Condition (i) is that the automorphism be a normal endomorphism.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Conditions (ii) and (iii) use the centre $Z(G)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Condition (iii) speaks of the coset $g Z(G)$ of the centre.
+- atom: grp.series.sum-of-endomorphisms
+  capability: read
+  reason: The final expression $\alpha=\mathrm{id}+z$ uses the lesson's sum of endomorphisms.

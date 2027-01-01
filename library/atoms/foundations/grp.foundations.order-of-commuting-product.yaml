@@ -21,6 +21,13 @@ references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.false-commuting-product-order-is-lcm
 - grp.foundations.false-order-lcm-forces-trivial-intersection
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem bounds the order of $ab$ in terms of the orders $m = |a|$ and $n = |b|$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Part 3 asserts that the set $C$ of shared powers of $a$ and $b$ is a subgroup of $G$.
 relations:
 - relation: illuminates
   target: grp.permutations.order-from-cycle-type

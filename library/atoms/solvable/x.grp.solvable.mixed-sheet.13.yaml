@@ -15,3 +15,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The question asks in each pair whether all complements are conjugate.
+- atom: grp.solvable.schur-zassenhaus
+  capability: read
+  reason: One must say in which pairs the Schur-Zassenhaus theorem applies, so its hypotheses are needed.
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: Schur-Zassenhaus speaks of a normal Hall subgroup, so the notion of a Hall subgroup is required.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: Pairs (c) and (d) involve $Q$ and $\lbrace\pm I\rbrace$ inside $SL_2(\mathbb{F}_3)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Pairs (e) and (f) take place in $C_2\times C_4$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Pairs (a) and (b) name the subgroups $V_4$ and $A_4$ inside $S_4$.

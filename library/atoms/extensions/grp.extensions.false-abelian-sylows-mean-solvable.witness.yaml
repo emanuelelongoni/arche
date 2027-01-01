@@ -15,3 +15,16 @@ references:
 - grp.extensions.cyclic-sylow-smallest-prime
 - grp.extensions.z-group-is-solvable
 - grp.solvable.order-below-60-solvable
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: To identify $V_4$, $C_3$ and $C_5$ as the Sylow subgroups of $A_5$, the reader needs what a Sylow subgroup is.
+- atom: grp.sylow.eg-a5
+  capability: apply
+  reason: This gives the order $60$ and the Sylow subgroups of $A_5$ as $V_4$, $C_3$ and $C_5$, all abelian.
+- atom: grp.zoo.a5-normal-subgroups
+  capability: apply
+  reason: It states that $A_5$ is simple and has $A_5'=A_5$, which yields that $A_5$ is not solvable.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The conclusion that $A_5$ is not solvable is read from the definition by abelian factors of a series.

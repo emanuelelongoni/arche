@@ -23,6 +23,31 @@ references:
 - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
 - grp.zoo.sl2-f3
 - tech.identify-by-a-faithful-action-and-order
+requires:
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The example starts from the group of $2 \times 2$ matrices of determinant $1$ over $\mathbb F_3$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The group $\mathrm{PSL}_2(\mathbb F_3)$ is the quotient that the example identifies with $A_4$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the count of $(9-1)(9-3) = 48$ invertible matrices, from which $|\mathrm{SL}_2(\mathbb F_3)| = 24$ follows.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant is multiplicative, so it maps the invertible matrices onto $\mathbb F_3^\times$ with fibres of equal size.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: The action on the four lines is read as a homomorphism into $S_4$ with a kernel and an image.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: With kernel $\lbrace I, -I \rbrace$ it shows that the image in $S_4$ has order $24 / 2 = 12$.
+- atom: grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+  capability: apply
+  reason: A subgroup of $S_4$ of order $12$ must be $A_4$, which identifies the image.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It turns the quotient of $\mathrm{SL}_2(\mathbb F_3)$ by $\lbrace \pm I \rbrace$ into an isomorphism with the image $A_4$.
 relations:
 - relation: specialises
   target: grp.linear.exceptional-isomorphisms

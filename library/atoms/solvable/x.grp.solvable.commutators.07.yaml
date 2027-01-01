@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The element $c$ is defined as $[x,y]$, so the commutator notation is part of the question.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis says that $c=[x,y]$ commutes with $x$ and with $y$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The assertion involves $[x,y]^{mn}$, $x^m$, $y^n$ and their negative powers.

@@ -12,3 +12,10 @@ source:
   last: 478
 references:
 - grp.order.complete-lattice
+requires:
+- atom: grp.order.supremum
+  capability: read
+  reason: The claim speaks of a poset in which every non-empty subset has an infimum, so the reader needs the definition of the infimum of a set.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: The conclusion is that the poset is a complete lattice, so the reader needs the requirement that every subset, the empty one included, has an infimum and a supremum.

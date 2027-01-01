@@ -14,3 +14,13 @@ refutes: grp.solvable.false-solvable-proper-subgroups-imply-solvable
 references:
 - grp.solvable.order-below-60-solvable
 - grp.zoo.a5-subgroups
+requires:
+- atom: grp.zoo.a5-subgroups
+  capability: apply
+  reason: The subgroup theorem lists the orders of the $59$ subgroups of $A_5$, all proper ones having order less than $60$.
+- atom: grp.solvable.order-below-60-solvable
+  capability: apply
+  reason: Every proper subgroup of $A_5$ is solvable because its order is less than $60$.
+- atom: grp.solvable.sn-not-solvable
+  capability: apply
+  reason: The theorem on $S_n$ and $A_n$ shows that $A_5$ itself is not solvable.

@@ -14,3 +14,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The group $G=\mathbb{Z}/7 \rtimes C_3$ is defined as a semidirect product with the action of $b$ as $\mu_2$.
+- atom: grp.homs.aut-of-cyclic
+  capability: read
+  reason: It explains the power automorphism $\mu_2$ of $\mathbb{Z}/7$ that specifies the action.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the cyclic residue group $\mathbb{Z}/7$ that serves as the normal factor and the seven points.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The question asks for subgroups of $S_7$ and $S_6$, so it uses the symmetric groups as groups of permutations.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The question is about a subgroup of $S_7$, so the notion of a subgroup is used directly.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The request that $G$ be isomorphic to a subgroup of $S_7$ uses the definition of isomorphic groups.

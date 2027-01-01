@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The question concerns elements of $(\mathbb{Z}/13)^\times$ and the analogous groups, so the construction of the group of invertible residue classes is needed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The values $4$, $3$ and the requested order $12$ are orders of elements, so the definition of order is needed to read the question.

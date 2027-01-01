@@ -15,3 +15,16 @@ source:
 references:
 - grp.actions.class-equation
 - grp.cosets.centraliser
+requires:
+- atom: grp.actions.conjugation-action-properties
+  capability: read
+  reason: The first sentence uses its identification that the orbits of conjugation are conjugacy classes and the stabiliser of $x$ is $C_G(x)$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser $C_G(x)$ is then computed for the transposition $(1\,2)$ inside $S_4$.
+- atom: grp.zoo.s4-cycle-type-class-sizes
+  capability: read
+  reason: The class of $(1\,2)$ is the six transpositions, as the cycle-type data for $S_4$ records.
+- atom: grp.actions.class-size-finite-order
+  capability: apply
+  reason: It gives $|\mathrm{cl}(a)|=|G|/|C_G(a)|$, so the six transpositions in $S_4$ force $|C_{S_4}((1\,2))|=24/6=4$.

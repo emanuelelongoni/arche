@@ -12,6 +12,8 @@ body: |-
 
   The first row is $n \varphi(n)$, where $\varphi$ is Euler's function. The second is $\varphi(n)/2$ for odd $n$ and $\varphi(n)$ for even $n$.
 
+  Let $r$ be the rotation by one step and $s$ a reflection. Throughout we write each element of $D_n$ in its unique form $r^a s^\varepsilon$ with $0 \le a < n$ and $\varepsilon \in \lbrace 0, 1 \rbrace$, and a second factor likewise as $r^b s^\delta$.
+
   *Claim: for $n \ge 3$ the automorphisms of $D_n$ are exactly the maps $f_{k,j}(r^a s^\varepsilon) = r^{ka + j\varepsilon} s^\varepsilon$ with $1 \le k < n$, $\gcd(k, n) = 1$ and $0 \le j < n$, and these $n\varphi(n)$ maps are all different; so $|\operatorname{Aut}(D_n)| = n\varphi(n)$.*
 
   *All different.* $f_{k,j}(r) = r^k$ and $f_{k,j}(s) = r^j s$. With $k$ and $j$ in the stated ranges, two pairs with different $k$ give maps that differ at $r$, and two pairs with the same $k$ and different $j$ give maps that differ at $s$. There are $\varphi(n)$ choices of $k$ and $n$ of $j$.
@@ -22,9 +24,9 @@ body: |-
 
   *Centre and $\operatorname{Out}$.* A reflection does not commute with $r$, as $r \cdot r^a s = r^{a+1} s \ne r^{a-1} s = r^a s \cdot r$ when $n \ge 3$. A rotation $r^a$ commutes with $s$ exactly when $r^{-a} = r^a$, that is $n \mid 2a$. So $Z(D_n)$ is trivial for odd $n$ and $\lbrace e, r^{n/2} \rbrace$ for even $n$, and by [[grp.homs.inner-automorphisms]], $|\operatorname{Inn}(D_n)| = 2n$ or $n$. Dividing, $|\operatorname{Out}(D_n)| = \varphi(n)/2$ for odd $n$ and $\varphi(n)$ for even $n$.
 
-  *$n = 2$.* $D_2$ has order $4$ and all its non-identity elements have order $2$, so $D_2 \cong V_4$ and $|\operatorname{Aut}(D_2)| = 6$, not $2\varphi(2) = 2$. The proof breaks at its first step: for $n = 2$ the rotation $r$ has order $2$, like the reflections, so $f(r)$ need not be a rotation.
+  *$n = 2$.* $D_2$ has order $4$ and all its non-identity elements have order $2$, so $D_2 \cong V_4$ and $|\operatorname{Aut}(D_2)| = 6$, not $2\varphi(2) = 2$. As $D_2$ is commutative, only the identity is inner, so $|\operatorname{Out}(D_2)| = 6$ as well. The proof breaks at its first step: for $n = 2$ the rotation $r$ has order $2$, like the reflections, so $f(r)$ need not be a rotation.
 
-  Other things a reader might find: the subgroup of the $f_{1,j}$ is a copy of $C_n$, normal, and $\operatorname{Aut}(D_n)$ is a copy of the group of maps $x \mapsto kx + j$ of $\mathbb{Z}/n$, because $f_{k,j} f_{k',j'} = f_{kk',\, kj' + j}$, the rule for composing $x \mapsto k'x + j'$ and then $x \mapsto kx + j$.
+  Other things a reader might find, for $n \ge 3$: composition gives $f_{k,j} f_{k',j'} = f_{kk',\, kj' + j}$, the rule for composing $x \mapsto k'x + j'$ and then $x \mapsto kx + j$. So $\operatorname{Aut}(D_n)$ is isomorphic to the group of maps $x \mapsto kx + j$ of $\mathbb{Z}/n$ with $k$ a unit modulo $n$. The $f_{1,j}$ form a normal copy of $C_n$, the kernel of the map $f_{k,j} \mapsto k$.
 source:
   path: lessons/groups/homomorphisms/09-automorphisms.md
   first: 811
@@ -48,6 +50,40 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.pin-down-a-map-by-generator-images
 - tech.tabulate-and-guess
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It supplies the unique form $r^a s^\varepsilon$ and the product rule used to test $f_{k,j}$ and to read the centre.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It turns the condition that $r^k$ has order $n$ into $\gcd(k,n)=1$ when $f(r)$ has order $n$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: It shows that a map is fixed by $f(r)$ and $f(s)$, which is how an automorphism is forced to have the form $f_{k,j}$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The proof shows the kernel is trivial and uses this to conclude that $f_{k,j}$ is injective.
+- atom: grp.cosets.centre
+  capability: read
+  reason: It supplies the criterion for belonging to $Z(D_n)$, which the proof checks against $s$ and $r$.
+- atom: grp.homs.inner-automorphisms
+  capability: apply
+  reason: Its formula gives $|\operatorname{Inn}(D_n)| = 2n$ or $n$ from the computed centre.
+- atom: grp.homs.outer-automorphism-group
+  capability: read
+  reason: It defines $\operatorname{Out}(D_n)$ as the quotient of $\operatorname{Aut}(D_n)$ by $\operatorname{Inn}(D_n)$, whose orders are divided.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: It provides the count $\varphi(n)$ of choices of $k$ with $1 \le k < n$ and $\gcd(k,n)=1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: It turns $\gcd(k,n)=1$ into invertibility of $k$ modulo $n$, which yields $a \equiv 0$ modulo $n$.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: It identifies $D_2$ with $V_4$ because $D_2$ has four elements and all non-identity elements have order $2$.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: It gives $|\operatorname{Aut}(D_2)| = 6$ once $D_2\cong V_4$ is known.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.pin-down-a-map-by-generator-images]], [[tech.compare-sizes-to-force-equality]]

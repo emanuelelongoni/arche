@@ -20,6 +20,31 @@ source:
   last: 272
 references:
 - grp.abelian.eg-circle-and-nonzero-complex-numbers
+requires:
+- atom: grp.abelian.divisible-group
+  capability: read
+  reason: The theorem is about a divisible abelian group $D$, whose defining condition is given there.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The subgroup $T=T(D)$ used throughout is the torsion subgroup defined in that entry.
+- atom: grp.products.internal-direct-sum
+  capability: read
+  reason: The decompositions in parts 1 and 2 are internal direct sums, and that entry defines that notion for families of subgroups.
+- atom: grp.abelian.torsion-primary-decomposition
+  capability: read
+  reason: The primary components $D_p$ into which $T$ is split are the components described in that theorem.
+- atom: grp.abelian.prufer-group
+  capability: read
+  reason: The notation $\mathbb{Z}(p^\infty)$ in part 2 denotes the Prüfer $p$-group defined there.
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: read
+  reason: Part 3 uses the subgroup $D[p]$ and its size, and that entry defines that $p$-torsion subgroup.
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: The statement speaks of bases of the $\mathbb{Q}$-vector space $D/T$ and of the $\mathbb{F}_p$-vector space $D[p]$.
+- atom: lin.exchange.isomorphic
+  capability: read
+  reason: The quantities $\dim_{\mathbb{Q}} D/T$ and $\dim_{\mathbb{F}_p} D[p]$ require the dimension invariant of a vector space supplied there.
 relations:
 - relation: uses
   target: grp.order.basis-exists

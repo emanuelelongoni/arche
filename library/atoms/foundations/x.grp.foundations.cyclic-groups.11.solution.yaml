@@ -24,6 +24,25 @@ references:
 - grp.foundations.false-order-of-product-divides-lcm
 - grp.foundations.order-of-cyclic-group
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The conclusion that the order of $ab$ divides $2$ starts from the defining condition for the order of an element.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: The formula $(ab)^k = a^k b^k$ for commuting elements is what gives $(ab)^2 = a^2 b^2 = e$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $(ab)^2 = e$ the answer reads off that the order of $ab$ divides $2$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The verification that step 2 is correct quotes that the order of an element divides the order of the finite group.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The verification of step 3 uses part 2, that an element of order $4$ generates its group of order $4$.
+- atom: grp.zoo.v4-data
+  capability: apply
+  reason: The check that step 4 is not wrong uses the Klein group where $a$, $b$ and $ab$ all have order $2$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: testing step 5 on $V_4$ shows the error at once.'

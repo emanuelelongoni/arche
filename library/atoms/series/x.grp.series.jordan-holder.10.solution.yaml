@@ -18,6 +18,22 @@ references:
 - grp.series.false-length-is-the-number-of-prime-factors
 - grp.series.order-from-factors
 - grp.solvable.solvable-group
+requires:
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The inequality is about the composition length $l(G)$ and the composition factors of $G$.
+- atom: grp.series.composition-series-exists
+  capability: apply
+  reason: It gives the finite group $G$ a composition series to start from.
+- atom: grp.series.order-from-factors
+  capability: apply
+  reason: It gives $|G| = |F_1| \cdots |F_l|$ for the composition factors $F_i$.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Unique factorisation makes $\Omega$ additive over the product of the orders of the factors.
+- atom: grp.series.composition-factors-of-symmetric-groups
+  capability: apply
+  reason: It gives the composition lengths $l(A_5) = 1$ and $l(S_5) = 2$.
 annotations:
   technique_note:
   - None from the registry. The proof applies the order formula and counts prime factors.

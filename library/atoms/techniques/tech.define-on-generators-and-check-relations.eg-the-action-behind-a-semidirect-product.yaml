@@ -18,3 +18,13 @@ references:
 - grp.free.metacyclic-by-generators
 - grp.products.dihedral-as-semidirect
 - grp.products.semidirect-product
+requires:
+- atom: grp.zoo.cn-automorphisms
+  capability: apply
+  reason: It identifies the automorphisms of $\mathbb{Z}/m$ as the maps $\mu_t\colon x\mapsto tx$ with $t$ coprime to $m$, and tells when such a map is the identity.
+- atom: grp.free.cyclic-and-abelian-presentations
+  capability: read
+  reason: It gives the presentation $C_n=\langle b\mid b^n\rangle$ with the single relator $b^n$ to be checked.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: A homomorphism with $b\mapsto\mu_t$ exists exactly when the relator value $\mu_t^n$ is the identity, which is $t^n\equiv1\pmod m$.

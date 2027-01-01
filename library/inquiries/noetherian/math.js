@@ -21,7 +21,7 @@ export const Q = {
   inv: (a) => Q.of(a[1], a[0]),
   zero: (a) => a[0] === 0n,
 };
-/** Numbers on the clock p, for a prime p. */
+/** Numbers on the clock p, for a prime p with (p - 1)² ≤ 2⁵³ - 1, so that every product of two remainders is exact. */
 export const clock = (p) => {
   const of = (n) => ((n % p) + p) % p;
   const pow = (a, e) => (e ? (e % 2 ? (a * pow(a, e - 1)) % p : pow((a * a) % p, e / 2)) : 1);
@@ -162,7 +162,7 @@ export const drawn = (i) => {
   if (i === 0) return [run((x) => [x, x * x], a, b)];
   if (i === 1) return [run((x) => [x, x * (x - 1) * (x - 2) * (x - 3) * (x - 4)], -0.3, 4.3)];
   if (i === 3) return [run((t) => [Math.cos(t), Math.sin(t)], 0, 2 * Math.PI)];
-  // y² - xy - x² = s has for each x the two y with (y - x/2)² = 5x²/4 + s
+  // y² - xy - x² = s means (y - x/2)² = 5x²/4 + s: two real y where the right side is positive, one where it is 0, none where it is negative
   const y = (x, s, e) => [x, x / 2 + e * Math.sqrt(Math.max(0, 1.25 * x * x + s))], w = Math.sqrt(0.8);
   return [run((x) => y(x, 1, 1), a, b), run((x) => y(x, 1, -1), a, b), [...run((x) => y(x, -1, 1), b, w).slice(0, -1), ...run((x) => y(x, -1, -1), w, b)], [...run((x) => y(x, -1, 1), a, -w).slice(0, -1), ...run((x) => y(x, -1, -1), -w, a)]];
 };
@@ -188,7 +188,7 @@ export const boardWords = (named) => {
   if (l === 0) return `${mv}, and nothing is left. The game is over.`;
   return `${mv}. ${l === Infinity ? "Infinitely many crossings are left" : `${l} ${l === 1 ? "crossing is" : "crossings are"} left`}.`;
 };
-/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. */
+/** The longest game with a limit, as far as it is known here: 2^(m+2) - m - 3. Exact for the small m used here, up to 51. */
 export const record = (m) => 2 ** (m + 2) - m - 3;
 export const slowWords = (m, named) => {
   const n = named.length, l = left(named), mv = `${n} ${n === 1 ? "move" : "moves"}`;

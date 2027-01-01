@@ -17,3 +17,13 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.order.bourbaki-witt.proof-the-least-tower-is-a-chain
+  capability: read
+  reason: The question is set in the tower construction of this proof, so it takes the map $f$ and the least tower $M$ as its setting.
+- atom: grp.order.supremum
+  capability: read
+  reason: The argument sets $s$ as the supremum of $C$ and uses that $s$ is a least upper bound, so the definition of supremum is needed.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The set $C$ is a chain of extreme elements, so the definition of a chain is needed.

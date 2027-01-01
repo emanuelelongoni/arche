@@ -12,3 +12,16 @@ source:
   last: 183
 references:
 - grp.homs.simple-group
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The theorem is about simple groups, whose only normal subgroups are $1$ and the whole group.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The theorem decides which simple groups are solvable.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The solvable simple groups are exactly the cyclic groups of prime order.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: A group is called perfect here when $G' = G$, where $G'$ is the derived subgroup.

@@ -32,6 +32,28 @@ references:
 - grp.order.union-of-chain-of-subgroups
 - tech.finitely-many-elements-lie-in-one-member
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.union-of-chain-of-subgroups
+  capability: apply
+  reason: Statements 2, 3 and 4 of the theorem give the behaviour of unions of chains for normal, abelian and $p$-group properties, and the union itself is the subgroup under consideration.
+- atom: grp.order.eg-families-not-closed-under-chain-unions
+  capability: apply
+  reason: The chain $\tfrac{1}{n!}\mathbb{Z}$ in $\mathbb{Q}$ consists of cyclic subgroups and has union $\mathbb{Q}$, showing that cyclicity does not pass to unions of chains.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The simplicity argument concludes that a normal subgroup containing a non-identity element must be the whole member, which is the definition of a simple group.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: The failure for finite subgroups is witnessed by the infinite Prüfer group $P$ and its finite proper subgroups.
+- atom: grp.free.free-group
+  capability: read
+  reason: The answer asks whether the union $\mathbb{Q}$ is free, so the definition of a free group is needed.
+- atom: grp.free.free-group-rank-one-and-nonabelianness
+  capability: apply
+  reason: The argument that $\mathbb{Q}$ is not free uses that a free group of rank $1$ is cyclic while one of rank at least $2$ is not abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The final test reads normality as preservation under every conjugate $ghg^{-1}$, which is the defining condition.
 annotations:
   technique_note:
   - '[[tech.finitely-many-elements-lie-in-one-member]]; [[tech.test-against-infinite-groups]] for the

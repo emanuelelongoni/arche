@@ -19,3 +19,16 @@ references:
 - grp.linear.flag-action.proof-adapt-a-basis-to-the-flag
 - grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time
 - grp.linear.parabolic-subgroups
+requires:
+- atom: grp.linear.flag-action.proof-adapt-a-basis-to-the-flag
+  capability: read
+  reason: The comparison contrasts the orbit count with the count by successive choices.
+- atom: grp.linear.flag-action.proof-choose-the-subspaces-one-at-a-time
+  capability: read
+  reason: This is the successive-choice proof whose visible factors are compared with the quotient products.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Reading the two counts together gives the order of $GL_n(\mathbb{F}_q)$ as the number of flags times $|B|$.
+- atom: grp.linear.parabolic-subgroups
+  capability: read
+  reason: The orbit count's generalisation to partial flags is expressed through the index of a group $P_J$.

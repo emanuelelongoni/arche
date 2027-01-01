@@ -30,6 +30,22 @@ references:
 - grp.products.internal-product-of-many
 - tech.recognise-a-product-from-inside
 - tech.trap-a-commutator-in-two-normal-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The argument places $[h,k]$ in $H$ and in $K$ using that both subgroups are normal.
+- atom: grp.nilpotent.commutator-subgroup-basics
+  capability: apply
+  reason: The formula $[h,k]=h^{-1}(k^{-1}hk)$ and the conclusion $hk=kh$ use the commutator convention.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The product $HK$ is a subgroup because $H$ is normal and hence permutes with $K$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: The map $(h,k)\mapsto hk$ identifies $HK$ with $H\times K$ once $H$ and $K$ commute and meet trivially.
+- atom: grp.nilpotent.closure-properties
+  capability: apply
+  reason: Part 3 gives the class $\max(a,b)$ of the direct product, and part 1 gives the converse for the subgroups $H$ and $K$.
 annotations:
   technique_note:
   - '[[tech.trap-a-commutator-in-two-normal-subgroups]], [[tech.recognise-a-product-from-inside]].'

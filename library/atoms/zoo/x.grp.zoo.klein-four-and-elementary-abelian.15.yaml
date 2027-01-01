@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question asks for subgroups of index $p$, which is the index defined there as the number of cosets.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $C_p^n$ is the elementary abelian group whose subgroups of order $p$ are being counted.

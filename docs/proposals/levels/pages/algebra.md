@@ -566,6 +566,7 @@ Modules as diagrams of vector spaces.
    - *Needs, traced:* [Why has a boundary no boundary?](topology.md#homology)
 2. **Which diagrams have a positive form?** 5 atoms.
 3. **What do four lines in a plane know?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [How much must two subspaces share?](linear.md#dimension)
 4. **What does a cloud of points look like at every scale?** *(bridge)* 2 atoms.
    - *Needs, traced:* [What are the representations of a line?](#gabriel) · [Why has a boundary no boundary?](topology.md#homology)
 5. **What does the first infinite list of pictures look like?** 1 atoms.
@@ -594,6 +595,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 1. **How does a group of matrices become a vector space?** 6 atoms.
    - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential) · [What do commuting operators share?](linear.md#several)
 2. **Does the bracket determine the product?** 3 atoms.
+   - *Needs, traced:* [What if points come closer and closer, and there is nothing where they should meet?](analysis.md#nearness) · [What can one do in a space whose points are maps?](analysis.md#operators) · [What changes when the objects have names?](combinatorics.md#series-memory)
 
 <a id="lie-solvable"></a>
 
@@ -619,7 +621,7 @@ Lie algebras: linear algebra of infinitesimal symmetry.
 2. **Which diagrams are possible?** 3 atoms.
    - *Needs, traced:* [What does a root system record?](#lie-classification)
 3. **What do the solids have to do with it?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Which diagrams are possible?](#lie-classification)
+   - *Needs, traced:* [Which numbers can be degrees?](groups.md#characters) · [Why does the count not depend on the cutting?](topology.md#euler) · [Which diagrams are possible?](#lie-classification)
    - Joins: [When do finitely many pictures describe every module?](#gabriel) · [Which groups can turn a sphere or a pattern into itself?](groups.md#rotations)
 4. **How does a Lie algebra become a set of roots, and come back?** 3 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](linear.md#canonical) · [What does a root system record?](#lie-classification) · [How is semisimplicity tested?](#lie-solvable) · [What do nilpotent operators share?](#lie-solvable) · [Why has a connected solvable group a fixed point?](groups.md#polynomial-groups) · [What are its representations?](#sl2)
@@ -655,7 +657,7 @@ Clifford algebras, Hopf algebras and knots.
 2. **What do integrals average?** 3 atoms.
    - *Needs, traced:* [Is every Hopf algebra a group in disguise?](#hopf-algebras) · [What is an antipode?](#hopf-algebras)
 3. **Is every Hopf algebra a group in disguise?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What is an antipode?](#hopf-algebras)
+   - *Needs, traced:* [What is an antipode?](#hopf-algebras) · [What is a tensor?](linear.md#tensors)
 
 <a id="yang-baxter"></a>
 

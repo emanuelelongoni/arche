@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The exercise speaks of residues modulo $M$ and of reducing a residue modulo each $m_i$, so the additive residue class group must be understood.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map in part (a) goes into the direct product of the groups modulo the $m_i$, so the product group construction is needed.

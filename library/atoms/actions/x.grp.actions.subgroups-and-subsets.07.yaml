@@ -17,3 +17,25 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part (a) and the hypothesis speak about how many conjugates the subgroup $H$ has.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The subgroup $N$ in part (b) is the normaliser $N_G(H)$ appearing in the kernel formula.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) asserts a normal subgroup of index $2$ containing $H$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Part (a) and the statements about the kernel use the notion of index of a subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Part (b) asks for a homomorphism to $S_n$ and names its kernel.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part (c) assumes $G$ is a finite simple group.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The final check is against $A_5$, the alternating group on five points.

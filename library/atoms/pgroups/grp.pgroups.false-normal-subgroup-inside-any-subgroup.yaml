@@ -12,3 +12,10 @@ source:
   last: 345
 references:
 - grp.pgroups.normal-subgroups-around-a-normal-subgroup
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The claim concerns a subgroup of order $p^k$ inside a $p$-group, so you need the definition of a $p$-group.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The demanded subgroups of order $p^j$ must be normal in the ambient group, so you need the definition of normality.

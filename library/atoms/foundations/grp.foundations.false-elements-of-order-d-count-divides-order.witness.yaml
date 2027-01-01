@@ -13,6 +13,16 @@ source:
 refutes: grp.foundations.false-elements-of-order-d-count-divides-order
 references:
 - grp.foundations.elements-of-order-d-multiple-of-phi
+requires:
+- atom: grp.zoo.cn
+  capability: read
+  reason: The first witness is the cyclic group $C_3$, whose order and elements come from the data sheet for a cyclic group of order $n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The witness counts the elements of order $3$ in $C_3$, which uses the definition of the order of an element.
+- atom: grp.cosets.euler-phi
+  capability: read
+  reason: The count $\varphi(3) = 2$ is read through Euler's function.
 lean:
   path: lean/Arche/Lessons/Sol/L1/B03.lean
   declaration: Arche.Lessons.Sol.L1.B03.elements_of_order_d_count_witness

@@ -16,3 +16,22 @@ references:
 - grp.linear.sl-perfect
 - grp.linear.transvections-generate
 - grp.zoo.sl2-f3-quaternion-subgroup
+requires:
+- atom: grp.linear.order-of-sl
+  capability: apply
+  reason: For $n=2$ and $q=3$ the order formula gives $|SL_2(\mathbb{F}_3)|=24$.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: It gives the $2$-transitive action on $P^1(\mathbb{F}_3)=\lbrace\infty,0,1,2\rbrace$ with kernel $K=\lbrace I,-I\rbrace$.
+- atom: grp.linear.two-transitive-action-is-primitive
+  capability: apply
+  reason: Primitivity, required for the criterion, follows from this theorem and the $2$-transitive action.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: The conjugates contain $E_{12}(b)$ and $E_{21}(b)$, and this theorem says that the elementary transvections generate $SL_2(\mathbb{F}_3)$.
+- atom: grp.zoo.sl2-f3-quaternion-subgroup
+  capability: apply
+  reason: The quaternion subgroup is the derived subgroup of order $8$ and index $3$, which leaves only the four normal subgroups listed.
+- atom: grp.linear.iwasawa
+  capability: read
+  reason: The conclusion that every normal subgroup lies in $K$ or contains the derived subgroup is the conclusion of this criterion, whose hypotheses (i)-(iii) the example verifies.

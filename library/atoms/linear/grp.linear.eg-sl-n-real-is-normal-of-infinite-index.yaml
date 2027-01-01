@@ -15,3 +15,19 @@ source:
   first: 359
   last: 361
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The condition $\det(A^{-1}A')=1$ uses the definition of $SL_n(\mathbb{R})$ as the determinant-one subgroup.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Multiplicativity of the determinant turns $\det(A^{-1}A')=1$ into $\det A'=\det A$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The coset membership criterion identifies $A\,SL_n(\mathbb{R})$ with the matrices having the same determinant as $A$.
+- atom: grp.cosets.index
+  capability: read
+  reason: Since there is one coset for each non-zero real number, the definition of index yields infinite index.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: This supplies normality of $SL_n(\mathbb{R})$ in $GL_n(\mathbb{R})$ and the quotient $\mathbb{R}^\ast$ used in the conclusion.

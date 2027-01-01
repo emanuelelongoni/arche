@@ -12,3 +12,13 @@ source:
   last: 341
 refutes: grp.permutations.false-order-at-most-n
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The counterexample is the product $(1\,2\,3)(4\,5)$ in $S_5$, so the reader needs the definition of cycles to see its two cycle lengths.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counterexample states that the order of $(1\,2\,3)(4\,5)$ is $6$, so the reader needs the definition of the order of an element.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The counterexample obtains the order $6$ from the disjoint cycle lengths $3$ and $2$, so the theorem that the order is the least common multiple of the cycle lengths is used.

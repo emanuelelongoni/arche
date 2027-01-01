@@ -12,3 +12,19 @@ source:
   last: 425
 references:
 - grp.series.counting-composition-series
+requires:
+- atom: tech.do-linear-algebra-over-fp
+  capability: apply
+  reason: The example treats $C_2^3$ as a $3$-dimensional vector space over $F_2$ and counts its subgroups as lines and planes.
+- atom: grp.series.composition-series
+  capability: read
+  reason: A composition series of $V$ is written as $V > P > L > 0$ with a plane and a line.
+- atom: grp.series.counting-composition-series
+  capability: apply
+  reason: Part 2 gives the count $c(C_2^3)=1\cdot 3\cdot 7=21$ for this elementary abelian group.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The value $168$ used in the count comes from the order formula for $GL_3(F_2)$.
+- atom: grp.linear.aut-of-elementary-abelian
+  capability: apply
+  reason: The final sentence identifies automorphisms of $V$ with the $168$ invertible matrices over $F_2$.

@@ -23,6 +23,13 @@ references:
 - grp.free.cyclically-reduced-word
 - grp.free.roots-in-free-groups
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: apply
+  reason: Each part strips inverse initial and final letters to get the cyclic reduction and records the stripped letters as $u$, so the entry's rule for cyclic reduction is applied.
+- atom: grp.free.elementary-reduction
+  capability: apply
+  reason: Part (d) deletes the adjacent pair $b b^{-1}$ before the stripping, so the rule for removing inverse pairs is used.
 annotations:
   technique_note:
   - None from the registry. Each part reduces the word and then strips matching ends, the procedure of

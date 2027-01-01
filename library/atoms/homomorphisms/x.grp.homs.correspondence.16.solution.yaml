@@ -18,6 +18,25 @@ references:
 - grp.abelian.converse-of-lagrange
 - grp.cosets.false-converse-of-lagrange
 - grp.homs.eg-induct-through-a-normal-subgroup-of-prime-order
+requires:
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: It supplies the subgroups of $A_4$ of orders $1,2,3,4,12$ and the four-group $V_4$ used in the conjugacy test.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It states that $A_4$ has no subgroup of order $6$, so $d=6$ is the only positive divisor of $12$ with no subgroup.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It explains computations such as $(1\,2)(3\,4)$ conjugated by $(1\,2\,3)$ becoming $(2\,3)(1\,4)$ and $gxg^{-1}$ fixing $g(i)$.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: A conjugate $gxg^{-1}$ outside $P=\langle x\rangle$ shows that $P$ is not normal, which is the normality test used for both primes.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: It says coset multiplication is well defined exactly for normal subgroups, justifying that $G/P$ is not even a group when $P$ is not normal.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since $x$ has order $p$, the generated subgroup $P=\langle x\rangle$ has $p$ elements.
 annotations:
   technique_note:
   - None from the registry. The wrong step is found by asking what each step needs, and it is confirmed

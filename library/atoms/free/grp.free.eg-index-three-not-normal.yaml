@@ -22,3 +22,13 @@ references:
 - grp.free.basis-from-spanning-tree
 - grp.free.folded-graph-embeds
 - grp.free.walks-in-folded-graphs
+requires:
+- atom: grp.free.folded-graph-embeds
+  capability: apply
+  reason: The connected folded complete graph with base vertex $1$ is the coset graph of a subgroup $H$ of index $3$ by the embedding theorem.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: The tree labels $t_1 = \epsilon$, $t_2 = b$ and $t_3 = ba$ and the four remaining edges give the displayed basis by the spanning-tree basis theorem.
+- atom: grp.free.walks-in-folded-graphs
+  capability: apply
+  reason: Membership from the loop at $1$, the nonmembership of $bab^{-1}$, and the conjugate subgroups obtained from base vertices $2$ and $3$, use the reading lemma and its statement 4.

@@ -17,6 +17,16 @@ source:
   first: 168
   last: 178
 references: []
+requires:
+- atom: grp.extensions.metacyclic-group
+  capability: read
+  reason: The theorem is about Z-groups and concludes that $G$ is metacyclic and isomorphic to $G(m, n, r)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The statement describes the derived subgroup $G'$ and the quotient $G/G'$.
+- atom: grp.products.complement
+  capability: read
+  reason: Part 2 says that $G'$ has a complement $\langle b \rangle$.
 relations:
 - relation: uses
   target: grp.extensions.schur-zassenhaus-abelian-kernel

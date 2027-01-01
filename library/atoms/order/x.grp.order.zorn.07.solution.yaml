@@ -24,6 +24,25 @@ references:
 - grp.order.eg-avoiding-one-in-q
 - grp.order.false-maximal-avoiding-unique
 - grp.order.maximal-subgroup-exists.proof-avoid-the-last-generator
+requires:
+- atom: grp.order.maximal-with-respect-to
+  capability: read
+  reason: The tests in (a) and (d) use the condition that no larger subgroup of the tested group may still avoid the chosen element.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Part (a) reads off every subgroup $n\mathbb{Z}$ and the containments among them from the subgroup lattice of $\mathbb{Z}$.
+- atom: grp.order.finite-cyclic-subgroups-as-divisors
+  capability: apply
+  reason: Part (b) uses the subgroup of order $d$ as $\langle a^{12/d}\rangle$ and the containment by divisibility of orders.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: The answer $\langle a\rangle$ and $\langle b\rangle$ in (c) is selected from the complete list of subgroups of the Klein four-group.
+- atom: grp.order.eg-s3-and-c3xc3
+  capability: apply
+  reason: Part (d) uses the list of the six subgroups of $S_3$ and their inclusions to find those avoiding $(1\,2\,3)$ and $(1\,2)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The final step of (d) checks that $A_3$ and the two subgroups of order $2$ are maximal subgroups, not merely maximal for avoidance.
 annotations:
   technique_note:
   - None from the registry. The solution reads the answer off the lists of subgroups of cyclic groups

@@ -17,6 +17,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Part (b) says that $T$ preserves length, and part (c) is stated for every Borel set $B\subseteq\mathbb R$.
+- atom: ana.recurrence.words
+  capability: read
+  reason: Part (c) asks that almost every point of $B$ returns to $B$ infinitely often.
+- atom: ana.recurrence.criterion
+  capability: apply
+  reason: Part (c) applies the recurrence criterion to the finite-measure window $[-2,2]$, which almost every point visits.
 exercises:
 - atom: ana.recurrence.boole
   capability: reconstruct

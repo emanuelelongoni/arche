@@ -21,6 +21,10 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof moves weight between vertices $x$ and $y$ that are not neighbours and sums $p_xp_y$ over edges $xy$, so it uses the graph notions of edge and neighbour.
 proves: comb.graphs.turan
 parts:
 - id: idea

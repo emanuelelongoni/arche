@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.graphs.model
+  capability: apply
+  reason: The proof uses random graphs $G(n,p)$ and the probabilities $p^{\binom s2}$ and $(1-p)^{\binom t2}$ for a set to be all joined or without an edge.
+- atom: comb.count.binomial
+  capability: apply
+  reason: There are $\binom ns$ sets of $s$ vertices and $\binom nt$ sets of $t$ vertices in the expectation $E(X)$.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Linearity of expectation gives $E(X)=\binom nsp^{\binom s2}+\binom nt(1-p)^{\binom t2}$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The estimate $\binom nt(1-p)^{\binom t2}\le e^{t\ln n-pt(t-1)/2}$ uses the tangent bound on the exponential.
 proves: prob.graphs.ramsey
 parts:
 - id: idea

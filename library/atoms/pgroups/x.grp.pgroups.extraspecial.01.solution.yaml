@@ -25,6 +25,34 @@ references:
 - grp.pgroups.false-centre-of-order-p
 - grp.pgroups.frattini-of-p-group
 - grp.pgroups.non-abelian-order-p-cubed-shape
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: For $D_4$, $Q_8$ and $H_5$, part 1 gives that the three subgroups all have order $p$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It gives that the centre of $C_2\times D_4$ is $C_2\times Z(D_4)$ and that commutators are computed coordinatewise.
+- atom: grp.pgroups.pair-d4-and-q8-commutators-and-squares
+  capability: apply
+  reason: It supplies the commutators and squares in the two $D_4$ factors that yield $\langle r^2\rangle$ in the $C_2\times D_4$ row.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form in $D_8=\langle r,s\rangle$ with $|r|=8$ gives $[r,s]=r^2$ and the elements used for the centre and squares.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: The quotient of $D_8$ by $\langle r^2\rangle$ has order $4$, and the theorem says such a group is abelian.
+- atom: grp.pgroups.frattini-of-p-group
+  capability: apply
+  reason: For the finite $2$-groups in the table it supplies $\Phi(G)=G^2G'$, so squares and commutators give the Frattini subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The derived subgroup consists of products of commutators, so containing $\langle r^2\rangle$ shows $G' \ne Z(G)$ for $D_8$.
+- atom: grp.pgroups.eg-pauli-group-not-extraspecial
+  capability: apply
+  reason: The entry gives $Z = \langle c \rangle$ and $G' = \Phi(G) = \langle z \rangle$ for $C_4\circ D_4$.
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The last column asks whether these three subgroups coincide and have order $p$, which is the definition tested for each row.
 annotations:
   technique_note:
   - None from the registry. The solution reads the three subgroups off the definitions, with $\Phi(G)

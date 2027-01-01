@@ -45,6 +45,22 @@ references:
 - tech.count-edges-and-vertices
 - tech.fold-a-labelled-graph
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.free.folding
+  capability: apply
+  reason: The proof obtains the cores of $\langle a, bab^{-1}\rangle$, $\langle a^2,b\rangle$, $\langle ab,ba\rangle$ and $\langle a^2,b^2\rangle$ by folding.
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The product graph and its vertex and edge counts $5-4+1$ and $4-5+1$ are read in the language of labelled graphs.
+- atom: grp.free.intersection-of-fg-subgroups
+  capability: apply
+  reason: It identifies each intersection through the product graph and gives its rank from the vertices and edges.
+- atom: grp.free.basis-from-spanning-tree
+  capability: apply
+  reason: The spanning tree with tree labels $\epsilon$, $a$, $b$, $ba$ gives the free basis $a^2$, $ba^2b^{-1}$.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: When the rank is $0$, it gives that the intersection is trivial with empty free basis.
 annotations:
   technique_note:
   - '[[tech.fold-a-labelled-graph]] for the cores; [[tech.count-edges-and-vertices]] for the ranks; [[tech.map-into-a-product-by-components]]

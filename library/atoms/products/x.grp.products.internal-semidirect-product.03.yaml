@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: read
+  reason: The hypothesis $G=N\rtimes H$ with conjugation action is read through this definition.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (i) that $H\trianglelefteq G$ uses the normal-subgroup notion.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Condition (ii) states $hn=nh$, so the definition of commuting elements is needed.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Condition (iv) names the internal direct product of $N$ and $H$.

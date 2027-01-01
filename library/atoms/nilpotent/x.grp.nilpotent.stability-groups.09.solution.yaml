@@ -28,6 +28,28 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.do-linear-algebra-over-fp
 - tech.stabilise-a-flag
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The proof uses that $V$ is a vector space over $\mathbb{F}_p$, its subgroups are subspaces and its automorphisms are invertible linear maps.
+- atom: grp.nilpotent.stability-group
+  capability: apply
+  reason: The proof identifies the stability group of the chain with the block unitriangular matrices in the adapted basis.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The conclusion identifies the stability group as a subgroup of $U_m(\mathbb{F}_p)$ and counts its free entries.
+- atom: lin.dimension.complement
+  capability: apply
+  reason: The adapted basis is obtained by extending a basis of each $W_{i+1}$ to one of $W_i$.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: The argument that the $j$-th column of the matrix of $g$ has $1$ on the diagonal and zeros below it uses columns as images of basis vectors.
+- atom: lin.bases.change
+  capability: apply
+  reason: Changing from the standard basis to $e_1, \dots, e_m$ is conjugation in $GL_m(\mathbb{F}_p)$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The block sizes are read from the successive quotients $W_i/W_{i+1}$ and $m_i=\dim W_i$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]], [[tech.stabilise-a-flag]].'

@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-free-product-of-finite-groups-is-finite
 references:
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.free.free-product
+  capability: read
+  reason: The witness forms $C_2 \ast C_2$ and needs reduced sequences to see that $(st)^n$ is the displayed reduced sequence of length $2n$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion that $st$ has infinite order is read from the fact that the powers $(st)^n$ have distinct lengths $2n$.

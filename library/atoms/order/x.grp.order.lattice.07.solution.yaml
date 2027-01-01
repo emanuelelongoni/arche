@@ -23,6 +23,16 @@ references:
 - grp.order.eg-empty-join
 - grp.order.intersection-structure
 - tech.define-the-smallest-such-object
+requires:
+- atom: grp.order.supremum
+  capability: apply
+  reason: The ordering of the lines and the rejection of (G) and (H) use the definitions of upper bound, lower bound, greatest lower bound and supremum.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The final non-emptiness argument uses the notion of a greatest element of $P$.
+- atom: grp.order.eg-empty-join
+  capability: apply
+  reason: It says the infimum of the empty set is the greatest element of $P$, which ensures the set $U$ of upper bounds is never empty.
 annotations:
   technique_note:
   - '[[tech.define-the-smallest-such-object]]: the supremum is defined as the smallest upper bound, and

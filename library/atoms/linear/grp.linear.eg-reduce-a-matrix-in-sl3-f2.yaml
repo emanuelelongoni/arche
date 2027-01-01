@@ -16,3 +16,16 @@ source:
   first: 375
   last: 384
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The matrix $A$ is reduced inside $SL_3(\mathbb{F}_2)$, so the determinant-one condition is part of what is being verified.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant definition and expansion give $\det A=-1=1$ over $\mathbb{F}_2$.
+- atom: grp.linear.transvections-generate
+  capability: read
+  reason: The elementary transvections $E_{ij}(1)$ and their role in generating $SL_n$ are the operations used at every step.
+- atom: grp.linear.transvections-generate.proof-row-reduce-without-swaps-or-scalings
+  capability: apply
+  reason: The numbered steps, including the corner being $0$ and $a_{21}=1$, follow the row-and-column reduction algorithm in this proof.

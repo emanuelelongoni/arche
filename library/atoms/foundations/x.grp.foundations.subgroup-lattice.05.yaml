@@ -17,3 +17,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The problem has two lattices $P$ and $Q$ with meets and joins.
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: 'The map $f : P \to Q$ is an order isomorphism, whose order properties the missing step must use.'
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: The notation $a \wedge b$ and the phrase greatest lower bound refer to the meet in a lattice.
+- atom: grp.foundations.poset
+  capability: read
+  reason: The proof uses the order $\le$ and the notion of a lower bound in a partially ordered set.

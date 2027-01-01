@@ -13,3 +13,13 @@ source:
 refutes: grp.zoo.false-a4-two-relations-suffice
 references:
 - grp.zoo.a4-generators-and-presentation
+requires:
+- atom: grp.linear.eg-rotation-about-another-point
+  capability: read
+  reason: The description of $X Y X^{-1}$ as the half turn about $q=X(1,0)$ uses the formula for a rotation about a point other than the origin.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: A non-zero translation has infinite order, so the subgroup contains an element of infinite order.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $\langle X,Y\rangle$ contains the non-zero translation, so it is infinite.

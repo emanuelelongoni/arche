@@ -52,9 +52,6 @@ export default function Lines() {
           })}
           {one && one.t && Array.from({ length: 2 * reach + 1 }, (_, n) => place(1, n - reach)).map(([x, y], n) => <circle key={n} className="bunch__power" cx={x} cy={y} r={3.5} />)}
           <circle className="bunch__power" cx={150} cy={150} r={5} />
-          <text x={150} y={176}>
-            e
-          </text>
           {mark(pu, same ? "u = v" : "u", 16)}
           {!same && mark(pv, "v", one ? 16 : -18)}
         </svg>
@@ -76,11 +73,12 @@ export default function Lines() {
               Empty
             </button>
           </div>
-          <div className="duo__say" aria-live="polite" style={{ "--say": "12em" } as React.CSSProperties}>
+          <div className="duo__say" aria-live="polite" style={{ "--say": "14em" } as React.CSSProperties}>
+            <p>The point in the middle, where the lines meet, is <i>e</i>.</p>
             <p>{left ? "The equation does not hold." : "The equation holds."} {left && <>If one brings everything to one side, {left.length > 14 ? `a word with ${left.length} letters is left.` : <><Word w={left} powers /> is left.</>}</>}</p>
             {one ? (
               <p>
-                {one.t ? <>Both are powers of <i>t</i> = <Word w={one.t} powers />, namely <i>u</i> = <i>t</i><sup>{String(one.i).replace("-", "−")}</sup> and <i>v</i> = <i>t</i><sup>{String(one.j).replace("-", "−")}</sup>.</> : "Both words are empty."}
+                {one.t ? <>Both are powers of <i>t</i> = <Word w={one.t} powers />, namely <i>u</i> = <i>t</i><sup>{String(one.i).replace("-", "−")}</sup> and <i>v</i> = <i>t</i><sup>{String(one.j).replace("-", "−")}</sup>.</> : "Both words reduce to the empty word, so both are e."}
               </p>
             ) : (
               <p>The two words are not powers of one word. They lie on different lines.</p>

@@ -16,6 +16,16 @@ solves: x.grp.permutations.sign.15
 techniques: []
 references:
 - grp.actions.action
+requires:
+- atom: ring.seq.variables
+  capability: apply
+  reason: The computations substitute $x_2$ for $x_1$ and $x_1$ for $x_2$ in $f = x_1 + 2x_2 + 3x_3$ and in $g = x_1 + 2x_3 + 3x_2$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The products $(1 2)(2 3) = (1 2 3)$ and $(2 3)(1 2) = (1 3 2)$ are evaluated in cycle notation.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The comparison of $(\sigma\tau) \cdot f$ and $(\tau\sigma) \cdot f$ uses multiplication in $S_3$ with the factors read from the right.
 annotations:
   technique_note:
   - None from the registry. The wrong step is found by tracking one variable through two substitutions,

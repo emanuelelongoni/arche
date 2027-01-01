@@ -117,7 +117,6 @@ for (const s of range(2 ** names.length)) {
 }
 for (const s of range(256)) {
   const l = allRows(3).filter((_, i) => (s >> i) & 1);
-  if (!l.length) continue;
   const rules = all3.filter((f) => keep(f, l));
   assert.equal(X.good.some(([, f]) => keep(f, l)), !rules.every(place));
 }

@@ -15,3 +15,22 @@ references:
 - grp.actions.derangement-exists
 - grp.actions.false-equal-fixed-point-counts-isomorphic
 - x.grp.actions.orbit-counting.14
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The witness uses the six permutations of $S_3$ acting on $1, 2, 3$ and its transpositions, so this permutation model must be understood.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The witness uses that $A_3$ is normal in $S_3$, which is the alternating-group theorem in degree three.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The calculation $g a A_3 = a(a^{-1} g a)A_3 = a A_3$ uses the conjugation condition in the definition of a normal subgroup.
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The two left cosets of $A_3$ with $S_3$ acting by left multiplication form part of the five-point action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The conclusion that no point is fixed by all of $S_3$ is drawn from each orbit having more than one point.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The witness shows that every element fixes a point while no point is fixed by all of $S_3$.

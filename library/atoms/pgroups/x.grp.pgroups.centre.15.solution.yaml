@@ -27,6 +27,40 @@ references:
 - grp.pgroups.p-group-iff-prime-power-order
 - tech.build-a-set-to-act-on
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives $Z(G)$ an order divisible by $p$, which lets Cauchy's theorem find an element of order $p$ in it.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre is abelian, so powers of products in $Z=Z(G)$ may be split as $(zw)^p=z^p w^p$.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: Because elements of $Z$ commute, the identity $(zw)^p=z^p w^p$ follows from the theorem on powers of commuting elements.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: It shows that the set of $z$ with $z^p=e$ is a subgroup once it contains $e$, products and inverses.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For $z^p=e$ the criterion shows that the order of $z$ divides $p$, hence every element has order $1$ or $p$.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: It turns the fact that every element of the subgroup has order a power of $p$ into an order $p^r$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Applied to the abelian group $Z$, it supplies an element of order $p$, forcing $r \ge 1$.
+- atom: grp.actions.action
+  capability: read
+  reason: Part (b) makes $C_p$ act on the set of $p$-tuples, so the definition of an action is needed to check that the cyclic shift is one.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: read
+  reason: The group $C_p$ acting on the $p$-tuples is the cyclic group of order $p$ supplied by the construction of cyclic groups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The fixed points of the shift are the constant tuples, so the notion of a fixed point under an action is used.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It says the number of fixed tuples is congruent to $|X|$ modulo $p$, giving the count of solutions of $x^p=e$.
 annotations:
   technique_note:
   - '[[tech.build-a-set-to-act-on]], [[tech.count-fixed-points-mod-p]].'

@@ -23,6 +23,10 @@ references:
 - grp.cosets.lagrange
 - tech.act-on-normal-subgroup-by-automorphisms
 - x.grp.classification.five-groups-of-order-12.13
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange is applied to the automorphism group of order $2$, so the order of $\alpha$ divides $2$ and $\alpha\circ\alpha$ is the identity.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]: conjugation sends $\langle y \rangle$ into the

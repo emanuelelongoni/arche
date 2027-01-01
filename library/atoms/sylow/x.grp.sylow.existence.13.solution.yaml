@@ -17,6 +17,16 @@ references:
 - grp.sylow.existence.proof-wielandt-subsets
 - grp.sylow.false-stabilised-subset-is-a-subgroup
 - grp.sylow.stabiliser-of-a-subset
+requires:
+- atom: grp.sylow.binomial-congruence
+  capability: apply
+  reason: It confirms that the count in step (1) is not divisible by $p$, so the first step is not the faulty one.
+- atom: grp.zoo.s3
+  capability: read
+  reason: It supplies the permutations of three points and products such as $(1\,2)(1\,3)=(1\,3\,2)$ used in the counterexample.
+- atom: grp.sylow.stabiliser-of-a-subset
+  capability: apply
+  reason: It gives the injective map $h\mapsto hs$ into $S$, which is the separate reason why the bound on $|H|$ in step (5) is nevertheless true.
 annotations:
   technique_note:
   - None from the registry. Each step is tested; the witness shows that step (4) does not follow.

@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.foundations.lattice-of-z
 - grp.homs.eg-butterfly-gcd-lcm
+requires:
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: The formulas $m\mathbb{Z} \cap n\mathbb{Z} = lcm(m,n)\mathbb{Z}$ and $m\mathbb{Z} + n\mathbb{Z} = gcd(m,n)\mathbb{Z}$ compute all six subgroups.
+- atom: grp.homs.butterfly-configuration
+  capability: apply
+  reason: The labels $C$, $K$, $L$, $L_0$, $R$ and $R_0$ and the three quotients are those of the butterfly configuration.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: For positive $m | n$, the quotient $m\mathbb{Z}/n\mathbb{Z}$ has order $n/m$.
 annotations:
   technique_note:
   - None from the registry. The six subgroups are read off from the gcd and lcm rules for subgroups of

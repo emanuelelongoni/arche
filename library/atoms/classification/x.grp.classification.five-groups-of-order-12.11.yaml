@@ -13,3 +13,16 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The problem asks for a group containing subgroups isomorphic to $D_6$ and $\mathrm{Dic}_3$, so the notion of a subgroup is involved.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The target subgroups include one isomorphic to the dihedral group $D_6$, so its definition is needed.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The target subgroups include one isomorphic to $\mathrm{Dic}_3$, so its definition is needed.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The subgroups are required to be isomorphic to $D_6$ and $\mathrm{Dic}_3$, so the meaning of isomorphism is needed.

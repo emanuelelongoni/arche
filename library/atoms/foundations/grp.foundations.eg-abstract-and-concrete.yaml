@@ -22,3 +22,13 @@ source:
   first: 350
   last: 365
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The proof from the axioms uses the laws (G1), (G2) and (G3) of a group as defined there.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The matrix equation $AX=B$ is read inside the general linear group over the reals as defined there.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The equations in $S_3$ use permutations under composition as defined there.

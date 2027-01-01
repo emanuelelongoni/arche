@@ -21,6 +21,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The proof compares degrees $d(x)$ and $d(y)$ and replaces a vertex by a copy with the same neighbours, so it uses the graph notions of edge, neighbour and degree.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: The first step makes non-adjacency transitive, and the second uses that this divides the vertices into groups in which two vertices are neighbours exactly when they lie in different groups.
 proves: comb.graphs.turan
 parts:
 - id: idea

@@ -28,3 +28,22 @@ references:
 - grp.abelian.number-of-abelian-groups
 - grp.abelian.size-of-killed-subgroup
 - grp.abelian.type-of-p-group-unique
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: The count $N(72)=P(3)P(2)=3\cdot 2=6$ comes from this number formula.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The first column of the table lists the elementary divisors of each group, so their meaning must be known.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The invariant factors and the exponent $d_r$ in the table are obtained from the elementary divisors by part 3 of this theorem.
+- atom: grp.abelian.generators-and-invariant-factors
+  capability: apply
+  reason: The values $d(G)=r$ in the table use this theorem on the least number of generators.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The two solution counts are computed by that theorem as products of $\gcd(2,d_i)$ and of $\gcd(3,d_i)$.
+- atom: grp.abelian.type-of-p-group-unique
+  capability: apply
+  reason: The explanation that the numbers of parts of the partitions are detected through $\log_p|G[p]|$ uses this uniqueness theorem.

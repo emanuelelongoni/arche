@@ -29,6 +29,22 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.act-on-cosets
 - tech.work-in-a-quotient
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: Part (a) uses that the core $N$ is normal and contained in $H$, and that $[G:N]$ divides $n!$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: The subgroup $N$ is proper and non-trivial, so it witnesses that $G$ is not simple.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: Since the additive group $\mathbb{Q}$ is abelian, its subgroup $H$ is normal and the quotient $\mathbb{Q}/H$ is available.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $\mathbb{Q}/H$ is a group with $n$ elements, to which the order argument is applied.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: The order of each element of the finite quotient divides $n$, so $n(x+H)=H$ and hence $nx\in H$ for every rational $x$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]] in (a), through the theorem. [[tech.work-in-a-quotient]] in (b): the statement

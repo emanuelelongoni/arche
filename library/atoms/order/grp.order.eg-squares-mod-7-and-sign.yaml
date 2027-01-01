@@ -12,3 +12,22 @@ source:
   last: 359
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The set $U=\{1,2,3,4,5,6\}$ is the group of units modulo $7$ on which $f(x)=x^2$ is computed.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Squaring is identified as a homomorphism of $U$ with image $\{1,2,4\}$ and kernel $\{1,6\}$.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The fibres $\{1,6\}$, $\{3,4\}$ and $\{2,5\}$ are cosets of the kernel, as shown by $\{3,4\}=3\cdot\{1,6\}$.
+- atom: grp.order.canonical-factorisation
+  capability: apply
+  reason: The map $\beta$ from the classes of the kernel to the image is the canonical factorisation of the squaring homomorphism.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign map on $S_3$ supplies the second example, with kernel $A_3$ and the transpositions in the other fibre.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient $S_3/A_3$ whose elements are the two cosets is the domain of the bijection onto $\{1,-1\}$.

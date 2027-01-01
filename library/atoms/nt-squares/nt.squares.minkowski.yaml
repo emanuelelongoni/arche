@@ -18,3 +18,16 @@ source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: The lattice $L$ is spanned by the columns of an invertible matrix $M$.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The volume bound uses $\Delta=|\det M|$.
+- atom: geo.between.convex
+  capability: read
+  reason: The theorem is about a convex set $C\subseteq\mathbb R^n$ that is symmetric about $0$.
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: The hypothesis $\operatorname{vol}(C)>2^n\Delta$ compares the Lebesgue volume of the measurable set $C$ with $\Delta$.

@@ -18,6 +18,13 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: The definition of Hausdorff measure gives $H^s(E)$ from coverings with $|U_i|$ small, and the definition of dimension gives the final conclusion.
+- atom: ana.measure.space
+  capability: read
+  reason: Subadditivity of a measure over the covering sets gives the inequality between the measure of $E$ and the sum of the measures of their closures.
 proves: ana.fractals.mass
 parts:
 - id: idea

@@ -18,3 +18,10 @@ source_proof_group:
 - grp.free.psl2z-is-free-product.proof-products-of-two-positive-matrices
 references:
 - grp.free.eg-a-matrix-as-a-word-in-the-two-generators
+requires:
+- atom: grp.free.psl2z-is-free-product.proof-positive-and-negative-numbers
+  capability: read
+  reason: The comparison describes this as the ping-pong proof, needing an action and two sets and computing only three signs.
+- atom: grp.free.psl2z-is-free-product.proof-products-of-two-positive-matrices
+  capability: read
+  reason: The comparison describes this as the non-negative-matrix proof with six cases and no action.

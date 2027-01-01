@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The condition uses the direct products $G\times G$ and $H\times K$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The question asks whether $G\times G\cong H\times K$ forces $G\cong H$ or $G\cong K$.

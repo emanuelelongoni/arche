@@ -21,6 +21,22 @@ references:
 - grp.actions.decomposition-into-orbits
 - grp.actions.fixed-point-congruence
 - tech.separate-existence-completeness-distinctness
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: read
+  reason: The group $C_p$ has exactly $p$ elements, which is what lets Lagrange leave only two possibilities for a subgroup.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces a subgroup of $C_p$ to have order $1$ or $p$, hence to be trivial or all of $C_p$.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: apply
+  reason: The two transitive actions are classified up to isomorphism by the two conjugacy classes of subgroups of $C_p$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: An orbit size divides $|C_p|$, so every orbit has size $1$ or $p$.
+- atom: grp.actions.decomposition-into-orbits
+  capability: apply
+  reason: An action is determined up to isomorphism by the numbers of orbits of size $p$ and of fixed points.
 annotations:
   technique_note:
   - '[[tech.separate-existence-completeness-distinctness]].'

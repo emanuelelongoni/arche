@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: The question asks how many $2\times2$ matrices are invertible, so the meaning of an invertible matrix must be available.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The second part counts the invertible matrices that are upper triangular, which that entry defines.

@@ -16,6 +16,19 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The chances of each finite list of steps are measured on the finite outcome sets described there.
+- atom: prob.independence.blocks
+  capability: read
+  reason: Independence of all steps gives independence of the steps in disjoint blocks, which is what the repeated-meeting conclusions use.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: The conclusions about meeting infinitely often from the sum of the chances use this criterion on infinitely many events.
+- atom: ana.series.sum
+  capability: read
+  reason: Part (b) asks about the sum over all $n$ of the chances, so the meaning of an infinite series is needed.
 exercises:
 - atom: prob.walks.visits
   capability: apply

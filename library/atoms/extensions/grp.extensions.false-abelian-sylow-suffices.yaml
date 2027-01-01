@@ -11,3 +11,10 @@ source:
   first: 388
   last: 396
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The hypothesis is about a Sylow $p$-subgroup of $G$, so its meaning as a maximal $p$-subgroup is needed.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: The asserted conclusion is the existence of a normal $p$-complement, whose defining decomposition of $G$ must be understood.

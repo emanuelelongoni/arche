@@ -23,3 +23,22 @@ references:
 - grp.zoo.infinite-dihedral
 - grp.zoo.q-not-finitely-generated
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: It gives $Q_8$ with generators $i$ and $j$ satisfying $i^2 = j^2$, the equation that prevents the proposed images $i \mapsto 1$, $j \mapsto 0$ from extending.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: It states that a free group on at least two symbols is not abelian, which rules out a free basis with two or more elements for the abelian group $\mathbb{Q}$.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: It lets the criterion for a subset to be a free basis transport the non-abelianness of a free group to $\mathbb{Q}$.
+- atom: grp.zoo.q-not-finitely-generated
+  capability: apply
+  reason: It says $\mathbb{Q}$ is not finitely generated, so no single element can be a free basis for it.
+- atom: grp.free.free-group
+  capability: read
+  reason: The definition of a free basis requires every assignment of its elements to a group to extend to a homomorphism, and the displayed equations are exactly what the proposed assignments fail to preserve; so the listed generators are not a free basis.
+- atom: grp.free.infinite-dihedral-presentation
+  capability: read
+  reason: It states the presentation $\langle s,t \mid s^2,\ t^2\rangle \cong D_\infty$, so $s$ and $t$ are generators of order $2$ and $s^2=e$ blocks the proposed map to $\mathbb{Z}$.

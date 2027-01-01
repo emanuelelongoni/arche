@@ -36,3 +36,16 @@ references:
 - grp.foundations.isomorphic-groups
 - grp.foundations.order-of-power
 - grp.foundations.units-mod-n-form-a-group
+requires:
+- atom: grp.foundations.eg-orders-of-residues-mod-12
+  capability: read
+  reason: The first case uses the orders of the residues modulo $12$ under addition computed in this example.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The second case works in the group of units modulo $13$ under multiplication.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: The shared comparison uses the order-of-a-power formula to explain why the two rows agree.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both cases list the orders of residues $k$ and of $2^k$.

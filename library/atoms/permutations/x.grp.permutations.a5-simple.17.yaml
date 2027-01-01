@@ -15,3 +15,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The question concerns whether the alternating group $A_6$, with its $360$ elements, is simple and what the proofs suggest for general $A_n$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The question asks whether each proof shows that $A_6$ is simple, so the normal-subgroup condition defining a simple group must be understood.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The seven conjugacy classes and their sizes are given as data, so the notion of a conjugacy class is needed to read them.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The descriptions by a type such as $4$ and $2$ and by products of two disjoint three-cycles use cycle type, which the reader must interpret.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counts by orders $1$, $2$, $3$, $4$ and $5$ are part of the given data for $A_6$, so the order of an element must be understood.
+- atom: grp.permutations.a5-simple.proof-add-up-class-sizes
+  capability: read
+  reason: This is one of the three proofs of the lesson that the question asks the reader to test on $A_6$.
+- atom: grp.permutations.a5-simple.proof-orders-in-the-quotient
+  capability: read
+  reason: This is the element-counting proof whose transfer to $A_6$ is one of the three tasks.
+- atom: grp.permutations.a5-simple.proof-force-a-3-cycle
+  capability: read
+  reason: This is the $3$-cycle proof that the question asks whether it still works for $A_6$.

@@ -28,3 +28,16 @@ source:
   first: 554
   last: 575
 references: []
+requires:
+- atom: grp.free.homs-from-a-free-group
+  capability: apply
+  reason: The map to $S_3$ sending $a$ and $b$ to the stated permutations exists by the theorem on homomorphisms out of a free group.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Treating $K$ as the kernel of the map uses the definition of the kernel of a homomorphism.
+- atom: grp.free.schreier-transversal
+  capability: read
+  reason: The prefix-closed set $T$ whose images are the six elements of $S_3$ is checked as a Schreier transversal.
+- atom: grp.free.schreier-basis
+  capability: apply
+  reason: The table's nontrivial entries and the assertion that the other seven form a free basis use the Schreier basis theorem.

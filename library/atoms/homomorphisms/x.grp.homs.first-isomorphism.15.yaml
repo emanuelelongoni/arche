@@ -17,3 +17,22 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question uses a homomorphism $f:G\to G$, its kernel $K$ and its image $I$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: read
+  reason: The kernel and image are treated as subgroups of $G$ in all three parts.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The quotient group $G/K$ in part (b) requires that the kernel $K$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) uses the quotient group $G/K$ and its cosets $iK$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part (b) asks for an isomorphism from $I$ to $G/K$, and part (c) asks about an isomorphism with $K\times I$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (c) compares $G$ with the direct product $K\times I$.

@@ -18,3 +18,16 @@ references:
 - grp.zoo.dn-axis-convention
 - grp.zoo.dn-minimal-generating-sets
 - grp.zoo.dn-normal-form
+requires:
+- atom: grp.zoo.dn-minimal-generating-sets
+  capability: apply
+  reason: It gives that $\sigma\rho^i$ and $\sigma\rho^j$ generate a subgroup of order $12/\gcd(j - i, 6)$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Its part 5 gives the angle $-\pi k/6$, that is $-30k$ degrees, for the axis of $\sigma\rho^k$.
+- atom: grp.zoo.dn-axis-convention
+  capability: apply
+  reason: It decides whether each reflection axis passes through vertices or through midpoints of edges.
+- atom: comb.count.binomial
+  capability: apply
+  reason: It counts the $15$ pairs of distinct reflections among the six reflections of $D_6$.

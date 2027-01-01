@@ -18,3 +18,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: It defines $Z_2(G)$ and $Z_1(G)$ in the questions and the commutator criterion for $x \in Z_2(G)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: It defines $G'$, which appears in $G/G'$ and in the assertion that the kernel contains $G'$.
+- atom: grp.solvable.abelianisation
+  capability: read
+  reason: It defines the quotient $G/G'$ on which the homomorphisms in part (c) are taken.
+- atom: grp.nilpotent.grun-lemma
+  capability: read
+  reason: Part (d) names Grün's lemma without stating it, so the reader needs its statement to know what is to be deduced.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: It defines the commutator $[a,b]$, and in particular $[x,g]$, which appears in the definition of $\varphi_x$.

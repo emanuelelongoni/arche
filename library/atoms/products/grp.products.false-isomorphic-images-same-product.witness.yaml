@@ -19,3 +19,16 @@ references:
 - grp.homs.aut-of-v4
 - grp.pgroups.dihedral-quaternion-semidihedral
 - grp.pgroups.modular-group
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It identifies the automorphisms of $C_8$ with multiplication by $t = 3, 5, 7$, so the images are $\lbrace 1, 3 \rbrace$, $\lbrace 1, 5 \rbrace$ and $\lbrace 1, 7 \rbrace$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: It gives the meaning of the three groups $C_8 \rtimes_t C_2$ for $t = 3, 5, 7$.
+- atom: grp.pgroups.order-16-invariants
+  capability: apply
+  reason: It supplies the quoted counts $5$, $3$ and $9$ of involutions that separate the three groups of order $16$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Different numbers of involutions show that the three groups cannot all be isomorphic.

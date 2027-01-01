@@ -23,6 +23,37 @@ references:
 - grp.abelian.smith-normal-form
 - tech.split-off-an-element-of-maximal-order
 - tech.work-in-a-quotient
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The list $N = \lbrace e, x^3 y^6, x^6 y^3 \rbrace$ and products of coordinates use the product structure of $B$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The subgroup $N = \langle x^3 y^6 \rangle$ is listed through its powers.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Cosets $\bar g = gN$ and the quotient $B/N$ use the quotient group structure.
+- atom: grp.cosets.order-in-quotient
+  capability: apply
+  reason: The order of $\bar x$ is read as the least power with $x^k \in N$, and $\bar y^3 = \bar x^3$ comes from the quotient order rule.
+- atom: grp.cosets.quotient-inherits
+  capability: apply
+  reason: The quotient $B/N$ is a finite abelian $3$-group, so the splitting theorem applies.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  capability: apply
+  reason: By the splitting theorem $B / N = \langle \bar x \rangle \times X$ with $|X| = 3$.
+- atom: grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+  capability: apply
+  reason: The root $c = \bar x$ for $\bar y^3 = \bar x^3$ comes from the lemma on roots inside the cyclic subgroup of largest order.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroup $\langle w \rangle$ has order $3$, so its intersection with $\langle \bar x \rangle$ is trivial once $w \notin \langle \bar x \rangle$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The equality $9 \cdot 3 = 27$ for the order of the product uses the subgroup product size formula.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The conclusion $B / N = \langle \bar x \rangle \times \langle w \rangle$ records an internal direct product.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]], [[tech.split-off-an-element-of-maximal-order]].'

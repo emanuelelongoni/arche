@@ -13,6 +13,19 @@ source:
 references:
 - grp.foundations.false-not-isomorphic-to-proper-subgroup
 - grp.foundations.no-proper-subgroups
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The theorem is about an infinite group $G$, and the order distinction is what makes the exclusion of the one-element subgroup necessary.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $G$ is cyclic uses the definition of a cyclic group in terms of a single generator.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The condition ranges over every subgroup of $G$ other than the subgroup containing only $e$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The condition that $G$ be isomorphic to each of its subgroups uses the notion of a bijective map preserving products.
 relations:
 - relation: uses
   target: grp.foundations.subgroups-of-infinite-cyclic

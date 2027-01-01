@@ -23,6 +23,34 @@ references:
 - grp.actions.transitive-is-coset-action
 - grp.linear.primitive-iff-maximal-stabiliser
 - tech.act-on-cosets
+requires:
+- atom: grp.zoo.a5
+  capability: read
+  reason: '$A_5$ is the ambient alternating group containing $c=(1\,2\,3\,4\,5)$ and $t=(2\,5)(3\,4)$.'
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The cycle lengths show $c$ has order $5$ and $t$ has order $2$, so $t\notin P$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The order of $P=\langle c\rangle$ is what gives the $12$ left cosets of $P$ in $A_5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem relates the $12$ left cosets of $P$ to the orders of $A_5$ and $P$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: '$A_5$ acts transitively by left multiplication on the left cosets of $P$, with stabiliser $P$ of the coset $P$.'
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The computation $tct^{-1}=(1\,5\,4\,3\,2)=c^{-1}$ shows that $t$ normalises $P$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The element $t=(2\,5)(3\,4)$ is even, so it lies in $A_5$.
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Since $t$ normalises $P$, the set $D=P\cup tP$ is a subgroup of order $10$.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: apply
+  reason: The chain $P\le D\le G$ with all three different says that the stabiliser is not maximal, so statement 4 says the action is not primitive.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]].'

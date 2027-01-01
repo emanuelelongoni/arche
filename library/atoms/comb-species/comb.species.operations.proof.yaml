@@ -20,6 +20,19 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.species.species
+  capability: read
+  reason: The value $|F[U_1]|=f_k$ and the species transport along a bijection supply the counts used in both formulas.
+- atom: comb.count.binomial
+  capability: apply
+  reason: For $|U|=n$ there are $\binom nk$ sets $U_1$ with $k$ elements.
+- atom: ring.seq.series
+  capability: apply
+  reason: The powers $G(x)^k$ and the coefficient of $x^n$ are computed using multiplication of formal power series.
+- atom: comb.partitions.substitution
+  capability: apply
+  reason: The final sum $\sum_kf_k\frac{G(x)^k}{k!}=F(G(x))$ is a substitution of the series $G(x)$ into $F$.
 proves: comb.species.operations
 parts:
 - id: idea

@@ -23,6 +23,13 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.products.order-in-product
 - tech.compute-order-as-lcm
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It makes the displayed product of a $4$-cycle and a $3$-cycle have order $12$, and supplies the lcm description used for $S_6$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: It makes every permutation in $S_6$ a product of disjoint cycles whose lengths add up to $6$, giving the bound $4+3=7$.
 annotations:
   technique_note:
   - '[[tech.compute-order-as-lcm]].'

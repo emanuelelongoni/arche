@@ -19,6 +19,19 @@ references:
 - grp.classification.false-involutions-complete-on-order-8
 - grp.classification.order-8
 - tech.eliminate-from-a-complete-list
+requires:
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The facts $a^2=c$, $c\ne e$ and $a^4=c^2=e$ show that $a$ has order $4$ by this definition.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The values $ab=d$ and $ba=f$ with $d\ne f$ show that $G$ is not abelian.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: Once $G$ is non-abelian of order $8$, this theorem leaves only $D_4$ and $Q_8$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: In $D_4$ the elements of order $4$ are $r$ and $r^3$, which commute as powers of $r$.
 annotations:
   technique_note:
   - '[[tech.eliminate-from-a-complete-list]]: the table gives two invariants (not abelian; two non-commuting

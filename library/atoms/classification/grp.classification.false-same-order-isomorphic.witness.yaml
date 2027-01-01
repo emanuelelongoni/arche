@@ -12,3 +12,16 @@ source:
   last: 271
 refutes: grp.classification.false-same-order-isomorphic
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness uses the cyclic group $C_4$, which has an element of order $4$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The other witness is $V_4$, which the reader must see has no element of order $4$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The distinction is made by whether there is an element of order $4$, so the reader needs the definition of the order of an element.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism would carry an element of order $4$ in $C_4$ to one of order $4$ in $V_4$, which this proposition rules out.

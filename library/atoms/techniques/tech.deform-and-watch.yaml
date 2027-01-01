@@ -74,6 +74,19 @@ references:
 - tech.let-the-derivative-judge
 - tech.open-and-closed
 - top.homotopy.false-retract.witness
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: The derivative of $q(t)$ is the quantity whose vanishing or sign decides whether $q$ stays constant or yields an inequality along the path.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: 'The sign theorem supplies the two conclusions in step (d): derivative zero gives a constant and a one-signed derivative gives an inequality.'
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: The intermediate value theorem makes a continuous quantity taking whole-number values constant, which is the second way $q(t)$ can stay fixed.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Continuity is the property required of $q(t)$ before the whole-number argument can be applied.
 grain: strategy
 parts:
 - id: cue

@@ -19,6 +19,16 @@ references:
 - grp.products.internal-direct-product
 - grp.sylow.forced-means-normal
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The missing step uses that $n_5$ divides $9$ and is $1\bmod 5$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Once $n_5=1$, the unique Sylow $5$-subgroup $Q$ is normal.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The missing step produces $Q$ as the Sylow $5$-subgroup, so its standard prime-power order in the group of order $45$ is being used.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]].'

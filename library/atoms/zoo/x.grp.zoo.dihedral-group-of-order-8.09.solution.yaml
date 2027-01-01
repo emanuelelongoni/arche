@@ -22,6 +22,31 @@ references:
 - grp.sylow.counting
 - grp.zoo.s4
 - tech.let-the-group-act
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The action of $S_4$ on the three splittings is shown transitive by moving one splitting to the other two, so the definition of transitivity is used.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The order of the stabiliser of $\lbrace 13 \mid 24 \rbrace$ is $24/3 = 8$ by the finite orbit–stabiliser formula.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: The other two stabilisers are written as $\tau P \tau^{-1}$ for a $\tau$ carrying one splitting to another, which uses the conjugacy of stabilisers along an orbit.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The number of conjugates being the index of the normaliser, and hence $|N_{S_4}(P)| = 24/3 = 8$, uses this count.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The final identification $N_{S_4}(P) = P$ uses the definition of the normaliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that $P$ is not normal uses the normal subgroup definition, refuted by a conjugate outside $P$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The facts $|P| = 8$ and that the $4$-cycles in $P$ are $(1\,2\,3\,4)$ and $(1\,4\,3\,2)$ come from the description of the square symmetries.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Permutations such as $(1\,3\,2\,4)$ and the product $(1\,2)(1\,2\,3\,4)(1\,2)$ are read in cycle notation.
 annotations:
   technique_note:
   - '[[tech.let-the-group-act]]: the action on the three splittings is chosen so that $P$ is a stabiliser.'

@@ -18,6 +18,19 @@ source:
   last: 234
 references:
 - grp.series.socle
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: Condition (i) writes $G$ as an internal direct product of finitely many subgroups.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The subgroups in condition (i) are required to be simple.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Condition (ii) asks every normal subgroup $N$ to be a direct factor, $G=N\times K$.
+- atom: grp.series.socle
+  capability: read
+  reason: Condition (iii) says that $G$ equals its socle $\operatorname{Soc}(G)$.
 relations:
 - relation: uses
   target: grp.series.minimal-normal-subgroups-commute

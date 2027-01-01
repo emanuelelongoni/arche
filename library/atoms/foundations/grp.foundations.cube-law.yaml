@@ -19,6 +19,19 @@ references:
 - grp.cosets.centre
 - grp.foundations.false-cube-law-abelian
 - grp.foundations.false-cube-law-for-one-pair
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The statements are formulas such as $(ab)^3=a^3b^3$ and $(ab)^2=b^2a^2$, which use integer powers in a group.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Statement 3 says every cube lies in the centre and writes $x^3g=gx^3$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Statement 4 adds the hypothesis that no element of $G$ has order $3$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Statement 4 concludes that $G$ is abelian.
 relations:
 - relation: uses
   target: grp.foundations.shifted-power-law

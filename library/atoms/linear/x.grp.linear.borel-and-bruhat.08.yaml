@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The argument uses $g=b\,P_w\,b'$ with $b,b'$ in $B$, and left and right multiplication by upper triangular matrices.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The matrix $P_w$ is a permutation matrix, so its columns are the basis vectors $e_{w(j)}$.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: The expansion $g=b\,P_w\,b'$ represents a double coset.
+- atom: lin.pivot.product
+  capability: read
+  reason: Steps (2) and (3) use how right multiplication combines columns and left multiplication combines rows.

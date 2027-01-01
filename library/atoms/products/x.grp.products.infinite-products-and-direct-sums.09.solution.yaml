@@ -29,6 +29,28 @@ references:
 - grp.products.homs-out-of-product
 - grp.products.product-universal-property-family
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The preliminary uses that a homomorphism satisfies $\varphi(m)=m\varphi(1)$ and that $m \mapsto ma$ is a homomorphism.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: The identity $\varphi(m)=m\varphi(1)$ for every integer $m$ is the preservation of integer multiples by a homomorphism.
+- atom: grp.products.infinite-direct-product
+  capability: apply
+  reason: Parts (a) and (b) identify homomorphism groups with $\prod_n \mathbb{Z}$ and use the coordinate description of a map into the product.
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: The domains and codomains $\bigoplus_n \mathbb{Z}$ in parts (a) and (c) use the direct sum of coordinate copies of $\mathbb{Z}$.
+- atom: grp.products.coproduct-of-abelian-groups
+  capability: apply
+  reason: By the coproduct property of the direct sum, $\operatorname{Hom}(\bigoplus_n \mathbb{Z}, \mathbb{Z})$ is $\prod_n \operatorname{Hom}(\mathbb{Z}, \mathbb{Z})$.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: The universal property of the product identifies a homomorphism $\mathbb{Z}\to\prod_n\mathbb{Z}$ with a family of homomorphisms $\mathbb{Z}\to\mathbb{Z}$.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The preliminary proves that the map $\operatorname{Hom}(\mathbb{Z}, A)\to A$ is an isomorphism, and the three identifications are isomorphisms.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]]: in (b) a map into the product is given by its components.'

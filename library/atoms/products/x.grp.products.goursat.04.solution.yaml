@@ -17,6 +17,22 @@ techniques: []
 references:
 - grp.products.false-pairwise-trivial-suffices
 - grp.products.false-subgroups-are-products
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: The example takes $C_p=\mathbb{Z}/p$ additively and uses its elements $x\in C_p$.
+- atom: grp.products.factors-in-product
+  capability: apply
+  reason: '$H=C_p\times1$ and $K=1\times C_p$ are the coordinate factors, and the intersections $S\cap H$ and $S\cap K$ are read there.'
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: The two factors of order $p$ are $p$-groups for the same prime.
+- atom: grp.cosets.product-set
+  capability: apply
+  reason: The equality $(S\cap H)(S\cap K)=1\ne S$ compares the product of subgroups with $S$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The diagonal $S=\lbrace(x,x):x\in C_p\rbrace$ is the image of the homomorphism $x\mapsto(x,x)$, hence a subgroup.
 annotations:
   technique_note:
   - None from the registry. The witness is the diagonal, and its two intersections are read off from the

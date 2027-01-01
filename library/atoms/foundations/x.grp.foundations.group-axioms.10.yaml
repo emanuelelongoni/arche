@@ -22,3 +22,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.foundations.group
+  capability: read
+  reason: The lines speak of the group $G$ and use that $G$ is associative, so the definition of a group tells the reader what is assumed.
+- atom: grp.foundations.associativity
+  capability: read
+  reason: The task is to prove that $\ast$ is associative, and line A compares $(ab)c$ and $a(bc)$, so the associative law must be known.
+- atom: grp.foundations.commutative-operation
+  capability: read
+  reason: Line G begins with the assertion that $\ast$ is commutative, so the meaning of a commutative operation is needed when judging that line.

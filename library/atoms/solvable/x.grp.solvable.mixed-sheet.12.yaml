@@ -19,3 +19,16 @@ task:
   form: true-false
 references:
 - grp.zoo.dic3
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The task is to test four groups against the defining normal series with cyclic factors.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Two cases are the direct products $S_3 \times S_3$ and $C_2 \times A_4$.
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The second group is the dicyclic group $\mathrm{Dic}_3$ of order $12$.
+- atom: grp.zoo.sl2-f3
+  capability: read
+  reason: The fourth group is $SL_2(\mathbb{F}_3)$.

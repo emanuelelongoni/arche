@@ -18,6 +18,10 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: The proof sends each word to the map $q\mapsto q\cdot u$ on an automaton and, conversely, turns the monoid into an automaton with the transition $m\cdot a=m\,h(a)$.
 proves: logic.automata.monoid
 parts:
 - id: idea

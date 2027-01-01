@@ -20,6 +20,13 @@ references:
 - grp.zoo.s3-automorphisms
 - grp.zoo.s3-subgroup-lattice
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The transpositions $(1\,2)$ and $(1\,3)$ and the points $1,2,3$ are the elements of $S_3$ on which $z$ acts.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The computation of $z(1\,2)z^{-1}$ uses how a cycle sends its entries.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]]: the conjugate of $(1\,2)$ by $z$ is read off by applying $z$ to its entries.'

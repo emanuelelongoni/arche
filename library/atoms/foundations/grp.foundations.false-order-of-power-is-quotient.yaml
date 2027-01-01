@@ -14,3 +14,7 @@ source:
   last: 354
 references:
 - grp.foundations.false-order-of-power-is-n-over-k
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The claim asserts that $g^k$ has order $n$ whenever $|g| = n$ and $0 < k < n$, so the reader needs the definition of the order of an element.

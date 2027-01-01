@@ -22,3 +22,28 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The first two groups are the direct products $C_4\times C_4$ and $C_8\times C_2$.
+- atom: grp.pgroups.rank-of-p-group
+  capability: read
+  reason: The hypothesis $d(G)=2$ uses the least generator rank $d(G)$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: Parts (a) and (c) ask for $\Phi(G)$ and for cosets of it.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The question compares the three maximal subgroups of each group.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: It asks for the maximal subgroups up to isomorphism and whether all three are isomorphic.
+- atom: grp.pgroups.aut-acts-on-frattini-quotient
+  capability: read
+  reason: The image of $Aut(G)$ in $Aut(G/\Phi(G))$ uses the induced action on the Frattini quotient.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks for the subgroup of $Aut(G)$ induced on $G/\Phi(G)$ and whether it is a $2$-group.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Part (b) asks whether $Aut(G)$ is a $2$-group.

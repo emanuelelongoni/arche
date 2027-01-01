@@ -12,3 +12,13 @@ source:
   last: 203
 references:
 - grp.pgroups.order-p-squared
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The statement concerns a normal subgroup of order $p^2$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion that the subgroup is central means its elements commute with all elements of the group, which is the notion of the centre.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The prime $p$ is the smallest prime dividing $|G|$, so the order of the finite group is used.

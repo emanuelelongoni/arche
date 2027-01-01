@@ -17,3 +17,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: Parts (a) and (b) ask how many composition series a group has, so the reader needs that definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts (a) and (c) use the cyclic groups $C_{p^a q^b}$ and $C_{72}$, so the reader needs cyclic groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Parts (b) and (c) use $C_p \times C_p$ and $C_5 \times C_5$, so the reader needs the direct product of groups.

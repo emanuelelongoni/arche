@@ -29,6 +29,34 @@ references:
 - grp.products.goursat
 - grp.products.support
 - tech.commutate-to-shrink-support
+requires:
+- atom: grp.products.support
+  capability: apply
+  reason: Supports of products, inverses and conjugates lie in the union of the supports involved, so $W_J$ is closed under these operations.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality of $N$ puts the conjugate of $f$ in $N$ and also $f^{-1}$, so $c = \iota_j(s) f \iota_j(s)^{-1} f^{-1} \in N$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The set $W_J$ contains the identity and is closed under products and inverses, hence is a subgroup.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: The centre $Z(S)$ consists of the elements commuting with everything, so $Z(S) = \lbrace e \rbrace$ yields an $s$ with $s f(j) \neq f(j) s$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: 'The subgroup $M = \lbrace x \in S : \iota_j(x) \in N \rbrace$ contains $t \neq e$, so simplicity gives $M = S$.'
+- atom: grp.products.direct-sum
+  capability: apply
+  reason: Every element of $W_J$ is the finite product of its coordinates $\iota_j(f(j))$, which puts $W_J \subseteq N$.
+- atom: grp.solvable.commutator-trivial-iff-commute
+  capability: apply
+  reason: The non-commutation $s f(j) \neq f(j) s$ makes $s f(j) s^{-1} f(j)^{-1} \neq e$, so $c(j) \neq e$.
+- atom: grp.products.pair-binary-sequences
+  capability: apply
+  reason: The subsets of $\mathbb{N}$ are uncountable, as they are matched with the sequences of $0$s and $1$s counted by the diagonal argument.
+- atom: set.size.same-size
+  capability: apply
+  reason: The injection $J \mapsto W_J$ transfers the size of the set of subsets of $\mathbb{N}$ to the family of normal subgroups, giving uncountably many.
 annotations:
   technique_note:
   - '[[tech.commutate-to-shrink-support]]: the commutator of $f$ with an element supported in one place

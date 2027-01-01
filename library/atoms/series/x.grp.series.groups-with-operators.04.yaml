@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question is about normal subgroups that are minimal or become minimal in a quotient.
+- atom: grp.series.operator-group
+  capability: read
+  reason: Both parts compare ordinary normal structure with being a $W$-subgroup.
+- atom: grp.series.operator-composition-series
+  capability: read
+  reason: The words $G$-simple and $G$-group in (a) and (b) are defined there.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (b) regards $H/K$ as a $G$-group and asks for minimal normal subgroups of $G/K$.

@@ -14,6 +14,19 @@ source:
   last: 221
 references:
 - grp.nilpotent.false-derived-length-equals-log-class
+requires:
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The terms $G^{(k)}$ and the derived length bounded in the theorem are those of the derived series.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The terms $\gamma_{2^k}(G)$ compared with $G^{(k)}$ are the terms of the lower central series.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The corollary speaks of a nilpotent group of class $c$, using the class defined there.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The bound is stated as a bound on the derived length of a solvable group, so solvability is in question.
 relations:
 - relation: generalises
   target: grp.nilpotent.nilpotent-implies-solvable

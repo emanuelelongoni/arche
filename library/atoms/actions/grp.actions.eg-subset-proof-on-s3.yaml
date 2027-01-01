@@ -13,3 +13,19 @@ source:
   first: 386
   last: 392
 references: []
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The $20$ or $15$ subsets are sorted into orbits under left translation before their sizes are counted.
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The proof uses left translation to move the subsets of size $3$ and size $2$ of $S_3$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It turns the listed orbit sizes $2,6,6,6$ and $3,3,3,6$ into the stated stabiliser orders.
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: It ensures that the listed orbit sizes account for all $20$ subsets of size $3$ and all $15$ subsets of size $2$.
+- atom: comb.count.binomial
+  capability: read
+  reason: The counts $\binom{6}{3} = 20$ and $\binom{6}{2} = 15$ use binomial coefficients.

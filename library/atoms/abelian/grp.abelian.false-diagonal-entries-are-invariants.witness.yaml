@@ -13,3 +13,16 @@ source:
 refutes: grp.abelian.false-diagonal-entries-are-invariants
 references:
 - grp.abelian.eg-diagonal-four-six
+requires:
+- atom: grp.abelian.relation-matrix
+  capability: read
+  reason: The definition identifies the displayed row and column moves as elementary operations, so the two diagonal matrices are equivalent.
+- atom: grp.abelian.quotient-from-the-diagonal
+  capability: apply
+  reason: The theorem identifies each displayed diagonal matrix with a product of cyclic groups, so both describe the same group.
+- atom: grp.products.crt
+  capability: apply
+  reason: The Chinese remainder theorem gives the isomorphism of $C_2$ and $C_3$ with $C_6$, so the two diagonal forms describe the same group.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The invariant factor theorem gives $6$ as the single invariant factor of $C_6$, not the diagonal entries $2$ and $3$.

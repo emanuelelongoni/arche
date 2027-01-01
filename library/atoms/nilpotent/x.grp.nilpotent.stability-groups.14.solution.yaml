@@ -31,6 +31,25 @@ references:
 - grp.nilpotent.eg-aut-of-c2-x-c4
 - grp.nilpotent.stability-group-coprime
 - grp.nilpotent.stability-group-nilpotent
+requires:
+- atom: grp.foundations.isomorphism-preserves-order
+  capability: apply
+  reason: 'An automorphism preserves element orders, so it maps each $\Omega_k = \lbrace g : 2^k g = 0 \rbrace$ onto itself.'
+- atom: grp.products.direct-product
+  capability: read
+  reason: The proof writes $G = \mathbb{Z}/2^a \times \mathbb{Z}/2^b$ additively and computes in its two coordinates.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The additive coordinates in $\mathbb{Z}/2^a$ and $\mathbb{Z}/2^b$ use that these are cyclic groups of those orders.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: Every automorphism stabilises the chain, so $\mathrm{Aut}(G)$ is its stability group.
+- atom: grp.nilpotent.stability-group-coprime
+  capability: apply
+  reason: The coprime stability theorem says every prime dividing $|\mathrm{Aut}(G)|$ divides $|G| = 2^{a+b}$, so $\mathrm{Aut}(G)$ is a $2$-group.
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: apply
+  reason: The matrix with rows $(0, -1)$ and $(1, -1)$ has determinant $1$, so it is invertible over $\mathbb{Z}/2^a$ and defines an automorphism in the case $a=b$.
 annotations:
   technique_note:
   - None from the registry. The solution builds a chain of subgroups fixed by all automorphisms with every

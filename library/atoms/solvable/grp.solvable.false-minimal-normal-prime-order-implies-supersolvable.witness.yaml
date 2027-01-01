@@ -12,3 +12,19 @@ source:
   last: 524
 refutes: grp.solvable.false-minimal-normal-prime-order-implies-supersolvable
 references: []
+requires:
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The witness is the concrete group $SL_2(\mathbb{F}_3)$, described by determinant-$1$ matrices over $\mathbb{F}_3$, so the special linear group definition identifies the object.
+- atom: grp.series.eg-three-groups-of-order-24
+  capability: apply
+  reason: The example on three groups of order $24$ supplies the normal-subgroup list for $SL_2(\mathbb{F}_3)$ that leaves $Z$ as the only minimal normal subgroup.
+- atom: grp.series.minimal-normal-subgroup
+  capability: recognise
+  reason: To conclude from the normal-subgroup list that $Z$ is the only minimal normal subgroup, the reader needs the minimality condition defining a minimal normal subgroup.
+- atom: grp.series.chief-series
+  capability: read
+  reason: The argument writes the only chief series of the group, so the definition of a chief series and of its factors is required.
+- atom: grp.solvable.supersolvable-chief-factors
+  capability: apply
+  reason: The chief factor $Q/Z$ of order $4$ rules out supersolvability by the criterion on chief factors.

@@ -52,8 +52,10 @@ piles:
     explanation: The new height is $4y^2 + \frac8{16}x^2 = \frac12\bigl(x^2 + 8y^2\bigr)$. So it is halved in each step, although $(0, 1)$ goes to $(2,
       0)$ and becomes longer.
     lean:
-      status: open
-      scope: To be written.
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/WatchingWeights.lean
+      declaration: Arche.Lessons.EasyPieces.WatchingWeights.main
+      scope: "At every point of the plane one step multiplies x^2 + 8y^2 by 1/2, and no other factor does so; the point (0,1) goes to (2,0), so its length grows from 1 to 2 while the height falls from 8 to 4."
 - name: use
   title: What follows, and what does not
   show: 2

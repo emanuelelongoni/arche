@@ -33,6 +33,34 @@ references:
 - grp.sylow.sylow-of-sp
 - tech.count-elements-by-order
 - tech.count-fixed-points-mod-p
+requires:
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: It makes the subgroups of orders $5$, $3$ and $8$ Sylow subgroups because each has the full prime-power order dividing $|S_5| = 120$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It identifies the elements of orders $5$ and $3$ in $S_5$ as $5$-cycles and $3$-cycles.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It counts the $4! = 24$ five-cycles and the $\binom{5}{3} \cdot 2 = 20$ three-cycles in $S_5$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It gives that two distinct subgroups of order $p$ meet only in $e$, so the $p$-cycles are shared in blocks of four or two.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: It gives the number of Sylow subgroups as the index of the normaliser, whence the normaliser orders $8$, $12$ and $20$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It converts those indices into the normaliser orders $8$, $12$ and $20$ by comparing with $|S_5| = 120$.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: It shows that the number of points fixed by the Sylow $2$-subgroup of $S_5$ is congruent to $5$ modulo $2$, so at least one point is fixed.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: It explains why $P$ then lies in the stabiliser of the fixed point $x$, a copy of $S_4$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It supplies the three Sylow $2$-subgroups of $S_4$, one for each split into two pairs, and that each contains a $4$-cycle.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]] for $p = 5$ and $p = 3$; [[tech.count-fixed-points-mod-p]] for $p

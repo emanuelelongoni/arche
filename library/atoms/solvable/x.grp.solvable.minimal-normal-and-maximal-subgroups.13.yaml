@@ -19,3 +19,25 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Every part of the question is about a finite solvable group $G$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Parts (a) to (e) all concern maximal subgroups $M$, $M_1$ or $M_2$ of $G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (a) assumes a maximal subgroup is normal, and part (b) asks whether a maximal subgroup of prime index is normal.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (a) to (d) concern prime indices, $[G:M] = p^k$, and coprime indices.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Part (c) asks whether $M$ contains a Sylow $q$-subgroup of $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Part (d) asks whether the product $M_1 M_2$ is all of $G$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: Part (e) asks whether every maximal subgroup contains $G'$.

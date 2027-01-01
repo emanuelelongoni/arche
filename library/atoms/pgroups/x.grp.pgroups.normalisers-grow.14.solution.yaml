@@ -34,6 +34,43 @@ references:
 - tech.multiply-by-a-normal-subgroup
 - x.grp.pgroups.centre.04
 - x.grp.pgroups.centre.05
+requires:
+- atom: grp.cosets.normalising-product
+  capability: apply
+  reason: Because $H$ normalises $K$, it makes $HK$ a subgroup and makes $K$ normal in it.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It identifies the quotient of $HK$ by $K$ with the quotient of $H$ by its intersection with $K$.
+- atom: x.grp.pgroups.centre.05
+  capability: apply
+  reason: It combines the normal $p$-subgroup $K$ and the $p$-group quotient $HK/K$ to conclude that $HK$ is a $p$-group.
+- atom: grp.pgroups.p-group
+  capability: apply
+  reason: In the example in $S_3$, the two subgroups of order $2$ are $2$-groups, while an element of order $3$ prevents a containing subgroup from being a $2$-group.
+- atom: grp.zoo.s3
+  capability: apply
+  reason: It supplies the multiplication and orders in $S_3$ used to see that a product of two chosen transpositions is a $3$-cycle and that the set has four elements.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It rules out a subgroup of order $4$ in a group of order $6$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: It gives that conjugating one chosen transposition by the other produces the third transposition.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The proof that $N_1 N_2$ is normal uses the defining conjugate equality for a normal subgroup.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It justifies concluding that the product, which contains all the normal $p$-subgroups and lies inside every subgroup containing them, is the subgroup they generate.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: It lists the normal subgroups of $S_4$ as the identity, $V$, $A_4$ and $S_4$.
+- atom: grp.pgroups.p-group-iff-prime-power-order
+  capability: apply
+  reason: It singles out the normal subgroups whose orders are powers of $2$, namely the identity and $V$.
+- atom: grp.homs.finite-order-of-image-element-divides
+  capability: apply
+  reason: With the definition of a $p$-group, it makes every nonidentity image element have order a power of $p$, so a homomorphic image of a $p$-group is a $p$-group.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] for (a); [[tech.multiply-by-a-normal-subgroup]]

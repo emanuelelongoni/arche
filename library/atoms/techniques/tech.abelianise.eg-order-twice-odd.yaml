@@ -20,3 +20,22 @@ references:
 - grp.permutations.false-even-order-has-index-two-subgroup
 - grp.permutations.order-twice-odd
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Left multiplication supplies the homomorphism $\lambda$ from $G$ to the permutations of the $2m$ elements of $G$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Cauchy's theorem gives the element $t$ of order $2$ whose image is examined.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: Because $\lambda(t)^2$ is the identity and $\lambda(t)$ fixes no point, its disjoint cycle decomposition consists of $m$ transpositions.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: A product of $m$ transpositions has sign $(-1)^m=-1$, so $\operatorname{sgn}\circ\lambda$ is onto $\lbrace 1,-1\rbrace$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of the homomorphism $\operatorname{sgn}\circ\lambda$ is therefore a normal subgroup.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: Its image has order $2$, so its kernel has index $2$.

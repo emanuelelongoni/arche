@@ -16,3 +16,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The group $G$ is assumed to act transitively on the set $X$.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Part (b) speaks of the stabiliser of every point of $X$.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The subgroup $P$ whose action is examined is a Sylow $p$-subgroup of $G$.

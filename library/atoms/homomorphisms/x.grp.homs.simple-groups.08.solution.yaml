@@ -17,6 +17,13 @@ references:
 - grp.cosets.quotient-group
 - grp.homs.false-every-group-has-maximal-normal
 - grp.order.abelian-maximal-subgroup-criterion
+requires:
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It provides the rule $py + M = p(y + M)$ for multiples of a coset in $A/M$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: It defines the multiples $py$ and $p(y + M)$ with which the missing step passes divisibility to $A/M$.
 annotations:
   technique_note:
   - None from the registry. The missing step pushes a property of $A$ through the projection onto $A/M$.

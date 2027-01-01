@@ -15,6 +15,19 @@ techniques: []
 references:
 - grp.permutations.order-from-cycle-type
 - grp.sylow.sylow-of-sn
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of the constructed $p$-cycle is read as the lcm of its cycle lengths, $p$ and $1$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof forms a cycle on $p$ points, so it needs the definition of a cycle.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: The step from $p$ dividing $n!$ to $p$ dividing one factor is Euclid's lemma for a prime divisor.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof identifies an element of order $p$ and discusses elements of order $p$, so the meaning of order is needed.
 annotations:
   technique_note:
   - None from the registry. The element is written down.

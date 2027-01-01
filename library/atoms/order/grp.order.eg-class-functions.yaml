@@ -14,3 +14,22 @@ source:
   last: 351
 references:
 - grp.permutations.conjugacy-is-cycle-type
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The well-definedness of $AN\mapsto det A$ uses the multiplicative determinant law together with $B=AC$ and $det C=1$ to give $det B=det A$, the injectivity uses $det(A^{-1}B)=1$, and surjectivity uses the diagonal matrix with entries $\lambda,1,\ldots,1$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The subgroup $N=SL_n(F)$ of matrices of determinant $1$, and the quotient by it, use the definition of the special linear group inside $GL_n(F)$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Writing an element $B$ in the left coset $AN$ as $B=AC$ uses the definition of a left coset.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The disjoint cycles and fixed points used in the argument about conjugacy in $S_n$ are those of this definition of cycles of a permutation.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The statement that cycle type is constant on each conjugacy class uses this definition of conjugacy classes.
+- atom: grp.permutations.number-of-classes-of-sn
+  capability: apply
+  reason: That $S_4$ has five conjugacy classes, which together with the five cycle types makes the map injective, is obtained from this theorem on the classes of $S_n$.

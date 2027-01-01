@@ -17,3 +17,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The quantity $i(X)$ counts elements of order $2$, and part (c) concerns elements of order $p$ and order $4$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: All the groups whose counts are asked for are direct products such as $G\times H$ and $S_3\times S_3$.
+- atom: grp.zoo.d4
+  capability: read
+  reason: '$D_4$ occurs in the requested value $i(D_4\times C_2)$, so the group called $D_4$ has to be known.'

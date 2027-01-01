@@ -11,3 +11,10 @@ source:
   first: 428
   last: 436
 references: []
+requires:
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The assertion $Z_2 = Z_1$ is about terms of the upper central series, so those terms must be defined.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The omitted hypothesis is written $G = G'$, so the derived subgroup $G'$ must be defined.

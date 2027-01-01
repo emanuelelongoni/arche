@@ -12,6 +12,16 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: prob.processes.increments
+  capability: read
+  reason: The comparison is about how the two proofs establish the independence of the counts in disjoint intervals and describe the process.
+- atom: prob.processes.poisson
+  capability: read
+  reason: It defines the Poisson process through independent exponential waiting times, whose restarting after a fixed time is what the first proof exploits.
+- atom: ana.measure.probability
+  capability: read
+  reason: The comparison describes throwing the points independently into the interval, so the definition of independent random variables is needed.
 compares:
 - prob.processes.increments.proof-by-memory
 - prob.processes.increments.proof-by-uniform-points

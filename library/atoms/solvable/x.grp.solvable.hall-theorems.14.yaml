@@ -13,3 +13,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The hypothesis says that $H$ is a Hall subgroup of $G$, so the definition of a Hall subgroup is required.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The claim is written with $N_G(N_G(H)) = N_G(H)$, so the normaliser of a subgroup must be understood.

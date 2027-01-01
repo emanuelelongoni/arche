@@ -28,6 +28,13 @@ references:
 - tech.check-well-definedness
 - tech.check-well-definedness.false-parity-for-conjugate-generators
 - tech.define-on-generators-and-check-relations
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The relation $r^3=e$ in $D_3$ makes the words $r$ and $rrrr$ both name $r$ while their numbers of $r$'s differ by three.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism sends the identity to the identity and preserves powers, so $f(r)=-1$ would force $f(r^3)=(-1)^3=-1$, not $1$.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]]; the repair is [[tech.define-on-generators-and-check-relations]],

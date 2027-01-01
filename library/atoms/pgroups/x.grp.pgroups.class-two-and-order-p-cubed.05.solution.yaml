@@ -22,6 +22,37 @@ references:
 - grp.pgroups.false-p-th-power-map-homomorphism
 - grp.pgroups.p-th-power-map-class-two
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.zoo.d4
+  capability: apply
+  reason: In $D_4$ the elements $s$ and $sr$ square to $e$ while $(s\cdot sr)^2=r^2 \ne e$, providing the counterexample in part (a).
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The equivalence of $xyxy=xxyy$ with $yx=xy$ cancels $x$ on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The same equivalence cancels $y$ on the right.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The condition $yx=xy$ is precisely commutativity, so the definition of an abelian group is used to describe when squaring is a homomorphism.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: It is the condition $(xy)^2=x^2y^2$ and $(xy)^3=x^3y^3$ that the solution verifies for a power map to be a homomorphism.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: In the abelian case the factors commute, so $(xy)^3=x^3y^3$ follows by rearranging them.
+- atom: grp.pgroups.p-th-power-map-class-two
+  capability: apply
+  reason: For a non-abelian group of order $27$ with $p=3$ odd, its parts 2 and 3 show that cubing is a homomorphism.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: Part 4 gives $(xy)^3=x^3y^3[y,x]^3$, which is the displayed reason in part (b).
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It gives $G'$ of order $3$ for the non-abelian group of order $27$, so $[y,x]^3=e$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Since $[y,x]$ lies in the group $G'$ of order $3$, its order divides $3$ and hence its cube is $e$.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

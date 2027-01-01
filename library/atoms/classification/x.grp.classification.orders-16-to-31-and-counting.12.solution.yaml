@@ -33,6 +33,37 @@ references:
 - grp.pgroups.unique-subgroup-of-order-p
 - tech.distinguish-by-an-invariant
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: Part 3 gives $b a b^{-1} = a^t$ for $b \notin A$, and part 1 gives $a = b^2 a b^{-2} = a^{t^2}$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $A = \langle a \rangle$ has index $2$ in $G$, so it is normal by the theorem on subgroups of index two.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The facts that $A$ has index $2$ and that $G/A$ has order $2$ are instances of Lagrange's theorem.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: The congruences $t^2 \equiv 1 \pmod{16}$ and $s(t - 1) \equiv 0 \pmod{16}$ come from the criterion that $a^k = e$ exactly when the order $16$ divides $k$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The conclusion that $b$ has order $32$ when $b^2 = a^s$ has order $16$ uses the formula for the order of a power of an element.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $32$ generates the whole group, which is why $G \cong C_{32}$ in the case $t=1$ with $s$ odd.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: When $s$ is even the involution $b'$ commuting with $a$ makes $G$ the internal direct product of $A$ and $\langle b' \rangle$, giving $G \cong C_{16} \times C_2$.
+- atom: grp.classification.standard-invariants
+  capability: apply
+  reason: The differences in element order, commutativity and the counts $17$, $9$, $3$, $1$ of involutions are preserved by isomorphism, so the six groups are pairwise non-isomorphic.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The list of dihedral, generalised quaternion and semidihedral $2$-groups identifies the names $D_{16}$, $Q_{32}$ and $SD_{32}$ used among the six.
+- atom: grp.pgroups.cyclic-index-p-normal-form
+  capability: apply
+  reason: The theorem on a cyclic subgroup of index $2$ gives the multiplication in terms of $t$ and $s$ and produces a group of order $32$ for every admissible pair, yielding the six groups.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]], [[tech.distinguish-by-an-invariant]].'

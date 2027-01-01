@@ -20,3 +20,19 @@ source_proof_group:
 references:
 - grp.products.regular-normal-subgroup-stabiliser-action
 - tech.frattini-argument
+requires:
+- atom: grp.products.point-stabiliser-normal-complement.proof-normal-subgroup-of-order-n
+  capability: read
+  reason: The comparison contrasts the normal-subgroup proof of the point-stabiliser theorem with the stabiliser proof, so the reader must know what that first proof does.
+- atom: grp.products.point-stabiliser-normal-complement.proof-stabiliser-acts-on-the-complement
+  capability: read
+  reason: The comparison contrasts the stabiliser proof of the point-stabiliser theorem with the normal-subgroup proof, so the reader must know what that second proof does.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: read
+  reason: It says the normal-subgroup proof quotes the list of normal subgroups of $S_n$ for $n \ge 5$, so that list is used.
+- atom: grp.homs.aut-of-v4
+  capability: read
+  reason: The case $n=4$ turns on all six permutations of the three non-identity elements being automorphisms of the Klein four-group.
+- atom: tech.frattini-argument
+  capability: recognise
+  reason: The matching in step 1 is identified as this move read backwards, so the reader must recognise the technique in $S_n = K P_n$.

@@ -35,6 +35,43 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.tabulate-and-guess
 - x.grp.classification.orders-2p-pq-and-p-squared.13
+requires:
+- atom: grp.classification.order-p-squared-q-scheme
+  capability: apply
+  reason: It gives the split form $G\cong P\rtimes\langle b\rangle$ for order $2p^2$ and, in part 2, shows that conjugate matrices give isomorphic groups.
+- atom: grp.pgroups.order-p-squared-classification
+  capability: apply
+  reason: The normal subgroup $P$ of order $p^2$ is either $C_{p^2}$ or $C_p\times C_p$.
+- atom: grp.classification.twist-congruence
+  capability: apply
+  reason: For $P=C_{p^2}$ the involution $b$ gives the twist condition $t^2\equiv1\pmod{p^2}$.
+- atom: grp.classification.order-18.proof-canonical-forms
+  capability: apply
+  reason: The splitting $v=\frac12(v+Mv)+\frac12(v-Mv)$ and the three forms $I$, $\mathrm{diag}(1,-1)$, $-I$ are the canonical-form argument transported to odd $p$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The models $D_{p^2}$ and $D_p$ are dihedral groups of orders $2p^2$ and $2p$.
+- atom: grp.products.generalised-dihedral
+  capability: read
+  reason: The last model is the generalised dihedral group $\mathrm{Dih}(C_p\times C_p)$.
+- atom: grp.products.crt
+  capability: apply
+  reason: It identifies $C_{p^2}\times C_2$ with $C_{2p^2}$ and $C_p\times C_p\times C_2$ with $C_{2p}\times C_p$.
+- atom: grp.classification.dihedral-from-inverting-involution
+  capability: apply
+  reason: The twist $t=-1$ on $C_{p^2}$, and the matrix $\mathrm{diag}(1,-1)$ on a fixed and inverted part, produce the dihedral groups $D_{p^2}$ and $C_p\times D_p$.
+- atom: grp.zoo.dn-centre
+  capability: apply
+  reason: The centres of $D_{p^2}$ and $D_p$ are trivial because $p^2$ and $p$ are odd.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: This gives the centre order $p$ of $D_p\times C_p$ and the full centres of the two abelian products.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It distinguishes $C_{2p^2}$ from $C_{2p}\times C_p$ by an element of order $p^2$, and likewise $D_{p^2}$ from $\mathrm{Dih}(C_p\times C_p)$.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: An element of order $p^2$ in $C_{2p^2}$ is obtained as a power of its generator, while a power of an element of order $2p$ cannot have order $p^2$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.classify-matrices-by-canonical-form]], [[tech.do-linear-algebra-over-fp]].'

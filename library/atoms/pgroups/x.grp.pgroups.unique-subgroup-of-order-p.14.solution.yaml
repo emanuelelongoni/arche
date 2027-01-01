@@ -27,6 +27,25 @@ references:
 - grp.pgroups.counting-subgroups
 - grp.pgroups.generalised-quaternion-properties
 - grp.pgroups.subgroups-subnormal
+requires:
+- atom: grp.pgroups.subgroups-subnormal
+  capability: apply
+  reason: A subgroup $L$ of order $p^j$ with $j\le k$ is put at the start of a chain up to $G$, giving a subgroup of order $p^k$ that must equal $H$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A cyclic group of order $p^j$ with $j>k$ has a subgroup of order $p^k$, and every subgroup of a cyclic group is cyclic.
+- atom: grp.pgroups.unique-subgroup-of-order-p
+  capability: apply
+  reason: The final alternatives $G$ cyclic or $p=2$ with $G\cong Q_{2^n}$ are exactly this theorem.
+- atom: grp.pgroups.generalised-quaternion-properties
+  capability: apply
+  reason: For $G=Q_{2^n}$ the solution uses that the elements outside $X$ have order $4$ and uses $x,y$ to force $x\in H$.
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The group $Q_{2^n}$ and the elements $x,y$ and $X$ used in the final contradiction come from this definition.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The proof repeatedly forms the cyclic subgroup $\langle g\rangle$ and concludes that $H$ and then $G$ are cyclic.
 annotations:
   technique_note:
   - None from the registry. The solution places every small subgroup inside the one subgroup of order

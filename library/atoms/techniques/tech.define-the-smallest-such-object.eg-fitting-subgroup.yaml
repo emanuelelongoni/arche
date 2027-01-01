@@ -23,3 +23,13 @@ references:
 - grp.nilpotent.fitting-theorem
 - grp.nilpotent.normal-meets-centre
 - grp.sylow.p-core
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The family considered is the nilpotent normal subgroups of $G$, and it contains the nilpotent subgroup $\{e\}$.
+- atom: grp.nilpotent.fitting-theorem
+  capability: apply
+  reason: Fitting's theorem says that the product $NK$ of two nilpotent normal subgroups is nilpotent, so the family is closed under joins of two members.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It makes the product $NK$ of normal subgroups normal and allows iterated finite products, so the product of all members is again a normal subgroup.

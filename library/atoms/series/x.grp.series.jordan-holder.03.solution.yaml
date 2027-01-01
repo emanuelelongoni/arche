@@ -18,6 +18,28 @@ solves: x.grp.series.jordan-holder.03
 techniques: []
 references:
 - grp.series.composition-series-of-cyclic-groups
+requires:
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The factors are read as the consecutive quotients of the displayed series.
+- atom: grp.series.refinement
+  capability: apply
+  reason: It defines equivalence of the two series by a bijection between their lists of factors.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It supplies the orders of the subgroups $U_{15}, U_5, U_{10}, U_2$ in $C_{30}$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: Every factor of the $C_{30}$ series is cyclic because it is a quotient of a cyclic group.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: A cyclic factor is determined up to isomorphism by its order, so the factors of orders $2,3,5$ are $C_2,C_3,C_5$.
+- atom: grp.zoo.dn-subgroups
+  capability: apply
+  reason: It gives the orders of $\langle r^2, s \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$ and $\langle r^3 \rangle$ in $D_6$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The factors of orders $2$ and $3$ in the $D_6$ series are cyclic.
 annotations:
   technique_note:
   - None from the registry. The solution reads factors off the orders of the terms and matches isomorphic

@@ -17,3 +17,22 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The question uses the elements $\tau = (1\,2)$ and $(1\,2\,3)$ of $S_3$ and their products.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: Part (a) asks for an order in the semidirect product $G = N \rtimes_\varphi H$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part (a) compares that order with the order in the direct product $S_3 \times C_2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the order of one element in $G$ and in the direct product $S_3 \times C_2$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: 'Part (b) asks for an isomorphism $\theta : G \to S_3 \times C_2$.'
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (c) asks for the centre of $G$.

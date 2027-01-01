@@ -21,6 +21,25 @@ source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
 references: []
+requires:
+- atom: lin.pivot.rows
+  capability: read
+  reason: The construction adds multiples of rows and columns and relies on how the entries of a matrix array are combined in these moves.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Adding a multiple of a row from the left and adding a column from the right are counted as multiplications by triangular matrices because rows of a product combine rows.
+- atom: lin.pivot.unit-triangular
+  capability: apply
+  reason: At the end the proof takes inverses of unit triangular matrices and keeps the unit triangular form.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: The first column of $M$ is nonzero because $M$ is invertible, and the successive intermediate matrices stay invertible.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: read
+  reason: The reduced matrix with one nonzero entry in each row and column is written as $PE$ with $P$ a permutation matrix.
+- atom: ring.witt.field
+  capability: apply
+  reason: Clearing an entry below the pivot requires division by its nonzero pivot entry in the field.
 proves: lin.further.triangular-permutation
 parts:
 - id: idea

@@ -21,3 +21,13 @@ source:
   last: 307
 references:
 - grp.linear.centre-of-gl
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: Each row of the table comes from the description of the centre of $SL_n(\mathbb{F}_q)$ as the $aI$ with $a^n = 1$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The groups whose centres are listed are special linear groups $SL_n(\mathbb{F}_q)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The closing observation concerns the elements of $\mathbb{F}_q^\ast$ whose order divides $n$.

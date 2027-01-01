@@ -26,6 +26,22 @@ references:
 - grp.order.false-bounded-lattice-is-complete
 - grp.order.false-supremum-independent-of-ambient
 - x.grp.order.lattice.10
+requires:
+- atom: grp.order.eg-divisibility-complete
+  capability: apply
+  reason: It supplies the fact that every subset of $\mathbb{N}$ has an infimum in $(\mathbb{N}, \mid)$.
+- atom: grp.order.complete-lattice
+  capability: apply
+  reason: Statement 1 turns having every infimum into being a complete lattice and hence a lattice.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: The definition of a lattice is what the conclusion for the positive integers verifies when each pair has a greatest common divisor and least common multiple.
+- atom: grp.order.eg-number-orders
+  capability: apply
+  reason: It identifies the greatest common divisor and least common multiple as the infimum and supremum in the divisibility order.
+- atom: grp.order.supremum
+  capability: read
+  reason: The restriction from the natural numbers to the positive integers uses the definition of infimum and supremum, since a bound lying in the subset is still the best bound there.
 annotations:
   technique_note:
   - None from the registry. Parts (a) to (c) quote examples and the definition; part (d) exhibits a subset

@@ -23,3 +23,28 @@ references:
 - grp.homs.isomorphism-invariants
 - grp.zoo.d4
 - grp.zoo.v4
+requires:
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Each feature in the table is said to be preserved by an isomorphism, so differing values separate the two groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The first row uses $V_4$ with $a^2=b^2=e$ and $ab=ba$, and the opening also identifies it by that description.
+- atom: grp.zoo.d4
+  capability: read
+  reason: The last row and its explanation need $D_4$ as the symmetries of a square, with its half turn and four reflections.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The second row distinguishes $C_6$ from $S_3$ by being abelian, so the permutation model of $S_3$ is used.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: The squares of the elements of $Q_8$ show that only $-1$ has order $2$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The table records that $C_6$ is abelian while $S_3$ is not, and the cyclicity of $C_6$ gives its commutativity.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: The row for $C_4$ and $V_4$ needs the one element of order $2$ in $C_4$, which is supplied by the theorem on elements of each order in a cyclic group.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The last paragraph proves that the rationals are not cyclic by assuming a single generator, so the definition of a cyclic group is used.

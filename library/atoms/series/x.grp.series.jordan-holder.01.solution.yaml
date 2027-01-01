@@ -29,6 +29,34 @@ references:
 - grp.series.length-additive
 - grp.solvable.closure-properties
 - tech.assemble-from-normal-subgroup-and-quotient
+requires:
+- atom: grp.series.composition-factors
+  capability: apply
+  reason: It defines the composition factors and the composition length reported for each group.
+- atom: grp.series.composition-series
+  capability: apply
+  reason: The chain $Q_8 > \langle i \rangle > \langle -1 \rangle > 1$ is checked to be a composition series, giving its length and simple factors.
+- atom: grp.zoo.q8
+  capability: apply
+  reason: It defines $Q_8$ and names the elements $i$ and $-1$ used in the chain.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Each term of the $Q_8$ chain has index $2$ in the previous one, hence is normal there.
+- atom: grp.series.eg-s3-a4-s4
+  capability: apply
+  reason: It gives the factors $C_3, C_2, C_2$ of $A_4$ and $C_2, C_3$ of $S_3$.
+- atom: grp.series.composition-factors-of-products
+  capability: apply
+  reason: This theorem gives the factors of $A_4 \times C_2$ and of $S_3 \times S_3$ by combining the factors of the two factors.
+- atom: grp.series.length-additive
+  capability: apply
+  reason: For the normal rotation subgroup in $D_{15}$, it combines the factors of $C_{15}$ with those of the quotient of order $2$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: It shows that the rotations form the index-$2$ subgroup $\langle r \rangle \cong C_{15}$ of $D_{15}$.
+- atom: grp.series.composition-series-of-cyclic-groups
+  capability: apply
+  reason: It gives the factors $C_3, C_5$ of the cyclic group $C_{15}$.
 annotations:
   technique_note:
   - '[[tech.assemble-from-normal-subgroup-and-quotient]] in (b), (c) and (d): the factors of the group

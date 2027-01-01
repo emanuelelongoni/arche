@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.foundations.order-isomorphism
+  capability: read
+  reason: The fractions in $D$ are matched with all elements of $A$ in order, so the resulting bijection is an order isomorphism.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: 'By the infinite pigeonhole principle, Step 2 rules out that $a_m$ stays unused: otherwise each stage would use a different element with list number smaller than $m$, while only $m-1$ such list numbers exist.'
 proves: logic.models.dense-orders
 parts:
 - id: idea

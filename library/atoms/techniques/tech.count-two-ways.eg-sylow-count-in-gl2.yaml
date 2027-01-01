@@ -26,3 +26,28 @@ references:
 - grp.sylow.counting
 - grp.sylow.elements-of-order-p
 - grp.sylow.sylow-of-gl
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: For $n=2$ it gives $|GL_2(\mathbb{F}_p)|=(p^2-1)(p^2-p)=p(p-1)^2(p+1)$, showing that $p$ divides the order exactly once.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The objects counted are the Sylow $p$-subgroups of $GL_2(\mathbb{F}_p)$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: A maximal $p$-subgroup has the full power of $p$, so here the Sylow $p$-subgroups have order $p$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Each subgroup of order $p$ is cyclic and contains $p-1$ elements of order $p$, and any element of order $p$ generates one of them.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element $A$ of order $p$ generates a subgroup $\langle A\rangle$ of order $p$, so a Sylow $p$-subgroup containing it must equal $\langle A\rangle$.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: The middle binomial coefficients are divisible by $p$, so the expansion in characteristic $p$ gives $(A-I)^p=A^p-I$.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: It supplies the minimal polynomial of $N$ and the characteristic polynomial of a $2\times2$ matrix, whose degree is $2$.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Cayley–Hamilton forces the minimal polynomial of $N$ to divide a degree-two characteristic polynomial and gives $N^2=(\operatorname{tr}N)N-(\det N)I$.

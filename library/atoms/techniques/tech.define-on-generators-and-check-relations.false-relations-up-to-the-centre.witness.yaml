@@ -14,3 +14,10 @@ source:
   last: 241
 refutes: tech.define-on-generators-and-check-relations.false-relations-up-to-the-centre
 references: []
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: In $C_2=\langle a\rangle$ the generator satisfies $a^2=e$, while in $C_4=\langle g\rangle$ the generator has order $4$, so $g^2\ne e$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: A homomorphism from $\langle a\mid a^2\rangle$ sending $a$ to $g$ would force the relator to have value $g^2=e$, which it does not.

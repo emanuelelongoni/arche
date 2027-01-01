@@ -18,6 +18,28 @@ references:
 - grp.linear.centraliser-of-elementary-matrices
 - grp.linear.centre-of-gl.proof-commute-with-elementary-matrices
 - x.grp.actions.orbit-stabiliser.10
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: It is the definition of the centres whose inclusion is being tested.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutation $(1\,2)$ generating the subgroup $H=\lbrace e,(1\,2)\rbrace$ is a transposition in cycle notation.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: It gives $Z(S_3)$ trivial, while $H$ is abelian and so $Z(H)=H$.
+- atom: grp.linear.special-linear-group
+  capability: apply
+  reason: The proof uses that the matrices $E_{ij}(1)$ lie in $SL_n(F)$ and that $Z(SL_n(F))$ is at issue.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: It defines the elementary matrices $E_{ij}(1)$ that are said to lie in $SL_n(F)$.
+- atom: grp.linear.centraliser-of-elementary-matrices
+  capability: apply
+  reason: It shows that for $n \ge 2$ a matrix commuting with every $E_{ij}(1)$ is scalar.
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It states that the scalar matrices commute with every element of $GL_n(F)$.
 annotations:
   technique_note:
   - None from the registry. Each step is tested for whether its warrant goes in the direction used.

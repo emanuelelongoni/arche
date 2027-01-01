@@ -28,6 +28,28 @@ references:
 - grp.order.every-set-a-group
 - grp.order.maximal-and-greatest
 - grp.order.order-isomorphism
+requires:
+- atom: grp.order.chain-conditions
+  capability: apply
+  reason: The proofs of (a), (b) and (e) use that a non-empty subset of a well-ordered set has a least element.
+- atom: grp.order.eg-well-orderings
+  capability: apply
+  reason: The set $\mathbb{N} \oplus \lbrace \infty \rbrace$ named there is the counterexample for both the claim in (c) and the one in (f).
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: For (c) an order isomorphism carries the elements below $x$ bijectively onto the elements below its image.
+- atom: grp.order.supremum
+  capability: read
+  reason: Part (d) checks that the chains $\lbrace p \rbrace$ and $\lbrace q \rbrace$ each have a supremum.
+- atom: grp.order.covering-and-hasse
+  capability: apply
+  reason: The proof of (e) identifies the least element $y_0$ above $x$ as covering $x$, while (f) checks that nothing is covered by $\infty$.
+- atom: grp.foundations.poset
+  capability: read
+  reason: Parts (d), (e) and (f) use incomparable elements, a greatest element and a least element in a poset.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: In (d) the chains are the singletons $\lbrace p \rbrace$ and $\lbrace q \rbrace$, so the notion of a chain is used.
 annotations:
   technique_note:
   - None from the registry. Each part is settled from the definition or by the witness $\mathbb{N} \oplus

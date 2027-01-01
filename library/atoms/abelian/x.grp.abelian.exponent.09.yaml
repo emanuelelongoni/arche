@@ -14,3 +14,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The notion of a cyclic group is what part (a) characterizes by the equality of exponent and order.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The equality $\exp(G)=|G|$ uses the definition of the exponent.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The right-hand side $|G|$ is the order of the finite group $G$, whose definition is needed.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (a) assumes an abelian group and part (b) asks whether that hypothesis can be removed, so its meaning is needed.

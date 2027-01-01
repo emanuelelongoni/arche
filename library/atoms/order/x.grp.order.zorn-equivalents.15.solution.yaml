@@ -28,6 +28,19 @@ references:
 - grp.order.zorn
 - tech.finitely-many-elements-lie-in-one-member
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: Part (a) takes a chain of partial injections and uses that any two of its members are comparable.
+- atom: grp.order.maximal-and-greatest
+  capability: read
+  reason: The partial injection used in part (a) is maximal, meaning that no strictly larger one exists, though it need not be the greatest.
+- atom: grp.order.zorn
+  capability: apply
+  reason: It produces a maximal partial injection from $A$ to $B$.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Part (b) uses that in a well-ordered set $X$ every non-empty subset has a least element, which defines $x_n$ without any choice.
 annotations:
   technique_note:
   - '(a) [[tech.take-a-maximal-object-by-zorn]], with partial injections ordered by extension (a move

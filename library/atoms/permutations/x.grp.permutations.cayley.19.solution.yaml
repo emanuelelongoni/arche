@@ -25,6 +25,22 @@ references:
 - grp.permutations.regular-representations-centralise
 - grp.actions.transitive-action
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The comparison is made through cycle types $1^6$, $2^3$, $3^2$ and $2\,1^4$, so the definition of cycle type is needed.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Conjugation in $S_6$ preserves cycle type, which shows that a conjugate of $T$ contains elements of type $2\,1^4$ while $\lambda(S_3)$ does not.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: apply
+  reason: The non-identity left translations of $S_3$ have types $2^3$ and $3^2$, so $\lambda(S_3)$ has no element of type $2\,1^4$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: A conjugate of $T$ is formed by conjugating each of its elements, which is why the element cycle types rule out equality of the subgroups.
+- atom: grp.permutations.regular-representations-centralise
+  capability: apply
+  reason: The inversion map $\iota$ satisfies $\iota\,\lambda(g)\,\iota^{-1}=\rho(g)$ for every $g$, which gives the conjugacy in part (b).
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (b): the inversion map carries one image to

@@ -12,6 +12,19 @@ source:
   first: 138
   last: 143
 references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Both parts start from solvable groups and conclude that a larger group is solvable.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The statement compares derived lengths $\operatorname{dl}$ of the factors and of the product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Part 1 is about the direct product $G_1 \times \dots \times G_n$.
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: In part 2 the set $HK$ is a subgroup because $K$ is normal in $G$.
 relations:
 - relation: uses
   target: grp.homs.second-isomorphism

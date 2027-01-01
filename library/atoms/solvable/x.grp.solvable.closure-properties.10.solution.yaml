@@ -35,6 +35,34 @@ references:
 - tech.act-on-cosets
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: 'The homomorphism $\varphi : G \to S_4$ with kernel the core of $H$ comes from the action on the four left cosets of $H$.'
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: The solvability of $K$, of $G/K$ and finally of $G$ uses parts 1, 2 and 3 of the closure theorem.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The step that $G/K$ is isomorphic to the subgroup $\varphi(G)$ of $S_4$ is the first isomorphism theorem.
+- atom: grp.solvable.eg-s4-from-v4-and-s3
+  capability: apply
+  reason: The solvability of the subgroup $\varphi(G)$ of $S_4$ uses that $S_4$ is solvable.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The witness uses $G=A_5$ and $H=A_4$, so their description as alternating groups is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The computation that $H=A_4$ has index $60/12=5$ in $G=A_5$ uses the relation between orders and index.
+- atom: grp.zoo.a4-derived-subgroup-and-quotient
+  capability: apply
+  reason: The assertion that $A_4$ is solvable rests on its subgroup $V_4$ with quotient of order $3$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The witness uses that $A_5$ is simple.
+- atom: grp.solvable.solvable-simple-is-prime-order
+  capability: apply
+  reason: To conclude that the simple non-abelian group $A_5$ is not solvable, one uses the classification of simple solvable groups.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.assemble-from-normal-subgroup-and-quotient]], [[tech.drop-a-hypothesis]]

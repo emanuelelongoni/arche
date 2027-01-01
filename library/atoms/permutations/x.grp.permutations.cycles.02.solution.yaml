@@ -24,6 +24,13 @@ references:
 - grp.foundations.group
 - grp.permutations.eg-cycles-products-right-to-left
 - grp.permutations.generators-of-sn
+requires:
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: Passing each point through $(2\,4\,5)$ and then $(1\,2\,3\,4)$ produces the cycles $(1\,2)(3\,4\,5)$ by the cycle definition and composition.
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: apply
+  reason: Reading the inverse of $(1\,4\,2)$ backwards as $(1\,2\,4)$ uses the cycle inverse rule stated for spellings and inverses.
 annotations:
   technique_note:
   - None from the registry. Each product is evaluated point by point from the right, as in [[grp.permutations.eg-cycles-products-right-to-left]].

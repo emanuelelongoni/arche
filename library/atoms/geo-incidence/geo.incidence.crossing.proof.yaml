@@ -17,6 +17,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The random choice of the vertex subset $U$, where each vertex is taken with probability $p$, is a finite probability model as defined there.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: The means of $|U|$, $e_U$ and $x_U$ are combined and the equation is averaged using linearity of expectation.
+- atom: prob.independence.definition
+  capability: read
+  reason: The values $p^2e$ and $p^4|X|$ use that choices at different vertices are independent, so probabilities multiply.
 proves: geo.incidence.crossing
 relations:
 - relation: same-idea-as

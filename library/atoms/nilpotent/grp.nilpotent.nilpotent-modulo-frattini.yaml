@@ -7,3 +7,13 @@ body: Let $N\trianglelefteq G$ for a finite group $G$, and suppose $\Phi(G)\le N
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The hypothesis $\Phi(G) \le N$ and the quotient $N/\Phi(G)$ involve the Frattini subgroup of $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The assumption is made on the quotient group $N/\Phi(G)$, and the special case on $G/\Phi(G)$.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The statement passes nilpotence from $N/\Phi(G)$ up to $N$.

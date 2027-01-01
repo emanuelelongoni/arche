@@ -33,6 +33,31 @@ references:
 - grp.products.semidirect-centre
 - tech.classify-actions-up-to-equivalence
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The actions are identified with units modulo $15$, and the automorphisms of $\mathbb{Z}/4$ act by $j \mapsto \pm j$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: Every unit $t$ with $t^4 \equiv 1$ gives one homomorphism from the cyclic group $C_4$, so there are eight.
+- atom: grp.products.equivalent-actions
+  capability: apply
+  reason: The assertion that the class of $t$ is $\lbrace t, t^{-1} \rbrace$ uses the notion of equivalence of homomorphisms into an automorphism group.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: Part 1 bounds the number of groups by the six orbits, and part 2 confirms that there are six.
+- atom: grp.products.semidirect-centre
+  capability: apply
+  reason: The centre is computed from the two stated conditions on $(x, j)$ in each semidirect product.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The number of $x$ satisfying $tx \equiv x \pmod{15}$ is $\gcd(15, t - 1)$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: For an element of order $d$, the number of $j$ with $t^j \equiv 1$ in $C_4$ is $4/d$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: The six different centre orders show that the six groups are pairwise non-isomorphic.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]], [[tech.distinguish-by-an-invariant]].'

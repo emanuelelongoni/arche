@@ -22,3 +22,22 @@ task:
   form: find-flaw
 references:
 - grp.nilpotent.stability-group
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The attempted proof claims that the stability group is nilpotent of class at most $n - 1$.
+- atom: grp.nilpotent.stability-group
+  capability: read
+  reason: The first step refers to the proof of the proposition defining the stability group $A=\mathrm{St}(\mathcal{G})$.
+- atom: grp.products.semidirect-structure
+  capability: read
+  reason: Step 2 forms $\Gamma = G \rtimes A$ and computes $[g, \alpha] = g^{-1}\alpha^{-1}(g)$ inside it.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: Steps 4 and 5 use the terms $\gamma_j(A)$ and conclude $\gamma_n(A) = 1$.
+- atom: grp.nilpotent.three-subgroups-lemma
+  capability: read
+  reason: Step 4 applies the three subgroups lemma to $A$, $G_i$ and $\gamma_j(A)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Steps 3 and 4 turn on whether each $G_i$ and the chosen $G_{i+j+1}$ are normal in $\Gamma$.

@@ -21,3 +21,19 @@ source:
   last: 491
 references:
 - grp.free.generator-elimination
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The example lists eight presentations with named relators and applies moves to their generating and relator sets, so presentations are in play.
+- atom: grp.free.tietze-transformations
+  capability: read
+  reason: The steps marked (T1), (T2) and (T3) have exactly the meanings of the Tietze moves defined there.
+- atom: grp.free.generator-elimination
+  capability: apply
+  reason: Steps 6 and 7 eliminate $a$ and $b$ using the relators $a^{-1}c^3$ and $b^{-1}c^4$, which is the generator elimination theorem.
+- atom: grp.free.tietze-moves-preserve-the-group
+  capability: apply
+  reason: The example treats the composite of all the moves as an isomorphism and so uses that Tietze moves preserve the presented group.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: In step 7 the substituted word is reduced to the empty word, so the notion of reduced form and reduction is used.

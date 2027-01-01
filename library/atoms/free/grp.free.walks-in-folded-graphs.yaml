@@ -17,3 +17,22 @@ source:
   first: 186
   last: 196
 references: []
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The lemma reads words along walks in a folded or complete $X$-graph and speaks of the subgroup $L(\Delta, v_0)$.
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: Walks carry words as labels, and part 1 concatenates words and reads letters $y \in X^{\pm}$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: Parts 2 and 3 are about reduced words and about deleting an inverse pair $y\, y^{-1}$.
+- atom: grp.free.reduced-words
+  capability: read
+  reason: Part 3 reads the reduced form $\rho(w)$, which is the one reduced word that $w$ reduces to.
+- atom: grp.free.free-group
+  capability: read
+  reason: Parts 4 and 5 treat a word as an element of $F(X)$ and say what depends only on that value.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Moving the base vertex replaces the subgroup by the conjugate $g^{-1} L(\Delta, v_0)\, g$.

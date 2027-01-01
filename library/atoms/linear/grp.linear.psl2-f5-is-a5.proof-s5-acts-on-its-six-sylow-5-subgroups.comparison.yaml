@@ -20,3 +20,13 @@ source_proof_group:
 - grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups
 references:
 - grp.sylow.simple-of-order-60.proof-index-five-subgroup
+requires:
+- atom: grp.linear.psl2-f5-is-a5.proof-act-on-the-five-sylow-2-subgroups
+  capability: read
+  reason: The Sylow 2-subgroup proof is followed as the construction starting in the linear group and building five objects.
+- atom: grp.linear.psl2-f5-is-a5.proof-s5-acts-on-its-six-sylow-5-subgroups
+  capability: read
+  reason: The Sylow 5-subgroup proof is followed as the construction starting in $S_5$ and acting on six subgroups.
+- atom: grp.linear.psl2-f5-is-a5.proof-simple-group-of-order-60-is-unique
+  capability: read
+  reason: The uniqueness proof is the short route that hides the most by quoting a classification theorem.

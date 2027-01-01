@@ -25,6 +25,28 @@ references:
 - grp.actions.orbit-equation
 - tech.orbit-sizes-divide-the-order
 - x.grp.actions.orbit-stabiliser.04
+requires:
+- atom: grp.actions.orbit-equation
+  capability: apply
+  reason: It writes the size of the set as fixed points plus orbit indices dividing the group order, which gives $39 = 5a + 11b$ in (a) and $19 = 5a + 7b$ in (c).
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The order of $g = (1\,2\,3\,4\,5)(6\,7\,8\,9\,10\,11\,12)(13\,14\,15\,16\,17\,18\,19)$ is the least common multiple of $5$, $7$ and $7$, namely $35$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Since the element $g$ has order $35$, the subgroup $\langle g \rangle$ has order $35$ and supplies the required action.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The three displayed cycles of $g$ give the sets on which its powers move the points.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Its orbits on the set are the three cycles, so the orbit notion is used in (b).
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusions in (a) and (b) turn on whether there is a fixed point, while the cycles of $g$ leave none.
+- atom: grp.permutations.permutation-group
+  capability: read
+  reason: The subgroup $\langle g \rangle$ of $S_{19}$ acts by evaluation on $\lbrace 1, \dots, 19 \rbrace$, so its orbits are the cycles of $g$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'

@@ -12,3 +12,13 @@ source:
   last: 487
 refutes: grp.order.false-meets-suffice
 references: []
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: It supplies the partial order on the three elements used to test pairwise meets.
+- atom: grp.foundations.meet-and-join
+  capability: read
+  reason: It defines meet and join, so $a$ and $b$ can be checked to have the meet $0$ and no upper bound.
+- atom: grp.foundations.lattice
+  capability: read
+  reason: It requires every pair to have both a meet and a join, and $a$ and $b$ have no join here.

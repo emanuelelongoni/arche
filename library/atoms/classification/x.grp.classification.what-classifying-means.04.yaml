@@ -14,3 +14,25 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The first group in the question is $S_3\times C_2$, so the elements and multiplication of $S_3$ are needed.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The second group is $A_4$, so its description as even permutations is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3\times C_2$ is read as a direct product with coordinatewise operations.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The statement notes that neither $S_3\times C_2$ nor $A_4$ is abelian.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (i) asks for the order of the centre of each group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (iii) asks for the number of elements of order $6$.
+- atom: grp.classification.isomorphism-invariant
+  capability: read
+  reason: The last question asks which of the three quantities are invariants that separate the two groups.

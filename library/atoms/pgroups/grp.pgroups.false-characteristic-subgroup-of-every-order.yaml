@@ -14,3 +14,10 @@ source:
   last: 356
 references:
 - grp.homs.characteristic-subgroup
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The claim is exactly about having a characteristic subgroup of every order, so that definition must be read.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The class of groups in which such subgroups are claimed to exist is the class of $p$-groups.

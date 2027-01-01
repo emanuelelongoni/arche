@@ -25,6 +25,19 @@ references:
 - grp.products.direct-product
 - tech.map-into-a-product-by-components
 - tech.show-normal-as-a-kernel
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The proof builds $\varphi(g)=(gM,gN)$ in $G/M\times G/N$ and multiplies pairs coordinate by coordinate.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The coordinate maps to $G/M$ and $G/N$ are homomorphisms by the quotient projection.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: Once $\ker\varphi=M\cap N$ and the kernel of $\pi|_A$ is $A\cap N$, kernels are normal.
+- atom: grp.homs.restriction-of-projection
+  capability: apply
+  reason: Part (b) restricts the projection $G\to G/N$ to $A$ and reads its kernel as $A\cap N$.
 annotations:
   technique_note:
   - '[[tech.show-normal-as-a-kernel]], [[tech.map-into-a-product-by-components]].'

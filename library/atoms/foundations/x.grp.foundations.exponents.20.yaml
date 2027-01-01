@@ -16,3 +16,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The hypothesis and part (a) use the exponents $n$ and $n-1$, which range over all integers.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (b) asks whether $a^{n-1}$ need not lie in the centre of $G$, so the definition of the centre is required.

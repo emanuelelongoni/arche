@@ -23,7 +23,7 @@ Could it be that lists $x$ of length $1$ are turned into lists of length $10$, o
 An example is the table with $a_{ij} = \frac1{i + j}$. All its entries are positive, each row has an infinite sum, and [it is far from clear][^hilbert] what it does to a list. Which part of the work does one save, if one need not find a bound?
 
 [^hilbert]: ![table]
-  The table $\frac1{i + j}$, the darker the larger. Hilbert showed that there is a bound, and Schur that no list becomes more than $\pi$ times as long.
+  The table $\frac1{i + j}$, the stronger the shade the larger. Hilbert showed that there is a bound, and Schur that no list becomes more than $\pi$ times as long.
 
 ## Three sentences on a sequence
 

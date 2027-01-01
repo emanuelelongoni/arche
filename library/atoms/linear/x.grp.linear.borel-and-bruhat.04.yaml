@@ -17,3 +17,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.permutations.inversions
+  capability: read
+  reason: Part (a) asks how many permutations in $S_4$ have each length $0,1,\dots,6$.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: Parts (b) and (c) speak of the cells of $GL_4(\mathbb{F}_2)$ and the big cell.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) asks to check that the cell sizes add up to the order of the group.
+- atom: top.baire.sequences
+  capability: read
+  reason: Part (c) asks what happens to the fraction as $q$ grows, which is a limiting question.

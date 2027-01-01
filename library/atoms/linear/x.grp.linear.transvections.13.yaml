@@ -19,3 +19,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (a) is about normal subgroups of $GL_n(F)$, while parts (b) and (c) use special linear groups.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Parts (b) and (c) concern normal subgroups of $SL_n(F)$ and $SL_2(\mathbb F_q)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The object in every part is a normal subgroup that contains one transvection.
+- atom: grp.linear.transvection
+  capability: read
+  reason: The hypothesis in each part is that the subgroup contains one transvection.

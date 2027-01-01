@@ -14,3 +14,13 @@ source:
   first: 139
   last: 146
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The corollary counts the set $\operatorname{Hom}$ of homomorphisms into $H$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The source group is $\mathbb{Z}$ or a cyclic group $C_n = \langle a \rangle$ with a chosen generator.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The images of $a$ are the elements whose order divides $n$, and injective maps correspond to order exactly $n$.

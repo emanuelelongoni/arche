@@ -27,3 +27,19 @@ references:
 - grp.zoo.c7-c3
 - grp.zoo.f20
 - x.grp.free.words-and-relations.17
+requires:
+- atom: grp.free.metacyclic-presentation
+  capability: apply
+  reason: It gives both the presentation of $G(m, n, t)$ and its order $n \gcd(m, t^n - 1)$, which fixes the orders of the displayed values of $t$ and the size $3$ in the collapsing cases.
+- atom: grp.zoo.c7-c3
+  capability: recognise
+  reason: The definition supplies the group $C_7 \rtimes C_3$ as affine maps of $\mathbb{Z}/7$, so the relators of $G(7, 3, 2)$ can be matched with $x \mapsto x + 1$ and $x \mapsto 2x$.
+- atom: grp.zoo.f20
+  capability: recognise
+  reason: The definition supplies $F_{20}$ as all affine maps of $\mathbb{Z}/5$, which is the group identified with $G(5, 4, 2)$ through $\tau$ and $\mu$.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: Statement 1 turns the verified relators, generating images and equal orders into the three claimed isomorphisms.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It explains why the non-empty finite set of $21$ bijections closed under composition is a group, which supplies the model of order $21$.

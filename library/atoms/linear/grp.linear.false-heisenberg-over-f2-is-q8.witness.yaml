@@ -14,6 +14,22 @@ refutes: grp.linear.false-heisenberg-over-f2-is-q8
 references:
 - grp.linear.heisenberg-over-prime-fields
 - grp.zoo.q8
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: read
+  reason: The witness counts elements in $H(\mathbb{F}_2)$.
+- atom: grp.linear.heisenberg-over-prime-fields
+  capability: apply
+  reason: It gives that $H(\mathbb{F}_2)$ has five elements of order $2$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The two groups are compared by the number of their elements of order $2$.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves the number of elements of order $2$, so the count of five against exactly one rules out an isomorphism.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: The orders of the elements of $Q_8$ are $1$ for $I$, $2$ for $-I$ and $4$ for the other six, so $-I$ is its only element of order $2$.
 lean:
   path: lean/Arche/Lessons/Sol/L4/B8.lean
   declaration: Arche.Lessons.Sol.L4.B8.heisenbergTwoNotQuaternion

@@ -18,3 +18,22 @@ source_proof_group:
 - grp.foundations.powers-of-a-power.proof-bezout
 - grp.foundations.powers-of-a-power.proof-count-the-powers
 references: []
+requires:
+- atom: grp.foundations.powers-of-a-power.proof-bezout
+  capability: reconstruct
+  reason: This is the mutual-powers proof that writes $g^k$ and $g^d$ as powers of one another using Bézout's identity.
+- atom: grp.foundations.powers-of-a-power.proof-count-the-powers
+  capability: reconstruct
+  reason: This is the counting proof that proves one inclusion and compares the sizes of the two cyclic subgroups.
+- atom: nt.division.euclid
+  capability: read
+  reason: The comparison names Bézout's identity as the hidden ingredient of the counting proof's formula.
+- atom: grp.foundations.order-of-power
+  capability: read
+  reason: The comparison says the counting proof rests on the formula for $|g^k|$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison stresses whether $n$ is the least positive exponent of $g$.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: read
+  reason: The general conclusion is stated as equality of the generated subgroups $\langle x^k\rangle$ and $\langle x^{gcd(N,k)}\rangle$.

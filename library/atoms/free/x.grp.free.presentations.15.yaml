@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The domain of $\theta$ is the free group $F(a,b)$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: The target is $S_3$, with $\theta(a)=(1\,2)$ and $\theta(b)=(1\,2\,3)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The exercise uses a homomorphism $\theta$ and its kernel $K=\ker\theta$.
+- atom: grp.cosets.normal-closure
+  capability: read
+  reason: Parts (a) and (b) ask whether $K$ is the normal closure of one or of two specified elements.

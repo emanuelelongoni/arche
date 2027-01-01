@@ -27,6 +27,16 @@ references:
 - grp.series.two-maximal-normal-subgroups
 - tech.drop-a-hypothesis
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.cosets.normal-intersection-and-product
+  capability: apply
+  reason: It shows that $MN$ is a normal subgroup and that the intersection $D = M \cap N$ is normal.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The second isomorphism theorem gives $G/M = MN/M \cong N/(N \cap M) = N/D$.
+- atom: grp.homs.maximal-normal-subgroup
+  capability: apply
+  reason: Since $D$ is normal in $N$ and $N/D\cong G/M$ is simple, the theorem makes $D$ a maximal normal subgroup of $N$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]] in (a): pass from $N/(N \cap M)$ to $NM/M$. [[tech.drop-a-hypothesis]]

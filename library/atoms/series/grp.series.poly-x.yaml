@@ -20,3 +20,16 @@ source:
   last: 142
 references:
 - grp.solvable.solvable-group
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: A group is poly-$\mathcal{X}$ when it has a subnormal series whose factors all lie in $\mathcal{X}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Closure under quotients and under extensions is stated through the quotient group $G/N$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: A class of groups is required to contain every group isomorphic to one of its members.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Polycyclic groups are the case where $\mathcal{X}$ is the class of cyclic groups.

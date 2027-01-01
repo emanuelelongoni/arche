@@ -31,6 +31,28 @@ references:
 - grp.series.counting-composition-series
 - grp.series.jordan-holder
 - tech.tabulate-and-guess
+requires:
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The solution uses that $C_n$ has one subgroup of each order dividing $n$ and that containment of subgroups matches divisibility of orders.
+- atom: grp.cosets.subgroup-of-normal-cyclic
+  capability: apply
+  reason: Every subgroup of a cyclic group is normal in it, so every chain of subgroups of $C_n$ is a subnormal series.
+- atom: grp.series.subnormal-subgroup
+  capability: apply
+  reason: The chains are interpreted as subnormal series without repetition, with factors given by successive quotients.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The conjecture and its proof compare the multisets of exponents in the prime factorisations of $n$ and $n'$.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: Part (d) uses that two cyclic groups are isomorphic exactly when they have the same order.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Equivalence of series matches factors up to isomorphism, so the definition of isomorphic groups is needed in that comparison.
+- atom: grp.series.refinement
+  capability: apply
+  reason: Equivalence of two series is decided by matching their factors up to isomorphism after the same number of steps.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

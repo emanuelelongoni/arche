@@ -19,6 +19,13 @@ references:
 - grp.zoo.d4
 - grp.zoo.dn-axis-convention
 - grp.zoo.dn-vertex-labelling
+requires:
+- atom: grp.zoo.dn-vertex-labelling
+  capability: apply
+  reason: The action $j\mapsto 10-j$ of $\sigma$ and the $8$-cycle $\rho=(1\,2\,\dots\,8)$ are the case $n=8$ of the vertex labels supplied there.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answers are written in cycle notation such as $\rho = (1\,2\,3\,4\,5\,6\,7\,8)$, whose meaning is fixed by the definition of cycles.
 annotations:
   technique_note:
   - None from the registry. The cycle forms are computed from the definitions by composing two maps.

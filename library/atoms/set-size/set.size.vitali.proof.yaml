@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Calling two real numbers equivalent when their difference is rational and passing to classes supplies the classes from which $V$ is chosen.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The set of classes is what makes the choice of one representative from every class a choice from a family, producing $V\subseteq[0,1)$.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: It allows one representative to be chosen from every class at once, producing $V\subseteq[0,1)$.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The rationals are countable, so the sets $V+q$ for rational $q$ with $-1<q<1$ form a countable family.
+- atom: ana.line.dense
+  capability: apply
+  reason: A rational can be placed so that every real number differs from it by an element of $[0,1)$, so every class meets $[0,1)$.
+- atom: ana.series.sum
+  capability: read
+  reason: The final claim that a sum of infinitely many equal numbers is $0$ or $\infty$ uses the meaning of an infinite sum.
 proves: set.size.vitali
 parts:
 - id: idea

@@ -13,3 +13,19 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: The question asks whether $D_4$ occurs as a subgroup, so the definition and data of $D_4$ are needed.
+- atom: grp.zoo.q8
+  capability: read
+  reason: The question asks whether $Q_8$ occurs, so its definition as a group of eight elements is needed.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The group $C_2 \times C_2 \times C_2$ is the elementary abelian $2$-group whose occurrence in $GL_2(\mathbb{F}_3)$ is being sought.
+- atom: grp.zoo.gl2-f3
+  capability: read
+  reason: The ambient group is $GL_2(\mathbb{F}_3)$, whose definition supplies the invertible two-by-two matrices over $\mathbb{F}_3$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: To ask whether each named group is isomorphic to a subgroup of $GL_2(\mathbb{F}_3)$, the reader needs the notion of an isomorphism.

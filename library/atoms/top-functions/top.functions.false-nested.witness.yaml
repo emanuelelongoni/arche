@@ -14,6 +14,16 @@ source:
   path: docs/commissions/next-designs/README.md
   original: true
 references: []
+requires:
+- atom: top.dyadic.infimum
+  capability: read
+  reason: The height $f(x)$ is defined as a greatest lower bound, which here equals $0$ for $x<0$ and $1$ for $x\ge0$.
+- atom: top.base.metric
+  capability: read
+  reason: The usual distance on $\mathbb R$ makes the sets $U(r)$ open and supplies the neighbourhoods around $0$ that detect the failure of continuity.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Continuity of a real function at $0$ is what the step function taking the values $0$ and $1$ fails.
 refutes: top.functions.false-nested
 parts:
 - id: what-fails

@@ -16,3 +16,16 @@ source_proof_group:
 - grp.solvable.closure-properties.proof-derived-series-functorial
 - grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
 references: []
+requires:
+- atom: grp.solvable.closure-properties.proof-derived-series-functorial
+  capability: read
+  reason: The comparison says this proof uses the canonical derived series and the two properties of commutators under subgroups and homomorphisms.
+- atom: grp.solvable.closure-properties.proof-restrict-project-and-splice-a-series
+  capability: read
+  reason: The comparison says this proof uses an arbitrary abelian series and only the isomorphism theorems.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The contrast between a canonical series and an arbitrary abelian series, and the terms $H^{(i)}$ and $G^{(i)}$, use the definition of the derived series.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The abelian-series proof is said to show what kind of property solvability is, so the definition through an abelian series is needed.

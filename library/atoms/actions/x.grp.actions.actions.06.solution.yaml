@@ -24,6 +24,28 @@ references:
 - grp.cosets.lagrange
 - grp.extensions.maschke
 - tech.average-over-the-group
+requires:
+- atom: grp.actions.eg-permuting-variables
+  capability: apply
+  reason: Both $F=\sum_{h\in H} h\cdot m$ and the computed formula $\sigma\cdot f=x_{\sigma(1)}x_{\sigma(3)}+x_{\sigma(2)}x_{\sigma(4)}$ use the variable-permuting action on polynomials.
+- atom: grp.actions.action
+  capability: apply
+  reason: The step $k\cdot F=\sum_{h\in H}(kh)\cdot m$ is justified by the second law $(A2)$ of an action.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The proof writes $a=(1\,2\,3\,4)$, $b=(1\,3)$ and $(1\,2)$ and multiplies these permutations in cycle notation.
+- atom: grp.actions.pair-diagonals-and-turning-the-plane
+  capability: recognise
+  reason: The identifications $a=r$ and $b=r^2s$ show that $H$ is the group of eight symmetries of a square acting on corners $1,2,3,4$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Any subgroup of $S_4$ containing $a$ and $b$ must contain the subgroup $H$ that they generate.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem makes the order of a subgroup containing $H$ both a multiple of $8$ and a divisor of $24$.
+- atom: grp.actions.stabiliser-is-subgroup
+  capability: apply
+  reason: The solution uses that the stabiliser of a point, the set of elements fixing it, is a subgroup of the acting group.
 annotations:
   technique_note:
   - '[[tech.average-over-the-group]].'

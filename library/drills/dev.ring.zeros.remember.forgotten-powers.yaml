@@ -73,13 +73,12 @@ piles:
       load: 3
       belief: One may insert $\frac1f$ only where $f$ is not $0$.
     form: fault
-    question: $f\ne0$ is $0$ at all zeros of $f_1$ in $K^n$, and $K$ is algebraically closed. Which is the first line that
-      is wrong?
+    question: $f\ne0$ is $0$ at all zeros of $f_1$ in $K^n$, and $K$ is algebraically closed. Which is the first line that does not follow in general?
     lines:
     - $f_1=0$, $Tf=1$ has no solution.
     - So $g\,f_1+h\,(1-Tf)=1$ with polynomials $g,h$ in $X_1,\dots,X_n,T$.
     - Inserting $T=\frac1f$ gives $g(X,\frac1f)\,f_1=1$.
-    - So $f_1$ divides $1$.
+    - So $f_1$ divides $1$ in $K[X_1,\dots,X_n]$.
     answer: 3
     explanation: $g(X,\frac1f)$ is a fraction with a power of $f$ below. So $f_1$ divides this power of $f$. The third line
       is a calculation with fractions of polynomials, and there one may divide by $f\ne0$.
@@ -292,7 +291,9 @@ piles:
     answer:
     - 0
     - 3
-    explanation: The last one is multiplicative, but it is no polynomial in the entries.
+    explanation: The last one is multiplicative, but it is no polynomial in the entries. For the matrix with $z$ and $1$ on
+      the diagonal and $0$ elsewhere it would give a polynomial $p$ with $p(z)=\bar z$. For all real $z$ this is $z$, so $p(z)-z$ has infinitely
+      many zeros and is $0$. But $\bar i=-i\ne i$.
     lean:
       scope: To be written.
       status: open
@@ -337,7 +338,7 @@ piles:
     - Each variable occurs in exactly one of $g$ and $h$.
     - Variables of the same row occur in the same factor.
     - Variables of the same column occur in the same factor.
-    - So $g$ contains the variables of some rows, and $h$ the ones of the others.
+    - So each of $g$ and $h$ contains the variables of at least one row.
     answer: 3
     explanation: From any variable one reaches every other one by going along a row and then along a column. So one factor
       contains them all.

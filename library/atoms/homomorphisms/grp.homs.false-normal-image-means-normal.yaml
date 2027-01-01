@@ -12,3 +12,13 @@ source:
   last: 336
 references:
 - grp.homs.image-of-normal-subgroup
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f$ sends the subgroup $A$ of $G$ into $H$, so the homomorphism setting is used in the claim.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The symbol $f(A)$ denotes the image of the subset $A$ under $f$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim compares normality of $f(A)$ in $H$ with normality of $A$ in $G$.

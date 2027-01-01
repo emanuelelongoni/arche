@@ -19,3 +19,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The proof writes $\Phi(G)$ as the intersection of the maximal subgroups, so the reader must know this definition of the Frattini subgroup.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The claim to be proved is that $\Phi(G)$ is characteristic, which means that $\alpha(\Phi(G))=\Phi(G)$ for every automorphism $\alpha$.
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: Step 1 asks when a maximal subgroup $M$ of $G$ has its image $\alpha(M)$ again maximal.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The argument starts with an automorphism $\alpha$ of $G$ and applies the same reasoning to $\alpha^{-1}$.

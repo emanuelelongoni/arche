@@ -17,3 +17,10 @@ source:
 references:
 - grp.free.model-gives-lower-bound
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.free.model-gives-lower-bound
+  capability: apply
+  reason: It turns the four distinct families of maps on the real line into the presentation $s^2 = t^2 = e$ with the alternating words as normal forms.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: It defines normal forms for a set of relations, so the alternating words obtained by deleting $ss$ and $tt$ are what the model theorem checks.

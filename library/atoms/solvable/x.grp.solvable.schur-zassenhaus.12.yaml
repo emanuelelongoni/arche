@@ -17,3 +17,31 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.solvable.hall-subgroup
+  capability: read
+  reason: The solvable subgroup $N$ is a normal Hall subgroup, as is $N/A$ in $G/A$.
+- atom: grp.products.complement
+  capability: read
+  reason: The proof compares complements $H,K$ of $N$ and the complements $HA/A$, $KA/A$.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The hypothesis and the induction concern solvable groups and the solvable normal subgroup $N$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The last non-trivial term $A$ comes from the derived series of $N$.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The proof says that $A$ is characteristic in $N$.
+- atom: grp.homs.characteristic-in-normal
+  capability: apply
+  reason: It justifies passing from characteristic in $N$ to normal in $G$, as stated for $A$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induction takes place in $G/A$ and uses $N/A$, $HA/A$ and $KA/A$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The induction produces $gHg^{-1}A=KA$, a conjugation of subgroups.
+- atom: grp.solvable.schur-zassenhaus-abelian-case
+  capability: read
+  reason: The final sentence applies the abelian case to the complements $K$ and $gHg^{-1}$ of $A$.

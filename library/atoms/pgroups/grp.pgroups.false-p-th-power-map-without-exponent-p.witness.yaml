@@ -12,3 +12,13 @@ source:
   last: 440
 refutes: grp.pgroups.false-p-th-power-map-without-exponent-p
 references: []
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The witness is $H(\mathbb{Z}/9)$, and both $(xy)^3$ and $x^3 y^3$ are computed with its multiplication of triples.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: One computes the commutators $(0, 0, ab' - a'b)$, among them $[x, y] = (0, 0, 1)$ of order $9$.
+- atom: grp.cosets.centre
+  capability: recognise
+  reason: The hypothesis $G' \le Z(G)$ holds because every triple $(0, 0, c)$ commutes with all of $G$.

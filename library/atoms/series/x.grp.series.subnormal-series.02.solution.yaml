@@ -20,6 +20,16 @@ references:
 - grp.homs.characteristic-subgroup
 - grp.series.subnormal-coprime-index-normal
 - grp.sylow.order-pqr
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The error in step (4) is that $H \trianglelefteq K$ concerns conjugation by elements of $K$, not an arbitrary automorphism of $K$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: It explains why $c(x) = gxg^{-1}$ is an automorphism of $K$ in step (3), although $g$ need not lie in $K$.
+- atom: grp.zoo.d4-normality-not-transitive
+  capability: apply
+  reason: The witness $H = \langle s \rangle$, $K = \langle r^2, s \rangle$ and $g = r$ with $r s r^{-1} = r^2 s \notin H$ is exactly the failure of normality transitivity displayed there.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definition of a normal subgroup.

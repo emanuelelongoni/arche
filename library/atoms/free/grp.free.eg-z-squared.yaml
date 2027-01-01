@@ -19,3 +19,16 @@ source:
   last: 478
 references:
 - grp.free.model-gives-lower-bound
+requires:
+- atom: grp.free.words-over-an-alphabet
+  capability: read
+  reason: The calculation carries letters $a^{\pm 1}$ and $b^{\pm 1}$ through words and cancels inverse pairs.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The words $a^p b^q$ are proposed as a set of normal forms for the single relation $ab = ba$, so that notion must be understood.
+- atom: grp.free.model-gives-lower-bound
+  capability: apply
+  reason: The theorem is applied to the distinct values $(p,q)$ in $\mathbb{Z}\times\mathbb{Z}$ to identify the group specified by the relation.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The model used is the additive group $\mathbb{Z}\times\mathbb{Z}$, whose elements are pairs with coordinatewise addition.

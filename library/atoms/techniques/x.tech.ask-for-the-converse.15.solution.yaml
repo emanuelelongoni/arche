@@ -39,6 +39,40 @@ references:
 - grp.order.modular-lattice
 - tech.ask-for-the-converse
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: It lists the non-abelian groups of order at most $15$ that must be tested before $M_{16}$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A set of $9$ or $8$ elements cannot be a subgroup of a group of order $12$, because subgroup orders divide the group order.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: It gives the sizes $3 \cdot 3 = 9$ and $4 \cdot 4 / 2 = 8$ of the products of subgroups.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form of elements of $D_n$ allows the product $\lbrace e, s \rbrace \lbrace e, rs \rbrace$ to be computed as $\lbrace e, s, rs, r^{-1} \rbrace$.
+- atom: grp.zoo.a4
+  capability: apply
+  reason: The alternating group $A_4$ contains the subgroups $\langle (1\,2\,3) \rangle$ and $\langle (1\,2\,4) \rangle$ and has order $12$.
+- atom: grp.zoo.q8-hamiltonian
+  capability: apply
+  reason: It shows that $Q_8$ has no non-normal subgroup and so cannot separate the two properties.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Its criterion that $HK$ is a subgroup if and only if $HK=KH$, together with normality, is the step showing that a product with a normal factor is a subgroup.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Its definition and criterion $g h g^{-1} \in H$ are what the solution uses to show that $\langle b \rangle$ is not normal and that every subgroup containing $a^4$ is normal.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient groups modulo $\langle a^4\rangle$ and modulo $\langle a\rangle$; in the first the images of $a$ and $b$ commute, so commutators lie in $\langle a^4\rangle$, and the second has order $2$, which bounds subgroups meeting $\langle a\rangle$ trivially.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: The subgroup structure of the cyclic group $\langle a \rangle$ gives its unique element $a^4$ of order $2$, which lies in every non-trivial subgroup of $\langle a \rangle$.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: Its subgroup list gives three cyclic subgroups of order $4$, all containing the unique subgroup $\langle a^3\rangle$ of order $2$, so two distinct ones meet in it.
 annotations:
   technique_note:
   - '[[tech.ask-for-the-converse]], with the search done by [[tech.search-the-small-groups-first]] through

@@ -21,3 +21,22 @@ source_proof_group:
 - grp.homs.extension-closed-class.proof-second-isomorphism
 - grp.homs.extension-closed-class.proof-quotient-of-semidirect-product
 references: []
+requires:
+- atom: grp.homs.extension-closed-class.proof-second-isomorphism
+  capability: read
+  reason: The comparison describes this extension proof as using each of the three conditions once and applying the second isomorphism theorem to see $HN/N$ as a quotient of $H$.
+- atom: grp.homs.extension-closed-class.proof-quotient-of-semidirect-product
+  capability: read
+  reason: The comparison contrasts this proof, which builds the semidirect product $P$ and applies the first isomorphism theorem to identify $HN$ with $P/\ker\mu$.
+- atom: grp.homs.extension-closed-class
+  capability: state
+  reason: The comparison repeatedly refers to conditions (i), (ii) and (iii), so the exact statement of the closed-class theorem matters.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The extension proof needs the second isomorphism theorem to see $HN/N$ as a quotient of $H$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The quotient proof uses the first isomorphism theorem to reach $HN$ from the semidirect product $P$.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The quotient proof's group $P$ is the semidirect product of $N$ by $H$, and the comparison describes its copies of $N$ and $H$.

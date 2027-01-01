@@ -8,3 +8,25 @@ body: For a finite nilpotent group $G$ with Sylow subgroups $P_p$, the Frattini 
 source:
   path: migration/source/blueprint/grp.nilpotent.yaml
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The theorem is stated for a finite nilpotent group $G$, so the nilpotency hypothesis must be understood.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The formula is phrased through the Sylow subgroups $P_p$ of $G$.
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: The subgroups $\Phi(P_p)$ and $\Phi(G)$ are Frattini subgroups.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient group $G/\Phi(G)$ is asserted to be a direct product of elementary abelian groups.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The product of the $\Phi(P_p)$ and the direct product of elementary abelian groups use the direct-product construction.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The factors of the direct product decomposition of $G/\Phi(G)$ are elementary abelian groups.
+- atom: grp.foundations.exponent-of-group
+  capability: read
+  reason: The condition $\Phi(G)=1$ is equivalent to $G$ being abelian of squarefree exponent, so the notion of exponent is needed.

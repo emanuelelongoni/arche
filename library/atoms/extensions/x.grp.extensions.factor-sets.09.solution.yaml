@@ -20,6 +20,19 @@ references:
 - grp.extensions.factor-set
 - grp.extensions.schur-zassenhaus-abelian-kernel
 - tech.choose-a-section-and-measure-its-failure
+requires:
+- atom: grp.extensions.two-cocycle
+  capability: apply
+  reason: Line E can choose $c_0$ with $f_s=dc_0$, and the computation of $d(-c_0)$ uses the coboundary map.
+- atom: grp.extensions.factor-set
+  capability: apply
+  reason: It supplies item 2, the change-of-section formula applied in H, and the factor-set identity read off in A.
+- atom: grp.extensions.section
+  capability: read
+  reason: Line C produces a corrected normalised section and the text checks that it still lies over the quotient element.
+- atom: grp.extensions.split-extension
+  capability: read
+  reason: Line D concludes splitting once $s'$ is shown to be a homomorphic section, which is exactly the definition of a split extension.
 annotations:
   technique_note:
   - '[[tech.choose-a-section-and-measure-its-failure]].'

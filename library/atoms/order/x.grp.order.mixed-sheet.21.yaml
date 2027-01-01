@@ -18,3 +18,19 @@ task:
   form: prove
 references:
 - grp.order.boolean-subgroup-lattice
+requires:
+- atom: grp.order.boolean-subgroup-lattice
+  capability: read
+  reason: Part (c) asks whether the finiteness hypothesis can be dropped from the cited theorem, so its statement must be known.
+- atom: grp.order.order-isomorphism
+  capability: read
+  reason: Part (a) asks for an order isomorphism and part (b) asks when two subgroup lattices are isomorphic, so that notion is needed.
+- atom: grp.order.subgroup-lattice
+  capability: read
+  reason: The problem writes $\operatorname{Sub}(G_S)$ and $\operatorname{Sub}(G)$ and asks about their order structure, so the subgroup lattice must be understood.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) asks why $G_S$ is cyclic when $S$ is finite, so the meaning of a cyclic group is required.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: The definition of $G_S$ uses addition in $\mathbb{Z}/p$ coordinate by coordinate, so the group structure of the residue classes must be known.

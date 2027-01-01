@@ -44,7 +44,7 @@ piles:
       load: 2
       belief: In a group $(ab)^2=a^2b^2$.
     form: choice
-    question: $a^2=z$, $b^2=1$ and $ba=z\,ab$, with $z$ in the centre and $z^2=1$. What is $(ab)^2$?
+    question: $a^2=z$, $b^2=1$ and $ba=z\,ab$, where $z$ lies in the centre and $z^2=1\ne z$. What is $(ab)^2$?
     options:
     - $1$
     - $z$
@@ -176,8 +176,9 @@ piles:
     - 5
     - 8
     - 1
-    explanation: 'Count the rules and the values of $\beta$ at two generators: $9\cdot3$, $5\cdot1$, $4\cdot2$ and $1\cdot1$.
-      In the third row there are two rules $2x=a$, $4y=b$ with $a,b$ modulo $2$.'
+    explanation: 'For each cyclic summand of order $m$ count the rules $mx=a$ with $a$ modulo $mA$. This gives $9$, $5$, $4$ and $1$ classes of modules.
+      The value of $\beta$ at the two generators must be killed by both orders, and for a cyclic $Q$ it is $0$. This gives $3$, $1$, $2$ and $1$ alternating maps.
+      The products are $9\cdot3$, $5\cdot1$, $4\cdot2$ and $1\cdot1$.'
     lean:
       scope: To be written.
       status: open

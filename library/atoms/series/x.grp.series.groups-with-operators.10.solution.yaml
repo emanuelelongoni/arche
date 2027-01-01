@@ -3,7 +3,7 @@ kind: solution
 cluster: series
 status: draft
 body: |-
-  (a) A $W$-subgroup is a subspace $U$ with $A U \subseteq U$: an *$A$-invariant subspace*. A $W$-series is a chain $V = V_0 > V_1 > \cdots > V_k = 0$ of invariant subspaces, and it is a $W$-composition series when each $V_{i-1}/V_i$ has no invariant subspace other than $0$ and itself (the map induced by $A$ on the quotient is *irreducible*). Such a series exists. If $V = 0$, the series of length $0$ is one. Otherwise, the scalars are among the operators, so every $W$-series is a $K$-series; $V$ has a $K$-composition series of length $n$ ([[grp.series.dimension-from-jordan-holder]]), so by part 4 of [[grp.series.operator-jordan-holder]], applied to $V$ with the operators $K$, every $W$-series without repeated terms has length at most $n$. The series $V > 0$ is one, so there is one of greatest length; as in Exercise 16(a), it has no proper $W$-refinement (deleting repeated terms from one would give a longer $W$-series without repeated terms), and by part 1 of the same theorem it is a $W$-composition series. Choose a basis of $V$ adapted to the chain: first a basis of $V_{k-1}$, then vectors completing it to a basis of $V_{k-2}$, and so on. This is possible. Each $V_{i-1}$ and each $V_{i-1}/V_i$ has a finite basis by Exercise 5(a). If $b_1, \dots, b_m \in V_{i-1}$ have cosets forming a basis of $V_{i-1}/V_i$, the solution of Exercise 5(b), applied in $V_{i-1}$, shows that they are independent and span a complement $C$ of $V_i$ in $V_{i-1}$; so a basis of $V_i$ followed by $b_1, \dots, b_m$ spans $V_i + C = V_{i-1}$, and it is independent because $V_i \cap C = 0$. In this basis $A$ is block upper triangular. Its diagonal blocks, from the top left, are the matrices of the maps induced on $V_{k-1}/V_k$, $V_{k-2}/V_{k-1}$, and so on up to $V_0/V_1$; that is, the block for $V_{i-1}/V_i$ is the matrix of the map induced on it, and each block is irreducible.
+  (a) A $W$-subgroup is a subspace $U$ with $A U \subseteq U$: an *$A$-invariant subspace*. A $W$-series without repeated terms is a chain $V = V_0 > V_1 > \cdots > V_k = 0$ of invariant subspaces, and it is a $W$-composition series when each $V_{i-1}/V_i$ has no invariant subspace other than $0$ and itself (the map induced by $A$ on the quotient is *irreducible*). Such a series exists. If $V = 0$, the series of length $0$ is one. Otherwise, the scalars are among the operators, so every $W$-series is a $K$-series; $V$ has a $K$-composition series of length $n$ ([[grp.series.dimension-from-jordan-holder]]), so by part 4 of [[grp.series.operator-jordan-holder]], applied to $V$ with the operators $K$, every $W$-series without repeated terms has length at most $n$. The series $V > 0$ is one, so there is one of greatest length; as in Exercise 16(a), it has no proper $W$-refinement (deleting repeated terms from one would give a longer $W$-series without repeated terms), and by part 1 of the same theorem it is a $W$-composition series. Choose a basis of $V$ adapted to the chain: first a basis of $V_{k-1}$, then vectors completing it to a basis of $V_{k-2}$, and so on. This is possible. Each $V_{i-1}$ and each $V_{i-1}/V_i$ has a finite basis by Exercise 5(a). If $b_1, \dots, b_m \in V_{i-1}$ have cosets forming a basis of $V_{i-1}/V_i$, the solution of Exercise 5(b), applied in $V_{i-1}$, shows that they are independent and span a complement $C$ of $V_i$ in $V_{i-1}$; so a basis of $V_i$ followed by $b_1, \dots, b_m$ spans $V_i + C = V_{i-1}$, and it is independent because $V_i \cap C = 0$. In this basis $A$ is block upper triangular. Its diagonal blocks, from the top left, are the matrices of the maps induced on $V_{k-1}/V_k$, $V_{k-2}/V_{k-1}$, and so on up to $V_0/V_1$; that is, the block for $V_{i-1}/V_i$ is the matrix of the map induced on it, and each block is irreducible.
 
   (b) Two factors are $W$-isomorphic exactly when there is a linear bijection between them carrying the induced map on one to the induced map on the other, that is when the two diagonal blocks are similar matrices. So the theorem says: in any two block triangular forms of $A$ with irreducible diagonal blocks, the blocks are the same up to order and similarity, and there are the same number of them. Over $\mathbb{C}$ every linear map of a non-zero finite-dimensional space has an eigenvector, since its characteristic polynomial has a root by the fundamental theorem of algebra; so the map induced by $A$ on any non-zero factor has an eigenvector, which spans an invariant line, so the irreducible blocks are $1 \times 1$, the form is triangular, and its diagonal entries are the same list, up to order, in every triangular form. (They are the eigenvalues with multiplicity, as the characteristic polynomial also shows.)
 
@@ -21,7 +21,7 @@ source:
 solves: x.grp.series.groups-with-operators.10
 techniques:
 - atom: tech.stabilise-a-flag
-  citation: '[[tech.stabilise-a-flag]] (a block triangular matrix is one that preserves a chain of subspaces).'
+  citation: '[[tech.stabilise-a-flag]] (a matrix is block upper triangular for a given ordered partition into blocks exactly when it preserves the spans of the initial coordinate vectors up to each block boundary).'
 references:
 - grp.extensions.maschke
 - grp.linear.bruhat
@@ -29,9 +29,40 @@ references:
 - grp.series.fitting-decomposition-of-a-linear-map
 - grp.series.operator-jordan-holder
 - tech.stabilise-a-flag
+requires:
+- atom: grp.series.operator-group
+  capability: apply
+  reason: '$W$-subgroups are defined as subspaces $U$ with $A U \subseteq U$, which is the first assertion of (a).'
+- atom: grp.series.operator-composition-series
+  capability: apply
+  reason: It supplies the definitions of a $W$-series and of a $W$-composition series used throughout (a).
+- atom: grp.series.operator-jordan-holder
+  capability: apply
+  reason: Part 4 bounds the number of non-trivial factors of any $W$-series by $n$, hence the length of a $W$-series without repeated terms; part 1 turns a series with no proper $W$-refinement into a $W$-composition series.
+- atom: grp.series.dimension-from-jordan-holder
+  capability: apply
+  reason: It gives the $K$-composition series of length $n$ of $V$, which starts the existence argument.
+- atom: x.grp.series.groups-with-operators.05.solution
+  capability: apply
+  reason: The completion of a basis of a factor to a basis of $V_{i-1}$ and the complement $C$ come from parts (a) and (b) of this solution.
+- atom: lin.invariant.blocks
+  capability: apply
+  reason: It turns the invariant chain into the block upper triangular form and identifies the diagonal blocks with the induced maps on factors.
+- atom: lin.turn.similarity
+  capability: apply
+  reason: It translates $W$-isomorphism of factors into similarity of the corresponding diagonal blocks.
+- atom: lin.turn.eigen
+  capability: apply
+  reason: An invariant line is spanned by an eigenvector, which is the test used in (c).
+- atom: lin.invariant.roots
+  capability: apply
+  reason: It identifies the eigenvalues in (c) as the roots of $X^2 + 1$.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Over $\mathbb{C}$ the characteristic polynomial has a root, giving an eigenvector and hence an invariant line.
 annotations:
   technique_note:
-  - '[[tech.stabilise-a-flag]] (a block triangular matrix is one that preserves a chain of subspaces).'
+  - '[[tech.stabilise-a-flag]] (a matrix is block upper triangular for a given ordered partition into blocks exactly when it preserves the spans of the initial coordinate vectors up to each block boundary).'
   related_uses:
   - The upper triangular matrices of $GL_n(\mathbb{F}_q)$ are the stabiliser of a complete flag ([[grp.linear.bruhat]]);
-    a linear map splits along its invariant subspaces in [[grp.series.fitting-decomposition-of-a-linear-map]].
+    for a linear map $T$ on a finite-dimensional space, [[grp.series.fitting-decomposition-of-a-linear-map]] splits the space into the invariant summands $\ker T^n$ and $\operatorname{im} T^n$ for all sufficiently large $n$.

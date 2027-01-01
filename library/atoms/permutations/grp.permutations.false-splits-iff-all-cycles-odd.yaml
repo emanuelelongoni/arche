@@ -12,3 +12,10 @@ source:
   last: 421
 references:
 - grp.permutations.class-splitting-in-an
+requires:
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: The claim speaks of the class of $x \in A_n$ splitting, which is the notion of classes of $S_n$ cut into classes under conjugation by even permutations.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The condition 'every cycle of $x$ has odd length' needs the definition of the cycles of a permutation and of their lengths.

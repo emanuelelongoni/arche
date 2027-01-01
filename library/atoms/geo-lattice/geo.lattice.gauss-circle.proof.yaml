@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
 references: []
+requires:
+- atom: geo.motions.space
+  capability: read
+  reason: The comparison of a square with its centre uses the Euclidean distance $\delta=\frac{\sqrt2}2$ and discs of radius $r\pm\delta$.
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: The area of $F$ and the areas of the discs are Lebesgue measures in the plane.
+- atom: ana.measure.space
+  capability: apply
+  reason: The squares do not overlap, so their areas add to $N(r)$ by additivity of area.
+- atom: ana.gamma.ball
+  capability: apply
+  reason: The disc areas $\pi(r+\delta)^2$ and $\pi(r-\delta)^2$ are the two-dimensional case of the ball volume given there.
 proves: geo.lattice.gauss-circle
 parts:
 - id: idea

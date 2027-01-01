@@ -14,3 +14,16 @@ refutes: grp.products.false-orders-multiply-without-coprime
 references:
 - grp.products.coprime-normal-subgroups.proof-lagrange-on-intersection
 - grp.products.false-quotient-recovers-product
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The first witness is set in the cyclic group $C_4 = \langle c \rangle$.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroups $H$ and $K$ are both $\langle c^2 \rangle$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 shows that the generator $c$ of $C_4$ has order $4$; then $c^2$ has order $2$, and part 1 gives $|\langle c^2\rangle| = 2$.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: Because $HK = H$ is not $C_4$, the group is not the internal direct product of $H$ and $K$.

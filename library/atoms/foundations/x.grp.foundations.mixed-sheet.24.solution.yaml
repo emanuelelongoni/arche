@@ -74,6 +74,46 @@ references:
 - tech.tabulate-and-guess
 - x.grp.foundations.coprime-orders.16
 - x.grp.foundations.cyclic-groups.19
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: The proof uses that the order of an element divides the order of a finite group to settle prime orders and to find the order of an element outside $H$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It uses that an element of order $p$ generates a subgroup of $p$ elements, so in a group of order $p$ it generates the whole group.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The table and the proof use the residue groups $(\mathbb{Z}/8)^\times$ and $(\mathbb{Z}/24)^\times$ and the unit group modulo $5$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Case 1 works with the additive residue groups $\mathbb{Z}/p$ and $\mathbb{Z}/(n/p)$, and the cyclic additive groups arise from residues modulo a positive integer.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: In part (c) the formula $\varphi(n)=\prod q_i^{k_i-1}(q_i-1)$ lets a prime divisor $p$ of $\varphi(n)$ divide some $q_i^{k_i-1}$ or some $q_i-1$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Part (c) uses that a prime dividing a product of prime powers and differences $q_i-1$ divides one factor, and that $p\mid q_i^{k_i-1}$ forces $p=q_i$.
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Case 1 counts the solutions of $px=0$ using $\gcd(p,n/p)=p$ and $\gcd(p,n)=p$, giving $p^2$ elements against $p$ in a cyclic group.
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: In Case 2 the group $(\mathbb{Z}/q)^\times$ is cyclic of order $q-1$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Case 2 takes the subgroup $M$ of order $p$ inside the cyclic group $(\mathbb{Z}/q)^\times$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Case 2 produces a non-abelian group of order $n$, which is therefore not cyclic.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: For $n=15$, commuting elements of orders $3$ and $5$ have a product of order $15$, so $G$ is cyclic.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The counting proof uses the product rule for the $15^4$ tuples, the partition into rotation classes, and the counting of the subgroup products.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The unique subgroup $H$ of order $5$ is carried to another subgroup of order $5$ by conjugation, so it is preserved by conjugation.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]] in (a) and (b); [[tech.realise-inside-a-concrete-group]], for the groups of maps

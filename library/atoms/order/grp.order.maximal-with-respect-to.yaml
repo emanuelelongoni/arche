@@ -23,3 +23,10 @@ references:
 - grp.order.false-maximal-avoiding-unique
 - grp.order.false-maximal-normal-is-maximal
 - grp.order.union-of-chain-of-subgroups
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The bullet on maximal normal subgroups uses the condition that $N$ is normal.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The definition of a family closed under unions of chains requires the meaning of a chain in a family of subsets.

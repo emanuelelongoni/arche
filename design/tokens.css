@@ -6,7 +6,10 @@
    ========================================================================= */
 
 
-:root {
+:root,
+.light-now,
+.light-day,
+[data-light="night"] :is(.plate, .fig)[data-said~="shade"]:not(.light-day, .light-day *) {
   /* ── Air (surfaces) ──────────────────────────────────────────────────── */
   --air:              #FAFCF7;
   --air-2:            #FFFFFF;
@@ -75,6 +78,18 @@
   --glass-blur:       blur(18px) saturate(1.04);
   --daylight:         linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 320px);
 
+  /* ── The painted country (way finder, map, account) ──────────────────── */
+  --scene-sea:        #CFE6DC;
+  --scene-cloud:      #FFFFFC;
+  --scene-ink:        #15281E;
+  --read:             #DD8420; /* what has been read is gold */
+  --read-edge:        #C06F14;
+  --read-soft:        #FFE9BD;
+  --shade:            #14322A; /* the colour of a shadow */
+
+}
+
+:root {
   /* ── Typography (Newsreader and JetBrains Mono are not bundled; load them or fall back) ────── */
   --font-display: "Newsreader", "STIX Two Text", Georgia, serif;
   --font-body:    "Newsreader", "STIX Two Text", Georgia, serif;
@@ -112,6 +127,8 @@
   --sp-4: 16px; --sp-5: 24px; --sp-6: 40px;
   --sp-7: 64px; --sp-8: 96px; --sp-9: 144px;
 
+  --veil:             rgba(21,36,27,0.4); /* over the page, behind a sheet */
+  --cast:             rgba(21,36,27,0.4); /* the shadow of a sheet that floats */
   --shadow-pop:    0 1px 0 rgba(33,51,40,0.06);
   --shadow-card:   var(--glass-shadow);
 

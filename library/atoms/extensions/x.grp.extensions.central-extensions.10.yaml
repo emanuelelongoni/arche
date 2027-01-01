@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: Here $Z$ is $Z(G)$, so the elements $a$, $b$ and $z$ produced in the argument lie in the centre and commute with everything.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The cosets of $Z$ form the quotient group $G/Z$, whose elements are $x = gZ$ and $y = hZ$.
+- atom: grp.products.section-of-quotient-map
+  capability: read
+  reason: The map $s$ chooses one representative from each coset of $Z$, which is what makes $s(x)$ and $s(y)$ available in the argument.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Lying in the same coset of $Z$ is translated into $g = s(x)\, a$ and $h = s(y)\, b$ with $a, b \in Z$ in step (1).

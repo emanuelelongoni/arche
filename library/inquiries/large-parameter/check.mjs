@@ -74,11 +74,17 @@ close(1000 ** -0.5, 0.03, 0.01), close(1000 ** (-1 / 3), 0.1), close(1000 ** (1 
 for (const [k, o] of Object.entries(X.openings)) { const all = area(o.f, -1, 1); for (const l of [1, 7.3, 40]) close(o.F(l), area((x) => o.f(x) * cos(l * x), -1, 1) / all, 1e-6); for (const l of [5, 60, 350, 700]) words(X.planetWords(k, l)); for (let l = 5; l < 700; l += 0.37) assert(o.F(l) ** 2 <= X.light(k)[Math.floor(l)] * 1.01 + 1e-20, `${k} ${l}`); }
 assert.equal(X.from("clear"), null), assert.equal(X.from("bell"), 24), assert(X.from("smooth") === 94 && X.from("square") === 112 && X.from("corner") === 632), close(X.openings.bell.f(1), 4e-6, 1e-6), close((1 / 1e5) ** 2, 1e-10, 1e-20);
 for (const [k, a] of [["corner", 4], ["square", 16]]) for (let l = 60; l < 700; l += 0.9) assert(abs(X.openings[k].F(l)) <= a / l ** (k === "corner" ? 2 : 3));
-{ const F = X.openings, d = 5.8e-7; // the bounds of try best
+{ const F = X.openings, d = 6e-7; // the bounds of try best
   for (let l = 24.2; l < 700; l += 0.13) assert(abs(F.bell.F(l)) <= (exp((-l * l) / 50) + d) / (1 - d) && abs(F.square.F(l)) <= (15 * (l * l + 3 * l + 3)) / l ** 5 && abs(F.corner.F(l)) <= 4 / l ** 2);
-  assert(area((x) => exp((-x * x) / 2), 5, 14) * 2 / sqrt(2 * PI) < d && (exp(-(24.2 ** 2) / 50) + d) / (1 - d) < 1e-5 && (15 * (120 ** 2 + 363)) / 120 ** 5 < 1e-5 && 4 / 633 ** 2 < 1e-5); }
+  assert((0.4 * exp(-12.5)) / sqrt(2 * PI) < d && area((x) => exp((-x * x) / 2), 5, 14) * 2 / sqrt(2 * PI) < d && (exp(-(24.2 ** 2) / 50) + d) / (1 - d) < 1e-5 && (15 * (120 ** 2 + 363)) / 120 ** 5 < 1e-5 && 4 / 633 ** 2 < 1e-5); }
 for (let m = 1; m < 400; m++) { const p = X.chance(2 * m, m, 0.5); assert(m * p * p < 1 / PI); }
 for (const [n, w] of [[2, 1.12], [100, 1.02]]) { const f = (r) => (n - 1) * log(r) - (r * r) / 2, t = sqrt(n - 1); let a = t, b = t + 3; for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(t) - f(c) < 1) a = c; else b = c; } close(a - t, w, 3e-3); }
+close(area(X.openings.smooth.f, -1, 1) / E, 0.444, 1e-3), assert(area(X.openings.smooth.f, -1, 1) / E > exp(-4 / 3) && (2 * exp(1 / 3)) / 3e5 < 1e-5);
+for (let l = 1; l < 700; l += 0.7) assert(abs(X.openings.smooth.F(l)) <= (2 * exp(1 / 3)) / l);
+// the border of the wake against a direction inside, for a smooth strength
+{ const w = (u) => (abs(u - 0.7) < 0.5 ? exp(-1 / (1 - ((u - 0.7) / 0.5) ** 2)) : 0), size = (r, l) => { const f = (u) => l * (1 - r * u) * sqrt(1 + u * u); return Math.hypot(area((u) => w(u) * cos(f(u)), 0.2, 1.2, 40000), area((u) => w(u) * sin(f(u)), 0.2, 1.2, 40000)); }, r = 1 / sqrt(8); close((size(r, 64000) * 40) / (size(r, 8000) * 20), 1, 0.05); for (const l of [1000, 8000, 64000]) assert(size(0.33, l) * sqrt(l) < 4); }
+// a very short wave is not told as 0
+assert.match(words(X.duckWords(0.0052, 0.5)), /less than \$0\.05\$ centimetres/);
 // the short wave of the duck: which one is missing on real water
 close(X.SLOWEST, 0.2313, 1e-3), assert(/missing/.test(X.duckWords((11 * PI) / 180, 0.5)) && !/missing/.test(X.duckWords((19 * PI) / 180, 0.5)) && !/missing/.test(X.duckWords((11 * PI) / 180, 4)));
 // the angle at a place, from the wave number and the way

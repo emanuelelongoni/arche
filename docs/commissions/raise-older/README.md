@@ -23,10 +23,12 @@ Eight lanes, one session each. Together they hold the 427 mathematical readings 
 
 ## One reading
 
+The example to match is `dev.nt.squares.next.fifteen-steps`, with its record in `library/quality/`. The owner compared it with its old version on 1 January 2027: "Superior in all respects. Not too long." Match its level, and not its devices: another subject asks for other ideas.
+
 1. `python3 tools/quality.py status <id>` says which passes are left. Audit no whole lane first: depth goes before breadth.
 2. Do the passes that the quality documents name for a text that exists already, each with a **fresh subagent of Opus 5.6** that gets the brief, the ID and nothing of your opinion. The reading has been written, so the draft is left out: lift, then spark, then check.
 3. The check comes last, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again.
-4. Keep what is good, and watch the length: in the trial both texts grew, one by almost half, and readers felt it. If a text grows by more than a tenth, cut before you go on. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
+4. Keep what is good. There is no limit on length: a text may grow if what comes in earns its place. A pass may end with few changes, and a reading that already meets the list is recorded as it is. A tool, a picture or a proof goes out only if something better takes its place.
 5. Keep the ID, the names of `:::write` questions and the keys of stored answers: a reader's answers hang on them.
 6. Look at the page at 1440 and 390 pixels. A development server shows changed texts only after a restart.
 7. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md). If the old one wins or ties, the lift goes back.

@@ -8,7 +8,16 @@ import math
 import drill_figures as df
 
 READINGS = df.HERE.parents[2] / "library/developments"
-Fig = df.Fig
+
+
+class Fig(df.Fig):
+    def text(self, x, y, s, at="middle", size=None):
+        """In the wide figures the letters are larger, the italic ones too: on a phone the figure shrinks to half."""
+        super().text(x, y, s, at, size and round(size * (1.2 if self.w > 256 else 1)))
+        if size:
+            self.out[-1] = self.out[-1].replace('<tspan class="i">', f'<tspan class="i" style="font-size:{round(size * (1.26 if self.w > 256 else 1.05))}px">')
+
+
 SOFT = ' style="fill:var(--moss-soft);fill-opacity:.8;stroke:none"'
 PALE = ' style="fill:var(--ink-5);fill-opacity:.3;stroke:none"'
 BOLD = ' style="stroke:var(--canopy);stroke-width:1.9"'
@@ -64,7 +73,7 @@ with Fig("mirror", 226) as f:
 w, z = 3 + 2j, 1.5 + .5j
 f_ = Fig("recipe", 330, 720)
 with f_ as f:
-    P = plane(210, 286, 58)
+    P = plane(210, 286, 53)
     f.line(30, 286, 700, 286, "h"); f.line(210, 20, 210, 316, "h")
     q = 3 * z
     arrow(f, P(0), P(1j * z), ' style="stroke:var(--ink-4);stroke-width:1.8"', 11)
@@ -74,7 +83,7 @@ with f_ as f:
         arrow(f, P(q + i * 1j * z), P(q + (i + 1) * 1j * z), ' style="stroke:var(--other);stroke-width:3"', 13)
     f.path(way([P(0), P(w * z)]), "l", ' style="stroke-dasharray:4 6"')
     f.dot(*P(w * z), "a", 7)
-    f.text(P(z)[0] - 4, P(z)[1] + 32, "_z_", size=24)
+    f.text(P(z)[0] * .5 + P(0)[0] * .5 + 20, P(z)[1] * .5 + P(0)[1] * .5 + 20, "_z_", size=24)
     f.text(P(1j * z)[0] - 24, P(1j * z)[1] + 8, "_iz_", size=24)
     f.text(P(q)[0] + 18, P(q)[1] + 26, "3_z_", "start", 24)
     f.text(P(q + 1j * z)[0] + 18, P(q + 1j * z)[1] + 8, "+ 2_iz_", "start", 24)
@@ -94,8 +103,6 @@ with Fig("cross", 330, 720) as f:
         P = plane(cx, 296, 118)
         cell = [0, w.real * base, w * base, w.imag * 1j * base]
         f.path(way([P(c) for c in cell], True), "wash", SOFT)
-        for t in (1, 2):
-            pass
         arrow(f, P(0), P(base), ' style="stroke:var(--ink-3);stroke-width:2.4"', 12)
         arrow(f, P(0), P(1j * base), ' style="stroke:var(--ink-3);stroke-width:2.4"', 12)
         f.path(way([P(base), P(w.real * base)]), "h")
@@ -142,19 +149,57 @@ with Fig("five-roots", 330, 720) as f:
         else:
             f.text(P(1)[0] + 12, P(1)[1] - 10, "1", "start", 23)
             f.text(P(c[1])[0] + 10, P(c[1])[1] - 8, "_ζ_", "start", 23)
-with Fig("pentagon", 214) as f:
-    P = plane(118, 107, 88)
-    f.line(8, 107, 248, 107, "h")
-    f.raw('<circle class="h" cx="118" cy="107" r="88"/>')
+with Fig("pentagon", 190) as f:
+    P = plane(146, 95, 74)
+    f.line(14, 95, 250, 95, "h")
+    f.raw('<circle class="h" cx="146" cy="95" r="74"/>')
     c = [cmath.exp(2j * math.pi * i / 5) for i in range(5)]
     for a, b in ((1, 4), (2, 3)):
         f.path(way([P(c[a]), P(c[b])]), "l", ' style="stroke-dasharray:3 4"')
     for i, q in enumerate(c):
         f.dot(*P(q), "a" if i == 0 else "b" if i in (1, 4) else "c", 5)
-    names = ["1", "_ζ_", "_ζ_²", "_ζ_³", "_ζ_⁴"]
-    for i, q in enumerate(c):
+    for i, (q, n) in enumerate(zip(c, ["1", "_ζ_", "_ζ_²", "_ζ_³", "_ζ_⁴"])):
         x, y = P(q * 1.17)
-        f.text(x + (8 if i == 0 else 0), y + (16 if i == 0 else 5), names[i], size=15)
+        f.text(x + (6 if i == 0 else 0), y + (16 if i == 0 else 5), n, size=15)
     for t, n in ((2 * c[1].real, "_x_"), (2 * c[2].real, "_y_")):
-        if abs(t) < 1.45:
-            f.line(P(t)[0], 101, P(t)[0], 113); f.text(P(t)[0], 130, n, size=15)
+        f.line(P(t)[0], 89, P(t)[0], 101)
+        f.text(P(t)[0], 118, n, size=15)
+
+# ================================================================ growing and turning
+folder("ana.exp.logarithm.two-strips")
+with Fig("stretch", 330, 720) as f:
+    X, Y = lambda x: 40 + 98 * x, lambda y: 290 - 240 * y
+    f.line(28, 290, 708, 290, "h"); f.line(40, 20, 40, 302, "h")
+    for a, b in ((1, 2), (3, 6)):
+        xs = [a + (b - a) * i / 60 for i in range(61)]
+        f.path(way([(X(x), Y(1 / x)) for x in xs] + [(X(b), Y(0)), (X(a), Y(0))], True), "wash", SOFT)
+        f.line(X(a), Y(0), X(a), Y(1 / a)); f.line(X(b), Y(0), X(b), Y(1 / b))
+        assert abs(math.log(b / a) - math.log(2)) < 1e-12
+    f.path(way([(X(.9 + 5.9 * i / 200), Y(1 / (.9 + 5.9 * i / 200))) for i in range(201)]), "l", ' style="stroke:var(--canopy);stroke-width:3"')
+    for n in range(1, 7):
+        f.text(X(n), 320, str(n), size=22)
+    f.text(X(1.72), Y(1 / 1.72) - 24, "1/_x_", "start", 23)
+folder("ana.exp.circle.no-circle-inside")
+with Fig("velocity", 210) as f:
+    P, q = plane(118, 122, 82), cmath.exp(.62j)
+    f.line(14, 122, 244, 122, "h"); f.line(118, 20, 118, 206, "h")
+    f.raw('<circle class="h" cx="118" cy="122" r="82"/>')
+    arrow(f, P(0), P(1j * q)); arrow(f, P(0), P(q)); arrow(f, P(q), P(q + 1j * q), RED)
+    arc(f, P(0), 30, 0, math.degrees(.62))
+    f.text(P(.55 * q)[0] - 7, P(.55 * q)[1] - 7, "1"); f.text(P(0)[0] + 41, P(0)[1] - 7, "_t_")
+    f.dot(*P(q), "a", 5)
+folder("ana.exp.euler.imaginary-interest")
+with Fig("heaps", 200) as f:
+    P, p = plane(30, 172, 150), 0
+    f.line(8, 172, 250, 172, "h"); f.line(30, 8, 30, 194, "h")
+    arc(f, P(0), 150, 0, 90, "h")
+    for k in range(6):
+        q = p + 1j ** k / math.factorial(k)
+        if k < 4:
+            arrow(f, P(p), P(q), RED if k % 2 else BOLD, 8 if k < 3 else 6)
+        else:
+            f.line(*P(p), *P(q))
+        p = q
+    assert abs(p - cmath.exp(1j)) < .002
+    f.dot(*P(cmath.exp(1j)), "a", 4)
+    f.text(104, 190, "1"); f.text(194, 100, "_i_"); f.text(146, 16, "−½")

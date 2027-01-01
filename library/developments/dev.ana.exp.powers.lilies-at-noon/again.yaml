@@ -1,0 +1,16 @@
+- part: One rule
+  ask: Why does the value at $1$ decide the values at all fractions?
+  say: From $f(x+y)=f(x)f(y)$ and $f(1)=a>0$ it follows that $f(\frac pq)^q=f(p)=a^p$, and all values are positive. A positive
+    number has only one positive $q$-th root. So $f(\frac pq)=(\sqrt[q]a)^p$.
+- part: Between the fractions
+  ask: What does $2^{\sqrt2}$ mean, and why is there exactly one such number?
+  say: It lies above all $2^r$ with fractions $r<\sqrt2$ and below all $2^s$ with fractions $s>\sqrt2$. If $s-r=\frac1n$,
+    the bounds differ by the factor $\sqrt[n]2$, which tends to $1$. So there is room for only one number.
+- part: Without the demand
+  ask: What goes wrong if one drops the demand that $f$ never falls or is continuous?
+  say: Then there are other solutions with $f(1)=2$. They agree with $2^x$ at all fractions, but take arbitrarily large
+    values in every interval.
+- part: A sum that does the same
+  ask: Why does the series $1+x+\frac{x^2}{2!}+\cdots$ turn sums into products?
+  say: In the table of the products $\frac{x^j}{j!}\frac{y^k}{k!}$ the terms with $j+k=n$ add up to $\frac{(x+y)^n}{n!}$
+    by the binomial theorem. One may add in this order because the sums converge absolutely.

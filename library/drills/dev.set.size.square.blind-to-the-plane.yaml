@@ -1,0 +1,302 @@
+owner: dev.set.size.square.blind-to-the-plane
+piles:
+- name: fractions
+  title: What do sums tell?
+  show: 2
+  place: after the pause on why B is infinite
+  note: >-
+    *Only finite sums, only fractions.* If the values of a map that respects sums are known at a few numbers,
+    they are known at the multiples of these numbers by fractions and at the sums of such multiples. At other numbers
+    the sums do not fix them.
+  items:
+  - id: dev.set.size.square.blind-to-the-plane/values-from-sums
+    marks:
+      purpose: rational-span
+      capability: apply
+      about:
+      - set.match.line-and-plane
+      needs: []
+      world: sums
+      load: 1
+      belief: A map that respects sums must be known at each point separately.
+    form: numbers
+    question: >-
+      Let $h$ be a map from the line to itself that respects sums, with $h(1)=6$ and $h(\sqrt2)=-4$. What are these
+      values?
+    rows:
+    - $h(\frac13)$
+    - $h(2+3\sqrt2)$
+    - $h(0)$
+    answer:
+    - 2
+    - 0
+    - 0
+    explanation: >-
+      From $h(x+y)=h(x)+h(y)$ one gets $h(qx)=q\,h(x)$ for each fraction $q$. So $h(\frac13)=\frac13\cdot6=2$, and
+      $h(2+3\sqrt2)=2\cdot6+3\cdot(-4)=0$. And $h(0)=0$, since $h(0)=h(0)+h(0)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.square.blind-to-the-plane/which-known
+    marks:
+      purpose: rational-span
+      capability: recognise
+      about:
+      - set.match.line-and-plane
+      needs: []
+      world: sums
+      load: 2
+      belief: All real multiples are fixed by sums.
+    form: choice
+    many: true
+    question: >-
+      A map $h:\mathbb R\to\mathbb R^2$ respects sums, and one knows only $h(1)$ and $h(\sqrt2)$. Which values are
+      then known?
+    options:
+    - $h(\sqrt8)$
+    - $h(\sqrt3)$
+    - $h\bigl(\frac{1+\sqrt2}3\bigr)$
+    - $h(\pi)$
+    notes:
+    - ''
+    - Can $\sqrt3$ be written as $a+b\sqrt2$ with fractions?
+    - ''
+    - Is $h$ said to be continuous?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      Known are the values at $a+b\sqrt2$ with fractions $a$ and $b$. The number $\sqrt8$ is $2\sqrt2$, and $\frac{1+\sqrt2}3$
+      is of this form too. If $\sqrt3=a+b\sqrt2$, then $3=a^2+2b^2+2ab\sqrt2$, so $ab=0$, and
+      $3=a^2$ or $3=2b^2$. No fraction does this: in the square of a fraction each prime number has an even exponent, and in $3$ and in $\frac32$ the prime number $3$ has the exponent $1$. So $\sqrt3$ is not of this form, and $\pi$ is not either (for $\pi$
+      we quote this). Take one of these two numbers and call it $z$. Then $1,\sqrt2,z$ belong to a basis over the
+      fractions, and $h(z)$ may be any point, without a change of $h(1)$ and $h(\sqrt2)$. So these values are open.
+      They would be fixed if $h$ were continuous, but this is not said.
+    lean:
+      status: open
+      scope: To be written.
+- name: lists
+  title: Room along a list
+  show: 2
+  place: after the recall on the plane and the line
+  note: >-
+    *Move only along lists.* To make room one needs an endless list inside the set. Elements outside of the lists
+    can stay where they are.
+  items:
+  - id: dev.set.size.square.blind-to-the-plane/where-goes
+    marks:
+      purpose: make-room
+      capability: apply
+      about:
+      - set.size.countable-subset
+      needs: []
+      world: real numbers
+      load: 2
+      belief: To make room, everybody has to move.
+    form: choice
+    question: >-
+      The numbers with $0\le x\le1$ are to be matched with those with $0<x\le1$. One uses the list $0,1,\frac12,\frac13,\frac14,\dots$,
+      sends each of its members to the next one, and leaves all other numbers in place. Where does $\frac25$ go?
+    options:
+    - to $\frac25$
+    - to $\frac15$
+    - to $\frac27$
+    - It has no partner.
+    notes:
+    - ''
+    - Is $\frac25$ in the list?
+    - Is $\frac25$ in the list?
+    - What happens to numbers outside of the list?
+    answer: 0
+    explanation: >-
+      $\frac25$ is not in the list, so it stays. In the list $0$ goes to $1$, $1$ to $\frac12$, $\frac12$ to $\frac13$,
+      and so on. Every member except $0$ is reached, and $0$ does not belong to the second set.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.square.blind-to-the-plane/fault-leftover
+    marks:
+      purpose: make-room
+      capability: explain
+      about:
+      - set.size.countable-subset
+      needs: []
+      world: sets
+      load: 2
+      belief: A system that cannot be continued covers everything.
+    form: fault
+    question: >-
+      Let $X$ be an infinite set. Let a system of endless lists in $X$ be given, each with different members and no
+      two with a common member, to which no further such list can be added. Which is the first line that does not follow?
+    lines:
+    - Let $R$ be the set of the elements that are in none of the lists.
+    - If $R$ were infinite, it would contain an endless list, and this could be added.
+    - So $R$ is empty.
+    - So $X$ is cut into endless lists.
+    answer: 2
+    explanation: >-
+      It may be that some elements are left over, but only finitely many. For example the one list $1,2,3,\dots$ in
+      $\mathbb N$ leaves $0$ over. One cannot make an endless list of different members of them. So the system cannot
+      be continued, and yet it does not cover $X$. One has to put the remaining elements in front of a list, and this
+      changes the list.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.square.blind-to-the-plane/infinite-or-not
+    marks:
+      purpose: make-room
+      capability: recognise
+      about:
+      - set.size.countable-subset
+      needs: []
+      world: sets
+      load: 1
+      belief: Only countable sets have the size of a proper part.
+    form: yesno
+    question: >-
+      Is there a set that is larger than $\mathbb R$ and cannot be matched with any part of itself, except the whole?
+    answer: false
+    explanation: >-
+      Every infinite set contains an endless list. Shift this list by one place and leave everything else where
+      it is. This matches the set with the part that lacks the first member of the list. It does not matter how
+      large the set is.
+    lean:
+      status: open
+      scope: To be written.
+- name: respect
+  title: What is respected?
+  show: 2
+  place: after the note on where choice was used
+  note: >-
+    *Ask about each structure separately.* A bijection may respect sums and destroy nearness. To tell two spaces
+    apart, name something that *every* matching of a given kind would have to keep.
+  items:
+  - id: dev.set.size.square.blind-to-the-plane/which-tell
+    marks:
+      purpose: structure-told
+      capability: recognise
+      about:
+      - set.match.line-and-plane
+      - ana.cont.changing-places
+      needs: []
+      world: line and plane
+      load: 2
+      belief: Any structure tells the line from the plane.
+    form: choice
+    many: true
+    question: >-
+      Somebody is told everything of one kind about a space that is the line or the plane, with unknown
+      names for its points. From which kind can they find out which space it is?
+    options:
+    - which point is the sum of which two
+    - how far any two points are from each other
+    - which sequences converge to which point
+    - how many points there are
+    notes:
+    - ''
+    - ''
+    - ''
+    - Compare the sizes of line and plane.
+    answer:
+    - 1
+    - 2
+    explanation: >-
+      Sums do not help, by the theorem. The number of points does not help either, since both have equally many.
+      From distances one sees it: in the plane there are three points with equal distances from each other, and
+      on the line there are not. And from convergence one knows which functions are continuous. On the line there
+      is a continuous injective function with real values, and on the plane there is none.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.square.blind-to-the-plane/line-and-rationals
+    marks:
+      purpose: structure-told
+      capability: explain
+      about:
+      - set.match.line-and-plane
+      needs: []
+      world: sums
+      load: 3
+      belief: Equal size is enough for a matching that respects sums.
+    form: yesno
+    question: >-
+      The fractions and the points of the plane with rational coordinates are both countably infinite. Is there
+      a bijection between them that respects sums?
+    answer: false
+    explanation: >-
+      Over the fractions, the first space has dimension $1$ and the second has dimension $2$. A bijection that respects
+      sums also respects multiples by fractions, and so it would carry a basis to a basis. But $1$ and $2$ are different
+      numbers. For the real line it is possible only because its basis is infinite.
+    lean:
+      status: open
+      scope: To be written.
+- name: pairs
+  title: How large are they?
+  show: 2
+  place: after the note on Tarski
+  note: >-
+    *Take the larger one.* For infinite sets sums and products of two sizes give the larger size. Finite words and
+    finite subsets add nothing. Sequences and all subsets have to be looked at separately.
+  items:
+  - id: dev.set.size.square.blind-to-the-plane/same-as-x
+    marks:
+      purpose: absorb
+      capability: recognise
+      about:
+      - set.size.square
+      needs: []
+      world: sets
+      load: 2
+      belief: Any set built from X is as large as X.
+    form: choice
+    many: true
+    question: >-
+      Let $X$ be an infinite set of any size. Which of these sets have the size of $X$ for *every* such $X$?
+    options:
+    - the triples of elements of $X$
+    - the sequences in $X$
+    - the finite subsets of $X$
+    - the subsets of $X$
+    notes:
+    - ''
+    - Try $X=\mathbb N$.
+    - ''
+    - Cantor's theorem.
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      Finite words and triples are no more than the elements. Finite subsets are known from finite words. The set
+      of all subsets is always larger. The set of sequences is larger for $X=\mathbb N$, for example.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.square.blind-to-the-plane/border
+    marks:
+      purpose: absorb
+      capability: explain
+      about:
+      - set.size.square
+      needs: []
+      world: the proof by growth
+      load: 3
+      belief: The new pairs are more than the new elements.
+    form: fault
+    question: >-
+      Let $X$ be infinite. In the proof that $X\times X$ has the size of $X$ somebody forgets that the part $Y$ with
+      a bijection to $Y\times Y$ must be infinite, and begins with a part that has one element. Which is the first line that does not follow?
+    lines:
+    - >-
+      Let $Y$ have one element $y$. Then $Y\times Y$ has the one element $(y,y)$, so there is a bijection.
+    - The rest of $X$ contains a set $Z$ that has the size of $Y$.
+    - >-
+      The square over $Y\cup Z$ consists of $Y\times Y$ and three pieces, each of the size of $Y$.
+    - So the three pieces together have the size of $Z$, and the bijection can be continued.
+    answer: 3
+    explanation: >-
+      The only finite sets with as many pairs as elements are the empty set and the sets with one element. For $Y$
+      with one element, $Z$ has one element too. The border has three, and three are not one. If $Y$
+      is not empty, three copies of $Y$ are as many as one only if $Y$ is infinite.
+    lean:
+      status: open
+      scope: To be written.

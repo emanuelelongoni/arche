@@ -93,7 +93,7 @@ export const pieces = {
       says(words, X.planWords(plan, d));
     };
     const start = () => ((d = []), draw());
-    box.append(el('<p class="quiet">The plan writes:</p>'), pick(X.plans, plan, (p) => ((plan = p), draw())), row, words, keys((x) => d.length < 14 && (d.push(x), draw())), buttons([["One digit back", () => (d.pop(), draw())], ["Begin again", start]]), el('<p class="quiet">Large: your digit. Small: what the plan would write next. Gold: your row went on in this way.</p>'));
+    box.append(el('<p class="quiet">The plan writes:</p>'), pick(X.plans, plan, (p) => ((plan = p), draw())), row, words, keys((x) => d.length < 14 && (d.push(x), draw())), buttons([["One digit back", () => (d.pop(), draw())], ["Begin again", start]]), el('<p class="quiet">Large: your digit. Small: what the plan would write next, three digits at most. Gold: your row went on with the whole answer. Dotted: too few digits to tell. Solid grey: it went on differently.</p>'));
     start();
   },
 
@@ -124,8 +124,8 @@ export const pieces = {
         dot(g, p, 25, "far"), dot(g, p, 17, n === from ? "node node--from" : to.has(n) || arrived(n) ? "node node--used" : "node"), text(g, [p[0], p[1] + 6], n === from ? "node__num node__num--on" : "node__num", n);
         press(g, `Number ${n}`, () => go(n));
       }
-      const full = [...Array(N).keys()].every((i) => to.has(i + 1) || arrived(i + 1));
-      says(words, `${note}${from ? `The arrow from $${from}$ goes to which number?` : `${X.arrowWords(to)} ${full ? "Every number of the picture is taken. Think of infinitely many others." : chains.length ? "Hand over when you like." : turn > 1 ? "I have closed everything, and added new rings as far as there was room." : "Draw some arrows."}`}`);
+      const touched = [...Array(N).keys()].every((i) => to.has(i + 1) || arrived(i + 1));
+      says(words, `${note}${from ? `The arrow from $${from}$ goes to which number?` : `${X.arrowWords(to)} ${to.size === N ? "Every number of the picture is taken. Think of infinitely many others." : touched ? "Every number has been touched. You can still join free ends, or hand over, and I close the chains." : chains.length ? "Hand over when you like." : turn > 1 ? "I have closed everything, and added new rings as far as there was room." : "Draw some arrows."}`}`);
       note = "";
     };
     const hand = () => {
@@ -220,10 +220,12 @@ export const pieces = {
       const all = X.gaps(list);
       // of very narrow gaps only the widest can be pressed
       const widest = [...all.keys()].sort((i, j) => all[j][1] - all[j][0] - all[i][1] + all[i][0]).slice(0, 8);
-      all.forEach(([a, b], i) => {
-        if (!widest.includes(i)) return;
-        const mid = (a + b) * 500, w = Math.max(26, (b - a) * 1000), g = S("g", {}, svg);
-        S("rect", { x: mid - w / 2, width: w, y: -50, height: 100, class: "cut__far" }, g);
+      widest.sort((i, j) => i - j).forEach((i, k) => {
+        const [a, b] = all[i], mid = (a + b) * 500, w = Math.max(26, (b - a) * 1000), g = S("g", {}, svg);
+        // the places to press do not overlap: two neighbours meet in the middle of what lies between the gaps
+        const from = k ? (all[widest[k - 1]][1] + a) * 500 : -Infinity, to = k + 1 < widest.length ? (b + all[widest[k + 1]][0]) * 500 : Infinity;
+        const x = Math.max(mid - w / 2, from), end = Math.min(mid + w / 2, to);
+        S("rect", { x, width: end - x, y: -50, height: 100, class: "cut__far" }, g);
         press(g, `Gap ${i + 1} of ${all.length}`, () => act(i));
       });
       says(words, X.cutWords(list, false, why, thin));

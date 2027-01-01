@@ -20,6 +20,12 @@ for (let n = 3; n < 60; n += 2) for (let p = 1; p < n; p++) {
   const way = [x];
   for (const s of "RLRL") way.push((x = X.fold(x, s))), words(X.stripWords(way, 1, 3));
   assert.deepEqual(way, [0.5, 0.75, 0.375, 0.6875, 0.34375]);
+  // "about" unless the five decimals are exact, also where the numbers of the computer cannot tell
+  const after = (x0, row) => [...row].reduce((w, s) => [...w, X.fold(w.at(-1), s)], [x0]);
+  assert.match(words(X.stripWords(after(0.5, "RLRL"), 1, 3)), /at \$0\.34375\$/);
+  assert.match(words(X.stripWords(after(0.33, "RLRLRRLLRLLLLLRLLLRLRLRRRLRRRRRLLLLLLLLR"), 1, 3)), /at about \$0\.50192\$/);
+  assert.match(words(X.stripWords(after(0.2, X.rowOf(1, 5)), 1, 5)), /exactly at/);
+  for (let m = 1; m < 100; m++) assert.match(words(X.stripWords([m / 100], 1, 3)), /mark is at \$/);
 }
 
 // one and one over

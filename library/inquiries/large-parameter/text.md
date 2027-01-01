@@ -114,12 +114,12 @@ Guess the chance that after $100$ throws each
 For two it is $5.6$ per cent, once in $18$ tries. For three $0.37$ per cent, once in $273$. For four $0.025$ per cent, once in about $4000$. These numbers have a pattern, and we can find it without any formula for binomial numbers.
 :::
 
-Let $p_k$ be the chance that one person has $k$ heads in $n$ throws, for an even $n$. The largest is the one in the middle, $p_{n/2}$. Two friends have the same number with the chance $p_0^2 + p_1^2 + \dots + p_n^2$, three with the sum of the third powers. So once more we have a long sum. But now the largest term stands in the middle, and it falls to both sides.
+Let $p_k$ be the chance that one person has $k$ heads in $n$ throws, for an even $n \ge 2$. The largest is the one in the middle, $p_{n/2}$. Two friends have the same number with the chance $p_0^2 + p_1^2 + \dots + p_n^2$, three with the sum of the third powers. So once more we have a long sum. But now the largest term stands in the middle, and it falls to both sides.
 
 :::try bell
-How does $p_k$ fall as one goes away from the middle? Let $m = \frac n2$. Show that
+How does $p_k$ fall as one goes away from the middle? Let $m = \frac n2$, and let $j$ be a whole number from $0$ to $m$. Show that
 $$\frac{p_{m + j}}{p_m} = \frac{m\,(m - 1)\cdots(m - j + 1)}{(m + 1)(m + 2)\cdots(m + j)}, \qquad \frac{p_{m + j}}{p_m} \le e^{-j^2/n} .$$
-Then let $j$ grow with $n$, so that $\frac j{\sqrt n}$ goes to a number $x$. What does the quotient go to?
+(For $j = 0$ the product has no factors and is $1$. To the left of the middle everything is the same, by symmetry.) Then let $j$ grow with $n$, so that $\frac j{\sqrt n}$ goes to a number $x$. What does the quotient go to?
 +++ A hint
 $p_{k + 1}$ is $\frac{n - k}{k + 1}$ times $p_k$. Then compare the factors in pairs: $\frac{m - i + 1}{m + i} = 1 - \frac{2i - 1}{m + i}$.
 +++ Another hint
@@ -186,7 +186,7 @@ For four friends the sum of the $p_k^4$ is at most the third power of the larges
 ("With probability $1$" does not say that nothing else can be imagined. One friend could throw heads for ever and the other one tails. But the chance for all such cases together is $0$.)
 :::
 
-By calculation the average number of meetings of four friends is about $0.49$: the first ten thousand rounds give $0.4874$, and all the others together give less than $0.0072$. So $\frac f{1 - f} \approx 0.49$, and $f$ is about $0.33$. So in about two cases out of three, four friends who begin to throw will not be equal after any round, not once in all eternity. The [same border](A:prob.finite.polya) lies between a walk on the crossings of squared paper, which comes home with probability $1$, and the same walk in space, which need not. (At each step all neighbours are equally likely.)
+By calculation the average number of meetings of four friends is about $0.49$: the first ten thousand rounds give $0.4874$, and all the others together give less than $0.0072$. So $\frac f{1 - f} \approx 0.49$, and $f$ is about $0.33$. So in about two cases out of three, four friends who begin to throw will not be equal after any round, not once in all eternity. The [same border](A:prob.finite.polya) lies between a walk on the crossings of squared paper, which comes home with probability $1$, and the same walk in space, which comes home with a probability smaller than $1$. (At each step all neighbours are equally likely.)
 
 :::found
 The sum is height times width, and the height comes from the whole being $1$. If the top is round, about $\sqrt n$ terms carry the sum. One factor $\sqrt n$ more or less decides whether something happens for ever.
@@ -255,7 +255,7 @@ Once more. **What is left when a number grows very large?**
 :::
 
 :::found
-What is left depends on what is asked. A weight with a large power in it can move the top, away from where most things happen. In the game it moves it from one half to five sevenths. Then a few rare cases carry the whole, and a sample misses them, unless it is very large.
+What is left depends on what is asked. A weight with a large power in it can move the top, away from where most things happen. In the game it moves it from one half to five sevenths. Then a few rare cases carry the whole. If one player belongs to them with the chance $p$, a sample of $M$ players meets one of them with a chance of at most $Mp$. So as long as $Mp$ is small, it will probably miss them all.
 :::
 
 # Light in the shadow
@@ -286,7 +286,7 @@ The length is $\frac{e^{-\epsilon R^2}}{\sqrt{a^2 + \epsilon^2}}$. For a fixed $
 
 So Poisson was right to calculate and wrong not to believe it. In this limit the middle of the shadow is as bright as if there were no disc. A real disc comes near to it, as long as the disc is small compared with its distance from the screen and its rim is round enough.
 
-Look at what is left here. The result is what the *beginning* of the chain leaves, and this lies at the rim of the disc. The far rings leave nothing, because they fade out so slowly. One may not simply cut them off: a sharp cut far out would be a second end, and it would leave just as much. And without the disc? Then the chain begins at the axis, at $s = 0$. That is also an end: there are no rings with a radius smaller than nothing.
+Look at what is left here. The result is what the *beginning* of the chain leaves, and this lies at the rim of the disc. At the far end the arrows have faded away, and for slower and slower fading only the part from the rim remains. That does not mean that the far rings do nothing: the chain from any fixed ring on, however far out, leads in the same limit one radius away. And one may not simply cut them off. A sharp cut far out would be a second end, and it would leave just as much. And without the disc? Then the chain begins at the axis, at $s = 0$. That is also an end: there are no rings with a radius smaller than nothing.
 
 :::try hole
 Turn it round. Take a large wall with a round hole and make the hole larger, beginning with nothing. How does the brightness in the middle of the screen change? How bright can it become, compared with no wall at all?
@@ -326,7 +326,7 @@ $e^{i\lambda\varphi}$ is the derivative of itself, up to a factor: $\bigl(e^{i\l
 +++ Another hint
 What is left is again an integral of the same kind, with the function $h = \bigl(\frac g{\varphi'}\bigr)'$, which is only continuous. Replace $h$ by a function that you can differentiate and that differs from $h$ by at most $\epsilon$.
 +++ Ours
-Put $q = \frac g{\varphi'}$. It is continuously differentiable, and
+For $a = b$ everything is $0$, so let $a < b$. Put $q = \frac g{\varphi'}$. It is continuously differentiable, and
 $$\int_a^b g\,e^{i\lambda\varphi}\,dt = \int_a^b \frac q{i\lambda}\bigl(e^{i\lambda\varphi}\bigr)'\,dt = \frac1{i\lambda}\Bigl[q\,e^{i\lambda\varphi}\Bigr]_a^b - \frac1{i\lambda}\int_a^b q'\,e^{i\lambda\varphi}\,dt .$$
 The first part is the one in the law. The second is at most $\frac1\lambda\int_a^b|q'|\,dt$, and this proves the bound.
 
@@ -354,15 +354,15 @@ There you walk the chain on foot, turning faster and faster, and find the root a
 :::
 
 :::found
-If the parts turn, being long does not help an arrow if its neighbours cancel it. What is left comes from the ends, of the size $\frac1\lambda$ if the angle does not stand still there. More is left by a place inside where the angle stands still for a moment, $\frac1{\sqrt\lambda}$, if the second derivative and the weight are not $0$ there. One can also help it, by covering what cancels.
+If the parts turn, being long does not help an arrow if its neighbours cancel it. An end where the angle does not stand still leaves at most something of the size $\frac1\lambda$, and really of this size if the weight is not $0$ there. (What two ends leave can still cancel.) More is left by a place inside where the angle stands still for a moment, $\frac1{\sqrt\lambda}$, if the second derivative and the weight are not $0$ there. One can also help it, by covering what cancels.
 :::
 
 # The angle of the duck
 @ And if the place of standstill depends on where I am?
 
-A duck swims over a calm lake. Behind it the water is in motion, in a wedge with two sharp arms. Now watch a swan, and then a barge: larger, faster, with other waves. But hold up two pencils and measure the wedge. The angle is the same.
+A duck swims over a calm lake. Behind it the water is in motion, in a wedge with two sharp arms. Now watch a swan, and then a barge: larger, faster, with other waves. But hold up two pencils and measure the wedge. The angle is the same, at least if only the weight of the water drives the waves. This is the case that we calculate.
 
-Two facts about waves are needed. In deep water a wave with the length $L$ has crests that move with the speed $c = \sqrt{\frac{gL}{2\pi}}$. Here $g$ is the acceleration of fall, and the waves are longer than a few centimetres. (On shorter ones the skin of the water pulls more than its weight.) So long waves are faster. And this is the only thing about water that we shall use. The second fact is a consequence, and it is strange.
+Two facts about waves are needed. In deep water a wave with the length $L$ has crests that move with the speed $c = \sqrt{\frac{gL}{2\pi}}$. Here $g$ is the acceleration of fall, and the waves are longer than a few centimetres. (On shorter ones the skin of the water counts too. Below about $1.7$ centimetres it pulls more than the weight.) So long waves are faster. And this is the only thing about water that we shall use. The second fact is a consequence, and it is strange.
 
 :::try half
 Write a wave with the phase $kx - \omega t$. Here $k = \frac{2\pi}L$ says how fast the phase turns along the way, and $\omega$ how fast it turns in time at one place. The crests then have the speed $\frac\omega k = c$, and so $\omega = \sqrt{gk}$. A large stone falls at the place $0$ and makes waves of many lengths, all so long that this law holds. You stand at the place $x > 0$ at the time $t > 0$. For which $k$ do the arrows near it not cancel? How fast must you run in order to see always the same $k$, compared with the crests of this wave?
@@ -373,12 +373,12 @@ Look for the $k$ at which $kx - \omega(k)\,t$ stands still.
 +++ Ours
 The arrows of neighbouring $k$ agree where the derivative of $kx - \omega(k)\,t$ with respect to $k$ is $0$, that is $x = \omega'(k)\,t$. So you see this $k$ if you run with the speed $\omega'(k)$. From $\omega^2 = gk$ we get $2\omega\omega' = g$, so
 $$\omega' = \frac g{2\omega} = \frac12 \cdot \frac\omega k .$$
-The crests have the speed $\frac\omega k$. *You must run half as fast as the crests.* And from $x = \omega't = \frac12\sqrt{\frac gk}\;t$ we get $k = \frac{gt^2}{4x^2}$. If $t$ is large and $\frac xt$ stays the same, this wave gives the leading part at your place, if the stone has made it and the waves near it.
+The crests have the speed $\frac\omega k$. *You must run half as fast as the crests.* And from $x = \omega't = \frac12\sqrt{\frac gk}\;t$ we get $k = \frac{gt^2}{4x^2}$. Suppose that the stone has made waves from a band of long waves only, with a strength that depends smoothly on $k$, and that this $k$ lies inside the band and has a strength other than $0$. If $t$ is large and $\frac xt$ stays the same, this wave then gives the leading part at your place.
 :::
 
 One can see it if a large stone falls into a deep pond: the crests run forward through the ring and vanish at its front. A group of such waves moves with half the speed of its crests. (For very short ripples, where the skin of the water pulls, it can be the other way round. One of the tasks at the end is about this.)
 
-Now the duck. It swims with the constant speed $V$, and at each moment it makes waves of many lengths in all directions. We go on with waves that only their weight drives. Look at the crests that run at the angle $\theta$ to the way of the duck, with $-90° < \theta < 90°$. At your place the waves of one kind from all the moments add up. If their phase, seen from the duck, drifts with the rate $\Delta \ne 0$, then in the time $T$ they leave $\bigl|\int_0^Te^{i\Delta s}\,ds\bigr| \le \frac2{|\Delta|}$, however long $T$ is. If there is no drift, they leave $T$. So in the long run those are seen which fit, and they fit if the crests keep up with the duck. In one second the duck swims the way $V$, and in the direction $\theta$ this is only $V\cos\theta$. So
+Now the duck. It swims with the constant speed $V$, and at each moment it makes waves of many lengths in all directions. We go on with waves that only their weight drives. Look at the crests that run at the angle $\theta$ to the way of the duck, with $-90° < \theta < 90°$. At a place that goes along with the duck the waves of one kind from all the moments add up. If their phase there drifts with the rate $\Delta \ne 0$, then in the time $T$ they leave $\bigl|\int_0^Te^{i\Delta s}\,ds\bigr| \le \frac2{|\Delta|}$, however long $T$ is. If there is no drift, they leave $T$. Between the two stand those with a drift of about $\frac1T$ or less: for so long they add up well too. But the longer the duck swims, the nearer these are to the ones without drift. So for a pattern that goes along with the duck we look for the waves that fit exactly. They fit if the crests keep up with the duck. In one second the duck swims the way $V$, and in the direction $\theta$ this is only $V\cos\theta$. So
 $$c = V\cos\theta .$$
 Each direction has its own speed, and thus its own length of wave.
 
@@ -417,7 +417,7 @@ So inside there are two: a long wave whose crests lie across the way, and a shor
 :::piece duck
 :::
 
-*Move your place on the lake. Very near to the middle line or to the border it jumps onto this line. The thick lines show in which directions crests run there. Whether a crest is just at your place is another question.*
+*Move your place on the lake. Very near to the middle line or to the border it jumps onto this line. The thick lines show how the crests lie there. Each crest runs at a right angle to its line. Whether a crest is just at your place is another question.*
 
 At each place on the lake the waves of all lengths and all moments come together, as arrows. Inside the wedge they stand still for two waves, and exactly behind the duck for one. Outside they stand still nowhere. There the waves nearly cancel, and far enough outside the lake is nearly calm. And why are the *arms* so clearly to be seen? Because on the border two places of standstill have met.
 
@@ -430,7 +430,7 @@ The slope is
 $$\frac g{V^2}\cdot\frac{Xu - Y(1 + 2u^2)}{\sqrt{1 + u^2}} .$$
 It is $0$ for $\frac YX = \frac u{1 + 2u^2}$, and this is the equation for $\tan\beta$. On the border $X^2 = 8Y^2$, and the upper part is $-2Y\bigl(u - \frac1{\sqrt2}\bigr)^2$. So near $u = \frac1{\sqrt2}$ the slope is a square times something that is not $0$, and the angle changes like a cube.
 
-The region ends where the change has the size $1$, if we leave out the fixed factors. This gives $x = \lambda^{-1/2}$ in the first case and $x = \lambda^{-1/3}$ in the second. For $\lambda = 1000$ these are about $0.03$ and $0.1$. The factor is $\lambda^{1/6}$, here about $3$. So let the duck make the waves that belong to the border. Then along the border they become lower like $\lambda^{-1/3}$, and along each fixed direction inside like $\lambda^{-1/2}$, that is faster. The further away from the duck, the clearer the border stands out against such a direction. How far is far enough depends on the direction, on the fixed factors, and on what makes the waves. And the very highest place can lie a little inside the border, as in the rainbow.
+The region ends where the change has the size $1$, if we leave out the fixed factors. This gives $x = \lambda^{-1/2}$ in the first case and $x = \lambda^{-1/3}$ in the second. For $\lambda = 1000$ these are about $0.03$ and $0.1$. The factor is $\lambda^{1/6}$, here about $3$. The heights follow, if the strength of the waves is a smooth function $w(u)$ that is $0$ for large $|u|$ and not $0$ at $u_0 = \frac1{\sqrt2}$. Along the border the angle is a fixed number minus $\lambda v^3$, where $v$ depends smoothly on $u$ near $u_0$ and has there the value $0$ and a slope that is not $0$. Put $v = \lambda^{-1/3}z$. Then $\lambda^{-1/3}$ comes out, and what stays goes to a number other than $0$ times $w(u_0)\int_{-\infty}^\infty e^{-iz^3}\,dz$. This integral is not $0$. So along the border the waves become lower like $\lambda^{-1/3}$. Along each fixed direction inside the two usual standstills leave at most something of the size $\lambda^{-1/2}$, and this falls faster. The further away from the duck, the clearer the border stands out against such a direction. How far is far enough depends on the direction, on the fixed factors, and on what makes the waves. And the very highest place can lie a little inside the border, as in the rainbow.
 :::
 
 The first to calculate the wedge was Lord Kelvin, and he published it [in 1887](https://en.wikipedia.org/wiki/Kelvin_wake_pattern). The same meeting of two places makes [the bright border of the rainbow](R:dev.ana.asymptotics.airy.inside-the-rainbow).
@@ -452,7 +452,7 @@ Once more, with the waves. **What is left when a number grows very large?**
 :::
 
 :::found
-Where one stands decides which waves stand still. Between one kind of answer and another there is a border at which two places meet. On the border itself less is lost: what is left there falls more slowly, as the number grows, than what is left at a fixed place beside it.
+Where one stands decides which waves stand still. Between one kind of answer and another there is a border at which two places meet. On the border itself less is lost. If the waves that belong to it are made, what is left falls there more slowly, as the number grows, than along any fixed direction inside.
 :::
 
 # A planet beside a star
@@ -462,7 +462,7 @@ Next to a star like the sun, a planet like the Earth is about ten thousand milli
 
 Let us take one direction only. The opening goes from $-1$ to $1$, and $f(x)$ says which part of the *strength* of the wave it lets through at the place $x$, without a change of phase. (The brightness goes with the square: where $f = \frac12$, one quarter of the light comes through.) In a direction a little off the star the arrows from the places $x$ are turned by $\lambda x$. The large number $\lambda$ is proportional to the angle and to the size of the telescope, counted in wavelengths. So the star sends into this direction
 $$F(\lambda) = \int_{-1}^1f(x)\,e^{i\lambda x}\,dx .$$
-The brightness is $|F(\lambda)|^2$, and we compare it with $|F(0)|^2$, the light of the star in its own direction. Nowhere does anything stand still. For the openings that we shall take, what is left comes from the places where $f$ or one of its derivatives jumps, at the ends or inside. (Outside the opening $f$ is $0$, so an end can be a jump too.) So one must do something about them!
+The brightness is $|F(\lambda)|^2$, and we compare it with $|F(0)|^2$, the light of the star in its own direction. Nowhere does anything stand still. For the openings that we shall take, whatever is left in the scale of the powers of $\frac1\lambda$ comes from the places where $f$ or one of its derivatives jumps, at the ends or inside. (Outside the opening $f$ is $0$, so an end can be a jump too. And without any jump something smaller than every power can still be left.) So one must do something about them!
 
 :::try edges
 Calculate $F$ for the clear opening, $f = 1$. Then for glass that becomes darker evenly from the middle to the edge, $f(x) = 1 - |x|$. How do they fall for large $\lambda$?
@@ -492,11 +492,11 @@ How does one make such glass? One need not. Cut a hole into black paper, and let
 *Choose an opening. The curve says how bright the star becomes at its brightest between* $\lambda$ *and about* $700$*, by a calculation at eight places for each unit. From line to line it is $100\,000$ times weaker. The planet is $10^{-10}$ as bright as the star. The* cut bell *is* $e^{-x^2/2\sigma^2}$ *with* $\sigma = \frac15$*, cut off at* $\pm1$*. Move the planet, and see from where on it stands out.*
 
 :::try best
-For each opening find the first whole $\lambda$ from which on the star is darker than the planet at *all* the places that the calculation has looked at. Which of the five openings is the first to reach this? For which of them can you prove that it stays so for every larger $\lambda$? (A single dark place does not count: even the clear opening has some, the first at $\lambda = \pi$.) Does this fit what we have just proved?
+For each opening find the first whole $\lambda$ from which on the star is darker than the planet at *all* the places that the calculation has looked at. Which of the five openings is the first to reach this? Then give for each opening a number from which on you can *prove* that the star is darker than the planet, at every real $\lambda$. This number may be larger than the one that you have seen. (A single dark place does not count: even the clear opening has some, the first at $\lambda = \pi$.) Does this fit what we have just proved?
 +++ Ours
 Best by far is the cut bell, from $24$ on. Then come the endlessly smooth opening with $94$, the one with $(1 - x^2)^2$ with $112$ and the one with the corner with $632$. The clear one does not reach it on this picture.
 
-These are looks at single places. For a proof one needs a bound for $\bigl|\frac{F(\lambda)}{F(0)}\bigr|$, which must stay below $10^{-5}$. For the clear opening the quotient is $\bigl|\frac{\sin\lambda}\lambda\bigr|$, and this is enough from $100\,000$ on. For the corner it is at most $\frac4{\lambda^2}$, enough from $633$ on. For $(1 - x^2)^2$ one can calculate the integral and finds at most $\frac{15(\lambda^2 + 3\lambda + 3)}{\lambda^5}$, enough from $120$ on. For the cut bell, add the two tails that were cut off and take them away again. They are the part $\delta < 5.8 \cdot 10^{-7}$ of the whole bell, as it is cut five times $\sigma$ from the middle. So the quotient is at most $\frac{e^{-\lambda^2/50} + \delta}{1 - \delta}$, enough from $24.2$ on. For the endlessly smooth one we have only the calculation, and we know that it falls faster than every power.
+These are looks at single places. For a proof one needs a bound for $\bigl|\frac{F(\lambda)}{F(0)}\bigr|$, which must stay below $10^{-5}$. For the clear opening the quotient is $\bigl|\frac{\sin\lambda}\lambda\bigr|$, and this is enough from $100\,000$ on. For the corner it is at most $\frac4{\lambda^2}$, enough from $633$ on. For $(1 - x^2)^2$ one can calculate the integral and finds at most $\frac{15(\lambda^2 + 3\lambda + 3)}{\lambda^5}$, enough from $120$ on. For the cut bell, add the two tails that were cut off and take them away again. They are a part $\delta$ of the whole bell, which is cut five times $\sigma$ from the middle. With $\rho(x) = \frac1{\sqrt{2\pi}}e^{-x^2/2}$ this is $\delta = 2\int_5^\infty\rho(x)\,dx \le 2\int_5^\infty\frac x5\,\rho(x)\,dx = \frac25\,\rho(5) < 6 \cdot 10^{-7}$. So the quotient is at most $\frac{e^{-\lambda^2/50} + \delta}{1 - \delta}$, enough from $24.2$ on. For the endlessly smooth one integrate by parts once. Its $f$ rises from $0$ to $\frac1e$ and falls again, so $|F(\lambda)| \le \frac1\lambda\int|f'| = \frac2{e\lambda}$. And $F(0) \ge e^{-4/3}$, already by the part from $-\frac12$ to $\frac12$. So the quotient is at most $\frac{2e^{1/3}}\lambda$, enough from $300\,000$ on. This is far from $94$, though we know that it falls faster than every power in the end.
 
 But the cut bell has a *jump* at its ends! For $\lambda \to \infty$ it is as bad as the clear one, it falls only like $\frac1\lambda$. Only its jump is so small, about four millionths of the height in the middle, that the planet is brighter all the same. The powers of $\frac1\lambda$ tell what happens in the end. When the end begins, they do not tell.
 :::
@@ -619,7 +619,7 @@ With $\epsilon t^2$ the slope is $t^2 + 2\epsilon t - a = (t + \epsilon)^2 - (a 
 For the single function $\frac{t^3}3$ the double standstill is an accident: change $a$ a little, and it is gone. In the family it is a border, and this push only moves it. That is why the duck, the barge and the rainbow all have their bright lines.
 
 :::found
-Take a fixed closed bounded interval, a fixed continuous weight and a fixed continuous real function in the exponent, times the large number. If this function has a single highest place, and the weight is not $0$ there, the neighbourhood of this place wins. If the room, the weights or the dimension change with the large number, one has to weigh the height and the room together again. Then the place that counts can move.
+Take a fixed interval $[a, b]$ with $a < b$, a fixed continuous weight and a fixed continuous real function in the exponent, times the large number. If this function has a single highest place, and the weight is not $0$ there, the neighbourhood of this place wins. If the room, the weights or the dimension change with the large number, one has to weigh the height and the room together again. Then the place that counts can move.
 :::
 
 # Alone
@@ -642,7 +642,7 @@ It is carried by the players whose share of heads is about $\frac{\sqrt{1.5}}{\s
 :::try sharper
 Show that for each $m \ge 3$ there is exactly one real number $k > 0$ with $1^k + 2^k + \dots + (m - 1)^k = m^k$. We know that $\frac km$ goes to $\ln2$. For $m = 100$ a computer finds $k \approx 68.27497$, but $100\ln2 \approx 69.31$. Show that $k - m\ln2$ goes to $-\frac32\ln2$.
 +++ A hint
-One step further than before: $\bigl(1 - \frac jm\bigr)^k$ is about $e^{-jk/m}\bigl(1 - \frac{kj^2}{2m^2}\bigr)$.
+One step further than before: for a fixed $j$ and growing $m$, $\bigl(1 - \frac jm\bigr)^k$ is $e^{-jk/m}\bigl(1 - \frac{kj^2}{2m^2}\bigr)$ up to an error of the size $\frac1{m^2}$. The far $j$ need a bound of their own.
 +++ Another hint
 Put $\frac km = \ln2 - \frac\delta m$. You need $\frac12 + \frac14 + \frac18 + \dots = 1$ and also $\sum\frac j{2^j} = 2$ and $\sum\frac{j^2}{2^j} = 6$.
 +++ Ours
@@ -698,9 +698,9 @@ The neighbourhood of a few places. How small it is, one reads off from how fast 
 
 If all parts have the same sign, the places are often the tops: the last term of a sum, the middle of the coins. What is left is then height times width. But the weights belong to the question, and another question has another top. So an average can hang on players whom nobody meets. And if the room grows together with the number, one must weigh height and room together, and at the highest point there may be nobody.
 
-If the parts are waves, the strongest does not win. They cancel, except where they stand still and where the weight or one of its derivatives jumps, as at a sharp end. This is why there is light in the middle of a shadow. Where two such places meet, there can be a bright border. On deep water it has an angle that no duck can change.
+If the parts are waves, strength alone does not decide. They nearly cancel, except round the places where the angle stands still and where the weight or one of its derivatives jumps, as at a sharp end. This is why there is light in the middle of a shadow. Where two such places meet, there can be a bright border. On deep water, if only the weight of the water counts, it has an angle that no duck can change.
 
-Let the weight be $0$ outside a bounded interval and smooth everywhere, also where it becomes $0$, and let the angle be smooth and stand still nowhere on this interval, not even at its ends. Then less is left than every power of one over the number. But a continuous opening that really ends, and lets something through, leaves more than any exponential function, somewhere, again and again.
+Let the weight be $0$ outside a bounded interval and smooth everywhere, also where it becomes $0$, and let the angle be smooth and stand still nowhere on this interval, not even at its ends. Then less is left than every power of one over the number. But a continuous opening that really ends, and lets something through, leaves more than $e^{-c\lambda}$ at some places $\lambda$ as far out as one likes, whatever number $c > 0$ one takes.
 
 And "large" is a promise about the end. Whether the number in one's hand is large enough, one has to calculate.
 :::

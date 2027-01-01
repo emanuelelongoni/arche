@@ -1,0 +1,99 @@
+# How a text becomes as good as we can make it
+
+*Version 1 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+
+Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
+
+| Pass | Who | Asks | Brief |
+|---|---|---|---|
+| **Draft** | a writer | What is the text? | [draft.md](briefs/draft.md) |
+| **Lift** | a second one, who did not write it | How good can this text become? | [lift.md](briefs/lift.md) |
+| **Spark** | a third one | Is there something that only this text can have? | [spark.md](briefs/spark.md) |
+| *Check* | a fresh reader | Is every sentence true, and is the floor met? | [check.md](briefs/check.md) |
+
+All four are Opus 5.6. Each pass is usually shorter than the one before. The check comes last, because each pass brings new sentences and some of these are false. **Astra reads a text only after all three passes** (the owner, 1 January 2027). Lean certificates and the release follow, as [AGENTS.md](../../AGENTS.md) and [docs/releases](../releases/README.md) say.
+
+## Words
+
+- **Floor**: what every text has. Nobody argues whether an item of the floor applies; if it has a `where`, the text either has such a thing or not.
+- **Palette**: ideas that have worked. Nobody has to use one.
+- **Lift**: the second pass. We do not say "raise" for it, because `raised:` in the front matter already means the form of 27 December 2026.
+- **Spark**: the one thing that could stand on no other page.
+- **Slip** and **short**: a slip is mended in minutes. Short means that the text needs a new thought.
+- **Reference**: a text against which others are held.
+
+## Two tests, because one is not enough
+
+**1. The floor**, in [checklist.yaml](checklist.yaml). It finds what is missing and says what to do. It does not say how good a text is, and the number of its gaps is not a mark. In the trial a draft and its lifted version had nearly the same number of gaps, while blind readers preferred the lifted one every time.
+
+**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Use it in two ways:
+
+- *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
+- *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner may name another one or several.
+
+## The record
+
+`library/quality/<id of the reading>.yaml` says which passes a text has had, by whom, with which version of the checklist, and in which state of the text. Nobody writes it by hand:
+
+```sh
+python3 tools/quality.py note <id> lift --by "Opus 5.6" --says "what is different for the reader now"
+python3 tools/quality.py status dev.nt.squares        # what each text has, and what comes next
+python3 tools/quality.py files <id>                   # the files that belong to a text
+python3 tools/quality.py                              # checks the checklist and all records
+```
+
+`note` is the last thing that a pass does, after its last edit. If a run stops halfway, `status` shows where to go on. If a text changes after its check, `status` asks for a new one. A new certificate does not count as a change. The record says what was done and not that the text is good.
+
+## To take one text through all passes
+
+One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID and the working tree, and nothing of its own opinion.
+
+1. Lift, then look at the page yourself. Commit.
+2. Spark. Commit.
+3. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
+4. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
+
+Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
+
+In the trial an older reading of 2,000 to 2,500 words took:
+
+| Pass | Tokens of the subagent | Minutes |
+|---|---|---|
+| Audit, from the source | 90,000 to 120,000 | 1 to 2 |
+| Lift | about 200,000 | 7 to 12 |
+| Spark | 135,000 to 160,000 | 4 to 6 |
+| Check | about 190,000 | 4 |
+| Blind comparison | 90,000 to 115,000 | under 1 |
+
+The corrections, a second look at them and the work of the leading session come on top.
+
+## To audit what exists
+
+An audit ([audit.md](briefs/audit.md)) changes nothing and costs about a fifth of a lift, a spark and a check together. It is useful only if it decides what is done next, so do not audit everything first. Take one inquiry at a time, in the order in which readers meet them:
+
+1. Audit each text and enter it: `python3 tools/quality.py note <id> audit --by … --says … --verdicts audit.yaml`.
+2. Texts with a `short` get a lift, those with a gap in `pull`, `one-thing` or `why` first. Texts that only have slips get these mended, and then a spark if somebody has a reason to expect one.
+3. Read the audits of one inquiry side by side. What is short in many of them is a fault of our way of writing, and belongs in the brief for the draft.
+
+## How the checklist changes
+
+Every text moves something along a line from the particular to the universal:
+
+- A **spark** stands in one text. If the same idea has carried three texts, it enters the **palette**.
+- If readers miss an idea of the palette wherever it is absent, it enters the **floor**. The floor has at most twenty items. Beyond that, one has to go for one to come.
+- An item of the floor that every text meets, or that auditors read in different ways, is sharpened or goes.
+- A kind of fault that a later reader finds again and again, Astra, a beginner or an editor, goes into the item or the brief that should have caught it.
+
+A change of meaning raises `version` by one, and the item gets this number as its `since`. Its `id` stays. A text that was checked with an older version needs only the items that are newer, and `status` names them. Better wording alone raises nothing. Each version gets an entry below, with the evidence for it.
+
+## Versions
+
+**1, 1 January 2027.** Made from what the second pass changed in the 37 readings of the night before (pull requests 3775, 3776, 3778, 3779), and from 394 findings of Astra on 36 of them. The trial:
+
+- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs a human reader too.
+- *Is an audit reliable?* Two pairs of auditors worked on the same text without knowing of each other. They agreed on 18 of 18 and on 15 of 18 verdicts, and both pairs named the same best change.
+- *Does the floor find real gaps?* A reading about the Gibbs phenomenon never used this name. A page asked a question to which its tool opened on the answer.
+- *What was changed?* At first there was only `meets` and `short`, and every text came out short in about ten items, good ones too. So `slip` was added. With it a lifted text had no `short` left at its check.
+- *Against the reference* an older reading lost clearly (85 per cent), and after lift and spark narrowly (66 per cent).
+- *What the passes broke:* the check of the two readings found one false sentence and twelve places that mislead or do not work, two of them older than the lift. The false sentence, a takeaway, had lost a condition of its theorem. This is the commonest fault in Astra's findings as well, and the item `copies` comes from it.
+- *What is not solved:* length. Both texts grew, one from 2,400 to 3,600 words, although the brief asks for cuts, and the blind readers found both heavier towards the end. The next version should deal with this.

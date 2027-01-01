@@ -39,7 +39,7 @@ A fresh Opus 5.6 session that wrote none of this read the page as a beginner and
 
 GPT-6.3 Astra reviewed the page on 30 December 2026 (ReadPresentations1, round 1, 17 points). All were corrected; the answer on issue 1242 says how. Astra also found, by a search of its own, that only the middle cell can stay free for 4, 7, 10 and 13 rows.
 
-A fresh Opus 5.6 reader read the corrections once more and found two false sentences and eight small points in them, all worked in. These changes were part of what Astra read in its second review on 1 January 2027 (pull request 3737, 14 findings, all corrected). The corrections after it, above all the proof of "Only the middle", only the writer has read.
+A fresh Opus 5.6 reader read the corrections once more and found two false sentences and eight small points in them, all worked in. These changes were part of what Astra read in its second review on 1 January 2027 (pull request 3737, 14 findings, all corrected). The corrections after it, above all the proof of "Only the middle", were read on the same day by a separate Opus 5.6 reader, who rederived the proof and found two wrong words and three smaller points in them. These are corrected. Astra has not read them yet.
 
 ## Judgment calls
 

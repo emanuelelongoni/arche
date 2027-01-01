@@ -2,6 +2,8 @@
 
 Archē is an open mathematical library for long-term study. This repo is content as code: YAML checked by validators, by computer algebra and by Lean. Several agents work on it at once, from different tools, on one machine and in the cloud. This file is the shared contract. Claude Code reads it through `CLAUDE.md`; OpenAI Codex reads it directly.
 
+**Read the standing decisions first**: one short page with what the owner has decided, for every tool. It lives on the working branch, so read its newest version there, whichever branch you are on: `git fetch origin claude/inquiry-uniform-fibres && git show FETCH_HEAD:docs/decisions.md`.
+
 What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs/vision/vision.md); the plan is in [docs/vision/strategy.md](docs/vision/strategy.md). Where any other document disagrees with the vision, the vision wins.
 
 ## Which work are you doing?
@@ -25,7 +27,7 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
 | Reviewer, and certifier in batches | GPT-6.3 Astra | OpenAI Codex, in cloud sessions started by the owner | Writes the missing Lean certificates in batches (since 25 December 2026). Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | Editors' comments | Opus 5.6 sorts them and does the larger work, Sonnet 5.6 the smaller | Claude Code in the cloud, twice a day | Works on what editors write on the live site, by [docs/agents/editorial.md](docs/agents/editorial.md). |
-| The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
+| The owner | | GitHub | Assigns tickets, samples the result, and says yes to what goes online. Only the owner changes an atom's status away from `draft`. |
 
 This table decides which model holds a role. The skills mostly name the role; where one names a model, it follows this table. Older tickets and documents say "Fable" for the writer and "Sol" for the verifier or reviewer: read them as the roles above.
 

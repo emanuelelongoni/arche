@@ -75,7 +75,7 @@ export function waves(beta) {
   return r < 1e-4 ? [Math.atan(1 / Math.SQRT2)] : [Math.atan((1 - r) / (4 * t)), Math.atan((1 + r) / (4 * t))];
 }
 export const waveLength = (theta, V) => (2 * Math.PI * V * V * Math.cos(theta) ** 2) / 9.81;
-const deg = (a) => (a * 180) / Math.PI, metres = (l) => (l < 1 ? `$${(100 * l).toFixed(1)}$ centimetres` : `$${l.toFixed(1)}$ metres`);
+const deg = (a) => (a * 180) / Math.PI, metres = (l) => (l < 0.0005 ? "less than $0.05$ centimetres" : l < 1 ? `$${(100 * l).toFixed(1)}$ centimetres` : `$${l.toFixed(1)}$ metres`);
 /** On deep water with its skin no crest is slower than this: the fourth root of 4gs, in metres per second. */
 export const SLOWEST = (4 * 9.81 * 7.3e-5) ** 0.25;
 export function duckWords(beta, V) {
@@ -83,7 +83,7 @@ export function duckWords(beta, V) {
   if (!w.length) return `${at}No wave stands still here. Far enough behind the duck the water is nearly calm at this angle.`;
   if (w.length === 1) return `${at}${beta < 1e-9 ? "Behind the duck, exactly on its way, one sees only the long wave," : "Here the two waves have become one,"} ${metres(waveLength(w[0], V))} from crest to crest.`;
   const l = waveLength(w[1], V);
-  return `${at}Two waves pass: a long one with ${metres(waveLength(w[0], V))} from crest to crest, and ${V * Math.cos(w[1]) < SLOWEST ? `by this calculation a short one with ${metres(l)}. But its crests would be slower than $23$ centimetres per second. On real water the skin does not allow this, and this wave is missing` : `a short one with ${metres(l)}`}.`;
+  return `${at}Two waves pass: a long one with ${metres(waveLength(w[0], V))} from crest to crest, and ${V * Math.cos(w[1]) < SLOWEST ? `by this calculation a short one with ${metres(l)}. But on real water, with its skin, no crest is slower than about $23.13$ centimetres per second, and these would be slower. So this wave is missing` : `a short one with ${metres(l)}`}.`;
 }
 /** A crest of the pattern, n waves behind the duck, as points (behind, to the side) in units of the longest wave. */
 export const crest = (n, steps = 60) => Array.from({ length: 2 * steps + 1 }, (_, i) => {

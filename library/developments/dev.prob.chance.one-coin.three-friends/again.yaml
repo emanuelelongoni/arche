@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: In advance
+  ask: Why can three friends not choose one of them fairly with a number of tosses of a fair coin that is bounded in advance? And how do they do it otherwise?
+  say: With at most $n$ tosses each chance is a whole number divided by $2^n$, and $\frac13$ is not of this form. In rounds of two tosses, three results stand for the friends, and with the fourth one they begin again. This needs $\frac83$ tosses on average.
+- part: Any chance you like
+  ask: How does one say yes with a given chance $p$, using a fair coin and two tosses on average?
+  say: Compare the tosses with the binary digits of $p$ and stop at the first difference. For each length $k$ there is exactly one word that stops there, with the chance $\frac1{2^k}$, and it means yes exactly if the digit at the place $k$ is $1$.
+- part: The same rounds again
+  ask: Why can no procedure with a fair coin say yes with the chance $\frac13$ in less than two tosses on average?
+  say: After $n$ tosses whole numbers of the $2^n$ words mean yes and no. Neither share can have reached $\frac13$ or $\frac23$ exactly, so at least one word is still open. More than $n$ tosses are needed with at least the chance $\frac1{2^n}$, and the sum of these is $2$.
+- part: A coin that nobody trusts
+  ask: How does one get fair tosses from a coin of unknown bias, and what must one assume?
+  say: Toss twice, take heads then tails as one result and tails then heads as the other, and begin again if both agree. One assumes that both sides can come up and that the tosses are independent, with the same chance of heads each time. If they influence one another, one looks for something in them that does not, such as the changes.

@@ -7,6 +7,7 @@ belongs: >-
 readings:
   - id: what-table-do-to-plane
     question: What does a table of four numbers do to the plane?
+    exists: dev.lin.plane.tables.letter-on-rubber
     role: spine
     answer: >-
       It pulls the plane like a sheet of rubber that is held at one point. The columns say where the arrows $(1,0)$ and $(0,1)$ go, and everything else follows. Squares of a grid become equal parallelograms, all areas are multiplied by $|ad-bc|$, and the sign of $ad-bc$ says whether the plane was turned over. If $ad-bc=0$, the plane is pressed onto a line or a point, and nobody can undo that.
@@ -32,6 +33,7 @@ readings:
 
   - id: why-multiplied-so
     question: Why are tables multiplied in this strange way?
+    exists: dev.lin.plane.product.mirror-then-turn
     role: spine
     answer: >-
       Because the product is the table of one map after the other. Its columns are the places to which the first map and then the second one carry the two arrows, and if one writes this down, rows meet columns. So the brackets may be moved without any calculation, the order matters, and a product is undone backwards. The same rule holds for tables of any size, as soon as the output of the first fits the input of the second.
@@ -62,6 +64,7 @@ readings:
 
   - id: what-scalar-product-measure
     question: What does the scalar product measure?
+    exists: dev.lin.plane.scalar.shopping-list
     role: spine
     answer: >-
       How far one arrow goes in the direction of the other. The number $p_1q_1+\cdots+p_nq_n$ is the length of $p$ times the signed length of the shadow of $q$ on the line of $p$, so it is $|p||q|$ times the cosine of the angle. It is $0$ exactly for a right angle, and it is never more than the product of the lengths. In more than three dimensions, where nobody can see an angle, the same number says what an angle is.

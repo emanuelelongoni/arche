@@ -203,3 +203,84 @@ with Fig("heaps", 200) as f:
     assert abs(p - cmath.exp(1j)) < .002
     f.dot(*P(cmath.exp(1j)), "a", 4)
     f.text(104, 190, "1"); f.text(194, 100, "_i_"); f.text(146, 16, "−½")
+
+# ================================================================ tables
+LETTER = [[(0, 0), (0, 3), (2, 3)], [(0, 2), (1, 2)]]
+
+
+def move(t, p):
+    (a, b), (c, d) = t
+    return complex(a * p[0] + b * p[1], c * p[0] + d * p[1])
+
+
+def after(s, t):
+    """First t, then s."""
+    return [[sum(s[i][k] * t[k][j] for k in (0, 1)) for j in (0, 1)] for i in (0, 1)]
+
+
+def letter(f, P, t, width=6, size=1):
+    for s in LETTER:
+        f.path(way([P(size * move(t, p)) for p in s]), "l", f' style="stroke:var(--ink);stroke-width:{width};stroke-linecap:round;stroke-linejoin:round"')
+
+
+STILL, SHEET, TURN, MIRROR = [[1, 0], [0, 1]], [[2, -1], [1, 1]], [[0, -1], [1, 0]], [[-1, 0], [0, 1]]
+folder("lin.plane.tables.letter-on-rubber")
+with Fig("letter", 350, 720) as f:
+    for cx, cy, s, t in ((52, 262, 62, STILL), (430, 318, 48, SHEET)):
+        P = plane(cx, cy, s)
+        for n in range(4):
+            f.path(way([P(move(t, (n if n < 3 else 2, 0))), P(move(t, (n if n < 3 else 2, 3)))]), "h")
+            f.path(way([P(move(t, (0, n))), P(move(t, (2, n)))]), "h")
+        f.path(way([P(move(t, p)) for p in ((0, 0), (1, 0), (1, 1), (0, 1))], True), "wash", SOFT)
+        letter(f, P, t, 7)
+        arrow(f, P(0), P(move(t, (1, 0))), ' style="stroke:var(--canopy);stroke-width:3"', 13)
+        arrow(f, P(0), P(move(t, (0, 1))), ' style="stroke:var(--other);stroke-width:3"', 13)
+        u, v, tip = (move(t, p) for p in ((1, 0), (0, 1), (2, 3)))
+        say = lambda z: f"({z.real:.0f}, {z.imag:.0f})".replace("-", "−")
+        f.text(P(u)[0] + 8, P(u)[1] + 28, say(u), "start", 20)
+        f.text(P(v)[0] - 10, P(v)[1] + (4 if t is SHEET else -4), say(v), "end", 20) if t is SHEET else None
+        f.text(P(tip)[0] + 12, P(tip)[1] + 6, say(tip), "start", 20)
+        f.dot(*P(0), "a", 6)
+with Fig("bend", 190) as f:
+    P = plane(118, 130, 42)
+    for n in range(-2, 3):
+        f.path(way([P(complex(n, -1 + n * n)), P(complex(n, 2 + n * n))]), "h")
+    for m in (-1, 0, 1, 2):
+        pts = [(x / 20, m + (x / 20) ** 2) for x in range(-44, 45)]
+        f.path(way([P(complex(x, y)) for x, y in pts if y < 3]), "l")
+    f.dot(*P(0), "a", 4.6)
+with Fig("slide", 130) as f:
+    P = plane(48, 100, 50)
+    p, q, r = 2 + 0j, 1.1 + 1.4j, 0 + 1.4j
+    f.path(way([P(z) for z in (0, p, p + q, q)], True), "wash", PALE)
+    f.path(way([P(z) for z in (0, p, p + r, r)], True), "wash", SOFT)
+    f.path(way([P(z) for z in (0, p, p + q, q)], True), "l")
+    f.path(way([P(z) for z in (0, p, p + r, r)], True), "l", BOLD)
+    arrow(f, (P(q)[0], P(q)[1] - 14), (P(r)[0] + 4, P(r)[1] - 14))
+folder("lin.plane.product.mirror-then-turn")
+with Fig("orders", 370, 720) as f:
+    for row, (s, t) in enumerate(((MIRROR, TURN), (TURN, MIRROR))):
+        y = 92 + 186 * row
+        for i, m in enumerate((STILL, t, after(s, t))):
+            P = plane(118 + 242 * i, y, 42)
+            f.path(way([P(-2.1), P(2.1)]), "h"); f.path(way([P(-1.95j), P(1.95j)]), "h")
+            letter(f, P, m, 7, .62)
+        for i in (0, 1):
+            x = 239 + 242 * i
+            arrow(f, (x - 22, y), (x + 22, y), ' style="stroke:var(--canopy);stroke-width:2.4"', 12)
+            f.text(x, y - 16, ("turn", "mirror")[(i + row) % 2], size=17)
+    assert after(MIRROR, TURN) == [[-v for v in r] for r in after(TURN, MIRROR)]
+folder("lin.plane.scalar.shopping-list")
+with Fig("baskets", 370, 720) as f:
+    P = plane(150, 330, 46)
+    f.line(40, 330, 690, 330, "h"); f.line(150, 8, 150, 352, "h")
+    for c in (6, 12, 18):
+        f.path(way([P(complex(c / 3, 0)), P(complex(max(0, (c - 14) / 3), min(7, c / 2)))]), "l", ' style="stroke:var(--canopy);stroke-width:3"' if c == 12 else "")
+        for k in range(8):
+            x, y = (c - 2 * k) / 3, k
+            if x == int(x) and x >= 0:
+                f.dot(*P(complex(x, y)), "b" if c != 12 else "a", 6)
+        f.text(P(c / 3)[0], 358, str(c), size=19)
+    arrow(f, P(0), P(3 + 2j), ' style="stroke:var(--other);stroke-width:3.4"', 15)
+    f.text(P(3 + 2j)[0] + 14, P(3 + 2j)[1] - 2, "(3, 2)", "start", 21)
+    f.text(P(4.9)[0], 120, "a basket is a point,", "start", 18); f.text(P(4.9)[0], 146, "the prices are an arrow", "start", 18)

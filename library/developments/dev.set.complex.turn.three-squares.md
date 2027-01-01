@@ -117,7 +117,7 @@ $$\begin{aligned}\cos(\alpha+\beta)&=\cos\alpha\cos\beta-\sin\alpha\sin\beta,\\\
 For every whole number $n$ we have $(\cos\varphi+i\sin\varphi)^n=\cos n\varphi+i\sin n\varphi$.
 :::
 
-The minus sign, which one likes to put into the wrong line, comes from $i\cdot i=-1$. The formula with $n$ is the same thing many times: $n$ equal turns are one turn by the $n$-fold angle. It is called after de Moivre. For a negative $n$ one turns back.
+The minus sign, which one likes to put into the wrong line, comes from $i\cdot i=-1$. The formula with $n$ is the same thing many times: $n$ equal turns are one turn by the $n$-fold angle. It is called after de Moivre. For a negative $n$ one turns back. [Read backwards](/read/dev.set.complex.roots.five-steps-home), it finds all numbers whose $n$-th power is $1$.
 
 :::pause
 Find a formula for $\cos3\varphi$ that contains only $\cos\varphi$.

@@ -2,6 +2,7 @@ import { test as check } from "node:test";
 import assert from "node:assert/strict";
 import { home, measured, times, walk, written, type Pair } from "../../components/study/hands/set-complex/complex.ts";
 import { coins, doubling, factor, faithful, last, partial } from "../../components/study/hands/ana-exp/growing.ts";
+import { apply, factor as areas, opposite, product, same, shadow, type Point, type Table } from "../../components/study/hands/lin-plane/plane.ts";
 
 check("the product decides if a sum of angles is a multiple of 45°", () => {
   const all: Pair[] = [];
@@ -60,4 +61,25 @@ check("one measurement decides the factor", () => {
   for (const [x, y] of [[1, 2], [3, 4], [2, 0.25], [0.5, 8]]) assert.ok(Math.abs(factor(x, y) ** x - y) < 1e-9);
   assert.equal(doubling(2), 1);
   assert.equal(doubling(1), null);
+});
+
+check("a product of tables is one move after the other, and the factors for areas are multiplied", () => {
+  const some: Table[] = [[2, -1, 1, 1], [0, -1, 1, 0], [-1, 0, 0, 1], [1, 0.5, 0, 1], [2, 1, 1, 0.5]];
+  for (const s of some) for (const t of some) {
+    for (const x of [[1, 0], [0, 1], [2, 3], [-1, 2.5]] as Point[]) assert.ok(apply(product(s, t), x).every((v, i) => Math.abs(v - apply(s, apply(t, x))[i]) < 1e-9));
+    assert.ok(Math.abs(areas(product(s, t)) - areas(s) * areas(t)) < 1e-9);
+  }
+  assert.deepEqual(apply(some[0], [2, 3]), [1, 5]);
+  const [turn, mirror] = [some[1], some[2]];
+  assert.ok(opposite(product(turn, mirror), product(mirror, turn)) && !same(product(turn, mirror), product(mirror, turn)));
+});
+
+check("the shadow ends where the perpendicular meets the line", () => {
+  for (const p of [[3, 2], [-1, 4], [1, 0]] as Point[]) for (const q of [[1, 5], [-2, 3], [6, -5]] as Point[]) {
+    const s = shadow(p, q);
+    const fall = [q[0] - s.t * p[0], q[1] - s.t * p[1]];
+    assert.ok(Math.abs(fall[0] * p[0] + fall[1] * p[1]) < 1e-9);
+    assert.ok(Math.abs(s.long * s.length - s.dot) < 1e-9);
+  }
+  assert.equal(shadow([3, 2], [-2, 3]).dot, 0);
 });

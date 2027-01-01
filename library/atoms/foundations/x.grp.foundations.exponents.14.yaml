@@ -18,3 +18,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The relations $a^7=e$, $b^3=e$ and the assertions about $b a^j$, $b^i a^j$ and $(ab)^n$ use integer powers.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (c) asks for the order of $ab$, and part (d) asks for $a$ of order $7$ and $b$ of order $3$.

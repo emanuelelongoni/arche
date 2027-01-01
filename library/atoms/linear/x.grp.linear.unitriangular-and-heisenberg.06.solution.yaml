@@ -20,6 +20,19 @@ references:
 - grp.linear.heisenberg-group
 - grp.zoo.d4
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: It gives $[g,x]\,x=(0,0,a'b-ab')(a,b,c)=(a,b,c+a'b-ab')$ for $g=(a',b',c')$ and $x=(a,b,c)$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The relation $[g,x]=gxg^{-1}x^{-1}$ is used to write the conjugate $gxg^{-1}$ as $[g,x]\,x$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The solution determines the class of $x$ to be $\{(a,b,c+d):d\in\mathbb F_q\}$ or a singleton.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: When $(a,b)=(0,0)$ the class is $\{x\}$ because $x$ is central.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-elements]].'

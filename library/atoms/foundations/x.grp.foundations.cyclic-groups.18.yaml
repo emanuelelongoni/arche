@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: The hypothesis says that $a$ and $b$ commute, and the last sentence asks for an example where they do not.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The data $|a| = m$ and $|b| = n$ are orders of elements.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The subgroup $\langle a, b\rangle$ appears in the conclusion.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The conclusion that $\langle a, b\rangle$ is cyclic uses this definition.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The words cyclic of order $mn$ refer to the order of the group generated.

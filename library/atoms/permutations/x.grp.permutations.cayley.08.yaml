@@ -17,3 +17,13 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The claim and proof use permutations of the set $G$ and the group $\mathrm{Sym}(G)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof checks that $\varphi(gh)=\varphi(g)\varphi(h)$ before calling $\varphi$ a homomorphism.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The last step draws the conclusion $G \cong \varphi(G)$.

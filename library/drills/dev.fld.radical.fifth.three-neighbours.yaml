@@ -1,0 +1,196 @@
+owner: dev.fld.radical.fifth.three-neighbours
+piles:
+- name: all-permutations
+  title: A cycle and an exchange
+  show: 2
+  place: before "The degree is not the reason"
+  note: '*Count the roots that are not real.* Exactly two of them make an exchange.'
+  items:
+  - id: dev.fld.radical.fifth.three-neighbours/proof-applies
+    marks:
+      purpose: full-group-by-real-roots
+      capability: select
+      about:
+      - fld.radical.unsolvable-neighbour
+      - grp.permutations.prime-degree-with-a-transposition
+      needs: []
+      world: rational polynomials
+      load: 2
+      belief: Three real roots are enough in any degree.
+    form: choice
+    many: true
+    question: For which irreducible polynomials over $\mathbb Q$ does the argument show that all permutations of the roots
+      are symmetries?
+    options:
+    - degree $5$ with three real roots
+    - degree $7$ with three real roots
+    - degree $6$ with four real roots
+    - degree $3$ with one real root
+    notes:
+    - ''
+    - Conjugation then exchanges two pairs.
+    - $6$ is not a prime.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The degree must be a prime, and exactly two roots must not be real. For degree $3$ this means one real root,
+      for $5$ three and for $7$ five.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.fifth.three-neighbours/real-root-count
+    marks:
+      purpose: count-real-roots
+      capability: apply
+      about:
+      - fld.radical.unsolvable-neighbour
+      needs: []
+      world: rational polynomials
+      load: 2
+      belief: An equation of degree five has five real roots or one.
+    form: numbers
+    question: How many *different* real roots has the polynomial?
+    rows:
+    - $x^5-5x+2$
+    - $x^5-5x-7$
+    - $x^5-5x+4$
+    - $x^5+5x+1$
+    answer:
+    - 3
+    - 1
+    - 2
+    - 1
+    explanation: The curve $x^5-5x$ has the heights $4$ and $-4$ at $-1$ and $1$. It meets the height $-t$ three times if
+      $|t|<4$ and once if $|t|>4$. For $t=4$ it touches at $x=1$. The curve $x^5+5x$ always rises.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.fifth.three-neighbours/prime-needed
+    marks:
+      purpose: cycle-and-exchange-generate
+      capability: explain
+      about:
+      - grp.permutations.prime-degree-with-a-transposition
+      needs: []
+      world: S4
+      load: 3
+      belief: A long cycle and an exchange always generate all permutations.
+    form: fault
+    question: Somebody shows that a cycle $c$ of length $4$ and any exchange generate all permutations of four things. Which
+      is the first line that does not follow?
+    lines:
+    - Let the two exchanged things be $k$ steps apart in $c$, with $1\le k\le3$.
+    - In $c^k$ the second one comes directly after the first one.
+    - $c^k$ is again a cycle of length $4$.
+    - A cycle of all things and an exchange of two neighbours in it generate everything.
+    answer: 2
+    explanation: For $k=2$ the power $c^2$ consists of two exchanges. With $c=(1\,2\,3\,4)$ and $(1\,3)$ one gets only the
+      $8$ symmetries of a square.
+    lean:
+      scope: To be written.
+      status: open
+- name: which-neighbour
+  title: Formula or not?
+  show: 2
+  place: before "What can still be reached?"
+  note: '*Not the degree but the group.* First see if the polynomial is irreducible.'
+  items:
+  - id: dev.fld.radical.fifth.three-neighbours/solvable-list
+    marks:
+      purpose: decide-solvability
+      capability: select
+      about:
+      - fld.radical.false-degree-five
+      needs: []
+      world: rational polynomials
+      load: 2
+      belief: Equations of degree five are never solvable by radicals.
+    form: choice
+    many: true
+    question: Which equations are solvable by radicals over $\mathbb Q$?
+    options:
+    - $x^5-7=0$
+    - $x^5-5x=0$
+    - $x^6-3x^3+1=0$
+    - $x^5-10x+5=0$
+    notes:
+    - ''
+    - ''
+    - ''
+    - Irreducible, with exactly three real roots.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'The first has the roots $\sqrt[5]7$ times fifth roots of $1$. The second is $x(x^4-5)$. The third is quadratic
+      in $x^3$. In the last put $k=2$ in $x^5-5kx+5$: it is irreducible by $5$ and has three real roots.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.fifth.three-neighbours/proof-silent
+    marks:
+      purpose: what-a-criterion-says
+      capability: state
+      about:
+      - fld.radical.eg-solvable-neighbour
+      needs: []
+      world: rational polynomials
+      load: 2
+      belief: If a proof does not work, the claim is false.
+    form: choice
+    question: An irreducible polynomial of degree five over $\mathbb Q$ has exactly one real root. What follows about a formula
+      with root signs?
+    options:
+    - There is one.
+    - There is none.
+    - Nothing follows from this alone.
+    notes:
+    - For $x^5-5x+5$ there is none.
+    - For $x^5-2$ there is one.
+    - ''
+    answer: 2
+    explanation: $x^5-2$ has one, and $x^5-5x+5$ has none, as a computer finds. Both have one real root.
+    lean:
+      scope: To be written.
+      status: open
+- name: reach
+  title: What can be reached?
+  show: 1
+  place: before "What to take with you"
+  note: '*Ask for the images.* If the group carries a number to too many others, no root sign helps.'
+  items:
+  - id: dev.fld.radical.fifth.three-neighbours/reachable-expressions
+    marks:
+      purpose: what-radicals-can-reach
+      capability: select
+      about:
+      - fld.radical.unsolvable-neighbour
+      - fld.radical.one-root-is-enough
+      needs: []
+      world: roots of a quintic
+      load: 3
+      belief: If no root can be reached, no expression in the roots can.
+    form: choice
+    many: true
+    question: Let $\alpha_1,\ldots,\alpha_5$ be the roots of $x^5-5x+1$. Which numbers can be reached from $\mathbb Q$ with
+      root signs?
+    options:
+    - $\alpha_1^2+\alpha_2^2+\cdots+\alpha_5^2$
+    - $\alpha_1+\alpha_2$
+    - $\alpha_1\alpha_2\alpha_3\alpha_4\alpha_5$
+    - the product of all $\alpha_i-\alpha_j$ with $i<j$
+    notes:
+    - ''
+    - From all sums of two roots one gets the roots.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The first and the third do not change under any permutation, so they are rational. The square of the last
+      one is rational. If $\alpha_1+\alpha_2$ could be reached, so could all sums of two roots, and then $\alpha_1=\frac12\bigl((\alpha_1+\alpha_2)+(\alpha_1+\alpha_3)-(\alpha_2+\alpha_3)\bigr)$.
+    lean:
+      scope: To be written.
+      status: open

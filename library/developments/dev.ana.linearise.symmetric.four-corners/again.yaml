@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Four corners
+  ask: For finite steps the order never matters. How can it matter for slopes?
+  say: The change of a change is one sum over four corners, and it is the same in both orders. The two mixed slopes are limits of the
+    same quotient $\frac{\Delta(h, k)}{hk}$, but in the one $h$ goes to $0$ first, and in the other $k$ does. Two limits need not be
+    exchangeable, even if both mixed slopes exist everywhere.
+- part: A derivative of the derivative
+  ask: Which assumption makes the second derivative symmetric, and how does the sum over four corners prove it?
+  say: That $Df$ is differentiable at $a$, as a map into the space of bounded linear maps. Then $\frac{\Delta(th, tk)}{t^2} \to D^2f(a)(h,
+    k)$ as $t \to 0$, for $f$ between real normed spaces. As $\Delta(th, tk) = \Delta(tk, th)$, the limits for $(h, k)$ and $(k, h)$
+    are the same.
+- part: A test for prescribed slopes
+  ask: A rule gives the slopes $p$ and $q$ at each point of an open part of the plane, with continuous partial derivatives. Which test
+    must it pass to be the derivative of a function, and what does the test not see?
+  say: $\partial_yp = \partial_xq$, because both are mixed second slopes of the same function. The test looks only near each point.
+    The rule $\frac{-yh + xk}{x^2 + y^2}$ passes it on the plane without $(0, 0)$, and still it is no derivative there, because it gains
+    $2\pi$ on the way once round the hole.

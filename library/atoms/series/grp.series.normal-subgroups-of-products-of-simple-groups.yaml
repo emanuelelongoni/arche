@@ -17,3 +17,19 @@ source:
   last: 253
 references:
 - grp.series.false-normal-subgroups-of-powers-of-abelian-simple-groups
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The group $G$ is assumed to be the internal direct product of the subgroups $S_1, \dots, S_k$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Each factor $S_i$ is assumed to be a simple group that is not abelian.
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: Part 2 identifies the minimal normal subgroups of $G$ with the factors $S_i$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part 2 also claims that the centre $Z(G)$ is trivial.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Part 4 says how an automorphism of $G$ acts on the factors.

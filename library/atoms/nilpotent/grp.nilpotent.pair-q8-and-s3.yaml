@@ -32,3 +32,22 @@ source:
   first: 112
   last: 137
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Climbing up in both cases starts by finding $Z(Q_8)$ and $Z(S_3)$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The argument works in $Q_8/\lbrace \pm 1 \rbrace$ and $S_3/A_3$ and uses that these quotients are abelian.
+- atom: grp.nilpotent.upper-central-series
+  capability: apply
+  reason: The part called climbing up computes the terms $Z_1$ and $Z_2$ of the upper central series of each group.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The part called coming down computes $\gamma_2$ and $\gamma_3$ for $Q_8$ and for $S_3$.
+- atom: grp.nilpotent.central-series-definition
+  capability: read
+  reason: The two cases are contrasted by whether a central series from $\lbrace e \rbrace$ to the whole group exists.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The elements of $S_3$ and their commutators are written in cycle notation such as $(1\,2\,3)$.

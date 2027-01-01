@@ -18,6 +18,22 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: The proof counts walks through powers of the adjacency matrix $A$ defined from the graph.
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The sequences $x=v_0,\ldots,v_k=y$ and the closed walks of lengths $1$, $2$ and $3$ use the definition of a walk in a graph.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The entry of $A^{k+1}$ is evaluated as the sum of $(A^k)_{xz}A_{zy}$ over $z$, which is matrix multiplication written entry by entry.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Since $A$ is symmetric, the proof uses diagonalisability to identify the trace of $A^k$ with $\sum\lambda_i^k$.
+- atom: lin.bilinear.trace
+  capability: apply
+  reason: The trace of $A^k$ is identified with the diagonal sum that counts closed walks and with the sum of the powers of the eigenvalues.
 proves: comb.spectra.walks
 parts:
 - id: idea

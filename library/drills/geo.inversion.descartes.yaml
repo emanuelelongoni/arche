@@ -1,0 +1,127 @@
+owner: geo.inversion.descartes
+piles:
+- name: solve
+  title: Solve for the fourth
+  show: 2
+  note: '*Two solutions, two places.* A minus means that the circle contains the others.'
+  items:
+  - id: geo.inversion.descartes/solve-fifteen
+    marks: {purpose: solve-the-equation, capability: apply, about: [geo.inversion.descartes], needs: [], world: three curvatures, load: 1}
+    form: numbers
+    question: Three circles that touch each other have the curvatures $1$, $4$ and $9$, and all lie outside of each other. Which curvatures are possible
+      for a fourth circle that touches all three?
+    rows:
+    - the larger
+    - the smaller
+    answer:
+    - 28
+    - 0
+    explanation: $(14 + k)^2 = 2(98 + k^2)$ is $k^2 - 28k = 0$. So $k = 28$ or $k = 0$. The second solution is a line that touches all three. The numbers
+      $1, 4, 9$ are squares, and $1 + 2 = 3$ for their roots. This is the relation for three coins on a table.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.descartes/solve-sign
+    marks: {purpose: read-a-sign, capability: recognise, about: [geo.inversion.descartes], needs: [], world: a negative solution, load: 1}
+    form: choice
+    question: For three circles one finds a negative solution $k = -\frac12$ for the fourth. What does this mean?
+    options:
+    - A circle of radius $2$ contains the three and touches them.
+    - There is no fourth circle.
+    - A circle of radius $2$ lies in the gap.
+    - One has made a mistake, because radii are positive.
+    notes:
+    - ''
+    - The equation gives both places, and this is one of them.
+    - The circle in the gap has the larger curvature, a positive one.
+    - The curvature has a sign, which tells the side.
+    answer: 0
+    explanation: The sign says on which side of the circle one stands. For the circle around the others this is the outer side. If one forgets the sign
+      and puts in $+\frac12$, the equation is false. Many mistakes with Descartes' equation are of this kind.
+    lean:
+      status: open
+      scope: To be written.
+- name: places
+  title: The places
+  show: 2
+  note: '*The same equation for curvature times centre.*'
+  items:
+  - id: geo.inversion.descartes/places-fourth
+    marks: {purpose: find-the-centre, capability: apply, about: [geo.inversion.descartes], needs: [], world: the first circles of a packing, load: 2}
+    form: numbers
+    question: In the figure with the curvatures $-1, 2, 2, 3$ the numbers "curvature times centre" are $0$, $1$, $-1$ and $2i$. One exchanges the large
+      circle. Which curvature does the new circle have, and at which height above $0$ is its centre?
+    rows:
+    - the curvature
+    - the height
+    answer:
+    - 15
+    - 0.2666667
+    explanation: 'Exchange works for both rows: $2(2 + 2 + 3) + 1 = 15$ and $2(1 - 1 + 2i) - 0 = 4i$. So the centre is $\frac{4i}{15}$, at the height $\frac4{15}
+      \approx 0.267$. Check with the circle of curvature $3$ at the height $\frac23$: its lowest point is $\frac13$, and $\frac4{15} + \frac1{15} = \frac13$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.descartes/places-functional
+    marks: {purpose: read-as-a-product, capability: explain, about: [geo.inversion.descartes], needs: [], world: a fixed vector, load: 2}
+    form: choice
+    question: Why does Descartes' equation have the right side $0$, while the one for the real parts has $2$?
+    options:
+    - The vector $p$ that gives the curvature has the length $0$.
+    - Because curvatures are positive.
+    - Because lines have the curvature $0$.
+    - Because the four curvatures have the sum $0$.
+    notes:
+    - ''
+    - One of them may be negative.
+    - This is true, but it is not used.
+    - The sum is positive.
+    answer: 0
+    explanation: All coordinates are products with a fixed vector $p$, and the right side is $2\langle p, p\rangle$. For the curvature $p = (0, 0, -2)$,
+      which has the length $0$. For the real part $p = (0, 1, 0)$ with the length $1$. So one calculation gives both, and in the combination $x_i + iy_i$
+      the two $2$ cancel.
+    lean:
+      status: open
+      scope: To be written.
+- name: tree
+  title: Whole solutions
+  show: 2
+  note: '*Exchange, and the equation still holds.*'
+  items:
+  - id: geo.inversion.descartes/tree-down
+    marks: {purpose: go-down, capability: apply, about: [geo.inversion.descartes], needs: [], world: four whole numbers, load: 1}
+    form: numbers
+    question: The numbers $2, 3, 6, 23$ satisfy the equation. Exchange the largest one. Then exchange the largest one of the new four. Which two numbers
+      come?
+    rows:
+    - first
+    - then
+    answer:
+    - -1
+    - 2
+    explanation: $2(2 + 3 + 6) - 23 = -1$. Now one has $-1, 2, 3, 6$, and $2(-1 + 2 + 3) - 6 = 2$. This is $-1, 2, 2, 3$, a smallest solution. So the circle
+      with the curvature $23$ belongs to the figure of the reading, and one has found its way back to the root.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.inversion.descartes/tree-half
+    marks: {purpose: see-when-to-stop, capability: recognise, about: [geo.inversion.descartes], needs: [], world: the largest number, load: 2}
+    form: choice
+    question: When does the exchange of $k_i$ make the sum of the four numbers smaller?
+    options:
+    - Exactly if $k_i$ is more than half of the sum
+    - Always if $k_i$ is the largest one
+    - Exactly if $k_i$ is positive
+    - Never, because the circles become smaller
+    notes:
+    - ''
+    - For $-1, 2, 2, 3$ the $3$ is exchanged with a $3$.
+    - In $-1, 2, 2, 3$ no exchange makes the sum smaller.
+    - This holds only if one fills gaps.
+    answer: 0
+    explanation: The new number is $2(K - k_i) - k_i$ with the sum $K$ of all. So the change is $2K - 4k_i$. It is negative exactly for $k_i > \frac K2$.
+      At most one of the four can be so large. So on the way down there is never a choice, and that is why the figure has only one root (up to the order
+      of the numbers).
+    lean:
+      status: open
+      scope: To be written.

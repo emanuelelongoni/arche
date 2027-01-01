@@ -12,3 +12,10 @@ source:
   last: 333
 references:
 - grp.series.subnormal-coprime-index-normal
+requires:
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: The claim concerns a subnormal subgroup of prime power index, so the definition of a subnormal subgroup is needed.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis is about the index of the subgroup being a prime power, so the definition of the index is needed.

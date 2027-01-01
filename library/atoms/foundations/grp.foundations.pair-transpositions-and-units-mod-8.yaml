@@ -33,3 +33,19 @@ references:
 - grp.foundations.exponent-two-abelian
 - grp.zoo.s3
 - grp.zoo.units-mod-n
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The first case computes in $S_3$ with the transpositions $a$ and $b$.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The second case works in the group of units modulo $8$ formed by the residues $1,3,5,7$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The comparison uses left cancellation to show that undoing the multiplication turns $abab=aabb$ into $ba=ab$.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The comparison uses right cancellation for the same equivalence between $abab=aabb$ and $ba=ab$.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: The comparison invokes the theorem that exponent two forces commutativity to explain why the units modulo $8$ commute.

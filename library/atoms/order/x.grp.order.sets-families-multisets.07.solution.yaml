@@ -25,6 +25,22 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.count-by-cycle-type
 - tech.count-by-successive-choices
+requires:
+- atom: grp.order.multiset
+  capability: apply
+  reason: The list in (a) is obtained by recording the multiplicity of $a$ in a multiset of size $3$.
+- atom: grp.order.multiset-as-orbit
+  capability: apply
+  reason: Part (b) counts the multisets as $\binom{6}{4}=15$ by this orbit theorem.
+- atom: grp.permutations.cycle-type
+  capability: apply
+  reason: The seven listed types are the cycle types, as multisets of cycle lengths, of the elements of $S_5$.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The closing check compares the counts with $n!$ divided by $\prod_i i^{m_i} m_i!$.
+- atom: comb.count.binomial
+  capability: apply
+  reason: The calculations use such binomial coefficients as $\binom{5}{2}$, $\binom{5}{3}$ and $\binom{6}{4}$.
 annotations:
   technique_note:
   - '[[tech.count-by-successive-choices]], for the counts in (c).'

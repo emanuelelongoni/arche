@@ -21,6 +21,13 @@ references:
 - grp.sylow.sylow-descends-to-subgroup
 - grp.sylow.sylow-of-subgroup
 - tech.follow-a-sylow-into-subgroup-or-quotient
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Recognising the displayed subgroup in $S_3$ as a $2$-subgroup of order $2$ uses the notion of a $p$-subgroup.
+- atom: grp.sylow.sylow-descends-to-subgroup
+  capability: apply
+  reason: The assertions (b) and (d) are obtained directly from the theorem that a Sylow subgroup descends to every subgroup by intersection with a suitable conjugate.
 annotations:
   technique_note:
   - '[[tech.follow-a-sylow-into-subgroup-or-quotient]].'

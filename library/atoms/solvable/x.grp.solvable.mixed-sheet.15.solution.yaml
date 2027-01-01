@@ -34,6 +34,31 @@ references:
 - tech.assemble-from-normal-subgroup-and-quotient
 - tech.map-into-a-product-by-components
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The kernel of $\psi$ is $M \cap N$, so the first isomorphism theorem identifies $G/(M \cap N)$ with a subgroup of the product.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: 'The map $\psi : G \to G/M \times G/N$, $g \mapsto (gM, gN)$, is a homomorphism into the product by the universal property of products.'
+- atom: grp.solvable.products-of-solvable-groups
+  capability: apply
+  reason: The product $G/M \times G/N$ is solvable with derived length $\max(\operatorname{dl}(G/M), \operatorname{dl}(G/N))$ by the product theorem.
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Parts 1 and 3 give the subgroup bound in Solution A and the extension bound in Solution B.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: Solution B uses $\bar G/\bar M \cong G/M$ by the third isomorphism theorem.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It identifies $M/(M \cap N)$ with $MN/N$, which is a subgroup of the solvable group $G/N$.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: The bounds are stated using $\operatorname{dl}$, whose meaning is the derived length of the derived series.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotients $\bar G$ and $\bar M$ used in Solution B are quotient groups of $G$ and $M$.
 annotations:
   technique_note:
   - '[[tech.map-into-a-product-by-components]] in Solution A; [[tech.slide-across-the-diamond]] and [[tech.assemble-from-normal-subgroup-and-quotient]]

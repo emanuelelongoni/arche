@@ -25,3 +25,19 @@ source_proof_group:
 references:
 - lesson.grp.homs.first-isomorphism
 - x.grp.homs.first-isomorphism.12
+requires:
+- atom: grp.homs.normal-hall-characteristic.proof-order-in-the-quotient
+  capability: read
+  reason: The comparison calls this the coset-order proof and contrasts its use of the order of one coset $gH$ with the image-order proof.
+- atom: grp.homs.normal-hall-characteristic.proof-image-in-the-quotient
+  capability: read
+  reason: The comparison calls this the image-order proof and contrasts its use of the order of the whole image $KH/H$.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The comparison states that the coset-order proof needs only Lagrange's theorem in $G/H$.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The comparison states that the image-order proof needs the second isomorphism theorem to identify the image $KH/H$.
+- atom: grp.homs.order-of-image-coprime
+  capability: apply
+  reason: The comparison applies the fact that a homomorphism from a group of order dividing $m$ to a group whose order is coprime to $m$ is trivial.

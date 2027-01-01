@@ -30,6 +30,22 @@ references:
 - grp.extensions.false-maschke-in-any-characteristic
 - grp.extensions.order-kills-cohomology
 - tech.average-over-the-group
+requires:
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The problem is about a finite-dimensional representation $(V, \rho)$ and an invariant subspace $W$, so those definitions and the notion of an invariant complement are needed.
+- atom: ring.characteristic
+  capability: read
+  reason: The error is that $|G| \cdot 1_F$ can be $0$ when the characteristic divides $|G|$, which uses the definition of the characteristic of a field.
+- atom: lin.maps.direct
+  capability: read
+  reason: Step (6) and the counterexample concern a complement and the decomposition $V = W \oplus U$, which is the direct-sum notion for subspaces.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: The argument forms $U = \ker\sigma$ and in the example computes $\ker\sigma$, so the kernel as a subspace of a linear map must be understood.
+- atom: grp.extensions.maschke-converse
+  capability: apply
+  reason: For $G = C_2$ over $\mathbb{F}_2$ the regular representation is the coordinate swap and its sum-zero subspace is $W$, so the theorem says $W$ has no invariant complement.
 annotations:
   technique_note:
   - None from the registry. Each step is tested over a field of characteristic dividing $|G|$. The argument

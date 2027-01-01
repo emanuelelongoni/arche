@@ -14,3 +14,13 @@ refutes: grp.abelian.false-independent-set-extends-to-basis
 references:
 - grp.abelian.bases-and-unimodular-matrices
 - grp.abelian.rank-well-defined
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The witness starts with the independent vector $(2, 0)$ in $\mathbb{Z}^2$ and asks whether it belongs to a basis, so the free-abelian notions are needed.
+- atom: grp.abelian.rank-well-defined
+  capability: apply
+  reason: A basis of $\mathbb{Z}^2$ has two elements, so a basis containing $(2, 0)$ would have to be $(2, 0), (c, d)$.
+- atom: grp.abelian.bases-and-unimodular-matrices
+  capability: apply
+  reason: The determinant $2d$ would have to be $\pm 1$ for a basis, which is impossible for an integer $d$.

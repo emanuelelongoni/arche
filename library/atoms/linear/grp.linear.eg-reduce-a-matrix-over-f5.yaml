@@ -38,3 +38,19 @@ references:
 - grp.linear.bruhat-normal-form
 - grp.linear.bruhat.proof-ranks-of-corner-submatrices
 - grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+requires:
+- atom: grp.linear.bruhat.proof-row-reduce-from-the-bottom-keeping-pivots
+  capability: apply
+  reason: Choosing the lowest non-zero entry of each column and clearing above and to the right is exactly this reduction algorithm, producing $P_w$ with $w=231$.
+- atom: grp.linear.bruhat-normal-form
+  capability: apply
+  reason: It says that the cell factor lies in $U_w$ and gives the description of $U_w$ used to place $E_{12}(4)$.
+- atom: grp.linear.bruhat.proof-ranks-of-corner-submatrices
+  capability: apply
+  reason: The table of ranks $r_g(i,j)$ is read exactly as in this proof to recover $w(1)=2$, $w(2)=3$ and $w(3)=1$.
+- atom: lin.rank.minors
+  capability: apply
+  reason: The value $r_g(2,2)=2$ for $\begin{pmatrix}1&2\\0&4\end{pmatrix}$ uses the criterion that a matrix has full rank when its determinant is non-zero.
+- atom: grp.linear.elementary-matrix-relations
+  capability: apply
+  reason: Solving for $g$ uses the inverse formula $E_{ab}(c)^{-1}=E_{ab}(-c)$ for elementary transvections.

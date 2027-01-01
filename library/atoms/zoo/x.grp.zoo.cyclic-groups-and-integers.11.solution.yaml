@@ -17,8 +17,8 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.11
 techniques:
 - atom: tech.pin-down-a-map-by-generator-images
-  citation: '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the
-    generator $1$, which must satisfy $my = 0$; then each candidate is tested.'
+  citation: '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator
+    $1$, which must satisfy $my = 0$; then each candidate is tested.'
 references:
 - grp.products.semidirect-isomorphism-criterion
 - grp.zoo.cn-automorphisms
@@ -26,11 +26,29 @@ references:
 - grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
 - tech.pin-down-a-map-by-generator-images
 - x.grp.zoo.cyclic-groups-and-integers.09
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $f$ is checked to satisfy $f(x + x') = f(x) + f(x')$, and $f(0) = 0$ is used.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: In $\mathbb{Z}/m$ every $x$ is the multiple $x \cdot 1$ and $m \cdot 1 = 0$, and in $\mathbb{Z}/n$ the operation is reduction $r_n$.
+- atom: grp.zoo.zn-is-a-group.proof-reduce-from-the-integers
+  capability: apply
+  reason: Steps 1 and 2 of this proof are cited for $r_n(xy + x'y) = f(x) + f(x')$.
+- atom: nt.division.linear-congruence
+  capability: apply
+  reason: The number of solutions of $my = 0$ in $\mathbb{Z}/n$ is $\gcd(m, n)$, which is the count given by the theorem on how many solutions a linear congruence has.
 annotations:
   technique_note:
-  - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator
-    $1$, which must satisfy $my = 0$; then each candidate is tested.'
+  - '[[tech.pin-down-a-map-by-generator-images]]: a homomorphism is fixed by the image of the generator $1$, which
+    must satisfy $my = 0$; then each candidate is tested.'
   related_uses:
-  - '[[grp.zoo.cn-automorphisms]], the case $m = n$ restricted to bijections; [[grp.zoo.z-automorphisms]];
-    [[grp.products.semidirect-isomorphism-criterion]], where homomorphisms from a cyclic group into an
-    automorphism group are listed the same way.'
+  - '[[grp.zoo.cn-automorphisms]], the case $m = n$ restricted to bijections; [[grp.zoo.z-automorphisms]]; [[grp.products.semidirect-isomorphism-criterion]],
+    where homomorphisms from a cyclic group into an automorphism group are listed the same way.'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.count_homs_zmod
+  scope: There are 6 homomorphisms from Z/12 to Z/18, with images of 1 equal to 0, 3, 6, 9, 12, 15; for all positive
+    m, n a homomorphism is fixed by y = f(1), the possible y are exactly those with my = 0, and there are gcd(m,n)
+    of them.

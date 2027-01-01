@@ -15,3 +15,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: nt.division.congruence
+  capability: read
+  reason: Products and squares in the two tables are residue products modulo $5$ and modulo $8$, so congruence of integers and its compatibility with multiplication are needed.
+- atom: grp.foundations.cayley-table
+  capability: read
+  reason: The task asks for the multiplication tables of the two four-element groups.
+- atom: grp.foundations.same-table
+  capability: read
+  reason: Deciding whether one table becomes another after renaming its elements uses the notion of the same table under a product-preserving bijection.
+- atom: grp.foundations.pair-residues-mod-4-and-rectangle
+  capability: read
+  reason: The two possible target tables are those of the residues modulo $4$ under addition and of the symmetries of a rectangle, exhibited together here.

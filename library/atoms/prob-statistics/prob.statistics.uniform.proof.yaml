@@ -24,6 +24,19 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Each point $t_i$ is defined as the greatest lower bound of the set of $t$ with $F(t)\ge\frac ij$, so real completeness supplies it.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: It gives the limits of $F$ at $\infty$ and $-\infty$ used to show that the defining sets for $t_i$ are nonempty and bounded below.
+- atom: set.size.countable-union
+  capability: apply
+  reason: The set $D$ collects the points $t_i$ for all $j\ge2$, so it is countable.
+- atom: ana.cont.continuous
+  capability: apply
+  reason: Continuity of $F$ in part (b) lets $F(t-\delta)$ approach $F(t)$ as $\delta\to0$.
 proves: prob.statistics.uniform
 parts:
 - id: idea

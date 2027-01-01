@@ -12,3 +12,13 @@ source:
   last: 398
 references:
 - grp.solvable.solvable-radical
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The object asserted to exist is a solvable normal subgroup, so the definition of a solvable group is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The object asserted to exist must be normal as well as solvable, so the normality condition is part of the claim.
+- atom: grp.solvable.solvable-radical
+  capability: read
+  reason: The statement is obtained by dropping the finiteness hypothesis from the theorem on the solvable radical, which supplies the meaning of the largest solvable normal subgroup.

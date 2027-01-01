@@ -26,3 +26,22 @@ references:
 - grp.order.poset
 - grp.order.zorn-equivalents
 - grp.order.zorn-for-set-families
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Partial functions are ordered by extension $f\le g$, and this relation is shown to be a partial order.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The example uses the empty function as least element and maximal partial functions and partial choice functions.
+- atom: grp.order.chains-and-antichains
+  capability: read
+  reason: The closure proof takes a chain $\mathcal{C}$ of partial functions and unions its graphs.
+- atom: grp.order.family
+  capability: read
+  reason: The final part starts with a family $(A_i)_{i\in I}$ of non-empty sets.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: The existence of a maximal partial choice function follows by applying Zorn's lemma for families of sets to the non-empty family closed under unions of chains.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The maximal partial choice function is a choice function, so the construction gives the axiom of choice; the notion of choice function is used throughout.

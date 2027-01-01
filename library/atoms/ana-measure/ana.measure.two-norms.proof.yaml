@@ -1,0 +1,47 @@
+id: ana.measure.two-norms.proof
+kind: proof
+cluster: ana-measure
+status: draft
+title: The map that does nothing
+gist: The identity is a continuous bijection between complete spaces, so its inverse is continuous.
+body: |-
+  *The idea*
+
+  Compare two norms by the map that changes nothing but the norm.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The identity from $(V,\|\cdot\|)$ to $(V,\|\cdot\|')$ is linear, bijective and continuous, and both spaces are complete. By [[ana.measure.open-mapping]] the inverse map is continuous. So there is $C'$ with $\|x\|\le C'\|x\|'$.
+
+  *Step 2.* Part (b) holds. The space is complete for $\max|f|$, since a uniform limit of continuous functions is continuous. Let $T$ be the identity from the space with $\max|f|$ to the space with $\|\cdot\|'$. Suppose that $f_n\to f$ uniformly and $\|f_n-g\|'\to0$. Then for every $t$ the numbers $f_n(t)$ tend to $f(t)$ and to $g(t)$. So $g=f$. By [[ana.measure.closed-graph]] $T$ is continuous, which gives $C$. Now (a) gives $C'$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/banach.yaml
+  original: true
+references: []
+proves: ana.measure.two-norms
+requires:
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: The inverse of the identity is continuous.
+- atom: ana.measure.closed-graph
+  capability: apply
+  reason: The identity is continuous in the first place.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two norms
+  output: Part (a) holds.
+- id: s2
+  title: Continuous functions
+  output: Part (b) holds.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both norms are complete.
+  used_in:
+  - s1
+  - s2

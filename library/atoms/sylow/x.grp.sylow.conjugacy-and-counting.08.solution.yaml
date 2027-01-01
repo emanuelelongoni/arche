@@ -34,6 +34,22 @@ references:
 - grp.zoo.c7-c3
 - tech.narrow-the-sylow-count
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Parts (c) to (f) use that $n_p$ divides the index and satisfies $n_p\equiv1\pmod p$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Showing that the subgroup $T$ is not normal rules out $n_3=1$ and leaves only $n_3=7$.
+- atom: grp.sylow.pair-one-sylow-conjugating-the-others
+  capability: apply
+  reason: This result supplies the count of four subgroups of order $3$ in $A_4$.
+- atom: grp.zoo.dn-involutions
+  capability: apply
+  reason: For $D_7$ the seven elements of order $2$ are precisely the seven reflections.
+- atom: grp.foundations.group
+  capability: read
+  reason: In (c) closure under composition and the displayed inverse formula show that the affine maps form a group.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]]; [[tech.realise-inside-a-concrete-group]] in (c).'

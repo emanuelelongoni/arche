@@ -28,14 +28,10 @@ relations:
     by an inverse of k modulo n, so there are phi(n) automorphisms.
 - relation: uses
   target: grp.homs.homs-between-cyclic
-  reason: The automorphisms of C_n are those of the n power maps x -> x^k that are bijective, and composing
-    power maps multiplies exponents modulo n; both facts are part 2 of the theorem on homomorphisms between
-    cyclic groups.
-- relation: equivalent-to
+  reason: Part 2 of the theorem on homomorphisms between cyclic groups lists the n power maps x -> x^k as the endomorphisms of C_n and says that composing them multiplies exponents modulo n. The automorphisms are the bijective ones among them, and the coprimality test here selects these.
+- relation: generalises
   target: grp.zoo.cn-automorphisms
-  reason: Both identify the automorphisms of the cyclic group of order n with the units modulo n; the
-    zoo states it for Z/n with multiplication maps, this lesson for an abstract C_n = <a> with power maps,
-    and the two are carried into each other by the isomorphism Z/n -> C_n, k -> a^k.
+  reason: For finite n both identify the automorphisms of the cyclic group of order n with the units modulo n; the zoo states it for Z/n with multiplication maps, this lesson for an abstract C_n = <a> with power maps, and the two are carried into each other by the isomorphism Z/n -> C_n, k -> a^k. The infinite cyclic group, in part 4, is only treated here.
 requires:
 - atom: grp.foundations.cyclic-group
   capability: read

@@ -28,6 +28,25 @@ references:
 - grp.products.internal-direct-product
 - grp.products.eg-no-decomposition
 - grp.products.sn-indecomposable
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The step turning a normal subgroup of order $2$ into a central element uses the definition of normality.
+- atom: grp.permutations.centre-of-sn
+  capability: apply
+  reason: For $n=3$ the trivial centre of $S_3$ rules out a normal subgroup of order $2$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: For $n=3$ the subgroup list gives the only subgroup of order $3$, namely $A_3$.
+- atom: grp.permutations.normal-subgroups-of-s4
+  capability: apply
+  reason: For $n=4$ the proof uses the complete list of normal subgroups of $S_4$.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: For $n \ge 5$ the proof uses the complete list of normal subgroups of $S_n$.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: The proof starts from the defining condition $N \cap K = \lbrace e \rbrace$ for an internal direct product.
 annotations:
   technique_note:
   - None from the registry. The list of normal subgroups is consulted and found to be a chain.

@@ -29,12 +29,16 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - Exercise 12 asks for the mirror image; the definition [[grp.cosets.inherited-property]] gives the
-    property "torsion-free", which has no finite witness, since the only finite torsion-free group is
-    trivial (every element of a finite group has finite order). In the other direction, being periodic
-    passes to quotients and to extensions ([[grp.cosets.lifting-from-quotient]]); torsion-free groups
-    are studied in [[grp.abelian.torsion-subgroup]].
+  - Exercise 12 asks for the mirror image; the definition [[grp.cosets.inherited-property]] gives the property "torsion-free",
+    which has no finite witness, since the only finite torsion-free group is trivial (every element of a finite
+    group has finite order). In the other direction, being periodic passes to quotients and to extensions ([[grp.cosets.lifting-from-quotient]]);
+    torsion-free groups are studied in [[grp.abelian.torsion-subgroup]].
 requires:
 - atom: grp.cosets.eg-quotients-by-centre-d4-q8
   capability: apply
   reason: The quotient of Q_8 by {1, -1} is a four-group.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B47.lean
+  declaration: Arche.Lessons.Sol.L1.B47.quotientGroup13
+  scope: All three properties are inherited by subgroups and fail for the quotient of Q8 by 1 and -1, which is a
+    four-group, and the abelian example Z x Z with its four-group quotient is checked.

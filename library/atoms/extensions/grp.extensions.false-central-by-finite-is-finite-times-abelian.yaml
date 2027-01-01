@@ -11,3 +11,13 @@ source:
   first: 316
   last: 326
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis is that the centre $Z(G)$ has finite index, so the definition of $Z(G)$ is used.
+- atom: grp.cosets.index
+  capability: read
+  reason: Having finite index in $G$ is the hypothesis, so the notion of the index of a subgroup is needed.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The conclusion says that $G$ is a direct product of a finite group and an abelian group.

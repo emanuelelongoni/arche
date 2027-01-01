@@ -37,3 +37,28 @@ source:
   last: 172
 references:
 - grp.sylow.eg-a5
+requires:
+- atom: grp.sylow.eg-a5
+  capability: read
+  reason: The five Sylow $2$-subgroups $V_i$ and the six Sylow $5$-subgroups are taken from the computed list for $A_5$.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: Both cases are conjugation actions of $A_5$ on families of its Sylow subgroups.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The kernel is not all of $A_5$ because the Sylow subgroups are conjugate and there is more than one.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The acting group $A_5$ and the ambient image $A_6$ are alternating groups acting on even permutations.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The kernel of each conjugation action is trivial because $A_5$ is simple.
+- atom: grp.permutations.an-has-no-subgroup-of-index-two
+  capability: apply
+  reason: The images are even because $A_5$ has no subgroup of index $2$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel statements use the kernel of the homomorphism from the action.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The kernel of each action is normal and is therefore either trivial or all of $A_5$.

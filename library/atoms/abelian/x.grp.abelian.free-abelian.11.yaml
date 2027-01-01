@@ -14,3 +14,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel $\ker f$ is asked for, so the reader needs the notion of homomorphism and its kernel.
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: A basis of $\ker f$ and a basis of $\mathbb{Z}^4$ containing it are requested, so the meaning of a basis of a free abelian group is needed.

@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Measure, then multiply
+  ask: 'What does the tensor $f \otimes w$ do as a linear map, and which linear maps $V \to W$ are sums of such maps?'
+  say: 'It measures $v$ with $f$ and multiplies $w$ by the result. So its image lies in one line. Sums of finitely many such maps are exactly the linear
+    maps whose image has finite dimension. If $V$ or $W$ has finite dimension, these are all linear maps.'
+- part: Lead the output back
+  ask: 'Why is the sum of the diagonal entries of an operator the same in every basis?'
+  say: 'On a space of finite dimension every operator is a sum of maps $f \otimes w$. The number $f(w)$ is linear in $f$ and in $w$, so there is exactly
+    one linear map with these values on the operators, and no basis was used. Calculated in any basis it is the sum of the diagonal entries.'
+- part: One argument after the other
+  ask: 'What are the linear maps from $U \otimes V$ to $W$, if one fills in one argument first?'
+  say: 'They correspond to the linear maps from $U$ to $\operatorname{Hom}(V, W)$: each $u$ gives the linear map $v \mapsto \sigma(u \otimes v)$. This is
+    an isomorphism in every dimension. For $W = K$ a bilinear form on $U \times V$ is the same as a linear map $U \to V^*$.'

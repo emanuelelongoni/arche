@@ -38,6 +38,31 @@ references:
 - grp.zoo.q-and-q-mod-z
 - tech.look-at-the-smallest-case
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.order.eg-groups-without-maximal-subgroups
+  capability: apply
+  reason: Part (a) uses that $\mathbb{Q}$ has no maximal subgroup.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: The group $\mathbb{Q}$ is abelian, so every subgroup is normal and a maximal normal subgroup would have to be a maximal subgroup.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Part (b) identifies the subgroups of $G/M$ with the subgroups of $G$ that contain $M$.
+- atom: grp.foundations.no-proper-subgroups
+  capability: apply
+  reason: Once $G/M$ has only its trivial subgroup and itself, the theorem on groups with only two subgroups makes its order prime.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The equality $[G:M]=|G/M|$ in part (b) uses that the order of the quotient group is the index.
+- atom: grp.abelian.subgroups-of-prufer
+  capability: apply
+  reason: Part (c) uses the Prüfer group $P$, which is infinite, and its finite proper subgroups.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Part (d) uses the list $n\mathbb{Z}$ of all subgroups of $\mathbb{Z}$ to see that $2n\mathbb{Z}$ lies strictly inside $n\mathbb{Z}$.
+- atom: grp.order.maximal-normal-subgroup-exists
+  capability: apply
+  reason: Part (e) invokes the theorem that a non-trivial finitely generated group has a maximal normal subgroup and hence a simple quotient.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]] in (a), (c), (d); [[tech.look-at-the-smallest-case]] in (f).'

@@ -18,3 +18,16 @@ source_proof_group:
 - grp.nilpotent.frattini-of-product.proof-two-inclusions
 - grp.nilpotent.frattini-of-product.proof-no-proper-supplement-in-the-product
 references: []
+requires:
+- atom: grp.nilpotent.frattini-of-product.proof-two-inclusions
+  capability: reconstruct
+  reason: This is the first proof whose quotation of the normal-subgroup theorem and use of maximal subgroups are being contrasted.
+- atom: grp.nilpotent.frattini-of-product.proof-no-proper-supplement-in-the-product
+  capability: reconstruct
+  reason: This is the supplement proof whose coordinate test of $\Phi(G) \times 1$ avoids a maximal subgroup of $G \times H$.
+- atom: grp.nilpotent.frattini-supplement
+  capability: state
+  reason: The comparison notes that both proofs use the supplement theorem and that finiteness enters through it.
+- atom: grp.nilpotent.frattini-of-normal-subgroup
+  capability: state
+  reason: The two-inclusions proof quotes this theorem for $\Phi(N) \le \Phi(G)$ for every normal subgroup $N$.

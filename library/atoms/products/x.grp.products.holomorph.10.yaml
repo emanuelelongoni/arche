@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The question asks for the centre of the group of maps $x \mapsto ax+b$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The maps act on $\mathbb{Z}/n$ with its additive group of residues.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: The coefficient $a$ is required to be a unit modulo $n$.

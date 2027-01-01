@@ -24,11 +24,48 @@ references:
 - grp.permutations.generators-of-sn
 - grp.permutations.sign
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: The images $P_w e_1,\dots,P_w e_n$ form the basis $e_{w(1)},\dots,e_{w(n)}$, so the criterion makes the corresponding linear map, and hence $P_w$, invertible.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The calculation $P_wP_v e_j=P_w e_{v(j)}=e_{w(v(j))}=P_{wv}e_j$ verifies the product-preserving condition for $w\mapsto P_w$.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Cayley's theorem supplies an injective homomorphism from a group of order $m$ into $S_m$, to which $w\mapsto P_w$ is then applied for $n=m$.
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Composition preserves the homomorphism property and injectivity, which turns the two injective maps into an injective homomorphism $G\to GL_m(F)$.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image of the injective homomorphism $G\to GL_m(F)$ is a subgroup, so it is a subgroup isomorphic to $G$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The exchange of two columns gives $\det P_\tau=-1$, and multiplicativity of $\det$ lets $\det P_w$ be compared with $\mathrm{sign}(w)$.
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign provides the homomorphism $w\mapsto\mathrm{sign}(w)$ and the values against which $w\mapsto\det P_w$ is compared on transpositions.
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: The transpositions generate $S_n$, so agreement of the two homomorphisms on transpositions forces agreement on every $w$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: '$P_w\in SL_n(F)$ is decided by the defining condition $\det P_w=1$.'
+- atom: ring.characteristic
+  capability: read
+  reason: When $F$ has characteristic $2$, the relation $-1=1$ makes every $P_w$ have determinant $1$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - For $n \ge 3$, (a) gives a second proof that $GL_n(F)$ is not abelian, since $S_n$ is not. The permutation
-    matrices form the group $W$ in the Bruhat decomposition [[grp.linear.bruhat]]. Part (c) is the connection
-    between the sign and the determinant recorded under Connections; with (a) it shows that $A_n$ is the
-    preimage of $SL_n(F)$ when the characteristic is not $2$.
+  - For $n \ge 3$, (a) gives a second proof that $GL_n(F)$ is not abelian, since $S_n$ is not. The permutation matrices
+    form the group $W$ in the Bruhat decomposition [[grp.linear.bruhat]]. Part (c) is the connection between the
+    sign and the determinant recorded under Connections; with (a) it shows that $A_n$ is the preimage of $SL_n(F)$
+    when the characteristic is not $2$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution10
+  scope: 'Over any field: w to P_w is an injective homomorphism into GL_n, every finite group of order m embeds
+    in GL_m, det P_w is the sign of w, and P_w lies in SL_n for every w in characteristic 2 and otherwise exactly
+    for even w.'

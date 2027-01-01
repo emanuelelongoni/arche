@@ -26,6 +26,16 @@ source:
   last: 208
 references:
 - grp.products.homs-out-of-product
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The groups are written additively and $\operatorname{Hom}(X,Y)$ gets its group law from addition in the abelian group $Y$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The arrays describe homomorphisms $\varphi \colon A\oplus B\to C\oplus D$ and sums of homomorphisms.
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The notation $A\oplus B$ and the inclusions and projections used to recover $f_{ij}$ come from the direct sum of abelian groups.
 relations:
 - relation: uses
   target: grp.products.homs-out-of-product

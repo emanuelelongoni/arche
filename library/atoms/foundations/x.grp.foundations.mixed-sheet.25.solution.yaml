@@ -32,15 +32,13 @@ source:
 solves: x.grp.foundations.mixed-sheet.25
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question
-    to counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
-    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
-    the identity to exponents.'
+  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to counting
+    the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity for the moduli, the
+    idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies the identity to exponents.'
 - atom: tech.pair-off-with-an-involution
-  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question
-    to counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
-    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
-    the identity to exponents.'
+  citation: '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to counting
+    the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity for the moduli, the
+    idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies the identity to exponents.'
 references:
 - grp.abelian.product-of-all-elements-sharp
 - grp.foundations.eg-exponent-two-group-of-order-eight
@@ -50,13 +48,37 @@ references:
 - tech.bezout-on-exponents
 - tech.pair-off-with-an-involution
 - x.grp.foundations.cyclic-by-counting.18
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The proof works inside the group $(\mathbb{Z}/n)^\times$ of units modulo $n$ and uses its elements and their inverses.
+- atom: grp.foundations.product-of-all-elements
+  capability: apply
+  reason: The theorem is applied to $(\mathbb{Z}/n)^\times$ to turn $W(n)$ into the product of the elements of order $2$, according to whether $x^2 \equiv 1 \pmod n$ has only the solutions $x \equiv \pm 1$ or another solution.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof identifies the class of $-1$ as an element of order $2$ and counts elements of order $2$ when $x^2 \equiv 1 \pmod n$ has extra solutions.
+- atom: nt.division.euclid
+  capability: apply
+  reason: In the remaining case the proof chooses integers $u, v$ with $ua + vb = 1$, which is Bézout's identity for $\gcd(a, b) = 1$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Part (a) puts the whole of $p^k$ into one factor of $(x-1)(x+1)$; part (b) combines $2$ with $p^k$, and later $a$ with $b$, when two coprime divisors divide the same integer.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: The existence of the odd prime factor $p$ when $n$ is not a power of $2$ comes from the fact that every number greater than one has a prime divisor.
 annotations:
   technique_note:
-  - '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to
-    counting the square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity
-    for the moduli, the idea of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies
-    the identity to exponents.'
+  - '[[tech.pair-off-with-an-involution]], through the product theorem, which reduces the question to counting the
+    square roots of $1$. The construction of $x$ from $ua + vb = 1$ is Bézout''s identity for the moduli, the idea
+    of [[grp.products.crt]]; it is not [[tech.bezout-on-exponents]], which applies the identity to exponents.'
   related_uses:
-  - '[[x.grp.foundations.cyclic-by-counting.18]], which counts the solutions of $x^2 \equiv 1 \pmod n$
-    for every $n$; [[grp.homs.cyclic-unit-groups]]: the moduli with $W(n) \equiv -1$ are exactly those
-    whose unit group is cyclic; [[grp.abelian.product-of-all-elements-sharp]].'
+  - '[[x.grp.foundations.cyclic-by-counting.18]], which counts the solutions of $x^2 \equiv 1 \pmod n$ for every
+    $n$; [[grp.homs.cyclic-unit-groups]]: the moduli with $W(n) \equiv -1$ are exactly those whose unit group is
+    cyclic; [[grp.abelian.product-of-all-elements-sharp]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.mixed_sheet_25
+  scope: For every n at least 1 the product of all units mod n is -1 when n is 1, 2, 4, p^k or 2p^k with p an odd
+    prime and k at least 1, and is 1 otherwise. The numerical instances n = 10 and n = 24 and the Wilson remark
+    are not stated separately.

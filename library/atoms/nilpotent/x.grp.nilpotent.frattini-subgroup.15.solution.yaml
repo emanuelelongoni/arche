@@ -26,6 +26,31 @@ references:
 - grp.nilpotent.wielandt-derived-in-frattini
 - grp.solvable.derived-subgroup
 - tech.supplement-a-maximal-subgroup
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It explains why containing every maximal subgroup proves $A \le \Phi(G)$, and what happens when there is no maximal subgroup.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The fact that the derived subgroup lies in every normal subgroup with abelian quotient gives $G' \le M$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms $G/M$ and computes its cosets $aM$ to show that the quotient is abelian.
+- atom: grp.cosets.subgroup-times-normal
+  capability: apply
+  reason: Since $A$ is normal, $AM = G$ is a subgroup and the product is used throughout the argument.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: It gives that $\Phi(G)$ is trivial in the cyclic group $G = C_2$ used for the first example.
+- atom: grp.nilpotent.frattini-of-product
+  capability: apply
+  reason: It computes the Frattini subgroup of the non-abelian example $C_2 \times S_3$ from the Frattini subgroups of the factors.
+- atom: grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+  capability: apply
+  reason: It supplies the triviality of $\Phi(S_3)$ needed to show $S_3' = A_3 \not\le \Phi(S_3)$.
+- atom: grp.solvable.eg-derived-subgroup-of-symmetric-groups
+  capability: apply
+  reason: It gives $S_3' = A_3$, which is non-trivial whereas $\Phi(S_3)$ is trivial.
 annotations:
   technique_note:
   - '[[tech.supplement-a-maximal-subgroup]].'

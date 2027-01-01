@@ -18,6 +18,16 @@ source:
 references:
 - grp.series.eg-chain-conditions-in-the-finitary-alternating-group
 - grp.series.false-max-n-passes-to-normal-subgroups
+requires:
+- atom: grp.series.chain-conditions
+  capability: state
+  reason: The theorem tracks how each of Max, Min, Max-n, Min-n, Max-sn and Min-sn passes between groups.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Part 3 concerns subnormal subgroups and the chain conditions on them.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Each part compares $G$ with the quotient $G/N$.
 relations:
 - relation: uses
   target: grp.cosets.dedekind-cancellation

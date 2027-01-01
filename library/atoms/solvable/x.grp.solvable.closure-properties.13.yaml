@@ -19,3 +19,13 @@ task:
   form: explore
 references:
 - grp.solvable.false-infinite-product-of-solvable-is-solvable
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The definition of $P_1$ and $P_{n+1}$ uses cycle notation such as $(1\,2)$ and the permutation $t$, so cycles must be understood.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The groups $P_n$ are given as generated subgroups, so the notation $P_1=\langle (1\,2)\rangle$ must be understood.
+- atom: grp.solvable.derived-series
+  capability: read
+  reason: Part (b) asks for $\operatorname{dl}(P_n)$ exactly, so the derived series and its length must be known.

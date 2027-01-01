@@ -13,3 +13,10 @@ source:
 references:
 - grp.solvable.closure-properties
 - grp.solvable.supersolvable-closure
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The claim supposes that $N$ and $G/N$ are supersolvable and concludes that $G$ is, so the definition of supersolvable group is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The hypothesis speaks of the quotient group $G/N$, so the reader needs the definition of the quotient by a normal subgroup.

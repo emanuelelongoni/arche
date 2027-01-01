@@ -48,3 +48,16 @@ references:
 - grp.extensions.commutator-pairing
 - grp.extensions.factor-set
 - grp.zoo.q8
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both cases pass to quotients $G/A$ and read representatives modulo the kernel.
+- atom: grp.cosets.centre
+  capability: read
+  reason: In Case 2 the kernel $A = \lbrace 1, -1 \rbrace$ is the centre of $Q_8$, so signs can be moved past products.
+- atom: grp.extensions.factor-set
+  capability: recognise
+  reason: The associativity identity $f(y, z)\, f(x, yz) = f(x, y)\, f(xy, z)$ with the conjugation twist is identified as the factor-set condition.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: Case 2 uses the multiplication rules of $Q_8$, such as $i^2=j^2=k^2=-1$ and $ij=k=-ji$, to compute the sign table.

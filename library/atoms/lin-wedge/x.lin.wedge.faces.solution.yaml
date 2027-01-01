@@ -1,0 +1,64 @@
+id: x.lin.wedge.faces.solution
+kind: solution
+cluster: lin-wedge
+status: draft
+title: Multiply out
+gist: The products of the faces are added like vectors.
+body: '*The answer*
+
+
+  (c) With $\langle a\wedge b,\,b\wedge c\rangle=(a\cdot b)(b\cdot c)-(a\cdot c)(b\cdot b)$ and so on, one adds
+  $\frac12$ times the sum $\langle a\wedge b,b\wedge c\rangle+\langle b\wedge c,c\wedge a\rangle+\langle c\wedge
+  a,a\wedge b\rangle$.
+
+
+  *The argument*
+
+
+  For $\omega,\eta\in\Lambda^2\mathbb R^n$ let $\langle\omega,\eta\rangle$ be the sum of the products of their coordinates,
+  and $|\omega|^2=\langle\omega,\omega\rangle$. By [[lin.wedge.areas]] $|v\wedge w|$ is the area of the parallelogram,
+  and for any two products $\langle v\wedge w,v''\wedge w''\rangle=(v\cdot v'')(w\cdot w'')-(v\cdot w'')(w\cdot
+  v'')$. For both sides are alternating and linear in $v,w$, and in $v'',w''$, and they agree for the vectors of
+  the standard basis.
+
+
+  *Step 1.* Part (a) holds. Multiply out, and use $a\wedge a=0$ and $-b\wedge a=a\wedge b$, $-a\wedge c=c\wedge
+  a$.
+
+
+  *Step 2.* Part (b) holds. If $a,b,c$ are perpendicular to each other, then $\langle a\wedge b,b\wedge c\rangle=(a\cdot
+  b)(b\cdot c)-(a\cdot c)(b\cdot b)=0$, and the same is true for the two other pairs. So $|a\wedge b+b\wedge c+c\wedge
+  a|^2=|a\wedge b|^2+|b\wedge c|^2+|c\wedge a|^2$. A triangle has half the area of its parallelogram, so divide
+  by $4$.
+
+
+  *Step 3.* Part (c) holds. In general the square of the sum contains twice the three mixed products. After the
+  division by $4$ this is $\frac12$ of their sum. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+solves: x.lin.wedge.faces
+requires:
+- atom: lin.wedge.areas
+  capability: apply
+  reason: Read areas from products.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiply out
+- id: s2
+  output: Part (b) holds.
+  title: A right corner
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Any corner
+  after:
+  - s1

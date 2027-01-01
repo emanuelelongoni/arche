@@ -25,6 +25,13 @@ source:
 references:
 - grp.sylow.existence.proof-wielandt-subsets
 - grp.sylow.pair-subsets-of-s3-and-c6
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The claim concerns $G$ translating its subsets of size $p^n$, which is the left-translation action on subsets.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The claim counts orbits of this action, so the definition of an orbit is needed.
 relations:
 - relation: contrasts-with
   target: grp.sylow.existence.proof-wielandt-subsets

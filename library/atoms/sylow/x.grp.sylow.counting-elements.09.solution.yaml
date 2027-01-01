@@ -20,6 +20,22 @@ references:
 - grp.sylow.elements-of-order-p
 - grp.sylow.no-simple-below-60
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: The counterexample $S_4$ has $n_3=4$ and $n_2=3$, and its Sylow $2$-subgroups meet in the four-group, by the theorem on subgroups of order $8$ and $3$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The count $1+8+15=24$ fills $S_4$ exactly using the order of the symmetric group $S_4$.
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The union of the three Sylow $2$-subgroups has $3 \times 8 - 3 \times 4 + 4=16$ elements by inclusion and exclusion.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Step (1)'s count of the $8$ elements of order $3$ is justified because subgroups of order $3$ have prime order.
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The common intersection is the Klein four-group of double transpositions of order $4$, whose elements are those of the normal four-group of $S_4$.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

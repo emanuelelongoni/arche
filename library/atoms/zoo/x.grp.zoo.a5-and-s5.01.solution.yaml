@@ -18,9 +18,39 @@ references:
 - grp.zoo.s4-cycle-types
 - grp.zoo.s5-classes
 - tech.conjugate-by-relabelling
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The element $(1\,2)(3\,4)$ and all listed permutations are read in cycle notation.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: The condition $\sigma c\sigma^{-1}=c$ is used as the equivalent form of commuting with $c$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The final split is between the listed permutations that lie in $A_5$ and those that do not.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The calculation of $\sigma c\sigma^{-1}$ by sending each label through $\sigma$ is the relabelling rule for conjugating permutations.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Comparing $\sigma c\sigma^{-1}$ with $c$ uses uniqueness of the disjoint cycle decomposition to conclude that the pairs $\lbrace 1,2\rbrace$ and $\lbrace 3,4\rbrace$ are preserved.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The count of $4$ choices for $\sigma(1)$ and then $2$ for $\sigma(3)$ gives $8$ permutations by the product rule.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The parity of each listed permutation is read from its cycles to decide membership in $A_5$.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The final sentence calls permutations odd or even, so the definition of parity is needed.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]].'
   related_uses:
-  - Part 4 of [[grp.zoo.s5-classes]]; the same eight permutations, fixing $5$, are the centraliser of
-    $(1\,2)(3\,4)$ in $S_4$ ([[grp.zoo.s4-cycle-types]]), a dihedral group of order $8$.
+  - Part 4 of [[grp.zoo.s5-classes]]; the same eight permutations, fixing $5$, are the centraliser of $(1\,2)(3\,4)$
+    in $S_4$ ([[grp.zoo.s4-cycle-types]]), a dihedral group of order $8$.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B7.lean
+  declaration: Arche.Lessons.Sol.L8.B7.s5_centralizer
+  scope: Points 1 to 5 are written 0 to 4. Proves the eight elements of S5 and the four of A5 commuting with (12)(34),
+    the relabelling formula and pair condition, that such permutations fix the fifth point, and the parities.

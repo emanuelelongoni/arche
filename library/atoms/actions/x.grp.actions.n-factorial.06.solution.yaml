@@ -25,6 +25,22 @@ references:
 - grp.sylow.normal-iff-unique
 - grp.sylow.order-pq
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.actions.small-primes-missing-from-h
+  capability: apply
+  reason: When $m\ge2$, the subgroup $H$ has index $m$ and $|H|=p^a$ has no prime factor smaller than $m$, so this theorem makes $H$ normal.
+- atom: grp.cosets.permutable-subgroups
+  capability: apply
+  reason: Because $H$ is normal, $H$ and $K$ permute, so $HK=KH$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: From $HK=KH$ it follows that the product $HK$ is a subgroup of $G$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|HK|=|H|\,|K|/|H\cap K|=p^{2a}/|H\cap K|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange forces this power of $p$ to divide $|G|=p^a m$, and since $p$ does not divide $m$ it is at most $p^a$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]]: $H \subseteq HK$ with $|HK| \le |H|$, and $K \subseteq

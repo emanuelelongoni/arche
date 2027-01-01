@@ -16,6 +16,25 @@ source:
 references:
 - grp.permutations.complete-group
 - grp.products.false-holomorph-is-g-times-g
+requires:
+- atom: grp.permutations.complete-group
+  capability: read
+  reason: The hypotheses $Z(G)=\lbrace e\rbrace$ and every automorphism inner are the definition of a complete group.
+- atom: grp.products.holomorph
+  capability: read
+  reason: The target $\operatorname{Hol}(G)$ and its semidirect-product description are used in the map $(g,h)\mapsto(gh^{-1},c_h)$.
+- atom: grp.products.holomorph-as-normaliser
+  capability: apply
+  reason: Part 1 identifies the holomorph with the normaliser $N_{\mathrm{Sym}(G)}(L)$.
+- atom: grp.products.left-and-right-translations
+  capability: apply
+  reason: The translations $\lambda(g)$ and $\rho(h)$ and the map $\Psi\colon G\times G\to \operatorname{Sym}(G)$ come from the theorem on left and right translations.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The first conclusion uses the definition of the internal direct product of the subgroups $L$ and $R$.
+- atom: grp.homs.conjugation-automorphism
+  capability: apply
+  reason: The element $c_h$ in the second isomorphism is conjugation $x \mapsto h x h^{-1}$, and this theorem shows that it is an automorphism of $G$.
 relations:
 - relation: specialises
   target: grp.series.complete-normal-subgroup-is-a-direct-factor

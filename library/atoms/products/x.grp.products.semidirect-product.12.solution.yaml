@@ -17,6 +17,25 @@ references:
 - grp.products.semidirect-structure
 - grp.products.semidirect-universal-property
 - grp.solvable.abelianisation-universal-property
+requires:
+- atom: grp.products.semidirect-structure
+  capability: apply
+  reason: The projection to the second coordinate is the surjection onto $C_3$, and the conjugation formula gives $(0,1)(x,0)(0,1)^{-1}=(2x,0)$.
+- atom: grp.products.semidirect-universal-property
+  capability: apply
+  reason: The restrictions of the homomorphism to the two coordinate factors are the two maps whose values the universal property describes.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It is used to compute the image of the conjugate and to split the value on $(x,j)$ into the two restrictions.
+- atom: grp.zoo.zn-is-a-group
+  capability: apply
+  reason: The solution writes the target as the additive residue group modulo $7$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The image of the restriction from the copy of $C_3$ has order dividing $3$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: As a subgroup of the order-$7$ target, that image also has order dividing $7$.
 annotations:
   technique_note:
   - None from the registry. The solution applies [[grp.products.semidirect-universal-property]] to an

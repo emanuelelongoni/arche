@@ -13,3 +13,13 @@ source:
 refutes: grp.products.false-normal-subgroups-are-products
 references:
 - grp.products.eg-equal-sign-pairs
+requires:
+- atom: grp.products.eg-equal-sign-pairs
+  capability: apply
+  reason: This example supplies the normal subgroup $E$ of order $18$ whose projections are both $S_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: To see that $E$ is not of the form $M \times N$ inside $S_3 \times S_3$, the product subgroup notion is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The counterexample must be a normal subgroup, so the definition of normality is what its verification establishes.

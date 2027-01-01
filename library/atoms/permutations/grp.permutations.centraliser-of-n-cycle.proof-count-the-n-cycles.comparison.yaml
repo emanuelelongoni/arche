@@ -19,3 +19,16 @@ source_proof_group:
 references:
 - grp.permutations.centraliser-of-permutation
 - x.grp.permutations.conjugacy.11
+requires:
+- atom: grp.permutations.centraliser-of-n-cycle.proof-count-the-n-cycles
+  capability: read
+  reason: The comparison contrasts this global proof, which needs the group finite and the count of $n$-cycles, with the one-point proof.
+- atom: grp.permutations.centraliser-of-n-cycle.proof-follow-one-point-round-the-cycle
+  capability: read
+  reason: The comparison relies on this proof's local argument, which uses only that $\gamma$ commutes with $\alpha$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The comparison speaks of the centraliser of any cycle, so the reader needs the notion of the elements that commute with a given element.
+- atom: grp.permutations.centraliser-of-permutation
+  capability: read
+  reason: The comparison identifies the counting proof as part 1 of this theorem and the one-point proof as its renaming proof.

@@ -17,8 +17,8 @@ source:
 solves: x.grp.zoo.dicyclic-groups.11
 techniques:
 - atom: tech.recognise-a-product-from-inside
-  citation: '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads
-    off a theorem of this lesson.'
+  citation: '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads off a theorem
+    of this lesson.'
 references:
 - grp.classification.order-2p
 - grp.cosets.product-formula
@@ -28,11 +28,45 @@ references:
 - grp.zoo.dicn-element-orders
 - tech.recognise-a-product-from-inside
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.zoo.dicn
+  capability: read
+  reason: The answer uses $\mathrm{Dic}_5$ of order $20$ and its standard generator $a$.
+- atom: grp.zoo.dicn-element-orders
+  capability: apply
+  reason: The only element of order $2$ in $\mathrm{Dic}_5$ is $a^5$ by the element-order theorem.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The conjugate $gzg^{-1}$ has order $2$ because conjugates have the same order.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: There is a subgroup $P$ of order $9$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $9=3^2$ is abelian.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of $P\cap\langle z\rangle$ divides both $9$ and $2$, so the intersection is trivial.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product $P\langle z\rangle$ has $9\cdot 2=18$ elements.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Once every two elements $pz^\epsilon$ and $qz^\delta$ commute, the group $G$ is abelian.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof starts with an element $z$ of order $2$ and its subgroup $\langle z\rangle$.
 annotations:
   technique_note:
-  - '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads off a
-    theorem of this lesson.'
+  - '[[tech.recognise-a-product-from-inside]] in (b); none from the registry in (a), which reads off a theorem of
+    this lesson.'
   related_uses:
   - 'An element that is the only one of its kind is fixed by every conjugation: this is [[tech.show-normal-by-uniqueness]]
-    applied to an element instead of a subgroup. The product decomposition is the one used for groups
-    of order $2p$ in [[grp.classification.order-2p]].'
+    applied to an element instead of a subgroup. The product decomposition is the one used for groups of order $2p$
+    in [[grp.classification.order-2p]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert11
+  scope: Part (a) for Mathlib's QuaternionGroup 5, part (b), the general decomposition G = M x <z>, that every group
+    of odd order below 21 is commutative, and that C2 x (C7 semidirect C3) is a non-commutative group of order 42
+    with one element of order 2. That a subgroup of order m always exists is not proved, as in the text.

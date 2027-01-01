@@ -18,6 +18,19 @@ references:
 - grp.free.false-finite-order-elements-lie-in-the-factors
 - grp.free.false-length-of-a-power
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The junction of $[s, t, s]$ with itself contains $s$ and $s$ from the same factor, and the successive merges and deletions give the reduced form $[\,]$ according to the free-product rule.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The merge of $ss$ to an identity letter uses that $s$ has order $2$ in the factor $C_2$.
+- atom: grp.free.free-product-normal-form
+  capability: apply
+  reason: Since $[s, t, s]$ is a nonempty reduced sequence, uniqueness of the reduced form shows that $w \ne e$, while $w^2 = e$ gives its order.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusions $w^2 = e$ and that $w$ has order $2$ use the definition of the order of an element.
 annotations:
   technique_note:
   - None from the registry. Each step is tested against the definition of a reduced sequence.

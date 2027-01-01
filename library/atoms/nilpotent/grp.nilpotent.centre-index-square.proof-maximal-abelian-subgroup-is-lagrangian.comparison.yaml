@@ -19,3 +19,13 @@ source_proof_group:
 - grp.nilpotent.centre-index-square.proof-split-off-hyperbolic-pairs
 - grp.nilpotent.centre-index-square.proof-maximal-abelian-subgroup-is-lagrangian
 references: []
+requires:
+- atom: grp.nilpotent.centre-index-square.proof-split-off-hyperbolic-pairs
+  capability: read
+  reason: The comparison describes how the hyperbolic-pair proof builds $B \times B$ and uses an element of order equal to the exponent.
+- atom: grp.nilpotent.centre-index-square.proof-maximal-abelian-subgroup-is-lagrangian
+  capability: read
+  reason: The comparison contrasts its orthogonal-subgroup argument, which determines the order of every maximal abelian subgroup but not the shape of $G/Z$.
+- atom: grp.abelian.exponent
+  capability: read
+  reason: The statement that the hyperbolic-pair proof needs an element of order equal to the exponent uses the theorem that an abelian group attains its exponent.

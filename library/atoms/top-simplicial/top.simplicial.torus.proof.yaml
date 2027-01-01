@@ -26,6 +26,28 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: apply
+  reason: The computation uses the chains, boundary map, and homology groups of the given simplicial complex.
+- atom: mod.sequences.complex
+  capability: read
+  reason: The proof identifies $H_1(T)$ with the kernel on the quotient by boundaries and uses the corresponding kernel-description.
+- atom: mod.kernel.quotient
+  capability: read
+  reason: The chain quotient $C_1/\partial C_2$ and its free basis are formed as a quotient of an abelian group.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Connectedness of the edges among all vertices identifies the zeroth homology group with the integers.
+- atom: grp.abelian.rank-of-free-abelian
+  capability: apply
+  reason: The ranks of free abelian chain groups and of the image of the boundary are compared to count the remaining generators.
+- atom: grp.abelian.subgroups-of-free-abelian
+  capability: apply
+  reason: The kernel of the boundary on $C_2$ is free because it is a subgroup of a free abelian group.
+- atom: grp.abelian.surjection-onto-free-splits
+  capability: apply
+  reason: Surjections onto free abelian images split, which turns the known rank $21-8=13$ and the rank of $C_2$ into the rank one of the kernel.
 proves: top.simplicial.torus
 parts:
 - id: idea

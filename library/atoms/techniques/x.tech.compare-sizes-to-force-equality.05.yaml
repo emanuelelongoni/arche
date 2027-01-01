@@ -16,3 +16,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The statements concern every homomorphism from a group of order $35$ or $21$ to the target group $S_4$.
+- atom: grp.zoo.s4
+  capability: read
+  reason: Both parts use $S_4$ as the codomain and its order $24$.

@@ -24,6 +24,22 @@ references:
 - grp.extensions.twisted-classes
 - grp.products.semidirect-isomorphism-criterion
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.extensions.extension
+  capability: apply
+  reason: The construction specifies the maps $\iota$ and $\iota'$ from $N$ and the common surjection $\pi$ from $D_4$, so these are two extensions of $V_4$ by $C_2$.
+- atom: grp.extensions.outer-action
+  capability: apply
+  reason: Conjugation by a lift $r$ of $q$ determines the action of $Q$ on $N$ through $\iota$ and through $\iota'$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: The subgroup $K = \lbrace e, r^2, s, r^2 s \rbrace$ has index $2$ in $D_4$ and is therefore normal, so it can be the kernel of $\pi$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $D_4/K$ of order $2$ supplies the surjection $\pi$ with kernel $K$ onto $C_2$.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The kernel $N = V_4 = \lbrace e, a, b, c \rbrace$ has three non-identity elements, so the two assignments of $a, b, c$ give the two actions compared.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]]: the action must be non-trivial and $N$ must have automorphisms

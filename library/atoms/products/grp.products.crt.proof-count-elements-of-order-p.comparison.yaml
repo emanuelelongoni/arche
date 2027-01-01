@@ -23,3 +23,22 @@ source_proof_group:
 - grp.products.crt.proof-count-elements-of-order-p
 references:
 - grp.products.eg-solve-by-idempotents
+requires:
+- atom: grp.products.crt.proof-order-of-one-one
+  capability: reconstruct
+  reason: The comparison describes the order proof as reading the common value as the order of $\theta(1) = (1, 1)$.
+- atom: grp.products.crt.proof-kernel-and-counting
+  capability: reconstruct
+  reason: The comparison describes the kernel proof as reading the same fact as the index of the kernel of $\pi$.
+- atom: grp.products.crt.proof-bezout-idempotents
+  capability: reconstruct
+  reason: The comparison identifies the explicit-inverse proof as the one that computes using Bézout.
+- atom: grp.products.crt.proof-count-elements-of-order-p
+  capability: reconstruct
+  reason: The comparison identifies the element-counting proof as working only for the converse and finding the obstruction at a prime $p$ with its copy of $C_p \times C_p$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The comparison says the kernel proof uses the first isomorphism theorem to obtain the size of the image when the gcd is not $1$.
+- atom: grp.homs.order-of-image-index
+  capability: apply
+  reason: The comparison's starting identity uses that the order of $\theta(1) = (1, 1)$ is the index of the kernel of $\pi$.

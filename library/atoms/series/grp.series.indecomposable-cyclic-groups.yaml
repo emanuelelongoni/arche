@@ -17,6 +17,16 @@ source:
 references:
 - grp.abelian.false-indecomposable-is-cyclic
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.series.indecomposable-group
+  capability: read
+  reason: The theorem says which of these groups are indecomposable and describes the only Remak decomposition of $C_n$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Parts 1 and 2 are about the finite cyclic groups $C_n$ and their subgroups.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: Part 3 is a claim about $\mathbb{Q}$ and the Prüfer groups $\mathbb{Z}(p^\infty)$, which have to be known as groups.
 relations:
 - relation: uses
   target: grp.products.cyclic-coprime-splitting

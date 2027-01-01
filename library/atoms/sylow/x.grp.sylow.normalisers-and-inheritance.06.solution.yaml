@@ -30,6 +30,19 @@ references:
 - tech.narrow-the-sylow-count
 - tech.pass-through-a-characteristic-subgroup
 - tech.show-normal-by-uniqueness
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The counts $n_5(N)$ and $n_7(N)$ are forced to be $1$ by the divisor and congruence conditions of the Sylow counting theorem.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Because the counts are $1$, the Sylow $5$-subgroup $P_5$ and the Sylow $7$-subgroup $P_7$ are normal in $N$.
+- atom: grp.sylow.normal-sylow-of-normal-subgroup
+  capability: apply
+  reason: The theorem identifies a normal Sylow subgroup of the normal subgroup $N$ as normal in $G$, so it applies to $P_5$ and $P_7$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem restricts a subgroup of $N$ to order $1$, $5$, $7$ or $35$, leaving no subgroups beyond those already listed.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.pass-through-a-characteristic-subgroup]], [[tech.show-normal-by-uniqueness]].'

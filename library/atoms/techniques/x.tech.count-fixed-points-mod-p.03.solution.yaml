@@ -20,6 +20,19 @@ references:
 - grp.permutations.conjugacy-is-cycle-type
 - grp.permutations.cycle-decomposition
 - grp.permutations.order-from-cycle-type
+requires:
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives that the order of $\sigma$ is the least common multiple of its cycle lengths, so all cycles have length $1$ or $3$.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Fixed points are counted as the cycles of length $1$ in $\sigma$.
+- atom: grp.permutations.cycle-decomposition
+  capability: apply
+  reason: Every permutation is a product of disjoint cycles, so the cycle lengths of $\sigma$ can be listed and counted.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The hypothesis says that the order of $\sigma$ is $3$.
 annotations:
   technique_note:
   - None from the registry. The solution reads off the cycle type.

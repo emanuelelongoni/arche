@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The group $G=\langle a, b \mid a^2, b^2, (ab)^n \rangle$ is given by a presentation, so its generators and relators must be understood.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion says that $\bar a\bar b$ has order exactly $n$ in $G$.

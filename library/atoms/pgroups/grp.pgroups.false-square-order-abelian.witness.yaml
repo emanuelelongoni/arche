@@ -12,3 +12,10 @@ source:
   last: 340
 refutes: grp.pgroups.false-square-order-abelian
 references: []
+requires:
+- atom: grp.pgroups.dihedral-quaternion-semidihedral
+  capability: read
+  reason: The witness uses the dihedral group $D_8$ of order $16=4^2$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: To refute the assertion, $D_8$ must be seen not to be abelian.

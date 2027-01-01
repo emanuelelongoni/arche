@@ -29,9 +29,36 @@ references:
 - grp.foundations.order-of-power-infinite
 - grp.foundations.powers-of-a-power
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The formula $|g^k|=n/\gcd(n,k)$ proves the divisibility in the first claim and computes $|g^2|$ and $|g^6|$ in the others.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: From $g^{30}=(g^6)^5=e$ the criterion gives that $n=|g|$ is finite and divides $30$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The exponent laws produce $g^{30}=(g^6)^5$ and $g^8=(g^4)^2$.
+- atom: grp.foundations.order-of-power-infinite
+  capability: apply
+  reason: The witness $g=1$ has $2=2\cdot1$ of infinite order by this theorem, so $|g^2|=|g|$ can hold without $g$ having finite order.
+- atom: grp.foundations.eg-standard-cyclic-groups
+  capability: read
+  reason: The integer $1$ under addition is the infinite-order element used as the witness in the third claim.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: Part 2 says $g^4$ and $g^8$ have the same set of powers because $\gcd(12,4)=\gcd(12,8)$.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The element $1$ in the residue groups modulo $n$ and modulo $10$ supplies the examples in the second and fifth claims.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], in (c).'
   related_uses:
   - '[[grp.foundations.false-same-order-same-power]] for (e); [[grp.foundations.false-every-element-has-finite-order]]
     for the test in (c).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.order_of_power_true_false
+  scope: All five verdicts with proofs or witnesses, including the repaired version of (c) and the general remark
+    in (e).

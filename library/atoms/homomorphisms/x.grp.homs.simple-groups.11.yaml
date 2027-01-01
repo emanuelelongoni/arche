@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The equivalence is about when a non-trivial group is simple, so its definition is essential.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The condition speaks of the conjugacy class of each $x \ne e$, so conjugacy classes must be defined.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The condition says that a conjugacy class generates $G$, so the meaning of generating a group is needed.

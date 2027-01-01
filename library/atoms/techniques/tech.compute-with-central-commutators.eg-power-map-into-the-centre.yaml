@@ -33,3 +33,22 @@ references:
 - tech.compute-with-central-commutators.eg-heisenberg-exponent
 - tech.compute-with-central-commutators.false-odd-exponent-without-centrality
 - tech.compute-with-central-commutators.false-squaring-in-class-two
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The hypothesis $x^n \in Z(G)$ and the conclusion that the image lies in the centre use the definition of $Z(G)$.
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: The equality $[y,x]^n=[y^n,x]$ comes from the theorem on powers of a commutator that commutes with both elements.
+- atom: grp.solvable.power-of-product-with-central-commutator
+  capability: apply
+  reason: The product formula $(xy)^n=x^n y^n [y,x]^{n(n-1)/2}$ is the collection formula under the centrality hypothesis.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The assertion that $x \mapsto x^n$ is a homomorphism is verified against the definition after the formula $(xy)^n=x^n y^n$.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: 'The kernel $\lbrace x : x^n = e \rbrace$ is then normal because it is the kernel of this homomorphism.'
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image is a subgroup of $Z(G)$ because the image of a homomorphism is a subgroup.

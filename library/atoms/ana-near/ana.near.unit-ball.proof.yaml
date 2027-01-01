@@ -3,11 +3,12 @@ kind: proof
 cluster: ana-near
 status: draft
 title: The sum of two vectors as an average
-gist: The sum of two vectors, divided by the sum of their lengths, is an average of two vectors of length one.
+gist: The sum of two vectors other than zero, divided by the sum of their lengths, is an average of two vectors of
+  length one.
 body: |-
   *The idea*
 
-  Divide $v$ and $w$ by their lengths. Both quotients lie in $B$. The sum $v+w$ points in the direction of a weighted average of the two, with weights in proportion to the lengths.
+  If $v$ or $w$ is $0$, there is nothing to show. Otherwise divide $v$ and $w$ by their lengths. Both quotients lie in $B$. The sum $v+w$, divided by the sum of the lengths, is a weighted average of the two, with weights in proportion to the lengths.
 
   *The argument*
 
@@ -25,7 +26,7 @@ references: []
 proves: ana.near.unit-ball
 techniques:
 - atom: tech.scale-to-size-one
-  citation: The vectors $v$ and $w$ are divided by their lengths and then lie in the unit ball. The sum $v+w$, divided
+  citation: If $v$ and $w$ are not $0$, they are divided by their lengths and then lie in the unit ball. The sum $v+w$, divided
     by the sum of the lengths, is an average of the two, so it is in the ball. Multiplying back gives the claim.
   distance: 1
   span:

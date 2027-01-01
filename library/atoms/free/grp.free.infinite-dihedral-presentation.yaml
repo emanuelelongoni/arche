@@ -20,6 +20,16 @@ source:
 references:
 - grp.free.dihedral-presentation
 - grp.zoo.infinite-dihedral
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Both statements describe $D_\infty$ by a presentation such as $\langle s, t \mid s^2,\ t^2 \rangle$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: Each presented group is claimed to be isomorphic to $D_\infty$ by a given assignment of generators.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The theorem says which elements, such as $st$, $r$ and $r^k s$, have infinite order or order $2$.
 relations:
 - relation: specialises
   target: grp.free.free-product-presentation

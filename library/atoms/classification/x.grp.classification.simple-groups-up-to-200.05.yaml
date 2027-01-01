@@ -13,3 +13,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The problem assumes a non-abelian simple group $G$.
+- atom: grp.cosets.index
+  capability: read
+  reason: It asks for subgroups of index $2$, $3$, $4$ or $5$.
+- atom: grp.zoo.a5
+  capability: read
+  reason: The final conclusion is that $G$ is isomorphic to $A_5$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The conclusion uses the notion of an isomorphism from $G$ to $A_5$.

@@ -15,11 +15,21 @@ body: |-
 
   *Step 2.* Part (b) holds. For $n=0$ it is clear. For $n\ge1$ consider a strip of length $m+n-1$, which has $F_{m+n}$ tilings, and the place after the length $m-1$. If no tile lies across it, the parts of the lengths $m-1$ and $n$ are tiled separately, in $F_mF_{n+1}$ ways. If a long tile lies across it, the parts of the lengths $m-2$ and $n-1$ remain, with $F_{m-1}F_n$ tilings; for $m=1$ this case does not occur, and $F_0=0$.
 
-  *Step 3.* Part (c) holds. Two neighbouring Fibonacci numbers have no common divisor except $1$, because a common divisor of $F_{n+1}$ and $F_n$ divides $F_{n-1}$, and so on down to $F_1=1$. For $m\ge1$ it follows from (b) that $\gcd(F_m,F_{m+n})=\gcd(F_m,F_{m-1}F_n)=\gcd(F_m,F_n)$. So the greatest common divisor does not change when the smaller index is subtracted from the larger one. The Euclidean algorithm leads to the indices $\gcd(m,n)$ and $0$, and $F_0=0$. $\blacksquare$
+  *Step 3.* Part (c) holds. Two neighbouring Fibonacci numbers have no common divisor except $1$, because for $n\ge1$ a common divisor of $F_{n+1}$ and $F_n$ divides $F_{n-1}$, and so on down to $F_1=1$ and $F_0=0$. For $m\ge1$ it follows from (b) that $\gcd(F_m,F_{m+n})=\gcd(F_m,F_{m-1}F_n)=\gcd(F_m,F_n)$. So if both indices are positive, the greatest common divisor does not change when the smaller index is subtracted from the larger one. The sum of the indices becomes smaller, so after finitely many steps one of them is $0$. The other is then $\gcd(m,n)$, and $\gcd(F_{\gcd(m,n)},F_0)=F_{\gcd(m,n)}$, since $F_0=0$. If one index is $0$ from the beginning, no step is needed. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The tiling counts are added over the two cases for the last tile and over whether a long tile crosses the chosen place.
+- atom: nt.division.euclid
+  capability: apply
+  reason: The equality $\gcd(F_m,F_{m+n})=\gcd(F_m,F_{m-1}F_n)$ and the descent to the indices $\gcd(m,n)$ and $0$ use the Euclidean algorithm for greatest common divisors.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From neighbouring Fibonacci numbers having no common divisor except $1$, Euclid's lemma changes $\gcd(F_m,F_{m-1}F_n)$ into $\gcd(F_m,F_n)$.
 proves: comb.count.fibonacci
 parts:
 - id: idea

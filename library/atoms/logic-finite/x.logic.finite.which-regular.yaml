@@ -16,6 +16,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: The question asks which sets of words over $\{0,1\}$ are regular, so the reader needs the notion of a regular language accepted by an automaton.
 exercises:
 - atom: logic.automata.myhill-nerode
   capability: select

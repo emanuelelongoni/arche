@@ -20,3 +20,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: The statements compare $\langle S\rangle$, $\langle T\rangle$, $\langle S\cup T\rangle$ and $\langle S\cap T\rangle$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: Part (e) uses the join $\langle S\rangle\vee\langle T\rangle$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (f) assumes that every element of $S$ has finite order.

@@ -20,6 +20,25 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: The proof uses the groups $C_n$, their cycles and boundaries, the homology groups, and the induced map of a simplicial map.
+- atom: top.simplicial.boundary
+  capability: apply
+  reason: It is used that the chain map of a simplicial map commutes with the boundary, so it preserves cycles and boundaries.
+- atom: lin.bilinear.trace
+  capability: read
+  reason: The alternating sums in the statement are expressed with traces of linear maps on the chain groups.
+- atom: lin.coords.between
+  capability: apply
+  reason: The trace formula on a subspace and its quotient is read in a basis of the whole space containing a basis of the invariant subspace.
+- atom: lin.spaces.isomorphism
+  capability: apply
+  reason: The boundary identifies the quotient by the kernel with the image, so the trace on the quotient can be compared with the trace on boundaries.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: The first formula is obtained by the same argument with dimensions, so the dimension of each successive quotient is used.
 proves: top.simplicial.euler
 parts:
 - id: idea

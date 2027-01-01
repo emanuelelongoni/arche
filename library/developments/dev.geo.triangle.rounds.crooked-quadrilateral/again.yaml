@@ -1,0 +1,14 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A round
+  ask: What is a round, and which two rounds make a square or a point of every quadrilateral?
+  say: Each new corner is the point about which the turn by $k \cdot \frac{360^\circ}n$ against the clock carries one corner to the next. For four corners
+    one takes the middles ($k = 2$) and one kind of squares, in any order. With $k = 3$ a square against the clock comes out, or a point exactly if $c_1 = 0$. With $k = 1$ a square with
+    the clock comes out, or a point exactly if $c_3 = 0$.
+- part: Take the polygon apart
+  ask: What does a round do to the parts of a polygon?
+  say: It multiplies the part $e_l$ by $\frac{\zeta^l - \zeta^k}{1 - \zeta^k}$. This is $1$ for the mean and $0$ for $l = k$. So each round deletes one
+    part. After the rounds with all $k$ from $1$ to $n - 1$ except $m$ only the mean and the part $e_m$ can be left. For $m = 1$ and $m = n - 1$ this is a
+    regular polygon or a point.
+- part: When only a point is left
+  ask: When does only a point remain?
+  say: Exactly if the part that was to be kept was not there from the beginning.

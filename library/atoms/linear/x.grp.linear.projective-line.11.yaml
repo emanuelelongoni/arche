@@ -18,3 +18,16 @@ task:
   form: explore
 references:
 - grp.linear.eg-six-values-of-the-cross-ratio
+requires:
+- atom: grp.linear.cross-ratio
+  capability: read
+  reason: Part (a) asks for $\operatorname{cr}(0,1,2,3)$ in $\mathbb{F}_7$, and part (b) asks when the six cross-ratio values are not distinct.
+- atom: grp.linear.eg-six-values-of-the-cross-ratio
+  capability: read
+  reason: The six reordered values $\lambda$, $1/\lambda$, $1-\lambda$, $1/(1-\lambda)$, $(\lambda-1)/\lambda$ and $\lambda/(\lambda-1)$ are exactly those supplied by this example.
+- atom: ring.characteristic
+  capability: read
+  reason: Part (b) says explicitly that the answer depends on the characteristic of $F$.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The computation in part (a) is carried out in the prime field $\mathbb{F}_7$.

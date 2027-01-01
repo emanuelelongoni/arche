@@ -39,6 +39,19 @@ references:
 - tech.count-two-ways
 - tech.count-two-ways.eg-commuting-probability
 - x.grp.permutations.conjugacy.13
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: Products are computed from the normal forms, including $s r^k s = r^{-k}$ and $r^j s\cdot r^i s = r^{j-i}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition $r^{2k}=e$ is decided by the order $n$ of $r$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The sets of elements commuting with a fixed rotation or reflection are the centralisers whose sizes are listed.
+- atom: grp.actions.commuting-pairs
+  capability: apply
+  reason: The same commuting pairs sorted by conjugacy classes number $k|G|=2nk$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]].'

@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: a-road-from-a-map
+  title: A road from a map
+  question: |-
+    Take a real closed road or path without crossings from a map: a running track, a road around a lake, the wall of an old town.
+
+    1. Choose at least fifteen points on it, in the order in which one passes them, and read off their coordinates. Check that the polygon through them has no crossings, and take more points if it has. Compute the outer angles of this polygon, with their signs, and their sum.
+    2. Estimate from your numbers where the road bends most, and how large the radius is there. Repeat it with twice as many points. Which of your results stay, and which change?
+    3. How much longer is a lane at the distance of $3$ metres outside? Say first how you fill in the road between your points, which lane you mean, and what you do where it meets itself. Then estimate its length for this road, and compare the difference with $6\pi$ metres.
+    4. For which distances does this comparison fail on your road, and why?
+  good:
+    - "The points and the scale of the map are given, so that somebody else can check the calculation."
+    - "It is said which result is exact for every polygon without crossings and which is only an estimate for the road, and what the points cannot show, such as a narrow bend between two of them."
+    - "The estimate of the radius comes with a reason why it can be wrong, and the second calculation is used to judge this."
+    - "In 4. the lane is compared with the sharpest bend to its side, and also with places where two parts of the road come close to each other."
+  note: "The straight sides of a polygon have the curvature $0$, and at its corners the curvature is not defined. A usual estimate at a corner is the outer angle divided by the mean length of its two sides. Small errors in the coordinates disturb it a lot if the points are close together. So more points need not give a better result."
+  why: Curvature is defined by derivatives, and a map gives only points. The sum of all turns is safe against small errors, and the single bend is not. It is worth having seen this with your own numbers.
+- id: a-roller-of-your-own
+  title: A roller of your own
+  question: |-
+    Make a shape that is no circle and that has the same width in all directions.
+
+    1. Describe it exactly, either by its radius $\varrho(\theta)$ as a function of the direction or by arcs of circles. It should not be one of the shapes from the reading.
+    2. Prove that it closes, that it bends to one side everywhere, and that its width is constant.
+    3. Compute its perimeter and its area, and compare the area with that of the disc of the same width.
+    4. Cut it out of strong cardboard and let it roll between two rulers. Does its centre of mass stay at the same height? Explain what you see.
+  good:
+    - "The description is so exact that another person can draw the same shape."
+    - "The proof of the constant width does not rest on a drawing. Closing and bending to one side are treated separately."
+    - "The area is computed, and it is smaller than that of the disc."
+    - "It is clear why a board on such rollers moves evenly, and why a wheel with a fixed axle in this shape does not."
+  note: "With radii you need $\\varrho(\\theta) + \\varrho(\\theta + \\pi) = d$ and the condition for closing, and $\\varrho$ must stay positive. Waves with odd numbers from $3$ on do it. With arcs you can begin with a star whose sides have equal lengths."
+  why: A coin that is not round must still fit into every slot. Whoever has built such a shape once no longer believes that equal width means round.
+- id: the-price-of-a-knot
+  title: The price of a knot
+  question: |-
+    A closed polygon in space with a knot must turn by at least two full turns. How close can one come with few corners?
+
+    1. Write down the coordinates of the corners of a knotted polygon with at least six corners, not the one from the reading. Explain with a drawing with crossings why it is knotted.
+    2. Compute its total turn. Improve it by moving corners. How small do you get?
+    3. Choose one direction in which no side is level and count the summits. Then choose many directions by chance, evenly over the sphere, leave out those with a level side, and compute the mean number of summits. Compare it with 2.
+    4. Prove that no knotted polygon has the total turn $4\pi$ exactly, or say where your attempt gets stuck.
+  good:
+    - "The polygon has no crossings in space, and this has been checked, at least with a program."
+    - "The argument for the knot names an invariant or a theorem, and does not only say that one cannot untie it."
+    - "The comparison in 3. gives the number of directions and a rough size of the error by chance."
+    - "In 4. it is clear what is proved and what is only believed."
+  note: "The total turn is $2\\pi$ times the mean number of summits, and with only one summit in a direction without a level side there is no knot. So with exactly $4\\pi$ almost every direction would have to show exactly two summits. Look for directions close to a corner that show more."
+  why: The bound is a theorem about all knots, and a good example is a search. The two together show how sharp a theorem is.

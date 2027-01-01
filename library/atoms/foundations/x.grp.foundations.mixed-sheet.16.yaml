@@ -17,3 +17,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The group $R$ has $24$ elements and parts (a) and (b) speak of orders of subgroups and divisors of $24$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Part (a) asks for the elements of each order, and part (b) counts solutions of $x^d = e$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (a) asks how many cyclic subgroups of each order $R$ has, and part (c) asks whether $R$ is cyclic.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Parts (b) and (c) use powers $x^d$ and $x^m$ in the equations $x^d = e$ and $x^m = e$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Part (c) asks whether $R$ is abelian and must be answered from the counts alone.

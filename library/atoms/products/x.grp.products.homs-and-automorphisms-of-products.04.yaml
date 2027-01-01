@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The problem asks for the order of $\operatorname{Aut}(C_4\times C_2)$ and for the identification of a group of order $8$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The group to be determined is the automorphism group of $C_4\times C_2$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The group $C_4\times C_2$ is built from cyclic groups of orders $4$ and $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group whose automorphisms are sought is the direct product $C_4\times C_2$.

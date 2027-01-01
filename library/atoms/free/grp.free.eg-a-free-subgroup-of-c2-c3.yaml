@@ -21,3 +21,10 @@ source:
 references:
 - grp.free.free-product-contains-free-group
 - grp.free.psl2z-is-free-product
+requires:
+- atom: grp.free.free-product-contains-free-group
+  capability: apply
+  reason: The example applies this theorem with $G = C_3$, $H = C_2$, $g_1 = b$, $g_2 = b^2$ and $h = a$ to obtain the two generators.
+- atom: grp.free.free-product
+  capability: read
+  reason: The reduced sequences written as $[b, \mathbf{a}, b^2, a]$ and their junction cancellations use multiplication in the free product $C_2 \ast C_3$.

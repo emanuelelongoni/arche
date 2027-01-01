@@ -1,0 +1,50 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$B^*$ contains *all* linear $f$ on $X$ with $|f(x)| \le \|x\|$'
+- id: B
+  says: 'there is one common bound: $|f(x)| \le \|x\|$ for all $f \in B^*$'
+- id: C
+  says: 'near means: near at finitely many vectors $x$'
+- id: D
+  says: '$X$ has a countable dense subset (for part (b))'
+lines:
+- says: 'Let $Y$ be the product of the intervals $[-\|x\|, \|x\|]$, one for each $x \in X$. It is compact. Its points are the functions with $|f(x)| \le \|x\|$, and among them the linear ones form a closed set, because $f(x + y) = f(x) + f(y)$ and $f(tx) = tf(x)$ look at finitely many places.'
+  uses: []
+- says: '$B^*$ is a part of $Y$.'
+  uses: [B]
+- says: '$B^*$ is exactly the closed set of the linear points in $Y$.'
+  uses: [1, 2, A]
+- says: 'The topology that $B^*$ has as a part of $Y$ is the given one.'
+  uses: [2, C]
+- says: 'So $B^*$ is a closed part of a compact space, and it is compact.'
+  uses: [1, 3, 4]
+- says: 'Let $x_1, x_2, \dots$ be dense, and let $(f_n)$ be a sequence in $B^*$. The diagonal choice gives a subsequence that converges at every $x_i$.'
+  uses: [B, D]
+- says: 'It converges at every $x \in X$, since $|f_k(x) - f_l(x)| \le 2\|x - x_i\| + |f_k(x_i) - f_l(x_i)|$. The limit is linear with $|f(x)| \le \|x\|$, so it is in $B^*$.'
+  uses: [6, A, B]
+without:
+  A:
+    instead: 'only some of the linear $f$ are allowed, namely the vectors of a space that has $X$ as its space of measurements'
+    stands: [1, 2, 4, 6]
+    why: 'Line 3 falls. The limit may be a linear function that is not on the list. For the same reason line 7 loses its end.'
+    still: 'The sequence still has a part that converges at each $x$. Only the limit may lie outside.'
+    example: 'The vectors $(1, \dots, 1, 0, 0, \dots)$ of $c_0$ are measurements of $\ell^1$. At each $y \in \ell^1$ they tend to $\sum y_n$. This is the measurement by $(1, 1, 1, \dots)$, which is not in $c_0$.'
+  B:
+    instead: 'each $f$ may have its own bound'
+    stands: [1]
+    why: 'Lines 2 and 6 fall. In one column the numbers may be unbounded.'
+    still: 'Line 1 speaks of a product of intervals, with or without $B^*$.'
+    example: 'Take $f \ne 0$ and the sequence $f, 2f, 3f, \dots$ At an $x$ with $f(x) = 1$ no part of it converges.'
+  C:
+    instead: 'near means: $\|f - g\|$ is small'
+    stands: [1, 2, 3, 6, 7]
+    why: 'Line 4 falls. The product knows nothing of the norm.'
+    still: 'All other lines do not say how near two elements of $B^*$ are.'
+    example: 'In $\ell^2$, which is its own dual, any two of the vectors $e_1, e_2, \dots$ have the distance $\sqrt2$. No subsequence converges in the norm.'
+  D:
+    instead: 'no countable set need be dense in $X$'
+    stands: [1, 2, 3, 4, 5]
+    why: 'Line 6 falls. A diagonal reaches only countably many columns.'
+    still: 'Part (a) does not need the condition. The ball stays compact, but there may be sequences without a convergent part.'
+    example: 'On $\ell^\infty$ let $f_n(x) = x_n$. For every subsequence there is an $x$ that has $1$ and $-1$ in turn at its places.'

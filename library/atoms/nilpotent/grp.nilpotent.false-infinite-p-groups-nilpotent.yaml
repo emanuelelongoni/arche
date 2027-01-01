@@ -21,6 +21,28 @@ source:
   last: 483
 references:
 - grp.pgroups.centre-nontrivial
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders of $(a, 0)$ and the calculation $(a, 1)^2 = (0, 0)$ require the order of an element.
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The question whether every $p$-group is nilpotent requires the definition of a nilpotent group.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The witness forms $A = \mathbb{Z}[1/2]/\mathbb{Z}$ and compares it with $G/A$, so the quotient group construction is needed.
+- atom: grp.zoo.q-mod-z-torsion
+  capability: apply
+  reason: The statement that $(a, 0)$ has order the denominator of $a$ relies on the theorem describing orders of fractions modulo the integers.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The witness computes commutators such as $[(a, 0), s]$ and uses $[A, G]$, so the definition of a commutator is needed.
+- atom: grp.nilpotent.lower-central-series
+  capability: read
+  reason: The proof establishes $\gamma_2 = A$ and then $\gamma_i = A$ for every $i \ge 2$, so the lower central series must be defined.
+- atom: grp.nilpotent.upper-central-series
+  capability: read
+  reason: The final bullet computes $Z_i = A_i$ and describes the strictly increasing upper series, so the upper central series must be defined.
 relations:
 - relation: contrasts-with
   target: grp.nilpotent.p-groups-nilpotent

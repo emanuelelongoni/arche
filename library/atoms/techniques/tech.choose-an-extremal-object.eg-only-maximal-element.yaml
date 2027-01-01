@@ -18,3 +18,10 @@ references:
 - grp.order.false-unique-maximal-is-greatest
 - grp.order.finite-poset-has-maximal
 - grp.order.poset
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: The proof uses the reflexive, transitive and antisymmetric order on the finite poset $P$.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: It gives the meaning of maximal element and of the unique maximal element $m$.

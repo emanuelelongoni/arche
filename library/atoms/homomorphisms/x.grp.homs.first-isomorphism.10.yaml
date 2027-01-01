@@ -21,3 +21,22 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim takes $N$ to be a normal subgroup of $G$ and forms the quotient by it.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis uses the index $[G:N]$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms the quotient group $G/N$ and an induced map on it.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The text speaks of a surjective homomorphism $f$, its kernel and its image.
+- atom: grp.homs.quotient-universal-property
+  capability: read
+  reason: The displayed construction of $g$ with $g(aN)=f(a)$ when $N\subseteq\ker f$ is the universal property of the quotient.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: The final sentence that an injective induced map forces $N=\ker f$ uses the kernel test for injectivity.

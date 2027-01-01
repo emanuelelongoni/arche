@@ -15,6 +15,22 @@ source:
   last: 217
 references:
 - grp.zoo.q8
+requires:
+- atom: grp.zoo.q8
+  capability: read
+  reason: The matrices $A$ and $B$ and the quaternion group $Q_8$ come from this definition.
+- atom: grp.zoo.q8-generators
+  capability: read
+  reason: The statement uses the fact that $A$ and $B$ generate $Q_8$.
+- atom: grp.free.presentation
+  capability: read
+  reason: The notation $\langle a,b\mid\ldots\rangle$ and the elements $\bar a,\bar b$ are presentation terminology.
+- atom: grp.free.word
+  capability: read
+  reason: The relators $a^4$, $a^2b^{-2}$ and $bab^{-1}a$ are words whose values become relations.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Both parts assert that a presented group is isomorphic to $Q_8$.
 relations:
 - relation: equivalent-to
   target: grp.zoo.q8-generators

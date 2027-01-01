@@ -15,3 +15,10 @@ source:
 references:
 - grp.pgroups.hamming-code
 - grp.pgroups.linear-code
+requires:
+- atom: grp.pgroups.hamming-code
+  capability: read
+  reason: The claim is about the code $H_3$ and the decoding rule for the Hamming code.
+- atom: grp.pgroups.linear-code
+  capability: read
+  reason: The claim speaks of changing letters of a codeword and uses the error word $\varepsilon_i$ from binary linear codes.

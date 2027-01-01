@@ -48,3 +48,10 @@ relations:
   target: grp.zoo.dn
   reason: D_2 is the Klein four-group by convention, and the group of four matrices that the uniform model
     gives for n = 2 is a Klein four-group.
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is defined as a direct product of two groups of order two.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The two factors are cyclic, and the product is not.

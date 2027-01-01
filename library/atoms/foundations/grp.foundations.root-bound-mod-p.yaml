@@ -17,3 +17,7 @@ references:
 - grp.foundations.eg-units-of-the-field-with-nine-elements
 - grp.foundations.false-finite-subgroup-of-division-ring
 - grp.foundations.false-units-mod-n-cyclic
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The roots are counted as residue classes mod $p$, and $f(x) \equiv 0$ depends only on the class because sums and products of classes are well defined.

@@ -13,3 +13,10 @@ source:
 references:
 - grp.homs.aut-of-cyclic
 - grp.homs.determined-on-generators
+requires:
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The false claim is about the automorphism group being abelian.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim says that the automorphism group of an abelian group is abelian, so commutativity of both groups is at issue.

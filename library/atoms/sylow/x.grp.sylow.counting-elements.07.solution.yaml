@@ -20,6 +20,16 @@ references:
 - grp.actions.smallest-prime-index
 - grp.sylow.order-p2q
 - tech.count-elements-until-no-room
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The ordering starts from line C's list of possible values of $n_q$, which is the Sylow counting theorem.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: Line A's count of the elements of order $q$ uses the theorem on elements of prime order.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Line F's conclusion that $n_q=1$ gives a normal Sylow $q$-subgroup, and line E's unique Sylow $p$-subgroup being normal, use the uniqueness criterion.
 annotations:
   technique_note:
   - '[[tech.count-elements-until-no-room]].'

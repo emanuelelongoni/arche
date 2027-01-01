@@ -25,14 +25,44 @@ techniques: []
 references:
 - grp.actions.class-size-is-centraliser-index
 - x.grp.linear.gl-and-sl.06
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: It defines the matrix groups in which the matrices such as $E_{12}(1)$ and $P_w$ are taken.
+- atom: grp.linear.transvection
+  capability: apply
+  reason: The matrix $E_{12}(1)$ in part (a) is the elementary transvection defined there.
+- atom: grp.linear.permutation-matrices-and-inversions
+  capability: apply
+  reason: The identities for $P_w$, including its inverse and its products, are supplied there and give the passage between $e_j$ and $e_{w(j)}$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The choice of a permutation sending two given indices to two given indices uses the symmetric group.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The computation of $\det(aI+bJ)$ uses linearity of the determinant in each row and that adding a multiple of a row leaves it unchanged.
+- atom: lin.pivot.triangle
+  capability: apply
+  reason: After the row operations the matrix is triangular with diagonal $1,a,\dots,a$, so its determinant is the product of these entries.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: The specialisations $3=1$ in $\mathbb{F}_2$ and $3=0$ in $\mathbb{F}_3$ use the characteristic of these finite fields.
+- atom: fld.power.one-field
+  capability: read
+  reason: The counts $q-1$ and $q$ use that $\mathbb{F}_q$ has $q$ elements.
 annotations:
   technique_note:
   - None from the registry. Both centralisers are computed from the definition, entry by entry.
   related_uses:
-  - 'The order in (a) gives the size $|GL_2(\mathbb{F}_q)|/(q(q - 1)) = q^2 - 1$ of the conjugacy class
-    of a transvection, by [[grp.actions.class-size-is-centraliser-index]] and Lagrange’s theorem. The centraliser of one diagonal matrix
-    with pairwise distinct entries, which is $T_n(F)$, was found in [[x.grp.linear.gl-and-sl.06]]. Part
-    (b) is a first case of a general rule: the matrices commuting with a group of permutation matrices
-    are the combinations of the $0$-$1$ matrices of its orbits on ordered pairs of indices. $S_n$ has
-    two such orbits, the pairs $(i, i)$ and the pairs $(i, j)$ with $i \ne j$, whose matrices are $I$
-    and $J - I$.'
+  - 'The order in (a) gives the size $|GL_2(\mathbb{F}_q)|/(q(q - 1)) = q^2 - 1$ of the conjugacy class of a transvection,
+    by [[grp.actions.class-size-is-centraliser-index]] and Lagrange’s theorem. The centraliser of one diagonal matrix
+    with pairwise distinct entries, which is $T_n(F)$, was found in [[x.grp.linear.gl-and-sl.06]]. Part (b) is a
+    first case of a general rule: the matrices commuting with a group of permutation matrices are the combinations
+    of the $0$-$1$ matrices of its orbits on ordered pairs of indices. $S_n$ has two such orbits, the pairs $(i,
+    i)$ and the pairs $(i, j)$ with $i \ne j$, whose matrices are $I$ and $J - I$.'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B18.lean
+  declaration: Arche.Lessons.Sol.L4.B18.sol06
+  scope: Centraliser of E_12(1) in GL_2 of any field and its order q(q-1); for n >= 2 the matrices commuting with
+    every permutation matrix, det(aI+bJ), the order in both cases p dividing n or not, and the values for GL_3(F_2)
+    and GL_3(F_3). The entry formula for conjugation by a permutation matrix is not stated as a separate claim.

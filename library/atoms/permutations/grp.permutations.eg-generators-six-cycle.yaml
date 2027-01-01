@@ -22,3 +22,28 @@ references:
 - grp.cosets.product-is-subgroup
 - grp.permutations.generators-of-sn
 - grp.permutations.transposition-graph
+requires:
+- atom: grp.permutations.generators-of-sn
+  capability: apply
+  reason: Part (iv) of the theorem on generating sets of $S_n$ gives $\langle (1\,2), \rho \rangle = S_6$, the case of order $720$.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The theorem on transposition graphs shows that three transpositions whose graph on $\lbrace 1, 3, 5 \rbrace$ is a triangle generate every permutation of those points, and likewise on $\lbrace 2, 4, 6 \rbrace$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The rule that conjugating a permutation relabels its points gives the conjugates $(3\,5)$ and $(5\,1)$ of $(1\,3)$ and the corresponding transpositions on $\lbrace 2, 4, 6 \rbrace$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The theorem that disjoint permutations commute shows that the three disjoint transpositions generating $K$ commute, so the products of subsets give $|K| = 8$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The theorem on powers of a cycle gives that $\rho$ has order $6$ and that its powers of order at most $2$ are $e$ and $\rho^3 = (1\,4)(2\,5)(3\,6)$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem turns the containments $B < H$ and the bound of order $72$ into the equality $|H| = 72$, since $B$ has $36$ elements and $H$ is larger.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: The criterion for a product of subgroups to be a subgroup shows that $K\langle\rho\rangle$ is a subgroup containing both generators, so it equals $H$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|H| = 8 \cdot 6 / 2 = 24$ from the displayed orders of $K$ and $K \cap \langle\rho\rangle$.

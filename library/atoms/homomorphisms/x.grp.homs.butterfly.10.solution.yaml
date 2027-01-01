@@ -27,6 +27,19 @@ references:
 - grp.homs.second-isomorphism
 - tech.check-well-definedness
 - tech.identify-a-quotient-by-a-surjection
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The proof uses the subgroups $A_0$ and $C$ of a butterfly configuration and takes the identity $A_0 \cap C = A_0 \cap B \subseteq K$ from its definition.
+- atom: grp.homs.butterfly-normality
+  capability: apply
+  reason: Its part 2 gives $K \trianglelefteq C$, which is what turns $Kx$ into $xK$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $K$ in $C$ is used in the form $Kx = xK$ for $x \in C$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: The passage from $x'x^{-1} \in K$ to $x' \in Kx$ and then to $x'K = xK$ is the criterion for two cosets to be equal.
 annotations:
   technique_note:
   - '[[tech.check-well-definedness]], [[tech.identify-a-quotient-by-a-surjection]]. The proof builds a

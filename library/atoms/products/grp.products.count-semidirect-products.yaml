@@ -18,6 +18,28 @@ references:
 - grp.products.eg-d4-from-two-normal-factors
 - grp.products.equivalent-actions
 - grp.products.false-isomorphic-forces-equivalent-actions
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The objects being counted are the groups $N \rtimes_\varphi H$ for the various actions $\varphi$.
+- atom: grp.products.equivalent-actions
+  capability: read
+  reason: The orbits counted are those of the action of $\operatorname{Aut}(N) \times \operatorname{Aut}(H)$ on actions defined there.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The theorem compares the set of orbits of this action with the set of isomorphism classes of products.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Part 1 sends each orbit to the isomorphism class of $N \rtimes_\varphi H$.
+- atom: grp.products.complement
+  capability: read
+  reason: The condition in part 2 is that the complements of $\widehat{N}$ in each product are conjugate.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Parts 2 and 3 speak of conjugate complements and of conjugacy classes of subgroups of $\operatorname{Aut}(N)$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part 3 takes $H$ cyclic of order $m$ and counts cyclic subgroups of $\operatorname{Aut}(N)$.
 relations:
 - relation: illuminates
   target: grp.classification.order-p-squared-q-scheme

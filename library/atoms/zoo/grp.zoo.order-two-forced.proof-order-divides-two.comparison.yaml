@@ -17,3 +17,22 @@ source_proof_group:
 - grp.zoo.order-two-forced.proof-order-divides-two
 references:
 - x.grp.zoo.cyclic-groups-and-integers.03
+requires:
+- atom: grp.zoo.order-two-forced.proof-fill-the-table
+  capability: read
+  reason: It is the table proof that the comparison describes as using only cancellation.
+- atom: grp.zoo.order-two-forced.proof-order-divides-two
+  capability: read
+  reason: It is the order proof that the comparison describes as using Lagrange's theorem.
+- atom: grp.foundations.cancellation-left
+  capability: read
+  reason: The table proof is described as using cancellation, which is this cancellation law in a product.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: The order proof is described as using Lagrange's theorem, so the reader needs that theorem.
+- atom: grp.cosets.prime-order-cyclic
+  capability: state
+  reason: It states that a group of prime order $p$ is cyclic and that each element other than $e$ generates it.
+- atom: grp.foundations.cayley-table-latin
+  capability: state
+  reason: It states that each row of a group table contains every element once, the general fact drawn from the table proof.

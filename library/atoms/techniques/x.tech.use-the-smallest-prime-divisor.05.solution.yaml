@@ -25,6 +25,28 @@ references:
 - grp.homs.n-over-c
 - grp.nilpotent.fitting-self-centralising
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A subgroup N of order 5 is cyclic, so its automorphism group can be computed.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Because $N$ is normal, there is a homomorphism $G\to\operatorname{Aut}(N)$ given by conjugation with kernel $C_G(N)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The automorphism group of the cyclic group N of order 5 has order 4.
+- atom: grp.homs.order-of-image-finite-domain
+  capability: apply
+  reason: The image of $G$ in $\operatorname{Aut}(N)$ has order dividing the odd number $|G|$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The image is a subgroup of the group $\operatorname{Aut}(N)$ of order $4$, so its order also divides $4$ and hence must be $1$.
+- atom: grp.cosets.centre
+  capability: apply
+  reason: If the conjugation homomorphism has trivial image, every element of $G$ centralises $N$, so $N\le Z(G)$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis that $N$ is normal is what makes the conjugation map into $\operatorname{Aut}(N)$ available.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]. The smallest prime plays no part: $|G|$ may be

@@ -21,6 +21,31 @@ references:
 - grp.pgroups.elementary-abelian
 - tech.do-linear-algebra-over-fp
 - tech.take-a-maximal-object-by-zorn
+requires:
+- atom: grp.pgroups.elementary-abelian
+  capability: apply
+  reason: The passage from an abelian group satisfying $2x=0$ to a vector space over $\mathbb{F}_2$ is the elementary abelian group vector-space theorem.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The proof checks the axioms of a vector space and reduces them to the group axioms and $(1+1)x=2x=0=0\cdot x$.
+- atom: lin.maps.linear
+  capability: read
+  reason: The implication from linear map to additive map uses the definition of a linear map.
+- atom: grp.pgroups.elementary-abelian-classification
+  capability: apply
+  reason: The assertion $|G|=2^n$ for the finite elementary abelian group $G$ is the classification statement for such groups.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: The existence of a finite basis $v_1, \ldots, v_n$ from the finite group $G$ is what the finite selection result supplies.
+- atom: lin.bases.free
+  capability: apply
+  reason: The exchanging map is defined by prescribing its values on the basis vectors $v_1, \ldots, v_n$.
+- atom: lin.bases.map-on-basis
+  capability: apply
+  reason: The map that exchanges $v_1$ and $v_2$ and fixes the other basis vectors is invertible because its effect on a basis is a permutation.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The final contradiction uses that an additive bijection of $G$ is an automorphism of the group $G$.
 annotations:
   technique_note:
   - '[[tech.do-linear-algebra-over-fp]].'

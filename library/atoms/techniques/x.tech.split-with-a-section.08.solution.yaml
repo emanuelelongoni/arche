@@ -23,9 +23,30 @@ references:
 - grp.linear.heisenberg-over-the-integers
 - grp.products.infinite-cyclic-quotient-splits
 - tech.split-with-a-section
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The formula for the product shows that $\varphi(h(x,y,z))=x$ is a homomorphism onto $\mathbb{Z}$.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: The map $k\mapsto X^k$ is a homomorphism with $\varphi(X^k)=k$, as homomorphisms out of $\mathbb{Z}$ allow the image of $1$ to be chosen freely.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The subgroup $M$ is normal because it is the kernel of the homomorphism $\varphi$.
+- atom: grp.products.internal-semidirect-product
+  capability: apply
+  reason: With $M$ normal and $\langle X\rangle$ a complement, the group is $H=M\rtimes\langle X\rangle$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: The map $h(0,y,z)\mapsto(y,z)$ identifies $M$ with $\mathbb{Z}^2$, and $\langle X\rangle$ is isomorphic to $\mathbb{Z}$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: The homomorphic section $k\mapsto X^k$ of $\varphi$ corresponds to the complement $\langle X\rangle$ of $\ker\varphi$.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: The formula $h(x,y,z)h(x',y',z')=h(x+x',y+y',z+z'+xy')$ is the entry-by-entry formula for the product of matrices over the ring $\mathbb{Z}$.
 annotations:
   technique_note:
   - '[[tech.split-with-a-section]].'
   related_uses:
-  - '[[grp.linear.heisenberg-over-the-integers]]; Problem 1, the same move for another group with a map
-    onto $\mathbb{Z}$; [[grp.products.infinite-cyclic-quotient-splits]].'
+  - '[[grp.linear.heisenberg-over-the-integers]]; [[grp.products.infinite-cyclic-quotient-splits]].'

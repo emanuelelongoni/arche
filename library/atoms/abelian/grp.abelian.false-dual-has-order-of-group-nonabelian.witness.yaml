@@ -14,3 +14,16 @@ refutes: grp.abelian.false-dual-has-order-of-group-nonabelian
 references:
 - grp.abelian.character-extension
 - grp.zoo.s3
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The witness uses the six elements of $S_3$, its transpositions and the fact that distinct transpositions multiply to a $3$-cycle and generate the group.
+- atom: grp.abelian.character
+  capability: read
+  reason: The argument evaluates characters at transpositions and $3$-cycles, so the definition of a character as a homomorphism to $\mathbb{C}^\times$ is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second character is obtained from the quotient map $S_3\to S_3/A_3$, so the quotient group must be understood.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The quotient of order $2$ is carried by an isomorphism onto $\lbrace 1,-1\rbrace$ to produce the second character.

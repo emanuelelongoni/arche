@@ -28,6 +28,31 @@ references:
 - grp.order.finite-poset-has-maximal
 - grp.solvable.minimal-normal-elementary-abelian
 - tech.dualise-the-statement
+requires:
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: The proof repeatedly uses minimality in the poset of non-trivial subgroups.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: It makes $\langle h \rangle$ and $\langle h^2 \rangle$ subgroups inside $H$, so minimality forces $\langle h \rangle=H$ and rules out infinite order for $h$.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: When $\langle h \rangle = H$, the definition of a cyclic group gives that $H$ is cyclic.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The proof separates possible infinite order from finite order $n \ge 2$ and speaks of the orders of elements.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order of $h^a$ as $n/a=b$, which contradicts minimality when $n=ab$ with $1<a<n$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes a subgroup of a group of prime order $p$ have order $1$ or $p$.
+- atom: grp.zoo.z-subgroups
+  capability: apply
+  reason: It describes the non-trivial subgroups of $\mathbb{Z}$ as the $n\mathbb{Z}$, so $2n\mathbb{Z}$ is a smaller non-trivial subgroup.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Its first consequence applied to the dual poset gives a minimal element among the non-trivial subgroups of a finite non-trivial group.
 annotations:
   technique_note:
   - '[[tech.dualise-the-statement]].'

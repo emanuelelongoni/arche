@@ -19,3 +19,13 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Property (P) speaks of $N$ normal in $G$ and of subgroups $H$ normal in $G$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Part (a) asks about $G/N$ when it is abelian.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (c) restricts the order of $G$ and asks which groups of order at most $8$ qualify.

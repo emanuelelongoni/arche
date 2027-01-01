@@ -13,3 +13,10 @@ source:
 refutes: grp.permutations.false-splits-iff-all-cycles-odd
 references:
 - grp.permutations.classes-of-a5
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The first witness is the identity of $A_n$, whose cycles are its fixed points of length $1$, so the definition of cycles and their lengths is what makes 'all its cycles have length $1$' checkable.
+- atom: grp.permutations.conjugate-by-even-or-odd
+  capability: read
+  reason: 'That the class $\lbrace e \rbrace$ does not split is read off the definition of the classes of $S_n$ inside $A_n$: conjugating $e$ gives nothing new.'

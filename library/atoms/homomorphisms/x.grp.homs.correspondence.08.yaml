@@ -22,3 +22,25 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes that $N$ and $M$ are normal subgroups of $G$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The expressions $MN$ and $MN/N$ involve the product of the subgroups $M$ and $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof forms $G/N$, $G/M$ and the iterated quotient $(G/N)/(MN/N)$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proposed rule $\varphi$ is asserted to be a homomorphism and its kernel is computed.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: To judge whether the proposed map from $G/N$ to $G/M$ is well defined, one needs to know when two cosets are equal.
+- atom: grp.cosets.normal-intersection-and-product
+  capability: read
+  reason: Step 1 quotes that the product of two normal subgroups is a normal subgroup containing $N$.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Step 6 quotes the first isomorphism theorem to obtain the claimed isomorphism.

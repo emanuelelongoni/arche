@@ -19,3 +19,10 @@ source_proof_group:
 references:
 - grp.actions.cauchy
 - grp.nilpotent.action-on-frattini-quotient
+requires:
+- atom: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-kernel-is-a-p-group
+  capability: read
+  reason: The comparison says that the kernel proof is one line once the bound on its kernel is known.
+- atom: grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient.proof-fixed-point-in-each-coset
+  capability: read
+  reason: The comparison describes the fixed-point proof as using the $p$-power size of cosets of $\Phi$ and avoiding the bound and $\rho$.

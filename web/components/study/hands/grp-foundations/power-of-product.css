@@ -1,0 +1,62 @@
+.powers {
+  display: grid;
+  grid-template-columns: auto repeat(var(--n), minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  font-size: 0.8em;
+}
+.powers > span {
+  padding-right: 6px;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--ink-3);
+}
+.powers button {
+  height: 40px;
+  padding: 0;
+  background: var(--air-2);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.powers button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.powers [data-holds] {
+  background: var(--fruit);
+}
+.powers [data-holds][data-free] {
+  background: var(--canopy);
+}
+.powers [data-now] {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 1px;
+}
+.powers__key {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin: 0 0.25em 0 0.9em;
+  vertical-align: -0.08em;
+  background: var(--air-2);
+  border-radius: 3px;
+}
+.powers__key:first-child {
+  margin-left: 0;
+}
+.powers__key[data-holds] {
+  background: var(--fruit);
+}
+.powers__key[data-free] {
+  background: var(--canopy);
+}
+@media (max-width: 720px) {
+  .powers {
+    gap: 3px;
+    font-size: 0.66em;
+  }
+  .powers > span {
+    padding-right: 0;
+    letter-spacing: -0.03em;
+  }
+}

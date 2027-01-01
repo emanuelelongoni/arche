@@ -4,6 +4,8 @@ title: If one turns again and again by the angle of $a+bi$, does one ever look i
 status: draft
 commission: the reading "which-angles-never-close" of the inquiry "gaussian" in docs/proposals/levels/designs/gaussian.yaml (issue 1632)
 mathematics: dev.ring.gauss.directions.never-again/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -92,6 +94,8 @@ If $m \ge 1$, the prime $2 + i$ divides the left side. So it must be associated 
 
 The trick is the mirror. It turns the question whether a product is real into an equation between two products, and there factors can decide. It does not matter how many primes there are, as long as none of them occurs together with its mirror image, and $1 + i$ does not occur.
 
+::proofs remainder-or-mirror
+
 ## An angle for each prime
 
 Now we can say what all directions of grid points, that is, of Gaussian integers, look like. Two numbers other than $0$ have the same *direction* if one is a positive real number times the other. Directions can be multiplied, and then the angles are added.
@@ -142,6 +146,10 @@ It never happens. And now the same is known for three steps forward and two to t
 :::
 
 ::drills exponents
+
+::live ring-turns/own-turns
+
+::live ring-turns/own-both
 
 ## Triangles that can be multiplied
 

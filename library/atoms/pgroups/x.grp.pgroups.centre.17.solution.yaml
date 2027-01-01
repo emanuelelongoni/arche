@@ -36,6 +36,49 @@ references:
 - tech.class-equation
 - tech.count-two-ways
 - tech.tabulate-and-guess
+requires:
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The proof counts, for each $x$, precisely $|C_G(x)|$ elements $y$ commuting with $x$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: It turns $|C_G(x)|$ into $|G|/|\mathrm{cl}(x)|$, the step on which the formula for commuting pairs rests.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The proof sums over classes and calls their number $k(G)$, so conjugacy classes must be understood.
+- atom: grp.actions.conjugation-action-properties
+  capability: apply
+  reason: Under conjugation the orbit of $x$ is its class and its stabiliser is $C_G(x)$, which justifies applying orbit-stabiliser.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: It lets the sum be grouped into whole classes and makes the central elements exactly the singleton classes used in part (d).
+- atom: grp.cosets.centre
+  capability: apply
+  reason: Parts (c) and (d) use $[G:Z(G)]$ and $z=|Z(G)|$, so the centre must be defined.
+- atom: grp.pgroups.class-number-congruence
+  capability: apply
+  reason: It supplies the inequality $k(G) \le p^{n-1}+p^{n-2}-p^{n-3}$ and its equality case $[G:Z(G)]=p^2$.
+- atom: grp.cosets.central-quotient-not-prime
+  capability: apply
+  reason: In part (d) it shows that for non-abelian $G$ the index $[G:Z(G)]$ is neither $1$ nor a prime, hence at least $4$.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It supplies the five classes of $D_4$ used to obtain the value $5/8$, and $D_4$ is the extremal example in part (d).
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives the five classes of $Q_8$, used to obtain the value $5/8$.
+- atom: grp.zoo.dn-conjugacy-classes
+  capability: apply
+  reason: For $D_8$ it gives the seven classes used to obtain $7/16$.
+- atom: grp.pgroups.eg-c2-times-d4
+  capability: apply
+  reason: It gives $C_2 \times D_4$ ten classes and centre index $4$, used to obtain $10/16=5/8$.
+- atom: grp.pgroups.eg-heisenberg-class-equation
+  capability: apply
+  reason: It supplies the class count giving $H_3$ the value $11/27$ and shows that $H_p$ attains the bound for every $p$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: It gives $S_3$ three classes, used to obtain the value $1/2$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]], [[tech.tabulate-and-guess]], [[tech.class-equation]].'

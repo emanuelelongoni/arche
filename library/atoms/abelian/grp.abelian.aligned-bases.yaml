@@ -35,3 +35,10 @@ relations:
   reason: Pulling a subgroup of an n-generated abelian group back to Z^n and aligning a basis with the
     preimage gives the theorem of lesson 02 by a new idea, a homomorphism to Z chosen to make the image
     of the subgroup as large as possible.
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The theorem gives bases of a free abelian group and of its subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient can be read from the two bases.

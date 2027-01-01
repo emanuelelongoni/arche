@@ -24,10 +24,24 @@ references:
 - grp.zoo.gl2-f3-data-sheet
 - grp.zoo.psl2-f7-classes-and-simplicity
 - tech.classify-matrices-by-canonical-form
+requires:
+- atom: grp.linear.two-by-two-trace-determinant-identity
+  capability: apply
+  reason: The calculation uses $g^2 = (\operatorname{tr} g)\, g - (\det g) I$ to reduce every power of each listed matrix to a combination of $g$ and $I$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The numbers $8$, $2$, $6$ and $8$ are claimed as multiplicative orders, so the least-positive-exponent notion of order is used throughout.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: To conclude that the displayed powers give order $8$ or order $6$, the argument uses that the order divides every exponent producing $I$.
 annotations:
   technique_note:
   - '[[tech.classify-matrices-by-canonical-form]].'
   related_uses:
   - The same reading of the order off the characteristic polynomial is the proof of [[grp.zoo.gl2-f3-data-sheet]]
-    and of the orders in [[grp.zoo.psl2-f7-classes-and-simplicity]]; for rotations it is the angle read
-    off the trace, as in [[grp.linear.euler-rotation-theorem]].
+    and of the orders in [[grp.zoo.psl2-f7-classes-and-simplicity]]; for rotations it is the angle read off the
+    trace, as in [[grp.linear.euler-rotation-theorem]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B23.lean
+  declaration: Arche.Lessons.Sol.L8.B23.orders_and_determinants
+  scope: The order and determinant of each of the four matrices over F_3.

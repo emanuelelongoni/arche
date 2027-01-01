@@ -18,3 +18,16 @@ source_proof_group:
 - grp.foundations.subgroups-of-infinite-cyclic.proof-least-positive-exponent
 - grp.foundations.subgroups-of-infinite-cyclic.proof-transport-from-z
 references: []
+requires:
+- atom: grp.foundations.subgroups-of-infinite-cyclic.proof-least-positive-exponent
+  capability: apply
+  reason: The comparison calls this the division proof and says it repeats division inside $G$ and needs only that the powers of $g$ are all different.
+- atom: grp.foundations.subgroups-of-infinite-cyclic.proof-transport-from-z
+  capability: apply
+  reason: The comparison calls this the renaming proof, which observes that $G$ is a renamed copy of $\mathbb{Z}$ and carries the subgroup structure across.
+- atom: grp.foundations.hasse-diagram
+  capability: read
+  reason: Both the claim that the lattice of subgroups is defined from the operation alone and the substitute in the finite case require the subgroup lattice.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The renaming proof treats $G$ as an isomorphic copy of $\mathbb{Z}$, and the advice about a group known to be isomorphic to another uses that notion.

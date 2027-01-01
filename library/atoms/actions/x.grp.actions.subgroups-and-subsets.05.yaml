@@ -19,3 +19,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The quoted argument works with left cosets such as $aH$ and $bH$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The claim is that the number of conjugates is $[G:H]$, the index of $H$.
+- atom: grp.cosets.coset-equality
+  capability: read
+  reason: Steps (1) and (3) use the criterion deciding when two left cosets are equal.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The quoted collection of conjugates is the set of conjugates of the subgroup $H$.

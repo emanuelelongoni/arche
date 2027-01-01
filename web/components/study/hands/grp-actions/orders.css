@@ -1,0 +1,47 @@
+.orders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.orders button {
+  padding: 12px 6px 9px;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: var(--r-md);
+  cursor: pointer;
+}
+.orders button:hover {
+  box-shadow: inset 0 0 0 2px var(--moss);
+}
+.orders button[aria-pressed="true"] {
+  background: var(--canopy-tint);
+}
+.orders button > * {
+  display: block;
+}
+.orders b {
+  margin-bottom: 4px;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+.orders .one {
+  color: var(--canopy-deep);
+}
+.orders .two {
+  color: var(--other);
+}
+.orders [data-one] {
+  outline: 2.5px solid var(--canopy);
+}
+.orders [data-two] {
+  outline: 2.5px solid var(--other);
+}
+.orders [data-one][data-two] {
+  box-shadow: 0 0 0 6px var(--other);
+}

@@ -22,6 +22,25 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: ana.operators.space
+  capability: apply
+  reason: The proof uses submultiplicativity of operator norms, $1=\|T_kT_k^{-1}\|\le c_k$, and convergence in the operator space.
+- atom: ana.operators.finite-dimension
+  capability: apply
+  reason: Finite dimension makes the linear maps $T_k$ bounded, so their operator norms and limits are available.
+- atom: lin.bases.matrix
+  capability: read
+  reason: Matrices represent the linear maps between the two $n$-dimensional spaces, so the space of these maps is finite dimensional.
+- atom: top.compact.riesz-ball
+  capability: apply
+  reason: The normalized maps $T_k$ lie in the closed unit ball of a finite-dimensional normed space, which is compact.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Compactness in a metric space supplies the convergent subsequence of the maps $T_k$ used to obtain the limit $T$.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: An injective linear map between spaces of the same finite dimension is surjective, so the limiting map with a positive lower bound is a bijection.
 proves: geo.convex-bodies.distance
 parts:
 - id: idea

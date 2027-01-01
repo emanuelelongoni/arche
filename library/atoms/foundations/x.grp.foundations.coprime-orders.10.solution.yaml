@@ -19,11 +19,11 @@ source:
 solves: x.grp.foundations.coprime-orders.10
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]:
-    a cyclic group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
+    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
 - atom: tech.count-elements-by-order
-  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]:
-    a cyclic group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  citation: '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
+    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.eg-sums-in-z12-against-the-bounds
@@ -32,10 +32,33 @@ references:
 - grp.products.crt
 - tech.compute-order-as-lcm
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: It supplies the additive group modulo $30$ used for the witness in part (a).
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the orders of powers such as $a^3$ and $b^5$ and the order computations in the additive example.
+- atom: grp.foundations.order-of-commuting-product
+  capability: apply
+  reason: It forces the order of $ab$ in part (c) to divide $30$ and to be a multiple of $15$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: It limits a finite cyclic group to at most one element of order $2$ in part (d).
+- atom: grp.foundations.cyclic-is-abelian
+  capability: read
+  reason: It tells us that $a$ and $b$ commute because they lie in the cyclic group of part (d).
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It expands $a^{15}b^{15}$ as $(a^3)^5(b^5)^3$ in part (d).
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic
-    group has one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
+  - '[[tech.compute-order-as-lcm]] for (b) and (c). For (d), [[tech.count-elements-by-order]]: a cyclic group has
+    one element of order $2$, so the two elements $a^3$ and $b^5$ are forced to coincide.'
   related_uses:
-  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]], rows four and five; [[grp.products.crt]];
-    [[grp.foundations.cyclic-by-counting]].'
+  - '[[grp.foundations.eg-sums-in-z12-against-the-bounds]], rows four and five; [[grp.products.crt]]; [[grp.foundations.cyclic-by-counting]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.sixAndTen
+  scope: The examples in (a) and (b), the impossibility of order 6 in every group, and order 15, hence not 30, for
+    any such a, b in any cyclic group.

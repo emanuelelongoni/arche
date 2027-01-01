@@ -26,6 +26,13 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: prob.finite.space
+  capability: apply
+  reason: The proof uses conditional probabilities, independence from the events outside $D_i$, and the product formula for $P(B_S)$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: The estimate $(1+\frac1d)^d\le e$, hence $(1-\frac1{d+1})^d\ge\frac1e$, uses the tangent bound on the exponential.
 proves: prob.finite.local-lemma
 parts:
 - id: idea

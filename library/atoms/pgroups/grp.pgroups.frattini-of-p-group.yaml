@@ -23,3 +23,16 @@ relations:
   target: grp.pgroups.elementary-abelian-complements
   reason: The inclusion Phi(G) <= G^p G' needs, for each non-zero vector of G/G^p G', a subgroup of index
     p avoiding it; a complement of the line through the vector is one.
+requires:
+- atom: grp.nilpotent.frattini-subgroup-definition
+  capability: read
+  reason: It defines the subgroup that the theorem describes.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The commutators in the first part generate this subgroup.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: The quotient is elementary abelian and so a vector space.
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The last part says that the subgroup is characteristic.

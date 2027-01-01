@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The groups $C_4$ and $C_6$ are cyclic groups in each product.
+- atom: grp.products.direct-product
+  capability: read
+  reason: All three groups whose element orders are asked for are direct products.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks how many elements have each order.

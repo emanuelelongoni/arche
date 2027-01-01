@@ -21,6 +21,19 @@ source:
   last: 238
 references:
 - grp.free.schreier-basis
+requires:
+- atom: grp.free.labelled-graph
+  capability: read
+  reason: The theorem starts from a connected folded $X$-graph $\Delta$ and the subgroup $L(\Delta, v_0)$ read along its closed walks.
+- atom: grp.free.spanning-tree
+  capability: read
+  reason: The elements $g_e$ are built from a spanning tree $Y$ and its tree labels $t_v$.
+- atom: grp.free.free-group
+  capability: read
+  reason: The conclusion is that the $g_e$ with $e \notin Y$ form a free basis of $H$ inside $F(X)$, whose elements are reduced words.
+- atom: grp.free.rank
+  capability: read
+  reason: Part 4 gives the rank of the free group $H$ as $\lvert E \rvert - \lvert V \rvert + 1$.
 relations:
 - relation: generalises
   target: grp.free.schreier-basis

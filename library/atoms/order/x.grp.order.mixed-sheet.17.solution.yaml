@@ -25,6 +25,43 @@ references:
 - tech.tabulate-and-guess
 - x.grp.order.subgroup-lattice.15
 - x.grp.order.subgroup-lattice.18
+requires:
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: It supplies the groups of smaller orders in the classification of all groups of order at most $8$.
+- atom: grp.classification.order-8
+  capability: apply
+  reason: It lists $C_4\times C_2$, $C_2^3$, $D_4$ and $Q_8$ among the groups of order $8$.
+- atom: grp.order.subgroups-of-cyclic-as-divisors
+  capability: apply
+  reason: It gives $d(n)$ subgroups for $C_n$, which is the count used in the comparison $d(n)\le n$.
+- atom: grp.pgroups.eg-groups-of-order-8
+  capability: apply
+  reason: It gives the subgroup counts $8$, $16$, $10$ and $6$ for $C_4\times C_2$, $C_2^3$, $D_4$ and $Q_8$.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: It gives the five subgroups of $V_4$, which yields $5>4$.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: apply
+  reason: It gives the six subgroups of $S_3$, which yields $6=6$.
+- atom: grp.zoo.elementary-abelian-subgroups-are-subspaces
+  capability: apply
+  reason: It makes $C_2^n$ a vector space of dimension $n$ over the field with two elements and identifies its subgroups with subspaces.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It supplies the subspace count by dimension from which the values $2,5,16,67,374,2825$ are obtained and gives the counts of subgroups of order $2$ and index $2$.
+- atom: grp.linear.points-and-hyperplanes
+  capability: apply
+  reason: It identifies the subgroups of index $2$ with kernels of the non-zero linear maps to the field with two elements.
+- atom: grp.cosets.index
+  capability: read
+  reason: The proof counts subgroups of index $2$ and uses what index means.
+- atom: grp.order.eg-dihedral-subgroup-counts
+  capability: apply
+  reason: It gives $d(n)+\sigma(n)$ subgroups for $D_n$, which is the count tested against $2n$.
+- atom: nt.functions.divisor-functions
+  capability: apply
+  reason: It supplies values of $d(n)$ and $\sigma(n)$ used at $n=315=3^2\cdot5\cdot7$ and in the listed numbers $8$, $12$ and $16$.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]].'

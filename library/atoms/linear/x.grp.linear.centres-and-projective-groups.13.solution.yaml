@@ -30,11 +30,35 @@ references:
 - grp.linear.psl-inside-pgl
 - tech.bezout-on-exponents
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.linear.centre-of-gl
+  capability: apply
+  reason: It identifies $Z(SL_n(F))$ with the kernel of $\rho$, which turns triviality of the centre into injectivity of the power map.
+- atom: grp.linear.psl-inside-pgl
+  capability: apply
+  reason: It turns $\pi(SL_n(F))=PGL_n(F)$ into surjectivity of $\rho$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: The equality $\pi(SL_n(F))=PGL_n(F)$ refers to the projective group defined there.
+- atom: lin.turn.fields
+  capability: read
+  reason: The example $F=\mathbb{C}$ and the notations used there are based on this description of complex numbers.
+- atom: grp.cosets.eg-every-element-a-square
+  capability: apply
+  reason: It supplies the fact that every complex number is a square.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: apply
+  reason: Part (c) uses that a map from the finite set $F^\ast$ to itself is injective exactly when it is surjective.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]] in (c).'
   related_uses:
-  - The power map $x \mapsto x^k$ on a finite group is a bijection when $k$ is coprime to the order, and
-    there [[tech.bezout-on-exponents]] gives its inverse map directly, without the count. The finite case
-    is [[grp.linear.false-psl-equals-pgl]] together with [[grp.linear.false-centre-of-sl-has-order-n]],
-    and the real and complex cases are [[grp.linear.eg-real-and-complex-projective-groups]].
+  - The power map $x \mapsto x^k$ on a finite group is a bijection when $k$ is coprime to the order, and there [[tech.bezout-on-exponents]]
+    gives its inverse map directly, without the count. The finite case is [[grp.linear.false-psl-equals-pgl]] together
+    with [[grp.linear.false-centre-of-sl-has-order-n]], and the real and complex cases are [[grp.linear.eg-real-and-complex-projective-groups]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B19.lean
+  declaration: Arche.Lessons.Sol.L4.B19.exercise13
+  scope: All of (a), (b), (c) with the criteria in terms of the n-th power map over any field and n at least 1,
+    both answers to (a) over the rationals (n=3) and over F_2(t) (n=2), diag(2,1,1) outside the image, the complex
+    case, and the finite case with the gcd condition. The annotation remarks are left out.

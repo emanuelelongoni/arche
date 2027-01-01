@@ -27,10 +27,41 @@ references:
 - grp.linear.conjugacy-classes-of-gl2
 - grp.linear.stabilisers-on-the-line
 - tech.orbit-sizes-divide-the-order
+requires:
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: Conjugating $g$ lets the proof assume that it fixes $\infty$ and does not change the number of its fixed points.
+- atom: grp.foundations.order-of-conjugate
+  capability: apply
+  reason: The same conjugation preserves the order, so $g$ and its conjugate fixing $\infty$ have the same order.
+- atom: grp.linear.stabilisers-on-the-line
+  capability: apply
+  reason: A non-identity map fixing $\infty$ is written $z\mapsto az+b$, and the fixed-point count is read from $a=1$ or $a\ne1$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: For $a\ne1$, the order of $a$ in $\mathbb{F}_q^\ast$ divides $q-1$, which gives the lemma's second alternative.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: For an element of order $p$, every orbit of $\langle g\rangle$ on $P^1(\mathbb{F}_q)$ has size dividing $p$.
+- atom: grp.actions.orbits-partition
+  capability: apply
+  reason: If every orbit had size $p$, the partition of $P^1(\mathbb{F}_q)$ into orbits would force $p$ to divide $q+1$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: The map $g^j:z\mapsto z+jb$ is the identity exactly when $p$ divides $j$, because $\mathbb{F}_q$ has characteristic $p$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The lemma concludes that the order is $p$ in the case $a=1$ and equals the order of $a$ in the case $a\ne1$.
 annotations:
   technique_note:
   - '[[tech.orbit-sizes-divide-the-order]].'
   related_uses:
   - The three kinds of element are the three kinds of conjugacy class of [[grp.linear.conjugacy-classes-of-gl2]];
-    the argument in (a) is the one behind [[grp.actions.fixed-point-congruence]]; orders dividing $q +
-    1$ come from the cyclic group of Exercise 17.
+    the argument in (a) is the one behind [[grp.actions.fixed-point-congruence]]; orders dividing $q + 1$ come from
+    the cyclic group of Exercise 17.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B32.lean
+  declaration: Arche.Lessons.Sol.L4.B32.ex8
+  scope: Both verdicts and the lemma for every finite field (p is its characteristic in the lemma; q = p^k in part
+    a), with the witness z to -z for odd q, the failure of the statement in b shown over F_3, and the corrected
+    statement for q even or order greater than 2.

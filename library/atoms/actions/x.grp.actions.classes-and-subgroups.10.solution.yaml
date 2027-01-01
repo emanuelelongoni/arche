@@ -24,6 +24,22 @@ references:
 - grp.zoo.c7-c3
 - grp.zoo.f20
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The map $(a, b) \mapsto a$ is asserted to be a homomorphism onto $A$, so the definition of a homomorphism is used.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The map $(a,b)\mapsto a$ has kernel $N$, so kernel normality gives that $N$ is a normal subgroup of $G$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: The map onto $A$ with kernel $N$ makes the index of $N$ equal to the size of $A$, namely $5$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The computation $(a,b)(1,1)(a,b)^{-1} = (1, a)$ determines the conjugacy class of $x$ in $G$.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: Because $N$ is abelian, the five elements in that class are five one-element classes of $N$.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]]: a group with a normal subgroup of index $5$ on which the quotient

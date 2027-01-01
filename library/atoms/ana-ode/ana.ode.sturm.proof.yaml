@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: ana.linearise.product
+  capability: apply
+  reason: The expressions $w'=yz''-y''z$ and $w'=(q-Q)yz$ are computed with the product rule.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Applied to $-w$, the sign-of-derivative result makes $w$ nonincreasing because $w'\le0$ on $(a,b)$, and together with $w(a)\le0\le w(b)$ this forces $w$ to be constant and equal to $0$ on $[a,b]$.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: The opposite signs of $z(a)$ and $z(b)$ give a zero between them by the intermediate value theorem.
 proves: ana.ode.sturm
 parts:
 - id: idea

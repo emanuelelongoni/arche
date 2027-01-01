@@ -15,6 +15,16 @@ techniques: []
 references:
 - grp.series.endomorphism-chains-stabilise
 - grp.series.endomorphisms-under-chain-conditions.proof-kernels-of-powers-increase
+requires:
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: Step 2 writes $f^{2n}(x)=f^n(f^n(x))$ and uses the definition of the kernels of the powers of a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The restriction is made to the subgroup $\operatorname{im} f^n$, whose being a subgroup comes from the image of a homomorphism.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The final sentence concludes injectivity from the fact that the kernel of the restriction is $1$.
 annotations:
   technique_note:
   - None from the registry. The step unwinds what $\ker f^{2n} = \ker f^n$ says about one element.

@@ -20,6 +20,19 @@ source:
   first: 143
   last: 154
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The map $\theta$ goes between the additive groups of residue classes $\mathbb{Z}/mn$, $\mathbb{Z}/m$ and $\mathbb{Z}/n$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target $\mathbb{Z}/m \times \mathbb{Z}/n$ of $\theta$ is a direct product with componentwise addition.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: Part (b) says exactly when the homomorphism $\theta$ is an isomorphism.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: One of the equivalent conditions is that $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic.
 relations:
 - relation: uses
   target: grp.products.order-in-product

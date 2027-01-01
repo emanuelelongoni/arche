@@ -15,3 +15,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The question compares the new map $V_R(g)$ with the original transfer $V(g)$.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The formula $V_R(g)=h_1\cdots h_nH'$ uses the derived subgroup $H'$.
+- atom: grp.cosets.index
+  capability: read
+  reason: The definition assumes that $H$ has finite index, so the number $n$ of right cosets is its index.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both $V_R(g)$ and $V(g)$ take values in the quotient $H/H'$.

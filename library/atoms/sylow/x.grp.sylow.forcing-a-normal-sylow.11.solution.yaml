@@ -25,6 +25,40 @@ references:
 - grp.sylow.simple-of-order-60
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: The quotient by the core embeds in $S_4$, so $|G/K|$ divides $24$ and hence divides $\gcd(108,24) = 12$.
+- atom: grp.cosets.core
+  capability: apply
+  reason: The kernel $K$ is a subgroup of the Sylow subgroup $S$, and this gives $K \le S$ and hence $|K|$ divides $27$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The quotient order $|G/K|$ divides $|G| = 108$, and the order relations give $|K| \ge 9$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The cyclic group $C_{108}$ is abelian.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: In the abelian group $C_{108}$ every subgroup is normal, so the core of $S$ is all of $S$.
+- atom: grp.foundations.cyclic-group-on-symbols
+  capability: apply
+  reason: The examples use the cyclic groups $C_{108}$ and $C_3$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The second example is the direct product $C_3 \times C_3 \times A_4$.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The factor $A_4$ has order $12$, so $C_3 \times C_3 \times A_4$ has order $108$.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: The Sylow $3$-subgroups are described using the four subgroups $T$ of order $3$ of $A_4$.
+- atom: grp.sylow.sylow-of-direct-product
+  capability: apply
+  reason: This identifies the Sylow $3$-subgroups as $C_3 \times C_3 \times T$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The core of such a $T$ in $A_4$ is trivial, so the core in the direct product is $C_3 \times C_3 \times \lbrace e \rbrace$ of order $9$.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]], [[tech.act-on-cosets]].'

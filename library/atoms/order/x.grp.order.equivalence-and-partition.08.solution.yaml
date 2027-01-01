@@ -24,6 +24,25 @@ references:
 - grp.order.equivalence-from-subset
 - grp.order.false-left-coset-to-right-coset
 - tech.turn-coset-equality-into-membership
+requires:
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The proof uses that $H$ is closed under inverses and multiplication and that $h^{-1}$ runs through $H$.
+- atom: grp.order.equivalence-from-subset
+  capability: apply
+  reason: Part (a) gets the equivalence laws for the relation defined by a subset from the theorem and transfers them to the condition $x y^{-1} \in H$.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The computation identifies the class of $x$ with $Hx$ and compares $xH$ and $Hx$.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Part (b) uses the correspondence between equal equivalence relations and equal partitions when it passes to $xH=Hx$ for every $x$.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: Part (c) uses $(xh)^{-1}=h^{-1}x^{-1}$ to see that inversion sends $xH$ to $Hx^{-1}$.
+- atom: grp.order.partition
+  capability: read
+  reason: Part (c) argues that inversion sends the blocks of the one partition bijectively onto the blocks of the other.
 annotations:
   technique_note:
   - '[[tech.turn-coset-equality-into-membership]].'

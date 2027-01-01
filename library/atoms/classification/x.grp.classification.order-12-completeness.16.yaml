@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks whether a cyclic subgroup of order $4$ can be normal.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The subgroup in the question is required to be cyclic of order $4$.

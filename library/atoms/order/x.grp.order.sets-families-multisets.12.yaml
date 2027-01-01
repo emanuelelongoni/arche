@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question speaks of cycle lengths, so the cycles and fixed points whose lengths are meant are the ones defined there.
+- atom: grp.permutations.cycle-decomposition
+  capability: read
+  reason: A permutation's cycle lengths are read from its decomposition into disjoint cycles, which that entry gives for every permutation.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks whether two permutations are conjugate, which is the relation on group elements defined there.

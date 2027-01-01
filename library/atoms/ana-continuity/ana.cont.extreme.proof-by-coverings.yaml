@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-continuity
 status: draft
 title: If every value were exceeded
-gist: Each point has a neighbourhood that is beaten by a single other point, and finitely many such points settle
-  the matter.
+gist: If there were no largest value, each point would have a neighbourhood that is beaten by a single other point,
+  and finitely many such points would settle the matter.
 body: |-
   *The idea*
 
@@ -14,9 +14,9 @@ body: |-
 
   Suppose $f$ has no largest value.
 
-  *Step 1.* For every $y\in[a,b]$ the set $U_y=\{x\in[a,b]:f(x)<f(y)\}$ is the intersection of $[a,b]$ with an open set, and these sets cover $[a,b]$. If $f(x)<f(y)$, then by continuity the same holds for all points of $[a,b]$ close to $x$. Since no value is the largest, every $x$ lies in some $U_y$.
+  *Step 1.* For every $y\in[a,b]$ the set $U_y=\{x\in[a,b]:f(x)<f(y)\}$ is the intersection of $[a,b]$ with an open set, and if $f$ has no largest value, these sets cover $[a,b]$. If $f(x)<f(y)$, then by continuity the same holds for all points of $[a,b]$ close to $x$. Since no value is the largest, every $x$ lies in some $U_y$.
 
-  *Step 2.* This leads to a contradiction. By [[ana.line.heine-borel]] finitely many sets $U_{y_1},\ldots,U_{y_k}$ cover $[a,b]$. Let $f(y_j)$ be the largest of $f(y_1),\ldots,f(y_k)$. The point $y_j$ lies in some $U_{y_i}$, so $f(y_j)<f(y_i)$. This is impossible. For the least value apply the result to $-f$. $\blacksquare$
+  *Step 2.* This leads to a contradiction. By [[ana.line.heine-borel]] finitely many sets $U_{y_1},\ldots,U_{y_k}$ cover $[a,b]$, and $k\ge1$ because $[a,b]$ is not empty. Let $f(y_j)$ be the largest of $f(y_1),\ldots,f(y_k)$. The point $y_j$ lies in some $U_{y_i}$, so $f(y_j)<f(y_i)$. This is impossible. For the least value apply the result to $-f$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -40,7 +40,7 @@ parts:
 steps:
 - id: s1
   output: For every $y\in[a,b]$ the set $U_y=\{x\in[a,b]:f(x)<f(y)\}$ is the intersection of $[a,b]$ with an open
-    set, and these sets cover $[a,b]$.
+    set, and if $f$ has no largest value, these sets cover $[a,b]$.
   title: Neighbourhoods that are exceeded
 - id: s2
   output: This leads to a contradiction.
@@ -51,6 +51,9 @@ hypotheses:
 - hypothesis: $f$ is continuous.
   used_in:
   - s1
+- hypothesis: The interval is not empty, since $a\le b$.
+  used_in:
+  - s2
 - hypothesis: The interval is closed and bounded.
   used_in:
   - s2

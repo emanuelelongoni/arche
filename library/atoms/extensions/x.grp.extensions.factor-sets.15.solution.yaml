@@ -17,6 +17,19 @@ references:
 - grp.extensions.schur-zassenhaus-abelian-kernel
 - grp.extensions.split-iff-class-zero
 - grp.extensions.split-iff-complement
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: It leaves only identity and inversion as automorphisms of the order-three kernel, hence only two actions of $t$.
+- atom: grp.extensions.h2-of-cyclic
+  capability: apply
+  reason: It reduces the class group to the equality $A^Q=N(A)$, checked for both actions.
+- atom: grp.extensions.split-iff-class-zero
+  capability: apply
+  reason: When $A^Q=N(A)$ it makes $H^2=0$, so every extension with that action splits.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A complement supplied by splitting is a subgroup isomorphic to $Q$, hence to $C_4$.
 annotations:
   technique_note:
   - None from the registry. The solution applies the computation of $H^2$ for a cyclic quotient in two

@@ -25,11 +25,43 @@ techniques:
 references:
 - grp.zoo.circle
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.abelian.eg-three-multiplicative-groups
+  capability: read
+  reason: The source group is $\mathbb{C}^\ast$, and the complex product $zz'=(xx'-yy')+(xy'+yx')i$ determines the matrix product.
+- atom: lin.bases.matrix
+  capability: apply
+  reason: In the basis $1,i$, multiplication by $z=x+yi$ sends $1$ and $i$ to $x+yi$ and $-y+xi$, giving the matrix $\mu(z)=\begin{pmatrix}x&-y\\y&x\end{pmatrix}$.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row-column rule for matrix multiplication gives the displayed identity $\mu(z)\,\mu(z')=\mu(zz')$.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant calculation gives $\det\mu(z)=x^2+y^2=|z|^2$, which is non-zero for $z\ne0$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The non-zero determinant places $\mu(z)$ in $GL_2(\mathbb{R})$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The displayed identity $\mu(z)\mu(z')=\mu(zz')$ is the product-preserving condition that makes $\mu$ a homomorphism.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image $K=\mu(\mathbb{C}^\ast)$ is a subgroup, and injectivity makes it isomorphic to $\mathbb{C}^\ast$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: The condition $\mu(z)\in SL_2(\mathbb{R})$ is read from determinant $1$, which gives $|z|=1$.
 annotations:
   technique_note:
   - '[[tech.realise-inside-a-concrete-group]].'
   related_uses:
-  - The rotations found here are the group $SO_2$ of `grp.linear.o2-rotations-and-reflections`. The same
-    construction with the quaternions in place of $\mathbb{C}$ realises the unit quaternions as matrices
-    in `grp.linear.unit-quaternions-are-su2`. Over $\mathbb{F}_p$ with $p \equiv 3 \pmod 4$ the same matrices
-    give a copy of $\mathbb{F}_{p^2}^\ast$ inside $GL_2(\mathbb{F}_p)$.
+  - The rotations found here are the group $SO_2$ of `grp.linear.o2-rotations-and-reflections`. The same construction
+    with the quaternions in place of $\mathbb{C}$ realises the unit quaternions as matrices in `grp.linear.unit-quaternions-are-su2`.
+    Over $\mathbb{F}_p$ with $p \equiv 3 \pmod 4$ the same matrices give a copy of $\mathbb{F}_{p^2}^\ast$ inside
+    $GL_2(\mathbb{F}_p)$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B23.lean
+  declaration: Arche.Lessons.Sol.L4.B23.solution11
+  scope: The injective homomorphism from C^* to GL_2(R), a description of its image, that the image is abelian while
+    GL_2(R) is not, its determinant, and that its elements of determinant 1 are the rotations and form a copy of
+    the circle group, plus the conjugate maps. That the matrix is that of multiplication by z in the basis 1, i
+    is not stated.

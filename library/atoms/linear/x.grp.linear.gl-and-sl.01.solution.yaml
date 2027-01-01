@@ -22,12 +22,42 @@ references:
 - grp.linear.bruhat
 - grp.linear.triangular-and-diagonal-groups
 - grp.linear.unitriangular-normal-in-triangular
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Closure under addition and multiplication, associativity, zero and negatives are taken from the matrix ring laws.
+- atom: grp.foundations.group
+  capability: read
+  reason: The positive and negative answers are justified by checking or exhibiting the failure of the group axioms.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Coordinatewise multiplication is shown commutative, which proves the abelian property in part (c).
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: The bijection $\mathrm{diag}(d_1,\dots,d_n)\mapsto(d_1,\dots,d_n)$ is checked to preserve the operation, hence is an isomorphism.
+- atom: grp.linear.general-linear-group
+  capability: apply
+  reason: The determinant criterion for invertibility shows that the zero matrix and diagonal matrices with a zero entry have no inverse, and that invertible diagonal matrices have nonzero entries.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: apply
+  reason: It identifies the invertible members with $T_n(\mathbb{R})$ and gives their multiplicative group structure.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $(\mathbb{R}^\ast)^n$ with entry-by-entry multiplication is viewed as a direct product of abelian groups, so $T_n(\mathbb{R})$ is abelian.
+- atom: lin.pivot.product
+  capability: apply
+  reason: The row-by-column product rule yields $\mathrm{diag}(d_i)\,\mathrm{diag}(d'_i)=\mathrm{diag}(d_id'_i)$.
 annotations:
   technique_note:
-  - None from the registry. Each part checks the group axioms directly, and the isomorphisms are read
-    off the entries.
+  - None from the registry. Each part checks the group axioms directly, and the isomorphisms are read off the entries.
   related_uses:
-  - Exercise 2 asks the first two questions for lower triangular matrices, and then compares their invertible
-    members with $B_n(\mathbb{R})$. The group $T_n(F)$ reappears in [[grp.linear.unitriangular-normal-in-triangular]]
-    as a complement of $U_n(F)$ in $B_n(F)$, mapped isomorphically onto the quotient $B_n(F)/U_n(F)$ by
-    the quotient map, and as the complement of $U_n(F)$ in the Borel subgroup of [[grp.linear.bruhat]].
+  - Exercise 2 asks the first two questions for lower triangular matrices, and then compares their invertible members
+    with $B_n(\mathbb{R})$. The group $T_n(F)$ reappears in [[grp.linear.unitriangular-normal-in-triangular]] as
+    a complement of $U_n(F)$ in $B_n(F)$, mapped isomorphically onto the quotient $B_n(F)/U_n(F)$ by the quotient
+    map, and as the complement of $U_n(F)$ in the Borel subgroup of [[grp.linear.bruhat]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B22.lean
+  declaration: Arche.Lessons.Sol.L4.B22.diagonal_matrices
+  scope: 'Parts (a), (b), (c) for every n >= 1 over the reals: the additive group and its isomorphism with R^n,
+    the failure of inverses under multiplication, and the abelian group of invertible diagonal matrices isomorphic
+    to (R*)^n by reading the diagonal.'

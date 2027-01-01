@@ -12,3 +12,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The question speaks of the index of a subgroup being a prime number, so the number of cosets must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The question asks whether every such subgroup is normal, so the defining condition on conjugates is needed.

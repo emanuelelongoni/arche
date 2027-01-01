@@ -28,14 +28,14 @@ theorem three_eps {V : Type*} [NormedAddCommGroup V] {a : ℕ → ℕ → V} {l 
   have hle : ∀ k, ‖l k‖ ≤ M k := fun k => le_of_tendsto' (hl k).norm fun n => ha n k
   -- choose `K`, and keep it
   obtain ⟨K, hK⟩ := (hM.eventually (lt_mem_nhds (sub_lt_self T hε))).exists
-  -- behind the place `K` every row has less than `ε`, and so has the row of the limits
+  -- the terms with `k ≥ K` add up to less than `ε` in size in every row, and in the row of the limits
   have h1 : ∀ n, ‖r n - ∑ k ∈ range K, a n k‖ < ε := fun n =>
     (Majorant.remainder_le (f := fun k n => a n k) (s := n) (fun k n => ha n k) hM K
       (Shared.tail (hr n) K)).trans_lt (by linarith)
   have h2 : ‖t - ∑ k ∈ range K, l k‖ < ε :=
     (Majorant.remainder_le (f := fun k (_ : Unit) => l k) (s := ()) (fun k _ => hle k) hM K
       (Shared.tail ht K)).trans_lt (by linarith)
-  -- before it there are only `K` places
+  -- there are only `K` places with `k < K`
   have h3 : Tendsto (fun n => ‖∑ k ∈ range K, a n k - ∑ k ∈ range K, l k‖) atTop (𝓝 0) :=
     tendsto_iff_norm_sub_tendsto_zero.1 (tendsto_finsetSum _ fun k _ => hl k)
   filter_upwards [h3.eventually (gt_mem_nhds hε)] with n hn
@@ -61,7 +61,8 @@ theorem ceiling {V : Type*} [NormedAddCommGroup V] [CompleteSpace V] {a : ℕ �
   rw [dist_zero_right, norm_norm]
   linarith
 
-/-- The heap number `k` of the bank that pays the rate `x` in `n` parts. -/
+/-- The heap number `k` of the bank that pays the rate `x` in `n ≥ 1` parts. It is `0` for `k > n`. The row
+`n = 0` has no meaning for the bank, and it plays no part in the limit. -/
 noncomputable def heap (x : ℝ) (n k : ℕ) : ℝ := (n.choose k : ℝ) * x ^ k / (n : ℝ) ^ k
 
 theorem heap_cast (x : ℝ) (n k : ℕ) : Termwise.entry x n k = (heap x n k : ℝ) := by

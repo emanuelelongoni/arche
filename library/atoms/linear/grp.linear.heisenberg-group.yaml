@@ -19,3 +19,16 @@ source:
 references:
 - grp.linear.superdiagonal-filtration
 - grp.linear.unitriangular-group
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The group consists of the unitriangular matrices of size three.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The second part computes commutators.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The third part computes the centre.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: The centre agrees with this subgroup.

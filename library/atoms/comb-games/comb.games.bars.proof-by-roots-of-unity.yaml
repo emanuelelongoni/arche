@@ -22,6 +22,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: grp.zoo.roots-of-unity-cyclic
+  capability: read
+  reason: The number $\zeta=e^{2\pi i/k}$ has order exactly $k$, so $\zeta\ne1$ for $k\ge2$ and only the exponents divisible by $k$ give $1$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: After $\zeta^m=1$ or $\zeta^n=1$ is obtained, the criterion says that this forces $m$ or $n$ to be divisible by $k$.
+- atom: ring.divisors.field
+  capability: apply
+  reason: If the product of the two factors is $0$ in $\mathbb C$, one of the factors is $0$, so $\zeta^m=1$ or $\zeta^n=1$.
 proves: comb.games.bars
 parts:
 - id: idea

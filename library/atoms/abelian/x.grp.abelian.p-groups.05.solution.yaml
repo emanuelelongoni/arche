@@ -22,6 +22,40 @@ references:
 - grp.abelian.eg-decompositions-of-c4-x-c4
 - grp.abelian.subgroups-and-quotients-match
 - tech.count-elements-by-order
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: The calculation $(x^a y^b)^3 = x^{3a}$ and the coordinates in $A$ use direct product componentwise.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Elements of order $3$ and $9$ and the order $9$ of $x$ are counted.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: '$(x^a y^b)^3 = x^{3a}$ is $e$ exactly when $3$ divides $a$, and every $g^9 = e$.'
+- atom: grp.abelian.power-and-torsion-subgroups
+  capability: apply
+  reason: The set $A[3] = \lbrace x^{3i} y^j \rbrace$ is the $3$-torsion subgroup.
+- atom: grp.foundations.cyclic-group
+  capability: apply
+  reason: The proof separates cyclic subgroups of order $9$ from a subgroup of order $9$ with every element of order dividing $3$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: A cyclic subgroup of order $9$ contains $\varphi(9) = 6$ elements of order $9$, and one of order $3$ contains $2$.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: A subgroup of order $9$ that is not cyclic has all element orders dividing $3$, so its elements lie in $A[3]$.
+- atom: grp.products.complement
+  capability: apply
+  reason: Complements of $\langle x \rangle$ are subgroups of order $3$ avoiding $x^3$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The four subgroups of order $3$ are $\langle x^3 \rangle$, $\langle y \rangle$, $\langle x^3 y \rangle$ and $\langle x^6 y \rangle$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: 'The complement order $3 = [A : \langle x \rangle]$ uses the product size formula and the index.'
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The cyclic subgroup $\langle x \rangle$ has order $9$, and the subgroups of order $3$ have size $3$.
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]].'

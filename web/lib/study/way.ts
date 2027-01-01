@@ -25,6 +25,37 @@ export interface Leg extends Stop {
   inquiry: string;
 }
 
+/** One entry of the library on the last stretch, which no reading shows. */
+export interface Entry {
+  id: string;
+  href: string;
+  /** Statement, definition and so on. */
+  kind: string;
+  /** Its name, as HTML and as text. */
+  title: string;
+  plain: string;
+  minutes: number;
+  /** The readings it stands on, by their places. */
+  on: number[];
+  /** Entries before it, by their places in the same list, and what it takes from each, as HTML. */
+  needs: { to: number; why: string }[];
+  /** Nobody has written down all it needs, so something may be missing before it. */
+  open?: true;
+}
+/** The end of the way to an entry: `/next/to/<entry>` gives it. */
+export interface Ending {
+  /** The entry, or the statement to which a proof belongs. */
+  id: string;
+  title: string;
+  plain: string;
+  /** The readings that lead there; if one shows the entry, that one. */
+  on: number[];
+  /** What is left behind them, in an order in which it can be read, the entry last. Empty if a reading shows it. */
+  last: Entry[];
+}
+/** The end of the way, if the aim is an entry and it was fetched. */
+export const endingTo = (d: Pick<NextData, "endings">, goal: string | null): Ending | null => (goal?.startsWith("atom:") && d.endings?.[goal.slice(5)]) || null;
+
 /** The readings that some readings stand on, themselves included. */
 export function below(d: Pick<Placing, "readings">, from: number[]): Set<number> {
   const way = new Set<number>();
@@ -37,19 +68,26 @@ export function below(d: Pick<Placing, "readings">, from: number[]): Set<number>
   return way;
 }
 
-const inquiry = (d: NextData, id: string) => {
+/** The aim of whoever wants to study all there is. It has no way of its own; stretch.ts takes some weeks of it at a time. */
+export const EVERYTHING = "all";
+export const inquiry = (d: Pick<NextData, "readings">, id: string) => {
   const own = d.readings.flatMap((r, i) => (r.inquiry === id ? [i] : []));
   const spine = own.filter((i) => d.readings[i].role === "spine");
   return spine.length ? spine : own;
 };
 /**
  * What an aim asks for, in order; nothing, if there is no such aim. An aim is the name of an inquiry, or `idea:` with
- * a path of library/paths, `subject:` with a subject, or `read:` with a reading.
+ * a path of library/paths, `subject:` with a subject, `read:` with a reading, or `atom:` with an entry of the library.
+ * For an entry these are the readings that lead to it. There may be none, although there is such an aim.
  */
 export function stops(d: NextData, goal: string | null): Stop[] {
   if (!goal) return [];
   const [kind, id] = goal.includes(":") ? [goal.slice(0, goal.indexOf(":")), goal.slice(goal.indexOf(":") + 1)] : ["", goal];
   if (kind === "idea") return d.ideas.find((x) => x.id === id)?.stations ?? [];
+  if (kind === "atom") {
+    const on = endingTo(d, goal)?.on ?? [];
+    return on.length ? [{ read: on }] : [];
+  }
   if (kind === "read") return d.readings.flatMap((r, i) => (r.id === id ? [{ read: [i] }] : []));
   if (kind === "subject") {
     const tree = d.subjects.findIndex((t) => t.id === id);

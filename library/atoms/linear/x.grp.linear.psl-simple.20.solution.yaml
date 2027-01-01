@@ -44,6 +44,28 @@ references:
 - tech.act-on-cosets
 - tech.compare-the-order-with-n-factorial
 - tech.list-the-possible-kernels
+requires:
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It gives that $A_m$ has index $2$ in $S_m$ and order $m!/2$, so $\varphi(G)\cap A_m$ has index $1$ or $2$ and $|G|$ divides $m!/2$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: An index-$2$ subgroup is normal, so if $\varphi(G)\cap A_m$ had index $2$ it would be a proper non-trivial normal subgroup of the simple group $\varphi(G)$.
+- atom: grp.homs.simple-group
+  capability: apply
+  reason: Simplicity forbids a normal subgroup other than the trivial one and the whole group, ruling out the index-$2$ possibility.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It supplies the divisibility $|G|\mid m!/2$ and the finite index values $60/12=5$, $168/24=7$, $360/60=6$ and $660/60=11$.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: The action on the $m$ cosets of $H$ has kernel a normal subgroup contained in $H$, hence trivial by simplicity, so the action is faithful.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: A point stabiliser has an orbit of size at most $m$, so its index is at most $m$ and the least faithful degree is the least proper subgroup index.
+- atom: grp.linear.orders-of-simple-psl
+  capability: apply
+  reason: It gives the orders $60,168,360,660$ of $PSL_2(\mathbb F_q)$ for $q=5,7,9,11$ and the orders $504$ and $1092$ used in the tests.
 annotations:
   technique_note:
   - '[[tech.compare-the-order-with-n-factorial]]; [[tech.act-on-cosets]]; [[tech.list-the-possible-kernels]].'

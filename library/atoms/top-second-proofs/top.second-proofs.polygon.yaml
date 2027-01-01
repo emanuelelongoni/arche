@@ -13,6 +13,16 @@ source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
 references: []
+requires:
+- atom: geo.between.convex
+  capability: read
+  reason: The sides of the polygon are the segments $[v_i,v_{i+1}]$ between consecutive corners.
+- atom: top.connected.components
+  capability: read
+  reason: The conclusion describes the components of $\mathbb R^2\setminus P$ and says that there are exactly two of them.
+- atom: top.nearness.closure-interior
+  capability: read
+  reason: The claim that $P$ is the boundary of each component uses the notion of boundary of a set.
 relations:
 - relation: specialises
   target: top.second-proofs.jordan

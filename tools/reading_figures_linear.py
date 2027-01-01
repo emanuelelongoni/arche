@@ -71,6 +71,32 @@ if reading("dev.lin.spaces.laws.adding-and-scaling"):
             f.loop(x, y - 7) if w == v else f.arrow(x, y, *at[w], cut=(12, 13))
             f.text(x, y + 5, f"{v[0]}, {v[1]}")
 
+    # Three functions: a column with three entries, a good list, the temperature of a day.
+    with Fig("places", 262) as f:
+        base, k = 62, 11
+        f.line(20, base, 236, base, "h")
+        for x, v in zip((60, 128, 196), (3, -1, 2)):
+            f.line(x, base, x, base - k * v); f.dot(x, base - k * v, "a", 3.6)
+        for x, i in zip((60, 128, 196), "123"):
+            f.text(x, 92, i, size=12)
+        base, k = 158, 6.5
+        f.line(20, base, 236, base, "h")
+        for i, v in enumerate(good(1, 1, 6)):
+            x = 34 + 34 * i
+            f.line(x, base, x, base - k * v); f.dot(x, base - k * v, "a", 3.6)
+            f.text(x, base + 17, str(i + 1), size=12)
+        f.text(236, base + 17, "…", size=12)
+        base = 238
+        f.line(20, base, 236, base, "h")
+        P = lambda h: (20 + 9 * h, base - 26 + 16 * math.cos(2 * math.pi * (h - 3) / 24))
+        f.path("M" + "L".join(f"{n1(x)} {n1(y)}" for x, y in map(P, range(25))))
+        for h in (0, 6, 12, 18, 24):
+            f.text(20 + 9 * h, base + 17, str(h), size=12)
+
+    # Doubling with four hours and with three, from the left column to the right one.
+    with Fig("once", 172) as f:
+        df.doubling(f, ((24, 4), (156, 3)))
+
     # Real multiples of 1 + i/2, and the plane of all complex multiples.
     with Fig("halo", 150) as f:
         ox, oy, u = 118, 84, 44

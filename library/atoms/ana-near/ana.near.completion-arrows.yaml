@@ -2,17 +2,17 @@ id: ana.near.completion-arrows
 kind: statement
 cluster: ana-near
 status: draft
-title: The completion receives every uniformly continuous map
-gist: A uniformly continuous map into a complete space passes through the completion in exactly one way, and this
-  property describes the completion.
+title: Uniformly continuous maps into a complete space continue to the completion
+gist: A uniformly continuous map from a space into a complete space continues to a continuous map from the completion in
+  exactly one way, and this property describes the completion.
 body: |-
   Let $X$ be a metric space, let $Y$ be a complete metric space, and let $i:X\to Y$ be a map that preserves distances.
 
-  (a) Suppose that $i(X)$ is *dense* in $Y$, which means that every point of $Y$ is a limit of points of $i(X)$, so that $(Y,i)$ is a completion of $X$. Let $f:X\to Z$ be a uniformly continuous map to a complete metric space $Z$. There is exactly one continuous map $F:Y\to Z$ with $F\circ i=f$. It is uniformly continuous. If $f$ is a Lipschitz map with the constant $L$, so is $F$.
+  (a) Suppose that $i(X)$ is *dense* in $Y$, which means that every point of $Y$ is the limit of a sequence of points of $i(X)$, so that $(Y,i)$ is a completion of $X$. Let $f:X\to Z$ be a uniformly continuous map to a complete metric space $Z$. There is exactly one continuous map $F:Y\to Z$ with $F\circ i=f$. It is uniformly continuous. If $f$ is a Lipschitz map with the constant $L$, so is $F$.
 
   (b) Conversely, suppose that for every complete metric space $Z$ and every map $f:X\to Z$ that preserves distances there is exactly one continuous map $F:Y\to Z$ with $F\circ i=f$. Then $i(X)$ is dense in $Y$.
 
-  (c) Let $i:X\to Y$ and $i':X'\to Y'$ be completions. For each uniformly continuous $f:X\to X'$ there is exactly one continuous $\hat f:Y\to Y'$ with $\hat f\circ i=i'\circ f$. For the identity of $X$ it is the identity of $Y$, and $\widehat{g\circ f}=\hat g\circ\hat f$ for uniformly continuous maps $f:X\to X'$ and $g:X'\to X''$ and a completion $i'':X''\to Y''$.
+  (c) Let $i:X\to Y$ and $i':X'\to Y'$ be completions. For each uniformly continuous $f:X\to X'$ there is exactly one continuous $\hat f:Y\to Y'$ with $\hat f\circ i=i'\circ f$. If $X'=X$, $i'=i$ and $f$ is the identity of $X$, then $\hat f$ is the identity of $Y$. And $\widehat{g\circ f}=\hat g\circ\hat f$ for uniformly continuous maps $f:X\to X'$ and $g:X'\to X''$ and a completion $i'':X''\to Y''$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

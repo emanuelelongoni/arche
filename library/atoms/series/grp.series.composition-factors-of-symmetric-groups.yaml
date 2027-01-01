@@ -17,3 +17,22 @@ source:
 references:
 - grp.series.eg-s3-a4-s4
 - grp.series.eg-s5
+requires:
+- atom: grp.permutations.klein-four-in-s4
+  capability: read
+  reason: The term $V_4$ of the series of $S_4$ and $A_4$ is the normal subgroup of $S_4$ that consists of $e$ and the three products of two disjoint transpositions.
+- atom: grp.series.composition-series
+  capability: read
+  reason: The theorem lists and counts the composition series of $S_n$ and $A_n$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: It states the composition factors and the composition length $l(S_n)$ for every $n$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The first two parts are about the symmetric group $S_n$ of all permutations of $n$ points.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The subgroup $A_n$ of even permutations is a term of the series and has its own part of the theorem.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 3 asserts that $A_n$ is a simple group for every $n \ge 5$.

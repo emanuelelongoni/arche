@@ -18,6 +18,25 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: ring.free.monoid
+  capability: read
+  reason: The rings $K[z]$, $K[z^{-1}]$ and $K[z,z^{-1}]$ have the monomials $z^k$ as terms, so their polynomial structure has to be read.
+- atom: lin.coords.basis
+  capability: read
+  reason: The argument says the first space has as a basis the $z^k$ with $0\le k\le n$ and counts a dimension from a basis.
+- atom: lin.further.basis-size
+  capability: apply
+  reason: The size of each displayed monomial basis is what gives the dimensions $\max(0,n+1)$ and $\max(0,-n-1)$.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: The second dimension is that of a quotient of $K[z,z^{-1}]$ by the sum of the two spaces.
+- atom: geo.schemes.projective-line
+  capability: read
+  reason: Step 2 identifies the cover by $U_1=\{z\ne\infty\}$ and $U_2=\{z\ne0\}$ and the functions $K[z]$, $K[z^{-1}]$, $K[z,z^{-1}]$ on its pieces.
+- atom: top.sheaves.cech
+  capability: apply
+  reason: The pairs $(f,g)$ with $f=z^ng$ and their quotients are read as $\check H^0$ and $\check H^1$ of the cover.
 solves: x.top.sheaves.projective-line
 parts:
 - id: answer

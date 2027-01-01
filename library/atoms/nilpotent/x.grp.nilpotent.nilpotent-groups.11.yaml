@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The claim to be proved is that $G/(N\cap M)$ is nilpotent when $G/N$ and $G/M$ are.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Several lines work with the quotient groups $G/N$, $G/M$ and $G/(N\cap M)$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: Line C uses the direct product $G/N\times G/M$ and its group structure.
+- atom: grp.nilpotent.closure-properties
+  capability: read
+  reason: Lines C and F quote that a direct product of nilpotent groups is nilpotent and that a subgroup of a nilpotent group is nilpotent.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines discuss a map, its being a homomorphism, its kernel and its image.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: Line G invokes the first isomorphism theorem to identify $G/(N\cap M)$ with the image of $\varphi$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Line H speaks of $N\cap M$ being central in $G$, so the meaning of the centre is needed to judge that line.

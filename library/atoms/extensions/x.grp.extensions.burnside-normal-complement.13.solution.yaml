@@ -35,6 +35,37 @@ references:
 - grp.products.aut-of-elementary-abelian
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.write-generators-as-commutators
+requires:
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: If $G/K\cong V_4$, the correspondence theorem returns a subgroup of $G$ of index $2$ from the index-$2$ subgroup of $V_4$, so (ii) fails.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation embeds $N/C$ in $\mathrm{Aut}(P)$, so $[N:C]$ divides the order of the automorphism group of $P$.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: Since $P$ is a Klein four-group, this theorem gives $\mathrm{Aut}(P)$ of order $6$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: The divisibilities of $[N:C]$ through $[N:P]$ and the odd $[G:P]$ come from the tower law for indices.
+- atom: grp.extensions.burnside-normal-complement
+  capability: apply
+  reason: In the case $[N:C]=1$, we have $P\le Z(N)$, so Burnside's theorem gives the normal $2$-complement $K$.
+- atom: grp.extensions.normal-p-complement
+  capability: read
+  reason: For $p=2$, the definition says a normal $2$-complement $K$ has odd order and $G/K$ a $2$-group; here $G/K\cong P\cong V_4$, so $K$ is the normal subgroup required in (i).
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The commutators $[a,u]$ and $[b,u]$ lie in $G'$, and $b=ac$ then puts $P\le G'$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $G/H$ has order $2$ and is abelian, the criterion gives $G'\le H$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Any index-$2$ subgroup $H$ is normal, so the quotient $G/H$ of order $2$ can be formed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The final contradiction uses that $P\le H$ would force $|P|=4$ to divide $|H|$, whose $2$-part is only $2$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.write-generators-as-commutators]].'

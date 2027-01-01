@@ -13,3 +13,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The question speaks of having more than one Sylow $5$-subgroup.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claim to be judged is that such a group of order $60$ is simple.

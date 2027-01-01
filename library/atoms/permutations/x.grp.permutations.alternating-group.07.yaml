@@ -22,3 +22,25 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Line A begins with a permutation in $A_n$, so the alternating group in which the proof works must be known.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: The lines speak repeatedly of an even permutation and of being even, so parity must be understood.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Line E mentions an even number of transpositions and line H depends on the parity of a product, so the parity theorem and sign homomorphism are needed.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: read
+  reason: The transposition proposed in line H is odd, while the $3$-cycle chosen in line D is even, so the signs of cycles are needed to see which line can belong.
+- atom: grp.permutations.inversions
+  capability: read
+  reason: Line G refers to inversions of the permutation, so the definition of an inversion is necessary to judge whether that line belongs.
+- atom: grp.permutations.sign-formulas
+  capability: read
+  reason: Line G concludes that a restriction is even from its number of inversions, which uses the formula computing sign from inversions.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Line D forms a $3$-cycle and line H a transposition, while lines B and F speak of fixing $n$, so cycle notation and fixed points must be understood.

@@ -1,0 +1,131 @@
+owner: comb.matchings.pfaffian
+piles:
+- name: eliminate
+  title: One pair less
+  show: 2
+  note: '*Change every entry by one small Pfaffian.*'
+  items:
+  - id: comb.matchings.pfaffian/one-step
+    marks:
+      purpose: eliminate-a-pair
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: six points
+      load: 2
+      belief: One leaves out two rows and does not change the others.
+    form: numbers
+    question: A table with six rows has $a_{12}=1$, $a_{13}=2$, $a_{23}=1$, $a_{14}=1$, $a_{24}=0$, $a_{34}=5$, $a_{35}=2$,
+      and $a_{15}=a_{25}=3$, $a_{45}=0$. What is this entry of $A'$?
+    rows:
+    - $a_{34}'$
+    - $a_{35}'$
+    - $a_{45}'$
+    answer:
+    - 6
+    - -1
+    - -3
+    explanation: $a_{ij}'=a_{ij}+a_{1j}a_{2i}-a_{1i}a_{2j}$. $a_{34}'=5+1\cdot1-2\cdot0=6$. $a_{35}'=2+3\cdot1-2\cdot3=-1$.
+      $a_{45}'=0+3\cdot0-1\cdot3=-3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: comb.matchings.pfaffian/crossing-balance
+    marks:
+      purpose: even-and-odd-crossings
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: eight points
+      load: 2
+      belief: Even and odd numbers of crossings are equally frequent.
+    form: numbers
+    question: Eight people stand in a row and form pairs in all possible ways. How many ways are there with this kind of number
+      of crossings?
+    rows:
+    - even
+    - odd
+    answer:
+    - 53
+    - 52
+    explanation: There are $105$ ways, and the even ones are one more.
+    lean:
+      scope: To be written.
+      status: open
+- name: signs
+  title: Count with signs
+  show: 2
+  note: '*Each matching must contribute $+1$.*'
+  items:
+  - id: comb.matchings.pfaffian/strip-tables
+    marks:
+      purpose: count-dominoes
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: ladders
+      load: 2
+      belief: The determinant counts the matchings.
+    form: numbers
+    question: With repaired signs, what is the determinant of the table for the ladder with this many rungs?
+    rows:
+    - $3$
+    - $4$
+    - $5$
+    answer:
+    - 9
+    - 25
+    - 64
+    explanation: The matchings are $1,2,3,5,8$ for $1$ to $5$ rungs, and the determinant is the square.
+    lean:
+      scope: To be written.
+      status: open
+  - id: comb.matchings.pfaffian/square-of-four
+    marks:
+      purpose: signs-of-a-square
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: a square
+      load: 3
+      belief: One can put any signs, since the square removes them.
+    form: choice
+    question: The four points $1,2,3,4$ form a square with the lines $12$, $23$, $34$, $14$. For $i<j$ one chooses each entry
+      as $1$ or $-1$. Which choices give $\operatorname{Pf}A=\pm2$?
+    options:
+    - all choices
+    - those with an even number of $-1$
+    - those with an odd number of $-1$
+    notes:
+    - For one $-1$ the two matchings cancel.
+    - ''
+    - Then the two terms have different signs.
+    answer: 1
+    explanation: $\operatorname{Pf}A=a_{12}a_{34}+a_{14}a_{23}$. The two products must be equal, so the product of all four
+      numbers must be $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: comb.matchings.pfaffian/when-zero
+    marks:
+      purpose: zero-does-not-exclude
+      capability: explain
+      about:
+      - comb.matchings.pfaffian
+      - comb.matchings.tutte-matrix
+      needs: []
+      world: graphs
+      load: 3
+      belief: If the Pfaffian is zero there is no matching.
+    form: yesno
+    question: A graph has the table with $1$ for each line, for $i<j$, and its Pfaffian is $0$. Does it follow that the graph
+      has no perfect matching?
+    answer: false
+    explanation: Two matchings can cancel. For the points $1,2,3,4$ with the lines $12,34,13,24$ the Pfaffian is $1-1=0$.
+    lean:
+      scope: To be written.
+      status: open

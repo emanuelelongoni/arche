@@ -15,3 +15,19 @@ source:
 refutes: tech.define-on-generators-and-check-relations.false-some-relations-are-enough
 references:
 - grp.free.von-dyck
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: The multiplication table of $S_3$ gives $(1\,2)(1\,2\,3)=(2\,3)$ and $(2\,3)^2=e$.
+- atom: grp.zoo.cn
+  capability: read
+  reason: It gives $\mathbb{Z}/3$ under addition, where $2\cdot0=0$, $3\cdot1=0$ and $2\cdot1=2\ne0$.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: A homomorphism would send $(ab)^2=e$ to the image of $ab$ squared, namely $2\cdot1=2$, contradicting preservation of powers and the identity.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B39.lean
+  declaration: Arche.Lessons.Sol.L8.B39.some_relations_not_enough
+  scope: Both witnesses are proved, the only map S_3 to Z/3 is trivial, and the group presented by a^2 and b^3 maps
+    properly onto S_3 and onto A_4 with the product of order 3. The claim is refuted in its instance with the orders
+    of the generators.

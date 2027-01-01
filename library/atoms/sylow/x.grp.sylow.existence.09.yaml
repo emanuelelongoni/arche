@@ -23,3 +23,34 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The proof acts on left cosets of $P$ and uses elements such as $xP$ and $gP$, so the reader needs the definition of cosets.
+- atom: grp.cosets.index
+  capability: read
+  reason: The statement $[G:P]=m$ in the quoted lines uses the index of the subgroup $P$ and its number of left cosets.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Lines refer to the conjugate subgroup $gPg^{-1}$ and its intersection with $H$, so the reader needs conjugation of subgroups.
+- atom: grp.cosets.lagrange
+  capability: state
+  reason: The assertion that a subgroup of the order-$p^n$ group $gPg^{-1}$ has $p$-power order uses Lagrange's theorem.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: One candidate line assumes that $H$ is a $p$-group, so the reader needs the definition of a $p$-group.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The lines discuss the orbits of $H$ on the cosets and an orbit $O$ of size prime to $p$, so the reader needs orbits.
+- atom: grp.actions.orbits-partition
+  capability: state
+  reason: One candidate line states that the orbits of $H$ partition $X$ and their sizes add up to $m$, which rests on the partition theorem for orbits.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The stabiliser of $gP$ is identified with $H\cap gPg^{-1}$, so the reader needs the definition of a stabiliser.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: state
+  reason: One candidate line is the orbit–stabiliser formula $|H|=|O|\cdot |H\cap gPg^{-1}|$ applied to $gP$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One of the two lines that do not belong begins by assuming that $P$ is normal in $G$, so the reader needs the meaning of normality.

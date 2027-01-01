@@ -13,3 +13,10 @@ source:
 refutes: grp.free.false-finite-order-elements-lie-in-the-factors
 references:
 - grp.free.torsion-in-free-products
+requires:
+- atom: grp.free.free-product
+  capability: apply
+  reason: The calculation $sts = [s, t, s]$ and $(sts)^2$ uses the concatenation and cancellation rules of the free product, which also show that this reduced sequence lies in neither factor.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Since $(sts)^2$ reduces to $e$, the definition of order of an element identifies $sts = [s, t, s]$ as an element of finite order.

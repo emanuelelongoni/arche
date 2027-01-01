@@ -21,3 +21,31 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Part (d) considers groups $H$ between $SL_n(F)$ and $GL_n(F)$.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: Parts (a) and (d) use $SL_2(F)$ and $SL_n(F)$ and the subgroup $B_S=B\cap SL_2(F)$.
+- atom: grp.linear.projective-groups
+  capability: read
+  reason: Part (b) asks for the image of $B$ in $PGL_2(\mathbb F_q)$.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The subgroup $B$ and its intersection with $SL_2(F)$ use the upper triangular and diagonal subgroups.
+- atom: grp.cosets.double-coset
+  capability: read
+  reason: Parts (a) and (b) concern the double coset $B_Sw'B_S$ and its analog in $PGL_2$.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: Part (b) asks for the orders of $B_S$, $B_Sw'B_S$ and their projective images.
+- atom: grp.cosets.index
+  capability: read
+  reason: Parts (b) and (c) ask for the indices of $B_S$ in $SL_2(\mathbb F_q)$ and of the image of $B$ in $PGL_2(\mathbb F_q)$.
+- atom: grp.linear.bruhat
+  capability: read
+  reason: Part (d) asks for a version of the Bruhat decomposition already known for $GL_n(F)$.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Part (a) quotes that the swap matrix has determinant $-1$, and parts (a) and (d) use determinant-one subgroups.

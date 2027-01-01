@@ -1,0 +1,105 @@
+owner: grp.nilpotent.nilpotent-group
+piles:
+- name: class
+  title: Find the class
+  show: 2
+  place: after the table of examples
+  note: '*Divide by the centre* and count, or commute with everything and count.'
+  items:
+  - id: grp.nilpotent.nilpotent-group/classes
+    marks:
+      purpose: find-the-class
+      capability: apply
+      about:
+      - grp.nilpotent.nilpotent-group
+      - grp.nilpotent.dihedral-nilpotence-and-class
+      needs: []
+      world: small groups
+      load: 2
+      belief: The class is the number of elements of the centre.
+    form: numbers
+    question: Find the class. Write $0$ if the group is not nilpotent.
+    rows:
+    - the $32$ symmetries of a polygon with $16$ corners
+    - the product of the group of the square and a group with $5$ elements
+    - the $20$ symmetries of a polygon with $10$ corners
+    - matrices with $5$ rows over $\mathbb{Q}$, ones on the diagonal and zeros below
+    answer:
+    - 4
+    - 2
+    - 0
+    - 4
+    explanation: For $16=2^4$ corners the commutators are first powers of $r^2$, then of $r^4$, $r^8$ and $r^{16}=e$. A commutative factor does not change
+      the class $2$ of the square. For $10$ corners the powers of $r^2$ have odd order $5$, so they never become fewer. For matrices with $5$ rows there
+      are four diagonals above the main one, and each round clears one.
+    lean:
+      status: open
+  - id: grp.nilpotent.nilpotent-group/same-number
+    marks:
+      purpose: one-bound-for-all
+      capability: explain
+      about:
+      - grp.nilpotent.nilpotent-group
+      needs: []
+      world: infinite products
+      load: 3
+      belief: A group is nilpotent as soon as every element is in some nilpotent subgroup.
+    form: choice
+    question: Let $G$ consist of all lists $(g_2,g_3,g_4,\dots)$ in which $g_k$ is a symmetry of a polygon with $2^k$ corners and only finitely many entries
+      differ from $e$. Is $G$ nilpotent?
+    options:
+    - No. Every nested commutator ends, but there is no common number of rounds.
+    - Yes, since each element lies in a product of finitely many nilpotent groups.
+    - Yes, since each factor is nilpotent.
+    - No, since $G$ contains a nested commutator that never ends.
+    notes:
+    - ''
+    - Its class grows with the number of factors.
+    - This is enough for finitely many factors.
+    - All partners may have to be taken into account, but each $g$ has only finitely many entries that matter.
+    answer: 0
+    explanation: The factor for $k$ has class $k$. So a bound $c$ for all of $G$ would have to be at least $k$ for each $k$. The definition asks for one
+      number that serves for all choices. When a group is infinite, look for this number and not at single games.
+    lean:
+      status: open
+- name: changed
+  title: Which change matters?
+  show: 1
+  place: after the table on changes
+  note: '*Keep $S_3$ at hand.* It fails nearly every weaker condition.'
+  items:
+  - id: grp.nilpotent.nilpotent-group/which-imply
+    marks:
+      purpose: recognise-nilpotent-groups
+      capability: recognise
+      about:
+      - grp.nilpotent.nilpotent-group
+      - grp.nilpotent.closure-properties
+      - grp.nilpotent.central-quotient-criterion
+      needs: []
+      world: any group
+      load: 2
+      belief: A group with nilpotent parts is nilpotent.
+    form: choice
+    many: true
+    question: From which facts does it follow that $G$ is nilpotent?
+    options:
+    - $G/Z(G)$ is commutative.
+    - $G$ has a commutative normal subgroup $N$ with $G/N$ commutative.
+    - $G$ is a subgroup of a nilpotent group.
+    - $[[a,b],c]=e$ for all $a,b,c\in G$.
+    - $Z(G)\ne\{e\}$
+    notes:
+    - ''
+    - $S_3$ with the three turns
+    - ''
+    - ''
+    - $S_3\times C_2$
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'The first and the fourth say the same: all commutators lie in the centre, so the class is at most $2$. Subgroups inherit the bound. In
+      the second case one knows nothing about how $G$ moves $N$. Only a subgroup of the *centre* may be divided out without care.'
+    lean:
+      status: open

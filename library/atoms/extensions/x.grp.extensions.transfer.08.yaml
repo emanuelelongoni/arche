@@ -15,3 +15,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.extensions.transfer
+  capability: read
+  reason: The displayed computation is the last step in proving that $V$ is a homomorphism, so the reader needs the definition of $V$ and its factors.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: read
+  reason: The displayed products of cosets are regrouped using that the quotient by $H'$ is abelian.

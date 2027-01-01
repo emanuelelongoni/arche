@@ -12,3 +12,7 @@ source:
   last: 499
 refutes: grp.free.false-overlapping-reduced-words
 references: []
+requires:
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The witness relies on $uv = a$ and $vw = a^{-1}$ being reduced while $uvw = a\,a^{-1}$ is not, which is read directly from the definition of a reduced word and an inverse pair.

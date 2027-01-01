@@ -22,9 +22,34 @@ references:
 - grp.foundations.generators-of-cyclic
 - grp.products.crt
 - tech.bezout-on-exponents
+requires:
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: It gives the identity $(ab)^k=a^k b^k$ on which line B rests.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It handles the exponent manipulations in lines C and D.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: It gives the upper bound in line B and turns a power equal to $e$ into divisibility of the order.
+- atom: nt.division.euclid
+  capability: apply
+  reason: It provides the integers $u,v$ with $um+vn=1$ from line A.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It supports line E and shows that the formula in line G needs a gcd in the denominator.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: It justifies the divisibility by $mn$ in line F from the coprime divisors $m$ and $n$.
 annotations:
   technique_note:
   - '[[tech.bezout-on-exponents]].'
   related_uses:
-  - The Bézout proof of [[grp.foundations.commuting-coprime-orders]], which these lines are; the generator-recovery proof of [[grp.foundations.generators-of-cyclic]];
-    [[grp.products.crt]].
+  - The Bézout proof of [[grp.foundations.commuting-coprime-orders]], which these lines are; the generator-recovery
+    proof of [[grp.foundations.generators-of-cyclic]]; [[grp.products.crt]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B12.lean
+  declaration: Arche.Lessons.Sol.L1.B12.reorderedProof
+  scope: For every group and commuting a, b of coprime orders, the statements of lines B to F and that the order
+    of ab is the product, plus the general order of a power. G is refuted by an example in Z/12 and H by the gcd
+    and divisibility facts in the answer. The choice of the line order itself is not formalised.

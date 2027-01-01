@@ -28,6 +28,28 @@ references:
 - grp.sylow.order-pq
 - tech.lift-from-a-quotient
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The definition is used to conclude normality from uniqueness and to check that the computed conjugates leave the subgroup.
+- atom: grp.sylow.sylow-theorems
+  capability: apply
+  reason: The Sylow theorems give the counting divisors, the existence of the subgroup of order $9$, and the conjugacy of the subgroups of order $4$.
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The normal form of $D_{14}$ and the conjugation relation with a reflection are used to exhibit the non-normal subgroup of order $4$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It makes $G/P$ a group and gives its order $4$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It supplies an element of order $2$ in the quotient of order $4$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: The explicit link turns that order-$2$ subgroup of the quotient into a subgroup of $G$ containing $P$ of order $10$.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: It makes the subgroups of index $2$ in the last two parts normal.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]] in (a); [[tech.lift-from-a-quotient]] in (c).'

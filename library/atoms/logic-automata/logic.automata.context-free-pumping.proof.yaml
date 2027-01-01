@@ -22,6 +22,13 @@ source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
+requires:
+- atom: logic.automata.grammar
+  capability: apply
+  reason: The proof reads a word off a derivation tree and bounds its number of letters using the number of variables and the length of the right side of each rule, so it uses the grammar's variables and productions.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among the last $m+1$ variables on the chosen path some variable occurs twice, which is the pigeonhole principle applied to the $m$ variables.
 proves: logic.automata.context-free-pumping
 parts:
 - id: idea

@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.butterfly-configuration
+  capability: read
+  reason: The question asks for the six subgroups and three quotients of the butterfly lemma.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The question asks for the orders of quotients, so quotient groups must be understood.

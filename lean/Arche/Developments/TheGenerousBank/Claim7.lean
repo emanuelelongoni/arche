@@ -46,7 +46,7 @@ lemma hasSum_exp (x : ℝ) : HasSum (fun k : ℕ => x ^ k / k !) (Real.exp x) :=
 
 /-- The claim `m7`. -/
 theorem certificate :
-    -- the calculation of the text for `x = p/q` and `n = p m`
+    -- the calculation of the text for `x = p/q` and the multiples `n = p m` of `p`
     (∀ p q : ℕ, 1 ≤ p → 1 ≤ q →
       (∀ m : ℕ, 1 ≤ m →
         (1 + (p / q : ℝ) / (p * m : ℕ)) ^ (p * m) = (1 + 1 / ((q * m : ℕ) : ℝ)) ^ (p * m) ∧

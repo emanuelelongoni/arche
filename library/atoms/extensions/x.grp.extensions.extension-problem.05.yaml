@@ -14,3 +14,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.extensions.extension
+  capability: read
+  reason: The question compares two extensions $(G, \iota, \pi)$ and $(G', \iota', \pi')$ of $N$ by $Q$.
+- atom: grp.extensions.outer-action
+  capability: read
+  reason: To say how $Q$ acts on $N$ in an extension uses the action defined for the extension.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The hypothesis is that an isomorphism $\theta \colon G \to G'$ carries $\iota(N)$ onto $\iota'(N)$.

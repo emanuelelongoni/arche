@@ -27,6 +27,28 @@ references:
 - grp.cosets.product-formula
 - grp.homs.first-isomorphism
 - tech.fibres-are-cosets
+requires:
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It is what makes $X=\langle x\rangle$ and $Y=\langle y\rangle$ have orders $m$ and $n$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The equality $\langle x,y\rangle=XY$ rests on $XY$ being the smallest subgroup containing $x$ and $y$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Commutativity is used to check $(uv)(u'v')=(uu')(vv')$ and to make $(u,v)\mapsto uv$ a homomorphism.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: The checks of products and inverses are what show that $XY$ is a subgroup.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The map $\beta:X\times Y\to G$ is defined on the direct product with componentwise operation.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The proof defines $\beta$ as a homomorphism and speaks of its kernel and image.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: It says that the fibres of $\beta$ are the cosets of its kernel, so every element of $XY$ occurs for exactly $|X\cap Y|$ pairs.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]].'

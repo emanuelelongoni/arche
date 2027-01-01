@@ -17,3 +17,16 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The action in the question is conjugation of the group on the set of its subgroups.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: All three assertions ask which subgroups are fixed points of that action.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Parts (a) and (b) test how abelianness affects conjugation of subgroups.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: Part (c) singles out the cyclic subgroups among all subgroups.

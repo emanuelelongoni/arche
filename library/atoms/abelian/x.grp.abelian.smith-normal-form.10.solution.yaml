@@ -21,9 +21,28 @@ references:
 - grp.abelian.index-is-determinant
 - grp.cosets.lagrange
 - tech.work-in-a-quotient
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works with the quotient groups $\mathbb{Z}^n/H$, $\mathbb{Z}^n/m\mathbb{Z}^n$ and their cosets.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It gives that $\mathbb{Z}/m$ is a finite group of order $m$, so each cyclic factor $C_m$ has $m$ elements.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The quotient $\mathbb{Z}^n/m\mathbb{Z}^n\cong C_m^n$ is an $n$-fold direct product and therefore has $m^n$ elements.
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In the finite quotient $\mathbb{Z}^n/H$ of order $m$, the order of the coset $v+H$ divides $m$, so $m(v+H)=H$.
 annotations:
   technique_note:
   - '[[tech.work-in-a-quotient]].'
   related_uses:
-  - Exercise 16 counts the subgroups of $\mathbb{Z}^2$ of index $m$ exactly. Passing to a finite quotient
-    in which the subgroups of interest become visible is the method of [[grp.abelian.converse-of-lagrange]].
+  - Exercise 16 counts the subgroups of $\mathbb{Z}^2$ of index $m$ exactly. Passing to a finite quotient in which
+    the subgroups of interest become visible is the method of [[grp.abelian.converse-of-lagrange]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B5.lean
+  declaration: Arche.Lessons.Sol.L4.B5.exercise10
+  scope: Parts (a) and (b) for every n and m, the adjugate identity giving det A times each e_i in the row subgroup,
+    and that the least k is the exponent of the quotient, at most m and smaller when not cyclic. That the exponent
+    is the largest invariant factor is left out.

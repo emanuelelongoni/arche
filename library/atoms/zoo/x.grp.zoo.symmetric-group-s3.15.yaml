@@ -12,3 +12,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $S_3\times C_2$ whose automorphisms are to be counted is the external direct product.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question counts automorphisms of $S_3\times C_2$.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question also asks how many of those automorphisms are inner.

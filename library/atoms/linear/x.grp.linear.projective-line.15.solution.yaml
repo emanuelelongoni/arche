@@ -27,11 +27,42 @@ references:
 - grp.linear.transvections-generate
 - grp.permutations.alternating-group
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.sign
+  capability: apply
+  reason: The sign homomorphism is multiplicative and sends every transposition to -1, so it computes the parity of the explicit cycle products.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: The permutations act on the finite set $P^1(\mathbb{F}_q)$ of $q+1$ points, so their parity is the sign transported to this finite set.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: The argument says it is enough that generator images are even because the even permutations form a subgroup.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Part (a) chooses $a$ generating the cyclic group $\mathbb{F}_q^\ast$.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: The group $SL_2(\mathbb{F}_q)$ is reduced to its generating elementary transvections $E_{12}(b)$ and $E_{21}(c)$.
+- atom: grp.linear.psl2-two-transitive
+  capability: apply
+  reason: Part (b) identifies $PSL_2(\mathbb{F}_q)$ as $\pi(SL_2(\mathbb{F}_q))$, and part (c) uses $PGL_2(\mathbb{F}_q)=PSL_2(\mathbb{F}_q)$ for even $q$.
+- atom: grp.linear.projective-line-action
+  capability: read
+  reason: The transvection $E_{12}(b)$ acts as $t_b:z\mapsto z+b$, $E_{21}(c)$ as $z\mapsto z/(cz+1)$, and $s$ as $z\mapsto 1/z$.
+- atom: fld.finite.quoted-characteristic
+  capability: apply
+  reason: In part (b) the cycles of $t_b$ have length $p$, and in part (c) squaring is injective because the characteristic is $2$.
 annotations:
   technique_note:
-  - None from the registry. The solution computes the cycle types of a generating set and uses that the
-    even permutations form a subgroup ([[grp.permutations.alternating-group]]).
+  - None from the registry. The solution computes the cycle types of a generating set and uses that the even permutations
+    form a subgroup ([[grp.permutations.alternating-group]]).
   related_uses:
   - For $q = 4$ and $q = 5$ this places $PSL_2$ inside $A_5$ and $A_6$, a step towards [[grp.linear.exceptional-isomorphisms]];
-    the same test on generators is used for $GL_3(\mathbb{F}_2)$ on seven points in the lesson on projective
-    space ([[grp.linear.fano-plane]]); Exercise 18 uses (a) for $q = 5$.
+    the same test on generators is used for $GL_3(\mathbb{F}_2)$ on seven points in the lesson on projective space
+    ([[grp.linear.fano-plane]]); Exercise 18 uses (a) for $q = 5$.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.line15
+  scope: 'For every finite field F, with P^1 taken as F together with infinity: all of PGL_2(F) is even exactly
+    when |F| is even and at least 4; for |F| odd some element of PGL_2(F) is odd; the image of SL_2(F) is even when
+    |F| is not 2 and has an odd element when |F| is 2. The individual cycle types used in the prose are not stated.'

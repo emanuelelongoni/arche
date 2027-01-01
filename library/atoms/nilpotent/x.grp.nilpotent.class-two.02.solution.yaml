@@ -20,6 +20,19 @@ references:
 - grp.linear.heisenberg-over-prime-fields
 - grp.nilpotent.eg-heisenberg-over-rings
 - grp.nilpotent.generalised-heisenberg
+requires:
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: Its commutator formula and product rule give $[x, y]=(0,0,1)$ and $x^n y^n=(n, n, n \cdot n)$.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The coordinate multiplication of $H(\mathbb{Z})$ is what allows the abstract construction to be used with $b(u,v)=uv$ and makes the correction term $ab'$ vanish here.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: The commutator definition gives $[y, x]=[x, y]^{-1}$ and the meaning of the two commutators computed.
+- atom: grp.nilpotent.class-two-identities
+  capability: apply
+  reason: Identity 3 is the final check involving $[y, x]^{n(n-1)/2}$ that ends at $(n, n, n(n+1)/2)$.
 annotations:
   technique_note:
   - None from the registry. The triples are multiplied by the rule that defines the group, and a recursion

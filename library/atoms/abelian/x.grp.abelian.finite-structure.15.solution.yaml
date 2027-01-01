@@ -52,6 +52,46 @@ references:
 - tech.count-elements-by-order
 - tech.pin-down-a-map-by-generator-images
 - tech.tabulate-and-guess
+requires:
+- atom: grp.abelian.finite-structure
+  capability: apply
+  reason: The proof uses the primary cyclic decomposition of the product and of a complement to conclude that the factor orders are $p^a$ and $p^b$ and that $Y_0$ is cyclic.
+- atom: grp.abelian.size-of-killed-subgroup
+  capability: apply
+  reason: The count of elements of order $p^a$ outside $G[p^{a-1}]$ and the number $|X[p^b]| = p^{\min(a,b)} = p^b$ come from this theorem.
+- atom: grp.abelian.cyclic-of-maximal-order-is-direct-factor
+  capability: apply
+  reason: Each cyclic subgroup of order $p^a$ is a direct factor because $p^a$ is the largest element order in $G$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: A cyclic subgroup of order $p^a$ contains $p^{a-1}(p-1)$ generators, which is the count used.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: The opening argument that every element has order dividing $p^a < p^{a+b}$ uses the order of an element in a direct product.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The proof speaks of a complement of $X$ and of $G$ as the internal direct product of $X$ and $Y_0$, so the direct-factor definition is used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A map $f$ from $Y_0$ to $X$ is a homomorphism, and the subgroup $Y_f$ is checked from that product-preserving property, so the definition is used.
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: Homomorphisms $Y_0 \to X$ are fixed by the image of a generator $y_0$, and the possible images satisfy $x^{p^b} = e$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The step that $X Y_f = G$ from the trivial intersection and the sizes of the factors uses the size formula for a product of subgroups.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: The map $y \mapsto y_0'$ from a complement to $Y_0$ is injective because its kernel is $Y \cap X$.
+- atom: grp.homs.inverse-of-isomorphism
+  capability: apply
+  reason: The converse inverts that bijective homomorphism and records the $X$-component, so the inverse must again be a homomorphism.
+- atom: grp.abelian.primary-decomposition-unique
+  capability: apply
+  reason: Part (c) invokes the cyclic case of uniqueness and, when $G_p$ is not cyclic, the facts about the p-power factors from that uniqueness result.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The verification that $|y'| = p^b$ from $(y')^{p^b} = e$ and $(y')^{p^{b-1}} \ne e$ uses the criterion relating powers that equal $e$ to the order.
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-elements-by-order]], [[tech.count-by-successive-choices]],

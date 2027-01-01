@@ -14,3 +14,22 @@ refutes: grp.sylow.false-sylow-subgroups-meet-trivially
 references:
 - grp.sylow.elements-of-order-p
 - grp.sylow.no-room-for-a-second-sylow
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: It defines Sylow $2$-subgroups, which are the subgroups of order the full power $8$ in $S_4$.
+- atom: grp.zoo.s4-sylow-subgroups
+  capability: apply
+  reason: It gives the three Sylow $2$-subgroups of $S_4$, one for each splitting of the four points into two pairs.
+- atom: grp.permutations.klein-four-in-s4
+  capability: apply
+  reason: It shows that $V$ is a four-element group whose non-identity elements have order $2$, so the common intersection is a Klein four-group.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: It counts the six transpositions, three double transpositions and six elements of order $4$ in $S_4$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It tells which cycle types in $S_4$ have order $2$ or $4$, so that the count of $2$-power-order elements is the stated $15$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The phrase elements of $2$-power order is the $p$-element notion with $p=2$.

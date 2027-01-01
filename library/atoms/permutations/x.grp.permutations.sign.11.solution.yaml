@@ -19,6 +19,10 @@ techniques: []
 references:
 - grp.permutations.eg-sign-reversal
 - grp.permutations.sign.proof-act-on-the-difference-product
+requires:
+- atom: grp.permutations.inversions
+  capability: apply
+  reason: Every step tests pairs $i < j$ with $\sigma(i) > \sigma(j)$ and counts them, which is the definition of inversions applied to $\sigma^{-1}$, $\sigma\omega$ and $\omega\sigma$.
 annotations:
   technique_note:
   - None from the registry. Each part matches two sets of pairs by an explicit bijection.

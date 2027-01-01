@@ -31,12 +31,34 @@ references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.cross-ratio
 - grp.linear.stabilisers-on-the-line
+requires:
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: The value $\operatorname{cr}(0,1,2,3)=4/3=6$ is computed from the cross-ratio formula, and part (c) uses that equal cross-ratios give a Möbius map between the quadruples.
+- atom: grp.linear.eg-six-values-of-the-cross-ratio
+  capability: apply
+  reason: The six functions and their action on $F\setminus\{0,1\}$ are used to form the orbits of $\lambda$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: The orbit has fewer than six values exactly when a non-identity function fixes $\lambda$, and later $24$ divided by the number of values gives the set-stabiliser order.
+- atom: ring.characteristic
+  capability: apply
+  reason: The coincidences $-1=2=1/2$ in characteristic $3$ and the exclusions $2=0$ and nonexistence of $1/2$ in characteristic $2$ depend on the characteristic of $F$.
+- atom: grp.linear.pgl2-sharply-three-transitive
+  capability: apply
+  reason: A Möbius map fixing three of the four points is the identity, which makes the set-stabiliser map injectively into $S_4$.
 annotations:
   technique_note:
-  - None from the registry. The solution solves the five equations $f(\lambda) = \lambda$ and reads off
-    orbits of a group of six functions.
+  - None from the registry. The solution solves the five equations $f(\lambda) = \lambda$ and reads off orbits of
+    a group of six functions.
   related_uses:
-  - The values $-1$ and the roots of $\lambda^2 - \lambda + 1$ are where the $j$-invariant of an elliptic
-    curve takes its special values; the injectivity in (c) is [[grp.linear.stabilisers-on-the-line]];
-    in characteristic $3$ the case $24$ is $PGL_2(\mathbb{F}_3)$ acting on all of $P^1(\mathbb{F}_3)$,
-    the pair of this lesson.
+  - The values $-1$ and the roots of $\lambda^2 - \lambda + 1$ are where the $j$-invariant of an elliptic curve
+    takes its special values; the injectivity in (c) is [[grp.linear.stabilisers-on-the-line]]; in characteristic
+    $3$ the case $24$ is $PGL_2(\mathbb{F}_3)$ acting on all of $P^1(\mathbb{F}_3)$, the pair of this lesson.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B32.lean
+  declaration: Arche.Lessons.Sol.L4.B32.ex11
+  scope: 'Part a in F_7; part b for every field in each characteristic with the number of values, and the F_4 criterion
+    in characteristic 2; part c: each element of the set-stabiliser induces one permutation and conversely, which
+    permutations occur, orders 8, 12, 24, 4, and the four elements of the Klein group in the generic case. The action
+    formula f_sigma composed with f_tau is not stated, and the groups of orders 8, 12, 24 are not identified.'

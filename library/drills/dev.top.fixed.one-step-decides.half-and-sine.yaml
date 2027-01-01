@@ -1,0 +1,212 @@
+owner: dev.top.fixed.one-step-decides.half-and-sine
+piles:
+- name: stairs
+  title: Carry it down
+  show: 2
+  place: after the theorem on one stair
+  note: '*From stair to stair.* Go up from the point to the first stair, use the chosen name, and go down again on the other side.'
+  items:
+  - id: dev.top.fixed.one-step-decides.half-and-sine/carry
+    marks:
+      purpose: carry-a-conjugacy
+      capability: apply
+      about:
+      - top.fixed.one-step-decides
+      needs: []
+      world: interval
+      load: 2
+      belief: The straight line is continued as a straight line.
+    form: numbers
+    question: Let $f(x) = \frac x2$ and $g(x) = \frac x3$ on $[0, 1]$, and choose on the first stair the straight line $h_0$ from $[\frac12, 1]$ to $[\frac13,
+      1]$. What is $h\bigl(\frac34\bigr)$, and what is $h\bigl(\frac3{16}\bigr)$?
+    rows:
+    - $h(\frac34)$
+    - $h(\frac3{16})$
+    answer:
+    - 2/3
+    - 2/27
+    explanation: $\frac34$ is the middle of $[\frac12, 1]$, and the middle of $[\frac13, 1]$ is $\frac23$. And $\frac3{16} = f(f(\frac34))$, so its name
+      is $\frac13 \cdot \frac13 \cdot \frac23 = \frac2{27}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.one-step-decides.half-and-sine/which-free
+    marks:
+      purpose: what-is-free
+      capability: explain
+      about:
+      - top.fixed.one-step-decides
+      needs: []
+      world: interval
+      load: 2
+      belief: One can choose the names at finitely many points freely.
+    form: choice
+    question: In the construction one chooses $h_0$ on $[f(a), a]$. What happens if one also wants to choose $h(x_1)$ for a number $x_1 < f(a)$, $x_1 >
+      0$?
+    options:
+    - That is possible, there are infinitely many dictionaries.
+    - It is decided already by $h_0$.
+    - It is never possible to satisfy it.
+    notes:
+    - They differ in the choice on the first stair.
+    - ''
+    - It is satisfied if it is the forced value.
+    answer: 1
+    explanation: $x_1 = f^n(z)$ for some $z$ of the first stair, and $h(x_1) = g^n(h_0(z))$ is fixed already. So once $h_0$ is chosen, only this value works. If one may choose $h_0$ anew and $z$ is an inner point of the first stair, $h(x_1)$ can be any inner point of the matching stair. If $x_1$ is an end of a stair, its name is always the same, $g^n(b)$ for $x_1 = f^n(a)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.one-step-decides.half-and-sine/hypothesis-moves
+    marks:
+      purpose: why-no-fixed-point
+      capability: recognise
+      about:
+      - top.fixed.one-step-decides
+      needs: []
+      world: interval
+      load: 1
+      belief: The slope at $0$ has to be $\frac12$.
+    form: choice
+    question: Which of these continuous, strictly increasing maps of $[0, 1]$ to itself is conjugate to $\frac x2$?
+    many: true
+    options:
+    - $\frac{x}{1 + x}$
+    - $x^2$
+    - $\sqrt x$
+    - $x - \frac{x^3}3$
+    notes:
+    - ''
+    - Count the fixed points.
+    - Count the fixed points.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: All four are continuous, strictly increasing and keep $0$. So $f(x) < x$ for all $x > 0$ is enough, and this holds for the first and the last one. For $x^2$ the point $1$ is kept too, and $\frac x2$ has only one fixed point. $\sqrt x$ keeps
+      $0$ and $1$ and moves the others up.
+    lean:
+      status: open
+      scope: To be written.
+- name: kinds
+  title: The seven kinds
+  show: 2
+  place: after the seven kinds
+  note: '*What survives a change of names?* Fixed points, coming in and going out, whether the two sides of a fixed point are exchanged, and coming back after two steps.'
+  items:
+  - id: dev.top.fixed.one-step-decides.half-and-sine/same-kind
+    marks:
+      purpose: sort-multiplications
+      capability: apply
+      about:
+      - top.fixed.false-sees-number
+      needs: []
+      world: line
+      load: 1
+      belief: Only the same factor gives the same motion.
+    form: choice
+    question: Which of these maps of the line is conjugate to $x \mapsto 3x$?
+    options:
+    - $-3x$
+    - $\frac x3$
+    - $\frac{11}{10}x$
+    - $x + 3$
+    notes:
+    - Follow the sides of $0$.
+    - Does it come in or go out?
+    - ''
+    - Where is its fixed point?
+    answer: 2
+    explanation: $\frac{11}{10}x$ goes out and keeps the sides, as $3x$ does. $-3x$ changes the side in each step, $\frac x3$ comes in, and $x + 3$ has
+      no fixed point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.one-step-decides.half-and-sine/exponent
+    marks:
+      purpose: find-the-dictionary
+      capability: apply
+      about:
+      - top.fixed.false-sees-number
+      needs: []
+      world: half-line
+      load: 1
+      belief: The exponent is the quotient of the factors.
+    form: numbers
+    question: The dictionary $h(x) = x^\alpha$ for $x \ge 0$ turns $\frac x4$ into $\frac x8$. What is $\alpha$?
+    rows:
+    - $\alpha$
+    answer:
+    - 3/2
+    explanation: $4^\alpha = 8$, so $2^{2\alpha} = 2^3$ and $\alpha = \frac32$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.one-step-decides.half-and-sine/sides-kept
+    marks:
+      purpose: what-a-homeomorphism-keeps
+      capability: explain
+      about:
+      - top.fixed.false-sees-number
+      needs: []
+      world: line
+      load: 2
+      belief: A map that reverses the order can change the sign of the factor.
+    form: yesno
+    question: Could a homeomorphism of the line with $h(0) = 0$ that *reverses* the order translate $\frac x2$ into $-\frac x2$?
+    answer: false
+    explanation: If $h$ reverses the order, it exchanges the two sides of $0$. Take $x > 0$. Then $x$ and $\frac x2$ lie on the same side, so their names do too, while $h(x)$ and $-\frac12h(x)$ do not.
+    lean:
+      status: open
+      scope: To be written.
+- name: smooth
+  title: What a derivative adds
+  show: 2
+  place: after the theorem on smooth names
+  note: '*Look at the slope of the dictionary at the fixed point.* If it is a number other than $0$, the multipliers agree.'
+  items:
+  - id: dev.top.fixed.one-step-decides.half-and-sine/possible-smooth
+    marks:
+      purpose: use-the-kept-derivative
+      capability: apply
+      about:
+      - top.fixed.derivative-kept
+      needs: []
+      world: line
+      load: 1
+      belief: The slope is the quotient of the multipliers.
+    form: choice
+    question: Both $f$ and $g$ keep $0$. There $f$ has the multiplier $\frac12$ and $g$ the multiplier $\frac14$. A dictionary $h$ from $f$ to $g$ with $h(0) = 0$ is differentiable at $0$. What is $h'(0)$?
+    options:
+    - $0$
+    - $\frac12$
+    - $2$
+    - There is no such $h$.
+    notes:
+    - ''
+    - Differentiate $h(f(x)) = g(h(x))$ at $0$.
+    - Differentiate $h(f(x)) = g(h(x))$ at $0$.
+    - Try a power of $x$.
+    answer: 0
+    explanation: If it were not $0$, the multipliers would be equal. For $f = \frac x2$ and $g = \frac x4$ the function $x^2$ on $x \ge 0$ (and $-x^2$ on
+      the left) is such a dictionary.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.one-step-decides.half-and-sine/matrices
+    marks:
+      purpose: similar-not-equal
+      capability: explain
+      about:
+      - top.fixed.derivative-kept
+      needs: []
+      world: plane
+      load: 1
+      belief: In one dimension and in the plane the result is the same.
+    form: yesno
+    question: In the plane two maps keep $0$ and are differentiable there. A dictionary $h$ with $h(0) = 0$ and an invertible derivative at $0$ translates one into the other. Must their derivatives at $0$ be the same matrix?
+    answer: false
+    explanation: They are similar, $DG = H\,DF\,H^{-1}$, but need not be equal. Exchanging the two coordinates translates $(2x, 3y)$ into $(3x, 2y)$. In one dimension numbers commute, so similar means equal. In the plane only the eigenvalues and
+      what else similar matrices share are the same.
+    lean:
+      status: open
+      scope: To be written.

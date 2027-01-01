@@ -28,6 +28,22 @@ references:
 - tech.compare-the-order-with-n-factorial
 - tech.count-elements-until-no-room
 - tech.narrow-the-sylow-count
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The divisibility and congruence conditions on $n_{11}$ and $n_3$ give $n_{11} = 12$ and $n_3 \in \lbrace 4, 22 \rbrace$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: It links the absence of a normal Sylow subgroup to $n_p > 1$ for $p = 2, 3, 11$.
+- atom: grp.sylow.sylow-count-factorial
+  capability: apply
+  reason: If $n_3 = 4$, it supplies the kernel from the action on four Sylow $3$-subgroups, because $132 \nmid 4! = 24$.
+- atom: grp.sylow.elements-of-order-p
+  capability: apply
+  reason: It counts $12 \cdot 10 = 120$ elements of order $11$ and $22 \cdot 2 = 44$ elements of order $3$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The assumption that $G$ is simple is what forbids a normal Sylow subgroup at the start.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.compare-the-order-with-n-factorial]], [[tech.count-elements-until-no-room]].'

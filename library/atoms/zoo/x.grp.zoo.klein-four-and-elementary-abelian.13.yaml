@@ -13,3 +13,13 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The requested subgroups must be copies of $V_4$, so the reader needs the Klein four-group described there.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The demand for a copy that is not normal in $S_4$ uses the definition of a normal subgroup.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The phrase 'isomorphic to $V_4$' uses the definition of an isomorphism of groups.

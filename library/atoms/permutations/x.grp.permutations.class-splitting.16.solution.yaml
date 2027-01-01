@@ -26,6 +26,19 @@ references:
 - grp.permutations.eg-class-splitting-a4
 - grp.permutations.klein-four-in-s4
 - tech.build-normal-subgroups-from-classes
+requires:
+- atom: grp.cosets.normal-union-of-classes
+  capability: apply
+  reason: The proof writes a normal subgroup as a union of conjugacy classes containing the identity and uses class sizes to form possible orders.
+- atom: grp.permutations.classes-of-a5
+  capability: apply
+  reason: Part (a) takes the class sizes $15, 20, 12, 12$ of $A_5$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The possible subgroup orders $1+s$ are tested against divisibility of $60$, and in part (b) against divisibility of $12$.
+- atom: grp.permutations.eg-class-splitting-a4
+  capability: apply
+  reason: Part (b) uses the class sizes $1, 3, 4, 4$ of $A_4$ to force the normal subgroup of order $4$.
 annotations:
   packaging:
   - 'Direct: a finite list of sums.'

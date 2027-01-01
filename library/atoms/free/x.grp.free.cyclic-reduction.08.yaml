@@ -17,3 +17,10 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.free.cyclically-reduced-word
+  capability: read
+  reason: The problem is about the cyclic reduction $c$ and conjugating part $u$ of $g^{-1}$, so these notions must be understood.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: The supplied argument speaks of reduced words, junctions and inverse pairs, so those definitions are needed to supply the missing step.

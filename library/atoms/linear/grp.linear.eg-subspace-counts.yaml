@@ -17,3 +17,10 @@ source:
 references:
 - grp.linear.counting-subspaces
 - grp.linear.fano-plane
+requires:
+- atom: grp.linear.counting-subspaces
+  capability: apply
+  reason: The formula $\binom{n}{k}_q$ gives $7$, $13$, $15$ and $35$ lines and planes in the listed spaces.
+- atom: grp.linear.fano-plane
+  capability: read
+  reason: The seven points and seven lines of $\mathbb{F}_2^3$ are identified here as the Fano plane.

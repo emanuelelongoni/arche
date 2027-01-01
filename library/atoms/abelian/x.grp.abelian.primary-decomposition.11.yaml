@@ -13,3 +13,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The statement and the question about being cyclic require the definition of a cyclic group.
+- atom: grp.abelian.primary-component
+  capability: read
+  reason: The phrase primary components refers to the subgroups formed by elements of prime-power order.
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The final deduction concerns the group of units modulo $21$, whose definition and operation are needed.

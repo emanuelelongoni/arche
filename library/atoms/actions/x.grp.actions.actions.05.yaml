@@ -17,3 +17,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (b) asserts that every element of a group of order $7$ fixes every point of a five-point set, which uses the notion of fixed points of an action.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Parts (a) and (c) concern faithful actions, so the definition of a faithful action through its permutation representation is needed.

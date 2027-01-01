@@ -13,3 +13,10 @@ source:
 refutes: grp.products.false-units-product-without-coprime
 references:
 - grp.foundations.false-totient-multiplicative-always
+requires:
+- atom: grp.zoo.units-mod-n
+  capability: read
+  reason: The counterexample compares $U(4)$ with $U(2)$ and identifies their elements modulo $4$ and modulo $2$.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The right side $U(2) \times U(2)$ has one element, so its size differs from that of $U(4)$.

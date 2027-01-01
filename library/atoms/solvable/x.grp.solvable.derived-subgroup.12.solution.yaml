@@ -32,6 +32,34 @@ references:
 - grp.zoo.sl2-f3
 - tech.abelianise
 - tech.write-generators-as-commutators
+requires:
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The proof uses $G'$ as the subgroup containing the displayed matrices $t$ and $u$ and ultimately identifies it with $SL_2(\mathbb{F}_3)$.
+- atom: grp.linear.sl-normal-in-gl
+  capability: apply
+  reason: It makes the determinant a homomorphism with kernel $SL_2(\mathbb{F}_3)$ and image $\mathbb{F}_3^{\times}$.
+- atom: grp.solvable.abelianisation-universal-property
+  capability: apply
+  reason: It is the cited reason that every commutator has determinant $1$.
+- atom: grp.solvable.commutator
+  capability: apply
+  reason: It supplies $[d, t]$ and $[d, u]$, which are used to see that $t$ and $u$ lie in $G'$.
+- atom: grp.linear.transvections-generate
+  capability: apply
+  reason: It gives that the elementary transvections $t$, $t^{-1}$, $u$ and $u^{-1}$ generate $SL_2(\mathbb{F}_3)$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: The conclusion $SL_2(\mathbb{F}_3) \le G'$ follows because a subgroup containing generators contains the subgroup they generate.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives $|GL_2(\mathbb{F}_3)| = (9 - 1)(9 - 3) = 48$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It uses the index $2$ of the kernel and the quoted value $48$ to give order $24$.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: The last sentence identifies $G^{\mathrm{ab}} = G / SL_2(\mathbb{F}_3)$ and its order $2$.
 annotations:
   technique_note:
   - '[[tech.abelianise]] (the determinant), [[tech.write-generators-as-commutators]].'

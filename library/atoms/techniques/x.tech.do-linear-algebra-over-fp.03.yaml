@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The question counts homomorphisms from $A_4$ and $S_4$ to $C_4$.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The source $A_4$ is the alternating group on four letters.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The source $S_4$ is the symmetric group on four letters.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The target $C_4$ is a cyclic group of order $4$.

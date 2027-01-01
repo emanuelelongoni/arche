@@ -15,3 +15,19 @@ source:
 references:
 - grp.foundations.powers-form-a-subgroup
 - grp.foundations.powers-of-a-power
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: It supplies $\mathbb{C}^{\ast}$ and the complex numbers in which $\omega=\cos(2\pi/6)+i\sin(2\pi/6)$ is formed.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The statements $|\omega|=6$ and that $\eta=\omega^2$ has order $3$ use the definition of element order.
+- atom: grp.foundations.powers-form-a-subgroup
+  capability: apply
+  reason: It gives $\langle\omega\rangle$ as the set of powers and hence the subgroup computations $\langle\omega^2\rangle$, $\langle\omega^3\rangle$ and $\langle\omega^5\rangle$.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The distinct-powers criterion makes $\langle\omega\rangle$ have six elements while $\omega^k$ for all integers names each of them infinitely often.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: It predicts that squaring loses nothing for $\eta=\omega^2$ of odd order $3$, since $\langle\omega^4\rangle=\langle\eta\rangle$.

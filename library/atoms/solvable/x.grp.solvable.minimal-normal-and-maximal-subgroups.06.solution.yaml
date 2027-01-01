@@ -22,6 +22,28 @@ references:
 - grp.solvable.false-minimal-normal-subgroup-is-abelian
 - grp.solvable.maximal-subgroup-complements-minimal-normal
 - tech.drop-a-hypothesis
+requires:
+- atom: grp.cosets.normaliser-universal-property
+  capability: apply
+  reason: It says that $N$ normalises a subgroup $D \le N$ exactly when $D$ is normal in $N$, which is the distinction that makes step 3 wrong.
+- atom: grp.permutations.normal-subgroups-of-sn
+  capability: apply
+  reason: For $n=5$ it leaves only $1$, $A_5$ and $S_5$ as normal subgroups, so $A_5$ is a minimal normal subgroup of $S_5$.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: It supplies the orders of the permutation groups $S_5$ and $S_4$ that occur in the counterexample.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It yields the index $[G:M] = 5$ from the order of the finite group and the order of its point stabiliser.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It makes $N = A_5$ have order $60$ and identifies $M \cap N$ with the even permutations fixing the fifth point, namely $A_4$.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: The simplicity of $A_5$ shows that $A_4$ cannot be normal in $A_5$.
+- atom: grp.cosets.prime-index-maximal
+  capability: apply
+  reason: The subgroup $M = S_4$ has index $5$ in $S_5$, a prime, which makes it maximal.
 annotations:
   technique_note:
   - '[[tech.drop-a-hypothesis]]. Running the proof of the complement theorem without "abelian" locates

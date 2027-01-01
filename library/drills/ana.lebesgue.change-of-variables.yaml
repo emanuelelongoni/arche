@@ -1,0 +1,105 @@
+owner: ana.lebesgue.change-of-variables
+piles:
+- name: factor
+  title: The factor
+  show: 2
+  place: after the table of coordinates
+  note: '*Rows are the new functions, columns the old variables.* Take the determinant, then its absolute value.'
+  items:
+  - id: ana.lebesgue.change-of-variables/factor-square
+    marks:
+      purpose: determinant-of-coordinates
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: plane
+      load: 1
+      belief: The factor is $2uv$.
+    form: numbers
+    question: The map $\varphi(u, v) = (u^2 - v^2, 2uv)$ is one to one on the quarter plane $u, v > 0$. What is $|\det D\varphi|$ at $(1, 2)$?
+    answer: 20
+    explanation: The matrix is $\begin{pmatrix} 2u & -2v \\ 2v & 2u \end{pmatrix}$ with the determinant $4(u^2 + v^2) = 20$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.lebesgue.change-of-variables/factor-two-ways
+    marks:
+      purpose: factor-of-the-inverse
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: plane
+      load: 2
+      belief: One may take whichever determinant is easier.
+    form: numbers
+    question: Let $x, y > 0$, and take the new coordinates $p = xy$ and $q = \frac yx$. By which factor $c$ does one replace $dx\,dy = c\,dp\,dq$ at a point
+      with $q = 3$?
+    answer: 1/6
+    explanation: 'It is easier to calculate the other matrix: $\det\frac{\partial(p, q)}{\partial(x, y)} = y \cdot \frac1x + x \cdot \frac y{x^2} = 2q =
+      6$. The factor that one needs is its inverse.'
+    lean:
+      status: open
+      scope: To be written.
+- name: use
+  title: Use it
+  show: 2
+  place: after the parallelogram
+  note: '*Which expression appears twice?* Take it as a coordinate. Then describe the new domain before you integrate.'
+  items:
+  - id: ana.lebesgue.change-of-variables/cone
+    marks:
+      purpose: integral-in-cylinder-coordinates
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: space
+      load: 1
+      belief: The factor $r$ can be left out.
+    form: numbers
+    question: The set of all $(x, y, z)$ with $\sqrt{x^2 + y^2} < z < 3$ has the volume $c\pi$. What is $c$?
+    answer: 9
+    explanation: In cylinder coordinates it is $\int_0^3\int_0^{2\pi}\int_0^zr\,dr\,d\theta\,dz = \int_0^3\pi z^2\,dz = 9\pi$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.lebesgue.change-of-variables/between-curves
+    marks:
+      purpose: coordinates-from-the-borders
+      capability: apply
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: plane
+      load: 2
+      belief: The new domain is a box, so the area is that of the box.
+    form: numbers
+    question: A region with $x, y > 0$ lies between $xy = 1$ and $xy = 3$ and between $y = x$ and $y = e^2x$. What is its area?
+    answer: 2
+    explanation: With $p = xy$ and $q = \frac yx$ one has $dx\,dy = \frac1{2q}\,dp\,dq$. So the area is $\int_1^3\int_1^{e^2}\frac{dq\,dp}{2q} = 2 \cdot
+      \frac12 \cdot 2 = 2$.
+    lean:
+      status: certified
+      path: lean/Arche/Lessons/EasyPieces/AreaBetweenCurves.lean
+      declaration: Arche.Lessons.EasyPieces.AreaBetweenCurves.main
+      scope: "The region with closed bounds has Lebesgue area 2; the map from (p,q) takes the rectangle exactly onto it; the determinant of its derivative is 1/(2q); and the area is the integral of 1/(2q) over the rectangle."
+  - id: ana.lebesgue.change-of-variables/sign
+    marks:
+      purpose: absolute-value-of-the-determinant
+      capability: explain
+      about:
+      - ana.lebesgue.change-of-variables
+      needs: []
+      world: real line
+      load: 1
+      belief: The sign belongs to the factor.
+    form: yesno
+    question: Somebody uses $\varphi(x) = -x$ on the line and gets $\int_0^1g(y)\,dy = -\int_{-1}^0g(-x)\,dx$ for the integral over the set $[0, 1]$. Is
+      this right?
+    answer: false
+    explanation: The factor is $|\varphi'(x)| = 1$. With the sign one would have to exchange the ends too.
+    lean:
+      status: open
+      scope: To be written.

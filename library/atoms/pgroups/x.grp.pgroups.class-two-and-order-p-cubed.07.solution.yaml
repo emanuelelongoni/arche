@@ -31,6 +31,34 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.fibres-are-cosets
 - x.grp.pgroups.centre.17
+requires:
+- atom: grp.pgroups.non-abelian-order-p-cubed-shape
+  capability: apply
+  reason: It gives $Z=G'$, of order $p$, and $G/Z$ isomorphic to $C_p \times C_p$ for the group in the problem.
+- atom: grp.pgroups.class-two-identities
+  capability: apply
+  reason: The power rule for central commutators is used when $x$ is replaced by a power so that $[x,y]=z$.
+- atom: grp.pgroups.central-quotient-of-order-p-squared.proof-two-generators-modulo-the-centre
+  capability: apply
+  reason: The displayed computation $[x^a y^b u,\ x^c y^d v] = z^{ad-bc}$ is taken from this proof.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The argument computes commutators such as $[x^a y^b u,\ x^c y^d v]$ and counts pairs with $[g,h]=z^w$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: It supplies the meaning of the statement that the determinant is a homomorphism from $GL_2(F_p)$ onto the nonzero elements of the field.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant is used as a multiplicative map on invertible matrices and to distinguish the invertible matrices from the others.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It supplies the count $|GL_2(F_p)| = (p^2 - 1)(p^2 - p)$ of invertible matrices used for $N(0)$ and for the nonzero fibres.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: The fibres of the determinant map are cosets of its kernel and therefore have equal size, giving $N(w)$ for $w$ different from zero.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: The matrices have entries in the prime field $F_p$, and its nonzero elements are the target of the determinant homomorphism and have modular inverses.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]], [[tech.do-linear-algebra-over-fp]], [[tech.fibres-are-cosets]].'

@@ -17,3 +17,28 @@ source_proof_group:
 - grp.permutations.alternating-group.proof-multiply-by-a-transposition
 references:
 - grp.permutations.sign
+requires:
+- atom: grp.permutations.alternating-group.proof-kernel-of-the-sign
+  capability: reconstruct
+  reason: This is the kernel proof that obtains normality before counting by using the sign homomorphism.
+- atom: grp.permutations.alternating-group.proof-multiply-by-a-transposition
+  capability: reconstruct
+  reason: This is the transposition proof that pairs even and odd elements by multiplying by an odd element.
+- atom: grp.permutations.sign
+  capability: read
+  reason: Both proofs use well-defined parity and the value of the sign on a transposition.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel proof works with the kernel of a homomorphism.
+- atom: grp.homs.kernel-normal
+  capability: read
+  reason: The kernel proof gets normality from the theorem that the kernel of a homomorphism is a normal subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The comparison says the kernel proof uses quotients and gives normality before counting.
+- atom: grp.cosets.index
+  capability: read
+  reason: The kernel is said to have index $m$ when a homomorphism maps onto a group of order $m$.
+- atom: grp.homs.order-of-image-index
+  capability: read
+  reason: The general index formula for a surjection onto a group of order $m$ is what gives the index of the kernel.

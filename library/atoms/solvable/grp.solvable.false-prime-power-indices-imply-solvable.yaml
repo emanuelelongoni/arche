@@ -11,3 +11,10 @@ source:
   first: 406
   last: 422
 references: []
+requires:
+- atom: grp.foundations.maximal-subgroup
+  capability: read
+  reason: The claim quantifies over all maximal subgroups of a finite group, so the definition of a maximal subgroup is needed.
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: The assertion concludes that the group is solvable, so the reader needs the definition of a solvable group.

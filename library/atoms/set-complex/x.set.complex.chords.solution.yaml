@@ -1,0 +1,57 @@
+id: x.set.complex.chords.solution
+kind: solution
+cluster: set-complex
+status: draft
+title: Put one into a polynomial
+gist: The lengths are the absolute values of the factors of a polynomial at a point where it can be calculated in another way.
+body: |-
+  *The answer*
+
+  (a) $2$, $3$ and $4$. (b) It is $n$. (c) It is $2n$.
+
+  *The argument*
+
+  Let the corners be $1,\zeta,\ldots,\zeta^{n-1}$ with $\zeta=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$, and let the lines begin at $1$. The lengths are $|1-\zeta^k|$ for $1\le k\le n-1$.
+
+  *Step 1.* The first three products are $2$, $3$ and $4$. For $n=2$ the only length is $2$. For $n=3$ both lengths are $\sqrt3$. For $n=4$ they are $\sqrt2$, $2$ and $\sqrt2$.
+
+  *Step 2.* We have $1+z+\cdots+z^{n-1}=(z-\zeta)(z-\zeta^2)\cdots(z-\zeta^{n-1})$ for all $z$. The difference of the two sides is a polynomial of degree less than $n-1$, because $z^{n-1}$ cancels. It is $0$ at the $n-1$ different points $\zeta,\ldots,\zeta^{n-1}$: there the right side has a factor $0$, and on the left $(z-1)(1+z+\cdots+z^{n-1})=z^n-1=0$ with $z\ne1$. A polynomial that is not zero has at most as many zeros as its degree. So the difference is zero.
+
+  *Step 3.* The product of the lengths is $n$. Put $z=1$. The left side is $n$, and the right side is the product of the numbers $1-\zeta^k$. The length of a product is the product of the lengths.
+
+  *Step 4.* The sum of the squares is $2n$. We have $|1-\zeta^k|^2=(1-\zeta^k)(1-\bar\zeta^k)=2-\zeta^k-\bar\zeta^k$, also for $k=0$, where it is $0$. Add this for $k=0,\ldots,n-1$. The powers of $\zeta$ have the sum $0$, and so have their mirror images. What is left is $2n$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+solves: x.set.complex.chords
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: A polynomial of degree less than $n-1$ with $n-1$ zeros is zero.
+- atom: set.complex.roots
+  capability: apply
+  reason: The corners are the solutions of $z^n=1$, and their sum is $0$.
+- atom: set.complex.modulus
+  capability: apply
+  reason: The length of a product is the product of the lengths, and the square of a length is $z\bar z$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Small cases
+  output: The first three products are $2$, $3$ and $4$.
+- id: s2
+  title: A polynomial in factors
+  output: We have $1+z+\cdots+z^{n-1}=(z-\zeta)(z-\zeta^2)\cdots(z-\zeta^{n-1})$ for all $z$.
+- id: s3
+  title: Put in one
+  output: The product of the lengths is $n$.
+  after:
+  - s2
+- id: s4
+  title: Add the squares
+  output: The sum of the squares is $2n$.

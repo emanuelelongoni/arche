@@ -13,3 +13,13 @@ source:
 refutes: grp.foundations.false-left-neutral-element-is-unique
 references:
 - grp.foundations.eg-square-then-multiply
+requires:
+- atom: grp.foundations.neutral-element
+  capability: read
+  reason: The witness shows every element $l$ is left neutral because $l \ast b = b$, so more than one left neutral element exists on a set with at least two elements.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B06.lean
+  declaration: Arche.Lessons.Sol.L1.B06.left_neutral_unique_false
+  scope: On any type with two elements a*b = b is associative, every element is left neutral and none is right neutral;
+    square-then-multiply on the integers is non-associative with exactly the left neutral elements 1 and -1; two
+    distinct left neutral elements exclude a right neutral one; the claim is false.

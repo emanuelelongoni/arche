@@ -12,3 +12,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The groups whose number is asked are of the form $\mathbb{Z}/9 \rtimes C_3$.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The phrase up to isomorphism asks for isomorphism classes under the definition of isomorphic groups.
+- atom: grp.zoo.zn-is-a-group
+  capability: read
+  reason: It supplies the cyclic residue group $\mathbb{Z}/9$ in the semidirect product.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: It supplies the meaning of the cyclic factor $C_3$ in the product.

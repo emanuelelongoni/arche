@@ -23,3 +23,31 @@ references:
 - grp.sylow.existence
 - grp.sylow.order-pq
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.sylow.existence
+  capability: apply
+  reason: The subgroup $P$ of order $p$ exists by the Sylow existence theorem.
+- atom: grp.sylow.counting
+  capability: apply
+  reason: Counting gives that the number of subgroups of order $q$ divides $p$ and is $1$ modulo $q$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since the count leaves only one subgroup $Q$ of order $q$, this makes $Q$ normal in $G$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It lets $P$ and $Q$, of prime orders, be written as $C_p$ and $C_q$.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: With $Q$ normal, $P\cap Q$ trivial and orders coprime multiplying to $pq$, it gives the semidirect decomposition $G\cong C_q\rtimes C_p$.
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: apply
+  reason: It says the semidirect product is direct exactly when the action is trivial, which here is the condition that $P$ is normal.
+- atom: grp.products.crt
+  capability: apply
+  reason: In the direct case this identifies $C_q\times C_p$ with $C_{pq}$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: When the action is not trivial it gives $Aut(C_q)$ the order $q-1$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that $P\cap Q$ is trivial from the coprime orders and that the image order $p$ forces $p$ to divide $q-1$.

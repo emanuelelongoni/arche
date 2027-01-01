@@ -18,3 +18,16 @@ source:
   last: 226
 references:
 - grp.series.false-sum-of-endomorphisms-is-an-endomorphism
+requires:
+- atom: grp.homs.kinds-of-homomorphism
+  capability: read
+  reason: '$f$, $g$ and the map $s$ are endomorphisms, that is, homomorphisms from $G$ to itself.'
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The criterion for $s$ to be an endomorphism is about the images $\operatorname{im} f$ and $\operatorname{im} g$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The condition for the sum to be defined is that elements of $\operatorname{im} f$ commute with elements of $\operatorname{im} g$.
+- atom: grp.series.normal-endomorphism
+  capability: read
+  reason: Part 2 says that the sum of two normal endomorphisms is again normal.

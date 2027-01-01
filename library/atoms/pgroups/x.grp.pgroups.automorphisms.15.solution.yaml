@@ -44,6 +44,49 @@ references:
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.compare-sizes-to-force-equality
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: The map $g\mapsto\gamma_g$ from $X$ to $Aut(N)$ and its kernel $C_X(N)$ come from the N/C theorem.
+- atom: grp.zoo.q8-classes-and-centre
+  capability: apply
+  reason: It gives that $N$ has a centre of order $2$, so the kernel $Z(N)$ in part (a) has order $2$.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: It identifies $X/Z(N)$ with a subgroup of $Aut(N)$ and the quotient of $GL_2(F_3)$ with an image in $Aut(N)$.
+- atom: grp.pgroups.aut-of-small-p-groups
+  capability: apply
+  reason: Part 5 gives $Aut(Q_8) \cong S_4$ and the bound $24$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It shows that the order of a subgroup of $Aut(N)$ divides $24$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: A non-empty finite subset closed under products, here the eight displayed matrices, is a subgroup.
+- atom: grp.pgroups.order-p-cubed
+  capability: apply
+  reason: The non-abelian group $N$ of order $8$ with a unique element of order $2$ is isomorphic to $Q_8$ by the classification cited.
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: The determinant laws give the values of determinant and preserve determinant under conjugation, so conjugation preserves the trace-zero determinant-one set.
+- atom: lin.volume.trace
+  capability: apply
+  reason: Trace is unchanged under conjugation, so conjugation preserves the trace-zero set containing $N$ apart from the scalars.
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: The four matrices $I,a,b,ab$ are shown linearly independent by solving the four coefficient equations.
+- atom: lin.exchange.steinitz
+  capability: apply
+  reason: Four independent matrices in the four-dimensional space of $2\times2$ matrices span it.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The formula gives $|GL_2(F_3)|=(9-1)(9-3)=48$.
+- atom: grp.linear.projective-space-action
+  capability: apply
+  reason: The independent proof of the quotient uses the action of $GL_2(F_3)$ on the four lines of $F_3^2$.
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: A faithful action of the order-$24$ quotient on four points identifies it with the symmetric group $S_4$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.realise-inside-a-concrete-group]], [[tech.compare-sizes-to-force-equality]].'

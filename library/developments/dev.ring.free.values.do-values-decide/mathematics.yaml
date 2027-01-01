@@ -6,7 +6,7 @@
   lean:
     path: lean/Arche/Developments/DoValuesDecide/Claim1.lean
     declaration: Arche.Developments.DoValuesDecide.Claim1.certificate
-    scope: "Two polynomials with natural numbers as coefficients that have the same value s at 1 and the same value at one natural number N > s are equal. The coefficients are the digits of the value at N in base N. The values 9 at 1 and 3024 at 10 belong to 3X³ + 2X + 4 and to no other such polynomial. For all natural numbers a and b, zero and a = b included, X² + ab and (a + b)X are different and have the same value at a and at b; for a = 1 and b = 10 the values are 11 and 110."
+    scope: "Two polynomials with natural numbers as coefficients that have the same value s at 1 and the same value at one natural number N > s are equal. The coefficient of Xⁱ is the remainder on division by N of the quotient of p(N) by Nⁱ, for every allowed N. For N ≥ 2 these are the digits of p(N) in base N. For N = 1 all coefficients are 0. The values 9 at 1 and 3024 at 10 belong to 3X³ + 2X + 4 and to no other such polynomial. For all natural numbers a and b, zero and a = b included, X² + ab and (a + b)X are different and have the same value at a and at b; for a = 1 and b = 10 the values are 11 and 110."
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
@@ -56,7 +56,7 @@
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
 - id: m6
-  place: '"Where every function is a polynomial"'
+  place: '"Where every function has a polynomial"'
   claim: >-
     In a commutative ring, p(a) - p(0) is a multiple of a for every polynomial p. Over Z/4 no polynomial has the value 1 at 0 and 0 at 2. If a commutative ring R with 1 != 0 has a polynomial with the value 1 at 0 and 0 at every other element, then R is a field and finite.
     For every infinite field there is a function from it to itself that is not given by a polynomial.
@@ -78,3 +78,13 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m8
+  place: >-
+    What the tool "wild" says under "Where every function has a polynomial"
+  claim: >-
+    Let n >= 2, let p be a polynomial with coefficients in Z/n, let g be a divisor of n, and let a and b be integers that are congruent modulo g. Then p(a) and p(b) are congruent modulo g. If n is not prime, this excludes some tables of values, for a divisor d of n with 1 < d < n that with 1 at 0 and 0 at d. If n is prime, every table belongs to a polynomial. It is not claimed for every n that a table without such a conflict belongs to a polynomial, and modulo 8 this is false: take 4 at 4 and 0 elsewhere. There is no conflict, since gcd(4 - a, 8) divides 4 for a different from 4. But for a polynomial h the number h(0) - 4 h(1) + 6 h(2) - 4 h(3) + h(4) is 0 modulo 8, since for h = X(X - 1)...(X - k + 1) it is 0 for k < 4 and for k > 4, and 24 for k = 4.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevRingFreeValuesDoValuesDecide1/Wild.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevRingFreeValuesDoValuesDecide1.Wild.certificate
+    scope: "For all integer inputs and every signed divisor of n, congruence is preserved by evaluating any polynomial over Z/n, both for canonical output residues and all their integer representatives. The remarks on prime n and on the converse are not covered."

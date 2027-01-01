@@ -143,3 +143,13 @@
     - Classical.choice
     - Quot.sound
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: What the tool "two-clocks" says about two moduli that are not coprime
+  claim: 'Let m, n >= 1 be integers and d = gcd(m, n). For integers a and b there is an integer x with x = a modulo m and x = b modulo n if and
+    only if a = b modulo d. If x is one solution, the solutions are exactly the integers that differ from x by a multiple of mn/d. Of the mn pairs
+    of remainders exactly mn/d occur.'
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/Astra/ClaimsDevNtDivisionLinearCongruenceWhatRemaindersKeep1/Clocks.lean
+    declaration: Arche.Lessons.Astra.ClaimsDevNtDivisionLinearCongruenceWhatRemaindersKeep1.Clocks.certificate
+    scope: "Arbitrary positive integer moduli and integer residues. Proves exact compatibility modulo the gcd, the complete solution class modulo the product divided by the gcd and the exact size of the range of remainder pairs."

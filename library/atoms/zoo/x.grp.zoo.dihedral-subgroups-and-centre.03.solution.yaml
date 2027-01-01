@@ -17,17 +17,29 @@ source:
 solves: x.grp.zoo.dihedral-subgroups-and-centre.03
 techniques:
 - atom: tech.act-by-conjugation-on-elements
-  citation: '[[tech.act-by-conjugation-on-elements]]: the classes are the orbits of the action by conjugation,
-    computed on normal forms.'
+  citation: '[[tech.act-by-conjugation-on-elements]]: the classes are the orbits of the action by conjugation, computed
+    on normal forms.'
 references:
 - grp.actions.class-equation
 - grp.permutations.conjugacy-is-cycle-type
 - grp.zoo.dn-conjugacy-classes
 - tech.act-by-conjugation-on-elements
+requires:
+- atom: grp.zoo.dn-normal-form
+  capability: apply
+  reason: The rules for conjugating $r^k$ and $s r^k$ by rotations and reflections give the stated classes such as $\lbrace r^k, r^{-k} \rbrace$ and $\lbrace s, s r^2, s r^4, s r^6 \rbrace$.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The computation checks that these are precisely the conjugates of each element, forming its conjugacy class.
 annotations:
   technique_note:
-  - '[[tech.act-by-conjugation-on-elements]]: the classes are the orbits of the action by conjugation,
-    computed on normal forms.'
+  - '[[tech.act-by-conjugation-on-elements]]: the classes are the orbits of the action by conjugation, computed
+    on normal forms.'
   related_uses:
   - '[[grp.zoo.dn-conjugacy-classes]]; the classes of $S_n$ by cycle type ([[grp.permutations.conjugacy-is-cycle-type]]);
     [[grp.actions.class-equation]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B19.lean
+  declaration: Arche.Lessons.Sol.L8.B19.classes_of_d8
+  scope: The seven listed sets are the conjugacy classes of D_8 and partition it, there are exactly seven classes,
+    and their sizes give the class equation 16 = 1+1+2+2+2+4+4.

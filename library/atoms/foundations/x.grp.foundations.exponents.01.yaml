@@ -18,3 +18,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: The questions ask for negative and large powers such as $c^{-2}$, $3^{100}$, and $R^{-7}$.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Part (a) takes $S_5$ and its permutations as the ambient group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (a) asks for the answers in cycle notation for $c = (1 2 3 4 5)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: read
+  reason: Part (b) works in the units modulo $7$ under multiplication.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Part (c) works in $\mathbb{Z}/12$ under addition.

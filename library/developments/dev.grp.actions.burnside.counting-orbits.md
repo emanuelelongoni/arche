@@ -6,6 +6,8 @@ commission: reading 4 in docs/vision/maps/iteration-1.md
 checks: dev.grp.actions.burnside.counting-orbits/checks/
 proof_structure: dev.grp.actions.burnside.counting-orbits/proof-structure.yaml
 mathematics: dev.grp.actions.burnside.counting-orbits/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes:
   - {atom: grp.actions.orbit-stabiliser-finite-count, capability: apply}
   - {atom: grp.actions.orbits-partition, capability: apply}
@@ -101,6 +103,8 @@ The number of orbits is the average number of points that an element of $G$ leav
 
 In the example, $12/4 = 3$.
 
+::live grp-actions/own-marks
+
 One can also say it with weights. Give each point $x$ the weight $\frac1m$, where $m$ is the number of points in its orbit. Then every orbit has the weight $1$, and all points together have the weight $N$. Now $\frac1m$ is $|G_x|/|G|$. So the sum of the numbers $|G_x|$ is the natural thing to look at. The grid adds one more idea: the same sum can be found by rows, and for this one need not know any orbit. To count one set of pairs in two ways is called *double counting*.
 
 In the end we did divide. What was it that fell into equal parts?
@@ -146,6 +150,8 @@ $$N = \frac{|X| \cdot s}{|G|} .$$
 All orbits have the same size $|G|/s$ here, and one divides by that size.
 
 ::drills divide
+
+::live grp-actions/own-marks show=divide
 
 ## Double cosets
 

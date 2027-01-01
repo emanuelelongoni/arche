@@ -31,31 +31,30 @@ body: |-
 
   *Step 6: the image.* The image of $f$ is a subgroup of $G$ ([[grp.homs.kernel-image-subgroups]]) that contains $\varphi(X)$, so it contains $\langle \varphi(X) \rangle$. Conversely, each value $f(w)$ is a product of elements of $\varphi(X)$ and their inverses, so it lies in $\langle \varphi(X) \rangle$ ([[grp.foundations.generated-subgroup]]). $\blacksquare$
 
-  *What is used.* The target $G$ must have inverses, since $\varphi(x^{-1})$ and the cancellation in step 3 need them. The map $\varphi$ is arbitrary: no step asks that it be injective. If $X$ is empty, $\epsilon$ is the only word, $F(X)$ is trivial, and $f$ is the trivial homomorphism.
+  *What is used.* The elements $\varphi(x)$ must have inverses, since $\varphi(x^{-1})$ and the cancellation in step 3 need them. As $G$ is a group, this holds for every map $\varphi$. The map $\varphi$ is arbitrary: no step asks that it be injective. If $X$ is empty, $\epsilon$ is the only word, $F(X)$ is trivial, and $f$ is the trivial homomorphism.
 source:
   path: lessons/groups/free/04-free-group.md
   first: 237
   last: 255
 cited_uses:
-- atom: grp.foundations.check-on-generators
-  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+- atom: grp.homs.determined-on-generators
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
 - atom: grp.foundations.generated-subgroup
-  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
 - atom: grp.free.reduced-words-form-a-group
-  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
 - atom: grp.free.word
-  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
 - atom: grp.homs.homomorphism
-  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+  citation: '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
 proves: grp.free.universal-property
 scope_review: reconciled
 references:
-- grp.foundations.check-on-generators
 - grp.foundations.generated-subgroup
 - grp.free.reduced-words-form-a-group
 - grp.free.word
@@ -64,7 +63,7 @@ references:
 - grp.homs.kernel-image-subgroups
 annotations:
   uses_note:
-  - '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.foundations.check-on-generators]],
+  - '[[grp.free.word]], [[grp.free.reduced-words-form-a-group]], [[grp.homs.determined-on-generators]],
     [[grp.foundations.generated-subgroup]], [[grp.homs.homomorphism]].'
   packaging:
   - 'Direct: an explicit formula, then uniqueness on generators.'

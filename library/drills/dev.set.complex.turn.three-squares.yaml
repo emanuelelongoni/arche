@@ -1,0 +1,306 @@
+owner: dev.set.complex.turn.three-squares
+piles:
+- name: read-angles
+  title: Read the angle
+  show: 2
+  place: before "Back to the squares"
+  note: '*First the direction, then the length.* The two are independent of each other: angles are added and lengths are
+    multiplied. Whole turns may be thrown away at the end.'
+  items:
+  - id: dev.set.complex.turn.three-squares/angle-of-a-product
+    marks:
+      purpose: angles-add
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: complex numbers
+      load: 1
+      belief: Angles are multiplied when numbers are multiplied.
+    form: numbers
+    question: $z$ has the angle $100°$ and $w$ has the angle $310°$. Give the angle between $0°$ and $360°$, the end excluded.
+    rows:
+    - $zw$
+    - $z^2$
+    - $\dfrac zw$
+    - $\bar z$
+    answer:
+    - 50
+    - 200
+    - 150
+    - 260
+    explanation: $100°+310°=410°$, and this is $50°$ and a whole turn. $2\cdot100°=200°$. $100°-310°=-210°$, and with a
+      whole turn $150°$. The mirror image has the angle $-100°$, that is $260°$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.turn.three-squares/a-tenth-power
+    marks:
+      purpose: angles-add
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: A high power must be multiplied out step by step.
+    form: choice
+    question: What is $(1+i)^{10}$?
+    options:
+    - $32i$
+    - $32$
+    - $1+i^{10}$, that is $0$
+    - $1024i$
+    notes:
+    - ''
+    - The length is right. But the angle is $450°$.
+    - A power of a sum is not the sum of the powers.
+    - The length of $1+i$ is $\sqrt2$ and not $2$.
+    answer: 0
+    explanation: $1+i$ has the length $\sqrt2$ and the angle $45°$. So the power has the length $(\sqrt2)^{10}=32$ and the
+      angle $450°$, that is $90°$ and a whole turn.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeSquares.lean
+      declaration: Arche.Drills.Items.ThreeSquares.a_tenth_power
+      scope: "(1+i)^10 = 32i, and it is none of the other three options. Also the length √2 and the angle π/4 of 1+i, the
+        power as 32 in the direction 10·π/4 = π/2 + 2π, and the notes."
+  - id: dev.set.complex.turn.three-squares/map-of-a-square
+    marks:
+      purpose: what-a-factor-does
+      capability: recognise
+      about:
+      - set.complex.turn
+      needs: []
+      world: the plane
+      load: 2
+      belief: Multiplying moves every point by the same distance.
+    form: choice
+    question: Every point of a square with the side $1$ is multiplied by $1-i$. What does one get?
+    options:
+    - A square with the side $\sqrt2$, turned to the right by $45°$ about $0$
+    - A square with the side $2$, turned to the left by $45°$ about $0$
+    - A square of the same size, moved one step to the right and one step down
+    - A parallelogram that is no square
+    notes:
+    - ''
+    - $|1-i|=\sqrt2$, and $1-i$ lies below the line.
+    - This would be adding $1-i$.
+    - Turning and stretching keep all shapes.
+    answer: 0
+    explanation: $1-i$ has the length $\sqrt2$ and the angle $-45°$. Multiplying by it turns everything by this angle and
+      stretches everything by this factor.
+    lean:
+      scope: To be written.
+      status: open
+- name: exact
+  title: Exactly or nearly?
+  show: 2
+  place: before "Formulas that one may forget"
+  note: '*Let whole numbers decide.* A protractor suggests an equality, and a product proves it or refutes it. Do not forget
+    to count the whole turns.'
+  items:
+  - id: dev.set.complex.turn.three-squares/two-that-make-half
+    marks:
+      purpose: sum-of-angles
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: squared paper
+      load: 2
+      belief: Angles between points of squared paper can only be measured.
+    form: choice
+    many: true
+    question: Take the angle of each number between $0°$ and $90°$. For which pairs is the sum of the two angles exactly $45°$?
+    options:
+    - $2+i$ and $3+i$
+    - $4+i$ and $5+3i$
+    - $5+2i$ and $5+2i$
+    - $3+2i$ and $5+i$
+    notes:
+    - ''
+    - ''
+    - The square is $21+20i$. This is nearly on the diagonal, and not on it.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The products are $5+5i$, $17+17i$, $21+20i$ and $13+13i$. The angle of the product is exactly $45°$ if
+      both parts are equal and positive. All these angles are less than $45°$, so no whole turn can hide.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.turn.three-squares/twice-an-arrow
+    marks:
+      purpose: sum-of-angles
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: squared paper
+      load: 2
+      belief: To double an angle one doubles the coordinates.
+    form: numbers
+    question: A number has exactly twice the angle of another one. What is $b$?
+    rows:
+    - $4+bi$ has twice the angle of $3+i$
+    - $5+bi$ has twice the angle of $3+2i$
+    answer:
+    - 3
+    - 12
+    explanation: $(3+i)^2=8+6i$, and this has the direction of $4+3i$. $(3+2i)^2=5+12i$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.turn.three-squares/whole-turns-forgotten
+    marks:
+      purpose: whole-turns
+      capability: recognise
+      about:
+      - set.complex.turn
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: If the product is real and positive, the angles add up to $0°$.
+    form: fault
+    question: Somebody looks for the sum of the angles of a triangle whose sides follow each other as arrows $z_1,z_2,z_3$
+      with $z_1+z_2+z_3=0$. At each corner one turns to the left from one side to the next by an angle between $0°$ and
+      $180°$. Which is the first line that does not follow?
+    lines:
+    - The three turns have the angles of $\frac{z_2}{z_1}$, $\frac{z_3}{z_2}$ and $\frac{z_1}{z_3}$.
+    - The product of these three numbers is $1$.
+    - So the three turns add up to a multiple of $360°$.
+    - The number $1$ has the angle $360°$ and no other. So the three turns add up to $360°$.
+    answer: 3
+    explanation: The number $1$ has the angles $0°$, $360°$, $720°$ and so on, so the product alone does not decide. The
+      right reason is that each turn is larger than $0°$ and smaller than $180°$, so the sum lies between $0°$ and $540°$,
+      and there $360°$ is the only multiple of $360°$. Each angle of the triangle is $180°$ minus a turn. So the angles of the triangle have the sum $540°-360°=180°$.
+    lean:
+      scope: To be written.
+      status: open
+- name: formulas
+  title: Without a formula book
+  show: 2
+  place: before "Turns about other points"
+  note: '*Multiply two numbers of length one.* Every formula in this pile is one such product, read once with angles and
+    once with coordinates. The signs come from $i^2=-1$.'
+  items:
+  - id: dev.set.complex.turn.three-squares/which-formula
+    marks:
+      purpose: addition-formulas
+      capability: apply
+      about:
+      - set.complex.addition
+      needs: []
+      world: angles
+      load: 1
+      belief: $\cos(\alpha+\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$.
+    form: choice
+    question: Which expression is $\cos(\alpha-\beta)$ for all angles?
+    options:
+    - $\cos\alpha\cos\beta+\sin\alpha\sin\beta$
+    - $\cos\alpha\cos\beta-\sin\alpha\sin\beta$
+    - $\cos\alpha-\cos\beta$
+    - $\sin\alpha\cos\beta-\cos\alpha\sin\beta$
+    notes:
+    - ''
+    - This is $\cos(\alpha+\beta)$. Try $\alpha=\beta=90°$.
+    - Try $\alpha=\beta$.
+    - This is $\sin(\alpha-\beta)$.
+    answer: 0
+    explanation: To turn back by $\beta$, multiply by the mirror image $\cos\beta-i\sin\beta$. The real part of the product
+      is $\cos\alpha\cos\beta+\sin\alpha\sin\beta$. For $\alpha=\beta$ this must be $1$, and it is.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.turn.three-squares/double-angle
+    marks:
+      purpose: addition-formulas
+      capability: apply
+      about:
+      - set.complex.addition
+      needs: []
+      world: angles
+      load: 2
+      belief: The cosine of twice an angle is twice the cosine.
+    form: numbers
+    question: An angle $\varphi$ between $0°$ and $90°$ has $\cos\varphi=\frac35$ and $\sin\varphi=\frac45$.
+    rows:
+    - $\cos2\varphi$
+    - $\sin2\varphi$
+    answer:
+    - -7/25
+    - 24/25
+    explanation: $\left(\frac{3+4i}5\right)^2=\frac{9-16+24i}{25}=\frac{-7+24i}{25}$. The real part is negative, so $2\varphi$
+      is larger than a right angle.
+    lean:
+      scope: To be written.
+      status: open
+- name: centres
+  title: Where is the centre?
+  show: 2
+  place: before "What to take with you"
+  note: '*Look for the point that stays.* A map $z\mapsto uz+b$ with $|u|=1$ is a turn if $u\ne1$. Its angle stands before
+    you, and its centre has to be calculated.'
+  items:
+  - id: dev.set.complex.turn.three-squares/find-the-centre
+    marks:
+      purpose: turn-about-a-point
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: the plane
+      load: 2
+      belief: The centre of $z\mapsto uz+b$ is $b$.
+    form: choice
+    question: About which point does $z\mapsto iz+2$ turn the plane?
+    options:
+    - $1+i$
+    - $2$
+    - $0$
+    - $1-i$
+    notes:
+    - ''
+    - $2$ goes to $2i+2$.
+    - $0$ goes to $2$.
+    - $1-i$ goes to $i+1+2=3+i$.
+    answer: 0
+    explanation: 'The centre stays: $c=ic+2$, so $c=\frac2{1-i}=\frac{2(1+i)}2=1+i$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ThreeSquares.lean
+      declaration: Arche.Drills.Items.ThreeSquares.find_the_centre
+      scope: "The map z to iz+2 is a turn about c (every arrow from c is multiplied by one u ≠ 1 of length 1) exactly for c
+        = 1+i, so about none of the other options. Also the equation for the centre, the quotient 2/(1-i), and
+        the images of 2, 0 and 1-i."
+  - id: dev.set.complex.turn.three-squares/two-quarter-turns
+    marks:
+      purpose: two-turns
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: the plane
+      load: 3
+      belief: Two turns about different centres are a turn about the middle by the sum of the angles.
+    form: choice
+    question: First turn the plane by $90°$ to the left about $0$, then by $90°$ to the right about $2$. What is the result?
+    options:
+    - A shift by $2+2i$
+    - Every point is where it was
+    - A half turn about $1$
+    - A shift by $2$
+    notes:
+    - ''
+    - This would be so if both centres were the same.
+    - The angles add up to $0°$ and not to $180°$.
+    - Follow the point $0$.
+    answer: 0
+    explanation: 'The first turn is $z\mapsto iz$, the second is $z\mapsto2-i(z-2)=-iz+2+2i$. Together: $-i(iz)+2+2i=z+2+2i$.
+      The angles cancel, but the centres are different, and a shift remains.'
+    lean:
+      scope: To be written.
+      status: open

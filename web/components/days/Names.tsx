@@ -24,11 +24,20 @@ function named(date: string, calendar: Calendar) {
 }
 const between = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 
+const [FROM, TO] = ["1900-01-01", "2099-12-31"];
+
 export default function Names({ post }: PostProps) {
   const [calendar, setCalendar] = useState<Calendar>("gregory");
   const [today, setToday] = useState<string | null>(null);
   const [other, setOther] = useState("2000-01-01");
-  useEffect(() => setToday(dateAt(Date.now())), []);
+  // A window may stay open over midnight.
+  useEffect(() => {
+    const look = () => setToday(dateAt(Date.now()));
+    look();
+    const clock = setInterval(look, 30_000);
+    document.addEventListener("visibilitychange", look);
+    return () => (clearInterval(clock), document.removeEventListener("visibilitychange", look));
+  }, []);
   const days = today ? between(other, today) : null;
   const sheet = (date: string | null, over: string) => {
     const n = date && named(date, calendar);
@@ -68,12 +77,12 @@ export default function Names({ post }: PostProps) {
       <div className="stage__acts">
         <label>
           Your birthday, or any day{" "}
-          <input type="date" value={other} min="1900-01-01" max="2099-12-31" onChange={(e) => e.target.value >= "1900" && setOther(e.target.value)} />
+          <input type="date" value={other} min={FROM} max={TO} onChange={(e) => e.target.value >= FROM && e.target.value <= TO && e.target.value.length === TO.length && setOther(e.target.value)} />
         </label>
-        <button type="button" aria-label="A day earlier" onClick={() => setOther(plus(other, -1))}>
+        <button type="button" aria-label="A day earlier" disabled={other === FROM} onClick={() => setOther(plus(other, -1))}>
           −1
         </button>
-        <button type="button" aria-label="A day later" onClick={() => setOther(plus(other, 1))}>
+        <button type="button" aria-label="A day later" disabled={other === TO} onClick={() => setOther(plus(other, 1))}>
           +1
         </button>
       </div>

@@ -28,6 +28,31 @@ references:
 - grp.sylow.normaliser-p-elements
 - tech.slide-across-the-diamond
 - tech.squeeze-by-coprime-divisibility
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: The identification $PN/N \cong P/(P\cap N)$ is the second isomorphism theorem.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: 'Lagrange''s theorem gives that $|PN/N|$ divides $|P|$ and that, as a subgroup of $G/N$, it also divides $[G : N]$.'
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: The hypothesis that $N$ is normal gives $gNg^{-1}=N$ for every $g$ in $G$, which in the second solution keeps the conjugate $gQg^{-1}$ inside $N$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: 'The quotient group $G/N$ contains $PN/N$, whose order then divides $[G : N]$.'
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: The inclusions compare $\operatorname{Syl}_p(G)$ and $\operatorname{Syl}_p(N)$ using what a Sylow $p$-subgroup is.
+- atom: grp.sylow.first-facts
+  capability: apply
+  reason: By (F1) a Sylow $p$-subgroup $Q$ of $N$ lies in some Sylow $p$-subgroup $P$ of $G$.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: In the second solution $Q$ has order $p^n$, the full power of $p$ in $|G|$, by its maximality.
+- atom: grp.sylow.conjugacy
+  capability: apply
+  reason: The second solution writes every Sylow $p$-subgroup of $G$ as $gQg^{-1}$.
 annotations:
   technique_note:
   - '[[tech.slide-across-the-diamond]], [[tech.squeeze-by-coprime-divisibility]].'

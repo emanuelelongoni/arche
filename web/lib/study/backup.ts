@@ -1,12 +1,13 @@
 // A copy of everything written, as a file, and the way back. Nothing here touches the browser's
 // database: store.ts does. Bringing a copy back only ever adds, so it cannot cost the reader anything.
+import type { Anchor } from "../anchor";
 import type { Ask, Hand, Paper, Pt, Read as Reading, Stroke, Thing, Written } from "./store";
 
 /** The form of a record. Raise it when the form changes, and add to `upgrade` the step from the one before. */
-export const VERSION = 1;
+export const VERSION = 2;
 const MARK = "arche-study";
 
-/** A record as this version writes it, from one stored by any earlier version. Records from before versions are of the first. */
+/** A record as this version writes it, from one stored by any earlier version. Records from before versions are of the first. The second added marks among the things, and changed nothing else. */
 export function upgrade(p: Paper): Paper {
   return p.v === VERSION ? p : { ...p, v: VERSION };
 }
@@ -45,11 +46,15 @@ const withSound = <T extends Written>(a: T): T => {
 const isAnswer = (x: unknown): x is Written => isRaw(x) && isText(x.source) && (x.hand === null || isHand(x.hand));
 const isAsk = (x: unknown): x is Ask => isRaw(x) && isPlace(x.page) && (x.size === "line" || x.size === "short" || x.size === "proof") && (x.question === undefined || isText(x.question));
 const isPlaced = (x: unknown): x is Raw => isRaw(x) && isText(x.id) && isText(x.at) && (x.quote === undefined || isText(x.quote));
+const isInk = (x: unknown) => x === "ink" || x === "canopy" || x === "clay";
 const isStroke = (x: unknown): x is Stroke =>
-  isPlaced(x) && (x.tool === "pen" || x.tool === "marker") && (x.ink === "ink" || x.ink === "canopy" || x.ink === "clay") && isNumber(x.size) && isPts(x.pts);
+  isPlaced(x) && (x.tool === "pen" || x.tool === "marker") && isInk(x.ink) && isNumber(x.size) && isPts(x.pts);
+const isAnchor = (x: unknown): x is Anchor =>
+  isRaw(x) && [x.kind, x.quote, x.before, x.after, x.way].every(isText) && (x.heading === null || isText(x.heading));
 const isThing = (x: unknown): x is Thing => {
   if (!isPlaced(x) || !isNumber(x.x) || !isNumber(x.y)) return false;
   if (x.type === "text") return isAnswer(x);
+  if (x.type === "mark") return isAnswer(x) && isInk(x.ink) && (x.anchor === undefined || isAnchor(x.anchor));
   if (x.type === "board") return isText(x.board) && x.board.startsWith("board:") && isId(x.board);
   if (x.type === "link") return isPlace(x.href) && isText(x.title) && isText(x.kind);
   return x.type === "object" && isText(x.name);
@@ -65,7 +70,7 @@ export function readPaper(p: unknown): { paper: Paper | null; lost: number } {
     lost += list.length - good.length;
     return good;
   };
-  const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing).map((t) => (t.type === "text" ? withSound(t) : t)), made: p.made, changed: p.changed };
+  const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing).map((t) => (t.type === "text" || t.type === "mark" ? withSound(t) : t)), made: p.made, changed: p.changed };
   if (isNumber(p.v)) paper.v = p.v;
   if (isText(p.parent)) paper.parent = p.parent;
   if (isText(p.kind)) paper.kind = p.kind;
@@ -133,7 +138,7 @@ export function reuse(now: Paper, next: Paper): Paper {
  */
 export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...Paper[]] {
   const [late, early] = b.changed > a.changed ? [b, a] : [a, b];
-  const both = <T extends { id: string }>(l: T[], e: T[], from: T[] | undefined, spare: (x: T) => T[]) => {
+  const both = <T extends { id: string }>(l: T[], e: T[], from: T[] | undefined, spare: (x: T, kept: T) => T[]) => {
     const inEarly = new Map(e.map((x) => [x.id, x]));
     const inLate = new Set(l.map((x) => x.id));
     const inBase = new Map(from?.map((x) => [x.id, x]));
@@ -146,7 +151,7 @@ export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...P
         if (!was || !same(x, was)) out.push(x);
       } else if (same(x, other)) out.push(x);
       else if (was && same(x, was)) out.push(other);
-      else out.push(x, ...(was && !same(other, was) ? spare(other) : []));
+      else out.push(x, ...(was && !same(other, was) ? spare(other, x) : []));
     }
     for (const x of e) if (!inLate.has(x.id) && (!inBase.has(x.id) || !same(x, inBase.get(x.id)))) out.push(x);
     return out;
@@ -154,7 +159,10 @@ export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...P
   const p = { ...early, ...late } as Paper;
   if (base) for (const k of ["title", "parent", "kind", "ask"] as const) if (same(late[k], base[k]) && early[k] !== undefined) Object.assign(p, { [k]: early[k] });
   p.strokes = both(late.strokes, early.strokes, base?.strokes, () => []);
-  p.things = both<Thing>(late.things, early.things, base?.things, (x) => (x.type === "text" && x.source.trim() ? [{ ...x, id: `${x.id}-${nameOf(x.source)}`, y: x.y + 60 }] : []));
+  p.things = both<Thing>(late.things, early.things, base?.things, (x, kept) => {
+    if ((x.type !== "text" && x.type !== "mark") || !isWritten(x) || (kept.type === x.type && sameAnswer(x, kept))) return [];
+    return [{ ...x, id: `${x.id}-${nameOf(x.source + (x.hand?.strokes.length ? JSON.stringify(x.hand.strokes) : ""))}`, y: x.y + 60 }];
+  });
   p.made = Math.min(late.made, early.made);
   const answers = (x?: Written, y?: Written) => (x && y ? sameAnswer(x, y) : !isWritten(x) && !isWritten(y));
   if (late.answer && early.answer && sameAnswer(late.answer, early.answer)) {

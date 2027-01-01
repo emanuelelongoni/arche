@@ -25,6 +25,28 @@ references:
 - grp.sylow.sylow-of-gl
 - tech.act-on-normal-subgroup-by-automorphisms
 - tech.take-a-self-centralising-normal-subgroup
+requires:
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Since $A$ is normal, it gives the embedding of $G/C_G(A)=G/A$ into $\mathrm{Aut}(A)$.
+- atom: grp.pgroups.normal-of-order-p-squared.proof-p-part-of-the-automorphism-group
+  capability: apply
+  reason: It supplies the two possibilities for $A$ and computes automorphism groups of orders $p(p-1)$ and $p(p-1)^2(p+1)$, so the highest power of $p$ is $p$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes the order of the subgroup $G/A$ of $\mathrm{Aut}(A)$ divide $|\mathrm{Aut}(A)|$, so that $|G/A|\le p$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: It supplies the quotient $G/A$ and its order in the bound $|G/A|\le p$.
+- atom: grp.zoo.heisenberg-p
+  capability: apply
+  reason: It provides the group $H_p$ together with the product and conjugation rules by which $A$ is shown to be abelian, normal and self-centralising.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: It lets the check that conjugation changes only the third entry in $H_p$ prove that $A$ is normal.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: It explains the condition $C_{H_p}(A)=A$, which is verified from the displayed commuting equation.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.take-a-self-centralising-normal-subgroup]].'

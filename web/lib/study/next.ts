@@ -1,8 +1,9 @@
 // What this browser knows about the reader for the page `/next`, and what follows from it. The answers are in the
 // log of the drills (drilled.ts), so that everything a reader answers anywhere counts; here is only what they said.
+import { begin } from "../diagnostics/probe.ts";
 import { drilled, saidAt, toldKept, type Logged } from "./drilled.ts";
 import { believe, DAY, FEWEST, proposals, restOf, still, type Answer, type Asking, type Belief, type Evidence, type Rest } from "./known.ts";
-import { below, HAVE, legs, READ, wayOf, wayTo, type Stop, type Way } from "./way.ts";
+import { below, endingTo, EVERYTHING, HAVE, legs, READ, wayOf, wayTo, type Ending, type Entry, type Stop, type Way } from "./way.ts";
 import type { DrillView } from "../drill";
 import type { Reader } from "./reader";
 
@@ -21,6 +22,8 @@ export interface NextReading {
   needs: number[];
   /** Why it needs each of them, as HTML; empty where nobody wrote it down. */
   because: string[];
+  /** Readings that help with it although one can do without them, in whatever subject. */
+  helps?: number[];
   /** What one can do after it, as HTML. */
   able?: string;
   /** The place of its subject. */
@@ -57,6 +60,8 @@ export interface Further {
   needs: string[];
   in?: string;
   idea?: string;
+  /** An entry on the last stretch of the way to the aim. */
+  last?: true;
 }
 export interface NextData {
   subjects: { id: string; title: string }[];
@@ -72,6 +77,8 @@ export interface NextData {
   /** The same for everything asked by a page: a written reading, or a statement. */
   devs: Record<string, number>;
   background: { id: string; title: string }[];
+  /** The ends of the ways to entries of the library, by their names: only of those that were asked for. */
+  endings?: Record<string, Ending>;
 }
 
 /** What the belief about a reader needs, without what `/next` shows: for other pages, at `/next/known`. */
@@ -80,6 +87,17 @@ export interface Placing {
   subjects: NextData["subjects"];
   owner: Record<string, number>;
   devs: Record<string, number>;
+}
+
+/**
+ * What a part of a stretch is to the others: a piece of the way to an aim; what one is mainly at, what goes on from
+ * there, something close to it in another subject, and something far from it.
+ */
+export type Kind = "way" | "main" | "deeper" | "near" | "far";
+/** The larger goal of some weeks, by the names of its inquiries and readings. It stays until it is reached or the reader wants something else. */
+export interface Stretch {
+  at: number;
+  parts: { inquiry: string; kind: Kind; read: string[] }[];
 }
 
 export interface Said {
@@ -103,15 +121,29 @@ export interface Said {
   later: Record<string, number>;
   /** What they want to reach: see `stops` in way.ts. */
   goal: string | null;
+  /** Which primary goal came from Find your way, if any. */
+  journey?: string | null;
+  /** Named places added from search outside the course catalogue, e.g. a particular proof. */
+  places?: Record<string, { title: string; kind: string }>;
+  /** Goals beside it that they study at the same time: see goals.ts. */
+  also?: string[];
+  /** Those of their goals that rest for now. */
+  rest?: string[];
+  /** Whether the goals come one after the other. Otherwise they take turns. */
+  turns?: "one" | null;
   /** How they want to go there. */
   way: Way | null;
   /** What they know from outside mathematics. */
   grounds: string[];
+  /** Subjects that they study from scratch, and since when: what they answered or said before does not count there. */
+  fresh?: Record<string, number>;
+  /** What the next weeks are for: see stretch.ts. */
+  stretch?: Stretch | null;
   /** When each of the fields above was last changed, in milliseconds, so that two devices can be joined. */
   set: Partial<Record<Field, number>>;
 }
 type Field = Exclude<keyof Said, "v" | "set">;
-const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, way: null, grounds: [], set: {} });
+const nothing = (): Said => ({ v: 1, from: null, far: null, focus: [], scope: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, journey: null, also: [], rest: [], turns: null, way: null, grounds: [], fresh: {}, stretch: null, set: {} });
 
 export function said(r?: Reader | null): Said {
   try {
@@ -127,10 +159,13 @@ export function say(change: (s: Said) => void): Said {
   const before = said();
   change(s);
   for (const f of Object.keys(s) as (keyof Said)[]) if (f !== "v" && f !== "set" && JSON.stringify(s[f]) !== JSON.stringify(before[f])) s.set[f] = Date.now();
+  const end = begin("progress");
   try {
     localStorage.setItem(saidAt(), JSON.stringify(s));
+    end?.("ok");
     toldKept();
   } catch {
+    end?.("failed");
     // Nothing can be kept here; the page works until it is closed.
   }
   return s;
@@ -166,18 +201,23 @@ export function rests(d: Placing, log: Logged[]): (Rest | null)[] {
   return own.map((ls, i) => restOf(ls.map((l) => ({ answer: ANSWER[l.result], at: l.at })), above[i]));
 }
 
+/** Their own word about one reading counts as so many answers. With one, "I know this" changed nothing for somebody who had begun nothing. */
+const WORD = 3;
+
 export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): Evidence[] {
   const out: Evidence[] = [];
   const answers = byReading(d, log);
   const rest = rests(d, log);
   d.readings.forEach((r, of) => {
-    const own = answers[of];
+    // Whoever begins from scratch has nothing there, whatever they answered before.
+    const from = s.fresh?.[d.subjects[r.tree].id] ?? 0;
+    const own = from ? answers[of].filter((l) => l.at >= from) : answers[of];
     // What was there may be forgotten, so an old answer says less than a new one, and the doubt comes back by itself.
     const there = rest[of] ? still(rest[of], now) : 1;
     // Answers on its own page are given after reading it.
     const read = own.find((l) => l.by !== "next")?.at ?? Infinity;
     const after = (at: number) => (at >= read ? { after: true } : {});
-    const says = s.says[r.id];
+    const says = (s.says[r.id]?.at ?? 0) >= from ? s.says[r.id] : undefined;
     const latest = (ls: Logged[]) => [...new Map(ls.map((l) => [`${l.drill}#${l.case ?? ""}`, l])).values()].sort((a, b) => b.at - a.at).slice(0, LATEST);
     for (const l of [...latest(own.filter((l) => l.at < read)), ...latest(own.filter((l) => l.at >= read))]) {
       // What they say about themselves replaces the answers before it.
@@ -185,13 +225,16 @@ export function evidence(d: Placing, log: Logged[], s: Said, now = Date.now()): 
       const q = r.questions.find((x) => x.id === l.drill);
       out.push({ of, answer: ANSWER[l.result], guess: q?.guess ?? 0.25, hard: q?.hard, weight: (l.by === "next" ? 1 : ON_ITS_PAGE) * there, ...after(l.at) });
     }
-    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, ...after(says.at) });
+    if (says) out.push({ of, answer: says.has ? "right" : "unsure", guess: 0.12, weight: WORD, ...after(says.at) });
   });
   return out;
 }
 
-/** How far they said they have come in each subject. */
-export const farOf = (d: Placing, s: Said) => d.subjects.map(({ id }) => s.far?.[id] ?? (id === "groups" ? s.from : null));
+/**
+ * How far they said they have come in each subject. The form shows "Nothing yet" until one changes it, so a subject left as
+ * it was is one in which nothing was begun.
+ */
+export const farOf = (d: Placing, s: Said) => d.subjects.map(({ id }) => (s.fresh?.[id] ? 0 : null) ?? s.far?.[id] ?? (id === "groups" ? s.from : null) ?? (s.far ? 0 : null));
 /** Whether they were asked anything yet. */
 export const asked = (s: Said) => s.far !== null || s.from !== null;
 export const beliefOf = (d: Placing, log: Logged[], s: Said, now = Date.now(), many?: number): Belief => believe(d.readings, farOf(d, s), evidence(d, log, s, now), many);
@@ -201,6 +244,7 @@ export interface Scope extends Asking {
   among: boolean[];
   /** The subjects it speaks of, by their places. */
   trees: number[];
+  first?: boolean[];
 }
 /**
  * An assessment by its name.
@@ -210,6 +254,7 @@ export interface Scope extends Asking {
  * - `before:<subject>`: for somebody who has not begun there, only what its first readings need, and whether they are new. A few questions before one begins.
  * - `inquiry:<id>`: an inquiry with all it stands on.
  * - `goal:<aim>`: the same for any aim.
+ * - `stretch`: the readings of the last weeks' goal, when it is reached.
  * - `check:<subject>`: what the reader once had there, and the readings next to it. A few questions, when the doubt has grown.
  */
 export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scope {
@@ -221,20 +266,33 @@ export function scopeOf(d: NextData, name: string, s: Said, log: Logged[]): Scop
     return { among: all.map((i) => set.has(i)), trees: [...new Set([...set].map((i) => d.readings[i].tree))], fewest, most };
   };
   const inTree = all.filter((i) => d.readings[i].tree === tree);
-  if (kind === "tree") return of(below(d, inTree), 5, 12);
+  const come = (k: number) => farOf(d, s)[k] ?? 0;
+  const begin = (trees: number[]) => (trees.length ? { first: d.readings.map((r) => trees.includes(r.tree)) } : {});
+  if (kind === "tree") return { ...of(below(d, inTree), 5, 12), ...begin(come(tree) ? [tree] : []) };
   if (kind === "before") {
     const first = inTree.filter((i) => d.readings[i].needs.every((j) => d.readings[j].tree !== tree));
     return of(below(d, first), 2, 6);
   }
   if (kind === "inquiry") return of(below(d, all.filter((i) => d.readings[i].inquiry === id)), 3, 10);
-  if (kind === "goal") return of(wayTo(d, name.slice(5)), 3, 12);
+  if (kind === "stretch" && s.stretch) return of(partsOf(d, s.stretch).flatMap((p) => p.read), 4, 8);
+  if (kind === "goal" && id !== EVERYTHING) {
+    const way = wayTo(d, name.slice(5));
+    // No reading leads to some entries. Then the questions are about what the reader says they have.
+    if (way.size) return of(way, 3, 12);
+  }
   if (kind === "check") {
     const own = byReading(d, log);
     const had = inTree.filter((i) => own[i].length || s.says[d.readings[i].id]);
     return of([...had, ...inTree.filter((i) => d.readings[i].needs.some((j) => had.includes(j)))], 2, 6);
   }
   const some = d.subjects.flatMap(({ id }, k) => ((farOf(d, s)[k] ?? 0) > 0 || s.focus.includes(id) ? [k] : []));
-  return of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length)));
+  // The first question comes from a subject in which they have come somewhere: one they want to study, or else where they are farthest.
+  const rank = (k: number) => (come(k) ? come(k) + (s.focus.includes(d.subjects[k].id) ? 1 : 0) : 0);
+  const best = Math.max(0, ...some.map(rank));
+  return {
+    ...of(some.length ? below(d, all.filter((i) => some.includes(d.readings[i].tree))) : all, 6, Math.min(24, 8 + 4 * Math.max(1, some.length))),
+    ...begin(best ? some.filter((k) => rank(k) === best) : []),
+  };
 }
 
 /** Whether a reading counts as had on the reader's way. */
@@ -247,9 +305,65 @@ export function walked(d: Placing, b: Belief, log: Logged[], way: Way): (i: numb
  * So the way is walked in its own order, and what stands before a reading was read, had or put off.
  */
 export function onWay(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
+  if (s.goal === EVERYTHING) return null;
   const way = wayOf(s.way);
   const has = walked(d, b, log, way);
   return legs(d, s.goal, way).flatMap((l) => l.read).find((i) => !has(i) && !((s.later[d.readings[i].id] ?? 0) > now)) ?? null;
+}
+
+/** Whether an entry on the last stretch was read: only the reader can say so. */
+export const metEntry = (s: Said, e: Pick<Entry, "id">) => !!s.says[e.id]?.has;
+/** The next entry on the way to an aim, once the readings before it are read, had or put off. */
+export function onLast(d: NextData, b: Belief, log: Logged[], s: Said, now: number): Entry | null {
+  const end = endingTo(d, s.goal);
+  if (!end || onWay(d, b, log, s, now) !== null) return null;
+  return end.last.find((e) => !metEntry(s, e) && !((s.later[e.id] ?? 0) > now)) ?? null;
+}
+/** What an entry gives to the way, as HTML. */
+export function whyEntry(end: Ending, e: Entry): string {
+  const k = end.last.indexOf(e);
+  if (k === end.last.length - 1) return "This is where you wanted to come.";
+  const by = end.last.find((x) => x.needs.some((n) => n.to === k));
+  const why = by?.needs.find((n) => n.to === k)!.why;
+  return by ? `For “${by.title}” you need this${why ? `: ${why}` : "."}` : "";
+}
+
+/** The parts of a stretch with the places of their readings. What the library has no more is left out. */
+export function partsOf(d: Pick<NextData, "readings">, x: Stretch): { inquiry: string; kind: Kind; read: number[] }[] {
+  const at = new Map(d.readings.map((r, i) => [r.id, i]));
+  return x.parts.map((p) => ({ ...p, read: p.read.flatMap((id) => at.get(id) ?? []) })).filter((p) => p.read.length);
+}
+/** Whether the stretch still belongs to what the reader wants. */
+export const holds = (s: Said): s is Said & { stretch: Stretch } => !!s.stretch && (["goal", "way", "focus", "far", "fresh"] as const).every((f) => (s.set[f] ?? 0) <= s.stretch!.at);
+/** What one is mainly at comes a little oftener than the rest. */
+const MAINLY = 1.3;
+/** So probable must all be that a reading needs before it comes. */
+const STANDS = 0.7;
+/**
+ * The next reading of the stretch, or null when all of it was read, had or put off. The way to an aim is walked in its order.
+ * Otherwise the part comes next of which the least is done, so that they take turns. What was read and did not stay comes
+ * again when nothing new stands on firm ground.
+ */
+export function inStretch(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
+  if (!holds(s)) return null;
+  const has = walked(d, b, log, wayOf(s.way));
+  const since = new Set(log.filter((l) => l.by !== "next" && l.at >= s.stretch.at).map((l) => readingOf(d, l.drill)));
+  const off = (i: number) => (s.later[d.readings[i].id] ?? 0) > now;
+  let best: number | null = null;
+  let least = Infinity;
+  partsOf(d, s.stretch).forEach((p, k) => {
+    const left = p.read.filter((i) => !has(i) && !off(i));
+    if (!left.length) return;
+    const fresh = left.filter((i) => !since.has(i));
+    const stands = (i: number) => d.readings[i].needs.every((j) => b.held[j] >= STANDS);
+    // What was read and did not stay comes again before anything that needs it.
+    const ready = fresh.find(stands) ?? left.find(stands);
+    const i = ready ?? left[0];
+    const turn = p.kind === "way" ? k : (p.read.length - fresh.length + 0.5) / p.read.length / (p.kind === "main" ? MAINLY : 1);
+    const worth = turn + (ready === undefined ? 200 : fresh.includes(ready) ? 0 : 100);
+    if (worth < least) [best, least] = [i, worth];
+  });
+  return best;
 }
 
 /** Of so many answers the subjects are counted to see what the reader is at. */
@@ -260,7 +374,7 @@ const OPEN = 0.08;
  * What each subject is worth to this reader now. What they chose counts most. Without a choice it is what they
  * worked on lately, and a little less for each proposal there that they put off.
  */
-function drawn(d: NextData, log: Logged[], s: Said, now: number): number[] {
+export function drawn(d: NextData, log: Logged[], s: Said, now: number): number[] {
   const n = d.subjects.map(() => 0);
   const lately = log.slice(-LATELY).map((l) => readingOf(d, l.drill)).filter((i) => i >= 0);
   lately.forEach((i) => (n[d.readings[i].tree] += 1 / lately.length));
@@ -269,13 +383,21 @@ function drawn(d: NextData, log: Logged[], s: Said, now: number): number[] {
   return d.subjects.map(({ id }, k) => (s.focus.length ? (s.focus.includes(id) ? 4 : 1) : 1 + n[k]) * 0.9 ** off[k]);
 }
 
+/**
+ * What is left of the worth of a reading for somebody who has nothing of what helps with it. The plan asks only for what
+ * nobody can do without, so the first reading on rings stands open to a beginner; but its examples are groups. At 0.7 the
+ * draws of `believe` still decided for some beginners, and one more reading in the plan was enough to change the outcome.
+ */
+const UNHELPED = 0.6;
+export const eased = (r: NextReading, b: Pick<Belief, "held">) => (r.helps?.length ? UNHELPED + ((1 - UNHELPED) * r.helps.reduce((n, i) => n + b.held[i], 0)) / r.helps.length : 1);
+
 /** What to read next: the first, and at most two others, from other inquiries where there are any. */
 export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number[] {
-  const way = s.goal ? wayTo(d, s.goal) : null;
+  const way = s.goal && s.goal !== EVERYTHING ? wayTo(d, s.goal) : null;
   const latest = log.length ? readingOf(d, log[log.length - 1].drill) : -1;
   const begun = latest < 0 ? null : d.readings[latest].inquiry;
   const subject = drawn(d, log, s, now);
-  const worth = d.readings.map((r, i) => subject[r.tree] * (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1));
+  const worth = d.readings.map((r, i) => subject[r.tree] * (1 + 0.15 * Math.log2(1 + r.opens)) * (r.role === "spine" ? 1 : 0.75) * (r.inquiry === begun ? 1.15 : 1) * (way?.has(i) ? 6 : 1) * eased(r, b));
   const not = new Set(d.readings.flatMap((r, i) => ((s.later[r.id] ?? 0) > now ? [i] : [])));
   const all = proposals(b, { worth, not });
   // What the reader said they want comes first, as long as anything there is open, even if it is less certain to fit:
@@ -284,7 +406,7 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
   const chosen = d.readings.flatMap((r, i) => (s.focus.includes(d.subjects[r.tree].id) ? [i] : []));
   // Within a subject they chose, the most probable is better than something elsewhere, even if they may have it already.
   const own = chosen.filter((i) => !not.has(i) && b.edge[i] > OPEN).sort((x, y) => b.edge[y] * worth[y] - b.edge[x] * worth[x]);
-  const ahead = onWay(d, b, log, s, now);
+  const ahead = inStretch(d, b, log, s, now) ?? onWay(d, b, log, s, now);
   const [first] = [...(ahead !== null ? [ahead] : [...own, ...among(below(d, chosen))]), ...all];
   if (first === undefined) return [];
   const rest = [...new Set([...own, ...all])].filter((i) => i !== first);
@@ -299,10 +421,7 @@ export function choose(d: NextData, b: Belief, log: Logged[], s: Said, now: numb
 
 /** So much must speak for a reading before something is built on it that is not on the way through the plan. */
 const FIRM = 0.7;
-/**
- * For a step off the way it must be more. `held` is counted in 1200 drawn sets and can miss by 0.04, and for the first
- * reading of a subject somebody who has not begun there stands at 0.67. With 0.7 chance decided what a beginner saw.
- */
+/** For a step off the way it must be more, and the reader must have shown it: see `shown`. */
 const SURE = 0.75;
 /** What a proof stands on: places of readings, and the number of statements that no placed reading shows. */
 export interface Rests {
@@ -346,19 +465,30 @@ function lot(id: string, day: number) {
   return ((h ^ (h >>> 13)) >>> 0) / 4294967296;
 }
 /**
- * One step deeper, or into another subject: from readings the reader firmly has, rather from those they were at
- * lately or that lie on the way to their aim. Among equals the day decides, so that all of them have their turn.
+ * What the reader has given a sign of having: a good answer about it or about something that stands on it, or their word,
+ * about the reading or about having come some way in its subject.
+ */
+function shown(d: NextData, log: Logged[], s: Said): Set<number> {
+  const good = log.flatMap((l) => (l.result === "right" ? [readingOf(d, l.drill)] : [])).filter((i) => i >= 0);
+  const far = farOf(d, s);
+  return below(d, [...good, ...d.readings.flatMap((r, i) => (s.says[r.id]?.has || far[r.tree] ? [i] : []))]);
+}
+/**
+ * One step deeper, or into another subject: from readings the reader firmly has and has given a sign of having, rather
+ * from those they were at lately or that lie on the way to their aim. Among equals the day decides, so that all of them
+ * have their turn.
  */
 export function further(d: NextData, b: Belief, log: Logged[], s: Said, now: number, kind: Further["kind"]): Further | null {
-  const way = s.goal ? wayTo(d, s.goal) : null;
+  const way = s.goal && s.goal !== EVERYTHING ? wayTo(d, s.goal) : null;
   const lately = new Set(log.slice(-12).filter((l) => l.result !== "wrong").map((l) => readingOf(d, l.drill)));
   const day = Math.floor((now - new Date(now).getTimezoneOffset() * 60_000) / DAY);
+  const signs = shown(d, log, s);
   let best: Further | null = null;
   let most = 0;
   for (const f of d.further) {
     if (f.kind !== kind || s.says[f.id]?.has || (s.later[f.id] ?? 0) > now || f.needs.some((n) => s.lacks.includes(n))) continue;
     const firm = Math.min(...f.from.map((i) => b.held[i]));
-    if (firm < SURE) continue;
+    if (firm < SURE || !f.from.every((i) => signs.has(i))) continue;
     const worth = firm * (f.from.some((i) => lately.has(i)) ? 1.3 : 1) * (way && f.from.some((i) => way.has(i)) ? 1.3 : 1) * (0.6 + 0.8 * lot(f.id, day));
     if (worth > most) [best, most] = [f, worth];
   }
@@ -424,7 +554,7 @@ export function again(pool: Pooled[], log: Logged[], lacks: string[], now: numbe
 /** A thing to do now. */
 export type Item =
   | { kind: "back"; of: number }
-  | { kind: "assess"; scope: string; why: "begin" | "doubt" }
+  | { kind: "assess"; scope: string; why: "begin" | "doubt" | "reached" }
   | { kind: "read"; of: number }
   | { kind: "write"; of: number }
   | { kind: "step"; step: Further };
@@ -448,14 +578,20 @@ export function mostDoubt(d: NextData, b: Belief, log: Logged[]): number | null 
 /**
  * The subject in which a check is due, or null. For invented learners (docs/proposals/next/evidence.md) it changes
  * little whether and when it comes, since every reading brings answers of its own. It stays, but seldom, for readers
- * who leave out the questions or learn elsewhere, which nobody has measured. It follows the work and not the calendar:
- * after some readings, or after four weeks in which there was at least one. Who does not study is asked nothing.
+ * who leave out the questions or learn elsewhere, which nobody has measured. It follows the work and
+ * the calendar: after some readings, or after four weeks, also for somebody who comes back after a pause.
  */
 export function doubtful(d: NextData, b: Belief, log: Logged[], s: Said, now: number): number | null {
-  const since = s.ended ?? (log.length ? log[0].at - 1 : now);
+  const check = nextCheck(d, log, s);
+  return check && (!check.readings || now > check.at) ? mostDoubt(d, b, log) : null;
+}
+/** When the next check comes by itself: after so many more readings, or from this time on. */
+export function nextCheck(d: Placing, log: Logged[], s: Said): { readings: number; at: number } | null {
+  if (!log.length) return null;
+  const since = s.ended ?? log[0].at - 1;
   const read = new Set(log.filter((l) => l.by !== "next" && l.at > since).map((l) => readingOf(d, l.drill)));
   read.delete(-1);
-  return read.size >= CHECK.readings || (read.size > 0 && now - since > CHECK.days * DAY) ? mostDoubt(d, b, log) : null;
+  return { readings: Math.max(0, CHECK.readings - read.size), at: since + CHECK.days * DAY };
 }
 
 /**
@@ -476,14 +612,18 @@ export function today(d: NextData, b: Belief, log: Logged[], s: Said, now: numbe
     out.push({ kind: "back", of: back.splice(k, 1)[0] });
   }
   const own = byReading(d, log);
-  if (next !== undefined) {
+  const reached = holds(s) && s.stretch.parts.length > 0 && inStretch(d, b, log, s, now) === null && log.some((l) => l.by !== "next" && l.at > Math.max(s.ended ?? 0, s.stretch.at));
+  if (reached) out.push({ kind: "assess", scope: "stretch", why: "reached" });
+  const entry = onLast(d, b, log, s, now);
+  if (entry) out.push({ kind: "step", step: { kind: "deepen", id: entry.id, href: entry.href, title: entry.title, why: whyEntry(endingTo(d, s.goal)!, entry), from: entry.on, needs: [], last: true } });
+  else if (next !== undefined) {
     const k = d.readings[next].tree;
     const known = d.readings.some((r, i) => r.tree === k && (own[i].length || s.says[r.id]));
     const doubt = doubtful(d, b, log, s, now);
-    // Nothing is asked before a subject that needs nothing and in which one says one has not begun.
+    // Nothing is asked before a subject that needs nothing and in which one says one has not begun, or that one studies from scratch.
     const said = farOf(d, s)[k] ?? 0;
-    if (!known && (said > 0 || d.readings.some((r) => r.tree === k && r.needs.some((j) => d.readings[j].tree !== k && !own[j].length)))) out.push({ kind: "assess", scope: `${said > 0 ? "tree" : "before"}:${d.subjects[k].id}`, why: "begin" });
-    else if (doubt !== null) out.push({ kind: "assess", scope: `check:${d.subjects[doubt].id}`, why: "doubt" });
+    if (!known && !s.fresh?.[d.subjects[k].id] && (said > 0 || d.readings.some((r) => r.tree === k && r.needs.some((j) => d.readings[j].tree !== k && !own[j].length)))) out.push({ kind: "assess", scope: `${said > 0 ? "tree" : "before"}:${d.subjects[k].id}`, why: "begin" });
+    else if (doubt !== null && !reached) out.push({ kind: "assess", scope: `check:${d.subjects[doubt].id}`, why: "doubt" });
     out.push({ kind: "read", of: next });
   }
   if (minutes >= 45) {

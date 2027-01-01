@@ -1,0 +1,448 @@
+.page .plate .wayback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+}
+.page .plate .wayback li {
+  margin: 0;
+  min-width: 2.6em;
+  padding: 7px 8px;
+  text-align: center;
+  font-size: 1.12em;
+  font-feature-settings: "lnum";
+  background: var(--air-2);
+  border-radius: var(--r-md);
+  border-bottom: 3px solid transparent;
+}
+.page .plate .wayback [data-side="right"] {
+  border-bottom-color: var(--other);
+}
+.page .plate .wayback [data-side="left"] {
+  border-bottom-color: var(--canopy);
+}
+.digits {
+  font-feature-settings: "tnum", "lnum";
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+.digits--blocks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+}
+.digits--place {
+  overflow-wrap: anywhere;
+}
+.owntext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 14px;
+}
+.owntext input {
+  flex: 1 1 14em;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 14px;
+  font: inherit;
+  font-size: 1.1em;
+  color: var(--ink);
+  background: var(--air-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+}
+
+/* The game with rows, and the subsets of five letters. */
+.rowgame {
+  display: grid;
+  gap: 5px;
+  max-width: 24em;
+}
+.rowgame > div {
+  display: grid;
+  grid-template-columns: 2.2em repeat(6, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  border-radius: var(--r-md);
+}
+.rowgame span {
+  font-style: italic;
+  color: var(--ink-3);
+}
+.rowgame b {
+  padding: 5px 0;
+  font-weight: 400;
+  font-size: 1.15em;
+  text-align: center;
+  font-feature-settings: "tnum", "lnum";
+  background: var(--air-2);
+  border-radius: 6px;
+}
+.rowgame b:has(button) {
+  padding: 0;
+}
+.rowgame b button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-feature-settings: inherit;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--canopy);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.rowgame b[data-on] {
+  background: var(--moss-soft);
+}
+.rowgame [data-same] {
+  outline: 2px solid var(--other);
+  outline-offset: 2px;
+}
+.rowgame__own {
+  margin-top: 8px;
+}
+.rowgame__own b {
+  font-weight: 600;
+}
+.rowgame__acts button {
+  min-width: 56px;
+  min-height: 48px;
+  padding: 4px 18px;
+  font: inherit;
+  font-size: 1.15em;
+  font-feature-settings: "lnum";
+  color: var(--air);
+  background: var(--canopy);
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+.subsets {
+  display: grid;
+  gap: 5px;
+  max-width: 21em;
+}
+.subsets__row {
+  display: grid;
+  grid-template-columns: 1.6em repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+}
+.subsets__row :is(button, span:not(:first-child)) {
+  height: 44px;
+  padding: 0;
+  background: var(--air-2);
+  border: 0;
+  border-radius: 8px;
+}
+.subsets__row button {
+  cursor: pointer;
+}
+.subsets__row :is(button[aria-pressed="true"], [data-on]) {
+  background: var(--canopy);
+}
+.subsets__row button[data-own] {
+  box-shadow: 0 0 0 2.5px var(--other);
+}
+.subsets__missing {
+  margin-top: 10px;
+}
+.cutfig .keep {
+  fill: var(--canopy);
+}
+.cutfig .move {
+  fill: var(--moss-soft);
+}
+
+/* A clash that is moved on by each repair. */
+.repairs text {
+  text-anchor: middle;
+  font-size: 23px;
+  font-feature-settings: "lnum", "tnum";
+}
+.repairs .repairs__set {
+  font-style: italic;
+}
+.repairs__line {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+.repairs__line[data-uses] {
+  stroke: var(--canopy);
+  stroke-width: 4;
+}
+.repairs__line--out {
+  stroke-dasharray: 2 6;
+}
+.repairs__node {
+  cursor: pointer;
+  outline: none;
+}
+.repairs__node[aria-disabled] {
+  cursor: default;
+}
+.repairs__node rect {
+  fill: transparent;
+}
+.repairs circle {
+  fill: var(--air-2);
+}
+.repairs__node[data-uses] circle {
+  fill: var(--canopy);
+}
+.repairs__node:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.repairs__goal[data-many] circle {
+  fill: var(--other);
+}
+.repairs__goal[data-none] circle {
+  fill: none;
+  stroke: var(--other);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.repairs :is([data-uses], [data-many]) text {
+  fill: var(--air);
+  font-weight: 600;
+}
+
+/* Weaving decimals, and the two walkers. */
+.weave .grab circle:not(.hit) {
+  r: 4px;
+  stroke: var(--air);
+  stroke-width: 1.5;
+}
+.weave .weave__seg .grab circle:not(.hit) {
+  r: 9px;
+}
+.weave__seg {
+  margin-top: 14px;
+}
+.weave__full {
+  fill: var(--moss-soft);
+}
+.weave__digits .duo__say {
+  font-size: 17px;
+  margin-top: 20px;
+}
+.weave__board {
+  fill: var(--air-2);
+}
+.weave__grid {
+  fill: none;
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+.weave__mark {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.weave .w0 {
+  fill: var(--canopy);
+}
+.weave .w1 {
+  fill: var(--other);
+}
+.weave .w2 {
+  fill: var(--ink-3);
+}
+.weave .w3 {
+  fill: var(--moss);
+}
+.weave__digits {
+  font-size: 23px;
+  font-feature-settings: "tnum", "lnum";
+}
+.weave__digits p {
+  margin: 0 0 12px;
+}
+.weave__digits b {
+  font-weight: 600;
+}
+.weave__digits .w-x {
+  color: var(--canopy);
+}
+.weave__digits .w-y {
+  color: var(--other);
+}
+.page .plate .weave__both {
+  margin-top: 34px;
+  font-size: 32px;
+}
+.walkers--a {
+  --who: var(--canopy);
+}
+.walkers--b {
+  --who: var(--other);
+}
+.walkers__own {
+  fill: none;
+  stroke: var(--who);
+  stroke-width: 2.5;
+}
+.walkers__home {
+  fill: none;
+  stroke: var(--who);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.walkers__drop {
+  stroke: var(--who);
+  stroke-width: 2;
+  stroke-dasharray: 2 4;
+}
+.walkers__shade {
+  fill: var(--who);
+}
+
+/* Clubs of numbers as branches of a tree. */
+.clubs__edge {
+  stroke: var(--rule-strong);
+}
+.clubs__own,
+.clubs__on {
+  fill: none;
+  stroke: var(--who);
+  stroke-width: 4;
+}
+.clubs__on {
+  stroke-dasharray: 2 6;
+}
+.clubs__node {
+  cursor: pointer;
+  outline: none;
+}
+.clubs__hit {
+  fill: transparent;
+}
+.clubs__node circle {
+  fill: var(--air-2);
+}
+.page .plate .clubs__node text {
+  font-size: 20px;
+  font-feature-settings: "lnum", "tnum";
+}
+.clubs__node[data-on="a"] circle {
+  fill: var(--canopy);
+}
+.clubs__node[data-on="b"] circle {
+  fill: var(--other);
+}
+.clubs__node[data-on="both"] circle {
+  fill: var(--ink);
+}
+.clubs__node[data-on] text {
+  fill: var(--air);
+  font-weight: 600;
+}
+.clubs__node:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.page .plate .clubs__list {
+  margin: 0 0 4px;
+  color: var(--who);
+  font-size: 1.1em;
+  font-feature-settings: "lnum", "tnum";
+}
+
+/* Three families and their columns. */
+.columns {
+  display: grid;
+  gap: 5px;
+  max-width: 17em;
+}
+.columns__row {
+  display: grid;
+  grid-template-columns: 1.6em repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  align-items: center;
+  text-align: center;
+}
+.columns__row > span {
+  color: var(--ink-3);
+  font-feature-settings: "lnum";
+}
+.columns__row[data-first] {
+  margin-top: 9px;
+}
+.columns__row :is(button, b) {
+  height: 44px;
+  padding: 0;
+  font: inherit;
+  font-size: 1.15em;
+  font-style: italic;
+  line-height: 44px;
+  color: var(--ink-3);
+  background: var(--air-2);
+  border: 0;
+  border-radius: 8px;
+}
+.columns__row button {
+  cursor: pointer;
+}
+.columns__row button[data-own] {
+  color: var(--ink);
+  background: var(--moss-soft);
+}
+.columns__free {
+  margin-top: 14px;
+}
+.columns__free b {
+  color: var(--air);
+  background: var(--other);
+}
+.page .plate .columns__why {
+  margin: 0 0 6px;
+}
+
+/* Sums in the plane and on the line. */
+.sums__dot {
+  fill: var(--ink-3);
+}
+.sums__frame {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-dasharray: 4 4;
+}
+.sums__a {
+  fill: var(--canopy);
+}
+.sums__b {
+  fill: var(--other);
+}
+.sums__s {
+  fill: var(--ink);
+}
+.sums__n-a {
+  color: var(--canopy);
+}
+.sums__n-b {
+  color: var(--other);
+}
+.page .plate .sums__list {
+  margin: 10px 0 0;
+  font-feature-settings: "lnum", "tnum";
+}
+.sums__list > div {
+  display: grid;
+  grid-template-columns: 3em 6em 1fr;
+  gap: 4px 12px;
+  padding: 3px 0;
+}
+.sums__list dt {
+  font-style: italic;
+}
+.page .plate .sums__list :is(dt, dd) {
+  margin: 0;
+}

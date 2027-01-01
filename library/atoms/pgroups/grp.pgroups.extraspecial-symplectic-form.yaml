@@ -19,6 +19,22 @@ source:
   first: 192
   last: 204
 references: []
+requires:
+- atom: grp.pgroups.extraspecial-group
+  capability: read
+  reason: The form is built on $G/Z(G)$ for an extraspecial $p$-group $G$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The value $f(\bar x, \bar y)$ is the exponent of $z$ that gives the commutator $[x, y]$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The space $V$ is the quotient group $G/Z$, written additively.
+- atom: grp.pgroups.elementary-abelian
+  capability: read
+  reason: Part 1 makes $V$ a vector space over $\mathbb{F}_p$ in the way an elementary abelian group is one.
+- atom: lin.coords.basis
+  capability: read
+  reason: Parts 2 and 3 speak of the dimension of $V$ and of a symplectic basis.
 relations:
 - relation: uses
   target: grp.pgroups.class-two-commutator-pairing

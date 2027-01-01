@@ -11,7 +11,7 @@ body: |-
   *Step 2.* Let $u(x)=2x$. This is a permutation of the numbers modulo $5$ with $u^{-1}(x)=3x$. We get $uru^{-1}(x)=2(3x+1)=x+2$, so $uru^{-1}=r^2$, and $usu^{-1}(x)=2(-3x)=-x$, so $usu^{-1}=s$. Conjugation by $u$ sends the generators $r$ and $s$ into $D_5$, so it sends $D_5$ into itself, and onto itself because $D_5$ is finite. In $D_5$ a conjugation sends $r$ to $r$ or to $srs^{-1}=r^{-1}$, never to $r^2$. This is (b).
 
   *Step 3.* Let $f$ be an automorphism of $D_5$. The elements of order $5$ are $r,r^2,r^3,r^4$, and those of order $2$ are the five reflections $x\mapsto-x+c$. So there are at most $4\cdot5=20$ possible pairs $(f(r),f(s))$, and $f$ is known from this pair. Now let $v(x)=ax+b$ with $a\ne0$. Then $v^{-1}(x)=a^{-1}(x-b)$, and
-  $$vrv^{-1}(x)=x+a,\qquad vsv^{-1}(x)=-(x-b)+b=-x+2b .$$
+  $$\begin{aligned} vrv^{-1}(x)&=x+a, \\ vsv^{-1}(x)&=-(x-b)+b=-x+2b . \end{aligned}$$
   As in Step 2, conjugation by $v$ is an automorphism of $D_5$. The $20$ pairs $(a,b)$ give $20$ different pairs $(a,2b)$ modulo $5$, because $2$ has an inverse. So all $20$ possible pairs occur, each for exactly one $v$. $\blacksquare$
 source:
   path: docs/commissions/next-designs/README.md

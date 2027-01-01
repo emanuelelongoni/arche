@@ -29,6 +29,31 @@ references:
 - grp.products.semidirect-finite-criterion
 - grp.solvable.schur-zassenhaus
 - tech.recognise-a-product-from-inside
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proof works with the coset $xN$, its powers such as $(xN)^a$, and the quotient $G/N$.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Since $(xN)^a=N$, the criterion gives that the order $m$ of $xN$ divides $a$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: The theorem gives the order of $x^m$ as $b$ and the order of $y=x^b$ as $a/\gcd(a,b)=m$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem is used both to obtain $b\mid |N|$ and to turn the index into $m|N|=|G|$.
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: Because $\gcd(b,m)=1$, the power $(xN)^b$ still generates the cyclic quotient of order $m$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: The subgroup $\langle y\rangle$ has order $m$ because $y$ has order $m$.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: The finite criterion turns the trivial intersection and $|\langle y\rangle|\cdot|N|=|G|$ into the assertion that $\langle y\rangle$ is a complement.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The second statement uses that a group of prime order $p$ is cyclic, so the first part applies.
 annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]].'

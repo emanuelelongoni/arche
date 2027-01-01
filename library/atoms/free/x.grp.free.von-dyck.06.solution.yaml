@@ -29,6 +29,28 @@ references:
 - tech.detect-in-a-concrete-model
 - tech.realise-inside-a-concrete-group
 - tech.rewrite-to-a-normal-form
+requires:
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The rewriting $b a=b^{-1}a^{-1}=(ab)^{-1}$ uses the rule for the inverse of a product.
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: The passage from $a c a=c^{-1}$ to $a c^k=c^{-k}a$ uses conjugation of powers.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The steps $c^{-1}=c^{n-1}$ and the reduction to $c^ka^j$ with $0\le k<n$ use exponent rules.
+- atom: grp.free.normal-form-set
+  capability: read
+  reason: The reduced expressions $c^ka^j$ are being presented as normal forms for the generators and relations.
+- atom: grp.free.normal-forms-bound-order
+  capability: apply
+  reason: Once every word reduces to one of the $2n$ forms $c^ka^j$, the theorem gives $\lvert G\rvert\le 2n$.
+- atom: grp.free.presentation-recognition
+  capability: apply
+  reason: The faithful model $\alpha(x)=-x$, $\beta(x)=1-x$ on $\mathbb{Z}/n$ shows that $G$ has exactly $2n$ elements.
+- atom: grp.foundations.isomorphism-preserves-element-orders
+  capability: apply
+  reason: Recognition sends $\bar a\bar b$ to the translation $x\mapsto x-1$, whose order is $n$, so $\bar a\bar b$ has order $n$.
 annotations:
   technique_note:
   - '[[tech.rewrite-to-a-normal-form]], [[tech.realise-inside-a-concrete-group]], [[tech.detect-in-a-concrete-model]].'

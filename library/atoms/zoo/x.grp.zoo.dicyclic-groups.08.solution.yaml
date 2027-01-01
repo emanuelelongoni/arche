@@ -17,9 +17,40 @@ references:
 - grp.zoo.dicn-classes
 - grp.zoo.dn
 - grp.zoo.false-same-class-sizes-means-isomorphic
+requires:
+- atom: grp.zoo.dicn-classes
+  capability: apply
+  reason: The listed conjugacy classes are exactly those given by the conjugacy-class theorem for $n=4$.
+- atom: grp.zoo.dicn
+  capability: apply
+  reason: The commutator computation $bab^{-1}a^{-1}=a^{-2}$ uses the standard relations of $\mathrm{Dic}_4$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion identifies the centre as $\{e,a^4\}$ by collecting the central elements.
+- atom: grp.solvable.derived-subgroup
+  capability: apply
+  reason: The derived subgroup contains $\langle a^2\rangle$ because it contains the commutator $bab^{-1}a^{-1}=a^{-2}$.
+- atom: grp.actions.normal-subgroup-is-union-of-classes
+  capability: apply
+  reason: The subgroup $\langle a^2\rangle$ is normal because it is a union of the classes $\{e\}$, $\{a^4\}$ and $\{a^2,a^6\}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient by the normal subgroup $\langle a^2\rangle$ has order $4$.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: A group of order $4$ is abelian, which applies to the quotient of order $4$.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since the quotient by $\langle a^2\rangle$ is abelian, the derived subgroup is contained in $\langle a^2\rangle$.
 annotations:
   technique_note:
   - None from the registry. The solution conjugates normal forms by the two generators.
   related_uses:
   - The dihedral group $D_8$ of order $16$ has the same seven class sizes ([[grp.zoo.dn]]); see [[grp.zoo.false-same-class-sizes-means-isomorphic]].
     Class sizes summing to the order is [[grp.actions.class-equation]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.sol08
+  scope: 'For every group with a standard pair and n = 4: the seven conjugacy classes, that there are no others,
+    the class sizes and group order, the centre of order 2, the derived subgroup equal to the subgroup generated
+    by a^2 of order 4, and the conjugation formulas. Computed in Mathlib''s QuaternionGroup 4 and transported.'

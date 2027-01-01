@@ -21,3 +21,22 @@ source_proof_group:
 - grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane
 references:
 - grp.pgroups.counting-subgroups
+requires:
+- atom: grp.pgroups.elementary-abelian-subgroup-count.proof-count-independent-tuples
+  capability: read
+  reason: The comparison reads the tuple-counting proof through its set $T$ and its division by the number of bases of one subspace.
+- atom: grp.pgroups.elementary-abelian-subgroup-count.proof-orbit-stabiliser-on-subspaces
+  capability: read
+  reason: The displayed quotient $|GL_n| / (|GL_k| \, |GL_{n-k}| \, p^{k(n-k)})$ and its symmetry under $k\mapsto n-k$ are taken from this orbit proof.
+- atom: grp.pgroups.elementary-abelian-subgroup-count.proof-split-by-a-hyperplane
+  capability: read
+  reason: The comparison uses this proof's recursion with the extra factor $p^{n-k}$ and the boundary values $N(n,0)=N(n,n)=1$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: Comparing $|GL_n|$ with $|GL_k|$ and $|GL_{n-k}|$ in the displayed quotient uses the order formula for a general linear group.
+- atom: grp.pgroups.elementary-subgroup-count-congruence
+  capability: read
+  reason: The comparison discusses the congruence for the number of subgroups of order $p^k$ in $C_p^n$ and whether it can be read from the formula.
+- atom: comb.count.pascal
+  capability: read
+  reason: The hyperplane recursion is said in the comparison to have the shape of Pascal's rule for binomial coefficients.

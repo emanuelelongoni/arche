@@ -1,0 +1,25 @@
+id: ring.over.bounded
+kind: statement
+cluster: ring-over
+status: draft
+title: Monic means that no solution runs away
+gist: Over the complex numbers a variable is integral exactly if its values stay bounded above bounded sets.
+body: 'Let $f=a_0(x)y^n+a_1(x)y^{n-1}+\cdots+a_n(x)$ be a complex polynomial with $n\ge1$ and $a_0\ne0$, such that
+  no $x_0\in\mathbb C$ is a zero of all $a_i$. The following are equivalent.
+
+
+  (a) $a_0$ is a constant.
+
+
+  (b) The class of $y$ in $\mathbb C[x,y]/(f)$ is integral over $\mathbb C[x]$.
+
+
+  (c) For every $R$ there is an $M$ such that $f(x,y)=0$ and $|x|\le R$ imply $|y|\le M$.'
+source:
+  path: docs/proposals/levels/designs/integral.yaml
+  original: true
+references: []
+requires:
+- atom: ring.comm.integral
+  capability: read
+  reason: Know integral elements.

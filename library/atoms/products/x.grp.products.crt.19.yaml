@@ -13,3 +13,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The hypothesis concerns subgroups of the direct product $G \times H$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The condition says every subgroup has the form $A \times B$ with subgroup factors, so the term subgroup must be understood.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The requested condition involves $|G|$ and $|H|$, the orders of the two finite groups.

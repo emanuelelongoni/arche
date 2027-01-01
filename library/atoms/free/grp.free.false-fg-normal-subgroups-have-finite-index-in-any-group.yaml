@@ -12,3 +12,13 @@ source:
   last: 815
 references:
 - grp.free.fg-normal-subgroup-finite-index
+requires:
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The claim is about a finitely generated normal subgroup of a finitely generated group, so both occurrences need the meaning of finite generation.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim assumes the subgroup is normal and asks about its index, so the definition of a normal subgroup is used.
+- atom: grp.cosets.index
+  capability: read
+  reason: The conclusion concerns whether the subgroup has finite index, so the definition of index as the number of cosets is needed.

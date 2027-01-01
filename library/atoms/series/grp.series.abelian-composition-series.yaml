@@ -15,6 +15,16 @@ source:
   last: 216
 references:
 - grp.homs.simple-abelian
+requires:
+- atom: grp.series.composition-series
+  capability: state
+  reason: The theorem says which abelian groups have a composition series and what its length and factors are.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Both parts hold for abelian groups $A$, and commutativity is what makes the factors so restricted.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The factors are described as cyclic groups $C_{p_j}$ of prime order.
 relations:
 - relation: uses
   target: grp.homs.simple-abelian

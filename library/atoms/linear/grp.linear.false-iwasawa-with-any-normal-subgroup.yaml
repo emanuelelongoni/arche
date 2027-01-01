@@ -11,3 +11,22 @@ source:
   first: 511
   last: 519
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The hypothesis of the false statement is that $G$ is perfect.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: The action in the statement is assumed to be primitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: Faithfulness of the action is expressed by the triviality of its kernel.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $A$ is required to be normal in a point stabiliser.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both the subgroup $A$ and the possible normal subgroups of $G$ are considered in the statement.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The claimed conclusion is that $G$ is simple.

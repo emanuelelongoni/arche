@@ -17,3 +17,13 @@ source:
 references:
 - grp.abelian.baer-specker
 - grp.abelian.torsion-need-not-split
+requires:
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The claim is about a direct product of cyclic groups with no finiteness restriction, so the direct product of an arbitrary family is needed.
+- atom: grp.abelian.sum-of-cyclic-groups
+  capability: read
+  reason: The conclusion says the product is a direct sum of cyclic groups, so the definition of that decomposition is needed.
+- atom: grp.abelian.torsion-need-not-split
+  capability: apply
+  reason: The first, decisive witness quotes that the product over all primes of the prime cyclic groups is not a direct sum of cyclic groups.

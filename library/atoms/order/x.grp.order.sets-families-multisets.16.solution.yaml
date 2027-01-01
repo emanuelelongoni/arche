@@ -22,6 +22,10 @@ references:
 - grp.order.binary-relation
 - grp.order.kernel-of-a-map
 - grp.products.goursat
+requires:
+- atom: grp.order.binary-relation
+  capability: apply
+  reason: The equivalences $(x, x') \in R^{-1}\circ R$ and $(y, y') \in R\circ R^{-1}$ unfold the definitions from that entry, whose final criterion says that a total single-valued relation is the graph of a map.
 annotations:
   technique_note:
   - None from the registry. Each condition is unpacked at one pair of points; the lesson calls this move

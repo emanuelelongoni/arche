@@ -18,3 +18,19 @@ source:
   last: 431
 references:
 - grp.products.cardinality-of-products
+requires:
+- atom: grp.products.direct-sum
+  capability: read
+  reason: The direct sum definition identifies $\mathbb{Z}[x]$ under addition with the finite-support sequences in countably many copies of $\mathbb{Z}$.
+- atom: grp.products.infinite-direct-product
+  capability: read
+  reason: The definition of the direct product of a family gives $\mathbb{Z}[[x]]$ as the unrestricted product of countably many copies of $\mathbb{Z}$.
+- atom: grp.products.cardinality-of-products
+  capability: apply
+  reason: The theorem on sizes of infinite products and sums says that $\mathbb{Z}[x]$ is countable while $\mathbb{Z}[[x]]$ is not.
+- atom: ring.seq.series
+  capability: read
+  reason: The definition of formal power series identifies $\sum_{n\ge0}c_nx^n$ with its coefficient sequence and supplies its multiplication, as in $x\cdot x=x^2$.
+- atom: ring.poly.degree
+  capability: read
+  reason: It defines a polynomial as a finite sum of powers of $X$, so polynomials correspond exactly to finitely supported coefficient sequences.

@@ -4,6 +4,8 @@ title: Can one count the factors modulo a prime before finding any?
 status: draft
 commission: the reading "count-without-finding" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.count.five-equations/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -13,13 +15,15 @@ $$X^5 + X^2 + 1 , \qquad X^5 + X + 1 .$$
 
 Neither has a root: at $0$ and at $1$ both have the value $1$. One of them is irreducible, and the other is a product. Which is which?
 
-One could try all possible factors of degree $2$. Here there are few. But for degree $50$ one would have to try all degrees up to $25$, and of degree $25$ alone there are $2^{25}$ candidates, more than thirty millions. There is a better way. *Five linear equations with five unknowns say how many factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
+One could try all possible factors of degree $2$. Here there are few. But for degree $50$ one would have to go up to degree $25$. Of degree $25$ alone there are $2^{25}$ polynomials, more than thirty millions, and [more than a million of them are irreducible][^million]. There is a better way. *Five linear equations with five unknowns say how many different irreducible factors there are, before one knows any of them.* For degree $50$ one needs only fifty equations.
+
+[^million]: There are $\tfrac{2^{25} - 2^5}{25} = 1342176$. In the field with $2^{25}$ elements each element outside the field with $2^5$ elements is a root of one of them, and each of them has $25$ roots there.
 
 :::write guess line
 How could the solutions of linear equations know something about factors? One line, or a wild idea.
 :::
 
-Let $p$ be a prime number, and let $\mathbb{F}_p$ be the field of the remainders modulo $p$. All polynomials have coefficients in $\mathbb{F}_p$. By *factors* we mean irreducible factors, and constants do not count.
+Let $p$ be a prime number, and let $\mathbb{F}_p$ be the field of the remainders modulo $p$. All polynomials have coefficients in $\mathbb{F}_p$. By *factors* we mean irreducible factors. Constants do not count, and two factors count as one if one is a constant times the other.
 
 ## First, no repeated factors
 
@@ -117,6 +121,8 @@ Let $f$ be a polynomial over $\mathbb{F}_p$ of degree $n \ge 1$ that is not divi
 
 With several factors one element $h$ need not separate them all. Then one takes other elements of $B$ and splits further. If $B$ consists only of the constants, $f$ is irreducible.
 
+::live ring-factoring/own-count show=equations
+
 ## Follow the exponents with a finger
 
 For some polynomials one does not even need equations. Take $X^7 - 1$ over $\mathbb{F}_2$. Its derivative is $7X^6 = X^6$, so no factor is repeated. In $A$ we have $x^7 = 1$. So the exponents of $x$ count only modulo $7$, and squaring *permutes* the basis $1, x, \dots, x^6$: it sends $x^i$ to $x^{2i}$.
@@ -140,7 +146,7 @@ $$\begin{aligned} X^7 - 1 = {}& (X + 1)(X^3 + X + 1) \\ & \cdot (X^3 + X^2 + 1) 
 Let $n \ge 1$ be not divisible by $p$. Then $X^n - 1$ has no repeated factor over $\mathbb{F}_p$. The number of its irreducible factors is the number of cycles of the permutation $i \mapsto pi$ of the remainders modulo $n$. The degrees of the factors are the sizes of the cycles, each as often as it occurs.
 :::
 
-We have seen why the number is right. That the degrees fit as well, we quote.
+We have seen why the number is right. [The degrees fit as well](/atom/ring.factoring.roots-of-unity).
 
 :::pause
 How many factors has $X^9 - 1$ over $\mathbb{F}_2$, and of which degrees?
@@ -149,6 +155,8 @@ Doubling modulo $9$ gives $\{0\}$, $\{1, 2, 4, 8, 7, 5\}$ and $\{3, 6\}$. So the
 :::
 
 ::drills cycles
+
+::live ring-factoring/own-count show=cycles
 
 :::write whole-proof proof | The dimension is the number of factors, from memory
 Let $f$ be a polynomial over $\mathbb{F}_p$ with exactly $r \ge 1$ different irreducible factors, none repeated. Let $A$ be the ring of the remainders modulo $f$. Prove that the $a$ in $A$ with $a^p = a$ form a vector space of dimension $r$.
@@ -169,7 +177,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 +++
 - If no factor of $f$ is repeated, the remainders modulo $f$ form a product of fields, one for each irreducible factor.
 - In each of these fields exactly the $p$ constants satisfy $a^p = a$. So the solutions in the whole ring count the factors.
-- The equation $a^p = a$ is linear in characteristic $p$. A solution that is not a constant splits $f$ by greatest common divisors.
+- The equation $a^p = a$ is linear over $\mathbb{F}_p$. A solution that is not a constant splits $f$ by greatest common divisors.
 - For $X^n - 1$, with $n$ not divisible by $p$, one counts the cycles of $i \mapsto pi$ modulo $n$.
 :::
 

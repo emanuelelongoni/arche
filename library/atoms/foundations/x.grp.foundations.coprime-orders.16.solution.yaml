@@ -23,9 +23,8 @@ source:
 solves: x.grp.foundations.coprime-orders.16
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: 'First solution: none from the registry beyond applying the two theorems. Second solution:
-    [[tech.bezout-on-exponents]] (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup
-    by one element at a time.'
+  citation: 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]
+    (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup by one element at a time.'
 references:
 - grp.actions.cauchy
 - grp.foundations.commuting-coprime-orders
@@ -36,10 +35,41 @@ references:
 - grp.pgroups.elementary-abelian
 - grp.sylow.order-pq
 - tech.bezout-on-exponents
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The first solution uses Cauchy's theorem to obtain elements $a$ and $b$ of orders $p$ and $q$ in $G$.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: It gives $|ab|=pq$ from commuting elements of orders $p$ and $q$, and is also invoked when elements of the two prime orders occur in the second solution.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: It turns an element of order $pq=|G|$ into the statement that its powers are all of $G$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: It makes every element order in the second solution one of $1$, $p$, $q$ or $pq$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim about the constructed sets uses that $G$ is abelian to write $(hb^j)(h'b^l)=(hh')b^{j+l}$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: It justifies reducing $b^{j+l}$ using $b^r=e$ and the later computation $b=b^{u(j-l)}(b^r)^v$.
+- atom: grp.foundations.finite-subgroup-test
+  capability: apply
+  reason: It is used to conclude from closure and finiteness that the set of $hb^j$ is a subgroup.
+- atom: nt.division.euclid
+  capability: apply
+  reason: Bézout's identity supplies the integers $u,v$ with $u(j-l)+vr=1$ used to put $b$ into $H_i$.
 annotations:
   technique_note:
   - 'First solution: none from the registry beyond applying the two theorems. Second solution: [[tech.bezout-on-exponents]]
     (to recover $b$ from $b^{j-l}$) inside an induction that enlarges a subgroup by one element at a time.'
   related_uses:
-  - '[[grp.sylow.order-pq]], which treats all groups of order $pq$; [[grp.pgroups.elementary-abelian]],
-    where the chain $H_0 \subset H_1 \subset \cdots$ is the choice of a basis; [[grp.foundations.no-proper-subgroups]].'
+  - '[[grp.sylow.order-pq]], which treats all groups of order $pq$; [[grp.pgroups.elementary-abelian]], where the
+    chain $H_0 \subset H_1 \subset \cdots$ is the choice of a basis; [[grp.foundations.no-proper-subgroups]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B48.lean
+  declaration: Arche.Lessons.Sol.L1.B48.abelian_pq_cyclic
+  scope: An abelian group of order pq with p and q distinct primes is cyclic, with elements of orders p and q whose
+    product has order pq; the claim on finite abelian groups of prime exponent; S3 has order 6 and is not cyclic.
+    The two proofs of the prose are not reproduced separately.

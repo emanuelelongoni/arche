@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.abelian.eg-three-multiplicative-groups
+  capability: read
+  reason: The question is set in the non-zero complex numbers under multiplication, which that entry exhibits as a group.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Parts (a)-(c) ask for the order of an element such as $e^{2\pi i k / n}$.
+- atom: grp.foundations.integer-powers
+  capability: read
+  reason: Part (d) uses the integer powers $z^{18}=1$ and $z^{12}=1$.
+- atom: ring.poly.root-bound
+  capability: read
+  reason: Part (d) allows the fact that a non-zero polynomial of degree $N$ has at most $N$ complex roots.

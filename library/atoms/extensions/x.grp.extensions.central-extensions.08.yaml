@@ -14,3 +14,10 @@ task:
   marking: rule
   form: example-hunt
 references: []
+requires:
+- atom: grp.extensions.central-extension
+  capability: read
+  reason: The question asks for a central extension with quotient $V_4$ and non-abelian middle group.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The images $\pi(g)$ and $\pi(h)$ must generate $V_4$, and the conditions $g^2 = h^2 = (gh)^2 = e$ refer to the four elements of $V_4$.

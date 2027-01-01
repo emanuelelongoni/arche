@@ -39,6 +39,46 @@ references:
 - tech.compare-sizes-to-force-equality
 - tech.conjugate-by-relabelling
 - tech.multiply-by-a-normal-subgroup
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions such as $(1\,5)$ and the cycles formed by powers of $\rho$ and $\rho_8$ are read in cycle notation.
+- atom: grp.permutations.transposition-graph
+  capability: apply
+  reason: The connected-components criterion for transposition sets shows that the transpositions found within the odd and even points generate groups of orders $3!\cdot3!=36$ and $4!\cdot4!=576$.
+- atom: grp.permutations.eg-generators-six-cycle
+  capability: apply
+  reason: The comparison with the $6$-cycle example supplies the observation that $H$ properly contains $B$ and lies in the partition-preserving group of order $72$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Conjugating $(1\,5)$ by $\rho^2$ and $\rho^4$, and the resulting transpositions by $\rho$, is read as relabelling and gives $(3\,1)$, $(5\,3)$, $(2\,6)$, $(4\,2)$ and $(6\,4)$.
+- atom: grp.permutations.disjoint-permutations-commute
+  capability: apply
+  reason: The four disjoint transpositions $(1\,5),(2\,6),(3\,7),(4\,8)$ commute, so their products can be collected in the subgroup $K$.
+- atom: grp.foundations.generated-by-commuting
+  capability: apply
+  reason: Because those four commuting generators have order two, the generated subgroup consists of the $2^4$ products and hence has order $16$.
+- atom: grp.foundations.generated-subgroup
+  capability: apply
+  reason: Since a subgroup containing the two generators of $H$ contains the subgroup they generate, the subgroup $K\langle\rho_8\rangle$ that contains both must equal $H$.
+- atom: grp.cosets.conjugation-respects-meets-and-joins
+  capability: apply
+  reason: Sending the generators of $K$ among themselves shows that $\rho_8$ carries the generated subgroup $K$ onto itself, so it normalises $K$.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: Since $K$ is normalised by $\rho_8$, the product $K\langle\rho_8\rangle$ is a subgroup containing both generators and contained in $H$.
+- atom: grp.permutations.power-of-a-cycle
+  capability: apply
+  reason: The description of the powers of the $8$-cycle $\rho_8$ shows that it has eight powers and that the only ones of order at most $2$ are $e$ and $\rho_8^4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem forces $|H|$ to be a multiple of $576$ dividing $1152$ and larger than $576$, hence equal to $1152$.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: The product formula gives $|H|=16\cdot8/2$ using the order $16$ of $K$, the factor $8$ in $16\cdot8/2$, and $|K\cap\langle\rho_8\rangle|=2$.
+- atom: grp.permutations.transposition-and-n-cycle.proof-relabel-to-adjacent-or-find-blocks
+  capability: apply
+  reason: For $d>1$ the proof shows that $(a\,b)$ and $\rho$ permute the residue classes modulo $d$, giving the odd-even and four-class partitions, and for $d=1$ it gives $\langle(a\,b),\rho\rangle=S_n$.
 annotations:
   technique_note:
   - '[[tech.conjugate-by-relabelling]]; [[tech.multiply-by-a-normal-subgroup]] for the last order; [[tech.compare-sizes-to-force-equality]]

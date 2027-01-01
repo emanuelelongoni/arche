@@ -29,11 +29,11 @@ references:
 - x.grp.cosets.normal-subgroups.02
 annotations:
   technique_note:
-  - None from the registry. The solution reduces normality to cyclic subgroups and then solves a pair
-    of congruences for the exponent that realises the conjugate as a power.
+  - None from the registry. The solution reduces normality to cyclic subgroups and then solves a pair of congruences
+    for the exponent that realises the conjugate as a power.
   related_uses:
-  - The reduction to cyclic subgroups is part 3 of [[grp.cosets.permutable-subgroups]] in another setting;
-    the generator-conjugation proof of [[grp.cosets.subgroup-of-normal-cyclic]] also realises a conjugate as a power; [[grp.nilpotent.dedekind-groups]]
+  - The reduction to cyclic subgroups is part 3 of [[grp.cosets.permutable-subgroups]] in another setting; the generator-conjugation
+    proof of [[grp.cosets.subgroup-of-normal-cyclic]] also realises a conjugate as a power; [[grp.nilpotent.dedekind-groups]]
     proves the converse.
 requires:
 - atom: x.grp.cosets.normal-subgroups.02.solution
@@ -45,3 +45,9 @@ requires:
 - atom: grp.cosets.conjugation-preserves-structure
   capability: apply
   reason: 'Part 3: conjugation commutes with powers.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B43.lean
+  declaration: Arche.Lessons.Sol.L1.B43.nc16
+  scope: Every subgroup of Q8 x A is normal and the group is not abelian, for every abelian A as in the exercise,
+    and E x B with E of exponent 2 and B of odd element orders satisfies the hypothesis. The computer check of small
+    cases is left out, being covered.

@@ -37,3 +37,25 @@ source:
   first: 70
   last: 100
 references: []
+requires:
+- atom: grp.zoo.d4
+  capability: read
+  reason: Case 1 uses the quarter turn $r$ and reflection $s$ among the eight symmetries of the square, which are the elements in the data sheet for the dihedral group.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The shared conclusion reads the rule 'element to permutation' as a homomorphism into the group of all permutations and calls the do-nothing elements its kernel.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: read
+  reason: The claim that two elements give the same permutation exactly when they lie in the same coset of the kernel is the description of the fibres of a homomorphism.
+- atom: grp.actions.quotient-acts-faithfully
+  capability: read
+  reason: Both cases conclude that the group acts through a quotient that acts faithfully, which is the statement on the quotient by the kernel.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The two cosets of the kernel in Case 1 and the assertion about equal cosets require the notion of a coset.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The kernel of the permutation representation is described as a normal subgroup, so the definition of normal subgroup is used.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The quotient of order $8 / 4 = 2$ and the group of angles modulo a full turn use the quotient group construction.

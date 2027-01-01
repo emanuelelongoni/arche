@@ -11,3 +11,22 @@ source:
   first: 482
   last: 490
 references: []
+requires:
+- atom: grp.solvable.perfect-group
+  capability: read
+  reason: The false statement assumes that $G$ is perfect.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: The weakened hypothesis is that the action is transitive rather than primitive.
+- atom: grp.actions.kernel-of-transitive-action
+  capability: read
+  reason: The statement requires the transitive action to be faithful.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: A point stabiliser must contain an abelian normal subgroup $A$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $A$ is required to be normal in the point stabiliser.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The false statement concludes that $G$ is simple.

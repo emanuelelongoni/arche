@@ -21,3 +21,22 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.classification.order-12
+  capability: read
+  reason: Step (E) uses the classification of the five groups of order $12$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Lines (A) and (C) count elements of order $3$, so the definition of the order of an element is needed.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: Lines (A), (B), (F) and (G) all speak of subgroups, so the subgroup notion is required.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Line (F) claims a normal subgroup of order $3$, so the definition of normality must be understood.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: In (B) the intersection has order dividing $3$ because its order divides that of a subgroup of order $3$.
+- atom: grp.classification.eg-table-up-to-15
+  capability: read
+  reason: The numbers of elements of order $3$ in $C_{12}$, $C_6 \times C_2$, $D_6$, $Dic_3$ quoted in (D) can be checked from this table.

@@ -4,6 +4,8 @@ title: Can unique factorisation be repaired by admitting denominators?
 status: draft
 commission: the reading "what-denominators-repair" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.cut.one-point-removed/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -97,6 +99,8 @@ Compare with your guess.
 
 ::drills circle
 
+::live ring-circle/own-cut
+
 ## The same for numbers
 
 Back to the ring $R$ of all $a + bw$ with $w^2 = -5$. We want to show that in $R[\tfrac12]$ every ideal has one generator. In $T$ we knew all ideals. Here we use a smallest element, as [for the numbers with $\sqrt{-19}$][^nineteen].
@@ -105,17 +109,19 @@ Back to the ring $R$ of all $a + bw$ with $w^2 = -5$. We want to show that in $R
 
 Let $I \ne \{0\}$ be an ideal of $R$, and let $\alpha$ have the smallest absolute value among the elements of $I$ other than $0$. Let $\beta$ be any element of $I$, and $z = \tfrac\beta\alpha$.
 
-If $z$ has a distance less than $1$ from some $\gamma$ in $R$, then $\beta - \gamma\alpha = (z - \gamma)\alpha$ is in $I$ and smaller than $\alpha$. So it is $0$, and $\beta$ is a multiple of $\alpha$. If $z$ is farther away from all points of $R$, double it.
+If $z$ has a distance less than $1$ from some $\gamma$ in $R$, then $\beta - \gamma\alpha = (z - \gamma)\alpha$ is in $I$ and smaller than $\alpha$. So it is $0$, and $\beta$ is a multiple of $\alpha$. If $z$ has a distance of at least $1$ from all points of $R$, double it.
 
 :::pause
-Move $z$ by an element of $R$, so that $z = x + yw$ with $\lvert x \rvert \le \tfrac12$ and $\lvert y \rvert \le \tfrac12$. Suppose that $x^2 + 5y^2 \ge 1$. Show that $\lvert y \rvert > 0.38$, and that $2z$ has a distance less than $1$ from some point of $R$.
+Choose $\eta$ in $R$ so that $z - \eta = x + yw$ with $\lvert x \rvert \le \tfrac12$ and $\lvert y \rvert \le \tfrac12$. Suppose that $x^2 + 5y^2 \ge 1$. Show that $\lvert y \rvert > 0.38$, and that $2z$ has a distance less than $1$ from some point of $R$.
 +++
 $5y^2 \ge 1 - \tfrac14 = \tfrac34$, so $y^2 \ge 0.15$, and this is more than $0.38^2 = 0.1444$.
 
-So $\lvert 2y \rvert$ lies between $0.76$ and $1$, and $2y$ has a distance less than $0.24$ from $1$ or $-1$. And $2x$ has a distance of at most $\tfrac12$ from a whole number. So the square of the distance from $2z$ to some point of $R$ is less than $\tfrac14 + 5 \cdot 0.24^2 = 0.538$.
+So $\lvert 2y \rvert$ lies between $0.76$ and $1$, and $2y$ has a distance less than $0.24$ from $1$ or $-1$. And $2x$ has a distance of at most $\tfrac12$ from a whole number. So the square of the distance from $2(z - \eta)$ to some point $\delta$ of $R$ is less than $\tfrac14 + 5 \cdot 0.24^2 = 0.538$. And $2z$ has the same distance from $\delta + 2\eta$, which is in $R$, too.
 :::
 
 Now $2\beta$ is in $I$ as well, and $\tfrac{2\beta}\alpha = 2z$ lies near a point of $R$. By the first step $2\beta$ is a multiple of $\alpha$. So in every case *$2\beta$ is a multiple of $\alpha$*. In $R[\tfrac12]$ this says that $\beta$ is a multiple of $\alpha$. So $\alpha$ alone generates what becomes of $I$.
+
+::live ring-near/own-quotient ring=five
 
 :::atom ring.factors.five-half | Admit the half, and factorisation is unique
 Let $w = \sqrt{-5}$ and let $R$ be the ring of all $a + bw$ with integers $a$ and $b$. Every ideal of $R[\tfrac12]$ has one generator, so factorisation in $R[\tfrac12]$ is unique. The numbers $1 + w$, $1 - w$, $3 + w$ and $3 - w$ are prime in $R[\tfrac12]$.
@@ -137,7 +143,11 @@ So $Q$ plays the role of the point $q$: two copies of it have one generator, one
 
 [^other-end]: Let $B$ be the ideal of all combinations of $3$ and $1 + w$. Modulo $B$ one has $3 = 0$ and $w = -1$, and the field with three elements remains, so $B$ is prime. $QB$ consists of the combinations of $6$, $2(1 + w)$, $3(1 + w)$ and $(1 + w)^2$. All are multiples of $1 + w$, as $6 = (1 + w)(1 - w)$, and $3(1 + w) - 2(1 + w) = 1 + w$. So $QB = (1 + w)$.
 
-One must not expect too much. In both rings there was only one kind of trouble, odd and even. In other rings one denominator need not be enough. And not every denominator helps. In $T$ the function $2 - \cos t$ has no zero on the circle, and it repairs nothing.
+One must not expect too much. In both rings there was [only one kind of trouble][^kinds], odd and even. In other rings [one denominator need not be enough][^letters]. And not every denominator helps. In $T$ the function $2 - \cos t$ has no zero on the circle, and it repairs nothing.
+
+[^kinds]: In $T$ this is the number of points on the circle. In $R$ let $I \ne \{0\}$ be an ideal, and $\alpha$ as above. Then every $2\beta$ with $\beta$ in $I$ is a multiple of $\alpha$. So the elements $\tfrac{2\beta}\alpha$ form an ideal $I'$ of $R$, and it contains $2$, because $\alpha$ is in $I$. Modulo $2$ only $0$, $1$, $w$ and $1 + w$ remain, and $w^2 = 1$. So an ideal that contains $2$ is $(2)$, $Q$ or $R$. Up to a factor every ideal other than $\{0\}$ is therefore $R$ or $Q$.
+
+[^letters]: Take infinitely many letters $x_1, x_2, \dots$, and let $A$ be the ring of those real polynomials in them in which no letter occurs with the exponent $1$ in any term. A single $f \ne 0$ in $A$ contains only finitely many letters. Let $x$ be another one. In a ring with unique factorisation a fraction whose square lies in the ring lies in the ring itself. The square of $\tfrac{x^3}{x^2} = x$ is $x^2$, and this is in $A[\tfrac1f]$. But $x$ is not in $A[\tfrac1f]$, because in $xf^k$ the letter $x$ has the exponent $1$. Finitely many denominators do not help either, since one may take their product as $f$.
 
 ::drills numbers
 

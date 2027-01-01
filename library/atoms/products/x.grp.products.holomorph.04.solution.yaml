@@ -38,6 +38,28 @@ references:
 - lesson.grp.products.semidirect-families
 - tech.act-by-conjugation-on-subgroups
 - tech.realise-inside-a-concrete-group
+requires:
+- atom: grp.products.holomorph-of-cyclic
+  capability: apply
+  reason: Part 3 identifies the normaliser with the maps $x \mapsto ax+b$ where $a$ is a unit, giving order $n\varphi(n)$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The cases $n=4$, $5$ and $6$ use the units modulo $n$, namely $\pm1$ for $n=4,6$ and the unit $2$ generating the units for $n=5$.
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: The listed elements and the generators $c$ and $d=(1\,2\,4\,3)$ are read and multiplied as permutations written in cycle notation.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Part (c) uses that all $n$-cycles are conjugate in $S_n$.
+- atom: grp.cosets.conjugates-of-subgroup-count
+  capability: apply
+  reason: The number of conjugates of $\langle c \rangle$ is the index of its normaliser.
+- atom: grp.permutations.order-of-sn
+  capability: apply
+  reason: The indices are evaluated as $24/8$, $120/20$ and $720/12$ using the orders of $S_4$, $S_5$ and $S_6$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Lagrange's theorem justifies replacing each index of the normaliser by the quotient of the orders.
 annotations:
   technique_note:
   - '[[tech.act-by-conjugation-on-subgroups]] for (c); [[tech.realise-inside-a-concrete-group]], reading

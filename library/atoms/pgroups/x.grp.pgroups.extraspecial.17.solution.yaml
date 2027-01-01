@@ -17,6 +17,13 @@ techniques: []
 references:
 - grp.pgroups.extraspecial-classes
 - grp.pgroups.non-abelian-order-p-cubed-shape
+requires:
+- atom: grp.pgroups.extraspecial-class-count
+  capability: apply
+  reason: It states that the number of classes is $p^{2n}+p-1$, so the equation becomes $p^{2n}+p=132$.
+- atom: grp.pgroups.extraspecial-order-and-maximal-abelian-size
+  capability: apply
+  reason: It gives the order $p^{n+1}$ of a largest abelian subgroup once $p=11$ and $n=1$ are found.
 annotations:
   technique_note:
   - 'None from the registry: the solution substitutes into the formulas of [[grp.pgroups.extraspecial-classes]].'

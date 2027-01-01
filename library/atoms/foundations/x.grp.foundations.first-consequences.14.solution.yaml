@@ -25,19 +25,34 @@ source:
 solves: x.grp.foundations.first-consequences.14
 techniques:
 - atom: tech.pigeonhole-on-powers
-  citation: '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide.
-    Without an identity there is nothing to cancel down to, so the move is completed differently: the
-    repetition is used to find a power equal to its own square.'
+  citation: '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide. Without
+    an identity there is nothing to cancel down to, so the move is completed differently: the repetition is used
+    to find a power equal to its own square.'
 references:
 - grp.foundations.finite-cancellative-monoid
 - grp.foundations.order-of-element
 - tech.pigeonhole-on-powers
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: The equality $a^ra^s=a^{r+s}$ for positive powers in a semigroup follows from generalized associativity.
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Among the $N+1$ powers $a^1,\dots,a^{N+1}$ two coincide because the semigroup has only $N$ elements.
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: apply
+  reason: Once $e$ is shown to be a two-sided identity, the theorem that a finite cancellative monoid is a group gives part (c).
 annotations:
   technique_note:
-  - '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide. Without
-    an identity there is nothing to cancel down to, so the move is completed differently: the repetition
-    is used to find a power equal to its own square.'
+  - '[[tech.pigeonhole-on-powers]] in (a): two of the powers $a, a^2, \dots, a^{N+1}$ coincide. Without an identity
+    there is nothing to cancel down to, so the move is completed differently: the repetition is used to find a power
+    equal to its own square.'
   related_uses:
   - With cancellation, the same repetition gives $a^k = e$, which is the repeating-powers proof of [[grp.foundations.finite-cancellative-monoid]]
-    and, in a group, the finiteness of the order ([[grp.foundations.order-of-element]]). Elements with
-    $xx = x$ (idempotents) are a basic tool in the study of finite semigroups.
+    and, in a group, the finiteness of the order ([[grp.foundations.order-of-element]]). Elements with $xx = x$
+    (idempotents) are a basic tool in the study of finite semigroups.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.firstConsequences14
+  scope: The idempotent power with the periodicity claim (powers taken with an identity adjoined), the positive
+    integers, part (c) for any finite cancellative semigroup, and the one-sided two-element witnesses.

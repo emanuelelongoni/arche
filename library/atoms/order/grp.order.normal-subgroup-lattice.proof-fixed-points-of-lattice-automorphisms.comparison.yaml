@@ -21,3 +21,19 @@ source_proof_group:
 references:
 - grp.actions.conjugation-on-subgroups
 - grp.order.knaster-tarski
+requires:
+- atom: grp.order.normal-subgroup-lattice.proof-conjugate-each-factor
+  capability: read
+  reason: The factor-by-factor proof works with elements and gives the join of two normal subgroups as their product.
+- atom: grp.order.normal-subgroup-lattice.proof-fixed-points-of-lattice-automorphisms
+  capability: read
+  reason: The fixed-point proof sees normality through lattice automorphisms and uses fixed points in a complete lattice.
+- atom: grp.order.normal-subgroup-lattice
+  capability: read
+  reason: The comparison concerns the theorem that normal and invariant subgroups form complete sublattices.
+- atom: grp.actions.conjugation-on-subgroups
+  capability: read
+  reason: The fixed-point proof reads normality as being fixed by the conjugation action on the subgroup lattice.
+- atom: grp.order.knaster-tarski.proof-meet-of-the-pre-fixed-points
+  capability: apply
+  reason: The comparison uses that the pre-fixed points of an order-preserving map are closed under meets, the starting fact of this proof.

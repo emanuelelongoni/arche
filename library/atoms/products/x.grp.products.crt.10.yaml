@@ -21,3 +21,22 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: The groups in the argument are additive residue groups modulo $8$, $2$ and $4$, and the reduction notation uses residues.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The target of the map is the direct product of the residue groups modulo $2$ and modulo $4$, so the product structure must be understood.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Steps 2, 3 and 4 speak of a homomorphism, its kernel and the identity of the target.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: recognise
+  reason: To judge step 4, which claims that trivial kernel makes the map injective, the kernel test for homomorphisms is applied.
+- atom: grp.order.finite-injective-iff-surjective
+  capability: recognise
+  reason: Step 5 claims that an injective map between the two groups of $8$ elements is a bijection.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: Step 5 concludes that the bijective homomorphism is an isomorphism, so the definition of an isomorphism is needed.

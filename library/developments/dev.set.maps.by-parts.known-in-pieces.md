@@ -5,6 +5,8 @@ status: draft
 commission: the reading "parts" of the inquiry "maps" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.maps.by-parts.known-in-pieces/checks/
 mathematics: dev.set.maps.by-parts.known-in-pieces/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -55,6 +57,8 @@ No. Let the pieces be $\lbrace 1 \rbrace$ and $\lbrace 2 \rbrace$. A map from $\
 "Injective" is a statement about *two* points. If no piece contains both, then no piece can compare them.
 :::
 
+::live set-maps/papers
+
 So we have to ask how many points a property speaks of. If a property of a map is a condition on *each single point*, such as "no value is $0$", then it may be checked on the pieces. If it speaks of several points at once, the pieces are enough when all such points, however one takes them, lie together in one piece. Otherwise it may fail on the whole, as here, or one needs a further argument. The most interesting properties lie in between. [Continuity][^continuity] is a condition on each point *and its neighbours*, and it may be checked on the pieces if the pieces are chosen with care.
 
 [^continuity]: See [What does a part of a space inherit?](/read/dev.top.built.patching.cut-and-join) Cut the line into $x < 0$ and $x \ge 0$. A function may be continuous on both pieces and jump at $0$. If the pieces are open intervals, this cannot happen.
@@ -81,6 +85,8 @@ For [two sets][^side] one writes $X_1 \sqcup X_2$.
 To give a map $\coprod_i X_i \to S$ is to give one map $X_i \to S$ for each $i$, and there is no condition.
 
 What have the two constructions to do with each other? Let the $X_i$ again be subsets that cover $X$. Then $X$ is what remains of the disjoint union if one forgets the marks. The map $(i, x) \mapsto x$ from $\coprod_i X_i$ to $X$ is surjective, and it sends two entries to the same place exactly if they are entries of the same town. And a map *out of* $X$ is then [a map out of the disjoint union that has equal values on such entries][^forget]. This is the condition on the overlaps. So gluing is done in two steps: first put everything side by side, where nothing can go wrong, and then declare some points to be the same.
+
+::proofs towns-and-marks
 
 [^forget]: If $q : E \to X$ is surjective, then the maps $f$ from $X$ to a set $Y$ correspond to those maps $g : E \to Y$ for which $q(e) = q(e')$ implies $g(e) = g(e')$. The correspondence is $g = f \circ q$. [What does a map forget?](/read/dev.set.maps.quotient.what-a-map-forgets)
 
@@ -146,6 +152,8 @@ A *section* of $p$ is a map $s : I \to E$ with $p \circ s = \mathrm{id}_I$. Send
 The first sentence is true because every $e$ lies in exactly one column. For the second, $p(s(i)) = i$ says that $s(i)$ lies in the column over $i$. So a section is a choice of one element from every column, and that is an element of the product.
 
 A section is also a way to [undo $p$ beforehand](/read/dev.set.maps.composite.the-way-back). If some column is empty, there is none, and the product is empty.
+
+::live set-maps/columns
 
 ::drills columns
 

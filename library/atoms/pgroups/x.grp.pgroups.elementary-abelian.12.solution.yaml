@@ -24,6 +24,25 @@ references:
 - grp.pgroups.eg-c4-times-c2-not-elementary
 - grp.pgroups.elementary-abelian-complements
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.abelian.primary-decomposition
+  capability: apply
+  reason: The proof decomposes both $A$ and any subgroup $B$ into their primary components $A_{p_i}$ and $B\cap A_{p_i}$ by the primary decomposition theorem.
+- atom: grp.pgroups.elementary-abelian-complements
+  capability: apply
+  reason: In the forward direction each $B\cap A_{p_i}$ is given a complement $C_i$ in the elementary abelian group $A_{p_i}$ by the complement theorem.
+- atom: grp.products.direct-factor
+  capability: read
+  reason: The assumption that a subgroup is a direct factor is used to write $A=\langle px\rangle\times K$ and later to conclude $A=B\times C$.
+- atom: grp.zoo.elementary-abelian
+  capability: read
+  reason: The proof concludes that each $A_p$ is elementary abelian, using the defining property of elementary abelian groups.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Choosing the suitable multiple $x$ of order $p^2$ from an element of order $p^a$ uses the formula for the order of a power.
+- atom: grp.foundations.commuting-powers
+  capability: apply
+  reason: From $x=j px+k$ the proof multiplies by $p$ and uses $px=j p^2 x+pk$ in the abelian group, which relies on powers of commuting elements behaving termwise.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

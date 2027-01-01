@@ -22,6 +22,28 @@ references:
 - grp.pgroups.centre-nontrivial
 - grp.pgroups.minimal-normal-order-p
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: It gives $V_4=C_2\times C_2$, an abelian non-cyclic $2$-group whose elements all have order at most $2$.
+- atom: grp.pgroups.eg-c2-times-d4
+  capability: apply
+  reason: It supplies the non-abelian witness $C_2\times D_4$, whose centre has order $4$ and every element of which has order at most $2$.
+- atom: grp.products.centre-of-product
+  capability: apply
+  reason: It describes the conjugacy classes of a direct product, so the classes of $C_3\times D_4$ have the class sizes coming from the second factor.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: apply
+  reason: It gives the conjugacy class sizes of $D_4$ from which those of $C_3\times D_4$ are obtained.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It makes $C_3$ abelian, so all its conjugacy classes have size $1$.
+- atom: grp.actions.conjugacy-class-properties
+  capability: apply
+  reason: It says the classes of size $1$ are exactly the elements of the centre, used in (c).
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: It gives $|Z(G)|$ at least $p$ for a group of order $p^n$, hence at least $p$ singleton classes.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'

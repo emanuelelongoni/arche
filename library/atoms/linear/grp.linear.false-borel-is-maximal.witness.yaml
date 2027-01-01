@@ -13,3 +13,23 @@ source:
 refutes: grp.linear.false-borel-is-maximal
 references:
 - grp.linear.parabolic-subgroups
+requires:
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: This describes $B$ and lets one see that $B$ has order $8$ inside $GL_3(\mathbb{F}_2)$.
+- atom: grp.linear.point-stabiliser-structure
+  capability: apply
+  reason: For $n = 3$ it describes the stabiliser $P_{\{2\}}$ of $\langle e_1 \rangle$ and gives its order $24$.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the quoted order $168$ of the whole group $GL_3(\mathbb{F}_2)$.
+- atom: grp.foundations.maximal-subgroup
+  capability: recognise
+  reason: The proper chain $B < P_{\{2\}} < GL_3(F)$ shows that $B$ fails the definition of maximality.
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B6.lean
+  declaration: Arche.Lessons.Sol.L4.B6.borel_not_maximal
+  scope: Over every field (in Type) the upper triangular group of GL3 lies strictly between itself and GL3 inside
+    the stabiliser of the first coordinate line, so it is not maximal; over F2 the orders are 8, 24 and 168. The
+    remarks on double cosets, blocks of flags and the count of the subgroups containing B for general n are left
+    out.

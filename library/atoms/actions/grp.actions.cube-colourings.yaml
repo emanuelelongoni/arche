@@ -13,6 +13,16 @@ source:
   first: 153
   last: 159
 references: []
+requires:
+- atom: grp.actions.colouring-action
+  capability: read
+  reason: The formulas count colourings of a cube in $k$ colours and identify colourings under the rotation action, which uses the definition of colourings and their action.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Counting colourings up to rotation means counting the orbits of the rotation action on colourings.
+- atom: grp.actions.eg-cube-rotations
+  capability: recognise
+  reason: The three formulas concern the $6$ faces, $8$ vertices and $12$ edges under the $24$ rotations of a cube, so those rotations and their action must be recognised.
 relations:
 - relation: uses
   target: grp.actions.eg-cube-rotations

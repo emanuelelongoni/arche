@@ -16,6 +16,16 @@ source:
   last: 187
 references:
 - grp.series.false-unrefinable-series-is-a-composition-series
+requires:
+- atom: grp.series.composition-series
+  capability: read
+  reason: One side of the equivalence is that the series $G_0 > \cdots > G_n$ is a composition series.
+- atom: grp.series.refinement
+  capability: read
+  reason: The other side is that the series has no proper refinement, a term whose meaning you need.
+- atom: grp.series.subnormal-subgroup
+  capability: read
+  reason: Both the given series and its refinements are required to be subnormal series.
 relations:
 - relation: uses
   target: grp.homs.correspondence

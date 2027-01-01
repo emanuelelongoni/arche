@@ -25,8 +25,26 @@ references:
 - grp.foundations.order-of-power
 - grp.zoo.z
 - tech.test-against-infinite-groups
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (a) uses $|g^p| = n/\gcd(n, p)$ and part (b) uses the divisor case giving order $p$.
+- atom: grp.foundations.finite-group-is-torsion
+  capability: apply
+  reason: Part (b) infers from the finiteness of $G$ that an element $g \ne e$ has finite order $n$.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Part (b) chooses a prime divisor $p$ of $n$ from the fact that $n > 1$ has one.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The inequality $n > 1$ because $g \ne e$, and the infinite order of non-zero integers in part (c), use the definition of order.
 annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]], in (c).'
   related_uses:
   - '[[grp.foundations.false-every-element-has-finite-order]]; [[grp.actions.cauchy]]; [[grp.zoo.z]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.prime_order_elements
+  scope: Parts (a) and (b), the integers, where every element other than 0 has infinite order, as the answer to
+    (c), and that one non-identity element of finite order suffices. The remark on Cauchy theorem is left out.

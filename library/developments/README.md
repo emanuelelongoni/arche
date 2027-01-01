@@ -30,6 +30,8 @@ python3 tools/render_development.py library/developments/<id>.md
 
 This writes `<id>.html` beside the source. The page loads its typesetting from a CDN, so it needs a network connection; with `--assets DIR` (holding marked 12.0.2 and KaTeX 0.16.11 files, see the tool's docstring) it inlines them and works offline. The HTML is a build product and is not committed.
 
+**How good it has to be, and how it gets there.** Three passes by three sessions, draft, lift and spark, and then a check: [docs/quality](../../docs/quality/README.md). Its checklist is the bar. This file describes the form.
+
 ## The new form (prototype)
 
 The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first two are `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A reading"; read it in the web app, since `tools/render_development.py` does not know these forms.
@@ -61,12 +63,30 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 - End with what to take away, as habits and not as a summary.
 - Aim at half the length of the old form.
 
+**Before you write**, run `python3 tools/begun.py <inquiry>`. It compares each question of the design with the readings in all open pull requests. What it calls begun in a pull request that is not yours you do not write; if that one seems abandoned, ask the owner. What it calls near you open and compare first. Then open a draft pull request with your first page, because work that is not pushed is invisible to the next writer. On 29 December 2026 eighteen readings were written twice.
+
+**What good readings most often lacked.** The first comparison of 132 new readings with the 473 before them, on 29 December 2026, found these gaps:
+
+- *The guess comes back to something.* More than half of the new pages never returned to the reader's guess, or said only "This was your guess". Say what it was right about, or ask it again about a new case.
+- *The standard name.* A page may find an idea in its own words, but once it says how everybody else calls it: "automorphism", "path lifting", "associated prime". Without the name a student cannot look it up.
+- *An example of the reader's own that returns.* Most pages had exactly one tool, met once. There is no such quota: none may be right, and one example met three times is worth more than three tools. A tool opens on a state in which something happens, and not on the picture that the text has just shown.
+- *Explanations of drills.* "Wrong, because the order is 4" is not enough. Say what makes the wrong answer tempting, and what to look at next time.
+- *Care in the sentences between the theorems.* Beginners read 55 more pages. They refuted hardly any framed statement, and on most pages a sentence before or after one: a takeaway, a bridge, a tip in the margin, "nothing else changes", "this works only here". Try each on the example that the page itself has just used.
+- *The decisive step in the open text.* A fold may hold the calculation. If it holds the idea too, whoever leaves it closed has not seen the proof.
+- *A way in and a way out.* Link at least one reading in the text where the thought touches it, and see to it that one other reading links here. If you add such a link to a text that is not yours, nothing else in it changes, and you record it with `tools/astra.py same`, as `AGENTS.md` says.
+
 **Check the reading, not only the mathematics.**
 
-1. `python3 tools/lint_readings.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, and lists that run along a line.
-2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. It reports what it no longer had in mind, what it read twice, and what stuck.
-3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways.
+1. `python3 tools/form.py` names the file and line of each mark that the site does not know; it must find none before a merge. `python3 tools/lint_readings.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, lists that run along a line, a guess that is not answered, Yes and No under a question that they do not answer, and a page that no other page links to.
+2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. Tell it what a reader of this page knows. It reports each word used before it is explained, each place where it was lost, each question with a second honest meaning, each sentence that it can refute, the name under which it would look the subject up, and what stuck. One such reading of three merged pages found six sentences to repair, and all three pages lacked a standard name. If an inquiry has many readings, do this at least for its first and its hardest, and look for the same faults in the others.
+3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways. A displayed formula wider than the column hides its end, often the part that the next sentence uses: `node scripts/wide.mjs http://localhost:3190 <id>`, in `web/` with the site running, finds these at 1280 px. Break them over two lines.
 4. In a map of proofs, read each strut as a claim: what stands lower must suffice for what stands on it. "The products agree when" does not carry a count that needs "exactly when".
+
+**Before you merge.** Whoever reviewed the mathematics, or another reader who did not write it, reads each corrected passage again, since a correction can bring a new fault. The pull request says who read what, whether the corrections were read again, and which pages a beginner has read. It also answers in a line or two each:
+
+- Is this better than what stood here before, or in an open pull request on a near subject? Where is it weaker?
+- What does it hold that no other reading does, and what do others hold that it should take up or link?
+- What would a student still miss after it?
 
 ## What the reader takes in hand
 

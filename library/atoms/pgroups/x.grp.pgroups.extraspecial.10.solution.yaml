@@ -42,6 +42,25 @@ references:
 - tech.do-linear-algebra-over-fp
 - tech.lift-from-a-quotient
 - tech.turn-the-commutator-into-a-form
+requires:
+- atom: grp.pgroups.extraspecial-classes
+  capability: apply
+  reason: It identifies maximal abelian subgroups with the full preimages of isotropic subspaces of dimension $n$ in $G/Z$.
+- atom: grp.pgroups.extraspecial-symplectic-form
+  capability: apply
+  reason: It gives the alternating bilinear form $f$ on $V=G/Z$, so that $f(v,v)=0$ and every line is isotropic, and it defines $L^\perp$.
+- atom: lin.dimension.quotient
+  capability: apply
+  reason: It gives $\dim(L^\perp/L)=3-1=2$, so that the lines of this quotient can be counted.
+- atom: grp.pgroups.elementary-abelian-subgroup-count
+  capability: apply
+  reason: It gives the number of lines $(p^2-1)/(p-1)$ and $(p^4-1)/(p-1)$ in the elementary abelian spaces used.
+- atom: comb.tally.double-count
+  capability: apply
+  reason: The isotropic planes are counted by counting the pairs $(L,W)$ once by $L$ and once by $W$.
+- atom: grp.homs.correspondence
+  capability: apply
+  reason: Subgroups of $G$ that contain $Z$ correspond to subgroups of $G/Z$, and planes between $L$ and $L^\perp$ correspond to lines of $L^\perp/L$.
 annotations:
   technique_note:
   - '[[tech.count-two-ways]]; [[tech.turn-the-commutator-into-a-form]] (maximal abelian subgroups become

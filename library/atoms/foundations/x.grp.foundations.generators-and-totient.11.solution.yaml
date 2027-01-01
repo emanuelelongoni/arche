@@ -25,8 +25,8 @@ source:
 solves: x.grp.foundations.generators-and-totient.11
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.count-elements-by-order]]: elements are counted by order, then grouped $\varphi(d)$
-    at a time into cyclic subgroups.'
+  citation: '[[tech.count-elements-by-order]]: elements are counted by order, then grouped $\varphi(d)$ at a time
+    into cyclic subgroups.'
 references:
 - grp.foundations.eg-q8-and-a4-by-cyclic-subgroups
 - grp.foundations.elements-of-order-d-multiple-of-phi
@@ -34,11 +34,40 @@ references:
 - grp.permutations.order-from-cycle-type
 - grp.sylow.simple-of-order-60
 - tech.count-elements-by-order
+requires:
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: Sorting the permutations of five points and of four points by cycle type is what organises the counts in (a) and (b).
+- atom: grp.permutations.cycle
+  capability: apply
+  reason: 'The counts rest on what a $k$-cycle is: a $5$-cycle is written in $5$ ways and three points have two cyclic orders.'
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: It gives that the order of a permutation is the least common multiple of the lengths of its disjoint cycles, which assigns the orders in (a) and (b).
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: It decides which cycle types in $S_5$ are even and which are odd, so that only the even ones are counted in (a).
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: It says that $A_5$ is the set of even permutations of five points, with the $60$ elements whose total is checked in (c).
+- atom: grp.foundations.elements-of-order-d-multiple-of-phi
+  capability: apply
+  reason: It gives that the number of cyclic subgroups of order $d$ is the number of elements of order $d$ divided by $\varphi(d)$, as in $15/1 = 15$, $20/2 = 10$ and $24/4 = 6$.
+- atom: grp.foundations.totient
+  capability: apply
+  reason: The table gives $\varphi(2)=1$, $\varphi(3)=2$, $\varphi(4)=2$ and $\varphi(5)=4$, the values by which the cyclic subgroup counts are divided.
+- atom: comb.count.binomial
+  capability: apply
+  reason: It gives $\binom{5}{3} = 10$ and $\binom{4}{2} = 6$ in the counts of the $3$-cycles and the transpositions.
 annotations:
   technique_note:
-  - '[[tech.count-elements-by-order]]: elements are counted by order, then grouped $\varphi(d)$ at a time
-    into cyclic subgroups.'
+  - '[[tech.count-elements-by-order]]: elements are counted by order, then grouped $\varphi(d)$ at a time into cyclic
+    subgroups.'
   related_uses:
-  - '[[grp.foundations.eg-q8-and-a4-by-cyclic-subgroups]]; [[grp.permutations.order-from-cycle-type]]
-    and [[grp.permutations.cycle-decomposition]]; in [[grp.sylow.simple-of-order-60]] the six subgroups
-    of order $5$ of $A_5$ appear as its Sylow $5$-subgroups.'
+  - '[[grp.foundations.eg-q8-and-a4-by-cyclic-subgroups]]; [[grp.permutations.order-from-cycle-type]] and [[grp.permutations.cycle-decomposition]];
+    in [[grp.sylow.simple-of-order-60]] the six subgroups of order $5$ of $A_5$ appear as its Sylow $5$-subgroups.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.totient11
+  scope: All counts of elements and of cyclic subgroups in A5 and S4, the generators of order 4, the sums, the cycle
+    types in A5 and the lcm rule.

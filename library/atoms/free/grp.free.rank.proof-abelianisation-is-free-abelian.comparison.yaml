@@ -27,3 +27,19 @@ source_proof_group:
 references:
 - grp.free.cardinality-of-free-group
 - grp.pgroups.burnside-basis
+requires:
+- atom: grp.free.rank.proof-count-homs-to-c2
+  capability: read
+  reason: This is the homomorphism-counting proof, which the comparison says needs the size of the group for infinite rank.
+- atom: grp.free.rank.proof-quotient-by-squares-is-a-vector-space
+  capability: read
+  reason: This is the squares-quotient proof, which the comparison says handles all ranks and builds a vector space from the group.
+- atom: grp.free.rank.proof-abelianisation-is-free-abelian
+  capability: read
+  reason: This is the abelianisation proof, which the comparison says replaces $\mathbb{F}_2$ by $\mathbb{Z}$ and needs the free-abelian rank theorem.
+- atom: grp.free.cardinality-of-free-group
+  capability: apply
+  reason: The homomorphism-counting proof borrows the size of the free group from this theorem when the rank is infinite.
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The comparison says the squares-quotient proof's invariance of dimension for infinite dimension uses the axiom of choice.

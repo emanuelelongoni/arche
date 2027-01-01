@@ -1,0 +1,237 @@
+owner: dev.mod.glue.one-rule.sixfold-is-two
+piles:
+- name: rules
+  title: One rule
+  show: 2
+  place: before "Any module on top of any other"
+  note: '*Look at the greatest common divisor*, and then at what the elements are over.'
+  items:
+  - id: dev.mod.glue.one-rule.sixfold-is-two/order-of-an-element
+    marks:
+      purpose: order-in-a-new-group
+      capability: apply
+      about:
+      - mod.glue.one-rule
+      - mod.glue.eg-six
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: What looks like a fraction of $1$ has infinite order.
+    form: numbers
+    question: Add $x$ to $\mathbb Z$ with the rule in the row. What is the order of the element?
+    rows:
+    - $12x=8$, the element $3x-2$
+    - $9x=6$, the element $3x-2$
+    - $10x=4$, the element $5x-2$
+    - $12x=6$, the element $4x-2$
+    answer:
+    - 4
+    - 3
+    - 2
+    - 3
+    explanation: 'The smallest $r\ge1$ is wanted for which $r$ times the element is a multiple of the rule. For $12x=8$: $4(3x-2)=0$.
+      For $9x=6$: $3(3x-2)=0$. For $10x=4$: $2(5x-2)=0$. For $12x=6$: $3(4x-2)=0$, and $4x-2$ itself and its double are not
+      $0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.one-rule.sixfold-is-two/same-way
+    marks:
+      purpose: equivalent-rules
+      capability: apply
+      about:
+      - mod.glue.one-rule
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: Two rules are the same if the groups are isomorphic.
+    form: choice
+    many: true
+    question: Which of these rules give the same way of putting $\mathbb Z/8$ on top of $\mathbb Z$ as $8x=3$?
+    options:
+    - $8y=11$
+    - $8y=5$
+    - $8y=-5$
+    - $8y=0$
+    notes:
+    - ''
+    - The groups are isomorphic, but the elements stand over other classes.
+    - ''
+    - This one splits.
+    answer:
+    - 0
+    - 2
+    explanation: The right sides must differ by a multiple of $8$. With $8y=5$ the group is $\mathbb Z$ too, but $5-3$ is
+      no multiple of $8$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.one-rule.sixfold-is-two/divide-the-rule
+    marks:
+      purpose: no-division-in-a-group
+      capability: explain
+      about:
+      - mod.glue.eg-six
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: One may divide an equation by a common factor.
+    form: fault
+    question: Add $x$ to $\mathbb Z$ with the only rule $10x=4$. Which is the first line that does not follow?
+    lines:
+    - $10x-4=0$.
+    - So $2\,(5x-2)=0$.
+    - So $5x-2=0$.
+    - So $5x=2$.
+    answer: 2
+    explanation: From $2t=0$ one may not conclude $t=0$. Here $t=5x-2$ is an element of order $2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: lifts
+  title: What becomes of the relations?
+  show: 2
+  place: before "As many ways as maps"
+  note: '*Lift the generators.* The relations become elements below.'
+  items:
+  - id: dev.mod.glue.one-rule.sixfold-is-two/read-the-rule
+    marks:
+      purpose: class-from-a-lift
+      capability: apply
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: clocks
+      load: 2
+      belief: The rule can be read off only from a splitting.
+    form: numbers
+    question: In each row $A$ is a subgroup of $E$, and $E/A$ is cyclic with $m$ elements. The class of $1$ is lifted to the
+      given element. Which element of $A$ is the $m$-fold of this lift?
+    rows:
+    - $E=\mathbb Z/12$, $A=\{0,3,6,9\}$, lift $1$
+    - $E=\mathbb Z/12$, $A=\{0,3,6,9\}$, lift $4$
+    - $E=\mathbb Z/20$, $A=\{0,5,10,15\}$, lift $6$
+    answer:
+    - 3
+    - 0
+    - 10
+    explanation: In the first two rows $m=3$. Another lift of the same class has another threefold. The threefold of $4$ is
+      $0$ in $\mathbb Z/12$, so this extension splits. In the third row $m=5$, and $5\cdot6=30$, which is $10$ in $\mathbb
+      Z/20$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.one-rule.sixfold-is-two/which-may-change
+    marks:
+      purpose: change-of-lifts
+      capability: explain
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: abelian groups
+      load: 3
+      belief: Every map from the relations to $A$ may be added.
+    form: choice
+    question: $C$ has the generators $c_1,c_2$ and the relations $4c_1=0$ and $6c_2=0$. Lifts are changed by elements of $A$.
+      Which formula gives exactly all possible changes of the pair of the two right sides, for every abelian group $A$?
+    options:
+    - by any pair $(a,b)$
+    - by the pairs $(4a,6b)$
+    - by the pairs $(4a,6a)$
+    - by nothing
+    notes:
+    - Then every extension would split.
+    - ''
+    - The two lifts can be changed separately.
+    - For $A=\mathbb Z$ add $1$ to the first lift alone. Then the pair changes by $(4,0)$.
+    answer: 1
+    explanation: New lifts $x+a$ and $y+b$ have $4(x+a)=4x+4a$ and $6(y+b)=6y+6b$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.one-rule.sixfold-is-two/free-top
+    marks:
+      purpose: projective-top
+      capability: state
+      about:
+      - mod.exact.extensions
+      needs: []
+      world: abelian groups
+      load: 1
+      belief: Only small modules split off.
+    form: yesno
+    question: Let $C=\mathbb Z^{5}$. Does every extension of $C$ by an abelian group $A$ with an abelian group in the middle split?
+    answer: true
+    explanation: With the basis as generators there are no relations. Lift the five basis elements in any way.
+    lean:
+      scope: To be written.
+      status: open
+- name: count
+  title: How many ways?
+  show: 2
+  place: after "As many ways as maps"
+  note: '*Count the right sides*, up to $m$-folds.'
+  items:
+  - id: dev.mod.glue.one-rule.sixfold-is-two/count-extensions
+    marks:
+      purpose: size-of-ext
+      capability: apply
+      about:
+      - mod.glue.as-many
+      - mod.exact.eg-extensions
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: The number of extensions is the number of groups in the middle.
+    form: numbers
+    question: How many extensions of the first group by the second one are there, with an abelian group in the middle and up to
+      equivalence?
+    rows:
+    - $\mathbb Z/4$ by $\mathbb Z/6$
+    - $\mathbb Z/9$ by $\mathbb Z/3$
+    - $\mathbb Z/7$ by $\mathbb Z$
+    - $\mathbb Z/5$ by $\mathbb Z/6$
+    - $\mathbb Z/2\oplus\mathbb Z/4$ by $\mathbb Z/2$
+    answer:
+    - 2
+    - 3
+    - 7
+    - 1
+    - 4
+    explanation: 'For $\mathbb Z/m$ on $A$ one counts $A/mA$. This is $\mathbb Z/2$, $\mathbb Z/3$, $\mathbb Z/7$ and $0$.
+      For a sum on top one multiplies: $2\cdot2$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.one-rule.sixfold-is-two/finite-needed
+    marks:
+      purpose: use-of-finiteness
+      capability: select
+      about:
+      - mod.glue.as-many
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: There are always as many extensions as homomorphisms.
+    form: choice
+    many: true
+    question: For which pairs are there exactly as many extensions of $C$ by $A$, with an abelian group in the middle and up to
+      equivalence, as homomorphisms $C\to A$?
+    options:
+    - $C=\mathbb Z/12$, $A=\mathbb Z/18$
+    - $C=\mathbb Z/3$, $A=\mathbb Z$
+    - $C=\mathbb Z$, $A=\mathbb Z/5$
+    - $C=\mathbb Z/3$, $A=\mathbb Q$
+    notes:
+    - Both groups are finite.
+    - There are three rules, and only the map $0$.
+    - There are five maps, and every extension splits.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: For $A=\mathbb Z$ and $C=\mathbb Z/3$ there are three extensions and one homomorphism. For $C=\mathbb Z$
+      there is one extension, and there are many homomorphisms. For $\mathbb Q$ both numbers are $1$.
+    lean:
+      scope: To be written.
+      status: open

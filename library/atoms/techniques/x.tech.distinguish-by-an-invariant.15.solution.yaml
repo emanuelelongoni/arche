@@ -46,6 +46,43 @@ references:
 - tech.count-two-ways
 - tech.distinguish-by-an-invariant
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.classification.eg-order-8-invariant-table
+  capability: state
+  reason: The table records the class counts $5$ for $D_4$ and $Q_8$ used in $c(D_4)=c(Q_8)=8\times5$.
+- atom: grp.homs.isomorphic-groups
+  capability: apply
+  reason: Part (a) uses the definition of an isomorphism $\varphi\colon G\to H$ to transfer the equation $xy=yx$.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: For an abelian group every pair commutes, which is the definition used to get $c(G)=|G|^2$.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: In part (c) the classes $\mathrm{cl}(x)$ and their number $k(G)$ are the conjugacy classes entering $c(G)=|G|\cdot k(G)$.
+- atom: grp.actions.orbit-stabiliser-finite-count
+  capability: apply
+  reason: Applied to conjugation it gives $|C_G(x)|=|G|/|\mathrm{cl}(x)|$ in the count of commuting pairs.
+- atom: grp.cosets.centraliser-is-subgroup
+  capability: apply
+  reason: The inequality in part (d) uses that $C_G(x)$ is a subgroup when $x\notin Z$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: Part (d) separates $x\in Z$ from $x\notin Z$, so the centre $Z$ and its commuting property are used.
+- atom: grp.cosets.index
+  capability: read
+  reason: The step to $[G:Z]\ge4$ uses the index as the number of cosets of $Z$ in $G$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: It shows that for non-abelian $G$ the quotient $G/Z$ is not cyclic.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: It explains why a group of order $2$ or $3$ is cyclic, so the non-cyclic quotient forces $[G:Z]\ge4$.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: For $x\notin Z$ it bounds the proper centraliser by $|C_G(x)|\le|G|/2$.
+- atom: grp.zoo.dicn-classes
+  capability: state
+  reason: For $n=3$ it gives that $\mathrm{Dic}_3$ has six conjugacy classes, of sizes $1, 1, 2, 2, 3, 3$.
 annotations:
   technique_note:
   - '[[tech.transport-structure-along-an-isomorphism]] in (a); [[tech.count-two-ways]] in (c); [[tech.distinguish-by-an-invariant]]

@@ -5,6 +5,8 @@ status: draft
 commission: the reading "pairs-as-numbers" of the inquiry "numbers" in docs/proposals/levels, lane logic of docs/commissions/first-readings/README.md (issue 1288)
 checks: dev.set.numbers.pairs.minus-times-minus/checks/
 mathematics: dev.set.numbers.pairs.minus-times-minus/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -87,6 +89,8 @@ For the third part, note that each diagonal of the grid begins at an edge: at $(
 
 ::drills questions
 
+::live set-numbers/rule
+
 ## Could it have been decreed differently?
 
 We have made a rule and found that minus times minus is plus. But the question was whether one could not have made another. For this one must say what one wants to keep.
@@ -108,6 +112,8 @@ Whatever follows from these laws alone is true in every world in which they hold
 Now look at the sum $x y + x (-y) + (-x)(-y)$ in two ways. The first two terms together are $x (y + (-y)) = x \cdot 0 = 0$, so the sum is $(-x)(-y)$. The last two together are $(x + (-x)) (-y) = 0$, so the sum is $x y$. $\blacksquare$
 
 So nobody had a choice. *Whoever wants negative numbers and wants to go on multiplying out brackets has to take minus times minus as plus.* The rule is the price of the law $x (y + z) = x y + x z$, and it is a small price.
+
+::proofs rule-and-price
 
 :::pause
 Somebody decrees that $(-1) \cdot (-1) = -1$, and otherwise wants to keep all laws. Show them where this leads.

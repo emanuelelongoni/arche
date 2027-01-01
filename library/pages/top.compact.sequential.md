@@ -6,6 +6,12 @@ reading:
     says: How one meets the condition while trying to separate a point from a set, and what it is good for there.
   - id: dev.top.filters.compact-tests.every-set-decided
     says: Compactness as a promise of limits, once one allows more than sequences.
+  - id: dev.top.finite.induction.one-margin-for-all
+    says: How one margin for each point becomes one margin for all of them.
+  - id: dev.top.compact.three-forms.one-more-axis
+    says: What the definition means in spaces with a distance, and why closed and bounded is not enough there.
+  - id: dev.top.finite.plane-colouring.seven-points
+    says: Infinitely many wishes that can be granted together, because any finitely many can.
 says: |-
   A space $X$ is **compact** if the following holds for *every* family of open sets of $X$: if together they cover $X$, then
   finitely many of them already cover $X$.

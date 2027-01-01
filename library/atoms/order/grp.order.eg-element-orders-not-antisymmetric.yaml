@@ -11,3 +11,13 @@ source:
   first: 408
   last: 412
 references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The comparison $x\preccurlyeq y$ is defined by $|x|\le |y|$, where $|x|$ is the order of $x$.
+- atom: grp.order.preorder-quotient
+  capability: apply
+  reason: This theorem explains why the classes are sets of elements of one order and why the quotient is partially ordered by the usual order on orders.
+- atom: grp.order.poset
+  capability: read
+  reason: The notions of antisymmetry and of partial order are used to expose the failure of antisymmetry and the order attached to the strict relation.

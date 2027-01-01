@@ -12,3 +12,10 @@ source:
   last: 491
 references:
 - grp.foundations.one-sided-axioms
+requires:
+- atom: grp.foundations.one-sided-axioms
+  capability: read
+  reason: The claim uses a left identity and right inverses, and that entry gives those one-sided definitions for a semigroup.
+- atom: grp.foundations.group
+  capability: read
+  reason: The claim concludes that the semigroup is a group, so all three group laws must be available.

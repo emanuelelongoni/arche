@@ -17,3 +17,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group $GL_n(\mathbb{F}_q)$ and the subgroups of it are read from the general linear group definition.
+- atom: grp.linear.triangular-and-diagonal-groups
+  capability: read
+  reason: The groups $B_n(\mathbb{F}_q)$ and $U_n(\mathbb{F}_q)$ in the last part are defined among the triangular matrix groups here.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The question asks whether $V^O$ is a subspace, so the notion of vector space and subspace is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $O$ is assumed normal in $G$, which uses the definition of a normal subgroup.

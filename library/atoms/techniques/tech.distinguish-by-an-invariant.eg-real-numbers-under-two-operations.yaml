@@ -20,3 +20,16 @@ source:
   last: 179
 references:
 - grp.classification.standard-invariants
+requires:
+- atom: grp.foundations.eg-number-systems
+  capability: read
+  reason: The number-system example introduces the complex numbers together with the real and rational number systems needed to consider $\mathbb{C}^{\times}$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The orders of $-1$ in $\mathbb{R}^{\times}$ and of $i$ in $\mathbb{C}^{\times}$ are the values compared.
+- atom: grp.homs.isomorphism-preserves-element-orders
+  capability: apply
+  reason: An isomorphism preserves element orders, so one group with an element of order $2$ or $4$ cannot match one without such an element.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The definition of an isomorphism is what allows the bijective homomorphism given by $\exp$ to be read as an isomorphism.

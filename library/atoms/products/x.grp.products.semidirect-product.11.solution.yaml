@@ -27,6 +27,31 @@ references:
 - grp.sylow.order-pq
 - grp.products.semidirect-abelian-iff
 - tech.build-a-semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The solution checks when the twisted product of a group of prime order by another is defined from the twist being a unit with its $q$-th power equal to $1$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: Non-abelianness is tested by the triviality of the action, and the order-$15$ product is declared abelian by the same criterion.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: The possible twists are found by using that the units modulo a prime form a cyclic group of order $p-1$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: An element of order $q$ in that cyclic group exists exactly when $q$ divides $p-1$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: For order $15$ the two non-trivial factors have prime order and are therefore cyclic.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The sizes $4$ and $2$ of the automorphism groups of $C_5$ and $C_3$ are read from the automorphism theorem for cyclic groups.
+- atom: grp.products.eg-only-the-trivial-action
+  capability: apply
+  reason: Coprimality of those automorphism-group orders with the other factor leaves only the trivial action.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The prime-order factors are abelian because cyclic, so the trivial action gives an abelian product.
 annotations:
   technique_note:
   - '[[tech.build-a-semidirect-product]].'

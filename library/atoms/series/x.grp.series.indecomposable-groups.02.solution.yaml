@@ -22,6 +22,31 @@ references:
 - grp.series.direct-factors-and-idempotents
 - grp.series.eg-idempotent-endomorphisms-of-small-groups
 - grp.series.indecomposable-cyclic-groups
+requires:
+- atom: grp.homs.homs-from-finite-cyclic
+  capability: apply
+  reason: The endomorphisms of $C_{12}=\langle g\rangle$ are precisely the maps determined by $\varepsilon(g)=g^k$, by the finite cyclic homomorphism theorem.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The image and kernel of each power map are read from the definitions of homomorphism, image and kernel.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: The conditions $g^{k^2}=g^k$ and the kernel equations become congruences modulo $12$ through the rule for equality of powers of $g$.
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: Since $k$ and $k-1$ are coprime, divisibility of their product by $4$ and by $3$ forces each prime power to divide one of them.
+- atom: grp.foundations.powers-of-a-power
+  capability: apply
+  reason: It gives $\langle g^4\rangle$ of order $3$ and $\langle g^9\rangle=\langle g^3\rangle$, which are the image subgroups in the table.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because $C_{12}$ is cyclic it is abelian, which is what makes every endomorphism of it normal.
+- atom: grp.series.normal-endomorphism
+  capability: apply
+  reason: The assertion that every endomorphism of an abelian group is normal uses the notion of a normal endomorphism, which imposes no extra condition here.
+- atom: grp.series.direct-factors-and-idempotents
+  capability: apply
+  reason: The first part identifies the ordered decompositions $C_{12}=H\times K$ with the four idempotent endomorphisms, leaving the two with a trivial factor to discard.
 annotations:
   technique_note:
   - None from the registry. The solution solves a congruence and reads off images and kernels of power

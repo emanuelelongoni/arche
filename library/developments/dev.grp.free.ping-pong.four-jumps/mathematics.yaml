@@ -1,0 +1,27 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: Undo the last step
+  claim: With $a=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ and $b=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ one has $abab^{-1} = \begin{pmatrix}-19&12\\-8&5\end{pmatrix}$, and no other reduced word in $a$ and $b$ has this value.
+  lean:
+    status: open
+    scope: To be written.
+- id: m4
+  place: Where is the point?
+  claim: Let $w$ be a reduced word in these matrices $a$ and $b$ with the first column $(x,y)$, $y \ne 0$. Then $w$ begins with a power of $a$ if $|x| > |y|$ and with a power of $b$ if $|x| < |y|$, and this power is the only one whose undoing makes the larger absolute value smaller than the other one.
+  lean:
+    status: open
+    scope: To be written.
+- id: m2
+  place: With one in place of two
+  claim: With $S=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $T=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ one has $(ST^{-1}S)^4 = e$.
+  lean:
+    status: open
+    scope: To be written.
+- id: m3
+  place: Problems, Two ways to stretch
+  claim: The matrices $\begin{pmatrix}3&0\\0&1/3\end{pmatrix}$ and $\frac13\begin{pmatrix}5&4\\4&5\end{pmatrix}$ are a free basis of the group that they generate.
+  lean:
+    status: certified
+    path: lean/Arche/Lessons/EasyPieces/FourJumps.lean
+    declaration: Arche.Lessons.EasyPieces.FourJumps.main
+    scope: "Over the real numbers: the two matrices are a free basis of the group that they generate."

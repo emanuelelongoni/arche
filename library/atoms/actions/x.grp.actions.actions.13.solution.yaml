@@ -21,6 +21,16 @@ techniques: []
 references:
 - grp.actions.two-forms-agree
 - grp.sylow.existence
+requires:
+- atom: grp.actions.two-forms-agree
+  capability: apply
+  reason: The assertion that $x\mapsto g\cdot x$ is a bijection of $X$ comes from the equivalence between the two forms of an action.
+- atom: grp.actions.action
+  capability: apply
+  reason: The laws $e\cdot A=A$ and $(gh)\cdot A=g\cdot(h\cdot A)$ are checked from the action laws on $X$.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: Membership in $K$ is read as fixing every point of $X$, which gives $g\cdot A=A$ for every $k$-element subset $A$.
 annotations:
   technique_note:
   - None from the registry. The solution recovers each point as the intersection of the subsets of a given

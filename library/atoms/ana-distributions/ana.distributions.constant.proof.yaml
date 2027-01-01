@@ -22,6 +22,19 @@ source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: The proof uses a distribution as a linear functional on test functions and uses the definition of its derivative $T'$.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: The fundamental theorem makes the indefinite integral defining $P\varphi$ again a smooth function.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Compact support gives $\int\varphi'=0$ and consequently $P(\varphi')=\varphi$.
+- atom: ana.integrate.linear
+  capability: apply
+  reason: Linearity gives $\int\varphi-\int\varphi=0$, and the size bound for integrals underlies the estimate $\|P\varphi\|_N\le C\|\varphi\|_N$.
 proves: ana.distributions.constant
 parts:
 - id: idea

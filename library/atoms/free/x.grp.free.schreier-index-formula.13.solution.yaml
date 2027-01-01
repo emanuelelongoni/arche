@@ -29,6 +29,31 @@ references:
 - grp.free.torsion-in-free-products
 - tech.distinguish-by-an-invariant
 - x.grp.free.ping-pong.16
+requires:
+- atom: grp.products.direct-product
+  capability: apply
+  reason: Part (a) uses the subgroup $\mathbb{Z} \times \lbrace e \rbrace$ and the element $(0, c)$ of $\mathbb{Z} \times C_2$.
+- atom: grp.free.free-group-small-rank
+  capability: apply
+  reason: The subgroup $\mathbb{Z} \times \lbrace e \rbrace$ is infinite cyclic and hence free of rank $1$.
+- atom: grp.free.infinite-dihedral-as-free-product
+  capability: apply
+  reason: It supplies the subgroup $\langle st \rangle$ of index $2$ in $C_2 \ast C_2$.
+- atom: x.grp.free.ping-pong.16.solution
+  capability: apply
+  reason: Part (a) uses that $C_2 \ast C_3$ has a normal subgroup of index $6$ that is free of rank $2$.
+- atom: grp.free.free-product-factors-embed
+  capability: apply
+  reason: The generator of the $C_2$ factor in $C_2 \ast C_3$ is not the identity because the factors embed.
+- atom: grp.free.free-groups-torsion-free
+  capability: apply
+  reason: A free group has no element of finite order other than $e$, which rules out freeness for the three groups.
+- atom: grp.foundations.order-of-element
+  capability: apply
+  reason: Part (a) shows that each group has an element of order $2$, so the notion of the order of an element is used.
+- atom: grp.free.schreier-index-formula
+  capability: apply
+  reason: Part (b) uses statement 2 for infinite rank and $m - 1 = k(r - 1)$ for finite rank.
 annotations:
   technique_note:
   - '[[tech.distinguish-by-an-invariant]]: elements of finite order, and the number $(m-1)/k$, which the

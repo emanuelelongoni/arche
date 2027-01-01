@@ -12,3 +12,10 @@ source:
   last: 598
 references:
 - grp.order.join-of-subgroups
+requires:
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The condition $HK = KH$ compares products of the two subgroups, so the reader needs the definition of a product of subsets.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The claim asks whether one of $H$ and $K$ normalises the other, so the reader needs the meaning of a subgroup normalising another.

@@ -15,3 +15,13 @@ task:
   form: compute
 references:
 - grp.zoo.pair-diagonals-and-pairings
+requires:
+- atom: grp.zoo.pair-diagonals-and-pairings
+  capability: read
+  reason: The question uses the cube and the labelling of its diagonals $d_1,d_2,d_3,d_4$ given in that entry.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The requested action on the diagonals as $(1\,2)(3\,4)$ uses cycle notation for a permutation of the four diagonals.
+- atom: lin.bases.matrix
+  capability: read
+  reason: The question asks for the matrix of the rotation as a linear map of space.

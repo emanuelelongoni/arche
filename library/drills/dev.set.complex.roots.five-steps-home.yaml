@@ -1,0 +1,223 @@
+owner: dev.set.complex.roots.five-steps-home
+piles:
+- name: steps
+  title: How many steps?
+  show: 2
+  place: before "The star round 0"
+  note: '*Shorten the fraction first.* If the angle is a fraction of a turn and not a number of whole turns, the number of steps is the denominator of the fraction in lowest terms, and
+    the numerator only says how often one turns round. If it is an irrational part of a turn, one never returns. With whole turns one goes straight on.'
+  items:
+  - id: dev.set.complex.roots.five-steps-home/count-the-steps
+    marks:
+      purpose: order-of-a-root
+      capability: apply
+      about:
+      - set.complex.roots
+      needs: []
+      world: walks
+      load: 1
+      belief: A turn by $\frac kn$ of a whole turn always needs $n$ steps.
+    form: numbers
+    question: After every step one turns by this angle. After how many steps is one home for the first time?
+    rows:
+    - $\frac38$ of a whole turn
+    - $\frac4{10}$ of a whole turn
+    - $150°$
+    - $108°$
+    answer:
+    - 8
+    - 5
+    - 12
+    - 10
+    explanation: In lowest terms the angles are $\frac38$, $\frac25$, $\frac5{12}$ and $\frac3{10}$ of a whole turn. The
+      denominator is the number of steps.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/centre-of-the-walk
+    marks:
+      purpose: circle-of-a-walk
+      capability: apply
+      about:
+      - set.complex.turn
+      needs: []
+      world: walks
+      load: 2
+      belief: The corners of a walk lie on a circle round the point where it begins.
+    form: choice
+    question: One walks from $0$ to $1$, turns to the left by $60°$, walks a step of the same length, and so on. On which
+      circle do all corners of the walk lie?
+    options:
+    - Round $\frac12+\frac{\sqrt3}2i$ with the radius $1$
+    - Round $0$ with the radius $1$
+    - Round $\frac12+\frac12i$ with the radius $\frac1{\sqrt2}$
+    - Round $\frac12$ with the radius $\frac12$
+    notes:
+    - ''
+    - There lie the ends of the steps if all of them begin at $0$. But the walk itself begins at $0$, so $0$ is one of its
+      corners.
+    - This belongs to a turn by $90°$ after each step.
+    - This belongs to a turn by $180°$. Then one walks to and fro between $0$ and $1$.
+    answer: 0
+    explanation: From one corner to the next leads $z\mapsto uz+1$, where $u=\frac12+\frac{\sqrt3}2i$. This is a turn about
+      $\frac1{1-u}$. Here $1-u=\frac12-\frac{\sqrt3}2i$ is the mirror image of $u$, so $\frac1{1-u}=u$. The walk is a regular
+      hexagon with the side $1$, and its radius is $1$ too.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/never-returns
+    marks:
+      purpose: directions-that-never-return
+      capability: explain
+      about:
+      - set.complex.roots
+      needs: []
+      world: complex numbers
+      load: 3
+      belief: If a power of a number comes very near to the line, some power lies on it.
+    form: choice
+    question: Why does no power of $u=\frac{3+4i}5$ with a whole exponent $m\ge1$ equal $1$?
+    options:
+    - Because the imaginary part of $(3+4i)^m$ always leaves the remainder $4$ on division by $5$
+    - Because the angle $53.13010\ldots°$ has infinitely many digits
+    - Because $u$ does not have the length $1$
+    - Because $3$ and $4$ have no common divisor greater than $1$
+    notes:
+    - ''
+    - So has $51.428571\ldots°$, a seventh of a whole turn.
+    - $3^2+4^2=5^2$, so it does.
+    - This is also so for the two parts of $1+i$, and a power of $\frac{1+i}{\sqrt2}$ is $1$.
+    answer: 0
+    explanation: If $u^m=1$, then $(3+4i)^m=5^m$ is real and its imaginary part is $0$. But this part always has the remainder
+      $4$ on division by $5$.
+    lean:
+      scope: To be written.
+      status: open
+- name: roots
+  title: All of them
+  show: 2
+  place: before "A fifth of a turn, exactly"
+  note: '*One root, then all the others.* For $w\ne0$ find one solution of $z^n=w$ from the length and the angle, and turn it again and again by an $n$-th of a
+    whole turn. Then no solution can be forgotten. For $w=0$ there is only $0$.'
+  items:
+  - id: dev.set.complex.roots.five-steps-home/how-many-roots
+    marks:
+      purpose: roots-of-a-number
+      capability: apply
+      about:
+      - set.complex.roots
+      needs: []
+      world: complex numbers
+      load: 1
+      belief: Every number has one cube root.
+    form: numbers
+    question: How many complex numbers $z$ solve the equation?
+    rows:
+    - $z^3=-8$
+    - $z^4=0$
+    - $z^6=1+i$
+    - $z^2=-5$
+    answer:
+    - 3
+    - 1
+    - 6
+    - 2
+    explanation: If $w\ne0$, then $z^n=w$ has exactly $n$ solutions. For $w=0$ only $0$ is left.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/cube-roots-of-minus-eight
+    marks:
+      purpose: roots-of-a-number
+      capability: apply
+      about:
+      - set.complex.roots
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: The cube roots of $-8$ are $-2$, $-2i$ and $2i$.
+    form: choice
+    many: true
+    question: Which numbers are cube roots of $-8$?
+    options:
+    - $-2$
+    - $1+\sqrt3\,i$
+    - $2i$
+    - $-1+\sqrt3\,i$
+    notes:
+    - ''
+    - ''
+    - $(2i)^3=-8i$.
+    - Its angle is $120°$, so its cube is $8$.
+    answer:
+    - 0
+    - 1
+    explanation: The cube roots have the length $2$ and the angles $60°$, $180°$ and $300°$. These are $1+\sqrt3i$, $-2$
+      and $1-\sqrt3i$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/sum-of-a-star
+    marks:
+      purpose: sum-of-roots
+      capability: explain
+      about:
+      - set.complex.roots
+      needs: []
+      world: regular polygons
+      load: 2
+      belief: A sum of numbers that are not zero in all directions is nearly $0$ but not exactly.
+    form: choice
+    question: The five corners of a regular pentagon have the centre $c$, which need not be $0$. What is the sum of the
+      five corners?
+    options:
+    - $5c$
+    - $0$
+    - $c$
+    - It depends on how the pentagon is turned.
+    notes:
+    - ''
+    - Only if the centre is $0$.
+    - This is the mean of the corners. It is the sum only if $c=0$.
+    - However the pentagon is turned, all five arrows from the centre together have the sum $0$.
+    answer: 0
+    explanation: Write each corner as $c$ and an arrow from the centre. The five arrows form a star, and a star has the
+      sum $0$. So $5c$ is left.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.set.complex.roots.five-steps-home/ten-places
+    marks:
+      purpose: sum-of-roots
+      capability: explain
+      about:
+      - set.complex.roots
+      needs: []
+      world: a centrifuge
+      load: 3
+      belief: Every number of tubes except $1$ and one less than all can be balanced.
+    form: choice
+    many: true
+    question: A centrifuge has ten places at equal distances. Equal tubes are balanced if the arrows from the middle to them
+      have the sum $0$. Which numbers of tubes can be balanced?
+    options:
+    - $3$
+    - $5$
+    - $6$
+    - $7$
+    notes:
+    - Three arrows of the same length have the sum $0$ only if they form an equilateral triangle, and $10$ is not divisible
+      by $3$.
+    - ''
+    - ''
+    - Then the three empty places would be balanced too, and this is impossible with ten places.
+    answer:
+    - 1
+    - 2
+    explanation: Every second place gives a regular pentagon, and three pairs of opposite places give $6$. For $3$ look at the
+      three arrows as a walk. It comes home after three steps of the same length, so it is an equilateral triangle, and the
+      directions differ by thirds of a whole turn. For $7$ look at the three empty places, because all ten arrows have the
+      sum $0$.
+    lean:
+      scope: To be written.
+      status: open

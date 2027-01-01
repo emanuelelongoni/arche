@@ -22,3 +22,25 @@ references:
 - grp.abelian.cauchy-abelian
 - grp.abelian.eg-q-mod-z-primary
 - tech.study-the-nth-power-map
+requires:
+- atom: grp.abelian.primary-decomposition.proof-bezout-idempotents
+  capability: recognise
+  reason: The first proof compared is the one applying $a = \prod_i a^{c_i q_i}$ elementwise and producing the projections explicitly.
+- atom: grp.abelian.primary-decomposition.proof-coprime-orders-and-count
+  capability: recognise
+  reason: The size-first proof compared finds the sizes first by counting and gets injectivity from the order of a product of commuting elements; its part 3 still calls on the argument of Bézout.
+- atom: grp.abelian.primary-decomposition.proof-split-off-one-prime
+  capability: recognise
+  reason: The prime-by-prime proof compared is an induction built on coprime splitting.
+- atom: grp.abelian.primary-decomposition
+  capability: state
+  reason: The comparison refers to parts $1$, $2$, $3$ and $4$ and to $A_{p_i} = A[p_i^{e_i}]$, so the statement being proved is needed.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: Parts $1$ and $3$ use Lagrange's theorem as a count of cosets to know that $n$ kills every element.
+- atom: grp.abelian.coprime-splitting
+  capability: read
+  reason: The prime-by-prime proof is classified according to whether its coprime splitting is proved by Bézout identities or by counting.
+- atom: tech.study-the-nth-power-map
+  capability: recognise
+  reason: The kernel-and-image counting idea gives that the image of the $n$-th power map has $|A|/|A[n]|$ elements.

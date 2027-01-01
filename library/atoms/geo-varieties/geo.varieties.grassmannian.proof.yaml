@@ -23,6 +23,22 @@ source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
+requires:
+- atom: geo.varieties.projective
+  capability: read
+  reason: The minors define the point $p(U)$ in a projective space, so homogeneous coordinates are needed.
+- atom: lin.rank.minors
+  capability: apply
+  reason: The independent rows give a nonzero $k\times k$ minor, so one may take $p_{1\ldots k}$ to be nonzero.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Changing the basis gives $BA$, so every minor is multiplied by the same factor $\det B$.
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: The relations follow from multilinearity and alternation of determinants, including vanishing with a repeated column.
+- atom: lin.volume.invertible
+  capability: apply
+  reason: The entry formula $\frac{1}{p_{1\ldots k}}\,p_{1\ldots j\ldots k}$ comes from solving the linear system by replacing one column of the identity block.
 proves: geo.varieties.grassmannian
 parts:
 - id: idea

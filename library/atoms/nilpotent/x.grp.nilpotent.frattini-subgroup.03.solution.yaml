@@ -17,6 +17,16 @@ references:
 - grp.nilpotent.eg-frattini-of-standard-groups
 - grp.nilpotent.frattini-of-nilpotent
 - grp.nilpotent.frattini-of-product
+requires:
+- atom: grp.nilpotent.frattini-of-product
+  capability: apply
+  reason: It reduces each required Frattini subgroup to the Frattini subgroups of the factors.
+- atom: grp.nilpotent.eg-frattini-of-s3-a4-s4-a5-sl2-dic3
+  capability: apply
+  reason: It gives the trivial Frattini subgroups of $A_4$ and $S_3$ used in the answer.
+- atom: grp.nilpotent.eg-frattini-of-standard-groups
+  capability: apply
+  reason: It gives the Frattini subgroups of $C_4$, $C_2$, $C_3$ and $D_4$ needed for the four products.
 annotations:
   technique_note:
   - None from the registry. The product theorem is applied to factors whose Frattini subgroups are known.

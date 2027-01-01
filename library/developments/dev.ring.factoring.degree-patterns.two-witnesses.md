@@ -4,6 +4,8 @@ title: What do the remainders of a polynomial say about its factors?
 status: draft
 commission: the reading "what-reduction-modulo-prime-prove" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.degree-patterns.two-witnesses/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -50,6 +52,8 @@ Modulo $2$ the irreducible factors have the degrees $1$ and $3$. Sums of some of
 
 One prime says "not $2$", and the other says "neither $1$ nor $3$". [Together they leave only $0$ and $4$][^rows].
 
+::live ring-factoring/own-degrees show=few
+
 :::atom ring.factoring.degree-patterns | What several primes say together
 Let $f$ have integer coefficients and degree $n \ge 1$. For a prime number $p$ that does not divide the leading coefficient of $f$, let $S_p$ be the set of all sums of some of the degrees of the irreducible factors of $f$ modulo $p$, each taken as often as it occurs. The empty sum $0$ is allowed.
 
@@ -62,6 +66,8 @@ Compare with your guess.
 
 Often a single prime is enough. If $p$ does not divide the leading coefficient and $f$ is irreducible modulo $p$, then $S_p$ contains only $0$ and $n$. For our $f$ this happens modulo $11$, as a calculation shows. But for some polynomials no single prime does it, and two do. [$X^4 + 8X + 12$ is one of them][^a4]. Modulo $5$ its irreducible factors have the degrees $1$ and $3$, and modulo $17$ the degrees $2$ and $2$.
 
+::proofs two-primes-or-one
+
 [^a4]: That no prime does it alone follows from a theorem on the symmetries of its roots, which we do not prove here.
 
 ::drills patterns
@@ -72,7 +78,7 @@ So a new hope arises: if a polynomial is irreducible, then perhaps the degrees m
 
 Take $X^4 + 1$. [It is irreducible over the rational numbers][^pairs]. What do the primes $2$, $3$, $5$ and $7$ say?
 
-[^pairs]: [Which roots belong together?](/read/dev.ring.factoring.quartic.which-pairs) The proof is there, and also the factors modulo $3$, $5$ and $7$, too. They need a square root of $-2$, of $-1$ and of $2$.
+[^pairs]: [Which roots belong together?](/read/dev.ring.factoring.quartic.which-pairs) The proof is there, and also the factors modulo $3$, $5$ and $7$. They need a square root of $-2$, of $-1$ and of $2$.
 
 $$\begin{aligned} 2: \ &(X^2 + 1)(X^2 + 1) \\ 3: \ &(X^2 + X - 1)(X^2 - X - 1) \\ 5: \ &(X^2 - 2)(X^2 + 2) \\ 7: \ &(X^2 - 3X + 1)(X^2 + 3X + 1) \end{aligned}$$
 
@@ -111,6 +117,8 @@ The last sentence follows, because [$X^4 + 1$ is a product of two factors of deg
 [^split]: This was the result of comparing coefficients on [the page "Which roots belong together?"](/read/dev.ring.factoring.quartic.which-pairs).
 
 So a prime can prove that a polynomial has no factor of a certain degree. *But factors modulo primes do not prove that there is a rational factor of smaller positive degree.* And there are irreducible polynomials for which comparing degrees is not enough, even with all primes together.
+
+::live ring-factoring/own-degrees show=many
 
 ::drills limits
 

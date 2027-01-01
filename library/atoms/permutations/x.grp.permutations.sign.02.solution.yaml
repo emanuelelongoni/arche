@@ -19,6 +19,16 @@ references:
 - grp.permutations.count-by-cycle-type
 - grp.permutations.eg-sign-by-cycle-type
 - grp.permutations.sign-formulas
+requires:
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: The criterion that a permutation is even exactly when $7 - c(\sigma)$ is even is taken from the sign formulas.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The enumeration of the eight listed types uses the notation for cycle types.
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The values from $5040/5040 = 1$ to $5040/7 = 720$ are computed by the formula dividing $7!$ by the product of $k^{m_k} m_k!$.
 annotations:
   technique_note:
   - None from the registry. The list is read off the formula $(-1)^{n - c}$ and the counts off the formula

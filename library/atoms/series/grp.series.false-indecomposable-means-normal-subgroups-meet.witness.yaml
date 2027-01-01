@@ -16,3 +16,25 @@ refutes: grp.series.false-indecomposable-means-normal-subgroups-meet
 references:
 - grp.actions.cauchy
 - grp.zoo.dic3-data-sheet
+requires:
+- atom: grp.series.indecomposable-group
+  capability: apply
+  reason: The witness proves that $\mathrm{Dic}_3$ admits no decomposition into two non-trivial factors.
+- atom: grp.zoo.dic3-data-sheet
+  capability: apply
+  reason: It supplies the orders of the elements of $\mathrm{Dic}_3$, in particular that $a^3$ is its only element of order $2$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Inside $\langle a \rangle$ there is only one subgroup of each order, which makes $\langle a^3 \rangle$ and $\langle a^2 \rangle$ normal in $\mathrm{Dic}_3$.
+- atom: grp.products.internal-direct-product
+  capability: apply
+  reason: It splits the order as $2 \cdot 6$ or $3 \cdot 4$ and shows that abelian factors would force an abelian group.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A factor of order $3$ is cyclic, hence abelian.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: A factor of order $4$ is abelian.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: It gives an element of order $2$ in the factor of order $6$.

@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.homs.simple-group
+  capability: read
+  reason: The hypothesis is that $G$ is a non-abelian simple group.
+- atom: grp.cosets.index
+  capability: read
+  reason: The subgroup $H$ has index $n$, and both the value $n = 5$ and the bound $n \ge 5$ concern the index.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The group $A_5$ in the conclusion that $G$ and $A_5$ are isomorphic is the alternating group.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The conclusion that $G$ and $A_5$ are isomorphic uses this notion of group isomorphism.

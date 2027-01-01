@@ -9,7 +9,7 @@ body: |-
 
   (c) Given an action of $G$ on $X$, restrict it to $N$: by hypothesis $|Y| \equiv |X| \pmod p$. By (b) and the hypothesis on $G/N$, $|\operatorname{Fix}_G(X)| = |\operatorname{Fix}_{G/N}(Y)| \equiv |Y| \pmod p$. Together, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. $\blacksquare$
 
-  (d) the central-subgroup proof used the centrality of $Z$ twice: in step (i), only to conclude that $Z$ is normal, and in step (iii), to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself, where part (a) shows that normality is enough. So normality is all it needed. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: step (i) of the central-subgroup proof finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
+  (d) the central-subgroup proof used the centrality of $Z$ twice: in Step 2, only to conclude that $Z$ is normal, and in Step 4, to show that $G$ carries $\operatorname{Fix}_Z(X)$ to itself, where part (a) shows that normality is enough. So normality is all it needed. It used $|Z| = p$ only to know the congruence for $Z$ by inspection. By (c), any normal subgroup $N$ with $\lbrace e \rbrace \ne N \ne G$ will do: both $N$ and $G/N$ then have order a smaller power of $p$ ([[grp.cosets.lagrange]]), so strong induction on $n$ gives the theorem. The induction runs only if such an $N$ exists whenever $n \ge 2$, and it does: Step 2 of the central-subgroup proof finds a subgroup $Z$ of order $p$ inside the centre, which is normal, and $Z \ne G$ because $p < p^n$. A group of order $p$ (the case $n = 1$) needs no subgroup at all, since its orbits have size $1$ or $p$, and the case $n = 0$ is the base. So the centre was used only as a place to find a proper non-trivial normal subgroup; its elements commuting with everything was more than the proof needed.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 582
@@ -31,6 +31,34 @@ references:
 - tech.induct-through-the-centre
 - tech.restrict-the-action-to-a-subgroup
 - tech.work-in-a-quotient
+requires:
+- atom: grp.actions.action
+  capability: apply
+  reason: The second axiom of an action gives $w\cdot(g\cdot y)=g\cdot((g^{-1}wg)\cdot y)=g\cdot y$ in (a), and the same axioms are checked for $G/N$ in (b).
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: Part (a) shows $g\cdot y$ is fixed by every element of $N$, and (b) identifies the fixed points of $G/N$ on $Y$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Because $N$ is normal, $g^{-1}wg \in N$, which is used in (a).
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: If $gN=g'N$ then $g'=gw$ with $w \in N$, which makes $gN\cdot y=g\cdot y$ well defined.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Multiplication in $G/N$ is used when checking $(gN)(hN)\cdot y=(gh)\cdot y$.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: It gives that the orbits of a group of order $p$ have size $1$ or $p$ in the base case $n=1$.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The centrality of $Z$ is what part (d) finds unnecessary beyond normality.
+- atom: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  capability: recognise
+  reason: Part (d) refers to its Steps 2 and 4 and to the subgroup $Z$ of order $p$ that Step 2 finds.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: It makes $N$ and $G/N$ have smaller powers of $p$ as orders, so strong induction can apply.
 annotations:
   technique_note:
   - '[[tech.restrict-the-action-to-a-subgroup]], [[tech.work-in-a-quotient]], [[tech.ask-what-the-proof-used]].'

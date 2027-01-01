@@ -12,3 +12,10 @@ source:
   last: 369
 refutes: grp.abelian.false-generating-set-contains-a-basis
 references: []
+requires:
+- atom: grp.abelian.free-abelian-group
+  capability: read
+  reason: The witness checks that no subset of $\lbrace 2, 3 \rbrace$ is a basis of $\mathbb{Z}$, using the notions of generation and independence for a free abelian basis.
+- atom: grp.foundations.generating-set
+  capability: read
+  reason: The computation $1 = 3 - 2$ is used to show that $\lbrace 2, 3 \rbrace$ generates $\mathbb{Z}$, so the definition of a generating set must be applied.

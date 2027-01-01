@@ -17,3 +17,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks about the conjugacy class of $x$ in $G$ and its decomposition into classes of $H$.
+- atom: grp.foundations.commuting-elements
+  capability: read
+  reason: Part (b) supposes an element outside $H$ commutes with $x$, and part (c) uses the same condition.

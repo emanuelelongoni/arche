@@ -1,6 +1,7 @@
 // The search of the site and of the connector: from what somebody typed to the pages that answer it, the best first.
 // It asks no service. First every page gets a score from its words and formulas; then the best few hundred are
 // compared with the question name by name and formula by formula.
+import { begin, failure } from "../diagnostics/probe";
 import other from "../../data/names.json";
 import { partsOf, pieces, shortNames, signs } from "./formula";
 import { index, type Doc, type Index } from "./index";
@@ -37,6 +38,9 @@ const ASKED: [RegExp, string[]][] = [
   [/^(?:what (?:is|are)|define|definition of|meaning of)\b|\bdefinition$/, ["definition", "object"]],
   [/\breadings? (?:about|on|of)\b/, ["reading"]],
 ];
+/** Whoever asks whether something holds may be answered by a false claim. Whoever asks why it holds is only confused by one. */
+const WHETHER = /^(?:is|are|was|does|do|can|could|must|has|have|will|should)\b|\bconverse\b|\bwithout\b|\bfails?\b|\b(?:false|wrong|true)\b|\bcounter-?examples?\b/;
+const WHY = /^(?:why|how|prove|proof|show)\b/;
 const SAME = Object.entries(other.same as Record<string, string>)
   .sort((a, b) => b[0].length - a[0].length)
   .map(([from, to]) => [new RegExp(`(?<![\\w-])${from.replace(/[ -]/g, "[ -]?")}(?![\\w-])`, "g"), to] as const);
@@ -207,7 +211,16 @@ function written(rows: string, asked: { parts: Map<string, number>; all: number;
 export async function answer(asked: string, options: Options = {}): Promise<Answer> {
   // One unfinished word has no meaning yet.
   const enough = asked.trim().length > 3 && (/\s\S/.test(asked.trim()) || !options.typing);
-  return search(asked, { ...options, near: enough ? await nearness(asked.slice(0, 300), index().docs) : null });
+  const end = begin("search");
+  try {
+    const near = enough ? await nearness(asked.slice(0, 300), index().docs) : null;
+    const result = search(asked, { ...options, near });
+    end?.(!enough ? "skipped" : near ? "ok" : "fallback");
+    return result;
+  } catch (e) {
+    end?.(failure(e));
+    throw e;
+  }
 }
 
 /** The places of the greatest numbers. */
@@ -215,6 +228,45 @@ function nearest(of: Float32Array, most: number, fits: (i: number) => boolean): 
   const some: number[] = [];
   of.forEach((v, i) => v > 0.35 && fits(i) && some.push(i));
   return some.sort((a, b) => of[b] - of[a]).slice(0, most);
+}
+
+/** How many words two rows share in the same order: "normal in characteristic" is not "characteristic in normal". */
+function inOrder(a: string[], b: string[]): number {
+  let row = new Array<number>(b.length + 1).fill(0);
+  for (const w of a) {
+    const next = [0];
+    b.forEach((v, j) => next.push(v === w ? row[j] + 1 : Math.max(row[j + 1], next[j])));
+    row = next;
+  }
+  return row[b.length];
+}
+
+/** Things in mathematics that the question names, by their ids, with how well it names each. */
+function namesakes(x: Index, score: Float32Array, how: (d: Doc) => number): Map<string, number> {
+  const some: number[] = [];
+  score.forEach((s, i) => s > 0.02 && ["statement", "definition", "object", "construction"].includes(x.docs[i].kind) && some.push(i));
+  const all = some
+    .sort((a, b) => score[b] - score[a])
+    .slice(0, 60)
+    .map((i) => [x.docs[i].id, how(x.docs[i])] as const);
+  const top = Math.max(0, ...all.map(([, h]) => h));
+  return new Map(all.filter(([, h]) => h > 0.8 && h > top - 0.15));
+}
+
+/** The first `most`, with one of several false claims that say nearly the same. */
+function apart<H extends Hit>(hits: H[], most: number): H[] {
+  const out: H[] = [];
+  const said: string[][] = [];
+  for (const h of hits) {
+    if (out.length === most) break;
+    if (h.doc.kind === "refuted-claim") {
+      const mine = h.doc.called[0]?.split(" ") ?? [];
+      if (said.some((s) => inOrder(s, mine) >= 0.75 * Math.max(s.length, mine.length))) continue;
+      said.push(mine);
+    }
+    out.push(h);
+  }
+  return out;
 }
 
 export function search(asked: string, { most = 20, kinds, typing = false, near: close }: Options = {}): Answer {
@@ -225,6 +277,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
   let plain = fold(text).replace(/[?!.,;:]+(?=\s|$)/g, " ").replace(/\s+$/, /\s$/.test(asked) ? " " : "");
   const whole = [words(`${text} ${formulas.join(" ")}`, false).join(" ")];
 
+  const whether = WHETHER.test(plain.trim());
+  const why = WHY.test(plain.trim()) && !whether;
   const wanted = new Set<string>();
   for (const [how, k] of ASKED) {
     const m = how.exec(plain.trim());
@@ -271,13 +325,21 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     for (const f of wantedFormulas) gather(x, [...f.parts].map(([p, rare]) => ({ as: new Map([[p, 1]]), rare })), score, share / f.all / wantedFormulas.length);
   }
 
-  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : d.kind === "problem" ? 3 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
+  const doubt = whether || wanted.has("refuted-claim") || !!kinds?.has("refuted-claim");
+  const worth = (d: Doc) => (WORTH[d.kind] ?? 0.8) * (d.kind === "refuted-claim" ? (why ? 0.8 : whether ? 1.15 : 1) : 1) * (wanted.has(d.kind) ? (["definition", "object"].includes(d.kind) ? 1.12 : d.kind === "problem" ? 3 : 2.2) : 1) * (1 + 0.045 * Math.log2(1 + d.used));
   const first: number[] = [];
   score.forEach((s, i) => s > 0.02 && (!kinds || kinds.has(x.docs[i].kind)) && first.push(i));
   const rough = new Float32Array(score.length);
   for (const i of first) rough[i] = score[i] * worth(x.docs[i]);
   first.sort((a, b) => rough[b] - rough[a]);
   const best = first.slice(0, 300);
+  // "Exercises on Lagrange's theorem": the exercises of what was named, whether or not they say its name.
+  const only = !!kinds?.has("problem") && !kinds.has("statement");
+  const things = only || wanted.has("problem") ? namesakes(x, score, (d) => Math.max(...ways.map((w) => named(x, d.called, w, whole, false)))) : null;
+  if (things?.size) {
+    const there = new Set(best);
+    x.docs.forEach((d, i) => d.kind === "problem" && !there.has(i) && (!kinds || kinds.has("problem")) && d.trains?.some((t) => things.has(t)) && best.push(i));
+  }
   // What only its meaning brings here is compared like the rest.
   const said = new Set(best);
   // A question of which no word is known has no answer here, however near something may seem.
@@ -288,6 +350,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     // A proof of what was named is meant before a proof that only uses it.
     const of = wanted.has("proof") && doc.kind === "proof" ? byId(x).get(doc.id.replace(/\.proof.*$/, "")) : undefined;
     let s = score[i] + 0.9 * (of ? Math.max(name, ...ways.map((w) => named(x, of.called, w, whole, false))) : name);
+    // Its own name still counts, and an exercise written for the thing itself counts more than one that uses it.
+    if (things && doc.kind === "problem") s += Math.max(0, ...(doc.trains ?? []).map((t, k) => (things.get(t) ?? 0) * (doc.id.startsWith(`x.${t}.`) ? 0.7 : k < (doc.most ?? 0) ? 0.6 : 0.45)));
     if (share && n < 120) s += 1.2 * written(x.rows()[i], wantedFormulas);
     return { doc, score: s * worth(doc), at: i };
   });
@@ -296,7 +360,8 @@ export function search(asked: string, { most = 20, kinds, typing = false, near: 
     const asks = ways[0].length;
     const much = share > 0.9 ? 0 : asks > 3 ? 1 : asks > 2 ? 0.6 : 0.3;
     const top = Math.max(0.3, ...hits.map((h) => h.score));
-    for (const h of hits) h.score = h.score / top + much * Math.max(0, (close[h.at] - 0.3) / 0.7);
+    // The model for meaning takes a false claim for the theorem that it is nearly.
+    for (const h of hits) h.score = h.score / top + much * (h.doc.kind === "refuted-claim" && !doubt ? 0.3 : 1) * Math.max(0, (close[h.at] - 0.3) / 0.7);
   }
-  return { hits: hits.sort((a, b) => b.score - a.score).slice(0, most).map(({ doc, score }) => ({ doc, score })), instead };
+  return { hits: apart(hits.sort((a, b) => b.score - a.score), most).map(({ doc, score }) => ({ doc, score })), instead };
 }

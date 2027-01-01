@@ -19,3 +19,22 @@ references:
 - grp.free.mobius-action-on-irrationals
 - grp.free.ping-pong-on-generators
 - grp.free.psl2z-is-free-product
+requires:
+- atom: grp.free.mobius-action-on-irrationals
+  capability: read
+  reason: The witness takes the action of $PSL_2(\mathbb{Z})$ on the irrational numbers and the sets of negative and positive irrationals, so that action must be available.
+- atom: grp.free.psl2z-is-free-product
+  capability: apply
+  reason: The theorem states that the images $\overline{U}$ and $\overline{S}$ have orders $3$ and $2$, so $a^3=e$ and $b^2=e$.
+- atom: grp.free.elementary-reduction
+  capability: read
+  reason: To see that the words $x^3$ and $y^2$ are non-empty and reduced, the reader uses the definition of reduced words.
+- atom: grp.free.basis-criterion
+  capability: apply
+  reason: Since $x^3$ and $y^2$ are non-empty reduced words with values $e$, the basis criterion is what shows that $a$ and $b$ cannot be a free basis.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B04.lean
+  declaration: Arche.Lessons.Sol.First.B04.ping_pong_generators_witness
+  scope: The two Mobius maps satisfy all four inclusions on negative and positive irrationals, have orders dividing
+    3 and 2, are not a free basis, and generate PSL_2(Z) as the free product C_3 * C_2. The comparison with the
+    ping-pong lemma on generators is left out.

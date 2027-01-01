@@ -13,3 +13,19 @@ source:
 refutes: grp.nilpotent.false-proper-subgroups-nilpotent
 references:
 - grp.nilpotent.central-quotient-criterion
+requires:
+- atom: grp.zoo.s3
+  capability: read
+  reason: The counterexample is $S_3$, whose six elements and order determine the possible subgroups and quotients.
+- atom: grp.zoo.s3-subgroup-lattice
+  capability: read
+  reason: The list gives the proper subgroups of orders $1$, $2$ and $3$ and the normal subgroups used for the proper quotients.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The proper quotients shown include $S_3/A_3 \cong C_2$ and the trivial group.
+- atom: grp.nilpotent.p-groups-nilpotent
+  capability: apply
+  reason: All proper subgroups and proper quotients have prime-power order, so this theorem shows that they are nilpotent.
+- atom: grp.nilpotent.eg-four-groups-against-seven-conditions
+  capability: read
+  reason: That entry records that $S_3$ is not nilpotent, which violates the claimed conclusion.

@@ -17,3 +17,22 @@ source_proof_group:
 - grp.abelian.embeds-in-divisible.proof-separate-points-by-maps-to-q-mod-z
 references:
 - grp.abelian.character-extension
+requires:
+- atom: grp.abelian.embeds-in-divisible.proof-present-inside-a-rational-vector-space
+  capability: read
+  reason: This is the rational-vector-space proof whose construction, use of no choice, and dependence on a presentation are compared.
+- atom: grp.abelian.embeds-in-divisible.proof-separate-points-by-maps-to-q-mod-z
+  capability: read
+  reason: This is the other proof, which uses maps to $\mathbb{Q}/\mathbb{Z}$ and proves that they separate elements.
+- atom: grp.abelian.homomorphisms-into-divisible-extend
+  capability: read
+  reason: The comparison attributes the strength of the enough-homomorphisms proof to this extension theorem.
+- atom: grp.order.zorn
+  capability: read
+  reason: The contrast between a construction using no choice and a proof using Zorn's lemma is part of the comparison.
+- atom: grp.abelian.character-extension
+  capability: read
+  reason: For finite groups the separating statement is identified with characters separating elements, using roots of unity in place of $\mathbb{Q}/\mathbb{Z}$.
+- atom: grp.zoo.q-and-q-mod-z
+  capability: read
+  reason: The single group $\mathbb{Q}/\mathbb{Z}$ is the target of the homomorphisms that separate the elements in the second proof.

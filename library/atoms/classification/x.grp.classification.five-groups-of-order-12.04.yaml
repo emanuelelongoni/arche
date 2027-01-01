@@ -14,3 +14,19 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.classification.eg-five-groups-of-order-12
+  capability: read
+  reason: It presents the five groups $C_{12}$, $C_6\times C_2$, $A_4$, $D_6$ and $\mathrm{Dic}_3$ whose subgroups are compared.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The targets $C_4$ and $C_6$ are cyclic groups.
+- atom: grp.zoo.v4
+  capability: read
+  reason: One question asks whether each group has a subgroup isomorphic to the four-group $V_4$.
+- atom: grp.zoo.s3
+  capability: read
+  reason: One question asks whether each group has a subgroup isomorphic to $S_3$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The question asks whether subgroups are isomorphic to the named groups, so isomorphism is the relation being tested.

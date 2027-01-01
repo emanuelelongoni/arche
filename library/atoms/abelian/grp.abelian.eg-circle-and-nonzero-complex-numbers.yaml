@@ -18,3 +18,22 @@ references:
 - grp.abelian.divisible-structure
 - grp.homs.third-isomorphism
 - grp.zoo.circle
+requires:
+- atom: grp.zoo.circle
+  capability: apply
+  reason: The circle group is identified with the quotient of the real numbers by the integers and its roots of unity are used.
+- atom: grp.abelian.divisible-structure
+  capability: apply
+  reason: The structure theorem gives the decomposition into copies of $\mathbb{Z}(p^\infty)$ and $\mathbb{Q}$, and part 3 gives the invariant $r_p(S)=1$.
+- atom: grp.homs.third-isomorphism
+  capability: apply
+  reason: The quotient of the circle by its torsion subgroup is identified with the quotient of the reals by the rationals.
+- atom: grp.abelian.divisible-closure
+  capability: apply
+  reason: The circle group is divisible as a quotient of the divisible group of real numbers.
+- atom: grp.abelian.torsion-subgroup
+  capability: read
+  reason: The example takes the torsion subgroup of the circle and of the nonzero complex numbers, so the definition of torsion elements in an abelian group is needed.
+- atom: grp.abelian.torsion-free-divisible-is-rational-vector-space
+  capability: apply
+  reason: The quotient by the torsion subgroup is treated as a vector space over the rationals because it is torsion-free and divisible.

@@ -13,3 +13,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.free.free-group
+  capability: read
+  reason: The question works in $F(a,b)$ and asks for a free basis of a subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: '$H$ is described as the kernel of the homomorphism $F(a,b) \to \mathbb{Z}$ sending both $a$ and $b$ to $1$.'
+- atom: grp.free.finitely-generated-group
+  capability: read
+  reason: The second part asks whether $H$ is finitely generated.

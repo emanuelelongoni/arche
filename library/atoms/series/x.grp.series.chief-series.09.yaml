@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.series.chief-series
+  capability: read
+  reason: The question concerns a chief factor $H/K$ and the relation $HN/KN\cong_G H/K$, so the definition of chief factors and $G$-isomorphism is needed.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The subgroup $N$ is assumed normal in $G$, and the conclusion speaks of normal products and intersections.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: The expressions $HN$ and $KN$ are products of subsets of $G$, so the definition of a subset product is needed.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The expression $HN/KN$ is a quotient group of $HN$ by $KN$, so the meaning of a quotient group is part of the question.

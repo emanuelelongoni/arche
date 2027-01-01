@@ -2,11 +2,32 @@ id: grp.linear.false-kernel-modulo-two-torsion-free.witness
 kind: witness
 cluster: linear
 status: draft
-body: |-
-  For any $n\ge1$, the integer matrix $-I_n$ is invertible, has order $2$, and reduces to $I_n$ modulo $2$. Thus the kernel contains a nonidentity element of finite order.
+body: For any $n\ge1$, the integer matrix $-I_n$ is invertible, has order $2$, and reduces to $I_n$ modulo $2$.
+  Thus the kernel contains a nonidentity element of finite order.
 source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 817
   last: 817
 references: []
+requires:
+- atom: grp.linear.general-linear-group-over-a-commutative-ring
+  capability: read
+  reason: The matrix $-I_n$ is an invertible integer matrix, so it lies in $GL_n(\mathbb{Z})$.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: Reduction modulo $2$ sends $-I_n$ to the identity matrix in $GL_n(\mathbb{F}_2)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The matrix $-I_n$ is nonidentity and has order $2$.
+- atom: grp.foundations.torsion
+  capability: read
+  reason: A nonidentity element of finite order shows that the kernel is not torsion-free.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The definition of the kernel says that an element belongs to it exactly when the reduction sends it to the identity matrix.
 refutes: grp.linear.false-kernel-modulo-two-torsion-free
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B9.lean
+  declaration: Arche.Lessons.Sol.L4.B9.kernelModTwoHasTorsion
+  scope: For every n at least 1, -I_n lies in the kernel of reduction mod 2 on GL_n(Z), has order 2 and is not 1,
+    so the kernel is not torsion-free.

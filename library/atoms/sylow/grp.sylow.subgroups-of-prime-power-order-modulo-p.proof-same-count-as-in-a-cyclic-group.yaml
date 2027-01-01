@@ -3,8 +3,7 @@ kind: proof
 cluster: sylow
 status: draft
 title: The same count as in a cyclic group
-gist: A count of subsets determines the number of subgroups modulo p from the order of the group alone, so the answer
-  can be read in a cyclic group.
+gist: The number of subsets with p^k elements determines the number of subgroups of order p^k modulo p from the order of the group alone, so the answer can be read in a cyclic group.
 body: |-
   *The idea*
 
@@ -24,17 +23,17 @@ body: |-
 
   $$\binom Nq \equiv \frac Nq\,s_k(G) \pmod{p \cdot \tfrac Nq} .$$
 
-  Count the members of $\Omega$: Step 2 counts those with a stabiliser of order $q$, and by Step 3 the others contribute a multiple of $p \cdot \frac Nq$.
+  Count the members of $\Omega$: Step 2 counts those with a stabiliser of order $q$. The stabiliser of $gS$ is $gHg^{-1}$ if $H$ is that of $S$, so the members of one orbit have stabilisers of the same order, and the others fill whole orbits. By Step 3 the sizes of these orbits add up to a multiple of $p \cdot \frac Nq$.
 
   *Step 5.* We have $s_k(G) \equiv 1 \pmod p$. Let $C$ be a cyclic group with $N$ elements. The congruence of Step 4 holds for $C$ too, with the same left side. So $\frac Nq\,s_k(G) \equiv \frac Nq\,s_k(C)$ modulo $p \cdot \frac Nq$, and division by $\frac Nq$ gives $s_k(G) \equiv s_k(C) \pmod p$. A cyclic group has exactly one subgroup of each order that divides $N$ ([[grp.foundations.subgroups-of-cyclic]]). So $s_k(C) = 1$. $\blacksquare$
 
   *Remarks*
 
-  The number $\binom Nq$ is never computed. It is a messenger between two groups. In [[grp.sylow.existence.proof-wielandt-subsets]] the same action is used, but there the binomial coefficient is worked out first, in [[grp.sylow.binomial-congruence]]. One of the proofs of that lemma also counts in a cyclic group.
+  The number $\binom Nq$ is never computed. It is a messenger between two groups. In [[grp.sylow.existence.proof-wielandt-subsets]] the same action is used, but there the remainder of the binomial coefficient is found first, in [[grp.sylow.binomial-congruence]]. One of the proofs of that lemma also counts in a cyclic group.
 
   The proof by rotation of tuples ([[grp.actions.cauchy.proof-rotate-tuples-with-product-e]]) has the same plan. The number of tuples $(x_1, \dots, x_p)$ with product $e$ is $N^{p-1}$ and so depends only on $N$, and modulo $p$ it is the number of solutions of $x^p = e$.
 
-  Modulo $p^2$ the number is not determined by $N$. For $p = 2$ the cyclic group with four elements has one subgroup of order $2$, and the other group with four elements has three.
+  Modulo $p^2$ the number $s_k(G)$ of subgroups need not be determined by $N$. For $p = 2$ the cyclic group with four elements has one subgroup of order $2$, and the other group with four elements has three.
 source:
   path: docs/proposals/illuminating-proofs/README.md
   original: true
@@ -102,12 +101,11 @@ requires:
   reason: It gives the sizes of the orbits.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
-  reason: A cyclic group has one subgroup of each order, which is the value that all groups share.
+  reason: The cyclic group of order N has one subgroup of order p^k when p^k divides N. So every group of order N has a number of them that leaves the remainder one modulo p.
 relations:
 - relation: illuminates
   target: grp.sylow.existence.proof-wielandt-subsets
-  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups and not
-    only that there is one.
+  reason: It uses the same action, keeps the cyclic group beside G, and so gets the number of subgroups of order p^k modulo p and not only that there is one.
 - relation: illuminates
   target: x.grp.sylow.existence.19
   reason: It is the theorem of that problem, whose solution already compares with a cyclic group; here the value

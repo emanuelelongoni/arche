@@ -20,6 +20,16 @@ source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
 references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The construction joins the new vertices to neighbours and the proof checks when three vertices form a triangle, so it uses the graph notions of edge and neighbour.
+- atom: comb.walks.names
+  capability: read
+  reason: A triangle means a complete graph on three vertices, which the proof rules out in $M(G)$.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: The proof uses the definition of a colouring and of the chromatic number.
 proves: comb.graphs.mycielski
 parts:
 - id: idea

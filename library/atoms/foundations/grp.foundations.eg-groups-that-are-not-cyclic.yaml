@@ -23,3 +23,28 @@ references:
 - grp.foundations.q-not-finitely-generated
 - grp.zoo.q8
 - grp.zoo.v4
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: The Klein four-group supplies the first group of order $4$ in which every element squares to $e$.
+- atom: grp.foundations.eg-units-mod-8
+  capability: apply
+  reason: The units modulo $8$ supply the other group of order $4$ in which every element squares to $e$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part 2 of the theorem rules out a cyclic group of order $4$ when every element squares to $e$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Because cyclic groups are abelian, the unequal products $(1\,2)(2\,3)=(1\,2\,3)$ and $(2\,3)(1\,2)=(1\,3\,2)$ rule out cyclic for $S_3$.
+- atom: grp.foundations.q-not-finitely-generated
+  capability: apply
+  reason: The theorem shows that $(\mathbb{Q}, +)$ is not finitely generated and hence cannot be cyclic.
+- atom: grp.foundations.cyclic-classification
+  capability: apply
+  reason: It shows that a cyclic group is the image of $\mathbb{Z}$ under $k \mapsto g^k$, so it is finite or countable.
+- atom: set.size.algebraic
+  capability: apply
+  reason: It supplies the fact that the real numbers cannot be listed, so $(\mathbb{R}, +)$ is not finite or countable.
+- atom: grp.zoo.q8-multiplication
+  capability: apply
+  reason: This theorem gives that $Q_8$ has order $8$ and that its non-identity elements have order at most $4$, since $A^2=B^2=C^2=-I$ and $I,-I$ are their own inverses.

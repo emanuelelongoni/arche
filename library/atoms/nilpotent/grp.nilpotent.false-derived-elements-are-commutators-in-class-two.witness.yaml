@@ -21,3 +21,16 @@ source:
 refutes: grp.nilpotent.false-derived-elements-are-commutators-in-class-two
 references:
 - grp.nilpotent.generalised-heisenberg
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The constructed group must have class at most $2$ to fall under the claim, so the notion of nilpotency class is needed.
+- atom: grp.nilpotent.generalised-heisenberg
+  capability: apply
+  reason: The witness builds $G=A\times W$ from the bilinear map $\beta$ and uses the commutator formula $[(a,w),(a',w')]=(0,\omega)$ supplied by that theorem.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The proof that $(0,e_{12}+e_{34})$ is not a commutator needs the element-commutator definition.
+- atom: grp.solvable.derived-subgroup
+  capability: read
+  reason: To say that $G'=\lbrace 0\rbrace\times W$ and that $(0,e_{12}+e_{34})$ lies in $G'$, the derived subgroup definition is used.

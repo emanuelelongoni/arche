@@ -30,6 +30,46 @@ references:
 - grp.products.crt
 - tech.act-on-lines
 - tech.rule-out-a-complement-by-element-orders
+requires:
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: It gives the order $(9 - 1)(9 - 3) = 48$ of $GL_2(\mathbb{F}_3)$, from which the determinant kernel has order $24$.
+- atom: grp.homs.homomorphism
+  capability: apply
+  reason: The determinant map and the action on the four lines are homomorphisms, and their kernels and images are the sets defined there.
+- atom: grp.linear.kernel-on-lines
+  capability: apply
+  reason: A matrix fixing every line is scalar, which identifies the kernel of the action on the four lines as $\{\pm I\}$.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: An image of order $12$ in $S_4$ has index $2$, so it contains every square, including every $3$-cycle because $\sigma$ is the square of $\sigma^2$.
+- atom: grp.permutations.an-generated-by-3-cycles
+  capability: apply
+  reason: The $3$-cycles generate $A_4$, so a subgroup containing them contains all of $A_4$.
+- atom: grp.zoo.a4-elements-and-classes
+  capability: apply
+  reason: The group $A_4$ has order $12$ and has three elements of order $2$, which identifies the image and rules out a complement.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: A complement would be isomorphic to $A_4$ and would therefore have three elements of order $2$, whereas $-I$ is the only such element of $G$.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: If $g^2 = I$, the minimal polynomial divides $x^2 - 1 = (x - 1)(x + 1)$, whose distinct roots in $\mathbb{F}_3$ make $g$ diagonalisable.
+- atom: lin.charpoly.trace-sum
+  capability: apply
+  reason: In an eigenbasis, $\det g = 1$ forces the two eigenvalues in $\{1, -1\}$ to be equal, so $g = \pm I$.
+- atom: grp.extensions.central-extensions-of-cyclic
+  capability: apply
+  reason: For kernel $C_5$ and cyclic quotient $C_6$ the classes correspond to $C_5 / 6C_5$, and $6C_5 = C_5$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The split extension has middle group $C_5 \times C_6 \cong C_{30}$ by the Chinese remainder theorem.
+- atom: grp.linear.heisenberg-group
+  capability: apply
+  reason: The multiplication rule of the Heisenberg group gives $M(a, b, c)^k = M(ka, kb, kc + \tfrac{k(k-1)}{2} ab)$, so for $k = 3$ one gets $M(0, 0, 3ab) = I$.
+- atom: grp.extensions.split-central-is-direct
+  capability: apply
+  reason: If the extension split, its middle group would be $C_3 \times (C_3 \times C_3)$ and hence abelian, contradicting the non-abelian $H$.
 annotations:
   technique_note:
   - '[[tech.act-on-lines]], [[tech.rule-out-a-complement-by-element-orders]].'

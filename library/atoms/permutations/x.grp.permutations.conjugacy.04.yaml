@@ -14,3 +14,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The question asks for the conjugacy classes of $S_5$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: For each conjugacy class the cycle type is asked for.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The order of the elements of each class is asked for.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The order of the centraliser of a representative is asked for.

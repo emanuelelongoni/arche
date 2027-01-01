@@ -37,6 +37,28 @@ references:
 - grp.products.semidirect-abelian-iff
 - tech.change-the-generator
 - tech.classify-actions-up-to-equivalence
+requires:
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The solution identifies an action on $N = \mathbb{Z}/n$ with a multiplier $t$ and uses that $\operatorname{Aut}(N)$ is abelian.
+- atom: grp.homs.homs-from-cyclic
+  capability: apply
+  reason: A homomorphism from the cyclic group $H = \mathbb{Z}/m$ is fixed by the image of a generator, giving the condition $t^m \equiv 1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The multipliers are elements of the unit group $(\mathbb{Z}/n)^\times$, and their generated subgroups are compared.
+- atom: grp.products.count-semidirect-products
+  capability: apply
+  reason: Part 3 of the counting theorem turns equality of generated subgroups into equivalence of actions and bounds the resulting groups.
+- atom: grp.foundations.units-mod-prime-cyclic
+  capability: apply
+  reason: In part (b) the group of units modulo $13$ is cyclic of order $12$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (b) uses that a cyclic group of order $12$ has exactly three elements of order dividing $3$.
+- atom: grp.products.semidirect-abelian-iff
+  capability: apply
+  reason: The two groups in each part are distinguished by the fact that one is abelian and the other is not.
 annotations:
   technique_note:
   - '[[tech.classify-actions-up-to-equivalence]]; [[tech.change-the-generator]] identifies $t$ with $t^2$

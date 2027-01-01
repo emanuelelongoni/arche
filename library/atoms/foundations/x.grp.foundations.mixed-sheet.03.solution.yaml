@@ -19,11 +19,11 @@ source:
 solves: x.grp.foundations.mixed-sheet.03
 techniques:
 - atom: tech.count-elements-by-order
-  citation: '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents
-    or of divisors.'
+  citation: '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents or
+    of divisors.'
 - atom: tech.exponent-map
-  citation: '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents
-    or of divisors.'
+  citation: '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents or
+    of divisors.'
 references:
 - grp.foundations.eg-powers-of-an-element-of-order-100
 - grp.foundations.eg-subgroups-of-c24
@@ -34,10 +34,43 @@ references:
 - tech.count-elements-by-order
 - tech.exponent-map
 - x.grp.foundations.order-of-power.03
+requires:
+- atom: grp.foundations.roots-of-identity-among-powers
+  capability: apply
+  reason: Part (a) obtains $50$ and $20$ solutions from the count $\gcd(m, 1000)$.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: Part (a) rewrites $x^{10} = e$ using $x^{50}(x^{20})^{-2}$.
+- atom: grp.foundations.elements-of-order-d-in-cyclic
+  capability: apply
+  reason: Part (b) counts the elements of order $40$ as $\varphi(40)$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: It gives the meaning of the values $\varphi(25)$, $\varphi(40)$ and $\varphi(50)$ used in the solution.
+- atom: grp.foundations.totient-multiplicative
+  capability: apply
+  reason: Part (b) computes $\varphi(40) = \varphi(8)\varphi(5) = 4 \cdot 4$.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Part (c) gives one subgroup for each positive divisor of $1000 = 2^3 \cdot 5^3$.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (d) computes the order of $g^{48}$ as $1000 / \gcd(1000, 48) = 125$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Part (d) identifies $\langle g^{48}\rangle$ as a subgroup of order $125$ from that element order.
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: Part (d) uses that containing the subgroup of order $125$ is equivalent to the containing subgroup having order a multiple of $125$.
+- atom: grp.foundations.check-on-generators
+  capability: apply
+  reason: It justifies replacing the condition of containing $g^{48}$ by the condition of containing $\langle g^{48}\rangle$.
 annotations:
   technique_note:
-  - '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents or
-    of divisors.'
+  - '[[tech.exponent-map]] and [[tech.count-elements-by-order]]: every count is a count of exponents or of divisors.'
   related_uses:
-  - '[[grp.foundations.eg-powers-of-an-element-of-order-100]]; [[x.grp.foundations.order-of-power.03]];
-    [[grp.foundations.eg-subgroups-of-c24]].'
+  - '[[grp.foundations.eg-powers-of-an-element-of-order-100]]; [[x.grp.foundations.order-of-power.03]]; [[grp.foundations.eg-subgroups-of-c24]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B22.lean
+  declaration: Arche.Lessons.Sol.L1.B22.cyclicOfOrderThousand
+  scope: All four counts 40, 16, 16 and 4 for every cyclic group of order 1000 with generator g.

@@ -1,0 +1,32 @@
+alt: >-
+  Two proofs that the equation holds for all positive whole numbers. On one ground: it holds in the eight cases with 0 and 1. On the left, for every distributive lattice: any two different elements differ in some window with two elements, by the theorem of Birkhoff. On the right, for whole numbers: two different numbers differ in the answer to the question whether some prime power divides them, and each such question is a window with two elements.
+caption: 'Both proofs look at the eight cases only. They differ in where the windows come from. On the left they exist, in every distributive lattice, and nobody sees them. On the right each has a name.'
+height: {wide: 540, narrow: 580}
+ground: {wide: 404, narrow: 444}
+rooms:
+  goal:
+    text: 'The equation holds for all<br>positive whole numbers'
+    wide: [50, 54, 52, 82]
+    narrow: [50, 50, 84, 82]
+    tone: goal
+  left:
+    text: 'Any two elements<br>differ in a window<br>onto $0$ and $1$'
+    wide: [24, 240, 38, 112]
+    narrow: [23, 246, 42, 112]
+  right:
+    text: 'Any two numbers<br>differ in whether<br>some $p^k$ divides'
+    wide: [76, 240, 38, 112]
+    narrow: [77, 246, 42, 112]
+  ground:
+    text: 'The equation holds<br>in the eight cases with $0$ and $1$'
+    wide: [50, 460, 54, 96]
+    narrow: [50, 504, 82, 96]
+    tone: ground
+struts:
+  - [left, goal, 14, -20]
+  - [right, goal, 14, 20]
+  - [ground, left, 14, -20]
+  - [ground, right, 14, 20]
+routes:
+  - {text: unnamed, wide: [17, 136], narrow: [16, 140]}
+  - {text: named, wide: [83, 136], narrow: [84, 140]}

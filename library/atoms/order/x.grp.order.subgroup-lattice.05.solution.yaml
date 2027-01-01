@@ -21,6 +21,16 @@ references:
 - grp.order.false-lattice-from-kernel-and-quotient
 - grp.order.false-multiplying-by-n-is-homomorphism
 - grp.order.join-of-subgroups
+requires:
+- atom: grp.zoo.v4
+  capability: apply
+  reason: In $V_4$ with $N=\langle ab\rangle$ the subgroups $\langle a\rangle$ and $\langle b\rangle$ satisfy $\langle a\rangle N=V_4=\langle b\rangle N$ although they differ.
+- atom: grp.order.join-of-subgroups
+  capability: apply
+  reason: Statement 4, with $N$ normal, gives $HN=NH$ and hence that $HN$ is a subgroup, so step 1 is correct.
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+  reason: 'It is what makes step 4 correct: a subgroup containing $N$ is the preimage of its image under $\pi$.'
 annotations:
   technique_note:
   - None from the registry. The solution locates the step that uses cancellation, which holds for elements

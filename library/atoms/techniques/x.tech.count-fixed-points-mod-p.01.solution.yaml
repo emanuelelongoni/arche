@@ -22,6 +22,16 @@ references:
 - grp.actions.fixed-point-exists
 - tech.count-fixed-points-mod-p
 - x.grp.actions.fixed-point-congruence.05
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The set decomposes into orbits, and the orbits of size $1$ are exactly the points fixed by the whole group.
+- atom: grp.actions.orbit-size-divides-group-order
+  capability: apply
+  reason: Every orbit size must divide $25$, leaving only $1$, $5$ or $25$.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The count is of points fixed by the whole group, namely the singleton orbits.
 annotations:
   technique_note:
   - '[[tech.count-fixed-points-mod-p]].'

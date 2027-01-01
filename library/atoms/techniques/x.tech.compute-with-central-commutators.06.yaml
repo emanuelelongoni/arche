@@ -16,3 +16,13 @@ task:
   form: compute
 references:
 - grp.zoo.dic3
+requires:
+- atom: grp.zoo.dic3
+  capability: read
+  reason: The question concerns the dicyclic group $\mathrm{Dic}_3$ of order $12$ and its standard generators $a$ and $b$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The question asks for the number of elements of each order in $\mathrm{Dic}_3$.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The comparison involves the commutator expression $[b,a]^3$.

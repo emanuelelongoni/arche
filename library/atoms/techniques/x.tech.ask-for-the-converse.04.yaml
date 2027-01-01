@@ -16,3 +16,13 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $M$ and $N$ is exactly what the displayed argument uses to say that $g x g^{-1}$ lies in $M$ and in $N$.
+- atom: grp.foundations.intersection-of-subgroups
+  capability: read
+  reason: The intersection is the subgroup of $G$ that the text calls the largest one contained in both $M$ and $N$.
+- atom: grp.foundations.join-of-subgroups
+  capability: read
+  reason: The join is the smallest subgroup containing both $M$ and $N$, which is the subgroup whose elements the question asks about.

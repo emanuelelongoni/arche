@@ -18,3 +18,16 @@ task:
   marking: rule
   form: fill-step
 references: []
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The question is about a cyclic group of order $n$ and the sets $E_d$ of its elements of order $d$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Steps (1) and (3) speak of the elements of $G$ of order $d$ and of the sets $E_d$.
+- atom: grp.foundations.totient
+  capability: read
+  reason: Step (3) claims $|E_d| = \varphi(d)$ for every divisor $d$ of $n$, so Euler's function must be known.
+- atom: grp.zoo.v4
+  capability: read
+  reason: The question asks which of the steps fails for the Klein four-group, so that group has to be known.

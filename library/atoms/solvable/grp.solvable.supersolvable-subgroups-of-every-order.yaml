@@ -13,6 +13,10 @@ source:
 references:
 - grp.solvable.false-solvable-has-subgroup-of-every-order
 - grp.solvable.false-subgroups-of-every-order-implies-supersolvable
+requires:
+- atom: grp.solvable.supersolvable-group
+  capability: read
+  reason: The theorem takes a finite supersolvable group and concludes the existence of subgroups of every divisor order.
 relations:
 - relation: uses
   target: grp.solvable.schur-zassenhaus-abelian-case

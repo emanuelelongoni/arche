@@ -20,6 +20,13 @@ references:
 - grp.pgroups.non-abelian-order-p-cubed-odd
 - grp.pgroups.order-p-cubed.proof-case-p-equals-2-by-an-element-of-order-4
 - tech.take-an-outside-element-and-find-its-relations
+requires:
+- atom: grp.foundations.generators-of-cyclic
+  capability: apply
+  reason: It identifies the elements of order $p^2$ in $N=\langle x\rangle$ with the powers $x^r$ having $r$ prime to $p$, and there are $p^2 - p$ of them.
+- atom: grp.pgroups.c-p-squared-by-c-p-recognition
+  capability: read
+  reason: It is the theorem cited by line G that concludes $G\cong C_{p^2}\rtimes C_p$.
 annotations:
   technique_note:
   - '[[tech.take-an-outside-element-and-find-its-relations]]: lines C to F pick $y_0$ outside the cyclic

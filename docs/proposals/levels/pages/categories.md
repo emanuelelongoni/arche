@@ -899,9 +899,9 @@ Each of them has a partner. A homomorphism out of a free group is a function tha
 1. **What is an algebra for a monad?** 6 atoms.
    - *Needs, traced:* [If everybody chooses a best solution alone, why do the choices fit together?](#free-forget)
 2. **How does one recognise a category of algebras?** 4 atoms.
-   - *Needs, traced:* [What replaces sequences when sequences are not enough?](topology.md#opens)
+   - *Needs, traced:* [What is an algebra for a monad?](#monads) · [What replaces sequences when sequences are not enough?](topology.md#opens)
 3. **What does an algebra of a monad have to do with descent?** *(tangent)* 4 atoms.
-   - *Needs, traced:* [How much can a rule hide if it must agree with all maps?](#arrows-first) · [How does one recognise a category of algebras?](#monads)
+   - *Needs, traced:* [How much can a rule hide if it must agree with all maps?](#arrows-first) · [How does one recognise a category of algebras?](#monads) · [What is an algebra for a monad?](#monads)
 
 <a id="yoneda-density"></a>
 
@@ -912,6 +912,7 @@ Each of them has a partner. A homomorphism out of a free group is a function tha
 2. **What is the best way to extend a functor beyond where it was defined?** 4 atoms.
    - *Needs, traced:* [If everybody chooses a best solution alone, why do the choices fit together?](#free-forget) · [Why is the product of two groups so easy to find, and their sum so hard?](#free-forget) · [What is adjoint to restriction?](groups.md#induction)
 3. **Which limits commute with which colimits?** 1 atoms.
+   - *Needs, traced:* [How many constructions are needed for all limits?](#matching)
 
 ## Categories as places to do mathematics
 

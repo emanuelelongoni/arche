@@ -12,3 +12,7 @@ source:
   last: 359
 references:
 - grp.solvable.central-commutator-powers
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The false identity is stated in terms of $[x,y]^2$ and $[x^2, y]$, so the commutator notation must be read with its definition.

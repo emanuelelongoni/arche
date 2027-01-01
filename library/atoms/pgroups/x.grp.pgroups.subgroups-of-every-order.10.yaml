@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The hypothesis that $G$ is non-abelian is used in the count, so commutativity must be understood.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The problem counts normal subgroups of orders $p$ and $p^2$ and asks that every subgroup of order $p^2$ be normal.

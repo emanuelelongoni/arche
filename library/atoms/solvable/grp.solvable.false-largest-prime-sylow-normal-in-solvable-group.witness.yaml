@@ -12,3 +12,16 @@ source:
   last: 551
 refutes: grp.solvable.false-largest-prime-sylow-normal-in-solvable-group
 references: []
+requires:
+- atom: grp.solvable.eg-a4-not-supersolvable
+  capability: apply
+  reason: The example records that $A_4$ is solvable, supplying the solvable finite group required by the claim.
+- atom: grp.permutations.subgroups-of-a4
+  capability: apply
+  reason: The theorem listing the subgroups of $A_4$ gives four subgroups of order $3$, which are its Sylow $3$-subgroups.
+- atom: grp.sylow.sylow-subgroup
+  capability: recognise
+  reason: The four subgroups of order $3$ must be recognised as Sylow $3$-subgroups of $A_4$, which uses the definition of a Sylow subgroup.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: Since $A_4$ has four Sylow $3$-subgroups, the uniqueness criterion for normal Sylow subgroups shows that none is normal.

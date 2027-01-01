@@ -16,7 +16,7 @@ def wet (q : ℕ → ℝ) : Set ℝ := {x | x ∈ Icc (0 : ℝ) 1 ∧ ∀ n, x �
 
 /-- The claim `m14`, for every list `q` of the fractions from `0` to `1`. -/
 theorem certificate (q : ℕ → ℝ) (hq : ListsFractions q) :
-    -- the wet points contain no interval, not even one without its ends
+    -- the wet points contain no interval of positive length, not even one without its ends
     (∀ a b : ℝ, a < b → ¬ Ioo a b ⊆ wet q) ∧
     -- and they are not countable: no list contains them all
     ¬ (wet q).Countable ∧ ∀ p : ℕ → ℝ, ∃ x ∈ wet q, ∀ n, x ≠ p n := by

@@ -15,3 +15,10 @@ source:
   last: 533
 references:
 - grp.homs.aut-of-v4
+requires:
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: The theorem says that every permutation of the three non-zero elements of $C_2\times C_2$, fixing $0$, is an automorphism.
+- atom: grp.products.aut-of-elementary-abelian
+  capability: apply
+  reason: For $C_3\times C_3$ the same theorem gives the count of only $48$ automorphisms among the $8!=40320$ permutations.

@@ -32,10 +32,41 @@ references:
 - grp.products.crt-units
 - tech.fibres-are-cosets
 - tech.map-into-a-product-by-components
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: The invertibility test and the reductions use $\det A$, and $\det\rho(A)=\det A$ mod $2$ is read from the determinant over a commutative ring.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: A unit determinant gives the inverse $u^{-1}\mathrm{adj}(A)$ because $A\,\mathrm{adj}(A)=(\det A)I$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: If $AB=I$, then $\det A\det B=1$, which shows that $\det A$ must be a unit.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: The odd classes are exactly the units of $\mathbb{Z}/4$ and the classes not divisible by $3$ are those of $\mathbb{Z}/9$, which decides when $\det A$ is a unit.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The reduction map $\rho$ is called a homomorphism, and its kernel and fibres are used to count matrices.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: apply
+  reason: Each fibre of the reduction modulo $2$ is a coset of its kernel and has $2^4=16$ elements, and modulo $3$ the fibres have $3^4=81$ elements.
+- atom: grp.linear.order-of-gl
+  capability: apply
+  reason: The counts use $|GL_2(\mathbb{F}_2)|=6$ and $|GL_2(\mathbb{F}_3)|=48$, which this theorem supplies.
+- atom: grp.products.crt
+  capability: apply
+  reason: Since $\gcd(2,3)=1$, it gives the bijection $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, which the entry applies entrywise to split matrices over $\mathbb{Z}/6$.
 annotations:
   technique_note:
   - '[[tech.fibres-are-cosets]], [[tech.map-into-a-product-by-components]].'
   related_uses:
-  - By the basis-image proof of [[grp.linear.aut-of-elementary-abelian]], $GL_2(\mathbb{Z}/m)$ is the automorphism group
-    of $C_m \times C_m$; for $n = 1$ the splitting by primes is [[grp.products.crt-units]]. The kernel
-    of reduction modulo $2$ on integer matrices is the subject of [[grp.linear.false-kernel-modulo-two-torsion-free]].
+  - By the basis-image proof of [[grp.linear.aut-of-elementary-abelian]], $GL_2(\mathbb{Z}/m)$ is the automorphism
+    group of $C_m \times C_m$; for $n = 1$ the splitting by primes is [[grp.products.crt-units]]. The kernel of
+    reduction modulo $2$ on integer matrices is the subject of [[grp.linear.false-kernel-modulo-two-torsion-free]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B28.lean
+  declaration: Arche.Lessons.Sol.L4.B28.order_of_gl_13_all
+  scope: The determinant test over any commutative ring, the three orders 96, 288 and 3888, the splitting of GL_2(Z/6)
+    as a product, and the three values the field formula would give. The reductions from Z/4 to F_2 and from Z/9
+    to F_3 on matrices have fibres of 16 and 81 elements.

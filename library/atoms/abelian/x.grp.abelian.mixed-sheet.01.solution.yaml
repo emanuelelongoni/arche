@@ -29,6 +29,16 @@ references:
 - tech.argue-one-prime-at-a-time
 - tech.count-by-successive-choices
 - x.grp.abelian.invariant-factors.11
+requires:
+- atom: grp.abelian.number-of-abelian-groups
+  capability: apply
+  reason: Its formula gives the number of abelian groups of order $n$ as the product of the partition numbers of its prime exponents.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The invariant-factor forms for $n = 48$ are obtained by multiplying $3$ into the largest cyclic factor, using part 3 of the invariant-factor theorem.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: The reduction to one exponent $4$ and the form $n = p^4 m$ with squarefree $m$ use unique prime factorisation.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]] and [[tech.count-by-successive-choices]]: a type is chosen for

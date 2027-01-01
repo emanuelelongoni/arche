@@ -19,6 +19,16 @@ source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
 references: []
+requires:
+- atom: comb.tally.maps
+  capability: apply
+  reason: Counting the $d$-digit integers and the $10^{d-i+1}$ possible endings in a period uses the counting of words by their successive digits.
+- atom: ana.line.supremum
+  capability: read
+  reason: The final comparison of the error with $10^{-k}L$ and the passage $d\to\infty$ use the definition of a limit.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: The estimate $\frac{100K}{9(d-1)}$ is shown to tend to $0$, using that multiples of any fixed positive size pass every bound.
 proves: nt.equidistribution.champernowne
 parts:
 - id: idea

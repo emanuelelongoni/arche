@@ -11,3 +11,13 @@ source:
   first: 501
   last: 509
 references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The claim restricts to an abelian group, so the commuting condition fixes the hypothesis under which one subgroup of each order is asserted.
+- atom: grp.foundations.order-of-group
+  capability: read
+  reason: The phrases finite group and order $n$ are what the divisibility condition on subgroup orders is checked against.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The assertion quantifies over subgroups of each order dividing $n$, so the notion of a subgroup is used.

@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: The questions concern the automorphisms and inner automorphisms of $D_n$ for all $n \ge 1$.
+- atom: grp.homs.automorphism-group
+  capability: read
+  reason: The question asks when every automorphism of $D_n$ is inner, so the notion of an automorphism is required.
+- atom: grp.homs.inner-automorphism
+  capability: read
+  reason: The question distinguishes inner automorphisms from all automorphisms of $D_n$.
+- atom: grp.homs.inner-automorphisms
+  capability: read
+  reason: The question asks for the order of the group of inner automorphisms, whose subgroup status this theorem supplies.

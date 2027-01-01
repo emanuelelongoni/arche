@@ -12,3 +12,13 @@ source:
   last: 511
 references:
 - grp.foundations.finite-cancellative-monoid
+requires:
+- atom: grp.foundations.semigroup
+  capability: read
+  reason: The false assertion assumes a finite non-empty semigroup, so associativity and closure must be understood.
+- atom: grp.foundations.finite-cancellative-monoid
+  capability: read
+  reason: The claim's hypothesis of left cancellation is the one-sided cancellation condition on products stated in that theorem.
+- atom: grp.foundations.group
+  capability: read
+  reason: The claim concludes that the semigroup is a group, so all group axioms must be available.

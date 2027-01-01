@@ -1,0 +1,58 @@
+id: x.set.complex.bombelli.solution
+kind: solution
+cluster: set-complex
+status: draft
+title: Three cube roots, three solutions
+gist: The two parts are mirror images of each other, so their imaginary parts cancel.
+body: |-
+  *The answer*
+
+  (a) They are $2+11i$ and $2-11i$. (c) The solutions are $4$, $-2+\sqrt3$ and $-2-\sqrt3$.
+
+  *The argument*
+
+  *Step 1.* The cubes are $2+11i$ and $2-11i$. We have $(u+v)^3=u^3+v^3+3uv(u+v)$. With $uv=5$ the number $x=u+v$ solves the equation exactly if $u^3+v^3=4$. Also $u^3v^3=125$. So $u^3$ and $v^3$ are the solutions of $t^2-4t+125=0$, and these are $2\pm11i$, because $(11i)^2=-121$.
+
+  *Step 2.* One cube root of $2+11i$ is $2+i$. We have $(2+i)^2=3+4i$ and $(3+4i)(2+i)=6-4+(3+8)i=2+11i$.
+
+  *Step 3.* The three solutions are real. Let $\omega=-\frac12+\frac{\sqrt3}2i$ be the number of length $1$ whose angle is a third of a whole turn. The cube roots of $2+11i$ are $u=2+i$, $\omega(2+i)$ and $\omega^2(2+i)$. Each has $u\bar u=5$. So $v=\frac5u=\bar u$, its cube is $\overline{2+11i}=2-11i$, and $x=u+\bar u$ is twice the real part of $u$. For $2+i$ this is $4$. As
+  $$\omega(2+i)=-1-\frac{\sqrt3}2+\Bigl(\sqrt3-\frac12\Bigr)i,\qquad\omega^2(2+i)=-1+\frac{\sqrt3}2-\Bigl(\sqrt3+\frac12\Bigr)i,$$
+  the two others are $-2-\sqrt3$ and $-2+\sqrt3$.
+
+  *Step 4.* There are no others. Let $x$ be any solution. There are numbers $u,v$ with $u+v=x$ and $uv=5$, namely the solutions of $t^2-xt+5=0$. By Step 1 the number $u^3$ is $2+11i$ or $2-11i$. Exchange $u$ and $v$ if necessary. Then $u$ is one of the three cube roots, and $x$ is one of the three numbers. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+solves: x.set.complex.bombelli
+requires:
+- atom: set.complex.roots
+  capability: apply
+  reason: Find all cube roots from one, and solve the quadratic equation for the cubes.
+- atom: set.complex.modulus
+  capability: apply
+  reason: The conjugate of a product is the product of the conjugates.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The cubes
+  output: The cubes are $2+11i$ and $2-11i$.
+- id: s2
+  title: One cube root
+  output: One cube root of $2+11i$ is $2+i$.
+- id: s3
+  title: Three solutions
+  output: The three solutions are real.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: No others
+  output: There are no others.
+  after:
+  - s1
+  - s3

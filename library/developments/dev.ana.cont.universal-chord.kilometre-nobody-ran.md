@@ -5,6 +5,8 @@ status: draft
 commission: the reading "why-no-value-skipped" of the inquiry "continuity" in docs/proposals/levels, lane c1 of docs/proposals/coverage/README.md
 checks: dev.ana.cont.universal-chord.kilometre-nobody-ran/checks/
 mathematics: dev.ana.cont.universal-chord.kilometre-nobody-ran/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -50,9 +52,11 @@ The first two take $2{:}54 + 1{:}54 = 4{:}48$. The one that begins at $\tfrac14$
 There is no kilometre of five minutes. [Every kilometre][^pattern] of the race is faster than the average kilometre! How can that be? The race is longer than two kilometres, and shorter than three. Two windows leave half a kilometre over, and this one is slow.
 
 [^pattern]: ![pattern]
-  Slow halves are dark, fast halves are light. A window of one kilometre always contains one half of each kind in all.
+  Slow halves take $2{:}54$, fast halves $1{:}54$. A window of one kilometre always contains one half of each kind in all.
 
 So what was different with three kilometres? There the windows, laid side by side, filled the way without a rest. That gave a window with exactly the average, or one above and one below. The slide is the same on both days. On the second day there is nothing to slide from, because no window is above.
+
+::live ana-cont/window
 
 The argument therefore has two parts: an *account*, which finds two values on different sides if it does not hit the average at once, and the *slide* between them. Let us now prove the slide.
 
@@ -142,6 +146,8 @@ Let $f$ be continuous on $[0, 1]$ with $f(0) = f(1)$. For every whole number $n 
 
 We have assumed that she never stops. What if she does? Let her run three kilometres steadily, each in $4$ minutes and $40$ seconds, and rest for one minute at a lamp post in the middle, after one and a half. Again she needs fifteen minutes in all. A window without the lamp post shows $4{:}40$, and one with the lamp post inside shows $5{:}40$. The window that ends at the lamp post shows $4{:}40$, for it stops the clock when she arrives there, and the window that begins there shows $5{:}40$. So no kilometre takes five minutes, although the race is three kilometres long. The account is right, and this time the slide fails: $T$ jumps by a minute at the lamp post, and the window [jumps over the five][^rest].
 
+::live ana-cont/window show=rest
+
 [^rest]: Take $T(x)$ as the time when she arrives at $x$. And yet there are five minutes in which she gets exactly one kilometre further. One of the problems below is about this, and [a page of its own](/read/dev.ana.cont.injective-monotone.first-arrivals) tells the run by the clock.
 
 ## Choose the function
@@ -181,7 +187,7 @@ Let $f$ be a function on the real line such that for all $a < b$ every number be
 This is false. Let $f(0) = 0$, and for $x \ne 0$ let $f(x) = \sin\frac1x$. On the way to $0$ this wave goes up and down between $-1$ and $1$, [faster and faster][^wave], infinitely often. Every interval that contains $0$ and is longer than a point contains whole waves, and so all values from $-1$ to $1$. On the other intervals the function is continuous. Nothing is skipped. But as close to $0$ as you like the value is $1$ again and again, while $f(0) = 0$. For $\varepsilon = \frac12$ there is no good $\delta$.
 
 [^wave]: ![wave]
-  The wave near $0$. In the pale band it cannot be drawn any more. The wave has the height $1$ at the points $\frac{1}{2\pi n + \pi/2}$ with $n = 0, 1, 2, \dots$, and these come as close to $0$ as one likes.
+  The wave near $0$. In the shaded band it cannot be drawn any more. The wave has the height $1$ at the points $\frac{1}{2\pi n + \pi/2}$ with $n = 0, 1, 2, \dots$, and these come as close to $0$ as one likes.
 
 ## From memory
 
@@ -219,7 +225,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - To skip no value is less than to be continuous.
 :::
 
-A runner who never stops has a fastest kilometre. That sounds even simpler than what we have proved. The next page asks why it is true, and when it is not.
+A runner who never stops has a fastest kilometre. That sounds even simpler than what we have proved. [Why is it true, and when is it not?](/read/dev.ana.cont.extreme.fastest-kilometre)
 
 ## Problems
 

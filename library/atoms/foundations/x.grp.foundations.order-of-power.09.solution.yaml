@@ -24,9 +24,21 @@ references:
 - grp.foundations.elements-of-order-d-in-cyclic
 - grp.foundations.order-of-power
 - tech.count-elements-by-order
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: Part (a) turns $|g^k| = d$ into $n / \gcd(n, k) = d$.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: After $n = dc$ and $k = rc$, the step uses $\gcd(dc, rc) = c \gcd(d, r)$.
 annotations:
   technique_note:
   - None from the registry. The solution solves the equation $\gcd(n, k) = n/d$ with the rule (S).
   related_uses:
-  - The count in (b) is Euler's function of $d$, and gives [[grp.foundations.elements-of-order-d-in-cyclic]];
-    [[tech.count-elements-by-order]] builds on it.
+  - The count in (b) is Euler's function of $d$, and gives [[grp.foundations.elements-of-order-d-in-cyclic]]; [[tech.count-elements-by-order]]
+    builds on it.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B25.lean
+  declaration: Arche.Lessons.Sol.L1.B25.powers_of_given_order
+  scope: Parts (a) and (b) for any element of finite order n in any group, including divisors and non-divisors d,
+    and the list for n = 36 with the order of g^12.

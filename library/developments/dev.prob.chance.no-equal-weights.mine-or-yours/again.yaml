@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Both of us are sure
+  ask: Two numbers are drawn from $1, \dots, n$, all pairs being equally likely. Why does each player, after seeing a fixed number $k$, believe for large $n$ that the other one wins, while before looking nobody has an advantage?
+  say: For a fixed $k$ the other number is larger with the chance $1 - \frac kn$, which tends to $1$. But if $n$ is large, the number that one gets is usually large as well, and a number up to a fixed $k$ is rare. Over all pairs each player wins with the chance $\frac12 - \frac1{2n}$.
+- part: Lay out the sand
+  ask: Why can infinitely many outcomes in a list not all have the same weight?
+  say: Chances add along sequences of events that exclude one another, and the total is $1$. A weight above zero gives more than $1$ for finitely many outcomes already. The weight zero gives the sum zero.
+- part: Heaps that halve
+  ask: Give a draw in which every positive whole number can come up.
+  say: Toss a fair coin until heads comes, each toss independent of the others, and count the tosses. The number $n$ has the chance $\frac1{2^n}$, and the sum of all these is $1$.
+- part: Shifts
+  ask: A group acts on a set that can be listed. When is there a probability that it does not change?
+  say: Exactly if there is a finite orbit. Then one spreads the weight equally over it. If all orbits are infinite, all weights would have to be zero. The shifts of the integers have only one orbit, and it is infinite.
+- part: But half of all numbers are even
+  ask: Which rule of chances does the share of a set of positive whole numbers break?
+  say: Shares add for finitely many sets that exclude one another, and not along sequences. Each single number has the share zero, but all together have the share one.
+- part: Who is right?
+  ask: Each of two players is sure that the other one has the larger number. What was wrong with the game?
+  say: It assumes a draw from all positive whole numbers with equal chances, and chances that add along sequences do not allow this. If each player were sure whatever number they find, then, adding over all numbers, each would be sure before looking, and both cannot win.
+- part: A game that does exist
+  ask: Two different positive whole numbers lie face down, and you may look at one that a fair coin chooses. How can you say with a chance above one half whether the other one is larger?
+  say: Draw a number $T$ of your own, independently of the coin, in which every positive whole number has a positive chance, and say "larger" if the number that you see is at most $T$. If $T$ falls between the two numbers, or on the smaller one, you are right for both cards. Otherwise you are right for one of the two.

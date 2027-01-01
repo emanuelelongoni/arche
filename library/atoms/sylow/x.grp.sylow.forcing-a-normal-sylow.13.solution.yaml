@@ -44,12 +44,87 @@ references:
 - tech.map-into-a-product-by-components
 - tech.narrow-the-sylow-count
 - tech.rule-out-cyclic-central-quotient
+requires:
+- atom: grp.sylow.eg-order-561
+  capability: apply
+  reason: The order $561$ example shows that the order is forced at $11$ and at $17$.
+- atom: grp.sylow.forced-means-normal
+  capability: apply
+  reason: It follows that the Sylow subgroups $P_{11}$ and $P_{17}$ are normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: The subgroups $P_{11}$ and $P_{17}$, and the quotient of order $3$, have prime order and are therefore cyclic.
+- atom: grp.products.coprime-normal-subgroups
+  capability: apply
+  reason: The normal subgroups $P_{11}$ and $P_{17}$ have coprime orders, so their product $N$ is their direct product and has order $187$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The direct product $C_{11} \times C_{17}$ is cyclic, which makes $N$ cyclic.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: Since $N$ is cyclic, it is abelian and therefore $N \le C_G(N)$.
+- atom: grp.homs.n-over-c
+  capability: apply
+  reason: Conjugation gives a homomorphism $G \to \mathrm{Aut}(N)$ with kernel $C_G(N)$.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: For the cyclic group $N$ of order $187$, this gives that $|\mathrm{Aut}(N)|$ is the number of units modulo $187$.
+- atom: grp.products.crt-units
+  capability: apply
+  reason: The count is $10 \cdot 16 = 160$ because the units modulo $187$ split into the units modulo $11$ and modulo $17$.
+- atom: grp.cosets.index-multiplicative-finite-group
+  capability: apply
+  reason: 'Because $N \le C_G(N)$, the index $|G / C_G(N)|$ divides $[G : N] = 3$.'
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Both routes work with quotient groups such as $G/N$ and $G/P_{17}$.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: The text uses that $G/Z(G)$, being a quotient of the cyclic group $G/N$ of order $3$, is cyclic.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: This gives the quotient orders $G/N$ of order $3$, $G/P_{17}$ of order $33$ and $G/P_{11}$ of order $51$.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: Once $G/Z(G)$ is cyclic, this theorem makes $G$ abelian.
+- atom: grp.homs.canonical-projection
+  capability: apply
+  reason: The two quotient maps $g \mapsto gP_{11}$ and $g \mapsto gP_{17}$ are homomorphisms with kernels $P_{11}$ and $P_{17}$.
+- atom: grp.products.maps-into-product
+  capability: apply
+  reason: They assemble into the homomorphism $g \mapsto (g P_{11}, g P_{17})$ into $G/P_{11} \times G/P_{17}$.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: apply
+  reason: Its kernel is $P_{11} \cap P_{17} = \lbrace e \rbrace$, so the homomorphism is injective.
+- atom: grp.products.product-abelian-iff
+  capability: apply
+  reason: The product of the two cyclic quotients is abelian, and therefore its subgroup receives $G$ as an abelian group.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: In the abelian group $G$ there are elements of orders $3$, $11$ and $17$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The conclusion uses the finite orders $3$, $11$ and $17$ of those elements and the order $561$ of their product.
+- atom: grp.foundations.commuting-coprime-orders
+  capability: apply
+  reason: The commuting elements have coprime orders, so their product has order $561$.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: An element of order $561$ in the group of order $561$ generates the whole group, so $G$ is cyclic.
+- atom: grp.sylow.order-pq
+  capability: apply
+  reason: For primes $p < q$ with $p \nmid q - 1$, every group of order $pq$ is cyclic, which applies to the quotients of orders $33$ and $51$.
 annotations:
   technique_note:
   - '[[tech.narrow-the-sylow-count]], [[tech.act-on-normal-subgroup-by-automorphisms]], [[tech.rule-out-cyclic-central-quotient]]
     (Route 1), [[tech.map-into-a-product-by-components]] (Route 2).'
   related_uses:
-  - Exercise 7; [[grp.sylow.order-pq]]; [[grp.products.crt]]. Route 2 is the move of [[grp.cosets.poincare]]
-    and [[grp.nilpotent.finite-characterisation]]. The number $561$ satisfies $\gcd(561, \varphi(561))
-    = \gcd(561, 320) = 1$; a theorem not proved in this library says that every group of order $n$ is
-    cyclic exactly when $\gcd(n, \varphi(n)) = 1$.
+  - Exercise 7; [[grp.sylow.order-pq]]; [[grp.products.crt]]. Route 2 is the move of [[grp.cosets.poincare]] and
+    [[grp.nilpotent.finite-characterisation]]. The number $561$ satisfies $\gcd(561, \varphi(561)) = \gcd(561, 320)
+    = 1$; a theorem not proved in this library says that every group of order $n$ is cyclic exactly when $\gcd(n,
+    \varphi(n)) = 1$.
+lean:
+  path: lean/Arche/Lessons/Sol/First/B01.lean
+  declaration: Arche.Lessons.Sol.First.B01.order_561_cyclic
+  scope: Every group of order 561 is cyclic. Proved by showing that the Sylow subgroups of orders 11 and 17 are
+    central, a variant of the first route; the second route is not formalised.

@@ -14,3 +14,19 @@ source:
   last: 335
 references:
 - grp.sylow.normal-iff-unique
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The counts of elements of order $2$ and of order $3$ use the definition of the order of an element.
+- atom: grp.classification.order-12
+  capability: read
+  reason: The example decides which of the five groups of order $12$ listed by that theorem is $G$.
+- atom: grp.zoo.eg-order-statistics-of-order-12
+  capability: apply
+  reason: The table of order statistics gives eight elements of order $3$ for $A_4$ and two for each of the other four groups.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Since $12 = 3 \cdot 4$, a subgroup of order $3$ is a Sylow $3$-subgroup under this definition.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: The count of four subgroups of order $3$, against a single one, decides normality by this criterion.

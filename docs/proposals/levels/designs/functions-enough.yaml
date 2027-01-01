@@ -6,6 +6,7 @@ belongs: >-
   Function means here a continuous map to the real numbers, unless a page says otherwise. A reading belongs if it makes such functions, or asks what they know about their space. When the functions form a space themselves, and which of them converge, is asked in *When do the maps between two spaces form a space?* Which open sets are needed to tell points apart was asked in *When are there enough opens to tell points apart?*
 readings:
   - id: how-function-made-from-open
+    exists: dev.top.functions.normal-tests.contour-lines
     question: How is a function made from open sets only?
     role: spine
     answer: >-
@@ -44,6 +45,7 @@ readings:
       After the opening give the formula with a distance, and then ask what one can do without it. Say for each fraction which open set belongs to it, the points that lie on the side of $0$ of its line. The wrong turn is that nested open sets are enough. On the line let all lines but the last run along $0$. The heights jump there. This is top.functions.false-nested, and it shows that the closures have to be nested too. The heart of the page are the two equations of Step 3. The first is the definition of the height, and only the second needs the closures. Part (d) is only announced here, so leave Step 5 to the page on extension. The function need not be $0$ only on the first set. When that can be reached is the problem x.top.functions.zero-set, which closes the page. If the reader has seen the page about countably many points, recall that there the closures of any two nonempty open sets meet. So between two points one finds the first set of a scale and then no second one. Picture, a map with contour lines that never touch, and below it the staircases with one, three and seven steps between the lowest and the highest. The older problem x.top.dyadic.line, a scale of half-lines, is a drill.
 
   - id: what-do-all-functions-know
+    exists: dev.top.metrisation.completely-regular.all-the-values
     question: What do all functions together know about a space?
     role: spine
     answer: >-
@@ -76,6 +78,7 @@ readings:
       The answer to the opening is that every function $f$ on the changed line still has $f(\frac1n)\to f(0)$. The functions tell all points apart, and yet they claim a convergence that does not take place. This is top.functions.false-points-enough and the wrong turn of the page. The proof gives more. The continuous functions on the changed line are exactly those of the usual line, so the image in the cube is the usual line. Then say where the condition on closed sets is used, in Step 3 of the proof for completely regular spaces. For single points it makes the map one to one, and for all closed sets it makes the inverse continuous. The proof works for any family of functions that tells points from closed sets, so say it for a family. Show with a picture what compactness does. For $0\le t<2\pi$ the two functions $\cos t$ and $\sin t$ tell all points apart, but the map to the plane is not an embedding, because points near $2\pi$ come close to the image of $0$. On the circle the same two functions are enough. In a compact space the inverse is continuous for free. From the statement on completely regular spaces take the definition, part (a) and part (c), and of part (b) only that subspaces keep the property. For the largest compact space take the closure of the image. Every continuous function to an interval extends to it, since it is one of the coordinates. For a map to another compact Hausdorff space take the coordinates of that space in its own cube. This is Step 2 of the proof and belongs in the text, since the word largest means it. That for the positive integers one gets the space of ultrafilters again goes to the margin. Products of normal spaces need not be normal, top.metrisation.false-product, while enough functions pass to products. Tell this in one sentence. Picture, beside the ladder of *When are there enough opens to tell points apart?* the same ladder for functions, for spaces whose points are closed. Below its first rung stands a space on which all functions are constant. The problem x.top.functions.many-points closes the page.
 
   - id: when-topology-come-from-distance
+    exists: dev.top.functions.countable-distance.half-of-the-half
     question: When does a topology come from a distance?
     role: spine
     answer: >-
@@ -108,6 +111,7 @@ readings:
       The wrong turn is to add up the differences of all functions. For the lists with a digit for every real number no positive weights work. The list of zeros and the list of ones differ everywhere, and uncountably many positive numbers have no finite sum. This excludes one formula and not every distance. The proof that no distance exists has one idea. A continuous function on the big space that is $0$ at one point is $0$ at many others, while a distance from a point is $0$ only there. Say what a list with a digit for every real number is, a set of real numbers. Say once that a space has a distance is short for the statement that some distance gives its topology. The proof for countably many functions is short and uses everything that came before. Give it in full. In the theorem with a countable base give Steps 2 and 3, and let Step 1, that such a space is normal, be a fold. State the theorem of Nagata and Smirnov without a proof, as the full answer, and explain there what locally finite means. A countable dense subset is not enough for a distance. The line with the intervals that contain their left end has one and is normal, and it has no distance, top.characterisations.sorgenfrey. Picture, a row of dials, one for each function, each half as large as the one before. The problem x.top.functions.distance-or-not closes the page.
 
   - id: when-function-extend
+    exists: dev.top.compact.tietze.two-thirds
     question: When does a function extend?
     role: spine
     answer: >-
@@ -138,6 +142,7 @@ readings:
       Two wrong turns. The function $\sin\frac1x$ for $0<x\le1$ is continuous and bounded and does not extend to $0$. The subset is not closed. The second is about the target. The function on the two points $0$ and $1$ with the values $0$ and $1$ extends to the interval, but not with values in the set $\{0,1\}$, since the interval is in one piece. The proof that teaches most is Step 2 of the correction. The errors are at most $\frac23$, $\frac49$, $\frac8{27}$ of the first bound, and after twelve corrections less than one hundredth. For functions that are not bounded one goes through an open interval and needs a second separating function, so say why. The second proof, by the sets where the function is below a number, is a line in the margin. Then use the theorem for a metric space that is not compact, and prescribe the value $n$ at the point with the number $n$ of a sequence that has no convergent subsequence. In the ball of sequences one can do this with cones around the points, and the theorem does it everywhere. From a dense subset there is at most one extension, and from a closed subset of a normal space at least one. The problem x.top.functions.targets closes the page.
 
   - id: how-local-functions-added-up
+    exists: dev.top.functions.partition.hats
     question: When do local choices give one choice for the whole space?
     role: spine
     answer: >-
@@ -178,6 +183,7 @@ readings:
       Then the theorem on convex choices. Call a set convex if it contains with two points the segment between them, and show that it contains every mean of finitely many of its points with positive weights. For a compact space finitely many neighbourhoods suffice, and everything is proved on the page. For other metric spaces quote in one sentence that every covering by open sets has a covering by smaller ones of which only finitely many come near each point, with a link to top.metrisation.paracompact. The wrong turn is to average the two square roots as well. The mean of $w$ and $-w$ is $0$, and $0^2$ is not $z$. Convexity is what makes averaging allowed. Without it a choice may exist or not. Picture, three overlapping hats on a line and the three weights that arise from them. The problem x.top.functions.between closes the page.
 
   - id: can-ring-give-space-back
+    exists: dev.top.functions.ring-knows-space.eight-solutions
     question: Can every compact space be found again in its ring of functions?
     role: tangent
     answer: >-

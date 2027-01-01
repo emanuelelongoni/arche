@@ -18,3 +18,10 @@ task:
   marking: rule
   form: true-false
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The question deals with $k$-cycles and $1$-cycles and equality as permutations of a set, so it uses the cycle definition.
+- atom: grp.permutations.eg-cycles-names-and-inverses
+  capability: read
+  reason: Comparing $(a_1\,a_2\,a_3\,a_4)$ with $(b_1\,b_2\,b_3\,b_4)$ asks how the name of a cycle can vary, which is what the entry on spellings explains.

@@ -31,3 +31,22 @@ source:
 references:
 - grp.sylow.normal-iff-unique.proof-absorb-into-the-normal-one
 - grp.sylow.normal-iff-unique.proof-conjugacy
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Every part is about the Sylow $p$-subgroups and their number $n_p$.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: The theorem speaks of $p$-subgroups and $p$-elements of $G$.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: Part 2 says that any two Sylow $p$-subgroups are conjugate.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 3 expresses $n_p$ through the normaliser $N_G(S)$.
+- atom: grp.cosets.index
+  capability: read
+  reason: 'The number $n_p$ equals the index $[G : N_G(S)]$.'
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part 4 says when a Sylow $p$-subgroup is normal.

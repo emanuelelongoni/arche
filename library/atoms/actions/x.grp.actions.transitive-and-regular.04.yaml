@@ -18,3 +18,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The question concerns the action of $GL_2(\mathbb{R})$ on $\mathbb{R}^2$ by $M \cdot v = Mv$, so the general linear group must be known.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (a) asks for the orbits of the action.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Parts (a) and (b) ask when the action is transitive and for a transitive restriction.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Part (c) asks whether the transitive action found in (b) is regular.

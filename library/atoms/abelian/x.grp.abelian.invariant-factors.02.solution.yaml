@@ -23,6 +23,16 @@ references:
 - grp.abelian.invariant-factors
 - grp.products.crt
 - tech.argue-one-prime-at-a-time
+requires:
+- atom: grp.products.crt
+  capability: apply
+  reason: Each cyclic factor is split by the Chinese remainder theorem, for example $12 \to 4, 3$ and $18 \to 2, 9$.
+- atom: grp.abelian.invariant-factors
+  capability: apply
+  reason: The largest prime powers are aligned to form invariant factors, as in $d_3 = 4 \cdot 9 \cdot 5 = 180$, $d_2 = 2 \cdot 3 = 6$ and $d_1 = 3$.
+- atom: grp.abelian.elementary-divisors
+  capability: read
+  reason: The computation lists the prime-power elementary divisors, such as $4, 3, 2, 9$ for the first group, before collecting them.
 annotations:
   technique_note:
   - '[[tech.argue-one-prime-at-a-time]].'

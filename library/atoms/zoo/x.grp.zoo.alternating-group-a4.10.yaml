@@ -20,3 +20,16 @@ task:
   marking: rule
   form: find-flaw
 references: []
+requires:
+- atom: grp.sylow.counting
+  capability: state
+  reason: Step 2 quotes the two conditions that $n_3$ divides $4$ and is congruent to $1$ modulo $3$.
+- atom: grp.sylow.normal-iff-unique
+  capability: read
+  reason: Step 4 concludes that a unique Sylow $3$-subgroup is normal.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The conclusion that the subgroup is normal uses the definition of a normal subgroup.
+- atom: grp.sylow.maximal-has-full-order
+  capability: apply
+  reason: Step 1 uses that the Sylow $3$-subgroups of a group of order $12=3\cdot4$ have the full order $3$.

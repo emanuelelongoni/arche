@@ -13,6 +13,16 @@ source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: The problem uses chains as lattices and the lattice $M_3$ with its meets and joins.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: The congruences are described as equivalence relations whose classes have a special form.
+- atom: alg.structures.quotient
+  capability: read
+  reason: A congruence on a lattice is an equivalence relation compatible with its two operations.
 exercises:
 - atom: alg.structures.quotient
   capability: apply

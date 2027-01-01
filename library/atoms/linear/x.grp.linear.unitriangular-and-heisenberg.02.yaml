@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: Part (a) uses $U_3(\mathbb Z/4)$ and part (b) uses $U_4(\mathbb F_2)$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Both parts ask how many elements of each order occur.

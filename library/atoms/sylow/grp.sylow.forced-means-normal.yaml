@@ -9,3 +9,16 @@ source:
   first: 124
   last: 126
 references: []
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The theorem is about the Sylow $p$-subgroup $S$ of a group of order $p^a m$.
+- atom: grp.sylow.sylow-theorems
+  capability: read
+  reason: The conclusion is $n_p(G) = 1$, where $n_p(G)$ counts the Sylow $p$-subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The theorem concludes that $S$ is normal in $G$.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: '$S$ is said to contain every element whose order is a power of $p$.'

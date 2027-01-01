@@ -16,3 +16,13 @@ source_proof_group:
 - grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion
 references:
 - tech.transport-structure-along-an-isomorphism
+requires:
+- atom: grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation
+  capability: read
+  reason: The comparison calls this the direct proof, which does the same computation twice, once on each side.
+- atom: grp.permutations.regular-representations-centralise.proof-conjugate-by-inversion
+  capability: read
+  reason: The comparison calls this the inversion proof, which does the computation once and moves the answer along an isomorphism.
+- atom: tech.transport-structure-along-an-isomorphism
+  capability: read
+  reason: The move the comparison attributes to the inversion proof, carrying the answer along an isomorphism instead of repeating the computation, is the technique recorded there.

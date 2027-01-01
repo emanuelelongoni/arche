@@ -38,3 +38,19 @@ source:
   first: 109
   last: 140
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Both maps send residues modulo $6$ or $8$ to pairs of residues modulo smaller moduli, so additive residue groups are used.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The targets are pairs of residues added entry by entry, with the first coordinate modulo $2$ and the second modulo $3$ or $4$, so direct products are used.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The prompt calls both reduction maps homomorphisms between groups of the same order, so the notion of group homomorphism is needed.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: The explanation locates repetitions at multiples of both moduli, namely their least common multiple, so that notion is used.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The difference is stated as the map being an isomorphism exactly when the least common multiple equals the product, so group isomorphism is used.

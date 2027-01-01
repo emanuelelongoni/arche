@@ -42,6 +42,22 @@ references:
 - grp.homs.isomorphism-invariants
 - tech.count-elements-by-order
 - tech.distinguish-by-an-invariant
+requires:
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: It gives the order of $c^k$ in $C_8$ as $8/\gcd(k, 8)$.
+- atom: grp.products.order-in-product
+  capability: apply
+  reason: It makes the order of $(x, y)$ in $C_4 \times C_2$ the least common multiple of the component orders.
+- atom: grp.zoo.d4-elements-and-classes
+  capability: read
+  reason: It supplies the orders of the rotations and reflections of $D_4$.
+- atom: grp.homs.isomorphism-invariants
+  capability: apply
+  reason: Part 2 says that the counts of elements of each order separate the five rows.
+- atom: grp.zoo.q8-generators
+  capability: apply
+  reason: 'It gives the element orders in $Q_8$: one element of order $1$, one of order $2$ and six of order $4$.'
 annotations:
   technique_note:
   - '[[tech.count-elements-by-order]], [[tech.distinguish-by-an-invariant]].'

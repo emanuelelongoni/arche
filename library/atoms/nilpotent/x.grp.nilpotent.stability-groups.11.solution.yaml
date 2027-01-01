@@ -32,6 +32,40 @@ references:
 - grp.products.semidirect-product
 - tech.check-on-generators
 - tech.induct-along-a-series
+requires:
+- atom: grp.nilpotent.series-terms-characteristic
+  capability: apply
+  reason: Every $\gamma_i$ is characteristic, so $\alpha$ maps it onto itself and induces an automorphism $\bar\alpha_i$ of $\gamma_i/\gamma_{i+1}$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced maps $\bar\alpha_i$ act on the quotient groups $\gamma_i/\gamma_{i+1}$ and $\gamma_{i+1}/\gamma_{i+2}$.
+- atom: grp.nilpotent.lower-factors-from-generators
+  capability: apply
+  reason: The well-defined map $\beta_i$ of this theorem gives $\alpha([a, g])\,\gamma_{i+2} = \beta_i(a\gamma_{i+1}, gG') = [a, g]\,\gamma_{i+2}$.
+- atom: grp.homs.determined-on-generators
+  capability: apply
+  reason: Since $\bar\alpha_{i+1}$ fixes a generating set of $\gamma_{i+1}/\gamma_{i+2}$, it is the identity.
+- atom: grp.nilpotent.nilpotent-group
+  capability: apply
+  reason: Nilpotence of class $c$ gives the chain $G = \gamma_1 \ge \gamma_2 \ge \dots \ge \gamma_{c+1} = 1$.
+- atom: grp.nilpotent.stability-group
+  capability: apply
+  reason: Part (a), together with part 3 of the stability-group proposition, shows that $\alpha$ stabilises this chain.
+- atom: grp.nilpotent.stability-group-coprime
+  capability: apply
+  reason: The coprime stability theorem then forces every prime dividing the order of $\alpha$ to divide $|G|$.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: The map $\alpha$ with $\alpha(x)=x^{-1}$ and $\alpha(y)=y$ is shown to respect the displayed relations, so it defines an automorphism.
+- atom: grp.solvable.abelian-quotient-criterion
+  capability: apply
+  reason: Since $G/\langle x\rangle$ is abelian and $[x, y]=x^3$ generates $\langle x\rangle$, the criterion gives $G' = \langle x\rangle$.
+- atom: grp.nilpotent.lower-central-series
+  capability: apply
+  reason: The closing computation uses that the lower central series stops at $\gamma_2 = \gamma_3 = \langle x\rangle$.
+- atom: grp.zoo.c7-c3
+  capability: read
+  reason: The counterexample is the non-abelian group $C_7 \rtimes C_3$ of order $21$, with generators of orders $7$ and $3$ fulfilling $bab^{-1}=a^2$, as defined there.
 annotations:
   technique_note:
   - '[[tech.induct-along-a-series]], [[tech.check-on-generators]].'

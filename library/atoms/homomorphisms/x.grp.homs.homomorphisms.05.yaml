@@ -21,3 +21,13 @@ task:
   marking: rule
   form: order-lines
 references: []
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The lines to order speak of injectivity, the kernel and the identity, so the definition of homomorphism and kernel is needed.
+- atom: grp.homs.hom-preserves-structure
+  capability: read
+  reason: Lines B and G use that a homomorphism sends the identity to the identity and sends inverses to inverses, so this result must be available.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Line F uses the word commute, which the definition of commuting elements supplies.

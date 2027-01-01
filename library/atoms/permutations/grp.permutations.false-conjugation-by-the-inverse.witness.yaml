@@ -12,3 +12,10 @@ source:
   last: 413
 refutes: grp.permutations.false-conjugation-by-the-inverse
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The witness computes with the cycles $\sigma=(1 2 3)$ and $\tau=(1 2)$ and with their products, so cycle notation is used.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: The equality $\sigma \tau \sigma^{-1}=(\sigma(1) \sigma(2))$ is the relabelling rule for a conjugated permutation.

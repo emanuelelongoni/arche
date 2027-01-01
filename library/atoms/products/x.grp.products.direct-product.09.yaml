@@ -14,3 +14,19 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The diagonal $\Delta$ is defined inside the direct product $G \times G$.
+- atom: grp.foundations.subgroup
+  capability: read
+  reason: The first claim is that $\Delta$ is a subgroup of $G \times G$.
+- atom: grp.foundations.isomorphic-groups
+  capability: read
+  reason: The first claim also asks for an isomorphism $\Delta \cong G$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The second claim concerns whether $\Delta$ is normal in $G \times G$.
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: The normality condition is equivalent to $G$ being abelian, so commutativity is part of the problem.

@@ -24,6 +24,31 @@ references:
 - grp.nilpotent.powers-land-in-subgroups-of-finite-index
 - grp.nilpotent.subgroups-split-over-primes
 - tech.act-on-cosets
+requires:
+- atom: grp.actions.n-factorial
+  capability: apply
+  reason: This result identifies the kernel $K$ of the action on the $n$ cosets as normal and gives $[G:K]\le n!$.
+- atom: grp.nilpotent.subgroups-subnormal
+  capability: apply
+  reason: It makes every subgroup of the nilpotent group $G$ subnormal, so the theorem on powers landing in $H$ applies to $H$.
+- atom: grp.nilpotent.powers-land-in-subgroups-of-finite-index
+  capability: apply
+  reason: It gives $(g^{-1}xg)^n\in H$ for each $g$, which is precisely $g^{-1}x^ng\in H$.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The quotient $G/K$ is the group in which every element is shown to have order dividing $n$.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: If a prime $q$ divides $|G/K|$, Cauchy's theorem supplies an element of order $q$ in $G/K$.
+- atom: grp.zoo.s3-classes-and-centre
+  capability: apply
+  reason: The example uses that the three transpositions of $S_3$ are conjugate, so the conjugates of $\langle(1\,2)\rangle$ meet in $1$.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Part (c) asks whether a subgroup inside $H$ is normal in $S_3$, and concludes that only $1$ is.
+- atom: grp.cosets.index
+  capability: read
+  reason: The example computes the index $6$ of $1$ in $S_3$ and compares its prime divisors with $n=3$.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]].'

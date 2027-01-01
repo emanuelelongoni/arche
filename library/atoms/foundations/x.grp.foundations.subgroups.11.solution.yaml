@@ -22,17 +22,43 @@ source:
 solves: x.grp.foundations.subgroups.11
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to
-    look, by (b).'
+  citation: '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by
+    (b).'
 references:
 - grp.cosets.false-product-is-subgroup
 - grp.cosets.lagrange
 - grp.cosets.product-is-subgroup
 - tech.search-the-small-groups-first
+requires:
+- atom: grp.zoo.s3
+  capability: apply
+  reason: Part (a) uses $S_3$ with $H=\lbrace e,(1\,2)\rbrace$ and $K=\lbrace e,(1\,3)\rbrace$, and evaluates $(1\,2)(1\,3)=(1\,3\,2)$ and $(1\,3)(1\,2)=(1\,2\,3)$.
+- atom: grp.foundations.subgroup-tests
+  capability: apply
+  reason: Part (b) verifies $e=ee$ and closure under $(hk)(h'k')^{-1}$, and then concludes $HK\le G$ by the subgroup tests.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: In part (b) the abelian law allows $(hk)(h'k')^{-1}$ to be rearranged into $(hh'^{-1})(kk'^{-1})$, and in part (c) the phrase $ab=ba$ is commutation.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The formula $(hk)(h'k')^{-1}$ is expanded using the inverse of the product $h'k'$.
+- atom: grp.foundations.cancellation-left
+  capability: apply
+  reason: The equalities among $e,a,b,ab,ba$ and the cases $aba=a$ or $aba=ab$ use cancelling a factor on the left.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: The equalities among $e,a,b,ab,ba$ and the case $aba=ba$ use cancelling a factor on the right.
+- atom: grp.foundations.laws-of-exponents
+  capability: apply
+  reason: The cases turn on $a^2=e$ and on the deduction $b=a^{-2}=e$ when $aba=e$.
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by
-    (b).'
+  - '[[tech.search-the-small-groups-first]]: the first non-abelian group is the first place to look, by (b).'
   related_uses:
   - When $HK$ is a subgroup is settled in [[grp.cosets.product-is-subgroup]], and this witness is [[grp.cosets.false-product-is-subgroup]].
     Here $|HK| = 4$ does not divide $6$, which is another proof that it is not a subgroup ([[grp.cosets.lagrange]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.subgroupsProduct
+  scope: Proves the S3 example with HK listed, the abelian case for all groups, that finite groups with fewer than
+    six elements are abelian so HK is a subgroup, the bound of six for any example and that S3 has six elements.

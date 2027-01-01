@@ -38,6 +38,40 @@ references:
 - grp.products.crt
 - tech.pair-off-with-an-involution
 - tech.search-the-small-groups-first
+requires:
+- atom: nt.division.coprime-divisor
+  capability: apply
+  reason: From $d_1d_2\mid d_1a'|B|$ one gets $d_2\mid a'|B|$, and since $\gcd(d_2,a')=1$ Euclid's lemma gives $d_2\mid |B|$.
+- atom: grp.abelian.clt-groups
+  capability: read
+  reason: The problem and both constructions use the definition of a CLT group as one having a subgroup of every order dividing its order.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group $U\times W$ in part (a) is a subgroup of $A\times B$ of order $d_1d_2=d$.
+- atom: grp.abelian.pair-c2xc6-and-a4
+  capability: apply
+  reason: It gives that the proper subgroups of $A_4$ have orders $1,2,3,4$ and that each is cyclic or is $V$, hence abelian.
+- atom: grp.abelian.converse-of-lagrange
+  capability: apply
+  reason: It makes each abelian proper subgroup of $A_4$ a CLT group.
+- atom: grp.abelian.eg-a4-not-clt
+  capability: apply
+  reason: It shows that $A_4$ itself is not CLT, giving the counterexample in part (b).
+- atom: grp.cosets.order-of-element-divides
+  capability: apply
+  reason: In a group of order $2p$, every element has order dividing $2p$, so only $1,2,p,2p$ can occur.
+- atom: grp.foundations.order-of-cyclic-group
+  capability: apply
+  reason: Elements of order $2$ and $p$ generate subgroups of those orders, as needed when looking for the required subgroups.
+- atom: grp.foundations.order-of-power
+  capability: apply
+  reason: If an element had order $2p$, its square would have order $p$, which is excluded in the argument.
+- atom: grp.foundations.inverse-of-product
+  capability: apply
+  reason: The equalities $xy=(xy)^{-1}=y^{-1}x^{-1}=yx$ use the inverse-of-product rule together with $x^2=y^2=e$.
+- atom: grp.abelian.cauchy-abelian
+  capability: apply
+  reason: Once $G$ is abelian and $p$ divides $|G|$, Cauchy's theorem for abelian groups gives an element of order $p$, a contradiction.
 annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]] in (b); [[tech.pair-off-with-an-involution]] in (c), for the

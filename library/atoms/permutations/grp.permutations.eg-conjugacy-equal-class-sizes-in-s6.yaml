@@ -14,3 +14,19 @@ source:
   last: 404
 references:
 - grp.permutations.outer-automorphism-of-s6
+requires:
+- atom: grp.permutations.count-by-cycle-type
+  capability: apply
+  reason: The count $\binom{6}{2}=15$ of transpositions and the count $15$ of products of three disjoint transpositions are the cycle-type counts.
+- atom: grp.permutations.centraliser-order-from-cycle-type
+  capability: apply
+  reason: The two centraliser orders $2\cdot 4!=48$ and $2^3\cdot 3!=48$ are the values given by the centraliser formula for these cycle types.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: The statement that the two collections are different classes because their cycle types differ is the cycle-type criterion for conjugacy in $S_6$.
+- atom: grp.permutations.cycle-type
+  capability: read
+  reason: The comparison uses the cycle type of a transposition and of $(1\,2)(3\,4)(5\,6)$.
+- atom: grp.permutations.order-from-cycle-type
+  capability: apply
+  reason: The statement that both classes consist of elements of order $2$ is read from the lcm of the cycle lengths, which is $2$ for both.

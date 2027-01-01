@@ -18,3 +18,16 @@ source_proof_group:
 - grp.products.product-of-cyclics-cyclic-iff.proof-induction-from-two-factors
 references:
 - grp.products.product-abelian-iff
+requires:
+- atom: grp.products.product-of-cyclics-cyclic-iff.proof-orders-of-elements
+  capability: read
+  reason: The comparison sets the order proof that handles all factors at once beside the inductive proof, so the order proof must be read.
+- atom: grp.products.product-of-cyclics-cyclic-iff.proof-induction-from-two-factors
+  capability: read
+  reason: The comparison sets the inductive proof from two factors beside the order proof, so the inductive proof must be read.
+- atom: grp.products.product-abelian-iff
+  capability: read
+  reason: The comparison says both proofs need the step that factors of a cyclic product are cyclic, and the inductive proof quotes this proposition for that step.
+- atom: grp.products.lcm-equals-product
+  capability: read
+  reason: The order proof turns the question into the arithmetic statement of Lemma 3, so the criterion for the lcm to be the product is used.

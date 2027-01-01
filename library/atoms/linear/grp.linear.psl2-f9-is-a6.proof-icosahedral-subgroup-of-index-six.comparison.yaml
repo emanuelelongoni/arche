@@ -18,3 +18,10 @@ source_proof_group:
 - grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
 references:
 - grp.linear.eg-three-groups-of-order-720
+requires:
+- atom: grp.linear.psl2-f9-is-a6.proof-a6-acts-on-ten-points
+  capability: read
+  reason: The ten-splittings proof is followed for its formula-level isomorphism built from a generating set of $A_6$.
+- atom: grp.linear.psl2-f9-is-a6.proof-icosahedral-subgroup-of-index-six
+  capability: read
+  reason: The index-6 proof is followed for constructing a subgroup of index $6$ through the element of trace $\tau = 1 + i$.

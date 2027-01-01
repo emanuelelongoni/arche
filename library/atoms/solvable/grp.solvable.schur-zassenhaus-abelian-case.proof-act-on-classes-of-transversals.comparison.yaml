@@ -22,3 +22,16 @@ references:
 - grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
 - grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
 - x.grp.solvable.schur-zassenhaus.06
+requires:
+- atom: grp.solvable.schur-zassenhaus-abelian-case.proof-average-a-section
+  capability: read
+  reason: The comparison discusses the averaging proof, its multiplication of $m$ elements and its taking of an $m$-th root, so that proof must be known.
+- atom: grp.solvable.schur-zassenhaus-abelian-case.proof-act-on-classes-of-transversals
+  capability: read
+  reason: The comparison discusses the proof that lets the group act on classes of transversals, so that proof must be known.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The comparison writes a transversal $S_0$ and the invariant $\delta(S,S_0)$ for classes of transversals, so transversals must be defined.
+- atom: grp.actions.action
+  capability: read
+  reason: The transversal proof is described as an action of $g$ on the classes and an orbit of $N$, so the notion of group action is used.

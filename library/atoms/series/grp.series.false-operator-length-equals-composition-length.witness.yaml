@@ -13,3 +13,16 @@ source:
 refutes: grp.series.false-operator-length-equals-composition-length
 references:
 - grp.series.eg-chief-series-of-s4
+requires:
+- atom: grp.series.operator-composition-series
+  capability: recognise
+  reason: The $A_4$-composition length counts the steps of an $A_4$-composition series, so the absence of a proper nontrivial $A_4$-invariant subgroup gives length $1$.
+- atom: grp.series.composition-factors
+  capability: read
+  reason: The ordinary composition length records the number of composition factors with multiplicity, which is the value $2$ compared with the $A_4$-composition length $1$ of $V_4$.
+- atom: grp.zoo.a4-normal-subgroups
+  capability: apply
+  reason: The only normal subgroups of $A_4$ are the trivial subgroup, $V_4$ and $A_4$, so conjugation by $A_4$ leaves no proper nontrivial subgroup of $V_4$ invariant.
+- atom: grp.zoo.v4-subgroup-lattice
+  capability: apply
+  reason: Every proper nontrivial subgroup of $V_4$ has order $2$, so any ordinary composition series of $V_4$ has two steps.

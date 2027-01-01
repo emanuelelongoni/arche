@@ -1,0 +1,206 @@
+owner: dev.set.choice.prediction.lamp-without-a-law
+piles:
+- name: beliefs
+  title: Beliefs and errors
+  show: 2
+  place: after the recall on the errors
+  note: >-
+    *After an error every later belief stands later in the row.* So look for the first belief among the errors. And on the
+    line: after each error comes a stretch without any.
+  items:
+  - id: dev.set.choice.prediction.lamp-without-a-law/run-forecaster
+    marks:
+      purpose: run
+      capability: apply
+      about:
+      - set.choice.prediction
+      needs: []
+      world: five histories
+      load: 2
+      belief: The forecaster goes back to an earlier history if it was nearly right.
+    form: numbers
+    question: >-
+      Four moments, and the row of histories begins with $0000$, $1111$, $0101$, $0011$, $0010$, and after that
+      come all the others. (Each sign is the colour at one moment.) The true history is $0010$. Give the number
+      of errors, and the place in the row of the history that is believed at the last moment.
+    rows:
+    - errors
+    - place of the last belief
+    answer:
+    - 2
+    - 4
+    explanation: >-
+      At the first moment $0000$ is believed, and $0$ is right. At the second, $0000$ fits still, and $0$ is right.
+      At the third it names $0$, but the truth is $1$: the first error. Now $001$ has been seen. The first history
+      that fits is $0011$, and it stands at the fourth place. It names $1$ for the last moment, and the truth is
+      $0$: the second error. The true history comes only after that.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.prediction.lamp-without-a-law/well-ordered-errors
+    marks:
+      purpose: possible-errors
+      capability: recognise
+      about:
+      - set.choice.prediction
+      needs: []
+      world: sets of moments
+      load: 2
+      belief: Every countable set of moments can be the set of errors.
+    form: choice
+    many: true
+    question: >-
+      The moments are the real numbers, and there are two colours. Which of these sets can never be the set of all errors
+      of the forecaster who believes the first history that fits, whatever the true history is?
+    options:
+    - all fractions between $0$ and $1$
+    - all numbers $\frac1n$ with $n=1,2,3,\dots$
+    - all numbers $1-\frac1n$ with $n=1,2,3,\dots$
+    - all numbers $0,1,2,\dots$
+    notes:
+    - ''
+    - ''
+    - Look for a part without a first element.
+    - Look for a part without a first element.
+    answer:
+    - 0
+    - 1
+    explanation: >-
+      Every non-empty part of the set of the errors has a first element. Among the fractions
+      between $0$ and $1$ there is no first one, and among the numbers $\frac1n$ neither. So these two are excluded,
+      although they are countable. The other two do occur. Let the lamp follow the first history of the row
+      up to the first moment of the set, and there take the other colour. From then on let it follow the first history
+      that fits what has happened, up to the next moment of the set, and so on, and in the same way after all of them.
+      While the lamp follows such a history, this is the first one that fits, and the forecaster is right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.prediction.lamp-without-a-law/gap-after
+    marks:
+      purpose: gaps
+      capability: explain
+      about:
+      - set.choice.well-ordered-reals
+      needs: []
+      world: well-ordered sets of numbers
+      load: 2
+      belief: In a countable well-ordered set every element has a direct predecessor and a successor.
+    form: yesno
+    question: >-
+      Let $W$ be a set of real numbers that is well-ordered by the usual order, and let $w\in W$ be not its largest
+      element. Is there always an interval directly to the right of $w$ that contains no element of $W$?
+    answer: true
+    explanation: >-
+      Yes. The elements of $W$ that are larger than $w$ have a first one, $w'$, and between $w$ and $w'$ there is
+      none. To the *left* of $w$ there need not be such an interval. For $W=\lbrace1-\frac1n:n\ge1\rbrace\cup\lbrace1\rbrace$
+      the elements crowd together from the left towards $1$.
+    lean:
+      status: open
+      scope: To be written.
+- name: chance
+  title: What is fixed?
+  show: 2
+  place: after the part on the coins
+  note: >-
+    *For each history, or for each moment?* Read the order of the words. And do not forget what the forecaster needs:
+    a well-ordered row of all histories. The axiom says that there is one, and not which.
+  items:
+  - id: dev.set.choice.prediction.lamp-without-a-law/enemy-four
+    marks:
+      purpose: enemy
+      capability: apply
+      about:
+      - set.choice.prediction-sharp
+      needs: []
+      world: a method for four moments
+      load: 1
+      belief: The enemy needs to know the whole method at once.
+    form: choice
+    question: >-
+      The moments are $0,1,2,3$, and the colours are $0$ and $1$. Somebody always names the colour that the lamp
+      had last, and at the moment $0$ the colour $0$. Which history makes them wrong at every moment?
+    options:
+    - $0101$
+    - $1010$
+    - $1111$
+    - $1100$
+    notes:
+    - What is named at the moment $0$?
+    - ''
+    - What is named at the moment $1$?
+    - What is named at the moment $1$?
+    answer: 1
+    explanation: >-
+      At the moment $0$ they name $0$, so the lamp is $1$. Then they name $1$, and the lamp is $0$. Then they name
+      $0$, and the lamp is $1$, and so on. This gives $1010$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.prediction.lamp-without-a-law/which-statement
+    marks:
+      purpose: order-of-words
+      capability: state
+      about:
+      - set.choice.prediction
+      needs: []
+      world: statements about forecasts
+      load: 3
+      belief: Right at nearly all moments means a good chance at each moment.
+    form: choice
+    question: Which of these statements does the theorem contain, for moments on the real line?
+    options:
+    - There is a moment at which the forecaster is right for every history.
+    - For every history the forecaster is right at all moments with countably many exceptions.
+    - At each moment the forecaster is right with a chance larger than one half.
+    - >-
+      There is a countable set of moments outside of which the forecaster is right for every history.
+    notes:
+    - Change the colour at this moment only.
+    - ''
+    - Is a chance mentioned?
+    - May the exceptions depend on the history?
+    answer: 1
+    explanation: >-
+      The theorem says: for every history there are only countably many errors. The set of errors may depend on
+      the history. If there are at least two colours, no moment is safe for all histories: a history can be made wrong at any single moment. About chances the theorem does not speak.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.prediction.lamp-without-a-law/constructible
+    marks:
+      purpose: carry-out
+      capability: select
+      about:
+      - set.choice.prediction
+      needs: []
+      world: sets of moments
+      load: 2
+      belief: The forecaster can never be carried out.
+    form: choice
+    many: true
+    question: >-
+      The method needs a well-ordered row of all histories that are allowed. In which cases can one prove *without* an
+      axiom of choice that there is one? (Take for granted that the other axioms are free of contradictions.)
+    options:
+    - ten moments, two colours
+    - all real moments, two colours, all histories
+    - >-
+      all real moments, two colours, and only histories that change at finitely many fractions and are constant
+      on the stretches between
+    notes:
+    - ''
+    - Would this also put the real numbers in a well-ordered row?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      For ten moments and two colours there are $2^{10}$ histories,
+      and one writes them down one after the other. In the third case a history is given by finitely many fractions, the colours at
+      these, and the colours on the stretches between. Such descriptions are finite, so they fit into a list. Among all
+      histories on the line there is one for each real number $x$: on at $x$ and off at all other moments. So a
+      well-ordered row of all histories would give one of the real numbers, and it is quoted that without an axiom of
+      choice one cannot prove that there is one.
+    lean:
+      status: open
+      scope: To be written.

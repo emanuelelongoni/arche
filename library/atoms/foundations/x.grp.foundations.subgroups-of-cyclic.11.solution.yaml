@@ -22,10 +22,24 @@ references:
 - grp.foundations.subgroup-lattice-of-cyclic
 - grp.products.crt
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.foundations.subgroup-lattice-of-cyclic
+  capability: apply
+  reason: Part 4 gives $|A\cap B|=\gcd(r,s)=1$ and $|A\vee B|=\operatorname{lcm}(r,s)$.
+- atom: grp.foundations.join-of-subgroups
+  capability: apply
+  reason: It tells us that $A\vee B$ is a subgroup containing $A$ and $B$, hence containing every product $ab$ with $a\in A$ and $b\in B$.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The product rule for finite sets turns the bijection $A\times B\to AB$ into $|AB|=rs$.
 annotations:
   technique_note:
   - '[[tech.compare-sizes-to-force-equality]].'
   related_uses:
-  - The same count of products gives the product formula [[grp.cosets.product-formula]]; elements of coprime
-    orders combine in the same way in [[grp.foundations.commuting-coprime-orders]]; the case of the whole
-    group is [[grp.products.crt]].
+  - The same count of products gives the product formula [[grp.cosets.product-formula]]; elements of coprime orders
+    combine in the same way in [[grp.foundations.commuting-coprime-orders]]; the case of the whole group is [[grp.products.crt]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B28.lean
+  declaration: Arche.Lessons.Sol.L1.B28.coprime_subgroups_of_cyclic
+  scope: 'Proved in full for finite cyclic G: trivial intersection, the join has order rs, and each element of the
+    join is ab in exactly one way.'

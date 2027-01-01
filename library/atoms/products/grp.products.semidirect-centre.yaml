@@ -15,6 +15,16 @@ source:
   first: 238
   last: 246
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The theorem describes elements $(n,h)$ of $N\rtimes_\varphi H$, so the twisted multiplication of pairs must be known.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The theorem says which pairs are central and requires $h$ to lie in $Z(H)$.
+- atom: grp.homs.conjugation-automorphism
+  capability: read
+  reason: Condition 3 says that $\varphi_h$ is the automorphism of $N$ given by conjugation by $n^{-1}$.
 relations:
 - relation: generalises
   target: grp.products.centre-of-product

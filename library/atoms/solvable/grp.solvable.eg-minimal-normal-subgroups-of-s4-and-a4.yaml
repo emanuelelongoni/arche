@@ -20,3 +20,28 @@ references:
 - grp.permutations.a4-no-subgroup-of-order-6
 - grp.solvable.eg-maximal-subgroups-of-s4
 - grp.solvable.minimal-normal-irreducible-action
+requires:
+- atom: grp.series.minimal-normal-subgroup
+  capability: read
+  reason: The example finds that $V_4$ is the only minimal normal subgroup of $S_4$ and of $A_4$.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: Relabelling points shows that conjugation permutes the three double transpositions, and moves the fixed point of a $3$-cycle.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: A normal subgroup of $A_4$ containing a $3$-cycle has order $6$ or $12$, and this rules out $6$.
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: It gives $N/(N \cap A_4) \cong NA_4/A_4$, so $N \cap A_4$ has index at most $2$ in $N$.
+- atom: grp.sylow.normal-iff-unique
+  capability: apply
+  reason: A normal subgroup of order $8$ would be the only Sylow $2$-subgroup of $S_4$.
+- atom: grp.solvable.eg-maximal-subgroups-of-s4
+  capability: apply
+  reason: It shows that $S_4$ has three Sylow $2$-subgroups.
+- atom: grp.cosets.centraliser
+  capability: apply
+  reason: The action of $S_4$ on $V_4$ is studied through the centraliser $C_{S_4}(V_4)$.
+- atom: grp.solvable.minimal-normal-irreducible-action
+  capability: apply
+  reason: It lets you view $V_4$ as a plane over $\mathbb{F}_2$ on which $S_4/V_4$ acts irreducibly.

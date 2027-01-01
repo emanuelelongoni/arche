@@ -6,6 +6,8 @@ commission: order-168 in docs/proposals/levels/designs/no-simple-order.yaml
 purpose: >-
   For a reader who knows Sylow's theorems and the group of fractional linear maps modulo seven: how the word simple
   and the number 168 alone put coordinates on eight subgroups and so leave only one possible group.
+raised: 2026-12-27
+mathematics-changed: yes
 assumes:
   - {atom: grp.sylow.counting, capability: apply}
   - {atom: grp.sylow.sylow-count-factorial, capability: apply}
@@ -18,6 +20,8 @@ Let $G$ be a simple group with $168 = 2^3 \cdot 3 \cdot 7$ elements. Nothing els
 $$z \mapsto \frac{az + b}{cz + d}, \qquad ad - bc = 1,$$
 
 on the eight points $0, 1, \ldots, 6, \infty$, where one computes modulo $7$.
+
+::live grp-small-simple/eight-points show=own
 
 :::write guess short | A guess
 Is $G$ this group? If it is, there must be eight things in $G$ that it moves. What could they be, and how could they get the names $0, 1, \ldots, 6, \infty$?
@@ -127,6 +131,8 @@ The maps $z \mapsto z + 1$ and $z \mapsto -\frac{1}{z}$ alone generate $PSL_2(\m
 :::
 
 So the group itself has given us [the map][^inversion] $z \mapsto -\frac{1}{z}$.
+
+::live grp-small-simple/eight-points show=last
 
 [^inversion]: ![inversion]
   The dotted lines are the map $z \mapsto -\frac{1}{z}$, and the arrows are $q$. The lines carry $1 \mapsto 2 \mapsto 4$ to $6$, $3$, $5$. This is the way against the arrows, as $tqt^{-1} = q^{-1}$ demands.

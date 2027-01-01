@@ -31,6 +31,37 @@ references:
 - grp.sylow.counting
 - grp.zoo.f20
 - tech.act-on-normal-subgroup-by-automorphisms
+requires:
+- atom: grp.sylow.counting
+  capability: apply
+  reason: The number of Sylow $5$-subgroups is $1$ modulo $5$ and divides $4$, so the theorem forces a unique and hence normal Sylow subgroup $P$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: Since $P$ has prime order $5$, the corollary gives $P \cong C_5$.
+- atom: grp.extensions.schur-zassenhaus-abelian-kernel
+  capability: apply
+  reason: Because $|P| = 5$ is prime to its index $4$, the theorem gives a complement $K$ of order $4$.
+- atom: grp.extensions.split-iff-complement
+  capability: apply
+  reason: It identifies the decomposition with $P \cap K = \lbrace e \rbrace$ as $C_5 \rtimes_\varphi K$ with the conjugation action.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The coordinate multiplication in $C_5 \rtimes_\varphi K$ is used when changing $\varphi$ by an automorphism of $K$ and when comparing the possible actions.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: The computation $\operatorname{Aut}(C_5) \cong (\mathbb{Z}/5)^\times = \lbrace 1, 2, 3, 4 \rbrace$ and its generator $2$ come from this theorem.
+- atom: grp.classification.order-4
+  capability: apply
+  reason: Since $K$ has order $4$, the classification yields the two possibilities $C_4$ and $V_4$.
+- atom: grp.products.crt
+  capability: apply
+  reason: The identification $C_5 \times C_4 \cong C_{20}$ uses the coprime cyclic-factor form of this theorem.
+- atom: grp.homs.aut-of-v4
+  capability: apply
+  reason: For $K = V_4$, the fact that $\operatorname{Aut}(V_4)$ permutes the three non-identity elements in every way makes all nontrivial actions equivalent.
+- atom: grp.zoo.f20
+  capability: read
+  reason: This definition gives the Frobenius group as the maps $z \mapsto \lambda z + \beta$ of $\mathbb{F}_5$, which is the group named for $\varphi(u) = 2$ and has the five involutions $z \mapsto -z + \beta$.
 annotations:
   technique_note:
   - '[[tech.act-on-normal-subgroup-by-automorphisms]]: the complement acts on the normal $C_5$ through

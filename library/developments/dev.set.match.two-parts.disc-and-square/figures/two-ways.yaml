@@ -1,0 +1,35 @@
+# The two proofs that two sets which fit into each other have the same size. What stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise to one goal, a bijection made of f on one part and of g backwards on the other. Left stem: repair the clashes, collecting everybody
+  who is forced to use f. Right stem: follow each element back along its line of ancestors. Both stand on the same ground: the two maps are injective, so
+  nobody has two parents.
+caption: 'On the left one starts with those who have no parent in $Y$ and goes forward. On the right one starts with any element and goes back. $X$ and $Y$ are kept apart, even if they have common elements. Whoever is forced to use $f$ is exactly somebody whose line begins in $X$.'
+height: {wide: 556, narrow: 616}
+ground: {wide: 418, narrow: 474}
+rooms:
+  goal:
+    text: 'A bijection, made of $f$ on one part<br>and of $g$ backwards on the other'
+    wide: [50, 50, 54, 82]
+    narrow: [50, 50, 90, 82]
+    tone: goal
+  repair:
+    text: '**Repair**<br>collect all who are ever<br>forced to use $f$'
+    wide: [24, 240, 40, 112]
+    narrow: [25, 250, 48, 134]
+  ancestors:
+    text: '**Ancestors**<br>each line has a bijection<br>of its own'
+    wide: [76, 240, 40, 112]
+    narrow: [75, 250, 48, 134]
+  ground:
+    text: 'Both maps are injective:<br>nobody has two parents.'
+    wide: [50, 482, 50, 96]
+    narrow: [50, 542, 80, 100]
+    tone: ground
+struts:
+  - [repair, goal, 14, -20]
+  - [ancestors, goal, 14, 20]
+  - [ground, repair, 14, -20]
+  - [ground, ancestors, 14, 20]
+routes:
+  - {text: forward, wide: [18, 136], narrow: [14, 142]}
+  - {text: back, wide: [82, 136], narrow: [86, 142]}

@@ -4,7 +4,8 @@ cluster: sylow
 status: draft
 refutes: grp.sylow.false-element-of-full-p-power-order
 title: The four-group has no element of order four
-gist: In $V_4$ the full power of $2$ is $4$ and every element other than the identity has order $2$; $A_4$ does the same among groups that are not $p$-groups.
+gist: In $V_4$ the full power of $2$ is $4$ and every element other than the identity has order $2$. The group $A_4$,
+  which is not a $p$-group, has no element of order $4$ either.
 body: |-
   *The witnesses*
 
@@ -18,14 +19,31 @@ parts:
   title: The witnesses
 - id: failure
   title: Where the argument fails
-  reason: A subgroup of order $p^n$ is found in every proof, and none of them finds a generator for it.
+  reason: Every proof finds a subgroup of order $p^n$, and none of them shows that one element generates it when
+    $n \ge 2$.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 388
   last: 396
 references:
 - grp.sylow.existence.proof-class-equation-induction
+requires:
+- atom: grp.zoo.v4
+  capability: read
+  reason: The witness is the group $V_4 = \lbrace e, a, b, ab \rbrace$, whose multiplication and element orders are supplied by that definition.
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Checking that each of $a$, $b$ and $ab$ has order $2$ uses the definition of the order of an element.
 relations:
 - relation: illuminates
   target: grp.sylow.existence.proof-class-equation-induction
-  reason: In its second case that proof lifts a subgroup from the quotient by a central subgroup of order $p$, and the four-group shows that the lift of a cyclic group need not be cyclic.
+  reason: In its second case that proof lifts a subgroup from the quotient by a central subgroup of order $p$, and
+    the four-group shows that the lift of a cyclic group need not be cyclic.
+lean:
+  path: lean/Arche/Lessons/Sol/L5/S8.lean
+  declaration: Arche.Lessons.Sol.L5.S8.fullOrderWitness
+  scope: 'The element orders in V4 and A4, that D6 has order 12 and no element of order 4, both minimality statements, cyclicity of a subgroup
+    of order p^n for n at most 1, a central subgroup of order 2 in V4 with cyclic quotient while V4 is not cyclic,
+    and the negation of the claim. Left out: the description of how the inductive existence proof finds its subgroup.
+    That from n = 2 on the subgroup need not be cyclic is shown only for p = 2 and n = 2 (in V4), not for other
+    p and n.'

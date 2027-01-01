@@ -14,6 +14,19 @@ source:
   first: 198
   last: 205
 references: []
+requires:
+- atom: grp.products.direct-product
+  capability: read
+  reason: The subgroups $G\times 1$ and $1\times H$ and the ambient group $G\times H$ come from the external direct product.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis $N\trianglelefteq G\times H$ and the description of all such normal subgroups require the notion of a normal subgroup.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The conclusion speaks of $Z(G)\times Z(H)=Z(G\times H)$ and of subgroups of $Z(G)$ and $Z(H)$.
+- atom: grp.homs.simple-group
+  capability: read
+  reason: Part 2 assumes that $G$ and $H$ are simple and non-abelian.
 relations:
 - relation: same-idea-as
   target: grp.products.normal-trivial-intersection-commute

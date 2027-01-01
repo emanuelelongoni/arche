@@ -18,3 +18,10 @@ source:
   last: 370
 references:
 - grp.zoo.heisenberg-p
+requires:
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: The definition $N_G(H) = \lbrace (a, 0, c) \rbrace$ and the test by $g x g^{-1}$ use the normaliser of a subgroup.
+- atom: grp.homs.kernel-normal
+  capability: apply
+  reason: The conclusion that $N_G(H)$ is normal because it is the kernel of $(a, b, c) \mapsto b$ uses the theorem that kernels are normal.

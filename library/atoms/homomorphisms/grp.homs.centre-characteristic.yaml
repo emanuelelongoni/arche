@@ -16,3 +16,13 @@ source:
   last: 224
 references:
 - x.grp.homs.characteristic-subgroups.01
+requires:
+- atom: grp.homs.characteristic-subgroup
+  capability: read
+  reason: The conclusion is that these subgroups are characteristic.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The first part is about the centre.
+- atom: grp.homs.isomorphic-groups
+  capability: read
+  reason: The second part is about a subgroup that no other one is isomorphic to.

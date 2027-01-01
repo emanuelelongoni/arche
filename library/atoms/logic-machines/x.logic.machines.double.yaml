@@ -14,6 +14,10 @@ source:
   path: docs/proposals/levels/units/15-computation.yaml
   original: true
 references: []
+requires:
+- atom: logic.diagonal.register-machine
+  capability: read
+  reason: A register machine is started with $x$ in $R_1$ and must stop with $2x$ there, so the register machine model and its starting convention are the setting.
 exercises:
 - atom: logic.machines.shift
   capability: apply

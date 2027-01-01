@@ -21,6 +21,16 @@ references:
 - grp.solvable.central-commutator-powers
 - grp.solvable.eg-commutators-in-heisenberg
 - tech.compute-with-central-commutators
+requires:
+- atom: grp.solvable.central-commutator-powers
+  capability: apply
+  reason: It gives the missing step $[X^m,Y^n]=C^{mn}$ because $C$ commutes with both $X$ and $Y$.
+- atom: grp.nilpotent.unitriangular-nilpotent
+  capability: read
+  reason: The matrix elements are written as $(a,b,z)$ in $U_3(\mathbb Z)$, with the multiplication used to check the commutator.
+- atom: grp.solvable.commutator
+  capability: read
+  reason: The computation identifies $[X,Y]$ and $[X^m,Y^n]$ under the specified commutator convention.
 annotations:
   technique_note:
   - '[[tech.compute-with-central-commutators]].'

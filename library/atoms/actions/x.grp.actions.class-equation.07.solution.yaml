@@ -28,6 +28,28 @@ solves: x.grp.actions.class-equation.07
 techniques: []
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.foundations.conjugate-power
+  capability: apply
+  reason: From $srs^{-1}=r^{-1}$ the argument raises the conjugation to the $k$-th power to get $sr^ks^{-1}=r^{-k}$.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: The text says that powers of $r$ commute, which is the fact that cyclic groups are abelian.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: The condition $r^{2k}=e$ is converted into the divisibility $n$ divides $2k$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: For odd $n$, invertibility of $2$ modulo $n$ makes the residues $2j$ run through all residues as $j$ does.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: The computations determine the sets $\mathrm{cl}(r^k)$ and $\mathrm{cl}(r^ks)$ and hence the classes.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: The centre is read off from the rotations lying in one-element classes, while reflections are excluded because their classes have more than one element.
+- atom: grp.actions.class-equation
+  capability: read
+  reason: The two displayed sums are recognized as the class equation in the odd and even cases.
 annotations:
   technique_note:
   - None from the registry. Each conjugate is computed from the relation $s r^k = r^{-k} s$.

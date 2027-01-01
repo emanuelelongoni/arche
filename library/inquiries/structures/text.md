@@ -401,7 +401,7 @@ Show for growing $j$: for each choice of $j$ places $R$ and $S$ have the same sh
 For $j = 2$ this is given, and then it holds for $j = 1$ too. Let $j \ge 3$, and let the claim hold for $j - 1$ places. Take $j$ places and a list $r$ in $R$. Choose three of the places. For each of these three there is a list in $S$ that agrees with $r$ in the other $j - 1$ places. Take the middle one of these three lists. In each of the $j$ places at least two of the three agree with $r$. So the middle one agrees with $r$ in all of them, and it is in $S$. So the shadow of $R$ on these places lies in that of $S$, and conversely. For $j = k$ we have $R = S$.
 :::
 
-What was used of the middle? Only this: *if two of three are equal, it returns this one.* Kirby Baker and Alden Pixley proved in 1975 that [this one property is behind all theorems of this kind](https://math.colorado.edu/algebralogic/matt-valeriote1.html). The sand and the clocks cannot have such an operation, not even a hidden one that is put together from adding and subtracting.
+What was used of the middle? Only this: *if two of three are equal, it returns this one.* [Kirby Baker and Alden Pixley proved in 1975](https://arxiv.org/abs/2210.07383) that in a finite algebra there is no other way: if all parts that consist of lists are known from their shadows on pairs, then an operation with this property can be put together from the named ones. A clock with more than one hour cannot have such an operation, not even a hidden one that is put together from adding and subtracting.
 
 :::try nogroup
 Show it on the clock with two hours: no expression $m(x, y, z)$ made of $+$ and $-$ returns the value that occurs at least twice.
@@ -437,7 +437,7 @@ Three wires: $1$ and $2$, then $2$ and $3$, then $1$ and $2$ again. After the fi
 Four wires: $1$ and $2$, $3$ and $4$, then $1$ and $3$, $2$ and $4$. Now the smallest is at the top, since it won against its neighbour and then against the other winner. In the same way the largest is at the bottom. The last bridge between $2$ and $3$ orders the rest.
 :::
 
-How does one *test* a network? For $n$ wires the numbers can come in $n!$ orders. For $16$ wires that is more than twenty billion times a thousand. The piece tests something else. It lets only zeros and ones in.
+How does one *test* a network? For $n$ wires the numbers can come in $n!$ orders. For $16$ wires that is more than twenty million times a million. The piece tests something else. It lets only zeros and ones in.
 
 :::law Zeros and ones are enough
 If a network sorts every input of zeros and ones, it sorts every input of numbers.
@@ -489,7 +489,7 @@ The same test works for sets with $\cap$ and $\cup$: for each point ask whether 
 Equations between sets, and why three letters need eight tests.
 :::
 
-So with regard to $\min$ and $\max$ the numbers, the divisors and the sets are the same: they are built of a single brick with two elements. The clocks are different. A clock with $24$ hours can be seen through one with $8$ and one with $3$, but not through smaller ones.
+So with regard to $\min$ and $\max$ the numbers, the divisors and the sets are the same: they are built of a single brick with two elements. The clocks are different. A clock with $24$ hours can be seen through one with $8$ and one with $3$. Can the one with $8$ be replaced by smaller ones?
 
 :::try eight
 Show that the clock with eight hours cannot be told apart by maps to clocks with fewer hours that respect adding.
@@ -497,7 +497,7 @@ Show that the clock with eight hours cannot be told apart by maps to clocks with
 Let $f$ be such a map to a clock with $m < 8$ hours. The colours that belong to it are the remainders by a divisor $d$ of $8$, as we have seen for twelve hours. As there are at most $m < 8$ colours, $d$ is $1$, $2$ or $4$. In each case $0$ and $4$ have the same colour. So no such map tells $0$ from $4$.
 :::
 
-Eight hours are a brick. So the question arises what the bricks of each kind of world are. [Garrett Birkhoff showed](https://en.wikipedia.org/wiki/Subdirectly_irreducible_algebra) that there are always enough of them: every algebra can be seen completely through its shadows on bricks, that is on algebras that cannot themselves be seen completely through smaller shadows.
+Eight hours are a brick. So the question arises what the bricks of each kind of world are. [Garrett Birkhoff showed in 1944](https://en.wikipedia.org/wiki/Subdirect_product) that there are always enough of them: every algebra can be seen completely through its shadows on bricks, that is on algebras that cannot themselves be seen completely through smaller shadows.
 
 # What the pieces do not say
 @ Is a thing known when its pieces are known?

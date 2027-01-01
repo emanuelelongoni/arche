@@ -1,0 +1,136 @@
+# What the text states in its own words, for a certificate.
+- id: sand-rests
+  place: 'The law "The order does not matter", try ends, try order'
+  claim: 'Let $r, c \ge 1$ and let $F$ be the set of the $rc$ fields of an $r \times c$ rectangle, two fields being neighbours if they share a side. For $p : F \to \mathbb N$ and a field $f$ with $p(f) \ge 4$ let $T_f p$ arise from $p$ by lowering the value at $f$ by $4$ and raising the value at each neighbour of $f$ by $1$. Then every sequence $p, T_{f_1}p, T_{f_2}T_{f_1}p, \dots$, in which each step is allowed, is finite. If two such sequences from the same $p$ end at $q$ and $q''$ with all values at most $3$, then $q = q''$, and each field occurs equally often among the $f_i$ of both.'
+  lean:
+    status: open
+- id: sand-adds
+  place: 'Try adding, try never'
+  claim: 'In the situation of `sand-rests` let $\mathrm{St}(p)$ be the final function, with all values at most $3$, and for $p, q$ with values at most $3$ let $p \oplus q = \mathrm{St}(p + q)$. Then $\oplus$ is commutative and associative, $p \oplus 0 = p$, and if $rc \ge 2$ and $p \neq 0$, then $p \oplus q \neq 0$ for all $q$.'
+  lean:
+    status: open
+- id: idempotent-power
+  place: 'Try ring'
+  claim: 'Let $S$ be a finite semigroup and $a \in S$. Then there is $k \ge 1$ with $a^k a^k = a^k$.'
+  lean:
+    status: open
+- id: group-in-the-middle
+  place: 'The law "The group in the middle", try kernel'
+  claim: 'Let $S$ be a finite nonempty commutative semigroup and $K = \{k \in S : \forall s \in S\ \exists t \in S,\ st = k\}$. Then $K$ is not empty, $sk \in K$ for all $s \in S$ and $k \in K$, and $K$ is a group with the operation of $S$.'
+  lean:
+    status: open
+- id: sand-identity
+  place: 'Try identity'
+  claim: 'In the situation of `sand-adds` let $K$ be the set of all $k$ with values at most $3$ such that for each $p$ with values at most $3$ there is $q$ with values at most $3$ and $p \oplus q = k$. Let $m$ be the function with value $6$ everywhere, $s = \mathrm{St}(m)$ and $x = \mathrm{St}(m - s)$. Then $x \in K$ and $x \oplus k = k$ for all $k \in K$. For the $2 \times 2$ board $x$ has the value $2$ everywhere, and for the $3 \times 3$ board the rows of $x$ are $2, 1, 2$ and $1, 0, 1$ and $2, 1, 2$.'
+  lean:
+    status: open
+- id: endings
+  place: 'Try endings, try six'
+  claim: 'For each $k \ge 1$ exactly four integers $e$ with $0 \le e < 10^k$ satisfy $e^2 \equiv e \pmod{10^k}$. For $k = 2$ they are $0, 1, 25, 76$, and for $k = 3$ they are $0, 1, 376, 625$. The set $\{2, 4, 6, 8\}$ is a group under multiplication modulo $10$, and its neutral element is $6$.'
+  lean:
+    status: open
+- id: clock-colourings
+  place: 'Try clock'
+  claim: 'An equivalence relation on $\mathbb Z/12$ is compatible with addition if and only if there is a divisor $d \ge 1$ of $12$ such that $x \sim y$ exactly if $d$ divides $x - y$. An equivalence relation on a finite linear order with $n \ge 1$ elements is compatible with $\max$ if and only if each class is an interval (if $x \le y \le z$ and $x \sim z$, then $x \sim y$), and there are exactly $2^{n-1}$ such relations.'
+  lean:
+    status: open
+- id: counting-colourings
+  place: 'Try counting'
+  claim: 'Let $\sim$ be an equivalence relation on the positive integers such that $x \sim y$ implies $x + c \sim y + c$ for all positive integers $c$. Then either $\sim$ is equality, or there are $s, p \ge 1$ such that $x \sim y$ holds exactly if $x = y$, or $x \ge s$, $y \ge s$ and $p$ divides $x - y$.'
+  lean:
+    status: open
+- id: field-forgets-nothing
+  place: 'Try signs'
+  claim: 'Let $F$ be a field and $\sim$ an equivalence relation on $F$ compatible with addition, subtraction and multiplication. Then $\sim$ is equality or $x \sim y$ for all $x, y \in F$.'
+  lean:
+    status: open
+- id: two-clocks
+  place: 'The law "Two clocks see everything", try hold, try best, try related, try count'
+  claim: 'On the $2 \times 2$ board with the fields $a, b$ in the first and $c, d$ in the second row, and with $K$ and $\oplus$ as in `sand-identity`, the map $\varphi(p) = (p(a) + 2p(b) + 2p(c) + 7p(d) \bmod 24,\ p(b) + 7p(c) + 4p(d) \bmod 8)$ satisfies $\varphi(T_f p) = \varphi(p)$ for each allowed toppling and $\varphi(p \oplus q) = \varphi(p) + \varphi(q)$. Its restriction to $K$ is a bijection onto $\mathbb Z/24 \times \mathbb Z/8$. In particular $K$ has $192$ elements. Also $p(a) - p(d) \bmod 4$ does not change under toppling.'
+  lean:
+    status: open
+- id: latin-bodies
+  place: 'Try nine'
+  claim: 'Let $B \subseteq \{1, 2, 3\}^3$ be such that each of the three projections of $B$ onto two coordinates is all of $\{1, 2, 3\}^2$. Then $B$ has at least $9$ elements, and exactly $12$ such sets have $9$ elements.'
+  lean:
+    status: open
+- id: groups-hide
+  place: 'Try groups'
+  claim: 'Let $G$ be a group with more than one element. Then there are two different subgroups of $G \times G \times G$ with the same image under each of the three projections onto two factors.'
+  lean:
+    status: open
+- id: middle-hides-nothing
+  place: 'The law "Nothing hidden from pairs", try middle, try longer'
+  claim: 'Let $A$ be a set with a map $m : A^3 \to A$ such that $m(x, x, y) = m(x, y, x) = m(y, x, x) = x$ for all $x, y$. Let $k \ge 2$ and let $R, S \subseteq A^k$ be closed under $m$ applied coordinate by coordinate. If for all $i < j$ the images of $R$ and $S$ under $v \mapsto (v_i, v_j)$ are equal, then $R = S$. The median on a linear order is such a map.'
+  lean:
+    status: open
+- id: clock-has-no-middle
+  place: 'The passage before try nogroup, try nogroup'
+  claim: 'Let $n \ge 2$. There are no integers $\alpha, \beta, \gamma$ such that $m(x, y, z) = \alpha x + \beta y + \gamma z$ on $\mathbb Z/n$ satisfies $m(x, x, y) = m(x, y, x) = m(y, x, x) = x$ for all $x, y$.'
+  lean:
+    status: open
+- id: zeros-and-ones
+  place: 'The law "Zeros and ones are enough", try threshold'
+  claim: 'Let $n \ge 1$, and let a network be a finite list of pairs $(i, j)$ with $1 \le i < j \le n$. It acts on $v \in L^n$, for a linear order $L$, by replacing, for each pair in turn, $(v_i, v_j)$ by $(\min(v_i, v_j), \max(v_i, v_j))$. If the result is non-decreasing for each $v \in \{0, 1\}^n$, then it is non-decreasing for each $v \in L^n$ and each linear order $L$.'
+  lean:
+    status: open
+- id: small-networks
+  place: 'Try four'
+  claim: 'With networks as in `zeros-and-ones`: the list $(1,2), (2,3), (1,2)$ sorts for $n = 3$, and $(1,2), (3,4), (1,3), (2,4), (2,3)$ sorts for $n = 4$.'
+  lean:
+    status: open
+- id: shadows-test-equations
+  place: 'Try equation'
+  claim: 'Let $A$ be an algebra of some signature and $f_i : A \to B_i$ a family of homomorphisms such that for $a \neq b$ in $A$ some $i$ has $f_i(a) \neq f_i(b)$. Let $s$ and $t$ be terms in finitely many variables. If $s = t$ holds in each $B_i$ for all values of the variables, then it holds in $A$ for all values.'
+  lean:
+    status: open
+- id: gcd-and-lcm
+  place: 'Try gcd'
+  claim: 'For all positive integers $a, b, c$: $\gcd(\operatorname{lcm}(a, b), \operatorname{lcm}(b, c), \operatorname{lcm}(c, a)) = \operatorname{lcm}(\gcd(a, b), \gcd(b, c), \gcd(c, a))$. More generally, let $s$ and $t$ be terms in two binary operations. If $s = t$ for all values in $\{0, 1\}$ with $\min$ and $\max$, then $s = t$ for all positive integers with $\gcd$ and $\operatorname{lcm}$.'
+  lean:
+    status: open
+- id: eight-is-a-brick
+  place: 'Try eight'
+  claim: 'Let $1 \le m < 8$ and let $f : \mathbb Z/8 \to \mathbb Z/m$ satisfy $f(x + y) = f(x) + f(y)$. Then $f(4) = f(0)$.'
+  lean:
+    status: open
+- id: rings-times-rings
+  place: 'Try howmany, and the passage on cancelling after it'
+  claim: 'For $m, n \ge 1$ every cycle of the permutation $(x, y) \mapsto (x + 1, y + 1)$ of $\mathbb Z/m \times \mathbb Z/n$ has length $\operatorname{lcm}(m, n)$, and there are $\gcd(m, n)$ cycles. Let $C_2$ be a set of two elements with the permutation that exchanges them, and $D$ a set of two elements with the identity. Then there is a bijection $C_2 \times C_2 \to C_2 \times D$ that commutes with the product permutations, and none $C_2 \to D$.'
+  lean:
+    status: open
+- id: integers-do-not-split
+  place: 'Try integers'
+  claim: 'If the group $\mathbb Z$ is isomorphic to $A \times B$, then $A$ or $B$ has one element. For integers $x \neq y$ there is $n \ge 1$ with $x \not\equiv y \pmod n$.'
+  lean:
+    status: open
+- id: hours-without-a-number
+  place: 'Try nonumber'
+  claim: 'There are integers $r_n$, $n \ge 1$, such that $r_n \equiv r_m \pmod m$ whenever $m$ divides $n$, and there is no integer $x$ with $x \equiv r_n \pmod n$ for all $n \ge 1$.'
+  lean:
+    status: open
+- id: five-things
+  place: 'Try three'
+  claim: 'Let $L = \{0, p, q, r, 1\}$ be the lattice with five elements in which $0 < p, q, r < 1$ and $p, q, r$ are pairwise incomparable. If $h : L \to \{0, 1\}$ satisfies $h(x \wedge y) = \min(h(x), h(y))$ and $h(x \vee y) = \max(h(x), h(y))$ for all $x, y$, then $h$ is constant.'
+  lean:
+    status: open
+- id: sand-on-a-strip
+  place: 'Try strip'
+  claim: 'Let $n \ge 2$. For $p : \{1, \dots, n\} \to \mathbb N$ and $i$ with $p(i) \ge 2$ let a toppling lower $p(i)$ by $2$ and raise $p(i - 1)$ and $p(i + 1)$ by $1$, as far as these places exist. Each sequence of topplings ends, and the end $\mathrm{St}(p)$ with values at most $1$ does not depend on the order. Let $p \oplus q = \mathrm{St}(p + q)$ and let $K$ be the set of all $k$ with values at most $1$ that can be written as $p \oplus q$, with values of $q$ at most $1$, for each $p$ with values at most $1$. Then $p \mapsto \sum_i i\,p(i) \bmod (n + 1)$ is a bijection from $K$ to $\mathbb Z/(n + 1)$ that takes $\oplus$ to addition.'
+  lean:
+    status: open
+- id: reversed-input
+  place: 'Try reverse'
+  claim: 'Let $n \ge 1$, and let a network as in `zeros-and-ones` consist only of pairs $(i, i + 1)$. If it turns $(n, n - 1, \dots, 1)$ into $(1, 2, \dots, n)$, then its result is non-decreasing for each $v \in L^n$ and each linear order $L$.'
+  lean:
+    status: open
+- id: squarefree-endings
+  place: 'Try squarefree'
+  claim: 'Let $n \ge 2$. For each $a \in \mathbb Z/n$ there is $k \ge 2$ with $a^k = a$ if and only if $n$ is not divisible by the square of a prime. If $a^k = a$ with $k \ge 2$ in $\mathbb Z/n$, then $\{a, a^2, \dots, a^{k-1}\}$ is a group under multiplication with neutral element $a^{k-1}$.'
+  lean:
+    status: open
+- id: cancel-rings
+  place: 'Try cancel'
+  claim: 'Let $A, B, C$ be finite sets with permutations $\alpha, \beta, \gamma$, and let $\gamma$ have a fixed point. If there is a bijection $A \times C \to B \times C$ that takes $\alpha \times \gamma$ to $\beta \times \gamma$, then there is a bijection $A \to B$ that takes $\alpha$ to $\beta$.'
+  lean:
+    status: open

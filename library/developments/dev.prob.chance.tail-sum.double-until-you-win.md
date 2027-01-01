@@ -118,7 +118,7 @@ This is the [Petersburg game][^petersburg]. If averages were all that matters, e
 
 $$1 + 1 + \dots + 1 + 2^k\left(\frac1{2^{k+1}} + \frac1{2^{k+2}} + \cdots\right) = k + 1 .$$
 
-A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *The infinite average comes only from payments that no bank can make.*
+A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. For a bank that is a million times richer it is worth about $41$. *Every single payment is finite. But no bank can promise all of them, and if the payments have any limit, the average is finite.*
 
 ::drills bets
 
@@ -127,7 +127,7 @@ A bank with about a million coins, $k = 20$, makes the game worth $21$ coins. Fo
 When can no debt slip away like this? There are two safe cases, the same as for [tables in general](/read/dev.ana.exchange.double-sum.coins-and-debts).
 
 - *No entry is negative.* Where nobody owes anything, both orders give the same, a number or $\infty$.
-- *The entries without their signs have a finite sum.* For bets this means that $E(|X_1|) + E(|X_2|) + \cdots$ is finite. Then the average of the sum is the sum of the averages.
+- *The entries without their signs have a finite sum.* For bets this means that $E(|X_1|) + E(|X_2|) + \cdots$ is finite. Then, at every outcome with a weight above zero, the bets have a finite sum even without their signs. If one calls the total $0$ where the bets have no sum, which can happen only at outcomes of weight zero, the average of the total is the sum of the averages.
 
 :::pause
 Which of the two conditions does the player who doubles break, and how badly?

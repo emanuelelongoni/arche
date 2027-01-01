@@ -1,6 +1,6 @@
 # How a text becomes as good as we can make it
 
-*Version 1 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
+*Version 2 of the checklist, 1 January 2027. Opus 5.6 wrote it from the work of the night before, and tried it on a few readings. The owner has not yet ruled on the names used here.*
 
 Three sessions make a text, and only then is it verified. It would be odd to read a lesson five times for mistakes and only once to make it excellent.
 
@@ -11,13 +11,16 @@ Three sessions make a text, and only then is it verified. It would be odd to rea
 | **Spark** | a third one | Is there something that only this text can have? | [spark.md](briefs/spark.md) |
 | *Check* | a fresh reader | Is every sentence true, and is the floor met? | [check.md](briefs/check.md) |
 
-All four are Opus 5.6. Each pass is usually shorter than the one before. The check comes last, because each pass brings new sentences and some of these are false. **Astra reads a text only after all three passes** (the owner, 1 January 2027). Lean certificates and the release follow, as [AGENTS.md](../../AGENTS.md) and [docs/releases](../releases/README.md) say.
+Before a lift there can be a **design** ([design.md](briefs/design.md)): several sessions think of the page anew, and the lift writes it from the best of their ideas.
+
+All of them are Opus 5.6. Each pass is usually shorter than the one before. The check comes last, because each pass brings new sentences and some of these are false. **Astra reads a text only after all three passes** (the owner, 1 January 2027). Lean certificates and the release follow, as [AGENTS.md](../../AGENTS.md) and [docs/releases](../releases/README.md) say.
 
 ## Words
 
 - **Floor**: what every text has. Nobody argues whether an item of the floor applies; if it has a `where`, the text either has such a thing or not.
 - **Palette**: ideas that have worked. Nobody has to use one.
 - **Lift**: the second pass. We do not say "raise" for it, because `raised:` in the front matter already means the form of 27 December 2026.
+- **Design**: the conception of a text, before its sentences. An edit does not change it.
 - **Spark**: the one thing that could stand on no other page.
 - **Slip** and **short**: a slip is mended in minutes. Short means that the text needs a new thought.
 - **Reference**: a text against which others are held.
@@ -26,10 +29,11 @@ All four are Opus 5.6. Each pass is usually shorter than the one before. The che
 
 **1. The floor**, in [checklist.yaml](checklist.yaml). It finds what is missing and says what to do. It does not say how good a text is, and the number of its gaps is not a mark. In the trial a draft and its lifted version had nearly the same number of gaps, while blind readers preferred the lifted one every time.
 
-**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. Use it in two ways:
+**2. The blind comparison**, by [compare.md](briefs/compare.md). A reader gets two texts and does not know where they come from. The same reader then says what keeps the better one from being the best there is. Use it in three ways:
 
 - *old against new*, to see whether a lift was worth it. If the old version wins or ties, the lift goes back.
-- *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner may name another one or several.
+- *text against reference*, to see where a text stands. For now the reference is `dev.prob.chance.one-coin.three-friends`. This choice is the writer's, and the owner has not judged it. Better than the old version is not yet good enough.
+- *text against the best exposition that one can find elsewhere*. Copy it for this purpose only, and never into the repository.
 
 ## The record
 
@@ -48,10 +52,12 @@ python3 tools/quality.py                              # checks the checklist and
 
 One session leads, and gives each pass to a fresh subagent. It hands over the brief, the ID and the working tree, and nothing of its own opinion.
 
-1. Lift, then look at the page yourself. Commit.
-2. Spark. Commit.
-3. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
-4. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
+1. Read the text and ask the last question of the lift: would this be the best page on its question if every sentence were perfect? If not, or if many other texts rest on it, begin with the design. You answer this yourself; the lift may still send you back.
+2. Lift, then look at the page yourself. Commit.
+3. Spark. Commit.
+4. Comparison with the old version, and with the reference or the best exposition elsewhere. Work in what the severe reader says at the end, where you agree, and pay for each addition with a cut. Changes of this kind belong to the lift and the spark, so they come before the check.
+5. Check. Work its findings in, or let the one who did the spark do it. Somebody else reads the corrections. Then `note … check`, and commit.
+6. Open the pull request as [library/developments/README.md](../../library/developments/README.md) says, with the claims that are new. New mathematics means `mathematics-changed: yes`.
 
 Texts that share no file can go side by side. Two agents that use one server for the site must start it again after changes, because it reads the texts when it starts.
 
@@ -63,7 +69,9 @@ In the trial an older reading of 2,000 to 2,500 words took:
 | Lift | about 200,000 | 7 to 12 |
 | Spark | 135,000 to 160,000 | 4 to 6 |
 | Check | about 190,000 | 4 |
-| Blind comparison | 90,000 to 115,000 | under 1 |
+| Blind comparison | 90,000 to 130,000 | 1 to 2 |
+| Design: expositions and three designs | about 560,000 in all | 5, side by side |
+| Lift from a new design, with new tools | about 315,000 | 16 |
 
 The corrections, a second look at them and the work of the leading session come on top.
 
@@ -79,7 +87,7 @@ An audit ([audit.md](briefs/audit.md)) changes nothing and costs about a fifth o
 
 Every text moves something along a line from the particular to the universal:
 
-- A **spark** stands in one text. If the same idea has carried three texts, it enters the **palette**.
+- A **spark** stands in one text. If the idea could help other texts, it enters the **palette**, where it obliges nobody.
 - If readers miss an idea of the palette wherever it is absent, it enters the **floor**. The floor has at most twenty items. Beyond that, one has to go for one to come.
 - An item of the floor that every text meets, or that auditors read in different ways, is sharpened or goes.
 - A kind of fault that a later reader finds again and again, Astra, a beginner or an editor, goes into the item or the brief that should have caught it.
@@ -88,12 +96,21 @@ A change of meaning raises `version` by one, and the item gets this number as it
 
 ## Versions
 
+**2, 1 January 2027.** The floor is unchanged, so nothing that was checked with version 1 has to be checked again. New are the design, the comparison with the best that exists elsewhere, the severe question at its end, and five ideas in the palette. It comes from a second round on `dev.nt.squares.next.fifteen-steps`, after the owner had called its first lift superior but not ne plus ultra.
+
+- *Why the first round fell short.* The text then met nearly all of the floor. But its two theorems were proved by two standard methods that had nothing to do with each other, and no item of the floor asks for that. Editing had improved every part and left the plan as it was.
+- *What the second round did.* One session looked for the best expositions, and three designed the page from nothing. Two of the three found, without knowing of each other, a proof of three lines in place of the Chinese remainder theorem. It also says how far out the long gaps lie, which the old page could only quote.
+- *Is the result better?* Two blind readers preferred it to the first lift (84 and 82 per cent), one to the best essay on the same question that we could take from the web (93), and one to the reference (66, where the first round had 66 as well). All judges were Opus 5.6. The owner has not judged it yet. Until they have, the new page is only in pull request 3826, and the working branch still holds the older one.
+- *What the severe question brought.* The reader who preferred the page named eight things that kept it from being the best. Most of them were right, and the last section was written anew because of them, without the page growing.
+- *What broke.* The check found one false caption and eleven smaller points, and the reading of the corrections two more false sentences. So the second reading is not a formality.
+- *What we do not know.* This is one text. Whether a design is worth its price for every text is open, and so is whether one or two designs would do. Write down what you see.
+
 **1, 1 January 2027.** Made from what the second pass changed in the 37 readings of the night before (pull requests 3775, 3776, 3778, 3779), and from 394 findings of Astra on 36 of them. The trial:
 
-- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs a human reader too.
+- *Does a lift help?* Six blind comparisons, four of last night's readings and two older ones that were lifted and sparked for the trial. The later version won all six, with 80 to 88 per cent certainty. All judges were Opus 5.6, like the writers, so this needs human readers too. The owner compared one pair, the sums of two squares, and not blindly: "Superior in all respects. Not too long. Superior does not mean ne plus ultra."
 - *Is an audit reliable?* Two pairs of auditors worked on the same text without knowing of each other. They agreed on 18 of 18 and on 15 of 18 verdicts, and both pairs named the same best change.
 - *Does the floor find real gaps?* A reading about the Gibbs phenomenon never used this name. A page asked a question to which its tool opened on the answer.
 - *What was changed?* At first there was only `meets` and `short`, and every text came out short in about ten items, good ones too. So `slip` was added. With it a lifted text had no `short` left at its check.
 - *Against the reference* an older reading lost clearly (85 per cent), and after lift and spark narrowly (66 per cent).
 - *What the passes broke:* the check of the two readings found one false sentence and twelve places that mislead or do not work, two of them older than the lift. The false sentence, a takeaway, had lost a condition of its theorem. This is the commonest fault in Astra's findings as well, and the item `copies` comes from it.
-- *What is not solved:* length. Both texts grew, one from 2,400 to 3,600 words, although the brief asks for cuts, and the blind readers found both heavier towards the end. The next version should deal with this.
+- *Length.* Both texts grew, one from 2,400 to 3,600 words, and the blind readers found both heavier towards the end. The owner did not find the one on squares too long. So the brief for the lift has no limit any more, and only asks that each part earns its place. The owner has not judged the longer one.

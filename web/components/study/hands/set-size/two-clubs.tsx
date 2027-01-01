@@ -20,7 +20,7 @@ export default function TwoClubs() {
   const clubs = ends.map((n) => club(steps(n)));
   const both = common(clubs[0], clubs[1]);
   const same = ends[0] === ends[1];
-  // A press on any number leads the chosen branch through it, and from there on by doubling.
+  // A press on a number of the chosen branch changes nothing. A press elsewhere leads the branch through that number, and from there on by doubling.
   const lead = (n: number) => {
     let m = n;
     while (m < 2 ** (ROWS - 1)) m = clubs[who].includes(m) ? clubs[who][clubs[who].indexOf(m) + 1] : 2 * m;
@@ -31,7 +31,7 @@ export default function TwoClubs() {
       <div className="hands__acts">
         <Choose label="Which club is led" names={["first club", "second club"]} at={who} on={setWho} />
       </div>
-      <svg viewBox="0 0 640 318" className="art" role="group" aria-label="A tree of the numbers from 1 to 31. Below each number stand its double and its double plus one.">
+      <svg viewBox="0 0 640 318" className="art" role="group" aria-label="A tree of the numbers from 1 to 31. Below each number from 1 to 15 stand its double and its double plus one.">
         {all.slice(1).map((n) => {
           const m = n >> 1;
           const on = clubs.map((c) => c.includes(n));

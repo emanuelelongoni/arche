@@ -590,7 +590,7 @@ If $u' < \frac15$, the step $1$ stays in the window. If $u' \geq \sqrt2 - 1$, th
 
 ## Still open
 
-- Is there an embedding of $\mathbb Q(\pi, e)$ into itself that exchanges $\pi$ and $e$? If the two satisfy no equation together, there is one: then each of them is as free as if the other were not there. It is [not known](https://openproblemgarden.org/op/algebraic_independence_of_pi_and_e) whether they satisfy one. Nobody can even say whether $\pi + e$ is a fraction.
+- Is there an embedding of $\mathbb Q(\pi, e)$ into itself that exchanges $\pi$ and $e$? If the two satisfy no equation together, there is one: then each of them is as free as if the other were not there. For a very long time nobody could even exclude that $\pi + e$ is a fraction. In December 2026 a proof was announced of a much more general statement, [Schanuel's conjecture](https://mathworld.wolfram.com/SchanuelsConjecture.html), and from it follows that they satisfy no equation. A formal version of it has been checked by computer. As far as we know, no expert has yet published a review of the written proof.
 - If a square can be laid with rectangles of the shape $r$, our method finds a way. How few rectangles are enough, for a given $r$? We know of no formula. For the shape $q + \sqrt2$ look at the piece just behind the border, and try to do with fewer.
 
 :::answer 3

@@ -12,7 +12,7 @@ The readings of this design show what an embedding is, when an extension is norm
 | Hilbert 1902, Siegel 1921, four squares | [arXiv 2005.06566](https://arxiv.org/abs/2005.06566), seen through a search |
 | Brooks, Smith, Stone and Tutte 1940, squares and circuits | see the notes of `walks` |
 | Shechtman 1982, aluminium and manganese, order ten | [Quasicrystal](https://en.wikipedia.org/wiki/Quasicrystal), opened |
-| Not known whether e and pi satisfy an equation together | [Open Problem Garden](https://openproblemgarden.org/op/algebraic_independence_of_pi_and_e), and a manuscript of 2026, [arXiv 2606.17303](https://arxiv.org/abs/2606.17303), which still says so |
+| e and pi satisfy no equation together: announced December 2026 as a consequence of Schanuel's conjecture | [MathWorld](https://mathworld.wolfram.com/SchanuelsConjecture.html), [checks of the formal version](https://math.mit.edu/~drew/schanuel/), extracts; the same words as in `irrational` |
 
 **This will date:** "Still open".
 

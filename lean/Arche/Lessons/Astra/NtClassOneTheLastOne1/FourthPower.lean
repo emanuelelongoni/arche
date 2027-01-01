@@ -55,6 +55,31 @@ theorem illustration : Illustration := by
 theorem certificate :
     (∀ p : ℕ, ∀ h : PrimeData p, ClassOne p h → Claim p h) ∧ Illustration :=
   ⟨general,illustration⟩
+
+/-- The full revised statement of nt.class-one.fourth-power, including
+the comparison with 2 and the numerical illustration at 11. -/
+theorem certificate_with_comparison :
+    (∀ p : ℕ, ∀ h : PrimeData p, ClassOne p h → Claim p h) ∧
+    (∀ q : ℚ, q ^ 4 ≠ 2) ∧
+    (∃ w : ℝ, w ^ 4 = 2 ∧ w ∉ ℚ⟮(2 : ℝ)⟯) ∧
+    Illustration := by
+  have noRat (q : ℚ) : q ^ 4 ≠ 2 := by
+    intro he
+    apply Cubic.no_prime_square Nat.prime_two (q ^ 2)
+    rw [← pow_mul, show 2 * 2 = 4 by decide, he]
+    norm_num
+  have fourth : (√(√(2 : ℝ))) ^ 4 = 2 := by
+    rw [show 4 = 2 * 2 by decide, pow_mul,
+      Real.sq_sqrt (Real.sqrt_nonneg _), Real.sq_sqrt (by norm_num)]
+  refine ⟨certificate.1, noRat, ⟨_, fourth, ?_⟩, certificate.2⟩
+  intro hw
+  have hfield : ℚ⟮(2 : ℝ)⟯ = ⊥ :=
+    adjoin_simple_eq_bot_iff.mpr (ofNat_mem _ 2)
+  rw [hfield] at hw
+  obtain ⟨q, hq⟩ := IntermediateField.mem_bot.mp hw
+  change (q : ℝ) = _ at hq
+  rw [← hq] at fourth
+  exact noRat q (by exact_mod_cast fourth)
 end
 end Arche.Lessons.Astra.NtClassOneTheLastOne1.FourthPower
 

@@ -82,7 +82,7 @@ export default function Storeys() {
             {hit >= 0 ? `Here e to the z is ${GOALS[goal].name}.` : `Length ${dec(Math.hypot(...value))}, angle ${dec(z[1])} (${dec((z[1] * 180) / Math.PI, 1)}°).`}
           </p>
           <p>
-            <i>z</i> = {dec(z[0])} {z[1] < 0 ? "−" : "+"} {dec(Math.abs(z[1]))}
+            <i>z</i> ≈ {dec(z[0])} {z[1] < 0 ? "−" : "+"} {dec(Math.abs(z[1]))}
             <i>i</i>. {z[1] !== 0 ? "From 1 the way goes " : z[0] === 0 ? "The way does not leave 1." : "From 1 the way goes straight, without turning."}
             {z[1] === 0 ? "" : rounds < 1 - 1e-9 ? "a part of a round" : rounds < 1 + 1e-9 ? "once round 0" : "once round 0 and a part more"}
             {z[1] < 0 ? ", to the right." : z[1] > 0 ? ", to the left." : ""}

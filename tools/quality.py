@@ -6,6 +6,12 @@
     python3 tools/quality.py files <id>               the files of a text, and the mark of their state
     python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"
                                                       enter a pass: draft, lift, spark, check or audit
+    python3 tools/quality.py learned <id> worked|failed|nothing --about <item, brief or new> --seen-by writer|reader|owner
+                                    --by "Opus 5.6" --says "…"
+                                                      note what other texts can learn from this one
+    python3 tools/quality.py lessons [<branch> …]     the notes on which nobody has decided yet, here and on branches
+    python3 tools/quality.py decide <id>#<number> … --became "…"
+                                                      say what a note became in the checklist, or why nothing
 
 An audit brings its verdicts in a file: --verdicts audit.yaml, in the form of docs/quality/briefs/audit.md.
 docs/quality/README.md explains it all. The record says what was done, and not that the text is good.
@@ -15,6 +21,7 @@ import datetime
 import hashlib
 import pathlib
 import re
+import subprocess
 import sys
 
 import yaml
@@ -22,6 +29,8 @@ import yaml
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PASSES = ("draft", "lift", "spark", "check", "audit")
 ORDER = ("draft", "lift", "spark", "check")
+KINDS = ("worked", "failed", "nothing")
+SEEN_BY = ("writer", "reader", "owner")
 VERDICTS = ("meets", "slip", "short", "none")
 LIVE = re.compile(r"^:{2,3}live\s+([a-z0-9-]+/[a-z0-9-]+)", re.M)
 
@@ -104,7 +113,49 @@ def situation(record, now, items):
         return done, "check (the text has changed since)"
     if late := newer(check["checklist"], items):
         return done, f"look at the new items: {', '.join(late)}"
+    if not any(note["after"] > last["check"] for note in record.get("learned", [])):
+        return done, "note what other texts can learn from it (learned)"
     return done, "nothing"
+
+
+def subjects(items, root=ROOT):
+    """What a note can be about."""
+    return {i["id"] for part in ("floor", "palette") for i in items[part]} | {
+        p.stem for p in (root / "docs/quality/briefs").glob("*.md")} | {"new"}
+
+
+def wrong_note(entry, about):
+    bad = [f"`{k}` is missing" for k in ("kind", "by", "date", "checklist", "after", "says") if not entry.get(k)]
+    if entry.get("kind") not in KINDS:
+        bad.append("the kind is worked, failed or nothing")
+    elif entry["kind"] != "nothing":
+        if entry.get("about") not in about:
+            bad.append(f"{entry.get('about')} is no item of the checklist, no brief and not `new`")
+        if entry.get("seen_by") not in SEEN_BY:
+            bad.append("seen by whom: writer, reader or owner")
+    return bad
+
+
+def decisions(root=ROOT):
+    path = root / "docs/quality/decisions.yaml"
+    return (read(path) or {}) if path.exists() else {}
+
+
+def records_on(branch, root=ROOT):
+    """The records on another branch, which a lane has pushed and nobody has merged yet."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, capture_output=True, text=True, check=True).stdout
+    names = git("ls-tree", "--name-only", branch, "library/quality/").split()
+    return {pathlib.Path(n).stem: yaml.safe_load(git("show", f"{branch}:{n}")) for n in names if n.endswith(".yaml")}
+
+
+def undecided(records, decided):
+    """{what it is about: [(mark of the note, note)]}. Each note has the mark <id of the text>#<number>."""
+    found = {}
+    for text, record in sorted(records.items()):
+        for n, entry in enumerate(record.get("learned", []), 1):
+            if entry["kind"] != "nothing" and f"{text}#{n}" not in decided:
+                found.setdefault(entry["about"], []).append((f"{text}#{n}", entry))
+    return found
 
 
 def problems(root=ROOT):
@@ -134,6 +185,9 @@ def problems(root=ROOT):
                 bad.append(f"{where}: there is no version {entry.get('checklist')} of the checklist")
             if entry.get("pass") == "audit":
                 bad += [f"{where}: {b}" for b in wrong_verdicts(entry, floor)]
+        for n, entry in enumerate(record.get("learned") or [], 1):
+            bad += [f"{path.name}, note {n}: {b}" for b in wrong_note(entry, subjects(items, root))]
+    bad += [f"decisions.yaml: {mark} says nothing" for mark, became in decisions(root).items() if not became]
     return bad
 
 
@@ -165,9 +219,44 @@ def note(args, root=ROOT):
             raise SystemExit("\n".join(bad))
     record = read(path) if path.exists() else {"text": args.text, "passes": []}
     record["passes"].append(entry)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(yaml.safe_dump(record, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
+    write(path, record)
     print(f"{args.text}: {args.kind} entered. Next: {situation(record, entry['state'], items)[1]}")
+
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(content, sort_keys=False, allow_unicode=True, width=110), encoding="utf-8")
+
+
+def learned(args, root=ROOT):
+    items, path = checklist(root), root / f"library/quality/{args.text}.yaml"
+    if not path.exists():
+        raise SystemExit(f"{args.text} has no record yet: enter the pass first")
+    record = read(path)
+    entry = {"kind": args.kind, "about": args.about, "seen_by": args.seen_by, "by": args.by,
+             "date": datetime.date.today(), "checklist": items["version"], "after": len(record["passes"]),
+             "says": args.says}
+    entry = {k: v for k, v in entry.items() if v is not None}
+    if bad := wrong_note(entry, subjects(items, root)):
+        raise SystemExit("\n".join(bad))
+    record.setdefault("learned", []).append(entry)
+    write(path, record)
+    print(f"{args.text}#{len(record['learned'])} noted")
+
+
+def lessons(branches, root=ROOT):
+    records = {p.stem: read(p) for p in (root / "library/quality").glob("*.yaml")}
+    for branch in branches:
+        for text, record in records_on(branch, root).items():
+            if len(record.get("learned", [])) >= len(records.get(text, {}).get("learned", [])):
+                records[text] = record
+    found = undecided(records, decisions(root))
+    for about, notes in sorted(found.items(), key=lambda x: -len(x[1])):
+        print(f"{about}: {len({mark.split('#')[0] for mark, _ in notes})} texts")
+        for mark, entry in notes:
+            print(f"    {mark} {entry['kind']}, seen by the {entry['seen_by']}: {entry['says']}")
+    if not found:
+        print("no note waits for a decision")
 
 
 def main():
@@ -181,12 +270,31 @@ def main():
     n.add_argument("--by", required=True)
     n.add_argument("--says", required=True)
     n.add_argument("--verdicts")
+    w = sub.add_parser("learned")
+    w.add_argument("text")
+    w.add_argument("kind", choices=KINDS)
+    w.add_argument("--about")
+    w.add_argument("--seen-by", choices=SEEN_BY)
+    w.add_argument("--by", required=True)
+    w.add_argument("--says", required=True)
+    sub.add_parser("lessons").add_argument("branches", nargs="*")
+    d = sub.add_parser("decide")
+    d.add_argument("marks", nargs="+")
+    d.add_argument("--became", required=True)
     args = ap.parse_args()
     if args.command == "files":
         print(*(p.relative_to(ROOT) for p in files(args.text)), sep="\n")
         print("state", state(args.text))
     elif args.command == "note":
         note(args)
+    elif args.command == "learned":
+        learned(args)
+    elif args.command == "lessons":
+        lessons(args.branches)
+    elif args.command == "decide":
+        if odd := [m for m in args.marks if not re.fullmatch(r"dev\.[a-z0-9.-]+#[1-9][0-9]*", m)]:
+            raise SystemExit(f"a note is named <id of the text>#<number>: {', '.join(odd)}")
+        write(ROOT / "docs/quality/decisions.yaml", decisions() | {m: args.became for m in args.marks})
     elif args.command == "status":
         items = checklist()
         records = {p.stem: read(p) for p in (ROOT / "library/quality").glob("*.yaml")}

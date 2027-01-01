@@ -55,7 +55,7 @@ export const pieces = {
       });
       const s = row(0).join("").length, t = row(1).join("").length;
       if (s && t && s !== t) seg(svg, [26 + Math.min(s, t) * w, 34], [26 + Math.min(s, t) * w, 194], "cut");
-      says.textContent = X.bricksSay(row(0), row(1)), l.textContent = extra;
+      says.textContent = X.bricksSay(row(0), row(1), X.lists[k]), l.textContent = extra;
     };
     const add = (r, b) => () => {
       const n = [0, 1].map((q) => [...row(q), ...(q === r ? [b] : [])]);
@@ -75,10 +75,10 @@ export const pieces = {
     const draw = () => {
       svg.replaceChildren();
       const k = X.kinds[kind], p = 1 / (1 - k.m), x = (v) => 74 + (v / p) * 540;
-      // the outline of a bar is 1 wide and lies inside, so that the bar ends exactly at its ends
+      // the outline of a bar is 1 wide and lies inside, so that the bar ends exactly at its ends; the bar of row 0 has no outline
       for (let n = 0; n <= 6; n++) {
         text(svg, [54, 28 + n * 27], "small small--right", n);
-        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m); S("rect", { x: x(a) + 0.5, y: 14 + n * 27, width: x(b) - x(a) - 1, height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
+        for (const h of X.words(n)) { const [a, b] = X.bar(h, k.l, k.m), e = n ? 0.5 : 0; S("rect", { x: x(a) + e, y: 14 + n * 27, width: x(b) - x(a) - 2 * e, height: 18, class: n === 0 ? "bar bar--all" : h[0] === "D" ? "bar bar--d" : "bar bar--t" }, svg); }
       }
       w.forEach((h, i) => {
         const [a, b] = X.bar(h, k.l, k.m), y = 226 + i * 50;

@@ -24,7 +24,7 @@ Let us not go from family to family. Call all first children of the country to o
 :::pause
 How many girls are there among the first children, on average? And among the second children? Does it matter that only some families have a second child?
 +++
-Half of the first children are girls, on average. A second child is born only if the first one was a boy. But once it is born, it is a girl with the chance $\frac12$, like any other. So among the second children half are girls, too, and the same is true in each round.
+With $F$ couples there are $\frac F2$ girls among the first children, on average, and $\frac F4$ among the second, since a second daughter needs first a boy and then a girl. And this is half of what a round can give: a second child is born only if the first one was a boy, but once it is born, it is a girl with the chance $\frac12$, like any other. So whichever families take part in a round, the average number of girls in it is half the number of these families, even if there are none.
 :::
 
 [In each round there are as many girls as boys][^rounds] on average. So it is the same in the whole country. *The couples decide how many children are born. They do not decide what a child will be.*
@@ -32,7 +32,7 @@ Half of the first children are girls, on average. A second child is born only if
 [^shares]: The average over the families is $\frac12 \cdot 0 + \frac14 \cdot \frac12 + \frac18 \cdot \frac23 + \dots + \frac1{2^{10}} \cdot \frac9{10} + \frac1{2^{10}} \cdot 1 \approx 0.307$. The last term is for ten boys. In the other average the number of boys that a family has on average is divided by the number of children that it has on average. This is not the average share of boys in one small country. If it had a single family, that would be $0.307$ again.
 
 [^rounds]: ![rounds]
-  A column for each of sixteen families, a row for each round. Filled: a girl, and the family leaves the table. Open: a boy. Half of each row is filled, on average, as long as one counts the places that are taken.
+  A column for each of sixteen families, a row for each round. Filled: a girl, and the family leaves the table. Open: a boy. Given the families that take part in a round, the average number of girls in its row is half the number of these families, even if nobody takes part.
 
 But now ask each family which *part* of its children are boys, and take the average over the families. With the first girl as child $j$ the part is $\frac{j-1}j$, and with ten boys it is $1$. The average is about $0.31$, and not one half.
 
@@ -108,7 +108,7 @@ And if the game is just a little unfair? At roulette one wins a bet on red with 
 
 Look at the proof once more. We did not really need that the rounds are independent. It was enough that the next round is worth $0$ on average, *whatever has happened so far*. The stakes may depend on the past, and so may the game.
 
-A sequence $M_0, M_1, \dots, M_n$ in which $M_t$ is determined by the first $t$ observations, and in which the average of $M_{t+1}$, given any such observations of positive chance, is $M_t$, is called a *martingale*. Stopping times are now meant for the same observations. It is the fortune in a fair game.
+On a finite probability space, a sequence of real random variables $M_0, M_1, \dots, M_n$ in which $M_t$ is determined by the first $t$ observations, and in which the average of $M_{t+1}$, given any such observations of positive chance, is $M_t$, is called a *martingale*. Stopping times are now meant for the same observations. It is the fortune in a fair game.
 
 :::atom prob.finite.optional-stopping | No rule for stopping beats a fair game
 Let $M_0, \dots, M_n$ be a martingale on a finite probability space, and let $\tau$ be a stopping time with values in $\{0, \dots, n\}$. Then $E(M_\tau) = E(M_0)$.
@@ -180,7 +180,7 @@ What would you take with you? Say it to yourself in a few words, and then compar
 - Count by rounds and not by players. Whether a round is played is known before it, and so the rule cannot change what the round is worth on average.
 - If the number of rounds has a bound that is fixed beforehand, and each round has the same average $\mu$ and is independent of the past, the average total is $\mu$ times the average number of rounds.
 - In a fair game with steps of one coin one comes from $a$ to $N$ before ruin with the chance $\frac aN$.
-- To find an average time, invent a fair game whose total stake is the time, and look at what is on the table at the end.
+- To find an average time, bring one new coin into the game in each round, and let the gamblers bet fairly. Then compare on average what they own at the end with the number of rounds: first with a fixed last round, and then check that both averages pass to the limit.
 :::
 
 ## Problems

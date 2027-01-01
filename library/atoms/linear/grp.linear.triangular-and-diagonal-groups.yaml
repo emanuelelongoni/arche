@@ -18,3 +18,13 @@ source:
   first: 153
   last: 164
 references: []
+requires:
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: All four groups consist of invertible matrices.
+- atom: grp.linear.special-linear-group
+  capability: recognise
+  reason: The unitriangular matrices have determinant one.
+- atom: grp.foundations.subgroup
+  capability: recognise
+  reason: Each of the four sets is a subgroup.

@@ -28,9 +28,15 @@ annotations:
   technique_note:
   - '[[tech.test-against-infinite-groups]].'
   related_uses:
-  - The group in (a) is a copy of the rationals modulo the integers, [[grp.zoo.q-and-q-mod-z]], through
-    $r \mapsto e^{2\pi i r}$. In a finite group the orders are bounded by $|G|$ ([[grp.foundations.finite-group-is-torsion]]);
-    part (a) shows that a torsion group can have unbounded orders, and then the group has no exponent
-    of a group; this gap between being a torsion group and having a finite exponent of a group is studied
-    in lesson 10 (`grp.foundations.degrees-of-finiteness`). The elements of finite order in the group
-    of (b) form a subgroup; in an abelian group they always do ([[grp.abelian.torsion-subgroup]]).
+  - The group in (a) is a copy of the rationals modulo the integers, [[grp.zoo.q-and-q-mod-z]], through $r \mapsto
+    e^{2\pi i r}$. In a finite group the orders are bounded by $|G|$ ([[grp.foundations.finite-group-is-torsion]]);
+    part (a) shows that a torsion group can have unbounded orders, and then the group has no exponent of a group;
+    this gap between being a torsion group and having a finite exponent of a group is studied in lesson 10 (`grp.foundations.degrees-of-finiteness`).
+    The elements of finite order in the group of (b) form a subgroup; in an abelian group they always do ([[grp.abelian.torsion-subgroup]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B24.lean
+  declaration: Arche.Lessons.Sol.L1.B24.order_13
+  scope: The complex roots of unity form an infinite torsion group in which exp(2 pi i/n) has order n, and for each
+    positive n the numbers zeta^j 2^k with zeta = exp(2 pi i/n), j below n and k an integer form an infinite group
+    whose elements of finite order are the powers zeta^j, exactly n of them. The closing remarks on n = 1 and 2
+    are left out.

@@ -25,9 +25,9 @@ source:
 solves: x.grp.foundations.generators-and-totient.15
 techniques:
 - atom: tech.drop-a-hypothesis
-  citation: '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed,
-    and the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the
-    conclusion fails for every pair that is not coprime.'
+  citation: '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and the
+    identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion fails for
+    every pair that is not coprime.'
 references:
 - grp.cosets.product-formula
 - grp.foundations.false-totient-injective
@@ -36,10 +36,15 @@ references:
 - tech.drop-a-hypothesis
 annotations:
   technique_note:
-  - '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and
-    the identity $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion
-    fails for every pair that is not coprime.'
+  - '[[tech.drop-a-hypothesis]] in (a): the coprimality hypothesis of multiplicativity is removed, and the identity
+    $\varphi(m)\varphi(n)\gcd(m, n) = \varphi(mn)\varphi(\gcd(m, n))$ shows that the conclusion fails for every
+    pair that is not coprime.'
   related_uses:
-  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.foundations.false-totient-injective]],
-    whose collisions $\varphi(2n) = \varphi(n)$ are (b); [[grp.cosets.product-formula]], an identity of
-    the same shape, $|HK| \cdot |H \cap K| = |H| \cdot |K|$, with an intersection correcting a product.'
+  - '[[grp.foundations.false-totient-multiplicative-always]]; [[grp.foundations.false-totient-injective]], whose
+    collisions $\varphi(2n) = \varphi(n)$ are (b); [[grp.cosets.product-formula]], an identity of the same shape,
+    $|HK| \cdot |H \cap K| = |H| \cdot |K|$, with an intersection correcting a product.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_products
+  scope: All four verdicts for all n, the identity relating phi(m)phi(n)gcd to phi(mn)phi(gcd), and that the formula
+    in (d) holds exactly when 3 does not divide n.

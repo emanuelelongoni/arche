@@ -31,8 +31,10 @@ piles:
       i)$. The fourth contains $1$ and $5 + i - 5 = i$, so it is the lattice itself. In the second one there are two shortest
       points other than $0$, namely $1$ and $-1$. In the square lattice there are four. So their shapes are different.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Shapes.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Shapes.same_number
+      scope: "Exact homothety choices for the four stated lattices."
   - id: dev.nt.class-one.nine.five-places/no-number-outside
     marks: {purpose: tell-the-shape-of-a-lattice, capability: recognise, about: [nt.ideals.classes], needs: [], world: the root of minus five,
       load: 2, belief: A complex number outside the ring might still turn the ring into an ideal that has no single generator.}
@@ -44,8 +46,10 @@ piles:
       $a^2 + 5b^2$ divides $4$ and $6$. So it is $1$ or $2$. It is never $2$. If it were $1$, then $I$ would be all of $R$. But $a + b$ is even for every element
       $a + b\sqrt{-5}$ of $I$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Ideals.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Ideals.no_number_outside
+      scope: "No complex scalar generates the ideal in the question."
   - id: dev.nt.class-one.nine.five-places/what-travels
     marks: {purpose: apply-an-automorphism-to-an-equation, capability: apply, about: [nt.class-one.conjugate], needs: [], world: lattices with algebraic g2 and g3,
       load: 3, belief: A symmetry of the algebraic numbers leaves every lattice as it is or tells nothing about the new one.}
@@ -98,8 +102,10 @@ piles:
     explanation: Clearly $\delta z_1 = z_2$. Next $\delta z_2 = -\frac{19}3 = -z_1 - 6$, and $\delta z_3 = \frac{\delta - 19}3 = -z_4 - 6$, and $\delta z_4 = \frac{\delta + 19}3
       = z_3 + 6$. So the couples are $z_1, z_2$ and $z_3, z_4$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Thirds.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Thirds.couples_of_nineteen
+      scope: "The four explicit signed congruences, with their ring-of-integers shifts."
 - name: places
   title: Count the places
   show: 2
@@ -121,8 +127,10 @@ piles:
     explanation: We have $w^{15} = t^5$ and $s^{15} = t^3$. So $x^{15} = t^{5m - 3n}$. This is $t$ for all $t$ exactly if $5m - 3n = 1$. The smallest solution
       with positive integers is $m = 2$, $n = 3$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Numbers.fifteenth_power
+      scope: "The all-fields exponent criterion and the componentwise smallest positive pair."
   - id: dev.nt.class-one.nine.five-places/two-more-chairs
     marks: {purpose: say-what-a-count-proves, capability: explain, about: [nt.class-one.nine], needs: [], world: the class number one, load: 2, belief: Every
         solution of the equation in integers belongs to a ring.}
@@ -147,8 +155,10 @@ piles:
     explanation: There are at most seven good primes, so at most two are unknown. Nothing says that each number belongs to a prime, and nothing says that the two other
       numbers do not. In the real proof there are exactly five numbers for the five primes, and so the question does not come up.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Chairs.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Chairs.two_more_chairs
+      scope: "At most two additional objects and examples showing the two endpoint counts permitted by the stated injection."
   - id: dev.nt.class-one.nine.five-places/read-off-j
     marks: {purpose: say-what-a-count-proves, capability: apply, about: [nt.class-one.near-integer, nt.modforms.j-size], needs: [], world: the root of minus forty-three,
       load: 2, belief: The integer next to the power of e is itself the number j.}
@@ -163,5 +173,7 @@ piles:
     - -960
     explanation: The number $744 - e^{\pi\sqrt{43}}$ is $-884735999.9998$, and the integer next to it is $-884736000$. This is $-960^3$, since $96^3 = 884736$.
     lean:
-      scope: To be written.
-      status: open
+      status: certified
+      path: lean/Arche/Lessons/Astra/ClaimsDevNtClassOneNineFivePlaces2/Numbers.lean
+      declaration: Arche.Lessons.Astra.ClaimsDevNtClassOneNineFivePlaces2.Numbers.read_off_j
+      scope: "The supplied rounding and approximation determine both the integer and its cube root."

@@ -19,14 +19,14 @@ source:
 solves: x.grp.linear.exceptional-isomorphisms.14
 techniques:
 - atom: tech.compare-sizes-to-force-equality
-  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
-    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c)
+    the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
-    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c)
+    the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
 - atom: tech.interpret-the-fixed-points
-  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b);
-    in (c) the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+  citation: '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c)
+    the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
 references:
 - grp.actions.orbit-stabiliser.proof-coset-bijection
 - grp.linear.fixed-points-of-mobius-maps
@@ -38,9 +38,15 @@ references:
 - tech.interpret-the-fixed-points
 annotations:
   technique_note:
-  - '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c)
-    the cosets of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
+  - '[[tech.interpret-the-fixed-points]] in (a); [[tech.compare-sizes-to-force-equality]] in (b); in (c) the cosets
+    of a stabiliser are identified with an orbit, [[tech.fibres-are-cosets]].'
   related_uses:
-  - '[[grp.linear.s6-outer-automorphism-from-pgl2-f5]] and [[grp.permutations.involution-class-sizes]], which
-    shows that $n = 6$ is the only case in which transpositions have as many elements as another class
-    of elements of order $2$; [[grp.actions.orbit-stabiliser.proof-coset-bijection]] for (c).'
+  - '[[grp.linear.s6-outer-automorphism-from-pgl2-f5]] and [[grp.permutations.involution-class-sizes]], which shows
+    that $n = 6$ is the only case in which transpositions have as many elements as another class of elements of
+    order $2$; [[grp.actions.orbit-stabiliser.proof-coset-bijection]] for (c).'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B22.lean
+  declaration: Arche.Lessons.Sol.L4.B22.outer_automorphism_of_s6
+  scope: For every numbering of the line and of the cosets, the coset action of S6 is an automorphism sending 3-cycles
+    to two 3-cycles, transpositions to triple transpositions and back; H is transitive and fixes no point; for every
+    point stabiliser the coset action is the identity for a suitable numbering.

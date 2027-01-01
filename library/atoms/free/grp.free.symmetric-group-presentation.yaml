@@ -33,3 +33,10 @@ relations:
   target: grp.permutations.generators-of-sn
   reason: The lower bound n! for the group presented by the adjacent transpositions and their relations
     needs that the adjacent transpositions generate S_n.
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: The theorem gives generators and relators of the symmetric group.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: It defines the group that is presented.

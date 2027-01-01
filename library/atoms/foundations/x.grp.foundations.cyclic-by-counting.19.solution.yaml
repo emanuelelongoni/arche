@@ -28,11 +28,11 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.19
 techniques:
 - atom: tech.fibres-are-cosets
-  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]]
-    for the count $n = p \cdot |P|$.'
+  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for
+    the count $n = p \cdot |P|$.'
 - atom: tech.induct-on-the-order
-  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]]
-    for the count $n = p \cdot |P|$.'
+  citation: '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for
+    the count $n = p \cdot |P|$.'
 references:
 - grp.abelian.cauchy-abelian
 - grp.abelian.primary-decomposition
@@ -47,9 +47,14 @@ references:
 - tech.induct-on-the-order
 annotations:
   technique_note:
-  - '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for
-    the count $n = p \cdot |P|$.'
+  - '[[tech.induct-on-the-order]], through the subgroup of $p$-th powers; [[tech.fibres-are-cosets]] for the count
+    $n = p \cdot |P|$.'
   related_uses:
-  - '[[grp.homs.first-isomorphism]], of which the count $|G| = |K| \cdot |P|$ is the instance for $x \mapsto
-    x^p$; [[grp.abelian.cauchy-abelian]], another induction on the order of a finite abelian group; Exercise
-    12(b).'
+  - '[[grp.homs.first-isomorphism]], of which the count $|G| = |K| \cdot |P|$ is the instance for $x \mapsto x^p$;
+    [[grp.abelian.cauchy-abelian]], another induction on the order of a finite abelian group; Exercise 12(b).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.abelianByPrimeCounts
+  scope: Every finite abelian group with at most p solutions of x^p = 1 for each prime p is cyclic (by bounding
+    the solutions of x^n = 1 for all n, not by the induction of the text); Q8 meets the condition and is not cyclic,
+    and the failures at i and j, with the fibre counts 2 and 6, are checked.

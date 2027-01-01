@@ -25,10 +25,10 @@ annotations:
   technique_note:
   - '[[tech.search-the-small-groups-first]].'
   related_uses:
-  - The argument that $d$ must be composite is [[grp.cosets.prime-order-cyclic]] used as a filter. The
-    groups in which every divisor of the order is the order of some element are exactly the cyclic groups,
-    by (b); the groups in which every divisor is the order of some subgroup are much larger, and include
-    all finite abelian groups ([[grp.abelian.converse-of-lagrange]]).
+  - The argument that $d$ must be composite is [[grp.cosets.prime-order-cyclic]] used as a filter. The groups in
+    which every divisor of the order is the order of some element are exactly the cyclic groups, by (b); the groups
+    in which every divisor is the order of some subgroup are much larger, and include all finite abelian groups
+    ([[grp.abelian.converse-of-lagrange]]).
 requires:
 - atom: grp.zoo.v4
   capability: read
@@ -39,3 +39,8 @@ requires:
 - atom: grp.foundations.order-of-cyclic-group
   capability: apply
   reason: An element of order |G| generates G.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.smallest_order_without_element
+  scope: V_4 works, any finite example has d composite and order at least 4, S_3 is another example, and a finite
+    group with elements of every dividing order is cyclic.

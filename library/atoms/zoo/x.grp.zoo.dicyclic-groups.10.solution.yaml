@@ -36,6 +36,13 @@ annotations:
   technique_note:
   - '[[tech.recognise-a-product-from-inside]]; the coprime orders are used as in [[tech.squeeze-by-coprime-divisibility]].'
   related_uses:
-  - Splitting off the odd part of a cyclic group is [[grp.products.crt]]; a normal subgroup of order prime
-    to its index has a complement in general, which is the Schur–Zassenhaus theorem; the dihedral group
-    $D_{2^s m}$ splits in the same way as $C_m \rtimes D_{2^s}$ ([[grp.zoo.dn]]).
+  - Splitting off the odd part of a cyclic group is [[grp.products.crt]]; a normal subgroup of order prime to its
+    index has a complement in general, which is the Schur–Zassenhaus theorem; the dihedral group $D_{2^s m}$ splits
+    in the same way as $C_m \rtimes D_{2^s}$ ([[grp.zoo.dn]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert10
+  scope: 'For every n = 2^s m with m odd: C is a normal cyclic subgroup of order m, Q is isomorphic to the dicyclic
+    group of order 2^(s+2) with standard pair (a^m, b), C and Q are complements with product of order 4n, the two
+    actions on C, Q is a Sylow 2-subgroup, cyclic of order 4 if s = 0. The case n = 6 with its action is proved.
+    The dicyclic model for s at least 1 is what the text calls generalised quaternion.'

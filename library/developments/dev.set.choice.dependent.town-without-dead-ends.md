@@ -34,7 +34,7 @@ No. Whoever leaves $a$ has chosen a lane, say the one with $n$ steps, and after 
 :::
 
 [^lanes]: ![lanes]
-  The first five lanes. Every number is the length of one of them. No lane is endless.
+  The first five lanes. Every number $n\ge1$ is the length of one of them. No lane is endless.
 
 So "walks of every length" and "an endless walk" are two things. The walks for different $n$ need not continue each other. The walk with a thousand steps may begin in a wholly different direction from the one with ten.
 
@@ -51,7 +51,7 @@ The squares of a town are the fractions. From $x$ a street leads to each larger 
 +++
 For example $x_n=\frac n2$, if you begin at $0$. The rule is "add $\frac12$".
 
-There is a rule for *every* town without dead ends whose squares are the fractions, whatever its streets are. The fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice). On every square take, among the squares to which a street leads, the one that comes first in the list.
+There is a rule for *every* town without dead ends whose squares are the fractions, whatever its streets are. The positive fractions [fit into a list](/read/dev.set.match.next-fraction.no-fraction-twice) $q_1,q_2,\dots$, and $0,q_1,-q_1,q_2,-q_2,\dots$ is a list of all fractions. On every square take, among the squares to which a street leads, the one that comes first in the list.
 :::
 
 So in a town without dead ends no axiom is needed if the squares fit into a list. One goes each time to the first square in the list to which a street leads. And what if the squares are any set at all, with any streets? Then there may be no rule at hand. That one can walk all the same is a demand on the world of sets, an axiom of its own.
@@ -150,7 +150,7 @@ From now on you will see these small payments everywhere.
 
 - Let a set have points as near to $a$ as you like. "For each $n\ge1$ choose a point $x_n$ of the set at a distance less than $\frac1n$ from $a$." Here all choices can be made at once. This is countable choice.
 - "Write a list of each of the countable sets $X_0,X_1,X_2,\dots$" This is how one shows that [all their elements fit into one list](/read/dev.set.match.next-fraction.no-fraction-twice). For each set some list has to be taken, and this can be done at once. It is countable choice again, and it is easily overlooked.
-- "Take a ball, then a smaller one inside it that avoids a first set, then a smaller one inside that which avoids a second set, and so on." Which balls are allowed depends on the ball before. Dependent choice is enough for this, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this. (If each ball only had to lie in the one before, there would be a rule: keep the centre and halve the radius.)
+- "Take a ball, then a smaller one inside it that avoids a first set, then a smaller one inside that which avoids a second set, and so on." Let the sets be closed, and let none of them contain a ball. Then there is always a next ball that even with its rim lies in the one before and avoids the next set. Which balls are allowed depends on the ball before. Dependent choice is enough for this, and [Baire's theorem](/read/dev.top.most.baire.keep-some-room) is proved like this. (If each ball only had to lie in the one before, there would be a rule: keep the centre and halve the radius.)
 - "If a partial order is not empty and has no maximal element, one can go up for ever." This too is dependent choice. The streets lead from each element to all larger ones.
 - "Take the smallest number that does it." Here nothing is paid.
 

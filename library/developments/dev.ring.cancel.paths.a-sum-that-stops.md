@@ -4,6 +4,8 @@ title: When does $1+a+a^2+\cdots$ have a meaning?
 status: draft
 commission: the reading "sum-without-end" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.paths.a-sum-that-stops/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -89,6 +91,8 @@ Let finitely many points be given, and from each point to each other at most one
 
 ::drills paths
 
+::live ring-cancel/own-net show=count
+
 ## When the powers do not end
 
 If no power of $a$ is $0$, the sum does not stop. Has $1 - a$ then no inverse?
@@ -104,6 +108,8 @@ The sum is a way to *find* an inverse. If it fails, it has shown nothing. It is 
 $$(1 - A)(1 - \tfrac12A) = 1 - \tfrac32A + \tfrac32A = 1 .$$
 
 Some entries are $-\tfrac12$, and they do not count anything.
+
+::live ring-cancel/own-net show=endless
 
 ::drills endless
 

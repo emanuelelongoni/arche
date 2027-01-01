@@ -4,6 +4,8 @@ title: Can X itself be a product?
 status: draft
 commission: the reading "x-itself" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.x-itself.two-sheets/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -138,6 +140,8 @@ Let $n = p^r$ and $e^2 = e$ modulo $n$. Then $p^r$ divides $e(e - 1)$. Only one 
 :::
 
 ::drills idempotents
+
+::live ring-factoring/own-sheets
 
 :::write whole-proof proof | The hidden idempotent, from memory
 Let $R$ be a commutative ring with $1 \ne 0$, and suppose that $0$ and $1$ are the only elements $e$ of $R$ with $e^2 = e$. Prove that $X$ is not a product of two nonunits in $R[X]$.

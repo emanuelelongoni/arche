@@ -4,6 +4,8 @@ title: What does a finite ring know by counting?
 status: draft
 commission: the reading "what-finite-ring-know-by" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.few-divisors.nine-at-most/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -70,6 +72,8 @@ The condition $n \ge 1$ was used when we took an $a$. Without a first accident n
 
 ::drills few
 
+::live ring-cancel/own-columns show=columns
+
 ## One element at a time
 
 Now let the ring be finite from the beginning. Counting then says something about each single element.
@@ -120,6 +124,8 @@ For $n \ge 1$ the ring $\mathbb{Z}/n$ is a field if and only if $n$ is a prime n
 
 ::drills kinds
 
+::live ring-cancel/own-columns show=kinds
+
 ## What did finiteness do?
 
 It was used at one place: a map from $R$ to $R$ that sends different elements to different elements reaches every element. This is what fails for $x \mapsto 2x$ among the integers.
@@ -152,7 +158,7 @@ Let $y'a$ be an element of $Ra$. We have $ya = y'a$ if and only if $(y - y')a = 
 What would you take with you? Say it to yourself in a few words, and then compare.
 +++
 - When all attempts at a counterexample fail in the same way, look at the way in which they fail. It may be the proof.
-- From $ab = 0$ come two families of zero divisors: the multiples $ya$, and all $y$ that kill $a$. In a large ring one of them is large.
+- From $ab = 0$ with $a, b \ne 0$ come two families of left zero divisors, if one leaves out $0$: the multiples $ya$, and all $y$ with $ya = 0$. In a large ring one of them is large.
 - To bound the size of something, map it, and bound the number of values and the number of elements with the same value.
 - In a finite ring, what can be cancelled can be inverted. The proof shows that there is an inverse, and does not say which element it is.
 - Ask of a proof what finiteness did in it. If it only made an injective map reach everything, a finite dimension may do the same.

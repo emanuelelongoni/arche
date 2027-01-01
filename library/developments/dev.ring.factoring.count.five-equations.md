@@ -4,6 +4,8 @@ title: Can one count the factors modulo a prime before finding any?
 status: draft
 commission: the reading "count-without-finding" of the inquiry "polynomials" in docs/proposals/levels/designs/polynomials.yaml (issue 1597)
 mathematics: dev.ring.factoring.count.five-equations/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -119,6 +121,8 @@ Let $f$ be a polynomial over $\mathbb{F}_p$ of degree $n \ge 1$ that is not divi
 
 With several factors one element $h$ need not separate them all. Then one takes other elements of $B$ and splits further. If $B$ consists only of the constants, $f$ is irreducible.
 
+::live ring-factoring/own-count show=equations
+
 ## Follow the exponents with a finger
 
 For some polynomials one does not even need equations. Take $X^7 - 1$ over $\mathbb{F}_2$. Its derivative is $7X^6 = X^6$, so no factor is repeated. In $A$ we have $x^7 = 1$. So the exponents of $x$ count only modulo $7$, and squaring *permutes* the basis $1, x, \dots, x^6$: it sends $x^i$ to $x^{2i}$.
@@ -151,6 +155,8 @@ Doubling modulo $9$ gives $\{0\}$, $\{1, 2, 4, 8, 7, 5\}$ and $\{3, 6\}$. So the
 :::
 
 ::drills cycles
+
+::live ring-factoring/own-count show=cycles
 
 :::write whole-proof proof | The dimension is the number of factors, from memory
 Let $f$ be a polynomial over $\mathbb{F}_p$ with exactly $r \ge 1$ different irreducible factors, none repeated. Let $A$ be the ring of the remainders modulo $f$. Prove that the $a$ in $A$ with $a^p = a$ form a vector space of dimension $r$.

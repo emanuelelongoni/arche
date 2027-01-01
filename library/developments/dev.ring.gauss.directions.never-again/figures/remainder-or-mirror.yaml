@@ -1,0 +1,40 @@
+# Two proofs that the angle of 2 + i never closes, and what only the second one gives.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground. The ground: angles are added when numbers are multiplied, so one asks whether a product is real. Left stem: modulo 5
+  the powers of 2 + i alternate, and the imaginary part is never 0. Right stem: a real number is its own mirror image, and factorisation into Gaussian primes
+  is unique. Both carry the statement that the angle of 2 + i never closes. The right one also carries a second statement: turns by the angles of 2 + i and
+  3 + 2i to the same side never lead back together.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. The remainder is enough for one angle. The mirror also settles two angles at once, here those of $2 + i$ and $3 + 2i$.'
+height: {wide: 540, narrow: 640}
+ground: {wide: 398, narrow: 482}
+rooms:
+  one:
+    text: 'The angle of $2 + i$<br>never closes'
+    wide: [27, 54, 34, 84]
+    narrow: [24, 60, 44, 96]
+    tone: goal
+  two:
+    text: 'Two angles to the<br>same side never<br>lead back together'
+    wide: [76, 60, 38, 104]
+    narrow: [76, 64, 45, 118]
+    tone: goal
+  remainder:
+    text: 'Modulo $5$ the<br>imaginary part<br>is never $0$'
+    wide: [24, 252, 42, 112]
+    narrow: [24, 284, 45, 142]
+  mirror:
+    text: 'A real number is its<br>own mirror image.<br>Compare the primes'
+    wide: [76, 252, 42, 112]
+    narrow: [76, 284, 45, 154]
+  real:
+    text: 'Angles are added when numbers<br>are multiplied. So: is the<br>product ever real?'
+    wide: [50, 464, 54, 112]
+    narrow: [50, 560, 88, 118]
+    tone: ground
+struts:
+  - [remainder, one, 14, 0]
+  - [mirror, one, 12, 0]
+  - [mirror, two, 14, 0]
+  - [real, remainder, 14, -20]
+  - [real, mirror, 14, 20]

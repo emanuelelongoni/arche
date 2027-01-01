@@ -4,6 +4,8 @@ title: What does the number one know about addition?
 status: draft
 commission: the reading "what-characteristic" of the inquiry "first-rings" in docs/proposals/levels/designs/first-rings.yaml (issue 1597)
 mathematics: dev.ring.cancel.divisible.the-half-turn/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -53,6 +55,8 @@ Let $A$ be an abelian group, written additively, and $n \ge 1$ a whole number su
 :::
 
 Here $na$ means $a + a + \cdots + a$ with $n$ terms. The proof is the line above: $1 = nu$, so $t = t(nu) = (nt)u = 0$. In the middle we have used that a whole number can be moved from one factor to the other. That is the distributive laws once more: $t(u + \cdots + u)$ and $(t + \cdots + t)u$ are both the sum $tu + \cdots + tu$.
+
+::live ring-cancel/own-angle
 
 ::drills angles
 

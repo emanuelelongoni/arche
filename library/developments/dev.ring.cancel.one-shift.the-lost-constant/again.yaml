@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: 'What is lost'
+  ask: 'Let $ab = 1$ and $ba \ne 1$. Which element measures what is missing, and what happens if one multiplies it by $a$ or by $b$?'
+  say: '$e = 1 - ba$. It satisfies $e^2 = e$ and $ae = 0$ and $eb = 0$. For differentiation and integration from $0$ it sends a polynomial $f$ to its constant $f(0)$.'
+- part: 'One too many'
+  ask: 'An element $a$ has a right inverse $b$ and is not a unit. Why are there infinitely many right inverses, also in rings where $1 + 1 = 0$?'
+  say: 'With $e = 1 - ba$ all $b + ea^n$ are right inverses, because $ae = 0$. No two are equal: if $ea^m = ea^n$ with $m < n$, multiply by $b^n$ on the right, and $e = 0$ remains. The elements $b + 2e, b + 3e, \dots$ would not do, for they need not be different.'
+- part: 'Is one side enough?'
+  ask: 'For square matrices over a field $AB = 1$ gives $BA = 1$. What has this to do with room?'
+  say: 'If $ba \ne 1$, the elements $e, ea, ea^2, \dots$ with $e = 1 - ba$ are linearly independent. But the $n \times n$ matrices form a space of dimension $n^2$, and infinitely many independent elements do not fit in.'
+- part: 'Other pairs, other rules?'
+  ask: 'Why do all pairs with $ab = 1$ and $ba \ne 1$ in algebras over one field calculate by the same rules?'
+  say: 'With $ab = 1$ every product of $a$ and $b$ becomes some $b^ia^j$, and the rule for products of these does not depend on the pair. They are linearly independent for each pair, since every coefficient of a sum can be read off with the help of $e = 1 - ba$. So no pair satisfies an additional equation.'

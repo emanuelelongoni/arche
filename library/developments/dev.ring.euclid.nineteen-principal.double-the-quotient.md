@@ -4,6 +4,8 @@ title: Must one be able to divide in order to have one generator?
 status: draft
 commission: the reading "how-division-with-remainder-make" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.euclid.nineteen-principal.double-the-quotient/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: no
 assumes: []
 ---
 
@@ -155,6 +157,8 @@ Compare with your guess.
 The doubling does not always end so well. Among the numbers $a + b\sqrt{-5}$ one can also double a quotient in a gap. But modulo $2$ that ring is not a field, because $(1 + \sqrt{-5})^2 = -4 + 2\sqrt{-5}$ is $0$ modulo $2$. There [not every ideal has one generator](/read/dev.nt.whole.splitting.no-number-to-divide).
 
 ::drills gaps
+
+::live ring-near/own-quotient ring=nineteen
 
 :::write whole-proof proof | No size works, from memory
 Let $R$ be the ring of all $a + b\theta$ with integers $a$, $b$, where $\theta^2 = \theta - 5$. You may use that $\pm1$ are the only units, that $2$ and $3$ are irreducible, and that $N(a + b\theta) = a^2 + ab + 5b^2$ satisfies $N(xy) = N(x)N(y)$. Prove that no size with the values $0, 1, 2, \dots$ makes division with remainder possible.

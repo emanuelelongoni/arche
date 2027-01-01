@@ -4,6 +4,8 @@ title: Is it enough to look at the prime ideals?
 status: draft
 commission: the reading "enough-to-look-at-prime-ideals" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.gcd.prime-criterion.worst-exception/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -118,6 +120,10 @@ Compare the two proofs line by line:
 | so | $M$ is prime | $M$ is prime |
 
 In both cases *the property of the two larger ideals is passed on to a product. If $ab$ were in $M$, this product would fall back into $M$, and $M$ would be no exception.*
+
+::proofs fall-back
+
+::live ring-avoid/own-avoid
 
 ## Unique factorisation
 

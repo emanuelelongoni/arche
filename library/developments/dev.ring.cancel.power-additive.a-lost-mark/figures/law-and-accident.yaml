@@ -1,0 +1,45 @@
+# Two proofs that (a + b)^3 = a^3 + b^3 on the clock with three hours, and where each of them leads.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems rise from one ground and meet at one goal: on the clock with three hours the cube of a sum is the sum of the cubes. The ground: only the remainder counts. Left
+  stem: the terms in the middle are three times something, so they are 0. It has a second branch, to the polynomials over this clock. Right stem: every hour is its own cube. It has a
+  second branch, to the clock with six hours.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. On the clock with three hours the formula holds for two reasons. The left one goes on to polynomials and is a law. The right one goes on to the clock with six hours and is an accident.'
+height: {wide: 616, narrow: 680}
+ground: {wide: 494, narrow: 548}
+rooms:
+  three:
+    text: '$(a + b)^3 = a^3 + b^3$ on<br>the clock with three hours'
+    wide: [50, 50, 42, 80]
+    narrow: [50, 50, 76, 84]
+    tone: goal
+  polynomials:
+    text: 'and for<br>polynomials<br>over it'
+    wide: [14, 200, 22, 106]
+    narrow: [17, 226, 31, 116]
+    tone: goal
+  six:
+    text: 'and on the<br>clock with<br>six hours'
+    wide: [86, 200, 22, 106]
+    narrow: [83, 226, 31, 116]
+    tone: goal
+  middle:
+    text: 'The middle,<br>$3a^2b + 3ab^2$,<br>is $0$'
+    wide: [30, 376, 28, 112]
+    narrow: [24, 420, 42, 116]
+  cubes:
+    text: 'Every hour<br>is its own<br>cube'
+    wide: [70, 376, 28, 112]
+    narrow: [76, 420, 42, 116]
+  remainder:
+    text: 'On a clock only the remainder counts'
+    wide: [50, 558, 62, 66]
+    narrow: [50, 616, 88, 72]
+    tone: ground
+struts:
+  - [middle, three, 15, [14, 8]]
+  - [middle, polynomials, 14, -8]
+  - [cubes, three, 15, [-14, -8]]
+  - [cubes, six, 14, 8]
+  - [remainder, middle, 14, -12]
+  - [remainder, cubes, 14, 12]

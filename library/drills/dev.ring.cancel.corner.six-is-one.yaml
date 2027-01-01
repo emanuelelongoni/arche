@@ -4,8 +4,8 @@ piles:
   title: Which one?
   show: 5
   place: before "Testing a candidate"
-  note: '*What must the one of a part do?* It has to leave each element of the part as it is, and it has to lie in the part
-    itself. Check both.'
+  note: '*What must the one of a part do?* It has to leave each element of the part as it is, on
+    whichever side it stands, and it has to lie in the part itself. Check both.'
   items:
   - id: dev.ring.cancel.corner.six-is-one/one-of-the-multiples
     marks: {purpose: find-the-one, capability: apply, about: [ring.cancel.multiples], needs: [], world: clocks, load: 1}
@@ -23,7 +23,7 @@ piles:
     - 4
     - 25
     - 6
-    explanation: 'The one is divisible by $d$ and leaves the remainder $1$ on division by $n/d$. For $12$ and $3$: divisible
+    explanation: 'The one is divisible by $d$, and since $n/d$ is greater than $1$ in all four rows, it leaves the remainder $1$ on division by $n/d$. For $12$ and $3$: divisible
       by $3$ and remainder $1$ on division by $4$ gives $9$. For $12$ and $4$: $4$. For $30$ and $5$: remainder $1$ on division
       by $6$ gives $25$. For $30$ and $6$: remainder $1$ on division by $5$ gives $6$.'
     lean:
@@ -51,8 +51,8 @@ piles:
     - 1
     - 3
     explanation: If $n = dc$, the multiples of $d$ have a one exactly if $d$ and $c$ have no common divisor greater than
-      $1$. The pairs $d, c$ are $2, 6$, then $3, 5$, then $10, 10$, then $4, 25$, then $6, 3$. For example, the last two
-      digits $76$ do for the multiples of $4$ what $1$ does for all numbers.
+      $1$. The pairs $d, c$ are $2, 6$, then $3, 5$, then $10, 10$, then $4, 25$, then $6, 3$. For example, multiplying a multiple
+      of $4$ by $76$ does not change its last two digits.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixIsOne.lean
@@ -77,10 +77,9 @@ piles:
     - 0
     - 2
     - 3
-    explanation: Differences of numbers $a + b\sqrt2$ are again of this form, and $(a + b\sqrt2)(c + d\sqrt2) = (ac + 2bd)
-      + (ad + bc)\sqrt2$. Fractions with odd denominators have differences and products with odd denominators, and the same
-      holds for powers of $2$. But $\sqrt[3]2 \cdot \sqrt[3]2 = \sqrt[3]4$ is not of the form $a + b\sqrt[3]2$ with integers
-      $a$ and $b$. The even integers do not contain $1$, and $0 - 1$ is not a natural number.
+    explanation: The sets that pass contain $1$. Differences of numbers $a + b\sqrt2$ are again of this form, and $(a + b\sqrt2)(c + d\sqrt2) = (ac + 2bd)
+      + (ad + bc)\sqrt2$. Fractions with odd denominators have differences and products that can be written with an odd denominator, and it stays odd in lowest terms, since cancelling leaves a divisor of it. The same
+      holds for powers of $2$. But for $t = \sqrt[3]2$ the product $t \cdot t$ is not of the form $a + bt$ with integers $a$ and $b$. Otherwise $2 = t^3 = at + bt^2 = ab + (a + b^2)t$. As $t$ is irrational, $a = -b^2$ and so $b^3 = -2$, which no integer satisfies. The even integers do not contain $1$, and $0 - 1$ is not a natural number.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixIsOne.lean
@@ -105,15 +104,15 @@ piles:
     - 0
     - 2
     - 4
-    explanation: If $es = s$, the two rows of $s$ are equal, and if $se = s$, the two columns are equal. So exactly the
-      matrices with four equal entries satisfy both. They are the multiples of $e$.
+    explanation: In $es$ both rows are the mean of the two rows of $s$. So $es = s$ holds exactly if the rows of $s$ are equal. In the same way $se = s$ holds exactly if the columns are equal. So exactly the
+      matrices with four equal entries satisfy both. They are the matrices $te$ with a real number $t$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixIsOne.lean
       declaration: Arche.Drills.Items.SixIsOne.another_corner
       scope: 'Proved: the first, the third and the fifth matrix satisfy es = s = se, and the other two do not. Also proved
         for all real 2 by 2 matrices: es = s means equal rows, se = s means equal columns, and both together mean four equal
-        entries, or a multiple of e.'
+        entries, or a real multiple of e.'
   - id: dev.ring.cancel.corner.six-is-one/image-of-one
     marks: {purpose: what-an-idempotent-serves, capability: explain, about: [ring.cancel.corner], needs: [], world: any,
       load: 3, belief: A map that respects sums and products sends $1$ to $1$.}
@@ -132,8 +131,8 @@ piles:
     - 3
     explanation: From $1 \cdot 1 = 1$ we get $f(1)f(1) = f(1)$. And $f(1)f(x) = f(x) = f(x)f(1)$, so $f(1)$ is a one for
       all values. If every element of $S$ is a value, it is the one of $S$. If $S$ has no zero divisors and $1 \ne 0$, then
-      $f(1)(f(1) - 1) = 0$ gives $f(1) = 0$ or $f(1) = 1$, and in the first case every value is $f(x) = f(1)f(x) = 0$. The
-      map that sends a real number $x$ to the pair $(x, 0)$ shows that $f(1)$ need not be $1$.
+      $f(1)(f(1) - 1) = 0$ gives $f(1) = 0$ or $f(1) = 1$, and in the first case every value is $f(x) = f(1)f(x) = 0$. For
+      the pairs of real numbers, with sums and products taken in each place, the one is $(1, 1)$. The map that sends a real number $x$ to the pair $(x, 0)$ shows that $f(1)$ need not be $1$.
     lean:
       status: certified
       path: lean/Arche/Drills/Items/SixIsOne.lean
@@ -165,8 +164,8 @@ piles:
     - 0
     - 3
     - 4
-    explanation: 'The sequence $1, 1, 1, \dots$ is bounded, and it is convergent. For the sequences that are $0$ at every
-      second place, take $1$ at the other places and $0$ there. A one for the sequences with limit $0$ would have to be
+    explanation: 'The sequence $1, 1, 1, \dots$ is bounded, and it is convergent. For the sequences that are $0$ at the
+      places $2, 4, 6, \dots$, take $1, 0, 1, 0, \dots$ A one for the sequences with limit $0$ would have to be
       $1$ at every place: test it on the sequences with a single $1$ and zeros elsewhere. These sequences also belong to
       the sequences that are $0$ from some place on. In both sets $1, 1, 1, \dots$ is missing.'
     lean:
@@ -174,7 +173,7 @@ piles:
       path: lean/Arche/Drills/Items/SixIsOne.lean
       declaration: Arche.Drills.Items.SixIsOne.sequences_with_a_one
       scope: 'Proved: the first, the fourth and the fifth set have a one, given explicitly, and the other two have none.
-        Also proved: whatever leaves every sequence with a single 1 as it is is 1, 1, 1, ..., and this is in neither of
+        Also proved: whatever leaves every sequence with 1 at one place and 0 elsewhere as it is is 1, 1, 1, ..., and this is in neither of
         the two sets.'
   - id: dev.ring.cancel.corner.six-is-one/adjoined
     marks: {purpose: add-a-one, capability: apply, about: [ring.cancel.corner], needs: [], world: pairs, load: 1}
@@ -192,7 +191,7 @@ piles:
     - 18
     - 1
     - 0
-    explanation: $(1, 2)(3, 4) = (3, 4 + 6 + 8) = (3, 18)$, and $(-1, 2)(-1, 2) = (1, -2 - 2 + 4) = (1, 0)$. The pair $(1,
+    explanation: $(1, 2)(3, 4) = (3, 4 + 6 + 8) = (3, 18)$, and $(-1, 2)(-1, 2) = (1, -2 - 2 + 4) = (1, 0)$. The rule gives $(1, 0)(k, x) = (k, x) = (k, x)(1, 0)$, so the pair $(1,
       0)$ is the one of this new ring. So $(-1, 2)$ is its own inverse.
     lean:
       status: certified

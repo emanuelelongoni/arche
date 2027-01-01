@@ -1,0 +1,38 @@
+# Two proofs that all three roots of X^3 - X - 1 are roots of X^5 - X^4 - 1.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two stems that rise from one ground, division with remainder, and meet in one room: X cubed minus X minus 1 divides X to the 5 minus X to the 4 minus 1. Left stem: the division leaves the
+  remainder 0. Right stem: the first polynomial is irreducible and has a common root with the second. Above the shared room is the goal: all three roots of the first polynomial are roots of the second.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher. On the left one has to divide. On the right one common root is enough, because $X^3 - X - 1$ is irreducible.'
+height: {wide: 600, narrow: 650}
+ground: {wide: 480, narrow: 524}
+rooms:
+  goal:
+    text: 'All three roots of $X^3 - X - 1$<br>satisfy $x^5 = x^4 + 1$'
+    wide: [50, 48, 50, 80]
+    narrow: [50, 50, 88, 86]
+    tone: goal
+  divides:
+    text: '$X^3 - X - 1$ divides<br>$X^5 - X^4 - 1$'
+    wide: [50, 194, 44, 84]
+    narrow: [50, 200, 70, 90]
+    tone: shared
+  remainder:
+    text: 'The remainder<br>is $0$'
+    wide: [24, 354, 32, 86]
+    narrow: [24, 376, 44, 96]
+  irreducible:
+    text: '$X^3 - X - 1$ is<br>irreducible, and $r$<br>is a common root'
+    wide: [76, 354, 34, 108]
+    narrow: [76, 376, 45, 116]
+  division:
+    text: 'Division with remainder'
+    wide: [50, 544, 46, 66]
+    narrow: [50, 592, 76, 72]
+    tone: ground
+struts:
+  - [divides, goal, 17, 0]
+  - [remainder, divides, 14, -18]
+  - [irreducible, divides, 14, 18]
+  - [division, remainder, 14, -18]
+  - [division, irreducible, 14, 18]

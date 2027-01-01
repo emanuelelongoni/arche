@@ -4,6 +4,8 @@ title: What is a prime, and what is only irreducible?
 status: draft
 commission: the reading "what-prime-what-only-irreducible" of the inquiry "unique-factorisation" in docs/proposals/levels/designs/unique-factorisation.yaml (issue 1597)
 mathematics: dev.ring.circle.degree.three-ways/mathematics.yaml
+raised: 2026-12-27
+mathematics-changed: yes
 assumes: []
 ---
 
@@ -55,7 +57,9 @@ If $fg = 1$, then $\deg f + \deg g = 0$, so both have degree $0$. They are const
 If a function can be split into $g$ and $h$, and neither is a unit, then both have degree at least $1$. So both have a smaller degree than the function. Go on with $g$ and $h$. As degrees are whole numbers, this comes to an end.
 :::
 
-So the six factors of $\sin 2t$ cannot be split. All of them have degree $1$. And no two of them differ by a unit, that is, by a constant. One sees this from their zeros, which are different for all six. Think of $t$ as the point $(x, y) = (\cos t, \sin t)$ of the unit circle. $\sin t$ vanishes at $0$ and $\pi$. The function $\cos t + \sin t - 1$ vanishes at $0$ and $\tfrac\pi2$, because the line $x + y = 1$ meets the circle there. [Each factor belongs to a line through two of four points][^square]. Four points can be joined in two pairs in three ways.
+So the six factors of $\sin 2t$ cannot be split. All of them have degree $1$. And no two of them differ by a unit, that is, by a constant factor. One sees this from their zeros, which are different for all six. Think of $t$ as the point $(x, y) = (\cos t, \sin t)$ of the unit circle. $\sin t$ vanishes at $0$ and $\pi$. The function $\cos t + \sin t - 1$ vanishes at $0$ and $\tfrac\pi2$, because the line $x + y = 1$ meets the circle there. [Each factor belongs to a line through two of four points][^square]. Four points can be joined in two pairs in three ways.
+
+::live ring-circle/own-four show=pairs
 
 [^square]: ![square]
   The function $\sin 2t$ vanishes at the four points. At the right is $t = 0$, and at the top $t = \tfrac\pi2$. The two diagonals are the lines of $\sin t$ and $\cos t$. Two opposite sides belong to the second factorisation, and the two others to the third.
@@ -73,6 +77,8 @@ So something that we know from whole numbers fails here. Which property is it?
 One is tempted to say: since $\sin t$ cannot be split, it must occur in every factorisation of $\sin 2t$. But look at $\sin 2t = (\cos t + \sin t - 1)(\cos t + \sin t + 1)$. Does $\sin t$ divide $\cos t + \sin t - 1$? A multiple of $\sin t$ vanishes wherever $\sin t$ vanishes. At $t = \pi$ the function $\cos t + \sin t - 1$ is $-2$. Does it divide $\cos t + \sin t + 1$? At $t = 0$ this is $2$.
 
 So $\sin t$ divides the product, and neither of the factors. With a prime number this cannot happen. If $7$ divides $xy$, then it divides $x$ or $y$. This is another property than that $7$ cannot be split, and we need another word for it.
+
+::live ring-circle/own-four show=prime
 
 :::atom ring.content.criteria | Irreducible and prime
 Let $a$ be an element of an [integral domain][^domain] that is neither $0$ nor a unit.

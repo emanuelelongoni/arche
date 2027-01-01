@@ -778,6 +778,7 @@ import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Projection
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Quotient
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.SpherePrimes
 import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight2.Units
+import Arche.Lessons.Astra.ClaimsDevRingCircleSphereOneMinusHeight3.Height
 import Arche.Lessons.Astra.ClaimsDevRingContentDescendHiddenSix1.Six
 import Arche.Lessons.Astra.ClaimsDevRingCrtFamilyManyIdeals1.Primes
 import Arche.Lessons.Astra.ClaimsDevRingCrtPairWhichRemaindersOccur1.TwoValues

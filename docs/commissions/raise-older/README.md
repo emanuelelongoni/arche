@@ -33,6 +33,7 @@ The checklist is young and will change while the lanes run. Before you open a re
 6. Have the old and the new version compared blind, by [compare.md](../../quality/briefs/compare.md), after the spark. If the old one wins or ties, the lift goes back. Work in what the reader says at the end keeps the page from being the best there is, where you agree.
 7. The check comes after the comparison, by a subagent that changed nothing. Never skip it: in the trial it found one false sentence and twelve misleading places in two texts. Correct what it finds, and have somebody else read each corrected passage again. This second reading is not a formality: in the second trial it found two more false sentences.
 8. After the last edit of each pass, run `python3 tools/quality.py note <id> <pass> --by "Opus 5.6" --says "…"`, then commit and push. Without it the record is out of date.
+9. Note what the text taught: after the check, the leading session writes one to three notes with `python3 tools/quality.py learned <id> …`, as [What one text teaches the others](../../quality/README.md#what-one-text-teaches-the-others) says. Then commit and push.
 
 Each pass is a commit of its own that names the reading and the pass. **Commit and push after every pass.**
 
@@ -53,6 +54,7 @@ Six open pull requests hold 55 raised readings that are not merged, and written 
 
 - It merges nothing, publishes nothing and asks nobody for a review. Merging is done later, lane by lane, with the full check.
 - **Astra verifies a text only after all three passes by Opus** (the owner, 1 January 2027): it was written, lifted, and given what only this text can have. So the pull request stays a draft, because Astra's programs take their work from pull requests that are not drafts. A reading whose record lacks a pass goes to nobody for verification.
+- It changes neither the checklist nor the briefs. What it learns goes into the notes of step 9, and one session that raises no text makes the next version from them.
 - It writes no new readings and edits no atoms. Faults in an atom go into the pull request under "Noticed, not changed".
 - It leaves alone every reading outside its list, above all those with an open pull request "January …" or one under an umbrella pull request for a subject. Another reader is at work there.
 - It writes no Lean certificates. A new claim is entered in `mathematics.yaml` with `status: open`.

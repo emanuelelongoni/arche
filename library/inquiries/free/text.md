@@ -38,7 +38,7 @@ What happens to common divisors of the two numbers in a step?
 +++ Another hint
 Go back from any pair. Why does this come to an end, and where?
 +++ Ours
-A common divisor of $x$ and $y$ also divides $x + y$, and a common divisor of $x + y$ and $y$ also divides $x$. So a step does not change the common divisors. At the beginning $1$ is the only one. So only pairs without a common divisor larger than $1$ can appear.
+A common divisor of $x$ and $y$ also divides $x + y$, and a common divisor of $x + y$ and $y$ also divides $x$. So a step does not change the common divisors. At the beginning $1$ is the only positive one. So only pairs without a common divisor larger than $1$ can appear.
 
 All these do appear. Take such a pair. If its numbers are different, subtract the smaller from the larger. The numbers stay positive, and their sum gets smaller, so this cannot go on for ever. It ends when the two numbers are equal. As they still have no common divisor larger than $1$, both are $1$. Read backwards, this is a history.
 
@@ -46,7 +46,7 @@ There is only one. If the pair is not $(1,1)$, the larger number tells the last 
 :::
 
 :::law One past
-Let $x$ and $y$ be positive whole numbers whose only common divisor is $1$. Then exactly one history leads from $(1,1)$ to $(x,y)$.
+Let $x$ and $y$ be positive whole numbers whose greatest common divisor is $1$. Then exactly one history leads from $(1,1)$ to $(x,y)$.
 :::
 
 To go back like this is an old art. To subtract the smaller number from the larger again and again is [the algorithm of Euclid](A:nt.division.euclid) for the greatest common divisor. Usually one keeps its last line and throws the rest away. But the rest is the whole story.
@@ -156,7 +156,7 @@ If $w$ is empty, then $u = v$, and there is nothing to prove.
 If $w$ is not empty, write $uw$ for each brick $v$ in both readings. Now the text is read with the bricks $u$ and $w$. If $w = u$, then $v = uu$, and both are repetitions of $u$. So let $w$ and $u$ be different. Take away the first $u$ on both sides. The reading that began with $v$ now begins with $w$. The other one is not empty now, since the text is the same. Its next brick was $u$ or $v = uw$, so it begins with $u$. So these are two different readings of a text with the bricks $u$ and $w$. Together $u$ and $w$ have fewer letters than $u$ and $v$, since $u$ is not empty. By induction both are repetitions of one word, and so is $v = uw$.
 :::
 
-This is once more the algorithm of Euclid! With numbers, one takes the smaller from the larger. Here one takes the shorter word away from the beginning of the longer one. If the bricks forget, this must always go on until two equal words are left. Say that a word $t$ *divides* a word if this word is a repetition of $t$. If $v = uw$, the words that divide both $u$ and $v$ are the same as those that divide both $u$ and $w$. So the word that is left at the end divides both bricks, and every word that divides both bricks divides it too. *It is the greatest common divisor of the two bricks.*
+This is once more the algorithm of Euclid! With numbers, one takes the smaller from the larger. Here one takes the shorter word away from the beginning of the longer one. If the bricks forget, this must always go on until two equal words are left. Say that a word $t$ *divides* a word if this word is a repetition of $t$. Let $v = uw$ with a word $w$ that is not empty. Then the words that divide both $u$ and $v$ are the same as those that divide both $u$ and $w$: if $u$ is $i$ times $t$ and $v$ is $j$ times $t$, then $j > i$, and $w$ is $j - i$ times $t$. If $t$ divides $u$ and $w$, it divides $v = uw$. So the word that is left at the end divides both bricks, and every word that divides both bricks divides it too. *It is the greatest common divisor of the two bricks.*
 
 :::try commute
 Two words that are not empty satisfy $uv = vu$. What follows? And how can one test in one line whether two bricks forget?
@@ -188,7 +188,7 @@ Can a history with at least one step change nothing?
 +++ Ours
 $D$ carries the numbers $0 \le x < 2$ onto $0 \le x < 1$, and $T$ carries them onto $1 \le x < 2$. The two parts have no point in common. So one sees the last step: send in $0$ or any other number from this part and look on which side it comes out. As one can undo both $D$ and $T$, one then knows the map without the last step, and so on.
 
-One of the two histories could be used up first. Then the rest of the other one would be a map that changes nothing. But each step brings any two numbers closer together, to half of their distance.
+One of the two histories could be used up first. Then the rest of the other one would be a map that changes nothing. But each step brings any two different numbers closer together, to half of their distance.
 :::
 
 So again the end shows the last step, by the place where things lie. Send in the number $0$. What comes out has the way written in it, with binary digits, $0$ for $D$ and $1$ for $T$. For example, $TDT$ carries $0$ to $1$, then to $\frac12$, then to $1 + \frac14$, and this is $1.01$ in binary digits. One only has to know how many steps there were.
@@ -206,7 +206,7 @@ Suppose that $\lambda + \mu \le 1$. Show that two different histories never give
 +++ A hint
 Which number does $T$ leave where it is? Take the line from $0$ to there.
 +++ Ours
-$T$ leaves $p = \frac{1}{1-\mu}$ where it is, since $\mu p + 1 = p$. Take the part $0 \le x < p$. $D$ carries it onto $0 \le x < \lambda p$, and $T$ onto $1 \le x < p$. As $\lambda \le 1 - \mu$, we have $\lambda p \le 1$. So the two pictures have no point in common, and both lie in the part from which we began. The rest is as before. Each step makes all distances smaller, so no history with at least one step changes nothing.
+$T$ leaves $p = \frac{1}{1-\mu}$ where it is, since $\mu p + 1 = p$. Take the part $0 \le x < p$. $D$ carries it onto $0 \le x < \lambda p$, and $T$ onto $1 \le x < p$. As $\lambda \le 1 - \mu$, we have $\lambda p \le 1$. So the two pictures have no point in common, and both lie in the part from which we began. The rest is as before. Each step makes the distance between any two different numbers smaller, so no history with at least one step changes nothing.
 :::
 
 And if $\lambda + \mu > 1$? Then the two pictures overlap. *A number in the common part does not betray the last step.* Does this mean that the machines forget?
@@ -265,7 +265,7 @@ For bricks we had a method that always comes to an end, since only finitely many
 :::
 
 :::found
-Let the machines carry a part of the line with at least one point into itself. If the two pictures of this part do not meet, the map shows the last step, if there was one. As the steps can be undone, and no history except the empty one changes nothing, it shows everything. If the pictures meet, this proves nothing. Two histories may still never agree, as with $\frac23$ and $\frac23$, or agree only after twenty-seven steps.
+Let $\lambda$ and $\mu$ be different from $0$, and let the machines carry a part of the line with at least one point into itself. If the two pictures of this part do not meet, the map shows the last step, if there was one. And every history with at least one step changes something, since its picture of this part leaves out the picture under the other machine. As the steps can be undone, the map then shows everything. If the pictures meet, this proves nothing. Two histories may still never agree, as with $\frac23$ and $\frac23$, or agree only after twenty-seven steps.
 :::
 
 # Steps back
@@ -629,7 +629,7 @@ A polynomial is made of sums and products. And $\sqrt2$ is not a fraction. So $r
 So if the history brought all pairs back with the step $m$, it would do so with the step $m' = u - v\sqrt2$, too. But $|m'| \ge 2$. (Here $m'$ may be negative. The formulas for the steps keep their meaning.) For $m' \ge 2$ this contradicts the law on long steps. For $m' \le -2$ exchange the names of $a$ and $A$, and of $b$ and $B$. This gives the step $-m'$, and a word without detours stays one.
 :::
 
-This is a strange kind of proof. For $m = \sqrt2 - 1$ one sees nothing. The points go round and round, on the picture no step betrays itself. The reason for the good memory is not in the picture. It is in another picture, that of the twin, where every step is a great jump. And a polynomial with whole coefficients is $0$ for the one exactly if it is $0$ for the other.
+This is a strange kind of proof. For $m = \sqrt2 - 1$ one sees nothing. The points go round and round, on the picture no step betrays itself. The reason for the good memory is not in the picture. It is in another picture, that of the twin. There every row of equal steps that changes the number of smaller size makes it the one of larger size. And a polynomial with whole coefficients is $0$ for the one exactly if it is $0$ for the other.
 
 :::try everywhere
 Show that there are steps that remember everywhere between $0$ and $2$: in each piece of this line, however short.

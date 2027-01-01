@@ -30,6 +30,12 @@ assert.equal(reads(["a", "ab", "ba"], "aba"), 2);
 assert.deepEqual(X.lists.map((b) => { const t = X.twice(b); return t && t[0].map((i) => b[i]).join("").length; }), [10, null, 10, null]);
 for (let n = 1; n < 8; n++) assert.equal(reads(["a", "ab", "bb"], "a" + "b".repeat(n)), 1);
 assert.deepEqual([X.bricksSay(["a"], []), X.bricksSay(["a", "ab"], ["aab"]), X.bricksSay(["aba"], ["ab"])], ["Now lay another brick below.", "Both rows are aab. It can be read in two ways.", "a sticks out above."]);
+// a first brick beside which no other brick fits is spoken of, and only then: compared with a trial of all bricks
+for (const list of X.lists) for (const b of list) {
+  const fits = list.some((c) => c !== b && (b.startsWith(c) || c.startsWith(b)));
+  for (const says of [X.bricksSay([b], [], list), X.bricksSay([], [b], list)]) assert.equal(says.startsWith("Now lay"), fits, b);
+}
+assert.deepEqual(X.lists.map((list) => list.filter((b) => !X.canBegin([b], list)).join()), ["baab", "", "bab", "bb"]);
 // machines
 for (const k of ["half", "thirds"]) { const { l, m, exact } = X.kinds[k]; assert.equal(l + m <= 1, k === "half"); const s = new Set(); for (let n = 0; n <= 10; n++) for (const w of X.words(n)) s.add(key(X.machine(w, ...exact))); assert.equal(s.size, 2 ** 11 - 1); }
 assert(X.sameMap("TDD", "DTT", X.kinds.gold));

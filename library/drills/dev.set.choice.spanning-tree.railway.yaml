@@ -1,0 +1,199 @@
+owner: dev.set.choice.spanning-tree.railway
+piles:
+- name: railway
+  title: Trees that choose
+  show: 2
+  place: after the recall on the towns
+  note: >-
+    *One way from each town to the capital.* Count the stations that keep both lines. If a town had two of them,
+    there would be a round trip, and with none it would be cut off.
+  items:
+  - id: dev.set.choice.spanning-tree.railway/count-lines
+    marks:
+      purpose: count-edges
+      capability: apply
+      about:
+      - set.choice.spanning-tree
+      needs: []
+      world: a railway
+      load: 2
+      belief: How many lines are left depends on which ones are taken away.
+    form: numbers
+    question: >-
+      Four towns have $2,3,3$ and $5$ stations. Each station has a line to its town and one to the capital. How
+      many lines are there, and how many are left in a spanning tree?
+    rows:
+    - lines before
+    - lines in the tree
+    answer:
+    - 26
+    - 17
+    explanation: >-
+      There are $13$ stations and so $26$ lines. In a spanning tree each station keeps one line, and in each town
+      one station keeps both, so $13+4=17$ are left. This agrees with the rule that a tree has one edge less than
+      vertices: $13$ stations, $4$ towns and the capital are $18$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.spanning-tree.railway/how-many-trees
+    marks:
+      purpose: count-trees
+      capability: apply
+      about:
+      - set.choice.spanning-tree
+      needs: []
+      world: a railway
+      load: 3
+      belief: To each choice belongs one tree.
+    form: choice
+    question: >-
+      Two towns with two stations each. How many spanning trees are there, and how many different choices of one
+      station from each town do they give?
+    options:
+    - $4$ trees and $4$ choices
+    - $16$ trees and $4$ choices
+    - $16$ trees and $16$ choices
+    notes:
+    - What does the other station of a town do?
+    - ''
+    - In how many ways can one take one of two, twice?
+    answer: 1
+    explanation: >-
+      For the choice there are $2\cdot2=4$ possibilities. In each town the other station keeps one of its two lines,
+      and this gives $2\cdot2=4$ trees for each choice. So there are $16$ trees and $4$ choices. A tree knows more
+      than the choice. That does no harm, since the choice can be read off from it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.spanning-tree.railway/union-chain-cycle
+    marks:
+      purpose: finite-cycles
+      capability: explain
+      about:
+      - set.choice.spanning-tree
+      needs: []
+      world: sets of edges
+      load: 2
+      belief: The union of a chain of sets of edges may have a new cycle.
+    form: fault
+    question: >-
+      Somebody doubts that Zorn's lemma works for spanning trees and argues like this. Which is the first line that
+      does not follow?
+    lines:
+    - Let sets of edges without cycles be given that form a chain.
+    - Their union may be larger than each of them.
+    - For finitely many edges of the union one can name for each a member in which it lies, and these members need not be the same.
+    - So the union may contain a cycle although no member does.
+    answer: 3
+    explanation: >-
+      A cycle has finitely many edges. Each lies in some member of the chain, and of finitely many members one contains
+      all the others. So the whole cycle lies in this one, against the first line. For an endless path this argument
+      would fail. It matters that cycles are finite.
+    lean:
+      status: open
+      scope: To be written.
+- name: baire
+  title: Needs choice, or only uses it?
+  show: 2
+  place: after the remark on lists of balls
+  note: >-
+    *Which object contains the choices?* To show that a theorem needs choice, give it an object that is built for
+    this. If there is a list of everything that matters, a rule does the work.
+  items:
+  - id: dev.set.choice.spanning-tree.railway/which-show-need
+    marks:
+      purpose: shows-need
+      capability: recognise
+      about:
+      - set.choice.spanning-tree
+      needs: []
+      world: arguments about the axiom
+      load: 2
+      belief: A theorem that is proved with Zorn's lemma needs the axiom.
+    form: choice
+    many: true
+    question: >-
+      Which of these facts show that a theorem $S$ cannot be proved without some form of choice? (Take for granted
+      that the other axioms are free of contradictions.)
+    options:
+    - All known proofs of $S$ use Zorn's lemma.
+    - From $S$ one can prove dependent choice without using choice.
+    - There is a world of sets in which the other axioms hold and $S$ is false.
+    - $S$ follows from the axiom of choice.
+    notes:
+    - Might there be another proof?
+    - ''
+    - ''
+    - Every theorem does that, also $1+1=2$.
+    answer:
+    - 1
+    - 2
+    explanation: >-
+      If $S$ gives the axiom of choice, or only dependent choice, a proof of $S$ without choice would be a proof
+      of these, and it is known that there is none. A world in which the other axioms hold and $S$ fails shows it
+      too. That all known proofs use Zorn's lemma is only a report on the proofs that are known.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.spanning-tree.railway/walk-in-sequence
+    marks:
+      purpose: read-walk
+      capability: apply
+      about:
+      - set.choice.baire
+      needs: []
+      world: a sequence of numbers
+      load: 2
+      belief: The walk goes along the sequence from left to right.
+    form: numbers
+    question: >-
+      From each number $n\ge1$ a street leads to $n+1$ and to no other number. A sequence begins with $3,5,4,1,6,2,7,\dots$
+      It begins at the place $0$. The walk begins at the first number, and it always goes on to the first place
+      at which there stands a square to which a street leads. Which are the places of the first four squares of
+      the walk?
+    rows:
+    - first
+    - second
+    - third
+    - fourth
+    answer:
+    - 0
+    - 2
+    - 1
+    - 4
+    explanation: >-
+      The walk is $3,4,5,6$. The number $3$ stands at the place $0$, $4$ at the place $2$, $5$ at the place $1$,
+      and $6$ at the place $4$. From the second to the third square one goes back in the sequence. That is allowed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.choice.spanning-tree.railway/dense-why
+    marks:
+      purpose: dense-open
+      capability: explain
+      about:
+      - set.choice.baire
+      needs: []
+      world: the space of sequences
+      load: 3
+      belief: A dense set must contain a neighbour that differs at the first place.
+    form: choice
+    question: >-
+      Why is the set $U_n$ of all sequences in which a street leads from $s_n$ to some $s_m$ dense?
+    options:
+    - It contains all walks.
+    - Whatever a sequence is, it suffices to write a suitable square at one place far out, and it lies in $U_n$.
+    - It is open and not empty.
+    notes:
+    - Is there a walk near every sequence?
+    - ''
+    - A small ball is open too.
+    answer: 1
+    explanation: >-
+      One may change a sequence far out without going far away from it. Write at a place $m>n$ that lies beyond
+      the first $k$ places a square to which a street leads from $s_n$. There is one, as $s_n$ is no dead end, and
+      perhaps it stood there already. Now the sequence lies in $U_n$, and its distance from the old one is at most $2^{-k}$. That $U_n$ contains all
+      walks is true, but near an arbitrary sequence there need not be a walk.
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,171 @@
+owner: dev.nt.squares.next.fifteen-steps
+piles:
+- name: spoil
+  title: Spoiling neighbours
+  show: 2
+  place: before "A promise in three lines"
+  note: '*Exactly once* is what one has to ask for.'
+  items:
+  - id: dev.nt.squares.next.fifteen-steps/spoil-two
+    marks:
+      purpose: prescribe-remainders
+      capability: apply
+      about:
+      - nt.counting-squares.gaps
+      needs: []
+      world: the primes 3 and 7
+      load: 2
+      belief: It is enough that the neighbours are multiples of the primes.
+    form: numbers
+    question: Look for the smallest $n \ge 1$ with $n + 1 \equiv 7$ modulo $49$ and $n + 2 \equiv 3$ modulo $9$.
+    rows:
+    - the remainder of $n$ modulo $49$
+    - the remainder of $n$ modulo $9$
+    - the smallest $n$
+    answer:
+    - 6
+    - 1
+    - 55
+    explanation: $n \equiv 6$ modulo $49$ and $n \equiv 1$ modulo $9$. The numbers $6$ and $55$ are $6$ and $1$ modulo $9$. So $n = 55$, with $56 = 2^3
+      \cdot 7$ and $57 = 3 \cdot 19$. If the order of the primes is changed, the numbers change completely.
+    lean:
+      status: open
+  - id: dev.nt.squares.next.fifteen-steps/why-square
+    marks:
+      purpose: why-modulo-the-square
+      capability: explain
+      about:
+      - nt.counting-squares.gaps
+      needs: []
+      world: any prime
+      load: 2
+      belief: A multiple of a bad prime is spoiled.
+    form: choice
+    question: Why does one ask for $n + i \equiv q$ modulo $q^2$ and not only for $n + i \equiv 0$ modulo $q$?
+    options:
+    - Because $q$ must occur an odd number of times, and a multiple of $q$ may contain it twice.
+    - Because the Chinese remainder theorem needs squares as moduli.
+    - Because $n + i$ would otherwise be larger than $q$.
+    - Because $q$ and $q^2$ have a common factor.
+    notes:
+    - ''
+    - It needs only moduli without common factors, and the primes themselves have none.
+    - The size does not matter.
+    - This is true, but it is no reason.
+    answer: 0
+    explanation: $45$ is a multiple of $3$, and $45 = 6^2 + 3^2$. With the remainder $q$ modulo $q^2$ the prime $q$ occurs exactly once. The remainder $2q$
+      would do as well for odd $q$, or $q^3$ modulo $q^4$.
+    lean:
+      status: open
+  - id: dev.nt.squares.next.fifteen-steps/five-primes
+    marks:
+      purpose: choose-the-primes
+      capability: explain
+      about:
+      - nt.counting-squares.gaps
+      needs: []
+      world: gaps
+      load: 2
+      belief: Any primes will do.
+    form: fault
+    question: Somebody wants $n$ such that $n + 1$ and $n + 2$ are not sums of two squares. Which is the first line that does not follow?
+    lines:
+    - Take the primes $3$ and $13$. Their squares $9$ and $169$ have no common factor.
+    - So there is an $n$ with $n + 1 \equiv 3$ modulo $9$ and $n + 2 \equiv 13$ modulo $169$.
+    - So $n + 1$ contains the prime $3$ exactly once, and $n + 2$ contains $13$ exactly once.
+    - So neither of them is a sum of two squares.
+    answer: 3
+    explanation: $13$ is $1$ modulo $4$, and such a prime does no harm. For $n = 11$ one has $12$ and $13 = 3^2 + 2^2$. Only primes that are $3$ modulo
+      $4$ can spoil a number.
+    lean:
+      status: open
+- name: promise
+  title: Building the next one
+  show: 2
+  place: before "What nobody knows"
+  note: '*First the largest square that fits,* then the first one that is large enough for the rest.'
+  items:
+  - id: dev.nt.squares.next.fifteen-steps/build-near
+    marks:
+      purpose: build-a-near-sum
+      capability: apply
+      about:
+      - nt.counting-squares.next
+      needs: []
+      world: the number 1000
+      load: 2
+      belief: The construction finds the next sum of two squares.
+    form: numbers
+    question: Do the construction for $n = 1000$.
+    rows:
+    - the largest $x$ with $x^2 \le 1000$
+    - the rest $r$
+    - the first square that is at least $r$
+    - the sum of two squares that one gets
+    answer:
+    - 31
+    - 39
+    - 49
+    - 1010
+    explanation: $31^2 = 961$, the rest is $39$, and $49$ is the first square that is large enough. $961 + 49 = 1010$. But $1000 = 30^2 + 10^2$ is a sum
+      of two squares itself. The construction promises a near one, and not the nearest one.
+    lean:
+      status: open
+  - id: dev.nt.squares.next.fifteen-steps/order-of-the-bound
+    marks:
+      purpose: read-the-bound
+      capability: explain
+      about:
+      - nt.counting-squares.next
+      needs: []
+      world: large numbers
+      load: 2
+      belief: The rest can be as large as the square root, so the step can be too.
+    form: choice
+    question: In the construction the rest $r$ can be nearly $2\sqrt n$. Why is the excess only about $\sqrt[4]n$?
+    options:
+    - Because the squares near $r$ are only about $2\sqrt r$ apart.
+    - Because $r$ is on average much smaller.
+    - Because $x$ can be chosen differently.
+    - Because most numbers are not sums of two squares.
+    notes:
+    - ''
+    - The promise holds for every $n$, also for the largest rest.
+    - In the construction $x$ is fixed.
+    - This would make the steps longer.
+    answer: 0
+    explanation: The excess is the distance from $r$ to the next square, less than $2\sqrt r + 1$. As $r \le 2\sqrt n$, this is about $2\sqrt2\sqrt[4]n$.
+      The error of the first square is corrected by the second one, and only the error of the second remains.
+    lean:
+      status: open
+  - id: dev.nt.squares.next.fifteen-steps/two-kinds
+    marks:
+      purpose: tell-example-from-promise
+      capability: explain
+      about:
+      - nt.counting-squares.gaps
+      - nt.counting-squares.next
+      needs: []
+      world: steps
+      load: 2
+      belief: Arbitrarily long steps contradict a bound.
+    form: choice
+    question: What follows from the two theorems of the page?
+    many: true
+    options:
+    - Somewhere there is a step longer than a million.
+    - For each $n$ the next step is at most a million.
+    - Up to $n = 10^{12}$ no step is longer than $3000$.
+    - From some $n$ on all steps are longer than a million.
+    notes:
+    - ''
+    - By the first theorem there are steps longer than a million.
+    - ''
+    - $k^2$ and $k^2 + 1$ are both sums of two squares.
+    answer:
+    - 0
+    - 2
+    explanation: $\sqrt[4]{10^{12}} = 1000$ and $2\sqrt2 \cdot 1000 < 2829$. The bound grows with $n$, so it does not forbid long steps far out. And short
+      steps never stop.
+    lean:
+      status: open

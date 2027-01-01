@@ -1,0 +1,260 @@
+owner: dev.lin.skew.square.six-numbers
+piles:
+- name: four
+  title: Four rows
+  show: 2
+  place: before "The highest power"
+  note: '*Three products, and the middle one counts minus.*'
+  items:
+  - id: dev.lin.skew.square.six-numbers/root-of-four
+    marks:
+      purpose: pfaffian-of-four
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: All three products are added.
+    form: numbers
+    question: What is $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$? The row gives $a_{12},a_{13},a_{14},a_{23},a_{24},a_{34}$.
+    rows:
+    - $1,1,1,3,1,2$
+    - $0,2,0,1,5,3$
+    - $2,3,0,7,2,3$
+    answer:
+    - 4
+    - -10
+    - 0
+    explanation: $1\cdot2-1\cdot1+1\cdot3=4$. $0-2\cdot5+0=-10$. $6-6+0=0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.square.six-numbers/determinant-values
+    marks:
+      purpose: which-determinants
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: The determinant can be any whole number.
+    form: choice
+    many: true
+    question: Which numbers are determinants of alternating matrices with four rows and whole entries?
+    options:
+    - $49$
+    - $0$
+    - $12$
+    - $-4$
+    notes:
+    - ''
+    - ''
+    - It is no square.
+    - A square is not negative.
+    answer:
+    - 0
+    - 1
+    explanation: The determinant is the square of a whole number. Each square $k^2$ occurs, for $a_{12}=k$, $a_{34}=1$ and
+      $0$ otherwise.
+    lean:
+      scope: To be written.
+      status: open
+- name: pairings
+  title: Pairings and signs
+  show: 2
+  place: before "Two volumes"
+  note: '*Draw arcs and count crossings.*'
+  items:
+  - id: dev.lin.skew.square.six-numbers/sign-of-a-pairing
+    marks:
+      purpose: sign-by-crossings
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: six points
+      load: 2
+      belief: Long arcs give a minus sign.
+    form: numbers
+    question: What is the sign of the pairing, $1$ or $-1$?
+    rows:
+    - $14\,|\,25\,|\,36$
+    - $16\,|\,25\,|\,34$
+    - $13\,|\,25\,|\,46$
+    - $12\,|\,35\,|\,46$
+    answer:
+    - -1
+    - 1
+    - 1
+    - -1
+    explanation: $14\,|\,25\,|\,36$ has three crossings. $16\,|\,25\,|\,34$ has none. $13\,|\,25\,|\,46$ has two, namely of
+      the first with the second and of the second with the third. $12\,|\,35\,|\,46$ has one.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.square.six-numbers/number-of-pairings
+    marks:
+      purpose: count-pairings
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: people
+      load: 2
+      belief: There are as many pairings as permutations.
+    form: numbers
+    question: In how many ways can one split this many people into pairs?
+    rows:
+    - four
+    - six
+    - eight
+    answer:
+    - 3
+    - 15
+    - 105
+    explanation: $1\cdot3$, $1\cdot3\cdot5$, $1\cdot3\cdot5\cdot7$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.square.six-numbers/sparse-table
+    marks:
+      purpose: use-zeros
+      capability: apply
+      about:
+      - comb.matchings.pfaffian
+      needs: []
+      world: six points
+      load: 2
+      belief: One has to calculate all terms.
+    form: choice
+    question: A table with six rows has above the diagonal only the entries $a_{12}$, $a_{23}$, $a_{34}$, $a_{45}$, $a_{56}$
+      different from $0$. What is its Pfaffian?
+    options:
+    - $a_{12}a_{34}a_{56}$
+    - $a_{12}a_{34}a_{56}+a_{23}a_{45}$
+    - $a_{12}a_{23}a_{34}a_{45}a_{56}$
+    notes:
+    - ''
+    - In a term each point must occur.
+    - Each point must occur exactly once.
+    answer: 0
+    explanation: The point $1$ has only the partner $2$. Then $3$ has only the partner $4$, and $5$ the partner $6$.
+    lean:
+      scope: To be written.
+      status: open
+- name: volume
+  title: Change the basis
+  show: 2
+  place: before "Odd size again"
+  note: '*Once for the Pfaffian, twice for the determinant.*'
+  items:
+  - id: dev.lin.skew.square.six-numbers/scale-a-table
+    marks:
+      purpose: homogeneous
+      capability: apply
+      about:
+      - lin.skew.volume
+      needs: []
+      world: six points
+      load: 2
+      belief: The Pfaffian is linear in the table.
+    form: numbers
+    question: $A$ has six rows and $\operatorname{Pf}A=5$. What is the Pfaffian of the new table?
+    rows:
+    - $2A$
+    - rows $1,2$ exchanged, and columns $1,2$ exchanged
+    - row $3$ doubled, and column $3$ doubled
+    answer:
+    - 40
+    - -5
+    - 10
+    explanation: Each term has three factors, so $2^3\cdot5$. For the second, $B$ has the determinant $-1$. For the third,
+      $B$ doubles one basis vector, so $\det B=2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.square.six-numbers/characteristic-p
+    marks:
+      purpose: division-by-factorial
+      capability: explain
+      about:
+      - lin.skew.volume
+      needs: []
+      world: the field with three elements
+      load: 3
+      belief: One may always divide by $n!$.
+    form: fault
+    question: Let $A$ have six rows over the field with three elements, and suppose that $\omega\wedge\omega\wedge\omega=0$.
+      Which is the first line that does not follow?
+    lines:
+    - $3!\,\operatorname{Pf}A=0$.
+    - $\operatorname{Pf}A=0$.
+    - $\det A=0$.
+    answer: 1
+    explanation: $3!=6=0$ in this field, so the power is $0$ for every $A$.
+    lean:
+      scope: To be written.
+      status: open
+- name: odd
+  title: Leave one out
+  show: 1
+  place: before "What to take with you"
+  note: '*Leave out an index, take the Pfaffian, and change the sign.*'
+  items:
+  - id: dev.lin.skew.square.six-numbers/kernel-of-five
+    marks:
+      purpose: kernel-by-pfaffians
+      capability: apply
+      about:
+      - lin.skew.odd-kernel
+      needs: []
+      world: five points
+      load: 3
+      belief: For five rows one has to solve a system.
+    form: numbers
+    question: Above the diagonal of a table with five rows let $a_{12}=a_{23}=a_{34}=a_{45}=1$, and $0$ elsewhere. What is
+      this entry of $p$, with $p_i=(-1)^{i+1}\operatorname{Pf}(A_i)$?
+    rows:
+    - $p_1$
+    - $p_2$
+    - $p_3$
+    - $p_5$
+    answer:
+    - 1
+    - 0
+    - 1
+    - 1
+    explanation: Without $1$ the points $2,3,4,5$ are left, with the pairing $23\,|\,45$. Without $2$ the point $1$ has no
+      partner. Without $3$ there is $12\,|\,45$. Without $5$ there is $12\,|\,34$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.square.six-numbers/when-all-vanish
+    marks:
+      purpose: all-pfaffians-zero
+      capability: explain
+      about:
+      - lin.skew.odd-kernel
+      needs: []
+      world: any field
+      load: 3
+      belief: The formula always gives a solution that is not $0$.
+    form: choice
+    question: A has five rows, and all $\operatorname{Pf}(A_i)$ are $0$. What does this say about the rank over a field?
+    options:
+    - It is $5$.
+    - It is $4$.
+    - It is at most $2$.
+    notes:
+    - An odd size never has the full rank.
+    - Then some $\operatorname{Pf}(A_i)$ would not be $0$.
+    - ''
+    answer: 2
+    explanation: 'If the rank were $4$, there would be a basis with two pairs and one vector $g$ that sees nothing. Then $A=B^{\mathsf
+      T}DB$, and the vector $p$ for $A$ would not be $0$: some minor $\det A_i=p_i^2$ is not $0$, because an alternating matrix
+      of rank $4$ has an invertible part with the same four rows and columns.'
+    lean:
+      scope: To be written.
+      status: open

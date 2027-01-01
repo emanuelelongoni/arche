@@ -1,0 +1,60 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: '"A lucky calculation"'
+  claim: >-
+    Let a be a complex number with a^6 = -108 and put c = a^4/18 and s = a/c. Then c^3 = 2, c^2 = -a^2/3, s^2 = -3, and with w = (-1+s)/2 the numbers c, wc, w^2 c
+    are the three different cube roots of 2 in C, so all of them lie in Q(a). The degree [Q(a):Q] is 6, and X^6+108 is irreducible over Q. For c^3 = 2 one has
+    X^6+108 = (X^2+3c^2)(X^2+3cX+3c^2)(X^2-3cX+3c^2). No root of X^6+108 lies in Q(c).
+  lean: {status: open, scope: To be written.}
+- id: m2
+  place: '"A table of pairs"'
+  claim: >-
+    Let f and g be irreducible over Q, of degrees m and n. For complex roots a of f and b of g call two pairs (a,b), (a',b') equivalent if for every polynomial h in two
+    letters over Q h(a,b) = 0 exactly if h(a',b') = 0. (i) (a,b) and (a,b') are equivalent exactly if b and b' are roots of the same irreducible factor of g over Q(a).
+    (ii) Each class meets the row of every root a of f, and it has the same number of elements there, namely the degree of the factor of g over Q(a) that belongs to it.
+    The same holds for columns. So the class that belongs to g_i has m deg g_i = n deg f_i elements.
+  lean: {status: open, scope: To be written.}
+- id: m3
+  place: '"Pieces of the common divisor"'
+  claim: >-
+    Let f and g be irreducible over a field K, of degrees m and n with the greatest common divisor d, let a be a root of f and b a root of g, and let
+    g = g_1^{e_1}...g_r^{e_r} over K(a) with different monic irreducible g_i, and f_i the matching factors of f over K(b). Then there are positive integers k_i with deg g_i = k_i n/d and
+    deg f_i = k_i m/d for all i, and e_1 k_1 + ... + e_r k_r = d. In characteristic 0 all e_i are 1.
+  lean: {status: open, scope: To be written.}
+- id: m4
+  place: '"Ask the easier question", first example'
+  claim: X^10-6X+3 is irreducible over Q, has a real root, and is irreducible over Q(i).
+  lean: {status: open, scope: To be written.}
+- id: m5
+  place: '"Ask the easier question", second example'
+  claim: >-
+    Let z be complex with z^4 = -1. Then Q(z) contains z^2, z+1/z and z-1/z, whose squares are -1, 2 and -2. X^4+1 is irreducible over Q. Over each of Q(i), Q(sqrt 2),
+    Q(sqrt -2) it is a product of two irreducible factors of degree 2: (X^2+i)(X^2-i), (X^2+rX+1)(X^2-rX+1) with r^2 = 2, (X^2+tX-1)(X^2-tX-1) with t^2 = -2.
+  lean: {status: open, scope: To be written.}
+- id: m6
+  place: '"One ring, read twice", the example, and the note on colours'
+  claim: >-
+    The ring Q[X,Y]/(X^6+108, Y^3-2) has dimension 18 over Q and exactly three maximal ideals, each with a residue field of degree 6 over Q. For irreducible f and g over Q and complex roots
+    a of f and b of g the map from Q[X,Y]/(f(X),g(Y)) to C with X to a and Y to b has a maximal ideal as its kernel, and two pairs of roots have the same kernel exactly if they
+    satisfy the same rational equations.
+  lean: {status: open, scope: To be written.}
+- id: m7
+  place: 'Problem "Small degrees do not help a prime"'
+  claim: >-
+    Let p be prime, f irreducible of degree p over a field K, and K = K_0 <= ... <= K_t fields with K_j generated over K_{j-1} by a root of a nonconstant polynomial of degree less than p over
+    K_{j-1}. Then f is irreducible over K_t. In particular no complex cube root of 2 lies in the last field of a chain that begins with Q and adjoins a square root in each step. For
+    n = 4 instead of p the statement is false: X^4+1 is irreducible over Q and not over Q(i).
+  lean: {status: open, scope: To be written.}
+- id: m8
+  place: 'Problem "Two cubics"'
+  claim: >-
+    For irreducible cubics f,g over Q with roots a and b the degrees of the factors of g over Q(a) and of f over Q(b) are the same, and they are 3, or 1 and 2, or 1, 1 and 1. All three occur:
+    for (X^3-2, X^3-3X+1), (X^3-2, X^3-4) and (X^3-3X+1, X^3-3X+1). If g is reducible over Q(a), then Q(a) = Q(b') for some complex root b' of g.
+  lean: {status: open, scope: To be written.}
+- id: m9
+  place: 'The tool "pairs"'
+  claim: >-
+    Let t > 0 with t^12 = 2 and z = exp(2 pi i/24). The field Q(t,z) has degree 48 over Q, and its automorphisms are exactly the maps with t to z^{2a} t and z to z^b, where b is prime
+    to 24, a is taken modulo 12, and a is even exactly if z^{3b}+z^{-3b} = sqrt 2. The nine polynomials X^2-2, X^2+3, X^3-2, X^3-4, X^4+1, X^4-2, X^4+2, X^6-2, X^6+108 are irreducible over Q and split
+    over this field. Two pairs of roots of two of them satisfy the same rational equations exactly if an automorphism carries one to the other.
+  lean: {status: open, scope: To be written.}

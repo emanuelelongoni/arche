@@ -1,0 +1,142 @@
+owner: dev.geo.helly.walls.nearly-one-point
+piles:
+- name: add
+  title: Does the sum prove it?
+  show: 3
+  note: '*Two tests.* Is each function not negative on its own set? Is the sum a negative number? Nothing else has to be known.'
+  items:
+  - id: dev.geo.helly.walls.nearly-one-point/what-proves-it
+    marks: {purpose: check-a-certificate, capability: recognise, about: [geo.helly.many-walls], needs: [], world: three sets in the plane, load: 1, belief: 'If
+        the functions vary, their sum proves nothing.'}
+    form: choice
+    many: true
+    question: $f_i$ is an affine function that is not negative on the set $C_i$, for $i = 1, 2, 3$. In which cases does it follow that the three sets have
+      no common point?
+    options:
+    - $f_1 + f_2 + f_3 = -0.001$ everywhere
+    - $f_1 + 2f_2 + 5f_3 = -1$ everywhere
+    - $f_1 + f_2 + f_3 = 0$ everywhere
+    - $f_1 + f_2 - f_3 = -1$ everywhere
+    - $f_1 + f_2 = -1$ everywhere
+    notes:
+    - ''
+    - ''
+    - What if all three are $0$ at the same point?
+    - At a common point $f_3$ may be large.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 4
+    explanation: At a common point all $f_i$ are at least $0$. So is each sum with factors that are not negative, and it cannot be a negative number. It
+      does not matter how small this number is. In the last case already $C_1$ and $C_2$ have no common point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.walls.nearly-one-point/find-the-factors
+    marks: {purpose: make-everything-cancel, capability: apply, about: [geo.helly.many-walls], needs: [], world: half-planes, load: 2}
+    form: numbers
+    question: On three sets one has $x + y \ge 4$, $\ -2x + y \ge 0$ and $\ -y \ge -2$. Find whole numbers $p, q, r$ so that $p\,(x + y - 4) + q\,(-2x +
+      y) + r\,(2 - y)$ is a negative constant, with $q = 1$.
+    rows:
+    - $p$
+    - $r$
+    - the constant
+    answer:
+    - 2
+    - 3
+    - -2
+    explanation: For $x$ to cancel, $p - 2q = 0$, so $p = 2$. For $y$ to cancel, $p + q - r = 0$, so $r = 3$. What is left is $-4p + 2r = -8 + 6 = -2$.
+      So the three sets have no common point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.walls.nearly-one-point/numbers-for-discs
+    marks: {purpose: weights-from-the-coin, capability: apply, about: [geo.helly.eg-three-discs], needs: [], world: discs in the plane, load: 2, belief: Discs
+        that overlap two by two have a common point.}
+    form: choice
+    question: Three discs with the radius $1.15$ have their centres at the corners of a triangle with sides of the length $2$. Do they have a common point?
+    options:
+    - 'No: the mean of the squares of the distances to the centres is at least $\frac43$ everywhere.'
+    - 'Yes: any two of them overlap.'
+    - 'Yes: the middle of the triangle lies in all of them.'
+    - 'No: the mean of the distances to the centres is greater than $1$ everywhere.'
+    notes:
+    - ''
+    - Three sides of a triangle also meet two by two.
+    - How far is the middle from the corners? Calculate to three places.
+    - This is not enough, since the radius is greater than $1$.
+    answer: 0
+    explanation: The middle has the distance $\frac2{\sqrt3} = 1.1547\dots$ from the corners. So the mean of the squares is $|x - z|^2 + \frac43 \ge \frac43$.
+      In a common point it would be at most $1.15^2 = 1.3225$, which is less than $\frac43$.
+    lean:
+      status: open
+      scope: To be written.
+- name: functions
+  title: Few functions, and none at all
+  show: 2
+  note: '*What does the sum use?* Functions that are $0$ stand for sets that are not needed.'
+  items:
+  - id: dev.geo.helly.walls.nearly-one-point/how-many-in-space
+    marks: {purpose: count-the-functions, capability: apply, about: [geo.helly.many-walls], needs: [], world: space, load: 1}
+    form: choice
+    question: A hundred compact convex sets in space have no common point. What is the smallest number of them that is always enough to show this, if one
+      chooses well?
+    options:
+    - $4$
+    - $3$
+    - $2$
+    - $100$
+    notes:
+    - ''
+    - The affine functions on space have the form $\alpha x + \beta y + \gamma z + \delta$.
+    - Think of the four sides of a pyramid with three sides and a base.
+    - Most of the functions can be made $0$.
+    answer: 0
+    explanation: The affine functions on $\mathbb{R}^3$ form a space of dimension $4$. So at most $4$ of the functions are needed, and the sets that belong
+      to them have no common point. The four faces of a tetrahedron show that three are not always enough.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.walls.nearly-one-point/fault-in-the-wall
+    marks: {purpose: one-point-from-many, capability: explain, about: [geo.helly.many-walls.proof], needs: [], world: three compact sets, load: 3}
+    form: fault
+    question: Three compact convex sets, not empty, have no common point. Someone looks for three functions. Which is the first line that does not follow?
+    lines:
+    - The set $M$ of all pairs $(y_1 - y_3,\ y_2 - y_3)$ with $y_i \in C_i$ is compact and convex.
+    - It does not contain $(0, 0)$, because the three sets have no common point.
+    - So there is an affine function $l_1(z_1) + l_2(z_2) + \gamma$ that is positive on $M$ and negative at $0$.
+    - So $l_1$ is positive on all differences $y_1 - y_3$, and it gives a wall between $C_1$ and $C_3$.
+    answer: 3
+    explanation: Only the sum of the two parts is known to be greater than $-\gamma$. One of them can be negative. If the first and the third set overlap,
+      there is no wall between them at all, and still the three functions exist.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.walls.nearly-one-point/when-no-functions
+    marks: {purpose: room-to-spare, capability: recognise, about: [geo.between.false-gap], needs: [], world: closed sets in the plane, load: 2, belief: Closed
+        sets without a common point keep a distance.}
+    form: choice
+    many: true
+    question: $A$ and $B$ are closed convex sets in the plane, not empty and without a common point. In which cases are there surely affine functions $f
+      \ge 0$ on $A$ and $g \ge 0$ on $B$ with $f + g = -1$?
+    options:
+    - both are bounded
+    - $A$ is a single point
+    - $A$ is a line, and $B$ is any such set
+    - both are lines
+    notes:
+    - ''
+    - ''
+    - The first axis and the region above the curve $y = \frac1x$ with $x > 0$ come closer and closer.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The functions exist if a strip lies between the two sets. If one set is compact and the other is closed, the two have a positive distance,
+      and there is such a strip. Two lines without a common point are parallel. But a line and a closed convex set can come as close to each other as one
+      likes.
+    lean:
+      status: open
+      scope: To be written.

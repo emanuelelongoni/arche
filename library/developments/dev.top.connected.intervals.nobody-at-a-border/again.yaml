@@ -1,0 +1,23 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Walk, and see where it ends
+  ask: Every number from $1$ to $2$ has a stretch in its own colour, and one walks from $1$ over blue numbers. Why does this
+    not show at once that $2$ is blue, and what does?
+  say: The steps may become shorter and pile up before $2$. Take the least upper bound $s$ of the places up to which all is
+    blue. It is a painted number, its stretch reaches back to blue numbers, so it is blue, and it would reach beyond $s$ if
+    $s$ were less than $2$.
+- part: In one piece
+  ask: How does one say with a map that a space is in one piece?
+  say: A space with at least one point is connected exactly if every continuous map from it to $\lbrace 0, 1 \rbrace$ is constant,
+    where every subset of $\lbrace 0, 1 \rbrace$ is open. If a map takes both values, the points behind $0$ and those behind
+    $1$ are two disjoint nonempty open parts.
+- part: The parts of the line
+  ask: Which sets of real numbers are connected, and what goes wrong with the others?
+  say: Those with at least one element that contain with two numbers all numbers between them, that is, the intervals. If
+    a number $c$ between two numbers of the set is missing, the part below $c$ and the part above $c$ are both open in the
+    set.
+- part: Colours travel backwards
+  ask: Why is the continuous image of a connected space connected, and why is there no such theorem for what lies behind a
+    set?
+  say: A colouring of the image becomes a colouring of the space, if each $x$ takes the colour of $f(x)$. There it has only
+    one colour. In the other direction two points of different colours may have the same image, as $1$ and $-1$ under $x \mapsto
+    |x|$.

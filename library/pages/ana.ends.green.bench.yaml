@@ -1,0 +1,50 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: 'only $u = 0$ satisfies both conditions and $Lu = 0$'
+- id: B
+  says: '$p > 0$ on all of $[a, b]$, with $p''$ and $q$ continuous'
+- id: C
+  says: 'there is one condition at each end'
+- id: D
+  says: '$f$ is continuous'
+lines:
+- says: 'There are $u_1, u_2 \ne 0$ with $Lu_1 = Lu_2 = 0$, the first with the condition at $a$, the second with that at $b$.'
+  uses: [B, C]
+- says: '$c = p\,(u_1''u_2 - u_1u_2'')$ is constant: its derivative is $qu_1u_2 - u_1qu_2 = 0$.'
+  uses: [1]
+- says: '$c \ne 0$. Otherwise $u_1$ and $u_2$ would be multiples of each other, and $u_1$ would satisfy both conditions.'
+  uses: [2, A]
+- says: 'Let $u = \int G f$, so $c\,u(x) = u_2(x)\int_a^xu_1f + u_1(x)\int_x^bu_2f$. Differentiate twice. Two terms cancel, and $Lu = f$ remains.'
+  uses: [3, D]
+- says: 'At $a$ the first integral is $0$. So $(u, u'')$ is there a multiple of $(u_1, u_1'')$, and the condition holds. The same is true at $b$ with $u_2$.'
+  uses: [4]
+- says: 'There is no other solution, since the difference of two solutions is $0$.'
+  uses: [A]
+- says: 'Exchanging $x$ and $s$ exchanges the two lines in the definition of $G$. So $G$ is symmetric.'
+  uses: [3]
+without:
+  A:
+    instead: 'a shape $y \ne 0$ can stand by itself'
+    stands: [1, 2]
+    why: 'Line 3 falls. Now $u_1$ and $u_2$ are both multiples of $y$, and $c = 0$.'
+    still: Two solutions without a load still exchange a constant. For $u_1$ and $u_2$ it is $0$.
+    example: 'The problem $-u'''' - \pi^2u = 1$ with $u(0) = u(1) = 0$ has no solution. Multiply by $\sin\pi x$ and integrate: $0 = \frac2\pi$.'
+  B:
+    instead: '$p$ may be $0$ at an end'
+    stands: [6]
+    why: 'Line 1 falls. There may be no solution other than $0$ that satisfies the condition at this end.'
+    still: 'The solution is still unique, if there is one.'
+    example: 'Let $-(xu'')'' = 1$ on $(0, 1]$. All solutions with $u(1) = 0$ are $1 - x + k\ln x$. None of them tends to $0$ at $0$.'
+  C:
+    instead: 'both conditions stand at the end $a$: $u(a) = u''(a) = 0$'
+    stands: [6]
+    why: 'Line 1 falls. Only $0$ satisfies both conditions at $a$, and at $b$ nothing is asked.'
+    still: 'There is a kernel, but it is not symmetric. A push is felt only on its right.'
+    example: 'For $-u'''' = f$ with $u(0) = u''(0) = 0$ the solution is $u(x) = -\int_0^x(x - s)f(s)\,ds$.'
+  D:
+    instead: '$f$ may have a jump'
+    stands: [1, 2, 3, 6, 7]
+    why: 'Line 4 falls at the jump. There $u$ has no second derivative.'
+    still: 'The integral still gives a function with a continuous slope, and $Lu = f$ holds wherever $f$ is continuous.'
+    example: 'Let $f = 0$ on $\left[0, \frac12\right)$ and $f = 1$ on $\left[\frac12, 1\right]$, and $-u'''' = f$. The slope is constant on the left half and falls evenly on the right one.'

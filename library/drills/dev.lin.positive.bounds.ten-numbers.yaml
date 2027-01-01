@@ -1,0 +1,223 @@
+owner: dev.lin.positive.bounds.ten-numbers
+piles:
+- name: guess
+  title: A guess gives two bounds
+  show: 2
+  note: '*The growth lies between the least and the greatest ratio.*'
+  items:
+  - id: dev.lin.positive.bounds.ten-numbers/guess-ones
+    marks:
+      purpose: use-the-bounds
+      capability: apply
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: a table with three rows
+      load: 1
+    form: numbers
+    question: The matrix $\begin{pmatrix}2 & 1 & 1\\ 1 & 3 & 1\\ 1 & 1 & 1\end{pmatrix}$ is given. Which bounds for the growth does the guess $(1, 1, 1)$
+      give? Which upper bound does $(4, 5, 3)$ give?
+    rows:
+    - lower bound, first guess
+    - upper bound, first guess
+    - upper bound, second guess
+    answer:
+    - 3
+    - 5
+    - 4.4
+    explanation: For the first guess the ratios are the sums of the rows, $4$, $5$ and $3$. The second guess is the result of this step. It is sent to $(16,
+      22, 12)$, with the ratios $4$, $4.4$ and $4$. So the growth lies between $4$ and $4.4$. The true value is about $4.21$. If you took $22$ as the bound,
+      you have forgotten to divide by the guess.
+    lean: &id001
+      status: open
+      scope: To be written.
+  - id: dev.lin.positive.bounds.ten-numbers/guess-proves
+    marks:
+      purpose: read-a-certificate
+      capability: explain
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: the savings club
+      load: 1
+    form: choice
+    question: For a table $A$ of positive numbers you find a positive column $x$ with $Ax \ge 1.03\,x$ in every coordinate. What have you proved about the
+      growth?
+    options:
+    - It is at least $3$ percent a year in the long run.
+    - It is at most $3$ percent a year in the long run.
+    - It is at least $3$ percent, but only if the accounts begin with $x$.
+    - Nothing, because $x$ is not the eigenvector.
+    notes:
+    - ''
+    - For this one needs $Ax \le 1.03\,x$.
+    - Every positive beginning is at least a small multiple of $x$, and $A$ keeps inequalities.
+    - A guess gives a bound even if it is bad. A better guess gives a better bound.
+    answer: 0
+    explanation: From $Ax \ge 1.03\,x$ follows $A^kx \ge 1.03^kx$. For other accounts $z$ there is a number $\varepsilon > 0$ with $z \ge \varepsilon x$,
+      so $A^kz \ge \varepsilon\,1.03^kx$. The factor $\varepsilon$ is paid once and not every year. So the certificate holds for all beginnings.
+    lean: *id001
+  - id: dev.lin.positive.bounds.ten-numbers/guess-largest
+    marks:
+      purpose: test-a-claim
+      capability: recognise
+      about:
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: large entries
+      load: 2
+    form: yesno
+    question: A matrix has two rows and no negative entry, and one entry is $1000$. Can its growth number be less than $2$?
+    answer: true
+    explanation: 'Take $\begin{pmatrix}0 & 1000\\ \frac1{1000} & 0\end{pmatrix}$. Its square is the unit matrix, so the growth is $1$. The guess $(1000,
+      1)$ has both ratios $1$ and proves it. A large entry in a corner helps only as much as the way back allows. On the diagonal it would be different:
+      there $1000$ feeds itself, and the growth is at least $1000$.'
+    lean: *id001
+- name: worth
+  title: What is a coordinate worth?
+  show: 2
+  note: '*The row $u$ says what each coordinate is worth.* The value grows by exactly $\rho$.'
+  items:
+  - id: dev.lin.positive.bounds.ten-numbers/worth-value
+    marks:
+      purpose: find-the-row
+      capability: apply
+      about:
+      - lin.positive.growth
+      needs: []
+      world: animals with two ages
+      load: 1
+    form: numbers
+    question: For $A = \begin{pmatrix}1 & 4\\ \frac12 & 0\end{pmatrix}$ the growth is $2$. (The first coordinate counts the young animals, the second one
+      the old ones.) A young animal is worth $1$. What is an old one worth? What are $10$ young and $5$ old ones worth together?
+    rows:
+    - an old one
+    - together
+    answer:
+    - 2
+    - 20
+    explanation: We need $uA = 2u$ with $u = (1, w)$. The first column gives $1 + \frac w2 = 2$, so $w = 2$. The second column gives $4 = 2w$, the same.
+      So the value is $10 + 2 \cdot 5 = 20$. An old animal is worth more, although it dies soon, because it has four young ones next year. If you got $\frac14$,
+      you have calculated the shares $v$ in place of the values $u$.
+    lean: *id001
+  - id: dev.lin.positive.bounds.ten-numbers/worth-two-roles
+    marks:
+      purpose: tell-apart
+      capability: explain
+      about:
+      - lin.positive.growth
+      needs: []
+      world: a column and a row
+      load: 2
+    form: choice
+    question: In the long run a population has the shares $v$, and $u$ is the positive row with $uA = \rho u$. A shelter can take in ten more animals of
+      one age, once. Which age should it choose, so that there are as many animals as possible in the far future?
+    options:
+    - The age with the greatest $u_i$
+    - The age with the greatest $v_i$
+    - It does not matter, because the beginning is forgotten.
+    - The age with the greatest product $u_iv_i$
+    notes:
+    - ''
+    - This is the age that is most frequent in the end, and not the one that contributes most.
+    - The shares forget it, but not the size.
+    - Such products occur when an entry of the matrix is changed, and not when animals are added once.
+    answer: 0
+    explanation: In the end the population is $\rho^k(ux)v$. The ten animals change $x$, and they raise $ux$ by $10u_i$. The shares $v$ are the same in
+      any case. So the row answers "what is it worth?" and the column answers "what will it look like?".
+    lean: *id001
+  - id: dev.lin.positive.bounds.ten-numbers/worth-split
+    marks:
+      purpose: split-the-beginning
+      capability: apply
+      about:
+      - lin.positive.growth
+      needs: []
+      world: a matrix with two rows
+      load: 2
+    form: numbers
+    question: For $A = \begin{pmatrix}2 & 1\\ 2 & 3\end{pmatrix}$ we have $\rho = 4$, $v = (1, 2)$ as a column and $u = \left(\frac13, \frac13\right)$ as
+      a row, with $uv = 1$. The beginning is $(9, 0)$. To which column does $4^{-k}A^k(9, 0)$ tend?
+    rows:
+    - upper
+    - lower
+    answer:
+    - 3
+    - 6
+    explanation: Here $ux = 3$, so the limit is $3v = (3, 6)$. The rest is $(9, 0) - (3, 6) = (6, -6)$. It belongs to the eigenvalue $1$, so after division
+      by $4^k$ it disappears. Notice that $u$ has equal entries, because both columns of $A$ have the sum $4$. So here the sum of the coordinates grows
+      by exactly $4$ in each step.
+    lean: *id001
+- name: raise
+  title: If an entry grows
+  show: 2
+  note: '*In a connected system no improvement is lost.*'
+  items:
+  - id: dev.lin.positive.bounds.ten-numbers/raise-strict
+    marks:
+      purpose: use-the-theorem
+      capability: recognise
+      about:
+      - lin.positive.monotone
+      needs: []
+      world: an irreducible matrix
+      load: 1
+    form: yesno
+    question: In an irreducible matrix without negative entries the entry in one place is raised from $0$ to $0.001$. Does the growth number surely become
+      larger?
+    answer: true
+    explanation: 'The old positive direction $v$ is a guess for the new matrix. All ratios are at least $\rho$, and one is larger. So they are not all equal,
+      and the new growth is strictly larger. In a system in two parts it can be otherwise: if the slower part is improved a little, the growth of the whole
+      stays the same.'
+    lean: *id001
+  - id: dev.lin.positive.bounds.ten-numbers/raise-two-parts
+    marks:
+      purpose: test-the-condition
+      capability: recognise
+      about:
+      - lin.positive.monotone
+      needs: []
+      world: a matrix in two parts
+      load: 2
+    form: choice
+    question: In $\begin{pmatrix}5 & 0\\ 0 & 3\end{pmatrix}$ the entry $3$ is raised to $4$. The largest eigenvalue stays $5$. Why is this no contradiction
+      to the theorem?
+    options:
+    - The matrix is not irreducible.
+    - The theorem speaks only of matrices without zeros.
+    - The entry was raised by too much.
+    - The new matrix is not irreducible, but the old one is.
+    notes:
+    - ''
+    - It allows zeros, as long as every place can be reached from every other.
+    - Every raise counts, a small one or a large one.
+    - Neither of them is.
+    answer: 0
+    explanation: Between the two coordinates there is no arrow. So the second one has no influence on the first one. As soon as there are arrows in both
+      directions, however weak they are, each raise is felt everywhere in the end.
+    lean: *id001
+  - id: dev.lin.positive.bounds.ten-numbers/raise-bounds
+    marks:
+      purpose: use-the-bounds
+      capability: apply
+      about:
+      - lin.positive.monotone
+      - lin.positive.collatz-wielandt
+      needs: []
+      world: a table with one new entry
+      load: 2
+    form: numbers
+    question: All entries of a matrix with four rows are $1$, so its growth is $4$. One entry outside of the diagonal is raised to $2$. Between which bounds
+      does the new growth lie by the sums of the rows? The exact value is $2 + \sqrt k$. What is $k$?
+    rows:
+    - lower bound
+    - upper bound
+    - k
+    answer:
+    - 4
+    - 5
+    - 5
+    explanation: One row now has the sum $5$ and the others $4$. For the exact value let the entry stand in the first row. The kept direction is $(s, t,
+      t, t)$ with $s + 4t = \rho s$ and $s + 3t = \rho t$. So $(\rho - 1)(\rho - 3) = 4$ and $\rho = 2 + \sqrt5 \approx 4.24$. On the diagonal the same
+      raise gives a little more, about $4.30$, because there the entry feeds itself.
+    lean: *id001

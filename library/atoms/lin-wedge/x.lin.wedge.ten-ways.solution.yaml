@@ -1,0 +1,67 @@
+id: x.lin.wedge.ten-ways.solution
+kind: solution
+cluster: lin-wedge
+status: draft
+title: Count pairs of planes
+gist: All sums of two planes look alike, so they share the pairs equally.
+body: '*The answer*
+
+
+  (a) $16$. (b) $10$.
+
+
+  *The argument*
+
+
+  *Step 1.* A plane has $16$ complements. Let $P$ have the basis $a,b$, and let $c,d$ complete it to a basis of
+  $V$. Each complement has exactly one basis of the form $c+p$, $d+q$ with $p,q\in P$. This gives $4\cdot4$.
+
+
+  *Step 2.* If $P$ and $Q$ are different planes with a common vector $a\ne0$, their sum is a product. With $P=a\wedge
+  b$ and $Q=a\wedge c$ it is $a\wedge(b+c)$. If $P=Q$, the sum is $0$. So $\omega$ can only be a sum of two complementary
+  planes, and by [[lin.wedge.shortest]] each such sum is not a product.
+
+
+  *Step 3.* Each of the $28$ elements that are not products occurs equally often. Any of them is $v_1\wedge v_2+v_3\wedge
+  v_4$ with a basis $v_1,\ldots,v_4$. The linear map that sends one such basis to another one sends one element
+  to the other, and it sends pairs of planes to pairs of planes.
+
+
+  *Step 4.* The number is $10$. There are $\frac{35\cdot16}2=280$ pairs of complementary planes, and $\frac{280}{28}=10$.
+  $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+solves: x.lin.wedge.ten-ways
+requires:
+- atom: lin.wedge.shortest
+  capability: apply
+  reason: Write every element as a sum of planes.
+- atom: lin.wedge.eg-thirty-five
+  capability: apply
+  reason: Know that there are thirty-five planes and twenty-eight other elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A plane has $16$ complements.
+  title: Complements
+- id: s2
+  output: If $P$ and $Q$ are different planes with a common vector $a\ne0$, their sum is a product.
+  title: Which pairs
+- id: s3
+  output: Each of the $28$ elements that are not products occurs equally often.
+  title: All alike
+  after:
+  - s2
+- id: s4
+  output: The number is $10$.
+  title: The count
+  after:
+  - s1
+  - s2
+  - s3

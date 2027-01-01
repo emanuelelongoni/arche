@@ -17,11 +17,9 @@ source:
 solves: x.grp.abelian.smith-normal-form.05
 techniques:
 - atom: tech.diagonalise-the-relation-matrix
-  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order
-    of $X / pX$).'
+  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order of $X / pX$).'
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order
-    of $X / pX$).'
+  citation: '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order of $X / pX$).'
 references:
 - grp.abelian.finitely-generated-invariants-unique
 - grp.abelian.generators-and-invariant-factors
@@ -30,9 +28,14 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order of $X /
-    pX$).'
+  - '[[tech.diagonalise-the-relation-matrix]], [[tech.distinguish-by-an-invariant]] (the order of $X / pX$).'
   related_uses:
-  - The invariant $\lvert X / pX \rvert$ is used again in Exercise 12, where it gives the least number
-    of generators, and in the layer-counting proof of [[grp.abelian.finitely-generated-invariants-unique]]; for finite
-    groups lesson 07 uses $G[p]$ instead ([[grp.abelian.generators-and-invariant-factors]]).
+  - The invariant $\lvert X / pX \rvert$ is used again in Exercise 12, where it gives the least number of generators,
+    and in the layer-counting proof of [[grp.abelian.finitely-generated-invariants-unique]]; for finite groups lesson
+    07 uses $G[p]$ instead ([[grp.abelian.generators-and-invariant-factors]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.snf05
+  scope: (a) For every non-zero (a, b) the quotient is Z x C_g, with a unimodular Q taking (a b) to (g 0). (b) 2I
+    has determinant 4 and non-cyclic quotient C2 x C2. (c) The quotient is cyclic exactly when the gcd of the four
+    entries is 1, proved by another route (Mathlib's Smith normal form of the row module, and reduction mod p).

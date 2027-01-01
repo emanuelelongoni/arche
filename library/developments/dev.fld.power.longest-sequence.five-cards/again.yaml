@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The rule is a machine
+  ask: A linear rule over a field with $q$ elements computes each term from the $n$ terms before it and really uses the oldest one. Why do its sequences
+    repeat from the beginning, after at most $q^n-1$ steps?
+  say: Each window of $n$ terms determines the next one and also the one before. So the first window that comes back is the first of all. The window of
+    zeros leads only to itself, so another sequence can show at most $q^n-1$ windows.
+- part: One question instead of many windows
+  ask: Let the polynomial of the rule be irreducible, with the root $a$. How are the sequences and the powers of $a$ connected, and what is the period?
+  say: Every sequence is $u_k=\lambda(a^k)$ with a linear map $\lambda$ to the small field. If it is not zero everywhere, its period is the order of $a$.
+    For if $\lambda$ vanished on all multiples of $a^r-1\ne0$, it would vanish on the whole field.
+- part: A good rule for every length
+  ask: Why is there for each finite field with $q$ elements and each $n\ge1$ a rule with the period $q^n-1$?
+  say: The nonzero elements of the field with $q^n$ elements are the powers of one element $a$. Its minimal polynomial over the small field has degree $n$
+    and belongs to such a rule.
+- part: Back to the cards
+  ask: Why do five colours tell the place in the pack of $31$ cards?
+  say: The polynomial $X^5+X^2+1$ is irreducible modulo $2$, and the order of its root divides the prime $31$. So the period is $31$, and each window of
+    five colours except five times black occurs exactly once.

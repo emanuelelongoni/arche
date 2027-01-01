@@ -22,6 +22,11 @@ annotations:
   technique_note:
   - None from the registry. The flaw is found by exhibiting one subspace with no basis of standard vectors.
   related_uses:
-  - The correct count is the basis-counting proof of [[grp.zoo.elementary-abelian-subgroup-count]]. The same mistake, keeping
-    only the subspaces spanned by standard basis vectors, would give $n$ subgroups of index $2$ in $C_2^n$
+  - The correct count is the basis-counting proof of [[grp.zoo.elementary-abelian-subgroup-count]]. The same mistake,
+    keeping only the subspaces spanned by standard basis vectors, would give $n$ subgroups of index $2$ in $C_2^n$
     instead of $2^n - 1$ (Exercise 15).
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B22.lean
+  declaration: Arche.Lessons.Sol.L8.B22.ex06
+  scope: Steps 1, 2 and 4 are true, step 3 fails on the span of e1+e2 and e2+e3, only spans of two standard vectors
+    contain two of them, and there are exactly 7 subgroups of order 4. The pointers to other atoms are left out.

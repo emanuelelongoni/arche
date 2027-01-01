@@ -1,0 +1,129 @@
+# What the text states in its own words and no atom was found to hold.
+- id: fold-row
+  place: 'Try odd'
+  claim: 'For an odd $n$ and $0 < p < n$ there is a word of length $k \ge 1$ in the maps $L(x) = \frac x2$ and $R(x) = \frac{x+1}2$ whose composition $w$ satisfies $w(\frac pn) = \frac pn$, and then $w(x) - \frac pn = 2^{-k}(x - \frac pn)$ for all $x$. There is no such word for $\frac16$.'
+  lean: { status: open, scope: To be written. }
+- id: factor-golden
+  place: 'Try factor'
+  claim: 'For $x \ne 0$ one has $1 + \frac1x - \varphi = -\frac1{\varphi x}(x - \varphi)$, and the same with $-\frac1\varphi$ in place of $\varphi$.'
+  lean: { status: open, scope: To be written. }
+- id: names-golden
+  place: 'Try names'
+  claim: 'With $u(x) = (x - \varphi)/(x + \frac1\varphi)$ one has $u(1 + \frac1x) = -\varphi^{-2}u(x)$ for $x \notin \{0, -\frac1\varphi\}$. So every orbit of $x \mapsto 1 + \frac1x$ on the reals that never meets $0$ and does not begin at $-\frac1\varphi$ tends to $\varphi$.'
+  lean: { status: open, scope: To be written. }
+- id: binet
+  place: 'Try fibonacci'
+  claim: '$F_{m+1} - \varphi F_m = (-\frac1\varphi)^m$, $F_{m+1} + \frac1\varphi F_m = \varphi^m$ and $\sqrt5\,F_m = \varphi^m - (-\frac1\varphi)^m$ for $m \ge 1$.'
+  lean: { status: open, scope: To be written. }
+- id: turn
+  place: 'Try turn'
+  claim: 'For $a = 2\cos\theta$, $0 < \theta < \pi$, the map $x \mapsto a - \frac1x$ of the real line with $\infty$ sends $\frac{\sin(t+\theta)}{\sin t}$ to $\frac{\sin(t+2\theta)}{\sin(t+\theta)}$. Its $n$-th power is the identity if and only if $n\theta \in \pi\mathbb Z$.'
+  lean: { status: open, scope: To be written. }
+- id: three-and-four
+  place: 'Try three'
+  claim: 'The map $x \mapsto 1 - \frac1x$ of the real line with $\infty$ has order $3$, and $x \mapsto \sqrt2 - \frac1x$ has order $4$.'
+  lean: { status: open, scope: To be written. }
+- id: shift
+  place: 'Try shift'
+  claim: 'With $t = \frac1{x-1}$ the map $x \mapsto 2 - \frac1x$ becomes $t \mapsto t + 1$. Every orbit on the real line with $\infty$ tends to $1$, and $x_n - 1 = \frac1{t_0 + n}$ if $x_0 \ne 1$, where $\frac10$ is read as $\infty$.'
+  lean: { status: open, scope: To be written. }
+- id: multiply
+  place: 'Chapter "Turn, shift, multiply", after try shift'
+  claim: 'For $a > 2$ the map $x \mapsto a - \frac1x$ has exactly two real fixed points $p > 1$ and $\frac1p$, with the derivatives $p^{-2}$ and $p^2$, and in the coordinate $(x - p)/(x - \frac1p)$ it is the multiplication by $p^{-2}$.'
+  lean: { status: open, scope: To be written. }
+- id: centre
+  place: 'Try middle'
+  claim: 'Replacing each point of a closed polygon by the midpoint of it and the next one keeps the sum of the points.'
+  lean: { status: open, scope: To be written. }
+- id: neighbours
+  place: 'Try twice'
+  claim: 'For five vectors $P_k$, $k \in \mathbb Z/5$, with sum $0$ and $N(P)_k = P_{k-1} + P_{k+1}$ one has $N^2 + N = 1$.'
+  lean: { status: open, scope: To be written. }
+- id: two-parts
+  place: 'Try split'
+  claim: 'Every five vectors with sum $0$ are uniquely $A + B$ with $N(A) = \frac1\varphi A$ and $N(B) = -\varphi B$.'
+  lean: { status: open, scope: To be written. }
+- id: slanted
+  place: 'Try slant'
+  claim: 'If $N(A) = \frac1\varphi A$ in the plane, there is a linear map that sends the corners of a regular pentagon with centre $0$ to $A_0, \dots, A_4$ in order. If $N(B) = -\varphi B$, the same holds for the regular pentagram.'
+  lean: { status: open, scope: To be written. }
+- id: race
+  place: 'Try race'
+  claim: 'Under $n$ midpoint steps the part $A$ becomes $(\frac\varphi2)^n$ times the linear image of the regular pentagon turned by $36n$ degrees, and $B$ shrinks by $(\frac1{2\varphi})^n$ in the same sense. So the ratio of the parts shrinks by $\varphi^{-2}$ in each step.'
+  lean: { status: open, scope: To be written. }
+- id: four-friends
+  place: 'Try four'
+  claim: 'The midpoints of the sides of a closed quadrilateral with centre $0$ satisfy $Q_2 = -Q_0$ and $Q_3 = -Q_1$.'
+  lean: { status: open, scope: To be written. }
+- id: muller-limits
+  place: 'Try curve'
+  claim: 'Let $w_n = \alpha 100^n + \beta 6^n + \gamma 5^n$ be never $0$. If $\alpha \ne 0$, then $\frac{w_{n+1}}{w_n} \to 100$. If $\alpha = 0 \ne \beta$, the limit is $6$. With $w_0 = 1$ one has $\alpha = 0$ if and only if $v = 11 - \frac{30}u$ for $u = w_1$, $v = \frac{w_2}{w_1}$, $u \ne 0$.'
+  lean: { status: open, scope: To be written. }
+- id: muller-start
+  place: 'Try quotients'
+  claim: 'The sequence $u_0 = 2$, $u_1 = -4$, $u_{n+2} = 111 - \frac{1130}{u_{n+1}} + \frac{3000}{u_{n+1}u_n}$ is defined for all $n$, and $u_n = \frac{4 \cdot 5^{n+1} - 3 \cdot 6^{n+1}}{4 \cdot 5^n - 3 \cdot 6^n} \to 6$.'
+  lean: { status: open, scope: To be written. }
+- id: muller-factors
+  place: 'Chapter "The computer that is wrong", after try hundred'
+  claim: 'The map $(u, v) \mapsto (v, 111 - \frac{1130}v + \frac{3000}{uv})$ has the fixed points $(5,5)$, $(6,6)$, $(100,100)$, and its derivative there has the eigenvalues $\frac65, 20$, then $\frac56, \frac{100}6$, then $\frac5{100}, \frac6{100}$.'
+  lean: { status: open, scope: To be written. }
+- id: cure
+  place: 'Try cure'
+  claim: 'The map $x \mapsto 11 - \frac{30}x$ has the fixed points $5$ and $6$ with the derivatives $\frac65$ and $\frac56$.'
+  lean: { status: open, scope: To be written. }
+- id: product-falls
+  place: 'Try product'
+  claim: 'Let $x, y, z > 0$ with sum $1$ and $0 < h < 1$. Then $(1 + h(z-y))(1 + h(x-z))(1 + h(y-x)) \le 1$, with equality only for $x = y = z$.'
+  lean: { status: open, scope: To be written. }
+- id: to-the-border
+  place: 'Try border'
+  claim: 'For every start with positive shares other than $(\frac13, \frac13, \frac13)$ the product $xyz$ tends to $0$ under $x \mapsto x(1 + h(z-y))$, $y \mapsto y(1 + h(x-z))$, $z \mapsto z(1 + h(y-x))$, $0 < h < 1$.'
+  lean: { status: open, scope: To be written. }
+- id: win-counts
+  place: 'Try help'
+  claim: 'For a win worth $w \ge 1$, $0 < h < 1$ and $k = \frac h{3 + h(w-1)}$ the derivative of the yearly step at the balance multiplies the length of every vector with sum $0$ by the square root of $1 - k(w-1) + k^2(w^2+w+1)$. For $w = 2$ this is less than $1$ if and only if $h < \frac12$.'
+  lean: { status: open, scope: To be written. }
+- id: flow-circles
+  place: 'Try flow'
+  claim: 'Every solution of $x^\prime = x(z-y)$, $y^\prime = y(x-z)$, $z^\prime = z(y-x)$ with positive shares of sum $1$, other than the constant one, is periodic, and $xyz$ is constant along it.'
+  lean: { status: open, scope: To be written. }
+- id: reach
+  place: 'Try reach'
+  claim: 'For $K > 0$ and $x_0 > 0$ the orbit of $x \mapsto \frac x2 + Kx^2$ tends to $0$ if and only if $x_0 < \frac1{2K}$.'
+  lean: { status: open, scope: To be written. }
+- id: no-names
+  place: 'Try third'
+  claim: 'For $\lambda = e^{2\pi i p/q}$ there is no injective map $h$ of a neighbourhood of $0$ in $\mathbb C$ with $h(0) = 0$ and $h(\lambda z + z^2) = \lambda h(z)$ near $0$.'
+  lean: { status: open, scope: To be written. }
+- id: golden-diophantine
+  place: 'Try golden'
+  claim: '$|q\varphi - p| \ge \frac1{4q}$ for all integers $p$ and $q \ge 1$.'
+  lean: { status: open, scope: To be written. }
+- id: roots
+  place: 'Try root'
+  claim: 'The iterations $x \mapsto (5x)^{1/4}$ and $x \mapsto (125x)^{1/16}$ on the positive numbers converge to $5^{1/3}$ and $5^{1/5}$ from every start, with the multipliers $\frac14$ and $\frac1{16}$.'
+  lean: { status: open, scope: To be written. }
+- id: contact-triangle
+  place: 'Try triangle'
+  claim: 'The triangle of the points where the incircle touches the sides has the angles $90° - \frac\alpha2$, $90° - \frac\beta2$, $90° - \frac\gamma2$. Repeating this, all angles tend to $60°$.'
+  lean: { status: open, scope: To be written. }
+- id: from-the-future
+  place: 'Try backwards'
+  claim: 'For $I_n = \int_0^1 x^n e^{x-1}dx$ one has $I_n = 1 - nI_{n-1}$ and $0 < I_n < \frac1{n+1}$ for $n \ge 1$. Going down from $30$ to $20$ divides an error by $30 \cdot 29 \cdots 21 > 10^{14}$.'
+  lean: { status: open, scope: To be written. }
+- id: two-means
+  place: 'Try means'
+  claim: 'For $x \ge y > 0$ the difference $d$ of the pair becomes at most $\min(\frac d2, \frac{d^2}{8y})$ under $(x, y) \mapsto (\frac{x+y}2, \sqrt{xy})$.'
+  lean: { status: open, scope: To be written. }
+- id: walk-eigenvalues
+  place: 'Chapter "Five friends in a field", before the law'
+  claim: 'On five vectors of the plane with sum $0$ the map that replaces $P_k$ by $\frac{P_k + P_{k+1}}2$ has the complex eigenvalues $\cos 36° \cdot e^{\pm i\pi/5}$ and $\cos 72° \cdot e^{\pm 2\pi i/5}$, each of multiplicity $2$.'
+  lean: { status: open, scope: To be written. }
+- id: upside-down
+  place: 'Try tangle'
+  claim: 'If $N(A) = \frac1\varphi A$, the midpoint step sends $A_k$ to $-\cos 36° \cdot A_{k+3}$. So the set of the five points becomes its negative, made smaller by $\cos 36°$.'
+  lean: { status: open, scope: To be written. }
+- id: seventh
+  place: 'Try seventh'
+  claim: 'The eight compositions of three of the maps $\frac x2$ and $\frac{x+1}2$ are the maps $\frac{x+m}8$ for $m = 0, \dots, 7$, with the fixed points $\frac m7$.'
+  lean: { status: open, scope: To be written. }

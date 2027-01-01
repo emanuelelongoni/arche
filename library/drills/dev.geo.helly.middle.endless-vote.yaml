@@ -1,0 +1,105 @@
+owner: dev.geo.helly.middle.endless-vote
+piles:
+- name: middle
+  title: Is this a middle?
+  show: 3
+  note: '*Look for the worst half-plane.* Turn a line slowly around the place and count on both sides.'
+  items:
+  - id: dev.geo.helly.middle.endless-vote/count-the-worst
+    marks: {purpose: worst-half-plane, capability: apply, about: [geo.helly.middle], needs: [], world: points of the plane, load: 1}
+    form: numbers
+    question: A place is judged by the smallest number of crumbs in a closed half-plane that contains it. Crumbs lie at the four corners of a square and
+      one in its middle. Which number belongs to each of these places?
+    rows:
+    - the middle of the square
+    - a corner of the square
+    - a point outside of the square
+    answer:
+    - 3
+    - 1
+    - 0
+    explanation: Through the middle there is always a line with at most two corners on one closed side. If it hits no corner, each side contains two of
+      them and the crumb in the middle. If it is a diagonal, there are more. So the number is $3$. At a corner a line can touch the square, so only this
+      corner is in the half-plane. A point outside has a wall between itself and all crumbs.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.middle.endless-vote/share-in-dimension
+    marks: {purpose: share-and-dimension, capability: recognise, about: [geo.helly.middle], needs: [], world: spaces of any dimension, load: 1, belief: A
+        median has half of the points on each side in every space.}
+    form: numbers
+    question: Every cloud of $60$ points has a place such that each closed half-space that contains it contains at least $m$ of the points. What is the
+      largest $m$ that is right for all such clouds?
+    rows:
+    - on a line
+    - in the plane
+    - in space
+    answer:
+    - 30
+    - 20
+    - 15
+    explanation: The share is $\frac1{d+1}$. For the bound in the other direction put equally many points at the $d + 1$ corners of a simplex. Every place
+      lies in a closed half-space that contains the points of at most one corner.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.middle.endless-vote/common-member
+    marks: {purpose: count-what-is-missed, capability: apply, about: [geo.helly.middle.proof], needs: [], world: sets of people, load: 2, belief: Three
+        groups with more than half of the members each have somebody in common.}
+    form: choice
+    question: A club has $90$ members and many committees. Which is the weakest of these conditions that makes it certain that any three committees have
+      a member in common?
+    options:
+    - at least $61$ members each
+    - at least $46$ members each
+    - at least $60$ members each
+    - at least $88$ members each
+    notes:
+    - ''
+    - Then any two have a member in common. What about three?
+    - Then each may miss $30$. Can the three together miss everybody?
+    - This is certainly enough. Is so much needed?
+    answer: 0
+    explanation: A committee with at least $61$ members misses at most $29$. Three of them miss at most $87 < 90$. So somebody is missed by none. With $60$
+      members the first could miss the first $30$ people, the second the next $30$ and the third the rest.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.middle.endless-vote/turn-the-condition
+    marks: {purpose: turn-the-condition-round, capability: explain, about: [geo.helly.middle.proof], needs: [], world: points of the plane, load: 3, belief: A
+        place in the hull of all points is a middle.}
+    form: choice
+    question: Nine crumbs lie in the plane. A place $c$ lies in the hull of every group of *seven* of them. What is the most that this says about every
+      closed half-plane that contains $c$?
+    options:
+    - Each contains at least $3$ crumbs.
+    - Each contains at least $2$ crumbs.
+    - Each contains at least $7$ crumbs.
+    - Nothing, because the half-planes are infinitely many.
+    notes:
+    - ''
+    - Suppose that one contains exactly $2$. Where are the others?
+    - Look at the crumbs that are *not* in the half-plane.
+    - For each half-plane there is one of finitely many groups.
+    answer: 0
+    explanation: If a closed half-plane contained $c$ and at most two crumbs, at least seven crumbs would lie outside of it. Their hull would lie outside,
+      too, and $c$ would not be in the hull of any seven of them. So each contains at least three.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.helly.middle.endless-vote/fault-in-the-count
+    marks: {purpose: count-what-is-missed, capability: explain, about: [geo.helly.middle.proof], needs: [], world: space, load: 3}
+    form: fault
+    question: Someone claims that for $n$ points in *space* there is a place $c$ such that each closed half-space that contains $c$ contains at least $\frac
+      n3$ of them. Which is the first line that does not follow?
+    lines:
+    - Take the hulls of all groups of more than $\frac{2n}3$ of the points.
+    - Three such groups miss less than $n$ points together, so any three of the hulls have a common point.
+    - By Helly's theorem all of the hulls have a common point $c$.
+    - If a closed half-space contained $c$ and less than $\frac n3$ of the points, the others would form a group whose hull does not contain $c$.
+    answer: 2
+    explanation: In space Helly's theorem asks for *four* sets at a time. Four groups of this kind can miss all points together. With groups of more than
+      $\frac{3n}4$ points it works, and one gets the share $\frac14$.
+    lean:
+      status: open
+      scope: To be written.

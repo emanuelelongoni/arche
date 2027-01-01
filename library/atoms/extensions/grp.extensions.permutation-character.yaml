@@ -22,3 +22,13 @@ source:
   last: 316
 references:
 - grp.actions.orbit-counting
+requires:
+- atom: grp.actions.orbit
+  capability: read
+  reason: The number of orbits is computed.
+- atom: grp.extensions.character
+  capability: read
+  reason: It defines the character of a representation.
+- atom: grp.extensions.linear-representation
+  capability: read
+  reason: The action on the set gives a representation on functions.

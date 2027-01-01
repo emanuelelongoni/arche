@@ -29,8 +29,8 @@ source:
 solves: x.grp.foundations.cyclic-by-counting.20
 techniques:
 - atom: tech.tabulate-and-guess
-  citation: '[[tech.tabulate-and-guess]] in (a) and (b). The proof in (c) reduces mod $p$ to pin the order
-    down to two values and then expands a binomial; it uses no technique from the registry.'
+  citation: '[[tech.tabulate-and-guess]] in (a) and (b). The proof in (c) reduces mod $p$ to pin the order down
+    to two values and then expands a binomial; it uses no technique from the registry.'
 references:
 - grp.foundations.order-divides-group-order
 - grp.homs.eg-generator-mod-25
@@ -39,9 +39,15 @@ references:
 - x.grp.foundations.generators-and-totient.16
 annotations:
   technique_note:
-  - '[[tech.tabulate-and-guess]] in (a) and (b). The proof in (c) reduces mod $p$ to pin the order down
-    to two values and then expands a binomial; it uses no technique from the registry.'
+  - '[[tech.tabulate-and-guess]] in (a) and (b). The proof in (c) reduces mod $p$ to pin the order down to two values
+    and then expands a binomial; it uses no technique from the registry.'
   related_uses:
-  - '[[grp.homs.false-primitive-root-lifts]], which records the failure of the exceptional lift as a false
-    statement, with the same smallest cases; [[grp.homs.eg-generator-mod-25]]; [[x.grp.foundations.generators-and-totient.16]],
+  - '[[grp.homs.false-primitive-root-lifts]], which records the failure of the exceptional lift as a false statement,
+    with the same smallest cases; [[grp.homs.eg-generator-mod-25]]; [[x.grp.foundations.generators-and-totient.16]],
     another tabulate-first exercise.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B14.lean
+  declaration: Arche.Lessons.Sol.L1.B14.liftsOfPrimitiveRoots
+  scope: All the orders in (a); for every odd prime the two possible orders, the criterion by u^(p-1), exactly one
+    of the p lifts of order p-1, cyclicity mod p^2 and the generator count; the examples, the list of exceptional
+    pairs for primes below 100, the case p = 2, and cyclicity mod every p^k.

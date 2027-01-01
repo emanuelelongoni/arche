@@ -248,7 +248,8 @@ def check(emit_lean_checks=False, report=False):
         print()
     if emit_lean_checks:
         print("import Arche")
-        for declaration in sorted({a["lean"]["declaration"] for a in catalog.values() if "lean" in a}):
+        for declaration in sorted({a["lean"]["declaration"] for a in catalog.values()
+                                   if a.get("lean", {}).get("path", "").startswith("lean/")}):
             print(f"#check {declaration}")
     else:
         print(f"{len(catalog)} atoms, {len(markers)} source markers, {len(missing)} unresolved citation targets, {len(cited_documents)} cited source documents, {len(cited_occurrences)} cited source occurrences")

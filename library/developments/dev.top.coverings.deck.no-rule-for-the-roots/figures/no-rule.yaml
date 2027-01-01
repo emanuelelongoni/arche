@@ -1,0 +1,40 @@
+# How the two proofs that no continuous rule makes another root out of a root hang together. A strut from below
+# says that the statement above uses the one below.
+alt: >-
+  Two proofs that there is no continuous rule from a root of the cubic to another root. The left one says that a rule could send the root
+  square root of 3 only to itself, since a loop around 2 brings back this root and no other. The right one says that a rule would give a
+  continuous square root of 12 minus 3 z squared, which turns once around 0 while z goes round 2. Both use that a rule never jumps,
+  and that the points where two roots meet are left out.
+caption: 'The first proof uses how a loop of $w$ moves all three roots. The second uses a walk of $z$ and the formula.'
+height: {wide: 640, narrow: 760}
+ground: {wide: 500, narrow: 610}
+rooms:
+  goal:
+    text: 'No continuous rule makes<br>another root out of $z$'
+    wide: [50, 54, 50, 84]
+    narrow: [50, 54, 82, 84]
+    tone: goal
+  loop:
+    text: '**A loop of $w$**<br>around $2$: one root<br>can go only to itself'
+    wide: [24, 226, 40, 124]
+    narrow: [24, 236, 46, 160]
+  sign:
+    text: '**A walk of $z$**<br>around $2$: the root must<br>come back, but changes sign'
+    wide: [76, 226, 40, 124]
+    narrow: [76, 236, 46, 160]
+  jump:
+    text: 'A rule carries each closed walk<br>of $z$ to a closed walk'
+    wide: [50, 396, 50, 88]
+    narrow: [50, 444, 82, 92]
+    tone: shared
+  ground:
+    text: 'Where $w \ne \pm2$ there are three different roots,<br>and a rule does not jump'
+    wide: [50, 570, 64, 90]
+    narrow: [50, 684, 92, 110]
+    tone: ground
+struts:
+  - [loop, goal, 14, -20]
+  - [sign, goal, 14, 20]
+  - [jump, loop, 12, -16]
+  - [jump, sign, 12, 16]
+  - [ground, jump, 16, 0]

@@ -1,0 +1,224 @@
+owner: dev.top.compact.three-forms.one-more-axis
+piles:
+- name: compact-or-not
+  title: Compact or not?
+  show: 2
+  place: after the rule for finite dimension
+  note: '*Two questions.* Is something missing? Is there room for infinitely many points that keep apart? If both answers
+    are no, the space is compact.'
+  items:
+  - id: dev.top.compact.three-forms.one-more-axis/which-compact
+    marks:
+      purpose: decide-compact
+      capability: recognise
+      about:
+      - top.compact.three-forms
+      - top.compact.false-bounded-closed
+      needs: []
+      world: metric spaces
+      load: 2
+      belief: Closed and bounded is always enough.
+    form: choice
+    many: true
+    question: Which subsets are compact?
+    options:
+    - all $(x, y)$ in the plane with $x^4 + y^4 = 1$
+    - all $(x, y)$ in the plane with $x^2 y = 1$
+    - all fractions in $[0, 1]$
+    - the numbers $0, 1, \frac12, \frac13, \frac14, \dots$
+    - the closed unit ball of $\ell^2$
+    - the real $2 \times 2$ matrices $A$ with $A^{\mathsf T} A = 1$, as points of $\mathbb R^4$
+    notes:
+    - ''
+    - Is the set bounded?
+    - Is something missing?
+    - ''
+    - How far are the unit vectors on the axes from each other?
+    - ''
+    answer:
+    - 0
+    - 3
+    - 5
+    explanation: In $\mathbb R^n$ one has to check closed and bounded. The columns of a matrix with $A^{\mathsf T} A = 1$
+      have length $1$, so its entries lie between $-1$ and $1$. The second set is not bounded, the third is not closed, and
+      in the unit ball of $\ell^2$ the unit vectors on the axes have the distance $\sqrt2$ from each other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/how-many-apart
+    marks:
+      purpose: count-separate-points
+      capability: apply
+      about:
+      - top.compact.three-forms
+      needs: []
+      world: metric spaces
+      load: 1
+      belief: The number of separate points says nothing about coverings.
+    form: numbers
+    question: How many points can one choose at most such that any two of them have a distance of at least $1$?
+    rows:
+    - on the interval $[0, 5]$
+    - on a circle of length $5$, where distances are measured along the circle
+    - 'in a space that is a union of $7$ sets, in each of which all distances are less than $1$: at most'
+    answer:
+    - '6'
+    - '5'
+    - '7'
+    explanation: On the interval take $0, 1, \dots, 5$. Seven points would need six stretches of length $1$. On the circle
+      the five gaps are already the whole length. In the last case two points in the same set would be too near, so each set
+      contains at most one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/subsequence-only-bounded
+    marks:
+      purpose: separate-the-two-halves
+      capability: explain
+      about:
+      - top.compact.three-forms
+      needs: []
+      world: metric spaces
+      load: 2
+      belief: Without limits nothing can be said about finite coverings.
+    form: yesno
+    question: Every sequence in a metric space $X$ has a subsequence that is a Cauchy sequence. Is $X$ totally bounded?
+    answer: true
+    explanation: If not, one could choose infinitely many points with distances of at least some $\varepsilon$, and no subsequence
+      of these is a Cauchy sequence. The converse holds too. So total boundedness is that part of compactness which remains
+      if one forgets whether limits are missing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/other-distance
+    marks:
+      purpose: decide-compact
+      capability: explain
+      about:
+      - top.compact.three-forms
+      - top.compact.false-bounded-closed
+      needs: []
+      world: metric spaces
+      load: 2
+      belief: Making a space bounded makes it compact.
+    form: yesno
+    question: 'On the line define a new distance: $\frac{|x - y|}{1 + |x - y|}$. It is always less than $1$, and it has the
+      same convergent sequences. Is the line compact with this distance?'
+    answer: false
+    explanation: The numbers $1, 2, 3, \dots$ have distances of at least $\frac12$ from each other. So no subsequence converges.
+      The line is now bounded, and it is still complete. But whether a space is compact depends only on its open sets, and
+      these have not changed.
+    lean:
+      status: open
+      scope: To be written.
+- name: nets
+  title: Finite nets
+  show: 2
+  place: after the theorem on the unit ball
+  note: '*Neglect, but together.* To replace a point by one of finitely many, one drops what is small. Infinitely many small
+    things need not be small together. Add the squares of what you drop.'
+  items:
+  - id: dev.top.compact.three-forms.one-more-axis/which-boxes
+    marks:
+      purpose: decide-box
+      capability: recognise
+      about:
+      - top.finite.box
+      needs: []
+      world: sequences
+      load: 2
+      belief: It is enough that the edges tend to zero.
+    form: choice
+    many: true
+    question: For which edges $a_1, a_2, a_3, \dots$ is the box of all $x \in \ell^2$ with $0 \le x_n \le a_n$ compact?
+    options:
+    - $a_n = 2^{-n}$
+    - $a_n = \frac1n$
+    - $a_n = \frac1{\sqrt n}$
+    - $a_n = 1$ for $n \le 1000$ and $a_n = 0$ for $n > 1000$
+    - $a_n = 1$ if $n$ is a power of $2$, and $a_n = \frac1{2^n}$ otherwise
+    notes:
+    - ''
+    - ''
+    - Add the squares.
+    - ''
+    - How many edges of length $1$ are there?
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The sum of the squares has to be finite. For $\frac1n$ it is, for $\frac1{\sqrt n}$ one gets the sum of all
+      $\frac1n$, which is not. A thousand edges of length $1$ do no harm, infinitely many do.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/neglect-the-rest
+    marks:
+      purpose: estimate-tail
+      capability: apply
+      about:
+      - top.finite.box
+      needs: []
+      world: sequences
+      load: 2
+      belief: The neglected part is as long as its longest edge.
+    form: numbers
+    question: The box has the edges $\frac12, \frac14, \frac18, \dots$ After how many coordinates may one stop, if the length
+      of what is neglected has to be less than the given number for all points of the box? Give the smallest number of coordinates.
+      (The sum of all $4^{-n}$ with $n > N$ is $\frac{4^{-N}}{3}$.)
+    rows:
+    - less than $\frac1{10}$
+    - less than $\frac1{100}$
+    answer:
+    - '3'
+    - '6'
+    explanation: The neglected length is at most $\frac{2^{-N}}{\sqrt3}$. For $N = 2$ this is about $0.144$, for $N = 3$ about
+      $0.072$. For $N = 5$ it is about $0.018$, and for $N = 6$ about $0.009$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/ball-in-net
+    marks:
+      purpose: decide-compact
+      capability: reconstruct
+      about:
+      - top.compact.riesz-ball
+      - top.compact.false-bounded-closed
+      needs: []
+      world: vector spaces
+      load: 2
+      belief: A bounded set has no room for infinitely many separate points.
+    form: fault
+    question: Someone wants to prove that the unit ball of a space with a length is always compact. Which is the first line
+      that is wrong?
+    lines:
+    - Let $\varepsilon > 0$. Choose vectors $w_1, w_2, \dots$ in the ball, each of them at a distance of at least $\varepsilon$
+      from all earlier ones, as long as this is possible.
+    - If the choice stops after $k$ vectors, every vector of the ball is closer than $\varepsilon$ to one of them.
+    - The choice must stop, since the ball is bounded.
+    - So the ball is totally bounded.
+    answer: 2
+    explanation: In $\ell^2$ the choice need not stop. The unit vectors on the axes keep the distance $\sqrt2$. In $\mathbb
+      R^n$ it stops, because balls of radius $\frac\varepsilon2$ around the chosen vectors do not overlap and have some volume.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.compact.three-forms.one-more-axis/closed-subspace
+    marks:
+      purpose: closed-finite-dimension
+      capability: recognise
+      about:
+      - top.compact.riesz-ball
+      needs: []
+      world: sequences
+      load: 2
+      belief: Subspaces are always closed.
+    form: yesno
+    question: Is every subspace of $\ell^2$ closed in $\ell^2$?
+    answer: false
+    explanation: The sequences with only finitely many entries different from $0$ form a subspace. The point $(1, \frac12,
+      \frac13, \dots)$ of $\ell^2$ is a limit of such sequences and is none itself. For subspaces of finite dimension the
+      answer is yes. This was needed in the proof that a compact unit ball means finite dimension.
+    lean:
+      status: open
+      scope: To be written.

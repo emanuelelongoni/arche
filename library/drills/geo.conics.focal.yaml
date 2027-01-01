@@ -1,0 +1,125 @@
+owner: geo.conics.focal
+piles:
+- name: conditions
+  title: Sum, difference, equality
+  show: 2
+  note: '*Which number is known?* The sum, the difference, or neither. And is it larger or smaller than the distance of the two points?'
+  items:
+  - id: geo.conics.focal/string-and-pegs
+    marks: {purpose: use-the-definition, capability: apply, about: [geo.conics.focal], needs: [], world: a gardener with a string, load: 1}
+    form: numbers
+    question: A gardener ties a string of the length $26$ between two pegs that are $24$ apart, keeps it tight with a stick and walks around. The bed has
+      the shape of an ellipse.
+    rows:
+    - How long is the bed?
+    - How wide is it?
+    answer:
+    - 26
+    - 10
+    explanation: $2a = 26$ and $2c = 24$, so $b^2 = 169 - 144 = 25$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.conics.focal/which-curve
+    marks: {purpose: known-sum-or-difference, capability: recognise, about: [geo.conics.focal], needs: [], world: circles in the plane, load: 2}
+    form: choice
+    question: Two circles with the radii $1$ and $3$ lie outside each other. A third circle touches both from outside. On which curve do the centres of
+      all such circles lie?
+    options:
+    - on one branch of a hyperbola
+    - on an ellipse
+    - on a parabola
+    - on a circle
+    notes:
+    - ''
+    - How far is the centre of a circle with the radius $r$ from the two given centres?
+    - Is there a line in this question?
+    - Do both distances stay the same if $r$ grows?
+    answer: 0
+    explanation: The distances from the two centres are $r + 1$ and $r + 3$. Their difference is $2$, whatever $r$ is.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.conics.focal/too-large
+    marks: {purpose: check-the-hypothesis, capability: explain, about: [geo.conics.focal], needs: [], world: two points in the plane, load: 1, belief: Every
+        sum and every difference gives a curve.}
+    form: choice
+    question: Two points are $10$ apart. For which number is there no point at all?
+    options:
+    - the *difference* of the distances is $12$
+    - the *sum* of the distances is $12$
+    - the *difference* of the distances is $8$
+    - the *sum* of the distances is $10$
+    notes:
+    - ''
+    - This is an ellipse.
+    - This is a branch of a hyperbola.
+    - Take a point on the segment between the two.
+    answer: 0
+    explanation: By the triangle inequality the difference is at most $10$. The sum is at least $10$, and it is $10$ on the segment.
+    lean:
+      status: open
+      scope: To be written.
+- name: quotient
+  title: A point, a line, a quotient
+  show: 2
+  note: '*Compare $e$ with $1$.* The curve is closed for $e < 1$, and it runs away for $e \ge 1$.'
+  items:
+  - id: geo.conics.focal/read-e
+    marks: {purpose: compare-with-the-border, capability: apply, about: [geo.conics.focal], needs: [], world: an ellipse, load: 1}
+    form: choice
+    question: An ellipse is $10$ long and $8$ wide. What is $e = \frac ca$?
+    options:
+    - $\frac35$
+    - $\frac45$
+    - $\frac53$
+    - $\frac34$
+    notes:
+    - ''
+    - This is $\frac ba$.
+    - Is $e$ larger than $1$ for an ellipse?
+    - This is $\frac cb$.
+    answer: 0
+    explanation: $a = 5$, $b = 4$, so $c = 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.conics.focal/near-and-far
+    marks: {purpose: read-the-polar-form, capability: apply, about: [geo.conics.focal], needs: [], world: an orbit, load: 2}
+    form: numbers
+    question: An orbit has the form $r = \frac{12}{1 - \frac12\cos\theta}$, seen from the sun.
+    rows:
+    - the greatest distance from the sun
+    - the least distance
+    - the length of the orbit's long axis
+    answer:
+    - 24
+    - 8
+    - 32
+    explanation: The greatest distance is at $\theta = 0$, $\frac{12}{1/2} = 24$, and the least at $180^\circ$, $\frac{12}{3/2} = 8$. Both are on the long
+      axis, on different sides of the sun.
+    lean:
+      status: open
+      scope: To be written.
+  - id: geo.conics.focal/never-returns
+    marks: {purpose: compare-with-the-border, capability: explain, about: [geo.conics.focal], needs: [], world: a comet, load: 2, belief: A comet that runs
+        away can leave in any direction.}
+    form: choice
+    question: A comet runs on $r = \frac p{1 - 2\cos\theta}$, seen from the sun, where only directions with $2\cos\theta < 1$ occur. Which directions are
+      impossible?
+    options:
+    - those with $|\theta| \le 60^\circ$
+    - those with $|\theta| \le 30^\circ$
+    - those with $|\theta| \ge 60^\circ$
+    - none
+    notes:
+    - ''
+    - For which angle is $\cos\theta = \frac12$?
+    - Test $\theta = 180^\circ$.
+    - Test $\theta = 0$.
+    answer: 0
+    explanation: $\cos\theta < \frac12$ means that $\theta$ is between $60^\circ$ and $300^\circ$. The two directions at the border are those in which the
+      comet comes and goes.
+    lean:
+      status: open
+      scope: To be written.

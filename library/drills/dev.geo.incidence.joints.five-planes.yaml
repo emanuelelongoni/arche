@@ -1,0 +1,143 @@
+owner: dev.geo.incidence.joints.five-planes
+piles:
+- name: joints
+  title: Joint or not?
+  show: 2
+  note: '*Look at the directions.* Three lines through a point make a joint only if no plane contains them.'
+  items:
+  - id: dev.geo.incidence.joints.five-planes/which-are-joints
+    marks: {purpose: check-independence, capability: recognise, about: [comb.incidence.joints], needs: [], world: three directions in space, load: 1, belief: Three
+        lines through one point always make a joint.}
+    form: choice
+    many: true
+    question: Three lines pass through $0$ and have the directions given. In which cases is $0$ a joint?
+    options:
+    - $(1, 0, 0)$, $(1, 1, 0)$, $(1, 1, 1)$
+    - $(1, 0, 0)$, $(0, 1, 0)$, $(1, 1, 0)$
+    - $(1, 2, 3)$, $(4, 5, 6)$, $(7, 8, 9)$
+    - $(0, 1, 1)$, $(1, 0, 1)$, $(1, 1, 0)$
+    notes:
+    - ''
+    - Do they lie in a plane?
+    - What is the first plus the third, compared with the second?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: In the second case the third direction is the sum of the two others. In the third case the first and the third together are twice the second.
+      In the other two cases the determinants are $1$ and $2$ up to sign.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.joints.five-planes/six-planes
+    marks: {purpose: count-in-planes, capability: apply, about: [geo.incidence.eg-planes-joints], needs: [], world: six planes in space, load: 1}
+    form: numbers
+    question: Six planes, any three with exactly one common point, no point on four of them.
+    rows:
+    - How many lines are there in which two of them meet?
+    - How many joints have these lines?
+    - How many joints lie on each line?
+    answer:
+    - 15
+    - 20
+    - 4
+    explanation: '$\frac{6 \cdot 5}2 = 15$ pairs and $\frac{6 \cdot 5 \cdot 4}6 = 20$ triples. A line belongs to two of the planes, and each of the other
+      four gives one joint on it. Check: $15 \cdot 4 = 60 = 20 \cdot 3$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.joints.five-planes/how-many-at-most
+    marks: {purpose: use-the-bound, capability: apply, about: [comb.incidence.joints], needs: [], world: lines in space, load: 1}
+    form: choice
+    question: Fifty lines in space are given. Which is the best of these statements that the theorem allows?
+    options:
+    - They have at most $1000$ joints.
+    - They have at most $19600$ joints.
+    - They have at least $1000$ joints.
+    - They have at most $353$ joints.
+    notes:
+    - ''
+    - This is the number of the triples of lines. The theorem says more.
+    - The lines may all be parallel.
+    - This is about $50^{3/2}$. Which factor stands in the theorem?
+    answer: 0
+    explanation: $(2 \cdot 50)^{3/2} = 100^{3/2} = 1000$.
+    lean:
+      status: open
+      scope: To be written.
+- name: polynomials
+  title: Zeros on lines
+  show: 3
+  note: '*Compare the degree with the number of zeros on one line.* More zeros than the degree, and the polynomial is zero on the whole line.'
+  items:
+  - id: dev.geo.incidence.joints.five-planes/coefficients
+    marks: {purpose: count-coefficients, capability: apply, about: [comb.incidence.joints.proof], needs: [], world: polynomials in three variables, load: 1}
+    form: numbers
+    question: Points in space are given, and you look for a polynomial other than zero in $x, y, z$ that vanishes in all of them.
+    rows:
+    - How many coefficients has a polynomial of degree at most $2$?
+    - For how many points, at most, does the count of coefficients promise one of degree at most $2$?
+    answer:
+    - 10
+    - 9
+    explanation: '$\binom{5}{3} = 10$: the monomials $1, x, y, z, x^2, y^2, z^2, xy, xz, yz$. With at most nine linear equations there is a solution other
+      than zero.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.joints.five-planes/zero-on-line
+    marks: {purpose: more-zeros-than-degree, capability: apply, about: [comb.incidence.joints.proof], needs: [], world: a polynomial and a line, load: 2,
+      belief: A polynomial with many zeros is zero.}
+    form: choice
+    question: The polynomial $f(x, y, z)$ has the degree $4$ and is zero in five points of the line $\ell$. What follows?
+    options:
+    - $f$ is zero on all of $\ell$.
+    - $f$ is the zero polynomial.
+    - $f$ has exactly five zeros on $\ell$.
+    - The partial derivatives of $f$ are zero on $\ell$.
+    notes:
+    - ''
+    - Take $f = x^4$. Where is it zero?
+    - How many zeros has a polynomial in one variable of degree at most $4$?
+    - Only the derivative along $\ell$ is. Take $f = x\,(1 + y^3)$ and a line in the plane $x = 0$.
+    answer: 0
+    explanation: On the line $f$ is a polynomial in one variable of degree at most $4$. With five zeros it is zero there. In other directions it may change.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.joints.five-planes/smallest-degree
+    marks: {purpose: take-the-smallest, capability: explain, about: [comb.incidence.joints.proof], needs: [], world: polynomials that vanish in given points,
+      load: 2, belief: Any polynomial of small degree would do.}
+    form: choice
+    question: In the proof, why does one take a polynomial of the *smallest* degree among those that vanish in all joints?
+    options:
+    - Because its derivatives vanish in all joints, too, and have a smaller degree. So they must be zero.
+    - Because only it is zero on the lines.
+    - Because there would otherwise be infinitely many polynomials.
+    - Because its coefficients are whole numbers.
+    notes:
+    - ''
+    - Every one of small degree is zero on the lines.
+    - Would this disturb the proof?
+    - They need not be.
+    answer: 0
+    explanation: Without this choice one only learns that the derivatives vanish in the joints as well. One could go on to their derivatives and so on,
+      but the choice says it at once.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.joints.five-planes/removing-lines
+    marks: {purpose: remove-and-repeat, capability: explain, about: [comb.incidence.joints.proof], needs: [], world: sets of lines, load: 3}
+    form: fault
+    question: Someone ends the proof in another way. Which is the first line that does not follow?
+    lines:
+    - Some line contains at most $2J^{1/3}$ of the $J$ joints.
+    - Remove it. The remaining lines have at least $J - 2J^{1/3}$ joints.
+    - So each of the $L$ lines contains at most $2J^{1/3}$ joints.
+    - Each joint lies on a line, so $J \le 2LJ^{1/3}$.
+    answer: 2
+    explanation: Only one line is known to be poor. After it is removed, some line is poor *among the remaining joints*, but at the beginning it may have
+      contained many more. The last inequality is true, because one adds the losses, not the numbers of joints on the lines.
+    lean:
+      status: open
+      scope: To be written.

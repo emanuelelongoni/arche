@@ -1,0 +1,205 @@
+owner: dev.ana.duality.reflexive.never-quite-one
+piles:
+- name: steps
+  title: Which step fails?
+  show: 2
+  place: after the four steps of the direct method
+  note: '*A convergent part, an allowed limit, a limit as good as promised.*'
+  items:
+  - id: dev.ana.duality.reflexive.never-quite-one/three-failures
+    marks:
+      purpose: find-the-failing-step
+      capability: recognise
+      about:
+      - ana.duality.nearest
+      needs: []
+      world: real
+      load: 1
+      belief: If there is no best one, no limit exists.
+    form: choice
+    question: Among all numbers $x > 0$ one looks for the smallest. The candidates $1, \frac12, \frac13, \dots$ converge. Which step fails?
+    options:
+    - No part of the candidates converges.
+    - The limit is not allowed.
+    - The limit is worse than promised.
+    notes:
+    - They tend to $0$.
+    - ''
+    - It would be the best one.
+    answer: 1
+    explanation: 'The limit $0$ exists, but it is not allowed: the set of the $x > 0$ is not closed. This is the simplest failure. For the continuous functions
+      of this page the set is closed, and there is no limit at all.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.reflexive.never-quite-one/lower-semi
+    marks:
+      purpose: as-good-as-promised
+      capability: apply
+      about:
+      - ana.duality.nearest
+      needs: []
+      world: real
+      load: 2
+      belief: A limit is always as good as the members.
+    form: choice
+    question: In a Hilbert space the candidates $x_n$ converge weakly to $x$. For which tasks is it certain that $x$ is at least as good as the limit of
+      the values?
+    many: true
+    options:
+    - Make $\|x\|$ small.
+    - Make $\|x\|$ large.
+    - Make a bounded linear $f(x)$ large.
+    notes:
+    - ''
+    - Think of $e_n$.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'Lengths can only shrink in a weak limit, so for small lengths this is good, and for large ones it is bad: $e_n$ has the length $1$ and
+      the limit $0$. A linear measurement converges.'
+    lean:
+      status: open
+      scope: To be written.
+- name: reflexive
+  title: Go up twice
+  show: 2
+  place: after the page has gone from c_0 to l-infinity
+  note: '*Take the dual, and the dual again. Do you come back?*'
+  items:
+  - id: dev.ana.duality.reflexive.never-quite-one/second-dual
+    marks:
+      purpose: compute-second-dual
+      capability: apply
+      about:
+      - ana.duality.reflexive
+      needs: []
+      world: real
+      load: 1
+      belief: The second dual is always larger.
+    form: choice
+    question: Which space is the second dual of $\ell^{3/2}$?
+    options:
+    - $\ell^3$
+    - $\ell^{3/2}$
+    - $\ell^\infty$
+    notes:
+    - This is the first dual.
+    - ''
+    - This comes up only from $\ell^1$.
+    answer: 1
+    explanation: For $p = \frac32$ we have $\frac1q = 1 - \frac23 = \frac13$, so the first dual is $\ell^3$. The dual of $\ell^3$ is $\ell^{3/2}$ again,
+      by the same formula. This is what makes the space reflexive.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.reflexive.never-quite-one/finite-dim
+    marks:
+      purpose: small-spaces
+      capability: recognise
+      about:
+      - ana.duality.reflexive
+      needs: []
+      world: any
+      load: 1
+      belief: It depends on the norm.
+    form: yesno
+    question: Is every normed space of finite dimension reflexive?
+    answer: true
+    explanation: The dual space has the same dimension, and so has the second dual. The map $J$ is injective, and between spaces of the same finite dimension
+      it is then surjective. The ball is even compact in the norm.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.reflexive.never-quite-one/flaw-isometry
+    marks:
+      purpose: what-j-does
+      capability: explain
+      about:
+      - ana.duality.reflexive
+      needs: []
+      world: real
+      load: 1
+      belief: Preserving lengths is enough for an isomorphism.
+    form: choice
+    question: '"$J$ preserves lengths, so $X$ and $X^{**}$ are the same space, and every Banach space is reflexive." Where is the mistake?'
+    options:
+    - $J$ does not preserve lengths.
+    - $J$ is not linear.
+    - $J$ need not reach all of $X^{**}$.
+    notes:
+    - It does, by Hahn and Banach.
+    - It is.
+    - ''
+    answer: 2
+    explanation: In infinite dimension a map that preserves lengths need not reach everything. The shift $(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$
+      shows this on $\ell^2$. For $c_0$ the sequence of ones in $\ell^\infty$ is not reached.
+    lean:
+      status: open
+      scope: To be written.
+- name: best
+  title: Does a best one exist?
+  show: 2
+  place: after the theorem on best points
+  note: '*Reflexive space, closed convex set: yes.* Otherwise look closer.'
+  items:
+  - id: dev.ana.duality.reflexive.never-quite-one/attained-where
+    marks:
+      purpose: norm-attained
+      capability: recognise
+      about:
+      - ana.duality.false-attained
+      needs: []
+      world: real
+      load: 2
+      belief: In a space that is not reflexive no measurement has a largest value.
+    form: choice
+    question: Let $f(x) = \sum 2^{-n}x_n$. On which unit balls has $f$ a largest value?
+    many: true
+    options:
+    - $c_0$
+    - $\ell^1$
+    - $\ell^2$
+    - $\ell^\infty$
+    notes:
+    - Every entry would have to be $1$.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 1
+    - 2
+    - 3
+    explanation: 'On $\ell^2$ the best $x$ is proportional to the weights. On $\ell^1$ it is $e_1$, with the value $\frac12$, though $\ell^1$ is not reflexive:
+      some measurements have a largest value there, others not. On $\ell^\infty$ it is $(1, 1, \dots)$. In $c_0$ this sequence is missing.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.reflexive.never-quite-one/convex-needed
+    marks:
+      purpose: why-convex
+      capability: explain
+      about:
+      - ana.duality.nearest
+      needs: []
+      world: real
+      load: 1
+      belief: Closed and bounded is enough in a reflexive space.
+    form: choice
+    question: In $\ell^2$ let $C$ be the set of the vectors $(1 + \frac1n)\,e_n$, $n \ge 1$. It is closed and has no shortest vector. Why does this not
+      contradict the theorem?
+    options:
+    - $C$ is not convex.
+    - $\ell^2$ is not reflexive.
+    - $C$ is not bounded.
+    notes:
+    - ''
+    - It is a Hilbert space.
+    - All lengths are at most $2$.
+    answer: 0
+    explanation: The lengths $1 + \frac1n$ tend to $1$ and do not reach it. The set is closed, because its points keep a distance from each other. But it
+      contains no segment. Its weak limit $0$ lies outside.
+    lean:
+      status: open
+      scope: To be written.

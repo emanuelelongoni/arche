@@ -1,0 +1,163 @@
+owner: dev.grp.solvable.huppert.hidden-floor
+piles:
+- name: maps
+  title: Within the cosets
+  show: 2
+  place: before "Nothing acts only on the hidden floor"
+  note: '*Compare the order of the map with the number of elements.*'
+  items:
+  - id: dev.grp.solvable.huppert.hidden-floor/must-be-identity
+    marks:
+      purpose: is-the-automorphism-the-identity
+      capability: apply
+      about:
+      - grp.nilpotent.stability-group-coprime
+      needs: []
+      world: finite groups
+      load: 2
+      belief: A map that does nothing on each layer is the identity.
+    form: choice
+    many: true
+    question: The automorphism $a$ of $H$ does nothing on each layer of a chain. In which cases is it the identity for certain?
+    options:
+    - $|H| = 9$, and $a$ has order $1$ or $2$
+    - $|H| = 9$, and $a$ has order $1$ or $3$
+    - $|H| = 16$, and $a^{15} = 1$
+    - $|H| = 12$, and $a^{35} = 1$
+    notes:
+    - ''
+    - Take $(x, y) \mapsto (x + y, y)$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: The order of $a$ and $|H|$ must have no common factor. For $|H| = 9$ and order $3$ take $(x, y) \mapsto (x
+      + y, y)$ modulo $3$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.huppert.hidden-floor/powers
+    marks:
+      purpose: power-of-a-map-within-cosets
+      capability: apply
+      about:
+      - grp.nilpotent.stability-group-coprime
+      needs: []
+      world: any group
+      load: 2
+      belief: Repeating the map changes nothing.
+    form: choice
+    question: $a(x) = xz$ and $a(z) = z$. What is $a^5(x)$?
+    options:
+    - $xz^5$
+    - $x^5z^5$
+    - $xz$
+    notes:
+    - ''
+    - $a^5$ is the map repeated, not the power of $x$.
+    - One step gives this.
+    answer: 0
+    explanation: Each step multiplies by one more $z$, since $a(xz^k) = xz \cdot z^k$.
+    lean:
+      scope: To be written.
+      status: open
+- name: index
+  title: What the indices say
+  show: 2
+  place: before "The intersection of all maximal subgroups"
+  note: '*All of them* must be primes.'
+  items:
+  - id: dev.grp.solvable.huppert.hidden-floor/table
+    marks:
+      purpose: supersolvable-from-the-indices
+      capability: apply
+      about:
+      - grp.solvable.huppert-converse
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Prime powers are enough.
+    form: choice
+    many: true
+    question: The indices of the maximal subgroups are given, conjugate ones counted once. Which groups are supersolvable?
+    options:
+    - $2, 3, 5$
+    - $2, 3, 4$
+    - $2, 5, 5$
+    - $7, 7, 8$
+    notes:
+    - ''
+    - $4$ is not a prime.
+    - ''
+    - $8$ is not a prime.
+    answer:
+    - 0
+    - 2
+    explanation: Every index must be a prime. With the indices $7, 8$ the group may even be simple.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.huppert.hidden-floor/missed
+    marks:
+      purpose: size-of-a-missed-minimal-normal-subgroup
+      capability: apply
+      about:
+      - grp.solvable.maximal-subgroup-complements-minimal-normal
+      needs: []
+      world: finite solvable groups
+      load: 3
+      belief: Every minimal normal subgroup can be measured by an index.
+    form: choice
+    question: $N$ is a minimal normal subgroup of a finite solvable group, and it lies in every maximal subgroup. What do
+      the indices of the maximal subgroups say directly about $|N|$?
+    options:
+    - Nothing. $N$ is hidden.
+    - $|N|$ is the smallest of them.
+    - $|N|$ is their product.
+    notes:
+    - ''
+    - Look at the group with $48$ elements.
+    - Look at the quaternion group.
+    answer: 0
+    explanation: An index is $|N|$ only if the subgroup does not contain $N$. In the quaternion group all indices are $2$,
+      and in the group with $48$ elements of the text they are $3$ and $4$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.huppert.hidden-floor/must-keep-a-direction
+    marks:
+      purpose: find-an-eigenvector-from-an-equation
+      capability: apply
+      about:
+      - grp.solvable.huppert-converse
+      needs: []
+      world: the field with 5 elements
+      load: 3
+      belief: Every map with a finite order keeps a direction.
+    form: choice
+    many: true
+    question: $\alpha$ is a linear map of the plane over the field with $5$ elements, and only the equation given here is
+      known. In which cases must $\alpha$ keep a direction?
+    options:
+    - $\alpha^4 = 1$
+    - $\alpha^2 = 1$
+    - $\alpha^3 = 1$
+    - $\alpha^5 = 1$
+    notes:
+    - ''
+    - ''
+    - Take $(x, y) \mapsto (-y, x - y)$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The numbers $1, 2, 3, 4$ are the solutions of $x^4 = 1$. So $\alpha^4 = 1$ gives $(\alpha - 1)(\alpha - 2)(\alpha
+      - 3)(\alpha - 4) = 0$, and one of the factors is not injective. $\alpha^2 = 1$ is a special case. From $\alpha^5 = 1$
+      follows $(\alpha - 1)^5 = 0$, so $\alpha - 1$ is not injective. But $\alpha^3 = 1$ also holds for the map $(x, y) \mapsto
+      (-y, x - y)$. A direction with the factor $c$ would need $c^2 + c + 1 = 0$, and no $c$ modulo $5$ does this.
+    lean:
+      scope: To be written.
+      status: open

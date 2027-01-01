@@ -1,0 +1,43 @@
+id: x.lin.wedge.compound.solution
+kind: solution
+cluster: lin-wedge
+status: draft
+title: How often does each eigenvalue occur?
+gist: The determinant is the product of the eigenvalues on the products, and each old eigenvalue is counted.
+body: '*The argument*
+
+
+  *Step 1.* One may assume that the characteristic polynomial of $A$ is a product of linear factors. The claim is
+  an equation between elements of the field, and it stays the same in a larger field. Such a larger field exists
+  by [[fld.adjoin.all-roots-field]].
+
+
+  *Step 2.* The claim holds. The table is the matrix of $\Lambda^kA$ by [[lin.wedge.maps]]. Let $\lambda_1,\ldots,\lambda_n$
+  be the roots, with their multiplicities. By [[lin.wedge.characteristic]] the determinant of $\Lambda^kA$ is the
+  product of all $\prod_{i\in S}\lambda_i$, where $S$ runs through the sets of $k$ elements. Each $i$ lies in $\binom{n-1}{k-1}$
+  of these sets. So the product is $(\lambda_1\cdots\lambda_n)^{\binom{n-1}{k-1}}$, and $\lambda_1\cdots\lambda_n=\det
+  A$. $\blacksquare$'
+source:
+  path: docs/proposals/levels/designs/grassmann.yaml
+  original: true
+references: []
+solves: x.lin.wedge.compound
+requires:
+- atom: lin.wedge.characteristic
+  capability: apply
+  reason: Know the eigenvalues on the products.
+- atom: fld.adjoin.all-roots-field
+  capability: apply
+  reason: Enlarge the field until all roots are there.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One may assume that the characteristic polynomial of $A$ is a product of linear factors.
+  title: A larger field
+- id: s2
+  output: The claim holds.
+  title: Count
+  after:
+  - s1

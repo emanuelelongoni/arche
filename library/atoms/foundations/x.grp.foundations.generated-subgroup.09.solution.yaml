@@ -13,8 +13,8 @@ source:
 solves: x.grp.foundations.generated-subgroup.09
 techniques:
 - atom: tech.check-on-generators
-  citation: '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup,
-    and it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+  citation: '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and it
+    holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
 references:
 - grp.foundations.check-on-generators
 - grp.free.nielsen-schreier
@@ -22,8 +22,13 @@ references:
 - tech.check-on-generators
 annotations:
   technique_note:
-  - '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and
-    it holds for each element of $Y$, so it holds on $\langle Y \rangle$.'
+  - '[[tech.check-on-generators]]: the property "lies in $\langle X \rangle$" defines a subgroup, and it holds for
+    each element of $Y$, so it holds on $\langle Y \rangle$.'
   related_uses:
-  - Exercise 3(c); [[grp.permutations.generators-of-sn]], where generating sets of $S_n$ are traded for
-    one another; Nielsen moves on generating sets of free groups ([[grp.free.nielsen-schreier]]).
+  - Exercise 3(c); [[grp.permutations.generators-of-sn]], where generating sets of $S_n$ are traded for one another;
+    Nielsen moves on generating sets of free groups ([[grp.free.nielsen-schreier]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.changeGenerators
+  scope: 'Both parts for every group: a set generates if it contains in its closure a generating set, and the closure
+    of a, b equals that of a, ab.'

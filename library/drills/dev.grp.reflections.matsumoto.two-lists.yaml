@@ -1,0 +1,118 @@
+owner: dev.grp.reflections.matsumoto.two-lists
+piles:
+- name: braid-moves
+  title: Moves
+  show: 2
+  place: after the guess is taken up again
+  note: '*Any two shortest words for an element are connected by moves. Two longer words for it need not be.*'
+  items:
+  - id: dev.grp.reflections.matsumoto.two-lists/which
+    marks:
+      purpose: allowed-move
+      capability: recognise
+      about:
+      - grp.reflections.matsumoto
+      needs: []
+      world: moves on a word
+      load: 1
+      belief: Any three letters of the form $sts$ may be turned round.
+    form: choice
+    question: Let $1,2$ have the order $3$, let $2,3$ have the order $4$ and $1,3$ the order $2$. Which change is a braid move?
+    options:
+    - $2321$ to $2323$
+    - $1232$ to $1323$
+    - $2313$ to $2331$
+    answer: 2
+    notes:
+    - This replaces one letter by another one.
+    - The letters $2,3$ have the order $4$, so a move needs four alternating letters.
+    - The letters $1,3$ have the order $2$, so $13$ may be replaced by $31$.
+    explanation: The number of letters in a move is the order of the product.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.matsumoto.two-lists/three
+    marks:
+      purpose: shortest-words-of-an-element
+      capability: apply
+      about:
+      - grp.reflections.matsumoto
+      needs: []
+      world: shortest words of a permutation
+      load: 3
+      belief: An element has one shortest word.
+    form: numbers
+    question: Let the orders be those of the shelf with four volumes. How many shortest words has the element of $1,3,2,1$? Use moves.
+    rows:
+    - words
+    answer:
+    - 3
+    explanation: From $1321$ one gets $3121$ and then $3212$. To $1321$ and $3212$ no further move applies. So there are $3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.matsumoto.two-lists/one
+    marks:
+      purpose: lonely-word
+      capability: explain
+      about:
+      - grp.reflections.matsumoto
+      needs: []
+      world: an element with one shortest word
+      load: 2
+      belief: Every element has several shortest words.
+    form: yesno
+    question: To a shortest word for $w$ no braid move can be applied. Is it the only shortest word for $w$?
+    answer: true
+    explanation: Any other one would be connected to it by braid moves, and the first of them would have to apply to this word.
+    lean:
+      status: open
+      scope: To be written.
+- name: relations
+  title: Relations
+  show: 2
+  place: after the presentation of the permutations
+  note: '*The squares and the orders of pairs are enough.*'
+  items:
+  - id: dev.grp.reflections.matsumoto.two-lists/gap
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.reflections.matsumoto
+      needs: []
+      world: an argument on words
+      load: 3
+      belief: The theorem holds for all words.
+    form: fault
+    question: Somebody argues that $sts$ and $t$ can never be equal. Which line is the first that is wrong?
+    options:
+    - Two words with the same value are connected by braid moves.
+    - A braid move does not change the number of letters.
+    - So words with the same value have equally many letters.
+    - $sts$ has three letters and $t$ has one, so they are different.
+    answer: 0
+    explanation: The theorem speaks only of shortest words. If $s$ and $t$ commute, then $sts = t$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.matsumoto.two-lists/order
+    marks:
+      purpose: order-from-angles
+      capability: apply
+      about:
+      - grp.reflections.coxeter
+      needs: []
+      world: a group from the angles of a room
+      load: 2
+      belief: The relations give only an upper bound.
+    form: numbers
+    question: Three walls of a room of a finite group of mirrors in space form angles of $90^\circ$ with each other. How many elements has the group?
+    rows:
+    - elements
+    answer:
+    - 8
+    explanation: The relations are $a^2=b^2=c^2=e$ and that all three commute. This gives $2^3 = 8$ elements, the changes of sign of the three coordinates.
+    lean:
+      status: open
+      scope: To be written.

@@ -5,6 +5,7 @@ import { Moves } from "../../../components/AtWork";
 import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Reading } from "../../../components/Reading";
+import { Veil } from "../../../components/Veil";
 import { Header } from "../../../components/Mark";
 import { MemberLink, TieRow } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
@@ -74,6 +75,7 @@ export default async function Read({ params }: Props) {
           </div>
         )}
         {plan && <GatheredAtoms dev={plan} />}
+        <Veil />
         {reading && <Reading blocks={reading.blocks} id={id} again={againOf(id)} sections={reading.sections} />}
         {dev && <Moves moves={movesIn(id)} />}
         {next && (

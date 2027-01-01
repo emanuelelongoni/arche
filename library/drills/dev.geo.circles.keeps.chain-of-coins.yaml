@@ -1,0 +1,176 @@
+owner: dev.geo.circles.keeps.chain-of-coins
+piles:
+- name: image
+  title: Where does it go?
+  show: 2
+  note: '*Multiply the arrow and the radius by the same factor.* Only the sign can differ.'
+  items:
+  - id: dev.geo.circles.keeps.chain-of-coins/image-circle
+    marks: {purpose: find-the-image, capability: apply, about: [geo.inversion.circles], needs: [], world: a circle beside the unit circle, load: 1}
+    form: numbers
+    question: Invert the circle with the centre $3$ and the radius $1$ in the unit circle. Which centre and which radius does the image have?
+    rows:
+    - the centre
+    - the radius
+    answer:
+    - 0.375
+    - 0.125
+    explanation: The factor is $\frac1{3^2 - 1^2} = \frac18$. It belongs to the arrow to the centre and to the radius. Whoever sends the centre as a point
+      gets $\frac13$. But the ends of the diameter, $2$ and $4$, go to $\frac12$ and $\frac14$, and the middle of these is $\frac38$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/image-line
+    marks: {purpose: find-the-image, capability: apply, about: [geo.inversion.circles], needs: [], world: a line and a circle of radius 2, load: 1}
+    form: numbers
+    question: Invert in a circle of radius $2$. A line is at the distance $2$ from its centre. How large is the radius of the image?
+    rows:
+    - the radius
+    answer:
+    - 1
+    explanation: The nearest point of the line is at the distance $2$ and goes to the distance $\frac42 = 2$. This is the point of the image that lies opposite
+      to the centre of the inversion. So $2$ is the *diameter*. One easily takes it for the radius, but the image goes through the centre of the inversion
+      and does not surround it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/image-centre
+    marks: {purpose: avoid-the-trap, capability: recognise, about: [geo.inversion.false-centre], needs: [], world: a circle and its centre, load: 1, belief: An
+        inversion carries the centre of a circle to the centre of the image}
+    form: choice
+    question: The circle with the centre $2$ and the radius $1$ is inverted in the unit circle. What is the centre of the image?
+    options:
+    - $\frac23$
+    - $\frac12$
+    - $2$
+    - $\frac13$
+    notes:
+    - ''
+    - This is the image of the point $2$. It lies in the image, but not in the middle.
+    - The image of the circle lies inside the unit circle.
+    - This is an end of the diameter, the image of $3$.
+    answer: 0
+    explanation: 'The ends of the diameter are $1$ and $3$, and they go to $1$ and $\frac13$. The middle is $\frac23$. The formula says the same: $\frac{2}{4
+      - 1}$. The point $2$ goes to $\frac12$, because an inversion squeezes what is far away more than what is near.'
+    lean:
+      status: open
+      scope: To be written.
+- name: survive
+  title: What may be carried back?
+  show: 2
+  note: '*Ask whether it can be said with common points alone.* Then it survives.'
+  items:
+  - id: dev.geo.circles.keeps.chain-of-coins/survive-parallel
+    marks: {purpose: use-touching, capability: recognise, about: [geo.inversion.circles], needs: [], world: two circles that touch, load: 1}
+    form: yesno
+    question: Two circles touch at the point $c$. One inverts in a circle with the centre $c$. Are the images two parallel lines?
+    answer: true
+    explanation: 'Both circles go through the centre, so both images are lines. The only common point of the circles was $c$, and it goes to $\infty$. So
+      the lines have no common point in the plane. This is the reason to send a point of contact to infinity: the narrow gap there becomes a strip that
+      is equally wide everywhere.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/survive-claim
+    marks: {purpose: carry-back, capability: recognise, about: [geo.inversion.circles], needs: [], world: a figure and its image, load: 2, belief: What
+        is true for the image is true for the figure}
+    form: choice
+    question: One sees something in the image of a figure under an inversion. Which claim may one carry back to the figure without a further reason?
+    options:
+    - Two of the circles touch.
+    - Two of the circles are equally large.
+    - Three points lie on one line.
+    - One circle has its centre on another one.
+    notes:
+    - ''
+    - The factor for the radius depends on where the circle lies.
+    - They come from three points on a circle or a line, and any three points are that.
+    - Centres do not go to centres.
+    answer: 0
+    explanation: Touching means to have exactly one common point, and an inversion moves the points one by one. The other three claims speak of lengths,
+      straightness or centres. In the stack all coins are equally large, and in the chain no two circles of the upper half are. So for these one has to
+      calculate.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/survive-square
+    marks: {purpose: keep-angles, capability: recognise, about: [geo.inversion.circles], needs: [], world: a square, load: 2}
+    form: choice
+    question: A square is inverted in a circle. The centre of the inversion lies on none of the four lines that contain the sides. What does one get?
+    options:
+    - Four arcs of circles that meet at right angles
+    - A smaller or larger square
+    - Four arcs of one circle
+    - Four arcs that meet at angles which depend on the place
+    notes:
+    - ''
+    - Lines that miss the centre do not stay lines.
+    - Then the four sides would lie on one circle or line, and they do not.
+    - The angles are kept, wherever the centre lies.
+    answer: 0
+    explanation: Each side lies on a line that does not go through the centre, so it becomes a part of a circle through the centre. The corners keep their
+      angle of $90^\circ$. Straightness is lost and the right angle is not. So a map can keep all angles and still change shapes.
+    lean:
+      status: open
+      scope: To be written.
+- name: choose-centre
+  title: Which point goes to infinity?
+  show: 2
+  note: '*Look for a point that lies on several circles which disturb you.* It makes them straight.'
+  items:
+  - id: dev.geo.circles.keeps.chain-of-coins/choose-three
+    marks: {purpose: choose-the-centre, capability: recognise, about: [geo.circles.eg-two-halves], needs: [], world: three circles that touch, load: 1}
+    form: choice
+    question: Three circles touch each other in three different points. One would like to see two parallel lines with a circle between them. Which centre
+      does one take for the inversion?
+    options:
+    - One of the three points where two of them touch
+    - The centre of the largest circle
+    - A point that lies on only one circle
+    - The middle of the gap between the three
+    notes:
+    - ''
+    - No circle goes through it by necessity, so all may stay circles.
+    - Then only one circle becomes a line.
+    - No circle goes through this point, so nothing becomes straight.
+    answer: 0
+    explanation: A circle becomes a line exactly if the centre of the inversion lies on it. So one needs a point on two circles. As they have no other common
+      point, the lines are parallel. The third circle does not contain this point, so it stays a circle, and it still touches both.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/choose-chain
+    marks: {purpose: use-the-stack, capability: apply, about: [geo.circles.eg-two-halves], needs: [], world: the chain of the text, load: 1}
+    form: numbers
+    question: In the chain of the text let the right half have the number $0$. What is one over the radius for the circles with the numbers $5$ and $10$?
+    rows:
+    - number $5$
+    - number $10$
+    answer:
+    - 27
+    - 102
+    explanation: The radius with the number $n$ is $\frac1{n^2 + 2}$. The square is the square of the height in the stack, and the $2$ comes from the coins
+      and the walls. One needs none of the circles between. With square roots one would have to compute all ten, one after the other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.keeps.chain-of-coins/choose-crossing
+    marks: {purpose: choose-the-centre, capability: apply, about: [geo.inversion.circles], needs: [], world: two circles that cross, load: 1}
+    form: choice
+    question: Two circles cross in $p$ and $q$. One inverts in a circle with the centre $p$. What do the images look like?
+    options:
+    - Two lines that cross in the image of $q$
+    - Two parallel lines
+    - Two circles that touch
+    - Two lines that cross in $p$
+    notes:
+    - ''
+    - For this they may have no common point other than $p$.
+    - A circle through the centre becomes a line.
+    - A line through $p$ comes from a line through $p$, not from a circle.
+    answer: 0
+    explanation: Both circles go through $p$, so they become lines, and the second common point $q$ goes to a common point of the lines. The angle is the
+      same as that of the circles. So one can read off the angle of two circles with a ruler and a protractor.
+    lean:
+      status: open
+      scope: To be written.

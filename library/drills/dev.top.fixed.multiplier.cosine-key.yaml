@@ -1,0 +1,244 @@
+owner: dev.top.fixed.multiplier.cosine-key
+piles:
+- name: decide
+  title: In or out?
+  show: 2
+  place: after the theorem on the multiplier
+  note: '*Two things to find.* First the point that stays put, then the slope there. The slope anywhere else does not matter.'
+  items:
+  - id: dev.top.fixed.multiplier.cosine-key/which-attract
+    marks:
+      purpose: decide-by-multiplier
+      capability: apply
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: A negative slope attracts.
+    form: choice
+    question: Each of these steps keeps $0$ in its place. For which of them does $0$ attract what is near?
+    many: true
+    options:
+    - $\sin\frac x2$
+    - $2x - x^2$
+    - $-\frac32x$
+    - $x^2$
+    notes:
+    - ''
+    - The slope at $0$ is $2$. The point $1$ attracts here.
+    - What is $|-\frac32|$?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The slopes at $0$ are $\frac12$, $2$, $-\frac32$ and $0$. Those with a size less than $1$ attract. For $x^2$ the slope is $0$, and the
+      errors are squared.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/heron
+    marks:
+      purpose: find-the-multiplier
+      capability: apply
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: If a step has the right fixed point, repeating it finds the point.
+    form: numbers
+    question: The step $f(x) = \frac12\bigl(x + \frac2x\bigr)$ keeps $\sqrt2$ in its place, and the step $g(x) = \frac2x$ does so too. What are the two
+      multipliers?
+    rows:
+    - $f$
+    - $g$
+    answer:
+    - 0
+    - -1
+    explanation: $f'(x) = \frac12 - \frac1{x^2}$ is $0$ at $\sqrt2$. $g'(x) = -\frac2{x^2}$ is $-1$ there. The first step finds $\sqrt2$ with fast growing
+      accuracy. The second only exchanges $x$ and $\frac2x$ for ever.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/sides
+    marks:
+      purpose: sign-of-the-multiplier
+      capability: recognise
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 2
+      belief: Jumping from side to side is a sign of repelling.
+    form: choice
+    question: An orbit tends to the fixed point $p$, and its points lie on the two sides of $p$ in turns. What do you know about the multiplier, if it is
+      not $0$?
+    options:
+    - It lies between $0$ and $1$.
+    - It is at least $-1$ and less than $0$.
+    - It is less than $-1$.
+    notes:
+    - Then the errors keep their sign near $p$.
+    - ''
+    - Then near points have to leave.
+    answer: 1
+    explanation: 'The quotients of successive errors are negative and tend to $\lambda$. So $\lambda \le 0$, and as it is not $0$, it is negative. The orbit
+      comes in, so $\lambda < -1$ is impossible: such a point repels, and an orbit that never hits $p$ cannot tend to it.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/flaw-everywhere
+    marks:
+      purpose: what-the-hypothesis-is
+      capability: explain
+      about:
+      - top.fixed.multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: An attracting point attracts everything.
+    form: choice
+    question: 'Somebody says: "$f''(p) = \frac12$, so for *every* start $x$ the orbit tends to $p$." What is wrong?'
+    options:
+    - Nothing, this is the theorem.
+    - The orbit tends to $p$ only if $f$ is linear.
+    - The theorem speaks only about starts near $p$.
+    notes:
+    - Try $\frac x2 + x^2$ and the start $1$.
+    - It suffices that $f$ is differentiable at $p$.
+    - ''
+    answer: 2
+    explanation: The slope at $p$ speaks about points near $p$, and nobody says how near. For $f(x) = \frac x2 + x^2$ and $p = 0$ the point $\frac12$ stays
+      put too, and from $1$ the orbit runs away.
+    lean:
+      status: open
+      scope: To be written.
+- name: cycles
+  title: One number for the whole round
+  show: 2
+  place: after the multiplier of a cycle
+  note: '*Multiply along the round.* One bad place does no harm if another makes up for it.'
+  items:
+  - id: dev.top.fixed.multiplier.cosine-key/three-round
+    marks:
+      purpose: multiplier-of-a-cycle
+      capability: apply
+      about:
+      - top.fixed.cycle-multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: One slope larger than one spoils a cycle.
+    form: numbers
+    question: A cycle with three points has the slopes $-4$, $\frac12$ and $\frac14$ at its points. What is its multiplier? By which factor is a small error
+      multiplied after six steps, about?
+    rows:
+    - multiplier
+    - after six steps
+    answer:
+    - -1/2
+    - 1/4
+    explanation: The product is $-4 \cdot \frac12 \cdot \frac14 = -\frac12$. Six steps are two rounds, so the factor is $\frac14$. The cycle attracts, although
+      one of its slopes is $-4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/one-zero
+    marks:
+      purpose: zero-in-a-cycle
+      capability: explain
+      about:
+      - top.fixed.cycle-multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: The other slopes can outweigh a zero.
+    form: yesno
+    question: A cycle of a differentiable function contains a point at which the slope is $0$. Must the cycle attract what starts near it?
+    answer: true
+    explanation: The product of the slopes is $0$, however large the others are. Such a cycle is even called superattracting.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/flaw-average
+    marks:
+      purpose: product-not-sum
+      capability: explain
+      about:
+      - top.fixed.cycle-multiplier
+      needs: []
+      world: line
+      load: 1
+      belief: One takes the mean of the slopes.
+    form: choice
+    question: '"The slopes along my cycle are $-3$ and $1$. Their mean has the size $1$, so nothing is decided." Where is the mistake?'
+    options:
+    - The slopes must be multiplied, not averaged.
+    - One must take the largest slope.
+    - There is no mistake.
+    notes:
+    - ''
+    - Then $-3$ would win here too, but for slopes $-3$ and $\frac14$ it would give the wrong answer.
+    - What does the chain rule say about $f \circ f$?
+    answer: 0
+    explanation: The chain rule multiplies. The multiplier is $-3$, so the cycle repels.
+    lean:
+      status: open
+      scope: To be written.
+- name: one
+  title: When the number is silent
+  show: 2
+  place: after the three functions with the slope one
+  note: '*Look at the next term.* Is $|f(x)|$ smaller or larger than $|x|$ near $0$?'
+  items:
+  - id: dev.top.fixed.multiplier.cosine-key/four-fates
+    marks:
+      purpose: decide-at-one
+      capability: apply
+      about:
+      - top.fixed.multiplier
+      - top.fixed.false-one
+      needs: []
+      world: line
+      load: 2
+      belief: With the slope one the point repels.
+    form: choice
+    question: Which of these steps, each with the slope $1$ at $0$, brings every near point to $0$?
+    many: true
+    options:
+    - $x + x^3$
+    - $\sin x$
+    - $x - x^5$
+    - $x - x^2$
+    notes:
+    - Is the new number larger or smaller?
+    - ''
+    - ''
+    - Try a small negative number.
+    answer:
+    - 1
+    - 2
+    explanation: '$\sin x$ and $x - x^5$ make every small number other than $0$ smaller in size and keep its sign. $x + x^3$ makes it larger. $x - x^2$
+      moves everything to the left: towards $0$ from the right, away from $0$ on the left.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.multiplier.cosine-key/from-inside
+    marks:
+      purpose: why-silent
+      capability: explain
+      about:
+      - top.fixed.false-one
+      needs: []
+      world: line
+      load: 2
+      belief: If each step comes nearer, the slope is less than one.
+    form: yesno
+    question: A differentiable function $f$ with $f(0) = 0$ satisfies $|f(x)| < |x|$ for all $x \ne 0$. Must $|f'(0)| < 1$ hold?
+    answer: false
+    explanation: It follows only that $|f'(0)| \le 1$. The step $\frac x{1 + x^2}$ makes every number other than $0$ smaller in size and has the slope $1$
+      at $0$. In a limit $<$ becomes $\le$.
+    lean:
+      status: open
+      scope: To be written.

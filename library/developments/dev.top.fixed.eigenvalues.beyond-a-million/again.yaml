@@ -1,0 +1,14 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: One number is not enough
+  ask: Which first idea fails, and at which vector?
+  say: That small eigenvalues make every vector shorter. The matrix with $\frac12$ twice on the diagonal and $100$ beside it sends $(0, 1)$ to $(100, \frac12)$.
+- part: Another ruler
+  ask: How does one find a length in which each step shrinks every vector?
+  say: Divide the matrix by $s$ and add up the lengths of the whole future. One step takes away the first summand.
+- part: The promise
+  ask: Why does one eigenvalue outside the unit circle spoil stability?
+  say: In a double cone around the growing directions the growing part gets longer in each step, and the point stays in the cone. So it must leave the neighbourhood,
+    however near it started.
+- part: Round trips
+  ask: What does one have to do before asking for the eigenvalues along a cycle?
+  say: Multiply the derivatives. Two matrices with only the eigenvalue $0$ can have a product with the eigenvalue $4$.

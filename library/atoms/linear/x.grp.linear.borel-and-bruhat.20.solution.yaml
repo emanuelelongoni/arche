@@ -25,17 +25,14 @@ source:
 solves: x.grp.linear.borel-and-bruhat.20
 techniques:
 - atom: tech.act-on-lines
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 - atom: tech.look-at-the-smallest-case
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is
-    guessed. [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal
-    matrix to land in $H$. [[tech.act-on-lines]] in (c).'
+  citation: '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
 references:
 - grp.actions.orbit-stabiliser-index
 - grp.linear.bruhat
@@ -51,10 +48,16 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed.
-    [[tech.rewrite-to-a-normal-form]]: the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to
-    land in $H$. [[tech.act-on-lines]] in (c).'
+  - '[[tech.look-at-the-smallest-case]]: $SL_2$ is worked out before the general statement is guessed. [[tech.rewrite-to-a-normal-form]]:
+    the normal form $u\,P_w\,b$ is adjusted by a diagonal matrix to land in $H$. [[tech.act-on-lines]] in (c).'
   related_uses:
   - '[[grp.linear.psl-inside-pgl]] for the passage between $SL$, $PSL$ and $PGL$; [[grp.linear.stabilisers-on-the-line]]
-    for the stabiliser of a point in $PGL_2$; the adjustment of a determinant by rescaling one basis vector
-    is the step of [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+    for the stabiliser of a point in $PGL_2$; the adjustment of a determinant by rescaling one basis vector is the
+    step of [[grp.linear.sl-two-transitive-on-points.proof-extend-to-a-basis-and-fix-the-determinant]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B17.lean
+  declaration: Arche.Lessons.Sol.L4.B17.bruhat_in_SL_and_PGL
+  scope: 'Parts (a) to (d): the decomposition of SL_2 over every field, the unique form u w'' b and all orders and
+    indices over finite fields (also in PGL_2), the identification of the three coset spaces with the projective
+    line, and for every H between SL and GL the double coset decomposition, unique factorisation, cell sizes and
+    index. Left out: the closing remarks on the images of H in PGL_n (in particular PSL_n) and on the order of w''.'

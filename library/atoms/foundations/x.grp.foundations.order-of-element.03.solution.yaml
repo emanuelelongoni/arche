@@ -25,11 +25,15 @@ references:
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - None from the registry. The orders are computed from the definition, and the last question is settled
-    by the count of distinct powers.
+  - None from the registry. The orders are computed from the definition, and the last question is settled by the
+    count of distinct powers.
   related_uses:
   - 'A finite group is cyclic exactly when it has an element whose order is the order of the group: `grp.foundations.cyclic-iff-element-of-full-order`
     in lesson 8. Counting elements of each order is how groups are told apart ([[tech.distinguish-by-an-invariant]]);
-    here it fails to tell these three groups apart, and in fact all three are isomorphic: any two are
-    matched by a bijection that respects products. That is not proved here; the check script confirms
-    it by a search.'
+    here it fails to tell these three groups apart, and in fact all three are isomorphic: any two are matched by
+    a bijection that respects products. That is not proved here; the check script confirms it by a search.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B49.lean
+  declaration: Arche.Lessons.Sol.L1.B49.order03
+  scope: The units and their orders modulo 16 and 20, neither group cyclic, the equal order counts modulo 15, and
+    that x and -x have the same square.

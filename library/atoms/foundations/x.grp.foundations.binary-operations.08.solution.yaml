@@ -19,9 +19,15 @@ references:
 - grp.foundations.powers-in-a-monoid
 annotations:
   technique_note:
-  - None from the registry. The proof is an induction on $n$, and the order is found by matching where
-    each line starts with where the previous line ends.
+  - None from the registry. The proof is an induction on $n$, and the order is found by matching where each line
+    starts with where the previous line ends.
   related_uses:
   - The same induction is the first step of law 3 in the inductive proof of [[grp.foundations.powers-in-a-monoid]].
-    Its consequence, that the elements commuting with $b$ are closed under products, is the first step
-    in showing that a centraliser is a subgroup ([[grp.cosets.centraliser]]).
+    It is a special case of a more general fact, that the elements commuting with $b$ are closed under products, which is the first step in showing
+    that a centraliser is a subgroup ([[grp.cosets.centraliser]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B10.lean
+  declaration: Arche.Lessons.Sol.L1.B10.ex08_order_the_lines
+  scope: In every monoid the equalities of lines B, C, D, E and the conclusion for all n, a counterexample to line
+    F among maps of two points, and a monoid showing that line H assumes too much. The ordering of the lines is
+    shown only through these chained equalities.

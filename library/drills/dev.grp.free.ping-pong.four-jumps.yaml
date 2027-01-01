@@ -1,0 +1,142 @@
+owner: dev.grp.free.ping-pong.four-jumps
+piles:
+- name: read-word
+  title: Read the word
+  show: 2
+  place: after the guess is taken up again
+  note: '*The larger entry tells the last step.*'
+  items:
+  - id: dev.grp.free.ping-pong.four-jumps/two-powers
+    marks:
+      purpose: read-two-powers
+      capability: apply
+      about:
+      - grp.free.sanov-subgroup
+      needs: []
+      world: reading a word from a matrix
+      load: 2
+      belief: The first letter of the word acts first.
+    form: numbers
+    question: The matrix $\begin{pmatrix}1&4\\2&9\end{pmatrix}$ is $b^m a^n$ with the matrices of the opening. Find $m$ and $n$.
+    rows:
+    - $m$
+    - $n$
+    answer:
+    - 1
+    - 2
+    explanation: The first column is $(1,2)$, so $b$ came last. $b^{-1}$ gives $\begin{pmatrix}1&4\\0&1\end{pmatrix}$, and this is $a^2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.ping-pong.four-jumps/member
+    marks:
+      purpose: which-matrix-is-a-word
+      capability: apply
+      about:
+      - grp.free.sanov-subgroup
+      needs: []
+      world: matrices that are words
+      load: 3
+      belief: Even entries beside the diagonal are enough.
+    form: choice
+    question: Which matrix is a product of $a$, $b$ and their inverses?
+    options:
+    - $\begin{pmatrix}5&2\\2&1\end{pmatrix}$
+    - $\begin{pmatrix}3&4\\2&3\end{pmatrix}$
+    - $\begin{pmatrix}2&1\\1&1\end{pmatrix}$
+    answer: 0
+    notes:
+    - This is $ab$.
+    - All products have remainder $1$ on division by $4$ on the diagonal, and $3$ does not.
+    - All products have even numbers beside the diagonal.
+    explanation: One can also try to undo steps. For the second matrix the first column $(3,2)$ becomes $(-1,2)$ and then $(-1,0)$, and the matrix that is left has $-1$ on the diagonal.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.ping-pong.four-jumps/two-words
+    marks:
+      purpose: two-words-one-matrix
+      capability: explain
+      about:
+      - grp.free.sanov-subgroup
+      needs: []
+      world: two words for one matrix
+      load: 2
+      belief: Different words could meet by accident.
+    form: yesno
+    question: Two reduced words in $a$ and $b$ have different lengths, both more than a million letters. Can they give the same matrix?
+    answer: false
+    explanation: Then the one times the inverse of the other would be a relation, and after cancelling it would not be empty, since the lengths are different.
+    lean:
+      status: open
+      scope: To be written.
+- name: play
+  title: Is the game fair?
+  show: 2
+  place: after the refuted claim
+  note: '*Two parts, every power.*'
+  items:
+  - id: dev.grp.free.ping-pong.four-jumps/empty
+    marks:
+      purpose: the-parts-must-not-be-empty
+      capability: explain
+      about:
+      - grp.free.ping-pong
+      needs: []
+      world: an empty part
+      load: 2
+      belief: The conditions on the parts are only for order.
+    form: yesno
+    question: Somebody takes for $A$ and $B$ two empty sets. All the inclusions hold. Does it follow that $a$ and $b$ obey no relation?
+    answer: false
+    explanation: For empty sets the conditions hold for any $a$ and $b$, also for $a = b = e$. The proof needs a point to follow.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.ping-pong.four-jumps/letters
+    marks:
+      purpose: find-the-gap
+      capability: explain
+      about:
+      - grp.free.false-ping-pong-checked-on-generators-only
+      needs: []
+      world: proof letter by letter
+      load: 3
+      belief: The letters are enough.
+    form: fault
+    question: Somebody only knows that $a$, $a^{-1}$ carry $B$ into $A$ and $b$, $b^{-1}$ carry $A$ into $B$. Which line is the first that is wrong?
+    options:
+    - Take a reduced word that begins and ends with $a$ or $a^{-1}$, and a point in $B$.
+    - The last letter carries the point into $A$.
+    - Each further letter carries it to the other side.
+    - So at the end the point is in $A$ and has moved.
+    answer: 2
+    explanation: If the next letter is $a$ again, it acts on a point of $A$, and of this nothing is known.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.free.ping-pong.four-jumps/order
+    marks:
+      purpose: free-or-not
+      capability: recognise
+      about:
+      - grp.free.false-unipotent-pair-is-free
+      needs: []
+      world: evidence for freeness
+      load: 2
+      belief: Elements that do not commute are free.
+    form: choice
+    question: Two matrices do not commute, and both have infinite order. What follows?
+    options:
+    - Nothing about other relations.
+    - They obey no relation.
+    - They obey some relation.
+    answer: 0
+    notes:
+    - With the number $1$ in the two shears both conditions hold, and still there is a relation.
+    - In a free group this is right, but the group of all matrices is not free.
+    - With the number $2$ in the two shears there is none.
+    explanation: To show that there is no relation one needs a reason for all words at once, such as the two parts.
+    lean:
+      status: open
+      scope: To be written.

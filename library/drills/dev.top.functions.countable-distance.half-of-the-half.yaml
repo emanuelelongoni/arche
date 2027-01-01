@@ -1,0 +1,201 @@
+owner: dev.top.functions.countable-distance.half-of-the-half
+piles:
+- name: distances-from-lists
+  title: Sums of differences
+  show: 2
+  place: after the question why weights are needed
+  note: '*What can the far terms still add?* After the first $N$ places all others together are worth at most $2^{-N}$. So
+    near means that the first functions agree, up to a little.'
+  items:
+  - id: dev.top.functions.countable-distance.half-of-the-half/distance-of-lists
+    marks:
+      purpose: weighted-distance
+      capability: apply
+      about:
+      - top.functions.countable-distance
+      needs: []
+      world: lists
+      load: 1
+      belief: The distance counts the places at which two lists differ.
+    form: numbers
+    question: The distance of two lists of digits is the sum of $\frac1{2^n}$ over all places $n$ at which they differ. Compute
+      it.
+    rows:
+    - $1, 0, 0, 0, \dots$ and $0, 0, 0, 0, \dots$
+    - $0, 1, 1, 1, \dots$ and $0, 0, 0, 0, \dots$
+    - $1, 0, 1, 0, 1, 0, \dots$ and $0, 1, 0, 1, 0, 1, \dots$
+    - $1, 0, 1, 0, 1, 0, \dots$ and $1, 1, 1, 1, 1, 1, \dots$
+    answer:
+    - 1/2
+    - 1/2
+    - '1'
+    - 1/3
+    explanation: The third pair differs everywhere, and $\frac12 + \frac14 + \dots = 1$. The last pair differs at the even
+      places, and $\frac14 + \frac1{16} + \dots = \frac13$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.countable-distance.half-of-the-half/how-many-places
+    marks:
+      purpose: weighted-distance
+      capability: apply
+      about:
+      - top.functions.countable-distance
+      needs: []
+      world: lists
+      load: 2
+      belief: To be near, two lists must agree everywhere.
+    form: numbers
+    question: Two lists of digits agree at the first $N$ places. For which smallest $N$ is it certain that their distance
+      is less than the number?
+    rows:
+    - $1$
+    - $\frac1{10}$
+    - $\frac1{1000}$
+    answer:
+    - '1'
+    - '4'
+    - '10'
+    explanation: All later places together are worth at most $2^{-N}$, and this value is reached. So one needs $2^{-N} < \frac1{10}$,
+      that is $N = 4$, and $2^{-10} = \frac1{1024}$. For the bound $1$ the value $N = 0$ is not enough, since two lists may
+      differ everywhere.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.countable-distance.half-of-the-half/which-weights
+    marks:
+      purpose: choose-weights
+      capability: recognise
+      about:
+      - top.functions.countable-distance
+      needs: []
+      world: lists
+      load: 1
+      belief: The weights must be powers of one half.
+    form: choice
+    many: true
+    question: Two endless lists of digits are compared, and at each place $n$ at which they differ one adds the weight $w_n$.
+      For which weights is this a distance with the right open sets?
+    options:
+    - $w_n = 3^{-n}$
+    - $w_n = 1$
+    - $w_n = \frac1n$
+    - $w_n = \frac1{n^2}$
+    - $w_n = 2^{-n}$ for even $n$ and $w_n = 0$ for odd $n$
+    notes:
+    - ''
+    - What is the sum if two lists differ everywhere?
+    - What is the sum if two lists differ everywhere?
+    - ''
+    - Can the distance of two different lists be $0$?
+    answer:
+    - 0
+    - 3
+    explanation: All weights must be positive, and their sum must be finite. Nothing else is needed. In the last case two
+      lists that differ only at the first place would have the distance $0$.
+    lean:
+      status: open
+      scope: To be written.
+- name: distance-or-none
+  title: Is there a distance?
+  show: 2
+  place: after the theorem of Nagata and Smirnov
+  note: '*Countably many or not?* To find a distance, look for a list of functions that tell the points apart. To exclude
+    one, show that every list of functions misses something.'
+  items:
+  - id: dev.top.functions.countable-distance.half-of-the-half/has-a-distance
+    marks:
+      purpose: distance-or-not
+      capability: recognise
+      about:
+      - top.functions.countable-distance
+      - top.functions.big-cube
+      needs: []
+      world: compact spaces
+      load: 2
+      belief: Every compact Hausdorff space has a distance.
+    form: choice
+    many: true
+    question: Which of these compact Hausdorff spaces have a distance?
+    options:
+    - the product of the intervals $[0, 1]$, one for each $n = 1, 2, 3, \dots$
+    - the product of the intervals $[0, 1]$, one for each real number
+    - the numbers $1, 2, 3, \dots$, each open by itself, with one new point such that the space becomes compact
+    - the space of all ultrafilters on $1, 2, 3, \dots$
+    notes:
+    - ''
+    - How many coordinates can a continuous function depend on?
+    - ''
+    - Which sequences converge there?
+    answer:
+    - 0
+    - 2
+    explanation: Countably many coordinates tell the points of the first space apart. The third is a sequence with its limit.
+      The second contains the lists with a digit for every real number. In a compact space with a distance every sequence
+      has a convergent subsequence, and in the space of ultrafilters the sequence $1, 2, 3, \dots$ has none.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.countable-distance.half-of-the-half/formula-excluded
+    marks:
+      purpose: exclude-all-distances
+      capability: reconstruct
+      about:
+      - top.functions.big-cube
+      needs: []
+      world: lists
+      load: 2
+      belief: If the natural formula fails, nothing can work.
+    form: fault
+    question: Someone proves that the space of lists with a digit for every real number has no distance. Which is the first
+      line that does not follow?
+    lines:
+    - Let each place have a positive weight. Uncountably many positive numbers have no finite sum.
+    - So the weighted sum of the differences is infinite for the lists $0, 0, \dots$ and $1, 1, \dots$
+    - So no distance gives the topology of this space.
+    answer: 2
+    explanation: The first two lines exclude only distances of one special form. A distance could be given by a completely
+      different rule. The result is true, but its proof has to speak of an arbitrary distance, for example of the continuous
+      function $y \mapsto d(x, y)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.countable-distance.half-of-the-half/function-one-zero
+    marks:
+      purpose: countably-many-places
+      capability: apply
+      about:
+      - top.functions.big-cube
+      needs: []
+      world: lists
+      load: 1
+      belief: The function that adds up all digits is zero only at the zero list.
+    form: yesno
+    question: On the space of lists with a digit for every real number, is there a continuous real function that is $0$ at
+      exactly one point?
+    answer: false
+    explanation: If the function is $0$ at $x$, there are countably many places such that it is $0$ at every list that agrees
+      with $x$ there. There are many such lists.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.countable-distance.half-of-the-half/discrete-uncountable
+    marks:
+      purpose: distance-or-not
+      capability: recognise
+      about:
+      - top.compact.metrisation
+      - top.metrisation.nagata-smirnov
+      needs: []
+      world: discrete spaces
+      load: 1
+      belief: A space with a distance has a countable base.
+    form: yesno
+    question: An uncountable set, in which every point is open by itself, has no countable base. Does its topology come from
+      a distance?
+    answer: true
+    explanation: Let any two different points have the distance $1$. So a countable base is enough together with regularity,
+      but it is not necessary.
+    lean:
+      status: open
+      scope: To be written.

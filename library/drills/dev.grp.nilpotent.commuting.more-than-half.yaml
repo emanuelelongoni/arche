@@ -1,0 +1,152 @@
+owner: dev.grp.nilpotent.commuting.more-than-half
+piles:
+- name: rows
+  title: Full, half, a third
+  show: 2
+  place: before "Only one commutator"
+  note: '*The average over the rows* is the chance.'
+  items:
+  - id: dev.grp.nilpotent.commuting.more-than-half/shares
+    marks:
+      purpose: find-the-share-of-commuting-pairs
+      capability: apply
+      about:
+      - grp.actions.commuting-pairs
+      needs: []
+      world: small groups
+      load: 2
+      belief: The chance is the share of central elements.
+    form: choice
+    question: $A_4$ has the classes $\{e\}$, three products of two swaps, and two classes with four cycles each. What is the chance that two random elements
+      commute?
+    options:
+    - $\frac13$
+    - $\frac1{12}$
+    - $\frac14$
+    - $\frac12$
+    notes:
+    - ''
+    - This is the share of the elements that commute with all.
+    - Each class contributes $|G|$ pairs, whatever its size.
+    - Then half of all rows would have to be full on average.
+    answer: 0
+    explanation: 'There are four classes. Each contributes $12$ commuting pairs, so the chance is $\frac4{12} = \frac13$. Also by rows: $\frac1{12}(1 +
+      3 \cdot \frac13 + 8 \cdot \frac14) = \frac13$. When you know the classes, just divide their number by $|G|$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.commuting.more-than-half/counting-alone
+    marks:
+      purpose: what-an-average-can-exclude
+      capability: explain
+      about:
+      - grp.quiet.more-than-half.proof
+      needs: []
+      world: finite groups
+      load: 3
+      belief: An average above one half excludes every row below one half.
+    form: fault
+    question: Somebody shows that no element has three conjugates if more than half of all pairs commute. Which is the first line that does not follow?
+    lines:
+    - The chance is the average of the shares $\frac1{m(x)}$ over all $x$.
+    - The average is larger than $\frac12$.
+    - So each share is at least $\frac12$.
+    - So $m(x) \le 2$ for each $x$.
+    answer: 2
+    explanation: 'An average can be above $\frac12$ although some values are below. The full rows of the centre make up for them. Counting gives only that
+      few cosets have a share below $\frac12$. That there are none needs the group: a product of two elements with half rows.'
+    lean:
+      status: open
+- name: values
+  title: What is possible?
+  show: 2
+  place: before "What to take with you"
+  note: '*Above one half* the list is short.'
+  items:
+  - id: dev.grp.nilpotent.commuting.more-than-half/possible
+    marks:
+      purpose: use-the-list-of-shares
+      capability: recognise
+      about:
+      - grp.quiet.more-than-half
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Every fraction occurs as a share of commuting pairs.
+    form: choice
+    many: true
+    question: Which numbers are the chance that two random elements of some finite group commute?
+    options:
+    - $\frac58$
+    - $\frac{9}{16}$
+    - $\frac{65}{128}$
+    - $\frac12$
+    - $\frac35$
+    notes:
+    - ''
+    - $\frac12(1 + \frac18)$, and $8$ is not a power of $4$.
+    - ''
+    - ''
+    - It lies between $\frac{17}{32}$ and $\frac58$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: 'Above one half there are only $1$ and $\frac12(1 + 4^{-s})$: $\frac58, \frac{17}{32}, \frac{65}{128}$ and so on. One half belongs to the
+      group of the triangle. To test a number $d > \frac12$, calculate $2d - 1$ and ask whether it is one over a power of $4$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.commuting.more-than-half/what-follows
+    marks:
+      purpose: what-more-than-half-implies
+      capability: explain
+      about:
+      - grp.quiet.more-than-half
+      - grp.quiet.two-commutators
+      needs: []
+      world: finite groups
+      load: 3
+      belief: Every nilpotent group has more than half commuting pairs.
+    form: choice
+    many: true
+    question: In a finite group $G$ more than half of all pairs commute, but not all. What follows?
+    options:
+    - $G$ is nilpotent of class $2$.
+    - The commutators form a subgroup with two elements.
+    - The centre has two elements.
+    - The number of cosets of the centre is a power of $4$.
+    notes:
+    - ''
+    - ''
+    - Take the direct product of the group of the square with a commutative group. The centre becomes larger.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: 'There is exactly one commutator $t$ other than $e$, and it lies in the centre. But the centre may contain more: a commutative factor changes
+      neither the chance nor the commutators. The other way round is false. The group of the symmetries of a polygon with $8$ corners is nilpotent, and
+      its chance is $\frac7{16}$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.commuting.more-than-half/centre-index
+    marks:
+      purpose: share-from-the-centre
+      capability: apply
+      about:
+      - grp.quiet.two-commutators
+      needs: []
+      world: groups with two commutators
+      load: 2
+      belief: The number of cosets of the centre can be 8.
+    form: numbers
+    question: In a finite group exactly one commutator is different from $e$, and the centre has $n$ cosets. The chance that two elements commute is $\frac{65}{128}$.
+    rows:
+    - What is $n$?
+    - With how many elements of each hundred does an element outside the centre commute?
+    answer:
+    - 64
+    - 50
+    explanation: $\frac12(1 + \frac1n) = \frac{65}{128}$ gives $\frac1n = \frac1{64}$, and $64 = 4^3$. Every element outside the centre has exactly two
+      conjugates, so it commutes with half of the group. Only the size of the centre changes the chance.
+    lean:
+      status: open

@@ -1,0 +1,171 @@
+owner: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle
+piles:
+- name: which-circles
+  title: Which circles can be turned?
+  show: 1
+  place: after seven people cannot do it
+  note: '*Do not try, count.* One attempt decides for all of them, as long as the circle has odd length and nobody stands outside. So take the easiest one.'
+  items:
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/circles-alone
+    marks: {purpose: turn-a-circle-evenly, capability: apply, about: [grp.permutations.conjugate-to-inverse-in-an], needs: [], world: circles, load: 2,
+      belief: 'For a larger circle there are more renamings, so sooner or later one of them is even.'}
+    form: choice
+    many: true
+    question: 'Let $x = (1\,2\,\cdots\,k)$ be a permutation of exactly $k$ points. For which of these $k$ is there an even permutation $\sigma$ of the $k$ points with $\sigma x\sigma^{-1} = x^{-1}$?'
+    options:
+    - $k = 3$
+    - $k = 9$
+    - $k = 11$
+    - $k = 13$
+    - $k = 15$
+    answer:
+    - 1
+    - 3
+    notes:
+    - One exchange turns it round, and all other ways are odd too.
+    - ''
+    - One point stays, and five pairs change places.
+    - ''
+    - One point stays, and seven pairs change places.
+    explanation: 'If one point stays and the others change places across the circle, there are $\frac{k-1}2$ exchanges. For these $k$ they are $1$, $4$, $5$, $6$ and $7$. Since $k$ is odd and the cycle contains all points, every other $\sigma$ that does it has the same sign.'
+    lean: {status: open, scope: To be written.}
+- name: unnoticed
+  title: What does it not notice?
+  show: 3
+  place: after the theorem on the shape
+  note: '*Search in this order.* Is there a cycle of even length? Are two lengths equal? Points that stay are cycles of length $1$, and they are easily overlooked.'
+  items:
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/which-shapes-split
+    marks: {purpose: split-from-the-shape, capability: apply, about: [grp.permutations.class-splitting-in-an], needs: [], world: shapes, load: 2,
+      belief: 'Points that stay do not count as cycles.'}
+    form: choice
+    many: true
+    question: 'Each list gives the cycle lengths of an even permutation of $n$ points, with a $1$ for each point that stays. For which of them do the permutations of this shape form two classes in $A_n$?'
+    options:
+    - $5, 1$
+    - $3, 3$
+    - $5, 1, 1$
+    - $4, 2$
+    - $7, 5, 3, 1$
+    answer:
+    - 0
+    - 4
+    notes:
+    - ''
+    - 'Exchange the two circles of three, point by point.'
+    - The two points that stay can be exchanged.
+    - The cycle of length four commutes with the permutation and is odd.
+    - ''
+    explanation: 'The condition is that all lengths are odd and different. One point that stays does no harm, two do.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/an-odd-one
+    marks: {purpose: find-an-unnoticed-odd-one, capability: apply, about: [grp.permutations.class-splitting-in-an], needs: [], world: S6, load: 2,
+      belief: 'To exchange two circles is a single exchange.'}
+    form: choice
+    question: 'Let $x = (1\,2\,3)(4\,5\,6)$. Which of these permutations is odd and commutes with $x$?'
+    options:
+    - $(1\,2\,3)$
+    - $(1\,4)$
+    - $(1\,4)(2\,5)(3\,6)$
+    - $(1\,4)(2\,6)(3\,5)$
+    answer: 2
+    notes:
+    - It commutes with $x$, but it is even.
+    - It is odd, but it carries $x$ to $(4\,2\,3)(1\,5\,6)$.
+    - ''
+    - It is odd, but it carries $(1\,2\,3)$ to $(4\,6\,5)$, so it turns both circles round.
+    explanation: 'Renaming with $(1\,4)(2\,5)(3\,6)$ carries $(1\,2\,3)$ to $(4\,5\,6)$ and $(4\,5\,6)$ to $(1\,2\,3)$. So $x$ stays as it is. These are three exchanges.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/how-many-shapes
+    marks: {purpose: list-the-split-shapes, capability: apply, about: [grp.permutations.class-splitting-in-an], needs: [], world: shapes, load: 3,
+      belief: 'The more points, the more shapes fall into two.'}
+    form: numbers
+    question: 'How many shapes of permutations of $n$ points form two classes in $A_n$?'
+    rows:
+    - $n = 7$
+    - $n = 8$
+    - $n = 9$
+    - $n = 10$
+    answer:
+    - 1
+    - 2
+    - 2
+    - 2
+    explanation: 'One needs the ways to write $n$ as a sum of different odd numbers. These are $7$; then $7 + 1$ and $5 + 3$; then $9$ and $5 + 3 + 1$; then $9 + 1$ and $7 + 3$.'
+    lean: {status: open, scope: To be written.}
+- name: halves
+  title: Which half?
+  show: 2
+  place: after the classes of the group of order sixty
+  note: '*One renaming is enough.* If nothing odd goes unnoticed, write one permutation under the other, read off any renaming, and look at its sign.'
+  items:
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/sizes-of-halves
+    marks: {purpose: size-of-a-half, capability: apply, about: [grp.permutations.class-splitting-in-an], needs: [], world: shapes, load: 2,
+      belief: 'Half of the class means half of $n!$.'}
+    form: numbers
+    question: 'How many elements has each of the two classes of $A_n$?'
+    rows:
+    - The cycles of length $7$ in $A_7$
+    - The shape $5, 1$ in $A_6$
+    - The shape $5, 3$ in $A_8$
+    answer:
+    - 360
+    - 72
+    - 1344
+    explanation: 'The whole classes have $\frac{7!}7 = 720$, $\frac{6!}5 = 144$ and $\frac{8!}{15} = 2688$ elements. Each half has half of that.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/two-neighbours
+    marks: {purpose: decide-the-half, capability: apply, about: [grp.permutations.splitting-by-centraliser], needs: [], world: S6 and S7, load: 3,
+      belief: 'Two cycles of length five are conjugate by even permutations in every alternating group or in none.'}
+    form: choice
+    question: 'Let $x = (1\,2\,3\,4\,5)$ and $y = (1\,2\,3\,5\,4)$. In which of the groups $A_5$, $A_6$, $A_7$ are $x$ and $y$ conjugate?'
+    options:
+    - in all three
+    - in $A_6$ and $A_7$ only
+    - in $A_7$ only
+    - in none of them
+    answer: 2
+    notes:
+    - The exchange $(4\,5)$ carries $x$ to $y$, and it is odd.
+    - In $A_6$ only one point stays, so there is nobody to exchange it with.
+    - ''
+    - Two points that stay can be exchanged.
+    explanation: 'The exchange $(4\,5)$ carries $x$ to $y$. Among five or six points nothing odd commutes with $x$, so every renaming that does it is odd. Among seven points $(4\,5)(6\,7)$ does it and is even.'
+    lean: {status: open, scope: To be written.}
+- name: round
+  title: Forwards and backwards
+  show: 2
+  place: after the two circles of ten people
+  note: '*Two questions, in this order.* Does something odd go unnoticed? Only if not, count the lengths $3, 7, 11, \dots$'
+  items:
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/inverse-by-shape
+    marks: {purpose: inverse-from-the-shape, capability: apply, about: [grp.permutations.conjugate-to-inverse-in-an], needs: [], world: shapes, load: 3,
+      belief: 'If the permutations of a shape form two classes in $A_n$, then $x$ and $x^{-1}$ are in different ones.'}
+    form: choice
+    many: true
+    question: 'Each list gives the cycle lengths of an even permutation $x$ of $n$ points, with a $1$ for each point that stays. For which of them is $x$ *not* conjugate to $x^{-1}$ in $A_n$?'
+    options:
+    - $7, 1$
+    - $7, 1, 1$
+    - $5, 3$
+    - $7, 3, 1$
+    - $9, 5$
+    answer:
+    - 0
+    - 2
+    notes:
+    - ''
+    - The two points that stay change places too.
+    - ''
+    - Three exchanges and one more are four.
+    - Both circles need an even number of exchanges.
+    explanation: 'In $7, 1$ and in $5, 3$ all lengths are odd and different, and exactly one of them leaves the remainder $3$ modulo $4$. In $7, 1, 1$ two lengths are equal. In $7, 3, 1$ two lengths leave the remainder $3$, in $9, 5$ none.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.class-splitting-in-an.parcel-in-a-circle/an-order-of-two
+    marks: {purpose: inverse-from-the-shape, capability: apply, about: [grp.permutations.conjugate-to-inverse-in-an], needs: [], world: any, load: 2,
+      belief: 'Whether $x$ and $x^{-1}$ are conjugate has nothing to do with the powers of $x$.'}
+    form: yesno
+    question: 'Let $x$ be an element of $A_n$ of even order. Is $x$ certainly conjugate to $x^{-1}$ in $A_n$?'
+    answer: true
+    explanation: 'The order is the least common multiple of the cycle lengths. If it is even, some length is even. This cycle alone is odd and commutes with $x$. So the class of $x$ is whole, and it contains $x^{-1}$, which has the same shape.'
+    lean: {status: open, scope: To be written.}

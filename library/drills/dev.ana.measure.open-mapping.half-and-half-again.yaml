@@ -1,0 +1,190 @@
+owner: dev.ana.measure.open-mapping.half-and-half-again
+piles:
+- name: rough
+  title: How rough may it be?
+  show: 2
+  place: after the proof of asking again
+  note: '*A fixed share of the task each time, at a bounded price.*'
+  items:
+  - id: dev.ana.measure.open-mapping.half-and-half-again/error-share
+    marks:
+      purpose: count-questions
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: any
+      load: 1
+      belief: The errors add up.
+    form: numbers
+    question: A machine solves $Tx = y$ up to an error of one tenth of $\|y\|$. How many times must one ask, at least, to be sure that the error is at most
+      one millionth of $\|y\|$?
+    answer: 6
+    explanation: After $k$ questions the error is at most $10^{-k}\|y\|$. The number of correct digits grows by one each time. A better machine needs fewer
+      questions, but any fixed share below $1$ would do.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.open-mapping.half-and-half-again/total-price
+    marks:
+      purpose: sum-of-prices
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: any
+      load: 1
+      belief: The price of the first answer is the whole price.
+    form: numbers
+    question: Rough answers cost at most $\|x\| \le 6\|y\|$ and leave an error of at most $\frac13\|y\|$. For which $C$ does the procedure promise $\|x\|
+      \le C\|y\|$?
+    answer: 9
+    explanation: The prices are at most $6, 6 \cdot \frac13, 6 \cdot \frac19, \dots$ times $\|y\|$, with the sum $\frac6{1 - 1/3} = 9$. In general $C =
+      \frac c{1 - q}$. If $q$ comes near to $1$, the price explodes.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.open-mapping.half-and-half-again/growing-error
+    marks:
+      purpose: fixed-share-needed
+      capability: explain
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 2
+      belief: If the error always falls, it falls to zero.
+    form: choice
+    question: A machine leaves the errors $\|y - Tx\| < \|y\|$, always strictly less, but without a fixed factor. Is this enough?
+    options:
+    - Yes, since the errors fall for ever.
+    - No, they may fall and stay above some positive number.
+    - Yes, if $Y$ is complete.
+    notes:
+    - So do the numbers $1 + \frac1k$.
+    - ''
+    - Completeness gives a limit of the errors, but not the limit $0$.
+    answer: 1
+    explanation: The shares may tend to $1$. If the $k$th question leaves the share $1 - 2^{-k}$ of the error, then more than a quarter of the task remains
+      after all questions, since $\frac12 \cdot \frac34 \cdot \frac78 \cdots \approx 0.289$.
+    lean:
+      status: open
+      scope: To be written.
+- name: price
+  title: Baire, then halving
+  show: 2
+  place: after the question where completeness is used
+  note: '*First one ball with a common price. Then exact solutions.*'
+  items:
+  - id: dev.ana.measure.open-mapping.half-and-half-again/closure
+    marks:
+      purpose: why-limits
+      capability: explain
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: any
+      load: 2
+      belief: The points themselves form a closed set.
+    form: choice
+    question: Why does $F_n$ consist of *limits* of points $Tx$ with $\|x\| \le n$, and not only of these points?
+    options:
+    - Because $T$ is continuous.
+    - Because otherwise the sets would not fill $Y$.
+    - Because Baire's theorem needs closed sets.
+    notes:
+    - This does not make the image of a ball closed.
+    - They fill it already without limits.
+    - ''
+    answer: 2
+    explanation: Baire's theorem speaks about closed sets. So one allows limits, and gets solutions only up to small errors. The halving pays this debt
+      afterwards. This division of labour is the idea of the proof.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.open-mapping.half-and-half-again/differences
+    marks:
+      purpose: move-the-ball
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: any
+      load: 1
+      belief: Near zero one has to begin anew.
+    form: choice
+    question: The points $y$ with $\|y - y_0\| \le 2r$ can be solved at the price $n$, up to small errors. What follows for a $z$ with $\|z\| \le r$?
+    options:
+    - Nothing, since $z$ lies elsewhere.
+    - It can be solved at the price $2n$, up to small errors.
+    - It can be solved at the price $n$ exactly.
+    notes:
+    - $T$ is linear. Can $z$ be written with points of the ball?
+    - ''
+    - Two solutions are subtracted, and errors remain.
+    answer: 1
+    explanation: $z = (y_0 + z) - y_0$, and both points lie in the ball. Solutions of length at most $n$ for both give a solution of length at most $2n$
+      for the difference. That $y_0$ may be far from $0$ does not matter.
+    lean:
+      status: open
+      scope: To be written.
+- name: unsolvable
+  title: No bound, no solution
+  show: 2
+  place: after the missing coefficients
+  note: '*Read the theorem backwards.*'
+  items:
+  - id: dev.ana.measure.open-mapping.half-and-half-again/backwards
+    marks:
+      purpose: use-the-contrapositive
+      capability: recognise
+      about:
+      - ana.measure.missing-coefficients
+      needs: []
+      world: any
+      load: 1
+      belief: As every tested right side has a solution, all have.
+    form: choice
+    question: '$T : X \to Y$ is bounded and linear between complete spaces. There are $y_n$ with $\|y_n\| = 1$ whose shortest solutions have lengths that
+      grow without bound. What follows?'
+    options:
+    - Some $y$ has no solution.
+    - One of the $y_n$ has no solution.
+    - $T$ is not injective.
+    notes:
+    - ''
+    - All $y_n$ were supposed to have solutions.
+    - Injective or not, the price is about the shortest solutions.
+    answer: 0
+    explanation: If $T$ were surjective, one $C$ would do for all $y$ of length $1$. So some $y$ is not reached. Every single $y_n$ has a solution, and
+      the $y$ that has none is named by nobody.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.measure.open-mapping.half-and-half-again/integration
+    marks:
+      purpose: apply-to-integration
+      capability: apply
+      about:
+      - ana.measure.open-mapping
+      needs: []
+      world: real
+      load: 2
+      belief: Integration reaches every continuous function.
+    form: choice
+    question: Let $T$ map a continuous $h$ on $[0, 1]$ to $H(t) = \int_0^th$, into the continuous functions $H$ with $H(0) = 0$, both with the maximum as
+      length. Is $T$ surjective, and how does the price show it?
+    options:
+    - Surjective, since every $H$ can be differentiated.
+    - Surjective, with the price $1$.
+    - 'Not surjective: $\sin nt$ costs $n$.'
+    notes:
+    - Can it?
+    - Compute the cause of $\sin nt$.
+    - ''
+    answer: 2
+    explanation: 'Fast oscillations are cheap as results and dear as causes: for $H(t) = \sin nt$ the cause is $h(t) = n\cos nt$, with the maximum $n$.
+      So some continuous $H$ has no continuous derivative, which we know anyway.'
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,18 @@
+- part: Try some moduli
+  ask: Why is a large modulus not better than a small one?
+  say: What counts is how many values the powers in the equation take. For $y^5 = x^2 + 4$ the modulus $1000$ allows a solution,
+    and $11$ allows none. A large modulus has more classes, but its powers may take many values too.
+- part: Where powers are few
+  ask: How do you count the $n$-th powers modulo a prime $p$ without computing them?
+  say: Write the classes other than $0$ as powers of one class $g$. Taking the $n$-th power multiplies the exponent by $n$
+    modulo $p - 1$. With $d = \gcd(n, p - 1)$ the values are the $g^t$ with $d \mid t$, so there are $\frac{p-1}d$ of them
+    besides $0$, and each is taken $d$ times.
+- part: One prime at a time
+  ask: Why is it enough to try prime powers?
+  say: Solutions modulo coprime numbers $m$ and $m'$ can be pasted, one unknown after the other, to a solution modulo $mm'$.
+    So if every prime power in a modulus allows a solution, the modulus does.
+- part: A modulus that forbids nothing
+  ask: What can a modulus say about an equation that has a solution?
+  say: It can say something about every solution. If $q = 2n + 1$ is prime, each $n$-th power is $0$, $1$ or $-1$ modulo $q$.
+    Three signs do not add up to a multiple of $q$ for $n \ge 2$. So in every solution of $x^n + y^n = z^n$ in integers one
+    of the numbers is a multiple of $q$.

@@ -1,0 +1,173 @@
+owner: dev.geo.curves.oval.up-once-down-once
+piles:
+- name: close
+  title: Does the road close?
+  show: 2
+  note: '*Ask for the first wave.* Nothing else can stop a road from closing after a full turn.'
+  items:
+  - id: dev.geo.curves.oval.up-once-down-once/close-gap
+    marks: {purpose: test-the-first-wave, capability: apply, about: [geo.roads.closing], needs: [], world: a radius with two waves, load: 2}
+    form: numbers
+    question: A road has the radius $5 + 2\sin\theta + \cos4\theta$. How far, divided by $\pi$, is its end from its start after a full turn, to the east
+      and to the north?
+    rows:
+    - to the east
+    - to the north
+    answer:
+    - 0
+    - 2
+    explanation: 'East: $\int\varrho\cos\theta = 0$. North: $\int2\sin^2\theta = 2\pi$. The constant $5$ and the wave $\cos4\theta$ contribute nothing,
+      because they are orthogonal to $\cos\theta$ and $\sin\theta$. The road is long, and most of it cancels. Only the first wave leaves something over.
+      Its radius is largest where the road leads to the north, so the road is driven to the north.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/close-which
+    marks: {purpose: test-the-first-wave, capability: recognise, about: [geo.roads.closing], needs: [], world: four radii, load: 1}
+    form: choice
+    question: Which road does not close after a full turn?
+    options:
+    - $\varrho = 4 + \cos\theta + \cos2\theta$
+    - $\varrho = 4 + \cos2\theta + \sin3\theta$
+    - $\varrho = 4$
+    - $\varrho = 4 + 3\sin5\theta$
+    notes:
+    - ''
+    - It has no first wave.
+    - This is a circle.
+    - The wave is strong, but it is the fifth one, and the radius stays positive.
+    answer: 0
+    explanation: Only the first wave matters. It does not help that a second one is added, since different waves cannot cancel each other. A strong high
+      wave looks more dangerous than a weak first one, but it changes the direction of its pushes several times in a round, and they cancel.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/close-sum
+    marks: {purpose: add-roads, capability: explain, about: [geo.roads.closing], needs: [], world: two ovals, load: 2}
+    form: yesno
+    question: Two ovals have the radii $\varrho_1(\theta)$ and $\varrho_2(\theta)$. Does the road with the radius $\varrho_1 + \varrho_2$ close, too?
+    answer: true
+    explanation: Closing is a condition on two integrals, and integrals add. So the sum of two radii that lack the first wave lacks it, too. In the same
+      way one can take the mean of two ovals, or add a constant, which gives a lane. This would be hard to see from equations between $x$ and $y$.
+    lean:
+      status: open
+      scope: To be written.
+- name: vertices
+  title: Places where the radius turns back
+  show: 2
+  note: '*Count the changes between rising and falling* in one round.'
+  items:
+  - id: dev.geo.curves.oval.up-once-down-once/vertices-count
+    marks: {purpose: count-vertices, capability: apply, about: [geo.roads.oval], needs: [], world: radii with one wave, load: 1}
+    form: numbers
+    question: How many vertices has the oval with the radius $3 + \cos2\theta$? And the one with the radius $3 + \sin5\theta$?
+    rows:
+    - $3 + \cos2\theta$
+    - $3 + \sin5\theta$
+    answer:
+    - 4
+    - 10
+    explanation: 'The wave with the number $n$ rises $n$ times and falls $n$ times in a full turn. Each change is a vertex, so there are $2n$. It is easy
+      to count only the tops and to forget the places where the radius is smallest. They are vertices, too: there the oval is most pointed.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/vertices-smooth
+    marks: {purpose: know-the-word, capability: recognise, about: [geo.roads.oval], needs: [], world: an ellipse, load: 1, belief: A vertex is a corner
+        of the curve}
+    form: choice
+    question: What is special at a vertex of a smooth oval?
+    options:
+    - The radius of curvature stops growing or stops falling there.
+    - The oval has a corner there
+    - The oval is farthest from its middle there
+    - The curvature is $0$ there
+    notes:
+    - ''
+    - A smooth oval has no corners. The word comes from the ends of the axes of an ellipse.
+    - For an ellipse two of the four vertices are the nearest points.
+    - On an oval the curvature is never $0$.
+    answer: 0
+    explanation: At a vertex the slope of the radius changes its sign. The road itself looks quite ordinary there. On an ellipse the vertices are the ends
+      of both axes, the most pointed places and the flattest ones. The word "corner" is misleading, and so is the idea that a vertex must stick out.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/vertices-weight
+    marks: {purpose: choose-a-weight, capability: reconstruct, about: [geo.roads.oval.proof], needs: [], world: two changes of sign, load: 2}
+    form: choice
+    question: The slope $\varrho'$ of an oval is supposed to be positive exactly from $\theta = 0$ to $\theta = \frac\pi2$. Which weight shows that this
+      is impossible?
+    options:
+    - $\cos\bigl(\theta - \frac\pi4\bigr) - \cos\frac\pi4$
+    - $\cos\bigl(\theta - \frac\pi4\bigr)$
+    - $\sin2\theta$
+    - $\sin\theta$
+    notes:
+    - ''
+    - It is positive on a whole half turn, so the products with the slope have both signs.
+    - It is a second wave, and nothing says that the integral with it is $0$.
+    - It changes its sign at $0$ and at $\pi$, but we need a change at $\frac\pi2$.
+    answer: 0
+    explanation: The weight must be a number plus a first wave, and it must be $0$ exactly at $0$ and $\frac\pi2$. The wave $\cos(\theta - \frac\pi4)$ takes
+      the same value at both places, $\cos\frac\pi4$, and is larger between them. Subtract this value. The number in the weight is allowed, because the
+      mean of the slope is $0$, too.
+    lean:
+      status: open
+      scope: To be written.
+- name: needs
+  title: What is needed?
+  show: 2
+  note: '*Two full turns are another matter.* Then slower waves appear.'
+  items:
+  - id: dev.geo.curves.oval.up-once-down-once/needs-period
+    marks: {purpose: find-the-period, capability: apply, about: [geo.roads.eg-two-vertices], needs: [], world: a road with two full turns, load: 2}
+    form: numbers
+    question: A closed road bends to the left everywhere, and its direction makes three full turns in one round. Which period, divided by $\pi$, has the
+      radius as a function of the angle $\theta$? How many full rounds of the road does the direction need for this?
+    rows:
+    - the period over $\pi$
+    - the rounds
+    answer:
+    - 6
+    - 1
+    explanation: In one round the angle grows by $3 \cdot 2\pi$, and only then the radius is as at the start. So the period is $6\pi$. The waves $\cos\frac\theta3$
+      and $\cos\frac{2\theta}3$ then have a place in the radius. They are slower than the first wave, and closing says nothing about them. So two vertices
+      are possible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/needs-right
+    marks: {purpose: know-the-limits, capability: recognise, about: [geo.curves.four-vertex], needs: [], world: a road with bends to both sides, load: 1}
+    form: yesno
+    question: A closed road without crossings bends to the left in some places and to the right in others. Does the proof with the angle $\theta$ as the
+      variable work for it?
+    answer: false
+    explanation: If the road bends to both sides, the angle goes forwards and backwards. So one value of $\theta$ can belong to several places, and the
+      radius is no function of $\theta$. At the places between, where $\kappa = 0$, the radius does not even exist. The theorem is still true, but this
+      proof does not give it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.curves.oval.up-once-down-once/needs-false
+    marks: {purpose: find-the-gap, capability: explain, about: [geo.roads.closing], needs: [], world: a first proof, load: 2}
+    form: choice
+    question: 'Somebody argues: "The curvature of a closed road comes back after one round, so it has a largest and a smallest value. So there are at least
+      two vertices, and the same argument for each half gives four." What is wrong?'
+    options:
+    - A half of the road is not closed, so the argument cannot be repeated.
+    - A closed road need not have a largest curvature
+    - The largest and the smallest value could be at the same place
+    - Nothing is wrong
+    notes:
+    - ''
+    - A continuous function on a closed road takes its largest value.
+    - Then the curvature is constant.
+    - Then it would also prove four vertices for the road with a small loop, which has two.
+    answer: 0
+    explanation: The first half of the argument gives two vertices for every closed road, with or without crossings. The second pair cannot come from it.
+      The small loop shows this, because it has exactly two. So the condition of one full turn must be used somewhere, and in this argument it does not
+      occur. Such a missing condition is a warning.
+    lean:
+      status: open
+      scope: To be written.

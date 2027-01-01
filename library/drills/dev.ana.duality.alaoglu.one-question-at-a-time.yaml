@@ -1,0 +1,194 @@
+owner: dev.ana.duality.alaoglu.one-question-at-a-time
+piles:
+- name: diagonal
+  title: Rows and columns
+  show: 2
+  place: after the theorem of Banach and Alaoglu
+  note: '*Cross out rows column by column, and then take the diagonal.*'
+  items:
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/why-not-remaining
+    marks:
+      purpose: what-is-left
+      capability: explain
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 1
+      belief: What is infinite after each step is infinite after all steps.
+    form: choice
+    question: Why does one take the diagonal, and not simply the rows that survive all steps?
+    options:
+    - Because the surviving rows converge too slowly.
+    - Because perhaps no row survives all steps.
+    - Because the diagonal has more rows.
+    notes:
+    - Speed does not matter.
+    - ''
+    - It has at most as many as one keeps at any stage.
+    answer: 1
+    explanation: After each single step infinitely many rows are left, but the common part of all these sets can be empty, as for $\{2, 3, \dots\}$, $\{3,
+      4, \dots\}$, $\{4, 5, \dots\}$ and so on. The diagonal takes one row from each stage and never needs a row that survives everything.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/which-members
+    marks:
+      purpose: diagonal-property
+      capability: apply
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: any
+      load: 1
+      belief: All members must be good for every column.
+    form: numbers
+    question: The diagonal list takes its $k$th member from the rows that are left after step $k$. From which member on is it certain that all rows are
+      good for the column $7$?
+    answer: 7
+    explanation: The rows that are left after step $7$, $8$, $9$ and so on have all survived step $7$. The first six members may be anything. For convergence
+      only the late members count.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/bound-role
+    marks:
+      purpose: why-the-bound
+      capability: explain
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 2
+      belief: A bounded sequence of measurements converges.
+    form: choice
+    question: For the polynomials with $\max|h|$ on $[0, 1]$ as length let $f_k(h) = $ the coefficient sum $\sum_i a_i$ if $k$ is even, and $0$ if $k$ is
+      odd. (This is $h(1)$ or $0$.) What is true?
+    options:
+    - The sequence converges.
+    - No subsequence converges.
+    - Some subsequences converge, to different limits.
+    notes:
+    - Look at $h = 1$.
+    - Take the even $k$.
+    - ''
+    answer: 2
+    explanation: All $f_k$ have $\|f_k\| \le 1$, since $|h(1)| \le \max|h|$. The even ones form a convergent subsequence, the odd ones another. The theorem
+      promises a convergent part, not convergence of the whole sequence, and different parts may have different limits.
+    lean:
+      status: open
+      scope: To be written.
+- name: compact
+  title: Compact without convergent parts
+  show: 2
+  place: after the coordinates of bounded sequences
+  note: '*Is there a countable dense set in the space below?*'
+  items:
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/for-which
+    marks:
+      purpose: apply-part-b
+      capability: recognise
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 2
+      belief: It is so for every space, since the ball is always compact.
+    form: choice
+    question: For which of these spaces $X$ does part (b) of the theorem apply?
+    many: true
+    options:
+    - $c_0$
+    - $\ell^1$
+    - $\ell^\infty$
+    - $L^2$ of an interval
+    notes:
+    - ''
+    - ''
+    - Think of $x \mapsto x_n$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$c_0$, $\ell^1$ and $L^2$ have countable dense sets: finite combinations with fractions as coefficients. In $\ell^\infty$ any two of the
+      uncountably many sequences of zeros and ones have the distance $1$, and the coordinates show that the conclusion fails too.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/closed-equations
+    marks:
+      purpose: why-linear-survives
+      capability: explain
+      about:
+      - ana.duality.alaoglu
+      needs: []
+      world: real
+      load: 1
+      belief: What holds for all members holds for the limit.
+    form: yesno
+    question: Does the *set of all $f$ with $\|f\| = 1$* always survive weak-star limits, as the set with $\|f\| \le 1$ does?
+    answer: false
+    explanation: On $c_0$ the measurements $x \mapsto x_n$ have the norm $1$ and tend to $0$ at every $x$. The inequality $|f(x)| \le \|x\|$ is a condition
+      for each single $x$, and such conditions survive. That the bound is reached is not a condition on single vectors.
+    lean:
+      status: open
+      scope: To be written.
+- name: star
+  title: With star or without
+  show: 2
+  place: after the tails
+  note: '*Who asks the questions: the vectors below, or all measurements of the measurements?*'
+  items:
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/two-kinds
+    marks:
+      purpose: weak-or-weak-star
+      capability: recognise
+      about:
+      - ana.duality.false-weak-star
+      needs: []
+      world: real
+      load: 2
+      belief: The two kinds of convergence always agree.
+    form: choice
+    question: Let $f_n(x) = x_n$ on $c_0$. As elements of $(c_0)^* = \ell^1$ these are the $e_n$. In which sense, if in any, do they converge to $0$?
+    options:
+    - Weakly and weak-star
+    - Weak-star, not weakly
+    - Neither
+    notes:
+    - Which measurement of $\ell^1$ sees all $e_n$?
+    - ''
+    - Compute $f_n(x)$ for a null sequence $x$.
+    answer: 1
+    explanation: At every null sequence $x$ the values $x_n$ tend to $0$, so weak-star. But the bounded sequence $(1, 1, \dots)$ is a measurement of $\ell^1$
+      and shows $1$ at each $e_n$. So not weakly, and even less in norm.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.duality.alaoglu.one-question-at-a-time/stronger
+    marks:
+      purpose: compare-the-two
+      capability: explain
+      about:
+      - ana.duality.false-weak-star
+      needs: []
+      world: any
+      load: 1
+      belief: The star marks the stronger notion.
+    form: choice
+    question: Why does weak convergence in $X^*$ imply weak-star convergence?
+    options:
+    - Every vector of $X$ gives a measurement of $X^*$.
+    - Every measurement of $X^*$ comes from a vector of $X$.
+    - Both need the same measurements.
+    notes:
+    - ''
+    - This holds only in special spaces.
+    - For $c_0$ they differ.
+    answer: 0
+    explanation: The vectors $x$ of $X$ act on $X^*$ by $f \mapsto f(x)$, and so they are among the measurements of $X^*$. Weak convergence asks for all
+      measurements, weak-star convergence only for these. For $X = c_0$ they are the null sequences among all bounded sequences.
+    lean:
+      status: open
+      scope: To be written.

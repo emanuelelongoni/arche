@@ -29,3 +29,10 @@ relations:
   target: grp.nilpotent.class-two-identities
   reason: The nilpotent cluster plans the same identities for groups of class at most 2, with the same
     two proofs (move one factor and induct; count the inversions).
+requires:
+- atom: grp.solvable.commutator
+  capability: read
+  reason: All four parts are about commutators.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The commutators are assumed to lie in the centre.

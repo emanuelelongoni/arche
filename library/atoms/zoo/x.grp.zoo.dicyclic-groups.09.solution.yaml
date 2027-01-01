@@ -43,6 +43,12 @@ annotations:
   - '[[tech.rewrite-to-a-normal-form]] for the upper bound in (b); [[tech.define-on-generators-and-check-relations]]
     and [[tech.detect-in-a-concrete-model]] for the lower bound in (d).'
   related_uses:
-  - The same two-sided count gives the order of a dihedral group from its presentation ([[grp.zoo.dn]])
-    and of the groups in [[grp.free.metacyclic-by-generators]]; in [[grp.free.reduced-words]] the lower
-    bound is obtained by an action instead of a matrix model.
+  - The same two-sided count gives the order of a dihedral group from its presentation ([[grp.zoo.dn]]) and of the
+    groups in [[grp.free.metacyclic-by-generators]]; in [[grp.free.reduced-words]] the lower bound is obtained by
+    an action instead of a matrix model.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B14.lean
+  declaration: Arche.Lessons.Sol.L8.B14.cert09
+  scope: Parts (a) to (d) for every n at least 1 and any group, with the normal form bound in (b). The bounds use
+    a homomorphism from Mathlib's QuaternionGroup n, which also gives the lower bound in (d) in place of the matrix
+    model.

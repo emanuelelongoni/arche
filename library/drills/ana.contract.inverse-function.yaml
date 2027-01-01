@@ -1,0 +1,107 @@
+owner: ana.contract.inverse-function
+piles:
+- name: at-a-point
+  title: One determinant
+  show: 2
+  place: after the table of maps
+  note: '*Take the derivative at the known solution.* Its determinant says whether the equations can be solved nearby, and its inverse says where the solution
+    is, to first order.'
+  items:
+  - id: ana.contract.inverse-function/new-right-side
+    marks:
+      purpose: solution-to-first-order
+      capability: apply
+      about:
+      - ana.contract.inverse-function
+      needs: []
+      world: plane
+      load: 2
+      belief: One must solve the equations again.
+    form: numbers
+    question: The equations $xy = 6$ and $x + y^2 = 11$ have the solution $(2, 3)$. The right sides become $6.16$ and $11$. By how much do $x$ and $y$ change,
+      to first order?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - '0.06'
+    - '-0.01'
+    explanation: The matrix of the derivative of $(xy, x + y^2)$ at $(2, 3)$ is $\begin{pmatrix} 3 & 2 \\ 1 & 6 \end{pmatrix}$ with the determinant $16$.
+      We need $3h + 2k = 0.16$ and $h + 6k = 0$. So $h = -6k$ and $-16k = 0.16$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.contract.inverse-function/where-not
+    marks:
+      purpose: points-without-an-inverse
+      capability: recognise
+      about:
+      - ana.contract.inverse-function
+      needs: []
+      world: plane
+      load: 1
+      belief: Where one of the entries is zero.
+    form: choice
+    question: For the map $(x, y) \mapsto (x^2 - y^2,\ 2xy)$, near which points does the theorem *not* give an inverse?
+    options:
+    - only near $(0, 0)$
+    - near all points with $x = 0$ or $y = 0$
+    - near all points with $x = y$
+    notes:
+    - ''
+    - Is the determinant $0$ there?
+    - Is the determinant $0$ there?
+    answer: 0
+    explanation: The matrix is $\begin{pmatrix} 2x & -2y \\ 2y & 2x \end{pmatrix}$, and its determinant $4(x^2 + y^2)$ is $0$ only at $(0, 0)$. The points
+      $(x, y)$ and $(-x, -y)$ always have the same value. Near $(0, 0)$ both are nearby.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-line
+  title: What was used?
+  show: 2
+  place: after the proof on the bench
+  note: '*One matrix for a whole ball.* This is what the continuity of the derivative gives. The rest is the theorem on contractions.'
+  items:
+  - id: ana.contract.inverse-function/radius
+    marks:
+      purpose: ball-for-the-proof
+      capability: apply
+      about:
+      - ana.contract.inverse-function
+      needs: []
+      world: real line
+      load: 2
+      belief: The proof gives the largest neighbourhood.
+    form: numbers
+    question: Let $f(x) = x + x^2$ on the line and $a = 0$. So the correction is $\varphi(x) = y - x^2$. What is the largest $r$ for which its slope is
+      at most $\frac12$ in absolute value on $|x| \le r$? For which $|y| < s$ does the proof then give a solution with $|x| \le r$? (The first correction
+      must be shorter than $\frac r2$.)
+    rows:
+    - $r$
+    - $s$
+    answer:
+    - 1/4
+    - 1/8
+    explanation: 'The slope is $-2x$, so $r = \frac14$. The first correction from $0$ leads to $y$, and it must be shorter than $\frac r2 = \frac18$. The
+      truth is better: for each $y > -\frac14$ there is exactly one solution $x > -\frac12$. A proof need not find the largest neighbourhood.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: ana.contract.inverse-function/inverse-derivative-elsewhere
+    marks:
+      purpose: near-the-point
+      capability: explain
+      about:
+      - ana.contract.inverse-function
+      needs: []
+      world: any
+      load: 1
+      belief: The condition at one point says nothing about others.
+    form: yesno
+    question: Let $f$ have a continuous derivative on $\mathbb R^n$ that is invertible at $a$. Is it then invertible at all points near $a$?
+    answer: true
+    explanation: The determinant of $Df(x)$ is a continuous function of $x$. It is not $0$ at $a$, so it is not $0$ near $a$.
+    lean:
+      status: open
+      scope: To be written.

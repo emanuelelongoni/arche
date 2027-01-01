@@ -1,0 +1,198 @@
+owner: dev.top.loops.group.forget-the-timetable
+piles:
+- name: which-law
+  title: Timetables
+  show: 2
+  place: after the definition of the group
+  note: '*Same route, or another route?* If only the speed differs, average the timetables. If the route differs, one has
+    to look at the space.'
+  items:
+  - id: dev.top.loops.group.forget-the-timetable/where-is-the-walker
+    marks:
+      purpose: timetables
+      capability: apply
+      about:
+      - top.loops.group-laws
+      needs: []
+      world: paths
+      load: 1
+      belief: Each loop takes a third of the time.
+    form: numbers
+    question: In $(\alpha \cdot \beta) \cdot \gamma$ and in $\alpha \cdot (\beta \cdot \gamma)$ the walker finishes the loops
+      at different times. When is it?
+    rows:
+    - the end of $\alpha$ in $(\alpha \cdot \beta) \cdot \gamma$
+    - the end of $\beta$ in $(\alpha \cdot \beta) \cdot \gamma$
+    - the end of $\beta$ in $\alpha \cdot (\beta \cdot \gamma)$
+    - the end of $\alpha$ half way through the average of the two timetables, where the ends of $\alpha$ lie on a straight
+      line
+    answer:
+    - 1/4
+    - 1/2
+    - 3/4
+    - 3/8
+    explanation: In the square of the homotopy the end of $\alpha$ lies on the segment from $\frac14$ below to $\frac12$ above.
+      Half way it is at $\frac38$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.group.forget-the-timetable/same-class-always
+    marks:
+      purpose: group-laws
+      capability: recognise
+      about:
+      - top.loops.group-laws
+      needs: []
+      world: any space
+      load: 1
+      belief: The order of loops does not matter.
+    form: choice
+    many: true
+    question: Let $\alpha$ and $\beta$ be loops at $b$. Which pairs are homotopic in *every* space?
+    options:
+    - $\alpha \cdot (\overline\alpha \cdot \beta)$ and $\beta$
+    - $\alpha \cdot \beta$ and $\beta \cdot \alpha$
+    - $\overline{\alpha \cdot \beta}$ and $\overline\beta \cdot \overline\alpha$
+    - $\alpha$ and $\overline\alpha$
+    - $s \mapsto \alpha(s^2)$ and $\alpha$
+    notes:
+    - ''
+    - Must a group be commutative?
+    - ''
+    - Think of the circle.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The first uses the laws of the group. In the third both sides are even equal as walks. In the last only the
+      timetable is different.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.group.forget-the-timetable/free-end
+    marks:
+      purpose: fixed-ends
+      capability: reconstruct
+      about:
+      - top.loops.group
+      needs: []
+      world: any space
+      load: 1
+      belief: Every path can be pulled in.
+    form: fault
+    question: Someone proves that every loop $\alpha$ at $b$ is homotopic to standing still. Which is the first line that
+      does not follow?
+    lines:
+    - Let $H(s, t) = \alpha((1 - t) s)$. This is continuous on the square.
+    - For $t = 0$ it is $\alpha$, and for $t = 1$ it is constant.
+    - For all $t$ we have $H(0, t) = b$.
+    - For all $t$ we have $H(1, t) = b$. So $H$ is a homotopy with fixed ends.
+    answer: 3
+    explanation: $H(1, t) = \alpha(1 - t)$, and this runs back along the whole loop. The end is not fixed.
+    lean:
+      status: open
+      scope: To be written.
+- name: move-the-base
+  title: Calculate with loops
+  show: 2
+  place: after the theorem on loops whose beginning may move
+  note: '*Translate into the group.* On the circle count turns. Elsewhere a change of the base point is a conjugation, and
+    in a commutative group it does nothing.'
+  items:
+  - id: dev.top.loops.group.forget-the-timetable/in-the-circle
+    marks:
+      purpose: calculate-in-circle
+      capability: apply
+      about:
+      - top.turns.circle-integers
+      needs: []
+      world: circle
+      load: 1
+      belief: Conjugation changes the number of turns.
+    form: numbers
+    question: $\alpha$ is a loop on the circle that turns $3$ times, and $\beta$ is one at the same point that turns $-2$
+      times. How often do these turn?
+    rows:
+    - $\alpha \cdot \beta \cdot \alpha$
+    - $\overline\beta \cdot \alpha \cdot \beta$
+    - $\alpha$ followed by the map $z \mapsto z^{-4}$
+    answer:
+    - '4'
+    - '3'
+    - '-12'
+    explanation: Turns are added, and going back changes the sign. The map $z \mapsto z^{-4}$ multiplies the number of turns
+      by $-4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.group.forget-the-timetable/way-does-not-matter
+    marks:
+      purpose: base-point
+      capability: recognise
+      about:
+      - top.loops.base-point
+      needs: []
+      world: circle
+      load: 1
+      belief: Different ways always give different isomorphisms.
+    form: yesno
+    question: On the circle one changes the base point from $a$ to $b$, once along the short arc and once along the long one.
+      Do both ways give the same isomorphism from $\pi_1(S^1, a)$ to $\pi_1(S^1, b)$?
+    answer: true
+    explanation: The two isomorphisms differ by a conjugation in $\pi_1(S^1, b)$. This group is commutative, so conjugation
+      does nothing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.group.forget-the-timetable/three-classes
+    marks:
+      purpose: free-homotopy
+      capability: apply
+      about:
+      - top.turns.free-homotopy
+      needs: []
+      world: six permutations
+      load: 2
+      belief: There are as many classes as elements.
+    form: yesno
+    question: The group $\pi_1(X, b)$ is isomorphic to the group of all six permutations of three things. If the beginning
+      of a loop at $b$ may move, but it must be at $b$ at the start and at the end, are there exactly three classes of loops
+      at $b$?
+    answer: true
+    explanation: 'The classes are the conjugacy classes of the group: the identity, the three exchanges, and the two rotations.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.group.forget-the-timetable/free-but-not-fixed
+    marks:
+      purpose: free-homotopy
+      capability: recognise
+      about:
+      - top.turns.free-homotopy
+      needs: []
+      world: any space
+      load: 2
+      belief: A free deformation says less about being contractible.
+    form: choice
+    many: true
+    question: $\alpha$ is a loop at $b$. During a deformation its beginning may move. It ends as standing still at some point.
+      What follows?
+    options:
+    - $\alpha$ is homotopic to standing still with fixed ends
+    - the group $\pi_1(X, b)$ has only one element
+    - $\alpha$, as a map of the circle, extends to the closed disc
+    - the beginning did not move
+    notes:
+    - ''
+    - This was one loop only.
+    - ''
+    - Think of a loop that is carried away and pulled in there.
+    answer:
+    - 0
+    - 2
+    explanation: 'Conjugate to the neutral element means neutral. The deformation gives the map of the disc: the rim is $\alpha$,
+      and the smaller circles are the later stages.'
+    lean:
+      status: open
+      scope: To be written.

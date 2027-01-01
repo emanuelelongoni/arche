@@ -1,0 +1,178 @@
+owner: dev.nt.squares.halves.one-single-point
+piles:
+- name: one-point
+  title: One single point
+  show: 2
+  place: before "The middles as new numbers"
+  note: '*Closer than $1$, everywhere:* this is what division needs.'
+  items:
+  - id: dev.nt.squares.halves.one-single-point/distances
+    marks:
+      purpose: distance-of-a-middle
+      capability: recognise
+      about:
+      - geo.quaternions.algebra
+      needs: []
+      world: cells
+      load: 1
+      belief: The middle comes nearer in higher dimensions.
+    form: choice
+    question: In which grids is every point closer than $1$ to a grid point?
+    many: true
+    options:
+    - the integers on a line
+    - unit squares in the plane
+    - unit cubes in space
+    - unit cells in four dimensions
+    notes:
+    - ''
+    - ''
+    - ''
+    - The middle has the distance $1$ from all corners.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: 'The largest distance is $\frac{\sqrt n}2$ in $n$ dimensions: $0.5$, $0.707$, $0.866$ and $1$. In five dimensions it is already larger
+      than $1$, and then many points are too far away, and not only one.'
+    lean:
+      status: open
+  - id: dev.nt.squares.halves.one-single-point/norm-of-products
+    marks:
+      purpose: multiply-quaternions
+      capability: apply
+      about:
+      - geo.quaternions.algebra
+      needs: []
+      world: integer quaternions
+      load: 2
+      belief: The order of the factors does not matter.
+    form: numbers
+    question: Calculate $(1 + i)(1 + j) = a + bi + cj + dk$, and then $(1 + j)(1 + i)$.
+    rows:
+    - the coefficient of $k$ in the first product
+    - the coefficient of $k$ in the second product
+    - the norm of both products
+    answer:
+    - 1
+    - -1
+    - 4
+    explanation: $(1 + i)(1 + j) = 1 + i + j + ij = 1 + i + j + k$, and in the other order $ji = -k$. The norms are $2 \cdot 2 = 4$ in both orders.
+    lean:
+      status: open
+  - id: dev.nt.squares.halves.one-single-point/why-not-square
+    marks:
+      purpose: count-classes
+      capability: explain
+      about:
+      - nt.counting-squares.eg-no-single-generator
+      needs: []
+      world: left ideals
+      load: 3
+      belief: An ideal without a single generator has infinitely many.
+    form: choice
+    question: For which numbers of classes is it certain that a left ideal of $\Lambda$ has no single generator?
+    many: true
+    options:
+    - $8$
+    - $16$
+    - $12$
+    - $81$
+    notes:
+    - ''
+    - $\Lambda \cdot 2$ has $16$ classes.
+    - ''
+    - $\Lambda \cdot 3$ has $81$ classes.
+    answer:
+    - 0
+    - 2
+    explanation: A left ideal $\Lambda\delta$ with $\delta \ne 0$ has $N(\delta)^2$ classes. So the number must be a square. For $16$ and $81$ this test
+      says nothing against a single generator, and there are such ideals.
+    lean:
+      status: open
+- name: hurwitz
+  title: With the middles
+  show: 2
+  place: before "What to take with you"
+  note: '*Say on which side you multiply.*'
+  items:
+  - id: dev.nt.squares.halves.one-single-point/in-or-out
+    marks:
+      purpose: recognise-the-new-numbers
+      capability: recognise
+      about:
+      - geo.quaternions.algebra
+      needs: []
+      world: halves
+      load: 1
+      belief: Halves and integers may be mixed.
+    form: choice
+    question: Which of these quaternions belong to $\mathcal H$?
+    many: true
+    options:
+    - $\frac12(3 - i + j + 5k)$
+    - $\frac12(1 + i)$
+    - $2 - k$
+    - $\frac12(1 + i + j) + k$
+    notes:
+    - ''
+    - Two coordinates are $0$ and two are $\frac12$.
+    - ''
+    - One coordinate is $1$, and three are $\frac12$.
+    answer:
+    - 0
+    - 2
+    explanation: All four coordinates must be integers, or all four halves of odd numbers. The norm of $\frac12(1 + i)$ would be $\frac12$, and this is
+      not an integer.
+    lean:
+      status: open
+  - id: dev.nt.squares.halves.one-single-point/division-side
+    marks:
+      purpose: divide-on-the-right-side
+      capability: explain
+      about:
+      - nt.squares.four-squares
+      needs: []
+      world: left ideals
+      load: 3
+      belief: The side does not matter for the division.
+    form: fault
+    question: $J$ is a left ideal of $\mathcal H$, $\delta \in J$ has the smallest non-zero norm, and $\alpha \in J$. Which is the first line that does
+      not follow?
+    lines:
+    - There is a $q \in \mathcal H$ with $N(\delta^{-1}\alpha - q) < 1$.
+    - So $\varrho = \alpha - \delta q$ has a norm smaller than $N(\delta)$.
+    - $\varrho$ lies in $J$.
+    - So $\varrho = 0$ and $\alpha = \delta q$.
+    answer: 2
+    explanation: In a left ideal one may multiply from the *left*. But $\delta q$ is multiplied from the right, and it need not lie in $J$. With $\alpha\delta^{-1}$
+      one gets $\alpha - q\delta$, and this lies in $J$.
+    lean:
+      status: open
+  - id: dev.nt.squares.halves.one-single-point/why-p-splits
+    marks:
+      purpose: why-a-prime-falls-apart
+      capability: explain
+      about:
+      - nt.squares.four-squares
+      needs: []
+      world: the prime 7
+      load: 3
+      belief: A prime number stays prime.
+    form: choice
+    question: $1 + 2^2 + 3^2 = 14$, so $7$ divides $N(1 + 2i + 3j)$. What follows for $7$ in $\mathcal H$?
+    options:
+    - $7 = \gamma\delta$ with $N(\gamma) = N(\delta) = 7$.
+    - $7$ divides $1 + 2i + 3j$.
+    - $7$ divides $1 + 2i + 3j$ or $1 - 2i - 3j$.
+    - $1 + 2i + 3j$ has the norm $7$.
+    notes:
+    - ''
+    - $\frac17$ is neither an integer nor a half.
+    - Neither has coordinates that are divisible by $7$.
+    - Its norm is $14$.
+    answer: 0
+    explanation: The generator of the left ideal of $7$ and $1 + 2i + 3j$ has the norm $7$. For example $7 = \delta\bar\delta$ with $\delta = 2 + i + j
+      + k$. The prime divides a product, but no factor, and so it is no longer prime here.
+    lean:
+      status: open

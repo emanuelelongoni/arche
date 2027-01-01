@@ -1,0 +1,198 @@
+owner: dev.alg.corners.fourth.missing-corner
+piles:
+- name: terms
+  title: Is it a formula for the corner?
+  show: 2
+  place: before "Ask the free algebra"
+  note: '*Test the two rules separately.* $p(x, y, y) = x$ and $p(x, x, y) = y$.'
+  items:
+  - id: dev.alg.corners.fourth.missing-corner/which-terms
+    marks:
+      purpose: recognise-a-maltsev-term
+      capability: apply
+      about:
+      - alg.corners.rectangles
+      - alg.corners.eg-latin
+      needs: []
+      world: groups
+      load: 2
+      belief: One of the two rules is enough.
+    form: choice
+    many: true
+    question: Which terms satisfy both rules in every group?
+    options:
+    - $x y^{-1} z$
+    - $z y^{-1} x$
+    - $x y z^{-1}$
+    - $y^{-1} x z$
+    notes:
+    - ''
+    - ''
+    - Put $x$ for $y$.
+    - Put $y$ for $z$.
+    answer:
+    - 0
+    - 1
+    explanation: $xy^{-1}z$ and $zy^{-1}x$ both cancel. $xyz^{-1}$ gives $xyy^{-1} = x$, but $xxy^{-1}$ is not $y$. The last
+      satisfies the second rule, and the first one only if $x$ and $y$ commute.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.fourth.missing-corner/fourth-corner-latin
+    marks:
+      purpose: compute-the-fourth-corner
+      capability: apply
+      about:
+      - alg.corners.eg-latin
+      needs: []
+      world: remainders modulo 5
+      load: 3
+      belief: The fourth corner needs a neutral element.
+    form: numbers
+    question: Modulo $5$ let $x \cdot y = 2x + 3y$. Then $u \backslash b = 2b + u$ and $b / u = 3b + u$. Calculate $p(x, y,
+      z) = \bigl(x / (y \backslash y)\bigr) \cdot (y \backslash z)$.
+    rows:
+    - $p(1, 2, 4)$
+    - $p(3, 3, 1)$
+    - $p(0, 1, 0)$
+    answer:
+    - 3
+    - 1
+    - 4
+    explanation: Here $y \backslash y = 3y$ and $x / 3y = 3x + 3y$. So the product is $2(3x + 3y) + 3(2z + y) = 6x + 9y +
+      6z$, and this is $x - y + z$ modulo $5$.
+    lean:
+      scope: To be written.
+      status: open
+- name: relations
+  title: One relation says no
+  show: 2
+  place: before "Did we use the laws?"
+  note: '*Contains all $(a, a)$, closed, but not symmetric.* Then there is no formula.'
+  items:
+  - id: dev.alg.corners.fourth.missing-corner/which-relation
+    marks:
+      purpose: refute-a-maltsev-term
+      capability: select
+      about:
+      - alg.corners.rectangles
+      needs: []
+      world: several
+      load: 2
+      belief: An order that respects the operations is harmless.
+    form: choice
+    many: true
+    question: Which relations show that a class with this algebra in it has no formula for the fourth corner?
+    options:
+    - $a \le b$ for the whole numbers $0, 1, 2, \dots$ with $+$
+    - $a \le b$ for the integers with $+$ and $-x$
+    - '"$a$ divides $b$" for the numbers $1, 2, 3, \dots$ with $\cdot$'
+    - '"$a$ and $b$ leave the same remainder modulo $3$" for the integers with $+$'
+    notes:
+    - ''
+    - It is not closed under $-x$.
+    - ''
+    - It is symmetric.
+    answer:
+    - 0
+    - 2
+    explanation: The relation must be closed under all operations, and contain all $(a, a)$ without being symmetric. For the
+      whole numbers with $+$ the order does this. If $a$ divides $b$ and $c$ divides $d$, then $ac$ divides $bd$, and $1$
+      divides $2$ but $2$ does not divide $1$. With the change of sign it is not closed. "Leaves the same remainder" is symmetric.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.fourth.missing-corner/where-variety
+    marks:
+      purpose: where-the-proof-uses-the-free-algebra
+      capability: explain
+      about:
+      - alg.corners.rectangles
+      needs: []
+      world: algebras of one kind
+      load: 3
+      belief: The proof works for every class.
+    form: choice
+    question: In the proof that there must be a formula, where is it used that the class is described by laws?
+    options:
+    - The free algebra on two letters belongs to the class.
+    - The three pairs generate an algebra of pairs.
+    - Elements of a generated part are values of terms.
+    notes:
+    - ''
+    - This is so for all algebras.
+    - This is so for all algebras.
+    answer: 0
+    explanation: The assumption speaks only of members of the class. So the free algebra, to which it is applied, must be
+      a member.
+    lean:
+      scope: To be written.
+      status: open
+- name: blocks
+  title: Common quotients
+  show: 2
+  place: after the proof of "Blocks"
+  note: '*Count the blocks.* Each is a class on the left times a class on the right.'
+  items:
+  - id: dev.alg.corners.fourth.missing-corner/pairs-of-remainders
+    marks:
+      purpose: describe-a-fibre-product
+      capability: apply
+      about:
+      - alg.corners.fibre-product
+      needs: []
+      world: integers
+      load: 2
+      belief: All pairs of remainders occur.
+    form: numbers
+    question: How many elements has the common quotient of $\mathbb{Z}/m$ and $\mathbb{Z}/n$ for the pairs ($k$ modulo $m$,
+      $k$ modulo $n$) of all integers $k$?
+    rows:
+    - $m = 4$, $n = 6$
+    - $m = 12$, $n = 18$
+    - $m = 5$, $n = 7$
+    - $m = 8$, $n = 4$
+    answer:
+    - 2
+    - 6
+    - 1
+    - 4
+    explanation: Two remainders belong to one integer exactly if they agree modulo the greatest common divisor. This is the
+      number of blocks.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.fourth.missing-corner/size-of-r
+    marks:
+      purpose: count-a-fibre-product
+      capability: apply
+      about:
+      - alg.corners.fibre-product
+      needs: []
+      world: finite groups
+      load: 3
+      belief: The number of pairs can be any number up to $|A| \cdot |B|$.
+    form: choice
+    many: true
+    question: $R$ is a subgroup of $A \times B$ with $|A| = 12$ and $|B| = 18$, and every element of $A$ and of $B$ occurs.
+      Which numbers of pairs are possible?
+    options:
+    - $36$
+    - $54$
+    - $72$
+    - $108$
+    notes:
+    - ''
+    - Then $c = 4$, which does not divide $18$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: If the common quotient has $c$ elements, each block has $\frac{12}c \cdot \frac{18}c$ pairs, and there are
+      $c$ blocks. So $R$ has $\frac{216}c$ pairs, and $c$ divides $12$ and $18$. For $72$ the number $c$ is $3$, and for $36$
+      it is $6$. For $108$ it is $2$.
+    lean:
+      scope: To be written.
+      status: open

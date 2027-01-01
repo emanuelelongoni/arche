@@ -1,0 +1,235 @@
+owner: dev.geo.circles.touch.where-are-six
+piles:
+- name: signs
+  title: From outside or from inside
+  show: 2
+  note: '*A sign for each circle.* Then all cases are one equation.'
+  items:
+  - id: dev.geo.circles.touch.where-are-six/signs-meaning
+    marks: {purpose: read-a-sign, capability: recognise, about: [geo.inversion.apollonius], needs: [], world: one coin, load: 1}
+    form: choice
+    question: A circle with the centre $x$ and the radius $\rho > 0$ satisfies $|x - a|^2 = (\rho - r)^2$, and it is not the coin with the centre $a$ and
+      the radius $r$. What does this mean?
+    options:
+    - It touches the coin, and one of the two lies in the other.
+    - It touches the coin from outside.
+    - It has the same centre as the coin.
+    - The coin lies in it.
+    notes:
+    - ''
+    - Then $|x - a| = \rho + r$.
+    - This holds only for $\rho = r$, and then it is the coin.
+    - If $\rho < r$, it lies in the coin.
+    answer: 0
+    explanation: The distance of the centres is $|\rho - r|$, the difference of the radii. So the smaller one lies in the larger one and touches it. The
+      square takes care of the question which one is larger. This is why one writes the square and not the distance.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/signs-radii
+    marks: {purpose: use-both-signs, capability: apply, about: [geo.inversion.apollonius], needs: [], world: a coin and a point, load: 1}
+    form: numbers
+    question: A coin has the radius $2$, and $x$ is at the distance $5$ from its centre. Which radii have the two circles around $x$ that touch the coin?
+    rows:
+    - from outside
+    - around the coin
+    answer:
+    - 3
+    - 7
+    explanation: $\rho + 2 = 5$ gives $3$, and $\rho - 2 = 5$ gives $7$. If one allows negative radii, both come from one equation, $(\rho + 2)^2 = 25$,
+      with the solutions $3$ and $-7$. So a negative radius means that the circle touches in the other way.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/signs-flip
+    marks: {purpose: pair-the-choices, capability: explain, about: [geo.inversion.apollonius.proof], needs: [], world: opposite signs, load: 2}
+    form: choice
+    question: The equations with the signs $(+, -, -)$ have the solutions $\rho = 5$ and $\rho = -3$. What follows for the signs $(-, +, +)$?
+    options:
+    - They have the solutions $\rho = -5$ and $\rho = 3$.
+    - They have the same solutions.
+    - They have no solutions.
+    - Nothing
+    notes:
+    - ''
+    - The sign of $\rho$ changes.
+    - They are the same equations in another form.
+    - The two systems are closely related.
+    answer: 0
+    explanation: If one changes the sign of $\rho$ and all three signs, each square stays the same. So the two choices together have two circles, one of
+      radius $5$ and one of radius $3$, and each touches the coins in the way opposite to the other. Counting both choices separately would give four.
+    lean:
+      status: open
+      scope: To be written.
+- name: eight
+  title: Calculate them
+  show: 2
+  note: '*Subtract, and only one square remains.*'
+  items:
+  - id: dev.geo.circles.touch.where-are-six/eight-same
+    marks: {purpose: find-two-circles, capability: apply, about: [geo.inversion.apollonius], needs: [], world: three coins at a right angle, load: 1}
+    form: numbers
+    question: Three coins of radius $1$ have the centres $(0, 0)$, $(6, 0)$ and $(0, 8)$. Two circles touch all three in the same way. Which radii do they
+      have?
+    rows:
+    - from outside
+    - around the coins
+    answer:
+    - 4
+    - 6
+    explanation: The centre has the same distance from the three centres. In a triangle with a right angle it is the middle of the longest side, $(3, 4)$,
+      at the distance $5$. So the radii are $5 - 1$ and $5 + 1$. The other six circles are not found so easily, because their centres are not equally far
+      from the three points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/eight-subtract
+    marks: {purpose: see-the-structure, capability: explain, about: [geo.inversion.apollonius.proof], needs: [], world: two quadratic equations, load: 1}
+    form: choice
+    question: Why is the difference of two equations $|x - a_i|^2 = (\rho + \varepsilon_ir_i)^2$ linear in $x$ and $\rho$?
+    options:
+    - Both contain $|x|^2$ and $\rho^2$ with the same coefficients.
+    - Because the radii are equal.
+    - Because the centres do not lie on a line.
+    - Because squares of real numbers are positive.
+    notes:
+    - ''
+    - It also holds for different radii.
+    - This is needed later, to solve for $x$.
+    - Signs of numbers play no part here.
+    answer: 0
+    explanation: '$|x - a_i|^2 = |x|^2 - 2a_i \cdot x + |a_i|^2$, and on the other side stands $\rho^2 + 2\varepsilon_ir_i\rho + r_i^2$. The quadratic terms
+      do not depend on $i$. The same trick finds the common points of two circles: subtract, and one has the line through them.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/eight-opposite
+    marks: {purpose: read-two-solutions, capability: apply, about: [geo.inversion.apollonius], needs: [], world: a quadratic equation, load: 2}
+    form: choice
+    question: For the signs $(+, -, -)$ and coins of radius $1$ one finds $\rho = 2 \pm 3\sqrt2$. Which circles does this give?
+    options:
+    - One of radius $2 + 3\sqrt2$ and one of radius $3\sqrt2 - 2$, which touch in opposite ways
+    - Only one of radius $2 + 3\sqrt2$
+    - Two circles that touch in the same way
+    - Two circles of the same radius
+    notes:
+    - ''
+    - The negative solution also gives a circle, with the other signs.
+    - The negative solution belongs to $(-, +, +)$.
+    - Then the sum of the solutions would be $0$.
+    answer: 0
+    explanation: $2 - 3\sqrt2 \approx -2.24$ is negative, so it is no radius. Whoever throws it away loses a circle. Changing the sign and all three signs
+      of the equations gives a true circle of radius $3\sqrt2 - 2$, which touches the first coin from inside and the two others from outside.
+    lean:
+      status: open
+      scope: To be written.
+- name: six
+  title: When the coins touch
+  show: 2
+  note: '*Look for a solution that you already know.*'
+  items:
+  - id: dev.geo.circles.touch.where-are-six/six-double
+    marks: {purpose: find-the-double, capability: explain, about: [geo.circles.fourth-circle.proof], needs: [], world: a coin as a solution, load: 2}
+    form: choice
+    question: Three coins touch each other. Which circles touch the first coin from inside and the two others from outside?
+    options:
+    - None. The equations have only the first coin itself as a double solution.
+    - Two, one large and one small
+    - One, and it touches the first coin where the others touch each other
+    - Infinitely many
+    notes:
+    - ''
+    - This is so as long as the coins do not touch.
+    - No such circle solves the equations.
+    - The two linear equations and the quadratic one leave at most two.
+    answer: 0
+    explanation: The first coin satisfies its own equation, because the distance of the centres is $0$ and the radii are equal, and it touches the two others
+      from outside. As a vector it is $v_1$, and it already has the length $1$. So $t^2 = 0$, and both solutions are this coin. It is not counted, since
+      it does not touch itself.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/six-count
+    marks: {purpose: count-the-circles, capability: recognise, about: [geo.inversion.apollonius, geo.circles.fourth-circle], needs: [], world: two positions
+        of three coins, load: 1}
+    form: numbers
+    question: How many circles touch all three coins of radius $1$ in the position with the centres $(0, 0)$, $(4, 0)$, $(0, 4)$? How many if each coin
+      touches the two others? (The coins themselves do not count.)
+    rows:
+    - apart
+    - touching
+    answer:
+    - 8
+    - 2
+    explanation: Both times there are four pairs of solutions if one counts double solutions twice. Apart, all eight are different circles. When the coins
+      touch, three of the four pairs have become the coins. The bound eight is not wrong for touching coins, it is only not reached.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/six-around
+    marks: {purpose: name-the-two, capability: recognise, about: [geo.circles.fourth-circle], needs: [], world: a circle around the coins, load: 1}
+    form: yesno
+    question: Three coins touch each other. Is there a circle that contains all three and touches each of them?
+    answer: true
+    explanation: It is one of the two that remain. For coins of radius $1$ its radius is $1 + \frac2{\sqrt3} \approx 2.15$. The other one lies in the gap.
+      For coins of very different sizes the first one may become a line, or a circle that does not contain them. For equal coins this does not happen.
+    lean:
+      status: open
+      scope: To be written.
+- name: count
+  title: Signs and circles
+  show: 2
+  note: '*Each pair of opposite choices has at most two.* A single choice may have two or none.'
+  items:
+  - id: dev.geo.circles.touch.where-are-six/count-right
+    marks: {purpose: state-it-right, capability: explain, about: [geo.inversion.apollonius], needs: [], world: a statement on signs, load: 2, belief: Each
+        choice of signs gives one circle}
+    form: choice
+    question: The centres of three circles do not lie on one line. Which statement is always right?
+    options:
+    - Two opposite choices of signs have together at most two circles.
+    - Each choice of signs has exactly one circle.
+    - Each choice of signs has at most one circle.
+    - There are always exactly eight circles.
+    notes:
+    - ''
+    - In one example a choice has two circles and the opposite one none.
+    - The quadratic equation can have two positive solutions.
+    - For coins that touch each other there are two.
+    answer: 0
+    explanation: The quadratic equation for $\rho$ belongs to a pair of choices. Its two solutions may have different signs or the same sign, or they may
+      not exist. In the symmetric example of the beginning each choice has one circle, and so a wrong rule gives the right number there.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/count-above
+    marks: {purpose: try-the-example, capability: apply, about: [geo.inversion.apollonius], needs: [], world: three circles almost on a line, load: 2}
+    form: yesno
+    question: Two coins of radius $1$ have the centres $2$ and $-2$, and a coin of radius $\frac12$ lies between them with the centre $\frac i{10}$. Do
+      two different circles touch all three from outside?
+    answer: true
+    explanation: One lies above and one below. Their radii are $\frac{21}5$ and $\frac{79}{30}$. The three centres are almost on a line, so above and below
+      are almost the same situation. For this choice of signs there are two circles, and for the opposite one there is none, so the pair has two in all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.circles.touch.where-are-six/count-line
+    marks: {purpose: see-the-assumption, capability: recognise, about: [geo.inversion.apollonius], needs: [], world: centres on a line, load: 1}
+    form: choice
+    question: The centres of three circles lie on one line. At which step does the proof of the bound eight fail?
+    options:
+    - When one solves the two linear equations for $x$
+    - When one subtracts the equations
+    - When one pairs opposite signs
+    - When one writes down the signs
+    notes:
+    - ''
+    - The quadratic terms cancel for all centres.
+    - This works for all circles.
+    - Every circle that touches has its signs.
+    answer: 0
+    explanation: The two linear equations have the directions $a_1 - a_2$ and $a_1 - a_3$. If they are parallel, one cannot get both coordinates of $x$
+      from them. Often there are still at most eight circles. But if all three circles touch each other in one point, there are infinitely many.
+    lean:
+      status: open
+      scope: To be written.

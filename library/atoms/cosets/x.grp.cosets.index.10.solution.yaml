@@ -20,14 +20,14 @@ references:
 - grp.zoo.q-and-q-mod-z
 annotations:
   technique_note:
-  - None from the registry. The solution combines [[grp.cosets.power-lands-in-finite-index]] with the
-    hypothesis, taking the $n!$-th root.
+  - None from the registry. The solution combines [[grp.cosets.power-lands-in-finite-index]] with the hypothesis,
+    taking the $n!$-th root.
   related_uses:
-  - Abelian groups with this property are the divisible groups ([[grp.abelian.divisible-group]]). The
-    group $\mathbb{Q}$ also has no maximal subgroup at all ([[grp.foundations.q-no-maximal-subgroup]]),
-    a stronger statement than (b) proved by another argument. The examples $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$
-    are in [[grp.zoo.q-and-q-mod-z]]; the circle group [[grp.zoo.circle]] is a further example, since
-    every complex number of absolute value $1$ has an $m$-th root of absolute value $1$.
+  - Abelian groups with this property are the divisible groups ([[grp.abelian.divisible-group]]). The group $\mathbb{Q}$
+    also has no maximal subgroup at all ([[grp.foundations.q-no-maximal-subgroup]]), a stronger statement than (b)
+    proved by another argument. The examples $\mathbb{Q}$ and $\mathbb{Q}/\mathbb{Z}$ are in [[grp.zoo.q-and-q-mod-z]];
+    the circle group [[grp.zoo.circle]] is a further example, since every complex number of absolute value $1$ has
+    an $m$-th root of absolute value $1$.
 requires:
 - atom: grp.cosets.power-lands-in-finite-index
   capability: apply
@@ -35,3 +35,8 @@ requires:
 - atom: grp.zoo.q-and-q-mod-z
   capability: read
   reason: Q/Z is one of the two further groups named.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index10
+  scope: Part (a) for every group, Q has no subgroup of index 2, and the examples of nonzero complex numbers and
+    Q/Z.

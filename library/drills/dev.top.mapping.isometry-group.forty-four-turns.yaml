@@ -1,0 +1,198 @@
+owner: dev.top.mapping.isometry-group.forty-four-turns
+piles:
+- name: nearly-back
+  title: Nearly back
+  show: 2
+  place: after the lists and their beginnings
+  note: '*Count drawers.* If there are more powers than drawers, two powers lie in the same one.'
+  items:
+  - id: dev.top.mapping.isometry-group.forty-four-turns/seven-degrees
+    marks:
+      purpose: return-time
+      capability: apply
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: circle
+      load: 2
+      belief: The number of drawers is the time of the return.
+    form: numbers
+    question: A disc is turned by $7$ degrees again and again.
+    rows:
+    - After how many turns is it, for the first time, at most $1$ degree away from its start?
+    - The argument with $360$ arcs of one degree promises less than one degree after at most how many turns?
+    - With arcs of $5$ degrees, less than $5$ degrees are promised after at most how many turns?
+    answer:
+    - '103'
+    - '360'
+    - '72'
+    explanation: $7 \cdot 103 = 721 = 2 \cdot 360 + 1$. No smaller number will do, for $7n$ would have to be $0$, $1$ or $-1$
+      up to a multiple of $360$, and the first $n$ of this kind are $103$, $257$ and $360$. The argument with the drawers
+      gives a bound for all angles, and a single angle is often much quicker.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.isometry-group.forty-four-turns/same-time
+    marks:
+      purpose: symmetry-of-lists
+      capability: recognise
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: lists
+      load: 1
+      belief: Every symmetry other than the identity needs infinitely long to come back.
+    form: yesno
+    question: On the space of the endless lists, one symmetry changes the first digit of every list, and nothing else. Another
+      one changes every digit. Are all lists back at their places after two repetitions of each?
+    answer: true
+    explanation: To change a digit twice changes nothing. So both come back exactly. There are symmetries that never come
+      back exactly. For example read a list as a number whose first digit counts ones, the second twos, the third fours, and
+      add $1$ with carrying. After $2^n$ repetitions the first $n$ digits are as before, and not earlier.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.isometry-group.forty-four-turns/wait-for-all
+    marks:
+      purpose: one-time-for-all
+      capability: reconstruct
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: compact space
+      load: 3
+      belief: If n is a good time, every multiple of n is a good time.
+    form: fault
+    question: Let $f$ be a symmetry of a compact metric space $X$, and let $\varepsilon > 0$. Someone wants a number $n \ge
+      1$ with $d(f^n(x), x) < \varepsilon$ for all $x$. Which is the first line that does not follow?
+    lines:
+    - 'Each point $x$ comes back: there is $n_x \ge 1$ with $d(f^{n_x}(x), x) < \frac\varepsilon3$.'
+    - All points $y$ near $x$ are then back too at the time $n_x$, up to $\varepsilon$, since $f$ keeps distances.
+    - Finitely many of these neighbourhoods cover $X$, with the times $n_1, \dots, n_m$.
+    - After $n_1 n_2 \cdots n_m$ repetitions all points are nearly at their places.
+    answer: 3
+    explanation: The time $n_1$ is good for the first neighbourhood, but a multiple of it need not be. After $n_1$ repetitions
+      a point is off by a little, and after many times $n_1$ repetitions the small errors add up. For the disc by the angle
+      $1$, $44$ turns are off by one degree, and $90 \cdot 44$ turns by about $91$. Compactness gave finitely many times,
+      and this is not yet a common one.
+    lean:
+      status: open
+      scope: To be written.
+- name: who-runs-away
+  title: Who can run away?
+  show: 2
+  place: after the two examples of maps that run away
+  note: '*Two hypotheses.* The space is compact, and the map keeps distances.'
+  items:
+  - id: dev.top.mapping.isometry-group.forty-four-turns/which-return
+    marks:
+      purpose: return-or-not
+      capability: recognise
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: any space
+      load: 2
+      belief: On a bounded space every symmetry nearly returns.
+    form: choice
+    many: true
+    question: For which of these spaces and maps is there, for each $\varepsilon > 0$, an $n \ge 1$ such that the $n$th repetition
+      moves no point by $\varepsilon$ or more?
+    options:
+    - the unit sphere, turned about an axis by any angle
+    - the line, moved by $\sqrt2$
+    - the whole numbers, moved by $1$, where any two different numbers have the distance $1$
+    - a square, reflected in a diagonal
+    - $[0, 1]$ with $x \mapsto \frac x2$
+    notes:
+    - ''
+    - How far is $0$ from its start after $n$ steps?
+    - All distances are at most $1$. Is the space compact?
+    - ''
+    - This map does not keep distances. Where do the points go?
+    answer:
+    - 0
+    - 3
+    explanation: 'The sphere and the square are compact and the maps keep all distances. The third space is bounded but not
+      compact: no subsequence of $1, 2, 3, \dots$ converges. There the shift keeps the distances, since different numbers
+      stay different, and it never returns. Bounded is not enough.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.isometry-group.forty-four-turns/which-distance
+    marks:
+      purpose: find-invariant-distance
+      capability: recognise
+      about:
+      - top.mapping.isometry-group
+      - top.mapping.ascoli
+      needs: []
+      world: compact space
+      load: 3
+      belief: A group can only keep a distance if it kept the one we began with.
+    form: choice
+    many: true
+    question: Which groups of homeomorphisms of a compact metric space keep some distance that gives the same open sets?
+    options:
+    - every finite group
+    - every group with one generator
+    - every group that is compact for the greatest distance $D$
+    - no group but those that keep the given distance
+    notes:
+    - ''
+    - Think of $x \mapsto x^2$ on $[0, 1]$.
+    - ''
+    - Take the greatest value of $d(g(x), g(y))$ over the group.
+    answer:
+    - 0
+    - 2
+    explanation: What counts is a common margin at each point. Finitely many continuous maps always have one, and by the theorem
+      on compact sets of maps every compact group has one too. The powers of $x \mapsto x^2$ have none at $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.isometry-group.forty-four-turns/onto-needed
+    marks:
+      purpose: isometry-onto
+      capability: recognise
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: half-line
+      load: 1
+      belief: A map that keeps distances always has an inverse.
+    form: yesno
+    question: Let $X$ be the half-line of all $x \ge 0$. Is the set of all maps from $X$ to $X$ that keep distances a group?
+    answer: false
+    explanation: 'The map $x \mapsto x + 1$ keeps all distances and does not reach $0$, so it has no inverse. In a compact
+      metric space this cannot happen: a map that keeps distances reaches every point. This is a second place at which compactness
+      is used.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.mapping.isometry-group.forty-four-turns/clocks
+    marks:
+      purpose: drawers-for-two
+      capability: apply
+      about:
+      - top.mapping.isometry-group
+      needs: []
+      world: circle
+      load: 1
+      belief: Each hand can be waited for separately.
+    form: numbers
+    question: Two hands turn by the parts $\alpha$ and $\beta$ of a round per hour. Both begin at the top. The square of all
+      pairs is cut into small squares with the side $\frac1{10}$.
+    rows:
+    - How many drawers are there?
+    - After at most how many full hours are both hands again less than $\frac1{10}$ of a round from the top at the same time?
+    - How many drawers would there be for three hands?
+    answer:
+    - '100'
+    - '100'
+    - '1000'
+    explanation: The positions after $0, 1, \dots, 100$ hours are $101$ pairs in $100$ drawers. Two lie in the same drawer,
+      and the difference of their times is the wanted number. The price of one more hand is a factor $10$ in the bound.
+    lean:
+      status: open
+      scope: To be written.

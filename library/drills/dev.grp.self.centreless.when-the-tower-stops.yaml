@@ -1,0 +1,107 @@
+owner: dev.grp.self.centreless.when-the-tower-stops
+piles:
+- name: complete
+  title: Complete?
+  show: 2
+  place: after the false claim on one condition
+  note: '*Two conditions.* Who commutes with everything? Are there symmetries from outside?'
+  items:
+  - id: dev.grp.self.centreless.when-the-tower-stops/which-complete
+    marks:
+      purpose: recognise-complete
+      capability: recognise
+      about:
+      - grp.permutations.complete-group
+      needs: []
+      world: small groups
+      load: 2
+      belief: A group isomorphic to its group of symmetries is complete.
+    form: choice
+    many: true
+    question: Which of these groups are complete?
+    options:
+    - $S_3$
+    - $C_2$
+    - $A_4$
+    - the group of the square
+    - the trivial group
+    answer:
+    - 0
+    - 4
+    notes:
+    - ''
+    - Both elements commute with everything.
+    - It has $24$ symmetries and only $12$ conjugations from inside.
+    - The half turn commutes with everything.
+    - ''
+    explanation: For a complete group the number of symmetries is the number of elements, and in addition only $e$ commutes with everything.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.centreless.when-the-tower-stops/v4-row
+    marks:
+      purpose: iterate-aut-v4
+      capability: apply
+      about:
+      - grp.permutations.complete-group
+      needs: []
+      world: V4
+      load: 1
+      belief: A commutative group stays commutative.
+    form: numbers
+    question: Begin with $V_4$, which has four elements. How many elements has
+    rows:
+    - the group of its symmetries?
+    - the group of the symmetries of this group?
+    answer:
+    - 6
+    - 6
+    explanation: 'The symmetries of $V_4$ permute its three elements other than $e$ in all ways, so they form a copy of $S_3$. This is complete, and from here on the row has only groups with six elements. The row has grown in its first step although $V_4$ is commutative and all its conjugations change nothing.'
+    lean:
+      status: open
+      scope: To be written.
+- name: repair
+  title: Take the known part away
+  show: 2
+  place: after the bench with the towers
+  note: '*Correct and compare.* What is left after the correction?'
+  items:
+  - id: dev.grp.self.centreless.when-the-tower-stops/wrong-centreless
+    marks:
+      purpose: centre-needed-in-proof
+      capability: reconstruct
+      about:
+      - grp.self.centreless
+      needs: []
+      world: any group
+      load: 3
+      belief: The theorem holds for every group.
+    form: fault
+    question: Here somebody shows that the group $A$ of symmetries of *every* group $G$ is complete if each symmetry of $A$ keeps $I$. Where is the mistake?
+    options:
+    - Let $\beta$ be a symmetry of $A$, with $\beta(I) = I$.
+    - So for each $g$ there is exactly one $\alpha(g)$ in $G$ with $\beta(c_g) = c_{\alpha(g)}$.
+    - $\alpha$ is a symmetry of $G$, and $\beta(c_g) = \alpha c_g\alpha^{-1}$.
+    - So $\gamma(f) = \alpha^{-1}\beta(f)\alpha$ leaves all $c_g$ alone.
+    answer: 1
+    explanation: There is at least one such element, and exactly one only if different elements give different conjugations. For this only $e$ may commute with everything.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.self.centreless.when-the-tower-stops/s5-normal
+    marks:
+      purpose: complete-normal-splits
+      capability: apply
+      about:
+      - grp.series.complete-normal-subgroup-is-a-direct-factor
+      needs: []
+      world: S3
+      load: 2
+      belief: Around a group one can always build a larger one in a complicated way.
+    form: yesno
+    question: A group with $12$ elements has a normal subgroup that is a copy of $S_3$. Is the group a copy of $S_3 \times C_2$?
+    answer: true
+    explanation: '$S_3$ is complete, so it is a direct factor, and the other factor has two elements. For a normal subgroup that is not complete this would be wrong. $C_3$ is normal in $S_3$ with two elements left over, but $S_3$ is not $C_3 \times C_2$.'
+    lean:
+      status: open
+      scope: To be written.

@@ -17,3 +17,13 @@ source:
   last: 218
 references:
 - grp.zoo.false-normal-in-normal-is-normal
+requires:
+- atom: grp.products.internal-product-of-many
+  capability: read
+  reason: The group is the internal direct product of several subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The third part is about normal subgroups of a factor.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The last part describes centralisers.

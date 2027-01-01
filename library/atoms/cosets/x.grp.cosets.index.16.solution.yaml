@@ -33,10 +33,9 @@ annotations:
   technique_note:
   - '[[tech.rewrite-along-a-transversal]].'
   related_uses:
-  - This is [[grp.free.schreier-lemma]], usually written with right cosets. When $G$ is free on $X$ and
-    $T$ is chosen well, the elements of $R_X$ other than $e$ form a free basis of $H$; those of $R$ do
-    not, since $R$ contains each of them together with its inverse ([[grp.free.nielsen-schreier]]), and
-    counting them gives [[grp.free.schreier-index-formula]].
+  - This is [[grp.free.schreier-lemma]], usually written with right cosets. When $G$ is free on $X$ and $T$ is chosen
+    well, the elements of $R_X$ other than $e$ form a free basis of $H$; those of $R$ do not, since $R$ contains
+    each of them together with its inverse ([[grp.free.nielsen-schreier]]), and counting them gives [[grp.free.schreier-index-formula]].
 requires:
 - atom: grp.cosets.transversal
   capability: read
@@ -47,3 +46,9 @@ requires:
 - atom: grp.foundations.generated-subgroup
   capability: apply
   reason: Every element is a product of generators and their inverses.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B40.lean
+  declaration: Arche.Lessons.Sol.L1.B40.index16
+  scope: Finite generation by at most n times as many elements as X has, and hence at most twice that, the identity
+    R = R_X union its inverses for a left transversal containing 1, the example with 2Z, and a finitely generated
+    group with a subgroup that is not.

@@ -1,0 +1,118 @@
+owner: dev.prob.chains.past.two-rooms
+piles:
+- name: order
+  title: Which order?
+  show: 2
+  note: '*Ask which instruction is obeyed last.* It decides what a further toss can change.'
+  items:
+  - id: dev.prob.chains.past.two-rooms/tosses
+    marks: {purpose: calculate-both-orders, capability: apply, about: [prob.mixing.from-the-past], needs: [], world: two rooms, load: 1}
+    form: numbers
+    question: Heads means "go to room $1$", tails means "change the room". The tosses are tails, heads, tails, in this order. In which room is everybody
+      if each new instruction is put after the old ones? In which one if each new instruction is put before the old ones?
+    rows:
+    - new ones after
+    - new ones before
+    answer:
+    - 2
+    - 2
+    explanation: 'New ones after: tails changes, heads leads to $1$, tails leads to $2$. New ones before: the last toss is obeyed first. So tails changes,
+      heads leads to $1$, and then the first toss, tails, leads to $2$. Here both agree by the symmetry of the list. After a fourth toss, heads, the first
+      order gives room $1$. The second one still gives room $2$, and it will always do so.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.past.two-rooms/stays
+    marks: {purpose: find-the-reason, capability: explain, about: [prob.mixing.from-the-past.proof], needs: [], world: maps one after the other, load: 2}
+    form: choice
+    question: Each new instruction is put before all the old ones. After some tosses all starts lead to the same room. Why does this room never change any
+      more?
+    options:
+    - Whatever the new instructions do first, the old ones then lead to this room from everywhere.
+    - Because the walkers stop moving when they have met.
+    - Because the later tosses are always the same.
+    - Because the stationary distribution has been reached.
+    notes:
+    - ''
+    - Nobody stops. New instructions are still obeyed, at the beginning.
+    - They are still thrown by chance.
+    - This is a statement about chances. The room stays the same in each single trial.
+    answer: 0
+    explanation: The old instructions together are a map that sends every room to one room. If one does anything else before, the result is still this room.
+      If one does something after it, the room is moved on. So everything depends on the end at which the new instruction is added. In the usual order the
+      walk goes on for ever. In the other order the answer is found once and for all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.past.two-rooms/fixed
+    marks: {purpose: tell-apart, capability: recognise, about: [prob.mixing.from-the-past.proof], needs: [], world: a fixed number of tosses, load: 2}
+    form: yesno
+    question: Take a fixed number of tosses, say $7$. Has the room where one ends the same chances for both orders of the instructions, if one begins in
+      room $1$?
+    answer: true
+    explanation: 'The seven tosses are independent and all of the same kind. If one reads the list backwards, every list has the same chance as before.
+      So for each fixed number both orders give the same chances. The difference appears only if one stops at a moment that depends on the tosses. This
+      is the point of the whole reading: right at each fixed time, and wrong at a time that depends on chance.'
+    lean:
+      status: open
+      scope: To be written.
+- name: past
+  title: From the past
+  show: 2
+  note: '*The value belongs to a walk without a beginning.* So it has exactly the right chances.'
+  items:
+  - id: dev.prob.chains.past.two-rooms/three
+    marks: {purpose: calculate-from-the-past, capability: apply, about: [prob.mixing.from-the-past], needs: [], world: two rooms with another coin, load: 2}
+    form: numbers
+    question: 'Two rooms again: heads means "go to the first room", tails means "change the room". But now heads comes with the chance $\frac13$ only. The
+      new instructions are put before the old ones. With which chance does one end in the first room?'
+    rows:
+    - chance
+    answer:
+    - 3/5
+    explanation: 'One ends in the first room if the first heads comes at an odd toss. The chance is $\frac13\left(1 + \frac49 + \frac{16}{81} + \cdots\right)
+      = \frac13 \cdot \frac95 = \frac35$. Check with the chain: from the first room one stays with the chance $\frac13$ and changes with $\frac23$, and
+      from the second one always changes. So $\pi_2 = \frac23\pi_1$, and $\pi_1 = \frac35$. At the first meeting one would again be in the first room every
+      time.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.past.two-rooms/fresh
+    marks: {purpose: find-the-gap, capability: recognise, about: [prob.mixing.from-the-past], needs: [], world: a changed method, load: 2}
+    form: fault
+    question: 'Somebody changes the method for the two rooms: "If one toss is not enough, I throw two new ones. If these are not enough, I throw three new
+      ones, and so on, always new ones for the whole time." Which is the first line that does not follow?'
+    lines:
+    - For each number $k$ the $k$ new tosses form an ordinary list of independent tosses.
+    - If a list leads all starts to one room, the room does not depend on the start.
+    - With certainty some list leads all starts to one room.
+    - So the room at the end has the stationary distribution, as with the old tosses.
+    answer: 3
+    explanation: With new tosses the value at $k + 1$ need not be the one that was found at $k$. So it is not the present place of one single walk from
+      the past. One now prefers rooms that come out of short lists. With one toss only the first room can come out. The second room then has a chance of
+      only about $0.16$ instead of $\frac13$. The first three lines are right.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.past.two-rooms/condition
+    marks: {purpose: check-the-condition, capability: explain, about: [prob.mixing.from-the-past], needs: [], world: maps on two rooms, load: 2}
+    form: choice
+    question: For the instructions "stay" and "change", each with the chance $\frac12$, two walkers in two rooms never meet. What can one do in order to
+      draw exactly from this chain?
+    options:
+    - Choose other instructions with the same chances, for example "go to room $1$" and "go to room $2$".
+    - Wait longer.
+    - Nothing, because the chain does not forget its start.
+    - Stop after a fixed large number of tosses with walkers in both rooms.
+    notes:
+    - ''
+    - Both instructions keep the two walkers apart, however often they come.
+    - 'It forgets everything in one step: from each room one comes to each room with the chance $\frac12$.'
+    - They would still be in different rooms.
+    answer: 0
+    explanation: The chances of a chain do not determine the instructions. "Stay or change" and "first room or second room" give the same chain for a single
+      walker. But in the first case two walkers are always apart, and in the second they meet at the first toss. So a method that uses common instructions
+      asks for a good choice of these, and the theorem has a condition on the maps.
+    lean:
+      status: open
+      scope: To be written.

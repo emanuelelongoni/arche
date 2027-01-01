@@ -1,0 +1,255 @@
+owner: dev.top.fixed.eigenvalues.beyond-a-million
+piles:
+- name: norm
+  title: Fit the ruler
+  show: 2
+  place: after the fitting norm
+  note: '*Compare coordinate by coordinate.* In the length $\max(|x|, w|y|)$ a point of the length $1$ has $|x| \le 1$ and $|y| \le \frac1w$.'
+  items:
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/find-weight
+    marks:
+      purpose: find-a-fitting-norm
+      capability: apply
+      about:
+      - top.fixed.fitting-norm
+      needs: []
+      world: plane
+      load: 2
+      belief: The factor is the eigenvalue.
+    form: numbers
+    question: Let $B(x, y) = \bigl(\frac x2 + 3y, \frac y2\bigr)$. With the length $\max(|x|, w|y|)$ and $w = 12$, by which factor does $B$ multiply a length
+      at most? What is the smallest $w$ for which the factor is at most $\frac9{10}$? (Decimals or fractions.)
+    rows:
+    - factor for $w = 12$
+    - smallest $w$
+    answer:
+    - 3/4
+    - 15/2
+    explanation: With $|x| \le 1$ and $|y| \le \frac1w$ the first coordinate is at most $\frac12 + \frac3w$, and the second one counts $\frac12$. For $w
+      = 12$ this is $\frac34$. And $\frac12 + \frac3w \le \frac9{10}$ says $w \ge \frac{30}4$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/no-better
+    marks:
+      purpose: limits-of-the-ruler
+      capability: explain
+      about:
+      - top.fixed.fitting-norm
+      needs: []
+      world: plane
+      load: 1
+      belief: With a good norm each factor can be reached.
+    form: yesno
+    question: The matrix $B$ has the eigenvalue $\frac34$. Can a cleverly chosen norm give $|Bx| \le \frac12|x|$ for all $x$?
+    answer: false
+    explanation: If $\frac34$ is an eigenvalue, there is a real vector with $Bv = \frac34v$, and in every norm it becomes $\frac34$ times as long. A ruler
+      can remove the detour, not the eigenvalue.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/first-step
+    marks:
+      purpose: what-one-step-may-do
+      capability: recognise
+      about:
+      - top.fixed.fitting-norm
+      needs: []
+      world: plane
+      load: 1
+      belief: Small eigenvalues shrink every vector at once.
+    form: choice
+    question: All eigenvalues of a real $2 \times 2$ matrix $B$ are $\frac1{10}$. What is certain for the usual length?
+    options:
+    - Every vector becomes shorter in the first step.
+    - No vector becomes more than ten times as long.
+    - The vectors $B^kx$ tend to $0$ for each $x$.
+    notes:
+    - Look at the beginning of the page.
+    - Replace $100$ by $1000$ there.
+    - ''
+    answer: 2
+    explanation: A single step may enlarge a vector as much as you like, if an entry beside the diagonal is large. Certain is only $|B^kx| \le C\,s^k|x|$
+      for each $s > \frac1{10}$, with a $C$ that depends on $B$ and $s$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/future
+    marks:
+      purpose: future-as-length
+      capability: explain
+      about:
+      - top.fixed.fitting-norm
+      needs: []
+      world: vectors
+      load: 2
+      belief: One step always halves the future.
+    form: choice
+    question: With $|v|' = \sum_k|A^kv|$ one has $|Av|' = |v|' - |v|$. Why does this not give $|Av|' \le \frac12|v|'$?
+    options:
+    - Because the sum may be infinite.
+    - Because the first summand may be only a small part of the sum.
+    - Because $A$ is not invertible.
+    notes:
+    - We have assumed that it is finite.
+    - ''
+    - This plays no role.
+    answer: 1
+    explanation: What is lost is $|v|$, and $|v|'$ may be much larger than $|v|$. The factor is $1 - \frac{|v|}{|v|'}$, and this is only known to be at
+      most $1 - \frac1C$.
+    lean:
+      status: open
+      scope: To be written.
+- name: decide
+  title: Read the eigenvalues
+  show: 2
+  place: after the theorem on eigenvalues
+  note: '*Trace and determinant are enough* for a $2 \times 2$ matrix. The eigenvalues have the determinant as their product.'
+  items:
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/three-matrices
+    marks:
+      purpose: decide-by-eigenvalues
+      capability: apply
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: plane
+      load: 1
+      belief: Small determinants promise stability.
+    form: choice
+    question: The derivative of a map at a fixed point is one of these. For which is the point asymptotically stable for certain?
+    many: true
+    options:
+    - $\begin{pmatrix}\frac12&7\\0&\frac12\end{pmatrix}$
+    - $\begin{pmatrix}1&\frac12\\\frac12&1\end{pmatrix}$
+    - $\begin{pmatrix}0&-\frac12\\\frac12&0\end{pmatrix}$
+    - $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    notes:
+    - ''
+    - Its determinant is $\frac34$. What does it do with $(1, 1)$?
+    - ''
+    - What is $|i|$?
+    answer:
+    - 0
+    - 2
+    explanation: The first has the eigenvalue $\frac12$ twice. The second has $\frac32$ and $\frac12$, so the point is not stable. The third has $\pm\frac
+      i2$. The fourth is a quarter turn with $\pm i$, and here the derivative does not decide.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/some-come-in
+    marks:
+      purpose: what-instability-means
+      capability: explain
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: plane
+      load: 1
+      belief: One large eigenvalue throws everything out.
+    form: yesno
+    question: A fixed point has the eigenvalues $\frac12$ and $2$. So it is not stable. Must every other point near it go away at some time?
+    answer: false
+    explanation: For $(x, y) \mapsto (\frac x2, 2y)$ the points $(x, 0)$ tend to $(0, 0)$. Not stable means only that *some* points as near as you like
+      go away. If all eigenvalues lie outside the circle, every other near point must leave. With one inside, one cannot conclude this.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/radius
+    marks:
+      purpose: reach-of-the-promise
+      capability: explain
+      about:
+      - top.fixed.eigenvalues
+      needs: []
+      world: space
+      load: 1
+      belief: The smaller the eigenvalues, the larger the region.
+    form: choice
+    question: The eigenvalues at $p$ are $\frac1{10}$ and $\frac1{20}$. What does the theorem say about the start $x$ with $|x - p| = 1$?
+    options:
+    - Its orbit tends to $p$.
+    - After one step the distance is at most $\frac1{10}$.
+    - Nothing, unless one knows how far the theorem reaches.
+    notes:
+    - How large is $\delta$?
+    - Not even for a linear map.
+    - ''
+    answer: 2
+    explanation: It speaks about starts closer than some $\delta$, and $\delta$ depends on the map. For $\frac x{10} + 1000x^2$ on the line the start $1$
+      runs away, although the multiplier at $0$ is $\frac1{10}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: round
+  title: Multiply first
+  show: 2
+  place: after the cycle with two points
+  note: '*The order counts* for matrices, but the eigenvalues of $AB$ and $BA$ are the same.'
+  items:
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/compute-round
+    marks:
+      purpose: cycle-in-the-plane
+      capability: apply
+      about:
+      - top.fixed.false-cycle-eigenvalues
+      - top.fixed.eigenvalues
+      needs: []
+      world: plane
+      load: 1
+      belief: The eigenvalues of a product are products of eigenvalues.
+    form: numbers
+    question: Along a cycle with two points the derivatives are $\begin{pmatrix}0&3\\0&0\end{pmatrix}$ and then $\begin{pmatrix}0&0\\\frac14&0\end{pmatrix}$.
+      What is the largest absolute value of an eigenvalue for a whole round?
+    rows:
+    - largest
+    answer:
+    - 3/4
+    explanation: The product is $\begin{pmatrix}0&0\\0&\frac34\end{pmatrix}$. As $\frac34 < 1$, the cycle attracts what is near it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/start-elsewhere
+    marks:
+      purpose: same-for-all-points
+      capability: explain
+      about:
+      - top.fixed.false-cycle-eigenvalues
+      needs: []
+      world: plane
+      load: 2
+      belief: As matrices do not commute, the two points can differ.
+    form: yesno
+    question: Can a cycle with two points in the plane be asymptotically stable by the eigenvalues at one of its points and not stable by those at the other?
+    answer: false
+    explanation: For one point the matrix is $BA$ and for the other $AB$. They have the same characteristic polynomial, so the same eigenvalues.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.eigenvalues.beyond-a-million/common-ruler
+    marks:
+      purpose: a-true-version
+      capability: explain
+      about:
+      - top.fixed.fitting-norm
+      - top.fixed.false-cycle-eigenvalues
+      needs: []
+      world: plane
+      load: 2
+      belief: It suffices that both matrices have a fitting norm.
+    form: choice
+    question: Which additional fact would make the claim "small eigenvalues at both points, so the cycle attracts" true?
+    options:
+    - One norm shrinks under both matrices by a fixed factor.
+    - Each matrix has a fitting norm.
+    - Both matrices are invertible.
+    notes:
+    - ''
+    - That is always so if the eigenvalues are small.
+    - One can change the example a little so that they are.
+    answer: 0
+    explanation: If one and the same norm shrinks under both matrices by a factor $s < 1$, the product shrinks by $s^2$. In the example each matrix has
+      a ruler of its own, but none fits both.
+    lean:
+      status: open
+      scope: To be written.

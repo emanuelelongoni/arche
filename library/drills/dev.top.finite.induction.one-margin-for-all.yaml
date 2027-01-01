@@ -1,0 +1,313 @@
+owner: dev.top.finite.induction.one-margin-for-all
+piles:
+- name: margins
+  title: How much room?
+  show: 2
+  place: after the pause on the space without zero
+  note: '*The worst place.* A common margin has to serve the point with the least room. It often lies in the middle of the
+    stretch where two sets overlap, and seldom at a point that somebody has named.'
+  items:
+  - id: dev.top.finite.induction.one-margin-for-all/best-common-margin
+    marks:
+      purpose: find-common-margin
+      capability: apply
+      about:
+      - top.compact.lebesgue-number
+      needs: []
+      world: real line
+      load: 1
+      belief: The common margin is the smallest margin of the points at the ends.
+    form: numbers
+    question: The interval $[0, 1]$ is covered by two sets. Which is the largest number that is a margin for all points?
+    rows:
+    - $[0, \frac23)$ and $(\frac13, 1]$
+    - $[0, \frac34)$ and $(\frac12, 1]$
+    - $[0, \frac14)$ and $(\frac18, 1]$
+    answer:
+    - 1/6
+    - 1/8
+    - 1/16
+    explanation: In the first set a point $x$ has the room up to its right end, in the second the room down to its left end.
+      The better of the two is worst exactly in the middle of the overlap. So the answer is half of the length of the overlap.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/three-sets
+    marks:
+      purpose: find-common-margin
+      capability: apply
+      about:
+      - top.compact.lebesgue-number
+      needs: []
+      world: real line
+      load: 2
+      belief: More sets always give a smaller margin.
+    form: numbers
+    question: The interval $[0, 1]$ is covered by $[0, \frac12)$, $(\frac14, \frac34)$ and $(c, 1]$. Which is the largest
+      common margin?
+    rows:
+    - for $c = \frac12$
+    - for $c = \frac58$
+    - for $c = 0$
+    answer:
+    - 1/8
+    - 1/16
+    - 1/4
+    explanation: There are two overlaps for $c = \frac12$, of length $\frac14$ each. For $c = \frac58$ the second one has
+      only the length $\frac18$. For $c = 0$ the set $(0, 1]$ and the set $[0, \frac12)$ overlap in a stretch of length $\frac12$,
+      and the set in the middle is not needed any more.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/no-common-but-finite
+    marks:
+      purpose: finite-is-not-enough
+      capability: explain
+      about:
+      - top.compact.lebesgue-number
+      needs: []
+      world: real line
+      load: 3
+      belief: Finitely many sets always leave a common margin.
+    form: yesno
+    question: The line is covered by finitely many open sets. Must there be a common margin?
+    answer: false
+    explanation: Take two sets. The first consists of all $x$ that are not whole. The second contains around each whole number
+      $n \ne 0$ the numbers closer to it than $\frac1{|n|}$, and around $0$ those closer than $1$. Near the number $n$ there
+      are points with less room than $\frac1{|n|}$ in both sets.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/margins-in-discrete
+    marks:
+      purpose: finite-is-not-enough
+      capability: recognise
+      about:
+      - top.compact.lebesgue-number
+      needs: []
+      world: metric spaces
+      load: 2
+      belief: If every covering has a common margin, the space is compact.
+    form: yesno
+    question: 'In a metric space any two different points have a distance of at least $1$. It has infinitely many points,
+      so it is not compact: the single points are open sets that cover it. Has every covering of it by open sets a common
+      margin?'
+    answer: true
+    explanation: 'The ball of radius $1$ around a point contains only this point, and the point lies in some set. So $1$ is
+      a margin for all. The converse of the theorem is false: common margins do not make a space compact.'
+    lean:
+      status: open
+      scope: To be written.
+- name: ideals
+  title: Is it an ideal?
+  show: 2
+  place: after the pause on bounded functions
+  note: '*Test the union first.* The empty set is seldom a problem. The most common failure is that two small sets make a
+    large one. The second is a property that a subset can lose.'
+  items:
+  - id: dev.top.finite.induction.one-margin-for-all/which-ideals
+    marks:
+      purpose: recognise-ideal
+      capability: recognise
+      about:
+      - top.finite.induction
+      needs: []
+      world: subsets
+      load: 2
+      belief: Every way of being small is passed to unions.
+    form: choice
+    many: true
+    question: Which families of subsets of the line are ideals of subsets?
+    options:
+    - the bounded sets
+    - the finite and the countable sets
+    - the sets that miss at least one number
+    - the closed sets
+    - the sets with at most ten elements
+    - the sets that contain no number greater than $5$
+    notes:
+    - ''
+    - ''
+    - What is the union of all numbers up to $0$ and all numbers from $0$ on? And which one misses more?
+    - What about their subsets?
+    - What is a union of two of them?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 5
+    explanation: 'Bounded, countable, and contained in a fixed set: each of these passes to subsets and to unions of two.
+      The negative numbers and the numbers from $0$ on miss some number each, and together they miss none. A subset of a closed
+      set need not be closed. Ten and ten elements may be twenty.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/which-inductions
+    marks:
+      purpose: use-compact-induction
+      capability: select
+      about:
+      - top.finite.induction
+      needs: []
+      world: any space
+      load: 3
+      belief: What holds near each point of a compact space holds for the whole.
+    form: choice
+    many: true
+    question: $X$ is a compact space, and every point has an open set around it with the property. For which properties does
+      it follow that $X$ has it?
+    options:
+    - The set is countable or finite.
+    - The set is path connected or empty.
+    - The set is covered by countably many sets of a given family.
+    - Any two points of the set are at a distance less than $1$ (in a metric space).
+    - On the set a given sequence of functions converges to $0$ uniformly.
+    notes:
+    - ''
+    - Think of two separate intervals.
+    - ''
+    - How long may the union of two short intervals be?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In these three cases the sets with the property form an ideal. For the last one take the larger of the two
+      places from which on the functions are small. Being path connected passes neither to subsets nor to unions, and being
+      short does not pass to unions.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/largest-value
+    marks:
+      purpose: use-compact-induction
+      capability: reconstruct
+      about:
+      - top.finite.induction
+      needs: []
+      world: any space
+      load: 2
+      belief: It is enough that the property passes to unions.
+    form: fault
+    question: Someone wants to prove by induction that a continuous real function $f$ on a nonempty compact space has a largest
+      value. A set is called good if it is empty or $f$ has a largest value on it. Which is the first line that does not follow?
+    lines:
+    - The empty set is good.
+    - 'If $A$ and $B$ are good, so is $A \cup B$: take the larger of the two largest values.'
+    - If $A$ is good, so is every subset of $A$.
+    - Every point has a good open set around it.
+    - So the whole space is good.
+    answer: 2
+    explanation: The function $f(x) = x$ has a largest value on $[0, 1]$ and none on $[0, 1)$. The statement is true, but
+      another property is needed. Suppose that there is no largest value, and call $A$ good if some value $f(z)$ is greater
+      than all values on $A$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/around-each-point
+    marks:
+      purpose: use-compact-induction
+      capability: recognise
+      about:
+      - top.finite.induction
+      needs: []
+      world: real line
+      load: 1
+      belief: It is enough that each point lies in a good set.
+    form: yesno
+    question: An ideal of subsets of $[0, 1]$ contains for each point some set that contains it. Must it contain $[0, 1]$?
+    answer: false
+    explanation: The finite subsets form an ideal, and each point lies in the finite set that consists of it alone. But $[0,
+      1]$ is not finite. The induction needs an *open* set around each point.
+    lean:
+      status: open
+      scope: To be written.
+- name: uniform
+  title: One delta for all
+  show: 2
+  place: after the pause on the square root
+  note: '*Where might it fail?* On a compact space nowhere. On other spaces look at the places that are missing, and at the
+    far ends. There the values may change faster and faster.'
+  items:
+  - id: dev.top.finite.induction.one-margin-for-all/which-uniform
+    marks:
+      purpose: decide-uniform
+      capability: recognise
+      about:
+      - top.compact.heine-cantor
+      needs: []
+      world: real line
+      load: 2
+      belief: On a space that is not compact nothing is uniformly continuous.
+    form: choice
+    many: true
+    question: Which functions are uniformly continuous?
+    options:
+    - $x^3$ on $[-5, 5]$
+    - $x^2$ on the whole line
+    - $\sin \frac1x$ on the numbers $x > 0$
+    - $x \sin \frac1x$ on the numbers $x$ with $0 < x \le 1$
+    - $|x|$ on the whole line
+    notes:
+    - ''
+    - Compare $n$ and $n + \frac1n$.
+    - It takes the values $1$ and $-1$ on every short stretch beside $0$.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 3
+    - 4
+    explanation: The first lives on a compact space. The fourth can be continued to $[0, 1]$ by the value $0$ at $0$, and
+      there it is continuous. For the last one $\delta = \varepsilon$ serves. For $x^2$ the values at $n$ and $n + \frac1n$
+      differ by more than $2$, though the points come together.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/best-delta
+    marks:
+      purpose: find-uniform-delta
+      capability: apply
+      about:
+      - top.compact.heine-cantor
+      needs: []
+      world: real line
+      load: 3
+      belief: Any place shows how small delta must be.
+    form: numbers
+    question: Let $\varepsilon = \frac1{10}$. Which is the largest $\delta$ such that $|f(x) - f(x')| < \varepsilon$ for all
+      $x, x'$ in the space with $|x - x'| < \delta$?
+    rows:
+    - $f(x) = 3x$ on the line
+    - $f(x) = \sqrt x$ on $[0, 1]$
+    - $f(x) = \frac1x$ on the numbers $x \ge \frac12$
+    answer:
+    - 1/30
+    - 1/100
+    - 1/38
+    explanation: 'The worst place decides. For $3x$ all places are alike. The square root is worst at $0$: the value $\frac1{10}$
+      is taken at $\frac1{100}$. The function $\frac1x$ falls fastest at $\frac12$. From $2$ it falls to $\frac{19}{10}$,
+      the value at $\frac{10}{19}$, and $\frac{10}{19} - \frac12 = \frac1{38}$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.finite.induction.one-margin-for-all/composition-uniform
+    marks:
+      purpose: decide-uniform
+      capability: explain
+      about:
+      - top.compact.heine-cantor
+      needs: []
+      world: real line
+      load: 3
+      belief: Uniform continuity says nothing about points that are missing.
+    form: yesno
+    question: Let $f$ be uniformly continuous on the numbers $x > 0$, and let $x_1, x_2, \dots$ tend to $0$, all $x_n > 0$.
+      Must the values $f(x_n)$ converge?
+    answer: true
+    explanation: The points $x_n$ come close to each other, so with one $\delta$ for all of them the values come close to
+      each other too. So they form a Cauchy sequence of real numbers and converge. For a function that is only continuous
+      this fails, as $\sin \frac1x$ shows.
+    lean:
+      status: open
+      scope: To be written.

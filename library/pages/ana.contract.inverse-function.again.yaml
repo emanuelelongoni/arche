@@ -1,0 +1,22 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: The statement
+  ask: What is asked of $f$ at the point $a$, and what does one get near it?
+  say: The derivative is continuous, and $Df(a)$ is invertible. Then $f$ maps some open set around $a$ one to one onto an open set around $f(a)$, and the
+    inverse has the derivative $Df(x)^{-1}$ at $f(x)$.
+- part: Ask the linear map
+  ask: A solution of $f(x) = y$ is known, and $y$ changes by a small $k$. Where is the new solution, nearly?
+  say: At $x + Df(x)^{-1}k$, if $Df(x)$ is invertible. The error is small in comparison with $k$.
+- part: Why it is true, line by line
+  ask: Which step is repeated, and why does it come to rest?
+  say: $x \mapsto x + A^{-1}(y - f(x))$ with $A = Df(a)$. Near $a$ its derivative has at most the norm $\frac12$, since $Df$ is continuous. So it is a contraction
+    of a closed ball.
+- part: What it is good for
+  ask: What does it mean that $n$ functions with independent derivatives are coordinates?
+  say: Any values near those at the point can be prescribed. They determine the point, with a differentiable dependence in both directions.
+- part: Techniques
+  ask: What does one do if there are fewer equations than unknowns?
+  say: Add equations of the form $x_i = x_i$, until there are as many as unknowns and the derivative is invertible. This works if the derivatives of the
+    given equations are linearly independent at the point.
+- part: Its neighbours
+  ask: The derivative is invertible everywhere. Is there one inverse for all?
+  say: On the line yes. In the plane not always, as $(e^x\cos y, e^x\sin y)$ shows.

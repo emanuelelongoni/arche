@@ -15,3 +15,10 @@ relations:
 - relation: generalises
   target: grp.abelian.subgroups-of-free-abelian
   reason: There the ring is the ring of integers.
+requires:
+- atom: ring.ideals.pid
+  capability: read
+  reason: The ring in the statement is a principal ideal domain.
+- atom: mod.free.basis
+  capability: read
+  reason: The statement claims that the submodule has a basis.

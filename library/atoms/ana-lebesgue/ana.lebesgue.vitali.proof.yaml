@@ -32,3 +32,7 @@ lean:
   scope: For a finite family of open metric balls, greedy selection gives disjoint balls whose triples cover the
     union. At each maximum radius the recursion discards intersecting balls immediately and uses a common point
     for the three-distance bound.
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: The triangle inequality puts a ball that was left out inside a chosen ball of three times the radius.

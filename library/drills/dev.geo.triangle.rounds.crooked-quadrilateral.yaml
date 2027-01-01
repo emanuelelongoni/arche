@@ -1,0 +1,129 @@
+owner: dev.geo.triangle.rounds.crooked-quadrilateral
+piles:
+- name: rounds
+  title: Tips on the sides
+  show: 2
+  note: '*By which angle does one turn about the tip?*'
+  items:
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/middles-as-round
+    marks: {purpose: recognise-a-round, capability: recognise, about: [geo.shapes.polygons], needs: [], world: polygons with n corners, load: 1}
+    form: choice
+    many: true
+    question: For which numbers $n$ of corners is taking the middles of the sides one of the rounds $k = 1, \dots, n - 1$?
+    options:
+    - $4$
+    - $5$
+    - $6$
+    - $7$
+    notes:
+    - ''
+    - Is $180^\circ$ a multiple of $72^\circ$?
+    - ''
+    - Is $180^\circ$ a multiple of a seventh of the full turn?
+    answer:
+    - 0
+    - 2
+    explanation: The angle at the tip is $180^\circ = k \cdot \frac{360^\circ}n$, so $n = 2k$. With five or seven corners no round has a half turn, for
+      $180^\circ$ is not a multiple of $\frac{360^\circ}5$ or $\frac{360^\circ}7$. There the step from the corners to the middles of the sides deletes none
+      of the parts.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/other-side
+    marks: {purpose: read-the-angle, capability: apply, about: [geo.shapes.polygons], needs: [], world: a pentagon, load: 1}
+    form: numbers
+    question: A pentagon runs against the clock. In the round $k = 3$ one turns by $216^\circ$ about each tip. What is the angle at the tip of the isosceles
+      triangles that one draws, between $0^\circ$ and $180^\circ$?
+    rows:
+    - the angle in degrees
+    answer:
+    - 144
+    explanation: $360^\circ - 216^\circ = 144^\circ$. The turn runs with the clock, so the triangles stand outside. An isosceles triangle cannot have the
+      angle $216^\circ$ at its tip. A turn by more than half a circle is the same as a smaller one in the other direction, and this puts the tip on the
+      other side.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/two-times-squares
+    marks: {purpose: choose-the-rounds, capability: select, about: [geo.shapes.polygons], needs: [], world: a quadrilateral, load: 2, belief: Each round
+        makes the polygon more regular.}
+    form: choice
+    question: A crooked quadrilateral runs against the clock. Which two rounds make a square of it, or a point?
+    options:
+    - squares outside, then middles
+    - squares outside, twice
+    - middles, twice
+    - squares inside, then squares outside
+    notes:
+    - ''
+    - The part $e_2$ is still there.
+    - The part $e_3$ is still there.
+    - The part $e_2$ is still there, and the squares are lost.
+    answer: 0
+    explanation: The first round deletes $e_3$ and the second one $e_2$. It is tempting to repeat a good step. But squares outside twice delete the same
+      part twice, and middles twice, too. The rounds must be *different*. Squares inside and then outside delete the two parts that are squares. What remains
+      is a segment that is run to and fro.
+    lean:
+      status: open
+      scope: To be written.
+- name: parts
+  title: Which part is left?
+  show: 2
+  note: '*Each round deletes the part with its own number.*'
+  items:
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/hexagon-left
+    marks: {purpose: name-the-part, capability: apply, about: [geo.shapes.polygons], needs: [], world: a hexagon, load: 1}
+    form: choice
+    question: One applies to a hexagon the rounds $k = 1, 2, 3, 4$. What is the result?
+    options:
+    - a regular hexagon that runs with the clock, or a point
+    - a regular hexagon that runs against the clock, or a point
+    - an equilateral triangle that is run through twice, or a point
+    - always the same hexagon
+    notes:
+    - ''
+    - This is the part $e_1$. It was deleted in the first round.
+    - This is the part $e_2$ or $e_4$.
+    - It depends on the hexagon.
+    answer: 0
+    explanation: Only the mean and $e_5$ are left, and $\zeta^5 = \zeta^{-1}$. Each round deletes exactly the part with its own number. The part $e_1$ would
+      run against the clock, but it is the first one to disappear. If one leaves out the round $k = 1$ in place of $k = 5$, the direction is the other one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/mean-stays
+    marks: {purpose: find-the-mean, capability: apply, about: [geo.shapes.polygons], needs: [], world: a quadrilateral, load: 1}
+    form: numbers
+    question: The corners of a quadrilateral are $0$, $4$, $6 + 4i$ and $2i$. Without doing the rounds, find the centre of the square that comes out.
+    rows:
+    - the real part
+    - the imaginary part
+    answer:
+    - 2.5
+    - 1.5
+    explanation: 'No round changes the mean: $\frac{10 + 6i}4$. The common point of the diagonals looks like a centre, too, but in general the rounds move
+      it. The average of the corners is the part with number $0$, and no round touches it.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.rounds.crooked-quadrilateral/no-alternating-part
+    marks: {purpose: name-the-part, capability: recognise, about: [geo.shapes.polygons], needs: [], world: a quadrilateral, load: 2}
+    form: choice
+    question: In a quadrilateral the part $(1, -1, 1, -1)$ is missing. What kind of quadrilateral is it?
+    options:
+    - a parallelogram
+    - a quadrilateral with perpendicular diagonals
+    - a quadrilateral with corners on a circle
+    - a square
+    notes:
+    - ''
+    - Compute $z_0 - z_1 + z_2 - z_3$.
+    - Compute $z_0 - z_1 + z_2 - z_3$.
+    - There one more part is missing.
+    answer: 0
+    explanation: 'The factor of the part is $\frac14(z_0 - z_1 + z_2 - z_3)$. It is $0$ exactly if the diagonals have the same middle. (A flat parallelogram
+      is allowed.) A square has no such part either, but it lacks more: of its other two parts one is missing as well. The condition is one on middles and
+      not on angles.'
+    lean:
+      status: open
+      scope: To be written.

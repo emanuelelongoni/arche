@@ -21,11 +21,11 @@ source:
 solves: x.grp.linear.order-of-gl.07
 techniques:
 - atom: tech.compute-order-by-orbit-and-stabiliser
-  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards,
-    to find the size of an orbit from the orders of the group and of a stabiliser).'
+  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to find
+    the size of an orbit from the orders of the group and of a stabiliser).'
 - atom: tech.stabilise-a-flag
-  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards,
-    to find the size of an orbit from the orders of the group and of a stabiliser).'
+  citation: '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to find
+    the size of an orbit from the orders of the group and of a stabiliser).'
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.linear.borel-subgroup
@@ -39,8 +39,14 @@ references:
 - x.grp.linear.gl-and-sl.08
 annotations:
   technique_note:
-  - '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to
-    find the size of an orbit from the orders of the group and of a stabiliser).'
+  - '[[tech.stabilise-a-flag]], [[tech.compute-order-by-orbit-and-stabiliser]] (here run backwards, to find the
+    size of an orbit from the orders of the group and of a stabiliser).'
   related_uses:
   - The number of complete flags is the index of the Borel subgroup ([[grp.linear.borel-subgroup]], [[grp.linear.flag-action]]),
     and at $q = 1$ the product becomes $n!$, the order of the group $W$ of permutation matrices in [[grp.linear.bruhat]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B27.lean
+  declaration: Arche.Lessons.Sol.L4.B27.ex07
+  scope: The number of planes in F_q^4, of line-plane flags in F_q^3 and of complete flags in F_q^n for every finite
+    field, with the values 35 and 21 for q = 2. Complete flags are counted through ordered bases, so the transitivity
+    on flags, the stabiliser B_n and its order, and the quotient-space correspondence in (b) are not stated.

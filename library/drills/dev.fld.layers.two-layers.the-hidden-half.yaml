@@ -1,0 +1,174 @@
+owner: dev.fld.layers.two-layers.the-hidden-half
+piles:
+- name: layers
+  title: Find the visible layer
+  show: 2
+  place: after the tool
+  note: '*For a single generator, take $p$th powers until the element is separable.* The degree of the visible layer is the number of embeddings, and the
+    rest is a power of $p$.'
+  items:
+  - id: dev.fld.layers.two-layers.the-hidden-half/degrees
+    marks:
+      purpose: split-the-degree
+      capability: apply
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: simple extensions
+      load: 2
+      belief: The hidden degree is always the characteristic.
+    form: numbers
+    question: Let $a$ be a root of the irreducible polynomial $X^{12}-t$ over $\mathbb{F}_2(t)$. Find $[S:K]$, $[K(a):S]$ and the smallest $k$ with $a^{2^k}\in
+      S$.
+    rows:
+    - $[S:K]$
+    - $[K(a):S]$
+    - $k$
+    answer:
+    - 3
+    - 4
+    - 2
+    explanation: $X^{12}-t=g(X^4)$ with $g=Y^3-t$, and $g'=Y^2\neq0$ modulo $2$. So $S=K(a^4)$ has degree $3$. The hidden degree is $12:3=4$, and not $2$.
+      The characteristic can divide the exponent several times, and each time adds a hidden step.
+    lean:
+      status: open
+  - id: dev.fld.layers.two-layers.the-hidden-half/embeddings-of-pair
+    marks:
+      purpose: count-embeddings
+      capability: apply
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: extensions with several generators
+      load: 2
+      belief: The number of embeddings is the degree.
+    form: choice
+    question: Let $K=\mathbb{F}_5(t)$ and $L=K(\sqrt2,\sqrt t,\sqrt[5]t)$, where $\sqrt2$ is a root of $X^2-2$. How many embeddings over $K$ does $L$ have
+      into an algebraic closure?
+    options:
+    - $20$
+    - $10$
+    - $4$
+    - $2$
+    notes:
+    - This is the degree.
+    - ''
+    - ''
+    - $2$ is not a square modulo $5$, so $\sqrt2$ is new.
+    answer: 2
+    explanation: The visible layer is $K(\sqrt2,\sqrt t)$ of degree $4$. The fifth root of $t$ has only one place.
+    lean:
+      status: open
+  - id: dev.fld.layers.two-layers.the-hidden-half/possible-numbers
+    marks:
+      purpose: degree-is-p-power
+      capability: explain
+      about:
+      - fld.layers.two-layers
+      needs: []
+      world: degrees
+      load: 1
+      belief: The visible degree is prime to the characteristic.
+    form: choice
+    many: true
+    question: Let $L$ be an extension of degree $12$ in characteristic $2$. Which numbers of embeddings are possible, according to the theorem?
+    options:
+    - $12$
+    - $6$
+    - $4$
+    - $3$
+    - $1$
+    notes:
+    - ''
+    - ''
+    - Then $[L:S]=3$.
+    - ''
+    - Then $[L:S]=12$.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: '$[L:S]$ is a power of $2$ and divides $12$: it is $1$, $2$ or $4$. In particular the visible degree may well be divisible by $2$.'
+    lean:
+      status: open
+- name: turn
+  title: Turn the tower over
+  show: 2
+  place: after the theorem on normal extensions
+  note: '*On top the hidden layer always has its place. Below it has one only sometimes.* In a normal extension the exchange succeeds, because the group
+    fixes exactly the hidden elements.'
+  items:
+  - id: dev.fld.layers.two-layers.the-hidden-half/find-p
+    marks:
+      purpose: find-hidden-field
+      capability: apply
+      about:
+      - fld.layers.normal-layers
+      needs: []
+      world: simple extensions
+      load: 2
+      belief: The hidden field consists of the powers of the generator with exponent p.
+    form: choice
+    question: Let $a$ be a root of $X^{10}-t$ over $\mathbb{F}_5(t)$. Which field is $P$, the field of the elements of $K(a)$ that have some power $x^{5^k}$
+      in $K$?
+    options:
+    - $K$
+    - $K(a^2)$
+    - $K(a^5)$
+    - $K(a)$
+    notes:
+    - Look for a fifth root of $t$.
+    - ''
+    - $a^5$ is a square root of $t$. This is the visible layer.
+    - $a^5$ and $a^{25}$ do not lie in $K$.
+    answer: 1
+    explanation: $(a^2)^5=t$. So $K(a^2)$ hides completely and has the degree $5$. Above it $a$ satisfies $X^2-a^2$, which is separable. So $P$ is not larger.
+    lean:
+      status: open
+  - id: dev.fld.layers.two-layers.the-hidden-half/wrong-turn
+    marks:
+      purpose: no-complement-below
+      capability: explain
+      about:
+      - fld.layers.false-below
+      needs: []
+      world: towers
+      load: 2
+      belief: The degree of the hidden layer guarantees a hidden element.
+    form: fault
+    question: Let $L=K(a)$ with $a^4+sa^2+t=0$ in characteristic $2$, as in the text. Which line contains the mistake?
+    lines:
+    - $S=K(a^2)$ has the degree $2$ over $K$.
+    - So $[L:S]=2$, and $a\notin S$ while $a^2\in S$.
+    - So $L$ contains an element $x\notin K$ with $x^2\in K$.
+    - $L$ has two embeddings over $K$ into an algebraic closure.
+    answer: 2
+    explanation: $a^2$ lies in $S$ but not in $K$. The hidden degree gives square roots of elements of $S$, not of $K$. That there is no $x$ as in the third
+      line was proved in the text.
+    lean:
+      status: open
+  - id: dev.fld.layers.two-layers.the-hidden-half/normal-degrees
+    marks:
+      purpose: exchange-degrees
+      capability: apply
+      about:
+      - fld.layers.normal-layers
+      needs: []
+      world: normal extensions
+      load: 2
+      belief: The two layers have the same degree.
+    form: numbers
+    question: Let $L$ be normal over $K$ of degree $54$ in characteristic $3$, and suppose that its group of automorphisms over $K$ has $6$ elements. Find
+      $[S:K]$, $[P:K]$ and the number of elements in $S\cap P$ that do not lie in $K$.
+    rows:
+    - $[S:K]$
+    - $[P:K]$
+    - elements
+    answer:
+    - 6
+    - 9
+    - 0
+    explanation: $[S:K]=|G|=6$ and $[L:P]=6$, so $[P:K]=9$. And $S\cap P=K$. It is tempting to take $[P:K]=3$, the characteristic. But the hidden degree
+      can be any power of $3$, and here $54:6=3^2$ is left for it.
+    lean:
+      status: open

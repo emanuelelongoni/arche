@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Where the roots of a polynomial live
+  ask: Let $x$ lie in a field with $q^n$ elements above a field $F$ with $q$ elements. How does one find the minimal polynomial of $x$ over $F$ without
+    looking for an equation?
+  say: Multiply $X-y$ over all $y$ in the ring $x,x^q,x^{q^2},\dots$ until $x$ comes back. Raising the coefficients to the power $q$ only permutes the factors,
+    so $c^q=c$ for each coefficient, and it lies in $F$.
+- part: Counting rings
+  ask: There are how many irreducible polynomials of degree $6$ modulo $2$? How does one know it without finding one?
+  say: Nine. Each is a ring of six elements in the field with $64$ elements. The smaller fields contain $10$ elements, and $\frac{64-10}6=9$. In general
+    $\sum_{d\mid n}dN_d=q^n$ for a field with $q$ elements.
+- part: A count that needs no field
+  ask: How can one prove $\sum_{d\mid n}dN_d=q^n$ inside $F[X]$, where $F$ has $q$ elements?
+  say: Count all irreducible factors of all monic polynomials of degree $n$, a factor of degree $d$ counted $d$ times. From one polynomial one gets $n$.
+    From one irreducible $P$ one counts the multiples of $P$, $P^2$, and so on. Then compare $n$ with $n-1$.
+- part: The same ring in larger steps
+  ask: Let $f$ be irreducible of degree $n$ over a field with $q$ elements. Into what does it fall over a field above it with $q^m$ elements?
+  say: Into $g=\gcd(m,n)$ different irreducible factors of degree $\frac ng$. The roots form a ring with $n$ places, and now one walks round it in steps
+    of $m$.

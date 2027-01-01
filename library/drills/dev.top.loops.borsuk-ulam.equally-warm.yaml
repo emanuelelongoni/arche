@@ -1,0 +1,180 @@
+owner: dev.top.loops.borsuk-ulam.equally-warm
+piles:
+- name: opposite-places
+  title: Opposite places
+  show: 2
+  place: after the theorem on flat maps
+  note: '*How many quantities?* Two always agree somewhere at opposite places. For three, look for quantities that change
+    their sign from a place to the opposite one.'
+  items:
+  - id: dev.top.loops.borsuk-ulam.equally-warm/agree-somewhere
+    marks:
+      purpose: borsuk-ulam
+      capability: recognise
+      about:
+      - top.loops.borsuk-ulam
+      needs: []
+      world: globe
+      load: 1
+      belief: Any number of quantities agree at some pair.
+    form: choice
+    many: true
+    question: All quantities depend continuously on the place on the globe. What is certain at every moment?
+    options:
+    - At some two opposite places temperature and humidity agree.
+    - At some two opposite places temperature, humidity and pressure agree.
+    - On each circle around the centre of the earth there are two opposite places with the same temperature.
+    - At some two opposite places the temperature is $0$.
+    - If the temperature at each place is the negative of the temperature at the opposite place, it is $0$ somewhere.
+    notes:
+    - ''
+    - Could they be the three coordinates $x$, $y$, $z$?
+    - ''
+    - What if it is warm everywhere?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Three quantities may be different at any two opposite places, for $x, y, z$ are. In the last case some opposite
+      places have equal temperatures, and these are also negatives of each other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.borsuk-ulam.equally-warm/odd-turns
+    marks:
+      purpose: odd-degree
+      capability: apply
+      about:
+      - top.loops.degree-homotopy
+      needs: []
+      world: circle
+      load: 1
+      belief: The two halves cancel.
+    form: numbers
+    question: A continuous map $f$ of the circle to itself satisfies $f(-z) = -f(z)$. While $z$ walks the upper half circle
+      from $1$ to $-1$, the angle of $f(z)$ grows by the given number of turns. How often does $f$ turn in all?
+    rows:
+    - $\frac12$
+    - $-\frac32$
+    - $\frac72$
+    answer:
+    - '1'
+    - '-3'
+    - '7'
+    explanation: In the second half the angle grows by the same amount as in the first.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.borsuk-ulam.equally-warm/following-a-pair
+    marks:
+      purpose: borsuk-ulam
+      capability: reconstruct
+      about:
+      - top.loops.borsuk-ulam
+      needs: []
+      world: globe
+      load: 1
+      belief: If something exists for each position, it can be chosen continuously.
+    form: fault
+    question: Someone proves that two opposite places have the same temperature and pressure. Which is the first line that
+      does not follow?
+    lines:
+    - On each circle through both poles there is a pair of opposite places that are equally warm.
+    - One can choose such a pair on each circle so that it changes continuously when the circle turns.
+    - After half a turn of the circle the pair is the same with its ends exchanged. So the difference of the pressures has
+      changed its sign.
+    - So the difference is $0$ for some position of the circle.
+    answer: 1
+    explanation: There may be several pairs on a circle, and pairs can meet and vanish. A choice that is possible near each
+      position need not be possible for all together. The conclusion is true, but it needs another proof.
+    lean:
+      status: open
+      scope: To be written.
+- name: wind-and-hair
+  title: Wind
+  show: 2
+  place: after the theorem on the wind
+  note: '*Add the turns.* A field that turns $k$ times against the frame of east and north shows $1 + k$ turns in the one
+    picture and $1 - k$ in the other.'
+  items:
+  - id: dev.top.loops.borsuk-ulam.equally-warm/wind-turns
+    marks:
+      purpose: wind
+      capability: apply
+      about:
+      - top.loops.hairy-ball
+      needs: []
+      world: globe
+      load: 2
+      belief: A constant wind to the east makes no turns.
+    form: numbers
+    question: Along the equator the wind is given by its parts $a$ to the east and $b$ to the north. Let $w = ia - b$. How
+      many turns does the northern flat picture show on its rim?
+    rows:
+    - arrows that point east, $a = 1$ and $b = 0$ everywhere
+    - $a = \cos \varphi$ and $b = \sin \varphi$ at the longitude $\varphi$
+    - $a = \cos \varphi$ and $b = -\sin \varphi$ at the longitude $\varphi$
+    answer:
+    - '1'
+    - '2'
+    - '0'
+    explanation: In the first case $w = i$ is constant. In the second $w = i \cos \varphi - \sin \varphi = i (\cos \varphi
+      + i \sin \varphi)$ makes one turn, and $1 + 1 = 2$. In the third $w$ makes $-1$ turns, and the picture shows none. But
+      then the southern picture shows two.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.borsuk-ulam.equally-warm/fields-without-zero
+    marks:
+      purpose: wind
+      capability: recognise
+      about:
+      - top.loops.hairy-ball
+      needs: []
+      world: surfaces
+      load: 1
+      belief: Every closed surface has a point without wind.
+    form: choice
+    many: true
+    question: On which surfaces or curves is there a continuous field of arrows that touch it and are nowhere $0$?
+    options:
+    - a circle
+    - the surface of a cube with rounded edges
+    - the surface of a tyre
+    - the surface of a ball without the two poles
+    - the surface of a ball, if the arrows may have any length
+    notes:
+    - ''
+    - Is it different from a ball for this question?
+    - ''
+    - ''
+    - Does the length matter?
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: On a tyre let all arrows go round the long way. Without the poles let the wind blow to the east. A smooth
+      cube can be deformed smoothly into a ball, and the field with it. The length plays no role, for one can divide by it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.loops.borsuk-ulam.equally-warm/map-with-hole
+    marks:
+      purpose: flat-map
+      capability: recognise
+      about:
+      - top.turns.flat-map
+      needs: []
+      world: globe
+      load: 1
+      belief: Taking out one point does not help.
+    form: yesno
+    question: One place is taken out of the globe. Can the rest be drawn on a flat sheet, without a tear and without double
+      points?
+    answer: true
+    explanation: Look from the missing place through the globe to a plane that touches it at the opposite side. Each other
+      place is seen at exactly one point. This is a homeomorphism from the rest to the whole plane.
+    lean:
+      status: open
+      scope: To be written.

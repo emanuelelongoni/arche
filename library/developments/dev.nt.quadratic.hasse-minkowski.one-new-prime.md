@@ -205,4 +205,4 @@ The product of the coefficients is $-n$. If $-n$ is not a square in $\mathbb{Q}_
 In this case the equation does fail. Since $4^k$ is a square, we may take $n = 8m + 7$. Suppose that there is a solution in $2$-adic integers that are not all even. Modulo $8$ it says that $x^2 + y^2 + z^2 + w^2$ is divisible by $8$. The square of an odd number leaves the remainder $1$ modulo $8$, and that of an even one $0$ or $4$. As the sum is divisible by $4$, the number of the odd ones is $4$. But then the sum leaves the remainder $4$ modulo $8$, a contradiction.
 :::
 
-If a positive integer is a sum of three squares of fractions, it is even a sum of three squares of *integers*. This needs one more idea, which we do not show here.
+If a positive integer is a sum of three squares of fractions, it is even a sum of three squares of *integers*. This needs one more idea, [a line through a sphere](/read/dev.nt.squares.three.a-line-through-a-sphere).

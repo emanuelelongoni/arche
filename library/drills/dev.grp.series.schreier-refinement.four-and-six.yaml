@@ -1,0 +1,159 @@
+owner: dev.grp.series.schreier-refinement.four-and-six
+piles:
+- name: insert
+  title: Insert a step
+  show: 2
+  place: after the bench with two numbers
+  note: '*First intersect, then multiply.* In $\mathbb Z$ the sum belongs to the greatest common divisor and the intersection to the least common multiple.'
+  items:
+  - id: dev.grp.series.schreier-refinement.four-and-six/ten-and-four
+    marks:
+      purpose: refine-in-z
+      capability: apply
+      about:
+      - grp.series.schreier-refinement
+      needs: []
+      world: Z
+      load: 2
+      belief: One inserts the product of the two numbers.
+    form: numbers
+    question: The routes $\mathbb Z > 10\mathbb Z > 0$ and $\mathbb Z > 4\mathbb Z > 0$ are refined by one another.
+    rows:
+    - Which multiples are inserted between $\mathbb Z$ and $10\mathbb Z$? Those of …
+    - Which between $10\mathbb Z$ and $0$? Those of …
+    - How many elements has the largest finite piece of the refined routes?
+    answer:
+    - 2
+    - 20
+    - 5
+    explanation: $10\mathbb Z + 4\mathbb Z = 2\mathbb Z$ and $10\mathbb Z \cap 4\mathbb Z = 20\mathbb Z$. The pieces are $2, 5, 2, \mathbb Z$ and $2, 2, 5, \mathbb Z$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.schreier-refinement.four-and-six/coprime-repeat
+    marks:
+      purpose: repeated-terms
+      capability: recognise
+      about:
+      - grp.series.schreier-refinement
+      needs: []
+      world: Z
+      load: 3
+      belief: The rule always inserts a new group.
+    form: choice
+    question: The routes $\mathbb Z > 2\mathbb Z > 0$ and $\mathbb Z > 3\mathbb Z > 0$ are refined by the rule. What does the rule insert between $\mathbb Z$ and $2\mathbb Z$?
+    options:
+    - $\mathbb Z$ once more, so nothing new
+    - $6\mathbb Z$
+    - $3\mathbb Z$
+    answer: 0
+    notes:
+    - ''
+    - It does not contain $2\mathbb Z$.
+    - It does not contain $2\mathbb Z$.
+    explanation: $2\mathbb Z + 3\mathbb Z = \mathbb Z$. Repeated groups give trivial pieces and may be struck out in both routes.
+    lean:
+      status: open
+      scope: To be written.
+- name: butterfly
+  title: At one place
+  show: 2
+  place: after the refuted claim on a common refinement
+  note: '*The middle quotient.* It does not prefer one of the two routes.'
+  items:
+  - id: dev.grp.series.schreier-refinement.four-and-six/what-is-same
+    marks:
+      purpose: pieces-not-places
+      capability: explain
+      about:
+      - grp.series.schreier-refinement
+      needs: []
+      world: any
+      load: 2
+      belief: Refined routes that are equivalent pass through the same groups.
+    form: choice
+    question: Two routes have been refined by one another. What is the same for both?
+    options:
+    - the groups they pass through
+    - the order of the pieces
+    - the list of the pieces, up to order
+    answer: 2
+    notes:
+    - In the group of the rectangle nothing is inserted, and the routes remain different.
+    - For $4$ and $6$ the orders are different.
+    - ''
+    explanation: The table is read by rows in one case and by columns in the other.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.schreier-refinement.four-and-six/row-of-table
+    marks:
+      purpose: read-table
+      capability: apply
+      about:
+      - grp.homs.butterfly
+      needs: []
+      world: Z
+      load: 3
+      belief: Each row of the table has one filled place.
+    form: numbers
+    question: 'For $\mathbb Z > 12\mathbb Z > 0$ and $\mathbb Z > 30\mathbb Z > 0$: how many elements has the quotient'
+    rows:
+    - in the first row and first column?
+    - in the first row and second column?
+    - in the second row and first column?
+    answer:
+    - 6
+    - 2
+    - 5
+    explanation: The greatest common divisor is $6$ and the least common multiple $60$. The steps are $\mathbb Z > 6\mathbb Z > 12\mathbb Z > 60\mathbb Z > 0$ for the first route.
+    lean:
+      status: open
+      scope: To be written.
+- name: infinite-number
+  title: How many infinite pieces?
+  show: 2
+  place: after the recall of the guess
+  note: '*Take apart, and add.* Finite pieces do not count.'
+  items:
+  - id: dev.grp.series.schreier-refinement.four-and-six/compute-h
+    marks:
+      purpose: compute-hirsch
+      capability: apply
+      about:
+      - grp.pieces.infinite-pieces
+      needs: []
+      world: groups from cyclic ones
+      load: 2
+      belief: A group that is not commutative has no such number.
+    form: numbers
+    question: Find the number of infinite cyclic pieces.
+    rows:
+    - $\mathbb Z^3 \times S_4$
+    - the motions of the plane that carry the lattice of the points with whole coordinates to itself
+    - $2\mathbb Z/6\mathbb Z$
+    answer:
+    - 3
+    - 2
+    - 0
+    explanation: $S_4$ is finite and has a series with cyclic factors. In the second group the shifts form a normal subgroup $\mathbb Z^2$, and the quotient is the group of the square, which has eight elements.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.series.schreier-refinement.four-and-six/finite-index-same-h
+    marks:
+      purpose: index-and-h
+      capability: apply
+      about:
+      - grp.pieces.infinite-pieces
+      needs: []
+      world: finite index
+      load: 3
+      belief: A smaller subgroup has fewer infinite pieces.
+    form: yesno
+    question: Let $G$ have a series with cyclic factors, and let $N$ be a normal subgroup of finite index. Is $h(N) = h(G)$?
+    answer: true
+    explanation: '$h(G) = h(N) + h(G/N)$, and a finite group has no infinite piece, so $h(G/N) = 0$. For example $\mathbb Z$ and $10\mathbb Z$ both have one. If the index is infinite, the number can fall, as from $\mathbb Z^2$ to $\mathbb Z \times 0$.'
+    lean:
+      status: open
+      scope: To be written.

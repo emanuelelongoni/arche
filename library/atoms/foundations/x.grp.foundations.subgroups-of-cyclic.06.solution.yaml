@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.subgroups-of-cyclic.06
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first
-    non-cyclic group to try.'
+  citation: '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic
+    group to try.'
 references:
 - grp.foundations.cyclic-by-counting
 - grp.foundations.false-one-subgroup-per-order-abelian
@@ -26,9 +26,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic
-    group to try.'
+  - '[[tech.search-the-small-groups-first]]: the unwarranted step is refuted by $V_4$, the first non-cyclic group
+    to try.'
   related_uses:
   - '[[grp.foundations.false-one-subgroup-per-order-abelian]]; [[grp.foundations.false-solutions-of-x-to-the-m-count-gcd]],
-    the false count behind step (3); [[grp.foundations.cyclic-by-counting]], which shows that step (3),
-    in the weaker form "at most $d$", is exactly what makes a group cyclic.'
+    the false count behind step (3); [[grp.foundations.cyclic-by-counting]], which shows that step (3), in the weaker
+    form "at most $d$", is exactly what makes a group cyclic.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.cyclic_06
+  scope: Steps (1), (2) and (4), (5) hold in any finite group, the count in step (3) holds in finite cyclic groups
+    for d dividing the order, and it fails in the abelian group V4, where four elements satisfy x^2 = e and there
+    are three subgroups of order 2.

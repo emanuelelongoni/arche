@@ -234,3 +234,5 @@ What is the slope of $\ln(\ln x)$?
 1. For $p > 1$. The function $\frac1{x(\ln x)^p}$ falls for $x \ge 2$ and is positive. (The test works as well if one begins at $2$.) With $t = \ln x$ the area from $2$ to $n$ becomes $\int_{\ln 2}^{\ln n}t^{-p}dt$. For $p > 1$ it is less than $\frac{(\ln 2)^{1 - p}}{p - 1}$. For $p = 1$ it is $\ln(\ln n) - \ln(\ln 2)$, and this passes every bound, though very slowly. For $p < 1$ the terms with $n \ge 3$ are larger than for $p = 1$.
 2. Let $f$ be $0$ but for a narrow peak of the height $1$ over each $n$, a triangle with $n$ in the middle of its base, which has the width $2^{-n}$. Its area is $\frac12 \cdot 2^{-n}$. All of them together have less than $1$. The areas stay bounded, and the sum $1 + 1 + 1 + \cdots$ does not.
 :::
+
+This area appears again and again where a large number stands in an exponent: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

@@ -1,0 +1,219 @@
+owner: dev.lin.positive.economy.steel-for-steel
+piles:
+- name: rounds
+  title: Rounds of needs
+  show: 2
+  note: '*The whole need is a geometric series of matrices.*'
+  items:
+  - id: dev.lin.positive.economy.steel-for-steel/rounds-one-good
+    marks:
+      purpose: add-up
+      capability: apply
+      about:
+      - lin.positive.neumann
+      needs: []
+      world: a power station
+      load: 1
+    form: numbers
+    question: A power station uses up $20$ percent of its own electricity. How much must it make, so that $100$ units can be sold? How much does the second
+      round $A^2d$ add?
+    rows:
+    - made
+    - second round
+    answer:
+    - 125
+    - 4
+    explanation: Here $x = 0.2x + 100$, so $x = 125$. The rounds are $100$, $20$, $4$, $0.8$ and so on. A frequent answer is $120$, but the $20$ units that
+      are added must be made, too, and this uses up $4$ more. The equation contains all these rounds at once.
+    lean: &id001
+      status: open
+      scope: To be written.
+  - id: dev.lin.positive.economy.steel-for-steel/rounds-coal
+    marks:
+      purpose: solve-the-plan
+      capability: apply
+      about:
+      - lin.positive.productive
+      needs: []
+      world: steel and coal
+      load: 1
+    form: numbers
+    question: In the economy of the reading somebody wants $3$ t of coal and no steel. How much steel and how much coal must be made?
+    rows:
+    - steel
+    - coal
+    answer:
+    - 1
+    - 4.5
+    explanation: 'Three times the second column of $(I - A)^{-1}$ gives $3 \cdot \left(\frac13, \frac32\right) = (1, 4.5)$. Check it: $1$ t of steel and
+      $4.5$ t of coal use up $0.1 + 0.9 = 1$ t of steel and $0.6 + 0.9 = 1.5$ t of coal. So $3$ t of coal are left and no steel. Steel must be made although
+      nobody buys any.'
+    lean: *id001
+  - id: dev.lin.positive.economy.steel-for-steel/rounds-entry
+    marks:
+      purpose: read-the-inverse
+      capability: explain
+      about:
+      - lin.positive.neumann
+      needs: []
+      world: an economy with many goods
+      load: 2
+    form: choice
+    question: What does the entry of $(I - A)^{-1}$ in row $i$ and column $j$ say?
+    options:
+    - How much of the good $i$ must be made altogether, so that one unit of $j$ can be delivered
+    - How much of the good $i$ one unit of $j$ uses up directly
+    - How much of the good $j$ can be made from one unit of $i$
+    - What one unit of $j$ costs, paid in units of $i$
+    notes:
+    - ''
+    - This is $a_{ij}$, only the first round.
+    - Nothing is made from one good alone.
+    - A price would also count the other goods and the work.
+    answer: 0
+    explanation: The column $j$ of $(I - A)^{-1}$ is the plan for the demand of one unit of $j$. For $i = j$ the entry is at least $1$, because the delivered
+      unit itself is counted. The difference between $a_{ij}$ and this entry is all that is needed on detours, over any number of other goods.
+    lean: *id001
+- name: plan
+  title: One plan is enough
+  show: 2
+  note: '*One plan that leaves something of every good decides for all demands.*'
+  items:
+  - id: dev.lin.positive.economy.steel-for-steel/plan-leaves
+    marks:
+      purpose: use-one-plan
+      capability: recognise
+      about:
+      - lin.positive.productive
+      needs: []
+      world: three goods
+      load: 1
+    form: yesno
+    question: An economy has three goods. If one makes $10$, $20$ and $5$ units, then $9$, $18$ and $4$ units are used up. Can it deliver $1000$ units of
+      the first good and nothing else?
+    answer: true
+    explanation: 'Something of every good is left, so $Ax < x$. The greatest ratio is $\theta = 0.9$. So each round is bounded by $0.9^k$, and the rounds
+      of every demand add up to a finite plan. A bound for it: the demand is at most $100$ times the plan $(10, 20, 5)$, so the rounds together are at most
+      $\frac{100}{1 - 0.9} = 1000$ times this plan.'
+    lean: *id001
+  - id: dev.lin.positive.economy.steel-for-steel/plan-nothing-left
+    marks:
+      purpose: test-the-condition
+      capability: recognise
+      about:
+      - lin.positive.productive
+      needs: []
+      world: two goods
+      load: 2
+    form: choice
+    question: One plan $x$ with positive numbers leaves something of the first good and exactly nothing of the second one. The matrix is irreducible. Can
+      every demand be met?
+    options:
+    - Yes. The growth number is less than $1$, because the ratios are not all equal.
+    - No, because nothing of the second good is left.
+    - One cannot say.
+    - Only demands for the first good can be met.
+    notes:
+    - ''
+    - Another plan can leave something of both. This one is only not the best choice.
+    - For an irreducible matrix one can. The case of equality in the bounds decides.
+    - If the rounds die out, they do so for every demand.
+    answer: 0
+    explanation: The ratios of $Ax$ to $x$ are at most $1$, so $\rho \le 1$. If $\rho$ were $1$, it would be equal to the greatest ratio, and then all ratios
+      would be equal. But the first one is less than $1$. So $\rho < 1$. For a matrix that is not irreducible this can fail, for example if the second good
+      eats itself up completely.
+    lean: *id001
+  - id: dev.lin.positive.economy.steel-for-steel/plan-rho
+    marks:
+      purpose: find-the-limit
+      capability: apply
+      about:
+      - lin.positive.productive
+      needs: []
+      world: a round of two goods
+      load: 2
+    form: numbers
+    question: One unit of the good 1 uses up $\frac12$ unit of good 2 and nothing else. One unit of the good 2 uses up $b$ units of good 1 and nothing else.
+      For all $b$ below which number can every demand be met? What is the growth number for $b = \frac12$?
+    rows:
+    - limit for b
+    - growth number
+    answer:
+    - 2
+    - 0.5
+    explanation: The matrix is $\begin{pmatrix}0 & b\\ \frac12 & 0\end{pmatrix}$, and $\rho = \sqrt{b/2}$. So the condition is $b < 2$, and for $b = \frac12$
+      we have $\rho = \frac12$. An entry may well be larger than $1$. Around the round trip one needs $\frac b2$ units of good 1 for each unit, and only
+      this must be less than $1$.
+    lean: *id001
+- name: units
+  title: What depends on the units
+  show: 2
+  note: '*The entries depend on the units, the growth number does not.*'
+  items:
+  - id: dev.lin.positive.economy.steel-for-steel/units-change
+    marks:
+      purpose: change-units
+      capability: apply
+      about:
+      - lin.positive.productive
+      needs: []
+      world: steel in kilograms
+      load: 1
+    form: numbers
+    question: In the table of the reading the steel is now counted in kilograms, and the coal still in tonnes. What is the new entry for steel per tonne
+      of coal? And for coal per kilogram of steel? And for steel per kilogram of steel?
+    rows:
+    - steel per coal
+    - coal per steel
+    - steel per steel
+    answer:
+    - 200
+    - 0.0006
+    - 0.1
+    explanation: $0.2$ t are $200$ kg. For one kilogram of steel one needs a thousandth of $0.6$ t of coal. And $0.1$ kg of steel for each kilogram is the
+      same as $0.1$ t for each tonne. So the entries on the diagonal do not change, and neither does the product $200 \cdot 0.0006 = 0.12$ along the round
+      trip.
+    lean: *id001
+  - id: dev.lin.positive.economy.steel-for-steel/units-meaning
+    marks:
+      purpose: tell-apart
+      capability: explain
+      about:
+      - lin.positive.productive
+      needs: []
+      world: numbers of an economy
+      load: 2
+    form: choice
+    question: Which of these numbers does not change if the goods are measured in other units?
+    options:
+    - The product $a_{12}a_{23}a_{31}$
+    - The sum of the first column
+    - The entry $a_{12}$
+    - The greatest entry of the matrix
+    notes:
+    - ''
+    - It adds different goods.
+    - It is multiplied by the quotient of two units.
+    - Any entry outside of the diagonal can be made the greatest one.
+    answer: 0
+    explanation: In new units $a_{ij}$ becomes $\frac{d_i}{d_j}a_{ij}$. Along a round trip all $d$ cancel. So the products along round trips do not depend
+      on the units, and also the characteristic polynomial does not, because it is made of such products. Before one gives a number a meaning, one should
+      ask for the units.
+    lean: *id001
+  - id: dev.lin.positive.economy.steel-for-steel/units-prices
+    marks:
+      purpose: use-prices
+      capability: recognise
+      about:
+      - lin.positive.productive
+      needs: []
+      world: prices
+      load: 2
+    form: yesno
+    question: 'At the present prices two of ten goods bring a loss: what they use up costs more than they do. Does it follow that the economy cannot meet
+      every demand?'
+    answer: false
+    explanation: Prices can be bad. The theorem says that there are *some* prices at which every good brings a gain, exactly if every demand can be met.
+      For steel and coal with $\rho = \frac12$ the prices $1$ for steel and $5$ for coal give a loss for steel, because $0.1 + 0.6 \cdot 5 > 1$. The prices
+      $(1, 1)$ give a gain for both.
+    lean: *id001

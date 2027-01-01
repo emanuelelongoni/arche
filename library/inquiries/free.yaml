@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: draw-all-plans
+  title: All parts of a given index
+  question: |-
+    A subgroup of finite index in the free group on $a$ and $b$ is known once its plan is known: finitely many points, one of them marked, and at each point one arrow $a$ and one arrow $b$ that go out and one of each that come in. Every point can be reached from the marked one.
+
+    1. Draw all plans with two points. How many subgroups of index $2$ are there?
+    2. Do the same with three points. Take care: when do two drawings show the same subgroup? How many subgroups of index $3$ do you find?
+    3. For each of your subgroups choose a tree and write down a free basis.
+    4. Which of them are normal? Find a way to see it from the drawing.
+    5. How would you count the subgroups of index $4$ without drawing them all?
+  good:
+    - "It is said when two drawings count as the same, and why each subgroup has been counted exactly once."
+    - "Each basis has the number of elements that the index demands."
+    - "The answer to the fourth part is a property of the drawing and not a calculation with words."
+  note: |-
+    A plan with $k$ points is a pair of permutations of $k$ points. The names of the points other than the marked one do not matter.
+  why: |-
+    *Subgroups become drawings.* An infinite group has here only finitely many parts of a given size, and one can hold them all on one sheet of paper.
+- id: random-words
+  title: How far does a random word get?
+  question: |-
+    Write a word letter by letter. Each time choose one of $a$, $a^{-1}$, $b$, $b^{-1}$ by chance, each with the same probability, and cancel at once if you can.
+
+    1. Do it with a die or a computer. How long is the reduced word after $10$, $100$ and $1000$ letters? Repeat it often and draw the results.
+    2. Explain the average growth. With which probability does a new letter cancel?
+    3. What is the probability that the word ever becomes empty again after the first letter?
+    4. Do the same on squared paper, where the letters are steps to the right, to the left, up and down. How does the distance from the start grow now? Compare the two drawings.
+    5. What changes with three letters in place of two?
+  good:
+    - "The experiment is described so that somebody else can repeat it, and the spread of the results is shown and not only the average."
+    - "The growth is explained by the tree of reduced words and not only measured."
+    - "In the third part an equation for the probability is found and solved, and it is said which of its solutions is the right one."
+  note: |-
+    For the third part, consider the probability $q$ that a walk that stands one step away from its start ever comes back to it. After the next step it is either there, or two steps away.
+  why: |-
+    *The shape of a group decides about chance.* In a tree there are many more ways out than ways back.
+- id: two-players
+  title: Your own game
+  question: |-
+    Look for two elements of a group that obey no relation, and prove it. They may be matrices, movements of a plane, maps $x \mapsto \frac{px+q}{rx+s}$, permutations of infinitely many points, or something else.
+
+    1. Choose two elements that you do not know from the readings, and guess from experiments whether they obey a relation. Try all short words.
+    2. Find two sets into which their powers throw each other, or find a relation.
+    3. Change one of the two elements a little. For which changes does your proof still hold? What can you find out where it fails?
+    4. Draw the sets, and the way of one point through a word with at least five letters.
+  good:
+    - "The condition is proved for all powers and not only for the letters."
+    - "It is said that the sets are not empty and have no common point."
+    - "For the third part there is at least one case in which the proof fails, and it is said honestly whether there is a relation then, or whether this stays open."
+  note: |-
+    If you do not find sets, take higher powers of your elements first.
+  why: |-
+    *A proof about infinitely many words from one picture.* To find the picture is the part that nobody can take from you.

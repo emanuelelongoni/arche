@@ -1,0 +1,290 @@
+owner: dev.top.connected.group.small-steps
+piles:
+- name: standing-still
+  title: What cannot jump stands still
+  show: 2
+  place: after the pause on the rotations of the plane
+  note: '*Two halves.* That $gng^{-1}$ moves gradually comes from the group. That it cannot move at all comes from the set
+    in which it has to stay. Name both before you conclude.'
+  items:
+  - id: dev.top.connected.group.small-steps/axis-carried
+    marks:
+      purpose: conjugate-moves-the-axis
+      capability: apply
+      about:
+      - top.connected.eg-rotations
+      - grp.linear.euler-rotation-theorem
+      needs: []
+      world: rotations of space
+      load: 1
+      belief: Conjugation leaves a rotation as it is.
+    form: yesno
+    question: Let $n$ be the rotation of space through $90$ degrees about a line $L$, and let $g$ be a rotation that carries
+      $L$ to the line $M \ne L$. All rotations leave one point of both lines in place. Is $g n g^{-1}$ (first $g^{-1}$, then
+      $n$, then $g$) a rotation about $M$?
+    answer: true
+    explanation: A point of $M$ is $gx$ with $x$ on $L$. First $g^{-1}$ carries it to $x$, then $n$ leaves $x$ in place, and
+      then $g$ carries it back to $gx$. So the points of $M$ stay in place. The angle is $90$ degrees again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/finite-normal
+    marks:
+      purpose: discrete-normal-subgroups
+      capability: apply
+      about:
+      - top.connected.group
+      - top.connected.eg-rotations
+      needs: []
+      world: rotations
+      load: 2
+      belief: In a connected group a finite normal subgroup has one element.
+    form: numbers
+    question: How many elements has the largest finite normal subgroup of the group? If there are finite normal subgroups
+      as large as one likes, write $0$.
+    rows:
+    - all rotations of space around one point
+    - all rotations of the plane around one point
+    - the real numbers with addition
+    answer:
+    - '1'
+    - '0'
+    - '1'
+    explanation: In space only the rotation that does nothing commutes with all others. In the plane the rotations through
+      multiples of $\frac{360}k$ degrees form a normal subgroup with $k$ elements, for every $k$. A finite subgroup of the
+      real numbers contains only $0$, since the multiples of any other number are infinitely many.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/into-separate-points
+    marks:
+      purpose: what-cannot-jump
+      capability: apply
+      about:
+      - top.trace.image
+      needs: []
+      world: any space
+      load: 1
+      belief: A function with infinitely many permitted values can change.
+    form: yesno
+    question: 'Let $X$ be a connected space and $f : X \to \mathbb R$ continuous, and let all values of $f$ be of the form
+      $\frac{k}{7}$ with whole numbers $k$. Must $f$ be constant?'
+    answer: true
+    explanation: The image is a connected part of the line. With two different values it would contain all numbers between
+      them. The set of all $\frac k7$ contains no such stretch.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/fractions-as-values
+    marks:
+      purpose: what-cannot-jump
+      capability: explain
+      about:
+      - top.connected.group
+      needs: []
+      world: topological groups
+      load: 3
+      belief: The proof needs that the points stand apart.
+    form: yesno
+    question: Let $N$ be a normal subgroup of a connected topological group $G$, and let $N$ be countable. The space $G$ has
+      a distance. Must every element of $N$ commute with all of $G$?
+    answer: true
+    explanation: The elements $g n g^{-1}$ form a connected part of $N$. It is countable and has a distance. A connected space
+      with a distance and at least two points is not countable. So there is only one element, $n$. The points of $N$ need
+      not even stand apart.
+    lean:
+      status: open
+      scope: To be written.
+- name: small-steps
+  title: Near one is everywhere
+  show: 2
+  place: after the second proof
+  note: '*Ask whether it is a subgroup.* A property that holds near $1$ spreads to the whole connected group if the elements
+    that have it form a subgroup. Without this it may stay near $1$.'
+  items:
+  - id: dev.top.connected.group.small-steps/what-spreads
+    marks:
+      purpose: what-spreads-from-one
+      capability: select
+      about:
+      - top.connected.group
+      needs: []
+      world: topological groups
+      load: 3
+      belief: Whatever holds near the neutral element holds everywhere.
+    form: choice
+    many: true
+    question: Let $G$ be a connected topological group. Some statement holds for all $x$ in a neighbourhood of $1$. From which
+      statements does it follow that it holds for all $x$ in $G$?
+    options:
+    - $x$ commutes with a fixed element $a$.
+    - $f(x) = 1$, where $f$ is a homomorphism from $G$ to some group.
+    - $x$ is a square, $x = y^2$ for some $y$ in $G$.
+    - $x$ leaves a point $p$ in place, where $G$ acts on a set that contains $p$.
+    - $d(x, 1) < 5$, where $d$ is a distance that belongs to the topology.
+    notes:
+    - ''
+    - ''
+    - Do the squares form a subgroup?
+    - ''
+    - Look at the real numbers.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In these three cases the elements with the property form a subgroup. If it contains a neighbourhood of $1$,
+      it is open, and so it is all of $G$. The squares need not form a subgroup. In the connected group of real $2 \times
+      2$ matrices with determinant $1$ all matrices near $1$ are squares, but the diagonal matrix with the entries $-2$ and
+      $-\frac12$ is none. For a square $B^2$ in this group has the trace $(\operatorname{tr} B)^2 - 2 \ge -2$. For the last
+      statement take the real numbers with addition and their usual distance.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/how-many-steps
+    marks:
+      purpose: small-steps-generate
+      capability: apply
+      about:
+      - top.connected.group
+      needs: []
+      world: rotations
+      load: 2
+      belief: The number of steps does not depend on the neighbourhood.
+    form: numbers
+    question: Every element of the group is a product of elements of $V$. How many factors are needed at least, for the element
+      that is named?
+    rows:
+    - rotations of the plane, $V$ the rotations through less than $10$ degrees to either side, the rotation through $180$
+      degrees
+    - the real numbers with addition, $V$ all $x$ with $|x| < 1$, the number $5$
+    answer:
+    - '19'
+    - '6'
+    explanation: Eighteen factors turn by less than $180$ degrees altogether, and nineteen can do it. Five numbers less than
+      $1$ have a sum less than $5$, and six suffice.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/open-subgroup
+    marks:
+      purpose: open-subgroups
+      capability: recognise
+      about:
+      - top.connected.group
+      needs: []
+      world: real numbers
+      load: 1
+      belief: An open subgroup is always the whole group.
+    form: yesno
+    question: The positive real numbers form a subgroup of the real numbers without $0$, with multiplication. It is open.
+      Is it a contradiction that it is not the whole group?
+    answer: false
+    explanation: The real numbers without $0$ are in two pieces, the positive and the negative ones. An open subgroup has
+      to be everything only if the group is connected.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/two-steps-of-v
+    marks:
+      purpose: small-steps-generate
+      capability: reconstruct
+      about:
+      - top.connected.group
+      needs: []
+      world: topological groups
+      load: 2
+      belief: Finitely many for each means one bound for all.
+    form: fault
+    question: Let $V$ be a neighbourhood of $1$ in a connected topological group $G$. Someone shows that every element is
+      a product of elements of $V$ and their inverses. Which is the first line that does not follow?
+    lines:
+    - Let $H$ be the set of all such products. It is a subgroup.
+    - For $h$ in $H$ the set $hV$ is a neighbourhood of $h$ that lies in $H$. So $H$ is open.
+    - The cosets of $H$ are open, and so $H$ is closed as well.
+    - So $H = G$, since $G$ is connected.
+    - Hence there is a number $k$ such that every element is a product of at most $k$ such factors.
+    answer: 4
+    explanation: Each element needs finitely many factors, but the number may grow without a bound. In the real numbers with
+      $|x| < 1$ for $V$ the number $1000$ needs more than $1000$ of them. For the rotations of space around a point one number
+      does serve for all.
+    lean:
+      status: open
+      scope: To be written.
+- name: each-word
+  title: Take a word away
+  show: 1
+  place: after the note on the piece of the neutral element
+  note: '*Change the topology, not the group.* The same group can carry several topologies. Whether it is in one piece, and
+    whether the points of a subgroup stand apart, depends on the choice.'
+  items:
+  - id: dev.top.connected.group.small-steps/why-not-central
+    marks:
+      purpose: each-hypothesis
+      capability: recognise
+      about:
+      - top.connected.group
+      - top.connected.eg-rotations
+      needs: []
+      world: rotations and reflections
+      load: 1
+      belief: A finite normal subgroup always commutes with everything.
+    form: choice
+    question: In the group of all rotations and reflections of the plane that leave one point in place, the rotations through
+      $0$, $120$ and $240$ degrees form a normal subgroup $N$. They do not commute with the reflections. Which condition of
+      the theorem on normal subgroups of connected groups is missing?
+    options:
+    - The group is not connected.
+    - The points of $N$ do not stand apart.
+    - $N$ is not normal.
+    - $g n g^{-1}$ does not depend continuously on $g$.
+    notes:
+    - ''
+    - There are three of them, and a distance.
+    - What is $s r s^{-1}$ for a reflection $s$?
+    - The entries of the matrices are polynomials.
+    answer: 0
+    explanation: The determinant is a continuous function with the values $1$ and $-1$ only. So the group is in two pieces.
+      On each piece $g r g^{-1}$ is constant, once $r$ and once $r^{-1}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/discrete-topology
+    marks:
+      purpose: each-hypothesis
+      capability: recognise
+      about:
+      - top.groups.definition
+      needs: []
+      world: any group
+      load: 1
+      belief: Every group with a topology in which the operations are continuous is connected.
+    form: yesno
+    question: Give a group $G$ with more than one element the topology in which every subset is open. Is it a topological
+      group, and is it connected? Answer yes if both hold.
+    answer: false
+    explanation: It is a topological group, because every map from it is continuous, and on the pairs too every subset is
+      open. But it is not connected, for a single point and the rest are both open. So for this topology the theorems on connected
+      groups say nothing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.group.small-steps/rational-angles
+    marks:
+      purpose: points-apart
+      capability: recognise
+      about:
+      - top.connected.group
+      needs: []
+      world: rotations
+      load: 1
+      belief: A countable subgroup consists of separate points.
+    form: yesno
+    question: The rotations of the plane through angles that are a fraction of a full turn form a normal subgroup $N$ of all
+      rotations of the plane around a point. Do the points of $N$ stand apart?
+    answer: false
+    explanation: The rotations through $\frac1n$ of a full turn come as near as one likes to the rotation that does nothing.
+      Still, all elements of $N$ commute with everything, since the group is commutative. So the condition is sufficient,
+      and not necessary.
+    lean:
+      status: open
+      scope: To be written.

@@ -15,17 +15,20 @@ source:
 solves: x.grp.zoo.cyclic-groups-and-integers.04
 techniques:
 - atom: tech.distinguish-by-an-invariant
-  citation: '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart
-    from $\mathbb{Z}/24$.'
+  citation: '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart from $\mathbb{Z}/24$.'
 references:
 - grp.abelian.finite-structure
 - grp.products.crt
 - tech.distinguish-by-an-invariant
 annotations:
   technique_note:
-  - '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart from
-    $\mathbb{Z}/24$.'
+  - '[[tech.distinguish-by-an-invariant]]: the largest order of an element tells the group apart from $\mathbb{Z}/24$.'
   related_uses:
-  - The general criterion, that $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic exactly when $\gcd(m, n)
-    = 1$, is [[grp.products.crt]]; invariants of this kind sort the abelian groups of a given order in
-    [[grp.abelian.finite-structure]].
+  - The general criterion, that $\mathbb{Z}/m \times \mathbb{Z}/n$ is cyclic exactly when $\gcd(m, n) = 1$, is [[grp.products.crt]];
+    invariants of this kind sort the abelian groups of a given order in [[grp.abelian.finite-structure]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B12.lean
+  declaration: Arche.Lessons.Sol.L8.B12.zmod_four_times_six_not_cyclic
+  scope: Z/4 x Z/6 is not cyclic, with order 24, every element killed by 12, (1,1) of order 12 and 1 of order 24
+    in Z/24; the largest element order is an additive-isomorphism invariant, equals the exponent for finite abelian
+    groups, and need not for finite groups (shown with S3).

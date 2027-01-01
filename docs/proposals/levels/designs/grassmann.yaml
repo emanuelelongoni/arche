@@ -1,0 +1,110 @@
+title: Planes as vectors
+question: How can a whole subspace be written as one vector?
+answer: >-
+  Multiply the vectors of a basis, with a product that is $0$ if a factor occurs twice and is linear in each factor. The product remembers the subspace and one number more, the volume. Its coordinates are the minors, and a linear map acts on these products by its own minors. Not every sum of products is a product. For planes in a space of dimension $4$ one equation between six numbers decides, so the lines in space are the points of a quadric. To meet a given line is one linear condition on them. So one can calculate with lines as with points, and count how many of them meet four given ones.
+belongs: >-
+  A reading belongs if it calculates with products of vectors, or writes subspaces by such products. The volume of $n$ vectors in dimension $n$ belongs with determinant, products without a sign belong with tensors, and forms that pair off the vectors belong with symplectic. Derivatives of alternating forms belong to analysis.
+readings:
+  - id: what-product-vectors-remember
+    question: What does a product of two vectors remember?
+    role: spine
+    exists: dev.lin.wedge.two.three-shadows
+    answer: >-
+      Exactly their plane and the area in it, with a sign. Two pairs of independent vectors have the same product if and only if slides lead from one to the other. In coordinates the product is the list of the areas of the shadows on all coordinate planes, and over the real numbers the squares of these areas add up to the square of the area. In three dimensions there are three coordinate planes and three axes, and only for this reason can one write the product as a vector.
+    opening: >-
+      Hold a sheet of paper in a room, and let light fall on it straight from above, then straight from the front, then straight from the side. The three shadows have the areas $2$, $3$ and $6$. How large is the sheet? Its shape was not mentioned, and it does not matter. And how many shadows would one need in a space with four directions?
+    able:
+      - calculate a product of two vectors and read off the area and the plane
+      - decide whether two pairs of vectors span the same plane with the same area
+      - say what the cross product is and why it needs three dimensions
+    needs:
+      determinant/why-has-area-sign: Areas can be added only if they have a sign, and slides do not change them.
+      determinant/what-map-do-to-volume: Alternating maps in $n$ vectors, and why they are multiples of one.
+      tensors/what-tensor: A space that is made such that bilinear maps become linear.
+      determinant/how-determinant-computed-cleverly: The formula of Cauchy and Binet.
+    atoms: [lin.exterior.power, lin.exterior.decomposable, lin.wedge.same-product, lin.wedge.areas]
+    shows:
+      proofs: [lin.exterior.power.proof, lin.exterior.decomposable.proof, lin.wedge.same-product.proof, lin.wedge.areas.proof]
+      examples: [lin.wedge.eg-cross]
+    leads:
+      grassmann/what-map-do-to-products: The coordinates of a product are minors. What does a matrix do to all of them at once?
+      nearest/how-shadow-vector-computed: The number $|v|^2|w|^2-(v\cdot w)^2$ is not negative because it is the square of an area. This is the inequality of Cauchy and Schwarz with its error term.
+    note: >-
+      A flat piece may have any shape, since the shadow on a plane multiplies all areas in the plane of the sheet by the same factor. The first wrong turn is to write the product as a vector at once. It works in three dimensions and hides that a plane, not a direction, is meant. It breaks for a stretching, where the arrow $v\times w$ does not follow its plane. The proof that teaches most is that $x\wedge v\wedge w=0$ finds the plane again. Build the space of products from coordinates, and prove the universal property for two factors in full, for $k$ factors by the same words. Close with x.lin.wedge.faces.
+
+  - id: what-map-do-to-products
+    question: What does a matrix do to areas?
+    role: spine
+    exists: dev.lin.wedge.maps.nine-minors
+    answer: >-
+      It acts linearly on the products of $k$ vectors, by a matrix whose entries are its minors with $k$ rows. One map after the other gives the product of these matrices. On the products of $n$ vectors nothing is left but a number, the determinant. The trace on the products of $k$ vectors is, up to a sign, a coefficient of the characteristic polynomial, and the eigenvalues there are the products of $k$ eigenvalues.
+    opening: >-
+      A matrix with three rows has nine minors with two rows. Write them into a new matrix of the same size. Do this for two matrices $A$ and $B$, and multiply. One gets the matrix of the minors of $AB$. Why should that be so?
+    able:
+      - write down the matrix on products and use it for a composition
+      - read the rank and the eigenvalues on products from those of the map
+      - find the coefficients of a characteristic polynomial from minors
+    needs:
+      grassmann/what-product-vectors-remember: Products of vectors, their space and their coordinates.
+      invariant/what-eigenvalue-depend-on: Eigenvalues, the characteristic polynomial and the trace.
+      rank/how-rank-seen-without-choosing: The rank is the size of the largest minor that is not zero.
+    atoms: [lin.wedge.maps, lin.wedge.characteristic]
+    shows:
+      proofs: [lin.wedge.maps.proof, lin.wedge.characteristic.proof]
+    leads:
+      grassmann/when-sum-planes-plane: Products span the space of products. Do they fill it?
+      svd/which-axes-map-prefer: The largest factor for areas is the product of the two largest singular values.
+    note: >-
+      The picture shows a plane and its image, and that the area of every figure in this plane is multiplied by the same number. This number depends on the plane, in contrast to the determinant. The proof to dwell on is the one for $\det(1+tf)$, since each vector of the basis either stays or moves. It explains why sums of minors on the diagonal occur. Warn that the minors that are not on the diagonal do not enter the trace. Close with x.lin.wedge.compound.
+
+  - id: when-sum-planes-plane
+    question: When is a sum of planes again a plane?
+    role: spine
+    exists: dev.lin.wedge.sums.two-ropes
+    answer: >-
+      In three dimensions always. In four dimensions $e_1\wedge e_2+e_3\wedge e_4$ is no product. One equation between the six coordinates decides, and two rows of the table of coordinates already give the plane. Every element is a sum of products of independent vectors, so half the dimension is always enough. The planes in $K^4$, which are the lines in space, are the points of a quadric.
+    opening: >-
+      Two ropes pull at a boat, at different points and in different directions. A force together with its moment is a product of two vectors in $\mathbb R^4$. Is there always one rope that has the same effect as two? That is the question whether a sum of two products is a product.
+    able:
+      - test six numbers and find the plane that belongs to them
+      - shorten a sum of products
+      - say when two lines in space meet
+    needs:
+      grassmann/what-product-vectors-remember: A product remembers its plane.
+      dimension/how-two-subspaces-meet: How two planes in four dimensions can lie.
+    atoms: [lin.wedge.algebra, lin.wedge.last-but-one, lin.wedge.shortest, lin.wedge.plane-test]
+    shows:
+      proofs: [lin.wedge.last-but-one.proof, lin.wedge.shortest.proof, lin.wedge.plane-test.proof]
+      refutes: [lin.wedge.false-sum]
+      examples: [lin.wedge.eg-thirty-five]
+    leaves:
+      geo.varieties.grassmannian: The equations for subspaces of any dimension. Only planes are treated here.
+    leads:
+      symplectic/why-there-only-even-dimensions: To take one plane away at a time also brings every alternating form into its shortest shape.
+      grassmann/how-many-lines-meet-four: Lines are points on a quadric, and to meet a line is a linear condition.
+    note: >-
+      Then count over the field with two elements. There are 35 planes and 63 elements that are not zero. The key step is to take away one plane so that nothing of two basis vectors is left. It is elimination for two rows and two columns at once. In (a) of the test nothing is divided by two, and over a field with $1+1=0$ the equation $\omega\wedge\omega=0$ says nothing. Close with x.lin.wedge.ten-ways.
+
+  - id: how-many-lines-meet-four
+    question: How many lines meet four lines?
+    role: bridge
+    exists: dev.lin.wedge.four.edges-of-a-cube
+    answer: >-
+      As many as a certain $2$ by $2$ matrix has lines that it keeps. If any two of the four lines are skew, two of them can be taken as the two axes of $K^2\oplus K^2$, the third one as the graph of the identity and the fourth one as the graph of a matrix $M$. The lines that meet all four belong to the eigenvectors of $M$. So there are two, one, none, or infinitely many over an infinite field. Over the complex numbers there is always one.
+    opening: >-
+      Take three edges of a cube of which no two meet and no two are parallel, and prolong them. How many lines meet all three? Now add a diagonal of the cube that meets none of them. How many lines meet all four?
+    able:
+      - find the lines that meet three or four given lines
+      - turn a question on lines in space into one on eigenvectors
+      - tell from one number whether there are two real lines, one or none
+    needs:
+      grassmann/when-sum-planes-plane: Lines in space are planes in a space of dimension four, and when two of them meet.
+      invariant/which-lines-map-keep: Eigenvectors and the lines that a map keeps.
+    atoms: [lin.wedge.four-lines, geo.classical-varieties.four-lines]
+    shows:
+      proofs: [lin.wedge.four-lines.proof, geo.classical-varieties.four-lines.proof]
+      refutes: [lin.wedge.false-two]
+    leads:
+      gl/how-group-act-on-lines: The four lines have two numbers that no choice of coordinates changes, the trace and the determinant of $M$. For four points on a line there is one, the cross ratio.
+    note: >-
+      The lines that meet three lines form one family, and over the real numbers they fill a hyperboloid or a surface like it. Let the reader move a point along the first edge first. Then a line through this point meets the two others in exactly one way. The second proof uses the quadric and four linear conditions. It explains the number two without any coordinates, and says less about special positions. Compare the two. The number that decides is $(\operatorname{tr}M)^2-4\det M$, and up to a square factor it is the determinant of the pairings of the four lines. Close with x.lin.wedge.cube.

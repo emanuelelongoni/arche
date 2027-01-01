@@ -5,7 +5,7 @@ status: draft
 body: |-
   $V_4 = \lbrace e, a, b, ab \rbrace$, the Klein four-group. It is abelian, so all three subgroups $\langle a \rangle$, $\langle b \rangle$, $\langle ab \rangle$ of order $2$ are normal, and any two of them meet in $\lbrace e \rbrace$. Each is minimal; none is contained in the others. This is the smallest witness: a non-trivial group of order at most $3$ is cyclic of prime order, and its only non-trivial normal subgroup is itself. The cyclic group $C_6$ is another witness, with minimal normal subgroups of orders $2$ and $3$.
 
-  *The step that breaks.* The family of non-trivial normal subgroups is not closed under intersections: the intersection of two members can be $\lbrace e \rbrace$, which is not a member. The intersection of all members exists, but it is not in the family. "Minimal" survives, as [[tech.choose-an-extremal-object]] provides it; "smallest" does not.
+  *The step that breaks.* The family of non-trivial normal subgroups is not closed under intersections: the intersection of two members can be $\lbrace e \rbrace$, which is not a member. The intersection of all members exists, but it is not in the family. In a finite group "minimal" survives, as [[tech.choose-an-extremal-object]] provides it; "smallest" does not. In an infinite group "minimal" can fail too: in $\mathbb{Z}$ every non-trivial subgroup $m\mathbb{Z}$ contains the smaller $2m\mathbb{Z}$.
 source:
   path: lessons/techniques/define-the-smallest-such-object.md
   first: 182
@@ -13,3 +13,8 @@ source:
 refutes: tech.define-the-smallest-such-object.false-smallest-nontrivial-normal-subgroup
 references:
 - tech.choose-an-extremal-object
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B39.lean
+  declaration: Arche.Lessons.Sol.L8.B39.no_smallest_nontrivial_normal
+  scope: The V_4 and C_6 witnesses, the falsity of the claim, and its truth for groups of order 2 and 3 are proved.
+    The pointer to the extremal method is left out.

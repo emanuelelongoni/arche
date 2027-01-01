@@ -1,0 +1,155 @@
+owner: dev.grp.solvable.orders.harmless-numbers
+piles:
+- name: orders
+  title: Harmless or not?
+  show: 2
+  place: before "Large sets of harmless numbers"
+  note: '*Ask the divisors.* Up to $1000$ it is enough to look for $60$ and $168$.'
+  items:
+  - id: dev.grp.solvable.orders.harmless-numbers/harmless
+    marks:
+      purpose: is-the-order-harmless
+      capability: apply
+      about:
+      - grp.layers.orders
+      needs: []
+      world: all finite groups
+      load: 2
+      belief: Only the orders of simple groups allow groups that are not solvable.
+    form: choice
+    many: true
+    question: For which numbers is every group with so many elements solvable?
+    options:
+    - $300$
+    - $336$
+    - $200$
+    - $570$
+    - $999$
+    notes:
+    - $60$ divides it.
+    - $168$ divides it.
+    - ''
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    - 4
+    explanation: $300$ is a multiple of $60$, and $336$ of $168$. The others are multiples of neither, and they are below
+      $1000$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/construct
+    marks:
+      purpose: fill-up-with-a-cyclic-group
+      capability: apply
+      about:
+      - grp.layers.orders
+      needs: []
+      world: all finite groups
+      load: 2
+      belief: A group with a multiple of 60 elements is never solvable.
+    form: choice
+    question: $60$ divides $n$. What follows?
+    options:
+    - At least one group with $n$ elements is not solvable.
+    - No group with $n$ elements is solvable.
+    - Every group with $n$ elements contains $A_5$.
+    notes:
+    - ''
+    - What about the cyclic one?
+    - What about the cyclic one?
+    answer: 0
+    explanation: $A_5 \times C_{n/60}$ is not solvable. The cyclic group with $n$ elements is.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/closed-sets
+    marks:
+      purpose: is-the-set-closed-under-divisors
+      capability: recognise
+      about:
+      - grp.solvable.solvable-orders-reduce-to-simple
+      needs: []
+      world: the positive integers
+      load: 2
+      belief: Any set of orders without simple groups will do.
+    form: choice
+    many: true
+    question: Which sets contain with each number all its divisors?
+    options:
+    - the odd numbers
+    - the numbers up to $59$
+    - the powers of $2$
+    - all numbers except $60, 168, 360, 504, 660$
+    notes:
+    - ''
+    - ''
+    - ''
+    - $120$ belongs to it, and $60$ does not.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: A divisor of an odd number is odd, one of a power of $2$ is a power of $2$, and a divisor is never larger.
+      But $60$ divides $120$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/count-the-dangerous
+    marks:
+      purpose: count-orders-with-non-solvable-groups
+      capability: apply
+      about:
+      - grp.solvable.false-one-p-complement-implies-solvable
+      needs: []
+      world: numbers up to 500
+      load: 2
+      belief: One adds the two numbers of multiples.
+    form: numbers
+    question: Count the numbers up to $500$.
+    rows:
+    - multiples of $60$
+    - multiples of $168$
+    - multiples of both
+    - numbers for which some group is not solvable
+    answer:
+    - 8
+    - 2
+    - 0
+    - 10
+    explanation: $500 = 8 \cdot 60 + 20$ and $500 = 2 \cdot 168 + 164$. The smallest multiple of both is $840$, and it is
+      larger than $500$. So nothing is counted twice, and there are $8 + 2 = 10$. One number in fifty, and the other $490$
+      allow only solvable groups.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.grp.solvable.orders.harmless-numbers/hundred-and-twenty
+    marks:
+      purpose: what-a-non-solvable-group-must-contain
+      capability: explain
+      about:
+      - grp.solvable.solvable-equivalent-definitions
+      needs: []
+      world: 120 elements
+      load: 3
+      belief: It must be simple itself, or have $A_5$ as a subgroup.
+    form: choice
+    question: A group with $120$ elements is not solvable. What is true for certain?
+    options:
+    - One layer of it is the group $A_5$.
+    - It is simple.
+    - It has a subgroup with $60$ elements.
+    notes:
+    - ''
+    - $S_5$ is not.
+    - The $120$ matrices with two rows, entries modulo $5$ and determinant $1$ have none.
+    answer: 0
+    explanation: If one refines a chain of normal subgroups until all layers are simple, one layer does not commute. Its order
+      divides $120$, and only $60$ is possible. So this layer is $A_5$, and the other one has two elements. $S_5$ and $A_5
+      \times C_2$ contain $A_5$. But the matrices with two rows, entries modulo $5$ and determinant $1$ have $-1$ as their
+      only element of order $2$, and $A_5$ has $15$ such elements. So there $A_5$ appears only as a quotient.
+    lean:
+      scope: To be written.
+      status: open

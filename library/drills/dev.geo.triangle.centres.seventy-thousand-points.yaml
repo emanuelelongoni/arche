@@ -1,0 +1,124 @@
+owner: dev.geo.triangle.centres.seventy-thousand-points
+piles:
+- name: fixed-points
+  title: Where can it be?
+  show: 2
+  note: '*Do not look for the centre.* Look for the maps that carry the triangle to itself.'
+  items:
+  - id: dev.geo.triangle.centres.seventy-thousand-points/isosceles-weights
+    marks: {purpose: use-a-symmetry, capability: apply, about: [geo.shapes.centre-symmetry], needs: [], world: a triangle with two equal sides, load: 1}
+    form: numbers
+    question: A triangle has the corners $(-3, 0)$, $(3, 0)$ and $(0, 8)$. The point of a certain centre has the second coordinate $5$. What is its first
+      coordinate?
+    rows:
+    - the first coordinate
+    answer:
+    - 0
+    explanation: The reflection $(x, y) \mapsto (-x, y)$ carries the triangle to itself. So the point lies on the axis $x = 0$, whatever the centre is.
+      The number $5$ is not needed. It is only there to make one compute. The second coordinate depends on the rule, the first one does not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.centres.seventy-thousand-points/seen-equilateral
+    marks: {purpose: read-symmetry-backwards, capability: explain, about: [geo.shapes.centre-symmetry], needs: [], world: two centres, load: 2, belief: 'If
+        all known centres agree, the triangle must be equilateral.'}
+    form: yesno
+    question: In a certain triangle the centroid and the circumcentre are the same point. Can one conclude that the triangle is equilateral?
+    answer: true
+    explanation: Put the common point at $0$. Then $a + b + c = 0$ and $|a| = |b| = |c| = R$. From $|a + b|^2 = |c|^2$ one gets $2\langle a, b\rangle =
+      -R^2$, so $|a - b|^2 = 3R^2$, and the same holds for the other sides.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.centres.seventy-thousand-points/rule-with-names
+    marks: {purpose: test-the-rule, capability: recognise, about: [geo.shapes.centre], needs: [], world: rules for triangles, load: 1}
+    form: choice
+    question: Which of these rules is a centre?
+    options:
+    - the common point of the three bisectors of the angles
+    - the middle of the side $AB$
+    - the point $(0, 0)$ for every triangle
+    - the corner with the largest first coordinate
+    notes:
+    - ''
+    - The rule asks for the names of two corners.
+    - Move the triangle. The point must go along.
+    - Turn the triangle.
+    answer: 0
+    explanation: 'This rule needs no names, and similarities keep angles and halves of angles. The three other rules prefer something: a name, a place in
+      the plane, or a direction. Turn or shift the triangle, or call its corners by other names, and the point does not go along.'
+    lean:
+      status: open
+      scope: To be written.
+- name: which-rules
+  title: Which maps does it respect?
+  show: 2
+  note: '*What is it made of?* Averages and lines survive every affine map, distances and right angles do not.'
+  items:
+  - id: dev.geo.triangle.centres.seventy-thousand-points/affine-or-not
+    marks: {purpose: see-what-a-rule-uses, capability: recognise, about: [geo.shapes.centre], needs: [], world: constructions in a triangle, load: 1}
+    form: choice
+    many: true
+    question: Which of these points are carried along by *every* bijective affine map, that is, the map carries the point of the triangle to the point of
+      the image?
+    options:
+    - the common point of the medians
+    - the common point of the altitudes
+    - the middle between the centroid and one named corner, if the names are carried along
+    - the centre of the inscribed circle
+    notes:
+    - ''
+    - An affine map may destroy right angles.
+    - ''
+    - An affine map may destroy equal distances.
+    answer:
+    - 0
+    - 2
+    explanation: Middles and medians are described by averages and lines. (The third point is no centre, since it asks for a name. But affine maps respect
+      it.) Altitudes and bisectors speak of angles, and a map such as $(x, y) \mapsto (2x, y)$ changes angles. It is tempting to think that whatever is
+      a centre goes along with every map. A centre has to do so only for similarities.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.centres.seventy-thousand-points/choose-equilateral
+    marks: {purpose: reduce-to-one-triangle, capability: select, about: [geo.shapes.centre-symmetry, geo.shapes.false-stretch], needs: [], world: theorems
+        on triangles, load: 2, belief: One may always assume that a triangle is equilateral.}
+    form: choice
+    question: For which theorem is it enough to prove it for the equilateral triangle?
+    options:
+    - The medians divide the triangle into six parts of equal area.
+    - The altitudes meet in one point.
+    - The three bisectors meet in one point.
+    - The largest side is opposite to the largest angle.
+    notes:
+    - ''
+    - Do affine maps carry altitudes to altitudes?
+    - Do affine maps carry bisectors to bisectors?
+    - Do affine maps keep the order of lengths?
+    answer: 0
+    explanation: 'Affine maps carry medians to medians and multiply all areas by the same factor. In the equilateral triangle the six parts are congruent.
+      The theorems on altitudes and on bisectors are true, too, but this proof would be wrong for them: an affine map does not carry altitudes to altitudes
+      or bisectors to bisectors. The simple case is enough only if the maps keep every word of the statement.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.centres.seventy-thousand-points/more-maps-fewer-rules
+    marks: {purpose: count-the-rules, capability: explain, about: [geo.shapes.centre], needs: [], world: rules and maps, load: 2}
+    form: choice
+    question: Suppose one demands less, namely that a rule goes along only with the shifts. What happens to the number of rules?
+    options:
+    - There are more rules, since each centre is still allowed.
+    - There are fewer rules, since shifts are only a part of the similarities.
+    - Only the centroid is left.
+    - There are none, because a shift has no fixed point.
+    notes:
+    - ''
+    - A condition for fewer maps is easier to satisfy.
+    - That happens if one demands more.
+    - No shift carries a triangle to itself, except the identity, so nothing is forbidden.
+    answer: 0
+    explanation: For example the point one unit to the right of the centroid is allowed now. Turns would not respect it. One expects fewer rules from fewer
+      maps. But each map is a demand on the rule. Fewer demands leave more rules.
+    lean:
+      status: open
+      scope: To be written.

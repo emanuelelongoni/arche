@@ -1,0 +1,175 @@
+// The mathematics of the pieces, without a page.
+const hyp = Math.hypot;
+export const range = (n) => [...Array(n).keys()];
+
+// ---- three judges: the original is flat, the copy has n teeth of the height h that take up the share p of the paper
+export const toothed = (n, h, p) => ({ gap: h, area: (p * h) / 2, length: 1 - p + 2 * n * hyp(h, p / (2 * n)) });
+export const teeth = (n, h, p) => [[0, 0], ...range(n).flatMap((i) => [[(i + 0.5 - p / 2) / n, 0], [(i + 0.5) / n, h], [(i + 0.5 + p / 2) / n, 0]]), [1, 0]];
+export const moods = ({ gap, area, length }) => [gap <= 0.05 ? 0 : gap >= 0.5 ? 2 : 1, area <= 0.05 ? 0 : area >= 0.25 ? 2 : 1, length - 1 <= 0.1 ? 0 : length - 1 >= 1 ? 2 : 1];
+export const judgeWords = (m) => (m.includes(0) && m.includes(2) ? "One judge is content, and another one is furious." : m.every((x) => x === 0) ? "All three are content." : m.includes(0) ? "One at least is content. Nobody is furious." : m.includes(2) ? "Nobody is content." : "Nobody is content, and nobody is furious.");
+
+// ---- the leash
+export const lines = { person: [[0, 1.3], [2, 2.3], [4.4, 1.1], [6.2, 1.9], [8, 1.3]], dog: [[0, 0.5], [3.9, 0.9], [2.3, 2.9], [5, 2.7], [5.9, 0.1], [8, 0.6]] };
+/** The place after the share s of the whole length. */
+export function along(P, s) {
+  const d = P.slice(1).map((p, i) => hyp(p[0] - P[i][0], p[1] - P[i][1]));
+  let rest = s * d.reduce((a, b) => a + b, 0), i = 0;
+  while (i < d.length - 1 && rest > d[i]) rest -= d[i++];
+  const u = Math.min(1, rest / d[i]);
+  return P[i].map((v, k) => v + (P[i + 1][k] - v) * u);
+}
+export const apart = (s, t, L = lines) => {
+  const p = along(L.person, s), q = along(L.dog, t);
+  return hyp(p[0] - q[0], p[1] - q[1]);
+};
+/** The shortest leash for hopping from stone to stone, by the table. */
+export function hops(d) {
+  const c = [];
+  d.forEach((row, i) => {
+    c.push([]);
+    row.forEach((v, j) => {
+      const before = [i && c[i - 1][j], j && c[i][j - 1], i && j && c[i - 1][j - 1]].filter((_, k) => [i, j, i && j][k]);
+      c[i].push(before.length ? Math.max(v, Math.min(...before)) : v);
+    });
+  });
+  return c.at(-1).at(-1);
+}
+const fine = 160;
+export const shortest = (L = lines) => hops(range(fine + 1).map((i) => range(fine + 1).map((j) => apart(i / fine, j / fine, L))));
+/** Walk from [s, t] towards the goal, never back, as far as the leash allows. */
+export function pull([s, t], [a, b], leash) {
+  const goal = [Math.min(1, Math.max(s, a)), Math.min(1, Math.max(t, b))], h = 0.004;
+  for (let k = 0; k < 600; k++) {
+    const ds = Math.min(h, goal[0] - s), dt = Math.min(h, goal[1] - t);
+    const next = [[s + ds, t + dt], [s + ds, t], [s, t + dt]].find(([x, y]) => (x > s || y > t) && apart(x, y) <= leash);
+    if (!next) break;
+    [s, t] = next;
+  }
+  return [s, t];
+}
+export const leashWords = ([s, t], leash) => {
+  const now = `The two are ${apart(s, t).toFixed(2)} apart, and the leash is ${leash.toFixed(2)} long.`;
+  if (s > 0.999 && t > 0.999) return `${now} Both have arrived. Does a shorter leash do as well?`;
+  const S = Math.min(1, s + 0.004), T = Math.min(1, t + 0.004), free = [[S, t], [s, T], [S, T]].some(([a, b]) => (a > s || b > t) && apart(a, b) <= leash);
+  return free ? now : `${now} Neither of them can go on. Begin again, or take a longer leash.`;
+};
+
+// ---- the report: n = 8 parts, her walk by slopes on 16 parts of the hour
+export const walks = [
+  [0.2, 0.2, 1, 1, 1, 0.6, -1, -1, -1, -0.6, -0.6, -0.6, -0.6, -0.6, -1, -1],
+  [0.6, -0.6, -0.6, 0.2, 0.2, 0.2, -1, -1, -1, 0.6, 0.6, 0.6, 0.6, 0.6, 0.2, 1],
+  [0.2, 0.2, 0.6, 0.6, 0.6, 1, 1, 1, 1, 1, 0.2, 1, 1, -1, -1, -0.2],
+];
+export const place = (slopes, t) => slopes.reduce((sum, v, i) => sum + v * Math.max(0, Math.min(1 / 16, t - i / 16)), 0);
+export const reported = (answers, t) => answers.reduce((sum, yes, i) => sum + (yes ? 1 : -1) * Math.max(0, Math.min(1 / 8, t - (i + 1) / 8)), 0);
+export const errorOf = (slopes, answers) => Math.max(...range(16 * (answers.length + 1) + 1).map((k) => Math.abs(place(slopes, k / 128) - reported(answers, k / 128))));
+/** The question of the proof: is she at the end of the part at c or above it? */
+export function byRule(slopes, late = true) {
+  const out = [];
+  for (let k = 1; k < 8; k++) out.push(place(slopes, (k + (late ? 1 : 0)) / 8) >= reported(out, k / 8) - 1e-12);
+  return out;
+}
+export const reportWords = (slopes, answers) => {
+  const e = errorOf(slopes, answers), ok = e <= 0.125 + 1e-9, said = answers.length ? `Your answers: ${answers.map((a) => (a ? "yes" : "no")).join(", ")}.` : "The first eighth of the hour is told without an answer.";
+  if (!ok) return `${said} The error has become ${e.toFixed(3)}. Go back, perhaps more than one step.`;
+  return `${said} The error is ${e.toFixed(3)} at most so far.${answers.length === 7 ? " You are done, with seven answers." : ""}`;
+};
+
+// ---- tacking: north from 0 to 1, in 200 small steps
+export const channels = {
+  wide: { name: "straight", half: 0.2, mid: () => 0 },
+  narrow: { name: "straight and narrow", half: 0.1, mid: () => 0 },
+  bent: { name: "bent", half: 0.07, mid: (t) => 0.13 * Math.sin(6.6 * t) },
+};
+const M = 200;
+const inside = (c, k, x) => Math.abs(x - c.mid(k / M)) <= c.half + 1e-9;
+/** From the small step k at x in the direction dir: at most `most` small steps, not over the bank. */
+export function sail(c, [k, x], dir, most = M) {
+  while (most-- > 0 && k < M && inside(c, k + 1, x + dir / M)) (k++, (x += dir / M));
+  return [k, x];
+}
+/** The fewest turns: go on to the bank each time, begin to one side or to the other. */
+export function fewest(c) {
+  return Math.min(...[1, -1].map((dir) => {
+    let at = [0, 0], turns = 0;
+    for (;;) {
+      at = sail(c, at, dir);
+      if (at[0] === M) return turns;
+      (turns++, (dir = -dir));
+      if (turns > 99) return Infinity;
+    }
+  }));
+}
+export const tackWords = (c, k, turns, dir) => {
+  const way = `${turns} ${turns === 1 ? "turn" : "turns"} so far, ${((Math.SQRT2 * k) / M).toFixed(2)} miles sailed, ${(k / M).toFixed(2)} miles to the north.`;
+  if (k < M) return `${way} You are sailing to the ${dir > 0 ? "north-east" : "north-west"}.`;
+  return `You have arrived with ${turns} ${turns === 1 ? "turn" : "turns"}, after 1.41 miles. ${turns > fewest(c) ? "It can be done with fewer turns." : "Nobody can do it with fewer turns."}`;
+};
+
+// ---- the forest: a walk with five points
+export const lengthOf = (P) => P.slice(1).reduce((sum, p, i) => sum + hyp(p[0] - P[i][0], p[1] - P[i][1]), 0);
+/** The least width. It occurs across a side of the hull, so the directions across all lines through two of the points are enough. */
+export function narrowest(P) {
+  let best = { width: Infinity };
+  const across = P.flatMap((p, i) => P.slice(i + 1).map((q) => [p[1] - q[1], q[0] - p[0]])).map(([x, y]) => [x, y, hyp(x, y)]).filter((v) => v[2] > 1e-9).map(([x, y, r]) => [x / r, y / r]);
+  for (const [c, s] of across.length ? across : [[0, 1]]) {
+    const v = P.map((p) => p[0] * c + p[1] * s), lo = Math.min(...v), hi = Math.max(...v);
+    if (hi - lo < best.width) best = { width: hi - lo, dir: [c, s], lo, hi };
+  }
+  return best;
+}
+export const needed = (P) => lengthOf(P) / narrowest(P).width;
+export const forestWords = (P) => {
+  const w = narrowest(P).width;
+  if (w < 0.02) return "In one direction this walk has no width at all. It can stay inside a strip for ever, however long it is.";
+  const n = needed(P), size = n.toFixed(3);
+  return `Made larger or smaller until it is 1 mile wide in its narrowest direction, this walk is ${size} miles long. ${n < 2.285 ? "That is very close to the best walk." : n < 2.309 ? "That is better than two sides of the triangle." : "Can you make it shorter?"}`;
+};
+
+// ---- a moment late
+const cap = ([x, y], most) => {
+  const r = hyp(x, y);
+  return r > most ? [(x * most) / r, (y * most) / r] : [x, y];
+};
+export const rinks = {
+  round: { name: "round", start: [1, 0], sign: ([x, y]) => ((k) => cap([k * x - 2 * Math.PI * y, k * y + 2 * Math.PI * x], 9))(5 * (1 - x * x - y * y)) },
+  waves: { name: "waves", start: [-1.8, 0], sign: ([x, y]) => [3.6, 5 * Math.sin(4 * x + 2 * y)] },
+};
+const STEPS = 1200;
+/** The movement with the delay, as STEPS + 1 places. For the delay 0 the midpoint rule. */
+export function skate({ start, sign }, delay) {
+  const lag = Math.round(delay * STEPS), out = [start], h = 1 / STEPS;
+  for (let k = 0; k < STEPS; k++) {
+    const p = out[k];
+    let v;
+    if (lag) {
+      const a = sign(out[Math.max(0, k - lag)]), b = sign(out[Math.max(0, k + 1 - lag)]);
+      v = a.map((u, i) => (u + b[i]) / 2);
+    } else v = sign(sign(p).map((u, i) => p[i] + (u * h) / 2));
+    out.push(p.map((u, i) => u + h * v[i]));
+  }
+  return out;
+}
+export const greatestGap = (P, Q) => Math.max(...P.map((p, k) => hyp(p[0] - Q[k][0], p[1] - Q[k][1])));
+export const lateWords = (delay, gap) => `She is ${delay.toFixed(2)} late. The greatest gap between her and somebody who obeys at once is ${gap.toFixed(2)}.`;
+
+// ---- two clocks: slow by r seconds a day, watched for T days, hands of the length 1
+export const lagAngle = (r, T) => (2 * Math.PI * r * T) / 43200;
+export const clockGap = (r, T) => 2 * Math.sin(Math.min(Math.PI, lagAngle(r, T)) / 2);
+const count = (v, one, many) => ((n) => `${n} ${n === 1 ? one : many}`)(+v.toFixed(v < 9.95 ? 1 : 0));
+export const daysWords = (T) => (T < 365.25 ? count(T, "day", "days") : count(T / 365.25, "year", "years"));
+export const rateWords = (r) => (r >= 0.95 ? count(r, "second", "seconds") : `${+r.toPrecision(2)} of a second`);
+export const clockWords = (r, T, allowed) => {
+  const g = clockGap(r, T), ok = g <= allowed;
+  let d = 3;
+  while (!ok && +g.toFixed(d) <= allowed) d++;
+  return `Slow by ${rateWords(r)} a day. During ${daysWords(T)} the greatest gap between the tips is ${g < 0.001 ? "less than 0.001" : g.toFixed(d)}, measured in hands. ${ok ? `That is as close as you ask, ${allowed.toFixed(2)} at most.${T < 36000 ? " Now look ten times as long." : ""}` : g > 1.9999 ? "The hands have been opposite. No gap can be larger." : `You allow only ${allowed.toFixed(2)}. Make the clock better.`}`;
+};
+
+// ---- the screw: the gap between the movement for z and the movement for 0, at the time t
+export const families = {
+  clock: { name: "the slow clock", gap: (z, t) => 2 * Math.abs(Math.sin((z * t) / 2)), upTo: (z, T) => 2 * Math.sin(Math.min(Math.PI, z * T) / 2), ever: () => 2 },
+  outing: { name: "the short outing", gap: (z, t) => Math.max(0, 1 - Math.abs(t - z) / z), upTo: (z, T) => (T >= z ? 1 : T / z), ever: () => 1 },
+};
+export const screwAt = (v) => 10 ** -v;
+export const gapWords = (g) => (g === 0 ? "0" : g < 0.001 ? "below 0.001" : g.toFixed(3));

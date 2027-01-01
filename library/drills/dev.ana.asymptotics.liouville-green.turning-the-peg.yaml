@@ -1,0 +1,163 @@
+owner: dev.ana.asymptotics.liouville-green.turning-the-peg
+piles:
+- name: peg
+  title: Turn the peg
+  show: 2
+  place: after the theorem
+  note: '*Energy over frequency stays.* The width goes like $q^{-1/4}$.'
+  items:
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/fifth
+    marks:
+      purpose: apply-invariant
+      capability: apply
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 1
+      belief: The energy goes with the square of the frequency.
+    form: numbers
+    question: 'The tone is raised slowly by a fifth: the frequency is multiplied by $\frac32$. By which factor is the energy multiplied, and by which factor
+      the *square* of the width?'
+    rows:
+    - energy
+    - square of the width
+    answer:
+    - 3/2
+    - 2/3
+    explanation: $\frac E{\text{frequency}}$ stays the same. The width goes like $q^{-1/4}$, one over the root of the frequency, so its square is divided
+      by $\frac32$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/there-and-back
+    marks:
+      purpose: way-does-not-matter
+      capability: apply
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 1
+      belief: All the work of the hand stays in the string.
+    form: choice
+    question: The peg is turned up slowly by an octave, and then slowly back. What about the energy at the end, compared with the beginning?
+    options:
+    - It is four times as large.
+    - It is about the same.
+    - It is twice as large.
+    notes:
+    - Would lowering the tone also add energy?
+    - ''
+    - Which frequency has the string at the end?
+    answer: 1
+    explanation: Only the frequencies at the beginning and at the end count, and these agree. On the way back the hand gets its work back.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/frequency-or-stiffness
+    marks:
+      purpose: q-is-a-square
+      capability: explain
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 1
+      belief: The width goes like one over the frequency.
+    form: choice
+    question: The *stiffness* $q$ is slowly made $16$ times as large. By which number is the width divided?
+    options:
+    - $2$
+    - $4$
+    - $16$
+    notes:
+    - ''
+    - That is how much the frequency grows.
+    - That is how much $q$ grows.
+    answer: 0
+    explanation: $16^{1/4} = 2$. The frequency is $4$ times as large.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/sudden
+    marks:
+      purpose: sudden-change
+      capability: apply
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 2
+      belief: The rule for a slow change holds for a jump too.
+    form: numbers
+    question: The frequency is *suddenly* made $3$ times as large. By which factor does the energy grow if the string is just at the end of a swing? By
+      which if it is just passing the middle?
+    rows:
+    - end of a swing
+    - middle
+    answer:
+    - 9
+    - 1
+    explanation: At the end of a swing the energy is $\frac12\lambda^2qu^2$, and $q$ becomes $9$ times as large. In the middle all the energy is motion,
+      and it does not change at first.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/flaw-small-residue
+    marks:
+      purpose: error-can-add-up
+      capability: explain
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 3
+      belief: A bounded error in the equation gives just a bounded error in the solution.
+    form: choice
+    question: '"$a\cos(\lambda S)$ satisfies the equation up to $a''''\cos(\lambda S)$, which is bounded. So it differs from a solution at most by a constant
+      times $1$, and nothing better can be said." What does the clock show?'
+    options:
+    - The error in the equation is $0$.
+    - The error grows with $\lambda$.
+    - The error of the solution is even at most a constant times $\frac1\lambda$.
+    notes:
+    - Only if $a'' = 0$.
+    - Look at the theorem.
+    - ''
+    answer: 2
+    explanation: In the time of the clock the error is $\frac1\lambda\int\sin(\lambda(s - \sigma))\,r\,v\,d\sigma$. A stiff string answers a bounded force
+      with a deflection of the size $\frac1\lambda$ only.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.liouville-green.turning-the-peg/zero-stiffness
+    marks:
+      purpose: where-it-fails
+      capability: recognise
+      about:
+      - ana.asymptotics.liouville-green
+      needs: []
+      world: real
+      load: 1
+      belief: The theorem holds for every stiffness.
+    form: choice
+    question: For which $q$ on $[0, 1]$ does the theorem say nothing?
+    many: true
+    options:
+    - $1 + 3t$
+    - $t$
+    - $1$ up to $t = \frac12$, then $4$
+    - $e^{-t}$
+    notes:
+    - ''
+    - Look at $t = 0$.
+    - Is it differentiable?
+    - ''
+    answer:
+    - 1
+    - 2
+    explanation: It needs $q > 0$ on all of $[0, 1]$, and two continuous derivatives. $q(t) = t$ is $0$ at $0$, and a jump is not even continuous.
+    lean:
+      status: open
+      scope: To be written.

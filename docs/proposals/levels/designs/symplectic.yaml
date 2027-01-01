@@ -1,0 +1,82 @@
+title: In pairs
+question: How does an alternating form pair off the vectors?
+answer: >-
+  In an alternating form no vector sees itself, so none can be split off alone. But each vector that sees anything has a partner, and the two can be split off together. So the vectors that see something come in pairs, the rank is even, and there is only one form of each rank. The pairs are also the reason why the determinant of an alternating matrix is a square, and why a linear map that keeps such a form does more than keep the volume. The shadow of a ball on the plane of a pair does not get smaller.
+belongs: >-
+  A reading belongs if it is about alternating forms on vector spaces, their normal form, or the maps that keep them. Products of vectors as such belong with grassmann, symmetric forms with quadratic, matchings with matching-c, and flows in phase space with phase-space.
+readings:
+  - id: why-there-only-even-dimensions
+    question: Why do alternating forms come in pairs?
+    role: spine
+    exists: dev.lin.skew.even.stakes
+    answer: >-
+      Because $b(v,v)=0$, a vector $e$ cannot be split off alone. If $b(e,f)=1$ for some $f$, the plane of $e$ and $f$ can be split off. What is left has two dimensions less. In the end only vectors remain that see nothing. So every alternating matrix has an even rank, and an odd one has the determinant $0$. A subspace in which nobody sees anybody has at most half the dimension of a space without such a rest.
+    opening: >-
+      Rock beats scissors, scissors beat paper, paper beats rock, and the loser pays the winner. Change the three stakes as you like. There is always a way to mix the three moves such that no reply of the opponent wins or loses on average. With four moves this need not be so. What is it about the number three?
+    able:
+      - bring an alternating matrix into its normal form
+      - say why the determinant is zero for odd size, also where one cannot divide by two
+      - find the largest subspaces on which a form vanishes
+    needs:
+      nearest/what-form-say-without-lengths: Forms, their matrices, and what it means that two vectors are perpendicular.
+      determinant/why-there-only-one-alternating: The sum over permutations, and why the transpose has the same determinant.
+      quadratic/how-form-made-diagonal: For symmetric forms one vector at a time is split off.
+    atoms: [lin.forms.alternating, lin.skew.rank, lin.exterior.odd-alternating, lin.skew.half]
+    shows:
+      proofs: [lin.forms.alternating.proof, lin.skew.rank.proof, lin.exterior.odd-alternating.proof-by-the-transpose, lin.exterior.odd-alternating.proof-by-pairing-permutations, lin.skew.half.proof]
+      compares: [lin.exterior.odd-alternating.comparison]
+    leads:
+      symplectic/why-skew-determinant-square: For even size the terms of the determinant do not cancel. What do they add up to?
+      extensions-modules/what-common-extensions-modules-groups: The commutators in a central extension form an alternating map. If a finite group $G$ has a centre $Z$ of prime order and $G/Z$ is commutative, then the index of $Z$ is a square.
+    note: >-
+      The mixture has the weights of the opposite stakes, and with stakes of the usual signs they are all positive. For other signs the numbers may be negative, and then it is no mixture of moves. Say this. The wrong turn is to look for a vector with $b(v,v)\ne0$, as for symmetric forms. The first proof for odd size divides by two. Over the field with two elements one needs the second one, or letters.
+
+  - id: why-skew-determinant-square
+    question: Why is the determinant of a skew matrix a square?
+    role: spine
+    exists: dev.lin.skew.square.six-numbers
+    answer: >-
+      Because the matrix is a sum of planes, and the highest power of this sum is a multiple of the volume. The factor is the Pfaffian, a sum over all ways to pair off the indices. Under a change of the basis it is multiplied by the determinant of the change, and the matrix is multiplied by this determinant twice. So the determinant of the matrix is the square of the Pfaffian. For four rows it is the expression that decides whether a sum of planes is a plane. For odd size the Pfaffians that one gets by leaving out one index solve the homogeneous system.
+    opening: >-
+      Write six whole numbers above the diagonal of a table with four rows, and below the diagonal the same numbers with the opposite sign. The determinant is a sum of products of four numbers. Calculate it. It is a square, every time.
+    able:
+      - calculate a Pfaffian by pairings and by expansion
+      - use it to solve a homogeneous system of odd size
+      - explain by a change of the basis why the determinant is a square
+    needs:
+      symplectic/why-there-only-even-dimensions: The normal form of an alternating matrix.
+      grassmann/when-sum-planes-plane: Sums of planes and their square.
+      grassmann/what-map-do-to-products: What a map does to the top product.
+    atoms: [comb.matchings.pfaffian, lin.skew.volume, lin.skew.odd-kernel]
+    shows:
+      proofs: [comb.matchings.pfaffian.proof-by-a-normal-form, lin.skew.volume.proof, lin.skew.odd-kernel.proof]
+    leads:
+      matching-c/how-matching-found-by-algebra: Pairings are perfect matchings. With letters for the lines of a graph the determinant tells whether there is one.
+      symplectic/what-symplectic-matrices-preserve: A map that keeps the form keeps its highest power, so it keeps the volume with its sign.
+    note: >-
+      That the determinant of a matrix of whole numbers is a square of a rational number follows at once from the normal form. That the root is a polynomial in the entries is more, and here letters help. Say both. The proof that lays two pairings over each other belongs with matchings. Do not divide by $n!$ over a field where it is zero. Close with x.lin.skew.tournament.
+
+  - id: what-symplectic-matrices-preserve
+    question: Can a ball be pressed into a thin tube?
+    role: bridge
+    exists: dev.lin.skew.keep.thin-tube
+    answer: >-
+      It depends on what must stay the same. If only the volume counts, yes. A symplectic matrix keeps the sum of the areas of the shadows on the planes of the pairs. It keeps the volume too, because the volume is made from this form. But it can press a ball into a tube only if the two thin directions are not partners. On the plane of a pair the shadow of the ball never gets smaller. And with $\lambda$ also $\frac1\lambda$ is an eigenvalue.
+    opening: >-
+      Clay can be rolled into a thread as thin as you like, and the volume stays the same. In mechanics the state of a body consists of places and momenta. Motion keeps the volume there too. Take a ball of states, that is, of uncertainty. Can one move it so that the place and the momentum in one direction both become almost certain?
+    able:
+      - test whether a matrix is symplectic
+      - find out which tubes admit the ball
+      - find the partners among the eigenvalues
+    needs:
+      symplectic/why-there-only-even-dimensions: Pairs of partners.
+      symplectic/why-skew-determinant-square: The highest power of the form is a volume.
+      grassmann/what-product-vectors-remember: The area of a parallelogram in a space of any dimension.
+      invariant/what-eigenvalue-depend-on: Eigenvalues and their multiplicities.
+    atoms: [geo.mechanics.symplectic-determinant, geo.mechanics.eigenvalues, lin.skew.shadow, geo.mechanics.squeezing]
+    shows:
+      proofs: [geo.mechanics.symplectic-determinant.proof, geo.mechanics.eigenvalues.proof, lin.skew.shadow.proof, geo.mechanics.squeezing.proof]
+    leads:
+      phase-space/no-local-shape: Gromov proved the same for all smooth maps that keep the form in every point. This is much harder.
+    note: >-
+      The image is an ellipsoid, and its shadow on the plane of a pair is a filled ellipse with at least the area of the disc. In a linear map this follows from two rows of the matrix. Say clearly that the uncertainty principle of quantum mechanics is another statement, and only alike. The proof for the determinant should be the one with the power of the form. The one with the eigenvalues can be compared in a line. Close with x.lin.skew.tubes.

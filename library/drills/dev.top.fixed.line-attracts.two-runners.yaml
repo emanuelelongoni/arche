@@ -1,0 +1,234 @@
+owner: dev.top.fixed.line-attracts.two-runners
+piles:
+- name: words
+  title: Does it hold? Does it attract?
+  show: 2
+  place: after the two words
+  note: '*Ask both questions.* Follow one orbit that starts very near the point, first on the way and then in the long run.'
+  items:
+  - id: dev.top.fixed.line-attracts.two-runners/sort
+    marks:
+      purpose: stable-or-attracting
+      capability: recognise
+      about:
+      - top.fixed.words
+      needs: []
+      world: line
+      load: 1
+      belief: Stable means that the orbit converges.
+    form: choice
+    question: For which of these steps on the line is $0$ stable?
+    many: true
+    options:
+    - $-x$
+    - $x$
+    - $2x$
+    - $\frac x3$
+    notes:
+    - ''
+    - ''
+    - Follow a small number.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $-x$ and the identity keep all distances. For $\frac x3$ the distances shrink. For $2x$ every point other than $0$ is carried away.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.line-attracts.two-runners/quantifiers
+    marks:
+      purpose: read-the-definition
+      capability: explain
+      about:
+      - top.fixed.words
+      needs: []
+      world: any
+      load: 2
+      belief: One orbit that goes away is enough.
+    form: choice
+    question: What must one show to prove that $p$ is *not* stable?
+    options:
+    - There is one start whose orbit gets away from $p$.
+    - There is a distance $\varepsilon$ that orbits from arbitrarily near starts reach.
+    - Every orbit goes far away.
+    notes:
+    - Perhaps nearer starts stay.
+    - ''
+    - That is much more than needed.
+    answer: 1
+    explanation: 'The definition says: for every $\varepsilon$ there is a $\delta$. Its negation says: there is an $\varepsilon$ such that no $\delta$ will
+      do. So for this one $\varepsilon$ there are starts as near as you like whose orbits are at some time at least $\varepsilon$ away.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.line-attracts.two-runners/gate-later
+    marks:
+      purpose: stable-elsewhere
+      capability: apply
+      about:
+      - top.fixed.words
+      - top.fixed.false-attracts
+      needs: []
+      world: interval
+      load: 1
+      belief: The rule of the step alone decides.
+    form: yesno
+    question: The runners move from $x$ to $x + \frac12x(1 - x)$, and $0$ and $1$ are now *two different* places, the ends of a straight track. Is $1$ stable
+      now?
+    answer: true
+    explanation: Near $1$ all points move towards $1$ and stay below it. The runners from near $0$ are not near $1$ any more. It was the gluing of the two
+      ends that spoiled stability.
+    lean:
+      status: open
+      scope: To be written.
+- name: line
+  title: What the line forces
+  show: 2
+  place: after the theorem for the line
+  note: '*Continuous, on a line, attracting.* Which of the three is missing?'
+  items:
+  - id: dev.top.fixed.line-attracts.two-runners/jump-over
+    marks:
+      purpose: direction-of-the-step
+      capability: explain
+      about:
+      - top.fixed.line-attracts
+      needs: []
+      world: line
+      load: 2
+      belief: Every step comes nearer.
+    form: choice
+    question: Let $f$ be continuous on the line, and let $0$ attract everything closer than $1$. What can happen for $x = \frac12$?
+    many: true
+    options:
+    - $f(x) = \frac34$
+    - $f(x) = -\frac34$
+    - $f(x) = 0$
+    - $f(x) = \frac12$
+    notes:
+    - This is more than $x$.
+    - ''
+    - ''
+    - Then it would stay there for ever.
+    answer:
+    - 1
+    - 2
+    explanation: The theorem says $f(x) < x$ for $0 < x < 1$. So a point on the right never moves further to the right. But it may land on the other side,
+      and even further away than it was.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.line-attracts.two-runners/both-sides
+    marks:
+      purpose: two-step-rule
+      capability: apply
+      about:
+      - top.fixed.line-attracts
+      needs: []
+      world: line
+      load: 1
+      belief: If a step doubles a distance, the point is not stable.
+    form: numbers
+    question: Let $f(x) = -2x$ for $x \ge 0$ and $f(x) = -\frac x4$ for $x < 0$. Start at $1$. Where is the point after three steps? By which factor do
+      two steps multiply each distance?
+    rows:
+    - place
+    - factor
+    answer:
+    - -1
+    - 1/2
+    explanation: '$1 \mapsto -2 \mapsto \frac12 \mapsto -1$. Two steps multiply by $2 \cdot \frac14 = \frac12$ on both sides. So $0$ attracts, and it is
+      stable: no orbit gets further from $0$ than twice its first distance.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.line-attracts.two-runners/flaw-transfer
+    marks:
+      purpose: where-the-line-enters
+      capability: explain
+      about:
+      - top.fixed.line-attracts
+      needs: []
+      world: line and circle
+      load: 2
+      belief: It uses only continuity.
+    form: choice
+    question: Where does the proof of the theorem use that the space is a line?
+    options:
+    - Where a limit is a fixed point.
+    - Where a continuous function has a least value.
+    - Where the orbit that goes away has to pass a fixed point before it can come back.
+    notes:
+    - This is true in each metric space.
+    - This is true on every closed arc too.
+    - ''
+    answer: 2
+    explanation: A continuous map on a circle has the intermediate value property on its arcs too. But an orbit can leave $0$ on one side and come back
+      on the other. On the line one can come back only by turning round, and for this one has to get past a fixed point.
+    lean:
+      status: open
+      scope: To be written.
+- name: time
+  title: One time for all
+  show: 2
+  place: after the common time
+  note: '*Each one, or all at once?* Compare the time that a start needs with its distance from $p$.'
+  items:
+  - id: dev.top.fixed.line-attracts.two-runners/times
+    marks:
+      purpose: common-time-recognise
+      capability: recognise
+      about:
+      - top.fixed.common-time
+      needs: []
+      world: any
+      load: 2
+      belief: If all arrive, there is a common time.
+    form: choice
+    question: In which of these cases is there one time after which all points that started closer than $1$ to $0$ are closer than $\frac1{100}$ and stay
+      so?
+    many: true
+    options:
+    - $\frac x2$ on the line
+    - the runners on the round track
+    - $\frac x{1 + |x|}$ on the line
+    notes:
+    - ''
+    - What does the runner from $10^{-6}$ do?
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: Under halving seven steps are enough for all, since $2^{-7} < \frac1{100}$. Under $\frac x{1 + |x|}$ the point $x > 0$ is at $\frac x{1
+      + nx} \le \frac1n$, so $101$ steps are enough. The runners need longer and longer, the nearer to $0$ they start on the far side of the gate.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.fixed.line-attracts.two-runners/finitely-many
+    marks:
+      purpose: why-finitely-many
+      capability: explain
+      about:
+      - top.fixed.common-time
+      needs: []
+      world: metric space
+      load: 2
+      belief: Finiteness only makes the proof shorter.
+    form: choice
+    question: A common time $N$ is known for $\varepsilon$. Which step of the proof of stability needs that $N$ is one number?
+    options:
+    - that each $T^n$ is continuous
+    - that there is a smallest $\delta$ for the times before $N$
+    - that $T(p) = p$
+    notes:
+    - This holds for all $n$.
+    - ''
+    - This has nothing to do with $N$.
+    answer: 1
+    explanation: Before the time $N$ there are the maps $T, \dots, T^{N-1}$. Each gives its own $\delta$, and the smallest of finitely many positive numbers
+      is positive. Of infinitely many it could be $0$.
+    lean:
+      status: open
+      scope: To be written.

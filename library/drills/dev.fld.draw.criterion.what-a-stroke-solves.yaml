@@ -1,0 +1,206 @@
+owner: dev.fld.draw.criterion.what-a-stroke-solves
+piles:
+- name: circle
+  title: Read the circle
+  show: 2
+  place: after the reason why the circle works
+  note: '*The end of the diameter is the pair of sum and product.* Everything else about the equation can be seen on the axis. Watch the sign of the sum: in $x^2-sx+q$
+    it is hidden behind a minus.'
+  items:
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/end-of-diameter
+    marks:
+      purpose: equation-to-circle
+      capability: apply
+      about:
+      - geo.constructions.carlyle
+      needs: []
+      world: the plane
+      load: 1
+      belief: The coefficient of x is the sum of the solutions.
+    form: numbers
+    question: The equation is $x^2+3x-4=0$. The diameter begins at $(0,1)$. Where does it end?
+    rows:
+    - first coordinate
+    - second coordinate
+    answer:
+    - -3
+    - -4
+    explanation: 'Written as $x^2-sx+q$, the equation has $s=-3$ and $q=-4$. The circle marks $1$ and $-4$ on the axis: their sum is $-3$ and their product is $-4$.'
+    lean:
+      status: open
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/touching
+    marks:
+      purpose: circle-and-discriminant
+      capability: apply
+      about:
+      - geo.constructions.carlyle
+      needs: []
+      world: the plane
+      load: 2
+      belief: A circle that touches the axis shows two equal numbers only if its centre lies on an axis.
+    form: numbers
+    question: The diameter leads from $(0,1)$ to $(6,q)$, and the circle touches the horizontal axis. Find $q$ and the point $x$ where it touches.
+    rows:
+    - $q$
+    - $x$
+    answer:
+    - 9
+    - 3
+    explanation: 'Touching means one solution, so $x^2-6x+q$ is a square: $q=9$ and $x=3$. The radius is half of $\sqrt{36+64}=10$, and the centre $(3,5)$ has the
+      height $5$.'
+    lean:
+      status: open
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/square-root-by-circle
+    marks:
+      purpose: root-by-circle
+      capability: apply
+      about:
+      - geo.constructions.carlyle
+      needs: []
+      world: the plane
+      load: 2
+      belief: For a square root the diameter must go upwards.
+    form: choice
+    question: Which end of the diameter gives $\sqrt7$ on the axis?
+    options:
+    - $(0,7)$
+    - $(0,-7)$
+    - $(7,0)$
+    - $(7,1)$
+    notes:
+    - This is the equation $x^2+7=0$.
+    - ''
+    - This is the equation $x^2-7x=0$.
+    - This is $x^2-7x+1=0$.
+    answer: 1
+    explanation: $\sqrt7$ is a solution of $x^2-7=0$, so $s=0$ and $q=-7$.
+    lean:
+      status: open
+- name: stroke
+  title: What does the mark cost?
+  show: 2
+  place: after the statement about one stroke
+  note: '*Ask only for the common point.* Drawing a line or a circle costs nothing. The new mark needs the root of one number, and this number may turn out to be
+    a square already.'
+  items:
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/line-meets-circle
+    marks:
+      purpose: field-of-a-mark
+      capability: apply
+      about:
+      - fld.reach.one-root
+      needs: []
+      world: the plane
+      load: 2
+      belief: A common point of a line and a circle always needs a new root.
+    form: choice
+    question: The line $y=x+1$ meets the circle $x^2+y^2=5$. Which is the smallest of these fields that contains the coordinates of the common points?
+    options:
+    - $\mathbb{Q}$
+    - $\mathbb{Q}(\sqrt2)$
+    - $\mathbb{Q}(\sqrt5)$
+    - $\mathbb{Q}(\sqrt{10})$
+    notes:
+    - ''
+    - Insert the line into the circle and solve.
+    - The radius is $\sqrt5$, but only its square stands in the equation.
+    - Insert the line into the circle and solve.
+    answer: 0
+    explanation: $x^2+(x+1)^2=5$ gives $x^2+x-2=0$ with the solutions $1$ and $-2$. The points are $(1,2)$ and $(-2,-1)$. The root was $\sqrt9$.
+    lean:
+      status: open
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/two-circles-line
+    marks:
+      purpose: radical-line
+      capability: apply
+      about:
+      - fld.reach.one-root
+      needs: []
+      world: the plane
+      load: 2
+      belief: Two circles lead to an equation of degree four.
+    form: numbers
+    question: The circles $x^2+y^2=25$ and $(x-7)^2+y^2=18$ meet in two points. Which first coordinate do both have, and which positive second coordinate has one
+      of them?
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 4
+    - 3
+    explanation: 'Subtract: $14x-49=7$, so $x=4$. Then $y^2=25-16=9$. It looks as if two equations of degree two must lead to degree four. But both circles have the
+      same square terms, so these disappear, and a line is left.'
+    lean:
+      status: open
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/who-cancels
+    marks:
+      purpose: why-no-fourth-degree
+      capability: explain
+      about:
+      - fld.reach.one-root
+      needs: []
+      world: the plane
+      load: 2
+      belief: Two circles meet in two points, and that is why there is no equation of degree four.
+    form: choice
+    question: Why do two circles cost no more than a circle and a line?
+    options:
+    - Because two circles meet in at most two points.
+    - Because all circles have an equation that begins in the same way.
+    - Because a circle around a mark through a mark has a radius that can be drawn.
+    notes:
+    - The parabolas $y=x^2$ and $y^2=2x$ also meet in only two real points, and $\sqrt[3]2$ is one of their coordinates.
+    - ''
+    - This is true, but it does not say anything about their common points.
+    answer: 1
+    explanation: After subtracting, $x^2+y^2$ is gone and a line is left. The number of common points alone does not bound the degree of their coordinates.
+    lean:
+      status: open
+- name: tower
+  title: Floors
+  show: 2
+  place: after the statement about towers
+  note: '*Count the steps, not the root signs.* A root sign may stand for a number that one has already. Then it costs nothing, and the field stays as it is.'
+  items:
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/degree-of-field
+    marks:
+      purpose: degree-of-a-tower
+      capability: apply
+      about:
+      - fld.draw.criterion
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Each root sign doubles the degree.
+    form: numbers
+    question: Which degree over $\mathbb{Q}$ has the field that $\sqrt2$, $\sqrt3$, $\sqrt6$ and $\sqrt{12}$ generate together?
+    rows:
+    - degree
+    answer:
+    - 4
+    explanation: $\sqrt6=\sqrt2\sqrt3$ and $\sqrt{12}=2\sqrt3$. So two steps are enough, and $\sqrt3$ does not lie in $\mathbb{Q}(\sqrt2)$. Four root signs suggest
+      $2^4=16$. But a root sign doubles the degree only if the root is not already in the field.
+    lean:
+      status: open
+  - id: dev.fld.draw.criterion.what-a-stroke-solves/wrong-floor
+    marks:
+      purpose: tower-conditions
+      capability: explain
+      about:
+      - fld.draw.criterion
+      needs: []
+      world: real numbers
+      load: 2
+      belief: Any chain of steps of degree 2 up to a field that contains z will do.
+    form: fault
+    question: Someone shows that a real number $z$ can be drawn. Which is the first line that does not follow?
+    lines:
+    - $z$ lies in a field $E\subseteq\mathbb{C}$, and there are fields $\mathbb{Q}\subset E_1\subset E$ with steps of degree $2$.
+    - So $E_1=\mathbb{Q}(\sqrt d)$ with a rational number $d$.
+    - So $d>0$, and $\sqrt d$ can be drawn.
+    - If all numbers of $E_1$ can be drawn, then so can the real square roots of its positive elements.
+    answer: 2
+    explanation: 'Nobody has said that $E_1$ is real. It could be $\mathbb{Q}(i)$. The number $z$ can nevertheless be drawn, but one needs another reason: a complex
+      square root can be found with real ones.'
+    lean:
+      status: open

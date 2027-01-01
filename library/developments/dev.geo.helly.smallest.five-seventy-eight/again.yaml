@@ -1,0 +1,17 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Three crumbs that lie flat
+  ask: The circle through three crumbs covers them. Why is it often not the smallest coin?
+  say: Being at the edge is not enough. If all three lie on one side of the centre, one can move the centre towards them, and all distances become smaller.
+    They must lie around the centre, that is, the centre must be an average of them.
+- part: One identity
+  ask: The centre $c$ is an average of points at the distance $R$. How does one see in one line that no other ball of radius at most $R$ contains these
+    points?
+  say: The mean of $|x - s_i|^2$ with the same weights is $|x - c|^2 + R^2$, because the mixed terms vanish. For $x \ne c$ this is more than $R^2$, so one
+    of the distances is more than $R$.
+- part: How far the crumbs can spread
+  ask: How does one get a bound for the radius from the distances between the points?
+  say: 'Use the identity at each of the $k$ points that hold the ball: $2R^2 \le (1 - t_j)d^2$. Add these. This gives $R^2 \le (\frac12 - \frac1{2k})d^2$
+    with $k \le n + 1$, so $R < \frac d{\sqrt2}$ in every dimension.'
+- part: The coin and the mean
+  ask: Which place has the smallest greatest distance to all points, and which the smallest mean of the squares of the distances?
+  say: The first is the centre of the smallest ball, and only the points at its edge matter. The second is the mean, and every point counts the same.

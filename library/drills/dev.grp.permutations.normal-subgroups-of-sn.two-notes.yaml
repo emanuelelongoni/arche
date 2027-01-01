@@ -1,0 +1,132 @@
+owner: dev.grp.permutations.normal-subgroups-of-sn.two-notes
+piles:
+- name: test-notes
+  title: Which notes can be multiplied?
+  show: 2
+  place: after the note on the first card
+  note: '*Two pairs with the same notes.* To refute a note, find two pairs of shuffles that look alike but whose products do not. To defend it, say how one calculates with it.'
+  items:
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/which-can-be-multiplied
+    marks: {purpose: respects-products, capability: recognise, about: [grp.permutations.homomorphic-images-of-sn], needs: [], world: S5, load: 3,
+      belief: 'Every natural quantity of a permutation respects products.'}
+    form: choice
+    many: true
+    question: 'Let $f(\sigma)$ be one of these quantities for permutations $\sigma$ of five points. For which is $f(\sigma\tau)$ determined by $f(\sigma)$ and $f(\tau)$?'
+    options:
+    - the order of $\sigma$
+    - whether $\sigma$ is a product of an even number of exchanges
+    - the least number of exchanges whose product is $\sigma$
+    - the remainder modulo $2$ of the number of cycles of $\sigma$, fixed points counted
+    - the lengths of the cycles of $\sigma$
+    answer:
+    - 1
+    - 3
+    notes:
+    - 'Both $(1\,2)(1\,2)$ and $(1\,2)(3\,4)$ are products of two elements of order $2$.'
+    - ''
+    - 'For $(1\,2)$ and $(1\,2)$ it is $0$ in the end, for $(1\,2)$ and $(3\,4)$ it is $2$.'
+    - ''
+    - 'Two exchanges can have the product $e$, or a double exchange, or a cycle of length three.'
+    explanation: 'The number of cycles of a permutation of five points is odd exactly if the permutation is even. So the fourth quantity is the second one under another name.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/same-note
+    marks: {purpose: same-note-same-coset, capability: apply, about: [grp.homs.first-isomorphism], needs: [], world: any, load: 2,
+      belief: 'Two elements have the same image only if one of them lies in the kernel.'}
+    form: yesno
+    question: 'A homomorphism $f$ from $S_6$ to some group satisfies $f((1\,2)) = f((3\,4\,5\,6))$. Is it certain that $f((1\,2)(3\,4\,5\,6)) = e$?'
+    answer: true
+    explanation: 'The product $x = (1\,2)(3\,4\,5\,6)$ is $(1\,2)^{-1}(3\,4\,5\,6)$, because an exchange is its own inverse. So $f(x) = f((1\,2))^{-1}f((3\,4\,5\,6)) = e$. Since $x$ is even and not $e$, $f$ then sends all even permutations to $e$.'
+    lean: {status: open, scope: To be written.}
+- name: all-homomorphisms
+  title: All homomorphisms
+  show: 2
+  place: after the theorem on homomorphisms from the symmetric group
+  note: '*First ask whether there is room.* If the other group is too small, or contains no copy, only the elements $t$ with $t^2 = e$ are left. Do not forget $t = e$.'
+  items:
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/count-homomorphisms
+    marks: {purpose: count-homomorphisms, capability: apply, about: [grp.permutations.homomorphic-images-of-sn], needs: [], world: S6, load: 2,
+      belief: 'The number of homomorphisms grows with the size of the group to which they go.'}
+    form: numbers
+    question: 'How many homomorphisms are there from $S_6$ to each of these groups? Count the trivial one too.'
+    rows:
+    - the cyclic group with $3$ elements
+    - the cyclic group with $4$ elements
+    - $S_3$
+    - $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$
+    answer:
+    - 1
+    - 2
+    - 4
+    - 4
+    explanation: '$S_6$ has $720$ elements, so none of these homomorphisms is injective. They correspond to the $t$ with $t^2 = e$. Among three remainders there is only $0$, among four there are $0$ and $2$. In $S_3$ there are $e$ and three exchanges. In $V$ all four elements have this property.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/one-value-known
+    marks: {purpose: one-value-decides, capability: apply, about: [grp.permutations.homomorphic-images-of-sn], needs: [], world: S7, load: 2,
+      belief: 'From one value of a homomorphism one learns only the values at the powers.'}
+    form: choice
+    question: 'A homomorphism $f$ from $S_7$ to a group $G$ sends the cycle $(1\,2\,3\,4\,5\,6\,7)$ to $e$. What can $f((1\,2\,3\,4))$ be?'
+    options:
+    - only $e$
+    - any $t$ in $G$ with $t^2 = e$, and nothing else
+    - any $t$ in $G$ with $t^4 = e$
+    - nothing can be said
+    answer: 1
+    notes:
+    - The sign, for example, sends the first cycle to $1$ and the second to $-1$.
+    - ''
+    - It is true that $t^4 = e$, but more is known.
+    - The cycle of length seven is even and not $e$.
+    explanation: 'The kernel contains an even permutation other than $e$, so it contains $A_7$. Then all odd permutations have the same value $t$, and $t^2 = e$. Every such $t$ occurs. The cycle $(1\,2\,3\,4)$ is odd.'
+    lean: {status: open, scope: To be written.}
+- name: forced
+  title: What does one element force?
+  show: 3
+  place: after the normal subgroups of the group of four points
+  note: '*Now four points.* Take one element and add all its renamed copies and their products. See where it stops.'
+  items:
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/smallest-normal
+    marks: {purpose: smallest-normal-subgroup, capability: apply, about: [grp.permutations.normal-subgroups-of-s4], needs: [], world: S4, load: 2,
+      belief: 'The smallest normal subgroup that contains $x$ consists of $e$ and the conjugates of $x$.'}
+    form: numbers
+    question: 'How many elements has the smallest normal subgroup of $S_4$ that contains the given permutation?'
+    rows:
+    - $(1\,2)$
+    - $(1\,2\,3)$
+    - $(1\,2)(3\,4)$
+    - $(1\,2\,3\,4)$
+    answer:
+    - 24
+    - 12
+    - 4
+    - 24
+    explanation: 'An exchange gives everything, and so does a cycle of length four. A cycle of length three gives $A_4$. Only for a double exchange do $e$ and its conjugates already form a group.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/shuffle-the-days
+    marks: {purpose: action-on-the-pairings, capability: apply, about: [grp.permutations.s4-modulo-v4], needs: [], world: S4, load: 2,
+      belief: 'A cycle of length four moves all three days.'}
+    form: numbers
+    question: 'The permutations of the points $1, 2, 3, 4$ permute the three divisions $12\,|\,34$, $13\,|\,24$, $14\,|\,23$ too. How many of the $24$ permutations of the points leave'
+    rows:
+    - all three divisions in their places?
+    - exactly one of them in its place?
+    - none of them in its place?
+    answer:
+    - 4
+    - 12
+    - 8
+    explanation: 'Each of the six ways to permute three things comes from four permutations of the points. One of the six leaves all three, three leave exactly one, and two leave none. The first four are $V$. The twelve are the exchanges and the cycles of length four, the eight are the cycles of length three.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.permutations.normal-subgroups-of-sn.two-notes/proof-for-four
+    marks: {purpose: where-five-is-used, capability: recognise, about: [grp.permutations.normal-subgroups-of-sn], needs: [], world: S4, load: 3,
+      belief: 'The proof for $n \ge 5$ uses the number of points only at the end.'}
+    form: fault
+    question: 'Somebody wants to show that $S_4$ has only the normal subgroups $\lbrace e \rbrace$, $A_4$ and $S_4$. Which is the first line that does not follow?'
+    options:
+    - 'Let $N$ be a normal subgroup of $S_4$. Then $N \cap A_4$ is a normal subgroup of $A_4$.'
+    - 'So $N \cap A_4$ is $\lbrace e \rbrace$ or $A_4$.'
+    - 'In the second case $N$ is $A_4$ or $S_4$, because $A_4$ has index $2$ in $S_4$.'
+    - 'In the first case the product of two odd elements of $N$ is $e$, so $N$ contains at most one odd element.'
+    - 'If it contained one, this would commute with every permutation of the four points. Only $e$ does so. Hence $N = \lbrace e \rbrace$.'
+    answer: 1
+    explanation: 'The group $A_4$ is not simple. The intersection can also be $V$, and for $N = V$ it is. The other lines are correct for four points.'
+    lean: {status: open, scope: To be written.}

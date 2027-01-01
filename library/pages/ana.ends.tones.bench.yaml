@@ -1,0 +1,50 @@
+# The proof on the bench. The format is in library/pages/README.md.
+conditions:
+- id: A
+  says: '$p > 0$ on all of $[a, b]$'
+- id: B
+  says: '$w > 0$'
+- id: C
+  says: 'there is one condition at each end'
+- id: D
+  says: '$[a, b]$ is closed and bounded, and the coefficients are continuous on it'
+lines:
+- says: 'For each real $\lambda$ solve the equation from $a$, with the condition there. The angle satisfies $\theta'' = \frac{\cos^2\theta}p + (\lambda w - q)\sin^2\theta$.'
+  uses: [A, C, D]
+- says: 'Where $\theta = k\pi$, $\theta'' = \frac1p > 0$. So each multiple of $\pi$ is passed once at most, and upwards. The zeros of $u$ in $(a, b)$ are counted by the multiples $\pi, 2\pi, \ldots$ below $\theta(b, \lambda)$.'
+  uses: [1, A]
+- says: '$\theta(b, \lambda)$ is continuous and strictly increasing in $\lambda$: the difference $\delta$ of two angles satisfies $\delta'' = m\delta + (\mu - \lambda)w\sin^2\theta$.'
+  uses: [1, 2, B]
+- says: '$\theta(b, \lambda)$ tends to $\infty$ for $\lambda \to \infty$ and to $0$ for $\lambda \to -\infty$.'
+  uses: [1, 2, B]
+- says: 'So for each $n \ge 1$ there is exactly one $\lambda_n$ with $\theta(b, \lambda_n) = \theta_b + (n - 1)\pi$, and these are all real eigenvalues.'
+  uses: [3, 4, C]
+- says: 'For $\lambda_n$ the multiples $\pi, \ldots, (n - 1)\pi$ have been passed before $b$. So $u_n$ has $n - 1$ zeros.'
+  uses: [2, 5]
+- says: 'For admissible $u$ and $v$ we have $\int vLu = \int uLv$. So $(\lambda - \bar\lambda)\int w|u|^2 = 0$, and $(\lambda_n - \lambda_m)\int wu_nu_m = 0$. All eigenvalues are real, and the shapes are perpendicular.'
+  uses: [B, C, D]
+without:
+  A:
+    instead: '$p$ may be $0$ at an end'
+    stands: [7]
+    why: 'Line 1 falls. One divides by $p$, and at this end the shot cannot begin with a value that one likes.'
+    still: 'For functions with a continuous second derivative on $[a, b]$ the last line stays true, since $p\,(uv'' - u''v)$ is $0$ at the ends.'
+    example: 'For the hanging chain $-(xu'')'' = \lambda u$ on $(0, 1]$ no solution other than $0$ satisfies $u(0) = 0$.'
+  B:
+    instead: '$w$ may be negative'
+    stands: [1, 2]
+    why: 'Line 3 falls. The angle at $b$ need not grow with $\lambda$.'
+    still: Lines 1 and 2 speak only of one number $\lambda$.
+    example: 'For $w = -1$ and $-u'''' = -\lambda u$ with held ends on $[0, 1]$ the eigenvalues are $-n^2\pi^2$. There is a largest one and no smallest one.'
+  C:
+    instead: 'the two conditions join the ends'
+    stands: []
+    why: 'Line 1 falls. One does not know with which angle to begin.'
+    still: 'On a ring the last line can be saved if $p(a) = p(b)$, since the two ends then give the same value and cancel.'
+    example: 'For $-u'''' = \lambda u$, $u(0) = u(1)$, $u''(0) = u''(1)$ the number $4\pi^2$ has the two shapes $\sin2\pi x$ and $\cos2\pi x$.'
+  D:
+    instead: 'the string has no right end, $[0, \infty)$'
+    stands: []
+    why: 'Line 1 does not reach the other end, since there is none.'
+    still: On each finite piece one can still follow the angle.
+    example: 'For $-u'''' = \lambda u$ on $[0, \infty)$ with $u(0) = 0$ each $\lambda > 0$ has the bounded shape $\sin\sqrt\lambda\,x$. The tones do not form a sequence.'

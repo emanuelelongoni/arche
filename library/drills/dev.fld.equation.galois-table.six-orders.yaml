@@ -1,0 +1,149 @@
+owner: dev.fld.equation.galois-table.six-orders
+piles:
+- name: rows
+  title: Rows of a table
+  show: 2
+  place: after the proof of the theorem
+  note: '*One row for each root of the irreducible equation of $V$.* So the number of rows is a degree.'
+  items:
+  - id: dev.fld.equation.galois-table.six-orders/good-choice
+    marks:
+      purpose: choose-the-number
+      capability: select
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: square roots
+      load: 2
+      belief: The sum of the roots is a good choice.
+    form: choice
+    question: The roots of $(x^2-2)(x^2-3)$ are $\sqrt2,-\sqrt2,\sqrt3,-\sqrt3$. For which choice are the $24$ values $V_\pi$ all different?
+    options:
+    - $c=(1,1,1,1)$
+    - $c=(1,0,1,0)$
+    - $c=(1,2,4,8)$
+    notes:
+    - This is always the sum of all roots.
+    - The exchange of the first and the third place changes nothing.
+    - ''
+    answer: 2
+    explanation: A value is $u\sqrt2+v\sqrt3$, where $u$ and $v$ are differences of two of the numbers $1,2,4,8$. Such a difference shows which two numbers
+      were taken and in which order.
+    lean:
+      status: open
+  - id: dev.fld.equation.galois-table.six-orders/how-many-rows
+    marks:
+      purpose: rows-count-group
+      capability: apply
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: square roots
+      load: 2
+      belief: The table has n! rows.
+    form: numbers
+    question: How many rows has the table for $(x^2-2)(x^2-3)$ over $\mathbb{Q}$, and how many over $\mathbb{Q}(\sqrt2)$?
+    rows:
+    - over $\mathbb{Q}$
+    - over $\mathbb{Q}(\sqrt2)$
+    answer:
+    - 4
+    - 2
+    explanation: 'The number of rows is the degree of the field of all roots: $\mathbb{Q}(\sqrt2,\sqrt3)$ has the degree $4$ over $\mathbb{Q}$ and $2$ over
+      $\mathbb{Q}(\sqrt2)$.'
+    lean:
+      status: open
+  - id: dev.fld.equation.galois-table.six-orders/factor-degree
+    marks:
+      purpose: order-by-factoring
+      capability: apply
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: factorisations
+      load: 2
+      belief: The factors of the large polynomial have different degrees.
+    form: numbers
+    question: For an equation of degree $4$ the polynomial with the $24$ values $V_\pi$ as its roots is a product of three irreducible polynomials over
+      $K$. How many symmetries are there?
+    rows:
+    - symmetries
+    answer:
+    - 8
+    explanation: All factors have the same degree, the number of the symmetries. $24=3\cdot8$. It is tempting to say that the degrees cannot be known from
+      the number of factors alone. For most polynomials this is right. But here the group moves the $24$ values as it moves the $24$ orders of the roots,
+      and each orbit has as many elements as the group.
+    lean:
+      status: open
+- name: use
+  title: Orders that are allowed
+  show: 2
+  place: after the pause on relations
+  note: '*An order is allowed if every true relation with coefficients in the field stays true.*'
+  items:
+  - id: dev.fld.equation.galois-table.six-orders/relation-kills
+    marks:
+      purpose: relations-restrict
+      capability: apply
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: roots with a relation
+      load: 2
+      belief: All orders of the roots are allowed for an irreducible equation.
+    form: numbers
+    question: The roots of an irreducible quartic over $\mathbb{Q}$ satisfy $\alpha_1+\alpha_3=0$ and $\alpha_2+\alpha_4=0$, and $\alpha_1\ne\pm\alpha_2$.
+      How many of the $24$ orders respect these two relations?
+    rows:
+    - orders
+    answer:
+    - 8
+    explanation: The order must carry the pairs $\{1,3\}$ and $\{2,4\}$ to pairs of opposite roots. These are the symmetries of a square. The group may
+      be smaller, if there are more relations.
+    lean:
+      status: open
+  - id: dev.fld.equation.galois-table.six-orders/wrong-roots
+    marks:
+      purpose: irreducible-equation-needed
+      capability: explain
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: differences of roots
+      load: 3
+      belief: Every value of the chosen expression may be put in.
+    form: fault
+    question: The equation is $x^3-7x+7$ over $\mathbb{Q}$, and $V=\alpha_2-\alpha_3$. Which line contains the mistake?
+    lines:
+    - The six differences of two roots are the roots of $(y^3-21y-7)(y^3-21y+7)$.
+    - Each root is a polynomial in $V$ with rational coefficients.
+    - If one puts any of the six differences into these polynomials, one gets the three roots in some order.
+    answer: 2
+    explanation: Only the roots of the factor with the root $V$ may be put in. If $V$ is a root of $y^3-21y-7$, then $\alpha_1=\frac19(2V^2-V-28)$. For
+      the largest root $4.74$ this gives $1.357$, a root of the equation. For $-4.74$, a root of the other factor, it gives $2.41$, and this is no root.
+    lean:
+      status: open
+  - id: dev.fld.equation.galois-table.six-orders/who-knows-order
+    marks:
+      purpose: v-knows-the-order
+      capability: explain
+      about:
+      - fld.equation.galois-table
+      needs: []
+      world: cube roots
+      load: 2
+      belief: V knows only the set of the roots.
+    form: choice
+    question: For $x^3-2$ over $\mathbb{Q}$ let $V=\alpha_2-\alpha_3$. Which number belongs to the row in which the last two roots have changed places?
+    options:
+    - $V$
+    - $-V$
+    - $\omega V$ with $\omega^3=1$, $\omega\ne1$
+    notes:
+    - Then nothing would have changed.
+    - ''
+    - This moves all three roots round.
+    answer: 1
+    explanation: The number is the second root of the row minus the third one.
+    lean:
+      status: open

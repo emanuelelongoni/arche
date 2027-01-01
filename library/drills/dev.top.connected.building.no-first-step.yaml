@@ -1,0 +1,310 @@
+owner: dev.top.connected.building.no-first-step
+piles:
+- name: touched
+  title: Near enough to share a colour
+  show: 2
+  place: after the pause on the interval with its ends
+  note: '*A single point can hold a space together.* Ask of each point that is added whether the connected part comes near
+    to it. Not whether it can be reached.'
+  items:
+  - id: dev.top.connected.building.no-first-step/add-to-the-interval
+    marks:
+      purpose: add-touched-points
+      capability: apply
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 1
+      belief: One must add all points of the closure or none.
+    form: choice
+    many: true
+    question: Which sets lie between a connected set and its closure, so that they are connected for this reason? Start from
+      the open disc $x^2 + y^2 < 1$.
+    options:
+    - the open disc and one point of the circle $x^2 + y^2 = 1$
+    - the open disc and all points $(x, y)$ of the circle for which $x$ is a fraction
+    - the open disc and the point $(2, 0)$
+    - the disc with its circle
+    notes:
+    - ''
+    - ''
+    - Is there a disc around it without points of the open disc?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: Every point of the circle touches the disc, and one may add as many of them as one likes. The point $(2,
+      0)$ does not touch the disc. It forms an open part by itself.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/find-the-height
+    marks:
+      purpose: aim-at-a-height
+      capability: apply
+      about:
+      - top.trace.aim
+      needs: []
+      world: plane figure
+      load: 2
+      belief: One has to solve the equation for x directly.
+    form: numbers
+    question: For the curve $y = \sin \frac1x$ write $\frac1x = \theta$. Which is the smallest whole number $n \ge 0$ for
+      which the point with $\theta = 2 \pi n + \frac \pi 2$ has a height of $1$ and $x < a$?
+    rows:
+    - $a = \frac1{10}$
+    - $a = \frac1{100}$
+    answer:
+    - '2'
+    - '16'
+    explanation: One needs $2 \pi n + \frac \pi 2 > \frac1a$. For $n = 1$ the angle is about $7.9$ and for $n = 2$ about $14.1$.
+      For $n = 15$ it is about $95.8$ and for $n = 16$ about $102.1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/inside-of-a-piece
+    marks:
+      purpose: closure-not-interior
+      capability: explain
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 2
+      belief: What holds for the closure holds for the inside.
+    form: yesno
+    question: Let $B$ be a connected part of the plane. Do the points of $B$ around which a whole disc belongs to $B$ always
+      form a connected set or the empty set?
+    answer: false
+    explanation: Take two closed discs that touch in one point. Together they are connected, because each is and they have
+      a common point. The points with a disc inside form the two open discs, and these are two disjoint open parts. The closure
+      of a connected set is connected. For the inside there is no such theorem.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/infinitely-many-waves
+    marks:
+      purpose: add-touched-points
+      capability: apply
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 2
+      belief: This works only for the sine.
+    form: yesno
+    question: Let $f$ be a continuous real function on the numbers $x > 0$. Add to its graph all points $(0, y)$ that touch
+      the graph. Is the resulting set always connected?
+    answer: true
+    explanation: The graph is the image of an interval under $x \mapsto (x, f(x))$, so it is connected, and only touched points
+      are added. For $f(x) = \frac1x$ there are none, and for $\sin \frac1x$ there is a whole segment.
+    lean:
+      status: open
+      scope: To be written.
+- name: no-path
+  title: What stops the walker?
+  show: 2
+  place: after the skeleton of the proof
+  note: '*Change the curve.* The same proof stops the walker on some curves and not on others. Look at what the height has
+    to do in a short time.'
+  items:
+  - id: dev.top.connected.building.no-first-step/which-can-be-left
+    marks:
+      purpose: waves-that-die-out
+      capability: recognise
+      about:
+      - top.trace.obstruction
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Infinitely many waves always stop a walker.
+    form: choice
+    many: true
+    question: In each case take the graph of $f$ for $0 < x \le 1$ together with the points $(0, y)$ that touch it. For which
+      $f$ can one walk from such a point onto the graph?
+    options:
+    - $f(x) = \sin \frac{1}{x^2}$
+    - $f(x) = \sqrt x \, \sin \frac1x$
+    - $f(x) = \frac12 \sin \frac1x$
+    - $f(x) = \frac{\sin x}{x}$
+    notes:
+    - Which heights are reached near the wall?
+    - ''
+    - Is the size of the waves what matters, or that they do not die out?
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: One can walk exactly if $f(x)$ has a limit for $x \to 0$. In the second case it is $0$, and in the last it
+      is $1$. In the first and third the heights keep swinging between two fixed values, $-1$ and $1$ or $-\frac12$ and $\frac12$.
+      The proof then works with a shorter time, in which the height changes by less than half of the difference.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/too-quick
+    marks:
+      purpose: last-moment
+      capability: reconstruct
+      about:
+      - top.trace.obstruction
+      needs: []
+      world: plane figure
+      load: 2
+      belief: A path moves forward all the time.
+    form: fault
+    question: Someone proves that no path in $K$ (the curve $y = \sin \frac1x$ for $0 < x \le 1$ with its wall) leads from
+      the wall to the curve. Which is the first line that does not follow?
+    lines:
+    - Let $s$ be the least upper bound of the times at which the path is on the wall. At the time $s$ it is on the wall.
+    - After $s$ the path is on the curve.
+    - So after $s$ the first coordinate always increases.
+    - Shortly after $s$ it passes a point of height $1$ and a point of height $-1$.
+    answer: 2
+    explanation: 'The walker may turn round on the curve as often as they like, as long as they do not touch the wall again.
+      The last line is nevertheless true: it follows from the fact that the first coordinate takes *every* value between $0$
+      and a later positive value.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/one-point-colour
+    marks:
+      purpose: two-path-pieces
+      capability: explain
+      about:
+      - top.trace.obstruction
+      - top.connected.building
+      needs: []
+      world: any space
+      load: 2
+      belief: Parts between which no path leads lie apart from each other.
+    form: yesno
+    question: A connected space $X$ consists of two nonempty path connected parts $A$ and $B$ without a common point, and
+      no path in $X$ leads from $A$ to $B$. Can both parts be closed in $X$?
+    answer: false
+    explanation: If both were closed, then both were open too, since each is the complement of the other. Then $X$ would fall
+      into two nonempty open parts. In the curve with its wall, the wall is closed and the curve is not. The curve is open
+      and the wall is not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/same-as-wall
+    marks:
+      purpose: paths-go-forward
+      capability: apply
+      about:
+      - top.trace.obstruction
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Every closed bounded set in one piece can be drawn with one stroke.
+    form: yesno
+    question: Is there a continuous map from $[0, 1]$ onto the set $K$ that consists of the curve $y = \sin \frac1x$ for $0
+      < x \le 1$ and its wall?
+    answer: false
+    explanation: The image of $[0, 1]$ under a continuous map is path connected, since from the image of one time to the image
+      of another the map itself is a path. But $K$ is not. So $K$ is a closed and bounded set in one piece that no pen draws
+      in a finite time.
+    lean:
+      status: open
+      scope: To be written.
+- name: building
+  title: Three ways to spread a colour
+  show: 1
+  place: after the statement on products
+  note: '*Which of the three?* Name the connected part you start from, and then how the colour gets to the other points: by
+    touching, through a common point, or along a row and a column.'
+  items:
+  - id: dev.top.connected.building.no-first-step/choose-the-tool
+    marks:
+      purpose: choose-how-colour-spreads
+      capability: select
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Infinitely many lines cannot be treated at once.
+    form: tool
+    question: The set of all points $(x, y)$ of the plane with $x = 0$, or with $y = \frac{k}{n}$ for some whole numbers $k$
+      and $n \ge 1$, consists of one vertical line and many horizontal ones. By which fact does one see at once that it is
+      connected?
+    tools:
+    - A set between a connected set and its closure is connected.
+    - A union of connected sets is connected if each of them meets one fixed connected set of the family.
+    - A product of connected spaces is connected.
+    - A continuous image of a connected set is connected.
+    answer: 1
+    explanation: Each horizontal line is connected and meets the vertical one. So the vertical line with any one of the others
+      is connected, and all these unions share the points of the vertical line. The set is no product, and it is not contained
+      in the closure of one line.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/how-many-parts
+    marks:
+      purpose: count-parts
+      capability: apply
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 2
+      belief: A chain of circles that only touch falls apart.
+    form: numbers
+    question: Into how many connected parts, as few as possible, can one divide the set?
+    rows:
+    - all $(x, y)$ with $x$ in $[0, 1]$ or in $[2, 3]$, and $y$ in $[0, 1]$ or in $[2, 3]$ or in $[4, 5]$
+    - the union of the circles with centre $(n, 0)$ and radius $\frac12$ for $n = 1, 2, \dots, 10$
+    - the union of the circles with centre $(n, 0)$ and radius $\frac13$ for $n = 1, 2, \dots, 10$
+    answer:
+    - '6'
+    - '1'
+    - '10'
+    explanation: The first is a product of a set in two pieces and a set in three. Each of the $2 \cdot 3$ rectangles is connected,
+      and no connected part meets two of them. In the second each circle touches the next in one point, so the colour goes
+      on. In the third the circles do not meet.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/rows-only
+    marks:
+      purpose: rows-and-columns
+      capability: explain
+      about:
+      - top.connected.building
+      needs: []
+      world: plane figure
+      load: 2
+      belief: Connected rows and columns make a connected set.
+    form: yesno
+    question: A part $E$ of the plane is given, and each row of $E$ (all points of $E$ with one second coordinate) is connected
+      or empty. Every column is connected or empty too. Must $E$ be connected?
+    answer: false
+    explanation: Let $E$ consist of the two points $(0, 0)$ and $(1, 1)$. Every nonempty row and column is a single point.
+      For the product of two connected spaces the rows and columns are whole copies of the factors, so that every row meets
+      every column.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.building.no-first-step/common-point-needed
+    marks:
+      purpose: choose-how-colour-spreads
+      capability: apply
+      about:
+      - top.connected.building
+      needs: []
+      world: any space
+      load: 1
+      belief: All sets must share one point.
+    form: yesno
+    question: Let $A_1, A_2, A_3, \dots$ be connected sets such that each $A_n$ has a point in common with $A_{n + 1}$. Is
+      their union always connected?
+    answer: true
+    explanation: In a painting of the union each $A_n$ has only one colour. Through the common points $A_2$ has the colour
+      of $A_1$, then $A_3$ has the colour of $A_2$, and so on. So every $A_n$ has the colour of $A_1$. One common point of
+      all sets is not needed.
+    lean:
+      status: open
+      scope: To be written.

@@ -35,5 +35,13 @@ annotations:
   - '[[tech.take-least-exponent-and-divide]], [[tech.separate-existence-completeness-distinctness]].'
   related_uses:
   - The triangular generators $(a, b), (0, d)$ are the box of the triangular-box proof of [[grp.abelian.index-is-determinant]]
-    in two dimensions. Counting subgroups of index $p$ as lines in a plane over $\mathbb{F}_p$ is an instance
-    of [[tech.do-linear-algebra-over-fp]].
+    in two dimensions. Counting subgroups of index $p$ as lines in a plane over $\mathbb{F}_p$ is an instance of
+    [[tech.do-linear-algebra-over-fp]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B6.lean
+  declaration: Arche.Lessons.Sol.L4.B6.subgroups_of_index
+  scope: 'For every m at least 1: a subgroup of index m of Z^2 contains mZ^2 and has a unique normal form generated
+    by (a,b) and (0,d) with ad = m and 0 <= b < d, every such triple gives index m, and the number of subgroups
+    of index m is the sum of divisors of m, so p+1 for p prime. The description of the index p subgroups as kernels
+    of maps to C_p, and the lines over F_p, are left out; the index of a triangular subgroup is computed directly
+    by coset representatives.'

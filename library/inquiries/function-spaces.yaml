@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: how-many-notes
+  title: How many notes does a function need?
+  question: |-
+    Take all functions from $[0, 1]$ to $[0, 1]$ that are nowhere steeper than $1$. Two functions count as alike if they differ by at most $\varepsilon$ everywhere.
+
+    1. Describe such a function by a list of numbers, so that two functions with the same list are alike. How long is your list for $\varepsilon = \frac15, \frac1{10}, \frac1{20}$, and how many lists are there?
+    2. Not every list that your rule allows belongs to a function. Count the lists that really occur in a small case, by hand or with a program.
+    3. Find many functions of this kind any two of which are *not* alike. This shows that some number of lists is necessary. How do your two numbers grow when $\varepsilon$ is halved?
+    4. Do the same for functions on a square, and for functions whose steepness may be $5$. What becomes of the numbers?
+    5. A photo has about a million grey points. Find out how much of it could be left out if one knew that neighbouring points hardly differ. How is this like your lists, and how is it not?
+  good:
+    - "For each number of lists it is proved that lists of this length are enough."
+    - "The bound from below comes from functions that are written down, with a reason why any two of them are not alike."
+    - "The growth is described by a formula, and it is compared with the counted cases."
+  why: |-
+    *The number of lists measures how large a compact set is.* Its logarithm is called the entropy of the set. For a square of the same side it grows only like the logarithm of $\frac1\varepsilon$. For the functions it grows like $\frac1\varepsilon$ itself, and this is a way to say that they have infinitely many dimensions.
+- id: a-method-on-trial
+  title: A method on trial
+  question: |-
+    A law of change that is only continuous may allow several futures. What does a computer do with it?
+
+    1. Take the laws $x' = 3 x^{2/3}$ and $x' = -3 \sqrt[3]{x}$ with the start $0$. Find as many solutions as you can on the times from $0$ to $1$. For which law can you prove that you have found all?
+    2. Write a small program that makes attempts, with steps of equal length or with a delay. Let it start at $0$, and then at small numbers on both sides. Record where it stands at the time $1$.
+    3. Add a small random error in each step, and repeat this a thousand times. Draw how often which end is reached. What happens when the errors become smaller?
+    4. Invent a law on the line whose attempts, with your method, jump for ever between two solutions when the step becomes shorter. Prove that they do.
+    5. Two people use the same law and different methods, and they get different futures. What should they conclude, and what not?
+  good:
+    - "Each solution is checked by putting it into the law, also at the places where two pieces meet."
+    - "For the attempts it is proved, and not only observed, that their errors tend to zero."
+    - "The conclusions keep apart what the law says and what the method adds."
+  why: |-
+    *A law with several futures lets the errors decide.* In models of the weather, of prices or of water in a hole one has to know whether a result belongs to the law or to the method. The theorem on attempts says how much one may conclude without knowing the method.
+- id: nearly-home
+  title: Nearly home
+  question: |-
+    A symmetry of a compact space nearly returns. How soon?
+
+    1. Turn a disc by the part $\alpha$ of a full turn. For some numbers $\alpha$ of your choice, among them $\sqrt2$, $\pi$ and $\frac{1 + \sqrt5}2$, list the turns at which the disc is nearer to its start than ever before. Which patterns do you see?
+    2. The argument with arcs promises a distance less than $\frac1N$ after at most $N$ turns. For which $\alpha$ is this promise much too careful, and for which nearly exact?
+    3. Do the same for two discs that are turned at the same time by different parts. How much longer does one have to wait?
+    4. Choose another compact space with many symmetries, for example a sphere, a cube, or the lists of two digits. Find a number of repetitions that serves for every symmetry and a given error, and try to make it small.
+    5. Is there a sound for this? Two strings with the frequencies $f$ and $\frac32 f$ sound together. When do both begin again at the same time, and what happens if the second is a little out of tune?
+  good:
+    - "The lists of best returns are long enough to show a pattern, and it is said what is proved and what is observed."
+    - "For the space of your own choice the number is found before any symmetry is chosen."
+    - "In the last part a calculated prediction is compared with something that can be heard or measured."
+  why: |-
+    *How well a number can be approached by fractions is a question about returning.* The number $\frac{1 + \sqrt5}2$ keeps away from its start as well as any number can. For this reason it occurs where leaves or seeds should not stand above each other.

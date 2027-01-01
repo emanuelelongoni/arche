@@ -21,11 +21,16 @@ references:
 - grp.linear.translations-normal-in-euclidean-group
 annotations:
   technique_note:
-  - 'None from the registry. The centre is found from the definition, by testing commutation against a
-    few chosen elements: $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ in $O_2$, all translations and $\mathrm{Rot}(\pi)$
-    in $E_2$.'
+  - 'None from the registry. The centre is found from the definition, by testing commutation against a few chosen
+    elements: $\mathrm{Ref}(0)$ and $\mathrm{Rot}(\pi/2)$ in $O_2$, all translations and $\mathrm{Rot}(\pi)$ in
+    $E_2$.'
   related_uses:
-  - The centre of $O_2$ is its intersection with the scalar matrices, which is the centre of the general
-    linear group ([[grp.linear.centre-of-gl]]). A large normal subgroup on which conjugation acts faithfully,
-    here $\mathrm{Trans}_2$ with $O_2$ acting by $s \mapsto (t_a \mapsto t_{s(a)})$, forces a small centre;
-    compare the translations in the affine group, which are their own centraliser ([[grp.linear.translations-self-centralising-in-affine-group]]).
+  - The centre of $O_2$ is its intersection with the scalar matrices, which is the centre of the general linear
+    group ([[grp.linear.centre-of-gl]]). A large normal subgroup on which conjugation acts faithfully, here $\mathrm{Trans}_2$
+    with $O_2$ acting by $s \mapsto (t_a \mapsto t_{s(a)})$, forces a small centre; compare the translations in
+    the affine group, which are their own centraliser ([[grp.linear.translations-self-centralising-in-affine-group]]).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B30.lean
+  declaration: Arche.Lessons.Sol.L4.B30.iso09
+  scope: 'Proved: the centre of O_2 is the two rotations by 0 and pi, the commutation facts used, and the centre
+    of E_2 is trivial.'

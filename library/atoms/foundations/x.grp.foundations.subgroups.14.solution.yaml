@@ -32,11 +32,16 @@ references:
 - grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference
 annotations:
   technique_note:
-  - None from the registry. The solution multiplies an element of $H$ by an element outside $H$, which
-    lands outside $H$, the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]];
-    part (d) adds the bookkeeping of right cosets.
+  - None from the registry. The solution multiplies an element of $H$ by an element outside $H$, which lands outside
+    $H$, the move of [[grp.foundations.union-of-two-subgroups.proof-pick-one-from-each-difference]]; part (d) adds
+    the bookkeeping of right cosets.
   related_uses:
   - Part (b) says that the complement of a proper subgroup generates the group ([[grp.foundations.generated-subgroup]]).
-    Part (c) is the consequence in [[grp.foundations.union-of-two-subgroups]], reached here without choosing
-    elements from both differences. The first half of (d) is the multiplication of the quotient by a subgroup
-    of index $2$, [[grp.cosets.index-two-normal]].
+    Part (c) is the consequence in [[grp.foundations.union-of-two-subgroups]], reached here without choosing elements
+    from both differences. The first half of (d) is the multiplication of the quotient by a subgroup of index $2$,
+    [[grp.cosets.index-two-normal]].
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B29.lean
+  declaration: Arche.Lessons.Sol.L1.B29.subgroups14_all
+  scope: All of (a) to (d) for every group and proper subgroup, cosets taken as right cosets, and the two closing
+    instances in S_3, on the points 0, 1, 2.

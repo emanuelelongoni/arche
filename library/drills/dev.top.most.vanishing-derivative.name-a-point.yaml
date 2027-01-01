@@ -1,0 +1,188 @@
+owner: dev.top.most.vanishing-derivative.name-a-point
+piles:
+- name: dust
+  title: A space of its own
+  show: 2
+  place: after the interval with one number for the dust
+  note: '*Forget the line.* For somebody who lives on the dust there is nothing between its points. Read the words *closed*, *ball* and *isolated* in the
+    dust, and only then translate the result back.'
+  items:
+  - id: dev.top.most.vanishing-derivative.name-a-point/no-one-alone
+    marks:
+      purpose: isolated-in-a-subset
+      capability: recognise
+      about:
+      - top.most.vanishing-derivative
+      needs: []
+      world: real line
+      load: 2
+      belief: If a set has a point where others crowd together, it has no isolated points.
+    form: choice
+    question: Which of these closed sets of real numbers have no isolated point? (A point of the set is isolated if some open interval around it contains
+      no other point of the set.)
+    many: true
+    options:
+    - the interval from $0$ to $1$ with its ends
+    - the numbers $0, 1, \frac12, \frac13, \dots$
+    - Cantor’s set
+    - the interval from $0$ to $1$ with its ends, and the number $2$
+    notes:
+    - ''
+    - Look at $\frac12$.
+    - ''
+    - Look at $2$.
+    answer:
+    - 0
+    - 2
+    explanation: In an interval every point has neighbours. In Cantor’s set each point lies in one of the $2^n$ pieces of the $n$th stage, and both ends
+      of this short piece belong to the set. The number $\frac12$ is isolated in the second set, although $0$ is not, and $2$ is isolated in the last.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.vanishing-derivative.name-a-point/ball-of-the-dust
+    marks:
+      purpose: theorem-on-a-subset
+      capability: explain
+      about:
+      - top.most.baire
+      - top.most.vanishing-derivative
+      needs: []
+      world: Cantor’s set
+      load: 2
+      belief: The theorem always produces an interval.
+    form: choice
+    question: Cantor’s set $C$ is the union of closed sets $F_1, F_2, F_3, \dots$ What does Baire’s theorem give?
+    options:
+    - One of the $F_n$ contains an interval of positive length.
+    - There is an open interval $I$ that meets $C$ such that one of the $F_n$ contains all points of $C$ in $I$.
+    - One of the $F_n$ is the whole of $C$.
+    - Nothing, since $C$ contains no interval.
+    notes:
+    - Does $C$ contain one?
+    - ''
+    - Cut $C$ into its left and its right half.
+    - Which space are we in?
+    answer: 1
+    explanation: The set $C$ is closed in the line, so it is a complete space. A ball of this space consists of all points of $C$ in some open interval
+      with its centre in $C$. One of the $F_n$ contains such a ball. No $F_n$ contains an interval of the line, since $C$ itself does not.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.vanishing-derivative.name-a-point/two-sets-of-ends
+    marks:
+      purpose: theorem-on-a-subset
+      capability: explain
+      about:
+      - top.most.baire
+      needs: []
+      world: Cantor’s set
+      load: 1
+      belief: A thin dust has only a countable number of points.
+    form: yesno
+    question: Can the points of Cantor’s set be put on a list?
+    answer: false
+    explanation: The set is a complete space, not empty, and none of its points is isolated. If its points stood on a list, they would be countably many
+      closed sets without a ball that fill the space. So already this space has more points than fit on a list, although it has no length.
+    lean:
+      status: open
+      scope: To be written.
+- name: swallowed
+  title: At the seam
+  show: 2
+  place: after the theorem
+  note: '*Continuity carries a value over.* What holds on a gap up to its end holds at the end, and what holds along a sequence of points holds at their
+    limit. For each step of the proof ask which derivatives had to be continuous.'
+  items:
+  - id: dev.top.most.vanishing-derivative.name-a-point/order-of-the-seam
+    marks:
+      purpose: seam-of-polynomials
+      capability: apply
+      about:
+      - top.most.vanishing-derivative
+      needs: []
+      world: polynomials
+      load: 1
+      belief: Two different polynomials can meet with all derivatives equal.
+    form: numbers
+    question: Let $f(x) = 0$ for $x \le 0$ and $f(x) = x^5$ for $x > 0$. How many derivatives has $f$ at the point $0$, and what is the limit of the fifth
+      derivative $f^{(5)}(x)$ when $x$ goes to $0$ from the right?
+    rows:
+    - The number of derivatives at $0$
+    - The limit from the right
+    answer:
+    - 4
+    - 120
+    explanation: For $x > 0$ the derivatives are $5x^4, 20x^3, 60x^2, 120x, 120$. The first four tend to $0$ and fit together with the zeros on the left.
+      The fifth is $0$ on the left and $120$ on the right, so at $0$ the fourth derivative has a corner.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.vanishing-derivative.name-a-point/slope-on-the-dust
+    marks:
+      purpose: derivative-along-points
+      capability: explain
+      about:
+      - top.most.vanishing-derivative
+      needs: []
+      world: Cantor’s set
+      load: 2
+      belief: To know a derivative at a point one must know the function on an interval.
+    form: yesno
+    question: Let $f$ be differentiable on the line, and let $f(x) = 0$ at each point $x$ of Cantor’s set. Is $f^{\prime}(x) = 0$ at each point of Cantor’s
+      set?
+    answer: true
+    explanation: No point of the set is isolated, so for each $x$ in it there are points $x_k \ne x$ of the set with $x_k \to x$. The quotients $\frac{f(x_k)
+      - f(x)}{x_k - x}$ are all $0$, and they tend to $f^{\prime}(x)$. In the gaps between the points of the set nothing is said about $f^{\prime}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.vanishing-derivative.name-a-point/where-not-isolated
+    marks:
+      purpose: what-each-step-needs
+      capability: explain
+      about:
+      - top.most.vanishing-derivative
+      needs: []
+      world: any
+      load: 2
+      belief: Baire’s theorem needs a space without isolated points.
+    form: choice
+    question: In the proof, $F$ is the set of points without an interval on which $f$ is a polynomial. Why does one need to know that $F$ has no isolated
+      points?
+    options:
+    - Otherwise $F$ would not be complete.
+    - Otherwise Baire’s theorem would not hold in $F$.
+    - Otherwise one could not pass from $f^{(n)}$ to $f^{(n+1)}$ at the points of $F$.
+    - Otherwise the gaps would have no ends in $F$.
+    notes:
+    - Every closed subset of the line is complete.
+    - It holds in every complete space that is not empty.
+    - ''
+    - A gap next to an isolated point has this point as an end.
+    answer: 2
+    explanation: Baire’s theorem holds in every complete space, also in one with isolated points; there the ball may be a single point. But at a single
+      point $f^{(n)} = 0$ says nothing about $f^{(n+1)}$. Only if there are other points of $F$ as near as one likes can the next derivative be calculated
+      from the points of $F$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.most.vanishing-derivative.name-a-point/open-interval
+    marks:
+      purpose: what-each-step-needs
+      capability: explain
+      about:
+      - top.most.vanishing-derivative
+      needs: []
+      world: real line
+      load: 3
+      belief: The theorem needs the whole line.
+    form: yesno
+    question: Let $f$ have derivatives of every order on the open interval $(0, 1)$ only, and suppose that at each point of it one of them vanishes. Must
+      $f$ agree with a polynomial on $(0, 1)$?
+    answer: true
+    explanation: The interval $(0, 1)$ is not complete with its usual distance. But if the set $F$ of bad points is not empty, some closed interval $[a,
+      b]$ inside $(0, 1)$ has a point of $F$ between its ends. The points of $F$ in $[a, b]$ form a complete space, and the proof can be carried out near
+      this point.
+    lean:
+      status: open
+      scope: To be written.

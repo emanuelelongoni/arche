@@ -17,8 +17,8 @@ source:
 solves: x.grp.abelian.smith-normal-form.04
 techniques:
 - atom: tech.diagonalise-the-relation-matrix
-  citation: '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a
-    witness found by adding a torsion element to an element of infinite order.'
+  citation: '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a witness found
+    by adding a torsion element to an element of infinite order.'
 references:
 - grp.abelian.false-complement-of-torsion-unique
 - grp.abelian.quotient-from-the-diagonal
@@ -26,9 +26,15 @@ references:
 - tech.diagonalise-the-relation-matrix
 annotations:
   technique_note:
-  - '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a witness
-    found by adding a torsion element to an element of infinite order.'
+  - '[[tech.diagonalise-the-relation-matrix]] in (a) and (c); in (b) none from the registry: a witness found by
+    adding a torsion element to an element of infinite order.'
   related_uses:
-  - Part (b) is the reason the free part of a finitely generated abelian group is a complement chosen
-    up to isomorphism and not a subgroup defined from $G$ ([[grp.abelian.false-complement-of-torsion-unique]]);
-    part (a) is the case $\gcd = 1$ of Exercise 5(a).
+  - Part (b) is the reason the free part of a finitely generated abelian group is a complement chosen up to isomorphism
+    and not a subgroup defined from $G$ ([[grp.abelian.false-complement-of-torsion-unique]]); part (a) is the case
+    $\gcd = 1$ of Exercise 5(a).
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B4.lean
+  declaration: Arche.Lessons.Sol.L4.B4.snf04
+  scope: (a) The quotient is Z and torsion-free, with a unimodular Q taking (3 5) to (1 0). (b) The set is not a
+    subgroup, with witnesses (1,0), (-1,1) and their sum of order 2. (c) The quotient is C2 x Z^2 and its torsion
+    subgroup is exactly the classes of 0 and (1,2,3).

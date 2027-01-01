@@ -1,0 +1,36 @@
+# How the two proofs hang together (web/lib/proofmap.ts). A strut from below says that the statement above uses the one below.
+alt: >-
+  Two proofs of the theorem of Artin. The left one bounds the degree from both sides with systems of linear equations and a shortest solution. The right one takes the ring that the group generates and reads the degree off its dimension. Both rest on the independence of automorphisms.
+caption: 'The left way needs a shortest solution twice. The right way needs it only once, for the independence, and leaves the rest to a dual basis. It works for derivations too.'
+height: {wide: 540, narrow: 660}
+ground: {wide: 400, narrow: 500}
+rooms:
+  goal:
+    text: '$[L:L^G]=|G|$, and only $G$<br>fixes $L^G$'
+    wide: [50, 62, 48, 90]
+    narrow: [50, 62, 86, 96]
+    tone: goal
+  equations:
+    text: '**Equations**<br>at least $|G|$,<br>and at most $|G|$ by<br>a shortest solution'
+    wide: [25, 240, 40, 140]
+    narrow: [24, 272, 45, 176]
+  ring:
+    text: '**The ring of $G$**<br>all $\sum c_\sigma\sigma$, and its<br>dimension is the<br>degree'
+    wide: [76, 240, 40, 140]
+    narrow: [76, 272, 45, 176]
+  independence:
+    text: 'Different automorphisms<br>are linearly independent'
+    wide: [25, 468, 42, 90]
+    narrow: [24, 580, 46, 120]
+    tone: ground
+  dual:
+    text: 'Rings of maps belong<br>to subfields'
+    wide: [76, 468, 42, 90]
+    narrow: [76, 580, 46, 120]
+    tone: ground
+struts:
+  - [equations, goal, 14, -20]
+  - [ring, goal, 14, 20]
+  - [independence, equations, 14, 0]
+  - [independence, ring, 14, 0]
+  - [dual, ring, 14, 0]

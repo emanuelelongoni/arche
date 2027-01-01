@@ -1,0 +1,145 @@
+owner: dev.geo.conics.chains.another-measure
+piles:
+- name: measure
+  title: A turn in disguise
+  show: 3
+  note: '*Measure so that all steps are equal.* Then count steps against the length of the whole circle.'
+  items:
+  - id: dev.geo.conics.chains.another-measure/steps-and-turns
+    marks: {purpose: count-steps-against-the-whole, capability: apply, about: [geo.conics.poncelet.proof-by-an-invariant-measure], needs: [], world: a circle
+        with a new measure, load: 1}
+    form: numbers
+    question: In the new measure the whole circle has the length $30$, and each step has the length $12$.
+    rows:
+    - After how many steps is a chain home for the first time?
+    - How often has it gone around by then?
+    answer:
+    - 5
+    - 2
+    explanation: $12n$ is a multiple of $30$ for the first time at $n = 5$. Then the length $60$ has been covered, two rounds. The chain is a star with
+      five points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.chains.another-measure/if-three-and-five
+    marks: {purpose: all-points-alike, capability: explain, about: [geo.conics.poncelet], needs: [], world: two ellipses, load: 2, belief: Different chains
+        can close after different numbers of steps.}
+    form: choice
+    question: Can there be two ellipses, one inside the other, such that one chain closes for the first time after $3$ steps and another chain for the first
+      time after $5$?
+    options:
+    - No, for all chains the first time is the same.
+    - Yes, if the ellipses have different centres.
+    - Yes, if they begin at suitable points.
+    - Yes, but then all chains close after $15$ steps.
+    notes:
+    - ''
+    - Where did the proof use the centres?
+    - What does the theorem say about beginnings?
+    - If one chain is home after $3$ steps, what about all others after $3$ steps?
+    answer: 0
+    explanation: If one chain is home after three steps, all are. The same holds for each other number. So the first time is the same for all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.chains.another-measure/which-density
+    marks: {purpose: find-the-kept-measure, capability: apply, about: [geo.conics.tangent-map], needs: [], world: an ellipse in the unit circle, load: 2}
+    form: choice
+    question: Inside the unit circle lies the ellipse $4x^2 + 9y^2 = 1$. Which density on the circle is kept by the steps of the chain?
+    options:
+    - $\frac1{\sqrt{3 + 5\sin^2\theta}}$
+    - $\sqrt{3 + 5\sin^2\theta}$
+    - $\frac1{3 + 5\sin^2\theta}$
+    - $1$
+    notes:
+    - ''
+    - Must the density be large or small where the ends move much?
+    - On a tangent $q$ has a *double* zero.
+    - This is so for circles with one centre.
+    answer: 0
+    explanation: $q = 4\cos^2\theta + 9\sin^2\theta - 1 = 3 + 5\sin^2\theta$ on the circle, and $g = q^{-1/2}$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.chains.another-measure/where-steps-are-long
+    marks: {purpose: find-the-kept-measure, capability: explain, about: [geo.conics.tangent-map], needs: [], world: a chord that turns, load: 2}
+    form: choice
+    question: A chord touches the inner ellipse at a point that is three times as far from its end $P'$ as from its end $P$. The chord turns a little. What
+      do the two ends do?
+    options:
+    - $P'$ moves about three times as far as $P$.
+    - $P$ moves about three times as far as $P'$.
+    - Both move equally far.
+    - $P'$ moves about nine times as far as $P$.
+    notes:
+    - ''
+    - The chord turns about the point of contact. Which end is farther away?
+    - This would be so if it touched in the middle.
+    - The way grows with the distance, not with its square.
+    answer: 0
+    explanation: 'The ways have the quotient $|P''M| : |PM|$, because the chord makes equal angles with the circle at both ends.'
+    lean:
+      status: open
+      scope: To be written.
+- name: chains
+  title: Circles and balls
+  show: 3
+  note: '*One chain decides for all.* Take the most symmetric beginning.'
+  items:
+  - id: dev.geo.conics.chains.another-measure/radii
+    marks: {purpose: one-case-decides, capability: apply, about: [geo.table.centred-circle], needs: [], world: an ellipse in a circle, load: 1}
+    form: numbers
+    question: An ellipse has the half axes $8$ and $6$. Circles with the same centre are drawn around it.
+    rows:
+    - the radius for which chains close after three steps
+    - the radius for which they close after four steps
+    answer:
+    - 14
+    - 10
+    explanation: $a + b = 14$ and $\sqrt{a^2 + b^2} = 10$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.chains.another-measure/more-steps
+    marks: {purpose: compare-with-the-border, capability: explain, about: [geo.table.centred-circle], needs: [], world: an ellipse in a circle, load: 3,
+      belief: A larger circle needs more steps.}
+    form: choice
+    question: Around the table with $a = 4$, $b = 3$ take a circle of radius $5.5$ with the same centre. What can you say about its chains? (With a larger
+      radius each step goes further around the circle, seen from the centre.)
+    options:
+    - They close neither after three nor after four steps.
+    - They close after four steps.
+    - They close after three steps for some beginnings.
+    - They never close, for no number of steps.
+    notes:
+    - ''
+    - This needs exactly $R = 5$.
+    - If one closes after three steps, all do, and then $R = 7$.
+    - Is this proved? They might close after seven steps, for example, having gone around twice.
+    answer: 0
+    explanation: Three steps close only for $R = 7$ and four only for $R = 5$. Between them a chain needs more than three steps and fewer than four for
+      one round, on the average. For some radii between $5$ and $7$ it closes after seven steps in two rounds.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.chains.another-measure/same-length
+    marks: {purpose: differentiate-a-length, capability: explain, about: [geo.table.equal-lengths], needs: [], world: a ball on an elliptic table, load: 2,
+      belief: All chains between two ellipses have the same length.}
+    form: choice
+    question: In the circle of radius $5$ around the table all chains of four steps close. Must they all have the same length?
+    options:
+    - Not by the theorem on equal lengths, since the circle and the table do not have the same foci.
+    - Yes, by the theorem on equal lengths.
+    - Yes, since in the new measure all steps have the same length.
+    - No, because most of these chains do not close at all.
+    notes:
+    - ''
+    - Which condition on the foci does the theorem have?
+    - Is the new measure the usual length?
+    - Look at the opening.
+    answer: 0
+    explanation: 'The chain is the path of a ball only if both ellipses have the same foci. In fact the lengths differ: the rectangle with the sides $8$
+      and $6$ has the perimeter $28$, and the square on the axes has $20\sqrt2 \approx 28.28$.'
+    lean:
+      status: open
+      scope: To be written.

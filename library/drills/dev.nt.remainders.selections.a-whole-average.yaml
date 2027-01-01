@@ -1,0 +1,187 @@
+owner: dev.nt.remainders.selections.a-whole-average
+piles:
+- name: switch
+  title: Choices as equations
+  show: 2
+  place: before "From primes to products"
+  note: '*Count what you know.* The number of chosen terms is a multiple of $p$, and there are not many multiples of $p$ in
+    reach. This is where the length of the list enters.'
+  items:
+  - id: dev.nt.remainders.selections.a-whole-average/three-coordinates
+    marks:
+      purpose: conditions-cost-unknowns
+      capability: apply
+      about:
+      - nt.modular.egz-prime
+      - nt.modular.chevalley-warning
+      needs: []
+      world: Z/n
+      load: 2
+      belief: Each condition costs one unknown.
+    form: numbers
+    question: Modulo $5$ one looks for a non-empty choice from a list, and each condition is written as an equation of degree
+      $4$ with the switch $x^4$. How long must the list be, so that the theorem on equations of small degree gives a choice?
+    rows:
+    - The sum is divisible by $5$.
+    - The sum and the number of terms are divisible by $5$.
+    - 'For points with two coordinates: both sums and the number are divisible by $5$.'
+    answer:
+    - 5
+    - 9
+    - 13
+    explanation: $r$ conditions give $r$ equations of degree $4$. The list needs more than $4r$ terms, so $5$, $9$ and $13$.
+      In the first case even the drawers give a choice, a block of neighbours.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.selections.a-whole-average/number-of-good-choices
+    marks:
+      purpose: count-good-choices
+      capability: apply
+      about:
+      - nt.modular.egz-prime
+      needs: []
+      world: integers
+      load: 2
+      belief: A longer list of different remainders has more choices than a list of equal ones.
+    form: numbers
+    question: In how many ways can one choose three positions so that the sum is divisible by $3$?
+    rows:
+    - $0, 0, 0, 1, 1$
+    - $0, 0, 1, 1, 2$
+    - $0, 0, 0, 0, 0$
+    answer:
+    - 1
+    - 4
+    - 10
+    explanation: For $0, 0, 0, 1, 1$ only the three zeros will do. For $0, 0, 1, 1, 2$ one needs one of each kind, in $2 \cdot
+      2 \cdot 1$ ways. For five zeros every choice is good, and there are $\binom53 = 10$. Each number leaves the remainder
+      $1$ on division by $3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: products
+  title: Groups of groups
+  show: 2
+  place: after "and $198$ are not enough"
+  note: '*From the inside to the outside.* First the small groups, and each group gives one new number. Then a choice among
+    the new numbers.'
+  items:
+  - id: dev.nt.remainders.selections.a-whole-average/fifteen-from-twenty-nine
+    marks:
+      purpose: group-and-choose
+      capability: apply
+      about:
+      - nt.modular.egz
+      needs: []
+      world: integers
+      load: 2
+      belief: One takes as many groups as fit into the list.
+    form: numbers
+    question: From $29$ integers one wants $15 = 3 \cdot 5$ with a sum divisible by $15$. One takes groups of three with a
+      sum divisible by $3$, as long as at least five integers are left.
+    rows:
+    - How many groups does one get?
+    - How many of these groups are chosen in the end?
+    answer:
+    - 9
+    - 5
+    explanation: After $j$ groups there are $29 - 3j$ integers left. For $j = 8$ there are $5$, enough for a ninth group,
+      and then $2$ are left. A third of each group sum is an integer. Among the nine integers there are five with a sum divisible
+      by $5$. They come from $15$ of the given integers.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.selections.a-whole-average/how-many-are-enough
+    marks:
+      purpose: smallest-length
+      capability: explain
+      about:
+      - nt.modular.egz
+      needs: []
+      world: integers
+      load: 2
+      belief: If a number of integers is enough once, it is always enough.
+    form: choice
+    many: true
+    question: Which of these claims are true?
+    options:
+    - Among any $199$ integers there are $100$ with a sum divisible by $100$.
+    - Among any $198$ integers there are $100$ with a sum divisible by $100$.
+    - No list of $100$ integers has a sum divisible by $100$.
+    - Among any $250$ integers there are $100$ with a sum divisible by $100$.
+    notes:
+    - ''
+    - Take zeros and ones.
+    - Take equal numbers.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: '$199 = 2 \cdot 100 - 1$ are always enough, so more are enough too. $198$ are not always enough: take $99$
+      zeros and $99$ ones. But for special lists fewer do: if the hundred integers are all equal, their sum is divisible by
+      $100$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: sorting
+  title: Exchange one at a time
+  show: 2
+  place: before "Points instead of numbers"
+  note: '*Keep one condition, repair the other.* The number of terms stays right during all exchanges. Only the sum moves.'
+  items:
+  - id: dev.nt.remainders.selections.a-whole-average/how-many-ones
+    marks:
+      purpose: sort-and-exchange
+      capability: apply
+      about:
+      - nt.modular.egz-prime
+      needs: []
+      world: integers
+      load: 2
+      belief: One has to try all choices.
+    form: numbers
+    question: The remainders modulo $5$ are $0, 0, 0, 0, 1, 1, 1, 1, 3$. The last one, $3$, is taken, and one from each of
+      the four pairs $(0, 1)$. How many ones does one need for a sum divisible by $5$?
+    rows:
+    - Number of ones
+    answer:
+    - 2
+    explanation: 'The ones must add up to $-3 \equiv 2$ modulo $5$, and there are at most four. So one needs two: $0 + 0 +
+      1 + 1 + 3 = 5$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.selections.a-whole-average/which-sets-do-not-grow
+    marks:
+      purpose: sets-that-do-not-grow
+      capability: recognise
+      about:
+      - nt.modular.egz-prime
+      needs: []
+      world: Z/n
+      load: 2
+      belief: A set of classes always grows if one adds a shifted copy.
+    form: choice
+    many: true
+    question: Modulo $6$ let $B$ be a set of classes and $d$ a class other than $0$. In which cases has $B$ together with
+      $B + d$ no more elements than $B$?
+    options:
+    - $B = \{0, 2, 4\}$, $d = 2$
+    - $B = \{0, 1\}$, $d = 1$
+    - $B = \{1, 4\}$, $d = 3$
+    - $B = \{0, 3\}$, $d = 2$
+    notes:
+    - ''
+    - What is $1 + 1$?
+    - ''
+    - What is $0 + 2$?
+    answer:
+    - 0
+    - 2
+    explanation: $B + d$ has to lie in $B$. For $\{0, 2, 4\}$ and $d = 2$, and for $\{1, 4\}$ and $d = 3$, it does. For $\{0,
+      1\}$ and $d = 1$ the class $2$ is new, and for $\{0, 3\}$ and $d = 2$ the classes $2$ and $5$ are. Modulo a prime this
+      can happen only for the empty set and for all classes.
+    lean:
+      scope: To be written.
+      status: open

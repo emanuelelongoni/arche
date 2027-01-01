@@ -1,0 +1,190 @@
+owner: dev.grp.nilpotent.frattini.three-eighths
+piles:
+- name: part
+  title: The common part
+  show: 2
+  place: before "All at once"
+  note: '*All maximal subgroups at once.* One that is forgotten makes the common part too large.'
+  items:
+  - id: dev.grp.nilpotent.frattini.three-eighths/find-frattini
+    marks:
+      purpose: find-the-frattini-subgroup
+      capability: apply
+      about:
+      - grp.nilpotent.frattini-subgroup-definition
+      - grp.nilpotent.eg-frattini-of-dihedral-groups
+      needs: []
+      world: small groups
+      load: 2
+      belief: The Frattini subgroup is the centre.
+    form: numbers
+    question: How many elements does $\Phi(G)$ have?
+    rows:
+    - $G = \mathbb{Z}/12$
+    - $G = A_4$
+    - $G$ the group of the $16$ symmetries of a polygon with $8$ corners
+    - $G$ the group of the $18$ symmetries of a polygon with $9$ corners
+    answer:
+    - 2
+    - 1
+    - 4
+    - 3
+    explanation: 'In $\mathbb{Z}/12$ the maximal subgroups are the multiples of $2$ and those of $3$, with the multiples of $6$ in common. In $A_4$ they
+      are the normal subgroup with four elements and the four groups with three elements. For $8$ corners the common part consists of the powers of $r^2$,
+      for $9$ corners of those of $r^3$. The centre is something else: for $9$ corners it is trivial.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.frattini.three-eighths/always-left-out
+    marks:
+      purpose: what-a-non-generator-is
+      capability: explain
+      about:
+      - grp.nilpotent.frattini-subgroup
+      - grp.nilpotent.eg-three-in-c6-is-not-a-non-generator
+      needs: []
+      world: cyclic groups
+      load: 2
+      belief: An element that does not generate the group may be left out.
+    form: choice
+    question: Which element of $\mathbb{Z}/12$ may be left out of every generating set?
+    options:
+    - $6$
+    - $4$
+    - $3$
+    - $8$
+    notes:
+    - ''
+    - $3$ and $4$ generate the group, $3$ alone does not.
+    - $3$ and $4$ generate the group, $4$ alone does not.
+    - $3$ and $8$ generate the group, $3$ alone does not.
+    answer: 0
+    explanation: $6$ lies in both maximal subgroups, the multiples of $2$ and the multiples of $3$. Each of the others is outside one of them, and together
+      with this one it generates $\mathbb{Z}/12$. That an element does not generate the group by itself says nothing.
+    lean:
+      status: open
+- name: all
+  title: Count in the quotient
+  show: 2
+  place: before "Commutators that are never needed"
+  note: '*Count in $G/\Phi(G)$,* and not in $G$.'
+  items:
+  - id: dev.grp.nilpotent.frattini.three-eighths/two-random
+    marks:
+      purpose: count-generating-pairs
+      capability: apply
+      about:
+      - grp.nilpotent.generators-modulo-frattini
+      needs: []
+      world: cyclic groups
+      load: 3
+      belief: In a larger group a random pair generates less often.
+    form: choice
+    question: Two elements of $\mathbb{Z}/12$ are chosen at random, with repetition allowed. What is the chance that they generate the group?
+    options:
+    - $\frac23$
+    - $\frac13$
+    - $\frac38$
+    - $\frac12$
+    notes:
+    - ''
+    - This is the chance that *one* random element generates it.
+    - This belongs to a quotient in which every element is its own inverse.
+    - Count the pairs of even numbers and the pairs of multiples of $3$.
+    answer: 0
+    explanation: The pair fails if both numbers are even, with the chance $\frac14$, or both are divisible by $3$, with the chance $\frac19$. Modulo $\Phi$
+      the group is $\mathbb{Z}/6 = \mathbb{Z}/2 \times \mathbb{Z}/3$, so the two are independent, and the chance is $\frac34 \cdot \frac89 = \frac23$. For
+      $\mathbb{Z}/6$ and $\mathbb{Z}/36$ it is the same number.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.frattini.three-eighths/same-chance
+    marks:
+      purpose: what-the-quotient-decides
+      capability: explain
+      about:
+      - grp.nilpotent.generators-modulo-frattini
+      needs: []
+      world: finite groups
+      load: 3
+      belief: Groups with the same chance have the same quotient by the Frattini subgroup.
+    form: choice
+    many: true
+    question: For $S_4$ the chance that two random elements generate the group is also $\frac38$, and $\Phi(S_4) = \{e\}$. What is true?
+    options:
+    - If $G/\Phi(G)$ and $H/\Phi(H)$ are isomorphic, the chances for $G$ and $H$ are the same.
+    - If the chances are the same, $G/\Phi(G)$ and $H/\Phi(H)$ are isomorphic.
+    - If two elements generate $G/\Phi(G)$, then two elements generate $G$.
+    notes:
+    - ''
+    - Compare $S_4$ and the group of the square.
+    - ''
+    answer:
+    - 0
+    - 2
+    explanation: 'A pair generates $G$ exactly if its cosets generate $G/\Phi(G)$, and each coset is equally likely. So the quotient decides the chance.
+      The other way round it is an accident: $S_4/\{e\}$ has $24$ elements, and for the square the quotient has four.'
+    lean:
+      status: open
+- name: never-needed
+  title: Nilpotent or not
+  show: 1
+  place: before "What to take with you"
+  note: '*Look at one maximal subgroup* that is not normal.'
+  items:
+  - id: dev.grp.nilpotent.frattini.three-eighths/read-off
+    marks:
+      purpose: decide-by-the-frattini-subgroup
+      capability: apply
+      about:
+      - grp.nilpotent.wielandt-derived-in-frattini
+      needs: []
+      world: finite groups
+      load: 2
+      belief: A large quotient by the Frattini subgroup prevents nilpotency.
+    form: choice
+    many: true
+    question: From which facts about a finite group $G$ does it follow that $G$ is nilpotent?
+    options:
+    - $G/\Phi(G)$ is commutative.
+    - $G/\Phi(G)$ has a prime number of elements.
+    - $\Phi(G) \ne \{e\}$
+    - Each commutator may be left out of every generating set.
+    notes:
+    - ''
+    - ''
+    - For the group of the $18$ symmetries of a polygon with $9$ corners this is so, and a reflection does not commute with a turn of order $9$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $G$ is nilpotent exactly if $G' \subseteq \Phi(G)$, and this says that the quotient is commutative. In the second case the quotient is
+      even cyclic, and then $G$ is cyclic. A Frattini subgroup that is not trivial says nothing about the rest of the group.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.frattini.three-eighths/frattini-of-a-part
+    marks:
+      purpose: frattini-is-not-monotone
+      capability: explain
+      about:
+      - grp.nilpotent.false-frattini-monotone
+      needs: []
+      world: S_4
+      load: 3
+      belief: The Frattini subgroup of a subgroup lies in that of the group.
+    form: choice
+    question: $H$ is a subgroup of a finite group $G$. Is $\Phi(H)$ always a part of $\Phi(G)$?
+    options:
+    - No. For $G = S_4$ and a subgroup $H$ with $8$ elements it is not.
+    - Yes, since maximal subgroups of $H$ lie in maximal subgroups of $G$.
+    - Yes, since $\Phi(H)$ is nilpotent.
+    - No, $\Phi(H)$ is always larger.
+    notes:
+    - ''
+    - A maximal subgroup of $G$ may contain all of $H$, or meet $H$ in a smaller part than a maximal subgroup of $H$.
+    - $S_4$ has many nilpotent subgroups, and $\Phi(S_4)$ is trivial.
+    - For $H = \{e\}$ it is not.
+    answer: 0
+    explanation: 'A subgroup $H$ with $8$ elements is the group of a square, so $\Phi(H)$ has two elements. But $\Phi(S_4) = \{e\}$: the maximal subgroups
+      of $S_4$ have only $e$ in common. What may be left out of generating sets of $H$ may be needed for generating $G$.'
+    lean:
+      status: open

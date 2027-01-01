@@ -1,0 +1,202 @@
+owner: dev.top.turns.two-nails.picture-on-two-nails
+piles:
+- name: fill-the-square
+  title: Fill the square
+  show: 2
+  place: after the theorem on topological groups
+  note: '*Is there a product?* If the space is a group with a continuous product, the square fills itself. If not, one has
+    to look for a filling or for a witness.'
+  items:
+  - id: dev.top.turns.two-nails.picture-on-two-nails/commutative-loops
+    marks:
+      purpose: commuting-loops
+      capability: recognise
+      about:
+      - top.loops.topological-group
+      - top.turns.two-nails
+      needs: []
+      world: spaces
+      load: 2
+      belief: The group of loops of every space is commutative.
+    form: choice
+    many: true
+    question: For which spaces is the group of loops commutative, by the theorem on topological groups or because it has only
+      one element?
+    options:
+    - the torus
+    - the surface of a ball
+    - the plane without two points
+    - the plane without $0$
+    - a figure eight
+    notes:
+    - ''
+    - ''
+    - Think of the picture.
+    - ''
+    - The plane without two points can be pulled to it.
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: The torus is a product of circles. On the surface of a ball every loop can be pulled to a point. The complex
+      numbers without $0$ form a group with the multiplication.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.two-nails.picture-on-two-nails/same-loop
+    marks:
+      purpose: product-of-loops
+      capability: apply
+      about:
+      - top.loops.topological-group
+      needs: []
+      world: circle
+      load: 1
+      belief: Joining loops and multiplying them are unrelated.
+    form: numbers
+    question: On the circle let $\alpha(s) = e(2s)$ and $\beta(s) = e(-5s)$, with $e(s) = \cos 2 \pi s + i \sin 2 \pi s$.
+      How often do these loops turn?
+    rows:
+    - $\alpha \cdot \beta$
+    - $s \mapsto \alpha(s) \beta(s)$
+    - $s \mapsto \alpha(s) \, \beta(1 - s)$
+    answer:
+    - '-3'
+    - '-3'
+    - '7'
+    explanation: By the theorem the first two are homotopic. In the third the second factor runs backwards, so it turns $5$
+      times.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.two-nails.picture-on-two-nails/zero-turns
+    marks:
+      purpose: commuting-loops
+      capability: reconstruct
+      about:
+      - top.turns.false-zero-winding
+      needs: []
+      world: two nails
+      load: 2
+      belief: Angles can be averaged in every space.
+    form: fault
+    question: Someone proves that the cord $a \, b \, a^{-1} b^{-1}$ comes off. Which is the first line that does not follow?
+    lines:
+    - Let $\theta(s)$ and $\eta(s)$ be the angles at which the point $s$ of the cord is seen from the two nails.
+    - The cord makes no turns around either nail. So $\theta$ and $\eta$ have the same values at the beginning and at the
+      end.
+    - The averages $(1 - t) \theta(s) + t \theta(0)$ and $(1 - t) \eta(s) + t \eta(0)$ depend continuously on $s$ and $t$.
+    - So the points that are seen from the nails at these two angles form a homotopy that pulls the cord off.
+    answer: 3
+    explanation: For many pairs of angles there is no point of the plane that is seen at these angles. For example the two
+      rays may point away from each other. On the torus, where every pair of angles is a point, the argument is right.
+    lean:
+      status: open
+      scope: To be written.
+- name: ask-the-roots
+  title: Ask the roots
+  show: 2
+  place: after the section on what the witness overlooks
+  note: '*Follow each root, one loop after the other.* Along $a$ the roots $0$ and $-\sqrt 3$ change places, along $b$ the
+    roots $0$ and $\sqrt 3$. The inverse loops do the same.'
+  items:
+  - id: dev.top.turns.two-nails.picture-on-two-nails/roots-come-back
+    marks:
+      purpose: follow-roots
+      capability: apply
+      about:
+      - top.turns.two-nails
+      - top.turns.follow-roots
+      needs: []
+      world: permutations
+      load: 2
+      belief: If each loop occurs as often as its inverse, all roots return.
+    form: choice
+    many: true
+    question: Along which loops are all three roots back at their places at the end?
+    options:
+    - $b \, b$
+    - $a \, b$
+    - $a \, b \, a \, b \, a \, b$
+    - $a \, b \, a$
+    - $a \, a \, b \, a^{-1} a^{-1} b^{-1}$
+    notes:
+    - ''
+    - Follow the root $0$.
+    - ''
+    - Follow the root $\sqrt 3$.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: Along $ab$ the roots move in a circle of three, so after three times they are back. In the last loop $a \,
+      a$ and $a^{-1} a^{-1}$ move nothing, and $b \, b^{-1}$ is left.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.two-nails.picture-on-two-nails/turns-and-roots
+    marks:
+      purpose: follow-roots
+      capability: apply
+      about:
+      - top.turns.two-nails
+      needs: []
+      world: permutations
+      load: 1
+      belief: The inverse loop undoes the exchange of another loop.
+    form: numbers
+    question: How many of the three roots have changed their place after the loop?
+    rows:
+    - $a$
+    - $a \, b$
+    - $a \, b \, a^{-1} b^{-1}$
+    - $a \, b \, a^{-1}$
+    answer:
+    - '2'
+    - '3'
+    - '3'
+    - '2'
+    explanation: $ab$ and $a \, b \, a^{-1} b^{-1}$ move the roots in a circle of three. $a \, b \, a^{-1}$ exchanges $\sqrt
+      3$ and $-\sqrt 3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.two-nails.picture-on-two-nails/witness-silent
+    marks:
+      purpose: follow-roots
+      capability: recognise
+      about:
+      - top.turns.false-zero-winding
+      needs: []
+      world: two nails
+      load: 1
+      belief: If no witness objects, the loop is free.
+    form: yesno
+    question: A loop at $0$ around the two nails brings all three roots back to their places, and it makes no turns around
+      either nail. Is it certain that it can be pulled off?
+    answer: false
+    explanation: The witnesses are silent, and this proves nothing. The loop $a^2 \, b \, a^{-2} b^{-1}$ is an example that
+      is caught, as finer witnesses show. A witness can prove that a loop is caught, but not that it is free.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.turns.two-nails.picture-on-two-nails/which-w-meet
+    marks:
+      purpose: follow-roots
+      capability: apply
+      about:
+      - top.turns.follow-roots
+      needs: []
+      world: cubic equation
+      load: 2
+      belief: Roots of an equation with a moving coefficient must meet somewhere.
+    form: yesno
+    question: In the equation $z^3 - 3z = w$ let $w$ run once around a circle of radius $5$ with the centre $0$. Do two of
+      the three roots meet on the way?
+    answer: false
+    explanation: 'Two roots meet only for $w = 2$ and $w = -2$, and the circle does not pass through these points. It goes
+      around both. The three roots move in a circle of three: they are large, and $z^3$ is about $w$.'
+    lean:
+      status: open
+      scope: To be written.

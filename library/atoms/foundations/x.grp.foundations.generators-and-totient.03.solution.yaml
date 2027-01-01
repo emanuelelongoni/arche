@@ -26,8 +26,15 @@ references:
 - x.grp.foundations.group-axioms.12
 annotations:
   technique_note:
-  - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge
-    case $n = 1$.
+  - None from the registry. Each part tests a description of $\varphi$ or of the unit group at the edge case $n
+    = 1$.
   related_uses:
-  - Count 3 of [[grp.foundations.totient]]; [[grp.foundations.false-prime-power-formula-for-any-base]],
-    whose smallest witness is also $n = 1$; Exercise 8(c).
+  - Count 3 of [[grp.foundations.totient]]; [[grp.foundations.false-prime-power-formula-for-any-base]], whose smallest
+    witness is also $n = 1$; Exercise 8(c).
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B20.lean
+  declaration: Arche.Lessons.Sol.L1.B20.totient_descriptions
+  scope: 'Verdicts for all n at least 1: (a) and (d) fail exactly at n=1, (b) holds, (c) holds for every finite
+    cyclic group. In (d) the group is shown as the units of Z/n with the listed integers as representatives; for
+    n=1 the listed set is empty and carries no group structure, while the unit group of Z/1 has order 1 = phi(1)
+    and its class is that of 0, which is not in the set.'

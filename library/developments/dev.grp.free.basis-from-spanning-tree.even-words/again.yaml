@@ -1,0 +1,19 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Shortening is not enough
+  ask: Why can words obey a relation, although no product of two of them is shorter than one of them?
+  say: A word in the middle of a product can be eaten from both sides, one half by each neighbour. For $ba^{-1} \cdot ab \cdot b^{-2}$ this happens to $ab$. One needs a letter in each word that no neighbour can reach.
+- part: A plan of the subgroup
+  ask: How does one see a subgroup $H$ of a free group as a picture?
+  say: The cosets $Hg$ are the points, and from $Hg$ the letter $x$ leads to $Hgx$. The words of $H$ are those that lead from $H$ back to $H$. At each point there is only one step for each letter and each inverse, so a walk that never turns back at once reads a reduced word.
+- part: A tree costs nothing
+  ask: How does one find generators of $H$ from a spanning tree?
+  say: 'For each arrow outside the tree, from $p$ to $q$ with the letter $x$, take $t_p x t_q^{-1}$: in the tree to $p$, along the arrow, and in the tree back. If one walks a word of $H$ and writes down the generator of each arrow outside the tree that is used, one gets the word as a product.'
+- part: Nobody reaches the middle
+  ask: Why do the generators from a spanning tree obey no relation?
+  say: A product of them is read by a walk that takes the arrows outside the tree in turn and travels in the tree between them. It never turns back at once, because a step in the tree and a step outside it use different arrows. So it reads a reduced word that is not empty, and this is not $e$.
+- part: Three points
+  ask: How does one see on the plan whether a word lies in $H$, and how that $H$ is not normal?
+  say: Walk the word from the point $H$ and see whether it leads back there. $H$ is not normal if for some $h$ in $H$ and some $g$ the word $ghg^{-1}$ does not lead back.
+- part: Why a tree?
+  ask: Why must the words $t_p$ come from a tree?
+  say: In a tree each beginning of a chosen word is a chosen word. So in $t_p x t_q^{-1}$ nothing cancels, and the letter in the middle survives. With other representatives one still gets generators, but they can obey a relation, as $a^{-2}$ and $a^4$ do for $\langle a^2 \rangle$.

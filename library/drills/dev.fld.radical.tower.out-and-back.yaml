@@ -1,0 +1,156 @@
+owner: dev.fld.radical.tower.out-and-back
+piles:
+- name: repair
+  title: Repairing a tower
+  show: 2
+  place: before "From the group to a formula"
+  note: '*What is missing?* Roots of $1$, and the images of the root signs.'
+  items:
+  - id: dev.fld.radical.tower.out-and-back/what-is-missing
+    marks:
+      purpose: repair-a-tower
+      capability: apply
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 2
+      belief: A tower contains with a number all other roots of its equation.
+    form: choice
+    question: The tower $\mathbb Q\subset\mathbb Q(\sqrt3)\subset\mathbb Q(\sqrt{2+\sqrt3},\sqrt3)$ is given. What must be
+      adjoined so that the last field is Galois over $\mathbb Q$?
+    options:
+    - $\sqrt{2-\sqrt3}$, and this makes the field larger
+    - nothing, it is Galois already
+    - $i$
+    - a cube root of $1$
+    notes:
+    - It is $1$ divided by $\sqrt{2+\sqrt3}$.
+    - ''
+    - All roots are real here.
+    - Only square roots occur, and $-1$ is rational.
+    answer: 1
+    explanation: The image of $\sqrt{2+\sqrt3}$ is $\sqrt{2-\sqrt3}$. But $\sqrt{2+\sqrt3}\cdot\sqrt{2-\sqrt3}=\sqrt{4-3}=1$.
+      So it is already there.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.tower.out-and-back/why-images-are-steps
+    marks:
+      purpose: repair-a-tower
+      capability: explain
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 3
+      belief: The image of a root sign is again a root of the same number.
+    form: choice
+    question: Let $a^n\in K_1$, where $K_1$ is a field of the tower, and let $\sigma$ be a symmetry of the large field over
+      $K$. Why is $\sigma(a)$ again a root sign over what has been adjoined before?
+    options:
+    - $\sigma(a)^n=\sigma(a^n)$ lies in $\sigma(K_1)$.
+    - $\sigma(a)^n=a^n$.
+    - $\sigma(a)$ lies in $K_1(a)$.
+    notes:
+    - ''
+    - This holds only if $\sigma$ fixes $K_1$.
+    - For $\sqrt{1+\sqrt2}$ it does not.
+    answer: 0
+    explanation: $\sigma(a)^n=\sigma(a^n)$, and this lies in $\sigma(K_1)$. All images of the generators of $K_1$ have been
+      adjoined before.
+    lean:
+      scope: To be written.
+      status: open
+- name: chain
+  title: From chain to tower
+  show: 2
+  place: before "Which root signs does one need?"
+  note: '*Quotient of order $p$, root sign of order $p$*, if the roots of $1$ are there.'
+  items:
+  - id: dev.fld.radical.tower.out-and-back/signs-from-chain
+    marks:
+      purpose: read-root-signs-from-a-chain
+      capability: apply
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: group of order 21
+      load: 2
+      belief: A group with $n$ elements needs one $n$th root.
+    form: choice
+    question: The group of an equation has $21$ elements. It is not commutative, and it has a normal subgroup with $7$ elements
+      and no normal subgroup with $3$. All roots of $1$ that one needs are in the base. Which root signs reach the roots,
+      in this order?
+    options:
+    - a cube root, then a seventh root
+    - a seventh root, then a cube root
+    - one single root of order $21$
+    notes:
+    - ''
+    - The whole group is at the bottom, and its quotient comes first.
+    - For this the group would have to be cyclic.
+    answer: 0
+    explanation: The quotient has $3$ elements, and it belongs to the first step of the fields. Then come the $7$ elements
+      of the subgroup.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.tower.out-and-back/solvable-or-not
+    marks:
+      purpose: solvable-by-radicals
+      capability: recognise
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Only equations of degree at most four are solvable.
+    form: choice
+    many: true
+    question: An equation over $\mathbb Q$ has a group of this kind. When is it surely solvable by radicals?
+    options:
+    - commutative
+    - with $32$ elements
+    - all permutations of four things
+    - all even permutations of five things
+    notes:
+    - ''
+    - ''
+    - ''
+    - The cycles of three never disappear.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Commutative groups have one layer. A group whose order is a power of a prime has a chain. The $24$ permutations
+      of four things have the chain $24,12,4,1$. The $60$ even permutations of five things have none.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.tower.out-and-back/degrees-of-ladder
+    marks:
+      purpose: degrees-of-the-steps
+      capability: apply
+      about:
+      - fld.galois.radicals
+      needs: []
+      world: number fields
+      load: 2
+      belief: The first step has degree $n$ for an $n$th root of $1$.
+    form: numbers
+    question: 'The field of all roots of $x^7-2$ is reached from $\mathbb Q$ in two steps: first a seventh root of $1$, then
+      $\sqrt[7]2$. Give the degrees of the first step, of the second, and of the whole field.'
+    rows:
+    - first step
+    - second step
+    - together
+    answer:
+    - 6
+    - 7
+    - 42
+    explanation: The six roots of $1$ of order $7$ are the roots of one irreducible equation of degree $6$. $\sqrt[7]2$ has
+      degree $7$ over $\mathbb Q$, and $6$ and $7$ are coprime, so it keeps this degree.
+    lean:
+      scope: To be written.
+      status: open

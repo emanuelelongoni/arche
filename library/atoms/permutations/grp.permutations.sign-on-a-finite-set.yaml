@@ -16,3 +16,13 @@ source:
   first: 164
   last: 173
 references: []
+requires:
+- atom: grp.permutations.sign
+  capability: read
+  reason: The sign of a permutation of numbered points is extended to any finite set.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The transpositions and the cycles of a permutation are counted.
+- atom: grp.permutations.sym-depends-only-on-cardinality
+  capability: apply
+  reason: A numbering of the set carries its permutations to those of the numbers.

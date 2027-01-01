@@ -18,7 +18,8 @@ refutes: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser
 references:
 - grp.actions.stabilisers-conjugate
 title: Moving a point of a three-point set
-gist: The permutations sending one point to another form a right coset of the stabiliser of the target, not of the source.
+gist: The permutations sending one point to another form a right coset of the stabiliser of the target, not of the
+  source.
 requires:
 - atom: grp.actions.stabiliser
   capability: apply
@@ -34,3 +35,9 @@ relations:
 - relation: illuminates
   target: grp.actions.transporter-is-coset
   reason: The two permutations form the predicted left coset.
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B40.lean
+  declaration: Arche.Lessons.Sol.L8.B40.right_coset_of_source_stabiliser
+  scope: The S3 example with all its cosets, the right coset of the target stabiliser and left coset of the source
+    stabiliser for any action, truth of the claim for commutative groups and groups of order below 6, and that the
+    claim is false. The conjugacy of stabilisers along an orbit, cited from another atom, is not restated.

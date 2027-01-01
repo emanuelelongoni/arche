@@ -1,0 +1,129 @@
+owner: dev.geo.triangle.line.three-coins
+piles:
+- name: add-corners
+  title: Add the corners
+  show: 3
+  note: '*Where is the origin?* The sum of the corners is the orthocentre only if the circumcentre is $0$.'
+  items:
+  - id: dev.geo.triangle.line.three-coins/on-a-circle
+    marks: {purpose: add-corners-on-a-circle, capability: apply, about: [geo.plane.euler-line], needs: [], world: points of a circle, load: 1}
+    form: numbers
+    question: The points $(5, 0)$, $(3, 4)$ and $(-4, 3)$ lie on a circle around $(0, 0)$. Find the orthocentre $(h_1, h_2)$ of their triangle.
+    rows:
+    - $h_1$
+    - $h_2$
+    answer:
+    - 4
+    - 7
+    explanation: 'The circumcentre is the origin, so one adds the corners. As a check: the arrow from $(5, 0)$ to $(4, 7)$ is $(-1, 7)$, and the opposite
+      side has the direction $(7, 1)$. They are perpendicular.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.line.three-coins/elsewhere
+    marks: {purpose: add-corners-elsewhere, capability: apply, about: [geo.plane.euler-line], needs: [], world: a triangle with a right angle, load: 2,
+      belief: The orthocentre is the sum of the corners.}
+    form: numbers
+    question: A triangle has the corners $(0, 0)$, $(6, 0)$ and $(0, 4)$. Find $H = A + B + C - 2O$, where $O$ is the circumcentre.
+    rows:
+    - the first coordinate
+    - the second coordinate
+    answer:
+    - 0
+    - 0
+    explanation: The angle at $(0, 0)$ is right, so $O$ is the middle $(3, 2)$ of the opposite side. $H = (6, 4) - (6, 4) = (0, 0)$, the corner with the
+      right angle. The sum of the corners alone would be $(6, 4)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.line.three-coins/fourth-coin
+    marks: {purpose: name-the-fourth-centre, capability: recognise, about: [geo.shapes.three-coins], needs: [], world: three circles, load: 1}
+    form: choice
+    question: Three circles with the radius $R$ and the centres $x, y, z$ pass through $0$, and no two touch there. Where is the centre of the circle through
+      their three other common points?
+    options:
+    - $x + y + z$
+    - $\frac{x + y + z}3$
+    - $\frac{x + y + z}2$
+    - $0$
+    notes:
+    - ''
+    - Subtract $x + y$ from it. Has the difference the length $R$?
+    - Subtract $x + y$ from it. Has the difference the length $R$?
+    - Then $x + y$ would have to have the length $R$.
+    answer: 0
+    explanation: $(x + y + z) - (x + y) = z$ has the length $R$, and the same holds for the two others. The other common points are $x + y$, $y + z$ and
+      $z + x$, for example because $|x + y - x| = |y| = R$. The point $\frac{x + y + z}2$ is tempting, for it is the centre of a circle with half the radius
+      through the middles of the segments from $0$ to these points.
+    lean:
+      status: open
+      scope: To be written.
+- name: nine-points
+  title: One circle, many points
+  show: 2
+  note: '*Half as large.* Which map brings you from the large circle to the small one?'
+  items:
+  - id: dev.geo.triangle.line.three-coins/radius-of-small
+    marks: {purpose: halve-the-circle, capability: apply, about: [geo.plane.euler-line], needs: [], world: a triangle with integer sides, load: 1}
+    form: numbers
+    question: In a triangle the circumcentre is $(0, 0)$, one corner is $(6, 8)$, and the orthocentre is $(2, 4)$. Find the radius of the circle of the
+      nine points and its centre.
+    rows:
+    - the radius
+    - the first coordinate of the centre
+    - the second coordinate of the centre
+    answer:
+    - 5
+    - 1
+    - 2
+    explanation: 'The circumradius is $10$, so the small circle has the radius $5$. Its centre is the middle between circumcentre and orthocentre. Two numbers
+      are halved here, for different reasons: the radius because the small circle is a copy of half the size, and the centre because it lies in the middle
+      between $O$ and $H$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.line.three-coins/which-on-line
+    marks: {purpose: say-what-is-on-the-line, capability: recognise, about: [geo.plane.euler-line, geo.shapes.eg-13-14-15], needs: [], world: a triangle
+        with three different sides, load: 1, belief: Every centre of a triangle lies on this line.}
+    form: choice
+    many: true
+    question: Which of these points lie, in every triangle that is not equilateral, on the line through the circumcentre and the centroid?
+    options:
+    - the orthocentre
+    - the centre of the circle of the nine points
+    - the centre of the inscribed circle
+    - the middle of the longest side
+    notes:
+    - ''
+    - ''
+    - In the triangle with the sides $13, 14, 15$ it misses the line, by very little.
+    - Try the triangle with the sides $13, 14, 15$.
+    answer:
+    - 0
+    - 1
+    explanation: With the circumcentre as origin and $h$ the sum of the corners these points are $h$ and $\frac h2$, and the centroid is $\frac h3$. In
+      the triangle with the sides $13, 14, 15$ the centre of the inscribed circle is $\frac1{16}$ away from this line, measured parallel to the altitude
+      on the side $14$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.line.three-coins/swap-roles
+    marks: {purpose: change-roles, capability: explain, about: [geo.shapes.three-coins], needs: [], world: four points, load: 2}
+    form: choice
+    question: $H$ is the orthocentre of a triangle $ABC$ without a right angle. What is the orthocentre of the triangle $ABH$?
+    options:
+    - $C$
+    - $H$
+    - the circumcentre of $ABC$
+    - the foot of the altitude from $C$
+    notes:
+    - ''
+    - $H$ is now a corner, and there is no right angle at $H$.
+    - Which lines through $A$ are perpendicular to $BH$?
+    - Which lines through $A$ are perpendicular to $BH$?
+    answer: 0
+    explanation: The line $BH$ is perpendicular to $AC$, so the altitude from $A$ in the triangle $ABH$ is the line $AC$. In the same way the altitude from
+      $B$ is the line $BC$. They meet in $C$.
+    lean:
+      status: open
+      scope: To be written.

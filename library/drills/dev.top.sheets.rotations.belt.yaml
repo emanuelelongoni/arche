@@ -1,0 +1,201 @@
+owner: dev.top.sheets.rotations.belt
+piles:
+- name: moved-off
+  title: Moved off itself?
+  show: 2
+  place: after the three examples
+  note: '*One neighbourhood for all motions.* Look for a point that stays, and for motions that move a point as little as
+    one likes. If there is neither, look for a distance that is kept.'
+  items:
+  - id: dev.top.sheets.rotations.belt/which-actions
+    marks:
+      purpose: orbit-covering
+      capability: recognise
+      about:
+      - top.coverings.free-quotient
+      - top.sheets.false-no-fixed-points
+      needs: []
+      world: line and plane
+      load: 1
+      belief: Without fixed points one always gets a covering.
+    form: choice
+    many: true
+    question: For which groups is the map to the space of orbits a covering?
+    options:
+    - the line, with all shifts by multiples of $5$
+    - the line, with all shifts by rational numbers
+    - the plane without $0$, with the turns by multiples of $90^\circ$ around $0$
+    - the plane, with the turns by multiples of $90^\circ$ around $0$
+    - the positive numbers, with the maps $x \mapsto 2^k x$, $k$ a whole number
+    notes:
+    - ''
+    - How far does the smallest shift go?
+    - ''
+    - Is there a point that stays?
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: In the last case the interval from $\frac45 x$ to $\frac65 x$ is moved off itself, since $2 \cdot \frac45
+      > \frac65$. For the shifts by rational numbers no interval is moved off itself.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.rotations.belt/orders
+    marks:
+      purpose: orbit-covering
+      capability: apply
+      about:
+      - top.coverings.free-quotient
+      - top.coverings.examples
+      needs: []
+      world: spheres
+      load: 1
+      belief: The group of loops is always infinite or trivial.
+    form: numbers
+    question: Find the number of elements of the group of loops of the space of orbits.
+    rows:
+    - the surface of a ball, with $x \mapsto -x$
+    - the quaternions of length $1$, with multiplication from the left by $1, i, -1, -i$
+    - the quaternions of length $1$, with multiplication from the left by $\pm 1, \pm i, \pm j, \pm k$
+    answer:
+    - '2'
+    - '4'
+    - '8'
+    explanation: In all three cases the space above is simply connected, the group is finite, and only $1$ has a fixed point.
+      So the group of loops is the group of motions.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.rotations.belt/circle-antipode
+    marks:
+      purpose: orbit-covering
+      capability: recognise
+      about:
+      - top.coverings.examples
+      needs: []
+      world: circle
+      load: 1
+      belief: The loops below always form the group of motions.
+    form: yesno
+    question: The group with two elements acts on the circle by $z \mapsto -z$. Has the group of loops of the space of orbits
+      two elements?
+    answer: false
+    explanation: The circle is not simply connected, so the theorem says nothing here. The space of orbits is a circle, by
+      $z \mapsto z^2$, and its group is $\mathbb Z$.
+    lean:
+      status: open
+      scope: To be written.
+- name: belt-and-lines
+  title: Belts and lines
+  show: 2
+  place: after the false claim about choosing quaternions
+  note: '*Lift, and look where the path above ends.* If it ends where it began, and the space above is simply connected, the
+    loop below can be pulled to a point.'
+  items:
+  - id: dev.top.sheets.rotations.belt/untwist
+    marks:
+      purpose: path-of-rotations
+      capability: apply
+      about:
+      - top.sheets.rotations
+      needs: []
+      world: rotations
+      load: 1
+      belief: Turns around different axes cannot undo each other.
+    form: choice
+    many: true
+    question: A belt is held at both ends, and the directions at the ends are kept. Which twists can be undone, as far as
+      the directions along the belt are concerned?
+    options:
+    - three full turns around the belt
+    - four full turns around the belt
+    - one full turn around the belt, followed by one full turn around another axis
+    - one full turn around some other axis
+    - one full turn, followed by one full turn back
+    notes:
+    - Is $3$ even?
+    - ''
+    - ''
+    - Does the axis matter?
+    - ''
+    answer:
+    - 1
+    - 2
+    - 4
+    explanation: The group of loops has two elements, and every full turn around any axis is the one that is not neutral.
+      Two of them give the neutral element, whatever the axes are.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.rotations.belt/half-angle
+    marks:
+      purpose: path-of-rotations
+      capability: apply
+      about:
+      - geo.quaternions.rotation
+      - top.sheets.rotations
+      needs: []
+      world: quaternions
+      load: 1
+      belief: After a full turn the quaternion is back.
+    form: numbers
+    question: A rotation by the angle $\theta$ around the axis $n$ belongs to $q = \cos \frac\theta2 + \sin \frac\theta2 \,
+      n$, and to $-q$. A path of rotations goes from $\theta = 0$ to the given angle, and the path above begins at $1$. What
+      is the real part of its end?
+    rows:
+    - $\theta = 180^\circ$
+    - $\theta = 360^\circ$
+    - $\theta = 1080^\circ$
+    answer:
+    - '0'
+    - '-1'
+    - '-1'
+    explanation: The real part is $\cos \frac\theta2$. For $1080^\circ$, three full turns, it is $\cos 540^\circ = -1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.rotations.belt/two-turns
+    marks:
+      purpose: path-of-rotations
+      capability: reconstruct
+      about:
+      - top.sheets.rotations
+      needs: []
+      world: rotations
+      load: 2
+      belief: On a simply connected space every path can be pulled to its beginning.
+    form: fault
+    question: Someone shows that a belt with one full twist can be made straight. Which is the first line that does not follow?
+    lines:
+    - The belt gives a loop $\gamma$ in the space of rotations.
+    - Its lift to the quaternions of length $1$, from $1$, is a path on the sphere $S^3$.
+    - The sphere $S^3$ is simply connected. So this path can be deformed on it, with fixed ends, into the path that stands
+      still at $1$.
+    - The image of this deformation makes the belt straight.
+    answer: 2
+    explanation: The path from $1$ ends at $-1$. With fixed ends it can never become a path that stands still. Simply connected
+      means something about closed paths, and about two paths with the same ends.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.sheets.rotations.belt/no-continuous-choice
+    marks:
+      purpose: path-of-rotations
+      capability: recognise
+      about:
+      - geo.quaternions.false-choice
+      needs: []
+      world: quaternions
+      load: 2
+      belief: Because no choice exists for all rotations, none exists for a part.
+    form: yesno
+    question: Take only the rotations by an angle of less than $180^\circ$, around all axes. Can one choose for each of them
+      one of its two quaternions without a jump?
+    answer: true
+    explanation: Take the one with a positive real part. $\cos \frac\theta2 > 0$ for angles below $180^\circ$, and the quaternion
+      $-q$ has a negative real part. Only the rotations by $180^\circ$ make trouble.
+    lean:
+      status: open
+      scope: To be written.

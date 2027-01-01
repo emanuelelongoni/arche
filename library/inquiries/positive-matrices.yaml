@@ -1,0 +1,49 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: a-population-of-your-own
+  title: A population of your own
+  question: |-
+    Find real numbers for a population in age classes, or in stages such as egg, larva and grown animal: how many of each stage reach the next one, and how many young they have. Tables of this kind exist for many birds, fishes and plants.
+
+    1. Write the numbers as a matrix. Say what one step means and where the numbers come from. Is the matrix irreducible, and which period does it have?
+    2. Compute the growth $\rho$ and the kept column, and enclose $\rho$ between two ratios of whole numbers that everybody can check by hand.
+    3. Compute the kept row. For each entry of the matrix that is not zero find out how much $\rho$ grows if this entry is raised by one percent. Where would you help the population first?
+    4. Which assumptions of the model are certainly wrong for a population that grows for a hundred years?
+  good:
+    - "Rows and columns are not mixed up, and it is said what a coordinate of the column counts."
+    - "The two bounds are proved by a positive vector with whole coordinates, and not only read off from a program."
+    - "The answer to 3. is compared with a second calculation, in which one entry is really changed."
+    - "In 4. it is said which conclusions become doubtful, and not only that the model is simple."
+  note: "The derivative of $\\rho$ with respect to $a_{ij}$ is $\\frac{u_iv_j}{uv}$, with the kept row $u$ and the kept column $v$. Derive it, if you use it: multiply $A'v' = \\rho'v'$ by the row $u$. The entry with the greatest number is often not the one that matters most. If a last stage has no more young ones, no arrow leads back from it, and the matrix is not irreducible. Then leave this stage out for the bounds and add it again at the end."
+  why: Whoever protects a species has little money and must decide where it helps. The kept row answers this question, and one sees it only after having asked it with real numbers.
+- id: a-ranking-that-can-be-attacked
+  title: A ranking that can be attacked
+  question: |-
+    Take a small net of real links: the pages of one topic in an encyclopedia, the citations between some papers, or the games of a tournament. Ten to thirty places are enough.
+
+    1. Write down the matrix and the rule with a small share $1 - c$ for jumps, with the chance $c$ of following a link. Say what you do with places without links. Compute the ranking for $c = 0.85$.
+    2. Which places change their rank for $c = 0.5$ and for $c = 0.99$? Explain one of the changes with the arrows.
+    3. Now you own one of the last places and may invent five new places with links of your choice. How high can you raise your place? Prove an upper bound for its share, or say why you believe that there is none below $1$.
+    4. Suggest a change of the rule against this attack, and say what it costs honest places.
+  good:
+    - "The matrix has the sum one in each column (or in each row), and this has been checked."
+    - "It is said how many steps were made and which bound for the error this gives."
+    - "The attack is compared with the ranking before, with the same number of places in both calculations or with a remark about the difference."
+    - "In 4. an example is given in which the new rule treats a good place worse."
+  note: "The error is multiplied by at most $c$ in each step, so for $c = 0.99$ one needs many more steps than for $c = 0.5$. In 3. first consider the links between your own six places, and then what comes from outside."
+  why: A theorem says that the ranking exists and is unique. It does not say that it is fair. Both must be known before one uses it.
+- id: a-timetable-with-reserve
+  title: A timetable with reserve
+  question: |-
+    Take a small net of real bus or train lines with at least three lines and two stations where people change.
+
+    1. Write the travel times and the times for changing into a table for maximum and plus. Which round trip decides the shortest regular interval?
+    2. Prove your interval with a timetable from one side and with a round trip from the other side.
+    3. The real timetable has a longer interval. One train is five minutes late. Compute how the delay spreads, and after how many rounds it has vanished.
+    4. Where should one minute be saved to make the interval shorter? Where does it help nothing at all?
+  good:
+    - "The times come from a real timetable or from your own measurement, and what was estimated is marked."
+    - "Both halves of 2. are there. A timetable alone shows only that the interval is possible."
+    - "In 3. it is clear which trains wait for each other. The result is shown for each line and not only for the net."
+    - "In 4. two slowest round trips with the same mean are considered, if there are such."
+  note: "Count the arrows of a round trip correctly: the mean is the sum of the times divided by the number of departures on it. If two trains run on one line at the same time, they need places of their own in the table."
+  why: The same proof that gives the growth of a population gives the interval of a net of trains. Whoever has done both once sees what a proof really uses.

@@ -1,0 +1,326 @@
+owner: dev.ring.over.projection.missing-point
+piles:
+- name: runaway
+  title: Who runs away?
+  show: 2
+  place: before "A word for it"
+  note: '*Look at the first coefficient, then at the others.*'
+  items:
+  - id: dev.ring.over.projection.missing-point/how-many-left
+    marks:
+      purpose: count-over-bad-point
+      capability: apply
+      about:
+      - ring.over.bounded
+      needs: []
+      world: complex curves
+      load: 2
+      belief: The number of points is the same over every $x$.
+    form: numbers
+    question: How many different complex points lie over $x=0$?
+    rows:
+    - $xy=1$
+    - $xy^2-y+1=0$
+    - $y^2+xy-1=0$
+    - $x^2y^3+y^2-4=0$
+    answer:
+    - 0
+    - 1
+    - 2
+    - 2
+    explanation: 'Insert $x=0$: $-1=0$, then $-y+1=0$, then $y^2=1$, then $y^2=4$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/where-runs-away
+    marks:
+      purpose: find-bad-points
+      capability: apply
+      about:
+      - ring.over.bounded
+      needs: []
+      world: complex curves
+      load: 2
+      belief: Points run away only near $x=0$.
+    form: choice
+    question: Near which $x$ does a point of $(x^2-3x+2)\,y^2+y+x=0$ run away?
+    options:
+    - $1$ and $2$
+    - $0$
+    - $-1$ and $-2$
+    - nowhere
+    notes:
+    - ''
+    - There the first coefficient is $2$.
+    - The first coefficient is $(x-1)(x-2)$.
+    - The first coefficient is not constant.
+    answer: 0
+    explanation: The first coefficient $(x-1)(x-2)$ is $0$ at $1$ and $2$, and there the coefficient of $y$ is $1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/no-loss-no-run
+    marks:
+      purpose: bounded-means-monic
+      capability: explain
+      about:
+      - ring.over.bounded
+      needs: []
+      world: complex curves
+      load: 3
+      belief: If there is a point over every $x$, no point runs away.
+    form: fault
+    question: Look at $xy^2-y+1=0$. Which is the first line that is wrong?
+    lines:
+    - Over $x=0$ lies the point with $y=1$.
+    - So there is a point over every $x$.
+    - So $y$ stays bounded if $x$ stays bounded.
+    answer: 2
+    explanation: Near $x=0$ one root is about $\frac1x$. That a point is left at $0$ does not help.
+    lean:
+      scope: To be written.
+      status: open
+- name: integral
+  title: Integral or not?
+  show: 2
+  place: before "Many coordinates"
+  note: '*Is there a monic equation?*'
+  items:
+  - id: dev.ring.over.projection.missing-point/which-are-integral
+    marks:
+      purpose: recognise-integral
+      capability: recognise
+      about:
+      - ring.comm.integral
+      needs: []
+      world: complex curves
+      load: 2
+      belief: Every algebraic element is integral.
+    form: choice
+    many: true
+    question: For which equations is $y$ integral over $\mathbb C[x]$?
+    options:
+    - $y^3=x$
+    - $xy^2=1$
+    - $3y^2+xy+1=0$
+    - $y^2=x^2y^2+1$
+    notes:
+    - ''
+    - For $x=0$ no point is left.
+    - ''
+    - The first coefficient is $1-x^2$.
+    answer:
+    - 0
+    - 2
+    explanation: In the third equation the first coefficient is the constant $3$. Divide by it.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/degree-of-relation
+    marks:
+      purpose: find-monic-equation
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: complex curves
+      load: 3
+      belief: Every power needs a new equation.
+    form: numbers
+    question: Let $y^2=xy+1$. Then $y^3=ay+b$ with polynomials $a,b$ in $x$. Give their values at $x=2$.
+    rows:
+    - $a$
+    - $b$
+    answer:
+    - 5
+    - 2
+    explanation: $y^3=xy^2+y=x(xy+1)+y=(x^2+1)y+x$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/fraction-integral
+    marks:
+      purpose: not-integral
+      capability: apply
+      about:
+      - ring.comm.integral
+      - ring.comm.ufd-closed
+      needs: []
+      world: any field
+      load: 2
+      belief: A fraction can satisfy a monic equation with polynomials as coefficients.
+    form: yesno
+    question: Is $\frac{x+1}{x}$ integral over $K[x]$?
+    answer: false
+    explanation: It is $1+\frac1x$. If it were integral, so would be $\frac1x$. But $K[x]$ has unique factorisation, so a
+      fraction that is integral over it is a polynomial.
+    lean:
+      scope: To be written.
+      status: open
+- name: above
+  title: Above a point
+  show: 2
+  place: before "Turn the lamp"
+  note: '*Is $x$ free? Then no point is missing.*'
+  items:
+  - id: dev.ring.over.projection.missing-point/is-x-free
+    marks:
+      purpose: extension-or-not
+      capability: apply
+      about:
+      - ring.over.point-above
+      needs: []
+      world: complex curves
+      load: 3
+      belief: If each coordinate has a monic equation, no point is missing.
+    form: choice
+    many: true
+    question: For which systems is there a complex point over *every* $x$?
+    options:
+    - $y^2=x$, $z^2=x$, $yz=x$
+    - $y^2=x$, $z^2=x$, $yz=-x$
+    - $y^2=x$, $z^2=x+1$, $y=z$
+    - $y^2=x$, $z^3=x$
+    notes:
+    - ''
+    - ''
+    - Then $x=x+1$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: In the third system an equation for $x$ alone follows, $0=1$. In the first take $z=y$, in the second $z=-y$.
+      In the last one choose $y$ and $z$ independently.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/how-many-above
+    marks:
+      purpose: count-above
+      capability: apply
+      about:
+      - ring.over.point-above
+      needs: []
+      world: complex curves
+      load: 2
+      belief: There are as many points as generators.
+    form: numbers
+    question: How many different points lie over $x=1$?
+    rows:
+    - $y^2=x$, $z^3=x$
+    - $y^2=x$, $z^2=x$, $yz=x$
+    - $y^2=2y-x$
+    answer:
+    - 6
+    - 2
+    - 1
+    explanation: First $2\cdot3$ choices. Then $y=z=\pm1$. Then $(y-1)^2=0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/determinant-argument
+    marks:
+      purpose: use-the-determinant
+      capability: explain
+      about:
+      - ring.over.point-above
+      needs: []
+      world: any ring
+      load: 3
+      belief: The determinant trick needs a field.
+    form: fault
+    question: Let $B$ be generated by $n$ elements as a module over $A\subseteq B$, and let $\mathfrak m$ be an ideal of $A$
+      with $\mathfrak mB=B$. Which is the first line that is wrong?
+    lines:
+    - There is $m\in\mathfrak m$ with $(1-m)B=0$.
+    - So $1-m=0$.
+    - So $\mathfrak m=A$.
+    - So $B=0$.
+    answer: 3
+    explanation: 'The third line is right: $\mathfrak m$ contains $1$. So this can happen only for $\mathfrak m=A$, and nothing
+      follows for $B$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: turn
+  title: Turn it
+  show: 2
+  place: before "What to take with you"
+  note: '*The terms of the highest degree decide.*'
+  items:
+  - id: dev.ring.over.projection.missing-point/bad-directions
+    marks:
+      purpose: count-bad-directions
+      capability: apply
+      about:
+      - ring.over.point-above
+      needs: []
+      world: complex curves
+      load: 2
+      belief: There are as many bad directions as the degree says.
+    form: numbers
+    question: For how many complex $c$ is $F(c,1)=0$, where $F$ is the sum of the terms of highest degree?
+    rows:
+    - $x^2+y^2=1$
+    - $y=x^3$
+    - $x^2y+xy^2+x=1$
+    - $y^3=x^2+1$
+    answer:
+    - 2
+    - 1
+    - 2
+    - 0
+    explanation: $c^2+1=0$ has two solutions. $c^3=0$ has one. $c^2+c=0$ has two. For the last one $F=y^3$, and $F(c,1)=1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/new-first-coefficient
+    marks:
+      purpose: calculate-first-coefficient
+      capability: apply
+      about:
+      - ring.comm.integral
+      needs: []
+      world: complex curves
+      load: 2
+      belief: Turning changes the degree of the curve.
+    form: numbers
+    question: Insert $x=u+2y$ into the equation. What is the coefficient of the highest power of $y$?
+    rows:
+    - $x^2-3xy+y^2=1$
+    - $x^3+y^3=x$
+    - $xy=x+y$
+    answer:
+    - -1
+    - 9
+    - 2
+    explanation: $F(2,1)$ is $4-6+1$, then $8+1$, then $2$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.ring.over.projection.missing-point/one-over-each
+    marks:
+      purpose: points-are-not-enough
+      capability: explain
+      about:
+      - ring.over.false-cover
+      needs: []
+      world: an algebraically closed field
+      load: 3
+      belief: One point over each point means integral.
+    form: choice
+    question: The equations $x(xy-1)=0$ and $y(xy-1)=0$ have one point over every $x$. Why is $y$ not integral over $K[x]$?
+    options:
+    - An equation for $x$ alone follows.
+    - Inserting $y=\frac1x$ would make $\frac1x$ integral.
+    - The ring has zero divisors.
+    notes:
+    - For every $x$ there is a point, so no such equation holds.
+    - ''
+    - This alone is no reason. $y^2=xy$ gives zero divisors too, and there $y$ is integral.
+    answer: 1
+    explanation: Both polynomials become $0$ for $y=\frac1x$. So a monic equation for $y$ would hold for $\frac1x$ as well.
+    lean:
+      scope: To be written.
+      status: open

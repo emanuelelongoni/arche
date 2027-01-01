@@ -1,0 +1,43 @@
+# How the two proofs that p² divides the numerator hang together (web/lib/proofmap.ts). A strut from below says that the
+# statement above uses the one below.
+alt: >-
+  Two proofs that the square of a prime p of at least 5 divides the numerator of the sum of 1/k for k below p, drawn as two stems. The left one adds the
+  first fraction and the last and is left with the sum of all squares modulo p. The right one compares the values of one polynomial at 0 and at p, and uses
+  that its coefficient of X² is divisible by p. Both stand on Fermat's theorem and on the fact that a polynomial modulo a prime has no more roots than its degree.
+caption: 'The left proof adds pairs, and the sum of all squares gives the second factor. The right one compares two values, and the coefficient of $X^2$ gives it.'
+height: {wide: 660, narrow: 740}
+ground: {wide: 510, narrow: 584}
+rooms:
+  goal:
+    text: '$p^2$ divides the numerator<br>of $1 + \frac12 + \cdots + \frac1{p-1}$'
+    wide: [50, 56, 46, 96]
+    narrow: [50, 56, 78, 96]
+    tone: goal
+  pairs:
+    text: '**The pairs**<br>$\frac1k + \frac1{p-k} = \frac p{k(p-k)}$'
+    wide: [22, 216, 36, 112]
+    narrow: [23, 216, 43, 130]
+  values:
+    text: '**The two values**<br>$f(p) = f(0)$'
+    wide: [77, 216, 34, 112]
+    narrow: [78, 216, 40, 130]
+  squares:
+    text: 'all squares have<br>the sum $0$ modulo $p$'
+    wide: [22, 390, 36, 92]
+    narrow: [23, 420, 43, 110]
+  coefficient:
+    text: '$p$ divides the<br>coefficient of $X^2$'
+    wide: [77, 390, 34, 92]
+    narrow: [78, 420, 40, 110]
+  ground:
+    text: '$c^{p-1} = 1$ for $c \ne 0$, and no polynomial<br>has more roots than its degree'
+    wide: [50, 584, 56, 90]
+    narrow: [50, 664, 88, 92]
+    tone: ground
+struts:
+  - [pairs, goal, 14, -20]
+  - [values, goal, 14, 20]
+  - [squares, pairs, 14, 0]
+  - [coefficient, values, 14, 0]
+  - [ground, squares, 14, -60]
+  - [ground, coefficient, 14, 60]

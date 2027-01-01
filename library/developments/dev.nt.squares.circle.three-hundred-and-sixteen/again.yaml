@@ -1,0 +1,12 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: The same number, counted twice
+  ask: Why does the sum of the rounded quotients with signs count crossings?
+  say: The number of crossings with $x^2+y^2=n$ is $4\sum_{d\mid n}\chi(d)$. Added up to $N$ each $d$ occurs once for each of its $\lfloor N/d\rfloor$ multiples.
+- part: The left side is an area
+  ask: How large is the number of crossings in a disc?
+  say: About the area. Unit squares around the crossings lie between the discs with the radii $R \pm \frac{\sqrt2}2$, so the error is at most a constant
+    times $R$ for $R\ge1$.
+- part: The right side is a series
+  ask: Why may one drop the rounding here?
+  say: Cut at $\sqrt N$. In front there are at most $\frac{\sqrt N+1}2$ errors below $1$. Behind, the terms alternate and do not grow, so the whole rest
+    is at most $\sqrt N$. So $4\left(1-\frac13+\frac15-\cdots\right) = \pi$.

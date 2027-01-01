@@ -34,13 +34,11 @@ source:
 solves: x.grp.foundations.generated-subgroup.19
 techniques:
 - atom: tech.induct-on-word-length
-  citation: '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a
-    time, as a product of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the
-    rewriting.'
+  citation: '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a time, as a
+    product of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the rewriting.'
 - atom: tech.rewrite-along-a-transversal
-  citation: '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a
-    time, as a product of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the
-    rewriting.'
+  citation: '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a time, as a
+    product of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the rewriting.'
 references:
 - grp.cosets.coset
 - grp.cosets.coset-equality
@@ -54,8 +52,13 @@ references:
 - tech.rewrite-along-a-transversal
 annotations:
   technique_note:
-  - '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a time, as
-    a product of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the rewriting.'
+  - '[[tech.rewrite-along-a-transversal]]: every element of $H$ is rewritten, one letter at a time, as a product
+    of the elements $t s \rho(ts)^{-1}$. [[tech.induct-on-word-length]] organises the rewriting.'
   related_uses:
-  - '[[grp.free.schreier-lemma]], which this is; [[grp.free.nielsen-schreier]], where the transversal
-    is chosen so that the generators are free; [[grp.free.schreier-index-formula]].'
+  - '[[grp.free.schreier-lemma]], which this is; [[grp.free.nielsen-schreier]], where the transversal is chosen
+    so that the generators are free; [[grp.free.schreier-index-formula]].'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.finiteIndexGenerators
+  scope: 'All three parts: finite subgroups are finitely generated, a subgroup of finite index k has at most k times
+    S generators, and U and N have index zero (infinitely many cosets) in their two-generator groups.'

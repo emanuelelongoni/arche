@@ -15,9 +15,8 @@ source:
 solves: x.grp.foundations.cyclic-groups.17
 techniques:
 - atom: tech.bezout-on-exponents
-  citation: '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with
-    $uk \equiv 1$. Part (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator
-    $[1]$.'
+  citation: '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with $uk \equiv
+    1$. Part (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator $[1]$.'
 references:
 - grp.foundations.cyclic-classification
 - grp.foundations.eg-residues-under-addition
@@ -28,8 +27,15 @@ references:
 - tech.bezout-on-exponents
 annotations:
   technique_note:
-  - '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with $uk \equiv
-    1$. Part (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator $[1]$.'
+  - '[[tech.bezout-on-exponents]] in (a): the inverse of $x \mapsto kx$ is $x \mapsto ux$ with $uk \equiv 1$. Part
+    (b) applies part 1 of [[grp.foundations.isomorphism-preserves-order]] to the generator $[1]$.'
   related_uses:
   - '[[grp.homs.aut-of-cyclic]]; [[grp.foundations.units-mod-n-form-a-group.proof-bezout]]; [[grp.foundations.cyclic-classification]],
     part 3 (uniqueness).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B16.lean
+  declaration: Arche.Lessons.Sol.L1.B16.isomorphisms_of_zmod
+  scope: 'For every n at least 1: m_k is additive, is bijective iff gcd(k,n)=1, and each additive automorphism of
+    Z/n is m_k for exactly one k below n, with k the value f(1) and coprime to n; conversely each coprime k gives
+    one, their number is the count of coprime k, and these k are the generators. For n=12 the maps are x, 5x, 7x,
+    11x, each its own inverse.'

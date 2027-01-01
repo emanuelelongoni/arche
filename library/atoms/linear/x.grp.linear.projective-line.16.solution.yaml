@@ -35,10 +35,16 @@ references:
 - grp.linear.psl2-f7-is-gl3-f2
 annotations:
   technique_note:
-  - None from the registry. The table is a computation, and the proof bounds a cycle by the number of
-    fixed points of a power.
+  - None from the registry. The table is a computation, and the proof bounds a cycle by the number of fixed points
+    of a power.
   related_uses:
-  - That a cyclic group acting with no fixed points other than those of the whole group has all its orbits
-    of the same size is the semiregularity used in [[grp.actions.free-orbits]]; the classes behind the
-    table are [[grp.linear.conjugacy-classes-of-gl2]]; for $q = 7$ the group $PSL_2(\mathbb{F}_7)$ inside
-    this one is [[grp.linear.psl2-f7-is-gl3-f2]].
+  - That a cyclic group acting with no fixed points other than those of the whole group has all its orbits of the
+    same size is the semiregularity used in [[grp.actions.free-orbits]]; the classes behind the table are [[grp.linear.conjugacy-classes-of-gl2]];
+    for $q = 7$ the group $PSL_2(\mathbb{F}_7)$ inside this one is [[grp.linear.psl2-f7-is-gl3-f2]].
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B33.lean
+  declaration: Arche.Lessons.Sol.L4.B33.line16
+  scope: 'Over F_7: the order of PGL_2, the number of points and the eight rows of the table (elements of order
+    d with k cycles of length d, so 8 - kd fixed points). Over every field (in Type): a point moved by an element
+    of finite order d of PGL_2 has period d. The hand count of the table through point stabilisers in F_49 and the
+    closing remark on which orders occur are not certified.'

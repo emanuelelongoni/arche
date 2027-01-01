@@ -19,9 +19,14 @@ references:
 - grp.zoo.q-no-minimal-or-maximal-subgroup
 annotations:
   technique_note:
-  - None from the registry. Each step is tested against the definitions; the false step is exposed by
-    a subgroup whose least positive integer is odd.
+  - None from the registry. Each step is tested against the definitions; the false step is exposed by a subgroup
+    whose least positive integer is odd.
   related_uses:
-  - The true statement, with $\langle 2x \rangle$ and $\langle x \rangle$ in place of $2S$ and $S$, is
-    Part 1 of [[grp.zoo.q-no-minimal-or-maximal-subgroup]]. The property $nS = S$ for all $n$ is the subject
-    of [[grp.abelian.divisible-group]].
+  - The true statement, with $\langle 2x \rangle$ and $\langle x \rangle$ in place of $2S$ and $S$, is Part 1 of
+    [[grp.zoo.q-no-minimal-or-maximal-subgroup]]. The property $nS = S$ for all $n$ is the subject of [[grp.abelian.divisible-group]].
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B28.lean
+  declaration: Arche.Lessons.Sol.L8.B28.doubling_argument
+  scope: The claim is false with S = Z[1/2], where step 4 fails; steps 1 to 3 hold for every subgroup, the argument
+    works when z is even, and for nonzero S one has 2S = S exactly when every power of 2 is a denominator of S.
+    That step 5 follows from step 4 is logic and is not stated separately.

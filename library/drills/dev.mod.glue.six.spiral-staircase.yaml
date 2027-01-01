@@ -1,0 +1,236 @@
+owner: dev.mod.glue.six.spiral-staircase
+piles:
+- name: lift
+  title: Can it be lifted?
+  show: 2
+  place: before "Failures can be added"
+  note: '*Where can the generator go?* It must satisfy its relation there.'
+  items:
+  - id: dev.mod.glue.six.spiral-staircase/which-lift
+    marks:
+      purpose: lift-a-map
+      capability: select
+      about:
+      - mod.glue.six
+      needs: []
+      world: clocks
+      load: 2
+      belief: A map that is not $0$ cannot be lifted.
+    form: choice
+    many: true
+    question: In each case the map goes from $\mathbb Z/4$ and sends $1$ to the class of $1$. Which ones can be lifted along
+      the reduction?
+    options:
+    - to $\mathbb Z/2$, along $\mathbb Z/4\to\mathbb Z/2$
+    - to $\mathbb Z/2$, along $\mathbb Z/8\to\mathbb Z/2$
+    - to $\mathbb Z/2$, along $\mathbb Z/12\to\mathbb Z/2$
+    - to $\mathbb Z/4$, along $\mathbb Z\to\mathbb Z/4$
+    notes:
+    - ''
+    - An odd hour times $4$ is not $0$ modulo $8$.
+    - ''
+    - In $\mathbb Z$ no other element than $0$ is killed by $4$.
+    answer:
+    - 0
+    - 2
+    explanation: The generator must go to an element over $1$ that $4$ kills. In $\mathbb Z/4$ the element $1$ will do, in
+      $\mathbb Z/12$ the element $3$ over $1\in\mathbb Z/2$. In $\mathbb Z/8$ the elements that $4$ kills are even, and in
+      $\mathbb Z$ there is only $0$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.six.spiral-staircase/size-of-the-pairs
+    marks:
+      purpose: extension-of-pairs
+      capability: apply
+      about:
+      - mod.glue.six
+      needs: []
+      world: clocks
+      load: 2
+      belief: The pairs form the direct sum.
+    form: numbers
+    question: $g:B\to C$ is the reduction, and $f:M\to C$ sends $1$ to $1$. How many pairs $(b,m)$ with $g(b)=f(m)$ are there?
+    rows:
+    - $B=\mathbb Z/8$, $C=\mathbb Z/2$, $M=\mathbb Z/4$
+    - $B=\mathbb Z/6$, $C=\mathbb Z/3$, $M=\mathbb Z/6$
+    - $B=\mathbb Z/9$, $C=\mathbb Z/3$, $M=\mathbb Z/9$
+    answer:
+    - 16
+    - 12
+    - 27
+    explanation: 'Over each $m\in M$ there are as many $b$ as the kernel of $g$ has. So the number is $|A|\cdot|M|$: $4\cdot4$,
+      $2\cdot6$ and $3\cdot9$.'
+    lean:
+      scope: To be written.
+      status: open
+- name: six
+  title: Read the sequence
+  show: 2
+  place: before "All ways to stand on the whole numbers"
+  note: '*What dies has arrived from the place before.*'
+  items:
+  - id: dev.mod.glue.six.spiral-staircase/same-failure
+    marks:
+      purpose: when-delta-agrees
+      capability: explain
+      about:
+      - mod.glue.six
+      needs: []
+      world: modules
+      load: 2
+      belief: Different maps give different extensions.
+    form: choice
+    question: Let $f,f':M\to B/A$ be linear. When do they give equivalent extensions of $M$ by $A$?
+    options:
+    - exactly if $f=f'$
+    - exactly if $f-f'$ can be lifted to $B$
+    - exactly if both can be lifted to $B$
+    - exactly if the two groups of pairs are isomorphic
+    notes:
+    - For two maps that can both be lifted the extensions both split.
+    - ''
+    - Two maps that cannot be lifted may differ by one that can.
+    - Equivalence is about the maps.
+    answer: 1
+    explanation: $\delta$ respects sums, and $\delta(f-f')=0$ says that $f-f'$ can be lifted.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.six.spiral-staircase/comes-loose
+    marks:
+      purpose: exact-at-ext
+      capability: state
+      about:
+      - mod.glue.six
+      needs: []
+      world: modules
+      load: 3
+      belief: If one enlarges the bottom, nothing changes.
+    form: choice
+    question: An extension of $M$ by $A$ splits after the bottom $A$ has been enlarged to $B$. What follows?
+    options:
+    - It has split before.
+    - It is the extension that belongs to a map $M\to B/A$.
+    - $A$ is a direct summand of $B$.
+    - Each extension of $M$ by $B$ splits.
+    notes:
+    - The rule $2x=1$ over $\mathbb Z$ splits in $\mathbb Q$, but not before.
+    - ''
+    - $\mathbb Z$ in $\mathbb Q$ is not.
+    - Only this one was considered.
+    answer: 1
+    explanation: This is the exactness at $\operatorname{Ext}(M,A)$. The map is found from the section in the enlarged extension.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.six.spiral-staircase/sizes-in-the-row
+    marks:
+      purpose: use-exactness
+      capability: apply
+      about:
+      - mod.glue.six
+      - mod.exact.eg-extensions
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: All groups in the sequence have the same size.
+    form: numbers
+    question: Let $M=\mathbb Z/3$, and let $A=3\mathbb Z$ in $B=\mathbb Z$. How many elements has the group?
+    rows:
+    - $\operatorname{Hom}(M,B)$
+    - $\operatorname{Hom}(M,B/A)$
+    - $\operatorname{Ext}(M,A)$
+    - $\operatorname{Ext}(M,B/A)$
+    answer:
+    - 1
+    - 3
+    - 3
+    - 3
+    explanation: $\operatorname{Hom}(\mathbb Z/3,\mathbb Z)=0$. There are three maps $\mathbb Z/3\to\mathbb Z/3$ and three
+      rules $3x=a$ over $\mathbb Z$, and also three over $\mathbb Z/3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: characters
+  title: Count the staircases
+  show: 2
+  place: after "All ways to stand on the whole numbers"
+  note: '*Which points stand at the height $0$?*'
+  items:
+  - id: dev.mod.glue.six.spiral-staircase/count-staircases
+    marks:
+      purpose: kernel-counts-components
+      capability: apply
+      about:
+      - mod.glue.characters
+      needs: []
+      world: turns modulo 1
+      load: 2
+      belief: There are as many staircases as the numerator says.
+    form: numbers
+    question: $\mathbb Z/12$ stands on $\mathbb Z$, and $1$ goes to the given part of a turn. How many staircases are there?
+    rows:
+    - $\frac5{12}$
+    - $\frac8{12}$
+    - $\frac6{12}$
+    - $\frac9{12}$
+    answer:
+    - 1
+    - 4
+    - 6
+    - 3
+    explanation: 'They are counted by the $k$ modulo $12$ for which the turn is whole: $k$ divisible by $12$, by $3$, by $2$
+      and by $4$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.six.spiral-staircase/many-characters
+    marks:
+      purpose: count-characters
+      capability: apply
+      about:
+      - mod.glue.characters
+      needs: []
+      world: abelian groups
+      load: 2
+      belief: Only cyclic groups have several extensions by $\mathbb Z$.
+    form: numbers
+    question: In how many ways can this group stand on $\mathbb Z$, up to equivalence?
+    rows:
+    - $\mathbb Z/10$
+    - $\mathbb Z/2\oplus\mathbb Z/2$
+    - $\mathbb Z/3\oplus\mathbb Z/6$
+    answer:
+    - 10
+    - 4
+    - 18
+    explanation: One counts the homomorphisms to $\mathbb Q/\mathbb Z$. A generator of order $m$ goes to one of the $m$ turns
+      $\frac jm$, and the generators can be chosen separately.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.six.spiral-staircase/why-rationals-extend
+    marks:
+      purpose: use-of-divisibility
+      capability: explain
+      about:
+      - mod.glue.characters
+      needs: []
+      world: abelian groups
+      load: 3
+      belief: Every homomorphism on a subgroup extends.
+    form: fault
+    question: Somebody wants to extend every homomorphism $u:2\mathbb Z\to\mathbb Z$ to $\mathbb Z$. Which is the first line
+      that does not follow?
+    lines:
+    - An extension $v$ has to satisfy $2v(1)=u(2)$.
+    - So put $v(1)=\frac{u(2)}2$, and this is a whole number.
+    - Then $v(n)=n\,v(1)$ defines a homomorphism.
+    - For even $n$ it agrees with $u$.
+    answer: 1
+    explanation: In $\mathbb Z$ one cannot halve $u(2)$ if it is odd. With $\mathbb Q$ in place of the second $\mathbb Z$
+      the proof is right.
+    lean:
+      scope: To be written.
+      status: open

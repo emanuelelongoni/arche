@@ -1,0 +1,34 @@
+id: x.lin.skew.even-neighbours
+kind: problem
+cluster: lin-skew
+status: draft
+title: Friends in even numbers
+gist: In every company with an odd number of people some of them can be chosen such that everybody knows an even
+  number of the chosen ones.
+body: 'Some of $n$ people know each other. Knowing is mutual, and nobody counts as knowing themselves. Call a set
+  $S$ of these people *balanced* if each of the $n$ people, in $S$ or not, knows an even number of members of $S$.
+  The empty set is balanced.
+
+
+  (a) Let $n$ be odd. Show that there is a balanced set that is not empty.
+
+
+  (b) Show that the number of balanced sets is $2^k$ for some $k$, and that $k$ is even if and only if $n$ is even.
+
+
+  (c) Four people stand in a row, and each knows exactly the neighbours. Which sets are balanced? What about five
+  people in a row?'
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: lin.skew.rank
+  capability: read
+  reason: Know that the rank of an alternating matrix is even.
+exercises:
+- atom: lin.skew.rank
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

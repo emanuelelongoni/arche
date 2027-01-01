@@ -1,0 +1,163 @@
+owner: dev.fld.radical.real.no-shortcut
+piles:
+- name: lonely
+  title: Lonely roots
+  show: 2
+  place: before "Real roots need Galois steps"
+  note: '*Where are the other roots?* On a circle, and at most two of them on the line.'
+  items:
+  - id: dev.fld.radical.real.no-shortcut/galois-real-step
+    marks:
+      purpose: which-real-steps-are-galois
+      capability: recognise
+      about:
+      - fld.radical.real-by-real
+      needs: []
+      world: real fields
+      load: 2
+      belief: A real root sign is Galois if the field is real.
+    form: choice
+    many: true
+    question: Which real extensions are Galois?
+    options:
+    - $\mathbb Q(\sqrt7)$ over $\mathbb Q$
+    - $\mathbb Q(\sqrt[3]7)$ over $\mathbb Q$
+    - $\mathbb Q(\sqrt[4]9)$ over $\mathbb Q$
+    - $\mathbb Q(\sqrt[5]{32})$ over $\mathbb Q$
+    notes:
+    - ''
+    - Two cube roots of $7$ are not real.
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: For a square root the other root is $-b$. For cube roots and fifth roots of numbers that are no cubes or
+      fifth powers the others are not real. $\sqrt[4]9=\sqrt3$ is a square root in disguise.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.real.no-shortcut/degree-of-real-step
+    marks:
+      purpose: degree-of-a-real-radical
+      capability: apply
+      about:
+      - fld.radical.real-by-real
+      needs: []
+      world: real fields
+      load: 2
+      belief: $\sqrt[n]c$ has degree $n$.
+    form: numbers
+    question: What is the degree of the number over $\mathbb Q$?
+    rows:
+    - $\sqrt[7]{10}$
+    - $\sqrt[7]{128}$
+    - $\sqrt[6]8$
+    - $\sqrt[6]2$
+    answer:
+    - 7
+    - 1
+    - 2
+    - 6
+    explanation: A real root sign of prime order does all or nothing. $\sqrt[7]{128}=2$. $\sqrt[6]8=\sqrt2$. $\sqrt[6]2$ contains
+      $\sqrt2$ and $\sqrt[3]2$, so its degree is divisible by $2$ and $3$.
+    lean:
+      scope: To be written.
+      status: open
+- name: decide
+  title: Which degrees are allowed?
+  show: 2
+  place: before "What this means for the cubic"
+  note: '*Two questions.* Are all roots real? Is the degree of the field a power of two?'
+  items:
+  - id: dev.fld.radical.real.no-shortcut/real-radicals-possible
+    marks:
+      purpose: decide-real-radicals
+      capability: select
+      about:
+      - fld.radical.real-by-real
+      needs: []
+      world: real fields
+      load: 2
+      belief: If all roots are real, real root signs are enough.
+    form: choice
+    question: All roots of these irreducible polynomials over $\mathbb Q$ are real. For which can a root be written with real
+      root signs?
+    options:
+    - $x^4-6x^2+7$
+    - $x^3-3x+1$
+    - $x^5-5x^3+4x-1$
+    notes:
+    - ''
+    - The degree $3$ is no power of $2$.
+    - The degree $5$ is no power of $2$.
+    answer: 0
+    explanation: The first has the roots $\pm\sqrt{3\pm\sqrt2}$. In the others the degree of the field is divisible by the
+      degree $3$ or $5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.fld.radical.real.no-shortcut/which-condition-missing
+    marks:
+      purpose: which-hypothesis-fails
+      capability: explain
+      about:
+      - fld.radical.real-by-real
+      needs: []
+      world: real fields
+      load: 3
+      belief: The theorem forbids real cube roots.
+    form: choice
+    question: $\sqrt[3]5$ is a real root sign, and it is a root of an irreducible polynomial of degree three. Why does the
+      theorem not forbid this?
+    options:
+    - Not all roots of $x^3-5$ are real.
+    - $x^3-5$ is not irreducible.
+    - The number $5$ is positive.
+    notes:
+    - ''
+    - It is, by the prime $5$.
+    - For $-5$ it is the same.
+    answer: 0
+    explanation: The other roots of $x^3-5$ are not real. So its field is not a real Galois extension.
+    lean:
+      scope: To be written.
+      status: open
+- name: machines
+  title: Root machine, compass, fold
+  show: 1
+  place: after "Two machines"
+  note: '*All roots real:* the root machine and the compass can do the same.'
+  items:
+  - id: dev.fld.radical.real.no-shortcut/who-can
+    marks:
+      purpose: compare-tools
+      capability: select
+      about:
+      - fld.radical.real-by-real
+      needs: []
+      world: real fields
+      load: 2
+      belief: A machine for all real root signs can solve every solvable equation.
+    form: choice
+    many: true
+    question: The equation $x^3-7x+7=0$ is irreducible over $\mathbb Q$ and has three real roots. Who can find a root?
+    options:
+    - ruler and compass
+    - a machine for all real root signs
+    - folding paper
+    - a formula with complex cube roots
+    notes:
+    - The degree $3$ is no power of $2$.
+    - All roots are real, and the degree is no power of $2$.
+    - ''
+    - ''
+    answer:
+    - 2
+    - 3
+    explanation: Its field has a degree that is divisible by $3$. So neither square roots nor other real root signs reach
+      it. A fold solves each cubic equation, and complex root signs do too.
+    lean:
+      scope: To be written.
+      status: open

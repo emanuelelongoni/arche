@@ -1,0 +1,190 @@
+owner: dev.fld.inverse-galois.resolvent.three-colours
+piles:
+- name: resolve
+  title: From the quartic to the cubic
+  show: 2
+  place: after the two equations of the opening
+  note: '*For $x^4+qx+s$ the cubic is $y^3-4sy-q^2$.* First make sure that the quartic is irreducible.'
+  items:
+  - id: dev.fld.inverse-galois.resolvent.three-colours/write-resolvent
+    marks:
+      purpose: compute-resolvent
+      capability: apply
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: quartics
+      load: 1
+      belief: The resolvent has the coefficients of the quartic.
+    form: numbers
+    question: The cubic resolvent of $x^4-4x^2+x+1$ is $y^3+uy^2+vy+w$. Find $u,v,w$.
+    rows:
+    - $u$
+    - $v$
+    - $w$
+    answer:
+    - 4
+    - -4
+    - -17
+    explanation: $a=0$, $b=-4$, $c=1$, $d=1$. So $r=y^3+4y^2-4y-(16+1)$. So $u=4$ is $-b$, and not $b$. The sum of the three roots $\beta_i$ is $b=-4$, and in a polynomial
+      with leading coefficient $1$ the sum of the roots stands with a minus sign.
+    lean:
+      status: open
+  - id: dev.fld.inverse-galois.resolvent.three-colours/who-keeps-all
+    marks:
+      purpose: kernel-of-colours
+      capability: recognise
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: permutations of four points
+      load: 2
+      belief: Only the identity keeps all three pairings.
+    form: choice
+    many: true
+    question: Which permutations keep all three pairings of the points $1,2,3,4$?
+    options:
+    - $1\leftrightarrow2$
+    - $1\leftrightarrow3$, $2\leftrightarrow4$
+    - $1\to2\to3\to4\to1$
+    - the identity
+    notes:
+    - It exchanges the pairings $\{13|24\}$ and $\{14|23\}$.
+    - ''
+    - It exchanges $\{12|34\}$ and $\{14|23\}$.
+    - ''
+    answer:
+    - 1
+    - 3
+    explanation: The double exchanges move every point and keep every pairing.
+    lean:
+      status: open
+  - id: dev.fld.inverse-galois.resolvent.three-colours/effect-of-three-cycle
+    marks:
+      purpose: colours-of-a-permutation
+      capability: apply
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: permutations of four points
+      load: 2
+      belief: A cycle of three points moves only some pairings.
+    form: choice
+    question: What does the permutation $1\to2\to3\to1$, which fixes $4$, do to the three pairings?
+    options:
+    - It keeps one and exchanges two.
+    - It moves all three in a cycle.
+    - It keeps all three.
+    notes:
+    - ''
+    - ''
+    - ''
+    answer: 1
+    explanation: A pairing is known by the partner of $4$. The partners $1,2,3$ go round.
+    lean:
+      status: open
+- name: decide
+  title: Which group?
+  show: 2
+  place: after the table of five quartics
+  note: '*Count the rational roots of the cubic: none, one or three.* With one root a second question is needed.'
+  items:
+  - id: dev.fld.inverse-galois.resolvent.three-colours/x4-x-1
+    marks:
+      purpose: decide-group
+      capability: apply
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: quartics over the rationals
+      load: 3
+      belief: Without a calculation one can assume the full group.
+    form: choice
+    question: $x^4+x+1$ is irreducible over $\mathbb{Q}$. Its cubic is $y^3-4y-1$ with the discriminant $229$. How many elements has its group?
+    options:
+    - $4$
+    - $8$
+    - $12$
+    - $24$
+    notes:
+    - ''
+    - The cubic has no rational root.
+    - $229$ is not a square.
+    - ''
+    answer: 3
+    explanation: $\pm1$ are no roots of the cubic. So $12$ or $24$, and $229$ is a prime.
+    lean:
+      status: open
+  - id: dev.fld.inverse-galois.resolvent.three-colours/one-rational-root
+    marks:
+      purpose: cubic-undecided
+      capability: explain
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: quartics over the rationals
+      load: 2
+      belief: The cubic always tells the group.
+    form: choice
+    question: The cubic of an irreducible rational quartic has exactly one rational root. What can the number of symmetries be?
+    options:
+    - Only $8$
+    - $4$ or $8$
+    - $2$ or $4$
+    - $8$ or $24$
+    notes:
+    - Think of $x^4-5x^2+5$.
+    - ''
+    - The number is divisible by $4$, and the group is not $V$.
+    - For $24$ the cubic has no rational root.
+    answer: 1
+    explanation: The group keeps one pairing, so it lies in a group with $8$ elements, and $4$ divides its order.
+    lean:
+      status: open
+  - id: dev.fld.inverse-galois.resolvent.three-colours/sqrt-of-sqrt
+    marks:
+      purpose: cyclic-or-dihedral
+      capability: apply
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: roots of roots
+      load: 3
+      belief: Roots of the form $\sqrt{u+\sqrt v}$ always give eight symmetries.
+    form: numbers
+    question: How many symmetries over $\mathbb{Q}$ have $x^4-4x^2+2$ and $x^4-2x^2-1$? The first one has the root $\sqrt{2+\sqrt2}$, the second one $\sqrt{1+\sqrt2}$.
+    rows:
+    - $x^4-4x^2+2$
+    - $x^4-2x^2-1$
+    answer:
+    - 4
+    - 8
+    explanation: For $z=\sqrt{2+\sqrt2}$ the other pair of roots is $\pm\frac{\sqrt2}z$, and $\sqrt2=z^2-2$. So one root generates all. The second polynomial has
+      two real roots and two that are not real. So a real root does not generate all, and there are more than $4$. The cubic has the rational root $-2$, so there
+      are at most $8$, and the number is divisible by $4$.
+    lean:
+      status: open
+  - id: dev.fld.inverse-galois.resolvent.three-colours/proof-conjugation
+    marks:
+      purpose: one-double-exchange-gives-all
+      capability: reconstruct
+      about:
+      - fld.inverse-galois.resolvent
+      needs: []
+      world: the proof
+      load: 2
+      belief: Each double exchange has to be found separately.
+    form: choice
+    question: The group $G$ of a quartic contains the double exchange $h=(1\,2)(3\,4)$ and the cycle $g=(1\,2\,3)$. Which element is $ghg^{-1}$?
+    options:
+    - $(1\,2)(3\,4)$
+    - $(2\,3)(1\,4)$
+    - $(1\,3)(2\,4)$
+    notes:
+    - $g$ and $h$ do not commute.
+    - ''
+    - This is $g^2hg^{-2}$.
+    answer: 1
+    explanation: 'One renames the points by $g$: $1$ becomes $2$, $2$ becomes $3$, and $3$ becomes $1$. So $G$ contains all three double exchanges.'
+    lean:
+      status: open

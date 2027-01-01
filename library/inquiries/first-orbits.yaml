@@ -1,0 +1,51 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: random-step
+  title: A step chosen at random
+  question: |-
+    Take a set with $N$ points. For each point choose at random where the step leads, every point with the same chance. Then start somewhere and walk. The orbit has a tail of $t$ points and a cycle of $p$ points.
+
+    1. Let a computer do this for several $N$, many times each. How large is $t + p$ on average, compared with $N$? How are $t$ and $p$ related?
+    2. What is the chance that the first $k$ points of the orbit are all different? Use this to explain the size that you have seen.
+    3. If $t + p$ is known, what are the chances for the different values of $p$? Prove your answer.
+    4. Now look at the whole set. How many points lie on cycles, and how many are reached from no point? Make an experiment first, and then prove at least one of the two.
+    5. Choose instead a step that is not random: squaring modulo $N$, or doubling modulo $N$. For which $N$ does it look like a random step, and for which does it not? Say what you compare.
+  good:
+    - "It is said exactly what was chosen at random, and the size of the error of each experiment is estimated."
+    - "The size of the orbit is explained by a product or a sum, and not only fitted to the numbers."
+    - "In the last part there is an example that differs from a random step in a way that is then proved."
+  note: |-
+    The second question is known from birthdays: how many people must be in a room before two of them share one?
+  why: |-
+    *Dynamics and chance.* The theorem on tail and cycle says that the orbit repeats after at most $N$ steps. It does not say what usually happens.
+- id: stubborn-neighbours
+  title: Opinions round a table
+  question: |-
+    Some people sit in a circle, or more generally each of them knows some of the others. Everyone has the opinion $0$ or $1$. Each day all of them change *at the same time*: everyone takes the opinion that most of their acquaintances had the day before, and keeps their own if these were divided equally.
+
+    1. Try circles in which everyone knows the two neighbours. Which cycles do you find? Can you find a state that comes back only after three days?
+    2. Try other ways in which people can know each other, always such that if one knows the other, the other knows the one. How long are the cycles?
+    3. Look for a number that can be calculated from the opinions of *two days in a row* and that never grows. A good start is to count the pairs of acquaintances of whom one disagrees today with what the other thought yesterday. What has to be done about those who are divided equally?
+    4. Conclude how long a cycle can be. How long can the tail be, at most?
+    5. Which of this remains true if knowing is not mutual? If some opinions count more than others? If only one person changes each day?
+  good:
+    - "The quantity is written down exactly, and it is shown who makes it fall."
+    - "The case of an equal division is treated and not forgotten."
+    - "For the last part there is a proof or an example for each of the three changes."
+  why: |-
+    *Dynamics and society.* Nobody decides that the opinions should settle. A quantity that falls does it, and one has to look for it in two days at once.
+- id: computer-pictures
+  title: What a computer shows of a motion
+  question: |-
+    Let $T(x) = 4x(1 - x)$ on the interval from $0$ to $1$. A computer calculates an orbit and rounds after each step.
+
+    1. Calculate the orbit of $0.1$ with $8$, with $16$ and with $32$ correct digits. After how many steps do two of the calculations have nothing more to do with each other? Compare with what you expect from doubling on the circle.
+    2. The computer has only finitely many numbers. So its orbit has a tail and a cycle. Find them for calculations with few digits. How do their lengths grow with the number of digits?
+    3. Draw how often the orbit visits each part of the interval, once from the calculation with $8$ and once from the one with $32$ digits. Why do the pictures agree although the orbits do not? Find the curve that they come near to, with the help of $x = \sin^2(\pi u)$.
+    4. For doubling itself a computer with binary digits ends at $0$. For $T$ it does not. Where is the difference, if both are the same motion with other names?
+    5. Which statements about the true motion would you now believe if they rest on a calculation? Which not? For at least one statement of each kind give a reason that is more than experience.
+  good:
+    - "The number of steps until two calculations separate is predicted before it is measured."
+    - "It is said which results depend on the way of rounding."
+    - "The curve of the third part is derived, and it is said what is still missing for a proof that the pictures come near to it."
+  why: |-
+    *Dynamics and computing.* The single prediction fails after a short time. Something else survives, and one can say what.

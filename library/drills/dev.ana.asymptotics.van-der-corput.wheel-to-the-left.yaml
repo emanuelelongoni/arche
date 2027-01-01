@@ -1,0 +1,187 @@
+owner: dev.ana.asymptotics.van-der-corput.wheel-to-the-left
+piles:
+- name: fast
+  title: Does it keep you near?
+  show: 2
+  place: after the first bound
+  note: '*Large is not enough.* Does the rate of turning also go in one sense?'
+  items:
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/which-bounded
+    marks:
+      purpose: check-monotone
+      capability: recognise
+      about:
+      - ana.asymptotics.van-der-corput
+      - ana.asymptotics.false-turning
+      needs: []
+      world: plane
+      load: 1
+      belief: It suffices that the rate is large.
+    form: choice
+    question: For which rates of turning $\varphi'(t)$, for all $t \ge 0$, does the first bound keep the drive within the distance $3$ of the start?
+    many: true
+    options:
+    - $1 + t$
+    - $2 + \sin t$
+    - $1 + \frac1{1 + t}$
+    - $\frac1{1 + t}$
+    notes:
+    - ''
+    - Is it monotone?
+    - ''
+    - Is it at least $1$?
+    answer:
+    - 0
+    - 2
+    explanation: The rates $1 + t$ and $1 + \frac1{1 + t}$ are at least $1$ and monotone. The rate $2 + \sin t$ is at least $1$ but goes up and down, so
+      the first bound says nothing on the whole drive. The rate $\frac1{1 + t}$ is monotone but not at least $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/drift-direction
+    marks:
+      purpose: where-one-escapes
+      capability: explain
+      about:
+      - ana.asymptotics.false-turning
+      needs: []
+      world: plane
+      load: 1
+      belief: One drifts to where one turns fast.
+    form: choice
+    question: You turn to the left all the time, fast when heading north and slowly when heading south. Where do you drift?
+    options:
+    - nowhere
+    - north
+    - east
+    - south
+    notes:
+    - Do north and south take equally much time?
+    - How long do you head north in each turn?
+    - East and west take equally long, if the rate is the same there.
+    - ''
+    answer: 3
+    explanation: The directions in which you turn slowly take more time. So you spend more time heading south than north, and drift south.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/three-pieces
+    marks:
+      purpose: count-the-pieces
+      capability: reconstruct
+      about:
+      - ana.asymptotics.van-der-corput
+      needs: []
+      world: plane
+      load: 2
+      belief: The three parts are three pieces of the interval.
+    form: numbers
+    question: 'In the bound $\frac3\mu$: how many of the three parts come from the ends of the interval? If $\varphi''$ is even *constant*, which number
+      can replace $3$?'
+    rows:
+    - from the ends
+    - for a constant rate
+    answer:
+    - 2
+    - 2
+    explanation: Each end gives at most $\frac1\mu$. The third part is the total change of $\frac1{\varphi'}$, and it is $0$ for a constant rate. A circle
+      of the radius $\frac1\mu$ has the diameter $\frac2\mu$, so $2$ is reached.
+    lean:
+      status: open
+      scope: To be written.
+- name: bend
+  title: Balance the two parts
+  show: 2
+  place: after van der Corput's bounds
+  note: '*Short or fast.* Inside the cut the length helps, and outside it the turning.'
+  items:
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/scale-mu
+    marks:
+      purpose: power-of-mu
+      capability: apply
+      about:
+      - ana.asymptotics.van-der-corput
+      needs: []
+      world: plane
+      load: 1
+      belief: Four times the bend gives a quarter of the distance.
+    form: choice
+    question: You turn the wheel four times as fast as before, so $\mu$ becomes $4\mu$. What happens to the bound $\frac8{\sqrt\mu}$?
+    options:
+    - It is divided by $4$.
+    - It is halved.
+    - It stays the same.
+    notes:
+    - This would be so in the first bound, with $\varphi' \ge \mu$.
+    - ''
+    - Turning more must bring you less far.
+    answer: 1
+    explanation: It is halved.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/length
+    marks:
+      purpose: no-length
+      capability: explain
+      about:
+      - ana.asymptotics.van-der-corput
+      needs: []
+      world: plane
+      load: 1
+      belief: A longer way leads further.
+    form: yesno
+    question: 'For $\varphi(t) = t^2$: is the size of $\int_0^Te^{i\varphi(t)}\,dt$ below $6$ for every $T > 0$?'
+    answer: true
+    explanation: $\varphi'' = 2$, so the bound is $\frac8{\sqrt2} \approx 5.66$, for every $T$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/flaw-average
+    marks:
+      purpose: bound-needs-everywhere
+      capability: explain
+      about:
+      - ana.asymptotics.van-der-corput
+      needs: []
+      world: plane
+      load: 1
+      belief: An average bend is enough.
+    form: choice
+    question: '"On the average over $[a, b]$ my $\varphi''''$ is $1$. So the integral is at most $8$." What is wrong?'
+    options:
+    - $\varphi'' \ge 1$ must hold everywhere, not on average.
+    - The bound would be $3$.
+    - Nothing is wrong.
+    notes:
+    - ''
+    - That is the other bound, with the rate $\varphi'$.
+    - Can you go straight ahead for a long time and make up for it later?
+    answer: 0
+    explanation: The promise must hold at every time. If $\varphi''$ is $0$ for a long while and large later, one can drive straight on for that while.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.ana.asymptotics.van-der-corput.wheel-to-the-left/best-delta
+    marks:
+      purpose: balance
+      capability: apply
+      about:
+      - ana.asymptotics.van-der-corput
+      needs: []
+      world: plane
+      load: 2
+      belief: The smaller the cut, the better.
+    form: numbers
+    question: For $\varphi'' \ge 3$ we cut where $|\varphi'| < \delta$, and the bound is $\frac{2\delta}3 + \frac6\delta$. For which $\delta > 0$ is it
+      smallest, and what is it then?
+    rows:
+    - $\delta$
+    - the bound
+    answer:
+    - 3
+    - 4
+    explanation: 'The product of the two parts is always $4$, so the sum is smallest when both are $2$: $\delta = 3$.'
+    lean:
+      status: open
+      scope: To be written.

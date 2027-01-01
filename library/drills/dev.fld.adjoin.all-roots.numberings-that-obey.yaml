@@ -1,0 +1,187 @@
+owner: dev.fld.adjoin.all-roots.numberings-that-obey
+piles:
+- name: basis
+  title: Calculate with all roots
+  show: 2
+  place: after the theorem on the basis
+  note: '*Only what was demanded.* In this ring two letters are equal, or satisfy an equation, only if this follows from being the roots. The basis tells which expressions
+    are in lowest terms.'
+  items:
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/reduce-the-second-root
+    marks:
+      purpose: calculate-with-all-roots
+      capability: apply
+      about: &id001
+      - fld.adjoin.all-roots
+      needs: []
+      world: rings
+      load: 2
+      belief: The square of the second root is a new element.
+    form: numbers
+    question: Let $A$ be the ring of all roots $x_1,x_2,x_3$ of $X^3-5$ over $\mathbb{Q}$. It has the basis $1,x_1,x_1^2,x_2,x_1x_2,x_1^2x_2$. Write $x_2^2=u\,x_1^2+v\,x_1x_2$.
+      Find $u$ and $v$.
+    rows:
+    - $u$
+    - $v$
+    answer:
+    - -1
+    - -1
+    explanation: Dividing $X^3-5$ by $X-x_1$ leaves $X^2+x_1X+x_1^2$, because $x_1^3=5$. The second root satisfies this equation. So $x_2^2=-x_1^2-x_1x_2$. It is
+      tempting to call $x_2^2$ something new, because $x_2$ was new. But the equation that is left for $x_2$ has degree $2$, so already the square can be written
+      with lower powers.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/over-any-ring
+    marks:
+      purpose: size-of-the-ring
+      capability: explain
+      about: *id001
+      needs: []
+      world: rings
+      load: 2
+      belief: If the polynomial has its roots in the small field, nothing is added.
+    form: numbers
+    question: What is the dimension over $\mathbb{Q}$ of the ring of all roots of $f$ over $\mathbb{Q}$, that is, the ring with letters $x_1,x_2,\dots$ whose only
+      equations say that they are the roots of $f$?
+    rows:
+    - $f=X^4-2$
+    - $f=(X-1)(X-2)(X-3)$
+    - $f=X^2$
+    answer:
+    - 24
+    - 6
+    - 2
+    explanation: It is $n!$ for every monic polynomial of degree $n$. It does not matter whether the polynomial is irreducible, or has its roots in $\mathbb{Q}$,
+      or has multiple roots. For $(X-1)(X-2)(X-3)$ nobody has said which of the three numbers $x_1$ is.
+    lean:
+      status: open
+- name: lists
+  title: One list or several
+  show: 1
+  place: after the two proofs of uniqueness
+  note: '*Where is the field used?* The proof brings two lists of roots into one ring and compares them. Ask what this ring must have, so that the comparison succeeds.'
+  items:
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/uniqueness-fault
+    marks:
+      purpose: one-list-of-roots
+      capability: explain
+      about: &id002
+      - fld.adjoin.all-roots-field
+      needs: []
+      world: rings
+      load: 3
+      belief: Factorisation into linear factors is unique in every ring.
+    form: fault
+    question: Someone wants to avoid maximal ideals. Let $L$ and $L'$ be splitting fields of $f$ over $K$. Which is the first line that does not follow?
+    lines:
+    - $T=L\otimes_KL'$ is a commutative ring, not $0$, that contains copies of $L$ and of $L'$.
+    - In $T[X]$ the polynomial $f$ is a product of factors $X-s_i$ with $s_i$ in the copy of $L$, and also a product of factors $X-s_i'$ with $s_i'$ in the copy of
+      $L'$.
+    - So the $s_i'$ are the $s_i$ in another order.
+    - So the copies of $L$ and $L'$ in $T$ are the same.
+    answer: 2
+    explanation: The ring $T$ may have zero divisors, and then a polynomial can have several lists of roots. For $L=L'=\mathbb{Q}(\sqrt2)$ the elements $\sqrt2\otimes1$
+      and $1\otimes\sqrt2$ of $T$ both have the square $2$, but neither is plus or minus the other. In the quotient by a maximal ideal one of these two equations
+      becomes true.
+    lean:
+      status: open
+- name: islands
+  title: Sizes of islands
+  show: 3
+  place: after the regular pentagon
+  note: '*Look for an equation that not all numberings obey.* If you have found one, there is a discount. To be sure of the price you also need a reason why the island
+    is not smaller still.'
+  items:
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/sixth-roots
+    marks:
+      purpose: degree-of-all-roots
+      capability: apply
+      about: *id002
+      needs: []
+      world: complex numbers
+      load: 2
+      belief: An irreducible polynomial of degree n costs n factorial.
+    form: numbers
+    question: The polynomial $X^4+X^3+X^2+X+1$ is irreducible over $\mathbb{Q}$. Its roots are $\zeta,\zeta^2,\zeta^3,\zeta^4$, where $\zeta^5=1$. What is the degree
+      of its splitting field, and how many maximal ideals has the ring of all its roots over $\mathbb{Q}$?
+    rows:
+    - degree of the splitting field
+    - number of maximal ideals
+    answer:
+    - 4
+    - 6
+    explanation: All roots are powers of one of them, so the splitting field is $\mathbb{Q}(\zeta)$, of degree $4$. The roots are different, so there are $\frac{4!}4=6$
+      maximal ideals.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/full-price-means
+    marks:
+      purpose: islands-and-relations
+      capability: explain
+      about: *id002
+      needs: []
+      world: any fields
+      load: 2
+      belief: Every polynomial has special equations between its roots.
+    form: choice
+    question: Let $f$ be a polynomial of degree $n$ over $\mathbb{Q}$ with $n$ different complex roots, whose splitting field has degree $n!$. What can one say about
+      an equation with rational coefficients that is true for the roots $x_1,\dots,x_n$ in this numbering?
+    options:
+    - There is none.
+    - It stays true when the roots are numbered in any other way.
+    - It is true for all complex numbers $x_1,\dots,x_n$.
+    - Nothing in general.
+    notes:
+    - The sum of the roots is rational.
+    - ''
+    - The sum of the roots is not an arbitrary number.
+    - How many numberings obey the same equations as a given one?
+    answer: 1
+    explanation: The number of numberings that satisfy the same equations as the given one is the degree of the splitting field, here $n!$. These are all numberings.
+      So the equation follows from the ones that say that the $x_i$ are the roots.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/product-of-two
+    marks:
+      purpose: degree-of-all-roots
+      capability: apply
+      about: *id002
+      needs: []
+      world: real numbers
+      load: 2
+      belief: The degree of the splitting field is at least the number of roots.
+    form: numbers
+    question: Let $f=(X^2-2)(X^2-8)$ over $\mathbb{Q}$. What is the degree of its splitting field, and into how many fields does the ring of all roots of $f$ over
+      $\mathbb{Q}$ fall?
+    rows:
+    - degree of the splitting field
+    - number of fields
+    answer:
+    - 2
+    - 12
+    explanation: The roots are $\pm\sqrt2$ and $\pm2\sqrt2$, all in $\mathbb{Q}(\sqrt2)$. They are four different numbers. So the ring, of dimension $24$, is a product
+      of $\frac{24}2=12$ copies of $\mathbb{Q}(\sqrt2)$.
+    lean:
+      status: open
+  - id: dev.fld.adjoin.all-roots.numberings-that-obey/three-prices-fault
+    marks:
+      purpose: price-by-steps
+      capability: explain
+      about:
+      - fld.adjoin.false-full-price
+      needs: []
+      world: any fields
+      load: 2
+      belief: What is left after a division stays irreducible.
+    form: fault
+    question: Someone calculates the degree of the splitting field $L$ of $X^4+1$, which is irreducible over $\mathbb{Q}$. Which is the first line that is wrong?
+    lines:
+    - One root $z$ generates a field of degree $4$.
+    - Over $\mathbb{Q}(z)$ the polynomial is $(X-z)\,h$ with $h$ of degree $3$.
+    - So a root of $h$ generates an extension of degree $3$ of $\mathbb{Q}(z)$.
+    - So $[L:\mathbb{Q}]\ge12$.
+    answer: 2
+    explanation: The polynomial $h$ is not irreducible over $\mathbb{Q}(z)$. With $z$ also $z^3$, $z^5$ and $z^7$ are roots of $X^4+1$, and they lie in $\mathbb{Q}(z)$.
+      So $L=\mathbb{Q}(z)$ has degree $4$.
+    lean:
+      status: open

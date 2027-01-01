@@ -1,0 +1,178 @@
+owner: dev.nt.squares.descent.times-one-hundred-and-thirty
+piles:
+- name: step
+  title: One step down
+  show: 2
+  place: before "Why it cannot stop too early"
+  note: '*Take the same pair modulo $m$,* as small as possible, and cancel $m^2$.'
+  items:
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/first-step
+    marks:
+      purpose: carry-out-a-step
+      capability: apply
+      about:
+      - nt.squares.brahmagupta
+      needs: []
+      world: the prime 53
+      load: 2
+      belief: The new pair consists of the remainders.
+    form: numbers
+    question: $23^2 + 1^2 = 530 = 10 \cdot 53$. Take the remainders of $23$ and $1$ modulo $10$ that are smallest in size, and do one step.
+    rows:
+    - the multiple after the step
+    - the larger number of the new pair (as a positive number)
+    - the smaller one (as a positive number)
+    answer:
+    - 1
+    - 7
+    - 2
+    explanation: The remainders are $3$ and $1$, and $3^2 + 1^2 = 10 = 1 \cdot 10$. So the new multiple is $1$. The new pair is $\frac{23 \cdot 3 + 1 \cdot
+      1}{10} = 7$ and $\frac{23 \cdot 1 - 1 \cdot 3}{10} = 2$, and $7^2 + 2^2 = 53$. The remainders themselves belong to $m$ and not to the prime.
+    lean:
+      status: open
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/which-pair
+    marks:
+      purpose: choose-the-pair-to-multiply-by
+      capability: explain
+      about:
+      - nt.squares.brahmagupta
+      needs: []
+      world: the multiple 65
+      load: 2
+      belief: Every way to write m as a sum of two squares lets one cancel.
+    form: choice
+    question: $18^2 + 1^2 = 325 = 25 \cdot 13$. By which pair $(u, v)$ can one multiply with the form $xu + yv$, $xv - yu$, so that both numbers are divisible
+      by $25$?
+    many: true
+    options:
+    - $(-7, 1)$
+    - $(3, 4)$
+    - $(4, 3)$
+    - $(5, 0)$
+    notes:
+    - ''
+    - $18 \cdot 3 + 4 = 58$ is not divisible by $25$.
+    - ''
+    - $18 \cdot 5 = 90$ is not divisible by $25$.
+    answer:
+    - 0
+    - 2
+    explanation: '$(-7, 1)$ has the same remainders as $(18, 1)$. And $(4, 3) \equiv 3 \cdot (18, 1)$, since $54 \equiv 4$: $18 \cdot 4 + 3 = 75$ and $18
+      \cdot 3 - 4 = 50$. Both $(3, 4)$ and $(5, 0)$ have the sum of squares $25$ too, but they are no multiple of $(18, 1)$ modulo $25$. It is the remainders
+      that count, and not the sum.'
+    lean:
+      status: open
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/how-far-down
+    marks:
+      purpose: bound-the-number-of-steps
+      capability: explain
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: any prime
+      load: 2
+      belief: The multiple goes down by one in each step.
+    form: choice
+    question: The descent for two squares begins with a multiple below $1000$. Which is the smallest of these numbers of steps that is surely enough to
+      reach the multiple $1$?
+    options:
+    - $9$
+    - $2$
+    - $500$
+    - One cannot say.
+    notes:
+    - ''
+    - From $130$ we needed three.
+    - This is enough, but far more than one needs.
+    - Each new multiple is at most half as large as the one before.
+    answer: 0
+    explanation: In each step the multiple is at least halved. After nine steps it is at most $\frac{1000}{512} < 2$, so it is $1$. For a prime with $100$
+      digits about $330$ steps are enough, although one could never try all squares.
+    lean:
+      status: open
+- name: start
+  title: Where to begin
+  show: 2
+  place: before "Where the same steps lead up"
+  note: '*The multiple must be smaller than the prime,* or the descent may stop.'
+  items:
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/where-it-stops
+    marks:
+      purpose: see-why-m-is-below-p
+      capability: explain
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: the prime 7
+      load: 3
+      belief: The descent works from every multiple.
+    form: fault
+    question: Somebody wants to show that $7$ is a sum of two squares. Which is the first line that does not follow?
+    lines:
+    - $7^2 + 0^2 = 7 \cdot 7$. So a multiple of $7$ is a sum of two squares.
+    - Take the smallest remainders $u, v$ of $7$ and $0$ modulo $m = 7$.
+    - $u^2 + v^2 = mm'$ with $m' \le \frac m2$.
+    - So $m'p$ is a sum of two squares with $1 \le m' < m$.
+    answer: 3
+    explanation: 'Here $u = v = 0$ and $m'' = 0$. So the inequality $m'' \ge 1$ fails. That $m''$ is not $0$ was shown with $m < p$: if $m$ divides both
+      numbers, it divides $p$. For $m = p$ this is no contradiction. The theorem says that $7$ is indeed no sum of two squares.'
+    lean:
+      status: open
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/which-primes
+    marks:
+      purpose: use-fermats-theorem
+      capability: recognise
+      about:
+      - ring.gauss.fermat
+      needs: []
+      world: primes below 100
+      load: 1
+      belief: Odd primes are sums of two squares.
+    form: choice
+    question: Which of these primes are sums of two squares?
+    many: true
+    options:
+    - $61$
+    - $71$
+    - $83$
+    - $97$
+    notes:
+    - ''
+    - $71 = 4 \cdot 17 + 3$.
+    - $83 = 4 \cdot 20 + 3$.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: Only the remainder modulo $4$ matters. $61 = 6^2 + 5^2$ and $97 = 9^2 + 4^2$. Squares are $0$ or $1$ modulo $4$, so $71$ and $83$ fail,
+      and one need not try anything.
+    lean:
+      status: open
+  - id: dev.nt.squares.descent.times-one-hundred-and-thirty/five-fails
+    marks:
+      purpose: see-what-the-descent-needs
+      capability: explain
+      about:
+      - nt.squares.false-root-gives-form
+      needs: []
+      world: other forms
+      load: 3
+      belief: If the rule for products holds, the descent works.
+    form: choice
+    question: For $x^2 + ny^2$ there is a rule for products for every $n$. For which $n \ge 1$ does the estimate with the smallest remainders give a multiple
+      that is surely smaller than $m$?
+    options:
+    - only for $n = 1$ and $n = 2$
+    - for all $n$
+    - only for $n = 1$
+    - for $n \le 5$
+    notes:
+    - ''
+    - For $n = 5$ the multiple $2$ of $3$ led to the multiple $3$.
+    - With $n = 2$ one gets at most $\frac34m$.
+    - For $n = 5$ we have seen a step that leads up.
+    answer: 0
+    explanation: The remainders are at most $\frac m2$, so $u^2 + nv^2 \le (1 + n)\frac{m^2}4$. This is smaller than $m^2$ exactly for $n < 3$. For $n =
+      3$ the new multiple may be equal to $m$, and one has to look more closely.
+    lean:
+      status: open

@@ -13,8 +13,8 @@ source:
 solves: x.grp.foundations.generated-subgroup.11
 techniques:
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.rewrite-to-a-normal-form]]: every word is pushed into the shape $a_1^{\rho_1} \cdots
-    a_n^{\rho_n}$, and counting shapes bounds the order.'
+  citation: '[[tech.rewrite-to-a-normal-form]]: every word is pushed into the shape $a_1^{\rho_1} \cdots a_n^{\rho_n}$,
+    and counting shapes bounds the order.'
 references:
 - grp.foundations.exponent-two-abelian
 - grp.foundations.generated-by-commuting
@@ -27,5 +27,9 @@ annotations:
   - '[[tech.rewrite-to-a-normal-form]]: every word is pushed into the shape $a_1^{\rho_1} \cdots a_n^{\rho_n}$,
     and counting shapes bounds the order.'
   related_uses:
-  - '[[grp.zoo.dn]], where every element is written as $r^i$ or $r^i s$; [[grp.free.von-dyck]]; Exercise
-    17.'
+  - '[[grp.zoo.dn]], where every element is written as $r^i$ or $r^i s$; [[grp.free.von-dyck]]; Exercise 17.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B19.lean
+  declaration: Arche.Lessons.Sol.L1.B19.exponentTwoGenerators
+  scope: 'Both parts: a group of exponent dividing 2 with n generators is finite with at most 2^n elements, for
+    every group; the group of n-tuples mod 2 has 2^n elements and rank n.'

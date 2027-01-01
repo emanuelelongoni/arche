@@ -1,0 +1,105 @@
+owner: dev.grp.reflections.tits-cone.two-three-seven
+piles:
+- name: prescribe
+  title: What may be prescribed?
+  show: 2
+  place: after the guess is taken up again
+  note: '*Orders of pairs are free, other relations are not.*'
+  items:
+  - id: dev.grp.reflections.tits-cone.two-three-seven/free
+    marks:
+      purpose: which-relations-are-safe
+      capability: recognise
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: tables of orders
+      load: 2
+      belief: Any relations may be prescribed.
+    form: choice
+    question: Let $a,b,c$ have the square $e$. Which further prescription can force that some product has a smaller order than the one written down?
+    options:
+    - $ab$, $bc$, $ac$ have the orders $5$, $5$, $5$.
+    - $ab$, $bc$, $ac$ have the orders $2$, $2$, $2$, and $abc$ has the order $3$.
+    - $ab$ and $bc$ have the order $100$, and for $ac$ nothing is prescribed.
+    answer: 1
+    notes:
+    - This is a table of orders for pairs, and every such table is possible.
+    - If all three commute, then $(abc)^2 = a^2b^2c^2 = e$, so with $(abc)^3 = e$ one gets $abc = e$.
+    - This is also a table of orders, with $\infty$ at one place.
+    explanation: The theorem speaks only of the orders of products of two generators.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.tits-cone.two-three-seven/entry
+    marks:
+      purpose: matrix-of-a-letter
+      capability: apply
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: the formula of a reflection
+      load: 2
+      belief: The order itself is the entry of the matrix.
+    form: numbers
+    question: Let $m(s,t) = 3$ and $m(s,r) = 2$. Write $s(\alpha_t + \alpha_r)$ as $x\alpha_s + y\alpha_t + z\alpha_r$.
+    rows:
+    - $x$
+    - $y$
+    - $z$
+    answer:
+    - 1
+    - 1
+    - 1
+    explanation: $B(\alpha_t,\alpha_s) = -\frac12$ and $B(\alpha_r,\alpha_s) = 0$. So $s\alpha_t = \alpha_t + \alpha_s$ and $s\alpha_r = \alpha_r$.
+    lean:
+      status: open
+      scope: To be written.
+- name: form
+  title: The sign tells
+  show: 2
+  place: after the paragraph on the rooms
+  note: '*A form instead of a picture.*'
+  items:
+  - id: dev.grp.reflections.tits-cone.two-three-seven/sign
+    marks:
+      purpose: longer-or-shorter
+      capability: explain
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: coefficients of a root
+      load: 2
+      belief: The sign says nothing about words.
+    form: yesno
+    question: In some Coxeter group one calculates $w\alpha_s = 3\alpha_s + 2\alpha_t$. Can a shortest word for $w$ end with $s$?
+    answer: false
+    explanation: If it did, then $\ell(ws) < \ell(w)$, and all coefficients of $w\alpha_s$ would be at most $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.reflections.tits-cone.two-three-seven/finite
+    marks:
+      purpose: finite-or-not
+      capability: recognise
+      about:
+      - grp.reflections.tits-cone
+      needs: []
+      world: three orders
+      load: 2
+      belief: Small orders give finite groups.
+    form: choice
+    question: For which three orders is the group finite?
+    options:
+    - $3, 3, 3$
+    - $2, 3, 5$
+    - $2, 4, 5$
+    answer: 1
+    notes:
+    - The three angles add up to $180^\circ$. The rooms are equal triangles that fill the plane.
+    - The angles add up to more than $180^\circ$. The rooms fill a sphere, and there are $120$.
+    - The angles add up to $171^\circ$.
+    explanation: The tool of the page shows all three.
+    lean:
+      status: open
+      scope: To be written.

@@ -15,8 +15,8 @@ source:
 solves: x.grp.foundations.mixed-sheet.11
 techniques:
 - atom: tech.compute-order-as-lcm
-  citation: '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups
-    to meet only in $e$.'
+  citation: '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet
+    only in $e$.'
 references:
 - grp.foundations.commuting-coprime-orders
 - grp.foundations.eg-element-of-order-12-from-orders-4-and-6
@@ -26,9 +26,15 @@ references:
 - x.grp.foundations.coprime-orders.20
 annotations:
   technique_note:
-  - '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet
-    only in $e$.'
+  - '[[tech.compute-order-as-lcm]], misapplied in step 3: the move needs the two cyclic subgroups to meet only in
+    $e$.'
   related_uses:
   - '[[grp.foundations.false-order-lcm-forces-trivial-intersection]]; [[grp.foundations.eg-element-of-order-12-from-orders-4-and-6]];
-    [[x.grp.foundations.coprime-orders.20]], which says for which pairs of orders $ab$ always has order
-    the least common multiple.'
+    [[x.grp.foundations.coprime-orders.20]], which says for which pairs of orders $ab$ always has order the least
+    common multiple.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B23.lean
+  declaration: Arche.Lessons.Sol.L1.B23.sheet11
+  scope: The intersection of the two cyclic subgroups has order dividing 2, the witness 3 and 2 in Z/12 against
+    step 3, and the true claim that commuting elements of orders 4 and 6 have a product of order 12. The comments
+    on the other steps of the argument are not stated separately.

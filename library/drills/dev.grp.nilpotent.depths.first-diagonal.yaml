@@ -1,0 +1,183 @@
+owner: dev.grp.nilpotent.depths.first-diagonal
+piles:
+- name: diagonals
+  title: On the diagonals
+  show: 2
+  place: before "Does this hold in every group?"
+  note: '*The numbers of the diagonals add.*'
+  items:
+  - id: dev.grp.nilpotent.depths.first-diagonal/add-depths
+    marks:
+      purpose: add-depths-of-matrices
+      capability: apply
+      about:
+      - grp.nilpotent.unitriangular-nilpotent
+      needs: []
+      world: triangular matrices
+      load: 2
+      belief: A commutator sinks by one diagonal only.
+    form: numbers
+    question: A matrix with ones on the diagonal and zeros below it has depth at least $i$ if the first $i - 1$ diagonals above the main one are zero. What
+      depth does the commutator $[x, y]$ surely have? Give the largest number that is always right for matrices with ten rows.
+    rows:
+    - $x$ and $y$ of depth at least $1$
+    - $x$ of depth at least $2$, $y$ of depth at least $3$
+    - $x$ and $y$ of depth at least $4$
+    answer:
+    - 2
+    - 5
+    - 8
+    explanation: 'In a product the numbers of the diagonals add, so depth $i$ and depth $j$ give depth at least $i + j$. More cannot be said: if $x$ has
+      a single $1$ in row $1$ and column $1 + i$, and $y$ one in row $1 + i$ and column $1 + i + j$, then $[x, y]$ has a $1$ on the diagonal with the number
+      $i + j$.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.depths.first-diagonal/only-the-corner
+    marks:
+      purpose: add-depths-of-matrices
+      capability: apply
+      about:
+      - grp.nilpotent.unitriangular-nilpotent
+      needs: []
+      world: triangular matrices
+      load: 2
+      belief: Matrices that have sunk far commute.
+    form: choice
+    question: A matrix with ones on the diagonal and zeros below it has depth at least $i$ if the first $i - 1$ diagonals above the main one are zero. The
+      matrices have six rows, $x$ has depth at least $2$ and $y$ depth at least $3$. Where can $[x, y]$ differ from the identity?
+    options:
+    - only in the upper right corner
+    - nowhere
+    - on the two last diagonals
+    - only on the diagonal with the number $2$
+    notes:
+    - ''
+    - Take $x$ with a $1$ in row $1$, column $3$, and $y$ with a $1$ in row $3$, column $6$.
+    - $2 + 3 = 5$, and there is only one place on the diagonal with the number $5$.
+    - Commutators sink deeper than both entries.
+    answer: 0
+    explanation: The depth is at least $5$. With six rows the diagonal with the number $5$ is the last one, and it has a single place, the corner. If the
+      sum had been $6$, the matrices would have commuted.
+    lean:
+      status: open
+- name: three
+  title: Three in a circle
+  show: 2
+  place: before "Depths add in every group"
+  note: '*Two of three.* The lemma never says anything from one alone.'
+  items:
+  - id: dev.grp.nilpotent.depths.first-diagonal/two-of-three
+    marks:
+      purpose: use-the-three-subgroups-lemma
+      capability: apply
+      about:
+      - grp.nilpotent.three-subgroups-lemma
+      needs: []
+      world: any group
+      load: 2
+      belief: The lemma allows one to move brackets.
+    form: choice
+    question: $H$, $K$, $L$ are subgroups of $G$. One wants to show that every element of $[H, K]$ commutes with every element of $L$. What is enough?
+    options:
+    - $[[K, L], H] = \{e\}$ and $[[L, H], K] = \{e\}$
+    - $[[K, L], H] = \{e\}$
+    - $[[K, L], H] = [[L, H], K]$
+    - $[H, [K, L]] = \{e\}$
+    notes:
+    - ''
+    - In the group of a triangle take $K = L = \{e, s\}$ with a reflection $s$ and the turns for $H$. Then $[K, L] = \{e\}$, but $[H, K] = H$ does not commute
+      with $s$.
+    - Equal is not enough. Both must be trivial.
+    - This is the same as $[[K, L], H] = \{e\}$, only one of the two.
+    answer: 0
+    explanation: The question is whether $[[H, K], L] = \{e\}$. The lemma needs the other two ways to nest the three subgroups in a circle.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.depths.first-diagonal/moved-bracket
+    marks:
+      purpose: brackets-do-not-move
+      capability: explain
+      about:
+      - grp.nilpotent.false-commutator-of-subgroups-associative
+      - grp.nilpotent.three-subgroups-lemma
+      needs: []
+      world: any group
+      load: 3
+      belief: Commutators of subgroups are associative.
+    form: fault
+    question: Somebody proves that $[\gamma_2, \gamma_2] \subseteq \gamma_4$. Which is the first line that does not follow from what is known?
+    lines:
+    - $\gamma_2 = [G, G]$, so $[\gamma_2, \gamma_2] = [\gamma_2, [G, G]]$.
+    - So $[\gamma_2, \gamma_2] = [[\gamma_2, G], G]$.
+    - By definition $[[\gamma_2, G], G] = [\gamma_3, G] = \gamma_4$.
+    - So $[\gamma_2, \gamma_2] \subseteq \gamma_4$.
+    answer: 1
+    explanation: 'The result is true, but the brackets have been moved. For the turns and reflections of a triangle this gives something false. With the
+      lemma one gets an inclusion: $[[G, G], \gamma_2]$ lies in the product of $[[G, \gamma_2], G]$ and $[[\gamma_2, G], G]$, and both are $\gamma_4$. When
+      a bracket moves, look for the third term.'
+    lean:
+      status: open
+- name: rounds
+  title: How many rounds?
+  show: 2
+  place: before "What to take with you"
+  note: '*In pairs* the depth doubles.'
+  items:
+  - id: dev.grp.nilpotent.depths.first-diagonal/pairs
+    marks:
+      purpose: bound-the-derived-length
+      capability: apply
+      about:
+      - grp.nilpotent.derived-length-bound
+      needs: []
+      world: nilpotent groups
+      load: 2
+      belief: The number of rounds in pairs is half the class.
+    form: numbers
+    question: A group has the class $c$. After how many rounds in pairs, as in $[[a, b], [c, d]]$ with two rounds, is one surely at $e$? Give the number
+      from the theorem.
+    rows:
+    - $c = 3$
+    - $c = 4$
+    - $c = 15$
+    - $c = 16$
+    answer:
+    - 2
+    - 3
+    - 4
+    - 5
+    explanation: After $k$ rounds one is in $\gamma_{2^k}$. This is $\{e\}$ as soon as $2^k > c$. So for $c = 15$ four rounds are enough, since $16 > 15$.
+      For $c = 16$ one needs $2^5$.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.depths.first-diagonal/which-follows
+    marks:
+      purpose: derived-length-and-class
+      capability: state
+      about:
+      - grp.nilpotent.derived-length-bound
+      - grp.nilpotent.nilpotent-implies-solvable
+      needs: []
+      world: finite groups
+      load: 2
+      belief: A small derived length forces a small class.
+    form: choice
+    many: true
+    question: What is true for every nilpotent group $G$ of class $5$?
+    options:
+    - $[\gamma_2, \gamma_4] = \{e\}$
+    - $\gamma_3$ is commutative.
+    - The derived length of $G$ is $3$.
+    - $\gamma_2$ is commutative.
+    notes:
+    - ''
+    - ''
+    - It is at most $3$. For the symmetries of a polygon with $32$ corners it is $2$.
+    - $[\gamma_2, \gamma_2]$ lies in $\gamma_4$, and $\gamma_4$ is not trivial.
+    answer:
+    - 0
+    - 1
+    explanation: 'Class $5$ means $\gamma_6 = \{e\}$. Depths add: $2 + 4 = 6$ and $3 + 3 = 6$. But $2 + 2 = 4$ is not enough. For triangular matrices with
+      six rows $\gamma_2$ is not commutative.'
+    lean:
+      status: open

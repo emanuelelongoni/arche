@@ -1,0 +1,208 @@
+owner: dev.grp.nilpotent.fitting.four-elements
+piles:
+- name: find
+  title: Find the Fitting subgroup
+  show: 2
+  place: before "What the group does to it"
+  note: '*Begin with commutative normal subgroups,* and enlarge them.'
+  items:
+  - id: dev.grp.nilpotent.fitting.four-elements/sizes
+    marks:
+      purpose: find-the-fitting-subgroup
+      capability: apply
+      about:
+      - grp.nilpotent.fitting-subgroup
+      - grp.nilpotent.eg-fitting-subgroups-of-s4-and-d6
+      needs: []
+      world: small groups
+      load: 2
+      belief: The Fitting subgroup is the centre.
+    form: numbers
+    question: How many elements does $F(G)$ have?
+    rows:
+    - $G$ the group of the $12$ symmetries of a regular hexagon
+    - $G$ the group of the $16$ symmetries of a polygon with $8$ corners
+    - $G = S_3 \times S_3$
+    - $G = S_4 \times C_2$
+    answer:
+    - 6
+    - 16
+    - 9
+    - 8
+    explanation: 'For the hexagon the turns are a commutative normal subgroup with six elements, and the group itself is not nilpotent. The second group
+      has $2^4$ elements, so it is nilpotent. In the products one takes the Fitting subgroups of the factors: $3 \cdot 3$ and $4 \cdot 2$. The centres have
+      $2$, $2$, $1$ and $2$ elements. When you look for $F$, begin with a commutative normal subgroup that is as large as possible.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.fitting.four-elements/depths
+    marks:
+      purpose: count-the-entries
+      capability: apply
+      about:
+      - grp.nilpotent.fitting-theorem
+      needs: []
+      world: nested commutators
+      load: 2
+      belief: Entries of the other subgroup undo the depth.
+    form: numbers
+    question: $H$ and $K$ are normal subgroups. Look at $[[[[H, K], K], H], K]$. What is the largest number that is sure in each case?
+    rows:
+    - It lies in $\gamma_m(H)$ with $m = $
+    - It lies in $\gamma_m(K)$ with $m = $
+    answer:
+    - 2
+    - 3
+    explanation: There are two entries $H$ and three entries $K$. Each entry $H$ sinks one step in $H$, and an entry $K$ brings nothing up again, because
+      $H$ is normal. So if $H$ is commutative, or $K$ has class at most $2$, this commutator is $\{e\}$.
+    lean:
+      status: open
+- name: bound
+  title: How large?
+  show: 2
+  place: before "What does nothing on every layer"
+  note: '*Two factors:* the elements that do nothing, and the ways to move.'
+  items:
+  - id: dev.grp.nilpotent.fitting.four-elements/bounds
+    marks:
+      purpose: bound-by-the-fitting-subgroup
+      capability: apply
+      about:
+      - grp.nilpotent.quotient-by-fitting-embeds
+      needs: []
+      world: solvable groups
+      load: 3
+      belief: The group has at most as many elements as F has automorphisms.
+    form: numbers
+    question: A finite solvable group $G$ has the Fitting subgroup $F$. What does the theorem give as the largest possible number of elements of $G$?
+    rows:
+    - $F = \mathbb{Z}/5$, with $4$ automorphisms
+    - $F = \mathbb{Z}/3 \times \mathbb{Z}/3$, with $48$ automorphisms
+    - $F$ the quaternion group with $8$ elements, with $24$ automorphisms
+    answer:
+    - 20
+    - 432
+    - 48
+    explanation: 'The bound is $|Z(F)| \cdot |\operatorname{Aut}(F)|$. The first two groups are commutative, so the factor is $5$ and $9$. The quaternion
+      group has a centre with two elements. All three bounds are reached: by the $20$ maps $x \mapsto ax + b$ modulo $5$, by the maps $v \mapsto Av + b$
+      of the plane modulo $3$, and by the invertible matrices with two rows modulo $3$. If $F$ is not commutative, take its centre and not $F$ for the first
+      factor.'
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.fitting.four-elements/which-line
+    marks:
+      purpose: where-solvable-is-used
+      capability: explain
+      about:
+      - grp.nilpotent.fitting-self-centralising
+      - grp.nilpotent.false-fitting-self-centralising-in-general
+      needs: []
+      world: finite groups
+      load: 3
+      belief: The centraliser theorem holds for every finite group.
+    form: fault
+    question: Somebody shows that in *every* finite group $G$ the elements that commute with all of $F(G)$ lie in $F(G)$. Which is the first line that does
+      not follow?
+    lines:
+    - Let $C$ consist of the elements that commute with all of $F(G)$. It is a normal subgroup.
+    - Suppose that $C \not\subseteq F(G)$. The derived series of $C$ begins outside $F(G)$, and it gets into $F(G)$ at some step.
+    - Let $D$ be the last term outside $F(G)$. Then $[D, D] \subseteq F(G)$, and $D$ commutes with it.
+    - So $D$ is nilpotent and normal, and $D \subseteq F(G)$. This is a contradiction.
+    answer: 1
+    explanation: A derived series may stop outside $F(G)$. For $G = A_5$ one has $C = A_5$ and $[C, C] = C$. Only if $C$ is solvable is one sure that the
+      series arrives in $F(G)$. The rest of the proof is right.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.fitting.four-elements/same-motion
+    marks:
+      purpose: elements-with-the-same-motion
+      capability: apply
+      about:
+      - grp.nilpotent.fitting-self-centralising
+      needs: []
+      world: S4 on V
+      load: 2
+      belief: Different elements move the normal subgroup differently.
+    form: choice
+    question: $S_4$ acts on $V = \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$ by conjugating. Which element moves $V$ in the same way as $(1\,2)$?
+    options:
+    - $(3\,4)$
+    - $(1\,3)$
+    - $(1\,2\,3)$
+    - $e$
+    notes:
+    - ''
+    - It fixes $(1\,3)(2\,4)$, and $(1\,2)$ does not.
+    - It moves all three elements round. $(1\,2)$ keeps one of them.
+    - $e$ moves nothing, and $(1\,2)$ changes two of them.
+    answer: 0
+    explanation: Two elements do the same exactly if they differ by an element that commutes with $V$, and this is an element of $V$. $(1\,2)$ and $(3\,4)$
+      differ by $(1\,2)(3\,4)$. So look at $h^{-1}g$, and not at how $g$ and $h$ look.
+    lean:
+      status: open
+- name: layers
+  title: Who does nothing?
+  show: 1
+  place: before "What to take with you"
+  note: '*Look at each layer* by itself.'
+  items:
+  - id: dev.grp.nilpotent.fitting.four-elements/s4-layers
+    marks:
+      purpose: act-on-the-layers
+      capability: apply
+      about:
+      - grp.nilpotent.fitting-centralises-chief-factors
+      needs: []
+      world: S4
+      load: 2
+      belief: An element that does nothing on one layer lies in the Fitting subgroup.
+    form: choice
+    many: true
+    question: $S_4$ has the chain $S_4 \supset A_4 \supset V \supset \{e\}$ with layers of $2$, $3$ and $4$ elements. On which layers does the cycle $(1\,2\,3)$
+      do *nothing*?
+    options:
+    - on $S_4/A_4$
+    - on $A_4/V$
+    - on $V$
+    notes:
+    - ''
+    - ''
+    - It moves the three elements other than $e$ round.
+    answer:
+    - 0
+    - 1
+    explanation: A group with two elements has only one automorphism, and $A_4/V$ is commutative and contains the coset of the cycle itself. But on $V$
+      the cycle moves something. So it is not in the Fitting subgroup, and this is $V$. One layer on which something moves is enough to be outside.
+    lean:
+      status: open
+  - id: dev.grp.nilpotent.fitting.four-elements/what-follows
+    marks:
+      purpose: what-the-fitting-subgroup-decides
+      capability: explain
+      about:
+      - grp.nilpotent.fitting-subgroup
+      - grp.nilpotent.quotient-by-fitting-embeds
+      needs: []
+      world: finite groups
+      load: 3
+      belief: The Fitting subgroup contains all nilpotent subgroups.
+    form: choice
+    many: true
+    question: What is true for every finite solvable group $G \ne \{e\}$?
+    options:
+    - $F(G) \ne \{e\}$
+    - Every commutative normal subgroup lies in $F(G)$.
+    - Every nilpotent subgroup lies in $F(G)$.
+    - $G/Z(F(G))$ is isomorphic to a subgroup of $\operatorname{Aut}(F(G))$.
+    notes:
+    - ''
+    - ''
+    - In $S_4$ a subgroup with eight elements is nilpotent, and $F(S_4)$ has four.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: If $F(G) = \{e\}$, everything would commute with $F(G)$, so $G = \{e\}$. The second holds because commutative groups are nilpotent. The
+      third forgets the word "normal". The last one holds because exactly the elements of $Z(F(G))$ do nothing to $F(G)$.
+    lean:
+      status: open

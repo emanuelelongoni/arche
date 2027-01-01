@@ -1,0 +1,147 @@
+owner: dev.grp.averaging.mean.no-order-to-divide-by
+piles:
+- name: means
+  title: Long stretches
+  show: 2
+  note: '*Two questions.* Is the function bounded? Do the averages have a limit?'
+  items:
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/multiples-of-five
+    marks: {purpose: use-the-invariance, capability: apply, about: [grp.amenable.means], needs: [], world: sets of whole numbers, load: 1}
+    form: numbers
+    question: Let $\mu$ be a mean on $\mathbb Z$. For which $k$ is $\mu(5\mathbb Z) = \frac1k$?
+    rows:
+    - $k$
+    answer:
+    - 5
+    explanation: The five sets $5\mathbb Z + r$ are moved to each other, they are disjoint, and together they are $\mathbb Z$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/no-limit-which
+    marks: {purpose: test-long-averages, capability: recognise, about: [grp.amenable.solvable], needs: [], world: sequences, load: 2}
+    form: choice
+    question: For which of these functions on $\mathbb N$ do the averages over $0, \dots, N - 1$ have *no* limit?
+    options:
+    - $f(n) = 1$ if $n$ has an even number of decimal digits, and $0$ otherwise
+    - $f(n) = (-1)^n$
+    - $f(n) = 1$ if $n$ is a square, and $0$ otherwise
+    - $f(n) = \frac1{n + 1}$
+    notes:
+    - ''
+    - The sums are $0$ or $1$.
+    - How many squares are below $N$?
+    - The function itself tends to zero.
+    answer: 0
+    explanation: At $N = 10, 1000, \dots$ the average is below $\frac1{10}$, and at $N = 100, 10000, \dots$ it is at least $\frac9{10}$. The other three
+      have the limit $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/infinite-sums
+    marks: {purpose: count-with-a-mean, capability: explain, about: [grp.amenable.means], needs: [], world: a false proof, load: 2, belief: A mean may be
+        added over infinitely many sets.}
+    form: choice
+    question: 'Somebody argues: each single number has the mean zero, $\mathbb Z$ is the union of all single numbers, so $\mathbb Z$ has the mean zero.
+      Where is the mistake?'
+    options:
+    - A mean is only known to add up for finitely many disjoint sets.
+    - A single number does not have the mean zero.
+    - $\mathbb Z$ is not the union of all single numbers.
+    - The single numbers are not disjoint.
+    notes:
+    - ''
+    - If it had $c > 0$, what about $k$ of them?
+    - Which number is missing?
+    - Can two different numbers be equal?
+    answer: 0
+    explanation: So there is no mean on $\mathbb Z$ that respects infinite sums.
+    lean:
+      status: open
+      scope: To be written.
+- name: which-mean
+  title: Does the proof carry over?
+  show: 3
+  note: '*What is averaged, and is it bounded?*'
+  items:
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/decide-splitting
+    marks: {purpose: check-boundedness, capability: recognise, about: [top.haar.unitary, grp.extensions.false-maschke-for-infinite-groups], needs: [], world: infinite
+        groups, load: 2}
+    form: choice
+    many: true
+    question: In which cases does every kept subspace have a kept complement?
+    options:
+    - the turns of space about one point, acting on real vectors with three entries
+    - $\mathbb Z$, where $n$ acts on the plane as the turn by $n$ radians
+    - $\mathbb Z$, where $n$ acts on the plane by $(x, y) \mapsto (x + ny, y)$
+    - $\mathbb R$, where $t$ acts on the plane by $(x, y) \mapsto (x + ty, y)$
+    notes:
+    - ''
+    - ''
+    - Which lines are kept?
+    - Which lines are kept?
+    answer:
+    - 0
+    - 1
+    explanation: The matrices of turns are bounded. For the shears only the line $y = 0$ is kept, so it has no kept complement.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/not-only-bounded
+    marks: {purpose: read-the-direction, capability: explain, about: [grp.amenable.solvable], needs: [], world: a converse, load: 2, belief: 'If an action
+        splits, it is bounded.'}
+    form: choice
+    question: Bounded actions of $\mathbb Z$ split. Let $n$ act on the plane by $(x, y) \mapsto (2^nx, \, 3^ny)$. What do you see?
+    options:
+    - Every kept subspace has a kept complement, although the action is not bounded.
+    - The line $y = 0$ has no kept complement.
+    - The action is bounded.
+    - $\mathbb Z$ has no mean.
+    notes:
+    - ''
+    - Look at the line $x = 0$.
+    - How large is $2^n$?
+    - $\mathbb Z$ is abelian.
+    answer: 0
+    explanation: The two axes are the only kept lines, and each is a complement of the other. So being bounded is enough, but it is not necessary.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/average-polynomial
+    marks: {purpose: average-over-the-group, capability: apply, about: [ring.invariants.noether], needs: [], world: polynomials, load: 1}
+    form: choice
+    question: The group with the elements $(x, y) \mapsto (x, y)$ and $(x, y) \mapsto (y, x)$ acts on polynomials. What is the average of $x^2y$ over the
+      group?
+    options:
+    - $\frac{x^2y + xy^2}2$
+    - $x^2y$
+    - $x^2y + xy^2$
+    - $xy$
+    notes:
+    - ''
+    - Does the second element leave it alone?
+    - This is the sum.
+    - Which degree has the average?
+    answer: 0
+    explanation: The images are $x^2y$ and $y^2x$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.averaging.mean.no-order-to-divide-by/one-mean-only
+    marks: {purpose: compare-the-means, capability: recognise, about: [top.haar.mean, grp.amenable.means], needs: [], world: a table of groups, load: 1}
+    form: choice
+    question: For which of these is there exactly one mean of the kind that the page describes?
+    options:
+    - the continuous functions on the circle
+    - all subsets of $\mathbb Z$
+    - all subsets of the free group on two letters
+    - the continuous functions on $[0, 1]$, for the map that sends each point to itself
+    notes:
+    - ''
+    - How is a mean found here?
+    - Is there any?
+    - The value at a point is such a mean.
+    answer: 0
+    explanation: For the circle it is the usual average. For the identity map every point gives a mean of its own.
+    lean:
+      status: open
+      scope: To be written.

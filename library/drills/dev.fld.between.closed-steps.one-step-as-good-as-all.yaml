@@ -1,0 +1,171 @@
+owner: dev.fld.between.closed-steps.one-step-as-good-as-all
+piles:
+- name: closed
+  title: What comes back?
+  show: 2
+  place: after the tool
+  note: '*First ask whether the group is finite.* A finite group comes back. An infinite group of substitutions of one variable over $\mathbb{Q}$ fixes only the constants,
+    and everything comes back.'
+  items:
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/which-closed
+    marks:
+      purpose: closure-of-subgroup
+      capability: recognise
+      about:
+      - fld.between.closed-steps
+      needs: []
+      world: substitutions
+      load: 2
+      belief: A subgroup of an infinite group is never closed.
+    form: choice
+    many: true
+    question: Which substitutions generate a closed subgroup of the group of all automorphisms of $\mathbb{Q}(x)$?
+    options:
+    - $x\mapsto-\frac1x$
+    - $x\mapsto\frac x2$
+    - $x\mapsto3-x$
+    - $x\mapsto\frac x{x+1}$
+    notes:
+    - ''
+    - Its powers are $x\mapsto\frac x{2^n}$.
+    - ''
+    - Its powers are $x\mapsto\frac x{nx+1}$.
+    answer:
+    - 0
+    - 2
+    explanation: The first and the third have the order $2$. The other two have an infinite order. So they fix only the constants, and their closure is the whole
+      group.
+    lean:
+      status: open
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/free-or-not
+    marks:
+      purpose: what-is-formal
+      capability: explain
+      about:
+      - grp.order.galois-closure
+      needs: []
+      world: any relation
+      load: 2
+      belief: That every subgroup comes back is a formal consequence.
+    form: choice
+    many: true
+    question: Which statements follow from the definition of the two stars alone, for each group $G$ of automorphisms of each field?
+    options:
+    - $H\subseteq H^{**}$
+    - $H=H^{**}$
+    - $H^{***}=H^*$
+    - If $H\subseteq H'$, then $H'^*\subseteq H^*$.
+    - $[H':H]=[H^*:H'^*]$
+    notes:
+    - ''
+    - It is false for the group of $x\mapsto x+1$.
+    - ''
+    - ''
+    - It needs that $H$ is closed and the index finite.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: These three hold for every relation. The other two are statements about fields.
+    lean:
+      status: open
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/closure-of-field
+    marks:
+      purpose: closure-of-field
+      capability: apply
+      about:
+      - fld.between.closed-steps
+      needs: []
+      world: fields of rational functions
+      load: 3
+      belief: A subfield of finite index is closed.
+    form: choice
+    question: Let $L=\mathbb{Q}(x)$ with the group of all its automorphisms. What is the closure of the field $\mathbb{Q}(x^6)$?
+    options:
+    - $\mathbb{Q}(x^6)$
+    - $\mathbb{Q}(x^3)$
+    - $\mathbb{Q}(x^2)$
+    - $\mathbb{Q}(x)$
+    notes:
+    - Which substitutions fix $x^6$?
+    - This field is not closed itself.
+    - ''
+    - $x\mapsto-x$ fixes $x^6$.
+    answer: 2
+    explanation: A substitution that fixes $x^6$ sends $x$ to $wx$ with $w^6=1$ and $w\in\mathbb{Q}(x)$, so $w=\pm1$. The group has two elements, and it fixes $\mathbb{Q}(x^2)$.
+    lean:
+      status: open
+- name: steps
+  title: Distances
+  show: 2
+  place: after the theorem
+  note: '*Look for something closed below.* Then degrees and indices agree for a finite distance.'
+  items:
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/indices
+    marks:
+      purpose: degree-equals-index
+      capability: apply
+      about:
+      - fld.between.closed-steps
+      needs: []
+      world: abstract distances
+      load: 2
+      belief: The index is always equal to the degree.
+    form: numbers
+    question: $H$ is closed, and $H\subseteq H'$ with $[H':H]=12$. What is $[H^*:H'^*]$? And if $M$ is closed and $M'\supseteq M$ has the degree $5$, what is $[M'^{**}:M']$?
+    rows:
+    - $[H^*:H'^*]$
+    - $[M'^{**}:M']$
+    answer:
+    - 12
+    - 1
+    explanation: Above something closed the distances agree, and $M'$ is closed, so $M'^{**}=M'$. It is tempting to answer $5$ for the second one. But $5$ is the
+      distance from $M$ to $M'$, and here $M'$ is compared with its own closure.
+    lean:
+      status: open
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/row-fault
+    marks:
+      purpose: above-not-below
+      capability: explain
+      about:
+      - fld.between.closed-steps
+      needs: []
+      world: closed fields
+      load: 2
+      belief: Closed passes to subfields of finite index.
+    form: fault
+    question: Let $M\subseteq M'$ with $[M':M]=n$ finite, and let $M'$ be closed. Which line contains the mistake?
+    lines:
+    - $[M^*:M'^*]\le n$.
+    - $[M'^{**}:M^{**}]\le[M^*:M'^*]$, so $[M':M^{**}]\le n$.
+    - $M\subseteq M^{**}\subseteq M'$.
+    - So $M^{**}=M$.
+    answer: 3
+    explanation: The numbers only show that $M^{**}$ lies somewhere between $M$ and $M'$. For $M=\mathbb{Q}(x^3)$ and $M'=\mathbb{Q}(x)$ it is $M'$. The first two
+      lines are inequalities in the direction that always holds. It is tempting to let $M'$ pass on its closedness to $M$, but closedness goes up a finite step, not
+      down.
+    lean:
+      status: open
+  - id: dev.fld.between.closed-steps.one-step-as-good-as-all/two-infinite
+    marks:
+      purpose: finite-subgroup-of-infinite
+      capability: apply
+      about:
+      - fld.between.closed-steps
+      needs: []
+      world: substitutions over the complex numbers
+      load: 3
+      belief: A group with infinitely many elements outside it cannot be closed.
+    form: numbers
+    question: In $\mathbb{C}(x)$ let $H$ be generated by $x\mapsto e^{2\pi i/5}x$ and $x\mapsto\frac1x$. What is the degree of $\mathbb{C}(x)$ over the field of $H$?
+      And over $\mathbb{C}(x^5)$?
+    rows:
+    - over $H^*$
+    - over $\mathbb{C}(x^5)$
+    answer:
+    - 10
+    - 5
+    explanation: $H$ has the ten elements $x\mapsto w x^{\pm1}$ with $w^5=1$. It is finite, so the degree is $10$. $\mathbb{C}(x^5)$ is the field of the five turns,
+      and $H^*=\mathbb{C}\left(x^5+\frac1{x^5}\right)$ lies two steps lower.
+    lean:
+      status: open

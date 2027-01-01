@@ -1,0 +1,13 @@
+# For somebody who comes back: one question for each part, and what to compare with.
+- part: Look at the error only
+  ask: By what does a step multiply a small error, and why?
+  say: By nearly the slope at the fixed point $p$. The factor is $\frac{f(x) - f(p)}{x - p}$, and this quotient tends to $f'(p)$.
+- part: What the number promises
+  ask: Why can small deviations from the slope not add up over many steps?
+  say: Near $p$ each factor has at most the size $s < 1$. So after a step the point is still near $p$, and the same estimate holds for the next step.
+- part: A cycle has one number too
+  ask: Why does every point of a cycle have the same multiplier?
+  say: By the chain rule it is the product of the slopes at all points of the cycle, and each start gives the same factors in another order.
+- part: And if it is exactly one?
+  ask: Give three functions with the slope $1$ at $0$ and different fates of the near points.
+  say: $x - x^3$ brings them in, $x + x^3$ pushes them away, and $x + x^2$ does one on each side.

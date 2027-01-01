@@ -43,11 +43,11 @@ source:
 solves: x.grp.foundations.subgroup-lattice.15
 techniques:
 - atom: tech.count-two-ways
-  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for
-    $k = 5$, where the non-identity elements are counted once directly and once subgroup by subgroup.'
+  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for $k = 5$, where
+    the non-identity elements are counted once directly and once subgroup by subgroup.'
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for
-    $k = 5$, where the non-identity elements are counted once directly and once subgroup by subgroup.'
+  citation: '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for $k = 5$, where
+    the non-identity elements are counted once directly and once subgroup by subgroup.'
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
@@ -62,11 +62,17 @@ references:
 - x.grp.foundations.subgroups.18
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for $k = 5$,
-    where the non-identity elements are counted once directly and once subgroup by subgroup.'
+  - '[[tech.search-the-small-groups-first]] for the groups found; [[tech.count-two-ways]] for $k = 5$, where the
+    non-identity elements are counted once directly and once subgroup by subgroup.'
   related_uses:
-  - Counting the elements of subgroups of prime order that meet only in $e$ is how [[grp.sylow.order-pqr]]
-    is proved; the count of products $hk$ is the case $H \cap K = \lbrace e \rbrace$ of [[grp.cosets.product-formula]].
-    The groups whose subgroups other than the two extremes are pairwise incomparable are the ones with
-    no chain of three proper inclusions $\lbrace e \rbrace \subsetneq H \subsetneq K \subsetneq G$; [[x.grp.foundations.subgroups.18]]
+  - Counting the elements of subgroups of prime order that meet only in $e$ is how [[grp.sylow.order-pqr]] is proved;
+    the count of products $hk$ is the case $H \cap K = \lbrace e \rbrace$ of [[grp.cosets.product-formula]]. The
+    groups whose subgroups other than the two extremes are pairwise incomparable are the ones with no chain of three
+    proper inclusions $\lbrace e \rbrace \subsetneq H \subsetneq K \subsetneq G$; [[x.grp.foundations.subgroups.18]]
     counted all subgroups of small groups; [[grp.zoo.dn]] has the dihedral groups.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B27.lean
+  declaration: Arche.Lessons.Sol.L1.B27.lattice_15
+  scope: Cyclic groups of order p^2, Z/6, V4, S3, C3 x C3, C5 x C5 and D5 have 1, 2, 3, 4, 4, 6 and 6 subgroups
+    other than the two extremes, pairwise incomparable, with the orders of the k = 4 and k = 6 groups, and no finite
+    group has exactly 5 such subgroups.

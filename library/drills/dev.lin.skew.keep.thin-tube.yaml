@@ -1,0 +1,224 @@
+owner: dev.lin.skew.keep.thin-tube
+piles:
+- name: test
+  title: Symplectic or not?
+  show: 2
+  place: before "The volume is not forgotten"
+  note: '*Look at each place together with its own momentum.*'
+  items:
+  - id: dev.lin.skew.keep.thin-tube/diagonal-test
+    marks:
+      purpose: diagonal-symplectic
+      capability: apply
+      about:
+      - geo.mechanics.symplectic-determinant
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: Determinant one is enough.
+    form: choice
+    many: true
+    question: The coordinates are $q_1,q_2,p_1,p_2$. Which diagonal matrices are symplectic?
+    options:
+    - $2,3,\frac12,\frac13$
+    - $2,\frac12,2,\frac12$
+    - $1,-1,1,-1$
+    - $2,\frac12,1,1$
+    notes:
+    - ''
+    - $q_1$ and $p_1$ are both doubled.
+    - ''
+    - The product for the first pair is $2$.
+    answer:
+    - 0
+    - 2
+    explanation: The first and the third entry must have the product $1$, and also the second and the fourth.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.keep.thin-tube/value-of-omega
+    marks:
+      purpose: calculate-the-form
+      capability: apply
+      about:
+      - geo.mechanics.symplectic-determinant
+      needs: []
+      world: places and momenta
+      load: 1
+      belief: The form is the inner product.
+    form: numbers
+    question: Let $x=(1,2,0,1)$ in the order $q_1,q_2,p_1,p_2$. What is $\omega(x,y)$?
+    rows:
+    - $y=(0,0,3,0)$
+    - $y=(0,1,0,0)$
+    - $y=x$
+    answer:
+    - 3
+    - -1
+    - 0
+    explanation: '$\omega(x,y)=q_1p_1''-p_1q_1''+q_2p_2''-p_2q_2''$. First: $1\cdot3-0+2\cdot0-1\cdot0=3$. Second: $0-0+0-1=-1$.
+      Third: $0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.keep.thin-tube/shear-is-symplectic
+    marks:
+      purpose: free-motion
+      capability: apply
+      about:
+      - geo.mechanics.symplectic-determinant
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: A motion that changes angles cannot be symplectic.
+    form: yesno
+    question: A free particle keeps its momentum, and its place changes by $q'=q+tp$. Is this matrix symplectic, for one place
+      and one momentum?
+    answer: true
+    explanation: $\begin{pmatrix}1&t\\0&1\end{pmatrix}$ has the determinant $1$.
+    lean:
+      scope: To be written.
+      status: open
+- name: shadow
+  title: How large is the shadow?
+  show: 2
+  place: before "Eigenvalues with partners"
+  note: '*Two rows of the matrix.* Are they partners?'
+  items:
+  - id: dev.lin.skew.keep.thin-tube/which-areas-shrink
+    marks:
+      purpose: which-planes
+      capability: select
+      about:
+      - lin.skew.shadow
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: Every shadow of a ball stays as large.
+    form: choice
+    many: true
+    question: A symplectic matrix acts on $q_1,q_2,q_3,p_1,p_2,p_3$. On which planes has the shadow of the image of a ball
+      at least the area of the ball's shadow, whatever the matrix is?
+    options:
+    - $q_2$ and $p_2$
+    - $q_1$ and $p_2$
+    - $q_3$ and $p_3$
+    - $p_1$ and $p_2$
+    notes:
+    - ''
+    - They are no partners.
+    - ''
+    - Two momenta can both be made small.
+    answer:
+    - 0
+    - 2
+    explanation: Only for partners.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.keep.thin-tube/compare-form-area
+    marks:
+      purpose: form-and-area
+      capability: apply
+      about:
+      - lin.skew.shadow
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: The form is the area.
+    form: numbers
+    question: In $\mathbb R^4$ with $q_1,q_2,p_1,p_2$ what is this number for $v=(1,1,0,0)$ and $w=(0,1,1,1)$?
+    rows:
+    - $\omega(v,w)$
+    - the square of the area
+    answer:
+    - 2
+    - 5
+    explanation: $\omega(v,w)=1\cdot1+1\cdot1=2$. The square of the area is $2\cdot3-1^2=5$. And $2^2\le5$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.keep.thin-tube/fault-volume
+    marks:
+      purpose: volume-is-not-enough
+      capability: explain
+      about:
+      - lin.skew.shadow
+      needs: []
+      world: places and momenta
+      load: 3
+      belief: A thin shadow needs only a long third side.
+    form: fault
+    question: A symplectic matrix $A$ with four rows is given. Which is the first line that does not follow?
+    lines:
+    - $A$ keeps the volume.
+    - So a ball becomes an ellipsoid of the same volume.
+    - So its shadow on the plane of $q_1$ and $p_1$ can be as small as one likes, if the others are large.
+    - So the ball fits into every tube $q_1^2+p_1^2\le\varepsilon^2$.
+    answer: 2
+    explanation: If only the volume had to stay, one could shrink $q_1$ and $p_1$ and stretch $q_2$ and $p_2$. But a symplectic
+      matrix keeps $\omega$ as well.
+    lean:
+      scope: To be written.
+      status: open
+- name: eigenvalues
+  title: Partners among numbers
+  show: 2
+  place: before "How far it reaches"
+  note: '*With each number its inverse and its conjugate.*'
+  items:
+  - id: dev.lin.skew.keep.thin-tube/complete-the-list
+    marks:
+      purpose: eigenvalue-partners
+      capability: apply
+      about:
+      - geo.mechanics.eigenvalues
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: The eigenvalues only have the product one.
+    form: choice
+    many: true
+    question: Which lists are the eigenvalues, with multiplicities, of some real symplectic matrix with four rows?
+    options:
+    - $2,\frac12,3,\frac13$
+    - $2,2,\frac14,1$
+    - $1,-1,2,\frac12$
+    - $i,-i,i,-i$
+    notes:
+    - ''
+    - The inverse of $2$ is $\frac12$.
+    - $1$ must occur an even number of times.
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: The first list is closed under inverses. In the second one the inverse of $2$ is missing, although the product
+      is $1$. In the third one $1$ and $-1$ occur an odd number of times. The last list is $i,-i$ twice. Each pair comes from
+      a quarter turn in the plane of one place and its momentum.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.lin.skew.keep.thin-tube/polynomial-reads-same
+    marks:
+      purpose: palindromic
+      capability: apply
+      about:
+      - geo.mechanics.eigenvalues
+      needs: []
+      world: places and momenta
+      load: 2
+      belief: The coefficients have no pattern.
+    form: numbers
+    question: The characteristic polynomial of a real symplectic matrix with four rows begins with $x^4-7x^3+12x^2$. What
+      are the next two coefficients?
+    rows:
+    - of $x$
+    - of $1$
+    answer:
+    - -7
+    - 1
+    explanation: It reads the same from both ends.
+    lean:
+      scope: To be written.
+      status: open

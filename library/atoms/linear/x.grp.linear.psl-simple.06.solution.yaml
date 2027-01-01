@@ -5,10 +5,10 @@ status: draft
 body: |-
   **Order: E, C, G, D, A, F.** Lines B and H do not belong.
 
-  - (B) is false in general: $N$ need not lie in $S$. For example $N = GL_n(F)$, or the group of scalar matrices when $F$ has a scalar $a$ with $a^n \ne 1$.
+  - (B) is false in general: $N$ need not lie in $S$. For example $N = GL_n(F)$ when $F$ has more than two elements, or the group of scalar matrices when $F$ has a scalar $a$ with $a^n \ne 1$.
   - (H) is false in general: a scalar matrix $aI$ has determinant $a^n$, which is $1$ for every $n$-th root of unity $a$. For instance in $GL_2(\mathbb{F}_5)$ the matrix $g = \mathrm{diag}(1, -1)$ and $h$ with rows $(0, 1)$, $(-1, 0)$ have $[g, h] = -I$. The proof does not need (H): line (F) handles commutators that are scalar without being $I$.
 
-  The order is forced: (C) needs (E); (G) and (D) open the two cases of (C); (A) uses both facts of (D); (F) uses (A) for every $h$.
+  (C) needs (E); (G) and (D) open the two cases of (C); (A) uses both facts of (D); (F) uses (A) for every $h$. Only (G) can be moved: it settles the first case by itself, so it may stand anywhere after (C), for instance at the end.
 source:
   path: lessons/groups/linear/10-psl-simple.md
   first: 751

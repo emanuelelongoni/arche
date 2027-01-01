@@ -1,0 +1,129 @@
+owner: dev.grp.linear.count.coin-tosses
+piles:
+- name: count
+  title: Counting lists
+  show: 3
+  place: before "Only the last columns are in danger"
+  note: '*Ask what is forbidden.* For each new column ask only which vectors are not allowed any more. The answer depends on how many columns are there,
+    and not on which.'
+  items:
+  - id: dev.grp.linear.count.coin-tosses/three-orders
+    marks: {purpose: count-by-avoiding-the-span, capability: apply, about: [grp.linear.order-of-gl], needs: [], world: finite fields, load: 1, belief: The
+        next column only has to be different from zero and from the old columns.}
+    form: numbers
+    question: How many invertible matrices are there?
+    rows:
+    - Two rows, over the field with $3$ elements
+    - Two rows, over the field with $5$ elements
+    - Three rows, over the field with $2$ elements
+    answer:
+    - 48
+    - 480
+    - 168
+    explanation: '$(9 - 1)(9 - 3) = 48$, then $(25 - 1)(25 - 5) = 480$, and $(8 - 1)(8 - 2)(8 - 4) = 168$. The third column in the last case has to avoid
+      four vectors: zero, the first two columns *and their sum*.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.count.coin-tosses/next-column-spoils
+    marks: {purpose: chance-of-the-next-column, capability: apply, about: [grp.linear.count-independent-tuples, grp.invertible.share], needs: [], world: a
+        finite field, load: 1, belief: The danger is the same for every column.}
+    form: choice
+    question: Over the field with two elements three independent columns with five entries each are given. A fourth column is chosen by tossing a coin for
+      each entry. With which chance are the four columns dependent?
+    options:
+    - $\frac1{32}$
+    - $\frac18$
+    - $\frac14$
+    - $\frac12$
+    notes:
+    - This is the chance of one particular column. How many are forbidden?
+    - Did you count the columns, or the sums of columns?
+    - ''
+    - This is the chance for the last column of a square matrix.
+    answer: 2
+    explanation: The three columns have $2^3 = 8$ sums, the empty sum among them. The fourth column is in danger of being one of these $8$ among $2^5 =
+      32$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.count.coin-tosses/pairs-in-four-dimensions
+    marks: {purpose: count-by-avoiding-the-span, capability: apply, about: [grp.linear.count-independent-tuples], needs: [], world: a finite field, load: 2}
+    form: numbers
+    question: Over the field with two elements let $V$ be a space of dimension $4$.
+    rows:
+    - How many ordered pairs $(v, w)$ of vectors of $V$ are independent?
+    - How many ordered pairs of independent vectors does one plane through $0$ contain?
+    - How many planes through $0$ are there in $V$?
+    answer:
+    - 210
+    - 6
+    - 35
+    explanation: '$(16 - 1)(16 - 2) = 210$. A plane has $4$ vectors, so it contains $(4 - 1)(4 - 2) = 6$ such pairs. Each pair spans exactly one plane,
+      so there are $210 : 6 = 35$ planes.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.count.coin-tosses/fault-in-dimension-left
+    marks: {purpose: what-dividing-out-forgets, capability: explain, about: [grp.linear.false-order-of-gl-without-the-power-of-q], needs: [], world: finite
+        fields, load: 2, belief: 'After one vector is chosen, the next is a non-zero vector of a space of dimension one less.'}
+    form: fault
+    question: Someone counts the ordered bases $(v, w)$ of the plane over a field with $q$ elements. Which is the first line that does not follow?
+    lines:
+    - For $v$ there are $q^2 - 1$ choices, all vectors but zero.
+    - The multiples of $v$ form a line. Two vectors are put into the same class if they differ by a multiple of $v$.
+    - These classes form a space of dimension $1$, so $q - 1$ of them are not the class of zero.
+    - $(v, w)$ is a basis exactly if the class of $w$ is not the class of zero.
+    - So for each $v$ there are $q - 1$ choices for $w$.
+    answer: 4
+    explanation: There are $q - 1$ good *classes*, but each of them contains $q$ vectors. So there are $q(q - 1) = q^2 - q$ choices for $w$.
+    lean:
+      status: open
+      scope: To be written.
+- name: determinants
+  title: One determinant after the other
+  show: 2
+  place: before the proof from memory
+  note: '*Equally many, but not for all.* The reason for equal numbers is a coset. Ask for each value of the determinant whether the matrices with this
+    value are one.'
+  items:
+  - id: dev.grp.linear.count.coin-tosses/determinant-three
+    marks: {purpose: cosets-of-the-kernel, capability: apply, about: [grp.linear.order-of-sl], needs: [], world: a finite field, load: 2, belief: 'All values
+        of the determinant, zero among them, are equally frequent.'}
+    form: numbers
+    question: There are $5^4 = 625$ matrices with two rows and two columns over the field with $5$ elements.
+    rows:
+    - How many of them have the determinant $1$?
+    - How many have the determinant $3$?
+    - How many have the determinant $0$?
+    answer:
+    - 120
+    - 120
+    - 145
+    explanation: 'There are $480$ invertible matrices, and they are spread evenly over the four values $1, 2, 3, 4$. The remaining $625 - 480 = 145$ have
+      the determinant $0$. That is more than $125$: the value $0$ is not a coset of anything here, since matrices of determinant $0$ do not lie in the group.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.linear.count.coin-tosses/large-field
+    marks: {purpose: share-does-not-vanish, capability: explain, about: [grp.invertible.share], needs: [], world: finite fields, load: 1, belief: A large
+        matrix has so many ways to fail that it hardly ever is invertible.}
+    form: choice
+    question: A matrix with a million rows and a million columns is filled at random with elements of a field with $1009$ elements, each equally likely.
+      With which chance is it invertible?
+    options:
+    - Nearly $0$
+    - About $0.29$
+    - About $0.5$
+    - More than $0.99$
+    notes:
+    - How large is the danger for the first half of the columns?
+    - This is the number for a field with two elements.
+    - ''
+    - ''
+    answer: 3
+    explanation: The chance is larger than $1 - \frac1q - \frac1{q^2}$ for $q = 1009$, however large the matrix is. The last column alone brings the greatest
+      danger, and it is only $\frac1{1009}$.
+    lean:
+      status: open
+      scope: To be written.

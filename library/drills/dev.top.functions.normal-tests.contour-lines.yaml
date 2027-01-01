@@ -1,0 +1,205 @@
+owner: dev.top.functions.normal-tests.contour-lines
+piles:
+- name: heights
+  title: Read the height
+  show: 2
+  place: after the proof that the height is continuous
+  note: '*In which sets does the point lie?* The height is the greatest lower bound of their numbers. It belongs to the numbers
+    that may not be reached.'
+  items:
+  - id: dev.top.functions.normal-tests.contour-lines/height-of
+    marks:
+      purpose: height-from-scale
+      capability: apply
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: real line
+      load: 1
+      belief: The height is the number of one of the sets.
+    form: numbers
+    question: On the line let $U(r)$ consist of all $x < r^2$, for the fractions $r = \frac k{2^n}$ from $0$ to $1$. What
+      is the height of the point?
+    rows:
+    - $x = -3$
+    - $x = \frac14$
+    - $x = \frac19$
+    - $x = 7$
+    answer:
+    - '0'
+    - 1/2
+    - 1/3
+    - '1'
+    explanation: The point $x = \frac19$ lies in $U(r)$ exactly if $r > \frac13$. The greatest lower bound of these $r$ is
+      $\frac13$, though $\frac13$ is no fraction of the scale. The point $\frac14$ does not lie in $U(\frac12)$, but in all
+      $U(r)$ with $r > \frac12$. The point $7$ lies in no set, so its height is $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.normal-tests.contour-lines/which-scales
+    marks:
+      purpose: continuous-scale
+      capability: recognise
+      about:
+      - top.functions.normal-tests
+      - top.functions.false-nested
+      needs: []
+      world: real line
+      load: 2
+      belief: A gap between two lines makes a cliff.
+    form: choice
+    many: true
+    question: On the line sets $U(r)$ are given, for the fractions $r = \frac k{2^n}$ from $0$ to $1$. For which is the height
+      a continuous function?
+    options:
+    - '$U(r)$: all $x < r$'
+    - '$U(r)$: all $x < 0$, the same for all $r$'
+    - '$U(r)$: all $x < r$ if $r \le \frac12$, and all $x < r + 1$ if $r > \frac12$'
+    - '$U(r)$: all $x < r^3$'
+    - '$U(r)$: the whole line, for all $r$'
+    notes:
+    - ''
+    - What are the heights to the left and to the right of $0$?
+    - ''
+    - ''
+    - ''
+    answer:
+    - 0
+    - 2
+    - 3
+    - 4
+    explanation: In the second the height jumps from $0$ to $1$ at the point $0$, because the lines lie on top of each other.
+      In the third there is a flat piece of the height $\frac12$, and flat pieces do no harm. In the last all heights are
+      $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.normal-tests.contour-lines/nested-proof
+    marks:
+      purpose: continuous-scale
+      capability: reconstruct
+      about:
+      - top.functions.normal-tests
+      - top.functions.false-nested
+      needs: []
+      world: any space
+      load: 2
+      belief: The set outside an open set is open.
+    form: fault
+    question: Someone proves that the height is continuous if the open sets $U(r)$ are only nested. Let $0 < t < 1$. Which
+      is the first line that does not follow?
+    lines:
+    - $f(x) < t$ holds exactly if $x$ lies in $U(r)$ for some $r < t$. So these $x$ form an open set.
+    - $f(x) > t$ holds exactly if $x$ lies outside $U(r)$ for some $r > t$.
+    - For each $r$ the points outside $U(r)$ form an open set.
+    - For all other $t$ this is easy to see. So $f$ is continuous.
+    answer: 2
+    explanation: The points outside an open set form a *closed* set. Both descriptions before are right. To get open sets
+      one has to use the points outside the closure of $U(r)$, and for this the closures must be nested.
+    lean:
+      status: open
+      scope: To be written.
+- name: room
+  title: Is there room?
+  show: 2
+  place: after the examples of spaces with and without room
+  note: '*Two closed sets without a common point.* Can they be kept apart by open sets? If so, there is room for a whole scale,
+    and for a function.'
+  items:
+  - id: dev.top.functions.normal-tests.contour-lines/how-many-lines
+    marks:
+      purpose: count-the-scale
+      capability: apply
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: contour lines
+      load: 1
+      belief: Each round adds one line.
+    form: numbers
+    question: One begins with the coast at the height $0$ and the summit at the height $1$. In each round one new line is
+      drawn in every gap.
+    rows:
+    - How many lines are there between coast and summit after $3$ rounds?
+    - After how many rounds is every height known up to $\frac1{100}$?
+    - How many lines are there then between coast and summit?
+    answer:
+    - '7'
+    - '7'
+    - '127'
+    explanation: After $n$ rounds there are $2^n$ gaps and $2^n - 1$ lines, and the heights are known up to $\frac1{2^n}$.
+      We have $2^6 = 64$ and $2^7 = 128$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.normal-tests.contour-lines/near-but-disjoint
+    marks:
+      purpose: separate-by-function
+      capability: recognise
+      about:
+      - top.compact.urysohn-metric
+      needs: []
+      world: plane
+      load: 1
+      belief: There must be a positive distance between the two sets.
+    form: yesno
+    question: Let $A$ and $B$ be two closed sets in the plane that have no common point, but come as near to each other as
+      one likes. Is there always a continuous function on the plane that is $0$ on $A$ and $1$ on $B$?
+    answer: true
+    explanation: The formula with the two distances works, because no point has distance $0$ from both. But the function cannot
+      be *uniformly* continuous, since arbitrarily near points have the heights $0$ and $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.normal-tests.contour-lines/two-points-one-open
+    marks:
+      purpose: recognise-normal
+      capability: recognise
+      about:
+      - top.functions.normal-tests
+      needs: []
+      world: finite spaces
+      load: 2
+      belief: In a normal space any two points can be separated.
+    form: yesno
+    question: A space has two points $a$ and $b$, and its open sets are $\varnothing$, $\lbrace a \rbrace$ and the whole space.
+      Is it normal?
+    answer: true
+    explanation: The closed sets are $\varnothing$, $\lbrace b \rbrace$ and the whole space. Two disjoint closed sets can
+      only be $\varnothing$ and another one, and these have disjoint open sets around them, namely $\varnothing$ and the whole
+      space. So normal does not mean that points can be separated. For this one has to add that points are closed.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.functions.normal-tests.contour-lines/formula-values
+    marks:
+      purpose: separate-by-function
+      capability: apply
+      about:
+      - top.compact.urysohn-metric
+      needs: []
+      world: real line
+      load: 1
+      belief: The function between two sets is determined by them.
+    form: choice
+    many: true
+    question: Let $A$ consist of all $x \le 0$ and $B$ of all $x \ge 4$ on the line, and let $f$ be the function made with
+      the formula of the two distances. What is true?
+    options:
+    - $f(1) = \frac14$
+    - $f(3) = \frac13$
+    - $f(x) = 0$ only for $x \le 0$
+    - There is no other continuous function that is $0$ on $A$ and $1$ on $B$.
+    notes:
+    - ''
+    - The two distances are $3$ and $1$.
+    - ''
+    - Change the height of a point between $0$ and $4$.
+    answer:
+    - 0
+    - 2
+    explanation: Between $0$ and $4$ we have $f(x) = \frac x{x + (4 - x)} = \frac x4$. There are many other functions, for
+      example $\left( \frac x4 \right)^2$ on this stretch.
+    lean:
+      status: open
+      scope: To be written.

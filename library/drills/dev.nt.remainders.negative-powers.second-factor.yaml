@@ -1,0 +1,169 @@
+owner: dev.nt.remainders.negative-powers.second-factor
+piles:
+- name: fractions
+  title: Fractions on a clock
+  show: 2
+  place: after "The answer is a condition on"
+  note: '*A fraction is a promise.* The class of $\frac ab$ gives $a$ when it is multiplied by $b$. Everything else follows
+    from this, and one never needs decimal numbers.'
+  items:
+  - id: dev.nt.remainders.negative-powers.second-factor/classes-of-fractions
+    marks:
+      purpose: fractions-as-classes
+      capability: apply
+      about:
+      - grp.foundations.units-mod-n-form-a-group
+      needs: []
+      world: Z/n
+      load: 1
+      belief: A sum of fractions must be computed before one passes to classes.
+    form: numbers
+    question: Which number from $0$ to $6$ is the class of the fraction modulo $7$?
+    rows:
+    - $\frac12$
+    - $\frac13$
+    - $\frac16$
+    - $\frac12 + \frac13 + \frac16$
+    answer:
+    - 4
+    - 5
+    - 6
+    - 1
+    explanation: $2 \cdot 4 = 8$, $3 \cdot 5 = 15$ and $6 \cdot 6 = 36$ are all $1$ modulo $7$. Their sum is $4 + 5 + 6 =
+      15 \equiv 1$, as it must be, because $\frac12 + \frac13 + \frac16 = 1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.negative-powers.second-factor/why-three-fails
+    marks:
+      purpose: explain-an-exception
+      capability: explain
+      about:
+      - nt.remainders.negative-powers
+      needs: []
+      world: Z/n
+      load: 2
+      belief: $3$ is an exception only because it is so small.
+    form: choice
+    question: The numerator of $1 + \frac12 + \cdots + \frac1{p-1}$ is divisible by $p^2$ for every prime $p \ge 5$, but not
+      for $p = 3$. Which step fails for $3$?
+    options:
+    - The terms do not go into pairs $\frac1k + \frac1{p-k}$.
+    - Not every class except $0$ has an inverse.
+    - The sum of all squares is not $0$ modulo $p$.
+    - $p$ divides one of the denominators.
+    notes:
+    - $1 + \frac12$ is such a pair.
+    - Modulo a prime each has one.
+    - ''
+    - The denominators are smaller than $p$.
+    answer: 2
+    explanation: The pairing works for every odd prime, and so do the inverses. But $1^2 + 2^2 = 5$ is not divisible by $3$.
+      The sum of all squares is $0$ modulo $p$ exactly if $p - 1$ does not divide $2$, and $3 - 1 = 2$.
+    lean:
+      scope: To be written.
+      status: open
+- name: factors
+  title: How many factors?
+  show: 2
+  place: before "One polynomial at two points"
+  note: '*Two sources.* One factor always comes from the pairs. A second can come from the exponent or from the sum that remains.
+    Ask for each of them separately.'
+  items:
+  - id: dev.nt.remainders.negative-powers.second-factor/one-factor-or-two
+    marks:
+      purpose: count-the-factors
+      capability: apply
+      about:
+      - nt.remainders.negative-powers
+      needs: []
+      world: integers
+      load: 2
+      belief: The second factor is there for every $p \ge 5$.
+    form: numbers
+    question: Which is the highest power of $p$, $p^1$ or $p^2$, that is certain by the theorem? Give the exponent for $1
+      + \frac1{2^k} + \cdots + \frac1{(p-1)^k}$.
+    rows:
+    - $p = 7$, $k = 3$
+    - $p = 7$, $k = 5$
+    - $p = 5$, $k = 1$
+    - $p = 3$, $k = 9$
+    answer:
+    - 2
+    - 1
+    - 2
+    - 2
+    explanation: 'For $p = 7$, $k = 3$ the number $6$ does not divide $4$, so there are two. For $p = 7$, $k = 5$ the number
+      $6$ divides $6$, and $7$ does not divide $5$, so there is only one. For $p = 5$, $k = 1$ the number $4$ does not divide
+      $2$: two. For $p = 3$, $k = 9$ the number $2$ divides $10$, but $3$ divides $9$: two.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.nt.remainders.negative-powers.second-factor/even-exponents
+    marks:
+      purpose: count-the-factors
+      capability: apply
+      about:
+      - nt.remainders.negative-powers
+      - nt.modular.power-sum
+      needs: []
+      world: integers
+      load: 3
+      belief: For even exponents the numerator is never divisible by $p$, because nothing cancels.
+    form: choice
+    many: true
+    question: For which $k$ is the numerator of $1 + \frac1{2^k} + \cdots + \frac1{6^k}$ in lowest terms divisible by $7$?
+    options:
+    - $k = 2$
+    - $k = 3$
+    - $k = 4$
+    - $k = 6$
+    - $k = 12$
+    notes:
+    - ''
+    - ''
+    - ''
+    - What is $j^6$ modulo $7$?
+    - What is $j^{12}$ modulo $7$?
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Modulo $7$ the inverses of $1, \dots, 6$ are the same six classes. So the sum is congruent to $1^k + \cdots
+      + 6^k$, and this is $0$ exactly if $6$ does not divide $k$. For $k = 6$ and $k = 12$ all six terms are $1$.
+    lean:
+      scope: To be written.
+      status: open
+- name: polynomial
+  title: Coefficients from values
+  show: 1
+  place: after "Nobody knows whether"
+  note: '*Follow one coefficient.* The whole proof rests on the coefficient of $X^2$. Ask what is known about it for each
+    prime.'
+  items:
+  - id: dev.nt.remainders.negative-powers.second-factor/where-three-breaks
+    marks:
+      purpose: explain-an-exception
+      capability: explain
+      about:
+      - nt.modular.wolstenholme
+      - nt.modular.linear-factors
+      needs: []
+      world: integers
+      load: 3
+      belief: The proof works for every odd prime.
+    form: fault
+    question: Somebody runs the proof of $\binom{2p-1}{p-1} \equiv 1 \pmod{p^3}$ for $p = 3$, with $f = (X - 1)(X - 2) = X^2
+      + c_1X + c_0$. Which is the first line that does not follow?
+    lines:
+    - $f(3) = 2 \cdot 1 = 2 = f(0)$.
+    - So $0 = f(3) - f(0) = 3c_1 + 9$.
+    - The coefficient of $X^2$ is divisible by $3$, so $27$ divides the last term.
+    - So $27$ divides $3c_1$, and $9$ divides $c_1$.
+    answer: 2
+    explanation: Here $c_2 = 1$ is the first coefficient, and only the coefficients between the first and the last are divisible
+      by $p$. So $0 = 3c_1 + 9$ gives $c_1 = -3$, with a single factor $3$. Indeed $\binom52 - 1 = 9$ is not divisible by
+      $27$.
+    lean:
+      scope: To be written.
+      status: open

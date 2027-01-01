@@ -1,7 +1,8 @@
 id: grp.cosets.false-product-formula-for-subsets.witness
 kind: witness
 title: Two elements of a group with three
-gist: When the factors are only subsets, the number of ways to write a product can change from one product to the next.
+gist: When the factors are only subsets, the number of ways to write a product can change from one product to the
+  next.
 cluster: cosets
 status: draft
 body: |-
@@ -19,3 +20,8 @@ requires:
 - atom: grp.foundations.cyclic-group
   capability: read
   reason: The witness is the cyclic group of order 3.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B51.lean
+  declaration: Arche.Lessons.Sol.L1.B51.productFormulaSubsets
+  scope: Proves the C3 witness with its counts, the numbers of factorisations of each element, and that the formula
+    for arbitrary finite subsets is false.

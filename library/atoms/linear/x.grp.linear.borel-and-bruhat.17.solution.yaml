@@ -17,16 +17,16 @@ source:
 solves: x.grp.linear.borel-and-bruhat.17
 techniques:
 - atom: tech.count-fixed-points-mod-p
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
-    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to
+    $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
     in (b), where the normal form gives one representative for each point of the orbit.'
 - atom: tech.restrict-the-action-to-a-subgroup
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
-    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to
+    $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
     in (b), where the normal form gives one representative for each point of the orbit.'
 - atom: tech.rewrite-to-a-normal-form
-  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$
-    and to $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+  citation: '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to
+    $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
     in (b), where the normal form gives one representative for each point of the orbit.'
 references:
 - grp.actions.fixed-point-congruence
@@ -42,10 +42,16 @@ references:
 - tech.rewrite-to-a-normal-form
 annotations:
   technique_note:
-  - '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to
-    $U$, and the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
+  - '[[tech.restrict-the-action-to-a-subgroup]]: the action of $G$ on flags is restricted to $B$ and to $U$, and
+    the orbits are the double cosets. [[tech.count-fixed-points-mod-p]] in (c). [[tech.rewrite-to-a-normal-form]]
     in (b), where the normal form gives one representative for each point of the orbit.'
   related_uses:
   - '[[grp.actions.fixed-point-congruence]]; the same congruence gives $n_p \equiv 1$ in [[grp.sylow.counting]],
-    and here $|\mathcal{F}|$ is the number of Sylow $p$-subgroups; the orbits of $B$ on the points of
-    the projective line, of sizes $1$ and $q$, are the case $n = 2$ ([[grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points]]).'
+    and here $|\mathcal{F}|$ is the number of Sylow $p$-subgroups; the orbits of $B$ on the points of the projective
+    line, of sizes $1$ and $q$, are the case $n = 2$ ([[grp.linear.bruhat-gl2.proof-two-orbits-on-pairs-of-points]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L4/B16.lean
+  declaration: Arche.Lessons.Sol.L4.B16.unipotentOrbits
+  scope: 'All three parts for any finite field of characteristic p: U and B orbits of the flag P_w V agree with
+    q^l(w) elements, l(w) the number of inversions, every flag lies in exactly one of them, there are n! orbits,
+    u to u P_w V is a bijection from U_w, V is the only flag fixed by U and the number of flags is 1 modulo p.'

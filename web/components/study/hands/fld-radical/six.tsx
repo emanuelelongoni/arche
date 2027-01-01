@@ -1,0 +1,67 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { Grip } from "../kit";
+import { cube, sum3, type C } from "./radical";
+import "../fld-between/between.css";
+
+const ORDERS = [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]];
+const say = (z: C, d = 1) => `${z[0].toFixed(d).replace("-", "−")}${Math.abs(z[1]) < 0.5 * 10 ** -d ? "" : `${z[1] < 0 ? " − " : " + "}${Math.abs(z[1]).toFixed(d)}i`}`;
+
+/** Three roots with the sum 0 that can be dragged, the six values of Lagrange's sum, and its cube. */
+export default function Six() {
+  const svg = useRef<SVGSVGElement>(null);
+  const [two, put] = useState<C[]>([[1.8, 0.4], [-0.4, 1.3]]);
+  const [at, go] = useState(0);
+  const x: C[] = [...two, [-two[0][0] - two[1][0], -two[0][1] - two[1][1]]];
+  const values = ORDERS.map((o) => sum3(o.map((i) => x[i])));
+  const px = (z: C, k = 34) => [110 + k * z[0], 110 - k * z[1]].map((t) => Math.round(t * 100) / 100);
+  const far = Math.max(1.5, ...values.map((v) => Math.hypot(...v)));
+  const set = (i: number, z: C) => put(two.map((w, j) => (j === i ? ([Math.max(-2, Math.min(2, z[0])), Math.max(-2, Math.min(2, z[1]))] as C) : w)));
+  const row = at < 3 ? [0, 1, 2] : [3, 4, 5];
+  const next = (step: "round" | "swap") => {
+    const o = ORDERS[at];
+    const to = step === "round" ? [o[1], o[2], o[0]] : [o[0], o[2], o[1]];
+    go(ORDERS.findIndex((q) => q.join() === to.join()));
+  };
+  return (
+    <>
+      <p>Drag one of the two filled points. The third root keeps the sum at 0. Then change the order. On the right are the six values of u, on a scale of their own.</p>
+      <div className="duo duo--even">
+        <svg ref={svg} viewBox="0 0 220 220" className="art" style={{ maxWidth: 300 }} role="group" aria-label="The three roots">
+          <path d="M4 110H216M110 4V216" className="btw__axis" />
+          {x.map((z, i) => {
+            const [u, v] = px(z);
+            return (
+              <g key={i}>
+                {i < 2 ? (
+                  <Grip svg={svg} x={u} y={v} now={Math.round(z[0] * 10) / 10} min={-2} max={2} says={say(z)} kind="a" label={`Root ${i + 1}`} move={(a, b) => set(i, [(a - 110) / 34, (110 - b) / 34])} nudge={(d, up) => set(i, up ? [z[0], z[1] + d / 10] : [z[0] + d / 10, z[1]])} />
+                ) : (
+                  <circle cx={u} cy={v} r={7} className="btw__open" />
+                )}
+                <text x={u + 14} y={v - 10} className="btw__name">x<tspan dy="4" fontSize="11">{ORDERS[at].indexOf(i) + 1}</tspan></text>
+              </g>
+            );
+          })}
+        </svg>
+        <svg viewBox="0 0 220 220" className="art" style={{ maxWidth: 300 }} role="img" aria-label="The six values of u, in two triangles">
+          <path d="M4 110H216M110 4V216" className="btw__axis" />
+          {[[0, 1, 2], [3, 4, 5]].map((t, i) => (
+            <path key={i} d={`M${t.map((k) => px(values[k], 92 / far).join(" ")).join("L")}Z`} className={(i === 0) === at < 3 ? "btw__dash" : "btw__line"} />
+          ))}
+          {values.map((v, k) => {
+            const [a, b] = px(v, 92 / far);
+            return <circle key={k} cx={a} cy={b} r={k === at ? 9 : 5.5} className={k === at ? "btw__root" : "btw__open"} />;
+          })}
+        </svg>
+      </div>
+      <p className="hands__acts">
+        <button type="button" onClick={() => next("round")}>All move round</button> <button type="button" onClick={() => next("swap")}>Exchange the last two</button>
+      </p>
+      <div aria-live="polite">
+        <p className="big"><i>u</i> = {say(values[at], 2)}, and <i>u</i>³ = {say(cube(values[at]))}</p>
+        <p>The large point is the value of <i>u</i> for this order. The values in its triangle all have the same third power. The other triangle has the third power {say(cube(values[row[0] ? 0 : 3]))}.</p>
+      </div>
+    </>
+  );
+}

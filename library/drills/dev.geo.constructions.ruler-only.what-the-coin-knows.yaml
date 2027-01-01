@@ -1,0 +1,177 @@
+owner: dev.geo.constructions.ruler-only.what-the-coin-knows
+piles:
+- name: opponent
+  title: Play the opponent
+  show: 2
+  place: after the theorem on the ruler alone
+  note: '*You choose the points, and you want the recipe to fail.* You win if there is a set that contains the given marks, has points everywhere, cannot
+    be left with a ruler, and does not contain the goal.'
+  items:
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/which-set
+    marks:
+      purpose: test-an-invariant-set
+      capability: apply
+      about:
+      - geo.constructions.invariant
+      needs: []
+      world: the plane
+      load: 2
+      belief: Every dense set stops the ruler.
+    form: choice
+    question: Which of these sets can the ruler *not* leave, if it starts in it and the opponent always chooses in it?
+    options:
+    - All points with whole coordinates, and the opponent chooses among them.
+    - All points with coordinates in $\mathbb{Q}(\sqrt2)$.
+    - All points $(x,y)$ for which $x$ or $y$ is rational.
+    - All points of the plane except one.
+    notes:
+    - The lines through $(0,0),(1,1)$ and $(1,0),(0,1)$ meet at $\left(\frac12,\frac12\right)$. And there are regions without such points.
+    - ''
+    - Two lines through such points can meet anywhere.
+    - Two lines can meet in the missing point.
+    answer: 1
+    explanation: $\mathbb{Q}(\sqrt2)$ is a field, and the common point of two lines is found with the four operations. The points come close to every point
+      of the plane.
+    lean:
+      status: open
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/weights
+    marks:
+      purpose: read-weights
+      capability: apply
+      about:
+      - geo.constructions.ruler-only
+      needs: []
+      world: the plane
+      load: 2
+      belief: In the distorted set no point of AB except A and B is found.
+    form: choice
+    many: true
+    question: $M$ is the set of the points $\frac{xA+\sqrt2\,yB+zC}{x+\sqrt2\,y+z}$ with rational $x,y,z$. Which of these points lie in $M$?
+    options:
+    - $C$
+    - $\frac{A+\sqrt2B}{1+\sqrt2}$
+    - $\frac{A+B}2$
+    - $\frac{A+C}2$
+    notes:
+    - ''
+    - ''
+    - One would need $x=\sqrt2\,y$.
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: $C$ belongs to $(0,0,1)$, the second one to $(1,1,0)$ and the last one to $(1,0,1)$. The set contains the midpoint of $AC$, but not that
+      of $AB$.
+    lean:
+      status: open
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/lucky-choice
+    marks:
+      purpose: choice-is-for-all
+      capability: explain
+      about:
+      - geo.constructions.ruler
+      needs: []
+      world: the plane
+      load: 1
+      belief: A construction may use a point that happens to be the right one.
+    form: choice
+    question: 'A recipe says: "Choose a point $M$ of the line $AB$. If it is the midpoint, you are done." Is this a construction with the ruler?'
+    options:
+    - Yes, since one can choose the midpoint.
+    - No, since it must succeed for every choice that is allowed.
+    - Yes, if one tries often enough.
+    notes:
+    - Who tells you which point it is?
+    - ''
+    - How would one notice that one has succeeded?
+    answer: 1
+    explanation: The opponent chooses. They will not choose the midpoint.
+    lean:
+      status: open
+- name: coin
+  title: With the coin
+  show: 2
+  place: after the theorem on one circle
+  note: '*Use the centre as a midpoint.* Each diameter gives parallels to its own direction. For square roots bring the number to the one circle that is
+    there.'
+  items:
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/height-for-root
+    marks:
+      purpose: root-on-fixed-circle
+      capability: apply
+      about:
+      - geo.constructions.coordinates
+      needs: []
+      world: the unit circle
+      load: 2
+      belief: To find the root of t one needs a circle of radius t.
+    form: numbers
+    question: To find $\sqrt9$ with the unit circle one draws the horizontal line at the height $\frac{1-9}{1+9}=-\frac45$. It meets the circle at $x=\frac
+      pq$ in lowest terms, $x>0$. Find $p$ and $q$.
+    rows:
+    - $p$
+    - $q$
+    answer:
+    - 3
+    - 5
+    explanation: $x^2=1-\frac{16}{25}=\frac9{25}$. And $\frac{1+9}2\cdot\frac35=3=\sqrt9$, as it should be.
+    lean:
+      status: open
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/what-is-enough
+    marks:
+      purpose: equivalent-gifts
+      capability: explain
+      about:
+      - geo.constructions.parallel
+      needs: []
+      world: the plane
+      load: 2
+      belief: Any additional marks give the midpoint.
+    form: choice
+    many: true
+    question: Besides $A$ and $B$ one more thing is given. With which of these gifts can a ruler find the midpoint of $AB$?
+    options:
+    - A line that is parallel to $AB$.
+    - A third point $C$ outside the line $AB$.
+    - A circle with its centre.
+    - Two points $C,D$ such that $ABCD$ is a parallelogram.
+    - A point of the line $AB$ that divides $AB$ in an unknown ratio.
+    notes:
+    - ''
+    - The set $M$ of the text contains such a $C$.
+    - ''
+    - ''
+    - The opponent can put it into $M$.
+    answer:
+    - 0
+    - 2
+    - 3
+    explanation: A parallel is enough, a parallelogram contains one, and the circle with its centre gives everything. A single further point carries no
+      information about parallels.
+    lean:
+      status: open
+  - id: dev.geo.constructions.ruler-only.what-the-coin-knows/throw-away
+    marks:
+      purpose: what-steiner-says
+      capability: explain
+      about:
+      - geo.constructions.poncelet-steiner
+      needs: []
+      world: the plane
+      load: 1
+      belief: With one circle a ruler can draw all circles.
+    form: choice
+    question: What does the theorem on one circle say exactly?
+    options:
+    - With a ruler and one circle with its centre one can draw every circle.
+    - With a ruler and one circle with its centre one can find every point that ruler and compass find.
+    - With a ruler and one circle one can find its centre.
+    notes:
+    - A ruler draws only lines.
+    - ''
+    - This is just what Hilbert has shown to be impossible.
+    answer: 1
+    explanation: It speaks of points. The circles themselves are not drawn any more, and the centre must be given.
+    lean:
+      status: open

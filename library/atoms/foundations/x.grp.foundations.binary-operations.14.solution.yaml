@@ -23,9 +23,14 @@ references:
 - grp.foundations.inverse-in-a-monoid-unique
 annotations:
   technique_note:
-  - None from the registry. The solution turns two equations between sets into equations between elements
-    and applies the uniqueness of inverses.
+  - None from the registry. The solution turns two equations between sets into equations between elements and applies
+    the uniqueness of inverses.
   related_uses:
-  - 'Products of subsets of a group are used throughout the study of cosets: a coset $gH$ is the product
-    $\lbrace g \rbrace H$ ([[grp.cosets.coset]]), and the size of a product $HK$ of two subgroups is [[grp.cosets.product-formula]].
+  - 'Products of subsets of a group are used throughout the study of cosets: a coset $gH$ is the product $\lbrace
+    g \rbrace H$ ([[grp.cosets.coset]]), and the size of a product $HK$ of two subgroups is [[grp.cosets.product-formula]].
     That the subsets of a group are not a group is one of the witnesses in lesson 2 (`grp.foundations.false-every-monoid-is-a-group`).'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B11.lean
+  declaration: Arche.Lessons.Sol.L1.B11.units_of_powerset
+  scope: 'For every monoid M: a subset is invertible iff it is a singleton of a unit, and the empty set is not invertible
+    so not all subsets are. For a finite group the number of invertible subsets equals the order of the group.'

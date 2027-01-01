@@ -211,3 +211,5 @@ All terms with $k > 10$ together are
 $$\frac1{10} - \frac1{200} + \frac1{6000} + (\text{the correction with } f''' \text{ and the rest}).$$
 The correction with $f'''$ is $-\frac1{720} \cdot \frac{24}{10^5}$. In the rest $-\int b_4f''''$ the number $-\frac1{720}$ gives $+\frac1{720}\int_{10}^\infty f'''' = \frac1{720} \cdot \frac{24}{10^5}$. The two cancel. What remains is $-\int\frac{u^2(1 - u)^2}{24}f''''(x)\,dx$, where $u$ is the part of $x$ after the point. Since $f'''' > 0$ and $0 \le u(1 - u) \le \frac14$, this lies between $-\frac1{384} \cdot \frac{24}{10^5}$ and $0$, and this is less than one millionth. So the sum lies between $1.549767 + 0.095166 - 0.000001 = 1.644932$ and $1.549768 + 0.095167 = 1.644935$. The digits are $1.64493$. (The sum is $\frac{\pi^2}6$. That is another story.)
 :::
+
+The number under the root can also be seen at once, as the area under a bell. This needs another idea: [Which place wins?](/read/dev.ana.asymptotics.laplace.copy-of-a-copy)

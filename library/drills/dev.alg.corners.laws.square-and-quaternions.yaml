@@ -1,0 +1,190 @@
+owner: dev.alg.corners.laws.square-and-quaternions
+piles:
+- name: build
+  title: The same laws
+  show: 2
+  place: before "Is it because they are made of the same pieces?"
+  note: '*Build each from the other.* Parts, images and products keep every law.'
+  items:
+  - id: dev.alg.corners.laws.square-and-quaternions/same-laws
+    marks:
+      purpose: show-that-two-algebras-have-the-same-laws
+      capability: apply
+      about:
+      - alg.corners.eg-square-quaternions
+      needs: []
+      world: finite groups
+      load: 2
+      belief: Groups with different numbers of elements have different laws.
+    form: choice
+    many: true
+    question: Which pairs of groups obey the same laws?
+    options:
+    - $C_6$ and $C_2 \times C_3 \times C_3$
+    - $C_4$ and $C_4 \times C_2$
+    - $C_4$ and $C_2 \times C_2$
+    - $S_3$ and $C_6$
+    notes:
+    - ''
+    - ''
+    - $x^2 = e$
+    - $xy = yx$
+    answer:
+    - 0
+    - 1
+    explanation: $C_6$ is $C_2 \times C_3$, and both factors are parts of it. $C_4 \times C_2$ and $C_4$ are parts of products
+      of each other. $C_4$ and $C_2 \times C_2$ differ in $x^2 = e$. $S_3$ breaks $xy = yx$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.laws.square-and-quaternions/square-with-t
+    marks:
+      purpose: calculate-with-an-adjoined-central-element
+      capability: apply
+      about:
+      - alg.corners.eg-square-quaternions
+      needs: []
+      world: the group P of the reading
+      load: 2
+      belief: Multiplying by $t$ does not change the order.
+    form: numbers
+    question: Let $t$ commute with all quaternions, and let $t^2 = -1$. Find the order.
+    rows:
+    - $it$
+    - $-t$
+    - $ijt$
+    - $j$
+    answer:
+    - 2
+    - 4
+    - 2
+    - 4
+    explanation: $(it)^2 = i^2t^2 = 1$. $(-t)^2 = t^2 = -1$, so the order is $4$. $(ij\,t)^2 = k^2t^2 = 1$. $j^2 = -1$, so
+      $j$ has order $4$.
+    lean:
+      scope: To be written.
+      status: open
+- name: decide
+  title: Which places decide?
+  show: 3
+  place: before "Laws that nobody has written down"
+  note: '*Some set decides, the empty one does not.* Cut it in two.'
+  items:
+  - id: dev.alg.corners.laws.square-and-quaternions/diagonal
+    marks:
+      purpose: deciding-sets-need-not-meet
+      capability: recognise
+      about:
+      - alg.corners.small-pieces
+      needs: []
+      world: rows with entries in a lattice
+      load: 3
+      belief: Two deciding sets always have a common place.
+    form: choice
+    many: true
+    question: $C$ consists of the rows $(a, a)$ with $a$ in $A = \{0, 1\}$, and $B = A$ with $(a, a) \mapsto a$. Which sets
+      of places decide?
+    options:
+    - $\{1\}$
+    - $\{2\}$
+    - $\{1, 2\}$
+    - the empty set
+    notes:
+    - ''
+    - ''
+    - ''
+    - $B$ has two elements.
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: Each of the two places alone tells everything, since both entries are equal. The two sets with one place
+      have nothing in common. This is why one needs a family that is closed under intersections in the infinite case.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.laws.square-and-quaternions/where-irreducible
+    marks:
+      purpose: use-of-irreducibility
+      capability: explain
+      about:
+      - alg.corners.small-pieces
+      needs: []
+      world: algebras with a majority term
+      load: 3
+      belief: The step works for every image of $C$.
+    form: choice
+    question: $J \cup K$ decides, and so $J$ decides or $K$ does. What fails if $B$ can be taken apart?
+    options:
+    - $\theta$ can be the intersection of two larger congruences.
+    - The congruences on $C$ are no longer distributive.
+    - $\eta_J \cap \eta_K$ is no longer $\eta_{J \cup K}$.
+    notes:
+    - ''
+    - This depends only on the majority term.
+    - This is always true.
+    answer: 0
+    explanation: In a product $B = A \times A$ with $C = B$ both places together decide, and neither alone does. Then $\theta$
+      is the intersection of two larger congruences.
+    lean:
+      scope: To be written.
+      status: open
+- name: pieces
+  title: What do the laws know?
+  show: 2
+  place: before the proof from memory
+  note: '*With a majority term* every irreducible algebra with the laws of $A$ is an image of a part of $A$.'
+  items:
+  - id: dev.alg.corners.laws.square-and-quaternions/laws-of-a-chain
+    marks:
+      purpose: find-the-irreducibles-of-a-variety
+      capability: apply
+      about:
+      - alg.corners.small-pieces
+      needs: []
+      world: lattices
+      load: 2
+      belief: Every lattice with the laws of $A$ is an image of a part of $A$.
+    form: choice
+    question: $B$ is a lattice that satisfies all laws of the lattice $\{0, 1\}$. What is true?
+    options:
+    - If $B$ is irreducible, it has two elements.
+    - $B$ has at most two elements.
+    - $B$ is finite.
+    notes:
+    - ''
+    - Take products.
+    - Take the subsets of an infinite set.
+    answer: 0
+    explanation: If $B$ is irreducible, it is an image of a part of $\{0, 1\}$ and has two elements. If not, it can be large,
+      for example the subsets of an infinite set.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.alg.corners.laws.square-and-quaternions/theorem-and-groups
+    marks:
+      purpose: why-groups-are-no-counterexample
+      capability: explain
+      about:
+      - alg.corners.small-pieces
+      - alg.corners.eg-square-quaternions
+      needs: []
+      world: groups
+      load: 2
+      belief: The square and the quaternions contradict the theorem.
+    form: choice
+    question: The symmetries of a square and the quaternions are finite, irreducible and obey the same laws, but are not isomorphic.
+      Why does this not contradict the theorem?
+    options:
+    - Groups have no majority term.
+    - The two groups are infinite.
+    - The theorem speaks only of lattices.
+    notes:
+    - ''
+    - They have eight elements.
+    - It speaks of all algebras with a majority term.
+    answer: 0
+    explanation: The theorem supposes a majority term, and no class of groups with a member of more than one element has one.
+    lean:
+      scope: To be written.
+      status: open

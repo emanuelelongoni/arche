@@ -1,0 +1,134 @@
+owner: dev.geo.conics.five.moved-nail
+piles:
+- name: nails
+  title: Conics through given points
+  show: 3
+  note: '*Begin with two conics that you know.* All conics through four points, no three on a line, are combinations of two of them.'
+  items:
+  - id: dev.geo.conics.five.moved-nail/through-four
+    marks: {purpose: combine-two-solutions, capability: apply, about: [geo.projective.five-points], needs: [], world: five points of the plane, load: 2}
+    form: numbers
+    question: The conics through $(1, 0)$, $(-1, 0)$, $(0, 1)$, $(0, -1)$ are $x^2 + y^2 + \lambda xy = 1$ and $xy = 0$. A fifth point is $(2, -1)$.
+    rows:
+    - $\lambda$
+    answer:
+    - 2
+    explanation: $4 + 1 - 2\lambda = 1$ gives $\lambda = 2$. The curve is $(x + y)^2 = 1$, two parallel lines.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.five.moved-nail/which-sets-fix
+    marks: {purpose: check-the-hypothesis, capability: recognise, about: [geo.projective.five-points], needs: [], world: five points of the plane, load: 2,
+      belief: Five points always fix one conic.}
+    form: choice
+    many: true
+    question: For which sets of five points is there exactly one curve of degree two through them?
+    options:
+    - three on one line and two beside it
+    - the corners of a regular pentagon
+    - four on one line and one beside it
+    - five on one line
+    notes:
+    - ''
+    - ''
+    - The line, and which other line?
+    - The line, and which other line?
+    answer:
+    - 0
+    - 1
+    explanation: Only four points on one line are forbidden. In the first case the curve is a pair of lines, in the second a circle.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.five.moved-nail/smallest-number
+    marks: {purpose: count-common-points, capability: apply, about: [geo.projective.five-points], needs: [], world: two curves, load: 2}
+    form: choice
+    question: Two ellipses have $m$ common points. What is the *smallest* $m$ that proves that they are equal?
+    options:
+    - $5$
+    - $4$
+    - $6$
+    - $3$
+    notes:
+    - ''
+    - Turn an ellipse by $90^\circ$ about its centre.
+    - Is $5$ not enough? No three points of an ellipse are on a line.
+    - Give two ellipses three common points.
+    answer: 0
+    explanation: An ellipse contains no three points of one line. So five common points fix it. The ellipses $\frac{x^2}{16} + \frac{y^2}9 = 1$ and $\frac{x^2}9
+      + \frac{y^2}{16} = 1$ have four.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.five.moved-nail/ellipse-or-not
+    marks: {purpose: compare-with-the-border, capability: apply, about: [geo.projective.five-points], needs: [], world: a fifth nail, load: 2}
+    form: choice
+    question: In the family $\frac{x^2}{16} + \frac{y^2}9 + \lambda xy = 1$ the ellipses are those with $|\lambda| < \frac16$. The fifth nail is at $(2,
+      2)$. Which curve is it?
+    options:
+    - an ellipse
+    - a hyperbola
+    - two parallel lines
+    - two crossing lines
+    notes:
+    - ''
+    - Find $\lambda$ from $\frac14 + \frac49 + 4\lambda = 1$.
+    - This needs $\lambda = \pm\frac16$ exactly.
+    - In this family only $xy = 0$ is of this kind.
+    answer: 0
+    explanation: $4\lambda = \frac{11}{36}$, so $\lambda = \frac{11}{144} < \frac{24}{144}$.
+    lean:
+      status: open
+      scope: To be written.
+- name: lines-through-a-point
+  title: Stand on a point
+  show: 3
+  note: '*One zero is known.* Divide it out. The rest has degree one.'
+  items:
+  - id: dev.geo.conics.five.moved-nail/second-point
+    marks: {purpose: divide-out-the-known-zero, capability: apply, about: [geo.projective.conic-parametrised], needs: [], world: a circle, load: 1}
+    form: numbers
+    question: The circle $x^2 + y^2 = 25$ contains $(-5, 0)$. The line $y = \frac12(x + 5)$ meets it once more.
+    rows:
+    - $x$
+    - $y$
+    answer:
+    - 3
+    - 4
+    explanation: '$(x - 5)(x + 5) + \frac14(x + 5)^2 = 0$. Divide by $x + 5$: $x - 5 + \frac{x + 5}4 = 0$, so $x = 3$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.five.moved-nail/points-mod-seven
+    marks: {purpose: count-by-a-bijection, capability: apply, about: [geo.projective.conic-parametrised], needs: [], world: remainders modulo seven, load: 2}
+    form: numbers
+    question: Count the solutions of $x^2 + y^2 = 1$ in remainders modulo $7$. The projective conic $x^2 + y^2 = z^2$ is no pair of lines and has no point
+      with $z = 0$, because $-1$ is not a square modulo $7$.
+    rows:
+    - the number of the solutions
+    answer:
+    - 8
+    explanation: 'The conic contains $(1 : 0 : 1)$, so it has $7 + 1 = 8$ points, and none of them is at infinity.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.conics.five.moved-nail/no-first-point
+    marks: {purpose: check-the-hypothesis, capability: explain, about: [geo.projective.false-conic], needs: [], world: rational points, load: 2, belief: A
+        conic with rational coefficients has rational points.}
+    form: choice
+    question: Someone wants to find all rational points of $x^2 + y^2 = 3$ with lines through $(\sqrt3, 0)$ of rational slope. What is wrong?
+    options:
+    - This point is not rational. So the second points of these lines need not be rational, and in fact this circle has no rational points.
+    - Only an ellipse that is no circle can be treated like this.
+    - The lines meet the circle in only one point.
+    - Nothing. One gets all rational points in this way.
+    notes:
+    - ''
+    - Which property of the conic is used?
+    - Which line through this point does so?
+    - Put in the slope $1$.
+    answer: 0
+    explanation: The method carries over from a field to a conic only if the first point has coordinates in this field.
+    lean:
+      status: open
+      scope: To be written.

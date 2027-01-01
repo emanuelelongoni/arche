@@ -23,6 +23,11 @@ annotations:
   technique_note:
   - '[[tech.pair-off-with-an-involution]].'
   related_uses:
-  - 'More is true: the number of elements of order $d$ is a multiple of $\varphi(d)$, the number of integers
-    between $1$ and $d$ coprime to $d$, which is even for $d \ge 3$ ([[tech.count-elements-by-order]],
-    and `grp.foundations.elements-of-each-order` in lesson 9). Exercise 9 is the same pairing.'
+  - 'More is true: the number of elements of order $d$ is a multiple of $\varphi(d)$, the number of integers between
+    $1$ and $d$ coprime to $d$, which is even for $d \ge 3$ ([[tech.count-elements-by-order]], and `grp.foundations.elements-of-each-order`
+    in lesson 9). Exercise 9 is the same pairing.'
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B50.lean
+  declaration: Arche.Lessons.Sol.L1.B50.orderOfElement12
+  scope: Proved for every finite group and every d at least 3, with the two examples modulo 2 and 4 and the parity
+    of the number of involutions. The pairing argument is replaced by a fixed point count.

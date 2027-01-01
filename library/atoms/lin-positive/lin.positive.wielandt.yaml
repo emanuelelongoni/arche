@@ -1,0 +1,21 @@
+id: lin.positive.wielandt
+kind: statement
+cluster: lin-positive
+status: draft
+title: How long one has to wait for positive entries
+gist: A primitive matrix with $n$ rows has a positive power with the exponent $(n-1)^2+1$, and for some matrices
+  no smaller exponent will do.
+body: |-
+  (Wielandt) Let $n\ge1$.
+
+  (a) If $A$ is a primitive $n$ by $n$ matrix, all entries of $A^k$ are positive for every $k\ge(n-1)^2+1$.
+
+  (b) Let $n\ge2$, and let $W$ be the $n$ by $n$ matrix with the entry $1$ for the arrows $1\to2\to\cdots\to n$, $n\to1$ and $n\to2$, and with the entry $0$ elsewhere. Then $W$ is primitive, and $W^{(n-1)^2}$ has the entry $0$ in the first row and column.
+source:
+  path: docs/proposals/levels/designs/positive-matrices.yaml
+  original: true
+references: []
+requires:
+- atom: lin.positive.primitive
+  capability: read
+  reason: Know that a primitive matrix has a positive power.

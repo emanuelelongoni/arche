@@ -30,8 +30,7 @@ annotations:
   - '[[tech.squeeze-by-coprime-divisibility]].'
   related_uses:
   - The squeeze in (c) is the step that makes a product of two subgroups of coprime orders direct in [[grp.products.internal-direct-product]],
-    and the first step of [[grp.sylow.order-pq]]. The size of $HK$ when the intersection is not trivial
-    is [[grp.cosets.product-formula]].
+    and the first step of [[grp.sylow.order-pq]]. The size of $HK$ when the intersection is not trivial is [[grp.cosets.product-formula]].
 requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
@@ -48,3 +47,7 @@ requires:
 - atom: grp.permutations.cycle
   capability: read
   reason: The witness for (b) is in S_4.
+lean:
+  path: lean/Arche/Lessons/Sol/L1/B41.lean
+  declaration: Arche.Lessons.Sol.L1.B41.intersections
+  scope: (a) and (c) for all groups, and the S_4 witness for (b) with its intersection of order 2.

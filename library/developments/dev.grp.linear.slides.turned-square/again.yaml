@@ -1,0 +1,18 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: A slide is a matrix
+  ask: How does a slide act on a matrix whose columns are a basis, and what does it keep?
+  say: It multiplies the matrix from the right by $E_{ij}(c)$, which adds $c$ times column $i$ to column $j$. This matrix has determinant $1$. So a chain
+    of slides keeps the determinant of the basis.
+- part: Sliding down to the identity
+  ask: In the corner of an invertible matrix with at least two rows stands a number that is not $1$. How does one make it $1$ without multiplying a row
+    by a number? And where does this stop?
+  say: Get a non-zero entry below the corner, if need be by adding the first row to the second, and add the right multiple of its row to the first. Then
+    clear the first column and row and go on with the rest. The last entry has no row below it. It is the determinant.
+- part: Who cannot see a slide?
+  ask: Why does every homomorphism from the invertible matrices over a field to an abelian group depend only on the determinant, with one exception?
+  say: It sends every commutator to the identity, and slides are commutators, unless the matrices have size two and the field has two elements. By slides
+    on both sides every matrix becomes diagonal with ones and its determinant as entries. So only the determinant is left to be seen.
+- part: The one exception
+  ask: What can be seen in an invertible matrix of size two over the field with two elements, although every determinant is $1$?
+  say: The matrix permutes the three non-zero vectors, and the sign of this permutation is a homomorphism to $\lbrace 1, -1 \rbrace$. A slide exchanges
+    two of them, so its sign is $-1$.

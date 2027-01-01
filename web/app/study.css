@@ -1820,6 +1820,15 @@ ul.finder {
   gap: 4px 22px;
   margin: 8px 0 0;
 }
+.next__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+.next__when > * {
+  margin: 0;
+}
 .page .next__talk .next__acts {
   margin-top: 28px;
 }
@@ -1857,6 +1866,7 @@ ul.finder {
 .page .next__goal {
   margin-top: 26px;
 }
+.next__scratch select,
 .next__subjects select,
 .next__goal select {
   max-width: 100%;
@@ -2062,15 +2072,6 @@ ul.finder {
   color: var(--ink-3);
   cursor: pointer;
 }
-.path[data-short] > li {
-  padding-bottom: 10px;
-}
-.page .path[data-short] h3 {
-  font-size: 19px;
-}
-.page .path[data-short] > li[data-state="now"] h3 {
-  font-size: 23px;
-}
 .ways {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2193,6 +2194,63 @@ ul.finder {
   font-size: 21px;
   font-weight: 500;
   font-style: italic;
+}
+
+/* ── Sums of a run (components/study/Runs.tsx) ───────────────────────────────────────────── */
+.runs__table {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 44px));
+  gap: 4px;
+}
+.runs__table button {
+  font: inherit;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  aspect-ratio: 1;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+/* On a phone three digits stay on one line, inside their ring. */
+@media (max-width: 480px) {
+  .runs__table {
+    gap: 2px;
+  }
+  .runs__table button {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+.runs__table button:hover {
+  background: var(--rule-soft);
+}
+.runs__table button[data-none] {
+  border: 1px dashed var(--ink-4);
+}
+.runs__table button[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
+}
+.page .runs__say {
+  margin: 14px 0 4px;
+  min-height: 3.2em;
+}
+.runs__say > span {
+  display: block;
+}
+.page .runs__key {
+  font-size: 14px;
+  margin: 0;
+}
+.runs__step .btn {
+  margin-left: 6px;
+}
+.runs__step .btn[aria-pressed="true"] {
+  background: var(--canopy-tint);
+  color: var(--canopy-deep);
 }
 
 /* ── Techniques ───────────────────────────────────────────────────────────────────────────── */
@@ -2331,4 +2389,113 @@ ul.finder {
   .cues > li {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ── The goal of the next weeks ──────────────────────────────────────────────────────────── */
+.weeks .weeks__parts,
+.weeks .weeks__steps,
+.weeks .weeks__whole ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.weeks .weeks__parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 28px;
+  margin-block: 24px;
+}
+.weeks .weeks__parts > li {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 3px solid var(--canopy);
+}
+.weeks .weeks__parts > li:is([data-kind="near"], [data-kind="far"]) {
+  border-top: 1.5px solid var(--rule-strong);
+}
+.weeks .weeks__parts small {
+  display: block;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+.weeks .weeks__parts :is(h3, h4) {
+  margin: 2px 0 6px;
+  font: italic 23px / 1.25 var(--font-display);
+}
+.weeks .weeks__parts p {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+.weeks .weeks__steps {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 4px 0 6px -9px;
+}
+.weeks .weeks__steps li {
+  margin: 0;
+  padding: 0;
+}
+/* The mark is small and the place to press is not. */
+.weeks .weeks__steps a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 44px;
+}
+.weeks .weeks__steps a::before {
+  content: "";
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 50%;
+}
+.weeks .weeks__steps [data-state="done"] a::before {
+  border-color: var(--canopy);
+  background: var(--canopy);
+}
+.weeks .weeks__steps [data-state="now"] a::before {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--canopy);
+}
+.weeks .weeks__steps [data-state="again"] a::before {
+  border-color: var(--canopy);
+  background: linear-gradient(90deg, var(--canopy) 50%, transparent 50%);
+}
+.weeks .weeks__steps [data-state="off"] a::before {
+  border-style: dashed;
+}
+.weeks .weeks__whole ul {
+  columns: 19rem;
+  column-gap: 40px;
+  margin-block: 12px;
+}
+.weeks .weeks__whole li {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 5rem;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 3px 0;
+  break-inside: avoid;
+  font-size: 17px;
+}
+.weeks .weeks__whole li > :last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.weeks__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule-strong);
+  overflow: hidden;
+}
+.weeks__bar i {
+  display: block;
+  height: 100%;
+  background: var(--canopy);
+}
+.next__scratch {
+  margin-bottom: 40px;
 }

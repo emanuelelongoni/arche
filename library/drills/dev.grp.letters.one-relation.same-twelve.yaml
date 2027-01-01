@@ -1,0 +1,180 @@
+owner: dev.grp.letters.one-relation.same-twelve
+piles:
+- name: solve
+  title: Only the exponents
+  show: 2
+  place: after the theorem
+  note: '*Write $u = t^i$ and $v = t^j$ and count the exponents.*'
+  items:
+  - id: dev.grp.letters.one-relation.same-twelve/braid
+    marks:
+      purpose: solve-an-equation
+      capability: apply
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: the equation of a braid
+      load: 2
+      belief: A symmetric equation has unsymmetric solutions.
+    form: choice
+    question: Which pairs of elements of a free group satisfy $uvu = vuv$?
+    options:
+    - Only pairs with $u = v$
+    - All pairs that commute
+    - Also some pairs that do not commute
+    answer: 0
+    notes:
+    - With $u = t^i$ and $v = t^j$ one gets $2i + j = i + 2j$, so $i = j$ or $t = e$.
+    - For commuting $u$, $v$ the equation says $u^2v = uv^2$, so $u = v$.
+    - The equation is a relation that does not hold for all words. So $u$ and $v$ are powers of one element, and they commute.
+    explanation: For braids of three strands the same equation holds with $u \neq v$. So the group of these braids is not contained in a free group.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.letters.one-relation.same-twelve/exponents
+    marks:
+      purpose: find-the-exponents
+      capability: apply
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: sum of exponents
+      load: 2
+      belief: The equation has no other solutions than the obvious one.
+    form: numbers
+    question: In a free group let $u^2v^{-1}u\,v^{-4} = e$ and $v = s^3$, where $s \ne e$. Then $u = s^i$. Find $i$.
+    rows:
+    - $i$
+    answer:
+    - 5
+    explanation: The exponents of $u$ have the sum $3$ and those of $v$ the sum $-5$. The elements $u$ and $v$ are powers of one $t$, say $u = t^p$ and $v = t^q$ with $3p = 5q$. So $p = 5r$ and $q = 3r$, and $v = (t^r)^3 = s^3$ gives $t^r = s$. So $u = s^5$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.letters.one-relation.same-twelve/longer
+    marks:
+      purpose: longer-equations
+      capability: recognise
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: long equations
+      load: 1
+      belief: A long equation leaves more freedom.
+    form: yesno
+    question: Is there a reduced equation $R(u,v) = e$, not empty, that is so long that two words satisfy it which are not powers of one word?
+    answer: false
+    explanation: The length does not matter. Two such words are a free basis of what they generate.
+    lean:
+      status: open
+      scope: To be written.
+- name: commute
+  title: Lines
+  show: 2
+  place: after commutative subgroups
+  note: '*Which line does the element lie on?*'
+  items:
+  - id: dev.grp.letters.one-relation.same-twelve/centraliser
+    marks:
+      purpose: centraliser-of-a-word
+      capability: apply
+      about:
+      - grp.free.centralisers-cyclic
+      needs: []
+      world: centraliser of a power
+      load: 2
+      belief: Only powers of the given word commute with it.
+    form: choice
+    question: Which elements commute with $g = ab\,ab\,ab\,ab$ in $F(a,b)$?
+    options:
+    - The powers of $ab$
+    - The powers of $g$
+    - All words in which $a$ and $b$ occur equally often
+    answer: 0
+    notes:
+    - They commute with $g$. They are all, for the line consists of the powers of one $t$ with $ab = t^i$. The sum of the exponents of $a$ is $1$, so $i = \pm 1$.
+    - These are too few. Also $ab$ commutes with $g = (ab)^4$.
+    - $ba$ is such a word. But $ba$ does not commute with $g$, for the reduced words $ba\,ab\cdots$ and $ab\,ab\cdots$ begin differently.
+    explanation: The line through $g$ may contain more than the powers of $g$. Look for the shortest word of which $g$ is a power.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.letters.one-relation.same-twelve/transitive
+    marks:
+      purpose: commuting-is-transitive
+      capability: explain
+      about:
+      - grp.free.centralisers-cyclic
+      needs: []
+      world: commuting in a chain
+      load: 2
+      belief: Commuting never passes on.
+    form: yesno
+    question: In a free group let $g$, $h$, $k$ all be different from $e$. If $g$ commutes with $h$, and $h$ with $k$, must $g$ commute with $k$?
+    answer: true
+    explanation: Both $g$ and $k$ lie on the line through $h$. The condition $h \ne e$ is needed, for $e$ commutes with everything. In $S_4$ the statement is false.
+    lean:
+      status: open
+      scope: To be written.
+- name: inside
+  title: Inside a free group or not?
+  show: 2
+  place: after three elements
+  note: '*Look for two elements with a relation that are not powers of one element.*'
+  items:
+  - id: dev.grp.letters.one-relation.same-twelve/z2
+    marks:
+      purpose: is-z2-inside
+      capability: apply
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: pairs of whole numbers
+      load: 1
+      belief: A commutative group always fits.
+    form: yesno
+    question: Is the group $\mathbb Z^2$ of pairs of whole numbers isomorphic to a subgroup of a free group?
+    answer: false
+    explanation: It is commutative, and it is not generated by one element. The pairs $(1,0)$ and $(0,1)$ commute, and they are not multiples of one pair.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.letters.one-relation.same-twelve/three
+    marks:
+      purpose: two-becomes-three
+      capability: explain
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: proof for three elements
+      load: 3
+      belief: The theorem holds for any number of elements.
+    form: fault
+    question: Somebody wants to prove the theorem for three elements $u$, $v$, $w$ that obey a relation. Which line is the first that is wrong?
+    options:
+    - The subgroup $K$ that they generate is free.
+    - A free basis of $K$ has at most three elements.
+    - If it had three, then $u$, $v$, $w$ would obey no relation. So it has at most two.
+    - So $K$ is generated by one element.
+    answer: 3
+    explanation: From at most two one cannot conclude at most one. For $a$, $b$, $ab$ the basis has two elements.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.grp.letters.one-relation.same-twelve/power-relation
+    marks:
+      purpose: relation-with-finite-order
+      capability: explain
+      about:
+      - grp.letters.one-relation
+      needs: []
+      world: an element of finite order
+      load: 1
+      belief: Finite order could be hidden in a long word.
+    form: yesno
+    question: Can a word $w \ne e$ in a free group satisfy $w^{100} = e$?
+    answer: false
+    explanation: The subgroup of its powers is free and not trivial, so it is infinite.
+    lean:
+      status: open
+      scope: To be written.

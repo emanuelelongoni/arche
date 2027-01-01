@@ -1,0 +1,182 @@
+owner: dev.grp.renaming.three-cycle.hundred-cards
+piles:
+- name: left-over
+  title: What is left over?
+  show: 2
+  place: after the commutator has its name
+  note: '*Do not follow every point.* Write the pairs under the new names below the old ones. Whatever stands in both rows cancels, and only the rest has to be multiplied.'
+  items:
+  - id: dev.grp.renaming.three-cycle.hundred-cards/three-renamings
+    marks: {purpose: size-of-a-commutator, capability: apply, about: [grp.permutations.commutator-shrinks-support], needs: [], world: S8, load: 2,
+      belief: A renaming that moves more points always leaves more over.}
+    form: numbers
+    question: 'Let $x = (1\,2)(3\,4)(5\,6)(7\,8)$, and read products from right to left. How many of the eight points does $gxg^{-1}x^{-1}$ move for each of these $g$?'
+    rows:
+    - $g = (1\,2\,5)$
+    - $g = (1\,3\,5)$
+    - $g = (1\,2)(3\,4)$
+    answer:
+    - 4
+    - 6
+    - 0
+    explanation: 'For $(1\,2\,5)$ the new pairs are $(2\,5)(3\,4)(1\,6)(7\,8)$, and $(1\,5)(2\,6)$ is left. For $(1\,3\,5)$ they are $(3\,2)(5\,4)(1\,6)(7\,8)$, and $(1\,3\,5)(2\,6\,4)$ is left, twice as many points as $g$ moves. The last $g$ moves four points, but it only turns two of the pairs round, so nobody notices the renaming: $gxg^{-1} = x$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.three-cycle.hundred-cards/two-readings
+    marks: {purpose: two-readings-of-a-commutator, capability: recognise, about: [grp.permutations.commutator-shrinks-support], needs: [], world: any, load: 2,
+      belief: One way of writing the commutator shows everything about it.}
+    form: choice
+    question: 'A group $N$ of permutations contains $x$, and it contains with every element all its conjugates by even permutations. Let $g$ be a cycle of length three. Which way of writing $w = gxg^{-1}x^{-1}$ shows at once that $w$ lies in $N$?'
+    options:
+    - $g \cdot (xg^{-1}x^{-1})$
+    - $(gxg^{-1}) \cdot x^{-1}$
+    - $(gx) \cdot (xg)^{-1}$
+    answer: 1
+    notes:
+    - This shows that $w$ moves at most six points. But $g$ need not lie in $N$.
+    - ''
+    - This is correct too, and it shows that $w = e$ exactly when $gx = xg$. But $gx$ need not lie in $N$.
+    explanation: A cycle of length three is even, so $gxg^{-1}$ is a conjugate of $x$ by an even permutation and lies in $N$. With $x$ also $x^{-1}$ lies in the group $N$, and so does the product.
+    lean: {status: open, scope: To be written.}
+- name: second-step
+  title: Which names are best?
+  show: 2
+  place: after the theorem on four uses
+  note: '*Say first what shall cancel.* A good renaming leaves most of the cycles as they are, and changes one of them only a little. It must not be so timid that nothing is left.'
+  items:
+  - id: dev.grp.renaming.three-cycle.hundred-cards/choose-the-names
+    marks: {purpose: choose-a-renaming, capability: apply, about: [grp.renaming.three-cycle.proof], needs: [], world: S6, load: 3,
+      belief: Any renaming that does not commute with $w$ leaves a cycle of length three.}
+    form: choice
+    question: 'Let $w = (1\,2)(3\,4)$, a permutation of six points, and read products from right to left. For which $h$ is $hwh^{-1}w^{-1}$ a cycle of length three?'
+    options:
+    - $(1\,2\,3)$
+    - $(1\,2\,5)$
+    - $(1\,3\,5)$
+    - $(1\,3)(2\,4)$
+    answer: 1
+    notes:
+    - Then both exchanges change, and $(1\,3)(2\,4)$ is left.
+    - ''
+    - Then both exchanges change too. It leaves the cycle $(1\,3\,5\,4\,2)$.
+    - This renaming only makes the two exchanges change places. It commutes with $w$, and nothing is left.
+    explanation: With $h = (1\,2\,5)$ the exchange $(3\,4)$ stays and cancels. From $(1\,2)$ one gets $(2\,5)$, and $(2\,5)(1\,2) = (1\,5\,2)$.
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.three-cycle.hundred-cards/meeting-circles
+    marks: {purpose: commutator-of-two-circles, capability: apply, about: [grp.renaming.three-cycle.proof], needs: [], world: S6, load: 2,
+      belief: The more points two cycles share, the more is left over.}
+    form: numbers
+    question: 'Two cycles $g$ and $h$ of length three share $0$, $1$, $2$ or $3$ points. How many points does $ghg^{-1}h^{-1}$ move? The number depends only on how many points they share.'
+    rows:
+    - They share no point
+    - They share one point
+    - They share two points
+    - They share all three points
+    answer:
+    - 0
+    - 3
+    - 4
+    - 0
+    explanation: 'Without a common point $g$ and $h$ commute. With the same three points $h$ is $g$ or $g^{-1}$, and they commute again. For one common point take $g = (1\,2\,3)$ and $h = (1\,4\,5)$. The commutator is $(2\,4\,5)(1\,5\,4) = (1\,2\,4)$. For two take $(1\,2\,3)$ and $(1\,2\,4)$. It is $(2\,3\,4)(1\,4\,2) = (1\,2)(3\,4)$. All other cases arise from these by a renaming, and by turning $h$ round.'
+    lean: {status: open, scope: To be written.}
+- name: spare-points
+  title: Even names only
+  show: 1
+  place: after every even permutation is found
+  note: '*Two that only look on.* A renaming with the wrong sign is not lost. Ask who may be exchanged so that the circle does not notice.'
+  items:
+  - id: dev.grp.renaming.three-cycle.hundred-cards/turn-with-onlookers
+    marks: {purpose: repair-the-sign, capability: apply, about: [grp.permutations.three-cycles-conjugate-in-an], needs: [], world: S5, load: 2,
+      belief: 'If one renaming that does it is odd, then all are.'}
+    form: choice
+    many: true
+    question: 'Among the permutations of five points, which of these $g$ are even and satisfy $g\,(1\,2\,3)\,g^{-1} = (1\,3\,2)$?'
+    options:
+    - $(2\,3)$
+    - $(2\,3)(4\,5)$
+    - $(1\,2\,3)$
+    - $(1\,2)(4\,5)$
+    - $(2\,3)(1\,4)$
+    answer:
+    - 1
+    - 3
+    notes:
+    - It turns the circle round, but it is odd.
+    - ''
+    - It is even, but it leaves the circle as it is.
+    - ''
+    - It is even, but it carries the circle to $(4\,3\,2)$.
+    explanation: 'Each of the three exchanges $(2\,3)$, $(1\,3)$, $(1\,2)$ turns the circle round. Followed or preceded by $(4\,5)$, which the circle does not notice, each becomes even.'
+    lean: {status: open, scope: To be written.}
+- name: what-follows
+  title: All or nothing
+  show: 2
+  place: after the theorem that the alternating groups are simple
+  note: '*One element decides.* You need not know the whole normal subgroup. A single element of it that is not $e$ is enough. For a homomorphism, look at what it sends to $e$.'
+  items:
+  - id: dev.grp.renaming.three-cycle.hundred-cards/a-hundred-elements
+    marks: {purpose: homomorphisms-from-a-simple-group, capability: apply, about: [grp.permutations.an-simple], needs: [], world: A6, load: 2,
+      belief: Between forgetting everything and forgetting nothing there is always something.}
+    form: yesno
+    question: '$A_6$ has $360$ elements. Let $f$ be a homomorphism from $A_6$ to a group with $100$ elements. Is it certain that $f$ sends every element to the identity?'
+    answer: true
+    explanation: 'The kernel of $f$ is a normal subgroup of $A_6$, so it is $\lbrace e \rbrace$ or $A_6$. If it were $\lbrace e \rbrace$, then $f$ would be injective, and $360$ elements would have different images among $100$.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.three-cycle.hundred-cards/normal-in-a-seven
+    marks: {purpose: one-element-decides, capability: apply, about: [grp.permutations.an-simple], needs: [], world: A7, load: 1,
+      belief: A normal subgroup contains besides $x$ only permutations of the shape of $x$ and their powers.}
+    form: choice
+    question: 'A normal subgroup $N$ of $A_7$ contains a permutation with the cycle lengths $4, 2, 1$. What follows?'
+    options:
+    - $N$ contains all permutations of this shape, and perhaps no others except $e$.
+    - $N$ contains no cycle of length seven.
+    - $N = A_7$
+    - There is no such $N$, because the permutation is odd.
+    answer: 2
+    notes:
+    - A group also contains the products, and these have other shapes.
+    - It contains all of them.
+    - ''
+    - Two cycles of even length are together even.
+    explanation: 'A cycle of length $4$ and one of length $2$ are both odd, so their product is even and lies in $A_7$. It is not $e$. As $7 \ge 5$, the only normal subgroup of $A_7$ that contains it is $A_7$.'
+    lean: {status: open, scope: To be written.}
+- name: four-points
+  title: A proof that must be wrong
+  show: 2
+  place: after the group of the three double exchanges
+  note: '*The conclusion is false, so some line is false.* You know this before you have read the first line. Test every line on an example, and calculate every product yourself.'
+  items:
+  - id: dev.grp.renaming.three-cycle.hundred-cards/four-points-proof
+    marks: {purpose: find-the-fifth-point, capability: recognise, about: [grp.permutations.false-a4-is-simple], needs: [], world: A4, load: 3,
+      belief: 'If the proof runs without mentioning the number of points, it is valid for every number.'}
+    form: fault
+    question: 'This is meant to show that a normal subgroup $N$ of $A_4$ that contains $x = (1\,2)(3\,4)$ is all of $A_4$. Products are read from right to left. Which is the first line that is wrong?'
+    options:
+    - 'The cycle $g = (1\,2\,3)$ is even, so $gxg^{-1}$ lies in $N$.'
+    - '$gxg^{-1} = (2\,3)(1\,4)$, because $g$ replaces $1, 2, 3$ by $2, 3, 1$.'
+    - 'So $N$ contains the product $x \cdot gxg^{-1} = (1\,2)(3\,4)(2\,3)(1\,4) = (1\,3\,2)$.'
+    - 'With one cycle of length three $N$ contains all eight.'
+    - 'These generate $A_4$, so $N = A_4$.'
+    answer: 2
+    explanation: 'The product sends $1$ to $4$ and then to $3$, and it sends $3$ to $2$ and then to $1$. So it is $(1\,3)(2\,4)$, the third double exchange. The line after it is right, by the way: the inverse of the cycle and its conjugates by even permutations are together all eight.'
+    lean: {status: open, scope: To be written.}
+  - id: dev.grp.renaming.three-cycle.hundred-cards/what-needs-five
+    marks: {purpose: where-five-is-used, capability: recognise, about: [grp.renaming.three-cycle.proof], needs: [], world: A4, load: 3,
+      belief: Only one step of the proof uses the fifth point.}
+    form: choice
+    many: true
+    question: 'Which of these statements are *false* for permutations of four points?'
+    options:
+    - 'For every even $x \ne e$ there is a cycle $g$ of length three with $gx \ne xg$.'
+    - 'For every double exchange $w$ there is a cycle $h$ of length three such that $hwh^{-1}w^{-1}$ is a cycle of length three.'
+    - 'For any two cycles of length three some even permutation carries one to the other.'
+    - 'The cycles of length three generate all even permutations.'
+    answer:
+    - 1
+    - 2
+    notes:
+    - This is true for four points. If $x$ sends $a$ to $b$, take a cycle through $a$, $b$ and a point other than $x(b)$.
+    - ''
+    - ''
+    - This is true as soon as there are three points.
+    explanation: 'For four points $hwh^{-1}w^{-1}$ lies in $V$, so it is never a cycle of length three. And no even permutation of four points carries $(1\,2\,3)$ to $(1\,3\,2)$: what does so is $(2\,3)$, $(1\,3)$ or $(1\,2)$, and there are no two points left that could look on.'
+    lean: {status: open, scope: To be written.}

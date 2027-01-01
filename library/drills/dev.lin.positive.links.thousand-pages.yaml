@@ -1,0 +1,214 @@
+owner: dev.lin.positive.links.thousand-pages
+piles:
+- name: equation
+  title: The equation
+  show: 2
+  note: '*The weight of a page is the sum of what it receives.*'
+  items:
+  - id: dev.lin.positive.links.thousand-pages/equation-small
+    marks:
+      purpose: solve-the-net
+      capability: apply
+      about:
+      - lin.positive.markov
+      needs: []
+      world: three pages
+      load: 1
+    form: numbers
+    question: A links to B. B links to A and C. C links to A. No reader ever leaves the links. What are the weights with the sum $1$?
+    rows:
+    - A
+    - B
+    - C
+    answer:
+    - 0.4
+    - 0.4
+    - 0.2
+    explanation: '$r_B = r_A$, $r_C = \frac12r_B$ and $r_A = \frac12r_B + r_C$. So the weights are in the ratio $2 : 2 : 1$. B gets only one link, and A
+      gets two. But the link to B comes from A and carries the whole weight of A. Counting links would give another ranking.'
+    lean: &id001
+      status: open
+      scope: To be written.
+  - id: dev.lin.positive.links.thousand-pages/equation-row
+    marks:
+      purpose: read-the-equation
+      capability: explain
+      about:
+      - lin.positive.markov
+      needs: []
+      world: rows and columns
+      load: 2
+    form: choice
+    question: For each stochastic matrix $P$ the column $(1, \ldots, 1)$ satisfies $P\mathbf 1 = \mathbf 1$. Why is this not the ranking?
+    options:
+    - It says only that every page gives away all its weight. The ranking is the kept row, and it says what each page receives.
+    - It is the ranking, and all pages are equally important.
+    - Because its sum is not $1$.
+    - Because $1$ is not the greatest eigenvalue.
+    notes:
+    - ''
+    - The ranking is a solution of $rP = r$, not of $Px = x$.
+    - One could divide by the number of pages, and it would still not be the ranking.
+    - It is. Rows and columns have the same eigenvalues.
+    answer: 0
+    explanation: 'The matrix has a kept column and a kept row for the same eigenvalue. The column is known from the start. The row is what we want to find.
+      It is the same pair as in the growth theorem: here the "value" of every reader is $1$, wherever they are, and the shares are the ranking.'
+    lean: *id001
+  - id: dev.lin.positive.links.thousand-pages/equation-dead
+    marks:
+      purpose: use-the-agreement
+      capability: apply
+      about:
+      - lin.positive.markov
+      needs: []
+      world: a page without links
+      load: 2
+    form: numbers
+    question: A net has the two pages A and B. A links to B, and B has no links. A reader on a page without links opens any page, each with the same chance.
+      What are the weights, if their sum is $3$ and nobody gets bored?
+    rows:
+    - A
+    - B
+    answer:
+    - 1
+    - 2
+    explanation: From B half of the readers go to A and half stay at B. So $r_A = \frac12r_B$, and the weights are $1$ and $2$, or $\frac13$ and $\frac23$
+      with the sum $1$. Without the agreement about pages without links the readers would disappear at B, and the only solution would be $0$.
+    lean: *id001
+- name: bored
+  title: Readers who get bored
+  show: 2
+  note: '*Each step brings two guesses closer by the factor $c$.*'
+  items:
+  - id: dev.lin.positive.links.thousand-pages/bored-steps
+    marks:
+      purpose: count-the-steps
+      capability: apply
+      about:
+      - lin.positive.damped
+      needs: []
+      world: a ranking
+      load: 1
+    form: numbers
+    question: Let $c = \frac12$. After how many steps is the bound $2c^k$ for the first time less than one thousandth? How many pages may the net have?  (Answer
+      $0$ if this does not matter.)
+    rows:
+    - steps
+    - pages
+    answer:
+    - 11
+    - 0
+    explanation: '$2 \cdot 2^{-k} < \frac1{1000}$ means $2^{k-1} > 1000$, so $k - 1 = 10$. The number of pages does not occur in the bound. It only decides
+      how much work one step is. With $c = 0.85$ one needs $47$ steps for the same accuracy: the more faithful the readers are to the links, the longer
+      one must wait.'
+    lean: *id001
+  - id: dev.lin.positive.links.thousand-pages/bored-cancel
+    marks:
+      purpose: find-the-reason
+      capability: explain
+      about:
+      - lin.positive.damped.proof
+      needs: []
+      world: two crowds
+      load: 2
+    form: choice
+    question: Why do two crowds of readers become more similar in each step, even if the net consists of two groups without a link between them?
+    options:
+    - In each step the part $1 - c$ of both crowds is spread in the same way.
+    - Because the readers who follow links mix the two groups.
+    - Because every net without a period forgets the start.
+    - Because the pages with many links attract readers from both groups.
+    notes:
+    - ''
+    - No link leads from one group to the other.
+    - Two separate groups never forget how many readers each of them has.
+    - This would not make two different crowds equal.
+    answer: 0
+    explanation: The readers who follow links may keep their difference completely. Only those who leave do not carry any trace of where they came from.
+      After $k$ steps the part $c^k$ has never left, and only this part can still know the beginning. This is the whole proof, told with readers.
+    lean: *id001
+  - id: dev.lin.positive.links.thousand-pages/bored-order
+    marks:
+      purpose: test-a-claim
+      capability: recognise
+      about:
+      - lin.positive.damped
+      needs: []
+      world: the parameter c
+      load: 2
+    form: yesno
+    question: Two people calculate the ranking of the same net exactly, one with $c = 0.5$ and the other with $c = 0.9$. Must the order of the pages be
+      the same?
+    answer: false
+    explanation: With small $c$ only the last links of a journey count, and with large $c$ also distant ones. A page with several links from pages that
+      nobody links to can lead for a small $c$. A page with one link from a very important page can overtake it for a large $c$. So $c$ is a decision, and
+      not only a trick for the calculation.
+    lean: *id001
+- name: gain
+  title: What a group can gain
+  show: 2
+  note: '*If no other page sends readers, a group gets at most its share.*'
+  items:
+  - id: dev.lin.positive.links.thousand-pages/gain-bound
+    marks:
+      purpose: use-the-bound
+      capability: apply
+      about:
+      - lin.positive.damped
+      needs: []
+      world: a farm of pages
+      load: 1
+    form: numbers
+    question: A net has $10\,000$ pages. Every page outside of a group of $200$ pages has links, but none of them leads into the group. How much weight
+      can the whole group have at most? How much has it if every page of the group has links, all of them lead out of the group, and $c = 0.8$?
+    rows:
+    - at most
+    - all links lead out
+    answer:
+    - 0.02
+    - 0.004
+    explanation: The share of the group is $\frac{200}{10000} = 0.02$. If all links lead out, only the bored readers come in, and the group has $0.2 \cdot
+      0.02 = 0.004$. So links inside do help the group, by a factor of at most $\frac1{1 - c} = 5$. More is not possible, however they are arranged.
+    lean: *id001
+  - id: dev.lin.positive.links.thousand-pages/gain-trust
+    marks:
+      purpose: change-the-start
+      capability: recognise
+      about:
+      - lin.positive.damped
+      needs: []
+      world: trusted pages
+      load: 2
+    form: choice
+    question: Bored readers now open only one of ten trusted pages. Every page has links, but none leads to a certain page. What is its weight?
+    options:
+    - $0$, if it is not one of the ten
+    - $\frac{1 - c}n$, as for every page
+    - It is not defined, because the matrix has zeros again.
+    - It depends on its own links.
+    notes:
+    - ''
+    - This holds if bored readers open any of the $n$ pages.
+    - The contraction does not need positive entries. It works for every distribution of the bored readers.
+    - Its links give weight to others, but nobody comes to it.
+    answer: 0
+    explanation: Nobody follows a link to it, and nobody opens it. So its weight is $0$. The theorem on restarts allows any distribution $\nu$, also one
+      with many zeros. The price is that somebody has to choose the trusted pages.
+    lean: *id001
+  - id: dev.lin.positive.links.thousand-pages/gain-delete
+    marks:
+      purpose: test-a-claim
+      capability: recognise
+      about:
+      - lin.positive.damped
+      needs: []
+      world: links out of a page
+      load: 2
+    form: yesno
+    question: A page has two links. One leads to a page that links back. The other one leads to a group of pages from which there is no way back. The page
+      removes the second link. Can its own weight grow by this?
+    answer: true
+    explanation: 'Now all its readers who follow a link go to the first page, and more of them come back. Before, half of them went to the group and were
+      lost for the page. So a page can influence its own weight by its links, although a link gives weight only to others. How much it can win is bounded:
+      a group into which no other page sends readers never gets more than its share.'
+    lean: *id001

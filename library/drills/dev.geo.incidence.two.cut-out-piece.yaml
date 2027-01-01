@@ -1,0 +1,176 @@
+owner: dev.geo.incidence.two.cut-out-piece
+piles:
+- name: closer
+  title: One step closer
+  show: 2
+  note: '*Find the foot first.* Then look for two points on the same side of it. The farther one goes into the new line, and the nearer one is the new point.'
+  items:
+  - id: dev.geo.incidence.two.cut-out-piece/one-step
+    marks: {purpose: make-something-smaller, capability: apply, about: [geo.plane.sylvester-gallai.proof], needs: [], world: points on squared paper, load: 1}
+    form: numbers
+    question: The line $\ell$ is the first axis, with the points $(0, 0)$, $(1, 0)$, $(3, 0)$, and $P = (1, 2)$. Take $Y = (3, 0)$ and $X = (1, 0)$. What
+      is the *square* of the old distance, and what is the square of the new one?
+    rows:
+    - the square of the distance from $P$ to $\ell$
+    - the square of the distance from $X$ to the line $PY$
+    answer:
+    - 4
+    - 2
+    explanation: The old distance is $2$. The triangle $XYP$ has the area $\frac12 \cdot 2 \cdot 2 = 2$, and $|PY|^2 = 4 + 4 = 8$. So the new distance is
+      $\frac{4}{\sqrt8} = \sqrt2$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/which-pair-next
+    marks: {purpose: make-something-smaller, capability: recognise, about: [geo.plane.sylvester-gallai.proof], needs: [], world: points on squared paper,
+      load: 2, belief: Any other line through P does it.}
+    form: choice
+    many: true
+    question: $\ell$ is the first axis with the points $A = (-1, 0)$, $B = (1, 0)$, $C = (4, 0)$, and $P = (0, 3)$. Which pairs have a smaller distance
+      than $P$ and $\ell$?
+    options:
+    - the point $B$ and the line $PC$
+    - the point $A$ and the line $PC$
+    - the point $A$ and the line $PB$
+    - the point $C$ and the line $PA$
+    notes:
+    - ''
+    - Here $|AC| = 5$ and $|PC| = 5$. Is the distance smaller, or equal?
+    - ''
+    - Here $|AC| = 5$ and $|PA| = \sqrt{10}$.
+    answer:
+    - 0
+    - 2
+    explanation: For a point $X$ on $\ell$ and the line $PY$ the distance is $3 \cdot \frac{|XY|}{|PY|}$. This gives $\frac{3 \cdot 3}{5}$, $\frac{3 \cdot
+      5}{5} = 3$, $\frac{3 \cdot 2}{\sqrt{10}} < 2$ and $\frac{3 \cdot 5}{\sqrt{10}} > 3$. Only for $B$ and $C$ the proof promises it, since they are on
+      the same side of the foot. For $A$ and $B$ it happens by chance.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/where-real
+    marks: {purpose: find-the-step, capability: explain, about: [geo.plane.sylvester-gallai.proof], needs: [], world: the plane modulo three, load: 2, belief: The
+        proof fails modulo three because there are too few points.}
+    form: choice
+    question: Someone reads the proof of the theorem with all nine points *modulo three* in mind. Which sentence is the first that has no meaning there?
+    options:
+    - Among the pairs of a line and a point outside it, take one with the smallest distance.
+    - There are only finitely many pairs of a line and a point.
+    - The line through $P$ and $Y$ contains at least two of the points.
+    - The points do not all lie on one line.
+    notes:
+    - ''
+    - Is this wrong for nine points?
+    - Is this wrong for nine points?
+    - Is this wrong for nine points?
+    answer: 0
+    explanation: Modulo three there is no order, so there is no smallest distance, and there are no sides of a point on a line either. The other three sentences
+      are right in every plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/a-walk
+    marks: {purpose: ending-a-walk, capability: explain, about: [geo.plane.sylvester-gallai], needs: [], world: procedures that go on, load: 2, belief: A
+        procedure on finitely many things must end.}
+    form: choice
+    many: true
+    question: A procedure goes from one of finitely many positions to another. Which facts alone make sure that it ends?
+    options:
+    - Some number that belongs to the position gets smaller at each step.
+    - No position is visited twice.
+    - Each step is determined by the position before.
+    - From each position there are at most two steps to choose from.
+    notes:
+    - ''
+    - ''
+    - Then it either ends or goes round in a circle.
+    - Two are enough to go to and fro.
+    answer:
+    - 0
+    - 1
+    explanation: If a number gets smaller at each step, no position can come again. And if no position comes again, there are at most as many steps as positions.
+    lean:
+      status: open
+      scope: To be written.
+- name: counting
+  title: Lines through points
+  show: 2
+  note: '*Count pairs of points.* Each pair lies on one line, and a line with $k$ points takes $\frac{k(k-1)}2$ of them.'
+  items:
+  - id: dev.geo.incidence.two.cut-out-piece/seven-of-three
+    marks: {purpose: count-pairs, capability: apply, about: [comb.algebraic.lines], needs: [], world: seven points in some plane, load: 1}
+    form: choice
+    question: Seven points lie in some plane such that any two of them have exactly one line and each line has exactly three points. How many lines are
+      there?
+    options:
+    - $7$
+    - $21$
+    - $14$
+    - $35$
+    notes:
+    - ''
+    - These are the pairs. How many of them does a line contain?
+    - How many pairs does a line contain?
+    - These are all triples. Is each of them on a line?
+    answer: 0
+    explanation: There are $\frac{7 \cdot 6}2 = 21$ pairs, and each line contains three of them. So there are $7$ lines, as few as the theorem allows. By
+      the theorem of Sylvester and Gallai such points do not exist in the real plane.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/five-points
+    marks: {purpose: count-pairs, capability: apply, about: [x.geo.plane.many-lines], needs: [], world: five points in the real plane, load: 2, belief: Every
+        number between the smallest and the largest occurs.}
+    form: choice
+    many: true
+    question: Five points of the real plane do not all lie on one line. Which numbers of lines through two or more of them are possible?
+    options:
+    - $5$
+    - $6$
+    - $7$
+    - $8$
+    notes:
+    - ''
+    - ''
+    - How many lines with three points would there have to be, and how many with four?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: There are ten pairs. A line with three points takes three pairs, so it saves two lines, and a line with four points takes six and saves
+      five. With four on a line there are $5$ lines. Without such a line there are none, one or two lines with three points, which gives $10$, $8$ or $6$.
+      Three lines with three points each would need six points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/ten-with-nine
+    marks: {purpose: count-pairs, capability: apply, about: [x.geo.plane.many-lines], needs: [], world: points in the real plane, load: 1}
+    form: numbers
+    question: Nine points lie on a line, and a tenth beside it.
+    rows:
+    - How many lines contain two or more of the ten points?
+    - How many lines contain exactly two?
+    answer:
+    - 10
+    - 9
+    explanation: There are the line with nine points and the nine lines from the tenth point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.incidence.two.cut-out-piece/fault-in-conway
+    marks: {purpose: count-with-weights, capability: explain, about: [comb.algebraic.lines.proof-by-counting], needs: [], world: any plane, load: 3}
+    form: fault
+    question: Someone wants to prove that $n$ points, not all on one line, have at least $n$ lines. Which is the first line that does not follow?
+    lines:
+    - 'Let there be $b$ lines. If the point $x$ is not on the line $\ell$, then at least as many lines pass through $x$ as there are points on $\ell$: $r_x
+      \ge k_\ell$.'
+    - The sum of all $r_x$ is equal to the sum of all $k_\ell$, since both count the pairs of a point and a line through it.
+    - So the mean of the $r_x$ is at least the mean of the $k_\ell$.
+    - The first mean has the denominator $n$ and the second the denominator $b$, and the sums are equal. So $b \ge n$.
+    answer: 2
+    explanation: 'The inequality $r_x \ge k_\ell$ holds only if $x$ is not on $\ell$. For a point on the line it can fail: eight points on a line and one
+      beside it, and $x$ on the line, gives $r_x = 2$ and $k_\ell = 8$. So nothing is known about the means directly. The weights in the real proof use
+      only the pairs that miss each other.'
+    lean:
+      status: open
+      scope: To be written.

@@ -1,0 +1,317 @@
+owner: dev.top.connected.countable-holes.more-routes-than-holes
+piles:
+- name: walks
+  title: Walk or paint
+  show: 1
+  place: after the statement that a space one can walk across is connected
+  note: '*Two tools, two directions.* A walk proves that a space is in one piece. A painting proves that it is not. Decide
+    first which answer you expect, and then take the tool that can prove it.'
+  items:
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/which-can-be-crossed
+    marks:
+      purpose: walk-or-paint
+      capability: recognise
+      about:
+      - top.trace.paths
+      - top.trace.forward
+      needs: []
+      world: plane figure
+      load: 3
+      belief: A set that comes near to every point can be walked across.
+    form: choice
+    many: true
+    question: Which of these parts of the plane are path connected?
+    options:
+    - all points with $x^2 + y^2 < 4$ and $x^2 + y^2 \ne 1$
+    - all points with $xy \ge 0$
+    - all points with $xy > 0$
+    - all points of which at least one coordinate is a fraction
+    - all points of which both coordinates are fractions
+    notes:
+    - What happens to the distance from the centre?
+    - ''
+    - Where could one cross?
+    - ''
+    - Which values does the first coordinate take on a path?
+    answer:
+    - 1
+    - 3
+    explanation: 'In the second set one can go through $(0, 0)$, which belongs to it. In the fourth one can go along lines
+      $x = a$ and $y = b$ with fractions $a$ and $b$: from any point one reaches such a line, and all these lines cross each
+      other. In the first the distance from the centre skips the value $1$, and in the third $x$ skips $0$. In the last, the
+      first coordinate of a path takes only fractions as values, so it is constant, and so is the second.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/image-of-a-path
+    marks:
+      purpose: paths-go-forward
+      capability: apply
+      about:
+      - top.trace.paths
+      needs: []
+      world: any space
+      load: 1
+      belief: Only connectedness is kept by continuous maps.
+    form: yesno
+    question: 'Let $X$ be path connected and $f : X \to Y$ continuous. Is the image $f(X)$ always path connected?'
+    answer: true
+    explanation: Let $f(p)$ and $f(q)$ be two points of the image. If $\gamma$ is a path from $p$ to $q$, then $t \mapsto
+      f(\gamma(t))$ is a path from $f(p)$ to $f(q)$ inside the image.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/walk-by-colours
+    marks:
+      purpose: converse-needs-local-walks
+      capability: reconstruct
+      about:
+      - top.trace.forward
+      needs: []
+      world: any space
+      load: 2
+      belief: Near points can always be joined by a path.
+    form: fault
+    question: 'Someone wants to prove the converse: *every connected space $X$ is path connected.* Which is the first line
+      that does not follow?'
+    lines:
+    - Let $p$ be a point of $X$. Paint a point blue if a path leads from $p$ to it, and red otherwise.
+    - The point $p$ is blue.
+    - Each point has a neighbourhood in its own colour, since from a blue point one can go on to the points near it.
+    - Since $X$ is connected, there is only one colour.
+    - So a path leads from $p$ to every point.
+    answer: 2
+    explanation: This line needs that one can walk between a point and all points near it, inside $X$. In an open part of
+      the plane this is so, for there is a disc around each point. In a general space there may be no path at all between
+      points that are near.
+    lean:
+      status: open
+      scope: To be written.
+- name: routes
+  title: Each obstacle spoils one route
+  show: 2
+  place: after the proof for countably many holes
+  note: '*What does the proof know?* It knows nothing about the places of the holes. So change the question a little, and
+    look for the family of routes that belongs to it.'
+  items:
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/spoilt-routes
+    marks:
+      purpose: one-hole-one-route
+      capability: apply
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 2
+      belief: A hole blocks many of the routes.
+    form: numbers
+    question: Let $p = (0, 0)$ and $q = (4, 0)$. For each real $t$ the route $R_t$ goes straight from $p$ to $(2, t)$ and
+      then straight to $q$. For which $t$ does the route meet the hole?
+    rows:
+    - the hole $(1, 3)$
+    - the hole $(3, -1)$
+    - the hole $(2, 5)$
+    - the hole $(1, 0)$
+    answer:
+    - '6'
+    - '-2'
+    - '5'
+    - '0'
+    explanation: The line from $(0, 0)$ through $(1, 3)$ arrives at $(2, 6)$. The line from $(4, 0)$ through $(3, -1)$ arrives
+      at $(2, -2)$. A hole on the middle line spoils its own route, and a hole on the segment spoils the straight one. A hole
+      such as $(-1, 0)$ spoils none.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/which-families
+    marks:
+      purpose: find-the-family
+      capability: select
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 3
+      belief: Any infinite family of different routes is enough.
+    form: choice
+    many: true
+    question: Let $p = (0, 0)$ and $q = (1, 0)$. Which families of paths from $p$ to $q$ prove that countably many holes,
+      none at $p$ or $q$, cannot stop a walker?
+    options:
+    - the graphs of $t \cdot x (1 - x)$ for all real $t$
+    - the graphs of $n \cdot x(1 - x)$ for all whole numbers $n$
+    - for each real $t \ge 1$ the way from $p$ along the axis to $(\tfrac12, 0)$, then up to $(\tfrac12, t)$, and then straight
+      to $q$
+    - for each real $t > 0$ the way up to $(0, t)$, across to $(1, t)$, and down to $q$
+    notes:
+    - ''
+    - How many routes are there?
+    - Put a hole at $(\tfrac14, 0)$.
+    - ''
+    answer:
+    - 0
+    explanation: One needs uncountably many routes, any two of which meet only in $p$ and $q$. The second family is countable,
+      so countably many holes could spoil all of it. In the third all routes begin alike. In the last all routes run along
+      the line $x = 0$ at the beginning, so the hole $(0, \frac1n)$ spoils every route with $t \ge \frac1n$, and all holes
+      of this kind together spoil them all.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/lines-of-holes
+    marks:
+      purpose: holes-must-be-countable
+      capability: apply
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 1
+      belief: Countably many obstacles never stop a walker, whatever they are.
+    form: yesno
+    question: Take out of the plane all points of countably many circles and lines, chosen by an enemy. Is there always a
+      path between any two points that are left?
+    answer: false
+    explanation: One circle around $p$ is enough to stop the walker, if $q$ lies outside. Here the holes are not countable,
+      for a circle has uncountably many points. The proof fails because a circle spoils many routes at once.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/line-in-space
+    marks:
+      purpose: routes-in-space
+      capability: explain
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: space
+      load: 3
+      belief: Uncountably many holes always cut a space.
+    form: yesno
+    question: Take one straight line out of three-dimensional space. Is the rest path connected?
+    answer: true
+    explanation: Let $p$ and $q$ be outside the line. Among the planes that contain $p$ and $q$ choose one that does not contain
+      the whole line. If $p \ne q$ there are infinitely many such planes, and at most one of them contains the line, unless
+      the line goes through both points, which it does not. In this plane there is at most one hole. So one can walk around
+      it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/free-routes
+    marks:
+      purpose: most-routes-are-free
+      capability: explain
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 2
+      belief: The proof gives a single way out.
+    form: yesno
+    question: A countable set $D$ of holes and two points $p \ne q$ outside $D$ are given. Can it happen that exactly one
+      of the routes over the points $m$ of the middle line is free?
+    answer: false
+    explanation: The spoilt routes are countable. If only one were free, all routes would be countable, but there is one for
+      each real number. So uncountably many are free.
+    lean:
+      status: open
+      scope: To be written.
+- name: heights
+  title: How often is a height reached?
+  show: 1
+  place: after the pause on the least value
+  note: '*Strictly between.* These two words carry the theorem. First look whether the value could be the greatest or the
+    least one, and then count.'
+  items:
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/few-times
+    marks:
+      purpose: values-in-the-plane
+      capability: apply
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 2
+      belief: A continuous function of two variables cannot have a single zero.
+    form: choice
+    many: true
+    question: 'Is there a continuous function $f : \mathbb R^2 \to \mathbb R$ with the property? Choose all properties for
+      which there is one.'
+    options:
+    - $f$ is $0$ at exactly one point.
+    - $f$ is $0$ at exactly one point, and $f$ has positive and negative values.
+    - $f$ is $0$ exactly at the points with whole coordinates.
+    - $f$ takes every real value, and each one exactly once.
+    - $f$ takes every real value, and each one uncountably often.
+    notes:
+    - ''
+    - Is $0$ strictly between two values?
+    - ''
+    - The plane is not the line.
+    - ''
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: The function $x^2 + y^2$ has the first property, and $\sin^2 \pi x + \sin^2 \pi y$ the third. The function
+      $x$ has the last. In the second and fourth a value strictly between two others would be taken at only one point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/space-to-line
+    marks:
+      purpose: values-in-the-plane
+      capability: apply
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: space
+      load: 1
+      belief: The theorem is about two dimensions only.
+    form: yesno
+    question: Let $f$ be a continuous real function on $\mathbb R^3$ that is not constant. Is there a value that $f$ takes
+      at uncountably many points?
+    answer: true
+    explanation: Since $f$ is not constant, it has two values and a number $c$ strictly between them. The theorem holds in
+      $\mathbb R^3$ too. So $f$ takes the value $c$ uncountably often.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/complex-zeros
+    marks:
+      purpose: where-the-theorem-applies
+      capability: recognise
+      about:
+      - top.connected.countable-holes
+      needs:
+      - complex-numbers
+      world: complex plane
+      load: 2
+      belief: The theorem holds for all continuous functions on the plane.
+    form: yesno
+    question: The function $f(z) = z^2 - 1$ on the plane of the complex numbers has exactly two zeros. Does this contradict
+      the theorem on the values of continuous functions on the plane?
+    answer: false
+    explanation: The theorem speaks of functions whose values are real numbers. The values of $z^2 - 1$ are complex numbers,
+      and among these there is no between. The real part and the imaginary part of $f$ are real functions, and each of them
+      is $0$ at uncountably many points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.countable-holes.more-routes-than-holes/two-equations
+    marks:
+      purpose: where-the-theorem-applies
+      capability: recognise
+      about:
+      - top.connected.countable-holes
+      needs: []
+      world: plane figure
+      load: 1
+      belief: Uncountably many zeros of each must lead to a common one.
+    form: yesno
+    question: Let $f$ and $g$ be continuous real functions on the plane, both with positive and negative values. Must they
+      have a common zero?
+    answer: false
+    explanation: Take $f(x, y) = x$ and $g(x, y) = x - 1$. Each is $0$ on a whole line, but the two lines do not meet.
+    lean:
+      status: open
+      scope: To be written.

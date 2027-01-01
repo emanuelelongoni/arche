@@ -1,0 +1,227 @@
+owner: dev.mod.glue.among-groups.commutative-sum
+piles:
+- name: signs
+  title: Three signs
+  show: 2
+  place: before "Two kinds of information"
+  note: '*Squares and commutators are multiplied.*'
+  items:
+  - id: dev.mod.glue.among-groups.commutative-sum/sum-by-signs
+    marks:
+      purpose: add-central-extensions
+      capability: apply
+      about:
+      - mod.glue.eg-eight
+      needs: []
+      world: groups with eight elements
+      load: 2
+      belief: The sum of two groups that are not commutative is not commutative.
+    form: choice
+    question: Let $D$ be given with $a^2=z$, $b^2=1$, $[a,b]=z$. Which group is $D+D$?
+    options:
+    - $\mathbb Z/4\oplus\mathbb Z/2$
+    - $\mathbb Z/2\oplus\mathbb Z/2\oplus\mathbb Z/2$
+    - $D$
+    - $H$
+    notes:
+    - The sign of $a^2$ is $z\cdot z=1$.
+    - ''
+    - The commutators cancel.
+    - The commutators cancel.
+    answer: 1
+    explanation: All three signs become $1$. So all squares are trivial.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.among-groups.commutative-sum/square-of-a-product
+    marks:
+      purpose: signs-determine-the-group
+      capability: apply
+      about:
+      - mod.glue.eg-eight
+      needs: []
+      world: groups with eight elements
+      load: 2
+      belief: In a group $(ab)^2=a^2b^2$.
+    form: choice
+    question: $a^2=z$, $b^2=1$ and $ba=z\,ab$, with $z$ in the centre and $z^2=1$. What is $(ab)^2$?
+    options:
+    - $1$
+    - $z$
+    - $ab$
+    notes:
+    - ''
+    - The commutator gives one more $z$.
+    - The square lies in $\{1,z\}$.
+    answer: 0
+    explanation: $(ab)^2=a(ba)b=z\,a^2b^2=z\cdot z=1$.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.among-groups.commutative-sum/sum-is-commutative
+    marks:
+      purpose: add-central-extensions
+      capability: apply
+      about:
+      - mod.glue.eg-eight
+      needs: []
+      world: groups with eight elements
+      load: 2
+      belief: A sum of non-commutative groups is never commutative.
+    form: choice
+    many: true
+    question: Which sums are commutative? Here $E$ is a commutative one of the eight extensions.
+    options:
+    - $H+H$
+    - $H+D$
+    - $H+E$
+    - $H+D+D$
+    notes:
+    - ''
+    - ''
+    - Its commutator is $z$.
+    - Its commutator is $z^3=z$.
+    answer:
+    - 0
+    - 1
+    explanation: The commutators are multiplied. $z\cdot z=1$, but $z\cdot1=z$.
+    lean:
+      scope: To be written.
+      status: open
+- name: commutators
+  title: What the commutators know
+  show: 2
+  place: before "Which commutators are possible?"
+  note: '*Is the table symmetric?* This is one question. Whether it splits is another one.'
+  items:
+  - id: dev.mod.glue.among-groups.commutative-sum/bilinear-values
+    marks:
+      purpose: commutator-is-bilinear
+      capability: apply
+      about:
+      - grp.extensions.commutator-pairing
+      needs: []
+      world: central extensions
+      load: 2
+      belief: The commutator of squares is the square of the commutator.
+    form: numbers
+    question: In a central extension let $\beta(x,y)=1$ in $A=\mathbb Z$. Calculate the value.
+    rows:
+    - $\beta(2x,3y)$
+    - $\beta(y,x)$
+    - $\beta(x+y,x-y)$
+    - $\beta(x+2y,x+2y)$
+    answer:
+    - 6
+    - -1
+    - -2
+    - 0
+    explanation: '$\beta$ is bilinear and alternating: $\beta(2x,3y)=6$, $\beta(y,x)=-1$, $\beta(x+y,x-y)=-\beta(x,y)+\beta(y,x)=-2$,
+      $\beta(x+2y,x+2y)=0$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.among-groups.commutative-sum/symmetric-table
+    marks:
+      purpose: symmetric-means-commutative
+      capability: state
+      about:
+      - grp.extensions.commutator-pairing
+      needs: []
+      world: central extensions
+      load: 2
+      belief: A symmetric table of errors belongs to an extension that splits.
+    form: choice
+    question: The table of errors of a central extension $E$ of an abelian group is symmetric. What follows?
+    options:
+    - $E$ splits.
+    - $E$ is commutative.
+    - The table is $0$.
+    - Nothing, for it depends on the choice of the lifts.
+    notes:
+    - The remainders modulo $4$ do not.
+    - ''
+    - For the remainders modulo $4$ one entry is not.
+    - The differences $f(x,y)-f(y,x)$ do not depend on it.
+    answer: 1
+    explanation: $s(x)s(y)$ and $s(y)s(x)$ are equal. The remainders modulo $4$ have a symmetric table and do not split.
+    lean:
+      scope: To be written.
+      status: open
+- name: count
+  title: How many extensions?
+  show: 2
+  place: before "Where the sum needs a commutative floor"
+  note: '*Rules times alternating maps.*'
+  items:
+  - id: dev.mod.glue.among-groups.commutative-sum/count-central
+    marks:
+      purpose: count-central-extensions
+      capability: apply
+      about:
+      - mod.glue.among-groups
+      needs: []
+      world: central extensions
+      load: 3
+      belief: All central extensions of an abelian group are commutative.
+    form: numbers
+    question: How many central extensions of $Q$ by $A$ are there, up to equivalence?
+    rows:
+    - $Q=\mathbb Z/3\oplus\mathbb Z/3$, $A=\mathbb Z/3$
+    - $Q=\mathbb Z/5$, $A=\mathbb Z/5$
+    - $Q=\mathbb Z/2\oplus\mathbb Z/4$, $A=\mathbb Z/2$
+    - $Q=\mathbb Z/2\oplus\mathbb Z/2$, $A=\mathbb Z/3$
+    answer:
+    - 27
+    - 5
+    - 8
+    - 1
+    explanation: 'Count the rules and the values of $\beta$ at two generators: $9\cdot3$, $5\cdot1$, $4\cdot2$ and $1\cdot1$.
+      In the third row there are two rules $2x=a$, $4y=b$ with $a,b$ modulo $2$.'
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.among-groups.commutative-sum/half-of-beta
+    marks:
+      purpose: table-with-given-commutators
+      capability: explain
+      about:
+      - mod.glue.among-groups
+      needs: []
+      world: central extensions
+      load: 3
+      belief: One can always take $f=\frac12\beta$.
+    form: choice
+    question: $Q=\mathbb Z/2\oplus\mathbb Z/2$, $A=\mathbb Z/2$ and $\beta(x,y)=x_1y_2+x_2y_1$. Which table $f$ has $f(x,y)-f(y,x)=\beta(x,y)$?
+    options:
+    - $x_2y_1$
+    - $x_1y_1$
+    - $x_1y_2+x_2y_1$
+    - There is none, for one cannot divide by $2$.
+    notes:
+    - ''
+    - This one is symmetric.
+    - This one is symmetric.
+    - One need not divide.
+    answer: 0
+    explanation: $x_2y_1-y_2x_1=x_2y_1+x_1y_2$ modulo $2$. The other two are symmetric.
+    lean:
+      scope: To be written.
+      status: open
+  - id: dev.mod.glue.among-groups.commutative-sum/cyclic-top
+    marks:
+      purpose: cyclic-modulo-centre
+      capability: apply
+      about:
+      - grp.extensions.commutator-pairing
+      needs: []
+      world: central extensions
+      load: 2
+      belief: A group that is cyclic modulo a part of its centre need not be commutative.
+    form: yesno
+    question: A group $E$ has a subgroup $A$ in its centre, and $E/A$ is cyclic. Can $E$ fail to be commutative?
+    answer: false
+    explanation: All elements below are multiples of one $g$, and $\beta(rg,sg)=rs\,\beta(g,g)=0$.
+    lean:
+      scope: To be written.
+      status: open

@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: atlas-of-towers
+  title: An atlas of towers
+  question: |-
+    Draw every group with at most $15$ elements that you know as a tower of simple pieces.
+
+    1. Which towers belong to only one group in your collection, and which to several?
+    2. For each pair of groups with the same pieces, find a property that tells them apart and that you can see in the way the pieces are put together.
+    3. For which numbers $n \le 15$ is the group determined by $n$ alone? Prove it where you can.
+    4. Choose one tower with three or more pieces. Try to find *all* groups that belong to it. How would you convince somebody that none is missing?
+  good:
+    - "Every tower is justified: the subgroups are named, and it is shown why each is normal in the one above."
+    - "At least one pair of groups with the same pieces is told apart by a proof and not by a table."
+    - "The atlas says clearly where completeness is proved and where it is only hoped for."
+  note: |-
+    With eight elements alone there are five groups, all with the same tower.
+  why: |-
+    *Pieces and glue.* The theorem settles what the pieces are. Everything else about a finite group is in the way they are joined.
+- id: number-of-ways
+  title: How many ways can there be?
+  question: |-
+    Let $c(G)$ be the number of ways to take a finite group $G$ apart completely.
+
+    1. Compute $c$ for all groups with at most $12$ elements that you know.
+    2. Which numbers occur as $c(G)$ for a cyclic group? Which occur for a cyclic group whose number of elements is a product of different primes?
+    3. Which numbers can you find as $c(G)$ for a group that is not commutative?
+    4. Among all groups with $p^3$ elements, $p$ prime, which has the most ways? Among those with $p^n$ elements?
+    5. What does it say about a group when $c(G)$ is $1$, $2$ or $3$?
+  good:
+    - "The recursion over the first steps is stated and used, and its results are checked in a second way at least once."
+    - "Cyclic groups are translated completely into a question about arranging prime factors."
+    - "Guesses in the last three parts are tested on groups for which they could fail."
+  note: |-
+    For the second part: how many ways has a cyclic group with $p^3q$ elements, $p$ and $q$ different primes?
+  why: |-
+    *The theorem as a beginning.* Since all ways lead to the same pieces, one can count the ways.
+- id: when-order-does-not-matter
+  title: When the order does not matter
+  question: |-
+    The theorem of Jordan and Hölder says that a process with many choices always ends in the same way. There are other processes of this kind, and many that are not.
+
+    1. A bar of chocolate with $m$ times $n$ squares is broken along a line, one piece at a time, until only squares remain. Show that the number of breaks does not depend on the choices.
+    2. In a row of letters $a$ and $b$ one may cancel $aa$ and $bb$ wherever they occur. Show that the last word does not depend on the choices.
+    3. Now one may replace $ab$ by $a$ and $ba$ by $b$. Does the last word depend on the choices?
+    4. Look for a condition on a single step that guarantees that all choices end in the same way. Compare it with the picture of two routes that meet again.
+    5. Find an example of your own, from a game, from cooking or from a computer program.
+  good:
+    - "For each process it is proved that it ends at all."
+    - "The condition in the fourth part speaks only of two different first steps, and it is proved to be enough."
+    - "It is said exactly which part of the theorem for groups follows from the condition, and which does not."
+  note: |-
+    For the third part: try the word $aba$.
+  why: |-
+    *One idea with many names.* Computer scientists call it confluence, and they use it to show that a calculation has only one result.

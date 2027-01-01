@@ -1,0 +1,255 @@
+owner: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared
+piles:
+- name: hyperbolic
+  title: Hyperbolic or not?
+  show: 2
+  place: after the theorem of Hartman and Grobman
+  note: '*Two things can spoil it*: an eigenvalue on the unit circle, and the eigenvalue $0$.'
+  items:
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/which-hyperbolic
+    marks:
+      purpose: recognise-hyperbolic
+      capability: recognise
+      about:
+      - top.hyperbolic-dynamics.splitting
+      needs: []
+      world: plane
+      load: 1
+      belief: Complex eigenvalues are not hyperbolic.
+    form: choice
+    question: Which of these matrices are hyperbolic?
+    many: true
+    options:
+    - $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$
+    - $\begin{pmatrix}2&0\\0&\frac12\end{pmatrix}$
+    - $\begin{pmatrix}0&-2\\2&0\end{pmatrix}$
+    - $\begin{pmatrix}3&0\\0&0\end{pmatrix}$
+    notes:
+    - What is $|i|$?
+    - ''
+    - ''
+    - Is it invertible?
+    answer:
+    - 1
+    - 2
+    explanation: The first is a turn with the eigenvalues $\pm i$ on the unit circle. The second has $2$ and $\frac12$. The third has $\pm2i$, of the absolute
+      value $2$. The fourth has the eigenvalue $0$ and is not invertible.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/dimensions
+    marks:
+      purpose: stable-and-unstable-space
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.splitting
+      needs: []
+      world: space
+      load: 1
+      belief: Negative eigenvalues belong to the stable space.
+    form: numbers
+    question: A hyperbolic matrix has the eigenvalues $3$, $\frac12$, $-\frac13$ and $-5$. Which dimensions have $E^s$ and $E^u$?
+    rows:
+    - $E^s$
+    - $E^u$
+    answer:
+    - 2
+    - 2
+    explanation: Inside the unit circle lie $\frac12$ and $-\frac13$, outside $3$ and $-5$. The sign plays no role.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/use-theorem
+    marks:
+      purpose: apply-hartman
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.hartman
+      needs: []
+      world: line
+      load: 1
+      belief: Large nonlinear terms prevent it.
+    form: yesno
+    question: Let $F(x) = 2x + 100x^2$ on the line. Is there a neighbourhood of $0$ in which $F$ is conjugate to $x \mapsto 2x$?
+    answer: true
+    explanation: The multiplier $2$ is neither $0$ nor $\pm1$, so the theorem applies. The size of the coefficient $100$ only says that the neighbourhood
+      is small. The second fixed point $-\frac1{100}$ cannot lie in it.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/flaw-global
+    marks:
+      purpose: local-statement
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.hartman
+      needs: []
+      world: line
+      load: 1
+      belief: Conjugate near a point means conjugate everywhere.
+    form: choice
+    question: $F(x) = 2x + 100x^2$ has the two fixed points $0$ and $-\frac1{100}$, and $x \mapsto 2x$ has only one. How does this fit with the theorem?
+    options:
+    - The theorem needs a bounded map, so it does not apply.
+    - The theorem speaks only about a neighbourhood of $0$.
+    - One fixed point must be counted twice.
+    notes:
+    - The boundedness is arranged inside the proof.
+    - ''
+    - ''
+    answer: 1
+    explanation: The theorem gives an open set $V$ around $0$ and says nothing about the rest of the line. So $V$ simply does not contain the other fixed
+      point.
+    lean:
+      status: open
+      scope: To be written.
+- name: proof
+  title: Where does the proof need it?
+  show: 2
+  place: after the global theorem
+  note: '*A contraction, in the right direction of time.*'
+  items:
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/direction
+    marks:
+      purpose: direction-of-time
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.global
+      needs: []
+      world: line
+      load: 2
+      belief: It does not matter for which value one solves.
+    form: choice
+    question: Let $A = \frac13$ on the line. The equation is $u(f(x)) = \frac13u(x) - \varphi(x)$. Which form is a contraction for $u$?
+    options:
+    - $u(y) = \frac13u(f^{-1}(y)) - \varphi(f^{-1}(y))$
+    - $u(x) = 3u(f(x)) + 3\varphi(x)$
+    - both
+    notes:
+    - ''
+    - By which factor do two unknown functions differ afterwards?
+    - Look at the factor before the unknown $u$.
+    answer: 0
+    explanation: One computes the later value from the earlier one, and the unknown is multiplied by $\frac13$. Solved for $u(x)$ the unknown would be multiplied
+      by $3$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/bounded
+    marks:
+      purpose: why-bounded
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.global
+      needs: []
+      world: line
+      load: 2
+      belief: The identity is the only map that commutes with doubling.
+    form: choice
+    question: The dictionary is unique only among those with a bounded $u$. Which other dictionary translates $x \mapsto 2x$ into itself, besides the identity?
+    options:
+    - $x + 1$
+    - $x^2$
+    - $3x$
+    notes:
+    - What is $h(2x)$, and what is $2h(x)$?
+    - What is $h(2x)$, and what is $2h(x)$?
+    - ''
+    answer: 2
+    explanation: $h(2x) = 6x = 2h(x)$. Here $u(x) = 2x$ is not bounded. Without the bound uniqueness fails, and with it the argument for the inverse.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/eps
+    marks:
+      purpose: why-small
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.global
+      needs: []
+      world: line
+      load: 2
+      belief: A bounded change is a small change.
+    form: yesno
+    question: Let $\varphi$ be bounded but without the condition $|\varphi(x) - \varphi(y)| \le \varepsilon|x - y|$. Is $f(x) = 2x + \varphi(x)$ still always
+      a homeomorphism of the line?
+    answer: false
+    explanation: Take $\varphi(x) = 10\sin x$. Then $f$ goes up and down, and it takes some values several times. Bounded does not mean slowly changing.
+    lean:
+      status: open
+      scope: To be written.
+- name: resonance
+  title: Which terms keep step?
+  show: 2
+  place: after the ladder of names
+  note: '*Compare factors.* A term $x^ay^b$ is multiplied by $\lambda^a\mu^b$ in the linear step. It cannot be removed from the first line if this is $\lambda$,
+    nor from the second if it is $\mu$.'
+  items:
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/find-c
+    marks:
+      purpose: remove-a-term
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.hartman
+      needs: []
+      world: plane
+      load: 2
+      belief: The exceptional number is always four.
+    form: numbers
+    question: In $(3x,\ 5y + x^2)$ one puts $v = y + c\,x^2$. Which $c$ makes the step linear? For which number in place of $5$ is there no $c$?
+    rows:
+    - $c$
+    - no $c$ for
+    answer:
+    - -1/4
+    - 9
+    explanation: $5y + x^2 + 9c\,x^2 = 5y + 5c\,x^2$ gives $1 + 9c = 5c$, so $c = -\frac14$. For the factor $9 = 3^2$ the term keeps step.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/which-resonant
+    marks:
+      purpose: find-resonance
+      capability: apply
+      about:
+      - top.hyperbolic-dynamics.false-smooth
+      needs: []
+      world: plane
+      load: 2
+      belief: Quadratic terms are always the bad ones.
+    form: choice
+    question: The linear part is $(2x, 8y)$. Which of these terms in the *second* line cannot be removed by a polynomial change of coordinates of the kind
+      above?
+    options:
+    - $x^2$
+    - $x^3$
+    - $xy$
+    - $y^2$
+    notes:
+    - It is multiplied by $4$.
+    - ''
+    - It is multiplied by $16$.
+    - It is multiplied by $64$.
+    answer: 1
+    explanation: $x^2$ is multiplied by $4$, $x^3$ by $8$, $xy$ by $16$, $y^2$ by $64$. Only $x^3$ keeps step with $y$, which is multiplied by $8$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.hyperbolic-dynamics.hartman.four-is-two-squared/continuous-anyway
+    marks:
+      purpose: what-resonance-spoils
+      capability: explain
+      about:
+      - top.hyperbolic-dynamics.hartman
+      - top.hyperbolic-dynamics.false-smooth
+      needs: []
+      world: plane
+      load: 1
+      belief: A resonance contradicts the theorem.
+    form: yesno
+    question: The step $(2x,\ 8y + x^3)$ has a resonance. Is it, near $(0, 0)$, conjugate to $(2x, 8y)$ by a homeomorphism?
+    answer: true
+    explanation: The matrix is hyperbolic, so the theorem of Hartman and Grobman applies. A resonance spoils only the smoothness of the names.
+    lean:
+      status: open
+      scope: To be written.

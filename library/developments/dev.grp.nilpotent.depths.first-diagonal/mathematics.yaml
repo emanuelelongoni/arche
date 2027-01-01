@@ -1,0 +1,41 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: matrix-depth
+  place: Count the diagonals
+  claim: Let $R$ be a commutative ring, $A, B$ matrices with $n$ rows, $A_{rs} = 0$ for $s - r < i$ and $B_{rs} = 0$ for $s - r < j$, where $i, j \ge 1$,
+    and $x = 1 + A$, $y = 1 + B$. Then $xyx^{-1}y^{-1} - 1$ has the entry $0$ in row $r$ and column $s$ for $s - r < i + j$.
+  lean:
+    status: open
+    scope: To be written.
+- id: corner
+  place: Count the diagonals
+  claim: For $n \ge 2$ and the matrices $e_k = 1 + E_{k,k+1}$ over the integers the commutator $[\dots[[e_1, e_2], e_3], \dots, e_{n-1}]$ is $1 + E_{1,n}$.
+  lean:
+    status: open
+    scope: To be written.
+- id: left-identity
+  place: A law with three terms
+  claim: With $[a,b] = aba^{-1}b^{-1}$ and ${}^ga = gag^{-1}$ the identity ${}^{y}[[y^{-1}, x], z] \cdot {}^{z}[[z^{-1}, y], x] \cdot {}^{x}[[x^{-1}, z],
+    y] = e$ holds in every group.
+  lean:
+    status: open
+    scope: To be written.
+- id: polygon-classes
+  place: Depths add in every group
+  claim: For $c \ge 2$ the dihedral group with $2^{c+1}$ elements has class $c$ and derived length $2$. For the one with $32$ elements $[\gamma_2, \gamma_2]
+    = \{e\}$ and $\gamma_4$ has two elements.
+  lean:
+    status: open
+    scope: To be written.
+- id: second-centre
+  place: Problem "Below against above"
+  claim: In every group $[\gamma_2, Z_2] = \{e\}$, where $Z_2/Z_1$ is the centre of $G/Z_1$ and $Z_1$ the centre of $G$.
+  lean:
+    status: open
+    scope: To be written.
+- id: drill-rounds
+  place: Drills "Rounds in pairs" and "One matrix, two depths"
+  claim: For $c = 3, 4, 15, 16$ the number $\lfloor \log_2 c \rfloor + 1$ is $2, 3, 4, 5$. For triangular matrices over the integers with ones on the diagonal,
+    $6$ rows and depths at least $2$ and $3$, the commutator can differ from $1$ only in the corner.
+  lean:
+    status: open
+    scope: To be written.

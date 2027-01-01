@@ -1,0 +1,18 @@
+id: lin.skew.half
+kind: statement
+cluster: lin-skew
+status: draft
+title: Half of the dimension is the limit
+gist: A subspace whose vectors do not see each other has at most half the dimension, and it can always be enlarged
+  to one of exactly half.
+body: Let $b$ be a nondegenerate alternating bilinear form on a vector space $V$ of dimension $2n$ over a field.
+  Let $U\subseteq V$ be a subspace with $b(u,u')=0$ for all $u,u'\in U$. Then $\dim U\le n$, and $U$ lies in a subspace
+  of dimension $n$ with the same property.
+source:
+  path: docs/proposals/levels/designs/symplectic.yaml
+  original: true
+references: []
+requires:
+- atom: lin.forms.alternating
+  capability: read
+  reason: Know alternating forms.

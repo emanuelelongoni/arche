@@ -19,8 +19,8 @@ source:
 solves: x.grp.zoo.dihedral-group-of-order-8.13
 techniques:
 - atom: tech.search-the-small-groups-first
-  citation: '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian
-    ones are dismissed at once.'
+  citation: '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian ones are
+    dismissed at once.'
 references:
 - grp.classification.order-up-to-7
 - grp.nilpotent.nilpotent-group
@@ -30,10 +30,15 @@ references:
 - tech.search-the-small-groups-first
 annotations:
   technique_note:
-  - '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian ones
-    are dismissed at once.'
+  - '[[tech.search-the-small-groups-first]]: the small groups are taken in turn, and the abelian ones are dismissed
+    at once.'
   related_uses:
-  - 'The same search shows that $D_4$ and $Q_8$ are the smallest groups with many other properties: the
-    smallest non-abelian groups with an automorphism that is not inner, and the smallest non-abelian nilpotent
-    groups ([[grp.nilpotent.nilpotent-group]]); compare the search that finds $Q_8$ as the smallest non-abelian
-    group with every subgroup normal ([[grp.zoo.q8]]).'
+  - 'The same search shows that $D_4$ and $Q_8$ are the smallest groups with many other properties: the smallest
+    non-abelian groups with an automorphism that is not inner, and the smallest non-abelian nilpotent groups ([[grp.nilpotent.nilpotent-group]]);
+    compare the search that finds $Q_8$ as the smallest non-abelian group with every subgroup normal ([[grp.zoo.q8]]).'
+lean:
+  path: lean/Arche/Lessons/Sol/L8/B17.lean
+  declaration: Arche.Lessons.Sol.L8.B17.ex13
+  scope: No finite group of order below 8 has K normal in H normal in G with K not normal; also the facts the answer
+    cites (nonabelian groups of order at most 7 are S3, normal subgroups of S3, subgroups of A3) and the order 8
+    witness in D4. The main claim is proved by comparing orders, not by the case analysis.

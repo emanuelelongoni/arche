@@ -1,0 +1,121 @@
+owner: dev.geo.triangle.drawing.every-triangle-isosceles
+piles:
+- name: order
+  title: What was used?
+  show: 2
+  note: '*Look for the silent sentence.* Each of these arguments takes something from a drawing.'
+  items:
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/altitude-inside
+    marks: {purpose: find-the-silent-assumption, capability: recognise, about: [geo.triangles.false-isosceles], needs: [], world: an area, load: 1}
+    form: choice
+    question: '''The altitude from $A$ has the foot $D$ on the line $BC$. So $|BC| = |BD| + |DC|$, and the area of $ABC$ is the sum of the areas of $ABD$
+      and $ADC$.'' What has been taken from a drawing?'
+    options:
+    - That $D$ lies between $B$ and $C$.
+    - That the altitude is perpendicular to $BC$.
+    - That the triangle has an area.
+    - Nothing, the argument is complete.
+    notes:
+    - ''
+    - This is what 'altitude' means.
+    - Every triangle has one.
+    - Draw a triangle with an obtuse angle at $B$.
+    answer: 0
+    explanation: If the angle at $B$ or at $C$ is obtuse, the foot is outside, and one has a difference in the place of the sum. The formula for the area
+      is true in both cases, but the proof needs both.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/where-false-proof-breaks
+    marks: {purpose: test-with-numbers, capability: apply, about: [geo.triangles.false-isosceles.witness], needs: [], world: a triangle, load: 2, belief: In
+        a false proof the mistake is where the work is.}
+    form: fault
+    question: In a triangle with $|AB| = 5$ and $|AC| = 3$ let $K$ be the common point of the bisector at $A$ and the perpendicular in the middle of $BC$,
+      and $E$, $F$ its feet on the lines $AB$, $AC$. Which is the first line that is false?
+    lines:
+    - $|AE| = |AF|$, because $K$ is on the bisector.
+    - $|EB| = |FC|$, by two right triangles.
+    - $5 = |AE| + |EB|$, because $E$ is between $A$ and $B$.
+    - $3 = |AF| + |FC|$, for the same reason.
+    - So $5 = 3$.
+    answer: 3
+    explanation: The first three lines are true, with $|AE| = |AF| = 4$ and $|EB| = |FC| = 1$. The foot $F$ is beyond $C$, and $3 = 4 - 1$. One looks for
+      the mistake in the bisector and the right triangles, for there the work was done. It is in a small word, *between*, that one reads from the drawing.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/equal-sides-case
+    marks: {purpose: read-the-true-theorem, capability: explain, about: [geo.triangles.false-isosceles], needs: [], world: a triangle, load: 2}
+    form: yesno
+    question: In a triangle $ABC$ the point $K$ on the bisector at $A$ has the same distance from $B$ and $C$. The feet of the perpendiculars from $K$ to
+      the lines $AB$ and $AC$ both lie on the sides $AB$ and $AC$. Can one conclude that $|AB| = |AC|$?
+    answer: true
+    explanation: 'Then both sides are the sum of the same two lengths. The false proof is a correct proof under this additional assumption. So one need
+      not throw the argument away. It shows exactly this: if the sides are different, one of the feet lies outside.'
+    lean:
+      status: open
+      scope: To be written.
+- name: signs
+  title: Where is the sign?
+  show: 2
+  note: '*Ask each proof for its inequality.* If there is none, change the signs of the letters and see what else would follow.'
+  items:
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/bisector-value
+    marks: {purpose: compute-a-bisector, capability: apply, about: [geo.triangles.steiner-lehmus], needs: [], world: a triangle, load: 1}
+    form: numbers
+    question: A triangle has the sides $a = 5$, $b = 4$, $c = 6$. Compute the square of the bisector $w_A$, measured from $A$ to the side $a$.
+    rows:
+    - $w_A^2$
+    answer:
+    - 18
+    explanation: '$w_A^2 = bc - \frac{a^2bc}{(b + c)^2} = 24 - \frac{25 \cdot 24}{100} = 18$. The number under the bracket is $b + c = 10$, not the perimeter.
+      For comparison: the median from $A$ has the square $\frac{2 \cdot 16 + 2 \cdot 36 - 25}4 = 19.75$. The bisector is a little shorter, as it must be
+      for $b \ne c$.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/longest-bisector
+    marks: {purpose: compare-instead-of-equating, capability: apply, about: [geo.triangles.steiner-lehmus], needs: [], world: a triangle, load: 1, belief: The
+        longest bisector goes to the longest side.}
+    form: choice
+    question: A triangle has the sides $a = 7$, $b = 8$, $c = 9$. Which bisector is the longest one?
+    options:
+    - the one from $A$, which ends on the side $7$
+    - the one from $B$, which ends on the side $8$
+    - the one from $C$, which ends on the side $9$
+    - all are equal
+    notes:
+    - ''
+    - Compare the sides $a$ and $b$.
+    - Compare the sides $a$ and $c$.
+    - Then all sides would be equal.
+    answer: 0
+    explanation: 'The longer side has the shorter bisector. So the shortest side has the longest one. One thinks that a long side needs a long line. But
+      the bisector to the longest side starts at the largest angle, and there the triangle is flat. Think of a very flat triangle: the bisector from the
+      wide angle is tiny.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.geo.triangle.drawing.every-triangle-isosceles/proof-without-signs
+    marks: {purpose: test-a-proof-by-its-reach, capability: explain, about: [geo.triangles.false-exterior-bisectors], needs: [], world: a proof, load: 2,
+      belief: 'If a theorem is true, some proof by identities must exist.'}
+    form: choice
+    question: A proof shows by identities alone, without any sign or inequality, that a statement holds for the sides $a, b, c$ of every triangle. What
+      else has it shown?
+    options:
+    - The statement for all numbers $a, b, c$ for which the expressions have a meaning.
+    - Nothing else, because only triangles were considered.
+    - The converse of the statement.
+    - The statement for triangles in space only.
+    notes:
+    - ''
+    - An identity does not know where its letters come from.
+    - An identity has no direction.
+    - Each triangle in space lies in a plane.
+    answer: 0
+    explanation: So if the statement is false for $a, b, -c$, for example, there can be no such proof. One thinks only of the case that one wanted. But
+      an identity does not ask whether the numbers are sides. So each such proof proves too much, and this is a test for the plan of a proof before one
+      has worked it out.
+    lean:
+      status: open
+      scope: To be written.

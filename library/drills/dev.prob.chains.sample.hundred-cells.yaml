@@ -1,0 +1,179 @@
+owner: dev.prob.chains.sample.hundred-cells
+piles:
+- name: refuse
+  title: Refuse just enough
+  show: 2
+  note: '*Compare what goes there with what comes back.* The sum of all weights is not needed.'
+  items:
+  - id: dev.prob.chains.sample.hundred-cells/weights
+    marks: {purpose: build-the-chain, capability: apply, about: [prob.chains.metropolis], needs: [], world: three rooms in a row, load: 1}
+    form: numbers
+    question: Three rooms lie in a row and shall have the weights $1, 2, 3$. In each step the left or the right side is proposed, each with the chance $\frac12$.
+      (At the ends one side leads nowhere, and one stays.) With which chance does one go from the third to the second room? With which chance does one stay
+      in the third room?
+    rows:
+    - third to second
+    - stay
+    answer:
+    - 1/3
+    - 2/3
+    explanation: 'From the third room to the second one goes with the chance $\frac12 \cdot \frac23 = \frac13$, because the weight falls from $3$ to $2$.
+      So one stays with the chance $\frac23$. Check: from the second to the third room goes $2 \cdot \frac12 = 1$, and back $3 \cdot \frac13 = 1$. A refused
+      proposal means that one stays and counts this place once more. Who leaves these repetitions out draws from another distribution.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/sum
+    marks: {purpose: see-what-cancels, capability: explain, about: [prob.chains.metropolis], needs: [], world: weights without a sum, load: 1}
+    form: choice
+    question: Each of very many states has a weight that one can calculate. The sum of all weights is unknown. Why can one still use this method?
+    options:
+    - Because each step only needs the quotient of two weights.
+    - Because the sum is estimated during the walk.
+    - Because all states are visited sooner or later, and then one knows the sum.
+    - One cannot. The chances $\pi_x$ must be known.
+    notes:
+    - ''
+    - It is not needed at any moment.
+    - For a set with $7^{100}$ elements this would take far too long.
+    - Only $\frac{\pi_y}{\pi_x}$ occurs, and there the sum cancels.
+    answer: 0
+    explanation: 'The chance of a state is its weight divided by the sum. In a quotient of two chances the sum cancels. This is the reason why the method
+      is used so much: in physics, in statistics and for sets with side conditions the weights are easy, and their sum is what nobody can calculate. The
+      price is that one does not learn the sum in this way, only draws.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/greedy
+    marks: {purpose: test-a-method, capability: recognise, about: [prob.chains.metropolis], needs: [], world: colourings of a row, load: 2}
+    form: yesno
+    question: A row of three cells is coloured from left to right with $3$ colours. Each time one of the colours that the left neighbour does not have is
+      chosen, each with the same chance. Does every right colouring get the same chance?
+    answer: true
+    explanation: 'The first cell has $3$ choices and each further one has exactly $2$, whatever happened before. So each of the $12$ colourings has the
+      chance $\frac13 \cdot \frac12 \cdot \frac12$. The method was unfair when the middle cell came last, because then there were sometimes $2$ choices
+      and sometimes $1$. So it depends on whether the *number* of choices is always the same. On our grid with $9$ colours it is not, in any order: two
+      neighbours of a cell that are coloured before it can have equal or different colours.'
+    lean:
+      status: open
+      scope: To be written.
+- name: closer
+  title: Clever instructions
+  show: 2
+  note: '*Each walker alone must see the right chances.* How the two are connected is your choice.'
+  items:
+  - id: dev.prob.chains.sample.hundred-cells/count
+    marks: {purpose: count-good-and-bad, capability: apply, about: [prob.mixing.colourings.proof], needs: [], world: a ring of cells, load: 2}
+    form: numbers
+    question: A ring has $20$ cells, each with two neighbours, and there are $6$ colours. Two colourings differ in one cell. The two walkers use the exchange
+      at the neighbours. By at least how much does the average number of differences fall in one step, as a fraction with the denominator $120$?
+    rows:
+    - good instructions, at least
+    - harmful ones, at most
+    - fall in 120ths, at least
+    answer:
+    - 4
+    - 2
+    - 2
+    explanation: There are $20 \cdot 6 = 120$ instructions. At the cell itself at least $6 - 2 = 4$ colours make the two equal. At each of the $2$ neighbours
+      one colour may do harm. So the average falls from $1$ to at most $1 - \frac{4 - 2}{120}$. Without the exchange there would be $4$ harmful instructions,
+      and nothing would be gained. In general the condition is that there are more than twice as many colours as neighbours.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/allowed
+    marks: {purpose: know-the-rule, capability: explain, about: [prob.mixing.coupling], needs: [], world: two walkers, load: 2}
+    form: choice
+    question: At a neighbour of the cell $v$ the second walker reads "blue" for "red" and "red" for "blue". Why is this not cheating?
+    options:
+    - For the second walker each colour still comes with the same chance.
+    - Because red and blue do not matter for the colouring.
+    - Because the first walker does not know about it.
+    - Because in the long run the errors cancel.
+    notes:
+    - ''
+    - They matter very much. They are the two colours of $v$.
+    - The walkers know nothing. What matters are the chances.
+    - There is no error at any step.
+    answer: 0
+    explanation: The rule of the chain says that each cell and each colour are chosen with the same chance. A list in which two names are exchanged still
+      has every name once. So the second walker, looked at alone, is a true copy of the chain. One may change the instructions in any way that only permutes
+      them. It would be cheating to read "blue" for both, because then red would never come.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/same
+    marks: {purpose: compare-two-couplings, capability: recognise, about: [prob.mixing.colourings.proof], needs: [], world: nine colours on a grid, load: 2}
+    form: choice
+    question: On the grid with $9$ colours both walkers get the same instruction, and the grids differ in one cell. What can one say with the estimate of
+      the text?
+    options:
+    - 'Nothing useful: the average number of differences could grow to $1 + \frac3{900}$.'
+    - The walkers drift apart for ever.
+    - The chain does not forget its start.
+    - The average falls, only more slowly.
+    notes:
+    - ''
+    - The estimate is only a bound from above. It does not say that they really drift apart.
+    - The chain is the same as before. Only our way to compare two walkers is worse.
+    - For this there would have to be more good than harmful instructions. But one can only be sure of $5$ good ones, and there may be $8$ harmful ones.
+    answer: 0
+    explanation: 'A failed proof says nothing about the chain. The same chain forgets its start within a few thousand steps, as the better connection shows.
+      This is a typical situation: the time is a property of the chain, and the bound is a property of the connection that one has found. With the same
+      instructions one would need more than $3\Delta$ colours in this estimate, here at least $13$.'
+    lean:
+      status: open
+      scope: To be written.
+- name: pairs
+  title: All pairs
+  show: 2
+  note: '*An average number of differences bounds a chance.* If they differ at all, there is at least one difference.'
+  items:
+  - id: dev.prob.chains.sample.hundred-cells/ring
+    marks: {purpose: use-the-theorem, capability: apply, about: [prob.mixing.colourings], needs: [], world: a ring of cells, load: 1}
+    form: numbers
+    question: For a ring with $20$ cells and $6$ colours, how many steps does the theorem ask for, if the distance shall be at most $e^{-3}$? Take $\log
+      20 \approx 3$.
+    rows:
+    - steps
+    answer:
+    - 360
+    explanation: Here $n = 20$, $\Delta = 2$, $q = 6$. So $\frac q{q - 2\Delta}n = \frac62 \cdot 20 = 60$, and $\log\frac n\varepsilon = \log20 + 3 \approx
+      6$. This makes $360$ steps, $18$ for each cell. There are more than $9 \cdot 10^{13}$ colourings of this ring. The number of steps grows with the
+      number of cells and hardly more, while the number of colourings is multiplied by about $5$ with each new cell.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/one
+    marks: {purpose: go-from-mean-to-chance, capability: explain, about: [prob.mixing.path-coupling.proof], needs: [], world: two walkers, load: 1}
+    form: choice
+    question: After some time two walkers have $0.02$ differences on average. What can you say about the chance that their colourings are different?
+    options:
+    - It is at most $0.02$.
+    - It is exactly $0.02$.
+    - It is at least $0.02$.
+    - Nothing, since a number of differences is always whole.
+    notes:
+    - ''
+    - If they differ in several cells at once, the chance is smaller than the average.
+    - The average can come from few cases with many differences.
+    - The single numbers are whole, and for this reason the bound holds.
+    answer: 0
+    explanation: 'Whenever the colourings are different, the number of differences is at least $1$. So the average is at least the chance to be different.
+      If one difference counted only one half, this would not work. The same small argument is used very often in probability: a chance is bounded by an
+      average of a number that can only be $0, 1, 2, \ldots$'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.prob.chains.sample.hundred-cells/proper
+    marks: {purpose: watch-the-path, capability: recognise, about: [prob.mixing.path-coupling], needs: [], world: two colourings, load: 2}
+    form: yesno
+    question: Two right colourings of a grid differ in exactly two cells that lie side by side. Can one always change one into the other cell by cell, such
+      that the colouring in between is right as well?
+    answer: false
+    explanation: Let the two cells be red and blue in the first colouring and blue and red in the second. After one change both would be red or both blue.
+      So the colouring in between is wrong. This is why the chain of the text is defined on all colourings, right or wrong. The wrong ones are only used
+      in the proof, as steps on the way. Whoever begins with a right colouring never leaves the right ones.
+    lean:
+      status: open
+      scope: To be written.

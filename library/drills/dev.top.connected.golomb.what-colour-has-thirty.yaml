@@ -1,0 +1,305 @@
+owner: dev.top.connected.golomb.what-colour-has-thirty
+piles:
+- name: rows
+  title: Which sets are open?
+  show: 2
+  place: after the note on where the space comes from
+  note: '*Ask each number for its step.* A set is open if every single one of its numbers finds a permitted step that keeps
+    the row inside. One number that finds none is enough to spoil it.'
+  items:
+  - id: dev.top.connected.golomb.what-colour-has-thirty/which-are-open
+    marks:
+      purpose: decide-open-rows
+      capability: recognise
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 3
+      belief: A set that is described by remainders is open.
+    form: choice
+    many: true
+    question: In the space of rows a set of positive whole numbers is open if it contains with each of its numbers $a$ a row
+      $a, a + b, a + 2b, \dots$ whose step $b$ has no common factor with $a$. Which sets are open?
+    options:
+    - all odd numbers
+    - all even numbers
+    - all numbers that are not multiples of $3$
+    - all numbers that are not multiples of $4$
+    - all numbers greater than $100$
+    - all prime numbers
+    notes:
+    - ''
+    - Which steps may $2$ choose?
+    - ''
+    - Which steps may $2$ choose, and which remainders after division by $4$ occur?
+    - ''
+    - Is $a + ab$ a prime number?
+    answer:
+    - 0
+    - 2
+    - 4
+    explanation: An odd number chooses $2$, a number that is not a multiple of $3$ chooses $3$, and in the fifth set every
+      number may choose $1$. The number $2$ must choose an odd step $b$, so $2 + b$ is odd and one of $2 + b \cdot k$ is a
+      multiple of $4$. A row with the step $b$ that starts at $a$ contains $a + ab = a(1 + b)$, and for a prime number $a$
+      this is no prime.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/keep-apart
+    marks:
+      purpose: separate-by-rows
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: Any prime number that divides neither of them does it.
+    form: numbers
+    question: Two numbers $x$ and $y$ are to be kept apart by two rows $B(x, p)$ and $B(y, p)$ with the same step $p$, a prime
+      number that divides neither of them. Which is the smallest $p$ that does it?
+    rows:
+    - $x = 1$, $y = 2$
+    - $x = 3$, $y = 5$
+    - $x = 4$, $y = 9$
+    answer:
+    - '3'
+    - '7'
+    - '7'
+    explanation: 'The rows are disjoint exactly if $p$ does not divide $y - x$. For $1$ and $2$ the prime $2$ divides $y$,
+      and $3$ does it. For $3$ and $5$ the primes $2$, $3$ and $5$ are excluded, since $2$ divides the difference. For $4$
+      and $9$ the primes $2$, $3$ and $5$ are excluded in the same way: $5$ divides the difference.'
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/finite-sets-closed
+    marks:
+      purpose: decide-open-rows
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: In a strange topology single points are not closed.
+    form: yesno
+    question: Is every finite set of numbers closed in the space of rows?
+    answer: true
+    explanation: Let $F$ be finite and $a$ outside $F$. A prime number $p$ that is greater than $a$ and all numbers of $F$
+      is a permitted step for $a$. The row $a, a + p, \dots$ contains no number of $F$, because all its numbers except $a$
+      are greater than $p$. So the numbers outside $F$ form an open set.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/all-steps-allowed
+    marks:
+      purpose: the-condition-holds-it
+      capability: explain
+      about:
+      - top.connected.golomb
+      - top.nearness.eg-progressions
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: The space holds together because there are so many rows.
+    form: yesno
+    question: 'Change the rule: each number may choose *every* step $b \ge 1$, also one with a common factor. Can the positive
+      whole numbers now be painted in two colours, both used, so that each number has a row in its own colour?'
+    answer: true
+    explanation: Let every number choose the step $2$, and paint the even numbers blue and the odd ones red. The condition
+      on common factors is what holds the space together.
+    lean:
+      status: open
+      scope: To be written.
+- name: touching
+  title: What touches a row?
+  show: 2
+  place: after the theorem on multiples of the step
+  note: '*Look at the remainders.* A number $m$ touches the row $B(a, b)$ if no permitted step of $m$ can avoid the remainder
+    of $a$. So ask which prime numbers divide $m$ and $b$.'
+  items:
+  - id: dev.top.connected.golomb.what-colour-has-thirty/smallest-common
+    marks:
+      purpose: common-touching-number
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: Only the product of the two steps touches both.
+    form: numbers
+    question: Let $B(a, b)$ be the row $a, a + b, a + 2b, \dots$ The numbers that are multiples of both steps touch both rows.
+      Which is the smallest positive number that is a multiple of both steps?
+    rows:
+    - $B(1, 4)$ and $B(5, 6)$
+    - $B(2, 9)$ and $B(3, 10)$
+    - $B(7, 10)$ and $B(4, 15)$
+    answer:
+    - '12'
+    - '90'
+    - '30'
+    explanation: One needs the least common multiple of the steps. For $4$ and $6$ it is $12$, for $9$ and $10$ it is $90$.
+      The product always works, but it need not be the smallest. Smaller numbers may touch both rows too, but not for this
+      reason.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/touch-odd
+    marks:
+      purpose: touching-a-row
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: An open set of remainders is closed too.
+    form: yesno
+    question: In the space of rows, does the number $6$ touch the set of all odd numbers?
+    answer: true
+    explanation: A permitted step of $6$ is odd. So the row $6, 6 + b, 6 + 2b, \dots$ contains the odd number $6 + b$. Indeed
+      $6$ is a multiple of $2$, and the odd numbers form the row $B(1, 2)$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/touch-more
+    marks:
+      purpose: touching-a-row
+      capability: explain
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 3
+      belief: Only multiples of the step touch the row.
+    form: yesno
+    question: The number $3$ is no multiple of $9$. Does it touch the row $B(6, 9) = \lbrace 6, 15, 24, \dots \rbrace$, if
+      every permitted step of $3$ is considered? (Here $6$ and $9$ have a common factor, so this row is not one of the open
+      ones.)
+    answer: true
+    explanation: A permitted step $b$ of $3$ is not a multiple of $3$, so it has no common factor with $9$. So the numbers
+      $3 + kb$ run through all remainders after division by $9$, and some of them leave the remainder $6$. It is enough that
+      $m$ is divisible by every *prime number* that divides the step.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/which-spaces
+    marks:
+      purpose: stronger-than-connected
+      capability: recognise
+      about:
+      - top.connected.golomb
+      needs: []
+      world: any space
+      load: 2
+      belief: In every connected space open sets touch each other.
+    form: choice
+    many: true
+    question: In which connected spaces are any two nonempty open sets touched by a common point?
+    options:
+    - the interval $[0, 1]$
+    - the space of rows
+    - the space with two points in which only the empty set, one single point and the whole are open
+    - the plane
+    notes:
+    - Take small intervals at the two ends.
+    - ''
+    - ''
+    - Take two small discs.
+    answer:
+    - 1
+    - 2
+    explanation: In a space with a distance and at least two points one can take two small balls whose closures are disjoint.
+      In the space with two points the open sets that are not empty both contain the open point, so it touches both.
+    lean:
+      status: open
+      scope: To be written.
+- name: functions
+  title: What can functions see?
+  show: 1
+  place: after the question about functions
+  note: '*Open sets or functions?* Both can keep points apart, and they are not equally strong. A function that tells two
+    points apart gives two disjoint open sets. The way back is the difficult one.'
+  items:
+  - id: dev.top.connected.golomb.what-colour-has-thirty/from-function-to-sets
+    marks:
+      purpose: functions-and-open-sets
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: any space
+      load: 1
+      belief: Functions and open sets have nothing to do with each other.
+    form: yesno
+    question: Let $f$ be a continuous real function on a space with $f(x) \ne f(y)$. Do $x$ and $y$ always lie in disjoint
+      open sets?
+    answer: true
+    explanation: Let $c$ be halfway between $f(x)$ and $f(y)$. The points with $f < c$ and the points with $f > c$ form two
+      disjoint open sets. One contains $x$ and the other $y$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/urysohn-too-soon
+    marks:
+      purpose: functions-and-open-sets
+      capability: reconstruct
+      about:
+      - top.connected.golomb
+      needs: []
+      world: any space
+      load: 2
+      belief: Two disjoint open sets are enough for a function.
+    form: fault
+    question: 'Someone claims: *in a space where any two points lie in disjoint open sets, some continuous real function tells
+      two given points $x \ne y$ apart.* Which is the first line that does not follow?'
+    lines:
+    - Choose disjoint open sets $U$ and $V$ with $x$ in $U$ and $y$ in $V$.
+    - Let $f$ be $0$ on $U$ and $1$ on $V$.
+    - On the points that remain, one can choose values between $0$ and $1$ so that $f$ is continuous.
+    - Then $f(x) = 0$ and $f(y) = 1$.
+    answer: 2
+    explanation: A point that touches both $U$ and $V$ would need the value $0$ and the value $1$. In the space of rows there
+      is always such a point. In a space with a distance one can choose $U$ and $V$ smaller, and then there is a way.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/countable-interval
+    marks:
+      purpose: maps-out-are-constant
+      capability: apply
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 1
+      belief: A countable space has many continuous functions.
+    form: yesno
+    question: Is there a continuous map from the space of rows *onto* a set of two or more real numbers?
+    answer: false
+    explanation: Every continuous map from it to a space with a distance is constant. So the image has exactly one point.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.top.connected.golomb.what-colour-has-thirty/into-the-space
+    marks:
+      purpose: no-paths-inside
+      capability: explain
+      about:
+      - top.connected.golomb
+      needs: []
+      world: whole numbers
+      load: 2
+      belief: In a connected space there is at least one path.
+    form: yesno
+    question: Is every continuous map from $[0, 1]$ *into* the space of rows constant? You may use that in $[0, 1]$ a union
+      of countably many disjoint closed sets, at least two of them not empty, is never the whole interval.
+    answer: true
+    explanation: Single numbers are closed in the space of rows. So the points of $[0, 1]$ that are sent to a given number
+      form a closed set, and these countably many disjoint sets fill the interval. By the fact that you may use only one of
+      them is not empty. So this space is connected, and nobody can walk in it at all.
+    lean:
+      status: open
+      scope: To be written.

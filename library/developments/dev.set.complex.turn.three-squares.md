@@ -152,7 +152,7 @@ $$z\longmapsto c+u(z-c),\qquad|u|=1 .$$
 
 Multiplied out, this is $uz+b$ with $b=c-uc$. So if $u\ne1$, each map $z\mapsto uz+b$ is a turn: its centre is the point that it leaves in its place, and $c=\frac b{1-u}$. If $u=1$, it is a shift by $b$.
 
-With this the plane can be calculated. If one turns first about one point and then about another one, $z\mapsto u(vz+b)+d$, there is the factor $uv$ in front of $z$. So the angles add, wherever the centres are. If $uv\ne1$, the result is one turn about a third point. If $uv=1$, nothing is left of the turning and only a shift remains.
+With this the plane can be calculated. If one turns first about one point and then about another one, $z\mapsto u(vz+b)+d$, there is the factor $uv$ in front of $z$. So the angles add, wherever the centres are. If $uv\ne1$, the result is one turn about the point $\frac{ub+d}{1-uv}$. If $uv=1$, nothing is left of the turning and only a shift remains.
 
 :::pause
 A pirate's letter says: walk from the gallows $g$ to the oak $p$, turn right by a right angle, walk as far again, and put in a stake. Do the same with the pine $q$, but turn left. The treasure lies half way between the stakes. The gallows is gone. Write down both stakes as numbers and find the treasure.

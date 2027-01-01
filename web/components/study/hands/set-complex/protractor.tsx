@@ -10,7 +10,7 @@ import "./complex.css";
 
 type Three = [Pair, Pair, Pair];
 const BEGIN: Three[] = [[[1, 1], [2, 1], [3, 1]], [[6, 5], [7, 4], [8, 3]], [[2, 1], [4, 1], [8, 1]]];
-const NAMES = ["three squares", "almost", "half as much"];
+const NAMES = ["three squares", "almost", "try to make 45°"];
 const S = 46; // one square of the paper
 const at = ([x, y]: Pair): [number, number] => [20 + x * S, 266 - y * S];
 const [CX, CY, R] = [220, 180, 150];

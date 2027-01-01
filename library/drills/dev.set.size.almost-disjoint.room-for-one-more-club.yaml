@@ -1,0 +1,259 @@
+owner: dev.set.size.almost-disjoint.room-for-one-more-club
+piles:
+- name: bounds
+  title: Is there a bound?
+  show: 2
+  place: after the paragraph on clubs with at most n common members
+  note: >-
+    *Name a club by its smallest members.* If two different clubs can never share the name, there are only as many
+    clubs as names. This works if one number bounds the common members of *all* pairs.
+  items:
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/how-many-smallest
+    marks:
+      purpose: name-by-members
+      capability: apply
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: sets of numbers
+      load: 1
+      belief: With n common members, n smallest members are enough.
+    form: numbers
+    question: >-
+      Any two different sets of a collection of infinite sets of natural numbers have at most $4$ members in common.
+      One names each set by its $k$ smallest members. How large must $k$ be, at least, so that different sets have
+      different names in *every* such collection?
+    rows:
+    - $k$
+    answer:
+    - 5
+    explanation: >-
+      If two sets had the same $5$ smallest members, they would have $5$ common ones, which is too many. With $k=4$
+      it can go wrong: two sets may both begin with $1,2,3,4$ and have nothing else in common.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/lines-of-points
+    marks:
+      purpose: name-by-members
+      capability: recognise
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: sets of points
+      load: 2
+      belief: Any collection of infinite sets with finite intersections may be uncountable.
+    form: choice
+    many: true
+    question: >-
+      The members are the points of the plane with rational coordinates, which form a countable set. Which of these
+      collections are certainly countable?
+    options:
+    - >-
+      a collection of sets that each consist of all rational points of a line with at least two such points
+    - >-
+      a collection of sets that each consist of all rational points of a circle with at least three such points
+    - a collection of infinite sets, any two of which have only finitely many common points
+    - a collection of non-empty sets, no two of which have a common point
+    notes:
+    - ''
+    - How many points can two circles have in common?
+    - Is there a bound for all pairs?
+    - ''
+    answer:
+    - 0
+    - 1
+    - 3
+    explanation: >-
+      Two straight lines have at most one common point, and two circles at most two. So a line is known from two
+      of its points and a circle from three. For the third collection no bound is given, and it can be uncountable.
+      The last one has no common points at all, and each set can be named by one of its points.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/fault-no-bound
+    marks:
+      purpose: name-by-members
+      capability: explain
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: sets of numbers
+      load: 2
+      belief: Finite for each pair means bounded for all pairs.
+    form: fault
+    question: >-
+      Any two different sets of a collection of infinite sets of natural numbers have only finitely many common members.
+      Which is the first line that does not follow?
+    lines:
+    - >-
+      For any two different sets $A$ and $B$ of the collection the number of common members is finite.
+    - So there is a number $n$ such that any two different sets have at most $n$ common members.
+    - So different sets have different $n+1$ smallest members.
+    - The finite sets of natural numbers fit into a list, so the collection is countable.
+    answer: 1
+    explanation: >-
+      For each pair there is a number, but these numbers may be larger and larger for other pairs. Nothing says
+      that one $n$ is large enough for all. Indeed the conclusion can be false.
+    lean:
+      status: open
+      scope: To be written.
+- name: branches
+  title: Where do they part?
+  show: 2
+  place: after the pause on bounds
+  note: >-
+    *Only one way back.* To find out where two branches part, take a member of the one that the other has not.
+    Halve and round down until you come to a common member for the first time. This is the last one that they share,
+    and all earlier ones are common too.
+  items:
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/common-members
+    marks:
+      purpose: follow-branches
+      capability: apply
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: numbers
+      load: 2
+      belief: Two branches with a late common member can differ before it.
+    form: numbers
+    question: >-
+      A club begins with $1$, and after $n$ comes $2n$ or $2n+1$. One club contains $20$, and another contains $23$.
+      What is the largest member that both clubs *must* have in common, and how many common members does this give
+      together with the earlier ones?
+    rows:
+    - largest common member
+    - number of common members
+    answer:
+    - 5
+    - 3
+    explanation: >-
+      Going back from $20$ one finds $10,5,2,1$, and from $23$ one finds $11,5,2,1$. So $5$ is common, and then
+      $2$ and $1$ too. After $5$ the one club goes on with $10$ and the other with $11$, and they never meet again.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/which-subset-is-club
+    marks:
+      purpose: follow-branches
+      capability: recognise
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: numbers
+      load: 1
+      belief: Any growing sequence is a branch.
+    form: choice
+    many: true
+    question: >-
+      A club begins with $1$, and after the member $n$ comes $2n$ or $2n+1$. Which of these can be the beginning
+      of a club?
+    options:
+    - $1,3,6,12,25$
+    - $1,2,5,11,22$
+    - $1,2,4,7,14$
+    - $1,7,14,28$
+    notes:
+    - ''
+    - ''
+    - What comes before $7$?
+    - What comes after $1$?
+    answer:
+    - 0
+    - 1
+    explanation: >-
+      Each member must be the half of the next one, rounded down. In $1,3,6,12,25$ this is so. In $1,2,5,11,22$
+      too. In $1,2,4,7$ the half of $7$, rounded down, is $3$ and not $4$. And $3$ cannot be left out between $1$
+      and $7$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/three-ways
+    marks:
+      purpose: follow-branches
+      capability: explain
+      about:
+      - set.size.almost-disjoint
+      needs: []
+      world: trees
+      load: 2
+      belief: The proof needs exactly two ways on at each place.
+    form: yesno
+    question: >-
+      In another tree each place has *ten* ways on, one for each digit, and still only one way back to the top. A club consists
+      of the places on one endless branch. Do different clubs still have only finitely many common members?
+    answer: true
+    explanation: >-
+      It was used that every place except the top has only one place before it, and that one comes back to the top
+      after finitely many steps. So if two branches meet at a place, they agree up to it,
+      and after they have parted they never meet again. How many ways lead on does not matter for this. The branches
+      are the endless rows of digits, and there are again as many as real numbers.
+    lean:
+      status: open
+      scope: To be written.
+- name: chains
+  title: Is there a next one?
+  show: 2
+  place: after the part on chains
+  note: >-
+    *Look for the next one.* Whoever wants to take a new member from the next set must first show that there is a next set. In a
+    chain with one set for each fraction, or for each real number, there is none.
+  items:
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/which-chains
+    marks:
+      purpose: next-step
+      capability: recognise
+      about:
+      - set.size.false-chain
+      needs: []
+      world: chains of sets
+      load: 2
+      belief: A chain with a next set after each set can be uncountable.
+    form: choice
+    many: true
+    question: Each of these collections is a chain of sets of fractions. Which of them are uncountable?
+    options:
+    - for each real $x$ the fractions below $x$
+    - for each natural number $n$ the fractions below $n$
+    - for each fraction $r$ the fractions below $r$
+    - for each real $x>0$ the fractions between $-x$ and $x$
+    notes:
+    - ''
+    - How many sets are these?
+    - How many sets are these?
+    - ''
+    answer:
+    - 0
+    - 3
+    explanation: >-
+      In the first there is one set for each real number, and in the last one for each positive real number. Both
+      are uncountably many. Different numbers give different sets, since a fraction between two of the numbers belongs
+      only to the larger set. In the second there is one set for each natural number. In the third
+      there is one for each fraction, and the fractions fit into a list, although no set of this chain has a next
+      one.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.size.almost-disjoint.room-for-one-more-club/new-number
+    marks:
+      purpose: next-step
+      capability: explain
+      about:
+      - set.size.false-chain
+      needs: []
+      world: chains of sets
+      load: 3
+      belief: Between two sets of a chain lie finitely many others.
+    form: yesno
+    question: >-
+      For each real $x$ let $C_x$ be the set of the fractions below $x$. Can one choose for each $x$ a fraction
+      $q_x$ that lies in no $C_y$ with $y\le x$ and in every $C_y$ with $y>x$?
+    answer: false
+    explanation: >-
+      For irrational $x$ there is no such fraction. If $q_x$ is not below $x$, then $q_x>x$, since $x$ is not a
+      fraction. Take $y$ between $x$ and $q_x$. Then $q_x$ is not in $C_y$, although $y>x$. In general such a choice
+      would give different fractions for different $x$, and there are not enough fractions.
+    lean:
+      status: open
+      scope: To be written.

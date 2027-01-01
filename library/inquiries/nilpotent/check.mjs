@@ -34,7 +34,7 @@ for (const [u, v] of X.swaps) { // each puzzle can be solved by the rules of the
 }
 
 // ---- longer pieces
-for (const k of range(6)) { const u = X.turn(k), v = X.other(u); assert.equal(X.parts(u, v), k + 1); if (k) assert.equal(times(u, "a" + "b".repeat(k)) - times(v, "a" + "b".repeat(k)), 2 ** (((k - 1) * (k - 2)) / 2)); }
+for (const k of range(7)) { const u = X.turn(k), v = X.other(u); assert.equal(X.parts(u, v), k + 1); if (k) assert.equal(times(u, "a" + "b".repeat(k)) - times(v, "a" + "b".repeat(k)), 2 ** (((k - 1) * (k - 2)) / 2)); }
 assert.equal(X.turn(3), "abbabaab");
 eq([at("abbabaab", "a"), at("abbabaab", "b")], [[1, 4, 6, 7], [2, 3, 5, 8]]);
 for (const k of [1, 2, 3, 4, 5, 6]) { const u = X.turn(k); for (const d of range(k)) assert.equal(sum(at(u, "a").map((i) => i ** d)), sum(at(u, "b").map((i) => i ** d))); assert.notEqual(sum(at(u, "a").map((i) => i ** k)), sum(at(u, "b").map((i) => i ** k))); }

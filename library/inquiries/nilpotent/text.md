@@ -508,7 +508,7 @@ So at most a quarter of all $x$ commute with everything, and each other one with
 :::
 
 :::found
-Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is the direct product of its Sylow subgroups, one group of prime-power order for each prime that divides its order. So its elements of coprime orders commute, and for finite groups this is also a test.
+Together, the groups of class at most $k$ see exactly the pieces with at most $k$ letters. Counting on a clock with $p$ hours gives finite groups with a power of $p$ as the number of elements. A finite nilpotent group is a direct product of groups, one for each prime that divides its order, and the number of elements of each is a power of its prime. So its elements of coprime orders commute, and for finite groups this is also a test.
 :::
 
 # What stays silent

@@ -8,7 +8,7 @@
   lean: { status: open, scope: To be written. }
 - id: rings
   place: 'Try rings, try wheels, try twothree'
-  claim: 'A $p \times q$ board can be covered by $1 \times n$ and $n \times 1$ strips, $n \ge 2$, exactly if $n \mid p$ or $n \mid q$. It can be covered by $2 \times 3$ and $3 \times 2$ rectangles exactly if $2$ divides a side, $3$ divides a side and neither side is $1$. A rectangle that is divided into rectangles each of which has an integer side has an integer side.'
+  claim: 'Let $p, q \ge 1$. A $p \times q$ board can be covered by $1 \times n$ and $n \times 1$ strips, $n \ge 2$, exactly if $n \mid p$ or $n \mid q$. It can be covered by $2 \times 3$ and $3 \times 2$ rectangles exactly if $2$ divides a side, $3$ divides a side and neither side is $1$. A rectangle that is divided into finitely many rectangles with sides parallel to its own, each of which has an integer side, has an integer side.'
   lean: { status: open, scope: To be written. }
 - id: gold
   place: 'The laws "What adds up", "No tray of threes" and "Up minus down", try close, try add, try gold, try head'
@@ -39,8 +39,8 @@
   claim: 'A nonempty reduced word that is trivial in $\langle a,b,c,d \mid [a,b][c,d]\rangle$ contains six cyclically consecutive letters of the relator or of its inverse. So a trivial word of length $L$ has an area of at most $L/4$.'
   lean: { status: open, scope: To be written. }
 - id: middle
-  place: 'Try hole'
-  claim: 'For $N = 3k+1$ the region $T_N$ without its middle cell can be tiled by bars. For $N = 4$ this holds for no other cell.'
+  place: 'Try hole, the law "Only the middle", try cutopen, try shift, try descend'
+  claim: 'For $N = 3k+1$, $k \ge 0$, the region $T_N$ without one cell can be tiled by bars exactly if this is the middle cell.'
   lean: { status: open, scope: To be written. }
 - id: bound
   place: 'Try bound, try witness'
@@ -52,5 +52,5 @@
   lean: { status: open, scope: To be written. }
 - id: lid
   place: 'Try lid'
-  claim: 'If the edges of a cell decomposition of the sphere are labelled by elements of a group and the boundary words of all faces but one are trivial, so is the last one. For the torus this is false, also for the decomposition into nine squares in which each face has four different corners.'
+  claim: 'Let the sphere be divided into finitely many closed discs, whose boundaries are simple closed walks in a finite graph. If the edges are labelled by elements of a group and the boundary words of all faces but one are trivial, so is the last one. For the torus this can fail, also for the decomposition into nine squares in which each face has four different corners.'
   lean: { status: open, scope: To be written. }

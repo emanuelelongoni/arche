@@ -96,7 +96,7 @@ The number of right hats hardly ever goes far from $1$. In [about $37$ of $100$ 
 
 [^none]: The chance that nobody gets their own hat is $1 - 1 + \frac1{2!} - \frac1{3!} + \dots \pm \frac1{n!}$. This comes very fast to $\frac1e \approx 0.368$. For ten guests it is already right to seven decimal places.
 
-If any two of the variables are independent, then $E(X_iX_j) = E(X_i)E(X_j)$ for $i \ne j$, and everything mixed cancels. So the variances may be added, and this needs only the pairs. [Are pairs always enough?](/read/dev.prob.independence.room.the-lamp)
+If every two of the variables are independent, then $E(X_iX_j) = E(X_i)E(X_j)$ for $i \ne j$, and everything mixed cancels. So the variances may be added, and this needs only the pairs. [Are pairs always enough?](/read/dev.prob.independence.room.the-lamp)
 
 ## Only sums
 
@@ -155,12 +155,14 @@ Choose a shape for which chance has nothing left to decide.
 A ring with the diameter $d$. Wherever it falls, it meets the lines in exactly two points. Its length is $\pi d$. So $2 = c \cdot \pi d$, and $c = \frac2{\pi d}$.
 :::
 
-[The needle][^needle] of the length $d$ crosses at most one line, except with the chance $0$. So its average is a chance, and it is $\frac2\pi \approx 0.64$. *Throw a needle often enough, and it will tell you $\pi$, roughly.* This is *Buffon's needle*, and [the bent wires](/atom/geo.integral.buffon) are an idea of Barbier.
+[The ring is not made of straight pieces][^ring], but it may be used here as well. [The needle][^needle] of the length $d$ crosses at most one line, except with the chance $0$. So its average is a chance, and it is $\frac2\pi \approx 0.64$. *Throw a needle often enough, and it will tell you $\pi$, roughly.* This is *Buffon's needle*, and [the bent wires](/atom/geo.integral.buffon) are an idea of Barbier.
 
 [^needle]: ![needle]
   A needle, a bent wire and a ring with the diameter $d$. The dots are the crossings.
 
-[^monotone]: The average for a straight piece does not fall when it gets longer, and for two pieces the averages add up. Only multiples of the length do this. The ring is not straight anywhere, but it lies between two polygons with many sides. The inner one meets the lines at most twice, except with the chance $0$, and the outer one at least twice. Both lengths come as near to $\pi d$ as one likes. The throws cannot be listed, but averages may be added here as well.
+[^ring]: The ring lies between two polygons with many sides. The inner one meets the lines at most twice, except with the chance $0$, and the outer one at least twice. Both lengths come as near to $\pi d$ as one likes. The throws cannot be listed, but averages may be added here as well.
+
+[^monotone]: The average for a straight piece does not fall when it gets longer, and for two pieces the averages add up. Only multiples of the length do this.
 
 ## An average that proves something
 

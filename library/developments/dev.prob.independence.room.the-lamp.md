@@ -50,7 +50,7 @@ Now the two sheets are easy to make. The first friend tosses a coin for each squ
 
 ::live prob-independence/own-sheets
 
-A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw, as long as you do not look at the first sheet to decide what to draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
+A fair coin that is turned over is a fair coin. So the second sheet stays noise, whatever you draw, as long as you do not look at either sheet to decide what to draw. *Each friend alone knows nothing at all about the picture, and together they know it.* This way of hiding a message is called the [*one-time pad*][^pad].
 
 [^pad]: The first sheet is the key, and the second one is the message in cipher. No computer can read the cipher alone, since every picture gives this sheet with the same chance. But use the key only once! Two ciphers with the same key agree exactly where the two pictures agree.
 
@@ -83,7 +83,7 @@ Let $X_1, \dots, X_n$ be random variables on a finite probability space, $n \ge 
 
 (a) If $X_1, \dots, X_n$ are independent, then $m \ge 2^n$.
 
-(b) If any two of them are independent, then $m \ge n + 1$.
+(b) If every two of them are independent, then $m \ge n + 1$.
 
 (c) For $n = 2^k - 1$ with $k \ge 1$, the $n + 1$ outcomes of $k$ tosses of a fair coin are enough for $n$ variables that are $0$ or $1$ with the chance $\frac12$ each, and of which any two are independent.
 :::

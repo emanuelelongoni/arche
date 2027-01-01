@@ -69,7 +69,7 @@ Let $P$ be a probability on the positive whole numbers, and for each prime $p$ l
 (c) Conversely let numbers $c_p$ with $0 \le c_p < 1$ be given, with $\sum_p c_p$ finite. Then there is a probability on the positive whole numbers for which the exponents $v_p$ of all primes are independent, with $P(v_p = k) = (1 - c_p)\,c_p^{\,k}$ for $k \ge 0$, where $0^0 = 1$. In particular $p$ divides the number with the chance $c_p$.
 :::
 
-Part (b) we have seen. For part (a), remember that every number has only finitely many prime factors. So for some $x$ the chance that no prime above $x$ divides the number is larger than $\frac12$. Hence $(1 - c_{p_1}) \cdots (1 - c_{p_r}) > \frac12$ for any primes $p_1, \dots, p_r$ above $x$. Since $1 - c \le e^{-c}$, this gives $c_{p_1} + \dots + c_{p_r} < \ln 2$, however many of them one takes.
+Part (b) we have seen. For part (a), remember that every number has only finitely many prime factors. So for some $x$ the chance that no prime above $x$ divides the number is larger than $\frac12$. Hence $(1 - c_{p_1}) \cdots (1 - c_{p_r}) > \frac12$ for any different primes $p_1, \dots, p_r$ above $x$. Since $1 - c \le e^{-c}$, this gives $c_{p_1} + \dots + c_{p_r} < \ln 2$, however many of them one takes.
 
 So perfect draws exist, and there are very many of them: any chances $c_p$ strictly between $0$ and $1$ will do, if only their sum is finite. Part (c) builds the number: [each prime tosses a coin of its own][^build] to say how often it wants to be in it.
 

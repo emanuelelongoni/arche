@@ -23,7 +23,7 @@ Do it a few times, each time in another way. Now look at each town. What has hap
 
 A connected graph without cycles is called a [tree](/read/dev.comb.graphs.trees.hold-together). If it has all the vertices of a graph and some of its edges, it is a *spanning tree* of this graph. You have made one.
 
-In a tree there is exactly one way from each place to each other place. So there is exactly one way from a town to the capital. It begins at the town, and its next stop can only be one of the stations of this town, for from the town there are no other lines. *This station is the one that the town has chosen.*
+In a tree there is exactly one way from each place to each other place, since two ways would contain a round trip. So there is exactly one way from a town to the capital. It begins at the town, and its next stop can only be one of the stations of this town, for from the town there are no other lines. *This station is the one that the town has chosen.*
 
 And now think of infinitely many towns. Let sets $X_i$ be given, one for each $i$ in some set $I$, and none of them empty. Make a town for each $i$, and for each element of $X_i$ a station in this town. Add a capital and the lines as above. The graph is connected, since no town is without a station. If it has a spanning tree, we can read off an element of every $X_i$: the first stop on the way from the town $i$ to the capital. This is a rule. Nobody has to choose anything.
 
@@ -73,7 +73,7 @@ For the first way one needs an idea each time. One looks for one object that is 
 
 Recall [the town without dead ends](/read/dev.set.choice.dependent.town-without-dead-ends). From every square at least one street leads on, and the axiom of *dependent choice* says that there is an endless walk. Now we shall find this walk with a theorem of analysis.
 
-[Baire's theorem](/read/dev.top.most.baire.keep-some-room) says: in a complete metric space countably many dense open sets have a dense intersection. So if the space is not empty, there is a point that lies in all of them. Its proof takes a ball, in this a smaller one, in this again a smaller one. That is one choice after another, and dependent choice pays for it.
+[Baire's theorem](/read/dev.top.most.baire.keep-some-room) says: in a complete metric space countably many dense open sets have a dense intersection. So if the space is not empty, there is a point that lies in all of them. (If these words are new to you, read on. For the one space that we need we shall say them again with simpler ones.) Its proof takes a ball, in this a smaller one, in this again a smaller one. That is one choice after another, and dependent choice pays for it.
 
 For the way back we need a space and countably many dense open sets.
 
@@ -87,6 +87,8 @@ So we ask for less. Let the points of the space be *all* endless sequences $s=(s
 
 [^cauchy]: If the distance of two sequences is less than $2^{-k}$, they agree at the places $0,\dots,k$. So in a Cauchy sequence of sequences the square at each place no longer changes from some moment on. These last squares form the limit.
 
+In this space the words are easy. A set of sequences is *open* if for each sequence in it some finite beginning decides this already: all sequences with the same beginning lie in the set too. It is *dense* if every finite beginning can be continued to a sequence in the set. So Baire's theorem says here: *countably many demands that are open and dense can all be met by one sequence.*
+
 For each $n$ let $U_n$ be the set of all sequences in which *at some place there stands a square to which a street leads from $s_n$*. It does not matter at which place.
 
 - $U_n$ is open. Whether $s$ lies in it is seen at two places. All sequences that agree with $s$ up to there lie in it too.
@@ -97,10 +99,10 @@ By Baire's theorem there is a sequence $s$ that lies in all $U_n$.
 :::pause no
 Is such a sequence $s$ an endless walk?
 +++
-Not itself. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$. [The walk is hidden in it][^hidden]. Begin with $s_0$. Somewhere in the sequence stands a square to which a street leads from there. Go to the first place of this kind. From that square a street leads again to some square of the sequence, and so on.
-
-"The first place" is a rule. So nothing more has to be chosen.
+Not itself. From $s_0$ a street leads to some square of the sequence, but perhaps not to $s_1$.
 :::
+
+But [a walk is hidden in it][^hidden]. Begin with $s_0$. Somewhere in the sequence stands a square to which a street leads from there. Go to the first place of this kind. From that square a street leads again to some square of the sequence, and so on. "The first place" is a rule, so nothing more has to be chosen. *Baire's theorem has given us an endless walk.*
 
 [^hidden]: ![hidden]
   A sequence that lies in all $U_n$, and the walk in it. The walk may also go back in the sequence. Only the streets count, and not the order of the places.
@@ -119,13 +121,13 @@ That Baire's theorem gives back dependent choice was noticed by Charles Blair, a
 
 ## More disguises
 
-The best known example belongs to topology. If all products of compact spaces are compact, one can choose from every family of sets that are not empty.
+The next examples come from other subjects. Take from them what you know. The best known one belongs to topology. If all products of compact spaces are compact, one can choose from every family of sets that are not empty.
 
 :::atom top.compact.tychonoff-choice | Tychonoff's theorem and the axiom of choice
 Assume only the axioms of set theory without the axiom of choice. If every product of compact spaces is compact, then the product of every family of nonempty sets is not empty.
 :::
 
-Here one adds one more point to every set, so that there is an element that everybody can name. Compactness then carries the choices from finitely many sets to all. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) begins with shoes and socks.
+Here one adds one more point to every set, so that there is an element that everybody can name. So one can choose from finitely many of the sets and take the new point in all others. Compactness makes from this one choice from all sets. [The whole story](/read/dev.top.compact.tychonoff.shoes-and-socks) begins with shoes and socks.
 
 Two more are quoted here without proof. That every vector space over every field [has a basis](/read/dev.lin.bases.existence.always-a-basis) gives back the axiom of choice, by a theorem of Andreas Blass. And so does the theorem that every commutative ring with $1\ne0$ has a maximal ideal, by a theorem of Wilfrid Hodges.
 

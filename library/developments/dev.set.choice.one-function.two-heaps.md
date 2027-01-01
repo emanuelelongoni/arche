@@ -34,7 +34,7 @@ All that we need is a partial matching that cannot be continued. Is there one?
 
 Think of all partial matchings of $X$ and $Y$ at once. Of some two of them one is a part of the other, and of others not. This is [a partial order](/read/dev.grp.order.complete-lattice.wall-of-lamps). In it we look for an element above which there is no other. One calls it *maximal*. It need not be above all others. There is only nothing above it.
 
-A *chain* is a part of the order in which any two elements can be compared, and an *upper bound* of it is an element that lies above all its members or is equal to one of them.
+A *chain* is a part of the order in which any two elements can be compared, and an *upper bound* of it is an element $u$ such that each member of the chain lies below $u$ or is equal to $u$.
 
 :::atom grp.order.zorn | Zorn's lemma
 Let $P$ be a partially ordered set that is not empty. If every chain in $P$ has an upper bound in $P$, then $P$ has a maximal element.
@@ -52,7 +52,7 @@ So of any two sets one fits into the other. In the same three steps one finds [a
 
 ## Always upwards
 
-The first idea is to climb. Take an element $x_0$. If it is not maximal, there is a larger one $x_1$, and above this perhaps $x_2$, and so on. Either one comes to a maximal element, or the chain $x_0<x_1<x_2<\cdots$ has no end. But then it has an upper bound $u$. So $u$ is maximal.
+The first idea is to climb. Take an element $x_0$. If it is not maximal, there is a larger one $x_1$, and above this perhaps $x_2$, and so on. Either one comes to a maximal element, or the chain $x_0<x_1<x_2<\cdots$ has no end. But then it has an upper bound $u$. So $u$ is maximal, one would think.
 
 :::pause
 Try this with the numbers from $0$ to $1$ and the chain $\frac12-\frac13<\frac12-\frac14<\frac12-\frac15<\cdots$ What is wrong?
@@ -62,12 +62,12 @@ The chain has the upper bound $\frac12$, and $\frac12$ is not maximal. An upper 
 
 So the climb is longer than every row $0,1,2,\dots$ But you have seen [how one goes on past every limit](/read/dev.set.choice.climb.four-numbers-at-most). One needs a rule that names an element of $P$ for every *subset* of $P$. With such a rule there is exactly one climb. It is a well-ordered set $W$, each element of $W$ is the one that the rule names for all before it, and the rule names for $W$ itself something that lies in $W$ already.
 
-Last time the rule took anything that was left. Now it takes only what lies *above*. Let $c$ be a choice function for the non-empty subsets of $P$. To a subset $A$ the rule looks for elements that are larger than all elements of $A$. If there are any, it names the one that $c$ chooses among them. If there are none, it names $c(P)$, the element with which the climb began.
+Last time the rule took anything that was left. Now it takes only what lies *above*. Let $c$ be a choice function for the non-empty subsets of $P$. To a subset $A$ the rule looks for elements that are larger than all elements of $A$. If there are any, it names the one that $c$ chooses among them. At the very beginning $A$ is empty. Then nothing has to be surpassed, every element of $P$ will do, and the rule names $c(P)$. With this element the climb begins. If later on nothing is larger than all of $A$, the rule names $c(P)$ once more, and this is there already.
 
 [Each element of the climb][^up] lies above all earlier ones. So $W$ is a chain. By the assumption it has an upper bound $u$. And this $u$ is maximal: if there were some $y>u$, then $y$ would be larger than all elements of $W$. The rule would have something to choose from and would name for $W$ something new, larger than everything in $W$. But what it names for $W$ is there already.
 
 [^up]: ![up]
-  The climb in a partial order. Above the last element there is nothing. Other elements beside it may be maximal as well.
+  The climb in a small partial order. Above its last element there is nothing. Other elements beside it may be maximal as well.
   
   The first element is $c(P)$. An $x$ that comes later is different from it, so the rule has not had to say "there is nothing above". It has chosen $x$ among the elements above all earlier ones.
 
@@ -118,7 +118,7 @@ Order the *unfinished* choices. Such a choice takes one element from each of *so
 It is the matching of the two heaps once more: what cannot be continued is finished.
 :::
 
-[^hartogs]: This is [a theorem of Friedrich Hartogs](/atom/set.size.hartogs) from 1915. The idea: collect all well-orderings of all parts of $X$, and put them in a row by their length. This row is longer than each of them. It was Hartogs who noticed that the comparison of any two sets gives back the axiom of choice.
+[^hartogs]: This is [a theorem of Friedrich Hartogs](/atom/set.size.hartogs) from 1915. The idea: collect all well-orderings of all parts of $X$, and put them in a row by their length. (Of two well-orderings that are not equally long, one is exactly as long as an initial part of the other. So it makes sense to call it shorter.) This row is longer than each of them. It was Hartogs who noticed that the comparison of any two sets gives back the axiom of choice.
 
 :::atom set.match.comparable | That any two sets can be compared is the axiom of choice
 The following two statements are equivalent, and the equivalence is proved without the axiom of choice.
@@ -157,7 +157,7 @@ Do it below. Each of your decisions may settle others.
 
 ::live choice/into-line
 
-You never got stuck. For as long as two things are not yet compared, one can decide about them, in either way. And when this is no longer possible, all things stand in one line. *The total orders are those that cannot be continued.* You have met this sentence before, with the heaps of stones in place of clothes.
+In this game one never gets stuck. For as long as two things are not yet compared, one can decide about them, in either way. And when this is no longer possible, all things stand in one line. *The total orders are those that cannot be continued.* You have met this sentence before, with the heaps of stones in place of clothes.
 
 So for infinitely many things one will try it in the same way. This is the last problem. But do not conclude that here is [a fifth form of the axiom][^szpilrajn].
 

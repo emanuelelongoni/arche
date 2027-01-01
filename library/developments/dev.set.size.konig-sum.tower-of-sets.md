@@ -76,9 +76,11 @@ On the left, one vertical line is dark from end to end. On the right there is no
 
 If some vertical line is dark throughout, the dark points contain a whole segment. If there is no such line, every vertical line has a light point. Choose one on each. Points on different lines are different, so there are at least as many light points as vertical lines, and these are as many as the points of a side. And [a side has as many points as the square](/read/dev.set.size.continuum.weaving-two-decimals).
 
-A point of the square has two coordinates, one for each colour. What if there are endlessly many colours, one for each natural number? Then we should like to have points with endlessly many coordinates. But we do have them. The sequences of real numbers are as many as the real numbers. So let us colour the *sequences* $(y_0,y_1,y_2,\dots)$ with the colours $0,1,2,\dots$
+Say it once more in other words. Either the dark points come to *every height*, or the light points come to *every place from left to right*. So each colour has a coordinate of its own, at which we look: the height for dark, the place from left to right for light.
 
-For each $n$ look only at the sequences of the colour $n$, and only at their member $y_n$. If for some $n$ every real number occurs there, then there are at least as many sequences of this colour as real numbers, and more there cannot be. If this happens for no $n$, each colour $n$ leaves out some real number $y_n$. Choose one for each $n$. Then the sequence $(y_0,y_1,y_2,\dots)$ of these numbers has none of the colours, although every sequence has one. This is König's proof, and every colour has the line itself as its partner.
+What if there are endlessly many colours, one for each natural number? Then we should like to have points with endlessly many coordinates, one for each colour. But we do have them. The sequences of real numbers are as many as the real numbers. So let us colour the *sequences* $(x_0,x_1,x_2,\dots)$ with the colours $0,1,2,\dots$
+
+For each $n$ look only at the sequences of the colour $n$, and only at their member $x_n$. If for some $n$ every real number occurs there, then there are at least as many sequences of this colour as real numbers, and more there cannot be. If this happens for no $n$, each colour $n$ leaves out some real number $y_n$. Choose one for each $n$. Then the sequence $(y_0,y_1,y_2,\dots)$ of these numbers has none of the colours, although every sequence has one. This is König's proof, and every colour has the line itself as its partner.
 
 > If the line is cut into countably many parts, one of the parts is as large as the line.
 
@@ -90,26 +92,28 @@ We knew already that not all parts can be countable, since a list of countable s
 
 ## A tower
 
-In the last proof only one thing was special to the line: that it has no more sequences than elements. Turn the argument round.
+In the last proof only one thing was special to the line: that it has no more sequences than elements. So the line is not made of countably many smaller parts. Now turn this round: what *is* made of such parts must have more sequences than elements.
 
 > Let the infinite set $X$ be a union of countably many sets that are all smaller than $X$. Then $X$ has more sequences than elements.
 
-For the proof give $X$ itself as a partner to every part. The sum of the parts covers $X$, and it is smaller than the product $X\times X\times\dots$, the set of the sequences.
+For the proof give $X$ itself as a partner to every part. The product $X\times X\times\dots$ is the set of the sequences. By König's inequality no map from the sum of the parts reaches all sequences. So no map from $X$ does this either, since every element of $X$ comes from a part. And there are at least as many sequences as elements, since $(x,x,x,\dots)$ is one for each $x$.
 
-The natural numbers are such a union, of sets with one element each. So here is a reason why sequences enlarge $\mathbb N$, and it does not say that $\mathbb N$ is small. Are there [large sets of this kind][^cof]? One can build them. Let
-$$X_0=\mathbb N,\quad X_1=\mathcal P(X_0),\quad X_2=\mathcal P(X_1),\quad\dots$$
-Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the union of all storeys. No storey is as large as the tower, since the next storey is larger and also belongs to it.
-
-[^cof]: *The usual name.* The size of an infinite set that is made of countably many smaller ones is said to have *countable cofinality*. The size of the tower that we are going to build is called $\beth_\omega$, "beth omega".
+The natural numbers are such a union, of sets with one element each. So here is a reason why sequences enlarge $\mathbb N$, and it does not say that $\mathbb N$ is small. Are there large sets of this kind? One can build them. Let
+$$X_0=\mathbb N,\quad X_1=\mathcal P(X_0),\quad X_2=\mathcal P(X_1),$$
+and so on without end. Each storey is [larger than the one below](/read/dev.set.match.missing-set.never-on-the-list). Let $T$ be [the whole tower][^tower], the union of all storeys. No storey is as large as the tower, since the next storey is larger and also belongs to it.
 
 [^tower]: ![tower]
   Every storey consists of all subsets of the one below. The second storey, $X_1$, is as large as the line. There is no top storey.
 
-So $T$ is a union of countably many smaller sets, and it has *more sequences than elements*. It is also much larger than the line, because already $X_2$ is.
+So $T$ is [a union of countably many smaller sets][^cof], and it has *more sequences than elements*. It is also much larger than the line, because already $X_2$ is.
+
+[^cof]: *The usual name.* The size of an infinite set that is made of countably many smaller ones is said to have *countable cofinality*. The size of our tower is called $\beth_\omega$, "beth omega".
 
 :::atom set.match.eg-tower | A set with more sequences than elements
 Let $X_0=\mathbb N$, let $X_{n+1}$ be the set of all subsets of $X_n$, and let $T$ be the union of all $X_n$, taken without common elements. Then $T$ is larger than $\mathbb R$, and there are more sequences in $T$ than elements of $T$.
 :::
+
+Which is the rule, then, and which the exception? *Neither.* That $\mathbb N$ is small was not the reason. One can begin the tower with any set, and so beyond every size there are sets of this kind. And beyond every size there are also sets like the line, as the last problem shows.
 
 :::recall guess
 It is not a matter of being large. One can begin the tower with any set, as large as one likes. So beyond every size there are sets that have no room for their own sequences. The last problem shows that beyond every size there are also sets that have.

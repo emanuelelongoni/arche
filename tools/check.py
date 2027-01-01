@@ -133,6 +133,7 @@ def content(report, fork, full):
         "form of readings": py("tools/form.py"),
         "pages": py("tools/pages.py"),
         "what a reader takes in hand": py("tools/hands.py"),
+        "records of quality": py("tools/quality.py"),
         "levels": py("tools/levels.py"),
         "placement": py("tools/placement.py"),
         "frozen graph": py("tools/validate.py"),

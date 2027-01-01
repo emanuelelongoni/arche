@@ -1,0 +1,54 @@
+# What the reader works on alone at the end of the inquiry. The format is in README.md.
+- id: balance-a-stick
+  title: Balancing with slow eyes
+  question: |-
+    A stick stands on its foot, not quite upright, and falls. Near the upright position its angle $x$ follows about $x'' = x$, if the unit of time is chosen well. You may push it. After each time $h$ you look at the angle and at its rate of change. Call what you see $x_n$ and $v_n$. Until the next look you push with the constant strength $-(ax_n + bv_n)$. So between two looks $x'' = x - (ax_n + bv_n)$, where $x$ goes on changing and $x_n$ and $v_n$ do not.
+
+    1. Without a push: the stick starts at rest at a small angle that is not $0$. How long does it take until the angle is ten times as large?
+    2. The state at the looks is a pair $(x, v)$. Find the step from one look to the next. It is a matrix that depends on $h$, $a$ and $b$.
+    3. For which $a$ and $b$ are both eigenvalues of this matrix smaller than $1$ in absolute value? Begin with a very small $h$. Draw the region for some $h$.
+    4. What happens to the region as $h$ grows? Is there an $h$ for which it is empty?
+    5. Now you see everything one look too late: the push is calculated from the look *before* the last one. The state needs more numbers. For which $h$ are there still an $a$ and a $b$ such that all eigenvalues are smaller than $1$ in absolute value? Find the border of these $h$, and say whether it belongs to them.
+    6. Hang a weight on a short and on a long stick and try it with your hand. What in your calculation depends on the length?
+  good:
+    - "The step is checked against a direct calculation of the motion."
+    - "The region is found with conditions on the trace and the determinant, and not only by trying."
+    - "It is said what the linear calculation cannot tell."
+  note: |-
+    With a constant push $-c$ the law $x'' = x - c$ has the solutions $x = c + A\,e^t + B\,e^{-t}$.
+  why: |-
+    *Mathematics and the body.* Nobody balances by standing still. One changes the law, and the theorem on eigenvalues says which changes are enough.
+- id: hurry-up
+  title: A slow step made fast
+  question: |-
+    A repeated step comes in with the multiplier $\lambda$, and you do not know $\lambda$. You see only the numbers $x_0, x_1, x_2, \dots$
+
+    1. If the errors were multiplied by exactly $\lambda$ in each step, how could you calculate the fixed point from three numbers in a row? Find the formula for the case that the first two of them are different. What do you know, and what not, if all three are equal?
+    2. Use it on the cosine key: from $x_n, x_{n+1}, x_{n+2}$ make a new number $y_n$. How do the errors of the $y_n$ behave? Measure first, and then explain with the second derivative.
+    3. Now go on from $y_0$ instead of $x_2$: take two steps, use the formula, take two steps, and so on. How many digits does one gain now? Can this find a fixed point that repels?
+    4. Try it on the sine key, where $\lambda = 1$. What does the formula gain there? Find a better one that uses the ruler $u = x^{-2}$.
+    5. When is the formula dangerous on a real calculator?
+  good:
+    - "The gain is measured in digits per evaluation of the step, so that the methods can be compared."
+    - "For one of the claims about the speed there is a proof with the size of the error."
+    - "The case $\\lambda = 1$ is treated for itself."
+  note: |-
+    The formula of the first part is named after Aitken, the method of the third part after Steffensen.
+  why: |-
+    *Mathematics and calculating.* What one knows about the error can be subtracted.
+- id: which-start
+  title: Where does the promise end?
+  question: |-
+    Let $F$ be a step of the plane that is differentiable at a fixed point. If both eigenvalues there are smaller than $1$ in absolute value, then all starts near enough to the point come in. The set of *all* starts that come in is its basin. What does it look like?
+
+    1. Take $F(x, y) = \bigl(\frac x2 + ky,\ \frac y2 + x^2\bigr)$. Let a computer colour the starts that come in to $(0, 0)$, for $k = 1$, $10$ and $100$. How does the size of the basin depend on $k$?
+    2. Now find for each $k > 0$ a region that lies in the basin *for certain*. Measure with the length $\max(|x|, w|y|)$ for some $w > 0$. Which open balls around $(0, 0)$ does the step never leave? Among all these balls, for all $w$, which one has the largest area? Show that it lies in the basin. (Look at two steps together.)
+    3. Are there other fixed points? Which kind are they? Draw the curves of the points that come in to a saddle, and compare them with the border of the basin.
+    4. Try to prove for one part of the border what you see.
+    5. Do the same for a map of your own.
+  good:
+    - "The picture says how it was decided whether a start comes in, and what could be wrong with this."
+    - "There is a region with a proof, and it is compared with the picture."
+    - "The role of the saddle is explained with its stable manifold."
+  why: |-
+    *Mathematics and safety.* The eigenvalues make a promise about near starts only. Whoever builds something wants to know how near.

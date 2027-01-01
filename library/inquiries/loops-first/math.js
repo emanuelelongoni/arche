@@ -153,7 +153,7 @@ export const turnWords = (pts, i) => {
   if (i === bad) return "Here the pencil turns back sharply, so it is not clear to which side the direction turns. Draw a line without stops and without sharp turns back.";
   if (i > bad) return `${i >= pts.length ? "The pencil is back. " : ""}The arrow shows the direction here. But at an earlier place the pencil stopped or turned back sharply, so it is not clear how far the direction has turned in all.`;
   const t = turned(pts), end = i >= pts.length;
-  return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${told(t[i])} rounds.`;
+  return end ? `The pencil is back. Its turning number is ${say(turning(pts), 0)}.` : `So far the direction has turned by ${told(t[i])} ${["1", "−1"].includes(say(t[i])) ? "round" : "rounds"}.`;
 };
 /** How often the line crosses itself. */
 export const crossings = (pts) => {

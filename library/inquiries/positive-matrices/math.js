@@ -110,14 +110,16 @@ export function sayPrice(t) {
 
 // Two kinds of brackets.
 const MATE = { "(": ")", "[": "]", ")": "(", "]": "[" };
-/** A row of n brackets by the writer from the left, or in a mirror by the one from the right. */
+/** The same row in a mirror. */
+export const mirrored = (row) => [...row].reverse().map((x) => MATE[x]);
+/** A row of n brackets by the writer from the left, or in a mirror by the one from the right. `seed` is a number, or dice that go on from row to row. */
 export function brackets(n, seed, mirror) {
-  const r = dice(seed), open = [], row = [];
+  const r = typeof seed === "function" ? seed : dice(seed), open = [], row = [];
   for (let i = 0; i < n; i++) {
     const x = Math.floor(3 * r()), c = r() < 0.5 ? ")" : "]";
     if (x < 2) { open.push("(["[x]); row.push("(["[x]); } else row.push(open.length ? MATE[open.pop()] : c);
   }
-  return mirror ? row.reverse().map((x) => MATE[x]) : row;
+  return mirror ? mirrored(row) : row;
 }
 export function fits(row) { const open = []; for (const x of row) if ("([".includes(x)) open.push(x); else if (open.length && MATE[open.pop()] !== x) return false; return true; }
 /** Opening brackets minus closing ones, for each beginning of the row. It can be negative. */

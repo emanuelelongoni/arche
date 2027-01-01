@@ -9,7 +9,7 @@ export const unweave = (t: number): [number, number] => {
   const d = String(t).padStart(6, "0");
   return [+(d[0] + d[2] + d[4]), +(d[1] + d[3] + d[5])];
 };
-/** The fields of the board that the small square around (x, y) touches, and the hundredths of the segment to which they go. */
+/** The fields of the board that the patch around (x, y) touches, a small square cut off at the edge of the board,, and the hundredths of the segment to which they go. */
 export const HALF = 40;
 export const fields = (x: number, y: number) => {
   const tens = (v: number) => {

@@ -3,8 +3,9 @@ kind: proof
 cluster: logic-symmetric
 status: draft
 title: The centre of gravity of the candidates
-gist: What remains to be told apart, after balls and names have been compared, are points of a space over the field with
-  r elements. If their number is not divisible by r, they have a centre of gravity, and from there one can number them.
+gist: What remains to be told apart, after balls and names have been compared, are points of a space over the field
+  with r elements. If their number is not divisible by r, they have a centre of gravity, and from there one can
+  number them.
 body: |-
   *The idea*
 
@@ -63,29 +64,30 @@ steps:
   output: The sequence of the rings has no choice function in $N$, so (b) is false if $r$ divides $m$.
 - id: s2
   title: A well-ordered family of descriptions
-  output: There is in $N$ a family $(f_\lambda)_{\lambda<\mu}$ of invariant functions, indexed by an ordinal $\mu$, such
-    that every $y\in Y$ is a value $f_\lambda(s)$ with the smallest possible number $k(y)$ of balls, where the balls
-    of $s$ are listed in increasing order.
+  output: There is in $N$ a family $(f_\lambda)_{\lambda<\mu}$ of invariant functions, indexed by an ordinal $\mu$,
+    such that every $y\in Y$ is a value $f_\lambda(s)$ with the smallest possible number $k(y)$ of balls, where
+    the balls of $s$ are listed in increasing order.
 - id: s3
   title: What can be compared
-  output: 'Call two elements of $Y$ *alike* if they agree in three data: in the number $k(y)$; in the set $R(y)$ of the
-    $k(y)$ balls that give $y$; and in the least $\lambda=\lambda(y)$ for which $y=f_\lambda(s)$ with the balls of $R(y)$
-    in increasing order.'
+  output: 'Call two elements of $Y$ *alike* if they agree in three data: in the number $k(y)$; in the set $R(y)$
+    of the $k(y)$ balls that give $y$; and in the least $\lambda=\lambda(y)$ for which $y=f_\lambda(s)$ with the
+    balls of $R(y)$ in increasing order.'
   after:
   - s2
 - id: s4
   title: What cannot be compared is a space without origin
-  output: Let $f=f_\lambda$ be of a type with the set $D$ of rings, and let $R$ be a finite set of balls with the increasing
-    list $x$.
+  output: Let $f=f_\lambda$ be of a type with the set $D$ of rings, and let $R$ be a finite set of balls with the
+    increasing list $x$.
 - id: s5
   title: A centre of gravity
-  output: Let $O$ and $W$ be as in the fourth step, and let $Q\subseteq O$ be a set whose number $l$ of elements is not
-    divisible by $r$; then a rule names an element of $Q$.
+  output: Let $O$ and $W$ be as in the fourth step, and let $Q\subseteq O$ be a set whose number $l$ of elements
+    is not divisible by $r$; then a rule names an element of $Q$.
   after:
   - s4
 - id: s6
   title: The choice function
-  output: Every set $F\in N$ of sets with $m$ elements has a choice function in $N$, if $m$ is not divisible by $r$.
+  output: Every set $F\in N$ of sets with $m$ elements has a choice function in $N$, if $m$ is not divisible by
+    $r$.
   after:
   - s3
   - s4
@@ -94,16 +96,23 @@ hypotheses:
 - hypothesis: r is a prime number
   used_in:
   - s5
-  note: The first step needs only $r\ge2$. In the fifth step it would be enough that the number of candidates has no
-    common factor with $r$.
+  note: The first step needs only $r\ge2$. In the fifth step it would be enough that the number of candidates has
+    no common factor with $r$.
 - hypothesis: m is not divisible by r, in the direction from (a) to (b)
   used_in:
   - s6
 techniques:
 - atom: tech.do-linear-algebra-over-fp
-  citation: What the balls and the functions leave open is an affine space over the field with $r$ elements, and there
-    a set has a centre of gravity if $r$ does not divide its size.
+  citation: What the balls and the functions leave open is an affine space over the field with $r$ elements, and
+    there a set has a centre of gravity if $r$ does not divide its size.
   distance: 1
   span:
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Astra/LogicSymmetricChoice1/OnePrime.lean
+  declaration: Arche.Lessons.Astra.LogicSymmetricChoice1.OnePrime.certificate
+  scope: For every countable transitive ZF ground set with well-ordering and every generic for the stated Cohen
+    order, the symmetric model satisfies ZF, its sequence of r-element rings has no selector, and choice for arbitrary
+    indexed families of m-element sets holds exactly when the prime r does not divide m, for all m ≥ 1. Invariant
+    descriptions use separating prefixes, ordinal labels and a closed path to define the affine centre.

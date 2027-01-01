@@ -19,7 +19,8 @@ piles:
       belief: Divide the depths by their sum.
     form: numbers
     question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
-      but at most $1$. What are the weights at $x = 0.3$?
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$. What are they at $x = 0.3$?
     rows:
     - $\rho_1$
     - $\rho_2$
@@ -44,7 +45,9 @@ piles:
       load: 2
       belief: A weight ends at the border of its set.
     form: numbers
-    question: The same three sets $x < 1$, $0 < x < 3$ and $x > 2$ cover the line.
+    question: The line is covered by the sets $x < 1$, $0 < x < 3$ and $x > 2$. The depth $a_i$ is the distance from the outside,
+      but at most $1$. Let $a$ be the greatest of the three depths and $b_i = \max(0, a_i - \frac12 a)$. The weights
+      are $\rho_i = \frac{b_i}{b_1 + b_2 + b_3}$.
     rows:
     - 'The least $t$ such that the weight of the first set is $0$ for all $x \ge t$'
     - The greatest $t$ such that the weight of the second set is $0$ for all $x \le t$

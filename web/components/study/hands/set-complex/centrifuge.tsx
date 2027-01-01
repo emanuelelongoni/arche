@@ -49,7 +49,7 @@ export default function Centrifuge() {
             );
           })}
         </svg>
-        <svg viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={balanced ? "The arrows come back to their beginning." : "The arrows do not come back to their beginning."}>
+        <svg viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={!places.length ? "There are no arrows." : balanced ? "The arrows come back to their beginning." : "The arrows do not come back to their beginning."}>
           {way.slice(1).map((p, i) => (
             <Arrow key={i} from={way[i]} to={p} tip={11} />
           ))}

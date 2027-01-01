@@ -66,7 +66,7 @@ export default function Walk() {
       {kind === 1 && (
         <div className="choose" role="group" aria-label="Walk on">
           <button type="button" disabled={m === MOST} onClick={() => go(Math.min(m + 10, MOST))}>
-            Ten steps more
+            {m > MOST - 10 && m < MOST ? `On to ${MOST} steps` : "Ten steps more"}
           </button>
           <button type="button" disabled={!next} onClick={() => next && go(next)}>
             On until home is nearer than ever
@@ -74,7 +74,7 @@ export default function Walk() {
         </div>
       )}
       <div className="duo duo--even">
-        <svg viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label="The walk, and the circle through all its corners. A ring marks its beginning.">
+        <svg viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label={kind || back ? "The walk, and the circle through all its corners. A ring marks its beginning." : "The walk goes straight on. A ring marks its beginning."}>
           <Way pts={walk(angle, steps)} turn={angle} />
         </svg>
         <svg viewBox={`0 0 ${W} ${H}`} className="art art--square" role="img" aria-label="The directions of the steps on a circle round 0">

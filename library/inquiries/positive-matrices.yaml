@@ -4,17 +4,17 @@
   question: |-
     Find real numbers for a population in age classes, or in stages such as egg, larva and grown animal: how many of each stage reach the next one, and how many young they have. Tables of this kind exist for many birds, fishes and plants.
 
-    1. Write the numbers as a matrix. Say what one step means and where the numbers come from. Is the matrix irreducible, and if so, which period does it have? If it is not, find its groups of connected stages, the period and the growth of each group that has a round trip, and all groups with the largest growth. Choose one of these, say which, and use its table for 2. and for the vectors in 3.
+    1. Write the numbers as a matrix. Say what one step means and where the numbers come from. Is the matrix irreducible, and if so, which period does it have? If it is not, find its groups of connected stages, the period and the growth of each group that has a round trip, and all groups with the largest growth. This largest growth is what we call the growth of the whole population. In the long run one sees it if there are members in every stage at the beginning. If no group has a round trip, say what becomes of the population, and take another one for the rest. Choose one of the groups with the largest growth, say which, and use its table for 2. and for the vectors in 3.
     2. Compute the growth $\rho$ and the kept column, and enclose $\rho$ between two ratios of whole numbers that everybody can check by hand.
     3. Compute the kept row. For each entry of the whole matrix that is not zero find out how much the growth of the whole population changes if this entry is raised by one percent. Say which entries can be changed at all and what a change costs, or what you assume about this. Where would you help the population first?
-    4. Which assumptions of the model are certainly wrong for a population that grows for a hundred years?
+    4. Which assumptions of the model become doubtful if your population is followed for a hundred years? Which observation or which limit would speak against the growth that you have calculated, and which of your conclusions would change?
   good:
     - "Rows and columns are not mixed up, and it is said what a coordinate of the column counts."
     - "The two bounds are proved by a positive vector with whole coordinates, and not only read off from a program."
     - "The answer to 3. is compared with a second calculation, in which one entry is really changed."
     - "In 4. it is said which conclusions become doubtful, and not only that the model is simple."
-  note: "The derivative of $\\rho$ with respect to $a_{ij}$ is $\\frac{u_iv_j}{uv}$, with the kept row $u$ and the kept column $v$, if the matrix is irreducible. So one percent more in an entry changes $\\rho$ by about $0.01\\,a_{ij}\\frac{u_iv_j}{uv}$. Derive the formula, if you use it: multiply $A'v' = \\rho'v'$ by the row $u$. The entry with the greatest number is often not the one that matters most. If the members of a last stage have no more young ones and never return to another stage in any other way, no arrow leads back from it to the others, and the matrix is not irreducible. Then the growth of the whole is the larger one of two numbers: the growth of the other stages, and the share of the last stage that stays there in each step. Only if the second one is not larger, you may leave the last stage out for the growth. For a matrix with several groups change each entry in every group, calculate the growth of its group again and compare the largest growths. A group that was only a little behind can come to the front in this way. Changing the weight of an arrow that is already there between two groups does not change the growth."
-  why: Whoever protects a species has little money and must decide where it helps. The kept row and the kept column together answer this question, and one sees it only after having asked it with real numbers.
+  note: "The derivative of $\\rho$ with respect to $a_{ij}$ is $\\frac{u_iv_j}{uv}$, with the kept row $u$ and the kept column $v$, if the matrix is irreducible. So one percent more in an entry changes $\\rho$ by about $0.01\\,a_{ij}\\frac{u_iv_j}{uv}$. Derive the formula, if you use it: multiply $A'v' = \\rho'v'$ by the row $u$. The entry with the greatest number is often not the one that matters most. If there are other stages and the members of a last stage have no more young ones and never return to another stage in any other way, no arrow leads back from it to the others, and the matrix is not irreducible. Then the growth of the whole is the larger one of two numbers: the growth of the other stages, and the share of the last stage that stays there in each step. Only if the second one is not larger, you may leave the last stage out for the growth. For a matrix with several groups change each entry in every group, calculate the growth of its group again and compare the largest growths. A group that was only a little behind can come to the front in this way. Changing the weight of an arrow that is already there between two groups does not change the growth."
+  why: Whoever protects a species has little money and must decide where it helps. For an irreducible matrix the kept row, the kept column and the entries together show what a small change of each entry brings. What can be changed and what it costs must be added. One sees all this only after having asked the question with real numbers.
 - id: a-ranking-that-can-be-attacked
   title: A ranking that can be attacked
   question: |-
@@ -22,7 +22,7 @@
 
     1. Write down the matrix and the rule with a small share $1 - c$ for jumps, with the chance $c$ of following a link. Say what you do with places without links. Compute the ranking for $c = 0.85$.
     2. Which places change their rank for $c = 0.5$ and for $c = 0.99$? Explain one of the changes with the arrows, or explain why there is none.
-    3. Now let $c = 0.85$, and let a jump lead to each place with the same chance, the new ones included. You own one of the last places and may invent five new places. You choose the links of these six places, and all other links stay as they are. How high can you raise your place? Prove first that with $N$ places in all no share is larger than $c + \frac{1 - c}N$. Then look for a better bound that uses the links that stay.
+    3. Now let $c = 0.85$, and let a jump lead to each place with the same chance, the new ones included. You own one of the last places and may invent five new places. You choose the links of these six places, and all other links stay as they are, also your rule for places without links. A place may have a link to itself here. How large can you make the share of your old place, and which rank does it get? Say how you count equal shares. Prove first that with $N$ places in all no share is larger than $c + \frac{1 - c}N$. Then look for a better bound that uses the links that stay.
     4. Suggest a change of the rule against this attack, and say what it costs honest places.
   good:
     - "The matrix has the sum one in each column (or in each row), and this has been checked."
@@ -34,16 +34,16 @@
 - id: a-timetable-with-reserve
   title: A timetable with reserve
   question: |-
-    Take a small net of real bus or train lines with at least three lines and two stations where people change.
+    Take a small net of real bus or train lines with at least three lines and two stations where people change. First fix which departures there are, which vehicles serve them, and for which earlier departures each one waits. Choose a service in which at least one round trip arises from this, for example because the vehicles come back. Keep these rules of waiting in all four parts.
 
     1. Write the travel times and the times for changing into a table for maximum and plus. Which round trip decides the shortest regular interval?
     2. Prove your interval with a timetable from one side and with a round trip from the other side.
-    3. Compare with the interval of the real timetable. Choose a regular timetable whose interval is longer than the shortest possible one, the real one if it is, and say which trains wait for which. One train is five minutes late. Compute how the delay spreads, and after how many rounds it has vanished. What happens with the shortest interval itself?
+    3. Compare with the interval of the real timetable. Choose a regular timetable whose interval is longer than the shortest possible one, the real one if it is. One train is five minutes late. Compute how the delay spreads, and after how many rounds it has vanished. What happens with the shortest interval itself?
     4. Where should one minute be saved to make the interval shorter? Where does it help nothing at all?
   good:
     - "The times come from a real timetable or from your own measurement, and what was estimated is marked."
     - "Both halves of 2. are there. A timetable alone shows only that the interval is possible."
-    - "In 3. it is clear which trains wait for each other. The result is shown for each line and not only for the net."
+    - "It is clear from the beginning which trains wait for each other. In 3. the result is shown for each line and not only for the net."
     - "In 4. two slowest round trips with the same mean are considered, if there are such."
   note: "Count the arrows of a round trip correctly: the mean is the sum of the times divided by the number of departures on it. If two trains run on one line at the same time, they need places of their own in the table. With the shortest interval there is no reserve on a slowest round trip, and a delay that is passed on along it can stay for ever."
   why: The growth of a population belongs to a table with sum and product, the interval of a net of trains to a table with maximum and plus. In the first case a positive vector proves the bounds, in the second case a timetable and a slowest round trip do. Whoever has done both sees what they have in common, and what not.

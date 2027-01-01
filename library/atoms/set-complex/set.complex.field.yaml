@@ -1,0 +1,23 @@
+id: set.complex.field
+kind: statement
+cluster: set-complex
+status: draft
+title: The complex numbers form a field, and no total order respects its operations
+gist: The laws of a field survive in the plane, and an order that fits them does not.
+body: |-
+  (a) For complex numbers the following laws hold, as for real numbers: sums and products may be formed in any order and with any brackets, products distribute over sums, $0$ and $1$ change nothing in a sum and in a product, and every $z$ has a negative $-z$.
+
+  (b) Every complex number $w=a+bi$ other than $0$ has exactly one inverse,
+  $$\frac1w=\frac{a-bi}{a^2+b^2}.$$
+
+  (c) There is no order that fits the calculation. That is, one cannot call some complex numbers *positive* in such a way that for each $z\ne0$ exactly one of $z$ and $-z$ is positive, $0$ is not positive, and sums and products of positive numbers are positive.
+
+  Parts (a) and (b) say that $\mathbb C$ is a *field*.
+source:
+  path: docs/proposals/levels/designs/quarter-turns.yaml
+  original: true
+references: []
+requires:
+- atom: set.complex.numbers
+  capability: read
+  reason: The product is the one that is defined there by a quarter turn.

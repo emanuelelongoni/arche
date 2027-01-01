@@ -43,7 +43,7 @@ export default function OwnDust() {
         <svg viewBox="0 0 330 190" className="art" role="img" aria-label={long ? "What the rule leaves of the stick after 0 to 4 blocks" : `What the rule leaves of the stick after 0 to 5 pairs, with ${j} of 4 pairs allowed`}>
           {rows.map((row, k) => (
             <g key={k}>
-              {row.map(([a, b], i) => <rect key={i} className={k <= m ? "pc-heap" : "pc-cell"} x={X(a).toFixed(3)} y={8 + 28 * k} width={Math.max(long ? 0 : 0.7, X(b) - X(a)).toFixed(3)} height={17} />)}
+              {row.map(([a, b], i) => <rect key={i} className={k <= m ? "pc-heap" : "pc-cell"} x={X(a).toFixed(3)} y={8 + 28 * k} width={(X(b) - X(a)).toFixed(3)} height={17} />)}
             </g>
           ))}
           <text className="pc-tick" x={12} y={186}>0</text>

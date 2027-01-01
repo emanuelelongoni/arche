@@ -135,10 +135,10 @@ test("a failed IndexedDB write is not reported as saved and the next edit surviv
       return put.call(this, value, key);
     };
   });
-  await write(page, 400);
+  await write(page, 520);
   await waitFor(page, "save", "failed");
   expect(seen(await snapshot(page), "save", "ok")).toBe(0);
-  await write(page, 440);
+  await write(page, 560);
   await waitFor(page, "save", "ok");
   const data = await snapshot(page);
   expect(seen(data, "ack", "ok")).toBe(0);
@@ -153,7 +153,7 @@ test("offline, timeout, retry and acknowledgement are distinct from a local comm
   await page.goto(reading);
   await waitFor(page, "controls", "ok");
   await context.setOffline(true);
-  await write(page, 400);
+  await write(page, 520);
   await waitFor(page, "save", "ok");
   await waitFor(page, "sync", "offline");
   expect(seen(await snapshot(page), "ack", "ok")).toBe(0);
@@ -195,7 +195,7 @@ test.describe("a cached reading", () => {
     expect(response?.headers()["x-kept"]).toBeTruthy();
     await waitFor(page, "navigation", "likely-fallback");
     await waitFor(page, "controls", "ok");
-    await write(page, 400);
+    await write(page, 520);
     await waitFor(page, "save", "ok");
     await context.setOffline(false);
     await waitFor(page, "connection", "recovered");
@@ -229,10 +229,10 @@ test("divergent edits are observed at the merge, without changing either device'
       await expect(drawn(p)).toHaveCount(0);
     }
     await context.setOffline(true);
-    await write(page, 400);
+    await write(page, 520);
     await waitFor(page, "save", "ok");
     const taken = other.waitForResponse((response) => response.url().endsWith("/api/papers") && response.ok());
-    await write(other, 470);
+    await write(other, 590);
     await expect(drawn(other)).toHaveCount(1);
     await taken;
     await context.setOffline(false);
@@ -264,7 +264,7 @@ for (const active of [false, true]) {
       await route.fulfill({ response, body: gzipSync(JSON.stringify(reply)) });
       stripped = true;
     });
-    await write(page, 400);
+    await write(page, 520);
     await expect.poll(() => stripped, { timeout: 10_000 }).toBe(true);
     // The existing sync code settles before it reads bad. The next poll sends no duplicate.
     await page.evaluate(() => navigator.locks.request("arche-sync", () => {}));

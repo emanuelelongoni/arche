@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { listed } from "../../lib/subjectKeys";
 import { open } from "./plates";
 
 const press = (at: Locator, name: string) => at.getByRole("button", { name, exact: true }).click();
@@ -28,6 +29,7 @@ test("a purse that is changed in one part is changed in the other", async ({ pag
 });
 
 test("the boat finds the mirror, and an invented ending is refused by the boats", async ({ page }) => {
+  test.skip(!listed("phys"), "Physics is not on the site: lib/subjectKeys.ts.");
   await open(page, "/read/dev.phys.observers.elastic.from-a-boat");
   const mirror = said(page, "Velocity of the first ball");
   await expect(mirror.locator(".big")).toHaveText("4 and 0: no mirror.");
@@ -42,6 +44,7 @@ test("the boat finds the mirror, and an invented ending is refused by the boats"
 });
 
 test("a runner beside a throw sees a plain fall, also by hand", async ({ page }) => {
+  test.skip(!listed("phys"), "Physics is not on the site: lib/subjectKeys.ts.");
   await open(page, "/read/dev.phys.observers.free-fall.below-decks");
   const plate = said(page, "Your own velocity");
   await step(page, plate, "Your own velocity", "ArrowRight", 6);
@@ -57,6 +60,7 @@ test("a runner beside a throw sees a plain fall, also by hand", async ({ page })
 });
 
 test("in the units of the swing itself every thread gives the same number", async ({ page }) => {
+  test.skip(!listed("phys"), "Physics is not on the site: lib/subjectKeys.ts.");
   await open(page, "/read/dev.phys.observers.one-constant.keys-on-a-string");
   const plate = said(page, "Length of the thread in metres");
   for (const u of ["the thread itself", "the time that makes g = 1", "the keys"]) await press(plate, u);
@@ -68,6 +72,7 @@ test("in the units of the swing itself every thread gives the same number", asyn
 });
 
 test("only the odd numbers and the steady motion pass the test of the slower camera", async ({ page }) => {
+  test.skip(!listed("phys"), "Physics is not on the site: lib/subjectKeys.ts.");
   await open(page, "/read/dev.phys.observers.scale-free.film-without-a-clock");
   const plate = said(page, "How much more in each round");
   await expect(plate.locator(".big")).toHaveText("The film betrays the camera.");

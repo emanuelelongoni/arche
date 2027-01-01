@@ -1,0 +1,282 @@
+owner: dev.set.match.two-parts.disc-and-square
+piles:
+- name: repairs
+  title: Who gives way?
+  show: 2
+  place: after the theorem of Cantor, Schröder and Bernstein
+  note: >-
+    *Begin with those who have no choice.* Find the elements that are not values of $g$. Then follow $f$ and $g$
+    in turn. All whom you meet in $X$ use $f$.
+  items:
+  - id: dev.set.match.two-parts.disc-and-square/two-shifts
+    marks:
+      purpose: find-the-parts
+      capability: apply
+      about:
+      - set.match.two-parts
+      needs: []
+      world: natural numbers
+      load: 2
+      belief: Only the elements that are not values of g use f.
+    form: numbers
+    question: >-
+      Let $X$ and $Y$ be two copies of $\lbrace0,1,2,\dots\rbrace$, let $f(n)=n$ and $g(n)=n+3$. All who are not
+      values of $g$ must use $f$, then all $g(f(x))$ for such $x$, and so on. The others go back by $g$. Where does
+      the bijection send these elements of $X$?
+    rows:
+    - $2$
+    - $4$
+    - $10$
+    answer:
+    - 2
+    - 4
+    - 10
+    explanation: >-
+      Not values of $g$ are $0,1,2$. They use $f$. So $g(f(0))=3$, $4$ and $5$ must use $f$ as well, then $6,7,8$,
+      and so on. In the end everybody uses $f$, and nobody goes back. This is no surprise, since $f$ is a bijection
+      already. The rule finds that by itself.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.two-parts.disc-and-square/double-and-odd
+    marks:
+      purpose: find-the-parts
+      capability: apply
+      about:
+      - set.match.two-parts
+      needs: []
+      world: natural numbers
+      load: 3
+      belief: Whoever can go back goes back.
+    form: numbers
+    question: >-
+      Let $X$ and $Y$ be two copies of $\lbrace0,1,2,\dots\rbrace$, let $f(n)=2n$ and $g(n)=2n+1$. The elements
+      of $X$ that are not values of $g$ use $f$, so do all $g(f(x))$ for those $x$ that use $f$, and all others
+      go back by $g$. Where does the bijection send these elements of $X$?
+    rows:
+    - $6$
+    - $5$
+    - $3$
+    answer:
+    - 12
+    - 10
+    - 1
+    explanation: >-
+      The even numbers are not values of $g$. So they use $f$, and $6$ goes to $12$. Then $g(f(x))=4x+1$ must use
+      $f$ whenever $x$ does. The number $5=4\cdot1+1$, and $1=4\cdot0+1$ with $0$ even, so $1$ uses $f$, and so
+      does $5$, which goes to $10$. The number $3$ is odd and not of the form $4x+1$. So it goes back, to $1$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.two-parts.disc-and-square/why-not-equal
+    marks:
+      purpose: find-the-parts
+      capability: explain
+      about:
+      - set.size.schroeder-bernstein
+      needs: []
+      world: any sets
+      load: 2
+      belief: The theorem follows from the words 'not larger'.
+    form: choice
+    question: >-
+      Let $f:X\to Y$ and $g:Y\to X$ be injective. Why does this not settle at once, without any proof, that there
+      is a bijection?
+    options:
+    - >-
+      Because $f$ and $g$ need not be surjective, and so one must first prove that there is a bijection.
+    - Because $X$ and $Y$ might be uncountable, and for uncountable sets the theorem is false.
+    - >-
+      Because one would have to choose a partner for each element, and this needs the axiom of choice.
+    notes:
+    - ''
+    - The theorem holds for all sets.
+    - Is there a rule?
+    answer: 0
+    explanation: >-
+      The signs $\le$ and $=$ for sizes are only abbreviations. One says that there is an injective map, the other
+      that there is a bijection. For numbers, $a\le b$ and $b\le a$ give $a=b$. That the same
+      holds for sizes is exactly what the theorem says. For
+      ordered sets with maps that keep the order it is false. A set can have an injective map to itself that is
+      not surjective, so one of the two maps alone need not be a bijection.
+    lean:
+      status: open
+      scope: To be written.
+- name: figures
+  title: Two parts each
+  show: 2
+  place: after the tool with two figures
+  note: >-
+    *Only the sizes of the pieces change.* The parts are given by a rule. To find out whether a figure can take
+    part, ask whether each figure fits into the other, made larger or smaller.
+  items:
+  - id: dev.set.match.two-parts.disc-and-square/which-pairs
+    marks:
+      purpose: fit-both-ways
+      capability: recognise
+      about:
+      - set.match.two-parts
+      - set.match.eg-disc-and-square
+      needs: []
+      world: figures in the plane
+      load: 2
+      belief: The figures must have the same kind of boundary.
+    form: choice
+    many: true
+    question: >-
+      A figure may be moved and made larger or smaller by a positive factor, and it then fits into another one or
+      not. For which pairs does the theorem on two parts give a cut of each figure into two parts, such that each
+      part of the one is a moved and rescaled copy of a part of the other?
+    options:
+    - a disc and a star with its interior
+    - a disc and a segment
+    - a disc and a figure of two discs that do not touch
+    - a disc and the whole plane
+    notes:
+    - ''
+    - Does a small disc fit into a segment?
+    - ''
+    - Which copies of the plane are there?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      One needs that each figure fits into the other after moving and rescaling. A small copy of any bounded figure
+      fits into a disc. So disc and star work, and so do a disc and two separate discs. A segment fits into a disc,
+      but no copy of a disc fits into a segment. A whole plane fits into no bounded figure.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.two-parts.disc-and-square/a-point-of-the-disc
+    marks:
+      purpose: fit-both-ways
+      capability: apply
+      about:
+      - set.match.eg-disc-and-square
+      needs: []
+      world: disc and square
+      load: 3
+      belief: All points near the centre belong to the same part.
+    form: choice
+    question: >-
+      The disc of radius $1$ around $0$ lies in the square with the corners $(\pm1,\pm1)$. The map $f$ from the
+      disc to the square moves nothing, and $g$ from the square to the disc multiplies by $c=\frac1{\sqrt2}$. A
+      point of the disc uses $f$ if its line of ancestors begins in the disc. What happens to the point $(\frac12,0)$?
+    options:
+    - It stays, because its line begins in the disc.
+    - It moves outward by the factor $\sqrt2$, because its line begins in the square.
+    - Its line has no beginning.
+    notes:
+    - ''
+    - Where do you arrive when you go back from $(1,0)$?
+    - Only one point has such a line.
+    answer: 0
+    explanation: >-
+      The point is $g(y)$ with $y=(\frac1{\sqrt2},0)$, which lies in the square. This $y$ is $f$ of itself as a
+      point of the disc. As such it is $g(1,0)$, and $(1,0)$ lies in the square and in the disc. As a point of the
+      disc $(1,0)$ would come from $(\sqrt2,0)$, which is outside the square. So the line begins in the disc, with
+      $(1,0)$, and $(\frac12,0)$ uses $f$: it stays. The point $(1,0)$ is an edge point of a round segment, and
+      its copies are too.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.two-parts.disc-and-square/area-of-dark
+    marks:
+      purpose: fit-both-ways
+      capability: apply
+      about:
+      - set.match.eg-disc-and-square
+      needs: []
+      world: areas
+      load: 2
+      belief: Parts that correspond have equal areas.
+    form: numbers
+    question: >-
+      Two figures with the areas $6$ and $9$ are cut into two parts each. The first part of the first figure is
+      moved without changing its size and becomes the first part of the second figure. The second part of the first
+      figure is made $2$ times as long and as wide and becomes the second part of the second figure. How large are
+      the areas in the first figure?
+    rows:
+    - the first part
+    - the second part
+    answer:
+    - 5
+    - 1
+    explanation: >-
+      Let the parts have the areas $a$ and $b$. Then $a+b=6$. Lengths are doubled, so areas are multiplied by $4$,
+      and $a+4b=9$. So $3b=3$, $b=1$ and $a=5$. If one forgets that areas grow with the square of the factor, one
+      gets $b=3$.
+    lean:
+      status: open
+      scope: To be written.
+- name: structure
+  title: What survives?
+  show: 2
+  place: after the part on what the bijection forgets
+  note: >-
+    *One element or two?* A property of single elements survives if $f$ has it and $g$ backwards has it too.
+    A property that connects two elements can be lost where the pieces meet.
+  items:
+  - id: dev.set.match.two-parts.disc-and-square/which-survive
+    marks:
+      purpose: piecewise
+      capability: recognise
+      about:
+      - set.match.two-parts
+      - set.match.false-embed-both-ways
+      needs: []
+      world: maps between sets of numbers
+      load: 3
+      belief: A bijection made of good maps is good.
+    form: choice
+    many: true
+    question: >-
+      Let $f:X\to Y$ and $g:Y\to X$ be injective maps between sets of real numbers, and let $h:X\to Y$ be the bijection
+      that agrees with $f$ on one part of $X$ and with $g$ backwards on the other. Which properties of $f$ and $g$
+      does $h$ always inherit?
+    options:
+    - Each $x$ is moved by a rational number.
+    - Larger numbers go to larger numbers.
+    - No $x$ is moved by more than $1$.
+    - The map is continuous.
+    notes:
+    - ''
+    - Take two numbers in different parts.
+    - ''
+    - To which part do the numbers near $x$ belong?
+    answer:
+    - 0
+    - 2
+    explanation: >-
+      "$f(x)-x$ is rational" is a statement on one element, and if it holds for $f$ and for $g$, it holds for $h$ on both parts, since $g$ backwards moves each element by the same amount as $g$, in the other direction. The same goes for "$f$ does not move $x$ by more than $1$". To keep the order means something
+      for two elements, which may lie in different parts. In the reading there is
+      an example for that and for the last property too. Let $f(x)=x$ from $(0,1)$ to $[0,1]$ and $g(x)=\frac{1+x}3$
+      back. Both are continuous and keep the order. But $h(\frac13)=0$, because $\frac13$ goes back, and $h(x)=x$
+      for $0<x<\frac13$. So $\frac14<\frac13$, but $h(\frac14)>h(\frac13)$. And as $x$ comes to $\frac13$ from the
+      left, $h(x)$ comes to $\frac13$ and not to $0$.
+    lean:
+      status: open
+      scope: To be written.
+  - id: dev.set.match.two-parts.disc-and-square/orders-both-ways
+    marks:
+      purpose: piecewise
+      capability: explain
+      about:
+      - set.match.false-embed-both-ways
+      needs: []
+      world: ordered sets
+      load: 2
+      belief: Two ordered sets that fit into each other look alike.
+    form: yesno
+    question: >-
+      Let $P$ be the fractions $x$ with $0<x<1$ and $Q$ the fractions with $0<x\le1$, both with the usual order.
+      There are injective maps in both directions that keep the order. Is there a bijection that keeps it?
+    answer: false
+    explanation: >-
+      $Q$ has a largest element and $P$ has none. Suppose that a bijection from $P$ to $Q$ keeps the order, and
+      let $p$ be the element that goes to $1$. Then $\frac{p+1}2$ is a larger element of $P$, and it would have to go to
+      something larger than $1$. The maps are $x\mapsto x$ from $P$ to $Q$ and $x\mapsto\frac x2$ back. As sets without
+      order $P$ and $Q$ have the same size, of course: both are countably infinite.
+    lean:
+      status: open
+      scope: To be written.

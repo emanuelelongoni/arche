@@ -1,0 +1,27 @@
+# For somebody who comes back: one question for each part, under its heading, and what to compare with.
+- part: Two sets that fit into each other
+  ask: >-
+    Two injective maps $f:X\to Y$ and $g:Y\to X$ are given. Which elements of $X$ must use $f$, and why is it enough
+    that they do?
+  say: >-
+    Those that are not values of $g$ must use $f$. They drive away the elements $g(f(x))$, these drive away the
+    next ones, and so on. If the first ones and all who are ever driven away use $f$, and all others go back by $g$,
+    every $y$ has exactly one partner.
+- part: The disc and the square
+  ask: How can the square have large corners when the disc has none?
+  say: >-
+    The disc contains smaller and smaller squares, and between each of them and the disc inside it there are four
+    corner pieces. Enlarge all these pieces together, and each takes the place of the next larger one. The largest
+    become the corners of the square. The round segments stay where they are.
+- part: Asking the ancestors
+  ask: How does one find out to which part a single element belongs?
+  say: >-
+    Follow its parents back, by one map and the other in turn. If the line begins in $X$, the element uses $f$,
+    and if it begins in $Y$, it goes back. If the line has no beginning, the search may never end. Then both would
+    do, but all members of one line must do the same, and our rule sends them back.
+- part: What the bijection forgets
+  ask: Why does the theorem of Cantor, Schröder and Bernstein fail for ordered sets?
+  say: >-
+    The bijection is made of two pieces. Each keeps the order, but nothing is known about an element of one piece
+    together with an element of the other. For example $(0,1)$ and $[0,1]$ fit into each other with their orders,
+    and only one of them has a smallest element.

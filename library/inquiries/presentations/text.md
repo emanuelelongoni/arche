@@ -568,16 +568,16 @@ And yet the second floor knows where the hole must be.
 Bars are laid on a tray with $3k + 1$ rows, $k \ge 0$, so that exactly one cell stays free. Then it is the middle cell.
 :::
 
-William Thurston raised the question, and J. C. Lagarias and D. S. Romano [proved it in 1993](https://doi.org/10.1016/0097-3165%2893%2990065-G). Numbers in the cells are not enough for it. For ten rows one can leave the cell at a tip free with borrowed bars. But one can see it on the second floor, in three steps. There each step has the length $1$.
+William Thurston raised the question, and J. C. Lagarias and D. S. Romano [proved it in 1993](https://doi.org/10.1016/0097-3165%2893%2990065-G). Numbers in the cells are not enough for it. For ten rows one can leave the cell at a tip free with borrowed bars. But one can see it on the second floor, and the next three tasks show how. Let each edge of that floor have the length $1$.
 
-Let $o$ be the lowest corner of the leftmost cell in the last row, and $h$ the lowest corner of the free cell. Let $W$ be the word of the tray, read from $o$, and $H = a\,b\,a^{-1}b^{-1}$ that of the free cell, read from $h$. Choose a way $P$ from $o$ to $h$ along the rims of the bars that comes to no corner twice.
+Let $o$ be the lowest corner of the leftmost cell in the last row, and $h$ the lowest corner of the free cell. Let $W$ be the word of the tray, read from $o$, and $H = a\,b\,a^{-1}b^{-1}$ that of the free cell, read from $h$. Choose a way $P$ from $o$ to $h$ along the rims of the bars and of the free cell that comes to no corner twice.
 
 :::try cutopen
 Show that $W P H^{-1}P^{-1}$ leads back on the second floor, and that it has the gold number $0$. Show the same for the rounds about the grey triangles and about the hexagons.
 +++ A hint
 Cut the tray open along $P$.
 +++ Ours
-After the cut there is no hole any more. One can walk once round the whole rim: round the tray from $o$ to $o$, along one side of the cut to $h$, round the free cell with the cell on the left, so backwards, and along the other side of the cut back to $o$. This is the word $W P H^{-1}P^{-1}$. If a part of $P$ lies on the rim of the tray or of the free cell, or if these two rims have an edge in common, this part becomes a thread. So we have a floor for this word, and its tiles are the bars. Therefore the word follows from the words of the bars.
+After the cut there is no hole any more. One can walk once round the whole rim: round the tray from $o$ to $o$, along one side of the cut to $h$, round the free cell with the cell on the right, so backwards, and along the other side of the cut back to $o$. This is the word $W P H^{-1}P^{-1}$. If a part of $P$ lies on the rim of the tray or of the free cell, or if these two rims have an edge in common, this part becomes a thread. So we have a floor for this word, and its tiles are the bars. Therefore the word follows from the words of the bars.
 
 Putting in a letter next to its reverse changes neither where a walk ends nor any number of rounds. Putting in the word of a bar does not change the end either. We have already seen the rounds of a bar, when we looked for its gold number. A bar that rises to the right goes round one grey triangle in each direction, a bar that rises to the left round one gold one in each direction, and a lying bar round one hexagon in each direction. So each bar has the sum $0$ for each of the three kinds.
 :::
@@ -614,7 +614,7 @@ A single step $a$ or $b$ leads on the second floor by $\frac12$ to the right or 
 
 So with each row one comes on the second floor by at most $1$ further to the right.
 
-*The way $P$.* Go from $o$ along the bottom to the corner at which this descent ends, and then climb up along the descent to $h$. Leave out what goes there and back. Then $P$ comes to no corner twice. For on the zigzag between two rows it only goes in one direction, and then it goes on to the next row. The part along the bottom is $(ab^{-1})^j$. It runs along the rim of one hexagon and comes only to three of its corners. From $s$ they lie by $0$, $\frac32$ and $\frac32$ to the right. Climbing $r$ rows leads by at most $r$ to the left. So $P$ ends by at most $r$ to the left of its beginning. We know that it is exactly $k$. So $r \ge k$.
+*The way $P$.* Go from $o$ along the bottom to the corner at which this descent ends, and then climb up along the descent to $h$. Leave out what goes there and back. Then $P$ comes to no corner twice. For on the zigzag between two rows it only goes in one direction, and then it goes on to the next row. The part along the bottom is $(ab^{-1})^j$. It runs along the rim of one hexagon. As it consists of whole pairs $ab^{-1}$, it can end only at three of its corners. From $s$ these lie by $0$, $\frac32$ and $\frac32$ to the right. Climbing $r$ rows leads by at most $r$ to the left. So $P$ ends by at most $r$ to the left of its beginning. We know that it is exactly $k$. So $r \ge k$.
 
 *The middle.* Turn the tray by a third of a full turn. It looks the same, and bars stay bars. So in each of the three directions at least $k$ rows lie between the free cell and the side. But in every tray the three numbers add up to $N - 1$, for the cell $(i, j)$ they are $N - 1 - i$, $j$ and $i - j$. Here this is $3k$. So each of them is $k$, and there is only one such cell, the middle one.
 :::

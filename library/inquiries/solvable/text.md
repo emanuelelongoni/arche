@@ -106,7 +106,9 @@ Do one after the other.
 +++ Ours
 No. The exchange $1 \leftrightarrow 2$ and then $2 \leftrightarrow 3$ together pass three things round, and one is back only after three times. But the group of all moves has $8$ elements, and in a group with $8$ elements no element has order $3$.
 
-That does not say that these two exchanges do not run on *any* wheels. They do, as we shall see.
+The same holds on any wheels, also if more things are added that both exchanges leave where they are. A move that exchanges just two settings must turn a wheel of size $2$, at one setting of the wheels above, and no wheel below it may have more than one setting. So two different moves of this kind exchange two pairs without a common setting.
+
+But the *group* that the two exchanges generate does run on wheels, as we shall see. There it acts on six settings, and each of the two exchanges swaps three pairs of them.
 :::
 
 # Rounds
@@ -160,7 +162,7 @@ From $(a, b)$ go with $A$ to $(0, b)$. There $B$ turns the lower wheel by $3^0 =
 The remainder: begin with $(a, b)$. After $A$ we are at $(a + 1, b)$, after $B$ at $(a + 1, b + 3^{a+1})$. Undoing $A$ leads to $(a, b + 3^{a+1})$, and undoing $B$ to $(a, b + 3^{a+1} - 3^a)$. So it turns the lower wheel by $3^{a+1} - 3^a = 2 \cdot 3^a$, and the upper one not at all. It does the same as $B$ done twice.
 :::
 
-So one opens such a lock from the top. When the upper wheels stand right, one goes on with moves that leave them where they are now. At other settings such a move may turn them. How does one find moves that also leave the next wheel alone, as it stands now? If it has the size $m$, two kinds are certain: the remainder of any two of these moves, and each of them done $m$ times. There can be others. In the lock $A$ done four times and the remainder of $A$ and $B$ do not turn the upper wheel, and neither does $B$ itself.
+So one opens such a lock from the top. When the upper wheels stand right, one goes on with moves that leave them where they are now. At other settings such a move may turn them. How does one find moves that also leave the next wheel alone, as it stands now? If it has the size $m$, two kinds are certain: the remainder of any two of these moves, and each of them done $m$ times. In the lock all moves that leave the upper wheel alone are of these kinds. Elsewhere there can be others. Take two wheels of size $2$ and two buttons, each of which turns only its own wheel. Then every move done twice and every remainder of two moves does nothing. But the button of the lower wheel leaves the upper wheel alone, and one needs it.
 
 :::read R:dev.grp.solvable.commutators.order-of-factors | Does the order of the factors matter, and how much?
 What remainders know about a group as a whole, and why one can divide by them.
@@ -398,7 +400,7 @@ For the quotient use the rounds and not the wheels.
 +++ Ours
 A subgroup consists of some of the moves, and they are moves of the same clockwork.
 
-The elements of a quotient are classes and not moves. If $N \ne \{e\}$, a class $gN$ contains several moves, and they need not agree on the settings. So the quotient need not act on the old clockwork. But rounds are no problem: a remainder of classes is the class of the remainder. If in $G$ nothing is left after $k$ rounds, then nothing is left in $G/N$. So $G/N$ is solvable, and as it is finite, it has wheels, possibly different ones.
+The elements of a quotient are classes and not moves. If $N \ne \{e\}$, a class $gN$ contains several moves, and they need not agree on the settings. So if one lets a class act as one of its moves, the result can depend on the move, and this need not give an action of the quotient on the old clockwork. But rounds are no problem: a remainder of classes is the class of the remainder. If in $G$ nothing is left after $k$ rounds, then nothing is left in $G/N$. So $G/N$ is solvable, and as it is finite, it has wheels, possibly different ones.
 :::
 
 # Machines that forget
@@ -514,7 +516,7 @@ So there are switches, wheels, and those simple groups that do not run on wheels
 So five books are not a curiosity. They are the first building stone that wheels and switches cannot replace.
 
 :::read R:dev.grp.solvable.five-objects.four-switches | What can five objects compute?
-For any number $n \ge 1$ of switches, five books can tell in fewer than $4n^2$ steps whether all are on. One joins two halves by a remainder, again and again, and with five books something is left each time.
+For any number $n \ge 1$ of switches, five books can tell in fewer than $4n^2$ steps whether all are on. One joins two halves by a remainder, again and again. With five books one can choose the halves so that a ring of three is left each time if all switches in them are on, and nothing if one is off.
 :::
 
 # How common are wheels?

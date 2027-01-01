@@ -198,6 +198,29 @@ const radial = [90, 210, 330].map((d) => X.lineOf(T(d, 5), T(d, 11)));
 zero(Math.hypot(...X.plate(radial).centre));
 assert.deepEqual(X.plate([[1, 0, 0], [1, 0, 2], [-1, 0, 5]]).shift, [1, 0]);
 assert.deepEqual(X.plate([[1, 0, 0], [0, 1, 0], [Math.SQRT1_2, Math.SQRT1_2, 1]]), {});
+// two lines that are nearly parallel: the third is drawn to their far common point, and a turn about it is left
+{
+  const mid = [240, 232], pins = [90, 210, 330].map((d) => [mid[0] + T(d, 58)[0], mid[1] - T(d, 58)[1]]), l = [[320, 296], [136, 179]].map((e, i) => X.lineOf(pins[i], e));
+  const end = X.snap(pins[2], [348, 349], l), s = X.plate([...l, X.lineOf(pins[2], end)]);
+  assert(s.centre && Math.hypot(...s.centre) > 1e6);
+  [...l, X.lineOf(pins[2], end)].forEach(([a, b], i) => zero(dot([-b, a], X.about(s.centre, pins[i])) / Math.hypot(...s.centre), 1e-8));
+  // one line twice and a parallel one: a shift is left
+  assert(X.plate([[0, 1, 0], [0, 1, 0], [0, 1, 1]]).shift);
+}
+// one rod can be removed, but not any one
+for (const s of [["000", "001", "010", "100", "110", "200"], ["000", "001", "100", "111", "201", "211"]]) {
+  const rods = s.map((n) => edges.find((e) => [e.k, ...e.a.filter((_, i) => i !== e.k)].join("") === n).row);
+  assert.equal(solve(rods).rank, 5);
+  assert.equal(rods.filter((_, i) => solve(rods.filter((_, j) => j !== i)).rank === 5).length, 4);
+}
+// the platform after the quarter turn: the sum of the squares of the sides has no part of first order
+for (const [r, h] of [[0.7, 1], [1.6, 0.4]]) {
+  const { A, B } = X.platform(90, r, h), D = range(3).map((i) => {
+    const [j, k] = range(3).filter((x) => x !== i), e = add(A[k], A[j], -1), v = vec();
+    return add(v, e, -dot(v, e) / dot(e, e));
+  });
+  zero([[0, 1], [0, 2], [1, 2]].reduce((q, [i, j]) => q + dot(add(B[i], B[j], -1), add(D[i], D[j], -1)), 0));
+}
 for (const k of range(200)) {
   const pins = [90, 210, 330].map((d) => T(d, 60)), ends = pins.map((p, i) => add(p, T(17 * k + 97 * i, 80))), l = pins.map((p, i) => X.lineOf(p, ends[i]));
   const near = X.snap(pins[2], ends[2], l.slice(0, 2)), s = X.plate([l[0], l[1], X.lineOf(pins[2], near)]);

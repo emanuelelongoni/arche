@@ -56,7 +56,7 @@ piles:
     - average
     answer:
     - 14.7
-    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, whatever came before. So one waits for more than $j$ packets with the chance $\left(1 - \frac m6\right)^j$, and the sum of these chances over $j = 0, 1, 2, \dots$ is the average wait, $\frac6m$ packets. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
+    explanation: 'Cut the long wait into six waits, one for each new picture. While $m$ pictures are missing, a packet brings a new one with the chance $\frac m6$, whatever came before. So one waits for more than $j$ packets with the chance $\left(1 - \frac m6\right)^j$, and the sum of these chances over $j = 0, 1, 2, \dots$ is the average wait. For a wait of $w$ packets is longer than $j$ for exactly $w$ numbers $j$, namely $0, 1, \dots, w - 1$. So in the sum the chance of a wait of $w$ packets is counted $w$ times, and since no term is negative, the order of adding does not matter. The sum is $\frac6m$. The sum is $\frac66 + \frac65 + \frac64 + \frac63 + \frac62 + \frac61 = 14.7$. The last picture alone takes $6$ of them. Nobody had to ask how the six waits hang together.'
     lean:
       status: open
       scope: To be written.
